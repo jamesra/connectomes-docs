@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "_ext"))
 
-project = "Connectomes: nornir and Viking"
+project = "Connectomes: Nornir and Viking"
 author = "James Anderson and contributors"
 copyright = "University of Pittsburgh and contributors"
 
@@ -22,6 +22,8 @@ exclude_patterns = ["_build"]
 
 html_theme = "furo"
 html_title = "Connectomes"
+html_static_path = ["_static"]
+html_css_files = ["site.css"]
 # Served at the site root; robots.txt says whether search engines may index it.
 html_extra_path = ["_extra"]
 

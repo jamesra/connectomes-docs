@@ -12,20 +12,20 @@ Rules (James Anderson, 2026-12-05):
 - When a topic moves here, the same change removes it from the old site and leaves a link to the new page.
 - Reference pages that document one repo's code (API, settings, CLI options) stay in that repo, next to the code, and
   are updated in the same commit as the code.
-- Decision records stay in each repo: Viking and Viking-Net4.8 `Documentation/source/decisions/`, nornir and
+- Decision records stay in each repo: Viking and Viking-Net4.8 `Documentation/source/decisions/`, Nornir and
   Sam2Trainer `docs/decisions/`. Component-level architecture pages stay in each repo; context and container pages
   are on this site.
 
-Sites: **umbrella** = this site; **nornir** = <https://nornir.github.io/> (source `nornir/docs`, branch `dev`);
+Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (source `nornir/docs`, branch `dev`);
 **Viking** = `Viking/Documentation/source` on branch `dev` (its published copy, the `gh-pages` branch, dates from 2016).
 
 ## Overview and concepts
 
 | Topic | Site | Path |
 |---|---|---|
-| nornir overview | nornir | `overview.rst` |
-| Alignment theory | nornir | `overview_alignment_theory.rst` |
-| nornir concepts | nornir | `concepts.rst` |
+| Nornir overview | Nornir | `overview.rst` |
+| Alignment theory | Nornir | `overview_alignment_theory.rst` |
+| Nornir concepts | Nornir | `concepts.rst` |
 | Viking overview and install | Viking | `index.rst` |
 | Viking server architecture | Viking | `server/architecture.rst` |
 | Viking client architecture | Viking-Net4.8 | `Documentation/source/Client/architecture.rst` |
@@ -34,10 +34,10 @@ Sites: **umbrella** = this site; **nornir** = <https://nornir.github.io/> (sourc
 
 | Topic | Site | Path |
 |---|---|---|
-| Getting started with nornir | nornir | `start.rst` |
-| Build a volume | nornir | `guides/build_volume.rst` |
-| Use Pyre (stos editor) | nornir | `guides/pyre_use.rst` |
-| TEM scripts | nornir | `guides/tem_scripts.rst` |
+| Getting started with Nornir | Nornir | `start.rst` |
+| Build a volume | Nornir | `guides/build_volume.rst` |
+| Use Pyre (stos editor) | Nornir | `guides/pyre_use.rst` |
+| TEM scripts | Nornir | `guides/tem_scripts.rst` |
 | Viking usage | Viking | `Client/useage.rst` |
 | Viking installation errors | Viking | `Client/installationerror.rst` |
 | Viking video tutorials (2-hour recordings) | Viking | `Client/movies.rst` |
@@ -56,11 +56,11 @@ Both sites document accounts, tokens, ports and remote access separately; these 
 
 | Topic | Site | Path |
 |---|---|---|
-| Accounts and tokens | nornir, Viking | `deployment/accounts_and_tokens.rst` (both) |
-| Ports and remote access | nornir, Viking | `deployment/ports_and_remote_access.rst` (both) |
-| nornir host requirements | nornir | `host_requirements.rst` |
-| nornir deployment | nornir | `deployment/` |
-| nornir performance | nornir | `performance/` |
+| Accounts and tokens | Nornir, Viking | `deployment/accounts_and_tokens.rst` (both) |
+| Ports and remote access | Nornir, Viking | `deployment/ports_and_remote_access.rst` (both) |
+| Nornir host requirements | Nornir | `host_requirements.rst` |
+| Nornir deployment | Nornir | `deployment/` |
+| Nornir performance | Nornir | `performance/` |
 | Viking server deployment (proxy, TLS, Identity, SQL, segmentation, IIS) | Viking | `deployment/` |
 | Viking server operation | Viking | `server/` |
 | Host stacks (`stack.ps1`) | connectomes-deploy | `docs/` |
@@ -69,10 +69,10 @@ Both sites document accounts, tokens, ports and remote access separately; these 
 
 | Topic | Site | Path |
 |---|---|---|
-| nornir packages and API | nornir | `packages/`, `api/` |
-| nornir pipelines | nornir | `pipelines.rst` |
-| nornir Docker images | nornir | `docker/` |
-| nornir development and releases | nornir | `development/` |
+| Nornir packages and API | Nornir | `packages/`, `api/` |
+| Nornir pipelines | Nornir | `pipelines.rst` |
+| Nornir Docker images | Nornir | `docker/` |
+| Nornir development and releases | Nornir | `development/` |
 | Viking developer docs (gRPC, mesh) | Viking | `developerdocs/` |
 | Viking client version history | Viking | `Client/versionhistory.rst` |
 | VikingVolume XML | Viking | `server/viking_volume_xml.rst` |

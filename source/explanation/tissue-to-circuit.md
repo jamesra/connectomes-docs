@@ -8,16 +8,15 @@ How a block of retina becomes a traced circuit: what each tool does to the data,
 tracing neurons and their synapses.
 
 ```{mermaid}
-flowchart LR
-    T["Tissue block<br/>(e.g. rabbit retina)"] -->|"cut into ~70 nm sections"| S["Serial sections"]
-    S -->|"SerialEM: overlapping<br/>TEM tiles, ~2 nm/pixel"| Tiles["Tiles per section"]
-    S -->|"some sections: small-molecule<br/>probes (CMP), light microscope"| CMP["CMP images"]
-    Tiles -->|"nornir: mosaic"| M["One mosaic per section"]
-    CMP -->|"nornir"| M
-    M -->|"nornir: register<br/>neighbouring sections (.stos)"| V["Aligned volume"]
-    V -->|"Viking: trace cells,<br/>synapses, gap junctions"| A["Annotations"]
-    V -->|"SAM2: proposed<br/>cell outlines"| A
-    A -->|"export (OData, files)"| C["Circuit data for analysis"]
+flowchart TB
+    T["Tissue block"] -->|"cut, ~70 nm"| S["Serial sections"]
+    S -->|"TEM, SerialEM"| Tiles["Overlapping tiles<br/>~2 nm/pixel"]
+    S -->|"light, CMP"| CMP["Molecular<br/>marker images"]
+    Tiles --> M["Nornir: one mosaic<br/>per section"]
+    CMP --> M
+    M --> V["Nornir: register sections<br/>into a volume"]
+    V --> A["Viking: trace cells,<br/>synapses, gap junctions<br/>(SAM2 proposes outlines)"]
+    A --> C["Export: circuit data<br/>for analysis"]
 ```
 
 ## Why the steps exist
@@ -30,11 +29,11 @@ retinal sample needs many overlapping image tiles, and one cell spans many tiles
 (computational molecular phenotyping, CMP). Cells can then be classified by their molecular signature as well as by
 shape.
 
-**Mosaics (nornir).** nornir places each section's tiles so that their overlaps agree, and blends them into one
+**Mosaics (Nornir).** Nornir places each section's tiles so that their overlaps agree, and blends them into one
 mosaic. A misplaced tile breaks a membrane or duplicates a structure, and a tracer could then follow a cell into
 its neighbour.
 
-**Section registration (nornir).** Cutting and imaging stretch and fold each section differently. nornir registers
+**Section registration (Nornir).** Cutting and imaging stretch and fold each section differently. Nornir registers
 each section to its neighbour (slice-to-slice transforms, `.stos` files), then maps every section into one volume.
 A neurite is followed from section to section, so a registration error here becomes a wrong connection in the
 circuit. That is why registration accuracy comes before speed.
@@ -55,7 +54,7 @@ total terabytes. See [Example volumes](../reference/example-volumes.md) for the 
 
 | Step | Documentation |
 |---|---|
-| Build a volume with nornir | [Build a volume](https://nornir.github.io/guides/build_volume.html) |
+| Build a volume with Nornir | [Build a volume](https://nornir.github.io/guides/build_volume.html) |
 | Theory of mosaicking and registration | [Alignment theory](https://nornir.github.io/overview_alignment_theory.html) |
 | Trace in Viking | [Viking usage](https://github.com/jamesra/Viking/blob/dev/Documentation/source/Client/useage.rst) |
 | Export annotations | [Export through OData](https://github.com/jamesra/Viking/blob/dev/Documentation/source/export/odata.rst) |

@@ -1,0 +1,8 @@
+/* sphinxcontrib-mermaid fixes every diagram at height 500px, which shrinks a tall diagram's text until it can't be
+   read. Let the height follow the width instead, capped so a short diagram is not blown up. Draw diagrams
+   top-to-bottom so they fit a phone. */
+body pre.mermaid > svg {  /* body: outranks the rule the extension injects at run time */
+    height: auto !important;
+    width: 100% !important;
+    max-width: 28rem !important;
+}
