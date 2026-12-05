@@ -1,0 +1,43 @@
+# Build the umbrella site and publish the HTML to the `site` branch.
+# HypV1's viking-docs stack pulls that branch (DOCS_REPO / DOCS_BRANCH in its run env) and serves it at
+# https://connectomes.pitt.edu/. Warnings fail the build (-W), so a page without page-kind is never published.
+
+name: site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - run: sphinx-build -W --keep-going -b html source _build/html
+
+      - name: Publish to the site branch
+        if: github.event_name != 'pull_request'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: _build/html
+          publish_branch: site
+          # One commit per publish: the sidecar only needs the latest tree.
+          force_orphan: true
+          full_commit_message: "site: ${{ github.sha }}"
