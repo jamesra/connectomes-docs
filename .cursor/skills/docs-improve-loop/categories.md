@@ -122,7 +122,9 @@ four, and whenever a finding blocks a page):
   hues. Check screenshots with a colour-vision-deficiency simulation (deuteranopia, protanopia, tritanopia, e.g.
   Machado 2009 matrices in a script). Propose a fix that can be enabled without changing the default for others: a
   colour-blind palette setting (Okabe-Ito or viridis-family), shape, pattern or label cues alongside colour, higher
-  contrast outlines. This proposes a new option, so it always goes to James as a decision as well as to the owner.
+  contrast outlines. James approved a colour-blind mode in every
+  tool (2026-12-05: "Just have a color-blind mode, and we'll fix it if user's complain. Don't prompt me every time."):
+  send the proposal to the owner only, never as a decision.
 
 ### Fresh-user runs
 
