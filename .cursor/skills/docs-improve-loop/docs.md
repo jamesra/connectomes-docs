@@ -20,6 +20,15 @@ and synapses (scientific goal: accuracy first, then understandable and exportabl
 reference only: glossary, example volumes, what-lives-where, ports), `source/decisions/`. Each folder has an
 `index.md` with a glob toctree.
 
+## Sources for explanation pages
+
+- James's papers: `D:\Claude\Portfolio\Papers\<PMID>.pdf`. The first-author (Anderson) papers hold the early method
+  descriptions (imaging, mosaicking, registration, Viking's design), e.g. 19855814 (PLoS Biol 2009) and 21311605
+  (Mol Vis 2011, RC1). Summarize in our own words and cite; never copy figures or text.
+- Lab website: https://bwjoneslab.com/
+- Vision background for explanation pages and the glossary: Webvision, https://www.webvision.pitt.edu/ (link to it
+  rather than re-explaining retinal anatomy).
+
 ## Terms
 
 Defined once in the glossary (backlog item 1); pages link the first use. Names: Nornir, Viking, Pyre, VikingAU,

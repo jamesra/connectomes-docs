@@ -48,7 +48,7 @@ analyses.
 ## Scale
 
 RC1, the first retinal connectome, is a cylinder of rabbit retina about 250 µm across and 33 µm deep. Its images
-total terabytes. See [Example volumes](../reference/example-volumes.md) for the publications.
+total 16.5 TB at about 2 nm per pixel. See [Example volumes](../reference/example-volumes.md) for the publications.
 
 ## Where to go next
 
