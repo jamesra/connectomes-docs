@@ -123,13 +123,16 @@ four, and whenever a finding blocks a page):
 
 ### Fresh-user runs
 
-Follow each area's tutorial or main how-to from nothing, as a new user would, in a clean environment (a fresh
-container, a new Windows user profile or VM; never James's own setup): Nornir (build a small volume from
-`nornir-testdata`), Viking client (install, open RC1, find a cell), Viking servers (deploy a test stack), export
-(item 14). Time it and count the steps from zero to the first useful result (first-run step count); every stall,
-unclear step, missing prerequisite or confusing option becomes a usability finding or a page fix. Run each area
-once, then again when commits land in that area's sources (`freshRuns` records the area's last-run heads). At most
-one fresh-user run per day.
+Run every tutorial through to success, as a new user would: start from nothing in a clean environment (a fresh
+container, a new Windows user profile or VM; never James's own setup), follow the page exactly as written, and
+reach the outcome it promises. Fix the page (or report the code problem to its owner) and run again until it
+succeeds end to end. Time it and count the steps from zero to the outcome (first-run step count); every stall,
+unclear step, missing prerequisite or confusing option becomes a page fix or a usability finding.
+
+- Each tutorial is run once to success; a new tutorial counts as done only after that run.
+- Re-run a tutorial when the code it relies on changes: a commit in its `sources:` since the heads recorded in
+  `freshRuns` for that tutorial.
+- At most one fresh-user run per day; a failing tutorial outranks a new one.
 
 ### Real questions
 
