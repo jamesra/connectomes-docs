@@ -34,6 +34,13 @@ reference only: glossary, example volumes, what-lives-where, ports), `source/dec
 Defined once in the glossary (backlog item 1); pages link the first use. Names: Nornir, Viking, Pyre, VikingAU,
 SerialEM, SAM2 (capitalized in prose; lower case only in code, paths, URLs and package names).
 
+## Advocate for the user
+
+The loop speaks for the people who will use these tools: consistent arguments and configuration across tools and
+containers, fewer steps, fewer rarely-used options, plain language and accessible pages. Findings become proposals to
+the owners (categories.md Usability); the docs never paper over a rough edge, they show the simplest working path and
+name the problem.
+
 ## Style
 
 - One purpose per page; the first line says what the page is for.

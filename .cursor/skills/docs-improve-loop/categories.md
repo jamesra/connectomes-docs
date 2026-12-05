@@ -81,7 +81,30 @@ A figure, animation or movie whose generating script or inputs changed (`media/m
 page that would explain better with one (a concept with no figure, a command with no clip). Media rules: gates.md
 Media.
 
-## 6. Audit (weekly)
+## 6. Usability (advocate for the user)
+
+Writing and checking pages is when the loop meets the tools as a user would. Every implementer records what made a
+page hard to write in `usability` (ledger), and the scout picks one finding per usability wake (at most one wake in
+four, and whenever a finding blocks a page):
+
+- **Inconsistent arguments:** one idea with different flag names, spellings, units, defaults or volume names across
+  Nornir pipelines, `stack.ps1`, VikingAU, Viking settings and server configs.
+- **Inconsistent configuration:** containers or stacks that set hosts, ports, certificates, data paths or secrets in
+  different ways where one way would do (compare compose files and `connectomes-deploy` `stacks.psd1`).
+- **Extra steps and unused options:** a step every user repeats that could be automatic, an option with one sensible
+  value, a choice users never make in practice (check the TEM scripts, deploy run envs, Slack and review-site
+  questions for what people actually use).
+- **Accessibility:** jargon with no glossary entry, a figure with no alt text, a movie with no still fallback or
+  captions, colours that fail for colour-blind readers, a page unusable on a phone, an error message that does not
+  say what to do.
+
+The loop changes no code. A usability wake writes one proposal (what, where, the simpler form, who it helps, the
+evidence) and sends it to the owning agent; a proposal that removes or changes an option or user-visible behaviour
+also becomes a decision for James (Questions), since he decides options. Meanwhile the page documents the simplest
+working path, puts rare options in reference, and names the rough edge plainly. Fixes inside the docs themselves
+(accessibility of pages, figures and movies) are ordinary candidates in tracks 2-5.
+
+## 7. Audit (weekly)
 
 Every 7 days (`lastAuditAt`): run every command and example on the umbrella that can run on this host, re-screenshot
 every diagram at 1280 and 420 px, compare what-lives-where with both old sites' toctrees (a page on neither list is a

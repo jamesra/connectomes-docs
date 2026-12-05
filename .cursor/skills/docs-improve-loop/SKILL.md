@@ -5,7 +5,8 @@ description: >-
   Nornir, Viking, Viking-Net4.8 and Sam2Trainer docs it maps: one finished, verified, published page change per
   wake. Builds the site out from a backlog (tutorials, how-tos, explanation, glossary, C4 pages, scripted figures and
   movies), moves topics from the old sites onto the umbrella, and keeps every page current with the code by
-  checking each page's sources against new commits. Use when the user launches this skill or a wake payload says to
+  checking each page's sources against new commits. Acts as the users' advocate: inconsistent arguments
+  or configuration, extra steps and unused options become proposals to the owners. Use when the user launches this skill or a wake payload says to
   follow docs-improve-loop.
 disable-model-invocation: true
 ---
@@ -131,7 +132,8 @@ Main only schedules, relays and talks to the user, per [main-session.md](main-se
 3. **Implementer** (reads SKILL.md Scope and Time box, protected.md, gates.md, docs.md, core/docs-standard.md, the
    ledger, and the source files the candidate names). Prompt exactly:
    `Run the implement step of skill docs-improve-loop for the candidate in the ledger. Skill folder: <path>. Ledger: <path>.`
-   Writes the change, passes gates.md, commits and pushes, confirms CI and the live page, updates the ledger
+   Writes the change, passes gates.md, records anything that made the page hard to write in `usability`
+   (categories.md Usability), commits and pushes, confirms CI and the live page, updates the ledger
    (`commits`, `pageSources`, `lastSeen`, `backlogDone`), clears `candidate`. Return only:
    ```text
    outcome: <repo sha + summary + live URL | why nothing passed>
@@ -169,13 +171,16 @@ Answered decisions get a record in `$SITE/source/decisions/` (core/decision-reco
   "startedAt": "", "deadline": "", "intervalMinutes": 20, "nextWakeAt": null, "stop": false,
   "environment": "windows", "runner": {}, "toolCommands": {}, "baselineFailures": [],
   "wakeCount": 0, "wakesSinceCompact": 0, "compactSummary": "", "emptyWakes": 0, "lastTrack": "",
-  "candidate": { "track": "broken|freshness|move|build-out|media|audit", "pages": [], "repos": [], "sources": [],
+  "candidate": { "track": "broken|freshness|move|build-out|media|usability|audit", "pages": [], "repos": [], "sources": [],
                  "plan": "", "risk": "low|high" },
   "commits": [{ "repo": "", "sha": "", "track": "", "pages": [], "liveUrl": "", "summary": "", "risk": "",
                 "models": {}, "review": "" }],
   "pageSources": { "<page path>": ["<repo>:<path glob>"] },
   "lastSeen": { "<repo>": "<sha>" },
-  "backlogDone": [], "reportedMismatches": [{ "page": "", "owner": "", "mismatch": "", "sentAt": "", "fixedSha": null }],
+  "backlogDone": [],
+  "usability": [{ "kind": "arguments|config|steps|accessibility", "where": "", "finding": "", "proposal": "",
+                  "owner": "", "sentAt": null, "decision": null, "resolvedSha": null }],
+  "reportedMismatches": [{ "page": "", "owner": "", "mismatch": "", "sentAt": "", "fixedSha": null }],
   "deferred": [], "proposals": [],
   "decisions": [{ "id": "", "question": "", "options": [], "askedAt": "", "answer": null, "answerSource": null,
                   "answerQuote": null, "record": null }],
