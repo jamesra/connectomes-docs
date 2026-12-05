@@ -1,0 +1,34 @@
+# Docs deltas for the umbrella site
+
+Read with [core/docs-standard.md](core/docs-standard.md); where they differ, this file wins for `$SITE`.
+
+## Readers
+
+1. **Scientists** using the volumes: what the data are, what each processing step did to the tissue images, how to
+   find and export cells and connections. Assume a biologist, not a programmer.
+2. **Annotators** tracing in Viking: tutorials and how-tos with clips.
+3. **Operators** building volumes with Nornir and running the servers: how-tos with copy-paste commands.
+4. **Developers and agents**: architecture (C4 context and container here; components in each repo), decisions.
+
+For every step that changes the images, say what it does to the tissue images and why it matters for tracing neurons
+and synapses (scientific goal: accuracy first, then understandable and exportable).
+
+## Where pages live
+
+`source/reference/what-lives-where.md` is the source of truth. Umbrella folders: `source/tutorials/`,
+`source/how-to/`, `source/explanation/` (with `explanation/architecture/` for C4), `source/reference/` (site-wide
+reference only: glossary, example volumes, what-lives-where, ports), `source/decisions/`. Each folder has an
+`index.md` with a glob toctree.
+
+## Terms
+
+Defined once in the glossary (backlog item 1); pages link the first use. Names: Nornir, Viking, Pyre, VikingAU,
+SerialEM, SAM2 (capitalized in prose; lower case only in code, paths, URLs and package names).
+
+## Style
+
+- One purpose per page; the first line says what the page is for.
+- Short literal sentences; peer-to-peer tone; no history, no design essays (decision records hold those).
+- Numbered steps with one command each; real error messages in troubleshooting tables.
+- MyST Markdown for new pages.
+- Diagrams: mermaid, top-to-bottom, short labels; scripted figures for anything with image data.
