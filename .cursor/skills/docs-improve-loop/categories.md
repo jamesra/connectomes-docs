@@ -85,7 +85,10 @@ Ordered. Each item is one or more wakes; mark it in `backlogDone` when its pages
     readers and Neuroglancer; document what works, report what does not to the owner.
 15. **Error message catalogue** (reference, by area): the error strings users can see (grep the code), each with
     cause and fix in a troubleshooting table; unclear messages become usability proposals.
-16. **Proposal, not a page:** Viking's reference has no current published site (`gh-pages` dates from 2016). Raise a
+16. **Root files browsers and crawlers ask for** (from the first 404 summary, 2026-12-05): `favicon.ico` (scripted
+    from a site icon; `html_favicon`), `sitemap.xml` (sphinx-sitemap, once robots.txt allows indexing), and
+    `/.well-known/security.txt` (needs a contact address: decision for James).
+17. **Proposal, not a page:** Viking's reference has no current published site (`gh-pages` dates from 2016). Raise a
     decision with options (build Viking's reference into the umbrella under `/reference/viking/`, or publish it from
     Viking dev by CI) before item 6 links to it.
 
@@ -141,7 +144,8 @@ read only), the review-site inbox (`D:\Docker\Logs\review-kit\dispatcher-inbox.l
 issues and connectomes-docs issues. A question the docs answer gets a link back (by its owner, not the loop, in
 Slack); a question they don't becomes a backlog line or an FAQ/troubleshooting entry. Ask HypV1 (by SendMessage) for
 a weekly summary of the docs site's 404 paths with counts (paths only, no IPs or user data); a path people request
-that does not exist becomes a redirect or a page.
+that does not exist becomes a redirect or a page. Ignore hits from the loop's own live-page polling (15 s apart, right after a
+push).
 
 The loop changes no code. A usability wake writes one proposal (what, where, the simpler form, who it helps, the
 evidence) and sends it to the owning agent; a proposal that removes or changes an option or user-visible behaviour
