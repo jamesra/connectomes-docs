@@ -52,7 +52,12 @@ Ordered. Each item is one or more wakes; mark it in `backlogDone` when its pages
 
 1. **Glossary** (reference): section, tile, mosaic, transform, `.stos`, volume, downsample, structure, location,
    location link, synapse, gap junction, CMP, annotation, StosGroup. One or two lines each, defined once; pages link
-   terms to it.
+   terms to it. Each entry also lists what peer tools call the same thing ("Also called": CATMAID, webKnossos,
+   Neuroglancer, VAST, common EM and image-registration usage; web search to confirm). Those mappings live only in
+   the glossary. When our term differs from the common one, or one of ours means something different elsewhere, add
+   a `termFlags` entry and send James (Questions) the term, where we use it (count of code and doc uses), the common
+   term, and a proposed fix (keep and map, rename in docs only, or rename in code with a migration plan). Never
+   rename on our own: a term used pervasively in code is confusing to change.
 2. **What a Nornir pipeline does** (explanation, plus media): per-stage before/after figures for the TEM path (import,
    prune, mosaic, blob filter, slice-to-slice, refine, slice-to-volume, assemble) rendered from
    `nornir-testdata` by a script in `$SITE/media/scripts/`; then one captioned clip per pipeline.
@@ -68,7 +73,19 @@ Ordered. Each item is one or more wakes; mark it in `backlogDone` when its pages
    automation, captured with ffmpeg).
 8. **Export how-tos** (move Viking `export/` pages): OData in Excel or Python, morphology and network export.
 9. **Nornir explanation pages** (move `overview_alignment_theory.rst`, `concepts.rst`) onto the umbrella.
-10. **Proposal, not a page:** Viking's reference has no current published site (`gh-pages` dates from 2016). Raise a
+10. **Entry pages by role** (landing): scientist, annotator, operator, developer; each the shortest path for that
+    role, linking the pages it needs in order.
+11. **"Report a problem" link** on every page: a pre-filled GitHub issue on connectomes-docs (page URL and title in the
+    issue body).
+12. **Accessibility check in CI:** pa11y-ci (or axe) over the built site in `.github/workflows/site.yml`; fail on new
+    WCAG AA problems. (James approved CI changes for this, 2026-12-05.)
+13. **Version stamp:** every page's front matter `checked:` names the Viking and Nornir versions (and date) it was
+    verified against; the theme shows it under the title. The freshness track refreshes it.
+14. **Export check** (how-to plus findings): export RC1 annotations and open them in Python (pandas), CSV, SWC
+    readers and Neuroglancer; document what works, report what does not to the owner.
+15. **Error message catalogue** (reference, by area): the error strings users can see (grep the code), each with
+    cause and fix in a troubleshooting table; unclear messages become usability proposals.
+16. **Proposal, not a page:** Viking's reference has no current published site (`gh-pages` dates from 2016). Raise a
     decision with options (build Viking's reference into the umbrella under `/reference/viking/`, or publish it from
     Viking dev by CI) before item 6 links to it.
 
@@ -97,6 +114,31 @@ four, and whenever a finding blocks a page):
 - **Accessibility:** jargon with no glossary entry, a figure with no alt text, a movie with no still fallback or
   captions, colours that fail for colour-blind readers, a page unusable on a phone, an error message that does not
   say what to do.
+- **Colour-blind-unfriendly UI:** any tool UI (Viking structure-type colours and overlays, selection and highlight
+  colours, the build dashboard, the segmentation galleries, Pyre) where meaning rests on red/green or other confusable
+  hues. Check screenshots with a colour-vision-deficiency simulation (deuteranopia, protanopia, tritanopia, e.g.
+  Machado 2009 matrices in a script). Propose a fix that can be enabled without changing the default for others: a
+  colour-blind palette setting (Okabe-Ito or viridis-family), shape, pattern or label cues alongside colour, higher
+  contrast outlines. This proposes a new option, so it always goes to James as a decision as well as to the owner.
+
+### Fresh-user runs
+
+Follow each area's tutorial or main how-to from nothing, as a new user would, in a clean environment (a fresh
+container, a new Windows user profile or VM; never James's own setup): Nornir (build a small volume from
+`nornir-testdata`), Viking client (install, open RC1, find a cell), Viking servers (deploy a test stack), export
+(item 14). Time it and count the steps from zero to the first useful result (first-run step count); every stall,
+unclear step, missing prerequisite or confusing option becomes a usability finding or a page fix. Run each area
+once, then again when commits land in that area's sources (`freshRuns` records the area's last-run heads). At most
+one fresh-user run per day.
+
+### Real questions
+
+At each daily report, read what users actually asked since `questionsReadAt`: Slack (#ai, #ai-requests, #betatest,
+read only), the review-site inbox (`D:\Docker\Logs\review-kit\dispatcher-inbox.log`), the `jamesra/nornir-review`
+issues and connectomes-docs issues. A question the docs answer gets a link back (by its owner, not the loop, in
+Slack); a question they don't becomes a backlog line or an FAQ/troubleshooting entry. Ask HypV1 (by SendMessage) for
+a weekly summary of the docs site's 404 paths with counts (paths only, no IPs or user data); a path people request
+that does not exist becomes a redirect or a page.
 
 The loop changes no code. A usability wake writes one proposal (what, where, the simpler form, who it helps, the
 evidence) and sends it to the owning agent; a proposal that removes or changes an option or user-visible behaviour
@@ -108,6 +150,7 @@ working path, puts rare options in reference, and names the rough edge plainly. 
 
 Every 7 days (`lastAuditAt`): run every command and example on the umbrella that can run on this host, re-screenshot
 every diagram at 1280 and 420 px, compare what-lives-where with both old sites' toctrees (a page on neither list is a
-finding), spot-check five reference pages in the code repos against their code. Each finding becomes a candidate,
+finding), spot-check five reference pages in the code repos against their code, check the 404 summary and the open
+`termFlags`, and re-run the colour-vision simulation on every figure and movie on the site. Each finding becomes a candidate,
 a `reportedMismatches` entry, or a backlog line. The audit wake itself publishes only fixes it can finish in the time
 box.

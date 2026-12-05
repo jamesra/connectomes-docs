@@ -26,8 +26,11 @@ mutation, benchmarks) do not apply to page-only changes.
    `source/reference/example-volumes.md`; nobody's personal data in screenshots.
 8. **Accessible:** every image has alt text that says what it shows; every movie has captions and a still image;
    colours pass for colour-blind readers (never colour alone to carry meaning); jargon links to the glossary; the
-   common path comes first and rare options sit in reference.
-9. **what-lives-where** updated when a page is added, moved or removed.
+   common path comes first and rare options sit in reference. Figures and UI screenshots pass a colour-vision
+   simulation (deuteranopia, protanopia, tritanopia).
+10. **Version stamp:** front matter `checked:` updated to the Viking and Nornir versions the page was verified
+    against (once backlog item 13 is done).
+11. **what-lives-where** updated when a page is added, moved or removed.
 
 ## Commit and publish
 

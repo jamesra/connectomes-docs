@@ -2,7 +2,7 @@
   "keys": [
     "startedAt", "deadline", "intervalMinutes", "nextWakeAt", "stop", "environment", "runner", "toolCommands",
     "baselineFailures", "wakeCount", "wakesSinceCompact", "compactSummary", "emptyWakes", "lastTrack",
-    "candidate", "commits", "pageSources", "lastSeen", "backlogDone", "reportedMismatches", "usability", "deferred", "proposals",
+    "candidate", "commits", "pageSources", "lastSeen", "backlogDone", "reportedMismatches", "usability", "freshRuns", "termFlags", "questionsReadAt", "deferred", "proposals",
     "decisions", "lastAuditAt", "lastSync", "syncSkips", "modelSubstitutions", "lastReportAt", "reports"
   ],
   "brief": ["runner", "lastTrack", "backlogDone", "lastAuditAt"]
