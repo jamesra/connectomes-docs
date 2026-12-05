@@ -1,0 +1,6 @@
+_build/
+__pycache__/
+media/out/
+*.mp4
+*.webm
+*.gif
