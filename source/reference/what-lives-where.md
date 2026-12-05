@@ -83,3 +83,4 @@ Both sites document accounts, tokens, ports and remote access separately; these 
 | Topic | Page | Moved from |
 |---|---|---|
 | Volumes allowed in examples | [Example volumes](example-volumes.md) | new |
+| From tissue to circuit (end-to-end overview) | [From tissue to circuit](../explanation/tissue-to-circuit.md) | new |

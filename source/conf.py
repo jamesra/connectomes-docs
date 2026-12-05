@@ -12,6 +12,7 @@ copyright = "University of Pittsburgh and contributors"
 extensions = [
     "myst_parser",
     "notfound.extension",
+    "sphinxcontrib.mermaid",
     "pagekind",
 ]
 
