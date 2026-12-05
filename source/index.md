@@ -14,6 +14,10 @@ system tissue.
 
 | I want to... | Go to |
 |---|---|
+| Use volumes and traced cells to answer science questions | [Scientist](start/scientist.md) |
+| Trace cells and connections | [Annotator](start/annotator.md) |
+| Build volumes and run the servers | [Operator](start/operator.md) |
+| Change the tools | [Developer](start/developer.md) |
 | Understand how tissue becomes a traced circuit | [From tissue to circuit](explanation/tissue-to-circuit.md) |
 | Build a volume from microscope tiles | [Nornir documentation](https://nornir.github.io/) |
 | View, trace or export a volume | [Viking documentation](https://github.com/jamesra/Viking/tree/dev/Documentation/source) |
@@ -24,15 +28,9 @@ Topics move onto this site one at a time. Until a topic moves, its page stays on
 
 ```{toctree}
 :hidden:
-:caption: Explanation
 
-explanation/tissue-to-circuit
-```
-
-```{toctree}
-:hidden:
-:caption: Reference
-
-reference/what-lives-where
-reference/example-volumes
+start/index
+how-to/index
+explanation/index
+reference/index
 ```

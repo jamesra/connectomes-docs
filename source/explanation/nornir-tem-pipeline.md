@@ -1,0 +1,158 @@
+---
+page-kind: explanation
+sources:
+  - "nornir:docs/guides/build_volume.rst"
+  - "nornir:docs/guides/tem_scripts.rst"
+  - "nornir:docs/overview_alignment_theory.rst"
+  - "nornir:docs/pipelines.rst"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
+  - "Papers:19855814.pdf (Anderson et al. 2009, PLoS Biology)"
+  - "connectomes-docs:media/scripts/nornir_pipeline_figures.py"
+---
+
+# What the Nornir TEM pipeline does to the images
+
+What each stage of Nornir's TEM path does to the tissue images, from SerialEM tiles to a registered volume, and why
+each stage matters for tracing neurons and synapses.
+
+The commands and flags are in Nornir's [TEM build scripts](https://nornir.github.io/guides/tem_scripts.html); the
+theory is in [Alignment theory](https://nornir.github.io/overview_alignment_theory.html). This page shows the effect
+on the images.
+
+```{mermaid}
+flowchart TB
+    T["Each section:<br/>import, prune,<br/>mosaic, assemble"] --> S["Each pair of sections:<br/>blob filter, brute force,<br/>grid refine"]
+    S --> V["Whole volume:<br/>slice-to-volume"]
+```
+
+**About the figures.** The script `nornir_pipeline_figures.py` in this site's `media/scripts` folder makes them from
+Nornir's test data: four
+{term}`tiles <tile>` per section from RC2 sections 690-697, built by Nornir's `TestIDocBuild` test. The test uses a
+legacy 8-bit import and coarser settings than a production build (slice-to-slice transforms at
+{term}`downsample` 16 instead of 64, 32 and 16), so the stages are the same but a real volume has hundreds of tiles
+per section.
+
+## Import from SerialEM
+
+{term}`SerialEM` captures each {term}`section` as many overlapping tiles and records where the stage was for each one
+in an `.idoc` file. `ImportIDoc` (the `TEMImport` script) copies the tiles into the volume and starts a
+{term}`mosaic` that places every tile at its recorded stage position. Tiles deeper than 8 bits are stored as
+"crushed" 8-bit codes, in steps of the detector's own noise, so that little real signal is lost; legacy imports
+stretch the contrast to 8 bits instead.
+
+The stage positions are not exact, so the tiles do not yet line up where they overlap.
+
+```{figure} ../_static/figures/nornir-pipeline/01-import.png
+:alt: Left, one raw SerialEM tile of section 690, a gray field of cell membranes and organelles. Right, the four tiles of the section placed at the stage coordinates SerialEM recorded, outlined in yellow; the strips where they overlap are blurred and doubled because the stage positions are not exact.
+
+One captured tile (left) and the four tiles of section 690 placed at their stage positions (right, tile borders in
+yellow). Nornir test data, RC2 section 690.
+```
+
+## Prune
+
+`Prune` scores each tile for texture and removes tiles below a threshold from the mosaic: blank tiles, tiles of bare resin,
+and tiles of folds. Such tiles have nothing to match, so leaving them in would pull good tiles out of place. The
+removed tiles are not deleted; only the mosaic stops using them.
+
+All four tiles of the test section have tissue and pass, so there is no figure for this stage.
+
+## Mosaic: translate, then grid refine
+
+`Mosaic` runs two steps. **Translate** measures how far each pair of overlapping tiles is offset, by phase
+correlation of the overlap, then moves all tiles together until the offsets agree as well as possible. This removes
+the stage error. **Grid refine** then lays a grid over each tile and moves each grid point separately, because tiles
+are also slightly distorted by the microscope and cannot be matched by moving them as a whole.
+
+This matters at the scale of synapses: a seam that is off by a few pixels can cut a membrane or a vesicle cloud in
+two, or show one structure twice.
+
+```{figure} ../_static/figures/nornir-pipeline/02-translate-refine.png
+:alt: The overlap of two neighbouring tiles of section 690 at three stages, one tile drawn in magenta and one in green, with the rest of each tile in faded gray. Placed by the stage, membranes appear twice, once in each colour. After Translate most of the overlap is gray because the tiles agree. After grid refinement the remaining coloured fringes are gone.
+
+Where two tiles overlap, one is drawn in magenta and the other in green: gray means they agree, coloured fringes mean
+they don't. Stage positions (left), after Translate (middle), after grid refinement (right). Nornir test data, RC2
+section 690, downsample 4.
+```
+
+## Assemble
+
+`Assemble` renders the tiles through the mosaic's {term}`transform` into one image per section, at several
+{term}`downsample` levels (8, 16 and 32 in the lab script). For crushed imports, the contrast is set on these
+assembled images (`AdjustAssembledContrast`), giving the `Leveled` images that the later stages read. Viking does not
+need these images to show a section: it draws the tiles through the same transform.
+
+```{figure} ../_static/figures/nornir-pipeline/03-assemble.png
+:alt: Section 690 at one sixteenth of full resolution. Left, the four tiles averaged where the stage put them, with blurred cross-shaped seams where they overlap. Right, the assembled mosaic Nornir wrote, one continuous image with no visible seams.
+
+The four tiles averaged at their stage positions (left) and the assembled mosaic after Translate and grid refinement
+(right). Nornir test data, RC2 section 690, downsample 16.
+```
+
+## Blob filter
+
+Sections are registered to each other on small images first, because a brute-force search on full-size images would
+take too long. Shrinking a TEM image blurs its fine membranes into an even gray. `CreateBlobFilter` replaces each
+pixel by how much its neighbourhood varies compared with the whole image, so areas of different texture become large
+dark and light shapes. These shapes survive shrinking, so the next stage has something to match.
+
+```{figure} ../_static/figures/nornir-pipeline/04-blob.png
+:alt: Section 690 at one sixteenth of full resolution. Left, the assembled mosaic, where fine membranes are already hard to see. Right, the blob-filtered image, dark rounded outlines on white that mark where the texture changes; these large shapes stay visible when the image is shrunk further.
+
+The assembled mosaic (left) and its {term}`blob filter` (right). Nornir test data, RC2 section 690, downsample 16.
+```
+
+## Slice-to-slice: brute force
+
+Each section lies on the grid at its own angle, so neighbouring sections can be rotated by any amount against each
+other. `AlignSections` tries a range of rotations of each section against its neighbour, on the blob images, and keeps
+the rotation and shift that match best. `SelectBestRegistrationChain` then picks which neighbour each section is
+registered to. The result is a {term}`slice-to-slice transform` (`.stos` file) per pair.
+
+This is the stage most likely to go wrong, for example on a torn or folded section. A wrong pair is fixed by hand in
+{term}`Pyre` before the later stages are trusted.
+
+```{figure} ../_static/figures/nornir-pipeline/05-brute.png
+:alt: A checkerboard of sections 693 and 694; the squares alternate between the two sections. Before, every square shows unrelated tissue and membranes break at each square border. After brute-force registration, cell outlines continue from one square into the next, with small breaks where the sections are distorted differently.
+
+A checkerboard of two neighbouring sections: the squares alternate between section 693 and section 694. Where the
+sections are registered, cell outlines continue across the square borders. Before registration (left) and after
+brute force (right). Nornir test data, RC2 sections 693 and 694, downsample 16.
+```
+
+## Slice-to-slice: grid refine
+
+Cutting and imaging stretch each section a little differently, so a rotation and shift cannot match two sections
+everywhere. `RefineSectionAlignment` lays a grid of points over the pair and finds a local offset for each point,
+first at downsample 32 and then at 16 in the lab script. A neurite is followed from one section to the next, so the
+remaining offset decides whether a tracer stays on the same cell.
+
+```{figure} ../_static/figures/nornir-pipeline/06-grid-refine.png
+:alt: The same checkerboard of sections 693 and 694 after brute force and after grid refinement. After grid refinement more membranes continue straight across the square borders.
+
+The same checkerboard after brute force (left) and after grid refinement (right). Nornir test data, RC2 sections 693
+and 694, downsample 16.
+```
+
+## Slice-to-volume
+
+The last stage puts every section into one coordinate system. `SliceToVolume` takes the
+{term}`center section` as fixed and maps each other section through the chain of slice-to-slice transforms between
+it and the center, giving one {term}`slice-to-volume transform` per section. `CreateVikingXML` publishes these
+transforms; Viking uses them to show any section in register with its neighbours, so annotators page through the
+volume and follow a cell from section to section.
+
+```{figure} ../_static/figures/nornir-pipeline/07-slice-to-volume.png
+:alt: A checkerboard of centre section 693 and section 690, which reaches the centre through section 691. Left, the two mosaics as built, the squares showing unrelated tissue. Right, both sections drawn in volume space with their slice-to-volume transforms; cell outlines continue across the square borders.
+
+A checkerboard of the center section 693 and section 690, which is two steps away (690 to 691 to 693). Mosaics as
+built (left) and both sections in volume space (right). Nornir test data, RC2 sections 690 and 693, downsample 16.
+```
+
+## Further reading
+
+Anderson et al. (2009) describe the original tools behind these stages: tile translation with Fourier-shift matching
+and tension relaxation, grid refinement with a triangle mesh over each tile, and brute-force plus grid slice-to-slice
+registration on blob-filtered thumbnails. Anderson JR et al. (2009) A computational framework for ultrastructural
+mapping of neural circuitry. *PLoS Biology* 7(3): e1000074
+[doi:10.1371/journal.pbio.1000074](https://doi.org/10.1371/journal.pbio.1000074).

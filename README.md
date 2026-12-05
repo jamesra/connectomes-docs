@@ -15,5 +15,11 @@ Source of the umbrella documentation site for Nornir and Viking, served at <http
 
 ```
 pip install -r requirements.txt
+python scripts/pull_reference.py
 sphinx-build -W --keep-going -b html source _build/html
 ```
+
+`scripts/pull_reference.py` copies Viking's reference pages into `source/reference/viking/` (generated, not in git):
+the client pages from the Viking `Net4.8` branch and the server pages from `dev`, read from the local checkouts
+(`VIKING_NET48_DIR`, `VIKING_DEV_DIR`) or cloned from GitHub when those are missing. Edit those pages in the Viking
+repo, never here. The script prints the fix-ups it had to make; those belong in the Viking source too.

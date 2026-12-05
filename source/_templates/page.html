@@ -1,0 +1,9 @@
+{% extends "!page.html" %}
+{% block content %}
+{{ body }}
+{% if pagename != "404" and pageurl %}
+<p class="report-problem">
+  <a href="https://github.com/jamesra/connectomes-docs/issues/new?title={{ ("Problem on page: " ~ title | striptags) | urlencode }}&amp;body={{ ("Page: " ~ pageurl ~ "\n\nWhat is wrong or missing:\n") | urlencode }}">Report a problem with this page</a>
+</p>
+{% endif %}
+{% endblock %}

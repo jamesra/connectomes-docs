@@ -1,0 +1,169 @@
+---
+page-kind: how-to
+sources:
+  - connectomes-deploy:stack.ps1
+  - connectomes-deploy:stacks.psd1
+  - connectomes-deploy:lib/StackLib.ps1
+  - connectomes-deploy:host/example.*
+  - connectomes-deploy:stacks/*/example.*
+  - connectomes-deploy:Initialize-DockerHost.ps1
+  - Viking:deploy/stacks.psd1
+  - Viking:deploy/examples/*
+  - Viking:Servers/IdentityServer/docker-compose-all.yml
+  - Sam2Trainer:deploy/stacks.psd1
+  - Sam2Trainer:deploy/examples/example.viking-segmentation.run.env
+  - nornir:nornir-docker/dev-stacks.psd1
+  - nornir:nornir-docker/example.nornir-cursor-worker.run.env
+  - nornir:.github/workflows/docs.yml
+---
+
+# Set up accounts and tokens
+
+Get every account, licence and secret the Nornir and Viking server stacks need, and put each one in the file that
+reads it.
+
+Do this once per installation, before the first `stack up`. Ports and firewall rules are on
+[Ports and remote access](../reference/ports-and-remote-access.md).
+
+## Where secrets go
+
+`<root>` is the host layout root (`/srv/docker` on Linux, `D:\Docker` on Windows) that `Initialize-DockerHost.ps1`
+creates. On a Linux host it also adds the `stack` alias for `pwsh <root>/stack.ps1`.
+
+| File | Holds |
+|---|---|
+| `<root>/Run/_host/secrets/secrets.env` | Secrets for every stack on this host (`GITHUB_TOKEN`) |
+| `<root>/Run/<stack>/<stack>.run.env` | The stack's settings; Viking templates also keep client secrets here |
+| `<root>/Run/<stack>/secrets/` | The stack's secret files (`secrets.env`, `secrets.json`, licence keys) |
+| `<root>/Run/nornir-net-mounts/secrets/net-creds/*.cred` | NAS share logins for `nornir-build` |
+
+Never put a secret in `host.env`, in git, or in a ticket.
+
+## 1. Request what takes time
+
+Ask for these first; each needs someone else.
+
+1. **DNS** (Pitt IT): `*.connectomes.pitt.edu`, or one record per `VIKING_HOSTNAME_*` name, pointing at the web
+   host's public address.
+2. **Firewall** (Pitt IT): send the {ref}`firewall table <firewall-request>`.
+3. **Certificate.** Let's Encrypt needs nothing but a contact address (step 4). Only if Let's Encrypt or port 80 is
+   not allowed, ask Pitt IT (InCommon) for either ACME EAB credentials (directory URL, key id, HMAC key) or a
+   certificate file with its key and chain.
+4. **SQL Server logins** (the SQL Server administrator): one login for the Identity databases, one for the
+   annotation databases, each with rights on its own databases only.
+5. **SMTP relay** (Pitt IT): relay host, port, any user and password, and an allowed sender address. Identity uses
+   it for registration and password mail.
+6. **Duende IdentityServer licence**: download the key file from your account at duendesoftware.com.
+7. **NAS share account** (lab storage administrator): an SMB login that can read the volume shares, and write
+   them if the host builds volumes.
+
+## 2. Give every host access to the images
+
+1. On github.com, open **Settings > Developer settings > Personal access tokens > Fine-grained** and create a
+   token with **Packages: read**. Add **Contents: read** on `jamesra/nornir` and `jamesra/Viking` only if those
+   repositories are private. Use one token per host, with a short expiry.
+2. Add it to `<root>/Run/_host/secrets/secrets.env`:
+
+   ```text
+   GITHUB_TOKEN=github_pat_...
+   ```
+
+3. Log Docker in once on that host; paste the token as the password:
+
+   ```bash
+   docker login ghcr.io -u <github-user>
+   ```
+
+The machine that publishes images needs **Packages: read and write** instead.
+
+## 3. Fill in the account values
+
+On each host, edit the files below with what you got in step 1.
+
+| Value | File | Keys |
+|---|---|---|
+| Identity SQL login | `Run/viking-identity/viking-identity.run.env` | `SQL_SERVER_HOST`, `SQL_SERVER_USER`, `SQL_SERVER_PASSWORD`, `SQL_SERVER_IDENTITY_DB`, `SQL_SERVER_CONFIG_DB`, `SQL_SERVER_GRANTS_DB` |
+| Annotation SQL login | `Run/viking-annotation/viking-annotation.run.env` | `ConnectionStrings__AnnotationConnection` |
+| Duende licence | `Run/viking-identity/secrets/Duende_License.key` | the file itself |
+| SMTP relay | `Run/viking-identity/secrets/secrets.json` | the `Email` section (template: Viking `deploy/examples/example.secrets.json`) |
+| Let's Encrypt contact | `Run/_host/host.env` | `TLS_MODE=letsencrypt`, `TLS_EMAIL` (use a group mailbox) |
+| ACME EAB | `Run/_host/host.env`; `Run/viking-certs/secrets/secrets.env` | `TLS_MODE=acme-eab`, `TLS_ACME_SERVER` in host.env; `TLS_EAB_KID`, `TLS_EAB_HMAC_KEY` in secrets.env |
+| Certificate files | (installed by command) | `stack certs manual -Cert <crt> -Key <key> -Chain <chain>` |
+| NAS login | `Run/nornir-net-mounts/secrets/net-creds/storage.cred` | `username`, `password`, `domain` |
+
+The IIS host keeps its SQL connection strings in the IIS application settings, not in a run env.
+
+## 4. Generate the service secrets
+
+Client secrets are random values you make, not accounts. `stack secrets new <stack>` fills every empty or
+`REPLACE_WITH_GENERATED...` value among the stack's `*_SECRET`, `*_TOKEN` and `*_PASSWORD` keys, and any key you
+name. It keeps values that are already set, so it is safe to re-run. It never generates SQL passwords or
+connection strings.
+
+On the web host:
+
+1. Generate the four required Identity client secrets:
+
+   ```bash
+   stack secrets new viking-identity
+   ```
+
+2. Generate the optional clients you use. An empty secret leaves that client switched off, so name only those you
+   need:
+
+   ```bash
+   stack secrets new viking-identity CORRECTION_SERVICE_CLIENT_SECRET SEGMENTATION_SERVICE_CLIENT_SECRET
+   ```
+
+3. Copy each optional secret to the service that uses it, **before** running `secrets new` on that service's stack
+   (otherwise it gets a different random value):
+
+   | Generated in `viking-identity` | Copy to |
+   |---|---|
+   | `CORRECTION_SERVICE_CLIENT_SECRET` | `viking-corrections` run env, as `IdentityServer__ClientSecret` |
+   | `SEGMENTATION_SERVICE_CLIENT_SECRET` | `viking-segmentation` run env (compute host), same key name |
+   | `GALLERY_TEM_CLIENT_SECRET`, `GALLERY_SEM_CLIENT_SECRET` | the SAM2 gallery's env in the Sam2Trainer repository |
+   | `SBFSEM_TOOLS_CLIENT_SECRET` | the SBFSEM-tools operators |
+
+4. Annotation service: choose a client id, set it as `IdentityServer__ClientId` in the `viking-annotation` run env,
+   generate its secret, then register that id and secret, with introspection rights for `Viking.Annotation`, in the
+   Identity management site (`https://<identity host>/manage/`):
+
+   ```bash
+   stack secrets new viking-annotation
+   ```
+
+5. Check every stack on the host:
+
+   ```bash
+   stack doctor
+   ```
+
+6. Restart each stack you changed: `stack <stack> restart`.
+
+## Troubleshooting
+
+| Message | Cause | Fix |
+|---|---|---|
+| `IDENTITY_SERVER_SECRET is empty or a placeholder (Run/viking-identity/viking-identity.run.env, its secrets/secrets.env, or host.env)` (any key) | A required key still holds `REPLACE_...` or nothing. | Step 3 for accounts, step 4 for secrets. |
+| `missing secret file .../Run/viking-identity/secrets/Duende_License.key` | Licence or `secrets.json` not copied. | Step 3. |
+| `SQL_SERVER_PASSWORD is an existing account's password: set it by hand` | `secrets new` never invents SQL passwords. | Enter the password from the SQL Server administrator. |
+| `No empty *_SECRET / *_TOKEN / *_PASSWORD keys to generate.` | Every key already has a value. | Nothing to do; to rotate, see below. |
+| `denied` from `docker pull ghcr.io/...` | No `docker login ghcr.io` on this host, or the token lacks **Packages: read** or has expired. | Step 2. |
+| The corrections or segmentation server is refused by Identity. | Its client secret differs from the one in `viking-identity`. | Copy the value again (step 4.3) and restart both stacks. |
+
+## Less common
+
+- **Rotate a secret:** delete its line, run `stack secrets new <stack> <KEY>`, copy it to every consumer, restart
+  each one.
+- **Build dashboard token** (`NORNIR_DASHBOARD_TOKEN`): only before widening `NORNIR_DASHBOARD_BIND_HOST` beyond
+  loopback. `stack secrets new nornir-dashboard`.
+- **Segmentation demo token** (`SEGMENTATION_DEMO_TOKEN`): only with the demo page on; the page has no login.
+  `stack secrets new viking-segmentation SEGMENTATION_DEMO_TOKEN`, then give it to the people who use the page.
+- **Local test SQL** (`MSSQL_SA_PASSWORD`): only for the `viking-annotation` `local-sql` profile; production uses
+  the external SQL Server.
+- **PFX password** (`TLS_PFX_PASSWORD` in host.env): optional password on `Certs/<name>/cert.pfx` for the IIS host.
+- **Cursor API key** (`CURSOR_API_KEY`): only for the `nornir-cursor-worker` stack, in its run env.
+- **Docs publishing** (`NORNIR_ORG_GITHUB_IO_DEPLOY_TOKEN`): a GitHub Actions secret on `jamesra/nornir` (a PAT
+  with write access to `nornir/nornir.github.io`), not a host file.
+- **Code signing** for Viking client releases stays on the YubiKey, never on a server.

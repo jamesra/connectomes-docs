@@ -18,6 +18,8 @@ Rules (James Anderson, 2026-12-05):
 
 Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (source `nornir/docs`, branch `dev`);
 **Viking** = `Viking/Documentation/source` on branch `dev` (its published copy, the `gh-pages` branch, dates from 2016).
+**umbrella (pulled from ...)** = written in the Viking repo on that branch, next to the code, and copied into
+[Viking reference](viking/index.md) when this site is built (`scripts/pull_reference.py`); edit it in the Viking repo.
 
 ## Overview and concepts
 
@@ -27,7 +29,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Alignment theory | Nornir | `overview_alignment_theory.rst` |
 | Nornir concepts | Nornir | `concepts.rst` |
 | Viking overview and install | Viking | `index.rst` |
-| Viking server architecture | Viking | `server/architecture.rst` |
+| Viking server architecture | umbrella (pulled from Viking dev) | `Documentation/source/server/architecture.rst`, [page](viking/server/server/architecture.rst) |
 | Viking client architecture | Viking-Net4.8 | `Documentation/source/Client/architecture.rst` |
 
 ## Tutorials and how-to
@@ -38,31 +40,27 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Build a volume | Nornir | `guides/build_volume.rst` |
 | Use Pyre (stos editor) | Nornir | `guides/pyre_use.rst` |
 | TEM scripts | Nornir | `guides/tem_scripts.rst` |
-| Viking usage | Viking | `Client/useage.rst` |
-| Viking installation errors | Viking | `Client/installationerror.rst` |
-| Viking video tutorials (2-hour recordings) | Viking | `Client/movies.rst` |
+| Viking usage | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/useage.rst`, [page](viking/client/useage.rst) |
+| Viking installation errors | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/installationerror.rst`, [page](viking/client/installationerror.rst) |
+| Viking video tutorials (2-hour recordings) | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/movies.rst`, [page](viking/client/movies.rst) |
 
 ## Export
 
 | Topic | Site | Path |
 |---|---|---|
-| Export through OData | Viking | `export/odata.rst` |
-| Export files | Viking | `export/files.rst` |
-| VikingView | Viking | `export/vikingview.rst` |
+| Export through OData | umbrella (pulled from Viking dev) | `Documentation/source/export/odata.rst`, [page](viking/server/export/odata.rst) |
+| Export files | umbrella (pulled from Viking dev) | `Documentation/source/export/files.rst`, [page](viking/server/export/files.rst) |
+| VikingView | umbrella (pulled from Viking dev) | `Documentation/source/export/vikingview.rst`, [page](viking/server/export/vikingview.rst) |
 
 ## Deployment and operations
 
-Both sites document accounts, tokens, ports and remote access separately; these are the first topics to merge here.
-
 | Topic | Site | Path |
 |---|---|---|
-| Accounts and tokens | Nornir, Viking | `deployment/accounts_and_tokens.rst` (both) |
-| Ports and remote access | Nornir, Viking | `deployment/ports_and_remote_access.rst` (both) |
 | Nornir host requirements | Nornir | `host_requirements.rst` |
 | Nornir deployment | Nornir | `deployment/` |
 | Nornir performance | Nornir | `performance/` |
-| Viking server deployment (proxy, TLS, Identity, SQL, segmentation, IIS) | Viking | `deployment/` |
-| Viking server operation | Viking | `server/` |
+| Viking server deployment (proxy, TLS, Identity, SQL, segmentation, IIS) | umbrella (pulled from Viking dev) | `Documentation/source/deployment/`, [page](viking/server/deployment/toctree.rst) |
+| Viking server operation | umbrella (pulled from Viking dev) | `Documentation/source/server/`, [page](viking/server/server/toctree.rst) |
 | Host stacks (`stack.ps1`) | connectomes-deploy | `docs/` |
 
 ## Reference (stays in the repo with the code)
@@ -73,9 +71,12 @@ Both sites document accounts, tokens, ports and remote access separately; these 
 | Nornir pipelines | Nornir | `pipelines.rst` |
 | Nornir Docker images | Nornir | `docker/` |
 | Nornir development and releases | Nornir | `development/` |
-| Viking developer docs (gRPC, mesh) | Viking | `developerdocs/` |
-| Viking client version history | Viking | `Client/versionhistory.rst` |
-| VikingVolume XML | Viking | `server/viking_volume_xml.rst` |
+| Viking developer docs (gRPC, mesh) | umbrella (pulled from Viking dev) | `Documentation/source/developerdocs/`, [page](viking/server/developerdocs/toctree.rst) |
+| Viking client version history (1.1.x) | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/versionhistory.rst`, [page](viking/client/versionhistory.rst) |
+| Viking client change log | umbrella (pulled from Viking-Net4.8) | `VikingChangelog.md`, [page](viking/client/changelog.md) |
+| Viking keyboard shortcuts | umbrella (generated from Viking-Net4.8 code) | `Clients/**` `KeyBinding` tables and `Clients/Viking/WebAnnotation/UserSettings.xml`, [page](viking/client/shortcuts.md) |
+| VikingVolume XML | umbrella (pulled from Viking dev) | `Documentation/source/server/viking_volume_xml.rst`, [page](viking/server/server/viking_volume_xml.rst) |
+| Viking decision records (dev) | umbrella (pulled from Viking dev) | `Documentation/source/decisions/`, [page](viking/server/decisions/index.md) |
 | Decision records | each repo | `decisions/` (see rules above) |
 
 ## Moved to this site
@@ -84,3 +85,12 @@ Both sites document accounts, tokens, ports and remote access separately; these 
 |---|---|---|
 | Volumes allowed in examples | [Example volumes](example-volumes.md) | new |
 | From tissue to circuit (end-to-end overview) | [From tissue to circuit](../explanation/tissue-to-circuit.md) | new |
+| Accounts and tokens | [Accounts and tokens](../how-to/accounts-and-tokens.md) | Nornir and Viking `deployment/accounts_and_tokens.rst` |
+| Ports and remote access | [Ports and remote access](ports-and-remote-access.md) | Nornir and Viking `deployment/ports_and_remote_access.rst` |
+| Glossary | [Glossary](glossary.md) | new |
+| What the Nornir TEM pipeline does to the images | [Nornir TEM pipeline](../explanation/nornir-tem-pipeline.md) | new |
+| C4 context and containers | [Architecture](../explanation/architecture/index.md) | new |
+| Connect to a volume | [Connect to a volume](../how-to/connect-to-a-volume.md) | new |
+| Pen Mode and segmentation | [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md) | new |
+| Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
+| Entry pages by role | [Start here](../start/index.md) | new |

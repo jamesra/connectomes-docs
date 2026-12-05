@@ -50,6 +50,19 @@ Ask the owner first when the old file changed today (SKILL.md Scope).
 
 Ordered. Each item is one or more wakes; mark it in `backlogDone` when its pages are live.
 
+**First, from what users actually ask** (Slack, review site, issues; survey of 2026-12-05). These outrank the
+numbered items below:
+
+- A. **Connect to a volume and troubleshoot login** (how-to): the most frequent support topic; exact error table;
+  how to report a problem (paste the text, Viking version, volume and server).
+- B. **Draw outlines: Pen Mode and segmentation** (how-to): Pen Mode, `*`, accepting, resegmenting, simplifying.
+- C. **Keyboard shortcuts and rebinding** (reference, Viking client; where it publishes depends on the Viking
+  reference decision).
+- D. **Export annotations** (how-to): CSV of a cell's child structures, OData, other formats (item 14).
+- E. **Answer review-site questions** (how-to): each question type, what each answer changes, reading the overlay.
+- F. **What's new in Viking** (reference): the user changelog published, linked from Help > Change Log.
+- G. **Structure types and allowed links** (reference): which types may link to which (users hit refusals).
+
 1. **Glossary** (reference): section, tile, mosaic, transform, `.stos`, volume, downsample, structure, location,
    location link, synapse, gap junction, CMP, annotation, StosGroup. One or two lines each, defined once; pages link
    terms to it. Each entry also lists what peer tools call the same thing ("Also called": CATMAID, webKnossos,

@@ -1,0 +1,108 @@
+---
+page-kind: how-to
+sources:
+  - Viking-Net4.8:Clients/Viking.UI.WPF/LoginWindow.xaml*
+  - Viking-Net4.8:Clients/Viking.UI.WPF/Controls/LoginControl.xaml
+  - Viking-Net4.8:Clients/Viking.UI.WPF/Controls/VolumeSelectionControl.xaml*
+  - Viking-Net4.8:Clients/Viking.UI.WPF/Controls/AnnotationServerSelectionControl.xaml
+  - Viking-Net4.8:Clients/Viking.UI.WPF/Controls/SegmentationServiceSelectionControl.xaml
+  - Viking-Net4.8:Clients/Viking.UI.WPF/ViewModels/*.cs
+  - Viking-Net4.8:Clients/WCFTokenInjector/TokenErrorHelper.cs
+  - Viking-Net4.8:Clients/Common/VolumeUrls.cs
+  - Viking-Net4.8:Clients/Viking/NGVV/VikingApplicationContext.cs
+  - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/VikingMain.Designer.cs
+  - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/AboutBox.cs
+  - Viking-Net4.8:Clients/Viking/Viking/Program.cs
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/Global.cs
+  - Viking-Net4.8:Documentation/source/Client/*.rst
+---
+
+# Connect to a volume and log in
+
+How to log in to Viking, open a volume from the list or from your own address, and what to do when it fails.
+
+Viking asks for these in one window, in order: log in, pick a volume, pick an annotation server (only when there is
+more than one), pick a segmentation service. Each step below names the buttons as they appear.
+
+## Log in
+
+1. Start Viking. The **Viking Login** window opens.
+2. Type your **Username** and **Password**. Leave **Identity Server URL** as it is unless the lab gave you a different
+   address.
+3. Tick **Remember my credentials** if you want Viking to fill them in next time. The password is kept encrypted for
+   your Windows account only.
+4. Click **Login**. To browse without an account, click **Anonymous** instead; you can view volumes that allow
+   anonymous access but cannot annotate.
+
+You need an account to annotate. Ask in the lab's Slack for one, or for a password reset.
+
+## Open a volume from the list
+
+1. After login the **Select Volume** page opens. **Available Volumes** lists the volumes your account may open, grouped
+   by organization. **Recent Volumes** lists the ones you opened before; the most recent is already selected.
+2. Click a volume. Its address appears under **Selected URL:** and its description below it.
+3. Double-click it, or click **Select**. The status line shows "Validating volume endpoint..." and then "Requesting
+   volume permissions...".
+4. If the **Select Annotation Server** page appears, pick the server you were told to use (the default is marked
+   "(default)") and click **Continue**.
+5. On **Select Segmentation Service**, pick a service and click **Select**, or click **None** to work without
+   segmentation. You can change it later with **Annotation → Select Segmentation Service…**.
+6. A small window shows the download of the volume's section transforms, then the main window opens.
+
+## Open a volume from its address (custom endpoint)
+
+Use this for a volume that is not in **Available Volumes**, for example a test copy or a volume on another server.
+
+1. On **Select Volume**, open **Advanced: Enter Volume URL Manually**. It opens by itself when the volume list could not
+   be loaded.
+2. Paste the address into **Volume URL:**. It must point to the volume's `.VikingXML` file, for example
+   `https://<server>/<volume>/volume.vikingxml`. An address that ends in a folder name (no dot in the last part) gets
+   `volume.vikingxml` added for you; any other address is used exactly as typed.
+3. Click **Select**, then go on from step 4 of the list above.
+
+While **Volume URL:** has text in it, **Select** opens that address, not the volume selected in the list. Clear the
+box to go back to the list.
+
+The address is added to **Recent Volumes**, so next time you can double-click it there.
+
+## If it doesn't work
+
+Copy the message text from the status line or the dialog. Messages appear in two places: the status line under the
+page you are on, and a dialog box.
+
+| Message | Cause | What to do |
+|---|---|---|
+| `Error: The identity server did not respond in time. Please check your network and try again.` (on the login page) | The Identity server (the login server) is down or unreachable from your network. | Check that other web sites load. If they do, the Identity server is down: report it (below). Nothing on your computer needs changing. |
+| `Login failed: Incorrect username or password, or the account may be locked or disabled.` | Wrong username or password, or the account is not active. | Retype the password (check Caps Lock). Still failing: ask in the lab's Slack for a reset. |
+| `Invalid Identity Server URL` | The **Identity Server URL** box is empty or not a full address. | Restore the address the lab gave you, including `https://`. |
+| `Cannot load volumes from server. Use manual entry or recent volumes.` or `No volumes available from server. Use manual entry or recent volumes.` | Viking could not get the volume list, or your account has no volumes yet. | Double-click a volume under **Recent Volumes**, or enter its address (custom endpoint, above). If you expected volumes, ask for access. |
+| `Volume endpoint request timed out` (older versions: `Request timed out`) | The server that holds the volume did not answer within 10 seconds. When every volume on one server does this, that server is down. | Try a volume on another server to confirm. Report the server as down (below); retry later. |
+| `Volume endpoint returned error: 404 NotFound` (or another number) | The address is wrong, or the volume moved. | Check the address for typos. Select the volume from **Available Volumes** instead of an old recent entry. |
+| `Unable to connect to volume endpoint: ...` | The server name does not resolve or refuses the connection. | Check the address and your network (VPN, if the lab requires one). |
+| **Authentication Error** dialog: `Failed to authenticate to volume:` followed by `Name cannot begin with the '1' character, hexadecimal value 0x31. Line 2, position 351.` (the character and position vary) | The address answered, but not with a `.VikingXML` file: usually a web page, a folder listing or an error page. Viking tried to read it as XML. | Point **Volume URL:** at the `.VikingXML` file itself. Open the address in a web browser: it must show XML with a `<Volume` element near the top. |
+| **Authentication Error** dialog: `Failed to authenticate to volume:` followed by `Volume element not found in XML` or `Volume name not found in XML` | The file is XML but not a valid `.VikingXML` volume description. | Use the correct file; ask the volume's owner. |
+| **Authentication Error** dialog: `Failed to authenticate to volume:` with any other text | The Identity server refused permission for this volume, or could not be reached. | If the text mentions time or network, the Identity server is down. Otherwise your account may lack access to this volume: ask for it, and quote the text. |
+| **Volume Load Failed** dialog: `Could not load the volume from: ...` | Login worked, but the volume's files could not be downloaded. | Viking closes. Start it again; if it repeats, report the volume's server (below). |
+| **Transforms Missing** warning: `... section transforms (.stos) could not be loaded from the server ...` | Some section-to-section transforms did not download. Those sections are shown unaligned, and annotations cannot be saved on the sections the warning lists. | Close Viking and open the volume again; this usually fixes it. If it repeats, report it with the "First:" line from the warning. |
+| **Viking** dialog: `Viking could not load annotations.` | The volume opened, but the annotation server refused or failed. | You can still view images. Report it as an annotation server problem (below) with the text from the dialog. |
+
+## Reporting a problem
+
+Include these in your report:
+
+1. **The error text**, copied, not a screenshot. Windows dialogs copy their text with **Ctrl+C** while the dialog
+   is in front.
+2. **The Viking version**: **Help → Version Info** shows it ("Version 1.x.y.z"). **Help → Change Log** shows what
+   changed in each version.
+3. **The volume name and its address**: the address under **Selected URL:** on the **Select Volume** page (the
+   copy button beside it puts it on the clipboard).
+4. **Which part failed**:
+   - the login (Identity server): the error appeared on the login page or mentions the identity server;
+   - the volume: the error appeared on **Select Volume**, or as **Volume Load Failed** or **Transforms Missing**;
+   - the annotation server: the volume's images show but annotations do not load or save.
+5. **The Viking log**, if asked for: the newest file in `%LOCALAPPDATA%\Viking\Logs`.
+
+Where to report:
+
+- Problems with Viking, a volume or a server: ask in the lab's Slack.
+- Mistakes on this page: [open a docs issue](https://github.com/jamesra/connectomes-docs/issues/new).

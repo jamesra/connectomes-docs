@@ -3,3 +3,4 @@ furo>=2024.8.6
 myst-parser>=4
 sphinx-notfound-page>=1.0
 sphinxcontrib-mermaid>=1.0
+sphinxcontrib-httpdomain>=1.8

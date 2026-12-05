@@ -14,7 +14,13 @@ extensions = [
     "notfound.extension",
     "sphinxcontrib.mermaid",
     "pagekind",
+    "checked",
+    # Viking's pulled reference pages (scripts/pull_reference.py) use the HTTP domain (.. http:get::).
+    "sphinxcontrib.httpdomain",
 ]
+
+# reference/viking/ is copied from the Viking repos at build time; those pages gain page-kind and alt text over time.
+pagekind_exempt = ["reference/viking/"]
 
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 myst_enable_extensions = ["colon_fence", "deflist", "fieldlist"]
@@ -23,6 +29,9 @@ exclude_patterns = ["_build"]
 html_theme = "furo"
 html_title = "Connectomes"
 html_static_path = ["_static"]
+templates_path = ["_templates"]
+html_favicon = "_static/favicon.ico"
+html_baseurl = "https://connectomes.pitt.edu/"
 html_css_files = ["site.css"]
 # Served at the site root; robots.txt says whether search engines may index it.
 html_extra_path = ["_extra"]

@@ -19,8 +19,10 @@ mutation, benchmarks) do not apply to page-only changes.
 5. **Style (docs.md):** one-line summary first; short, literal sentences; numbered steps with copy-paste commands;
    names capitalized (Nornir, Viking, Pyre); one source of truth (link, don't restate); no hand-kept counts.
 6. **Readable:** every page with a diagram, figure or table wider than text is screenshotted with headless Edge at
-   1280 and 420 px (`$EDGE --headless=new --disable-gpu --virtual-time-budget=8000 --window-size=<w>,1300
-   --screenshot=<png> file:///<built page>`) and looked at. Diagrams top-to-bottom; text in a figure at least body
+   1280 and 420 px and looked at. Desktop: `$EDGE --headless=new --disable-gpu --virtual-time-budget=8000
+   --window-size=1280,1300 --screenshot=<png> file:///<built page>`. Phone: headless Edge clips a narrow window's
+   right edge (an artifact), so load the page in a 420 px wide `<iframe>` inside a wider wrapper page and screenshot
+   that. Diagrams top-to-bottom; text in a figure at least body
    size at 1280 px.
 7. **Public-safe:** no secrets, tokens, private hostnames or internal IPs; tissue images only from volumes in
    `source/reference/example-volumes.md`; nobody's personal data in screenshots.

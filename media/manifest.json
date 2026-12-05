@@ -1,0 +1,195 @@
+{
+  "files": {
+    "nornir-pipeline/01-import.png": {
+      "script": "media/scripts/nornir_pipeline_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square\\690\\10000.tif",
+          "sha256": "96f0a5549757f45e6a9e966c06cbf77b26c0133dc96e59af41fa99ba2fc69981"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
+          "sha256": "743998a5988c821e6364409ebd5fe182d916b906904b4767535d5c049d07aee9"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\000.png",
+          "sha256": "bffac3a5d98685901c2193e238280c1bf410e776a8f6197cc07b46de615a266f"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\015.png",
+          "sha256": "87c7a2acf4926521b2b1d867a1d34515a79e67f376a1e0ba6ed7e6ad4d2441e0"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\397.png",
+          "sha256": "efbd7afe8b79f0269002e98fbd9bf33df85fab690b1e2dc7f01ee6bf3f4672fd"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\398.png",
+          "sha256": "ec8cd1a29c02451d9a3d26a18e9d928924e0155d72d472f8186475fb364b8920"
+        }
+      ],
+      "output_sha256": "95267eed83e1c594dd1ee5ca9a2a027ecc06a0c2d6fafb25533882abf4c3cf51",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "Left: one raw SerialEM tile of section 690, a gray field of cell membranes and organelles. Right: the four tiles of the section placed at the stage coordinates SerialEM recorded, outlined in yellow; the strips where they overlap are blurred and doubled because the stage positions are not exact.",
+      "release_tag": "media-2026-12-05"
+    },
+    "nornir-pipeline/02-translate-refine.png": {
+      "script": "media/scripts/nornir_pipeline_figures.py",
+      "inputs": [
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
+          "sha256": "743998a5988c821e6364409ebd5fe182d916b906904b4767535d5c049d07aee9"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Translated_Prune_Max0.5.mosaic",
+          "sha256": "acde69fa880bc63ad8f2662066e426ed91abf9266bd3595336930e90e7ec12db"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it5_sp4.mosaic",
+          "sha256": "a0c6cbf87a941464b5a4a6b578024f80112107089cb7054759cacc495977a259"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\000.png",
+          "sha256": "d66f3b14483e710a146c0e9138b5b26504d88b37b08c1dadb007e27e6f797b6b"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\015.png",
+          "sha256": "574d9aeafc1faeeb7377e48bb957bf9c2008a0f4c8f01f7ce3c753ea13b7677c"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\397.png",
+          "sha256": "ae90a1985bc3248e692dbf55e02faebef4edb0d5884eb537ef9e2f0a2ba85c5e"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\398.png",
+          "sha256": "33968f9aa7322f8185574eee858c4875b044d9f8af1d7617babbdea37349d348"
+        }
+      ],
+      "output_sha256": "4374a64314a57c077d676c7f19378013a285315501ee8555cf832aae5b94c1be",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "The overlap of two neighbouring tiles of section 690, one drawn in magenta and one in green, at three stages. Placed by the stage, membranes appear twice, once in each colour. After Translate most of the overlap is gray because the tiles agree. After grid refinement the remaining coloured fringes are gone.",
+      "release_tag": "media-2026-12-05"
+    },
+    "nornir-pipeline/03-assemble.png": {
+      "script": "media/scripts/nornir_pipeline_figures.py",
+      "inputs": [
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
+          "sha256": "743998a5988c821e6364409ebd5fe182d916b906904b4767535d5c049d07aee9"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\000.png",
+          "sha256": "3bb356d9025d554a34d2e2f4ff4ddadddf683c7bb039ca21538a9df1630645df"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\015.png",
+          "sha256": "e5efbe381d6909efe04c5b8be32826377b0f868090b8969fca159f605e184905"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\397.png",
+          "sha256": "51b031e85b8eb8165a65b9a59b73376909f8720c702a7fb7b5d1693dd013e749"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\398.png",
+          "sha256": "bc2e8709ddf0e083e7721db2f772e3bd4b3f3d3c743d29f63cbd9fbf043fe8c6"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "d6dd6638a367de1d614b09ac0f59231e690c3f8a75ce81e0767896c3c6cf7ed4"
+        }
+      ],
+      "output_sha256": "780edc885a6eeafecf8c38193dfd0f2401a6a880f291700e242bb7b4dac116dd",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "Section 690 at one sixteenth of full resolution. Left: the four tiles averaged where the stage put them, with blurred cross-shaped seams where they overlap. Right: the assembled mosaic Nornir wrote, one continuous image with no visible seams.",
+      "release_tag": "media-2026-12-05"
+    },
+    "nornir-pipeline/04-blob.png": {
+      "script": "media/scripts/nornir_pipeline_figures.py",
+      "inputs": [
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "d6dd6638a367de1d614b09ac0f59231e690c3f8a75ce81e0767896c3c6cf7ed4"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Blob\\Images\\016\\0690_TEM_Blob.png",
+          "sha256": "77c0c9971840a3739ec452298bcc5db9db6521f3f12a6e388a30af3c01e1efa3"
+        }
+      ],
+      "output_sha256": "dc6002c14f8e62f38fad0c63dc7577aba4982e4b38e30ca9fe515a2f1034f074",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "Section 690 at one sixteenth of full resolution. Left: the assembled mosaic, where fine membranes are already hard to see. Right: the blob-filtered image, dark rounded outlines on white that mark where the texture changes; these large shapes stay visible when the image is shrunk further.",
+      "release_tag": "media-2026-12-05"
+    },
+    "nornir-pipeline/05-brute.png": {
+      "script": "media/scripts/nornir_pipeline_figures.py",
+      "inputs": [
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "8b39f0d358a313161fc32f85bcbc3d121e036423f18c0fb85833099b214079a2"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "5ee21c5561b4a49e1b032ce413cb1ee3cdcd7be1db1396e1d4258c3b3b6a8df8"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+          "sha256": "cbe5b916169928786465db544b9837aafe3f83bd19fb9ffb10cfebb0c7d6c70b"
+        }
+      ],
+      "output_sha256": "8487a8f5313a296c79ff49a22080e84c178b3d32986c8619af1490010a38e79a",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "A checkerboard of sections 693 and 694: the squares alternate between the two sections. Before: every square shows unrelated tissue and membranes break at each square border. After brute-force registration, cell outlines continue from one square into the next, with small breaks where the sections are distorted differently.",
+      "release_tag": "media-2026-12-05"
+    },
+    "nornir-pipeline/06-grid-refine.png": {
+      "script": "media/scripts/nornir_pipeline_figures.py",
+      "inputs": [
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "8b39f0d358a313161fc32f85bcbc3d121e036423f18c0fb85833099b214079a2"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "5ee21c5561b4a49e1b032ce413cb1ee3cdcd7be1db1396e1d4258c3b3b6a8df8"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+          "sha256": "cbe5b916169928786465db544b9837aafe3f83bd19fb9ffb10cfebb0c7d6c70b"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "0436004ae99a8bbbe299322ac891dc7bdd2de1c5f51da62a34d9b4081c810198"
+        }
+      ],
+      "output_sha256": "9d6b7f427964f3493d09f8905fe40edc75393a770b7ee7fcf9e0441c5a810dff",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "The same checkerboard of sections 693 and 694 after brute force and after grid refinement. Grid refinement moves each part of the image separately, so membranes that were offset at square borders after brute force line up.",
+      "release_tag": "media-2026-12-05"
+    },
+    "nornir-pipeline/07-slice-to-volume.png": {
+      "script": "media/scripts/nornir_pipeline_figures.py",
+      "inputs": [
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "d6dd6638a367de1d614b09ac0f59231e690c3f8a75ce81e0767896c3c6cf7ed4"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "8b39f0d358a313161fc32f85bcbc3d121e036423f18c0fb85833099b214079a2"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\Registered_TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "d3296904d52205c86b88097c8bf24c3eb7b1995a37d73e527f3d136946284beb"
+        },
+        {
+          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "e66559c062fc8c17ccc0485de0604bc5803c738bc8a0fd24c197033567f9a556"
+        }
+      ],
+      "output_sha256": "a4fab1fa584db885117c181b98b62916049cea77bed3a92aecb4c888761df331",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "A checkerboard of centre section 693 and section 690, which reaches the centre through section 691. Left: the two mosaics as built; the squares show unrelated tissue. Right: both sections drawn in volume space with their slice-to-volume transforms; cell outlines continue across the square borders.",
+      "release_tag": "media-2026-12-05"
+    }
+  }
+}

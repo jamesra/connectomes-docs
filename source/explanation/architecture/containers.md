@@ -1,0 +1,119 @@
+---
+page-kind: explanation
+sources:
+  - connectomes-deploy/stacks.psd1
+  - connectomes-deploy/release/images.psd1
+  - Viking/deploy/stacks.psd1
+  - Viking/Servers/proxy/docker-compose.yml
+  - Viking/Documentation/source/deployment/
+  - Viking/.cursor/rules/deploy-hosts.mdc
+  - nornir/nornir-docker/compose.dashboard.yaml
+  - nornir/nornir-docker/start-nornir-build.ps1
+  - Sam2Trainer/deploy/stacks.psd1
+  - Sam2Trainer/SegmentationServer/docker-compose.yml
+  - Sam2Trainer/docker/compose.cursor-dev.yaml
+---
+
+# Containers
+
+Every program and server of the Connectomes system, where it runs and how the parts talk (C4 level 2). The people
+and outside systems are on [System context](context.md).
+
+Servers run as *stacks*: one Docker Compose project each (plus one IIS deployment), started with `stack.ps1` from
+connectomes-deploy. Port numbers behind the proxy are in Viking's
+[ports table](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/ports_and_remote_access.rst).
+
+## Hosts
+
+| Host | Runs |
+|---|---|
+| Web host (Ubuntu) | viking-proxy, viking-certs, Identity, gRPC annotation, corrections, viking-docs |
+| Compute host (Ubuntu, GPU) | Segmentation servers, `nornir-build`, build dashboard and MQTT broker |
+| IIS host (Windows Server) | Legacy services: WCF annotation, OData, DataExport, tiles |
+| Workstation (Windows) | Viking client, Pyre, VikingAU, galleries; also live Identity and annotation instances still served from there |
+| External | SQL Server (annotation and Identity databases), lab NAS (volumes) |
+
+## Build a volume
+
+```{mermaid}
+flowchart TB
+    bMic["Microscopes"] -->|"tiles"| bNAS[("Lab NAS<br/>volumes")]
+    bPyre["Pyre"] <-->|".stos"| bNAS
+    bNAS <-->|"SMB"| bNB["nornir-build"]
+    bNAS -->|"tiles"| bIIS["IIS tile<br/>server"]
+    bNB -->|"MQTT"| bDash["Broker and<br/>dashboard"]
+```
+
+Summary: `nornir-build` reads tiles from the NAS and writes the volume back, reporting progress over MQTT to the
+dashboard; Pyre edits section registrations on the NAS; IIS serves the finished tiles.
+
+## Public entry: one proxy, one name per service
+
+```{mermaid}
+flowchart TB
+    pU["Clients,<br/>browsers"] -->|"HTTPS 443"| pLB["Pitt DNS,<br/>load balancer"]
+    pLB --> pP["viking-proxy<br/>routes by name"]
+    pP --> pWeb["Web<br/>host"]
+    pP --> pComp["Compute<br/>host"]
+    pP --> pIis["IIS<br/>host"]
+```
+
+Summary: every client connects on port 443 to viking-proxy, which passes each connection to the service named in its
+TLS host name: Identity, annotation, corrections and these docs on the web host, segmentation on the compute host,
+and WCF, OData, export and tiles on the IIS host.
+
+The proxy passes TLS through unchanged (SNI routing), so each service presents the shared certificate itself. Two
+names are the exception: the proxy terminates TLS for Identity (to route `/manage/` and `/webapi/` by path) and for
+its built-in landing page. Port 80 serves only certificate challenges and redirects to HTTPS. Unknown names go to the
+IIS host. The galleries' names are routed too (see the table).
+
+## Who calls whom
+
+```{mermaid}
+flowchart TB
+    cVW["Viking client<br/>(WCF)"] -->|"WCF, tiles"| cIis["IIS services"]
+    cVW -->|"gRPC"| cSC["Segmentation,<br/>corrections"]
+    cGal["Galleries"] -->|"OData"| cIis
+    cSC ~~~ cVG["gRPC client,<br/>VikingAU"]
+    cVG -->|"gRPC"| cAn["gRPC<br/>annotation"]
+    cIis --> cSQL["SQL Server"]
+    cSC -->|"corrections"| cSQL
+    cAn --> cSQL
+```
+
+Summary: clients call the annotation, tile, segmentation and correction services through the proxy, and the
+annotation services read and write SQL Server.
+
+Every client signs in at Identity and sends its token with each call. The gRPC annotation, corrections and
+segmentation servers check tokens, and ask Identity which volumes (annotation contexts) they serve; Identity keeps
+its own databases in SQL Server. Those arrows are left out above for clarity. Corrections writes its maps to a folder that gRPC annotation reads. All calls in
+this diagram pass through viking-proxy.
+
+## Every container
+
+Protocols: gRPC and HTTPS are both TLS on the service's own port, reached on 443 through the proxy.
+
+| Container | Runs on | Technology | Talks to | Component docs |
+|---|---|---|---|---|
+| `nornir-build` (build appliance) | Compute host | Python, Docker (`nornir:cupy` GPU or `nornir:prod`) | NAS (SMB/CIFS), MQTT broker | [Nornir packages](https://github.com/jamesra/nornir/blob/dev/docs/architecture.rst), [Build a volume](https://nornir.github.io/guides/build_volume.html) |
+| Build dashboard and MQTT broker (`nornir-dashboard`) | Compute host, loopback only | Python web UI, Mosquitto (MQTT, 1883) | Receives build progress from `nornir-build` | [Nornir packages](https://github.com/jamesra/nornir/blob/dev/docs/architecture.rst) |
+| Pyre (stos editor) | Workstation | Python desktop app, Windows installer | `.stos` and mosaic files on the NAS | [Use Pyre](https://nornir.github.io/guides/pyre_use.html) |
+| viking-proxy | Web host, ports 80 and 443 | nginx, SNI passthrough | Every server below | [Proxy](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/proxy.rst) |
+| viking-certs | Web host | certbot (Let's Encrypt or ACME with an account key) | Certificate authority; restarts services after renewal; copies go to the compute and IIS hosts | [TLS](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/tls.rst) |
+| Identity (issuer, management site, WebApi) | Web host | ASP.NET Core, Duende IdentityServer, OIDC | SQL Server | [Identity](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/identity.rst) |
+| gRPC annotation server | Web host | ASP.NET Core, gRPC | SQL Server, Identity, correction maps | [Viking servers](https://github.com/jamesra/Viking/blob/dev/Documentation/source/server/architecture.rst), [Annotation (gRPC)](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/annotation_grpc.rst) |
+| Corrections server | Web host | ASP.NET Core, gRPC | SQL Server (or OData), Identity | [Section correction](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/corrections.rst) |
+| Segmentation server (SAM2) | Compute host (GPU), one container per model | Python, PyTorch, gRPC | Identity; clients send the tiles | [SegmentationServer](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/SegmentationServer/README.md) |
+| Galleries (TEM, SEM, router) | Workstation; the proxy also routes gallery names on the web host | Python web app behind nginx | OData, Identity (sign-in), annotation crops on disk | [Annotation gallery](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/annotation-gallery/README.md) |
+| Legacy IIS services (WCF annotation, OData, DataExport, tiles) | IIS host | .NET Framework, WCF, OData v4, static files | SQL Server; tiles from volume folders | [Viking servers](https://github.com/jamesra/Viking/blob/dev/Documentation/source/server/architecture.rst), [IIS services](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/iis_legacy_services.rst) |
+| SQL Server | External server | Microsoft SQL Server | (none) | [SQL](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/sql.rst) |
+| Viking client (WCF, Net4.8): the one users run | Workstation | .NET Framework 4.8, WinForms, XNA | IIS (WCF, tiles), Identity, segmentation, corrections | [Viking usage](https://github.com/jamesra/Viking/blob/Net4.8/Documentation/source/Client/useage.rst) |
+| Viking gRPC client (in development) | Workstation | .NET, gRPC | gRPC annotation, Identity | (none yet) |
+| VikingAU (command line) | Workstation | .NET, gRPC | gRPC annotation, Identity | (none yet) |
+| viking-docs (this site) | Web host, reached only through the proxy | nginx plus a git sync of the built site | GitHub (`site` branch) | [Proxy: documentation site](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/proxy.rst) |
+
+## Related pages
+
+- [System context](context.md)
+- [From tissue to circuit](../tissue-to-circuit.md)
+- Bring-up order for the servers: [Production bring-up checklist](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/index.rst)

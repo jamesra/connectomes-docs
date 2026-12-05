@@ -9,6 +9,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Viking's reference pages live in the Viking repo (scripts/pull_reference.py); rebuild to pick up their changes.
+  schedule:
+    - cron: "17 */3 * * *"
 
 concurrency:
   group: site
@@ -28,6 +31,12 @@ jobs:
           cache: pip
 
       - run: pip install -r requirements.txt
+
+      # Copies source/reference/viking/ from github.com/jamesra/Viking (Net4.8 and dev) and generates the shortcuts page.
+      - run: python scripts/pull_reference.py
+
+      # Figures are GitHub Release assets, not git files (media/manifest.json); a hash mismatch fails the build.
+      - run: python scripts/fetch_media.py
 
       - run: sphinx-build -W --keep-going -b html source _build/html
 
