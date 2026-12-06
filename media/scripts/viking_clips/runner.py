@@ -37,7 +37,7 @@ CLIPS_DIR = HERE / "clips"
 DEFAULT_OUT = Path(r"D:\Docker\Data\connectomes-docs\media\viking-clips")
 SCRIPT_REL = "media/scripts/viking_clips/runner.py"
 DATA = "RC1 public volume, anonymous access (Viking --demo --record)"
-OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment", "ui"}
+OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment", "ui", "pen"}
 #: ui dialogs (Viking-Net4.8 6fbaa5a4 or later).
 UI_DIALOGS = ("goto_location", "goto_structure", "goto_location_id")
 # overlays, channel and contrast need a build from Viking-Net4.8 5fb8fef3 or later (still FileVersion 1.2.157); an
@@ -130,6 +130,8 @@ def frames_rendered(spec: dict[str, Any]) -> int:
             n += abs(int(step["delta"]))
         elif op == "segment":
             n += 1 + TIMEOUT_PER_SEGMENT_SECONDS // TIMEOUT_PER_FRAME_SECONDS
+        elif op == "pen":
+            n += int(step["frames"]) + 2
     return n
 
 
@@ -188,6 +190,17 @@ def check_new_op(step: dict[str, Any]) -> str:
             required = key == "hold"
             if (required or step.get(key) is not None) and (not isinstance(step.get(key), int) or step[key] < 1):
                 return f"'{key}' must be a positive whole number"
+    if op == "pen":
+        pts = step.get("points")
+        if not isinstance(pts, list) or len(pts) < 2 or not all(
+                isinstance(p, list) and len(p) == 2
+                and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in p) for p in pts):
+            return "'points' must be at least two [x, y]"
+        for key in ("frames", "hold"):
+            if not isinstance(step.get(key), int) or step[key] < 1:
+                return f"'{key}' must be a positive whole number"
+        if step.get("choose") is not None and (not isinstance(step.get("choose_hold"), int) or step["choose_hold"] < 1):
+            return "'choose' needs 'choose_hold' (frames)"
     if op == "segment":
         def is_number(v: Any) -> bool:
             return isinstance(v, (int, float)) and not isinstance(v, bool)
@@ -303,9 +316,15 @@ def encode(ffmpeg: str, frames_dir: Path, fps: int, out: Path, name: str) -> dic
     # stays under 3 MB (cmp-channels, 14 s of CMP colour, came out at 3.17 MB WebM at 2.2 Mbit/s).
     seconds = len(list(frames_dir.glob("frame_*.png"))) / fps
     kbit = min(MAX_KBIT, int(MAX_BYTES * 8 * BYTES_MARGIN / seconds / 1000))
+    # VP9 in two passes at the target bitrate: one-pass constrained quality (-b:v with -crf) overshot the cap 2.4x on
+    # why-registration-matters (41 distinct noisy TEM frames: 5.7 MB at 1457k), and -maxrate is not honoured by libvpx.
+    passlog = str(out / f"{name}-vp9pass")
+    vp9 = ["-c:v", "libvpx-vp9", "-b:v", f"{kbit}k", "-row-mt", "1", "-an", "-pix_fmt", "yuv420p",
+           "-passlogfile", passlog]
+    if subprocess.run([*base, *vp9, "-pass", "1", "-f", "null", os.devnull]).returncode != 0:
+        raise SystemExit(f"ffmpeg VP9 first pass failed for {name}")
     jobs = {
-        "webm": [*base, "-c:v", "libvpx-vp9", "-b:v", f"{kbit}k", "-crf", "36", "-row-mt", "1", "-an",
-                 "-pix_fmt", "yuv420p"],
+        "webm": [*base, *vp9, "-pass", "2"],
         "mp4": [*base, "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", f"{kbit}k",
                 "-bufsize", f"{2 * kbit}k", "-movflags", "+faststart", "-an", "-pix_fmt", "yuv420p"],
     }
@@ -317,6 +336,8 @@ def encode(ffmpeg: str, frames_dir: Path, fps: int, out: Path, name: str) -> dic
         paths[ext] = path
         if path.stat().st_size > MAX_BYTES:
             raise SystemExit(f"{path} is {path.stat().st_size} bytes, over the {MAX_BYTES}-byte limit; shorten the clip")
+    for log in out.glob(f"{name}-vp9pass*.log"):
+        log.unlink()
     poster = frames_dir.parent / "poster.png"
     source = poster if poster.exists() else sorted(frames_dir.glob("frame_*.png"))[-1]
     still = out / f"{name}-still.png"
