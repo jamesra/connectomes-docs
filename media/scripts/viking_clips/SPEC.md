@@ -61,7 +61,7 @@ annotations.
 | `overlays` | `show` (true or false)         | from this step on, hide (false) or show (true, the default) annotations and the other overlays (scale bar, section-number strip); while hidden, frames don't wait for annotations; no frame of its own |
 | `channel` | `name` (channel name, or null)  | every section draws that one channel in greyscale; null returns to each section's own channel set; no frame of its own |
 | `contrast` | `black`, `white` (optional `gamma`) OR `auto: true` | window for crushed channels only (the TEM on RC1); see below; no frame of its own |
-| `segment` | `endpoint`, `x`, `y`, `hold` (optional `tls_name`, `radius`, `model`) | paint Viking's brush disc at volume pixel x,y on the current section, ask the segmentation server for an outline, write `hold` frames of it, then cancel; see below |
+| `segment` | `endpoint`, `hold`, and `x`,`y` and/or `strokes` (optional `tls_name`, `radius`, `model`, `paint_frames`, `accept_hold`) | paint Viking's brush on the current section, ask the segmentation server for an outline, write `hold` frames of it, then cancel; see below |
 
 Clips start with `open` then `hold`.
 
@@ -84,6 +84,21 @@ also with overlays off, and held for `hold` frames (one render plus copies). Not
 `model` makes the step fail when the server reports another model id. The step fails with the reason after a server
 error or 3 minutes without an answer; details in `%TEMP%\viking-seg-diag.log`. Volume Y increases upwards in the frame,
 so a point above the view's centre has a larger `y`.
+
+From Viking-Net4.8 5f07df88 (snapshot `viking-release\5f07df88`):
+
+- `strokes`: brush strokes painted after the disc, in order:
+  `[{"points": [[x, y], ...], "background": false, "radius": 40}, ...]`. One point paints a disc; more points paint
+  along the path. `background: true` paints red (not the object), otherwise blue (the object). `radius` defaults to the
+  step's `radius`. `x`,`y` may be left out when a foreground stroke is given. A stroke that paints nothing (out of view)
+  fails the step.
+- `paint_frames: N`: N frames of the paint alone before it is sent.
+- `accept_hold: N`: after the proposal's `hold`, N frames of the outline Enter would accept, filled as a new annotation
+  is drawn. Nothing is saved, so it has no label, and the paint and points are gone, as after a real accept.
+- The paint is drawn above the proposal's outline (Viking-Net4.8 ca242bdd), so the frames compare what was painted with
+  what came back.
+
+Frames: `paint_frames` + `hold` + `accept_hold`, in that order.
 
 Clip files name the server only by environment variable, so no address is kept in git: `endpoint` must be
 `$VIKING_CLIP_SEG_ENDPOINT` and `tls_name` (when given) `$VIKING_CLIP_SEG_TLS_NAME` (any `$NAME` works; the runner

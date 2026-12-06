@@ -176,8 +176,26 @@ def check_new_op(step: dict[str, Any]) -> str:
         if gamma is not None and (not isinstance(gamma, (int, float)) or isinstance(gamma, bool) or gamma <= 0):
             return "'gamma' must be a positive number, or omitted for Auto gamma"
     if op == "segment":
-        if not all(isinstance(step.get(k), (int, float)) and not isinstance(step.get(k), bool) for k in ("x", "y")):
-            return "'x' and 'y' (volume pixels on the current section) are required"
+        def is_number(v: Any) -> bool:
+            return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+        has_disc = "x" in step or "y" in step
+        if has_disc and not (is_number(step.get("x")) and is_number(step.get("y"))):
+            return "'x' and 'y' (volume pixels on the current section) must both be numbers"
+        strokes = step.get("strokes") or []
+        if not isinstance(strokes, list):
+            return "'strokes' must be a list of {points: [[x, y], ...], background: bool, radius: number}"
+        for i, stroke in enumerate(strokes):
+            points = stroke.get("points") if isinstance(stroke, dict) else None
+            if not points or not all(isinstance(p, list) and len(p) == 2 and all(is_number(v) for v in p) for p in points):
+                return f"stroke {i}: 'points' must be a list of [x, y]"
+            if not isinstance(stroke.get("background", False), bool):
+                return f"stroke {i}: 'background' must be true or false"
+        if not has_disc and not any(not s.get("background", False) for s in strokes):
+            return "give 'x' and 'y' for a disc, or a foreground stroke in 'strokes'"
+        for key in ("paint_frames", "accept_hold"):
+            if key in step and step[key] is not None and (not isinstance(step[key], int) or step[key] < 1):
+                return f"'{key}' must be a positive whole number"
         if not isinstance(step.get("hold"), int) or step["hold"] < 1:
             return "'hold' (frames the proposal is shown) must be a positive whole number"
         for key in SEGMENT_ENV_FIELDS:
