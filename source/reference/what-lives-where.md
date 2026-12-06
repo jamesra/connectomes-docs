@@ -103,6 +103,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Analyse a cell's network (tutorial) | [Analyse a cell's network](../tutorials/analyze-a-cell-network.md) | new |
 | Pen Mode and segmentation | [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md) | new |
 | Trace a cell, link synapses and gap junctions, fix mistakes | [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md) | new |
+| Build and test from source | [Build and test the tools from source](../how-to/build-and-test-from-source.md) | new |
+| Cross-repository changes | [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md) | new |
+| Contributing to this site | [Add or change a page on this site](../how-to/contribute-to-this-site.md) | new (connectomes-docs README keeps the build summary) |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

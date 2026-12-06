@@ -1,0 +1,189 @@
+---
+page-kind: how-to
+sources:
+  - Viking:.gitmodules
+  - Viking:global.json
+  - Viking:Everything.sln
+  - Viking:Servers/GrpcAnnotationService.sln
+  - Viking:Clients/Viking.sln
+  - Viking:.cursor/rules/repo-roles.mdc
+  - Viking:.cursor/rules/Solution-Overview.mdc
+  - Viking:Servers/GrpcAnnotationService/scripts/Start-AnnotationTestStack.ps1
+  - Viking-Net4.8:README.md
+  - Viking-Net4.8:global.json
+  - nornir:.gitmodules
+  - nornir:pytest.ini
+  - nornir:.github/workflows/unit-tests.yml
+  - nornir:.cursor/rules/Monorepo-submodule-changes.mdc
+  - nornir:docs/development/pyre_development.rst
+  - Sam2Trainer:.gitmodules
+  - Sam2Trainer:README.md
+  - Sam2Trainer:SegmentationServer/README.md
+---
+
+# Build and test the tools from source
+
+Clone each code repository on the branch you commit to, build it and run its tests.
+
+The code lives in four repositories, plus the shared `.proto` files. Work on the branch in the table: there are no
+feature branches and no pull requests. Commit on that branch and push when the work is finished.
+
+| Repository | Branch | Holds | Language |
+|---|---|---|---|
+| [Viking](https://github.com/jamesra/Viking) | `dev` | Servers (gRPC annotation, section correction, OData, export, Identity), Docker files, the gRPC clients (gRPC Viking, Jotunn, VikingAU) | C#, .NET 10 |
+| [Viking](https://github.com/jamesra/Viking), checked out a second time | `Net4.8` | The Viking client people install (WCF), VikingAU, MonogameTestbed, and the WCF annotation server | C#, .NET Framework 4.8 |
+| [viking_gRPC_protos](https://github.com/jamesra/viking_gRPC_protos) | `master` | Every `.proto` file; a submodule (`gRPC_Protos`) of both Viking checkouts and of Sam2Trainer | Protocol Buffers |
+| [nornir](https://github.com/jamesra/nornir) | `dev` (umbrella); each package submodule on the branch named in `.gitmodules` | Volume building, Pyre, the Docker stack tooling, training-set export | Python |
+| [Sam2SegmentationTrainer](https://github.com/jamesra/Sam2SegmentationTrainer) (Sam2Trainer) | `master` | SAM2 fine-tuning, the segmentation server, the annotation galleries | Python |
+
+Which change goes where: server and container work in Viking `dev`; client fixes first in `Net4.8`, then the same
+edit in Viking `dev` `Clients/` where the code matches (see [Make a cross-repo change](make-a-cross-repo-change.md)).
+Each repository's `CLAUDE.md` (or Nornir's `AGENTS.md`) indexes its coding rules; read it before your first edit.
+
+## Viking servers and gRPC clients (`dev`)
+
+Needs Windows and the .NET SDK named in `global.json` (10.0).
+
+1. Clone with the submodules (`gRPC_Protos` and three NetTopologySuite libraries):
+
+   ```powershell
+   git clone --recurse-submodules -b dev https://github.com/jamesra/Viking.git Viking
+   ```
+
+2. Build what you changed. `Everything.sln` holds every project; `Servers/GrpcAnnotationService.sln` and
+   `Clients/Viking.sln` are smaller:
+
+   ```powershell
+   dotnet build Viking/Servers/GrpcAnnotationService.sln
+   ```
+
+   The C# gRPC types are generated from `gRPC_Protos` at build time (`Grpc.Tools`); nothing generated is committed.
+
+3. Run the test project next to the code you changed, for example:
+
+   ```powershell
+   dotnet test Viking/Servers/ConnectomeDataModelCoreTests/ConnectomeDataModelCoreTests.csproj
+   ```
+
+   Test projects end in `Tests` (find them with `Get-ChildItem -Recurse -Filter *Tests.csproj`). Shared client code
+   (`Clients/MonogameXNAGraphicsShared/` and others) must still build in both `Clients/Viking.sln` and
+   `Everything.sln`.
+
+4. The gRPC annotation integration tests create and delete annotations, so they need a throwaway SQL Server and
+   Identity server in Docker. Start them with:
+
+   % check: skip Viking scripts are not in check_examples.py's .ps1 search list
+
+   ```powershell
+   Viking/Servers/GrpcAnnotationService/scripts/Start-AnnotationTestStack.ps1 -Build
+   ```
+
+   The script builds the `AnnotationTest` database from the deploy script, refuses any other database, and saves
+   the test certificates the tests pin. It never touches a real annotation database.
+
+## Viking client (`Net4.8`)
+
+Needs Windows, the .NET SDK (9 or later) and the .NET Framework 4.8 targeting pack.
+
+1. Clone the `Net4.8` branch into its own folder, with its own `gRPC_Protos` checkout:
+
+   ```powershell
+   git clone --recurse-submodules -b Net4.8 https://github.com/jamesra/Viking.git Viking-Net4.8
+   ```
+
+2. Build the client. Close any running `Viking.exe` first; it locks the Debug output.
+
+   ```powershell
+   dotnet build Viking-Net4.8/Clients/Viking/Viking/Viking.csproj -c Release
+   ```
+
+3. Run the tests. The full list is in that checkout's `README.md`; the main ones:
+
+   ```powershell
+   dotnet test Viking-Net4.8/Clients/Viking/WebAnnotationTests/WebAnnotationTests.csproj
+   dotnet test Viking-Net4.8/GeometryTests/GeometryTests.csproj
+   ```
+
+   Tests that call live services carry `[TestCategory("IntegrationTest")]` and are skipped by default; run them with
+   `--filter TestCategory=IntegrationTest`.
+
+User-visible changes go in `VikingChangelog.md` in the same commit; the site publishes it as the
+[change log](../reference/viking/client/changelog.md).
+
+## Nornir (`dev`, with submodules)
+
+Every `nornir-*` package (and `dm4`) is a git submodule of the umbrella repository.
+
+1. Clone with the submodules, then put each submodule on its branch (a clone leaves them detached):
+
+   ```bash
+   git clone --recurse-submodules -b dev https://github.com/jamesra/nornir.git nornir
+   cd nornir
+   git submodule foreach 'git checkout "$(git config -f "$toplevel/.gitmodules" submodule.$name.branch)"'
+   ```
+
+2. Set up Python. On Windows with a display (for Pyre), make a virtual environment and install the packages
+   editable, in the order in Nornir's [Pyre development](https://github.com/jamesra/nornir/blob/dev/docs/development/pyre_development.rst)
+   page. On Linux or in Docker, use the [Nornir programmer shell](nornir-programmer-shell.md), which installs them
+   for you.
+
+3. Run the tests for the package you changed, from the umbrella root, with `NORNIR_HEADLESS=1`:
+
+   ```bash
+   NORNIR_HEADLESS=1 python -m pytest nornir-buildmanager/tests/pipeline -m "not graphical and not slow and not gpu and not needs_data" -q
+   ```
+
+   Tests that build volumes read the test data from `TESTINPUTPATH` and write to `TESTOUTPUTPATH` (never the
+   checkout). CI runs a fixed list from `.github/workflows/unit-tests.yml`; run that list too when you change
+   `nornir-shared`, `nornir-pools` or `nornir-imageregistration`.
+
+4. Commit inside the submodule, then commit the new submodule pointer in the umbrella. `git submodule status`
+   shows `+` where a pointer is not yet committed:
+
+   ```bash
+   git -C nornir-buildmanager commit -m "<what and why>"
+   git add nornir-buildmanager
+   git commit -m "Update nornir-buildmanager: <why>"
+   ```
+
+   Push the submodule first, then the umbrella.
+
+Pipelines and their arguments are declared in `nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml`;
+Nornir's [pipelines reference](https://github.com/jamesra/nornir/blob/dev/docs/pipelines.rst) lists them.
+<!-- media wanted: none; a how-to "Write a Nornir pipeline stage" is a candidate next page. -->
+
+
+## Sam2Trainer (`master`)
+
+The trainer and the segmentation server need an NVIDIA GPU for training and serving; their unit tests do not.
+
+1. Clone with the `gRPC_Protos` submodule:
+
+   ```bash
+   git clone --recurse-submodules -b master https://github.com/jamesra/Sam2SegmentationTrainer.git Sam2Trainer
+   ```
+
+2. Trainer tests: start the dev container as the repository's `README.md` describes (Build, then Run / Dev
+   Container), then inside it:
+
+   ```bash
+   python -m unittest discover -s tests -t /workspace -v
+   ```
+
+3. Segmentation server tests (no GPU; SAM2 is replaced by fakes). The suite also fails when the committed gRPC
+   stubs no longer match the proto:
+
+   ```bash
+   cd Sam2Trainer/SegmentationServer/segmentation_server
+   python -m pytest
+   ```
+
+## Troubleshooting
+
+| Message | Cause | Fix |
+|---|---|---|
+| `A compatible .NET SDK was not found` | The SDK in `global.json` is not installed (10.0 for `dev`, 9 or later for `Net4.8`). | Install that SDK. |
+| `CS0518 ... IsExternalInit` | `init` or `record` used in a `net48` or `netstandard2.0` project. | Use ordinary properties and classes in those projects; build every target framework. |
+| File locked during build (`MSB3027`, `MSB3021`) | A running `Viking.exe` holds the Debug output. | Close Viking and build again. |
+| `+` in `git submodule status` | A Nornir or `gRPC_Protos` pointer differs from the recorded commit. | Commit the pointer in the parent repository (step 4 above), or `git submodule update --init` to go back. |
+| `.proto` not found in a C# build | `gRPC_Protos` was not cloned. | `git submodule update --init` in that checkout. |

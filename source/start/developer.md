@@ -14,8 +14,13 @@ For people who change Nornir, Viking or the servers, and for agents working in t
    [annotation records](../reference/annotation-records.md): the on-disk and database shapes your code reads.
 5. [Nornir programmer shell](../how-to/nornir-programmer-shell.md) and
    [the Cursor worker](../how-to/run-the-cursor-worker.md): set up a dev environment.
-6. [What lives where](../reference/what-lives-where.md): which docs belong on this site and which stay in each repository.
-7. [Glossary](../reference/glossary.md) and [example volumes](../reference/example-volumes.md).
-8. [Ports and remote access](../reference/ports-and-remote-access.md) and [accounts and tokens](../how-to/accounts-and-tokens.md).
-9. Code-level documentation: [Nornir](https://nornir.github.io/), [Viking reference](../reference/viking/index.md)
+6. [Build and test the tools from source](../how-to/build-and-test-from-source.md): clone each repository on its
+   branch, build and test.
+7. [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md): protos, database schema, OData,
+   client mirror.
+8. [Add or change a page on this site](../how-to/contribute-to-this-site.md).
+9. [What lives where](../reference/what-lives-where.md): which docs belong on this site and which stay in each repository.
+10. [Glossary](../reference/glossary.md) and [example volumes](../reference/example-volumes.md).
+11. [Ports and remote access](../reference/ports-and-remote-access.md) and [accounts and tokens](../how-to/accounts-and-tokens.md).
+12. Code-level documentation: [Nornir](https://nornir.github.io/), [Viking reference](../reference/viking/index.md)
    (written in the Viking repository and copied here at each build).
