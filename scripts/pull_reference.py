@@ -45,6 +45,10 @@ PAGE_SUFFIXES = (".rst", ".md")
 #: left out of every toctree.
 MOVED_STUB = re.compile(r"This page (?:has )?moved.{0,200}?https://connectomes\.pitt\.edu/", re.IGNORECASE | re.DOTALL)
 
+#: A line that gives a password value (e.g. ``"admin" with password "administrator"``). The site is public, so such
+#: lines are left out of the pulled pages and reported to the page's owner as a fixup.
+CREDENTIAL_LINE = re.compile(r"password\s*(?:is|=|:|of)?\s*[\"'`][^\"'`\s]+[\"'`]", re.IGNORECASE)
+
 #: rst ``.. image::``/``.. figure::`` (also ``.. figure ::``, substitutions and grid-table cells) and MyST
 #: ``{image}``/``{figure}`` targets.
 IMAGE_DIRECTIVE = re.compile(
@@ -409,12 +413,22 @@ class PullRun:
             self.fixups.add(self.where(self.pages[doc]), "in no toctree; listed under Other pages in the index")
         return missing
 
+    def drop_credentials(self, page) -> str:
+        """The page text without lines that state a password (the site is public); each dropped line is a fixup."""
+        kept = []
+        for number, line in enumerate(page.text.splitlines(keepends=True), 1):
+            if CREDENTIAL_LINE.search(line):
+                self.fixups.add(f"{self.where(page)}:{number}", "states a password; line left out of the site")
+                continue
+            kept.append(line)
+        return "".join(kept)
+
     def write(self) -> None:
         """Write the pages and copy the assets."""
         for page in self.pages.values():
             path = self.out / page.dest
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(page.text, encoding="utf-8", newline="\n")
+            path.write_text(self.drop_credentials(page), encoding="utf-8", newline="\n")
         for repo_path, dest in self.assets.items():
             path = self.out / dest
             path.parent.mkdir(parents=True, exist_ok=True)
