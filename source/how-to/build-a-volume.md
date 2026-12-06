@@ -66,7 +66,7 @@ For every crushed section this runs, in order:
 4. `AdjustAssembledContrast`: maps those images to 8 bits over the display range the import recorded, as the
    `Leveled` filter that registration reads.
 5. `MosaicReport`: a report page of the mosaics.
-6. `AssembleTiles` (Nornir images after 1.7.31): cuts each section's `Grid` mosaic into full-resolution 512 x 512
+6. `AssembleTiles` (Nornir 1.7.32 and later): cuts each section's `Grid` mosaic into full-resolution 512 x 512
    tiles of the crushed codes, so Viking can load any region quickly.
 7. `CreateVikingXML`: `Mosaic.VikingXML`, which shows each section's mosaic in Viking.
 
