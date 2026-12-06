@@ -83,22 +83,25 @@ More: [From tissue to circuit](explanation/tissue-to-circuit.md) ·
 [What lives where](reference/what-lives-where.md)
 ::::
 
-## See Viking open a volume
+## Follow one cell from volume to analysis
 
 ```{raw} html
-<video class="landing-video" controls muted playsinline preload="none" width="800" poster="_static/figures/landing/open-rc1-poster.jpg">
-  <source src="_static/figures/viking-clips/open-rc1.webm" type="video/webm">
-  <source src="_static/figures/viking-clips/open-rc1.mp4" type="video/mp4">
-  <track kind="captions" src="_static/figures/viking-clips/open-rc1.vtt" srclang="en" label="English" default>
+<video class="landing-video" controls muted playsinline preload="none" width="960" height="624" poster="_static/figures/intro/intro-still.jpg">
+  <source src="_static/figures/intro/intro.webm" type="video/webm">
+  <source src="_static/figures/intro/intro.mp4" type="video/mp4">
+  <track kind="captions" src="_static/figures/intro/intro.vtt" srclang="en" label="English">
   Your browser cannot play this movie. It is described below.
 </video>
 ```
 
-Text version: Viking opens the RC1 volume on a field of cell bodies, each traced cell filled with a colour and
-labelled with its structure number, then zooms in on cell 180 until the membranes around it are visible (10 s,
-captioned, no sound).
+RC1 cell 410, an AII amacrine cell, in four steps. Trace one yourself in
+[Your first Viking session](tutorials/first-viking-session.md).
 
-Try it yourself: [Your first Viking session](tutorials/first-viking-session.md).
+Text version (40 s, captions in the picture, no sound): a whole RC1 section assembled by Nornir, then a zoom onto the
+cell body of cell 410. Its traced outline steps through sections, then its dendrite is shown beside a rod bipolar cell
+it receives synapses from. The segmentation model proposes the outline of the cell body from one brush mark. Last, its
+partner cells are grouped by class (rod bipolar, AII amacrine, ON and OFF cone bipolar, other amacrine) with their
+synapse and gap junction counts.
 
 ## Data and papers
 

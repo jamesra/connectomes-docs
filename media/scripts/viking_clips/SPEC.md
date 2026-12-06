@@ -56,6 +56,7 @@ annotations.
 | `overlays` | `show` (true or false)         | from this step on, hide (false) or show (true, the default) annotations and the other overlays (scale bar, section-number strip); while hidden, frames don't wait for annotations; no frame of its own |
 | `channel` | `name` (channel name, or null)  | every section draws that one channel in greyscale; null returns to each section's own channel set; no frame of its own |
 | `contrast` | `black`, `white` (optional `gamma`) OR `auto: true` | window for crushed channels only (the TEM on RC1); see below; no frame of its own |
+| `segment` | `endpoint`, `x`, `y`, `hold` (optional `tls_name`, `radius`, `model`) | paint Viking's brush disc at volume pixel x,y on the current section, ask the segmentation server for an outline, write `hold` frames of it, then cancel; see below |
 
 Clips start with `open` then `hold`.
 
@@ -71,6 +72,25 @@ lists the volume's channels. RC1_Crush has `AGB.VikingTEM`, `Aspartate.VikingTEM
 gamma for that window; `auto: true` returns to the Auto window. Channels that are not crushed draw unchanged. The codes
 in use are narrow: section 184's Auto window is 16-42. The step logs each crushed channel's Auto window
 (`[ClipRecorder] ... Auto window 16-42`). Record mode never uses the contrast a user saved in Viking.
+
+**segment** (Viking-Net4.8 186c67ad or later): the real paint-brush segmentation. The disc (green) is painted at `x`,
+`y` with radius `radius` volume pixels (default 20 screen pixels), the server's proposal is drawn as Viking draws it,
+also with overlays off, and held for `hold` frames (one render plus copies). Nothing is saved and no sign-in is needed.
+`model` makes the step fail when the server reports another model id. The step fails with the reason after a server
+error or 3 minutes without an answer; details in `%TEMP%\viking-seg-diag.log`. Volume Y increases upwards in the frame,
+so a point above the view's centre has a larger `y`.
+
+Clip files name the server only by environment variable, so no address is kept in git: `endpoint` must be
+`$VIKING_CLIP_SEG_ENDPOINT` and `tls_name` (when given) `$VIKING_CLIP_SEG_TLS_NAME` (any `$NAME` works; the runner
+fills in the value and fails when the variable is unset). `tls_name` is the certificate name to expect when the
+endpoint is the local container, which this workstation reaches by `localhost` and a port rather than by its public
+name. For example, in PowerShell before running the runner:
+
+    $env:VIKING_CLIP_SEG_ENDPOINT = 'https://localhost:<model TLS port>'
+    $env:VIKING_CLIP_SEG_TLS_NAME = '<the server certificate name>'
+
+The model TLS ports are in Sam2Trainer's `segmentation-server-ops` skill. The clip JSON the runner writes into its
+work folder holds the filled-in values; it is not kept.
 
 ## steps.json (written by Viking)
 

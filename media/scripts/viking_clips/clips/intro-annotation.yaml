@@ -1,0 +1,44 @@
+# Intro movie, chapter 2 (Annotation): cell 410 (AII amacrine) traced as closed-curve outlines (TypeCode 6).
+# Part 1: its cell body, sections 70-76, from location 18609 (the view chapter 1 ends on, now with overlays).
+# Part 2: its dendrites deeper in the inner plexiform layer, sections 248-252 around volume (16850, 54650): outlines
+# of 410 (locations 199031-199041, 1424478) beside rod bipolar cell 6561, which makes 11 ribbon synapses onto 410,
+# with gap junctions and postsynapses of 410 nearby (public OData, 2026-12-05; picked from probe frames at four
+# spots). Section 253 has no annotations of 410, so the steps stop at 252. Only upward section steps (SPEC.md).
+# Assembled by media/scripts/intro_movie.py. 24 fps: 36 + 6 x 12 + 36 + 4 x 18 + 24 = 240 frames, 10 s.
+name: intro-annotation
+title: Cell 410 traced through sections
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1280
+height: 720
+alt: >-
+  The same AII amacrine cell with its traced outline drawn over the image, stepping up through six sections of its
+  cell body, then deeper in the tissue where its dendrites carry gap junctions and synapses linked to labelled
+  partner cells.
+steps:
+  - {op: open, location_id: 18609, ds: 5}
+  - {op: caption, text: "Annotators trace its outline on every section"}
+  - {op: hold, frames: 36}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 11}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 11}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 11}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 11}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 11}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 11}
+  - {op: caption, text: "Deeper, its dendrites meet partners: gap junctions and synapses, linked cell to cell"}
+  - {op: open, x: 16850, y: 54650, z: 248, ds: 3}
+  - {op: hold, frames: 36}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 17}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 17}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 17}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 41}

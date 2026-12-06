@@ -1,0 +1,22 @@
+# Intro movie, chapter 3 (Segmentation): Viking's paint-brush segmentation on cell 410's cell body, in the view chapter
+# 1 ends on (location 18609, section 70, downsample 5, overlays off). The brush disc (radius 400) is painted at volume (26843, 49606),
+# in the cytoplasm up and right of the nucleus as drawn (volume Y increases upwards in the frame) (a click there scored 0.92 through the server's demo API; one on the
+# nucleus scored 0.79), and the server's outline is held. Nothing is saved.
+# The server is named only by environment variable (SPEC.md, segment): set VIKING_CLIP_SEG_ENDPOINT and
+# VIKING_CLIP_SEG_TLS_NAME before running. Needs Viking-Net4.8 186c67ad or later.
+# Assembled by media/scripts/intro_movie.py. 24 fps: 24 + 96 = 120 frames, 5 s.
+name: intro-segment
+title: SAM2 proposes an outline
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1280
+height: 720
+alt: >-
+  The cell body of AII amacrine cell 410 without annotations; a brush mark is painted on it and the outline the
+  segmentation model proposes appears around the whole cell body.
+steps:
+  - {op: overlays, show: false}
+  - {op: open, location_id: 18609, ds: 5}
+  - {op: caption, text: "SAM2 proposes an outline from one click; the annotator accepts or corrects it"}
+  - {op: hold, frames: 24}
+  - {op: segment, endpoint: $VIKING_CLIP_SEG_ENDPOINT, tls_name: $VIKING_CLIP_SEG_TLS_NAME, x: 26843, y: 49606, radius: 400, hold: 96}

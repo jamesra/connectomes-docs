@@ -13,6 +13,9 @@ production Viking (``%LOCALAPPDATA%\\Viking\\current``). Installed builds are us
 first with record mode; older builds open the login window and wait). An explicit ``--viking`` or ``VIKING_EXE`` below
 that version is used with a warning (dev builds). Viking is killed (by PID) when it overruns its timeout.
 Output: ``D:\\Docker\\Data\\connectomes-docs\\media\\viking-clips\\`` unless ``--out`` is given.
+
+A ``segment`` step names its server only by environment variable (``endpoint: $VIKING_CLIP_SEG_ENDPOINT``,
+``tls_name: $VIKING_CLIP_SEG_TLS_NAME``); the runner fills in the values, so no address is kept in a clip file.
 """
 
 from __future__ import annotations
@@ -34,15 +37,19 @@ CLIPS_DIR = HERE / "clips"
 DEFAULT_OUT = Path(r"D:\Docker\Data\connectomes-docs\media\viking-clips")
 SCRIPT_REL = "media/scripts/viking_clips/runner.py"
 DATA = "RC1 public volume, anonymous access (Viking --demo --record)"
-OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast"}
+OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment"}
 # overlays, channel and contrast need a build from Viking-Net4.8 5fb8fef3 or later (still FileVersion 1.2.157); an
-# older build exits 2 with "unknown op".
+# older build exits 2 with "unknown op". segment needs Viking-Net4.8 186c67ad or later.
 OPS_5FB8FEF3 = {"overlays", "channel", "contrast"}
+#: segment fields that must name an environment variable ("$NAME"), so clip files hold no server address.
+SEGMENT_ENV_FIELDS = ("endpoint", "tls_name")
 MIN_VERSION = (1, 2, 157)
 # Startup and sign-in, then a budget per rendered frame (Viking waits up to 60 s for one frame's tiles; this is the
 # typical case with margin, not the worst case).
 TIMEOUT_BASE_SECONDS = 180
 TIMEOUT_PER_FRAME_SECONDS = 5
+# A segment step waits for the server up to 3 minutes before it fails.
+TIMEOUT_PER_SEGMENT_SECONDS = 180
 # Encode limits: each movie at most 3 MB; the bitrate cap leaves a margin for VP9 and x264 overshoot.
 MAX_BYTES = 3_000_000
 MAX_KBIT = 2200
@@ -117,6 +124,8 @@ def frames_rendered(spec: dict[str, Any]) -> int:
             n += int(step["frames"])
         elif op == "section":
             n += abs(int(step["delta"]))
+        elif op == "segment":
+            n += 1 + TIMEOUT_PER_SEGMENT_SECONDS // TIMEOUT_PER_FRAME_SECONDS
     return n
 
 
@@ -166,12 +175,41 @@ def check_new_op(step: dict[str, Any]) -> str:
             return "'black' and 'white' are stored codes 0 to 255, and 'white' must be above 'black'"
         if gamma is not None and (not isinstance(gamma, (int, float)) or isinstance(gamma, bool) or gamma <= 0):
             return "'gamma' must be a positive number, or omitted for Auto gamma"
+    if op == "segment":
+        if not all(isinstance(step.get(k), (int, float)) and not isinstance(step.get(k), bool) for k in ("x", "y")):
+            return "'x' and 'y' (volume pixels on the current section) are required"
+        if not isinstance(step.get("hold"), int) or step["hold"] < 1:
+            return "'hold' (frames the proposal is shown) must be a positive whole number"
+        for key in SEGMENT_ENV_FIELDS:
+            value = step.get(key)
+            required = key == "endpoint" or value is not None
+            if required and not (isinstance(value, str) and value.startswith("$") and len(value) > 1):
+                return f"'{key}' must name an environment variable, e.g. $VIKING_CLIP_SEG_" \
+                       f"{'ENDPOINT' if key == 'endpoint' else 'TLS_NAME'}; clip files hold no server address"
     return ""
 
 
+def expand_env(step: dict[str, Any]) -> dict[str, Any]:
+    """A segment step with its ``$NAME`` fields replaced by the environment's values (other steps unchanged)."""
+    if step["op"] != "segment":
+        return step
+    out = dict(step)
+    for key in SEGMENT_ENV_FIELDS:
+        if key in out:
+            name = out[key][1:]
+            value = os.environ.get(name, "").strip()
+            if not value:
+                raise SystemExit(f"segment step: environment variable {name} is not set (it gives the '{key}')")
+            out[key] = value
+    return out
+
+
 def to_viking_json(spec: dict[str, Any]) -> dict[str, Any]:
-    """The subset of the spec Viking reads (docs-only keys such as title and alt are dropped)."""
-    return {k: spec[k] for k in ("name", "volume", "fps", "width", "height", "steps")}
+    """The subset of the spec Viking reads (docs-only keys such as title and alt are dropped), with segment steps'
+    environment variables filled in."""
+    out = {k: spec[k] for k in ("name", "volume", "fps", "width", "height")}
+    out["steps"] = [expand_env(s) for s in spec["steps"]]
+    return out
 
 
 def run_viking(exe: Path, clip_json: Path, out_dir: Path, timeout: int) -> None:

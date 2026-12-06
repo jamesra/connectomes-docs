@@ -1016,6 +1016,142 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "An electron micrograph of RC1 section 3 at downsample 8 with no annotations, labels or scale bar drawn over it: a cluster of cell bodies with large round nuclei, in grey, as Viking captures it for a figure.",
       "release_tag": "media-2026-12-06d"
+    },
+    "intro/intro.webm": {
+      "script": "media/scripts/intro_movie.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-volume.yaml",
+          "sha256": "e1cb6b783ccb2b291d8ab8c9207c839766bc9fd92efe578d9d8b952bec554a23"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-annotation.yaml",
+          "sha256": "989e321b9d6a8695ab42066aea84fb904bdeed859bed43721e70784884a0733a"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-segment.yaml",
+          "sha256": "cc637ff63f1e773597a4a9c8e5170ac733347c9092f2b6f51ad62766d9343743"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\intro_analysis_animation.py",
+          "sha256": "76aafdf99296a460ebbcbe1645c3b25c1324053b1a89d9ab79ca11b4bd082b55"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\analyze_cell_network.py",
+          "sha256": "328939969b96d026f0292c53561a313e96aa40d80bf1feaec0dbedc97c319869"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "186c67ad"
+        }
+      ],
+      "output_sha256": "7cf2ac6a884950ffc84ce27e00a2bca1e31ea5e96e0bc2920b1345624acabcde",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); cell 410's links from RC1's public OData",
+      "alt": "Movie, 40 seconds, with captions: AII amacrine cell 410 in RC1 in four chapters. Volume: a whole section, then a zoom onto the cell body. Annotation: its traced outline through sections, then its dendrites beside partner cells. Segmentation: one click and the outline SAM2 proposes. Analysis: its partners grouped by cell class with synapse and gap junction counts. (VP9 WebM)",
+      "release_tag": "media-2026-12-06e"
+    },
+    "intro/intro.mp4": {
+      "script": "media/scripts/intro_movie.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-volume.yaml",
+          "sha256": "e1cb6b783ccb2b291d8ab8c9207c839766bc9fd92efe578d9d8b952bec554a23"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-annotation.yaml",
+          "sha256": "989e321b9d6a8695ab42066aea84fb904bdeed859bed43721e70784884a0733a"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-segment.yaml",
+          "sha256": "cc637ff63f1e773597a4a9c8e5170ac733347c9092f2b6f51ad62766d9343743"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\intro_analysis_animation.py",
+          "sha256": "76aafdf99296a460ebbcbe1645c3b25c1324053b1a89d9ab79ca11b4bd082b55"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\analyze_cell_network.py",
+          "sha256": "328939969b96d026f0292c53561a313e96aa40d80bf1feaec0dbedc97c319869"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "186c67ad"
+        }
+      ],
+      "output_sha256": "6ae129cd214fe0877337e7361b3d5b9974e27213cbe6ef280b3cbf83a34f50cc",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); cell 410's links from RC1's public OData",
+      "alt": "Movie, 40 seconds, with captions: AII amacrine cell 410 in RC1 in four chapters. Volume: a whole section, then a zoom onto the cell body. Annotation: its traced outline through sections, then its dendrites beside partner cells. Segmentation: one click and the outline SAM2 proposes. Analysis: its partners grouped by cell class with synapse and gap junction counts. (H.264 MP4)",
+      "release_tag": "media-2026-12-06e"
+    },
+    "intro/intro-still.jpg": {
+      "script": "media/scripts/intro_movie.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-volume.yaml",
+          "sha256": "e1cb6b783ccb2b291d8ab8c9207c839766bc9fd92efe578d9d8b952bec554a23"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-annotation.yaml",
+          "sha256": "989e321b9d6a8695ab42066aea84fb904bdeed859bed43721e70784884a0733a"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-segment.yaml",
+          "sha256": "cc637ff63f1e773597a4a9c8e5170ac733347c9092f2b6f51ad62766d9343743"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\intro_analysis_animation.py",
+          "sha256": "76aafdf99296a460ebbcbe1645c3b25c1324053b1a89d9ab79ca11b4bd082b55"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\analyze_cell_network.py",
+          "sha256": "328939969b96d026f0292c53561a313e96aa40d80bf1feaec0dbedc97c319869"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "186c67ad"
+        }
+      ],
+      "output_sha256": "8e3e1ad03f0f9df29ed7a6c96ef4c0c9b298aa1c7c2ef787291cbb463eb53076",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); cell 410's links from RC1's public OData",
+      "alt": "The cell body of AII amacrine cell 410 filled with its traced outline, labelled C 410.",
+      "release_tag": "media-2026-12-06e"
+    },
+    "intro/intro.vtt": {
+      "script": "media/scripts/intro_movie.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-volume.yaml",
+          "sha256": "e1cb6b783ccb2b291d8ab8c9207c839766bc9fd92efe578d9d8b952bec554a23"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-annotation.yaml",
+          "sha256": "989e321b9d6a8695ab42066aea84fb904bdeed859bed43721e70784884a0733a"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-segment.yaml",
+          "sha256": "cc637ff63f1e773597a4a9c8e5170ac733347c9092f2b6f51ad62766d9343743"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\intro_analysis_animation.py",
+          "sha256": "76aafdf99296a460ebbcbe1645c3b25c1324053b1a89d9ab79ca11b4bd082b55"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\analyze_cell_network.py",
+          "sha256": "328939969b96d026f0292c53561a313e96aa40d80bf1feaec0dbedc97c319869"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "186c67ad"
+        }
+      ],
+      "output_sha256": "2373fd065e722692da598dbea8472faf6c86d1823e86d03e1552fbca40f5bc31",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); cell 410's links from RC1's public OData",
+      "alt": "Captions of the intro movie in WebVTT.",
+      "release_tag": "media-2026-12-06e"
     }
   }
 }

@@ -1,0 +1,16 @@
+# Intro movie, chapter 3 (Segmentation) input: the cell body of cell 410 at downsample 1 (full resolution, 2.176 nm
+# per pixel), overlays off, centred on location 18609 (section 70) like chapter 1's last frame. Its radius is 1703
+# mosaic pixels, so 4800 x 3600 holds the whole soma. media/scripts/intro_segmentation.py sends this frame to the
+# segmentation server's demo API with one click at the centre and scales the mask by 1/5 onto chapter 1's last frame
+# (downsample 5, same centre). Replace with a record-mode segment step when Viking has one. 1 frame.
+name: intro-seg-input
+title: Cell 410's cell body at full resolution
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 4800
+height: 3600
+alt: The cell body of AII amacrine cell 410 in RC1 section 70 at full resolution, with no annotations drawn.
+steps:
+  - {op: overlays, show: false}
+  - {op: open, x: 25642.85, y: 49106.17, z: 70, ds: 1}
+  - {op: hold, frames: 1}
