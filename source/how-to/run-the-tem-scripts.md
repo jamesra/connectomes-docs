@@ -50,8 +50,9 @@ volume folder, the Python it uses, the compute library (`cupy` when a GPU is usa
 then starts.
 
 Outside the appliance, the same scripts are `nornir-buildmanager/scripts/<name>.sh` in a Nornir checkout. On Windows the
-`.cmd` versions (`TEMBuild.cmd`, `TEMAlign.cmd`) run the same stages and flags, one `nornir-build` call per stage
-(no `-start-at` or `-stop-after`).
+`.cmd` versions run the same stages and flags, one `nornir-build` call per stage (no `-start-at` or `-stop-after`):
+`TEMBuild.cmd` (calls `TEMBuildQuantized.cmd`, so it builds crushed sections and skips `Raw8` ones, as `TEMBuild.sh`
+does), `TEMBuildLegacy.cmd` for `Raw8` sections, and `TEMAlign.cmd`.
 
 ## 2. Run part of a script
 
