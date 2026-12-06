@@ -1,4 +1,4 @@
-"""Generate the site icon (favicon.ico, favicon.svg, copy in ../_extra/) with Pillow. Run: python make_favicon.py"""
+"""Generate the site icons with Pillow: favicon.ico (16/32/48/64) and favicon.svg in source/_static/, plus favicon.ico (site root) and apple-touch-icon.png (180 px) in source/_extra/. Run: python media/scripts/site_icons.py"""
 
 from pathlib import Path
 
@@ -8,7 +8,8 @@ from PIL import Image, ImageDraw
 BG, NODE, EDGE = "#0b1f33", "#f0e442", "#56b4e9"
 NODES = [(0.25, 0.27), (0.75, 0.27), (0.5, 0.78)]  # a small triangle of connected neurons
 
-here = Path(__file__).parent
+SOURCE = Path(__file__).resolve().parents[2] / "source"
+STATIC, EXTRA = SOURCE / "_static", SOURCE / "_extra"
 
 
 def render(size: int) -> Image.Image:
@@ -39,7 +40,8 @@ def svg() -> str:
 
 
 if __name__ == "__main__":
-    ico = here / "favicon.ico"
+    ico = STATIC / "favicon.ico"
     render(64).save(ico, sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
-    (here / "favicon.svg").write_text(svg(), encoding="utf-8")
-    (here.parent / "_extra" / "favicon.ico").write_bytes(ico.read_bytes())
+    (STATIC / "favicon.svg").write_text(svg(), encoding="utf-8")
+    (EXTRA / "favicon.ico").write_bytes(ico.read_bytes())
+    render(180).convert("RGB").save(EXTRA / "apple-touch-icon.png", optimize=True)
