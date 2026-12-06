@@ -23,6 +23,10 @@ extensions = [
 # reference/viking/ is copied from the Viking repos at build time; those pages gain page-kind and alt text over time.
 pagekind_exempt = ["reference/viking/"]
 
+# Mermaid names each SVG "mermaid-<Date.now()>" by default, so diagrams rendered in the same millisecond share an
+# id and are drawn into one SVG (seen on pages with several diagrams). Deterministic ids are mermaid-0, -1, ...
+mermaid_init_config = {"startOnLoad": False, "deterministicIds": True}
+
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 myst_enable_extensions = ["colon_fence", "deflist", "fieldlist"]
 exclude_patterns = ["_build"]
