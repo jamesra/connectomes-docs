@@ -109,6 +109,14 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Mark the ends of a cell (Terminal, Off Edge, Untraceable) | [Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md) | new |
 | Labels, tags and notes on structures | [Label, tag and add notes](../how-to/label-tag-and-note-a-structure.md) | new |
 | List structures by type (Structure Types panel) | [List the structures of a type](../how-to/list-structures-by-type.md) | new |
+| How automatic segmentation works | [How automatic segmentation works](../explanation/automatic-segmentation.md) | new |
+| Segmentation gallery review | [Review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md) | new |
+| Train a segmentation model | [Train a segmentation model](../how-to/train-a-segmentation-model.md) | new |
+| Add a volume to the services | [Add a volume to the services](../how-to/add-a-volume-to-the-services.md) | new |
+| Identity users and permissions | [Manage users and permissions](../how-to/manage-users-and-permissions.md) | new |
+| Backups and restore | [Back up the server data](../how-to/back-up-the-server-data.md) | new |
+| Query annotations with OData (cookbook, Python/R/MATLAB) | [Query annotations with OData](../how-to/query-annotations-with-odata.md) | new |
+| Cite the data and tools | [Cite the data and tools](../reference/cite-the-data-and-tools.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

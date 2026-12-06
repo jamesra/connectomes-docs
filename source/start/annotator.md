@@ -19,6 +19,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 8. [Find a cell](../how-to/find-a-cell.md) and [share a location](../how-to/share-a-location.md): go to a cell by
    its number and send others to a spot.
 9. [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
+   [How automatic segmentation works](../explanation/automatic-segmentation.md): what the proposals are and how far
+   to trust them.
    Then [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): follow a cell through
    the sections, mark its synapses and gap junctions, link them, and fix mistakes.
    Then [mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md) and

@@ -14,7 +14,8 @@ For biologists and analysts who use the volumes and traced cells to answer quest
 5. [Install Viking](../how-to/install-viking.md) and [your first Viking session](../tutorials/first-viking-session.md):
    open RC1 without an account and follow one cell to its synapses.
 6. [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
-   each action.
+   each action. [How automatic segmentation works](../explanation/automatic-segmentation.md): what the proposals
+   are and how far to trust them.
 7. [Recognise structures in the tissue](../explanation/recognise-structures.md): what synapses, gap junctions and
    the common structure types look like in the image.
 8. [Connect to a volume](../how-to/connect-to-a-volume.md): sign in and open the volume you need.
@@ -25,9 +26,13 @@ For biologists and analysts who use the volumes and traced cells to answer quest
 11. [View molecular channels](../how-to/view-molecular-channels.md): see the CMP light-microscopy channels over the electron micrographs.
 12. [Export annotations](../how-to/export-annotations.md): a cell's synapses and gap junctions as CSV.
 13. [Annotation records](../reference/annotation-records.md): the fields of each record in an export or OData query.
+    [Query annotations with OData](../how-to/query-annotations-with-odata.md): ready-made queries for cells,
+    synapses, partners and positions, from a browser, Python, R or MATLAB.
 14. [Make figures from a volume](../how-to/capture-images-and-frames.md): images for a paper, with their scale and
     citation.
 15. [Analyse a cell's network](../tutorials/analyze-a-cell-network.md): from one cell to its partners and a network
     you can analyse, with cell 410 to explore.
 16. [Structure types and links](../reference/structure-types-and-links.md): which structure types exist and how
     they connect.
+17. [Cite the data and tools](../reference/cite-the-data-and-tools.md): papers to cite and what to record so your
+    numbers can be reproduced.

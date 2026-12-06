@@ -97,9 +97,9 @@ Summary: clients call the annotation, tile, segmentation and correction services
 segmentation and corrections read annotations and volume files from the IIS services, and the annotation services
 read and write SQL Server.
 
-Every client signs in at Identity and sends its token with each call. The gRPC annotation, corrections and
-segmentation servers check tokens; corrections and segmentation also ask Identity which volumes (annotation
-contexts) they serve. Identity keeps its own databases in SQL Server. Those arrows, and the gRPC client's calls to segmentation and corrections (table below), are left out above for
+Every client signs in at Identity and sends its token with each call. The gRPC annotation and corrections
+servers check tokens; corrections and segmentation also ask Identity which volumes (annotation contexts) they
+serve. Identity keeps its own databases in SQL Server. Those arrows, and the gRPC client's calls to segmentation and corrections (table below), are left out above for
 clarity.
 Corrections writes its maps to a folder that gRPC annotation reads. Calls to the services pass through
 viking-proxy; calls to SQL Server do not.
