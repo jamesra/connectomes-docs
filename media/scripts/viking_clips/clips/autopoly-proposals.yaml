@@ -1,0 +1,24 @@
+# Auto Polygonize: proposals appear over the circles of cells in view. RC1 section 181 at volume (62336, 57022),
+# downsample 2: a view with many circles (C 40602, C 143, C 6169, C 10720, C 10625, C 171148) below Muller cell
+# C 8887, measured on a probe frame (RC1 OData VolumeX/Y can be stale). The set of circles that get a proposal varies
+# between runs, so the clip shows whatever comes back. Nothing is saved.
+# The server is named only by environment variable (SPEC.md, segment): set VIKING_CLIP_SEG_ENDPOINT and
+# VIKING_CLIP_SEG_TLS_NAME before running. Needs Viking-Net4.8 0f2b7f4c or later (autopoly).
+# Used on how-to/draw-outlines-pen-and-segmentation.md. 24 fps: 48 + 144 = 192 frames, 8 s.
+name: autopoly-proposals
+title: Automatic outline proposals for circles
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+poster_frame: 150
+width: 1280
+height: 720
+alt: >-
+  RC1 section 181 with its annotations shown: several cells are marked only by circles. Proposed outlines appear over
+  the circles, each along its cell's membrane in the cell's colour, with a green check, a red X and a grey eye button
+  inside. Nothing is saved.
+steps:
+  - {op: open, x: 62336, y: 57022, z: 181, ds: 2}
+  - {op: caption, text: "Circles mark cells but give no area or shape"}
+  - {op: hold, frames: 48}
+  - {op: caption, text: "With AutoPoly on and the view still, SAM2 proposes an outline for each cell's circle"}
+  - {op: autopoly, endpoint: $VIKING_CLIP_SEG_ENDPOINT, tls_name: $VIKING_CLIP_SEG_TLS_NAME, hold: 144}

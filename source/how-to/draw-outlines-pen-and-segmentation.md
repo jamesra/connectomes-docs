@@ -17,6 +17,10 @@ sources:
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs
   - Viking-Net4.8:VikingChangelog.md
   - "connectomes-docs:media/scripts/viking_clips/clips/paintbrush-segment.yaml"
+  - "connectomes-docs:media/scripts/viking_clips/clips/pen-draw-outline.yaml"
+  - "connectomes-docs:media/scripts/viking_clips/clips/autopoly-proposals.yaml"
+  - "connectomes-docs:media/scripts/viking_clips/clips/autopoly-accept.yaml"
+  - "connectomes-docs:media/scripts/viking_clips/clips/resegment.yaml"
 ---
 
 # Draw and correct cell outlines: Pen Mode and segmentation
@@ -44,8 +48,6 @@ While Pen Mode is on, a left-drag with the mouse draws a pen stroke, and the con
 
 ## Draw a new outline with the pen
 
-<!-- clip: pen loop around a cell, choose a structure type -->
-
 1. Press **F6** and check that the {term}`structure type` you want is among your favorites. The pen offers only
    favorite types.
 2. Turn Pen Mode on.
@@ -57,9 +59,24 @@ While Pen Mode is on, a left-drag with the mouse draws a pen stroke, and the con
 
 To hide the choice buttons and click the shape previews instead, clear **Annotation > Show Pen Action Buttons**.
 
-## Correct an outline with the pen
+A loop around a neurite, then the type (10 s, captioned, no sound):
 
-<!-- clip: pen stroke across an outline, Replace boundary -->
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/pen-draw-outline-still.png">
+  <source src="../_static/figures/viking-clips/pen-draw-outline.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/pen-draw-outline.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/pen-draw-outline.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: a round neurite in RC1 section 181 that has no annotation. A thin orange pen stroke is drawn as a loop
+along its membrane and ends past its start. When the pen lifts, a column of round buttons appears on the right: the
+favorite structure types (Cell, Gap Junction, Conventional, Postsynapse, Ribbon Synapse, Adherens), **New structure**,
+**Replace boundary** (the loop touches the outline of the Müller cell below) and **Cancel**. The **Cell** button lights
+up and the new outline is previewed, filled. The recording saves nothing.
+
+## Correct an outline with the pen
 
 1. Turn Pen Mode on.
 2. Start the stroke outside the outline, draw along the membrane where the outline should be, and end outside
@@ -72,14 +89,15 @@ To hide the choice buttons and click the shape previews instead, clear **Annotat
 A stroke that crosses the outline more than twice cuts out the region it encloses, or adds it when the stroke ends
 inside; each piece is offered as a choice. To drag single control points instead, turn Pen Mode off and drag a point.
 
+<!-- Clip pen-replace-boundary (clips/pen-replace-boundary.yaml) is held: the stretch it adds may belong to Müller
+cell C 8886, not C 8887; publish after a biology check. -->
+
 ## Get a segmentation proposal
 
 The segmentation service must be selected: the status bar shows **Seg Ready**. If it shows **Seg Off**, click it, or
 choose **Annotation > Select Segmentation Service…**.
 
 ### Automatic proposals for circles
-
-<!-- clip: auto-polygonize proposal appears over a circle -->
 
 1. Turn on **AutoPoly** on the status bar (or **Annotation > Auto Polygonize Circles**, or the **Auto Polygonize**
    toolbar button). It starts on for reviewers and off for annotators until you change it.
@@ -89,6 +107,21 @@ choose **Annotation > Select Segmentation Service…**.
 
 Only circles of cells get proposals; circles of child structures (synapses, organelles) stay circles. Circles smaller
 than **Auto Polygonize Min Size** (40 nm by default) are skipped. **Shift+F8** sends the circles in view again.
+
+Proposals for the circles in view (8 s, captioned, no sound):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/autopoly-proposals-still.png">
+  <source src="../_static/figures/viking-clips/autopoly-proposals.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/autopoly-proposals.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/autopoly-proposals.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: RC1 section 181 with its annotations shown. Several cells are marked only by circles (C 40602, C 6169, C
+10720, C 10625). Then a thin outline appears around each of these circles, along the cell's membrane and in the cell's
+colour, with a gray eye, a green check and a red X inside it. The recording saves nothing.
 
 ### A proposal you guide with a paintbrush
 
@@ -123,8 +156,6 @@ visible on top. Last, the outline is shown as it looks once accepted. The record
 
 ## Accept or reject a proposal
 
-<!-- clip: accept with the check button and its ? -->
-
 For an automatic proposal:
 
 1. To accept, click the green circle with the check inside the proposal. After a short pause it shows **?**; click
@@ -142,11 +173,24 @@ For an automatic proposal:
 For a paintbrush proposal, accept with **Enter**, a double-click on the result, or the check button. Cancel with
 **Esc** or the red **X**.
 
+A proposal, then the outline it saves when accepted (8 s, captioned, no sound; the clicks are not shown):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/autopoly-accept-still.png">
+  <source src="../_static/figures/viking-clips/autopoly-accept.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/autopoly-accept.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/autopoly-accept.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: RC1 section 181, close in on cell C 172, marked by a circle. Proposed outlines appear around C 172 and its
+neighbors' circles, each with a check, an X and an eye. Then the proposal of C 172 is replaced by the filled outline
+that accepting it saves; the other proposals stay. The recording saves nothing.
+
 An accepted outline merges with any polygon of the same structure that it overlaps on that section.
 
 ## Resegment a polygon
-
-<!-- clip: Resegment, grow the mask with the wheel, accept, wait -->
 
 1. Right-click the polygon, then **Change Shape > Resegment...**.
 2. A teal mask covers the polygon, with its old outline dashed. Turn the wheel to grow (up) or shrink (down) it;
@@ -155,6 +199,22 @@ An accepted outline merges with any polygon of the same structure that it overla
    or **Esc**. Nothing is sent before you accept.
 4. Wait for the result (see below). The paintbrush then opens with the new outline; correct and accept it as in
    the paintbrush steps above.
+
+Resegment, grow the mask, accept, and the new outline (10 s, captioned, no sound):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/resegment-still.png">
+  <source src="../_static/figures/viking-clips/resegment.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/resegment.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/resegment.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: the outline of Müller cell C 8887 in RC1 section 181. A teal mask covers it, with the old outline dashed,
+and grows by 40 nm, with a `+40 nm` label and a green check and red X beside it. After accepting, the mask dims while
+the server works. Then the outline SAM2 returns is drawn in red along the cell's membrane, and last it is filled as it
+looks once accepted. The recording saves nothing.
 
 ## Simplify an outline
 

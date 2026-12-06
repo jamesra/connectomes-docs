@@ -1,0 +1,37 @@
+# Pen Mode: draw a new outline. A round neurite profile with no annotation on RC1 section 181, beside Muller cell
+# C 8887 (location 1467207 opens near it). Position: volume (57647, 58480), found from a probe opened at the OData
+# VolumeX/Y of 1467207 and phase-correlated against Goto Location (RC1 OData VolumeX/Y can be stale; the stroke is in
+# the probe's frame, not in OData coordinates). The loop is an ellipse on the profile's membrane and ends past its
+# start so it crosses itself. The structure-type buttons are the recording user's favourites (here generic types:
+# Cell, Gap Junction, Conventional, Postsynapse, Ribbon Synapse, Adherens). Nothing is saved.
+# Used on how-to/draw-outlines-pen-and-segmentation.md. 24 fps: 48 + 72 + 48 + 72 = 240 frames, 10 s.
+# Needs Viking-Net4.8 52f01fb1 or later (pen).
+name: pen-draw-outline
+title: Draw a new outline with the pen
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+poster_frame: 150
+width: 1280
+height: 720
+alt: >-
+  RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round
+  neurite that has no annotation. When the pen lifts, a column of round buttons appears on the right, one per
+  favourite structure type plus New structure and Cancel; the Cell button is then highlighted and the new outline is
+  previewed. Nothing is saved.
+steps:
+  - {op: open, x: 57647, y: 58480, z: 181, ds: 1.25}
+  - {op: caption, text: "A neurite with no outline yet. An outline on its membrane gives its true area and contacts"}
+  - {op: hold, frames: 48}
+  - {op: caption, text: "Pen Mode: draw a loop along the membrane, ending past the start; then choose the type (here Cell)"}
+  - op: pen
+    points: [[57647, 58620], [57668, 58618], [57689, 58612], [57708, 58601], [57725, 58587], [57740, 58570],
+             [57753, 58550], [57762, 58528], [57767, 58504], [57769, 58480], [57767, 58456], [57762, 58432],
+             [57753, 58410], [57740, 58390], [57725, 58373], [57708, 58359], [57689, 58348], [57668, 58342],
+             [57647, 58340], [57626, 58342], [57605, 58348], [57586, 58359], [57569, 58373], [57554, 58390],
+             [57541, 58410], [57532, 58432], [57527, 58456], [57525, 58480], [57527, 58504], [57532, 58528],
+             [57541, 58550], [57554, 58570], [57569, 58587], [57586, 58601], [57605, 58612], [57626, 58618],
+             [57647, 58620], [57668, 58618], [57689, 58612], [57708, 58601]]
+    frames: 72
+    hold: 48
+    choose: Cell
+    choose_hold: 72

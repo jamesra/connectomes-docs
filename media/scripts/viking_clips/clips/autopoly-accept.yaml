@@ -1,0 +1,24 @@
+# Accept an automatic proposal: RC1 section 181, closer in on cell C 172 (circle location 969475, label CBa2), which
+# got a proposal in every Viking Client run. Centre (57389, 58732) is C 172's circle as drawn in a probe frame
+# (RC1 OData VolumeX/Y can be stale). The accepted outline is shown as its check would save it, carved against other
+# cells' outlines. Nothing is saved.
+# The server is named only by environment variable (SPEC.md, segment): set VIKING_CLIP_SEG_ENDPOINT and
+# VIKING_CLIP_SEG_TLS_NAME before running. Needs Viking-Net4.8 0f2b7f4c or later (autopoly).
+# Used on how-to/draw-outlines-pen-and-segmentation.md. 24 fps: 24 + 72 + 96 = 192 frames, 8 s.
+name: autopoly-accept
+title: Accept an automatic proposal
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+poster_frame: 180
+width: 1280
+height: 720
+alt: >-
+  RC1 section 181, close in on cell C 172, marked by a circle. A proposed outline appears along its membrane with a
+  green check, a red X and a grey eye button inside; then the proposal is replaced by the filled outline that
+  accepting it saves. Nothing is saved.
+steps:
+  - {op: open, x: 57389, y: 58732, z: 181, ds: 2}
+  - {op: caption, text: "Cell 172 is marked by a circle"}
+  - {op: hold, frames: 24}
+  - {op: caption, text: "Check the proposal follows the membrane, then click the green check and its ? to accept it"}
+  - {op: autopoly, endpoint: $VIKING_CLIP_SEG_ENDPOINT, tls_name: $VIKING_CLIP_SEG_TLS_NAME, hold: 72, accept: 969475, accept_hold: 96}

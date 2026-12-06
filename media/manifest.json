@@ -2427,6 +2427,294 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Thirty consecutive TEM sections of RC1 shown one after another at the same place, three per second. The cell bodies and processes keep their places from section to section and change outline gradually, so each one can be followed through the stack. Captions in WebVTT.",
       "release_tag": "media-2026-12-06n"
+    },
+    "viking-clips/autopoly-accept.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\autopoly-accept.yaml",
+          "sha256": "9af791f104ac2d4eb965b9590cba5217f2b169aecc4cc3e2076280d631c24026"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "2ad268188c002c1e0d81eb976d68cf4c73e2220442fea6644997a04084debfd1",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 181, close in on cell C 172, marked by a circle. A proposed outline appears along its membrane with a green check, a red X and a grey eye button inside; then the proposal is replaced by the filled outline that accepting it saves. Nothing is saved. (VP9 WebM)",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/autopoly-accept.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\autopoly-accept.yaml",
+          "sha256": "9af791f104ac2d4eb965b9590cba5217f2b169aecc4cc3e2076280d631c24026"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "9629c06f2ca8c765fe6aac23e3177e1388dc8e59d0e71a40b639659133825ab6",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 181, close in on cell C 172, marked by a circle. A proposed outline appears along its membrane with a green check, a red X and a grey eye button inside; then the proposal is replaced by the filled outline that accepting it saves. Nothing is saved. (H.264 MP4)",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/autopoly-accept-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\autopoly-accept.yaml",
+          "sha256": "9af791f104ac2d4eb965b9590cba5217f2b169aecc4cc3e2076280d631c24026"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "97570bb87e7f83f7dc45416501f4334e58f90cac538fbcd8f3d732b0f2e14433",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 181, close in on cell C 172, marked by a circle. A proposed outline appears along its membrane with a green check, a red X and a grey eye button inside; then the proposal is replaced by the filled outline that accepting it saves. Nothing is saved. Last frame of the clip.",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/autopoly-accept.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\autopoly-accept.yaml",
+          "sha256": "9af791f104ac2d4eb965b9590cba5217f2b169aecc4cc3e2076280d631c24026"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "3fa3f4b307b5873a758757300e1656886da11fdc1f65bde04ba0ca9bd1895865",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 181, close in on cell C 172, marked by a circle. A proposed outline appears along its membrane with a green check, a red X and a grey eye button inside; then the proposal is replaced by the filled outline that accepting it saves. Nothing is saved. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/autopoly-proposals.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\autopoly-proposals.yaml",
+          "sha256": "bfd9bd429864bf4cea870a195c1139771637ec6f30dffd040cc03be8f4fb38d0"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "912fcd497747cde997f29a79741e0550cd7a3118feb6bc40d52631b1e5f8aa5a",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 181 with its annotations shown: several cells are marked only by circles. Proposed outlines appear over the circles, each along its cell's membrane in the cell's colour, with a green check, a red X and a grey eye button inside. Nothing is saved. (VP9 WebM)",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/autopoly-proposals.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\autopoly-proposals.yaml",
+          "sha256": "bfd9bd429864bf4cea870a195c1139771637ec6f30dffd040cc03be8f4fb38d0"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "fe137fb5cf1225e098025d6269d37080cc9566dd06bde2891e307754a32b4f6e",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 181 with its annotations shown: several cells are marked only by circles. Proposed outlines appear over the circles, each along its cell's membrane in the cell's colour, with a green check, a red X and a grey eye button inside. Nothing is saved. (H.264 MP4)",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/autopoly-proposals-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\autopoly-proposals.yaml",
+          "sha256": "bfd9bd429864bf4cea870a195c1139771637ec6f30dffd040cc03be8f4fb38d0"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "d760964e696fc7b95a9ba06cdeb167c27e800a2869c2daebd06e4586c5a8d524",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 181 with its annotations shown: several cells are marked only by circles. Proposed outlines appear over the circles, each along its cell's membrane in the cell's colour, with a green check, a red X and a grey eye button inside. Nothing is saved. Last frame of the clip.",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/autopoly-proposals.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\autopoly-proposals.yaml",
+          "sha256": "bfd9bd429864bf4cea870a195c1139771637ec6f30dffd040cc03be8f4fb38d0"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "cac00174026043d865781f10f92e5edfe66a9f87c3e7f3c687958d5931cb1cd2",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 181 with its annotations shown: several cells are marked only by circles. Proposed outlines appear over the circles, each along its cell's membrane in the cell's colour, with a green check, a red X and a grey eye button inside. Nothing is saved. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/pen-draw-outline.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\pen-draw-outline.yaml",
+          "sha256": "6c0aa9e46812e2e67488dad979cc37167cab57c670dc30c2678592e234e0c6e9"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "19fb923b4b025f0ed6f43ccb88cae5a07c58ec78d1194bdb7e64a934c4c2cb17",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round neurite that has no annotation. When the pen lifts, a column of round buttons appears on the right, one per favourite structure type plus New structure and Cancel; the Cell button is then highlighted and the new outline is previewed. Nothing is saved. (VP9 WebM)",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/pen-draw-outline.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\pen-draw-outline.yaml",
+          "sha256": "6c0aa9e46812e2e67488dad979cc37167cab57c670dc30c2678592e234e0c6e9"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "9206d3981b6ba3b8b9276930c9bd9ea52a3a6e48d98b73e772c14717b245f4a5",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round neurite that has no annotation. When the pen lifts, a column of round buttons appears on the right, one per favourite structure type plus New structure and Cancel; the Cell button is then highlighted and the new outline is previewed. Nothing is saved. (H.264 MP4)",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/pen-draw-outline-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\pen-draw-outline.yaml",
+          "sha256": "6c0aa9e46812e2e67488dad979cc37167cab57c670dc30c2678592e234e0c6e9"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "90b700baf7355c2b668e0423b630bf6470d219d3de77cacce171bfa217aabcf2",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round neurite that has no annotation. When the pen lifts, a column of round buttons appears on the right, one per favourite structure type plus New structure and Cancel; the Cell button is then highlighted and the new outline is previewed. Nothing is saved. Last frame of the clip.",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/pen-draw-outline.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\pen-draw-outline.yaml",
+          "sha256": "6c0aa9e46812e2e67488dad979cc37167cab57c670dc30c2678592e234e0c6e9"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "6a29f621f4989e6a9b14526e61d3ee86982f11e8d62d95a1e6ed019ccbb0b5d6",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round neurite that has no annotation. When the pen lifts, a column of round buttons appears on the right, one per favourite structure type plus New structure and Cancel; the Cell button is then highlighted and the new outline is previewed. Nothing is saved. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/resegment.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\resegment.yaml",
+          "sha256": "9f49626cae4b6343a0365f99a1855020cd8f0277ec84ef2062a984c835372a81"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "796da4f3eddf23c571f0a74f82e698664eaffda5fa8ee5e576e6dc4d7a60329a",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 181, the outline of Muller cell C 8887 with its annotations shown. A teal mask covers the outline, with the old outline dashed, and grows by 40 nm with a +40 nm label and check and X buttons beside it. After accepting, the mask dims while the server works; then the new outline SAM2 proposes is shown along the cell's membrane, and last it is filled as it looks once accepted. Nothing is saved. (VP9 WebM)",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/resegment.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\resegment.yaml",
+          "sha256": "9f49626cae4b6343a0365f99a1855020cd8f0277ec84ef2062a984c835372a81"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "ac6cafca055f623b9a6fb414339a79591ec3fcfecb2daaee2ac7c916d5ba71e7",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 181, the outline of Muller cell C 8887 with its annotations shown. A teal mask covers the outline, with the old outline dashed, and grows by 40 nm with a +40 nm label and check and X buttons beside it. After accepting, the mask dims while the server works; then the new outline SAM2 proposes is shown along the cell's membrane, and last it is filled as it looks once accepted. Nothing is saved. (H.264 MP4)",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/resegment-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\resegment.yaml",
+          "sha256": "9f49626cae4b6343a0365f99a1855020cd8f0277ec84ef2062a984c835372a81"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "79f09b9df7d3eabdb82d2521b4a3a975a2d0cd76cb37f48af084ad599b6ecb9b",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 181, the outline of Muller cell C 8887 with its annotations shown. A teal mask covers the outline, with the old outline dashed, and grows by 40 nm with a +40 nm label and check and X buttons beside it. After accepting, the mask dims while the server works; then the new outline SAM2 proposes is shown along the cell's membrane, and last it is filled as it looks once accepted. Nothing is saved. Last frame of the clip.",
+      "release_tag": "media-2026-12-06r"
+    },
+    "viking-clips/resegment.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\resegment.yaml",
+          "sha256": "9f49626cae4b6343a0365f99a1855020cd8f0277ec84ef2062a984c835372a81"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "0f2b7f4c"
+        }
+      ],
+      "output_sha256": "309369d3b38f9ea226042d56cebe4bafd672f2715d9c51eaad5409f928f24a12",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 181, the outline of Muller cell C 8887 with its annotations shown. A teal mask covers the outline, with the old outline dashed, and grows by 40 nm with a +40 nm label and check and X buttons beside it. After accepting, the mask dims while the server works; then the new outline SAM2 proposes is shown along the cell's membrane, and last it is filled as it looks once accepted. Nothing is saved. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06r"
     }
   }
 }
