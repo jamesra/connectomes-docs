@@ -34,7 +34,9 @@ paper (Anderson et al. 2011, *Molecular Vision*; listed in [Example volumes](exa
 
 ## Record in your methods
 
-Annotations change as tracing continues, so a count or network is only reproducible with these:
+Annotations change as tracing continues, so a count or network is only reproducible with these.
+[Make an analysis reproducible](../how-to/make-an-analysis-reproducible.md) saves the rows, dates and software
+versions for you.
 
 | Record | Where to find it |
 |---|---|

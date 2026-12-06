@@ -47,16 +47,17 @@ def cell_classes(structures: pd.DataFrame, min_cells: int) -> pd.Series:
 
 
 # [links]
-def matrix_links(min_cells: int = 15) -> tuple[pd.DataFrame, pd.DataFrame]:
+def matrix_links(min_cells: int = 15, fetch=get_all) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Every link between contacts on two different cells, oriented pre to post, with both cells' classes.
 
     Returns ``(links, children)``: ``children`` is every contact structure on a cell, with its class and whether a
     counted link touches it. A chemical synapse is a link between a ``PRE`` type and ``POST``, oriented by the types
     (not by the link's source and target, which a few links have the wrong way round); a gap junction is a link
-    between two ``GAP`` structures.
+    between two ``GAP`` structures. ``fetch`` reads one OData query (default: the live service); pass a saved
+    snapshot's reader from ``odata_snapshot.py`` to rebuild the same numbers offline.
     """
-    types = structure_types()
-    structures = pd.DataFrame(get_all("Structures", {"$select": "ID,ParentID,TypeID,Label"}),
+    types = structure_types(fetch)
+    structures = pd.DataFrame(fetch("Structures", {"$select": "ID,ParentID,TypeID,Label"}),
                               columns=["ID", "ParentID", "TypeID", "Label"]).set_index("ID")
     structures["Type"] = structures["TypeID"].map(types)
     classes = cell_classes(structures, min_cells)
@@ -64,7 +65,7 @@ def matrix_links(min_cells: int = 15) -> tuple[pd.DataFrame, pd.DataFrame]:
                           & structures["Type"].isin(PRE + [POST, GAP])][["ParentID", "Type"]]
     children = children.rename(columns={"ParentID": "Cell"})
     children["Class"] = children["Cell"].map(classes)
-    raw = pd.DataFrame(get_all("StructureLinks", {"$select": "SourceID,TargetID"}), columns=["SourceID", "TargetID"])
+    raw = pd.DataFrame(fetch("StructureLinks", {"$select": "SourceID,TargetID"}), columns=["SourceID", "TargetID"])
     raw = raw[raw["SourceID"].isin(children.index) & raw["TargetID"].isin(children.index)]
     a, b = children.loc[raw["SourceID"]].reset_index(), children.loc[raw["TargetID"]].reset_index()
     pre_first = a["Type"].isin(PRE) & (b["Type"] == POST)

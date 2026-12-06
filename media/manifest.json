@@ -3189,6 +3189,32 @@
       "data": "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.32)",
       "alt": "Left: the overlay image of section pair 696-695 at downsample 32, section 696 in magenta over section 695 in green. Where both sections have tissue the image is grey with a green tint and only small magenta and green fringes, so the membranes line up; a strip along the right and bottom edges is pure green, where only section 695 has tissue. Right: the difference image of the same pair, dark where the sections agree, with faint bright membrane lines, and bright in the strip only one section covers.",
       "release_tag": "media-2026-12-07d"
+    },
+    "synapse-density/rc1_RodBC_density.png": {
+      "script": "media/scripts/synapse_density.py",
+      "inputs": [
+        {
+          "path": "rc1_RodBC_density.csv (media/scripts/synapse_density.py, RC1 OData)",
+          "sha256": "85898eb93365f4bab250bca4b2a38bf5169ef4113a98033728a0dcec3e873b5b"
+        }
+      ],
+      "output_sha256": "0ab3c36cafffdd4c3249cd1ede65a907fea59da627a62de97d8c5154bf48dbf3",
+      "data": "RC1 public OData, every cell labelled RodBC, 2026-12-06 (python synapse_density.py --label RodBC --depth-range 0.6 1.2 --figure)",
+      "alt": "A scatter plot with one hollow circle per RC1 rod bipolar cell. The horizontal axis is the traced cable between IPL depths 0.6 and 1.2 in micrometres, from 0 to about 450; the vertical axis is the number of ribbon synapses on that cable, from 0 to about 40. The circles form two groups over the same range of cable, about 50 to 150 micrometres: an upper group with roughly 15 to 40 ribbons, and a lower group along the bottom with fewer than 10, many with none. A few cells with long cable and few ribbons sit to the right.",
+      "release_tag": "media-2026-12-07e"
+    },
+    "motifs/rc1_motif_RodBC_yACAi_RodBC_distance.png": {
+      "script": "media/scripts/motifs.py",
+      "inputs": [
+        {
+          "path": "rc1_motif_RodBC_yACAi_RodBC_synapses.csv (media/scripts/motifs.py, RC1 OData)",
+          "sha256": "c333614d4cbe6eec98756cb1c9c15a284bfd5101c950796e8dd4035ae89b265f"
+        }
+      ],
+      "output_sha256": "c7eb96215db531e052bb863ba03f721a82d22375bd707e1593dbf61283a29a8a",
+      "data": "RC1 public OData, all Structures and StructureLinks and the Locations of the contacts in the motif, 2026-12-06 (python motifs.py --motif RodBC \"yAC Ai\" RodBC --figure)",
+      "alt": "Two histograms stacked one above the other, sharing a logarithmic horizontal axis of distance in micrometres from 0.05 to about 300, with a dashed vertical line at 2 micrometres. Each counts RodBC to yAC Ai synapses. The top histogram, distance to the nearest yAC Ai synapse back onto the same rod bipolar cell, has one peak below 1 micrometre, almost all of it left of the dashed line, median 0.79 micrometres. The bottom histogram, distance to the nearest yAC Ai synapse onto another rod bipolar cell, lies almost entirely right of the line, spread from about 4 to 100 micrometres, median about 26 micrometres.",
+      "release_tag": "media-2026-12-07e"
     }
   }
 }

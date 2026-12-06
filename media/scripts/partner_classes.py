@@ -23,9 +23,12 @@ import pandas as pd
 from compare_cell_class import NETWORK_CHARS, chunks, class_cells, get_all
 
 
-def structure_types() -> dict[int, str]:
-    """Structure type names by ID, stripped of the padding the database stores."""
-    return {row["ID"]: row["Name"].strip() for row in get_all("StructureTypes", {"$select": "ID,Name"})}
+def structure_types(fetch=get_all) -> dict[int, str]:
+    """Structure type names by ID, stripped of the padding the database stores.
+
+    ``fetch`` reads one OData query; pass a saved snapshot's reader (``odata_snapshot.py``) to work offline.
+    """
+    return {row["ID"]: row["Name"].strip() for row in fetch("StructureTypes", {"$select": "ID,Name"})}
 
 
 def structures(ids: set[int], select: str) -> pd.DataFrame:

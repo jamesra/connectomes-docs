@@ -66,8 +66,14 @@ not need to program.
   and depth per contact type.
 - [Build a class-by-class connectivity matrix](../tutorials/build-a-connectivity-matrix.md): RC1's wiring, with how
   much of it is linked.
+- [Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md): contacts per µm,
+  with controls for incomplete tracing.
+- [Find reciprocal and serial motifs](../how-to/find-reciprocal-and-serial-motifs.md): loops such as rod bipolar →
+  AI amacrine → rod bipolar, and how far apart their synapses are.
 
 ## Publish
 
+- [Make an analysis reproducible](../how-to/make-an-analysis-reproducible.md): save the rows, dates and versions;
+  export to NetworkX or R; compare two dates.
 - [Cite the data and tools](../reference/cite-the-data-and-tools.md): papers to cite and what to record so your
   numbers can be reproduced.

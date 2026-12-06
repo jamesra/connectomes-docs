@@ -192,6 +192,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Registered vs corrected positions in exports | [Corrected positions in exports](../explanation/corrected-positions-in-exports.md) | new |
 | Viking image cache | [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md) | new |
 | Per-section mosaic, channels, references and contrast | [Make one section look different](../how-to/make-one-section-look-different.md) | new |
+| Synapse density along a cell | [Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md) | new; script `media/scripts/synapse_density.py` |
+| Reciprocal and serial motifs | [Find reciprocal and serial motifs](../how-to/find-reciprocal-and-serial-motifs.md) | new; script `media/scripts/motifs.py` |
+| Reproducible analyses, OData snapshots | [Make an analysis reproducible](../how-to/make-an-analysis-reproducible.md) | new; script `media/scripts/odata_snapshot.py` |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |
