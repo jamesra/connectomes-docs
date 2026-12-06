@@ -169,16 +169,12 @@ def place_tiles(mosaic_file: Path, tile_dir: Path, downsample: int,
     mosaic = Mosaic.LoadFromMosaicFile(str(mosaic_file))
     transforms = mosaic.ImageToTransform
     if origin is None:
-        corners = []
-        for name, transform in transforms.items():
-            h, w = np.asarray(Image.open(tile_dir / name)).shape[:2]
-            pts = np.array([[0, 0], [0, w], [h, 0], [h, w]], dtype=float) * downsample
-            corners.append(np.asarray(nornir_imageregistration.EnsureNumpyArray(transform.Transform(pts))))
-        allc = np.vstack(corners)
-        bounds = np.concatenate([allc.min(axis=0), allc.max(axis=0)])  # (minY, minX, maxY, maxX)
-        origin = (float(bounds[0]), float(bounds[1]))
-        shape = (int(np.ceil((bounds[2] - bounds[0]) / downsample)) + 1,
-                 int(np.ceil((bounds[3] - bounds[1]) / downsample)) + 1)
+        # Rigid (Stage, Translated) transforms carry no extent: give each its tile's size, then ask for the box.
+        mosaic.EnsureTransformsHaveMappedBoundingBoxes(1.0 / downsample, str(tile_dir))
+        min_y, min_x, max_y, max_x = mosaic.FixedBoundingBox.ToTuple()
+        origin = (float(min_y), float(min_x))
+        shape = (int(np.ceil((max_y - min_y) / downsample)) + 1,
+                 int(np.ceil((max_x - min_x) / downsample)) + 1)
     assert shape is not None
     images: dict[str, NDArray[np.float32]] = {}
     masks: dict[str, NDArray[np.bool_]] = {}

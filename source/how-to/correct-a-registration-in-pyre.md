@@ -112,6 +112,7 @@ This needs Pyre 1.8.16 or later. More: [Answer volume review questions](answer-r
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | The fix is ignored; no `Copy manual override stos file to output` line in the log | The file is not in the group's `Manual` folder, or its name differs from the pair's file. | Save it again as step 5. |
+| `Manual override <path> is ignored: StosGroup <group> uses Manual/<file name> for section pair <pair>` | The file in `Manual` is for the right pair but has another name (for example a filter or channel name from before a rename), so Nornir does not use it. The warning appears once per file per run. | Rename the file to the name in the message, or save the fix again as step 5. |
 | An older hand fix wins over a new one | A file in `Grid32\Manual` always wins. | Replace that file with the new fix. |
 | `Save STOS to another volume?` | The pair's images belong to a different volume than the folder you are saving to. | Cancel, and open the pair from this volume's group folder. |
 | `The STOS file does not exist or cannot be reached:` | A `pyre://open` link or a double-clicked file names a path this PC cannot reach. | Map the drive or use the network path. |

@@ -48,7 +48,8 @@ placed where the microscope stage recorded it (the `Stage` {term}`mosaic`). Tile
 tile, so little real signal is lost. The import does not stretch the contrast; that is set later on the assembled
 images.
 
-Re-running the import adds new sections and leaves imported ones alone.
+Re-running the import adds new sections and leaves imported ones alone. Import options (`-Sections`, `-CrushK`,
+`-NoCrush`) go after the two folders: [Run the TEM scripts](run-the-tem-scripts.md), import options.
 
 ## 2. Build each section's mosaic
 

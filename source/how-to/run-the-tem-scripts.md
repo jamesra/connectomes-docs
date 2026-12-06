@@ -8,6 +8,8 @@ sources:
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh"
   - "nornir:nornir-buildmanager/scripts/TEMBuildLegacy.sh"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh"
+  - "nornir:nornir-buildmanager/scripts/TEMAlign.cmd"
+  - "nornir:nornir-buildmanager/scripts/TEMBuild.cmd"
   - "nornir:nornir-buildmanager/scripts/_nornir_tem_common.sh"
   - "nornir:nornir-buildmanager/nornir_buildmanager/build.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
@@ -47,7 +49,9 @@ The scripts are on the `PATH` without `.sh`. Left out, a folder is asked for at 
 volume folder, the Python it uses, the compute library (`cupy` when a GPU is usable, else `numpy`) and the options,
 then starts.
 
-Outside the appliance, the same scripts are `nornir-buildmanager/scripts/<name>.sh` in a Nornir checkout.
+Outside the appliance, the same scripts are `nornir-buildmanager/scripts/<name>.sh` in a Nornir checkout. On Windows the
+`.cmd` versions (`TEMBuild.cmd`, `TEMAlign.cmd`) run the same stages and flags, one `nornir-build` call per stage
+(no `-start-at` or `-stop-after`).
 
 ## 2. Run part of a script
 
@@ -93,12 +97,16 @@ the same for both kinds.
 
 ## Import options
 
-`TEMImport` passes extra arguments as global options, not to the import, so import settings need `nornir-build`
-directly (volume folder first, then the capture folder):
+`TEMImport` sends its own `nornir-build` options (`-debug`, `-verbose`, `-lowpriority`/`-lp`, `-no-delete`,
+`-computational_library`, `-start-at`, `-stop-after`) to `nornir-build`, and every other option after the two folders
+to `ImportIDoc`:
 
 ```bash
-nornir-build ImportIDoc /storage4/Volumes/MyVolume /storage4/Captures/MyVolume -Sections 1-10
+TEMImport /storage4/Captures/MyVolume /storage4/Volumes/MyVolume -NoCrush -CameraBpp 14 -Sections 1-10
 ```
+
+`TEMBuild-import` takes no import options (its extra arguments go to `TEMBuild`); run `TEMImport` first, then
+`TEMBuild`.
 
 | Option | Default | Use |
 |---|---|---|
