@@ -10,7 +10,8 @@ sources:
   - "Viking:Documentation/source/server/architecture.rst"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql"
   - "Papers:19855814.pdf (Anderson et al. 2009, PLoS Biology: Viking viewer, section-space storage)"
-  - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision: one section at a time, circles, multi-user)"
+  - "Papers:21118201.pdf (Anderson et al. 2011, J Microsc: one slice at a time like a book, triangles for adjacent-slice annotations, circles, many concurrent users)"
+  - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision: RC1; point and radius of the largest circle that fits inside a cell)"
 ---
 
 # Viking: how annotators trace circuits
@@ -36,8 +37,8 @@ session needs depend on the screen, not on the size of the volume, and Viking wo
 connection.
 
 Annotators work one section at a time and page up and down through the stack, like the pages of a book. Annotations
-on the sections just above and below are drawn as guides, so a tracer sees where each process continues
-(Anderson et al. 2011).
+on the sections just above and below are drawn as guides (triangles in the original viewer), so a tracer sees where
+each process continues (Anderson et al. 2011, *J Microsc*).
 
 ## What an annotator records
 
@@ -47,7 +48,7 @@ Everything traced is stored as four kinds of record (details in
 - A **{term}`structure`** is one object: a cell, a synapse, a gap junction, an organelle. Each has a
   {term}`structure type`; each volume has its own list of types.
 - A **{term}`location`** marks where a structure is on one section: usually a circle, the largest that fits inside
-  the process (Anderson et al. 2011), or an outline, a line or a point.
+  the process (Anderson et al. 2011, *Mol Vis*), or an outline, a line or a point.
 - A **{term}`location link`** joins two locations of the same structure on different sections: the process
   continues across the cut. A cell's locations and links form its skeleton.
 - A synapse or gap junction is a **child structure** of the cell it sits on. A **{term}`structure link`** joins the
@@ -87,7 +88,7 @@ annotation service, and asks the segmentation service for outlines; anyone can q
 - **Identity** signs you in and lists the volumes you may open, with each volume's annotation service. Anonymous
   sessions can view but not annotate.
 - **The annotation service** reads and writes one database per volume. Many annotators trace the same volume at
-  once and see each other's work.
+  once and see each other's work (Anderson et al. 2011, *J Microsc*).
 - **{term}`OData`** serves the same database read-only, without an account, for export and analysis.
 
 Which server runs where, and the gRPC annotation server used by VikingAU, is on
@@ -134,5 +135,8 @@ The words are in the [Glossary](../reference/glossary.md).
 
 ## Citation
 
-Viking's design is described in Anderson JR et al. (2011) Exploring the retinal connectome. *Molecular Vision* 17:
-355-379 (PMID 21311605), and its viewer in Anderson JR et al. (2009) *PLoS Biology* 7(3): e1000074 (PMID 19855814).
+Viking's design is described in Anderson JR et al. (2011) The Viking viewer for connectomics: scalable multi-user
+annotation and summarization of large volume data sets. *Journal of Microscopy* 241: 13-28 (PMID 21118201). The
+RC1 volume, and the largest-circle annotation convention, are in Anderson JR et al. (2011) Exploring the retinal
+connectome. *Molecular Vision* 17: 355-379 (PMID 21311605). Section-space storage is in Anderson JR et al. (2009)
+*PLoS Biology* 7(3): e1000074 (PMID 19855814).

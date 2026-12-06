@@ -5,6 +5,7 @@ sources:
   - "connectomes-docs:media/scripts/viking_clips/runner.py"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures, Locations, StructureLinks, StructureTypes; children of cell 180; 2026-12-06)"
   - "Viking-Net4.8:ab14ad1c (record mode, Release build)"
+  - "Papers:32332119.pdf (Sigulinsky et al. 2020, J Neurosci: inhibitory AC input to ON CBC terminals; gap junction and adherens appearance; oblique gap junctions look like adherens)"
 ---
 
 # Recognise structures in the tissue
@@ -85,7 +86,8 @@ Look for small round vesicles gathered at a stretch of dark membrane, with no ri
 conventional synapse is harder to see than a ribbon synapse, so annotators confirm it on the sections above and
 below; this one runs along about 1 µm of membrane and is marked on twelve sections (228 to 239). Amacrine cells make only
 {term}`conventional synapse`s ([Lauritzen et al. 2013](https://doi.org/10.1002/cne.23244)); most are inhibitory, so
-this one is feedback onto the bipolar cell's own output terminal.
+this is inhibitory input onto cell 180's axon terminal
+([Sigulinsky et al. 2020](https://pubmed.ncbi.nlm.nih.gov/32332119/)).
 
 ## BC conventional synapse
 
@@ -124,8 +126,8 @@ choosing this type.
 ````
 
 Ribbon cluster 133046 in cell 180, section 231 (location 1318595). Look for dark ribbon material inside the
-terminal, not standing on the membrane and with no partner across it. RC1's note for this type reads "Transport":
-ribbon material on its way to or from a release site. It is not a synapse and has no link, so marking it keeps it
+terminal, not standing on the membrane and with no partner across it. RC1's note for this type reads "Transport",
+so it is presumably ribbon material in transport, not at a release site. It is not a synapse and has no link, so marking it keeps it
 from being counted as one.
 
 ## Gap junction
@@ -133,7 +135,7 @@ from being counted as one.
 ````{container} structure-pair
 
 ```{image} ../_static/figures/structure-gallery/gap-junction-tissue.jpg
-:alt: Electron micrograph, RC1 section 255: two neighbouring processes whose membranes run straight, parallel and very close for a short stretch, darker than the membranes around them.
+:alt: Electron micrograph, RC1 section 255: two neighbouring processes whose membranes merge for a short stretch into one dark band, darker than the membranes around them, with no visible space between the cells.
 :target: ../_static/figures/structure-gallery/gap-junction-tissue.jpg
 ```
 
@@ -143,18 +145,19 @@ from being counted as one.
 ```
 ````
 
-Gap junction 16167 on cell 180 and 16166 on AII amacrine cell 6169, section 255 (location 299908). Look for two
-membranes that run straight and parallel, almost touching, with no vesicles gathered on either side. A
-{term}`gap junction` couples the two cells electrically, both ways; AII amacrine cells pass rod signals into ON cone
-bipolar cells such as cell 180 this way ([Sigulinsky et al. 2020](https://pubmed.ncbi.nlm.nih.gov/32332119/)). A gap
-junction is seen only where it is cut straight across, so it often shows on fewer sections than the contact.
+Gap junction 16167 on cell 180 and 16166 on AII amacrine cell 6169, section 255 (location 299908). Look for a short
+stretch where the two membranes merge into one thin, electron-dense band with no visible extracellular space between
+the cells, and no vesicles gathered on either side. A {term}`gap junction` couples the two cells electrically, both
+ways; AII amacrine cells pass rod signals into ON cone bipolar cells such as cell 180 this way. Cut at a slant, a gap
+junction looks like an adherens junction, so it is confirmed only where it is cut straight across
+([Sigulinsky et al. 2020](https://pubmed.ncbi.nlm.nih.gov/32332119/)).
 
 ## Adherens
 
 ````{container} structure-pair
 
 ```{image} ../_static/figures/structure-gallery/adherens-tissue.jpg
-:alt: Electron micrograph, RC1 section 300: two processes joined by a short, symmetric patch of dense material on both membranes, with a slightly widened gap between them and no vesicles gathered at it.
+:alt: Electron micrograph, RC1 section 300: two processes joined by a short patch of feathery dense material on their membranes, with an even, dark extracellular gap between them and no vesicles gathered at it.
 :target: ../_static/figures/structure-gallery/adherens-tissue.jpg
 ```
 
@@ -164,8 +167,10 @@ junction is seen only where it is cut straight across, so it often shows on fewe
 ```
 ````
 
-Adherens 95288 on cell 180 and 95289 on cell 6169, section 300 (location 1063611). Look for dense material on both
-membranes equally, with no vesicles and a gap wider than a gap junction's. An adherens junction holds the two cells
+Adherens 95288 on cell 180 and 95289 on cell 6169, section 300 (location 1063611). Look for feathery densities on
+the membranes, of variable thickness and symmetry, with no vesicles, and an extracellular gap between them that is
+wider, more uniform and darker than the space around the contact
+([Sigulinsky et al. 2020](https://pubmed.ncbi.nlm.nih.gov/32332119/)). An adherens junction holds the two cells
 together; it carries no signal. Marking it apart from synapses and gap junctions keeps such contacts out of the
 signal paths in an exported network.
 

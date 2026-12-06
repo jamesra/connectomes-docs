@@ -2,9 +2,9 @@
 #   D:\src\git\nornir\venv\pyre314\Scripts\python.exe media\scripts\anim_brute_force.py --out-dir <dir> --manifest-snippet <file.json>
 """Animation "Brute force: the rotation search", from Nornir's own scorer on real test data.
 
-Nornir's slice-to-slice brute force (``nornir_imageregistration.stos_brute``, method ``BruteForce``, the pipeline
-default) registers one section onto its neighbour on blob-filtered images. For each candidate angle (0-358 degrees in
-2 degree steps when no range is given) it rotates the moving section, finds the best shift by masked normalized
+Nornir's slice-to-slice brute force (``nornir_imageregistration.stos_brute``, method BruteForce
+(``-Method BruteForce``; the pipeline default is ``LogPolar``)) registers one section onto its neighbour on
+blob-filtered images. For each candidate angle (0-356 degrees in 2 degree steps when no range is given) it rotates the moving section, finds the best shift by masked normalized
 cross-correlation, and scores the pose by the significance of that peak (``_MaskedPoseScorer.score``). The best
 angle is then refined in finer steps, together with the scale, and the flipped section is tried too
 (``SliceToSliceRigidRegistration``).

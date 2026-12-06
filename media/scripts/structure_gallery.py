@@ -97,13 +97,14 @@ EXAMPLES: list[Example] = [
             "The same view with Viking's annotations: an orange disc labelled RibCl 133046 on the clump, inside the "
             "disc of cell 180 (CBb6)."),
     Example("gap-junction", 16167, 299908, 255, 1.0,
-            "Electron micrograph, RC1 section 255: two neighbouring processes whose membranes run straight, parallel "
-            "and very close for a short stretch, darker than the membranes around them.",
+            "Electron micrograph, RC1 section 255: two neighbouring processes whose membranes merge for a short "
+            "stretch into one dark band, darker than the membranes around them, with no visible space between the "
+            "cells.",
             "The same view with Viking's annotations: gap junction G 16167 on cell 180 and G 16166 on cell 6169, an "
             "AII amacrine cell, drawn as a short bar along the contact."),
     Example("adherens", 95288, 1063611, 300, 1.0,
-            "Electron micrograph, RC1 section 300: two processes joined by a short, symmetric patch of dense material "
-            "on both membranes, with a slightly widened gap between them and no vesicles gathered at it.",
+            "Electron micrograph, RC1 section 300: two processes joined by a short patch of feathery dense material on "
+            "their membranes, with an even, dark extracellular gap between them and no vesicles gathered at it.",
             "The same view with Viking's annotations: adherens A 95288 on cell 180 and A 95289 on cell 6169, an AII "
             "amacrine cell, drawn as a short bar with blue ends along the contact."),
 ]

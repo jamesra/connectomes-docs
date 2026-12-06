@@ -22,7 +22,9 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/VolumePositionUpdateJob.cs"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(), Structures(180), Structures(844), Locations, LocationLinks, StructureLinks, StructureSpatialCaches; 2026-12-05)"
   - "Papers:19855814.pdf (Anderson et al. 2009, PLoS Biology)"
-  - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision)"
+  - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision: point and radius of the largest circle that fits inside a cell)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationLinkView.cs (IsValidLocationLinkTarget: same structure, different section)"
+  - "RC1 OData:StructureLinks 95289 -> 95288 (adherens, Bidirectional true; 2026-12-06)"
 ---
 
 # Annotation records
@@ -89,7 +91,7 @@ One RC1 record, location 6735 of cell 180 (shapes shortened):
 | `TypeCode` | Shape |
 |---|---|
 | 0 | Point |
-| 1 | Circle; for a cell process, the largest circle that fits inside it on that section (Anderson et al. 2011) |
+| 1 | Circle; for a cell process, the largest circle that fits inside it on that section (Anderson et al. 2011, *Mol Vis*) |
 | 3 | Polyline with a width |
 | 4 | Polygon (outline) |
 | 5 | Open curve: a smoothed line with a width (synapse 844) |
@@ -105,7 +107,7 @@ Type 2 (ellipse) is defined but not used.
 
 | Field | Meaning |
 |---|---|
-| `A`, `B` | The two location IDs, by convention `A` < `B`. The link has no direction. Both locations belong to the same structure and lie on different sections. |
+| `A`, `B` | The two location IDs, by convention `A` < `B`. The link has no direction. Viking links only two locations of the same structure on different sections; the database itself checks only that `A` ≠ `B`. |
 
 (records-structure-links)=
 ## Structure links
@@ -116,7 +118,7 @@ Type 2 (ellipse) is defined but not used.
 |---|---|
 | `SourceID` | For a chemical synapse, the presynaptic structure (synapse 844). |
 | `TargetID` | For a chemical synapse, the postsynaptic structure (postsynapse 95383). |
-| `Bidirectional` | True for a gap junction (source and target then carry no meaning); false for a chemical synapse. |
+| `Bidirectional` | True for an undirected contact such as a gap junction or an adherens junction (source and target then carry no meaning); false for a chemical synapse. |
 | `Tags` | Attributes as XML. |
 
 The database refuses a second link in the opposite direction between the same two structures. Which types are linked,

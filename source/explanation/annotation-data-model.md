@@ -22,7 +22,9 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/VolumePositionUpdateJob.cs"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(), Structures(180), Structures(844), Locations, LocationLinks, StructureLinks, StructureSpatialCaches; 2026-12-05)"
   - "Papers:19855814.pdf (Anderson et al. 2009, PLoS Biology)"
-  - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision)"
+  - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision: point and radius of the largest circle that fits inside a cell)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationLinkView.cs (IsValidLocationLinkTarget: same structure, different section)"
+  - "RC1 OData:StructureLinks 95289 -> 95288 (adherens, Bidirectional true; 2026-12-06)"
 ---
 
 # How annotations are stored
@@ -57,14 +59,15 @@ Its shape is the set of its locations. Fields: [Structures](../reference/annotat
 
 A location is one shape on one {term}`section` that marks where a structure is: a point, a circle, a line with a
 width, or an outline. For a cell process the usual mark is a circle, the largest circle that fits inside the process
-on that section (Anderson et al. 2011). The shape is stored in the section's own coordinates, and a copy in volume
-coordinates is kept beside it (see [Mosaic space and volume space](#mosaic-space-and-volume-space)). Fields and shape
-codes: [Locations](../reference/annotation-records.md#records-locations).
+on that section (Anderson et al. 2011, *Mol Vis*). The shape is stored in the section's own coordinates, and a copy
+in volume coordinates is kept beside it (see [Mosaic space and volume space](#mosaic-space-and-volume-space)). Fields
+and shape codes: [Locations](../reference/annotation-records.md#records-locations).
 
 ## Location links
 
 A location link joins two locations of the same structure on different sections and says the process continues
-across the cut. It has no direction. Viking refuses a link between two locations on the same section.
+across the cut. It has no direction. Viking links only two locations of the same structure on different sections;
+the database itself checks only that the two locations differ, so data written by other tools may break the rule.
 
 Location 6735 (section 2) is linked to 6747 (section 1) and 5520 (section 3). A location with three or more links is
 a branch point. A location with fewer than two links and none of the end marks (`Terminal`, `OffEdge`,
@@ -82,7 +85,8 @@ A structure link joins two different structures; it makes the circuit.
 - **Chemical synapse:** one-way, from the presynaptic structure (source) to the postsynaptic one (target). Synapse
   844 (Ribbon Synapse, parent cell 180) links to 95383 (Postsynapse, parent cell 95382): cell 180 is presynaptic to
   cell 95382.
-- **Gap junction:** bidirectional; source and target carry no meaning.
+- **Gap junction, adherens junction:** bidirectional; source and target carry no meaning. Adherens 95289 (cell 6169)
+  links to 95288 (cell 180) this way.
 
 Structure links join the child structures, not the cells. To get the cell-to-cell circuit, follow each end's
 `ParentID` to its cell. Fields: [Structure links](../reference/annotation-records.md#records-structure-links). Which
@@ -137,9 +141,11 @@ d = sqrt( ((VolumeX_A - VolumeX_B)^2 + (VolumeY_A - VolumeY_B)^2) * xy^2  +  ((Z
 
 with `xy` = 2.176 nm and `z` = 70 nm on RC1. From 6747 to 6735: 124.0 px is 269.8 nm in the plane, plus 70 nm in
 depth, so 278.8 nm. Sum `d` over a path for a process length. Use the real section difference: it is more than 1
-where a link skips sections. For lines, take the centre from `VolumeShape`, since `X`, `Y` are 0.
+where a link skips sections. For lines `X`, `Y` are 0, but `VolumeX`, `VolumeY` hold the centre of the line's
+bounding box, so the formula still works.
 
-**Circles are not cross-sections.** A circle is the largest circle that fits in the process (Anderson et al. 2011).
+**Circles are not cross-sections.** A circle is the largest circle that fits in the process (Anderson et al. 2011,
+*Mol Vis*).
 Its radius estimates the process's thickness; πr² underestimates its cross-sectional area. Radii are in mosaic
 pixels; for volume-space work take the radius from `VolumeShape`.
 

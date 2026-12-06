@@ -1167,7 +1167,7 @@
       ],
       "output_sha256": "a9ab33e242f011cfa84e533570c1314ea1d58759d9830da6e4f7526d65245de5",
       "data": "RC1 public OData, cell 410, 2026-12-06 (python media/scripts/cell_network_json.py --cell 410 --work <tmp> --json source/_static/interactive/rc1_cell410_network.json --png <media>/cell-network/rc1_cell410_partners.png)",
-      "alt": "Cell 410 (AII amacrine) in the middle, its partner cells grouped by class around it. Above: 12 rod bipolar cells (95 ribbon synapses onto cell 410, solid arrows) and 189 other amacrine cells (187 conventional synapses onto it, 9 from it, dashed arrows). Beside it: 8 AII amacrine cells (76 gap junctions) and 15 ON cone bipolar cells (41 gap junctions), dotted lines without arrows. Below: 11 OFF cone bipolar cells (25 conventional synapses from cell 410, 13 ribbon synapses onto it) and 23 cells of other or no class. A legend names each line style.",
+      "alt": "Cell 410 (AII amacrine) in the middle, its partner cells grouped by class around it. Above: 12 rod bipolar cells (95 ribbon synapses onto cell 410, 1 BC conventional synapse onto cell 410, 1 conventional synapse from cell 410); 189 other amacrine cells (187 conventional synapses onto cell 410, 9 conventional synapses from cell 410). Beside it: 8 AII amacrine cells (76 gap junctions); 15 ON cone bipolar cells (41 gap junctions, 1 ribbon synapse onto cell 410). Below: 11 OFF cone bipolar cells (25 conventional synapses from cell 410, 13 ribbon synapses onto cell 410); 23 cells of other or no class (22 conventional synapses from cell 410, 2 gap junctions, 2 ribbon synapses onto cell 410). Lines: ribbon synapse, solid lines with arrows; conventional synapse, dashed lines with arrows; BC conventional synapse, dash-dot lines with arrows; gap junction, dotted lines without arrows. Not drawn: 59 other contacts that are not synapses (55 adherens, 2 peri GJ adherens, 2 unknown). A legend names each line style.",
       "release_tag": "media-2026-12-06h"
     },
     "viking-clips/go-to-a-position.webm": {
@@ -1725,7 +1725,7 @@
       ],
       "output_sha256": "3fb6c513e6eeeb6d019163824f60e19331fc013d7baca4b7da664ee01989998f",
       "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 16167, location 299908, section 255",
-      "alt": "Electron micrograph, RC1 section 255: two neighbouring processes whose membranes run straight, parallel and very close for a short stretch, darker than the membranes around them.",
+      "alt": "Electron micrograph, RC1 section 255: two neighbouring processes whose membranes merge for a short stretch into one dark band, darker than the membranes around them, with no visible space between the cells.",
       "release_tag": "media-2026-12-06j"
     },
     "structure-gallery/gap-junction-annotated.jpg": {
@@ -1761,7 +1761,7 @@
       ],
       "output_sha256": "951acaf5174aab47d7086f2e5fc6b5c3d796253032a26d971c80dcd29d303226",
       "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 95288, location 1063611, section 300",
-      "alt": "Electron micrograph, RC1 section 300: two processes joined by a short, symmetric patch of dense material on both membranes, with a slightly widened gap between them and no vesicles gathered at it.",
+      "alt": "Electron micrograph, RC1 section 300: two processes joined by a short patch of feathery dense material on their membranes, with an even, dark extracellular gap between them and no vesicles gathered at it.",
       "release_tag": "media-2026-12-06j"
     },
     "structure-gallery/adherens-annotated.jpg": {

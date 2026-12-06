@@ -11,7 +11,9 @@ Reads RC1's public, read-only OData service (no account):
 * one annotation point per partner: ``Locations?$filter=ParentID in (...)`` on the partner's side of one contact.
 
 Partners are grouped by class label as in the intro movie (``intro_analysis_animation.partner_group``). Contacts
-that are not synapses or gap junctions (adherens, touch, unknown) are left out.
+that are not synapses or gap junctions (adherens, touch, unknown) are left out of the explorer and the still, but
+counted in ``other_contacts``. The JSON's ``alt`` is the still's alt text and summary, built from the data
+(``alt_text``); copy it into the still's manifest entry. The page's own alt text carries no counts.
 
 Usage::
 
@@ -103,6 +105,10 @@ def build(cell_id: int, cell_label: str, work: Path) -> dict:
     """The explorer's data for one cell."""
     links = synapse_links(cell_id, work)
     cell_label = cell_label or str(pd.read_csv(work / f"rc1_cell{cell_id}_children.csv")["CellLabel"].iloc[0])
+    # Contacts the explorer leaves out, by the type the annotators recorded (Adherens, Touch, ...), for the alt text.
+    other = links[links["LinkType"] == OTHER]
+    other_types = other["ChildType"].where(other["ChildType"] != "Postsynapse", other["PartnerChildType"])
+    other_contacts = {str(k): int(n) for k, n in other_types.fillna("Unknown").value_counts().items()}
     links = links[links["LinkType"] != OTHER].copy()
     links["Type"] = [type_key(t, d) for t, d in zip(links["LinkType"], links["Direction"], strict=True)]
     order = {key: i for i, (key, *_) in enumerate(TYPES)}
@@ -129,7 +135,7 @@ def build(cell_id: int, cell_label: str, work: Path) -> dict:
     partners.sort(key=lambda p: (-sum(p["contacts"].values()), p["id"]))
     used = {k for p in partners for k in p["contacts"]}
     cell = f"cell {cell_id}"
-    return {
+    data = {
         "volume": "RC1",
         "cell": {"id": cell_id, "label": cell_label},
         "date": datetime.date.today().isoformat(),
@@ -139,7 +145,71 @@ def build(cell_id: int, cell_label: str, work: Path) -> dict:
                    "words": words.format(cell=cell)} for k, name, d, style, words in TYPES if k in used],
         "groups": [{"key": k, "name": name, "slot": slot} for k, name, slot in GROUPS],
         "partners": partners,
+        "other_contacts": other_contacts,
     }
+    data["alt"] = alt_text(data)
+    return data
+
+
+#: Where each partner group's slot sits in the still, in words.
+SLOT_WORDS = {"top": "Above", "middle": "Beside it", "bottom": "Below"}
+#: How each line style looks, in words.
+STYLE_WORDS = {"solid": "solid", "dashed": "dashed", "dashdot": "dash-dot", "dotted": "dotted"}
+
+
+def plural_words(words: str, n: int) -> str:
+    """'ribbon synapse onto cell 410' with n in front, the noun made plural when n is not 1."""
+    if n != 1:
+        for noun in ("synapse", "junction"):
+            if noun in words:
+                words = words.replace(noun, noun + "s", 1)
+                break
+    return f"{n} {words}"
+
+
+def group_cells(name: str, n: int) -> str:
+    """'12 rod bipolar cells', '8 AII amacrine cells', '23 cells of other or no class'."""
+    cells = "cell" if n == 1 else "cells"
+    if name.startswith("Other or no"):
+        return f"{n} {cells} of {name[0].lower() + name[1:]}"
+    first, _, rest = name.partition(" ")
+    first = first if first.isupper() else first.lower()  # keep AII, ON, OFF
+    return f"{n} {first} {rest} {cells}".replace("  ", " ")
+
+
+def alt_text(data: dict) -> str:
+    """The still's alt text and the explorer's summary, from the data: every count is computed, none typed by hand.
+
+    Lists each group's cells and contacts, the line style of each contact type, and the contacts the figure leaves
+    out (adherens, touch, unknown, ...), so the text accounts for every link of the cell.
+    """
+    cell, types = data["cell"], {t["key"]: t for t in data["types"]}
+    name = "AII amacrine" if "Aii" in cell["label"] else cell["label"]
+    parts = [f"Cell {cell['id']} ({name}) in the middle, its partner cells grouped by class around it."]
+    groups = summary(data)
+    for row in ("top", "middle", "bottom"):
+        items = []
+        for g in groups.values():
+            if not g["cells"] or not g["slot"].startswith(row):
+                continue
+            keys = sorted(g["links"], key=lambda k: (-g["links"][k], k))
+            contacts = ", ".join(plural_words(types[k]["words"], g["links"][k]) for k in keys)
+            items.append(f"{group_cells(g['name'], g['cells'])} ({contacts})")
+        if items:
+            parts.append(f"{SLOT_WORDS[row]}: " + "; ".join(items) + ".")
+    styles: dict[str, str] = {}
+    for t in data["types"]:
+        styles.setdefault(t["name"], f"{STYLE_WORDS[t['style']]} lines"
+                          + (" without arrows" if t["direction"] == "both" else " with arrows"))
+    parts.append("Lines: " + "; ".join(f"{n}, {s}" for n, s in styles.items()) + ".")
+    other = data.get("other_contacts") or {}
+    if other:
+        total = sum(other.values())
+        listed = ", ".join(f"{n} {' '.join(w if w.isupper() else w.lower() for w in k.split())}"
+                           for k, n in sorted(other.items(), key=lambda kv: (-kv[1], kv[0])))
+        parts.append(f"Not drawn: {total} other contact{'s' if total != 1 else ''} that are not synapses ({listed}).")
+    parts.append("A legend names each line style.")
+    return " ".join(parts)
 
 
 def summary(data: dict) -> dict[str, dict]:
@@ -237,6 +307,7 @@ def main() -> None:
     for name, g in summary(data).items():
         print(f"{name}: {g['cells']} cells, {g['links']}")
     print(f"{len(data['partners'])} partners, {sum(sum(q['contacts'].values()) for q in data['partners'])} links")
+    print(f"alt: {data['alt']}")
     for f in (args.json, args.png):
         print(f"Wrote {f} ({f.stat().st_size} bytes, sha256 {hashlib.sha256(f.read_bytes()).hexdigest()})")
 

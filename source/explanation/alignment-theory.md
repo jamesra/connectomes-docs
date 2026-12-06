@@ -7,6 +7,7 @@ sources:
   - "nornir:nornir-imageregistration/nornir_imageregistration/blob_filter.py"
   - "nornir:nornir-imageregistration/nornir_imageregistration/stos_brute.py"
   - "nornir:nornir-imageregistration/nornir_imageregistration/local_distortion_correction.py"
+  - "nornir:nornir-imageregistration/nornir_imageregistration/refine_shared/finalize.py (unlock_stale_finalized)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
   - "connectomes-docs:media/scripts/anim_brute_force.py"
   - "connectomes-docs:media/scripts/anim_grid_refine.py"
@@ -109,9 +110,10 @@ magnitudes, in log-polar form, estimates the rotation and a small change of scal
 the shift at each candidate angle, and the rotation, scale and shift with the most significant peak win. The result
 is a {term}`slice-to-slice transform`: the {term}`mapped section` is warped onto the {term}`control section`.
 
-When the log-polar estimate is unsure, Nornir falls back to scoring angles one at a time (`AlignSections -Method
-BruteForce` always does): it turns the mapped section through each angle, finds the best shift, and scores that pose
-by masked cross-correlation.
+When the log-polar estimate is unsure, Nornir falls back to scoring angles one at a time: it turns the mapped section
+through each angle within up to ±45° of the log-polar estimate (a narrower window the surer the estimate), finds the
+best shift, and scores that pose by masked cross-correlation. `AlignSections -Method BruteForce` skips the log-polar
+estimate and scores the full circle in 2° steps.
 
 ```{raw} html
 <video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/nornir-algorithms/brute-force-still.png">
@@ -136,7 +138,8 @@ by hand in {term}`Pyre` before the grid refinements are trusted.
 
 Grid refinement then lays a {term}`grid` of points over the pair and measures a local offset at each point, first at
 downsample 32 and then at 16 in the lab script. Each pass builds a new mesh transform from the offsets it trusts and
-locks points that stop moving; the next pass measures only the rest.
+locks points that stop moving; the next pass mostly measures the rest (a locked point that no longer agrees with the
+new transform is unlocked and measured again).
 
 ```{raw} html
 <video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/nornir-algorithms/grid-refine-still.png">
@@ -148,7 +151,8 @@ locks points that stop moving; the next pass measures only the rest.
 ```
 
 Grid refinement on real sections: each point is pulled by its own local match until membranes line up, so a neurite
-traced across the pair stays on the same cell. Nornir test data, RC2 sections 693 and 694, downsample 8.
+traced across the pair stays on the same cell. Nornir test data, RC2 sections 693 and 694, downsample 8: finer than
+the pipeline's 32 and 16, so the membranes show.
 
 Text version of the movie: sections 693 (magenta) and 694 (green) are overlaid after brute force; gray means they
 agree. A 5 by 5 grid of points appears, each with an arrow for how far its patch must move. The section warps so each

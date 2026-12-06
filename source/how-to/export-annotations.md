@@ -72,7 +72,7 @@ for example a ribbon synapse on the bipolar cell to the postsynaptic density on 
 | Column | Meaning |
 |---|---|
 | `ChildID`, `ChildType` | The child on this cell |
-| `Direction` | `out` (this cell is presynaptic), `in` (postsynaptic) or `bidirectional` (gap junction) |
+| `Direction` | `out` (this cell is presynaptic), `in` (postsynaptic) or `bidirectional` (undirected contacts: gap junction, adherens) |
 | `PartnerChildID`, `PartnerChildType` | The structure at the other end of the link |
 | `PartnerCellID`, `PartnerCellLabel` | The cell the partner belongs to; the label is empty for unclassified cells |
 
