@@ -18,8 +18,9 @@ when the timeout passes.
 
 ## Which Viking
 
-1. `--viking <path>`, else `VIKING_EXE`: used even below 1.2.157, with a warning (dev builds such as
-   `D:\src\git\Viking-Net4.8\Clients\Viking\Viking\bin\Debug\net48\Viking.exe`).
+1. `--viking <path>`, else `VIKING_EXE`: used even below 1.2.157, with a warning. Record from a clean **Release**
+   build (snapshots in `D:\Docker\Data\connectomes-docs\viking-release\<sha>\`): Debug builds draw overlays users
+   never see, such as the segmentation mask fill.
 2. Viking Test, `%LOCALAPPDATA%\VikingTest\current\Viking.exe`, if 1.2.157 or later.
 3. Viking, `%LOCALAPPDATA%\Viking\current\Viking.exe`, if 1.2.157 or later.
 
