@@ -42,3 +42,12 @@ notfound_urls_prefix = "/"
 
 # sitemap.xml at the site root (html_baseurl is the host); no language/version prefix in the URLs.
 sitemap_url_scheme = "{link}"
+
+# linkcheck: these hosts answer automated requests with 403 (bot blocking), not because the page is gone.
+linkcheck_ignore = [
+    r"https://pubmed\.ncbi\.nlm\.nih\.gov/.*",
+    r"https://doi\.org/10\.1002/.*",
+    r"https://doi\.org/10\.1523/.*",
+    r"https?://marclab\.org/.*",
+    r"https://tulip\.labri\.fr/.*",
+]

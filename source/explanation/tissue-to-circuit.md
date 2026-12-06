@@ -56,5 +56,5 @@ total 16.5 TB at about 2 nm per pixel. See [Example volumes](../reference/exampl
 |---|---|
 | Build a volume with Nornir | [Build a volume](../how-to/build-a-volume.md) |
 | Theory of mosaicking and registration | [Alignment theory](alignment-theory.md) |
-| Trace in Viking | [Viking usage](https://github.com/jamesra/Viking/blob/dev/Documentation/source/Client/useage.rst) |
-| Export annotations | [Export through OData](https://github.com/jamesra/Viking/blob/dev/Documentation/source/export/odata.rst) |
+| Trace in Viking | [Your first Viking session](../tutorials/first-viking-session.md), [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md) |
+| Export annotations | [Export annotations](../how-to/export-annotations.md) |
