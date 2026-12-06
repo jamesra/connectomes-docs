@@ -160,6 +160,9 @@ def run_viking(exe: Path, clip_json: Path, out_dir: Path, timeout: int) -> None:
     error_txt = out_dir / "error.txt"
     if error_txt.is_file():
         err += "\n" + error_txt.read_text(encoding="utf-8", errors="replace")
+    if proc.returncode == 4:
+        raise SystemExit("Viking exited 4: another record-mode Viking is running on this computer. Wait for it to "
+                         "finish (or ask its owner), then run again; not retrying.")
     if proc.returncode != 0:
         meaning = {2: "bad arguments or clip", 3: "sign-in, volume or step failed"}.get(proc.returncode, "")
         raise SystemExit(f"Viking exited {proc.returncode} ({meaning}) for {clip_json.name}:\n{err.strip()[-2000:]}")
@@ -272,6 +275,8 @@ def main() -> None:
     p.add_argument("--work", type=Path, default=Path(os.environ.get("TEMP", ".")) / "viking-clips-work")
     p.add_argument("--viking", type=Path, default=None, help="Viking.exe (default: $VIKING_EXE, then Viking Test, then Viking, "
                    "installed builds only from 1.2.157)")
+    p.add_argument("--viking-commit", default="", help="Viking source commit to record when the build's ProductVersion "
+                   "lacks or has a stale one")
     p.add_argument("--manifest-snippet", type=Path, default=None, help="also write the entries to this JSON file")
     args = p.parse_args()
 
@@ -283,7 +288,7 @@ def main() -> None:
             raise SystemExit(f"no such clip: {', '.join(sorted(missing))}")
     exe = choose_viking_exe(args.viking)
     numbers, product = file_version(exe)
-    commit = product.partition("+")[2][:8]
+    commit = args.viking_commit[:8] or product.partition("+")[2][:8]
     viking = {"path": str(exe), "version": version_text(numbers), "commit": commit}
     print(f"Viking {viking['version']} ({commit or 'commit unknown'}) at {exe}", file=sys.stderr)
     ffmpeg = find_ffmpeg()

@@ -8,7 +8,7 @@ Record mode shipped in Viking-Net4.8 d036864a (Viking 1.2.157). Viking signs in 
 account itself, keeps every window off screen, performs the steps, renders every viewer frame to
 `<dir>\frames\frame_000001.png`, `frame_000002.png`, ... (1-based, six digits, the clip's size), writes
 `<dir>\steps.json` and exits 0.
-Exit codes: 0 ok, 2 bad arguments or clip, 3 sign-in, volume or step failed (reason on stderr and in
+Exit codes: 0 ok, 2 bad arguments or clip, 3 sign-in, volume or step failed, 4 another record-mode Viking is running on this computer (reason on stderr and in
 `<dir>\error.txt`). Before each frame is written Viking waits until the visible tiles are textures and the view's
 annotations have arrived (at most 60 s per frame, then exit 3).
 

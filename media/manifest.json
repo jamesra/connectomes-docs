@@ -621,13 +621,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "707fd314"
+          "commit": "cf1d3a6a"
         }
       ],
-      "output_sha256": "a77f03ba13bb5925c23fd7f9e8348e1b7d788c023c4bd6f0f655776b64429221",
+      "output_sha256": "1f5c5caa430f9f4177e04e03a1ff0d313c18e578a674cdc7ba203726ce15dfb0",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: Viking opening the RC1 volume at one location of a labelled cell, then zooming in to the membranes. (VP9 WebM)",
-      "release_tag": "media-2026-12-05c"
+      "release_tag": "media-2026-12-05d"
     },
     "viking-clips/open-rc1.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -639,13 +639,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "707fd314"
+          "commit": "cf1d3a6a"
         }
       ],
-      "output_sha256": "571914af2ce8fcabcb71864c504705199796d69e87233de79f4c788277a3527a",
+      "output_sha256": "9e1dd6cc0a08c9b4c228faa8eb1eeebcb65887d2687bfc1448e46d482e746c8c",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: Viking opening the RC1 volume at one location of a labelled cell, then zooming in to the membranes. (H.264 MP4)",
-      "release_tag": "media-2026-12-05c"
+      "release_tag": "media-2026-12-05d"
     },
     "viking-clips/open-rc1-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -657,13 +657,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "707fd314"
+          "commit": "cf1d3a6a"
         }
       ],
       "output_sha256": "f91e245d905d3f3cf117b536e9475989856ad889cc0056f2d40aca5252207798",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Viking opening the RC1 volume at one location of a labelled cell, then zooming in to the membranes. Last frame of the clip.",
-      "release_tag": "media-2026-12-05c"
+      "release_tag": "media-2026-12-05d"
     },
     "viking-clips/open-rc1.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -675,13 +675,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "707fd314"
+          "commit": "cf1d3a6a"
         }
       ],
       "output_sha256": "00f63c9025f13b5e47c777fdbce7d4b206c8c4ae4915ad8f88e70c83e7d21cdc",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Viking opening the RC1 volume at one location of a labelled cell, then zooming in to the membranes. Captions in WebVTT.",
-      "release_tag": "media-2026-12-05c"
+      "release_tag": "media-2026-12-05d"
     },
     "viking-clips/move-between-sections.webm": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -693,13 +693,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "707fd314"
+          "commit": "cf1d3a6a"
         }
       ],
-      "output_sha256": "6be365b4f0e78888c7ba2ba3c13de38ba061d617bce4b939dd5ca025450190db",
+      "output_sha256": "c8965f70600a78b31f5b45962fc8c59cc55f801336ccb68c61e95bf82c6bf794",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: Viking stepping up through seven serial sections of RC1 at the same place. Cell 180 is outlined on some sections; on the others a ring marks where it continues, and the neighbouring cells change shape from section to section. (VP9 WebM)",
-      "release_tag": "media-2026-12-05c"
+      "release_tag": "media-2026-12-05d"
     },
     "viking-clips/move-between-sections.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -711,13 +711,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "707fd314"
+          "commit": "cf1d3a6a"
         }
       ],
-      "output_sha256": "1527442f699fb5677ba30286638f079b1c8a8521f61355625365d8d8eac3147b",
+      "output_sha256": "77915cdd6ea6d99d2f69b20260e433cf344282011bd0bfe8d0e3157d885d8715",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: Viking stepping up through seven serial sections of RC1 at the same place. Cell 180 is outlined on some sections; on the others a ring marks where it continues, and the neighbouring cells change shape from section to section. (H.264 MP4)",
-      "release_tag": "media-2026-12-05c"
+      "release_tag": "media-2026-12-05d"
     },
     "viking-clips/move-between-sections-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -729,13 +729,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "707fd314"
+          "commit": "cf1d3a6a"
         }
       ],
-      "output_sha256": "27ed87cbf8704eae155c8a5f5eccdc0c254a9c3c5e9cf3a8812062728c4134a5",
+      "output_sha256": "a675598677800ee3ac19137a43b7e3cf8ed29b4cefc140b11b8c6d8fb7f0b41b",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Viking stepping up through seven serial sections of RC1 at the same place. Cell 180 is outlined on some sections; on the others a ring marks where it continues, and the neighbouring cells change shape from section to section. Last frame of the clip.",
-      "release_tag": "media-2026-12-05c"
+      "release_tag": "media-2026-12-05d"
     },
     "viking-clips/move-between-sections.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -747,13 +747,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "707fd314"
+          "commit": "cf1d3a6a"
         }
       ],
       "output_sha256": "5852a3539d50e6cfdc6aa0922b35d111d3ebd730738c77a6ef30e49e05a9d2e8",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Viking stepping up through seven serial sections of RC1 at the same place. Cell 180 is outlined on some sections; on the others a ring marks where it continues, and the neighbouring cells change shape from section to section. Captions in WebVTT.",
-      "release_tag": "media-2026-12-05c"
+      "release_tag": "media-2026-12-05d"
     },
     "viking-clips/find-a-cell.webm": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -765,13 +765,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "707fd314"
+          "commit": "cf1d3a6a"
         }
       ],
-      "output_sha256": "62935a2248914ac58b96206b08fc5dd68c7df88eb29986a9e04275fff65fb8d0",
+      "output_sha256": "0962d8f866ad9545d83482bd593d31fd7903e524f461f0509186da5dd8b048a3",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: Viking jumping from another part of RC1 to cell 180 using its location, then panning right to its neighbour, cell 179. (VP9 WebM)",
-      "release_tag": "media-2026-12-05c"
+      "release_tag": "media-2026-12-05d"
     },
     "viking-clips/find-a-cell.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -783,13 +783,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "707fd314"
+          "commit": "cf1d3a6a"
         }
       ],
-      "output_sha256": "cbf613259abd4656c6cf9eab54c4e790c4d91ddb2f76e0e3de9b7250558e6e34",
+      "output_sha256": "817e9f19f7b1f1d3ccc97786f2e4eb3c03d43bdcff798f14af0fc14ae9e9948e",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: Viking jumping from another part of RC1 to cell 180 using its location, then panning right to its neighbour, cell 179. (H.264 MP4)",
-      "release_tag": "media-2026-12-05c"
+      "release_tag": "media-2026-12-05d"
     },
     "viking-clips/find-a-cell-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -801,13 +801,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "707fd314"
+          "commit": "cf1d3a6a"
         }
       ],
       "output_sha256": "fa9803a0168f4f1aba68ff57cf9ae69d6496156f7431477fd7c8779fabf889e9",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Viking jumping from another part of RC1 to cell 180 using its location, then panning right to its neighbour, cell 179. Last frame of the clip.",
-      "release_tag": "media-2026-12-05c"
+      "release_tag": "media-2026-12-05d"
     },
     "viking-clips/find-a-cell.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -819,13 +819,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "707fd314"
+          "commit": "cf1d3a6a"
         }
       ],
       "output_sha256": "9f4759df08d28094f0e4fb519595b976ba6d7207ebcc8dda4a3bf397aad01ea0",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Viking jumping from another part of RC1 to cell 180 using its location, then panning right to its neighbour, cell 179. Captions in WebVTT.",
-      "release_tag": "media-2026-12-05c"
+      "release_tag": "media-2026-12-05d"
     }
   }
 }
