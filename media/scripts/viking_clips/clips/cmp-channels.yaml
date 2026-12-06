@@ -1,10 +1,11 @@
-# One RC1 molecular (CMP) channel as Viking draws it by default: section 184 blends its GABA channel (red) over its
-# TEM image (RC1 VikingXML <ChannelInfo>: TEM.Quantized white + GABA.VikingTEM 0xFF0000, checked 2026-12-05;
-# Anderson et al. 2011, Figure 2C, shows the same section). Section 184 is in the inner plexiform layer, where
-# few annotation discs cover the colour at this scale; record mode always draws annotations.
-# The CMP tilesets stop at downsample 32, so ds 16 only enlarges the optical pixels; the TEM stays sharp.
-# Stays on one section: stepping from 184 to 152 in record mode failed (Viking 1.2.157, 365f2b40).
-# 24 fps: 72 + 96 + 72 = 240 frames, 10 s.
+# One RC1 molecular (CMP) channel as Viking draws it by default, then alone, then the TEM contrast.
+# Section 184 blends its GABA channel (red) over its TEM image (RC1 VikingXML <ChannelInfo>: TEM.Quantized white +
+# GABA.VikingTEM 0xFF0000, checked 2026-12-05; Anderson et al. 2011, Figure 2C, shows the same section).
+# Overlays are off so annotation discs don't cover the colour. The CMP tilesets stop at downsample 32, so ds 24 and
+# closer only enlarge the optical pixels; the TEM stays sharp.
+# Contrast: the TEM is crushed to stored codes; section 184's Auto window is 16-42 (logged by the contrast step), so
+# 22-36 is a narrower window (more contrast). Needs Viking-Net4.8 5fb8fef3 or later (overlays, channel, contrast ops).
+# 24 fps: 72 + 72 + 48 + 48 + 36 + 60 = 336 frames, 14 s.
 name: cmp-channels
 title: RC1 GABA channel in Viking
 volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
@@ -13,11 +14,24 @@ width: 1280
 height: 720
 alt: >-
   Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many
-  neurites are red (GABA-rich), others stay grey. The view zooms in until single profiles and their membranes show.
+  neurites are red (GABA-rich), others stay grey. Then the GABA channel alone in grey, where brighter means more
+  GABA, then the colour again. The view zooms in and the electron microscope contrast changes from Viking's
+  automatic window to a narrower one, which darkens membranes and brightens the space between them.
 steps:
-  - {op: open, x: 64000, y: 66240, z: 184, ds: 48}
+  - {op: overlays, show: false}
+  - {op: open, x: 64000, y: 66240, z: 184, ds: 24}
   - {op: caption, text: "Section 184: GABA channel in red over the EM image"}
   - {op: hold, frames: 72}
-  - {op: caption, text: "Red profiles hold GABA; bipolar cell terminals and glia stay grey"}
-  - {op: zoom, ds: 16, frames: 96}
+  - {op: caption, text: "The GABA channel alone, in grey: brighter means more GABA"}
+  - {op: channel, name: GABA.VikingTEM}
   - {op: hold, frames: 72}
+  - {op: caption, text: "Back to the section's own channels: GABA in red over the EM image"}
+  - {op: channel, name: null}
+  - {op: hold, frames: 48}
+  - {op: zoom, ds: 8, frames: 48}
+  - {op: caption, text: "EM contrast: Viking's automatic window"}
+  - {op: contrast, auto: true}
+  - {op: hold, frames: 36}
+  - {op: caption, text: "EM contrast: a narrower window, membranes darker"}
+  - {op: contrast, black: 22, white: 36}
+  - {op: hold, frames: 60}

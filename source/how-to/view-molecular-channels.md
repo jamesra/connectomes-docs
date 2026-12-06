@@ -65,7 +65,7 @@ electron microscope image.
 3. Zoom to a magnification between about 50 and 15 (status bar, bottom). The profiles that hold GABA are red; bipolar
    cell terminals, glia and AII amacrine cells stay grey.
 
-What you'll see (10 s, captioned, no sound):
+What you'll see (14 s, captioned, no sound; annotations are hidden in the movie):
 
 ```{raw} html
 <video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/cmp-channels-still.png">
@@ -76,10 +76,20 @@ What you'll see (10 s, captioned, no sound):
 </video>
 ```
 
-Text version: section 184 of RC1, in the inner plexiform layer, with the GABA channel in red over the grey TEM image.
-Most neurite profiles are red; others stay grey. The view zooms in until single profiles and their membranes show;
-the red stays soft while the membranes are sharp. Coloured discs with numbers are annotations, not channels: hold
-the space bar to hide them.
+Text version, one line per caption:
+
+1. "Section 184: GABA channel in red over the EM image." Section 184 of RC1, in the inner plexiform layer: most
+   neurite profiles are red, others stay grey.
+2. "The GABA channel alone, in grey: brighter means more GABA." The same view with only the GABA channel, as in
+   [Look at one channel on its own](#look-at-one-channel-on-its-own): GABA-rich profiles are white, the rest dark.
+3. "Back to the section's own channels: GABA in red over the EM image." The colour returns and the view zooms in
+   until single profiles and their membranes show; the red stays soft while the membranes are sharp.
+4. "EM contrast: Viking's automatic window." The TEM under the colour at Viking's default contrast.
+5. "EM contrast: a narrower window, membranes darker." A narrower black and white point, as set in
+   [Adjust the contrast](#adjust-the-contrast): membranes and grey profiles darken and the inside of the red profiles
+   brightens.
+
+In Viking, coloured discs with numbers are annotations, not channels: hold the space bar to hide them.
 
 ## Adjust the contrast
 

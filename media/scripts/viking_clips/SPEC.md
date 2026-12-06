@@ -37,7 +37,8 @@ The YAML may also hold `title` and `alt` (docs only; not sent to Viking).
 
 Sizing: 1280x720 at 24 fps, 8-20 s per clip (192-480 frames). In a 420 px wide player the frame shows at a third
 of its size, so keep labels at ds 16 or closer and zoom in (ds 4 or less) for membranes. The runner caps the encode
-near 2.2 Mbit/s, so a 10 s clip is under about 3 MB per format.
+at 2.2 Mbit/s, lower for clips over about 9 s, so each file stays under 3 MB (it fails if one does not); long clips
+lose detail, so keep them short.
 
 Avoid revisiting a section in one clip: Viking 1.2.157 sometimes drew a revisited section without its neighbours'
 annotations.

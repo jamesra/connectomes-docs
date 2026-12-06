@@ -43,6 +43,10 @@ MIN_VERSION = (1, 2, 157)
 # typical case with margin, not the worst case).
 TIMEOUT_BASE_SECONDS = 180
 TIMEOUT_PER_FRAME_SECONDS = 5
+# Encode limits: each movie at most 3 MB; the bitrate cap leaves a margin for VP9 and x264 overshoot.
+MAX_BYTES = 3_000_000
+MAX_KBIT = 2200
+BYTES_MARGIN = 0.85
 
 
 def file_version(exe: Path) -> tuple[tuple[int, ...], str]:
@@ -223,12 +227,15 @@ def encode(ffmpeg: str, frames_dir: Path, fps: int, out: Path, name: str) -> dic
     """Encode frames to WebM, MP4 and a poster PNG (the last frame); return the paths."""
     pattern = str(frames_dir / "frame_%06d.png")
     base = [ffmpeg, "-y", "-loglevel", "error", "-framerate", str(fps), "-i", pattern]
-    # Capped near 2.2 Mbit/s so a 10 s clip stays under about 3 MB; labels and membranes stay legible at 420 px.
+    # Capped at 2.2 Mbit/s (labels and membranes stay legible at 420 px), lower for clips over about 10 s so each file
+    # stays under 3 MB (cmp-channels, 14 s of CMP colour, came out at 3.17 MB WebM at 2.2 Mbit/s).
+    seconds = len(list(frames_dir.glob("frame_*.png"))) / fps
+    kbit = min(MAX_KBIT, int(MAX_BYTES * 8 * BYTES_MARGIN / seconds / 1000))
     jobs = {
-        "webm": [*base, "-c:v", "libvpx-vp9", "-b:v", "2200k", "-crf", "36", "-row-mt", "1", "-an",
+        "webm": [*base, "-c:v", "libvpx-vp9", "-b:v", f"{kbit}k", "-crf", "36", "-row-mt", "1", "-an",
                  "-pix_fmt", "yuv420p"],
-        "mp4": [*base, "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", "2200k", "-bufsize", "4400k",
-                "-movflags", "+faststart", "-an", "-pix_fmt", "yuv420p"],
+        "mp4": [*base, "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", f"{kbit}k",
+                "-bufsize", f"{2 * kbit}k", "-movflags", "+faststart", "-an", "-pix_fmt", "yuv420p"],
     }
     paths: dict[str, Path] = {}
     for ext, cmd in jobs.items():
@@ -236,6 +243,8 @@ def encode(ffmpeg: str, frames_dir: Path, fps: int, out: Path, name: str) -> dic
         if subprocess.run([*cmd, str(path)]).returncode != 0:
             raise SystemExit(f"ffmpeg failed for {path}")
         paths[ext] = path
+        if path.stat().st_size > MAX_BYTES:
+            raise SystemExit(f"{path} is {path.stat().st_size} bytes, over the {MAX_BYTES}-byte limit; shorten the clip")
     last = sorted(frames_dir.glob("frame_*.png"))[-1]
     still = out / f"{name}-still.png"
     shutil.copyfile(last, still)

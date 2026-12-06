@@ -932,72 +932,72 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\cmp-channels.yaml",
-          "sha256": "c342fa9e7eec44a683a0dfa58689153e8d433862dd31427dfa694a6a2b6b2709"
+          "sha256": "1730372b8038cf3d9960d4f01670f1466b9cb2fc9d50a5af3fd5cb06b3784c82"
         },
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "365f2b40"
+          "commit": "f8c0bd9f"
         }
       ],
-      "output_sha256": "eecc537237c797ab1410cea7bc3344eff6df914ecbee5226eda38c8e0ccc6902",
+      "output_sha256": "f5fea5d860aa8a6a56c4bf1c07c1fdc2b76a2fd5f78cbedaf29f7027cacabafd",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. The view zooms in until single profiles and their membranes show. (VP9 WebM)",
-      "release_tag": "media-2026-12-06b"
+      "alt": "Movie with captions: Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. Then the GABA channel alone in grey, where brighter means more GABA, then the colour again. The view zooms in and the electron microscope contrast changes from Viking's automatic window to a narrower one, which darkens membranes and brightens the space between them. (VP9 WebM)",
+      "release_tag": "media-2026-12-06c"
     },
     "viking-clips/cmp-channels.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\cmp-channels.yaml",
-          "sha256": "c342fa9e7eec44a683a0dfa58689153e8d433862dd31427dfa694a6a2b6b2709"
+          "sha256": "1730372b8038cf3d9960d4f01670f1466b9cb2fc9d50a5af3fd5cb06b3784c82"
         },
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "365f2b40"
+          "commit": "f8c0bd9f"
         }
       ],
-      "output_sha256": "142930aabec7370906badfe772559d0134173ceda812ce75bd0e863f7d42c5c6",
+      "output_sha256": "f53fa3da5b8b83780f2a207cd8cd2d1a11e43c9a6dfd5c90d7469155a78cf2b7",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. The view zooms in until single profiles and their membranes show. (H.264 MP4)",
-      "release_tag": "media-2026-12-06b"
+      "alt": "Movie with captions: Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. Then the GABA channel alone in grey, where brighter means more GABA, then the colour again. The view zooms in and the electron microscope contrast changes from Viking's automatic window to a narrower one, which darkens membranes and brightens the space between them. (H.264 MP4)",
+      "release_tag": "media-2026-12-06c"
     },
     "viking-clips/cmp-channels-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\cmp-channels.yaml",
-          "sha256": "c342fa9e7eec44a683a0dfa58689153e8d433862dd31427dfa694a6a2b6b2709"
+          "sha256": "1730372b8038cf3d9960d4f01670f1466b9cb2fc9d50a5af3fd5cb06b3784c82"
         },
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "365f2b40"
+          "commit": "f8c0bd9f"
         }
       ],
-      "output_sha256": "cdd38440d322ca91e33b3b96f0497acc00498b1d3c704926e05424b785bafcfb",
+      "output_sha256": "87323d6b95302b14ebd0bca401f3a17d754b15f4d18aee486213cc7a42593346",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. The view zooms in until single profiles and their membranes show. Last frame of the clip.",
-      "release_tag": "media-2026-12-06b"
+      "alt": "Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. Then the GABA channel alone in grey, where brighter means more GABA, then the colour again. The view zooms in and the electron microscope contrast changes from Viking's automatic window to a narrower one, which darkens membranes and brightens the space between them. Last frame of the clip.",
+      "release_tag": "media-2026-12-06c"
     },
     "viking-clips/cmp-channels.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\cmp-channels.yaml",
-          "sha256": "c342fa9e7eec44a683a0dfa58689153e8d433862dd31427dfa694a6a2b6b2709"
+          "sha256": "1730372b8038cf3d9960d4f01670f1466b9cb2fc9d50a5af3fd5cb06b3784c82"
         },
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "365f2b40"
+          "commit": "f8c0bd9f"
         }
       ],
-      "output_sha256": "4be13c5a153608d65a0e5e88c3d12670af53d77e0b9e7d8373d24907ad75115c",
+      "output_sha256": "6f93545aacea14b7474bab2fe2b8092ac1e92b5462e3f4c46104a146b7872b86",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. The view zooms in until single profiles and their membranes show. Captions in WebVTT.",
-      "release_tag": "media-2026-12-06b"
+      "alt": "Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. Then the GABA channel alone in grey, where brighter means more GABA, then the colour again. The view zooms in and the electron microscope contrast changes from Viking's automatic window to a narrower one, which darkens membranes and brightens the space between them. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06c"
     }
   }
 }
