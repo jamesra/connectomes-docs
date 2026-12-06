@@ -6,6 +6,8 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Pen/ActionSelectionCanvasControl.cs (LabelFor)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/Pen/PenInteractionLogExtensions.cs
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/Pen/AnnotationOverlayPenFreeDrawCommandV2.cs (PossibleActions)
+  - Viking-Net4.8:VikingChangelog.md (1.2.157, not yet released)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/CreateStructureAction.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/PlaceOpenCurveCommand.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/ResizeCircleCommand.cs
@@ -24,6 +26,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/SplitStructuresForm.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UndoManager.cs
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Locations, LocationLinks, StructureLinks; 2026-12-06)"
+  - "connectomes-docs:media/scripts/viking_clips/clips/continue-pen-linked-location.yaml"
 ---
 
 # Trace a cell and its connections
@@ -61,17 +64,37 @@ the process there.
    one follows the mouse; click to place it. Viking links it to the location you placed or edited last.
 3. Or drag from the arrow circle to the cell's middle on this section and release: Viking places a circle there,
    linked to the arrow's location.
-4. In Pen Mode, draw a closed loop round the cell's profile that passes over the arrow, ending across its own
-   start, and click **Linked location**: the outline is saved as a new location linked to the arrow's location.
-   Viking 1.2.157 offers **Linked location** only when the location on the other section is an outline; over the
-   arrow of a circle it is not offered, so use **Enter** or the drag for circles.
+4. In Pen Mode, draw a closed loop round the cell's profile, ending across its own start, and draw it through the
+   arrow: start the stroke on the arrow, or let the loop run over it. A loop that only encloses the arrow offers
+   nothing. Click **Linked location**: the outline is saved as a new location linked to the arrow's location.
+   From Viking 1.2.157 this works over the arrow of a circle as well as of an outline. Before 1.2.157 **Linked
+   location** is offered only when the location on the other section is an outline, so use **Enter** or the drag
+   for circles.
 
 Repeat on every section. At a branch, continue each branch from the same location.
 
 Why it matters: each link says "the same cell continues here". A missed link splits the cell's skeleton in two, so
 its length, branching and the synapses past the gap are no longer counted as one cell.
 
-<!-- clip wanted: continue a cell onto the next section with Enter or the arrow drag; needs runner op key|drag. The pen route (Linked location) was not recorded: Viking offers it only over the arrow of an outline, and no clean untraced continuation of an outline was found near cell 180. -->
+The pen route over a circle's arrow, then **Linked location** (12 s, captioned, no sound; Viking 1.2.157):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/continue-pen-linked-location-still.png">
+  <source src="../_static/figures/viking-clips/continue-pen-linked-location.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/continue-pen-linked-location.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/continue-pen-linked-location.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: RC1 section 43 over the soma of cell 143. The cell has a circle on section 42 and nothing yet on
+section 43, so its location on 42 shows here as a purple circle with an arrow. In Pen Mode a thin stroke starts on
+the arrow, runs straight up to the cell's membrane, follows the membrane all the way round and ends across the start
+of the loop. When the pen lifts, a column of round buttons appears on the right: one per favourite structure type,
+**New structure**, and **Linked location**. Choosing **Linked location** previews the loop, filled in blue, as cell
+143's new location on section 43, linked to its circle on section 42. The recording saves nothing.
+
+<!-- clip wanted: continue a cell onto the next section with Enter or the arrow drag; needs runner op key|drag. -->
 
 ## Link locations
 
@@ -81,10 +104,12 @@ When a cell was traced from two sides, or a link was missed, join two of its loc
 2. Drag from the location's link ring (between the centre and the edge of the circle) to the arrow of the other
    location, on the section above or below, and release. Over a valid target the line snaps and turns green.
 3. In Pen Mode instead: start a stroke on the location, cross the other location's arrow, release, and click
-   **Link locations**.
+   **Link {A} and {B}**, where A and B are the two location IDs (before Viking 1.2.157 the button reads
+   **Link locations**).
 
-Viking offers **Link locations** only for two locations of the same structure on different sections that are not
-linked yet.
+The pen offers the link only for two locations of the same structure on different sections that are not linked
+yet. From Viking 1.2.157 each link is offered once; before, a stroke could show the same link as several identical
+**Link locations** buttons, and any of them makes it.
 
 <!-- clip wanted: Link locations between two unlinked locations of one cell; needs an unlinked pair checked by an annotator (cell 180's location 5785 is linked on both sides, so Viking offers nothing there), or runner op drag. -->
 
@@ -103,8 +128,11 @@ to the postsynaptic side.
 5. With Pen Mode off, drag from the presynaptic line (off its control points) to the postsynaptic line and release.
    The link runs from the structure you dragged from to the one you released on.
 6. In Pen Mode instead: start on the presynaptic structure and scribble across to the postsynaptic one and back,
-   crossing into it three times, then click **Link structures**. Check the preview before you click: in Viking
-   1.2.157 the pen can offer **Link structures** for a pair that is already linked the other way, or both ways.
+   crossing into it three times, then click **Link #{presynaptic} to #{postsynaptic}** (the two structure IDs;
+   before Viking 1.2.157 the button reads **Link structures**). From 1.2.157 the pen offers only a link that dragging
+   would accept: nothing for a pair already linked either way, and nothing to the structure itself, its parent, or a
+   structure above that. Before 1.2.157 it can offer **Link structures** for a pair that is already linked the other
+   way, or both ways, so check the preview before you click.
 
 Check the direction before you go on: a link made the wrong way round is reversed by right-clicking it and choosing
 **Flip Direction**.
@@ -124,7 +152,8 @@ A gap junction is two Gap Junction structures, one on each cell, joined by a two
 3. With Pen Mode off, drag from one gap junction line to the other. Two structures of the same type get a two-way
    link.
 4. In Pen Mode instead: scribble between them crossing into the other one four times (four passes make a two-way
-   link, three a one-way link), then click **Link structures**.
+   link, three a one-way link), then click **Link #{A} and #{B}** ("and" for a two-way link, "to" for one-way;
+   before Viking 1.2.157 both read **Link structures**).
 
 If the link shows one-way, right-click it and choose **Bidirectional**.
 
@@ -184,8 +213,9 @@ part of a cell, and its synapses, out of the cell's network.
 | `Cannot link: these structures are already linked` beside a red line | The two structures are linked, in either direction. | Right-click the existing link to flip it or make it two-way. |
 | `Cannot link: these annotations are already linked` | The two locations are linked. | Nothing to do. |
 | **Link refused**: `No link was made: {reason}.` | You released over a refused target. | Read the reason; see [Refusals](../reference/structure-types-and-links.md#refusals). |
-| The pen offers no **Linked location** | The location on the other section is a circle (Viking 1.2.157 offers it only for outlines), the stroke does not pass over the arrow, or the loop is not closed. | Use **Enter** or drag from the arrow; for an outline, pass over the arrow and end the stroke across its start. |
-| The pen offers no **Link structures** | Fewer than three passes, or the pair is already linked. | Scribble across again: three passes for one-way, four for two-way. |
+| The pen offers no **Linked location** | The stroke does not cross the arrow (a loop that only encloses it offers nothing), the loop is not closed, or, before Viking 1.2.157, the location on the other section is a circle. | Start the stroke on the arrow or run the loop over it, and end the stroke across its start. Before 1.2.157, for a circle use **Enter** or drag from the arrow. |
+| The pen offers no structure link (**Link #{A} to #{B}** or **Link #{A} and #{B}**; before Viking 1.2.157 **Link structures**) | Fewer than three passes, or the pair is already linked. From 1.2.157 also when it is linked the other way, or when dragging the link would be refused ([Refusals](../reference/structure-types-and-links.md#refusals)). | Scribble across again: three passes for one-way, four for two-way. For a linked pair, right-click the link to flip it or make it two-way. |
+| Several identical **Link locations** or **Link structures** buttons | Before Viking 1.2.157 a stroke offered the same link once for each annotation it crossed. | Click any one; they make the same link. From 1.2.157 each link is offered once, named by its IDs. |
 | **Merge error**: `Merged structures must have the same type. Merged {B} is not a {A}` | Merge joins only structures of one type. | Check the two IDs. |
 | `Location IDs must be from the same structure. Structure {A} not equal to {B}` in **Split Structures** | The two locations belong to different structures. | Right-click a link of the structure you want to split. |
 | **Delete structure**: `Deleting a structure that is not yours needs Review access to this volume.` | Someone else last edited the structure. | Ask a reviewer. |

@@ -2991,6 +2991,78 @@
       "data": "Nornir test data RC2_4Square section 695 (tutorial build, AssembleTiles tileset)",
       "alt": "Three rows, top to bottom, of RC2 section 695 at downsample 16, 4, 1. In each row, left, the whole section with that level's 512-pixel tile grid in white, a dashed rectangle for the part a 1280 by 800 pixel view covers at that zoom, and the tiles under it shaded; right, the view drawn from only those tiles. Zoomed out, one coarse tile shows the whole section; zoomed in, a few full-resolution tiles show membranes and vesicles. downsample 16: a 1 by 1 grid with 1 tiles on disk, 1 loaded; downsample 4: a 4 by 4 grid with 16 tiles on disk, 8 loaded; downsample 1: a 16 by 16 grid with 254 tiles on disk, 9 loaded.",
       "release_tag": "media-2026-12-06y"
+    },
+    "viking-clips/continue-pen-linked-location.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\continue-pen-linked-location.yaml",
+          "sha256": "dbd7bdb9aaecfbe4660d5996acd3dc1b1919c439cc45b2d85c499862f584e764"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "b674aa0a"
+        }
+      ],
+      "output_sha256": "d6ef3e07b1b09e00f8698ce81717902bee0318955f8e342da86cc5ebf685db69",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 43 over the soma of cell 143 (labelled GAC). Its location on section 42 shows as a purple circle with an arrow in the middle of the soma. An orange pen stroke starts on the arrow, runs out to the cell's membrane, follows the membrane round and ends past where it joined it. When the pen lifts, a column of round buttons appears on the right, one of them Linked location; choosing it previews the outline, filled in blue, as the cell's new location on section 43. Nothing is saved. (VP9 WebM)",
+      "release_tag": "media-2026-12-06z"
+    },
+    "viking-clips/continue-pen-linked-location.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\continue-pen-linked-location.yaml",
+          "sha256": "dbd7bdb9aaecfbe4660d5996acd3dc1b1919c439cc45b2d85c499862f584e764"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "b674aa0a"
+        }
+      ],
+      "output_sha256": "68051ad54ddaf255f082d887185e1920dfc9962031b36b1a1a95b9846c35ff7e",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 43 over the soma of cell 143 (labelled GAC). Its location on section 42 shows as a purple circle with an arrow in the middle of the soma. An orange pen stroke starts on the arrow, runs out to the cell's membrane, follows the membrane round and ends past where it joined it. When the pen lifts, a column of round buttons appears on the right, one of them Linked location; choosing it previews the outline, filled in blue, as the cell's new location on section 43. Nothing is saved. (H.264 MP4)",
+      "release_tag": "media-2026-12-06z"
+    },
+    "viking-clips/continue-pen-linked-location-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\continue-pen-linked-location.yaml",
+          "sha256": "dbd7bdb9aaecfbe4660d5996acd3dc1b1919c439cc45b2d85c499862f584e764"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "b674aa0a"
+        }
+      ],
+      "output_sha256": "20cd9b73e36d1126f495657d00ed33101d8ebad50ca47e80c3b022b67f4ce5cc",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 43 over the soma of cell 143 (labelled GAC). Its location on section 42 shows as a purple circle with an arrow in the middle of the soma. An orange pen stroke starts on the arrow, runs out to the cell's membrane, follows the membrane round and ends past where it joined it. When the pen lifts, a column of round buttons appears on the right, one of them Linked location; choosing it previews the outline, filled in blue, as the cell's new location on section 43. Nothing is saved. Frame 161 of the clip: the closed loop before the pen lifts.",
+      "release_tag": "media-2026-12-06z"
+    },
+    "viking-clips/continue-pen-linked-location.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\continue-pen-linked-location.yaml",
+          "sha256": "dbd7bdb9aaecfbe4660d5996acd3dc1b1919c439cc45b2d85c499862f584e764"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "b674aa0a"
+        }
+      ],
+      "output_sha256": "d633856b80fba254e66ffc951a13cbef4488e3f69d8bed51e925249dc4a88ef7",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 43 over the soma of cell 143 (labelled GAC). Its location on section 42 shows as a purple circle with an arrow in the middle of the soma. An orange pen stroke starts on the arrow, runs out to the cell's membrane, follows the membrane round and ends past where it joined it. When the pen lifts, a column of round buttons appears on the right, one of them Linked location; choosing it previews the outline, filled in blue, as the cell's new location on section 43. Nothing is saved. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06z"
     }
   }
 }

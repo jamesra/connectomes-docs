@@ -1,0 +1,39 @@
+# Pen Mode: continue a cell onto the next section with Linked location. Cell 143 (labelled GAC) on RC1 has location 905
+# (a circle) on section 42 and no location on section 43, so section 43 shows 905 as an arrow marker over the soma.
+# Position: 905's OData VolumeX/Y (56697, 55582). The loop was traced by hand on a probe frame of this view (ds 7;
+# volume = 56697 + 7 (sx - 640), 55582 - 7 (sy - 360)) along the soma's membrane, then pulled 3 percent towards the
+# centre so it crosses no Muller glia polygon (at full size it offered Replace boundary as well). The stroke starts on
+# the arrow, runs straight up to the membrane, follows it clockwise and crosses its own start, so the first loop is
+# the membrane and the stroke crosses the arrow; a loop that only encloses the arrow offers no Linked location.
+# Needs Viking-Net4.8 b674aa0a or later (Linked location over a circle's arrow; snapshot viking-release/b674aa0a).
+# Nothing is saved. Poster: frame 161, the closed loop before the pen lifts.
+# Used on how-to/trace-a-cell-and-its-connections.md. 24 fps: 66 + 96 + 36 + 84 = 282 frames, 11.75 s.
+name: continue-pen-linked-location
+title: Continue a cell onto the next section with the pen
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+poster_frame: 161
+width: 1280
+height: 720
+alt: >-
+  RC1 section 43 over the soma of cell 143 (labelled GAC). Its location on section 42 shows as a purple circle with
+  an arrow in the middle of the soma. An orange pen stroke starts on the arrow, runs out to the cell's membrane,
+  follows the membrane round and ends past where it joined it. When the pen lifts, a column of round buttons appears
+  on the right, one of them Linked location; choosing it previews the outline, filled in blue, as the cell's new
+  location on section 43. Nothing is saved.
+steps:
+  - {op: open, x: 56697, y: 55582, z: 43, ds: 7}
+  - {op: caption, text: "Section 43. The arrow marks cell 143's location on section 42; this section has none yet"}
+  - {op: hold, frames: 66}
+  - {op: caption, text: "Pen Mode: start on the arrow, loop along the membrane past the start, then choose Linked location"}
+  - op: pen
+    points: [[56753, 55617], [56753, 56212], [56753, 56807], [56753, 57254], [57036, 57212], [57512, 57158],
+             [57953, 56974], [58327, 56737], [58496, 56465], [58585, 56126], [58598, 55786], [58564, 55379],
+             [58483, 54971], [58340, 54598], [58109, 54292], [57783, 54089], [57308, 53973], [56765, 53953],
+             [56222, 53994], [55678, 54102], [55203, 54340], [54945, 54673], [54809, 55039], [54782, 55447],
+             [54837, 55840], [55054, 56044], [55325, 56295], [55678, 56689], [56018, 56954], [56439, 57171],
+             [57117, 57149], [57607, 57079]]
+    frames: 96
+    hold: 36
+    choose: Linked location
+    choose_hold: 84
