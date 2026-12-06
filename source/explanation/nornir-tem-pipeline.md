@@ -6,7 +6,12 @@ sources:
   - "nornir:docs/pipelines.rst"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
   - "Papers:19855814.pdf (Anderson et al. 2009, PLoS Biology)"
+  - "nornir:nornir-imageregistration/nornir_imageregistration/noise_crush.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py"
   - "connectomes-docs:media/scripts/nornir_pipeline_figures.py"
+  - "connectomes-docs:media/scripts/nornir_contrast_figures.py"
   - "connectomes-docs:media/scripts/viking_clips/clips/why-registration-matters.yaml"
   - "connectomes-docs:media/scripts/viking_clips/clips/why-registration-matters-before.yaml"
   - "connectomes-docs:media/scripts/before_after.py"
@@ -52,7 +57,8 @@ Nornir's test data: four
 {term}`tiles <tile>` per section from RC2 sections 690-697, built by Nornir's `TestIDocBuild` test. The test uses a
 legacy 8-bit import and coarser settings than a production build (slice-to-slice transforms at
 {term}`downsample` 16 instead of 64, 32 and 16), so the stages are the same but a real volume has hundreds of tiles
-per section.
+per section. The contrast figure comes from a build of sections 695 and 696 with the default crushed import, and its
+raw tile from the same test data.
 
 ## Import from SerialEM
 
@@ -69,6 +75,28 @@ The stage positions are not exact, so the tiles do not yet line up where they ov
 
 One captured tile (left) and the four tiles of section 690 placed at their stage positions (right, tile borders in
 yellow). Nornir test data, RC2 section 690.
+```
+
+## Contrast: stored codes and leveled images
+
+A 16-bit camera records many more intensity levels than its noise lets anyone tell apart. The import measures the
+detector noise of each section and stores every pixel as a code: its count divided by one step of 2.5 times the noise
+(the `-CrushK` default), in the `Quantized` filter. It counts how many pixels of the section have each code and picks a display
+range from that histogram: the codes that cut off the darkest and brightest 0.01% of pixels (the `-Min` and `-Max` defaults).
+After Assemble, `AdjustAssembledContrast` maps that range to 8 bits, black to white, which gives the `Leveled` images
+that registration reads.
+
+For tracing, nothing visible is lost: a step is small next to the contrast of a membrane, a vesicle or a synaptic
+density, so the stored codes follow the raw counts to within about the camera's own noise. The range is set once per
+section, so the same structure has the same gray in every tile of a section.
+
+```{figure} ../_static/figures/nornir-pipeline/contrast.png
+:alt: Four panels, top to bottom, from RC2 section 695. 1, a bar chart of how many pixels of the section have each stored code, with dashed lines at the display range Nornir chose, the low end becoming black and the high end white; the few codes outside it are hatched gray. 2 and 3, the same strip of one tile, from the raw camera counts and from the stored codes, both mapped over that range; they look the same. 4, the intensity down a short line across a pair of membranes; the stored code follows the raw counts in steps about as large as the noise bar.
+
+(1) How many pixels of the section have each stored code; the dashed lines are the display range the import chose.
+A strip of one tile from the raw camera counts (2) and from the stored codes (3), both mapped over that range. (4)
+Intensity down the dashed line: the stored code (blue steps) follows the raw counts (gray). Nornir test data, RC2
+section 695, full resolution.
 ```
 
 ## Prune
@@ -140,6 +168,28 @@ This is the stage most likely to go wrong, for example on a torn or folded secti
 A checkerboard of two neighbouring sections: the squares alternate between section 693 and section 694. Where the
 sections are registered, cell outlines continue across the square borders. Before registration (left) and after
 brute force (right). Nornir test data, RC2 sections 693 and 694, downsample 16.
+```
+
+(nornir-registration-chain)=
+
+### Which section registers to which
+
+`AlignSections` lists the pairs to register from the sections that exist: each section is paired with its nearest
+neighbour on the side of the {term}`center section` (`-NumAdjacentSections`), so every chain of registrations leads to
+the center. `SelectBestRegistrationChain` keeps the best pair when a section has more than one candidate. The chosen
+pairs are the build's `FinalStosMap`.
+
+A section that was never captured is not in the list, so its two neighbours are registered to each other across the
+gap. A section marked damaged is still registered to a neighbour, but no other section is registered to it. Every
+section farther from the center is placed through the links before it, and a tracer must not follow a process through a
+section that isn't there, so the chain steps over a missing or damaged section instead of through it.
+
+```{figure} ../_static/figures/nornir-pipeline/registration-chain.png
+:alt: A column of section numbers, 690 at the top to 697 at the bottom. Section 692 is a dashed gray box marked missing, and section 693 is a bold box marked as the center. Curved arrows point from each section to the section it is registered to; every arrow leads toward the center, and the arrow from 691 skips over the missing section to 693. Below, a checkerboard of sections 691 and 693 after grid refinement, with cell outlines continuing across the square borders.
+
+The registration chain of the test build, drawn from its `FinalStosMap` (1): section 692 is missing, so 691 is
+registered to 693. Below (2), a checkerboard of 691 and 693 after grid refinement: the squares alternate between the
+two sections. Nornir test data, RC2 sections 690 to 697, downsample 16.
 ```
 
 ## Slice-to-slice: grid refine

@@ -105,7 +105,7 @@ This runs the section-pair half of `TEMAlign`:
 2. `AlignSections`: tries a range of rotations and shifts of each section against its neighbour at downsample 64
    and keeps the best (the `StosBrute64` {term}`StosGroup`).
 3. `AssembleStosOverlays`: overlay pictures of each pair.
-4. `SelectBestRegistrationChain`: picks which neighbour each section registers to.
+4. `SelectBestRegistrationChain`: picks which neighbour each section registers to ({ref}`diagram <nornir-registration-chain>`).
 5. `RefineSectionAlignment`, twice: moves each point of a grid over the pair to match locally, at downsample 32
    (`Grid32`) and then 16 (`Grid16`). In between, `Grid32.VikingXML` lets you page through the pairs in Viking.
 

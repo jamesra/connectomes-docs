@@ -2731,6 +2731,56 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "RC1 section 181, the outline of Muller cell C 8887 with its annotations shown. A teal mask covers the outline, with the old outline dashed, and grows by 40 nm with a +40 nm label and check and X buttons beside it. After accepting, the mask dims while the server works; then the new outline SAM2 proposes is shown along the cell's membrane, and last it is filled as it looks once accepted. Nothing is saved. Captions in WebVTT.",
       "release_tag": "media-2026-12-06r"
+    },
+    "nornir-pipeline/contrast.png": {
+      "script": "media/scripts/nornir_contrast_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\VolumeData.xml",
+          "sha256": "e667d76c39d4e5677bf4a57bdba8e03b2cfdc2fedf8a013f2d3b9ddb462a0873"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\VolumeData.xml",
+          "sha256": "f86f406a6add2f5012536b49e444d9dccc6517b4d27542173fa49e00f2e226c4"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\capture\\695\\10000.tif",
+          "sha256": "755850d15c620934bd15bf85d38c8871de8d1ad1b0b143da8409b8c9f9711ca4"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\TilePyramid\\001\\000.png",
+          "sha256": "8219110b1e3ddc1dbee6518fbf4c716cb2fdad4597de6f11e6082c775b07e8a3"
+        }
+      ],
+      "output_sha256": "5c964b0fce47b20a5d240b9d228858010b109057950c1744ace431e7fcf1212c",
+      "data": "Nornir test data RC2_4Square section 695 (tutorial build, crushed import)",
+      "alt": "Four panels, top to bottom, from RC2 section 695. 1: a bar chart of how many pixels of the section have each stored code, with dashed lines at the display range Nornir chose (min 12 becomes black, max 33 white); the few codes outside it are hatched gray. 2 and 3: the same strip of one tile, from the raw camera counts and from the stored codes, both mapped over that range; they look the same. 4: the intensity down a short line across a pair of membranes: the raw counts wander by about the noise bar, and the stored code follows them in steps of 199 counts (2.5 times the noise).",
+      "release_tag": "media-2026-12-06w"
+    },
+    "nornir-pipeline/registration-chain.png": {
+      "script": "media/scripts/nornir_contrast_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\VolumeData.xml",
+          "sha256": "6d1146fa3f52e550da1906153affd051fc80c4a698d763e386c05319c315b19b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0691\\TEM\\Leveled\\Images\\016\\0691_TEM_Leveled.png",
+          "sha256": "5b8456544c38fc165a886dd77766acc44f4b43a0da20cbf9560fbd64e85fb5bc"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\Grid16\\691-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "1e2348b38d78da5b6ecb73550c95b2123f2af7db646fb111fec96307d6d59ce9"
+        }
+      ],
+      "output_sha256": "19ca703c6cf2b5a67d5874c3e4a7a33cf0b6ef67b1397d9da8faeb0bcaf10ef9",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "A column of section numbers from top to bottom, 690, 691, 692 (missing, dashed), 693 (center, bold), 694, 695, 696, 697. Curved arrows point from each section to the section it is registered to; every arrow leads toward the center section, and the arrow from 691 skips over the missing section to 693. Below, a checkerboard of sections 691 and 693 after grid refinement: cell outlines continue across the square borders.",
+      "release_tag": "media-2026-12-06w"
     }
   }
 }
