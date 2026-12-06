@@ -2853,6 +2853,144 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "RC1 section 179, the outline of cell C 185663. For this demo a straight pen stroke is drawn across the left end of the cell and kept with Replace boundary, so the outline's left edge cuts across the cytoplasm. Then a second stroke follows the cell's membrane around the left end; Replace boundary is chosen and the outline again runs along the membrane. Nothing is saved. Captions in WebVTT.",
       "release_tag": "media-2026-12-06x"
+    },
+    "nornir-pipeline/prune.png": {
+      "script": "media/scripts/nornir_prune_pyramid_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\VolumeData.xml",
+          "sha256": "e667d76c39d4e5677bf4a57bdba8e03b2cfdc2fedf8a013f2d3b9ddb462a0873"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\VolumeData.xml",
+          "sha256": "f86f406a6add2f5012536b49e444d9dccc6517b4d27542173fa49e00f2e226c4"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\PruneScores_FilQuantized_Lev4.0_Ove0.1_Stage.txt",
+          "sha256": "86d0fe731450ee91675a02036b8ee414c18d63ea184c7ab078afd49ad84909ed"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\TilePyramid\\VolumeData.xml",
+          "sha256": "f03f75be115a9165e23912e1e381fe1b94ce9edea409c84fbaa5e54e5fbaf441"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0696\\TEM\\Quantized\\VolumeData.xml",
+          "sha256": "7fe2f76ec94c396529381ce111ab7f7e1e5c92ef4d01ef6d3737269a54a3f50c"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0696\\TEM\\VolumeData.xml",
+          "sha256": "56ceefeaaec5e093b618da3f54797ec8d4db483ae4a410e6afbc6c37ed8d420a"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0696\\TEM\\Quantized\\PruneScores_FilQuantized_Lev4.0_Ove0.1_Stage.txt",
+          "sha256": "607c272aa356792074f27dfb97779c6bc6a5974eb6d31e04bf5120986922a269"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0696\\TEM\\Quantized\\TilePyramid\\VolumeData.xml",
+          "sha256": "13559738bbdd551bad003af2ffb4bbde108357f9777ec886d569b8cb08a471b5"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "152a9a459b667491ad577d0005b2796e08ff131a67d9e26b052cf9354a0498ff"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0696\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "7b5bffef27f48a7c507e723f1b64243665a889d281e5b0060fdc67f24fbfc00c"
+        }
+      ],
+      "output_sha256": "2072c68691705db26c80cd86d5a6082cd123ecbf8c22d41553ab3754acd29c0c",
+      "data": "Nornir test data RC2_4Square sections 695 and 696 (tutorial build, crushed import)",
+      "alt": "Top, a horizontal bar chart of the prune score of each of the 8 tiles of RC2 sections 695 and 696, lowest at the top, from 612 to 728, with a dashed line at the cutoff 400 and the area below it hatched and marked removed. No tile falls below the cutoff, so all 8 stay in the mosaic; a tile of bare resin or a fold would fall in the hatched area. Below, two tiles side by side: A, the lowest-scoring tile (695 tile 397), and B, a typical tile (696 tile 398); both show cell membranes and organelles across the whole tile. On each, a dashed rectangle outlines the faded centre; the score is measured only in the border band outside it, where the tile overlaps its neighbours.",
+      "release_tag": "media-2026-12-06y"
+    },
+    "nornir-volume/tile-pyramid.png": {
+      "script": "media/scripts/nornir_prune_pyramid_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\VolumeData.xml",
+          "sha256": "b741a1497be1706829600c05066d2c6c5ab9c154408e935c253dbeb9e5793bd7"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\VolumeData.xml",
+          "sha256": "e667d76c39d4e5677bf4a57bdba8e03b2cfdc2fedf8a013f2d3b9ddb462a0873"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\016\\Quantized_X000_Y000.png",
+          "sha256": "c548de6fce8bc1270db44779d943937d1fa4942476523b14f1530f5f23ec56d9"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y001.png",
+          "sha256": "78e55ed43b190b42134981aec730b79c6ddf76b8257eef0196019cb4416a8c95"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y002.png",
+          "sha256": "4e92a9a11afcccd24bd4ab1232d175e69f201b344306fd3dc2f015b8db803caf"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y001.png",
+          "sha256": "a139fd28ab0dbd48885dde492a48f9564d6fa2c7f48ad78971b862c7b20eebf9"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y002.png",
+          "sha256": "d4c7620657059fba272ae249aa125577bbf6fb2ecc9c8fa95966b419e5c0d70f"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y001.png",
+          "sha256": "17c670db0ad0c6502b58335ce5233cc8f177996b8ae744ac3db03303961a4901"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y002.png",
+          "sha256": "c349608f2c5f3396a6c029581ff7cb307ce79dbca5827d11a400c39422051e09"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y001.png",
+          "sha256": "fc634c3efd59866f314289c3172399e77f329230b1e924af9a54b1e6d2ff025c"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y002.png",
+          "sha256": "77d3672117b199b330e35c307a84936a04b6b504704ce43d6745c3515c4884bb"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y006.png",
+          "sha256": "cc821194965039f0db203b211ff8eec6bcc0d86d8028557a15b0e6c0915d376a"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y007.png",
+          "sha256": "e33aaaa58dd952dca6c1b73f15ec48c498182082577e6c0cc7a976e6f60e1e2d"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y008.png",
+          "sha256": "fb0a853893c64010bb5ee611804b4456032c0ed127bf14207d111464ed133f69"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y006.png",
+          "sha256": "bdaefb285acae615d81851e6b2322c22b178081cc7b2611c52a7eea2c85081e8"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y007.png",
+          "sha256": "0bd23083e5411fe41fbc9b7ed0f7e2b434660f19a22c42ef45f6d35cda242330"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y008.png",
+          "sha256": "034c365fac35f0adedda102bea0c93b1cc1ba95f71651225f820759c46ca34ce"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y006.png",
+          "sha256": "a173fd00799ab77157562c1bbc32d73f9525c3a4424e9b7afbd7c1795d747eba"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y007.png",
+          "sha256": "4b8e5532afeeb195330dfd517959f489f4f16446f9a7a98c7aa63d08cccaf89e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\TEM\\0695\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y008.png",
+          "sha256": "0d4433080c379c146ea7fdace3a0b42ec5a606235ae1b2c36fd1a32aa2427281"
+        }
+      ],
+      "output_sha256": "70df7addda154416e4878b5155aaa84befb66086e3fda8cb7afece066739bd8e",
+      "data": "Nornir test data RC2_4Square section 695 (tutorial build, AssembleTiles tileset)",
+      "alt": "Three rows, top to bottom, of RC2 section 695 at downsample 16, 4, 1. In each row, left, the whole section with that level's 512-pixel tile grid in white, a dashed rectangle for the part a 1280 by 800 pixel view covers at that zoom, and the tiles under it shaded; right, the view drawn from only those tiles. Zoomed out, one coarse tile shows the whole section; zoomed in, a few full-resolution tiles show membranes and vesicles. downsample 16: a 1 by 1 grid with 1 tiles on disk, 1 loaded; downsample 4: a 4 by 4 grid with 16 tiles on disk, 8 loaded; downsample 1: a 16 by 16 grid with 254 tiles on disk, 9 loaded.",
+      "release_tag": "media-2026-12-06y"
     }
   }
 }

@@ -8,6 +8,10 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
   - "nornir:nornir-buildmanager/scripts/TEM*"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (AssembleTilesetNumpy, tileset levels)"
+  - "Viking-Net4.8:Clients/VolumeModel/MappingBase.cs (NearestAvailableLevel)"
+  - "Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (levels to render)"
+  - "connectomes-docs:media/scripts/nornir_prune_pyramid_figures.py"
 ---
 
 # How a Nornir volume folder is organised
@@ -93,6 +97,25 @@ Volume (the volume folder)
 `ChannelToVolume` transform at downsample 32, so all sections line up. `ExportImages` copies them to the volume's
 `Registered` folder, a quick aligned stack to look through outside Viking. Viking does not need it: it draws the
 original tiles through the transforms.
+
+## How a viewer uses the pyramid levels
+
+A section is far larger than a screen, so no viewer loads it whole. Each {term}`pyramid level` holds the same section
+at a coarser {term}`downsample`, so it needs fewer tiles. `AssembleTiles` cuts the assembled section into a
+{term}`tileset` of 512 × 512 pixel tiles at downsample 1, 2, 4, and so on until one tile holds the section. A
+viewer works out which part of the section is on screen and at what downsample, takes the level with that downsample or the
+next finer one, and loads only that level's tiles under the view. Viking chooses levels this way and also asks for the
+coarser levels first, so the view fills in blurred and then sharpens. Zoomed out or zoomed in, a screen needs only a
+handful of tiles.
+
+```{figure} ../_static/figures/nornir-volume/tile-pyramid.png
+:alt: Three rows, top to bottom, of one section at downsample 16, 4 and 1. In each row, left, the whole section with that level's 512-pixel tile grid drawn in white, a dashed rectangle for the part a 1280 by 800 pixel view covers at that zoom, and the tiles under it shaded; right, the view drawn from only those tiles. Zoomed out, one coarse tile holds the whole section; zoomed in, a few full-resolution tiles show membranes and vesicles. Above each row, the size of the level's grid, its tiles on disk, and how many the view loads.
+
+One section's tileset at three levels, zoomed out (1) to full resolution (3). Left: the whole section with that
+level's tile grid, the part a 1280 × 800 pixel view covers (dashed) and the tiles loaded for it (shaded). Right: the
+view drawn from only those tiles. The counts above each row are read from the build. Nornir test data, RC2 section
+695 (tutorial build).
+```
 
 ## Why the layout is this way
 

@@ -12,6 +12,10 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py"
   - "connectomes-docs:media/scripts/nornir_pipeline_figures.py"
   - "connectomes-docs:media/scripts/nornir_contrast_figures.py"
+  - "connectomes-docs:media/scripts/nornir_prune_pyramid_figures.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/pruneobj.py"
+  - "nornir:nornir-imageregistration/nornir_imageregistration/image_stats.py"
+  - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh"
   - "connectomes-docs:media/scripts/viking_clips/clips/why-registration-matters.yaml"
   - "connectomes-docs:media/scripts/viking_clips/clips/why-registration-matters-before.yaml"
   - "connectomes-docs:media/scripts/before_after.py"
@@ -57,8 +61,9 @@ Nornir's test data: four
 {term}`tiles <tile>` per section from RC2 sections 690-697, built by Nornir's `TestIDocBuild` test. The test uses a
 legacy 8-bit import and coarser settings than a production build (slice-to-slice transforms at
 {term}`downsample` 16 instead of 64, 32 and 16), so the stages are the same but a real volume has hundreds of tiles
-per section. The contrast figure comes from a build of sections 695 and 696 with the default crushed import, and its
-raw tile from the same test data.
+per section. The contrast and Prune figures come from a build of sections 695 and 696 with the default crushed
+import (`nornir_prune_pyramid_figures.py` makes the Prune figure), and the contrast figure's raw tile from the same
+test data.
 
 ## Import from SerialEM
 
@@ -101,11 +106,28 @@ section 695, full resolution.
 
 ## Prune
 
-`Prune` scores each tile for texture and removes tiles below a threshold from the mosaic: blank tiles, tiles of bare resin,
-and tiles of folds. Such tiles have nothing to match, so leaving them in would pull good tiles out of place. The
-removed tiles are not deleted; only the mosaic stops using them.
+`Prune` scores each tile for texture and removes tiles below a cutoff from the mosaic: blank tiles, tiles of bare
+resin, and tiles of folds. The removed tiles are not deleted; only the mosaic stops using them.
 
-All four tiles of the test section have tissue and pass, so there is no figure for this stage.
+The score is measured on the downsample-4 copy of the tile, in its border only: the strip that overlaps its
+neighbours, a tenth of the tile on each side plus rounding. That strip is cut into small squares (1/32 of the tile
+wide), and the score is the sum of the standard deviations of the pixels in each square. For a crushed import it is
+counted in noise steps (one stored code at full resolution), so a cutoff means the same in every section. Bare resin
+or a blurred fold varies only by camera noise inside each square and scores low; membranes and organelles score high.
+The TEM build script uses a cutoff of 400 (`-DefaultThreshold`); `SetPruneCutoff` changes it for single sections.
+
+Pruning matters because Translate places each tile by correlating the strips where it overlaps its neighbours. A blank
+strip matches equally well at any offset, so the best match is chosen by noise; that tile then pulls itself and its
+neighbours out of place, and the seams cut membranes or show them twice.
+
+```{figure} ../_static/figures/nornir-pipeline/prune.png
+:alt: Top, a horizontal bar chart of the prune score of each tile of RC2 sections 695 and 696, lowest first, with a dashed line at the cutoff and the area below it hatched and marked removed; every bar ends to the right of the cutoff. Below, two tiles side by side, A the lowest-scoring tile and B a typical one; both show cell membranes and organelles across the whole tile. On each, a dashed rectangle outlines the faded centre; the score is measured only in the border band outside it.
+
+(1) The prune score of every tile of the build, lowest first, with the cutoff the build used (dashed). No tile here
+falls below the cutoff, so none was removed; a tile of bare resin or a fold would. (2) The lowest-scoring tile (A)
+and a typical one (B): the score comes from the border band only, where a tile overlaps its neighbours; the faded
+centre is not scored. Nornir test data, RC2 sections 695 and 696, downsample 4.
+```
 
 ## Mosaic: translate, then grid refine
 
