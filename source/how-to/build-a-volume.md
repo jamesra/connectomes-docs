@@ -133,7 +133,10 @@ TEMAlign "$VOL" -start-at SliceToVolume
    variant blended toward a rigid fit (`SliceToVolumeLinear1`).
 3. `CreateVikingXML`: `SliceToVolume.VikingXML`, the file Viking opens; it offers both transform groups.
 4. `MosaicToVolume`, `Assemble`, `MosaicReport` and `ExportImages`: registered images of every section at
-   downsample 32 (`Registered_*` channels, exported to `$VOL/Registered`) and a volume report.
+   downsample 32 (`Registered_*` channels, exported to `$VOL/Registered`) and a volume report. On crushed sections
+   this needs a Nornir image after 1.7.31; with 1.7.31 `Assemble` only logs
+   `WARNING ... Input filter .../Leveled has no tile pyramid` and no `Registered` folder is written. The volume itself
+   (step 7) is not affected.
 
 Existing results are reused by checksum, so re-running a script only redoes what changed.
 
