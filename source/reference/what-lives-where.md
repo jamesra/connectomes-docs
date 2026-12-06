@@ -200,6 +200,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Move a volume's image hosting, mirrors, About.xml | [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md) | new |
 | Legacy workstation deploys to stack.ps1 stacks | [Move a workstation service to its stack](../how-to/move-a-workstation-service-to-its-stack.md) | new; untested |
 | Annotation SQL log backups, point-in-time restore | [Back up the annotation transaction log](../how-to/back-up-the-annotation-transaction-log.md) | new; untested |
+| Create a volume annotation database (scales, logins, registration) | [Create and register a volume database](../how-to/create-and-register-a-volume-database.md) | new; production steps untested |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |

@@ -15,7 +15,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 4. [Ports and remote access](../reference/ports-and-remote-access.md): open the right ports.
 5. [Accounts and tokens](../how-to/accounts-and-tokens.md): set up the service accounts, secrets and tokens.
 6. [Deploy and update stacks](../how-to/deploy-and-update-stacks.md): start the servers.
-7. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md): publish a volume.
+7. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md): publish a volume. Its database comes
+   first: [Create and register a volume database](../how-to/create-and-register-a-volume-database.md).
 8. [Check the services each day](../how-to/check-the-services-each-day.md): the daily health check.
 
 ## Update the services
