@@ -35,7 +35,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 |---|---|---|
 | Viking usage | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/useage.rst`, [page](viking/client/useage.rst) |
 | Viking installation errors | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/installationerror.rst`, [page](viking/client/installationerror.rst) |
-| Viking video tutorials (2-hour recordings) | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/movies.rst`, [page](viking/client/movies.rst) |
+| Viking movies (the old 2-hour recordings were deleted in Viking-Net4.8 496962a9; their host is gone) | umbrella | Scripted clips on the pages they explain; the overview movie is on the [home page](../index.md) |
 
 ## Export
 
