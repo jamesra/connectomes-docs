@@ -171,6 +171,21 @@ You should see, at the edge of cell 180:
 - faint white lines from R 847 to each PSD: the {term}`structure link`s. Each link records "cell 180 signals to this
   cell here". One ribbon feeding two partners like this is called a dyad.
 
+Going to structure 847 and zooming out (9 s, captioned, no sound):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/synapse-dyad-still.png">
+  <source src="../_static/figures/viking-clips/synapse-dyad.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/synapse-dyad.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/synapse-dyad.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: section 185, very close in on the edge of cell 180. The view zooms out until the labels can be read:
+the green ribbon R 847 on cell 180 (CBb6), and two brown PSDs joined to it by faint white lines, on cell 94622 and
+cell 5303.
+
 Section 185 is 184 sections, about 13 µm, from the cell body on section 1. No single image shows both. Only by
 following the neurite section by section can anyone say that this synapse belongs to cell 180, and so that cell 180
 drives cells 94622 and 5303. That chain of links, for every cell, is the circuit.
@@ -183,6 +198,21 @@ drives cells 94622 and 5303. That chain of links, for every cell, is the circuit
 You should see a short bar of two parallel lines with blue ends, labelled **G 11942** and **G 11949**, where a thin
 branch of cell 180 touches cell 6169 (class "GAC Aii", an AII amacrine cell). G is the type Gap Junction; one half
 belongs to each cell, and a two-way structure link joins them.
+
+Press **+** a few times: the junction continues on sections 255 to 259 (7.5 s, captioned, no sound):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/gap-junction-sections-still.png">
+  <source src="../_static/figures/viking-clips/gap-junction-sections.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/gap-junction-sections.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/gap-junction-sections.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: section 255, close in on the gap junction: a short bar with blue ends where a thin branch of cell 180
+touches cell 6169 ("GAC Aii"). The view steps up one section at a time to 259; the bar is annotated again on each
+section, a little moved, as the contact runs through about 350 nm of tissue.
 
 A {term}`gap junction` is an electrical synapse: channels join the two membranes, so current flows both ways. AII
 amacrine cells are coupled this way to ON cone bipolar cells such as cell 180; this is how signals from rods reach the

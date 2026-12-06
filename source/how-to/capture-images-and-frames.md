@@ -16,6 +16,7 @@ sources:
   - Viking-Net4.8:VikingChangelog.md
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/Scale() (2.176 nm per pixel in X and Y, 70 nm in Z)"
   - "connectomes-docs:media/scripts/viking_clips/clips/capture-clean-figure.yaml"
+  - "connectomes-docs:media/scripts/viking_clips/clips/hide-overlays.yaml"
 ---
 
 # Make figures from a volume
@@ -37,8 +38,8 @@ includes whatever is drawn over the image.
 
 ## Which volumes you may publish
 
-The documentation shows only the volumes in [Example volumes](../reference/example-volumes.md): RC1 and RC2, each
-with the paper that made it public. For any other volume, ask the lab that owns it before you publish a figure.
+The documentation shows only the volumes in [Example volumes](../reference/example-volumes.md), each listed with the
+paper that made it public. For any other volume, ask the lab that owns it before you publish a figure.
 
 ## Capture one figure panel
 
@@ -115,6 +116,21 @@ To check a distance in Viking, use **Measurement → Measure Line**.
 - To see the clean view before you capture, hold **Space**: Viking hides every overlay while it is held.
 - With overlays on, **Bookmarks → Hide Bookmarks** keeps the bookmark stars out of the image.
 
+Holding **Space** and letting go (8 s, captioned, no sound):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/hide-overlays-still.png">
+  <source src="../_static/figures/viking-clips/hide-overlays.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/hide-overlays.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/hide-overlays.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: RC1 section 3 around cell 180, with coloured discs, labels and section links drawn over the tissue.
+The annotations disappear, leaving only the grey micrograph with its membranes and nuclei, as a capture without
+overlays shows it; then they come back.
+
 ## Export a series of frames
 
 1. Choose **Commands → Export Frames**. The **Frame Capture Setup** dialog opens.
@@ -155,11 +171,8 @@ running the export again finishes an interrupted one.
 
 ## Cite the volume
 
-Cite the paper that describes the volume, and say which sections, downsample and channels the figure shows.
-
-- RC1: Anderson JR et al. (2011) Exploring the retinal connectome. *Molecular Vision* 17: 355-379, and Anderson JR et
-  al. (2009) A computational framework for ultrastructural mapping of neural circuitry. *PLoS Biology* 7(3): e1000074.
-- RC2 and links for both: [Example volumes](../reference/example-volumes.md).
+Cite the paper listed for the volume in [Example volumes](../reference/example-volumes.md), and say which sections,
+downsample and channels the figure shows.
 
 ## Troubleshooting
 

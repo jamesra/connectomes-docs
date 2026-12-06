@@ -1,0 +1,24 @@
+# Overlays on, off, on: what holding Space in Viking does, and what a capture without "Include overlays" leaves out.
+# Section 3 at location 5520 (cell 180; VolumeX 64047.277, VolumeY 51000.871, public OData 2026-12-06), downsample 4.
+# Used on how-to/capture-images-and-frames.md. Needs Viking-Net4.8 5fb8fef3 or later (overlays op).
+# 24 fps: 60 + 72 + 60 = 192 frames, 8 s.
+name: hide-overlays
+title: Annotations on and off
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1280
+height: 720
+alt: >-
+  RC1 section 3 around cell 180 with its annotations drawn over the tissue: coloured discs, labels and section
+  links. The annotations disappear, leaving only the grey electron micrograph with its membranes and nuclei, then
+  come back.
+steps:
+  - {op: open, x: 64047, y: 51001, z: 3, ds: 4}
+  - {op: caption, text: "Annotations over the tissue: cell discs, labels, section links"}
+  - {op: hold, frames: 60}
+  - {op: caption, text: "Hold Space: only the tissue, as a capture without overlays"}
+  - {op: overlays, show: false}
+  - {op: hold, frames: 72}
+  - {op: caption, text: "Let go: the annotations come back"}
+  - {op: overlays, show: true}
+  - {op: hold, frames: 60}

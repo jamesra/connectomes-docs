@@ -1,0 +1,20 @@
+# Open a position someone shared (Ctrl+C text pasted into Ctrl+G): the view moves to that section, place and zoom.
+# Start: section 100, another part of RC1, downsample 16. Target: the example position on share-a-location.md,
+# X 64047 Y 51001 Z 3 DS 2 (location 5520, cell 180; public OData 2026-12-06).
+# Used on how-to/share-a-location.md. 24 fps: 48 + 96 = 144 frames, 6 s.
+name: go-to-a-position
+title: Open a shared position
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1280
+height: 720
+alt: >-
+  Viking showing labelled cell bodies on section 100 of RC1, zoomed out, then jumping to section 3 zoomed in on cell
+  180, the position given as X 64047, Y 51001, Z 3, DS 2.
+steps:
+  - {op: open, x: 50000, y: 70000, z: 100, ds: 16}
+  - {op: caption, text: "Your view: section 100, zoomed out"}
+  - {op: hold, frames: 48}
+  - {op: caption, text: "Paste X 64047, Y 51001, Z 3, DS 2 into Go To Location: same section, place and zoom"}
+  - {op: open, x: 64047, y: 51001, z: 3, ds: 2}
+  - {op: hold, frames: 96}

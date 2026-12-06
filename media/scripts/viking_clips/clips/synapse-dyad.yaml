@@ -1,0 +1,23 @@
+# Tutorial step 7: ribbon synapse 847 of cell 180. Location 22544 is its only location: section 185, VolumeX 62890,
+# VolumeY 49338 (public OData 2026-12-06). Goto Structure zooms in very close; the clip opens there at downsample 0.4,
+# then zooms out to downsample 1, where the labels of cell 180 and its partners 94622 and 5303 can be read
+# (downsample 5 was too far: the synapse shrank to a few pixels).
+# Used on tutorials/first-viking-session.md. 24 fps: 48 + 60 + 108 = 216 frames, 9 s.
+name: synapse-dyad
+title: Ribbon synapse 847 and its partners
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1280
+height: 720
+alt: >-
+  RC1 section 185, very close in on ribbon synapse R 847 at the edge of cell 180, then zooming out until the labels
+  can be read: cell 180 (CBb6), and two brown postsynaptic densities linked to the ribbon by faint white lines, on
+  cells 94622 and 5303.
+steps:
+  - {op: open, location_id: 22544, ds: 0.4}
+  - {op: caption, text: "Goto Structure 847 opens section 185, very close in"}
+  - {op: hold, frames: 48}
+  - {op: caption, text: "Zoom out to read the labels"}
+  - {op: zoom, ds: 1, frames: 60}
+  - {op: caption, text: "Ribbon R 847 on cell 180, linked to PSDs on cells 94622 and 5303"}
+  - {op: hold, frames: 108}

@@ -1,0 +1,27 @@
+# Tutorial step 8: gap junction 11942 (cell 180) and its partner half 11949 (cell 6169, AII amacrine) on sections
+# 255 to 259: locations 469706 (255), 469704 (256), 469700 (257), 249666 (258), 249664 (259), all near VolumeX
+# 66100, VolumeY 53900 (public OData 2026-12-06). Only upward section steps (SPEC.md).
+# Downsample 0.8: at 3 the junction (radius 42-61 volume pixels) was a few screen pixels.
+# Used on tutorials/first-viking-session.md. 24 fps: 60 + 3 x 24 + 48 = 180 frames, 7.5 s.
+name: gap-junction-sections
+title: A gap junction through five sections
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1280
+height: 720
+alt: >-
+  RC1 section 255 at gap junction G 11942 of cell 180 and its partner half G 11949 on AII amacrine cell 6169, then
+  stepping up through sections 256 to 259, where the same junction appears again on each section.
+steps:
+  - {op: open, location_id: 469706, ds: 0.8}
+  - {op: caption, text: "Gap junction 11942 (cell 180) meets 11949 (AII cell 6169), section 255"}
+  - {op: hold, frames: 60}
+  - {op: caption, text: "Step up: the same junction continues on sections 256 to 259"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 23}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 23}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 23}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 47}

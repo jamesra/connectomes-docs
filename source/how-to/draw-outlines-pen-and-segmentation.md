@@ -16,6 +16,7 @@ sources:
   - Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/AnnotationPreferencesDialog.xaml
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs
   - Viking-Net4.8:VikingChangelog.md
+  - "connectomes-docs:media/scripts/viking_clips/clips/paintbrush-segment.yaml"
 ---
 
 # Draw and correct cell outlines: Pen Mode and segmentation
@@ -91,7 +92,7 @@ than **Auto Polygonize Min Size** (40 nm by default) are skipped. **Shift+F8** s
 
 ### A proposal you guide with a paintbrush
 
-<!-- clip: paintbrush segmentation, paint, wait, accept -->
+<!-- clip: accept step of the paintbrush (record mode has no accept op yet) -->
 
 1. Start it one of three ways:
    - On a circle: right-click it, then **Change Shape > Segment to Polygon...**. The circle is the starting paint.
@@ -104,6 +105,21 @@ than **Auto Polygonize Min Size** (40 nm by default) are skipped. **Shift+F8** s
 5. Paint more to correct it; each change sends again.
 
 **F5** sends again after a server error, **Ctrl+Delete** clears all paint, **Ctrl+Z** undoes the last stroke.
+
+Paint, then the proposal (7 s, captioned, no sound; annotations are hidden in the movie):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/paintbrush-segment-still.png">
+  <source src="../_static/figures/viking-clips/paintbrush-segment.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/paintbrush-segment.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/paintbrush-segment.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: an axon terminal full of synaptic vesicles in RC1 section 248. A round brush mark is painted inside
+it, and the outline SAM2 proposes, filled orange, appears along the terminal's membrane. The movie stops before
+accepting; nothing is saved.
 
 ## Accept or reject a proposal
 

@@ -1,0 +1,24 @@
+# Paintbrush segmentation on an axon terminal full of synaptic vesicles in the inner plexiform layer, section 248,
+# volume (24698, 56773): picked from a probe frame with overlays on, beside AII amacrine cell 410 and rod bipolar
+# cell 6561 (the profile itself carries no annotation on this section). A first try at location 175407 (a circle of
+# 6561) painted a thin neighbouring process instead. Downsample 2 (the default Max Auto-Segment Downsample). Overlays
+# off, so labels do not cover the proposal. Nothing is saved.
+# The server is named only by environment variable (SPEC.md, segment): set VIKING_CLIP_SEG_ENDPOINT and
+# VIKING_CLIP_SEG_TLS_NAME before running. Needs Viking-Net4.8 186c67ad or later.
+# Used on how-to/draw-outlines-pen-and-segmentation.md. 24 fps: 48 + 120 = 168 frames, 7 s.
+name: paintbrush-segment
+title: Paint a cell, get an outline
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1280
+height: 720
+alt: >-
+  An axon terminal full of synaptic vesicles in RC1 section 248, without annotations. A round brush mark is painted
+  inside it and the outline the segmentation model proposes, filled orange, appears along its membrane.
+steps:
+  - {op: overlays, show: false}
+  - {op: open, x: 24698, y: 56773, z: 248, ds: 2}
+  - {op: caption, text: "An axon terminal full of synaptic vesicles, section 248"}
+  - {op: hold, frames: 48}
+  - {op: caption, text: "Paint inside it: SAM2 proposes the outline (orange); accept, or paint more to correct"}
+  - {op: segment, endpoint: $VIKING_CLIP_SEG_ENDPOINT, tls_name: $VIKING_CLIP_SEG_TLS_NAME, x: 24698, y: 56773, radius: 100, hold: 120}

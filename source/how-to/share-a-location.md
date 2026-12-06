@@ -15,6 +15,7 @@ sources:
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/VikingLaunchController.cs
   - Viking:Servers/IdentityServer/Viking.Identity.Server.Extensions/Services/VikingLaunchCodeService.cs
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/Locations (location 5520 of cell 180)"
+  - "connectomes-docs:media/scripts/viking_clips/clips/go-to-a-position.yaml"
 ---
 
 # Share a location in a volume
@@ -54,6 +55,21 @@ To open a position someone sent you:
 3. Press **Ctrl+V** in the box. Viking fills the four fields from the pasted text, in order; labels such as `X:` are
    ignored.
 4. Click **Go!**.
+
+The view moves to that section, place and zoom (6 s, captioned, no sound):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/go-to-a-position-still.png">
+  <source src="../_static/figures/viking-clips/go-to-a-position.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/go-to-a-position.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/go-to-a-position.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: the view starts zoomed out on section 100 of RC1, with many labelled cell bodies. After the position
+`X: 64047.3 Y: 51000.9 Z: 3 DS: 2.00` is opened, it shows section 3 at downsample 2, close in on cell 180 (label
+"C 180").
 
 ## Share a location number
 
