@@ -94,3 +94,6 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |
+| Export annotations (CSV, OData, network and morphology formats) | [Export annotations](../how-to/export-annotations.md) | new (Viking `export/` reference stays pulled) |
+| Structure types and allowed links | [Structure types and links](structure-types-and-links.md) | new |
+| Viking error messages | [Viking error messages](viking-error-messages.md) | new |
