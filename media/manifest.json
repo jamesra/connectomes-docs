@@ -760,72 +760,72 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\find-a-cell.yaml",
-          "sha256": "9058b540a642a0631886246923679442b4d1ec75a1cd750d8a12db09a43a1de8"
+          "sha256": "c20020f62ddc7daa4634b8c38b24df1de94a8db460209b8cd9c01252b5aabc8a"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "C:\\Users\\jande\\AppData\\Local\\Temp\\claude\\s\\207404510842\\scratchpad\\uiclips\\viking\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "cf1d3a6a"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "0962d8f866ad9545d83482bd593d31fd7903e524f461f0509186da5dd8b048a3",
+      "output_sha256": "0494c86d58cc9c15404dac480917d77047a5e90da58bbc89f02e20a19564bd8e",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: Viking jumping from another part of RC1 to cell 180 using its location, then panning right to its neighbour, cell 179. (VP9 WebM)",
-      "release_tag": "media-2026-12-05d"
+      "alt": "Movie with captions: Viking in another part of RC1 with the Enter Structure ID box open at the top right and 180 typed in, then jumping to cell 180 and panning right to its neighbour, cell 179. (VP9 WebM)",
+      "release_tag": "media-2026-12-06o"
     },
     "viking-clips/find-a-cell.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\find-a-cell.yaml",
-          "sha256": "9058b540a642a0631886246923679442b4d1ec75a1cd750d8a12db09a43a1de8"
+          "sha256": "c20020f62ddc7daa4634b8c38b24df1de94a8db460209b8cd9c01252b5aabc8a"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "C:\\Users\\jande\\AppData\\Local\\Temp\\claude\\s\\207404510842\\scratchpad\\uiclips\\viking\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "cf1d3a6a"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "817e9f19f7b1f1d3ccc97786f2e4eb3c03d43bdcff798f14af0fc14ae9e9948e",
+      "output_sha256": "81c31887002de9c9ad79dfd6840dec4c7c1b8ec6232a6638cc8e379477a1936d",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: Viking jumping from another part of RC1 to cell 180 using its location, then panning right to its neighbour, cell 179. (H.264 MP4)",
-      "release_tag": "media-2026-12-05d"
+      "alt": "Movie with captions: Viking in another part of RC1 with the Enter Structure ID box open at the top right and 180 typed in, then jumping to cell 180 and panning right to its neighbour, cell 179. (H.264 MP4)",
+      "release_tag": "media-2026-12-06o"
     },
     "viking-clips/find-a-cell-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\find-a-cell.yaml",
-          "sha256": "9058b540a642a0631886246923679442b4d1ec75a1cd750d8a12db09a43a1de8"
+          "sha256": "c20020f62ddc7daa4634b8c38b24df1de94a8db460209b8cd9c01252b5aabc8a"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "C:\\Users\\jande\\AppData\\Local\\Temp\\claude\\s\\207404510842\\scratchpad\\uiclips\\viking\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "cf1d3a6a"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "fa9803a0168f4f1aba68ff57cf9ae69d6496156f7431477fd7c8779fabf889e9",
+      "output_sha256": "c3333a861341e0fcd9482187ce501a3862836bb94d1b3833a7f04f58ce306994",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Viking jumping from another part of RC1 to cell 180 using its location, then panning right to its neighbour, cell 179. Last frame of the clip.",
-      "release_tag": "media-2026-12-05d"
+      "alt": "Viking in another part of RC1 with the Enter Structure ID box open at the top right and 180 typed in, then jumping to cell 180 and panning right to its neighbour, cell 179. Last frame of the clip.",
+      "release_tag": "media-2026-12-06o"
     },
     "viking-clips/find-a-cell.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\find-a-cell.yaml",
-          "sha256": "9058b540a642a0631886246923679442b4d1ec75a1cd750d8a12db09a43a1de8"
+          "sha256": "c20020f62ddc7daa4634b8c38b24df1de94a8db460209b8cd9c01252b5aabc8a"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "C:\\Users\\jande\\AppData\\Local\\Temp\\claude\\s\\207404510842\\scratchpad\\uiclips\\viking\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "cf1d3a6a"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "9f4759df08d28094f0e4fb519595b976ba6d7207ebcc8dda4a3bf397aad01ea0",
+      "output_sha256": "aa4c7eb62676c9a7794212accaf885a9e46936f5af93b6029f8d189b6d29635b",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Viking jumping from another part of RC1 to cell 180 using its location, then panning right to its neighbour, cell 179. Captions in WebVTT.",
-      "release_tag": "media-2026-12-05d"
+      "alt": "Viking in another part of RC1 with the Enter Structure ID box open at the top right and 180 typed in, then jumping to cell 180 and panning right to its neighbour, cell 179. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06o"
     },
     "landing/banner.jpg": {
       "script": "media/scripts/landing_images.py",
@@ -1175,72 +1175,72 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\go-to-a-position.yaml",
-          "sha256": "f0588a9992e79310dde6c335b4fd71a5d7e2b83c8b5fc58fb669d4cbe66a3fd1"
+          "sha256": "c9d39f05ef885a64f9df73906f6b441f5bef25199dee9d1d5728895c626287b3"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "C:\\Users\\jande\\AppData\\Local\\Temp\\claude\\s\\207404510842\\scratchpad\\uiclips\\viking\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "e465fcb19ff0453f2c1519f5560dba08167ad0dc7df30778fe67048226fea779",
+      "output_sha256": "dbbb63605e1a8f66fb7b287a9a4717fa2adb54d83f27e7df627ea63f08aeef4f",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: Viking showing labelled cell bodies on section 100 of RC1, zoomed out, then jumping to section 3 zoomed in on cell 180, the position given as X 64047, Y 51001, Z 3, DS 2. (VP9 WebM)",
-      "release_tag": "media-2026-12-06i"
+      "alt": "Movie with captions: Viking showing labelled cell bodies on section 100 of RC1, zoomed out. The Go to location box opens with the four numbers 62890, 49338, 185 and 1 typed in, then the view jumps to section 185, close in on a ribbon synapse. (VP9 WebM)",
+      "release_tag": "media-2026-12-06o"
     },
     "viking-clips/go-to-a-position.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\go-to-a-position.yaml",
-          "sha256": "f0588a9992e79310dde6c335b4fd71a5d7e2b83c8b5fc58fb669d4cbe66a3fd1"
+          "sha256": "c9d39f05ef885a64f9df73906f6b441f5bef25199dee9d1d5728895c626287b3"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "C:\\Users\\jande\\AppData\\Local\\Temp\\claude\\s\\207404510842\\scratchpad\\uiclips\\viking\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "c431681058f0bd03fce32c1033f25dc578320027817e683784a3b55c0e7c260f",
+      "output_sha256": "021019fef17a6c682e1cc2faea8f2835066c4878458eb9ada7c8d58b61a798dc",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: Viking showing labelled cell bodies on section 100 of RC1, zoomed out, then jumping to section 3 zoomed in on cell 180, the position given as X 64047, Y 51001, Z 3, DS 2. (H.264 MP4)",
-      "release_tag": "media-2026-12-06i"
+      "alt": "Movie with captions: Viking showing labelled cell bodies on section 100 of RC1, zoomed out. The Go to location box opens with the four numbers 62890, 49338, 185 and 1 typed in, then the view jumps to section 185, close in on a ribbon synapse. (H.264 MP4)",
+      "release_tag": "media-2026-12-06o"
     },
     "viking-clips/go-to-a-position-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\go-to-a-position.yaml",
-          "sha256": "f0588a9992e79310dde6c335b4fd71a5d7e2b83c8b5fc58fb669d4cbe66a3fd1"
+          "sha256": "c9d39f05ef885a64f9df73906f6b441f5bef25199dee9d1d5728895c626287b3"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "C:\\Users\\jande\\AppData\\Local\\Temp\\claude\\s\\207404510842\\scratchpad\\uiclips\\viking\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "0f95b0940d5525a261879e15f70ea0db4abd608d5e40dd9e75bf43fdcbd93915",
+      "output_sha256": "45897f76da860e59abdbefd82492a4afe3c13c131fc6e423048caea133ee7745",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Viking showing labelled cell bodies on section 100 of RC1, zoomed out, then jumping to section 3 zoomed in on cell 180, the position given as X 64047, Y 51001, Z 3, DS 2. Last frame of the clip.",
-      "release_tag": "media-2026-12-06i"
+      "alt": "Viking showing labelled cell bodies on section 100 of RC1, zoomed out. The Go to location box opens with the four numbers 62890, 49338, 185 and 1 typed in, then the view jumps to section 185, close in on a ribbon synapse. Last frame of the clip.",
+      "release_tag": "media-2026-12-06o"
     },
     "viking-clips/go-to-a-position.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\go-to-a-position.yaml",
-          "sha256": "f0588a9992e79310dde6c335b4fd71a5d7e2b83c8b5fc58fb669d4cbe66a3fd1"
+          "sha256": "c9d39f05ef885a64f9df73906f6b441f5bef25199dee9d1d5728895c626287b3"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "C:\\Users\\jande\\AppData\\Local\\Temp\\claude\\s\\207404510842\\scratchpad\\uiclips\\viking\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "19bbfc189336a0bc6e8163361f1df35b8ce22497c55f113756af651a1ec162d8",
+      "output_sha256": "7a24c254c0d19359dfa50a9eefdb9314b07128627ead60b0c399ff1380d1766e",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Viking showing labelled cell bodies on section 100 of RC1, zoomed out, then jumping to section 3 zoomed in on cell 180, the position given as X 64047, Y 51001, Z 3, DS 2. Captions in WebVTT.",
-      "release_tag": "media-2026-12-06i"
+      "alt": "Viking showing labelled cell bodies on section 100 of RC1, zoomed out. The Go to location box opens with the four numbers 62890, 49338, 185 and 1 typed in, then the view jumps to section 185, close in on a ribbon synapse. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06o"
     },
     "viking-clips/hide-overlays.webm": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -2283,6 +2283,78 @@
       "data": "Nornir test data RC2_4Square_Aligned, Grid8 695-694, rendered by Pyre",
       "alt": "Captions for the Pyre correction clip.",
       "release_tag": "media-2026-12-06l"
+    },
+    "viking-clips/go-to-location-id.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\go-to-location-id.yaml",
+          "sha256": "f743e1cad8155fce5230a49fe92515b1399538078c5b09b28ae13f7f45a349ae"
+        },
+        {
+          "path": "C:\\Users\\jande\\AppData\\Local\\Temp\\claude\\s\\207404510842\\scratchpad\\uiclips\\viking\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "6fbaa5a4"
+        }
+      ],
+      "output_sha256": "dd867b94a24be260229db43eca1ad9def7a5339cad1c0f4ed09261dc0c727c8f",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: Viking in another part of RC1 with the Enter Location ID box open at the bottom right and 22544 typed in, then jumping to section 185, close in on a ribbon synapse on cell 180. (VP9 WebM)",
+      "release_tag": "media-2026-12-06o"
+    },
+    "viking-clips/go-to-location-id.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\go-to-location-id.yaml",
+          "sha256": "f743e1cad8155fce5230a49fe92515b1399538078c5b09b28ae13f7f45a349ae"
+        },
+        {
+          "path": "C:\\Users\\jande\\AppData\\Local\\Temp\\claude\\s\\207404510842\\scratchpad\\uiclips\\viking\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "6fbaa5a4"
+        }
+      ],
+      "output_sha256": "58fe4366b53da8377ad1183fcfd4d6fa294fe44b408e499d5b07bcead4a5d7c8",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: Viking in another part of RC1 with the Enter Location ID box open at the bottom right and 22544 typed in, then jumping to section 185, close in on a ribbon synapse on cell 180. (H.264 MP4)",
+      "release_tag": "media-2026-12-06o"
+    },
+    "viking-clips/go-to-location-id-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\go-to-location-id.yaml",
+          "sha256": "f743e1cad8155fce5230a49fe92515b1399538078c5b09b28ae13f7f45a349ae"
+        },
+        {
+          "path": "C:\\Users\\jande\\AppData\\Local\\Temp\\claude\\s\\207404510842\\scratchpad\\uiclips\\viking\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "6fbaa5a4"
+        }
+      ],
+      "output_sha256": "3f935369b8d12cd95e89ee8eaa2a767055db282767511a4c67d7a8687dd07e7b",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Viking in another part of RC1 with the Enter Location ID box open at the bottom right and 22544 typed in, then jumping to section 185, close in on a ribbon synapse on cell 180. Last frame of the clip.",
+      "release_tag": "media-2026-12-06o"
+    },
+    "viking-clips/go-to-location-id.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\go-to-location-id.yaml",
+          "sha256": "f743e1cad8155fce5230a49fe92515b1399538078c5b09b28ae13f7f45a349ae"
+        },
+        {
+          "path": "C:\\Users\\jande\\AppData\\Local\\Temp\\claude\\s\\207404510842\\scratchpad\\uiclips\\viking\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "6fbaa5a4"
+        }
+      ],
+      "output_sha256": "0360c37159935697d75420e1a1416a246c02be901622ce250c37d74c0415da52",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Viking in another part of RC1 with the Enter Location ID box open at the bottom right and 22544 typed in, then jumping to section 185, close in on a ribbon synapse on cell 180. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06o"
     }
   }
 }

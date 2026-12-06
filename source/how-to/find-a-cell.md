@@ -26,7 +26,7 @@ volume. Open the right volume first ([Connect to a volume](connect-to-a-volume.m
 4. Press Enter or click **Go** to jump there and keep the box open for the next number. Click **OK** to jump and close
    it.
 
-What you'll see (9.5 s, captioned, no sound):
+What you'll see (10 s, captioned, no sound):
 
 ```{raw} html
 <video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/find-a-cell-still.png">
@@ -37,13 +37,30 @@ What you'll see (9.5 s, captioned, no sound):
 </video>
 ```
 
-Text version: the view starts on a crowd of labelled cell bodies in another part of RC1, jumps to cell 180 (labelled
-"C 180", type CBb6), then pans right to its neighbour, cell 179.
+Text version: the view starts on a crowd of labelled cell bodies in another part of RC1. The **Enter Structure ID** box
+opens at the top right and `180` is typed in. The view then jumps to cell 180 (labelled "C 180", type CBb6) and pans
+right to its neighbour, cell 179.
 
 ## Go to a location
 
 1. Press **F12**, or choose **Annotation → Goto Location**. The **Enter Location ID** box opens.
 2. Type the location number and press Enter or click **Go**. Viking opens that location's section and centres on it.
+
+What you'll see (7 s, captioned, no sound): the **Enter Location ID** box at the bottom right with `22544` typed in,
+then the jump to that location.
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/go-to-location-id-still.png">
+  <source src="../_static/figures/viking-clips/go-to-location-id.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/go-to-location-id.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/go-to-location-id.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: the view starts on labelled cell bodies in another part of RC1, the box opens with `22544` typed in, and
+the view jumps to section 185, close in on a ribbon synapse at the edge of cell 180, with cells 94622 and 6169 beside
+it.
 
 (find-a-cell-open-structure)=
 ## See a structure's details without moving

@@ -1,0 +1,22 @@
+# Go to a location number: F12 opens the Enter Location ID box at the bottom right; the clip types 22544 (a ribbon
+# synapse on cell 180, section 185), then opens it directly.
+# 24 fps: 24 + 48 + 96 = 168 frames, 7 s. Used on how-to/find-a-cell.md. Needs Viking-Net4.8 6fbaa5a4 (ui op).
+name: go-to-location-id
+title: Go to a location number
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1280
+height: 720
+poster_frame: 140
+alt: >-
+  Viking in another part of RC1 with the Enter Location ID box open at the bottom right and 22544 typed in, then
+  jumping to section 185, close in on a ribbon synapse on cell 180.
+steps:
+  - {op: open, x: 50000, y: 51000, z: 3, ds: 16}
+  - {op: caption, text: "Start somewhere else in RC1"}
+  - {op: hold, frames: 24}
+  - {op: caption, text: "F12, type the location number: 22544"}
+  - {op: ui, dialog: goto_location_id, text: "22544", type_frames: 24, hold: 24}
+  - {op: caption, text: "Go: that location's section, centred on it"}
+  - {op: open, location_id: 22544, ds: 1}
+  - {op: hold, frames: 96}

@@ -1,20 +1,24 @@
-# Open a position someone shared (Ctrl+C text pasted into Ctrl+G): the view moves to that section, place and zoom.
-# Start: section 100, another part of RC1, downsample 16. Target: the example position on share-a-location.md,
-# X 64047 Y 51001 Z 3 DS 2 (location 5520, cell 180; public OData 2026-12-06).
-# Used on how-to/share-a-location.md. 24 fps: 48 + 96 = 144 frames, 6 s.
+# Open a position someone shared (Ctrl+C text pasted into Ctrl+G): the Go to location box is filled in, then the view
+# moves to that section, place and zoom.
+# Start: section 100, another part of RC1, downsample 16. Target: X 62890 Y 49338 Z 185 DS 1, ribbon synapse 847
+# (location 22544, public OData 2026-12-06), where tissue fills the view.
+# Used on how-to/share-a-location.md. 24 fps: 24 + 72 + 72 = 168 frames, 7 s. Needs Viking-Net4.8 6fbaa5a4 (ui op).
 name: go-to-a-position
 title: Open a shared position
 volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
 fps: 24
 width: 1280
 height: 720
+poster_frame: 90
 alt: >-
-  Viking showing labelled cell bodies on section 100 of RC1, zoomed out, then jumping to section 3 zoomed in on cell
-  180, the position given as X 64047, Y 51001, Z 3, DS 2.
+  Viking showing labelled cell bodies on section 100 of RC1, zoomed out. The Go to location box opens with the four
+  numbers 62890, 49338, 185 and 1 typed in, then the view jumps to section 185, close in on a ribbon synapse.
 steps:
   - {op: open, x: 50000, y: 70000, z: 100, ds: 16}
   - {op: caption, text: "Your view: section 100, zoomed out"}
-  - {op: hold, frames: 48}
-  - {op: caption, text: "Paste X 64047, Y 51001, Z 3, DS 2 into Go To Location: same section, place and zoom"}
-  - {op: open, x: 64047, y: 51001, z: 3, ds: 2}
-  - {op: hold, frames: 96}
+  - {op: hold, frames: 24}
+  - {op: caption, text: "Ctrl+G, then paste the position: X, Y, Z and downsample"}
+  - {op: ui, dialog: goto_location, text: "62890, 49338, 185, 1", type_frames: 48, hold: 24}
+  - {op: caption, text: "Go!: same section, place and zoom as the sender"}
+  - {op: open, x: 62890, y: 49338, z: 185, ds: 1}
+  - {op: hold, frames: 72}

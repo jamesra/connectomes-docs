@@ -56,7 +56,8 @@ To open a position someone sent you:
    ignored.
 4. Click **Go!**.
 
-The view moves to that section, place and zoom (6 s, captioned, no sound):
+The view moves to that section, place and zoom. The movie shows the **Go to location** box filled in, then the jump
+(7 s, captioned, no sound):
 
 ```{raw} html
 <video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/go-to-a-position-still.png">
@@ -67,9 +68,10 @@ The view moves to that section, place and zoom (6 s, captioned, no sound):
 </video>
 ```
 
-Text version: the view starts zoomed out on section 100 of RC1, with many labelled cell bodies. After the position
-`X: 64047.3 Y: 51000.9 Z: 3 DS: 2.00` is opened, it shows section 3 at downsample 2, close in on cell 180 (label
-"C 180").
+Text version: the view starts zoomed out on section 100 of RC1, with many labelled cell bodies. The **Go to location**
+box opens with X 62890, Y 49338, Z 185 and Downsample 1 filled in. After **Go!**, the view shows section 185 at
+downsample 1, close in on a ribbon synapse at the edge of cell 180 (label "C 180"), with cells 94622 and 6169 beside
+it.
 
 ## Share a location number
 

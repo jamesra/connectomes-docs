@@ -1,20 +1,25 @@
-# Go to a structure: Goto Structure (F11) goes to the structure's location nearest the last click; the clip opens
-# that location (5520, structure 180) directly.
-# 24 fps: 48 + 60 + 96 + 24 = 228 frames, 9.5 s.
+# Go to a structure: F11 opens the Enter Structure ID box; Goto Structure goes to the structure's location nearest the
+# last click. The clip types 180 into the box, then opens that location (5520, structure 180) directly.
+# 24 fps: 24 + 48 + 48 + 96 + 24 = 240 frames, 10 s. Needs Viking-Net4.8 6fbaa5a4 (ui op).
 name: find-a-cell
 title: Find a cell
 volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
 fps: 24
 width: 1280
 height: 720
-alt: Viking jumping from another part of RC1 to cell 180 using its location, then panning right to its neighbour, cell 179.
+poster_frame: 70
+alt: >-
+  Viking in another part of RC1 with the Enter Structure ID box open at the top right and 180 typed in, then jumping to
+  cell 180 and panning right to its neighbour, cell 179.
 steps:
   - {op: open, x: 50000, y: 51000, z: 3, ds: 16}
   - {op: caption, text: "Start somewhere else in RC1"}
-  - {op: hold, frames: 48}
-  - {op: caption, text: "Go to structure 180"}
+  - {op: hold, frames: 24}
+  - {op: caption, text: "F11, type the structure number: 180"}
+  - {op: ui, dialog: goto_structure, text: "180", type_frames: 24, hold: 24}
+  - {op: caption, text: "Go: cell 180"}
   - {op: open, location_id: 5520, ds: 4}
-  - {op: hold, frames: 60}
+  - {op: hold, frames: 48}
   - {op: caption, text: "Pan to the neighbouring cells"}
   - {op: pan, dx: 1600, dy: 0, frames: 96}
   - {op: hold, frames: 24}
