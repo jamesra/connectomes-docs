@@ -25,6 +25,25 @@ flowchart TB
     S --> V["Whole volume:<br/>slice-to-volume"]
 ```
 
+The same stages as a short movie, one stage after another (captioned, no sound):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/nornir-pipeline/nornir-pipeline-still.png">
+  <source src="../_static/figures/nornir-pipeline/nornir-pipeline.webm" type="video/webm">
+  <source src="../_static/figures/nornir-pipeline/nornir-pipeline.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/nornir-pipeline/nornir-pipeline.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. The stages are described below.
+</video>
+```
+
+Text version of the movie: eight stages, each fading from the image before to the image after. Import: tiles are placed
+where the microscope stage says, and their edges do not match yet. Translate: whole tiles slide until their overlaps
+agree. Grid refine: each part of a tile moves a little so membranes meet at the seams. Assemble: the tiles become one
+seamless image. Blob filter: fine texture becomes large shapes that survive shrinking. Brute force: each section is
+rotated and shifted to fit its neighbour. Grid refine: each part of the section is nudged to fit. Slice to volume:
+every section joins one volume, so a tracer can follow a cell from section to section. Nornir test data, RC2 sections
+690 to 694.
+
 **About the figures.** The script `nornir_pipeline_figures.py` in this site's `media/scripts` folder makes them from
 Nornir's test data: four
 {term}`tiles <tile>` per section from RC2 sections 690-697, built by Nornir's `TestIDocBuild` test. The test uses a
