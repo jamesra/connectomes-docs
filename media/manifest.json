@@ -616,66 +616,66 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\open-rc1.yaml",
-          "sha256": "0ace13f6b87319472a9e7a1aa6da775ebd7fa1e7f1985add7b21a5ee6b28959a"
+          "sha256": "d80ba99f5ac078af30b23318c27599ef5143c12a575693935ef49cc87fa00342"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "cf1d3a6a"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "1f5c5caa430f9f4177e04e03a1ff0d313c18e578a674cdc7ba203726ce15dfb0",
+      "output_sha256": "f861149cdb96f4c96a8214a216b66c0a64c5b9a89bdc1ecdcc734b717c5d10e9",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: Viking opening the RC1 volume at one location of a labelled cell, then zooming in to the membranes. (VP9 WebM)",
-      "release_tag": "media-2026-12-05d"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/open-rc1.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\open-rc1.yaml",
-          "sha256": "0ace13f6b87319472a9e7a1aa6da775ebd7fa1e7f1985add7b21a5ee6b28959a"
+          "sha256": "d80ba99f5ac078af30b23318c27599ef5143c12a575693935ef49cc87fa00342"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "cf1d3a6a"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "9e1dd6cc0a08c9b4c228faa8eb1eeebcb65887d2687bfc1448e46d482e746c8c",
+      "output_sha256": "f4761b5c8d017e58912ee6c0da132f86ba15eb325a5ae2675b66388925915335",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: Viking opening the RC1 volume at one location of a labelled cell, then zooming in to the membranes. (H.264 MP4)",
-      "release_tag": "media-2026-12-05d"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/open-rc1-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\open-rc1.yaml",
-          "sha256": "0ace13f6b87319472a9e7a1aa6da775ebd7fa1e7f1985add7b21a5ee6b28959a"
+          "sha256": "d80ba99f5ac078af30b23318c27599ef5143c12a575693935ef49cc87fa00342"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "cf1d3a6a"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "f91e245d905d3f3cf117b536e9475989856ad889cc0056f2d40aca5252207798",
+      "output_sha256": "49a9902303aaae67bca9d7debb3d9bacb1f083099a40107c3454424531297b66",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Viking opening the RC1 volume at one location of a labelled cell, then zooming in to the membranes. Last frame of the clip.",
-      "release_tag": "media-2026-12-05d"
+      "alt": "Viking opening the RC1 volume at one location of a labelled cell, then zooming in to the membranes. Poster frame of the clip.",
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/open-rc1.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\open-rc1.yaml",
-          "sha256": "0ace13f6b87319472a9e7a1aa6da775ebd7fa1e7f1985add7b21a5ee6b28959a"
+          "sha256": "d80ba99f5ac078af30b23318c27599ef5143c12a575693935ef49cc87fa00342"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "cf1d3a6a"
+          "commit": "6fbaa5a4"
         }
       ],
       "output_sha256": "00f63c9025f13b5e47c777fdbce7d4b206c8c4ae4915ad8f88e70c83e7d21cdc",
@@ -688,66 +688,66 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\move-between-sections.yaml",
-          "sha256": "28bc181c77b6b583088ecfc091f3d35490efb4f984ac2d8fdc53017c45b10dd5"
+          "sha256": "fc35bceb02f172b03c2024e7894376bb74e79830a02a9ab72ee9b29b951bc49f"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "cf1d3a6a"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "c8965f70600a78b31f5b45962fc8c59cc55f801336ccb68c61e95bf82c6bf794",
+      "output_sha256": "b9ace3c2a1600638110e7bb2abbc7eba453ac2d2b667616df210af7b60834d8e",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: Viking stepping up through seven serial sections of RC1 at the same place. Cell 180 is outlined on some sections; on the others a ring marks where it continues, and the neighbouring cells change shape from section to section. (VP9 WebM)",
-      "release_tag": "media-2026-12-05d"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/move-between-sections.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\move-between-sections.yaml",
-          "sha256": "28bc181c77b6b583088ecfc091f3d35490efb4f984ac2d8fdc53017c45b10dd5"
+          "sha256": "fc35bceb02f172b03c2024e7894376bb74e79830a02a9ab72ee9b29b951bc49f"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "cf1d3a6a"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "77915cdd6ea6d99d2f69b20260e433cf344282011bd0bfe8d0e3157d885d8715",
+      "output_sha256": "e3dcdc2a8d19e7aa52862edecf61ca1fca05ffc431d1fd52a8a19861488840da",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: Viking stepping up through seven serial sections of RC1 at the same place. Cell 180 is outlined on some sections; on the others a ring marks where it continues, and the neighbouring cells change shape from section to section. (H.264 MP4)",
-      "release_tag": "media-2026-12-05d"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/move-between-sections-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\move-between-sections.yaml",
-          "sha256": "28bc181c77b6b583088ecfc091f3d35490efb4f984ac2d8fdc53017c45b10dd5"
+          "sha256": "fc35bceb02f172b03c2024e7894376bb74e79830a02a9ab72ee9b29b951bc49f"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "cf1d3a6a"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "a675598677800ee3ac19137a43b7e3cf8ed29b4cefc140b11b8c6d8fb7f0b41b",
+      "output_sha256": "0e75f175d2bf0735984f1a5197c5f8f76364d1e519a56a89a0e4179943ab1f2d",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Viking stepping up through seven serial sections of RC1 at the same place. Cell 180 is outlined on some sections; on the others a ring marks where it continues, and the neighbouring cells change shape from section to section. Last frame of the clip.",
-      "release_tag": "media-2026-12-05d"
+      "alt": "Viking stepping up through seven serial sections of RC1 at the same place. Cell 180 is outlined on some sections; on the others a ring marks where it continues, and the neighbouring cells change shape from section to section. Poster frame of the clip.",
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/move-between-sections.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\move-between-sections.yaml",
-          "sha256": "28bc181c77b6b583088ecfc091f3d35490efb4f984ac2d8fdc53017c45b10dd5"
+          "sha256": "fc35bceb02f172b03c2024e7894376bb74e79830a02a9ab72ee9b29b951bc49f"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "cf1d3a6a"
+          "commit": "6fbaa5a4"
         }
       ],
       "output_sha256": "5852a3539d50e6cfdc6aa0922b35d111d3ebd730738c77a6ef30e49e05a9d2e8",
@@ -871,44 +871,44 @@
       "inputs": [
         {
           "path": "D:\\Docker\\Data\\connectomes-docs\\media\\viking-clips\\rc1-section-overview-still.png",
-          "sha256": "4fcc76715a67c3aee57c27c128b3c7011cba1c41a0d8abd51184d2c37986979c"
+          "sha256": "fead25e86f8baad70912d76530dd74e42ef9517b3aa58cc61f2913c267823f32"
         }
       ],
-      "output_sha256": "eec7c52b32b735a7a4112f1ff8279faf6bcb87afcc423bb10c4562da969262d9",
+      "output_sha256": "e729f1b34962e94e04a9a31d2bd1371e1b5289fd80298fa90c7233f9d082165c",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "One whole section of RC1 seen in Viking at low magnification: a disc of gray tissue about 250 \u00b5m across, assembled from many microscope tiles into one seamless image. Its stepped rim shows where the tiles end.",
-      "release_tag": "media-2026-12-06a"
+      "release_tag": "media-2026-12-06q"
     },
     "landing/open-rc1-poster.jpg": {
       "script": "media/scripts/landing_images.py",
       "inputs": [
         {
           "path": "D:\\Docker\\Data\\connectomes-docs\\media\\viking-clips\\open-rc1.mp4",
-          "sha256": "9e1dd6cc0a08c9b4c228faa8eb1eeebcb65887d2687bfc1448e46d482e746c8c"
+          "sha256": "f4761b5c8d017e58912ee6c0da132f86ba15eb325a5ae2675b66388925915335"
         }
       ],
-      "output_sha256": "fe291fcf2c17d47ff12620dc3ac0dd4a70ed58bbda2d738b1e9133a197000f66",
+      "output_sha256": "819b0c9984dc0aed9ba5d848d8bb32a0f982b33e95b05b2e7f820353ca687d91",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Viking showing a field of cell bodies in RC1, each traced cell filled with a colour and labelled with its number, with cell 180 in the middle.",
-      "release_tag": "media-2026-12-06a"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/rc1-section-overview-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\rc1-section-overview.yaml",
-          "sha256": "9e5b5040bf6a5a4a51a72683fc7cf9bcd1953d58eefbe826b2584bc9f4cd32dc"
+          "sha256": "d6c7b36e381c203fe5f14d5b4a8a67ed8fe66bd2968cb184d6a4ff0305bf20f1"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "365f2b40"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "4fcc76715a67c3aee57c27c128b3c7011cba1c41a0d8abd51184d2c37986979c",
+      "output_sha256": "fead25e86f8baad70912d76530dd74e42ef9517b3aa58cc61f2913c267823f32",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "One whole section of RC1 at low magnification, assembled from many microscope tiles into one seamless image. Last frame of the clip.",
-      "release_tag": "media-2026-12-06a"
+      "alt": "One whole section of RC1 at low magnification, assembled from many microscope tiles into one seamless image. Poster frame of the clip.",
+      "release_tag": "media-2026-12-06q"
     },
     "cell-network/rc1_cell180_partners.png": {
       "script": "media/scripts/analyze_cell_network.py",
@@ -932,53 +932,53 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\cmp-channels.yaml",
-          "sha256": "1730372b8038cf3d9960d4f01670f1466b9cb2fc9d50a5af3fd5cb06b3784c82"
+          "sha256": "723298186f6afc10dcefab12a50521fff439012dd2a4613e04f0994a09aa3bb5"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "f8c0bd9f"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "f5fea5d860aa8a6a56c4bf1c07c1fdc2b76a2fd5f78cbedaf29f7027cacabafd",
+      "output_sha256": "760d103171fc815375275435451401bc4deb575b5903442e3485659dadf57807",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. Then the GABA channel alone in grey, where brighter means more GABA, then the colour again. The view zooms in and the electron microscope contrast changes from Viking's automatic window to a narrower one, which darkens membranes and brightens the space between them. (VP9 WebM)",
-      "release_tag": "media-2026-12-06c"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/cmp-channels.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\cmp-channels.yaml",
-          "sha256": "1730372b8038cf3d9960d4f01670f1466b9cb2fc9d50a5af3fd5cb06b3784c82"
+          "sha256": "723298186f6afc10dcefab12a50521fff439012dd2a4613e04f0994a09aa3bb5"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "f8c0bd9f"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "f53fa3da5b8b83780f2a207cd8cd2d1a11e43c9a6dfd5c90d7469155a78cf2b7",
+      "output_sha256": "a1a6e7ce4fee15e0312d4c5a838ceeb1a7d843c6659f6d38e3913d3314d61870",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. Then the GABA channel alone in grey, where brighter means more GABA, then the colour again. The view zooms in and the electron microscope contrast changes from Viking's automatic window to a narrower one, which darkens membranes and brightens the space between them. (H.264 MP4)",
-      "release_tag": "media-2026-12-06c"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/cmp-channels-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\cmp-channels.yaml",
-          "sha256": "1730372b8038cf3d9960d4f01670f1466b9cb2fc9d50a5af3fd5cb06b3784c82"
+          "sha256": "723298186f6afc10dcefab12a50521fff439012dd2a4613e04f0994a09aa3bb5"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "f8c0bd9f"
+          "commit": "6fbaa5a4"
         }
       ],
       "output_sha256": "87323d6b95302b14ebd0bca401f3a17d754b15f4d18aee486213cc7a42593346",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. Then the GABA channel alone in grey, where brighter means more GABA, then the colour again. The view zooms in and the electron microscope contrast changes from Viking's automatic window to a narrower one, which darkens membranes and brightens the space between them. Last frame of the clip.",
+      "alt": "Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. Then the GABA channel alone in grey, where brighter means more GABA, then the colour again. The view zooms in and the electron microscope contrast changes from Viking's automatic window to a narrower one, which darkens membranes and brightens the space between them. Poster frame of the clip.",
       "release_tag": "media-2026-12-06c"
     },
     "viking-clips/cmp-channels.vtt": {
@@ -986,12 +986,12 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\cmp-channels.yaml",
-          "sha256": "1730372b8038cf3d9960d4f01670f1466b9cb2fc9d50a5af3fd5cb06b3784c82"
+          "sha256": "723298186f6afc10dcefab12a50521fff439012dd2a4613e04f0994a09aa3bb5"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "f8c0bd9f"
+          "commit": "6fbaa5a4"
         }
       ],
       "output_sha256": "6f93545aacea14b7474bab2fe2b8092ac1e92b5462e3f4c46104a146b7872b86",
@@ -1004,17 +1004,17 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\capture-clean-figure.yaml",
-          "sha256": "01f3372bcc89839e6f1f37b6f502aa7640049297e5e7b91eaabfcb9e872c73b0"
+          "sha256": "fdf6fb56200cf077315ff1f48198e6281f743066c07b9006ba2d5f6d06c868c0"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "f8c0bd9f"
+          "commit": "6fbaa5a4"
         }
       ],
       "output_sha256": "56f205d070eb9568541dda4d4a314cb8c5d0d77ee41877d62fde0c2860481e7b",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "An electron micrograph of RC1 section 3 at downsample 8 with no annotations, labels or scale bar drawn over it: a cluster of cell bodies with large round nuclei, in grey, as Viking captures it for a figure.",
+      "alt": "An electron micrograph of RC1 section 3 at downsample 8 with no annotations, labels or scale bar drawn over it: a cluster of cell bodies with large round nuclei, in grey, as Viking captures it for a figure. Poster frame of the clip.",
       "release_tag": "media-2026-12-06d"
     },
     "intro/intro.webm": {
@@ -1247,66 +1247,66 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\hide-overlays.yaml",
-          "sha256": "0824dc3fbbab98701f1ef191b75cdb913345fef3891b1630e25d90a137f535d2"
+          "sha256": "88a26598ce1d3db94af7139260bf423302a0445bee697b3e3fcd52994173a7dc"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "98b7eaba7b8facee6898bf3e676ec33be11836c9481a11e9623d7ff8cabd79c4",
+      "output_sha256": "59d95ce8889ad211de7e2787d336c9680fb745c9a158da2059f6987e04410558",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: RC1 section 3 around cell 180 with its annotations drawn over the tissue: coloured discs, labels and section links. The annotations disappear, leaving only the grey electron micrograph with its membranes and nuclei, then come back. (VP9 WebM)",
-      "release_tag": "media-2026-12-06i"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/hide-overlays.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\hide-overlays.yaml",
-          "sha256": "0824dc3fbbab98701f1ef191b75cdb913345fef3891b1630e25d90a137f535d2"
+          "sha256": "88a26598ce1d3db94af7139260bf423302a0445bee697b3e3fcd52994173a7dc"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "7a7d96c23bdc813b61fa5541b29f320c1b831f4fe1bda91fc4f13ad270360268",
+      "output_sha256": "b0c1a66ec40e215f479c83aa942c00e33a7d95de0a3f03614649f519c5d0c698",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: RC1 section 3 around cell 180 with its annotations drawn over the tissue: coloured discs, labels and section links. The annotations disappear, leaving only the grey electron micrograph with its membranes and nuclei, then come back. (H.264 MP4)",
-      "release_tag": "media-2026-12-06i"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/hide-overlays-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\hide-overlays.yaml",
-          "sha256": "0824dc3fbbab98701f1ef191b75cdb913345fef3891b1630e25d90a137f535d2"
+          "sha256": "88a26598ce1d3db94af7139260bf423302a0445bee697b3e3fcd52994173a7dc"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "7e8de13c3be56a4dce85ecaf463a6c4cdb918932ce2beaa44ef2474b62853497",
+      "output_sha256": "b4f2f215aa97eefc5a45c9a2e216318855fd830c0201418ff5ae2205bd89aa92",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 section 3 around cell 180 with its annotations drawn over the tissue: coloured discs, labels and section links. The annotations disappear, leaving only the grey electron micrograph with its membranes and nuclei, then come back. Last frame of the clip.",
-      "release_tag": "media-2026-12-06i"
+      "alt": "RC1 section 3 around cell 180 with its annotations drawn over the tissue: coloured discs, labels and section links. The annotations disappear, leaving only the grey electron micrograph with its membranes and nuclei, then come back. Poster frame of the clip.",
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/hide-overlays.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\hide-overlays.yaml",
-          "sha256": "0824dc3fbbab98701f1ef191b75cdb913345fef3891b1630e25d90a137f535d2"
+          "sha256": "88a26598ce1d3db94af7139260bf423302a0445bee697b3e3fcd52994173a7dc"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
       "output_sha256": "63a4a0e9b79a97adf40e91e1d23d78b40701ca4e834fc93e7143e5c28ba87542",
@@ -1319,53 +1319,53 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\synapse-dyad.yaml",
-          "sha256": "2a3ead11840165149d0670a6ca6f8c2a1a96d13d79cde615299d7a56f4f5c4a8"
+          "sha256": "1eccf1671a253bc557712ed2cdb12c1d45af80063230f0ec4255ba289c1fca0b"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "3e9b7c876a49adcfb46de7959bccc324aa572185dd4cab7b43417ac5c1509598",
+      "output_sha256": "e4aa2c18cd5f85f9fafb281396a5e3933a7069f5cd7abb48b098fab087c3065c",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: RC1 section 185, very close in on ribbon synapse R 847 at the edge of cell 180, then zooming out until the labels can be read: cell 180 (CBb6), and two brown postsynaptic densities linked to the ribbon by faint white lines, on cells 94622 and 5303. (VP9 WebM)",
-      "release_tag": "media-2026-12-06i"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/synapse-dyad.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\synapse-dyad.yaml",
-          "sha256": "2a3ead11840165149d0670a6ca6f8c2a1a96d13d79cde615299d7a56f4f5c4a8"
+          "sha256": "1eccf1671a253bc557712ed2cdb12c1d45af80063230f0ec4255ba289c1fca0b"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "f9375c1322ee91ff40b857fd52940af39df45f1a96aa1946cf62b392b3ca010e",
+      "output_sha256": "12c5629a4fab31f084accd35865943b81d60311fec08e71701c4977d3f1134f9",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: RC1 section 185, very close in on ribbon synapse R 847 at the edge of cell 180, then zooming out until the labels can be read: cell 180 (CBb6), and two brown postsynaptic densities linked to the ribbon by faint white lines, on cells 94622 and 5303. (H.264 MP4)",
-      "release_tag": "media-2026-12-06i"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/synapse-dyad-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\synapse-dyad.yaml",
-          "sha256": "2a3ead11840165149d0670a6ca6f8c2a1a96d13d79cde615299d7a56f4f5c4a8"
+          "sha256": "1eccf1671a253bc557712ed2cdb12c1d45af80063230f0ec4255ba289c1fca0b"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
       "output_sha256": "0d0b7029b295b4426bd5c5a07fe360a96c90d90657afbe2a54aba7b66b062171",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 section 185, very close in on ribbon synapse R 847 at the edge of cell 180, then zooming out until the labels can be read: cell 180 (CBb6), and two brown postsynaptic densities linked to the ribbon by faint white lines, on cells 94622 and 5303. Last frame of the clip.",
+      "alt": "RC1 section 185, very close in on ribbon synapse R 847 at the edge of cell 180, then zooming out until the labels can be read: cell 180 (CBb6), and two brown postsynaptic densities linked to the ribbon by faint white lines, on cells 94622 and 5303. Poster frame of the clip.",
       "release_tag": "media-2026-12-06i"
     },
     "viking-clips/synapse-dyad.vtt": {
@@ -1373,12 +1373,12 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\synapse-dyad.yaml",
-          "sha256": "2a3ead11840165149d0670a6ca6f8c2a1a96d13d79cde615299d7a56f4f5c4a8"
+          "sha256": "1eccf1671a253bc557712ed2cdb12c1d45af80063230f0ec4255ba289c1fca0b"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
       "output_sha256": "a4b2a3712588b30e7ca3b4e5d05f5c8f5ac3a0f774ac8997195e542f5badaab0",
@@ -1391,66 +1391,66 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\gap-junction-sections.yaml",
-          "sha256": "6ad0968a20c598085a4d63efa912e99856379b057de9add3b27b96e53c358396"
+          "sha256": "3e3b698124efc95fa44ba5d3b30af30141af8feae32e549cfa4fb2f87356270b"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "14241c18f0d83ba0b6e57a07aa004204daea0605f833faca1d1d81252aec555d",
+      "output_sha256": "d67fe07bf48697969bec40f8b40f0917023c800cf254cc5a8fc22a0ee8865dc3",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: RC1 section 255 at gap junction G 11942 of cell 180 and its partner half G 11949 on AII amacrine cell 6169, then stepping up through sections 256 to 259, where the same junction appears again on each section. (VP9 WebM)",
-      "release_tag": "media-2026-12-06i"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/gap-junction-sections.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\gap-junction-sections.yaml",
-          "sha256": "6ad0968a20c598085a4d63efa912e99856379b057de9add3b27b96e53c358396"
+          "sha256": "3e3b698124efc95fa44ba5d3b30af30141af8feae32e549cfa4fb2f87356270b"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "63c968e7e8ab87443c40ae9f2007901ef036c38bfdde9bc6db11ce720ca11718",
+      "output_sha256": "4b62b179439628073279607035f097156d4356929dfb400a7599cc6958250a20",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: RC1 section 255 at gap junction G 11942 of cell 180 and its partner half G 11949 on AII amacrine cell 6169, then stepping up through sections 256 to 259, where the same junction appears again on each section. (H.264 MP4)",
-      "release_tag": "media-2026-12-06i"
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/gap-junction-sections-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\gap-junction-sections.yaml",
-          "sha256": "6ad0968a20c598085a4d63efa912e99856379b057de9add3b27b96e53c358396"
+          "sha256": "3e3b698124efc95fa44ba5d3b30af30141af8feae32e549cfa4fb2f87356270b"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
-      "output_sha256": "4dd5311e41b2b5a63e87b169ab3e0623b63b498105ab715d3c5f6e9a8c31f6a6",
+      "output_sha256": "b095848e913cb7b9213acb173822ffedc056fb24e76a41735cafb1f387624db3",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 section 255 at gap junction G 11942 of cell 180 and its partner half G 11949 on AII amacrine cell 6169, then stepping up through sections 256 to 259, where the same junction appears again on each section. Last frame of the clip.",
-      "release_tag": "media-2026-12-06i"
+      "alt": "RC1 section 255 at gap junction G 11942 of cell 180 and its partner half G 11949 on AII amacrine cell 6169, then stepping up through sections 256 to 259, where the same junction appears again on each section. Poster frame of the clip.",
+      "release_tag": "media-2026-12-06q"
     },
     "viking-clips/gap-junction-sections.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\gap-junction-sections.yaml",
-          "sha256": "6ad0968a20c598085a4d63efa912e99856379b057de9add3b27b96e53c358396"
+          "sha256": "3e3b698124efc95fa44ba5d3b30af30141af8feae32e549cfa4fb2f87356270b"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\6fbaa5a4\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "6fbaa5a4"
         }
       ],
       "output_sha256": "71a1dc5d5804b1794bbcc308600d3f39561399e61aaebc6c204ef1cd4a2e81e2",

@@ -6,6 +6,7 @@ name: move-between-sections
 title: Move between sections
 volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
 fps: 24
+poster_frame: 61
 width: 1280
 height: 720
 alt: Viking stepping up through seven serial sections of RC1 at the same place. Cell 180 is outlined on some sections; on the others a ring marks where it continues, and the neighbouring cells change shape from section to section.

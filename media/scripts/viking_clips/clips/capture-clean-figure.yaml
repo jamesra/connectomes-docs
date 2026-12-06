@@ -6,6 +6,7 @@ name: capture-clean-figure
 title: RC1 without overlays, as a figure
 volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
 fps: 24
+poster_frame: 1
 width: 1280
 height: 720
 alt: >-

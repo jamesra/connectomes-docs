@@ -6,6 +6,7 @@ name: hide-overlays
 title: Annotations on and off
 volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
 fps: 24
+poster_frame: 48
 width: 1280
 height: 720
 alt: >-

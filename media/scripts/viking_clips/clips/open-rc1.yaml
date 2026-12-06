@@ -5,6 +5,7 @@ name: open-rc1
 title: Open RC1 at a cell
 volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
 fps: 24
+poster_frame: 48
 width: 1280
 height: 720
 alt: Viking opening the RC1 volume at one location of a labelled cell, then zooming in to the membranes.

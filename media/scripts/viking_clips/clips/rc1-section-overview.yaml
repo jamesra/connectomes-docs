@@ -7,6 +7,7 @@ name: rc1-section-overview
 title: One assembled RC1 section
 volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
 fps: 24
+poster_frame: 1
 width: 1920
 height: 1080
 alt: One whole section of RC1 at low magnification, assembled from many microscope tiles into one seamless image.
