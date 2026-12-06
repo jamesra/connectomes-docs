@@ -73,7 +73,7 @@ For a pair that is close but wrong in places, keep (or convert to) a grid or mes
 - Drag a point to move it. **Space** auto-aligns the selected points and the point under the cursor; **Shift+Space**
   on a mesh auto-aligns every point.
 - On a grid transform, **Shift+Space** runs one grid-refine pass; **Registration → Refine w/ Grid…** runs several.
-- **Esc** cancels running alignments. **Ctrl+Z** undoes, **Ctrl+X** redoes.
+- **Esc** cancels running alignments. **Ctrl+Z** undoes; **Ctrl+Y** (or **Ctrl+X**) redoes. **Tab** cycles the view mode in the current window.
 
 Every binding: **Help → Mouse and Keyboard Controls** (F1) in Pyre.
 
