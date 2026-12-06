@@ -56,7 +56,7 @@ Which way depends on how the stack gets its image:
 | Upstream image on a floating tag (`nginx:stable`) | `viking-proxy`, `viking-docs` | `stack.ps1 viking-proxy pull -Target web` (and `viking-docs`) |
 | Built on the host from a Dockerfile | `viking-certs`, and the Viking stacks a host builds (the default, `-Images build`) | `stack.ps1 <stack> rebuild -Target <host>`: it builds with `--pull`, so the base image is fetched again, and recreates the container (skip step 4) |
 | Published on GHCR | Hosts started with `-Images ghcr`, or a run env naming `ghcr.io/...` | A maintainer builds and publishes a new image ([Publish and pin a release image set](publish-and-pin-a-release-image-set.md)), then the host pulls it in step 4 |
-| The working Identity on its workstation | `identityserver-identity-all-services-1` | `docker pull mcr.microsoft.com/dotnet/aspnet:9.0` on the workstation, then deploy as in [Update the Identity server safely](update-the-identity-server-safely.md) (its build does not pull the base image itself) |
+| The working Identity on its workstation | `identityserver-identity-all-services-1` | Deploy as in [Update the Identity server safely](update-the-identity-server-safely.md): its build runs with `--pull`, so the base image is fetched again (check the new image's `org.opencontainers.image.revision` label to see which Viking commit it holds) |
 
 Before switching, check that the new image holds the fix. On the host, for a pulled tag:
 

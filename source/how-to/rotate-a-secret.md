@@ -44,7 +44,7 @@ Commands run on the dev box in PowerShell 7 unless a step says "on the host". Wh
 | `VIKING_SEGMENTATION_CLIENT_SECRET` | Identity | `viking-segmentation` (compute host) | Identity, `viking-segmentation` |
 | `VIKING_GALLERY_TEM_CLIENT_SECRET`, `VIKING_GALLERY_SEM_CLIENT_SECRET` | Identity | The SAM2 galleries (Sam2Trainer `docker/.env`, same name) | Identity, the gallery |
 | `VIKING_SBFSEM_TOOLS_CLIENT_SECRET` | Identity | SBFSEM-tools users | Identity; send the new value to them |
-| `VIKING_REVIEW_CLIENT_SECRET`, `VIKING_REVIEW_AGENT_WORKSTATION_SECRET`, `VIKING_REVIEW_AGENT_BUILD2_SECRET` | Identity | The review site and its agents | Identity, the review site |
+| `VIKING_REVIEW_CLIENT_SECRET`, `VIKING_REVIEW_AGENT_WORKSTATION_CLIENT_SECRET`, `VIKING_REVIEW_AGENT_BUILD2_CLIENT_SECRET` | Identity | The review site and its agents | Identity, the review site |
 | `VIKING_ANNOTATION_CLIENT_SECRET` | Registered in the Identity management site | `viking-annotation` | `viking-annotation` |
 | `IDENTITY_SERVER_API_SECRET`, `IDENTITY_SERVER_MVC_SECRET`, `IDENTITY_SERVER_RO_VIKING_SECRET` | Identity | Identity's own apps | Identity |
 | `IDENTITY_SERVER_SECRET` | Identity | Viking desktop and the IIS services | See Less common, below |
@@ -165,7 +165,7 @@ first.
 | Message | Cause | Fix |
 |---|---|---|
 | `<KEY> already set; keeping` | `secrets new` never replaces a value. | Empty the line first (step 2b.1). |
-| `secrets copy only moves shared client secrets (VIKING_<CLIENT>_CLIENT_SECRET); '<KEY>' is not one.` | The name does not end in `_CLIENT_SECRET` (for example `VIKING_REVIEW_AGENT_BUILD2_SECRET`). | Copy it by hand in an editor. |
+| `secrets copy only moves shared client secrets (VIKING_<CLIENT>_CLIENT_SECRET); '<KEY>' is not one.` | The name is not of the form `VIKING_<CLIENT>_CLIENT_SECRET`. | Only shared client secrets move this way; copy any other secret by hand in an editor. |
 | `<KEY> is not set on local (run stack.ps1 secrets new viking-identity there first).` | This machine's `Run/_host/secrets/secrets.env` has no value. | Run step 2a, which writes it there too. |
 | The service is refused by Identity after the restart | Identity and the consumer hold different values, or Identity was not restarted. | Copy again (step 3), then restart both. |
 | Identity does not serve a client although its secret is set | A run env also has a line for that key, perhaps empty; the run env is read later and wins. | Delete the line from the run env and restart Identity ([Accounts and tokens, step 4](accounts-and-tokens.md)). |

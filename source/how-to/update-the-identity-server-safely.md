@@ -58,9 +58,14 @@ grant and group assignment on a connectome; going back needs the backup.
 
 ## 1. See whether this update migrates
 
-1. Find the commit the running image was built from (`<old>`). Each deploy log
-   (`D:\Docker\Builds\IdentityServer\_deploy-<date>-<topic>.log`) starts with it when step 4 is followed. For an
-   older image, use its build time:
+1. Find the commit the running image was built from (`<old>`): its `org.opencontainers.image.revision` label.
+   A trailing `-dirty` means `Servers` had uncommitted edits at the build.
+
+   ```powershell
+   docker image inspect identity-all-services:latest --format '{{index .Config.Labels "org.opencontainers.image.revision"}}'
+   ```
+
+   An image built before the label was set (before 2026-12-06) prints nothing. Use its build time:
 
    ```powershell
    docker image inspect identity-all-services:latest --format '{{.Created}}'
@@ -129,8 +134,9 @@ Every name it prints needs a line. A new client secret gets its value as in
 
 ## 4. Deploy
 
-`restart_omni.cmd` in the same folder does the same, but stays attached and blocks the shell, so run the steps
-detached:
+`restart_omni.cmd` in the same folder does the same (it also sets `SOURCE_REVISION` and pulls the .NET base
+images), but stays attached and blocks the shell, so run the steps detached. The same steps are in the
+`deploy-identity-server` skill:
 
 % check: skip runs on the workstation that hosts Identity
 ```powershell
@@ -138,14 +144,16 @@ $d = 'D:\Docker\Builds\IdentityServer'
 $env:DUENDE_KEY_PATH = 'D:\Docker\mounted-configs\IdentityServer\Duende_License.key'
 $env:IDENTITY_BUILD_CONTEXT = 'D:/src/git/Viking/Servers'
 Set-Location D:\src\git\Viking\Servers
+# The image's revision label: the Viking commit, "-dirty" when Servers has local edits.
+$env:SOURCE_REVISION = (git rev-parse --short HEAD) + $(if (git status --porcelain -- .) { '-dirty' } else { '' })
 $a = '-f', "$d\docker-compose.legacy.yml", '--env-file', "$d\.env.All", '--env-file', "$d\.env.All.Production", '--env-file', "$d\.env.All.Docker"
 $log = "$d\_deploy-$(Get-Date -Format yyyyMMdd)-<topic>.log"
-"Viking $(git -C D:\src\git\Viking rev-parse --short HEAD)" > $log
-docker-compose @a build *>> $log
+docker-compose @a build --pull *> $log
 docker-compose @a up -d *>> $log
 ```
 
-Stop after `build` if it fails: the running container is untouched. `up -d` recreates only
+`--pull` fetches a fresh .NET base image, so security fixes arrive with the build. Stop after `build` if it
+fails: the running container is untouched. `up -d` recreates only
 `identityserver-identity-all-services-1`. The `appsettings` files are mounted from the checkout, not baked into
 the image, so the settings change with the code.
 

@@ -53,20 +53,10 @@ from a client you run both.
 
 - The Viking `dev` checkout and the .NET 9 SDK ([build and test from source](build-and-test-from-source.md)).
 - Docker Desktop, for a throwaway SQL Server.
-- Ports 4001, 5001 and 6001 free. The ports come from the committed `Servers/IdentityServer/.env.Development`,
-  which the apps load at start and which overrides your shell's values, so you cannot move them from the shell.
-  A machine that runs the Identity container itself already uses them.
-- No user secrets left over from older instructions. The sign-in server reads .NET user secrets after its
-  environment variables, so an old `ConnectionStrings:IdentityConnection` secret would win and point your debug
-  run at a real database. In each of the three project folders, check:
-
-  % check: skip needs a Windows shell with the .NET SDK
-
-  ```powershell
-  dotnet user-secrets list
-  ```
-
-  It must print `No secrets configured for this application.` or only values that point at your own machine.
+- Ports 4001, 5001 and 6001 free. The apps load the committed `Servers/IdentityServer/.env.Development` and your
+  `.env` at start. A variable already set in your shell is never replaced by a `.env` file, so you can move a port
+  by setting it in the shell. A machine that runs the Identity container itself already uses these ports.
+  Before Viking `dev` 8831937f the files replaced shell variables, so the shell could not move them.
 
 ## 1. Start a throwaway SQL Server
 
@@ -83,20 +73,19 @@ groups, volumes, grants) and `IdentityPersistedGrants` (tokens and signing keys)
 
 ## 2. Make a certificate for localhost
 
-All three apps serve HTTPS with the certificate in their `SSL` settings. Without one, the sign-in server falls back to
-the .NET development certificate, but the WebApi and the management site log `SSL certificate not found` and
-answer plain HTTP, and sign-in between them fails. Export the .NET development certificate as PEM files and trust it:
+All three apps serve HTTPS with the certificate in their `SSL` settings. Without one, each falls back to the .NET
+development certificate, and fails at start if the machine has none; none of them answers plain HTTP. (Before Viking
+`dev` 8831937f the WebApi and the management site answered plain HTTP instead.) Create and trust the .NET development
+certificate:
 
 % check: skip needs a Windows shell with the .NET SDK
 
 ```powershell
-New-Item -ItemType Directory -Force $env:USERPROFILE\identity-dev
 dotnet dev-certs https --trust
-dotnet dev-certs https --export-path $env:USERPROFILE\identity-dev\localhost.pem --format Pem --no-password
 ```
 
-The last command writes `localhost.pem` and `localhost.key`. Trusting it lets your browser and the apps' own calls
-to each other (token checks, discovery) accept it.
+Trusting it lets your browser and the apps' own calls to each other (token checks, discovery) accept it. To use
+your own certificate instead, set `SSL__CertificatePath` and `SSL__KeyPath` in step 3.
 
 ## 3. Write the local settings file
 
@@ -124,12 +113,8 @@ VIKING_SEGMENTATION_CLIENT_SECRET=
 VIKING_GALLERY_TEM_CLIENT_SECRET=
 VIKING_GALLERY_SEM_CLIENT_SECRET=
 VIKING_REVIEW_CLIENT_SECRET=
-VIKING_REVIEW_AGENT_WORKSTATION_SECRET=
-VIKING_REVIEW_AGENT_BUILD2_SECRET=
-
-# The certificate from step 2 (forward slashes)
-SSL__CertificatePath=C:/Users/<you>/identity-dev/localhost.pem
-SSL__KeyPath=C:/Users/<you>/identity-dev/localhost.key
+VIKING_REVIEW_AGENT_WORKSTATION_CLIENT_SECRET=
+VIKING_REVIEW_AGENT_BUILD2_CLIENT_SECRET=
 
 # The appsettings files name identity.codepharm.net; point every URL at this machine instead.
 VikingIdentityServerOptions__Authority=https://localhost:5001/
@@ -142,20 +127,17 @@ WebApiOptions__BaseUrl=https://localhost:6001/
 Leave `HOSTING_ENVIRONMENT` unset (it then means `Local`) and run as `Development`. Only that pair lets the apps
 start without the production signing certificate and keep their data-protection keys unencrypted on disk.
 
-## 4. Share one key ring between the sign-in server and the management site
+The apps layer the files `.env`, then `.env.<ASPNETCORE_ENVIRONMENT>`, then `.env.<HOSTING_ENVIRONMENT>`; a later
+file overrides an earlier one, and a variable set in your shell beats all of them. Environment variables also beat
+.NET user secrets.
 
-Each app keeps its data-protection keys in a `DataProtectionKeys` folder under the folder it runs from. The
-management site writes the login cookie and the sign-in server must read it, so both need the same keys. Point the
-management site's folder at the sign-in server's with a junction:
+## 4. The shared key ring
 
-% check: skip needs a Windows shell
-
-```powershell
-$id = Resolve-Path Viking/Servers/IdentityServer
-New-Item -ItemType Junction -Path "$id/Viking.Identity.Server.WebManagement/DataProtectionKeys" -Target "$id/IdentityServerStandalone/DataProtectionKeys"
-```
-
-The sign-in server's folder holds a `.gitignore`, so the keys stay out of git.
+The management site writes the login cookie and the sign-in server must read it, so the apps need the same
+data-protection keys. Outside Docker all three keep them in
+`%LOCALAPPDATA%\Viking\IdentityServer\DataProtectionKeys`, so there is nothing to set up. (A checkout older than
+Viking `dev` 8831937f gave each app its own `DataProtectionKeys` folder under its project folder; update, or sign-in
+from a client returns to the login page.)
 
 ## 5. Start the three apps
 
@@ -170,7 +152,8 @@ dotnet run --no-launch-profile
 ```
 
 Then the same in `Viking.Identity.Server.WebApi` and in `Viking.Identity.Server.WebManagement`. Start the sign-in
-server first: it applies the database migrations. Expect `Starting IdentityServer` and no `Fatal` line.
+server first: it applies the database migrations. `Servers/IdentityServer/run_servers.cmd` opens all three windows
+(it does not set `ASPNETCORE_ENVIRONMENT`, so set it in your shell first). Expect `Starting IdentityServer` and no `Fatal` line.
 
 Check each one answers:
 
@@ -196,15 +179,15 @@ volumes and grants from the menus as on [manage users and permissions](manage-us
 ## 7. Debug
 
 In Visual Studio or Rider, **Attach to Process** and pick the `IdentityServerStandalone`,
-`Viking.Identity.Server.WebApi` or `IdentityManagementWebsite` process. Attaching avoids the committed launch
-profiles: the management site's `IdentityServer` profile sets a working folder (`workingDirectory`) that does not
-exist on most machines.
+`Viking.Identity.Server.WebApi` or `IdentityManagementWebsite` process. You can also start from the committed launch
+profiles; the management site's `IdentityServer` profile no longer sets a `workingDirectory` (before Viking `dev`
+8831937f it named a folder that does not exist on most machines).
 
 Logs go to the console and, beside each project, to a daily JSON file (`IdentityServerApiLogs*.json`,
 `IdentityManagerLogs*.json`, `IdentityServerManagement*.json`).
 
 To stop, press Ctrl+C in each window. To start from empty databases, drop `IdentityViking` and
-`IdentityPersistedGrants` in the SQL container and delete the `*.xml` files in `IdentityServerStandalone/DataProtectionKeys`.
+`IdentityPersistedGrants` in the SQL container and delete the `*.xml` files in `%LOCALAPPDATA%\Viking\IdentityServer\DataProtectionKeys`.
 
 ## Troubleshooting
 
@@ -213,7 +196,7 @@ To stop, press Ctrl+C in each window. To start from empty databases, drop `Ident
 | `No value found for configuration variable ...` | A `${NAME}` in an `appsettings*.json` file has no value. | Add `NAME=` to `.env` (step 3). |
 | `IdentityServer signing certificate is missing or unusable. Refusing to start with developer signing credentials outside local Development.` | `ASPNETCORE_ENVIRONMENT` is not `Development`, or `HOSTING_ENVIRONMENT` is `Docker`. | Set `Development` and leave `HOSTING_ENVIRONMENT` unset. |
 | `Data Protection requires the SSL certificate to encrypt keys at rest outside local Development.` | Same cause, in the management site. | Same fix. |
-| `SSL certificate not found` (WebApi or management site), then the site answers on `http://` | No certificate in the `SSL` settings. | Step 2 and the two `SSL__*` lines of step 3. |
+| `SSL certificate not found; using the ASP.NET development certificate`, then the app stops at start | No `SSL` settings and no development certificate on the machine. | Step 2. |
 | `Failed to bind to address https://[::]:5001: address already in use.` | Another Identity (often the container) holds the port. | Debug on a machine without it; the ports cannot be moved from the shell. |
 | `A network-related or instance-specific error occurred while establishing a connection to SQL Server.` | The SQL container is not running, or `SQL_SERVER_HOST`/`SQL_SERVER_PORT` are wrong. | `docker ps`, then step 1. |
-| Logging in at the management site works, but a client's sign-in returns to the login page | The two apps do not share a key ring. | Step 4, then restart both. |
+| Logging in at the management site works, but a client's sign-in returns to the login page | The two apps do not share a key ring (a checkout older than 8831937f). | Step 4: update to Viking `dev` 8831937f or later, then restart both. |
