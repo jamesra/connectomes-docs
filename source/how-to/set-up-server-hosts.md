@@ -104,9 +104,8 @@ In PowerShell 7, with the checkouts under `D:\src\git`:
    D:\src\git\connectomes-deploy\Initialize-DockerHost.ps1 -Role dev -NornirRepoRoot D:\src\git\nornir -VikingRepoRoot D:\src\git\Viking -WithTargets -SetUserEnv
    ```
 
-2. Edit `D:\Docker\Run\_host\targets.psd1`: `Ssh`, `Root` and `Repos` for each target. Add
-   `SAM2TRAINER_REPO_ROOT_HOST = '/srv/src/Sam2Trainer'` to the compute target's `Repos` (the template lacks it), so
-   `-Sync` updates it.
+2. Edit `D:\Docker\Run\_host\targets.psd1`: `Ssh`, `Root` and `Repos` for each target. The compute target's
+   `Repos` includes the Sam2Trainer checkout (`SAM2TRAINER_REPO_ROOT_HOST`), so `-Sync` updates it too; check its path.
 3. Set up key login to every server and turn off password login:
    SSH access in [Ports and remote access](../reference/ports-and-remote-access.md). The IIS host needs Windows OpenSSH with `pwsh`
    as its default shell (same section).

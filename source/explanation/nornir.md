@@ -1,7 +1,6 @@
 ---
 page-kind: explanation
 sources:
-  - "nornir:docs/overview.rst"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
   - "nornir:nornir-buildmanager/scripts/TEMImport.sh"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh"

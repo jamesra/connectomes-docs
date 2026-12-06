@@ -1,7 +1,6 @@
 ---
 page-kind: how-to
 sources:
-  - "nornir:docs/guides/pyre_use.rst"
   - "nornir:nornir-pyre/pyre/README.txt"
   - "nornir:nornir-pyre/pyre/ui/windows/stoswindow.py"
   - "nornir:nornir-pyre/pyre/ui/windows/stosfilebrowser.py"

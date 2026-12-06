@@ -1,7 +1,6 @@
 ---
 page-kind: how-to
 sources:
-  - "nornir:docs/guides/build_volume.rst"
   - "nornir:nornir-buildmanager/scripts/TEMImport.sh"
   - "nornir:nornir-buildmanager/scripts/TEMBuild.sh"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh"

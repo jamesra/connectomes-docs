@@ -1,7 +1,6 @@
 ---
 page-kind: how-to
 sources:
-  - "nornir:docs/start.rst"
   - "nornir:docs/host_requirements.rst"
   - "nornir:docs/packages/pyre_install.rst"
   - "nornir:nornir-docker/prod/Dockerfile"
