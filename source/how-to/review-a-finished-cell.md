@@ -40,8 +40,9 @@ nobody downstream can see that from the exported data.
 
 ## The checklist
 
-Do each step on the cell's **Properties** window (right-click any of its locations, **Properties**) unless it says
-otherwise. Write what you find in the cell's notes as you go.
+Do each step on the cell's **Properties** window (right double-click any of its locations, **Properties**) unless it says
+otherwise. A middle double-click opens the same menu (on a pen, a side button set to **Middle Click**:
+[Set up a pen tablet](set-up-a-pen-tablet.md)). Write what you find in the cell's notes as you go.
 
 | # | Check | Where | Pass when |
 | --- | --- | --- | --- |
@@ -57,7 +58,7 @@ otherwise. Write what you find in the cell's notes as you go.
 ### 2. Ends
 
 A location with one link or none, and no end mark, is an end nobody finished. Its number is drawn in orange. For each
-`True` row: double-click it, then continue the tracing or mark the end. Which mark to use, and the right-click list
+`True` row: double-click it, then continue the tracing or mark the end. Which mark to use, and the right double-click list
 **Unmarked process terminals**: [Mark the ends of a cell](mark-the-ends-of-a-cell.md).
 
 ### 3 and 4. Pieces and jumps between sections
@@ -79,7 +80,7 @@ For each piece and each long jump:
 
 1. Type the location number into **Annotation → Goto Location** (**F12**).
 2. Step through the sections the jump crosses. If the cell is visible there, the tracing missed it.
-3. To fill a jump: right-click the link, **Delete Link**; continue the cell from one end across the skipped sections;
+3. To fill a jump: right double-click the link, **Delete Link**; continue the cell from one end across the skipped sections;
    then link the last new location to the other end
    ([Link locations](trace-a-cell-and-its-connections.md)).
 4. To join a piece: link its nearest location to the main piece the same way.

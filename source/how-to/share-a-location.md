@@ -78,7 +78,8 @@ it.
 Every annotation point has a location number. It is the most exact way to point at a synapse or gap junction, because
 the number follows the annotation if it is moved.
 
-1. Right-click the annotation and choose **Copy Location ID: {number}**. Viking copies the number.
+1. Right double-click the annotation (or middle double-click it, e.g. with a pen side button set to **Middle Click**)
+   and choose **Copy Location ID: {number}**. Viking copies the number.
 2. Send the number and the volume name.
 
 To open it: press **F12**, or choose **Annotation → Goto Location**. Type the number in the **Enter Location ID** box

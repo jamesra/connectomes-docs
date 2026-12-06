@@ -146,8 +146,9 @@ colour, with a gray eye, a green check and a red X inside it. The recording save
 
 <!-- clip: accept step of the paintbrush (record mode has no accept op yet) -->
 
-1. Start it one of three ways:
-   - On a circle: right-click it, then **Change Shape > Segment to Polygon...**. The circle is the starting paint.
+1. Start it one of three ways (a middle double-click opens the same menu as a right double-click; on a pen, set a
+   side button to **Middle Click**, see [Set up a pen tablet](set-up-a-pen-tablet.md)):
+   - On a circle: right double-click it, then **Change Shape > Segment to Polygon...**. The circle is the starting paint.
    - On a proposal: right double-click its outline, then **Paint mask**.
    - For a new structure: select its type in the Structure Types panel, then press **Tab** over the viewer.
 2. Left-drag over the cell to paint it (blue from Viking 1.2.157; green before).
@@ -182,7 +183,7 @@ For an automatic proposal:
 2. To reject, do the same on the red square with the **X**. The proposal stays hidden until the circle changes.
 3. To hide it for a while (to reach what is under it), click the gray eye once, or press **Del** over it. **Insert**
    brings it back.
-4. Instead of the buttons: right-click the circle and choose **Accept segmentation** (the first item), or
+4. Instead of the buttons: right double-click the circle and choose **Accept segmentation** (the first item), or
    double-click the proposal's outline. Right double-click the outline for **Accept polygonalization**,
    **Paint mask** and **Reject proposal**.
 
@@ -211,7 +212,7 @@ An accepted outline merges with any polygon of the same structure that it overla
 
 ## Resegment a polygon
 
-1. Right-click the polygon, then **Change Shape > Resegment...**.
+1. Right double-click the polygon, then **Change Shape > Resegment...**.
 2. A teal mask covers the polygon, with its old outline dashed. Turn the wheel to grow (up) or shrink (down) it;
    **Shift**+wheel for fine steps. Drag to move it. The label beside it shows the change, for example `+40 nm`.
 3. Accept with the green check beside the mask, a double-click on the mask, or **Enter**. Cancel with the red **X**
@@ -237,7 +238,7 @@ looks once accepted. The recording saves nothing.
 
 ## Simplify an outline
 
-1. Right-click the polygon, then **Simplify Shape**.
+1. Right double-click the polygon, then **Simplify Shape**.
 2. Viking removes the points that move the outline by less than **Pen Simplify Threshold** (**Edit > Annotation
    Preferences > Advanced Settings**, 3 volume pixels by default).
 
@@ -266,9 +267,9 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 | --- | --- | --- |
 | `*` does not switch Pen Mode. | The `*` key is the one on the numeric keypad, or **Shift+8**. | Use either key, or click **Pen On/Off** on the status bar. |
 | The pen's choice buttons are hard to press over a polygon; another choice is picked. | Before Viking 1.2.155 the polygon's preview under a button could take the click. | Update Viking. Meanwhile clear **Annotation > Show Pen Action Buttons** and click the shape preview, or **Esc** and draw again. |
-| Accepting a proposal needs a precise click on its thin outline. | The outline is one line wide. | Use the green check button (click, then **?**), or right-click the circle and choose **Accept segmentation** (Viking 1.2.151 and later). |
+| Accepting a proposal needs a precise click on its thin outline. | The outline is one line wide. | Use the green check button (click, then **?**), or right double-click the circle and choose **Accept segmentation** (Viking 1.2.151 and later). |
 | The check does nothing on the first click. | Each button needs two clicks, so a stray click does not accept. | Click once, wait for **?**, click **?** within 2 seconds. |
-| The proposal's buttons are missing. | Buttons fade out when they would be too small to hit at this zoom. | Zoom in, or right-click the circle and choose **Accept segmentation**. |
+| The proposal's buttons are missing. | Buttons fade out when they would be too small to hit at this zoom. | Zoom in, or right double-click the circle and choose **Accept segmentation**. |
 | No proposals appear; the status bar shows **AutoPoly Zoom**. | Automatic proposals run only up to **Max Auto-Segment Downsample** (default 2). The status bar's **Magnification** shows the current {term}`downsample`; larger means zoomed out further. | Zoom in until **Magnification** is at or below the limit. Raise the limit (up to 6) in **Edit > Annotation Preferences > Segmentation** only for very large cells. |
 | No proposals appear for some circles. | The circle is partly off screen, too near the edge, smaller than **Auto Polygonize Min Size**, or belongs to a child structure. | Centre the circle in the view. Child structures keep their circles. |
 | `Segment skipped: zoom in (max downsample …).` on the status bar | The paintbrush request was made zoomed out past the limit. | Zoom in and paint again. |

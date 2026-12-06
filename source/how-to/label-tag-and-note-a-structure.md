@@ -33,8 +33,9 @@ unclassified. Tags and notes are how annotators tell each other what is done, wh
 
 ## Open a structure's properties
 
-1. Right-click any location of the cell (or of a synapse or other child structure) and click **Properties**. The
-   window shows the structure the location belongs to, titled with the structure.
+1. Right double-click any location of the cell (or of a synapse or other child structure) and click **Properties**. The
+   window shows the structure the location belongs to, titled with the structure. A middle double-click opens the
+   same menu (on a pen, a side button set to **Middle Click**: [Set up a pen tablet](set-up-a-pen-tablet.md)).
 2. Or choose **Annotation → Open Structure** and type the structure number ({ref}`find-a-cell-open-structure`).
 
 The window has the tabs **General**, **Child Structures**, **Notes**, **Locations** and **Misc**. Changes are saved

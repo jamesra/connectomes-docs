@@ -173,6 +173,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Code histograms for older crushed volumes | [Compute code histograms](../how-to/compute-code-histograms-for-older-crushed-volumes.md) | new |
 | Synapse size and position across a class | [Measure synapse size and position](../how-to/measure-synapse-size-and-position.md) | new |
 | Class-by-class connectivity matrix | [Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md) | new |
+| Viewer and Annotation Preferences | [Preferences reference](viewer-and-annotation-preferences.md) | new; settings of the Viking-Net4.8 client, which has no reference site of its own |
+| Reporting a bad section or registration | [Report a bad section](../how-to/report-a-bad-section.md) | new |
+| Channels and contrast while tracing | [Change channels and contrast while tracing](../how-to/change-channels-and-contrast-while-tracing.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

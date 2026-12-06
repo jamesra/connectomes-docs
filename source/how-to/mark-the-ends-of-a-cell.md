@@ -33,10 +33,13 @@ unmarked end means "not finished": the cell may be longer, and may make synapses
 
 ## Choose the mark
 
+A right double-click on a location opens its menu. A middle double-click does the same (on a pen, a side button set to
+**Middle Click**: [Set up a pen tablet](set-up-a-pen-tablet.md)).
+
 | The process | Mark | How |
 | --- | --- | --- |
-| Ends in the tissue: you can see the tip | **Terminal** | Right-click the location, **Terminal**; or put the mouse on it and press **Shift+X** |
-| Leaves the volume: it reaches the edge of the imaged area or of the section | **Off Edge** | Right-click the location, **Off Edge** |
+| Ends in the tissue: you can see the tip | **Terminal** | Right double-click the location, **Terminal**; or put the mouse on it and press **Shift+X** |
+| Leaves the volume: it reaches the edge of the imaged area or of the section | **Off Edge** | Right double-click the location, **Off Edge** |
 | Cannot be followed further: damaged, folded or missing sections, or too faint to tell | **Untraceable** tag | Put the mouse on the location and press **Shift+U** |
 | Ends in a varicosity (a swelling) | **Varicosity Cap** tag | Put the mouse on the location and press **Shift+V** |
 
@@ -52,14 +55,14 @@ which a later analysis will take as fact. To say why it is untraceable, add a no
 ## Mark an end
 
 1. Go to the last location of the branch.
-2. Right-click the location and click **Terminal** (or **Off Edge**). The menu item shows a check mark while it is on.
+2. Right double-click the location and click **Terminal** (or **Off Edge**). The menu item shows a check mark while it is on.
 3. Viking saves it at once. A short animation confirms it: confetti from the location for **Terminal**, a frown
    that slides down and fades for **Off Edge**.
 
 To remove a mark, do the same again: each item and each hotkey turns its mark on and off.
 
 **Ctrl+Z** undoes a **Terminal** or **Off Edge** mark. Before Viking 1.2.157 it undoes only a mark set from the
-right-click menu; a mark set with **Shift+X** is removed by pressing **Shift+X** again.
+right double-click menu; a mark set with **Shift+X** is removed by pressing **Shift+X** again.
 
 ## See which ends are finished
 
@@ -73,9 +76,9 @@ right-click menu; a mark set with **Shift+X** is removed by pressing **Shift+X**
 (find-unfinished-branches)=
 ## Find the unfinished branches of a cell
 
-**From the right-click menu:**
+**From the right double-click menu:**
 
-1. Right-click any location of the cell and point at **Unmarked process terminals**.
+1. Right double-click any location of the cell and point at **Unmarked process terminals**.
 2. The submenu lists the unfinished ends by section number, each as `<section> - Radius: <r> X: <x> Y: <y>`; a
    section with several ends opens a further submenu. The item is greyed out when there are none.
 3. Click an entry. Viking goes to that location.
@@ -86,13 +89,13 @@ or **Varicosity Cap** tag still appears in it, although its number is not orange
 
 **From the Locations tab:**
 
-1. Right-click any location of the cell and click **Properties**.
+1. Right double-click any location of the cell and click **Properties**.
 2. Open the **Locations** tab. Rows arrive a page at a time; the line above the table says how far the load got.
 3. Click the **IsUnverifiedTerminal** column header to sort, so the `True` rows come together. This column uses the
    same rule as the orange number: all four marks count.
 4. Double-click a row to go to that location.
 
-<!-- media wanted: a still of a cell with one orange (unmarked) end and one marked end, the right-click menu open on
+<!-- media wanted: a still of a cell with one orange (unmarked) end and one marked end, the right double-click menu open on
 Unmarked process terminals; RC1, needs a write-free recording (runner op menu). -->
 
 ## Troubleshooting

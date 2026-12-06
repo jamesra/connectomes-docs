@@ -44,7 +44,7 @@ When you report a message, copy its text (Ctrl+C in a dialog) and add the Viking
 | **Update Available** dialog: `A new version of Viking ({new version}) is available.` | A newer release is published. | Click **Yes** to install; Viking closes and restarts. |
 | **Update Error** dialog: `Viking could not download the update. Viking keeps running the version you have. Check your network connection and restart Viking to try again. ...` or `Viking could not install the update. Please restart Viking yourself. The update will be applied on the next launch. ...`, each followed by `Details:` and the technical text. Before Viking 1.2.157: `Error downloading update: {text}` or `Error applying update: {text} Please restart the application manually. The update will be applied on the next launch.` | The update download or install failed. | Follow the text. Press **Copy** and send it to the Viking developers if it keeps failing. |
 | **Could not load module: {name}** dialog: `Viking could not start its "{name}" part, so the tools that part provides will be missing. OK = Run Viking without it. Cancel = Close Viking. ...`. Before Viking 1.2.157: same title; text `OK = Run Viking without the extension. Cancel = Exit and throw exception with debug information.` then `Exception:` and the exception. | A Viking extension failed to load. | Click **OK** to continue without it, restart Viking, and reinstall Viking if it repeats. Report the text under `Details:`. |
-| **Viking error** dialog: `Viking could not set up some of its right-click menus. Restart Viking; ...`. Before Viking 1.2.157: title **Error**: `Failed to create contect menu provider: {type} Removing from overlay list. Exception: {exception}`. | A right-click menu provider failed to start; Viking removed it. | Restart Viking; report the `Details:` text if it repeats. |
+| **Viking error** dialog: `Viking could not set up some of its right-click menus. Restart Viking; ...`. Before Viking 1.2.157: title **Error**: `Failed to create contect menu provider: {type} Removing from overlay list. Exception: {exception}`. | A provider for the viewer's annotation menu (opened by a right double-click) failed to start; Viking removed it. | Restart Viking; report the `Details:` text if it repeats. |
 
 ## Annotation and linking
 
@@ -78,7 +78,7 @@ When you report a message, copy its text (Ctrl+C in a dialog) and add the Viking
 
 The segmentation messages for proposals and the paintbrush are in
 [Draw outlines with the pen and segmentation](../how-to/draw-outlines-pen-and-segmentation.md). Those below come from
-the right-click menu and the mask editor.
+the right double-click menu and the mask editor.
 
 | Message | Cause | What to do |
 |---|---|---|

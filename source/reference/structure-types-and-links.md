@@ -41,7 +41,7 @@ To see what the common types look like in the tissue, with and without their ann
   type list (a ribbon cluster may go under its ribbon synapse or under the cell); over any other structure the line
   turns red with `Cannot be the parent: {reason}`, for example `a Glial Adjacency goes under a Cell, not a
   Conventional`. Before 1.2.157 Viking accepted any structure as the parent.
-  To move a child to another parent (from 1.2.157), right-click one of its annotations, choose **Change Parent...**
+  To move a child to another parent (from 1.2.157), right (or middle) double-click one of its annotations, choose **Change Parent...**
   and click the new parent; its annotations, links and notes stay.
 - **{term}`Structure link`**: joins two different structures, usually the two sides of a {term}`synapse` (presynaptic
   structure as source, Postsynapse as target) or of a {term}`gap junction` (both ways).
@@ -59,7 +59,7 @@ To see what the common types look like in the tissue, with and without their ann
    - Different structure: Viking makes a structure link. It is two-way when both structures have the same type
      (Gap Junction to Gap Junction, Adherens to Adherens); otherwise it runs from the structure you dragged from
      (source) to the one you released on (target).
-3. To change a structure link, right-click it: **Flip Direction**, **Bidirectional**, or **Delete**.
+3. To change a structure link, right double-click it: **Flip Direction**, **Bidirectional**, or **Delete**.
 
 With the pen, scribbling back and forth between two structures proposes a structure link: 3 passes for one-way,
 4 for two-way.
@@ -227,12 +227,12 @@ did nothing. The "What you see" column below describes that older behaviour; the
 
 | What you see | Cause | What to do |
 |---|---|---|
-| Line does not snap between two structures | The two are already linked, in either direction. | Right-click the existing link to flip it or make it two-way. |
-| Line does not snap between a child and a structure on another cell, for example a presynaptic structure and a Glial Adjacency | One of them is the other's parent, grandparent or child, or their parents (or a parent and the other structure) are already linked to each other. Viking does not link up or down one parent chain. Most often the child was given the wrong parent, such as the synapse instead of the cell. | Check the child's parent (ParentID in its properties). From Viking 1.2.157: right-click the child's annotation, choose **Change Parent...** and click the cell (Glial Adjacency: the glial cell). Before 1.2.157: delete the child and place it again, clicking the cell when asked for the parent. |
+| Line does not snap between two structures | The two are already linked, in either direction. | Right double-click the existing link to flip it or make it two-way. |
+| Line does not snap between a child and a structure on another cell, for example a presynaptic structure and a Glial Adjacency | One of them is the other's parent, grandparent or child, or their parents (or a parent and the other structure) are already linked to each other. Viking does not link up or down one parent chain. Most often the child was given the wrong parent, such as the synapse instead of the cell. | Check the child's parent (ParentID in its properties). From Viking 1.2.157: right double-click the child's annotation, choose **Change Parent...** and click the cell (Glial Adjacency: the glial cell). Before 1.2.157: delete the child and place it again, clicking the cell when asked for the parent. |
 | Line does not snap to your own cell | A child cannot be linked to its own parent. | None needed: the parent link already records this. |
 | No line snaps to a location on the same structure | That location is already location-linked to this one, or it is on the same section. | Link to a location on an adjacent section, or draw a polygon for a long, thin shape. |
 | "The new linked location must be on a different section. Location links cannot be linked on the same section. (Perhaps a polygon would be appropriate if it is a long thin shape?)" (title "Recoverable Error") | You started a linked location on the section of the location it extends. | Move to an adjacent section and place it there. |
-| "Could not create link between structures." followed by "Reciprocal structure links are not allowed" | The reverse link was saved, often by another annotator, after your view loaded. The database refuses a second link in the opposite direction. | Reload the section; right-click the existing link to make it two-way if both directions are meant. |
+| "Could not create link between structures." followed by "Reciprocal structure links are not allowed" | The reverse link was saved, often by another annotator, after your view loaded. The database refuses a second link in the opposite direction. | Reload the section; right double-click the existing link to make it two-way if both directions are meant. |
 | "Could not create link between structures." or "Could not create link between locations." followed by a database message | The server refused the save; the second line is its reason (for example a duplicate link). | Reload the section and check whether the link already exists. |
 | "The server did not confirm this change, so it was probably not saved." (title "Change not saved"; before Viking 1.2.157: "Server did not send proper response to save request.  The change was probably not saved." with title "Client <-> Server Error") after **Flip Direction** or **Bidirectional** | The server refused the change. These commands delete the link first, so it can be gone afterwards. | Reload the section and recreate the link if it is missing. |
 | "The link from structure {A} to {B} was deleted, but the server did not confirm the new link, so it was probably not created." (title "Link deleted, not re-created"; from Viking 1.2.157; before: the "Change not saved" text above, and a dropped connection or timeout was not caught) after **Flip Direction** or **Bidirectional** | Viking changes the link by deleting it and drawing it again. The delete worked and the second step failed. | Check whether the link is still shown. If not, draw it again. |

@@ -20,7 +20,7 @@ sources:
 
 What each column of a structure's **Locations** and **Child Structures** tabs holds, and how it sorts.
 
-Open the tabs from a structure's **Properties** (right-click one of its locations, **Properties**). Both tables load
+Open the tabs from a structure's **Properties** (right or middle double-click one of its locations, **Properties**). Both tables load
 from the volume's OData service a page at a time; the line above the table counts the rows loaded. Click a header to
 sort, click it again to reverse; double-click a row to go there. The stored records behind the columns are in
 [Annotation records](annotation-records.md); what to do with the tables is in
@@ -34,12 +34,12 @@ One row per {term}`location` of the structure, first loaded in order of section,
 
 | Column | Holds | Units and notes |
 | --- | --- | --- |
-| **Name** | The location's ID again. | Sorts as text (`10` before `9`); sort by **ID** instead. |
+| **Name** | The location's ID again. | From Viking 1.2.157 numbers inside names sort as numbers; before that, as text (`10` before `9`). |
 | **ID** | The location's number. | Paste it into **Annotation → Goto Location** (**F12**). |
 | **X**, **Y** | Centre of the shape in {term}`mosaic space` of its section. | Mosaic pixels. `0` for lines (polylines, open curves, rings). Not a position you can paste into **Go To Location**. |
 | **Z** | The section number. | Same as **Section**. |
 | **Last Editor** | The user who last changed the location's shape, position, tags or end mark. | See [Work alongside other annotators](../how-to/work-alongside-other-annotators.md). |
-| **Modified** | When that change was saved. | Shown in UTC, not your local time. Sorts as text, so the order is not by date. |
+| **Modified** | When that change was saved. | Shown in UTC, not your local time (from Viking 1.2.157 the column is titled **Modified (UTC)**). From 1.2.157 it sorts by date; before that, as text. |
 | **VolumeX**, **VolumeY** | Centre of the shape in {term}`volume space`. | Volume pixels. With **Section**, this is the position for **Go To Location**. A stored cache: after a registration change it can be stale until **Update Volume Positions…** runs. |
 | **Width** | Line width for polylines, open curves and rings. | Mosaic pixels. `0` for every other shape. |
 | **Radius** | A circle's radius; for an outline, the radius of a circle of the same area; for a line, half its length. | Mosaic pixels. Multiply by the volume's pixel size for nm (2.176 nm on RC1). |
@@ -60,7 +60,7 @@ children, first loaded in order of ID.
 
 | Column | Holds | Units and notes |
 | --- | --- | --- |
-| **Name** | The child's ID. | Sorts as text. |
+| **Name** | The child's ID. | From Viking 1.2.157 sorts as a number; before that, as text. |
 | **Label** | The child's label, if any. | Usually empty for children. |
 | **ParentID** | The parent structure (this cell). | The same on every row. |
 | **Last Editor** | The user who last saved a change to the child structure (label, tags, notes, type, confidence, verified). | |
@@ -80,6 +80,6 @@ Double-click a row to go to that child: Viking goes to its location nearest the 
 | `Loading locations... {n} so far` stays for a long time | A large cell on a slow connection; rows already listed can be used. | Wait, or work with the rows shown. |
 | `Could not load the locations: {reason}.` or `Loaded {n} locations, then the rest failed: {reason}.` with **Retry** (the same with `child structures`) | The connection to the server failed or timed out. | Click **Retry**. |
 | `This annotation server has no OData service to list locations from.` | The volume's annotation server has no OData endpoint. | Tell the volume's administrator. |
-| Sorting by **Modified** gives a jumbled order | **Modified** sorts as text. | Read the dates; to go to your own latest change use **Annotation → Open Last Modified Location**. |
+| Sorting by **Modified** gives a jumbled order | Before Viking 1.2.157, **Modified** sorts as text. | Read the dates; to go to your own latest change use **Annotation → Open Last Modified Location**. |
 | **X**, **Y** pasted into **Go To Location** lands in the wrong place | **X**, **Y** are mosaic coordinates. | Use **VolumeX**, **VolumeY** and **Section**, or the location **ID** with **F12**. |
 | Double-click on a row does nothing | The location was deleted after the list loaded, or the server did not answer. | Close and reopen the tab to reload the list. |

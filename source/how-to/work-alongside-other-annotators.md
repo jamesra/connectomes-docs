@@ -113,9 +113,9 @@ on the volume ([Manage users and permissions](manage-users-and-permissions.md)):
 
 | Action | Where | Without Review |
 | --- | --- | --- |
-| Delete a structure whose **Last Editor** is someone else | Right-click a location, **Delete** on the structure | `{structure} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.` |
+| Delete a structure whose **Last Editor** is someone else | Right (or middle) double-click a location, **Delete** on the structure | `{structure} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.` |
 | Merge two structures | **Annotation > Merge Structures** (the window is titled "Administrators Only") | The server refuses ([Viking error messages](../reference/viking-error-messages.md)). |
-| Split a structure | Right-click a location link, **Split structure** | The server refuses. |
+| Split a structure | Right double-click a location link, **Split structure** | The server refuses. |
 | Update Volume Positions | **Annotation > Update Volume Positions…** | The menu item is hidden. See [Replace a section mosaic](replace-a-section-mosaic.md). |
 | Review Changes tab | Left panel | The tab is removed. |
 

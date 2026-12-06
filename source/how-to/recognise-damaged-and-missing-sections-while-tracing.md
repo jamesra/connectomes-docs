@@ -136,6 +136,6 @@ volume, change `volume_xml` to the address under **Selected URL:** when you open
 | **+** jumps more than one section number | The numbers in between are missing. | Nothing; they are red in the number column. |
 | **Shift** with **+** lands fewer than ten sections on | It moves ten section numbers, and some are missing. | Nothing. |
 | **Enter** places nothing | You have placed no location in this session, or you are on the section of the one you placed last. | Place the cell's location on the last good section first, then step on. |
-| **Enter** links to the wrong location | It links to the location you *placed* last; moving or reshaping one does not count. | Delete the wrong link (right-click it, **Delete Link**). If the cell's location on the last good section was placed earlier, there is no direct way to link across; tell your lab lead. |
+| **Enter** links to the wrong location | It links to the location you *placed* last; moving or reshaping one does not count. | Delete the wrong link (right or middle double-click it, **Delete Link**). If the cell's location on the last good section was placed earlier, there is no direct way to link across; tell your lab lead. |
 | No numbers are red although **+** skips numbers | The volume has no registration (a plain image stack), so Viking does not colour missing numbers. | Use the **Sections** tab. |
 | The cell's last location shows no arrow on the next good section | A damaged section that exists lies between them; arrows show only the adjacent section. | Use **Enter** (step 3 above). |

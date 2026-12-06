@@ -39,7 +39,8 @@ For example, to find the cells still marked `Needs Work`, list the **Cell** type
 
 ## List a cell's child structures
 
-1. Right-click any location of the cell and click **Properties**.
+1. Right double-click any location of the cell and click **Properties**. A middle double-click opens the same menu
+   (on a pen, a side button set to **Middle Click**: [Set up a pen tablet](set-up-a-pen-tablet.md)).
 2. Open the **Child Structures** tab. It lists the cell's synapses, gap junctions and other children with the same
    columns.
 3. Sort by **Type** to group them, or by **Num Links** to find children with no structure link (`0`): a synapse half

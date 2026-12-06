@@ -62,8 +62,8 @@ If a step fails, look up the message under "If it doesn't work" in
 ## 3. Move around and zoom
 
 1. Roll the mouse wheel away from you to zoom in, towards you to zoom out. The view zooms around the mouse pointer.
-2. Hold the right mouse button and drag to move the view. Start the drag on the image, not on a coloured disc:
-   right-clicking a disc opens its menu (press Esc to close it).
+2. Hold the right mouse button and drag to move the view. A right double-click on a coloured disc opens its menu
+   instead (press Esc to close it); a middle double-click does the same.
 3. The arrow keys also move the view, a quarter of the screen per press.
 4. Zoom in on one cell body until the scale bar at the bottom right reads 1 µm or less.
 
