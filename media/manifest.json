@@ -8,188 +8,188 @@
           "sha256": "96f0a5549757f45e6a9e966c06cbf77b26c0133dc96e59af41fa99ba2fc69981"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
-          "sha256": "743998a5988c821e6364409ebd5fe182d916b906904b4767535d5c049d07aee9"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
+          "sha256": "54e84b075b343dd3009b025cc430db74bc7b619b9605c9a40ada7690af9117d0"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\000.png",
-          "sha256": "bffac3a5d98685901c2193e238280c1bf410e776a8f6197cc07b46de615a266f"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\000.png",
+          "sha256": "02df7d81a123f96b53350d10f0e4f64d864d1513eb8dc69376c99bf5cd2ad122"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\015.png",
-          "sha256": "87c7a2acf4926521b2b1d867a1d34515a79e67f376a1e0ba6ed7e6ad4d2441e0"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\001.png",
+          "sha256": "d5f77899de4a34af691b424786311e97d3a6f902c837c3b46db30eda34e1efb2"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\397.png",
-          "sha256": "efbd7afe8b79f0269002e98fbd9bf33df85fab690b1e2dc7f01ee6bf3f4672fd"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\002.png",
+          "sha256": "3d5c3449dbbd409081b1e57c3660a6ab17e8c12048ebec52f64af272b008803d"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\398.png",
-          "sha256": "ec8cd1a29c02451d9a3d26a18e9d928924e0155d72d472f8186475fb364b8920"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\003.png",
+          "sha256": "fbb977953a755fc3504e933f4c4c2dd2a56b347eb5b98498a2dd600d3c0a02b6"
         }
       ],
-      "output_sha256": "95267eed83e1c594dd1ee5ca9a2a027ecc06a0c2d6fafb25533882abf4c3cf51",
+      "output_sha256": "bb4b39e095700e260499f747a33fd6d044bff8816fe4c39599f8e967d6de6a1f",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Left: one raw SerialEM tile of section 690, a gray field of cell membranes and organelles. Right: the four tiles of the section placed at the stage coordinates SerialEM recorded, outlined in yellow; the strips where they overlap are blurred and doubled because the stage positions are not exact.",
-      "release_tag": "media-2026-12-05"
+      "release_tag": "media-2026-12-05b"
     },
     "nornir-pipeline/02-translate-refine.png": {
       "script": "media/scripts/nornir_pipeline_figures.py",
       "inputs": [
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
-          "sha256": "743998a5988c821e6364409ebd5fe182d916b906904b4767535d5c049d07aee9"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
+          "sha256": "54e84b075b343dd3009b025cc430db74bc7b619b9605c9a40ada7690af9117d0"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Translated_Prune_Max0.5.mosaic",
-          "sha256": "acde69fa880bc63ad8f2662066e426ed91abf9266bd3595336930e90e7ec12db"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Translated_Prune_Max0.5.mosaic",
+          "sha256": "31f92b60454fe8fb866c818a84d10238e9f345ffd690a9c6167813f2a23e67e3"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it5_sp4.mosaic",
-          "sha256": "a0c6cbf87a941464b5a4a6b578024f80112107089cb7054759cacc495977a259"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it5_sp4.mosaic",
+          "sha256": "4c625abcc08ad53af3b3ac84e9560b3ff0549fb3030f9a370f5af1215866af4d"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\000.png",
-          "sha256": "d66f3b14483e710a146c0e9138b5b26504d88b37b08c1dadb007e27e6f797b6b"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\000.png",
+          "sha256": "efa7926f5548d5aa3974a4f1f58297228df008ce8af58fa82bac2ab5f68c1394"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\015.png",
-          "sha256": "574d9aeafc1faeeb7377e48bb957bf9c2008a0f4c8f01f7ce3c753ea13b7677c"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\001.png",
+          "sha256": "085b268c9a02def39cdf393b5165dc831bb4db32e2138a00d2b71fe71c1d6b36"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\397.png",
-          "sha256": "ae90a1985bc3248e692dbf55e02faebef4edb0d5884eb537ef9e2f0a2ba85c5e"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\002.png",
+          "sha256": "22247ce0fc69cd1a2ca8dc88ec17d34949e6c24637febd4a4892cbd535c25c22"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\398.png",
-          "sha256": "33968f9aa7322f8185574eee858c4875b044d9f8af1d7617babbdea37349d348"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\003.png",
+          "sha256": "f4b92915b0edeb45163951015b3a44ffde8b9cd2c58a4849d33e9abaabbcd79f"
         }
       ],
-      "output_sha256": "4374a64314a57c077d676c7f19378013a285315501ee8555cf832aae5b94c1be",
+      "output_sha256": "0242e940e219174621300e967f6b1c0691255c6c39768c87053e8b623e5fc552",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "The overlap of two neighbouring tiles of section 690, one drawn in magenta and one in green, at three stages. Placed by the stage, membranes appear twice, once in each colour. After Translate most of the overlap is gray because the tiles agree. After grid refinement the remaining coloured fringes are gone.",
-      "release_tag": "media-2026-12-05"
+      "release_tag": "media-2026-12-05b"
     },
     "nornir-pipeline/03-assemble.png": {
       "script": "media/scripts/nornir_pipeline_figures.py",
       "inputs": [
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
-          "sha256": "743998a5988c821e6364409ebd5fe182d916b906904b4767535d5c049d07aee9"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
+          "sha256": "54e84b075b343dd3009b025cc430db74bc7b619b9605c9a40ada7690af9117d0"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\000.png",
-          "sha256": "3bb356d9025d554a34d2e2f4ff4ddadddf683c7bb039ca21538a9df1630645df"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\000.png",
+          "sha256": "7a17fb057412828367acd6f78af7752a5122dc5e8a5f7a418d08007c2dec0771"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\015.png",
-          "sha256": "e5efbe381d6909efe04c5b8be32826377b0f868090b8969fca159f605e184905"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\001.png",
+          "sha256": "ea7c531581e3e6e2e1a72f4b7cfe7323fe6df0e5daf44aa3fd979900bb05be6e"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\397.png",
-          "sha256": "51b031e85b8eb8165a65b9a59b73376909f8720c702a7fb7b5d1693dd013e749"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\002.png",
+          "sha256": "4fd7f6b6759310679bf0c8f0cbf4c1d61a30014f9f0be4e7459b16a0661d9359"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\398.png",
-          "sha256": "bc2e8709ddf0e083e7721db2f772e3bd4b3f3d3c743d29f63cbd9fbf043fe8c6"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\003.png",
+          "sha256": "544486d2ff9b320f773f3325909bd56cb06d628b338417eff315ad079b33af29"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
-          "sha256": "d6dd6638a367de1d614b09ac0f59231e690c3f8a75ce81e0767896c3c6cf7ed4"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "fa31a148472827954c377c705cedc487c17d1964816c6106b745c8ebcf8b4f36"
         }
       ],
-      "output_sha256": "780edc885a6eeafecf8c38193dfd0f2401a6a880f291700e242bb7b4dac116dd",
+      "output_sha256": "491961a0d78e62a9027309631553c7aa2910e40309ba0a806a30b48ff216ec87",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Section 690 at one sixteenth of full resolution. Left: the four tiles averaged where the stage put them, with blurred cross-shaped seams where they overlap. Right: the assembled mosaic Nornir wrote, one continuous image with no visible seams.",
-      "release_tag": "media-2026-12-05"
+      "release_tag": "media-2026-12-05b"
     },
     "nornir-pipeline/04-blob.png": {
       "script": "media/scripts/nornir_pipeline_figures.py",
       "inputs": [
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
-          "sha256": "d6dd6638a367de1d614b09ac0f59231e690c3f8a75ce81e0767896c3c6cf7ed4"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "fa31a148472827954c377c705cedc487c17d1964816c6106b745c8ebcf8b4f36"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Blob\\Images\\016\\0690_TEM_Blob.png",
-          "sha256": "77c0c9971840a3739ec452298bcc5db9db6521f3f12a6e388a30af3c01e1efa3"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Blob\\Images\\016\\0690_TEM_Blob.png",
+          "sha256": "e422342c941bb8d103c91458f2aabe2eb95c2e50197281e0db2cb2a326989094"
         }
       ],
-      "output_sha256": "dc6002c14f8e62f38fad0c63dc7577aba4982e4b38e30ca9fe515a2f1034f074",
+      "output_sha256": "06308d3cb63cea8dbb8bda46bbd58ac16ce27efeec45682afc2a9cc8408b9c04",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Section 690 at one sixteenth of full resolution. Left: the assembled mosaic, where fine membranes are already hard to see. Right: the blob-filtered image, dark rounded outlines on white that mark where the texture changes; these large shapes stay visible when the image is shrunk further.",
-      "release_tag": "media-2026-12-05"
+      "release_tag": "media-2026-12-05b"
     },
     "nornir-pipeline/05-brute.png": {
       "script": "media/scripts/nornir_pipeline_figures.py",
       "inputs": [
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
-          "sha256": "8b39f0d358a313161fc32f85bcbc3d121e036423f18c0fb85833099b214079a2"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
-          "sha256": "5ee21c5561b4a49e1b032ce413cb1ee3cdcd7be1db1396e1d4258c3b3b6a8df8"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
-          "sha256": "cbe5b916169928786465db544b9837aafe3f83bd19fb9ffb10cfebb0c7d6c70b"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+          "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
         }
       ],
-      "output_sha256": "8487a8f5313a296c79ff49a22080e84c178b3d32986c8619af1490010a38e79a",
+      "output_sha256": "1f17ac78c8ff8990394d3319bc1a84a432792c7657440e5d41682f62e0a9f4ce",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "A checkerboard of sections 693 and 694: the squares alternate between the two sections. Before: every square shows unrelated tissue and membranes break at each square border. After brute-force registration, cell outlines continue from one square into the next, with small breaks where the sections are distorted differently.",
-      "release_tag": "media-2026-12-05"
+      "release_tag": "media-2026-12-05b"
     },
     "nornir-pipeline/06-grid-refine.png": {
       "script": "media/scripts/nornir_pipeline_figures.py",
       "inputs": [
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
-          "sha256": "8b39f0d358a313161fc32f85bcbc3d121e036423f18c0fb85833099b214079a2"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
-          "sha256": "5ee21c5561b4a49e1b032ce413cb1ee3cdcd7be1db1396e1d4258c3b3b6a8df8"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
-          "sha256": "cbe5b916169928786465db544b9837aafe3f83bd19fb9ffb10cfebb0c7d6c70b"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+          "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
-          "sha256": "0436004ae99a8bbbe299322ac891dc7bdd2de1c5f51da62a34d9b4081c810198"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "21500b14e751d6da084e3f58a51da9dcf5b421f99be4c6604f4d112da4d62672"
         }
       ],
-      "output_sha256": "9d6b7f427964f3493d09f8905fe40edc75393a770b7ee7fcf9e0441c5a810dff",
+      "output_sha256": "9bd123b26f0362d95b950d946d34328f5c623a1b1eb58a103e1cfe15bf94bccb",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "The same checkerboard of sections 693 and 694 after brute force and after grid refinement. Grid refinement moves each part of the image separately, so membranes that were offset at square borders after brute force line up.",
-      "release_tag": "media-2026-12-05"
+      "release_tag": "media-2026-12-05b"
     },
     "nornir-pipeline/07-slice-to-volume.png": {
       "script": "media/scripts/nornir_pipeline_figures.py",
       "inputs": [
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
-          "sha256": "d6dd6638a367de1d614b09ac0f59231e690c3f8a75ce81e0767896c3c6cf7ed4"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "fa31a148472827954c377c705cedc487c17d1964816c6106b745c8ebcf8b4f36"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
-          "sha256": "8b39f0d358a313161fc32f85bcbc3d121e036423f18c0fb85833099b214079a2"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\Registered_TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
-          "sha256": "d3296904d52205c86b88097c8bf24c3eb7b1995a37d73e527f3d136946284beb"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\Registered_TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "feb766a10c9737cf8f7a78f8c983ae846f86ed97130828dfee0409959d6fc3e9"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
-          "sha256": "e66559c062fc8c17ccc0485de0604bc5803c738bc8a0fd24c197033567f9a556"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "ebd5d9d019a7f013c37826653383686cc954f2e3f6c00b3b5877625ec0530d07"
         }
       ],
-      "output_sha256": "a4fab1fa584db885117c181b98b62916049cea77bed3a92aecb4c888761df331",
+      "output_sha256": "6d99b4a127c03c2cc2d113ec4f948864487450225f3b50dff094267b78e48864",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "A checkerboard of centre section 693 and section 690, which reaches the centre through section 691. Left: the two mosaics as built; the squares show unrelated tissue. Right: both sections drawn in volume space with their slice-to-volume transforms; cell outlines continue across the square borders.",
-      "release_tag": "media-2026-12-05"
+      "release_tag": "media-2026-12-05b"
     },
     "nornir-pipeline/nornir-pipeline.webm": {
       "script": "media/scripts/nornir_pipeline_movie.py",
@@ -199,102 +199,102 @@
           "sha256": "96f0a5549757f45e6a9e966c06cbf77b26c0133dc96e59af41fa99ba2fc69981"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
-          "sha256": "743998a5988c821e6364409ebd5fe182d916b906904b4767535d5c049d07aee9"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
+          "sha256": "54e84b075b343dd3009b025cc430db74bc7b619b9605c9a40ada7690af9117d0"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\000.png",
-          "sha256": "bffac3a5d98685901c2193e238280c1bf410e776a8f6197cc07b46de615a266f"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\000.png",
+          "sha256": "02df7d81a123f96b53350d10f0e4f64d864d1513eb8dc69376c99bf5cd2ad122"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\015.png",
-          "sha256": "87c7a2acf4926521b2b1d867a1d34515a79e67f376a1e0ba6ed7e6ad4d2441e0"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\001.png",
+          "sha256": "d5f77899de4a34af691b424786311e97d3a6f902c837c3b46db30eda34e1efb2"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\397.png",
-          "sha256": "efbd7afe8b79f0269002e98fbd9bf33df85fab690b1e2dc7f01ee6bf3f4672fd"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\002.png",
+          "sha256": "3d5c3449dbbd409081b1e57c3660a6ab17e8c12048ebec52f64af272b008803d"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\398.png",
-          "sha256": "ec8cd1a29c02451d9a3d26a18e9d928924e0155d72d472f8186475fb364b8920"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\003.png",
+          "sha256": "fbb977953a755fc3504e933f4c4c2dd2a56b347eb5b98498a2dd600d3c0a02b6"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Translated_Prune_Max0.5.mosaic",
-          "sha256": "acde69fa880bc63ad8f2662066e426ed91abf9266bd3595336930e90e7ec12db"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Translated_Prune_Max0.5.mosaic",
+          "sha256": "31f92b60454fe8fb866c818a84d10238e9f345ffd690a9c6167813f2a23e67e3"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it5_sp4.mosaic",
-          "sha256": "a0c6cbf87a941464b5a4a6b578024f80112107089cb7054759cacc495977a259"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it5_sp4.mosaic",
+          "sha256": "4c625abcc08ad53af3b3ac84e9560b3ff0549fb3030f9a370f5af1215866af4d"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\000.png",
-          "sha256": "d66f3b14483e710a146c0e9138b5b26504d88b37b08c1dadb007e27e6f797b6b"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\000.png",
+          "sha256": "efa7926f5548d5aa3974a4f1f58297228df008ce8af58fa82bac2ab5f68c1394"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\015.png",
-          "sha256": "574d9aeafc1faeeb7377e48bb957bf9c2008a0f4c8f01f7ce3c753ea13b7677c"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\001.png",
+          "sha256": "085b268c9a02def39cdf393b5165dc831bb4db32e2138a00d2b71fe71c1d6b36"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\397.png",
-          "sha256": "ae90a1985bc3248e692dbf55e02faebef4edb0d5884eb537ef9e2f0a2ba85c5e"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\002.png",
+          "sha256": "22247ce0fc69cd1a2ca8dc88ec17d34949e6c24637febd4a4892cbd535c25c22"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\398.png",
-          "sha256": "33968f9aa7322f8185574eee858c4875b044d9f8af1d7617babbdea37349d348"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\003.png",
+          "sha256": "f4b92915b0edeb45163951015b3a44ffde8b9cd2c58a4849d33e9abaabbcd79f"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\000.png",
-          "sha256": "3bb356d9025d554a34d2e2f4ff4ddadddf683c7bb039ca21538a9df1630645df"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\000.png",
+          "sha256": "7a17fb057412828367acd6f78af7752a5122dc5e8a5f7a418d08007c2dec0771"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\015.png",
-          "sha256": "e5efbe381d6909efe04c5b8be32826377b0f868090b8969fca159f605e184905"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\001.png",
+          "sha256": "ea7c531581e3e6e2e1a72f4b7cfe7323fe6df0e5daf44aa3fd979900bb05be6e"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\397.png",
-          "sha256": "51b031e85b8eb8165a65b9a59b73376909f8720c702a7fb7b5d1693dd013e749"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\002.png",
+          "sha256": "4fd7f6b6759310679bf0c8f0cbf4c1d61a30014f9f0be4e7459b16a0661d9359"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\398.png",
-          "sha256": "bc2e8709ddf0e083e7721db2f772e3bd4b3f3d3c743d29f63cbd9fbf043fe8c6"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\003.png",
+          "sha256": "544486d2ff9b320f773f3325909bd56cb06d628b338417eff315ad079b33af29"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
-          "sha256": "d6dd6638a367de1d614b09ac0f59231e690c3f8a75ce81e0767896c3c6cf7ed4"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "fa31a148472827954c377c705cedc487c17d1964816c6106b745c8ebcf8b4f36"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Blob\\Images\\016\\0690_TEM_Blob.png",
-          "sha256": "77c0c9971840a3739ec452298bcc5db9db6521f3f12a6e388a30af3c01e1efa3"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Blob\\Images\\016\\0690_TEM_Blob.png",
+          "sha256": "e422342c941bb8d103c91458f2aabe2eb95c2e50197281e0db2cb2a326989094"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
-          "sha256": "8b39f0d358a313161fc32f85bcbc3d121e036423f18c0fb85833099b214079a2"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
-          "sha256": "5ee21c5561b4a49e1b032ce413cb1ee3cdcd7be1db1396e1d4258c3b3b6a8df8"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
-          "sha256": "cbe5b916169928786465db544b9837aafe3f83bd19fb9ffb10cfebb0c7d6c70b"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+          "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
-          "sha256": "0436004ae99a8bbbe299322ac891dc7bdd2de1c5f51da62a34d9b4081c810198"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "21500b14e751d6da084e3f58a51da9dcf5b421f99be4c6604f4d112da4d62672"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\Registered_TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
-          "sha256": "d3296904d52205c86b88097c8bf24c3eb7b1995a37d73e527f3d136946284beb"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\Registered_TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "feb766a10c9737cf8f7a78f8c983ae846f86ed97130828dfee0409959d6fc3e9"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
-          "sha256": "e66559c062fc8c17ccc0485de0604bc5803c738bc8a0fd24c197033567f9a556"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "ebd5d9d019a7f013c37826653383686cc954f2e3f6c00b3b5877625ec0530d07"
         }
       ],
-      "output_sha256": "08a29aafbe163091bcb49a103628cfc7455b7559a5102d03ece543e0ff916534",
+      "output_sha256": "7a0516560d098824622f7e25e2783b89b3020caab38c136be85ee1aabc88bdc1",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Movie, 31 seconds, with captions: one section of tissue through eight stages of the Nornir TEM pipeline. Each stage fades from the image before to the image after, with a caption saying what changed. (VP9 WebM)",
-      "release_tag": "media-2026-12-05"
+      "release_tag": "media-2026-12-05b"
     },
     "nornir-pipeline/nornir-pipeline.mp4": {
       "script": "media/scripts/nornir_pipeline_movie.py",
@@ -304,102 +304,102 @@
           "sha256": "96f0a5549757f45e6a9e966c06cbf77b26c0133dc96e59af41fa99ba2fc69981"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
-          "sha256": "743998a5988c821e6364409ebd5fe182d916b906904b4767535d5c049d07aee9"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
+          "sha256": "54e84b075b343dd3009b025cc430db74bc7b619b9605c9a40ada7690af9117d0"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\000.png",
-          "sha256": "bffac3a5d98685901c2193e238280c1bf410e776a8f6197cc07b46de615a266f"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\000.png",
+          "sha256": "02df7d81a123f96b53350d10f0e4f64d864d1513eb8dc69376c99bf5cd2ad122"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\015.png",
-          "sha256": "87c7a2acf4926521b2b1d867a1d34515a79e67f376a1e0ba6ed7e6ad4d2441e0"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\001.png",
+          "sha256": "d5f77899de4a34af691b424786311e97d3a6f902c837c3b46db30eda34e1efb2"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\397.png",
-          "sha256": "efbd7afe8b79f0269002e98fbd9bf33df85fab690b1e2dc7f01ee6bf3f4672fd"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\002.png",
+          "sha256": "3d5c3449dbbd409081b1e57c3660a6ab17e8c12048ebec52f64af272b008803d"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\398.png",
-          "sha256": "ec8cd1a29c02451d9a3d26a18e9d928924e0155d72d472f8186475fb364b8920"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\003.png",
+          "sha256": "fbb977953a755fc3504e933f4c4c2dd2a56b347eb5b98498a2dd600d3c0a02b6"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Translated_Prune_Max0.5.mosaic",
-          "sha256": "acde69fa880bc63ad8f2662066e426ed91abf9266bd3595336930e90e7ec12db"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Translated_Prune_Max0.5.mosaic",
+          "sha256": "31f92b60454fe8fb866c818a84d10238e9f345ffd690a9c6167813f2a23e67e3"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it5_sp4.mosaic",
-          "sha256": "a0c6cbf87a941464b5a4a6b578024f80112107089cb7054759cacc495977a259"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it5_sp4.mosaic",
+          "sha256": "4c625abcc08ad53af3b3ac84e9560b3ff0549fb3030f9a370f5af1215866af4d"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\000.png",
-          "sha256": "d66f3b14483e710a146c0e9138b5b26504d88b37b08c1dadb007e27e6f797b6b"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\000.png",
+          "sha256": "efa7926f5548d5aa3974a4f1f58297228df008ce8af58fa82bac2ab5f68c1394"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\015.png",
-          "sha256": "574d9aeafc1faeeb7377e48bb957bf9c2008a0f4c8f01f7ce3c753ea13b7677c"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\001.png",
+          "sha256": "085b268c9a02def39cdf393b5165dc831bb4db32e2138a00d2b71fe71c1d6b36"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\397.png",
-          "sha256": "ae90a1985bc3248e692dbf55e02faebef4edb0d5884eb537ef9e2f0a2ba85c5e"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\002.png",
+          "sha256": "22247ce0fc69cd1a2ca8dc88ec17d34949e6c24637febd4a4892cbd535c25c22"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\398.png",
-          "sha256": "33968f9aa7322f8185574eee858c4875b044d9f8af1d7617babbdea37349d348"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\003.png",
+          "sha256": "f4b92915b0edeb45163951015b3a44ffde8b9cd2c58a4849d33e9abaabbcd79f"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\000.png",
-          "sha256": "3bb356d9025d554a34d2e2f4ff4ddadddf683c7bb039ca21538a9df1630645df"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\000.png",
+          "sha256": "7a17fb057412828367acd6f78af7752a5122dc5e8a5f7a418d08007c2dec0771"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\015.png",
-          "sha256": "e5efbe381d6909efe04c5b8be32826377b0f868090b8969fca159f605e184905"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\001.png",
+          "sha256": "ea7c531581e3e6e2e1a72f4b7cfe7323fe6df0e5daf44aa3fd979900bb05be6e"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\397.png",
-          "sha256": "51b031e85b8eb8165a65b9a59b73376909f8720c702a7fb7b5d1693dd013e749"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\002.png",
+          "sha256": "4fd7f6b6759310679bf0c8f0cbf4c1d61a30014f9f0be4e7459b16a0661d9359"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\398.png",
-          "sha256": "bc2e8709ddf0e083e7721db2f772e3bd4b3f3d3c743d29f63cbd9fbf043fe8c6"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\003.png",
+          "sha256": "544486d2ff9b320f773f3325909bd56cb06d628b338417eff315ad079b33af29"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
-          "sha256": "d6dd6638a367de1d614b09ac0f59231e690c3f8a75ce81e0767896c3c6cf7ed4"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "fa31a148472827954c377c705cedc487c17d1964816c6106b745c8ebcf8b4f36"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Blob\\Images\\016\\0690_TEM_Blob.png",
-          "sha256": "77c0c9971840a3739ec452298bcc5db9db6521f3f12a6e388a30af3c01e1efa3"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Blob\\Images\\016\\0690_TEM_Blob.png",
+          "sha256": "e422342c941bb8d103c91458f2aabe2eb95c2e50197281e0db2cb2a326989094"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
-          "sha256": "8b39f0d358a313161fc32f85bcbc3d121e036423f18c0fb85833099b214079a2"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
-          "sha256": "5ee21c5561b4a49e1b032ce413cb1ee3cdcd7be1db1396e1d4258c3b3b6a8df8"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
-          "sha256": "cbe5b916169928786465db544b9837aafe3f83bd19fb9ffb10cfebb0c7d6c70b"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+          "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
-          "sha256": "0436004ae99a8bbbe299322ac891dc7bdd2de1c5f51da62a34d9b4081c810198"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "21500b14e751d6da084e3f58a51da9dcf5b421f99be4c6604f4d112da4d62672"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\Registered_TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
-          "sha256": "d3296904d52205c86b88097c8bf24c3eb7b1995a37d73e527f3d136946284beb"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\Registered_TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "feb766a10c9737cf8f7a78f8c983ae846f86ed97130828dfee0409959d6fc3e9"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
-          "sha256": "e66559c062fc8c17ccc0485de0604bc5803c738bc8a0fd24c197033567f9a556"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "ebd5d9d019a7f013c37826653383686cc954f2e3f6c00b3b5877625ec0530d07"
         }
       ],
-      "output_sha256": "59f066ee65d233d9a6996eb69377bf620108e45d66556145a5c589cec0d8b0c7",
+      "output_sha256": "4c5173c3e5d883e6bf03c14389f93d72b58d553dbd4a1602ccc4587860e3bf22",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Movie, 31 seconds, with captions: one section of tissue through eight stages of the Nornir TEM pipeline. Each stage fades from the image before to the image after, with a caption saying what changed. (H.264 MP4)",
-      "release_tag": "media-2026-12-05"
+      "release_tag": "media-2026-12-05b"
     },
     "nornir-pipeline/nornir-pipeline-still.png": {
       "script": "media/scripts/nornir_pipeline_movie.py",
@@ -409,102 +409,102 @@
           "sha256": "96f0a5549757f45e6a9e966c06cbf77b26c0133dc96e59af41fa99ba2fc69981"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
-          "sha256": "743998a5988c821e6364409ebd5fe182d916b906904b4767535d5c049d07aee9"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
+          "sha256": "54e84b075b343dd3009b025cc430db74bc7b619b9605c9a40ada7690af9117d0"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\000.png",
-          "sha256": "bffac3a5d98685901c2193e238280c1bf410e776a8f6197cc07b46de615a266f"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\000.png",
+          "sha256": "02df7d81a123f96b53350d10f0e4f64d864d1513eb8dc69376c99bf5cd2ad122"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\015.png",
-          "sha256": "87c7a2acf4926521b2b1d867a1d34515a79e67f376a1e0ba6ed7e6ad4d2441e0"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\001.png",
+          "sha256": "d5f77899de4a34af691b424786311e97d3a6f902c837c3b46db30eda34e1efb2"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\397.png",
-          "sha256": "efbd7afe8b79f0269002e98fbd9bf33df85fab690b1e2dc7f01ee6bf3f4672fd"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\002.png",
+          "sha256": "3d5c3449dbbd409081b1e57c3660a6ab17e8c12048ebec52f64af272b008803d"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\398.png",
-          "sha256": "ec8cd1a29c02451d9a3d26a18e9d928924e0155d72d472f8186475fb364b8920"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\003.png",
+          "sha256": "fbb977953a755fc3504e933f4c4c2dd2a56b347eb5b98498a2dd600d3c0a02b6"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Translated_Prune_Max0.5.mosaic",
-          "sha256": "acde69fa880bc63ad8f2662066e426ed91abf9266bd3595336930e90e7ec12db"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Translated_Prune_Max0.5.mosaic",
+          "sha256": "31f92b60454fe8fb866c818a84d10238e9f345ffd690a9c6167813f2a23e67e3"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it5_sp4.mosaic",
-          "sha256": "a0c6cbf87a941464b5a4a6b578024f80112107089cb7054759cacc495977a259"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it5_sp4.mosaic",
+          "sha256": "4c625abcc08ad53af3b3ac84e9560b3ff0549fb3030f9a370f5af1215866af4d"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\000.png",
-          "sha256": "d66f3b14483e710a146c0e9138b5b26504d88b37b08c1dadb007e27e6f797b6b"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\000.png",
+          "sha256": "efa7926f5548d5aa3974a4f1f58297228df008ce8af58fa82bac2ab5f68c1394"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\015.png",
-          "sha256": "574d9aeafc1faeeb7377e48bb957bf9c2008a0f4c8f01f7ce3c753ea13b7677c"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\001.png",
+          "sha256": "085b268c9a02def39cdf393b5165dc831bb4db32e2138a00d2b71fe71c1d6b36"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\397.png",
-          "sha256": "ae90a1985bc3248e692dbf55e02faebef4edb0d5884eb537ef9e2f0a2ba85c5e"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\002.png",
+          "sha256": "22247ce0fc69cd1a2ca8dc88ec17d34949e6c24637febd4a4892cbd535c25c22"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\398.png",
-          "sha256": "33968f9aa7322f8185574eee858c4875b044d9f8af1d7617babbdea37349d348"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\003.png",
+          "sha256": "f4b92915b0edeb45163951015b3a44ffde8b9cd2c58a4849d33e9abaabbcd79f"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\000.png",
-          "sha256": "3bb356d9025d554a34d2e2f4ff4ddadddf683c7bb039ca21538a9df1630645df"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\000.png",
+          "sha256": "7a17fb057412828367acd6f78af7752a5122dc5e8a5f7a418d08007c2dec0771"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\015.png",
-          "sha256": "e5efbe381d6909efe04c5b8be32826377b0f868090b8969fca159f605e184905"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\001.png",
+          "sha256": "ea7c531581e3e6e2e1a72f4b7cfe7323fe6df0e5daf44aa3fd979900bb05be6e"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\397.png",
-          "sha256": "51b031e85b8eb8165a65b9a59b73376909f8720c702a7fb7b5d1693dd013e749"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\002.png",
+          "sha256": "4fd7f6b6759310679bf0c8f0cbf4c1d61a30014f9f0be4e7459b16a0661d9359"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\398.png",
-          "sha256": "bc2e8709ddf0e083e7721db2f772e3bd4b3f3d3c743d29f63cbd9fbf043fe8c6"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\003.png",
+          "sha256": "544486d2ff9b320f773f3325909bd56cb06d628b338417eff315ad079b33af29"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
-          "sha256": "d6dd6638a367de1d614b09ac0f59231e690c3f8a75ce81e0767896c3c6cf7ed4"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "fa31a148472827954c377c705cedc487c17d1964816c6106b745c8ebcf8b4f36"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Blob\\Images\\016\\0690_TEM_Blob.png",
-          "sha256": "77c0c9971840a3739ec452298bcc5db9db6521f3f12a6e388a30af3c01e1efa3"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Blob\\Images\\016\\0690_TEM_Blob.png",
+          "sha256": "e422342c941bb8d103c91458f2aabe2eb95c2e50197281e0db2cb2a326989094"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
-          "sha256": "8b39f0d358a313161fc32f85bcbc3d121e036423f18c0fb85833099b214079a2"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
-          "sha256": "5ee21c5561b4a49e1b032ce413cb1ee3cdcd7be1db1396e1d4258c3b3b6a8df8"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
-          "sha256": "cbe5b916169928786465db544b9837aafe3f83bd19fb9ffb10cfebb0c7d6c70b"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+          "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
-          "sha256": "0436004ae99a8bbbe299322ac891dc7bdd2de1c5f51da62a34d9b4081c810198"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "21500b14e751d6da084e3f58a51da9dcf5b421f99be4c6604f4d112da4d62672"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\Registered_TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
-          "sha256": "d3296904d52205c86b88097c8bf24c3eb7b1995a37d73e527f3d136946284beb"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\Registered_TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "feb766a10c9737cf8f7a78f8c983ae846f86ed97130828dfee0409959d6fc3e9"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
-          "sha256": "e66559c062fc8c17ccc0485de0604bc5803c738bc8a0fd24c197033567f9a556"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "ebd5d9d019a7f013c37826653383686cc954f2e3f6c00b3b5877625ec0530d07"
         }
       ],
-      "output_sha256": "81a080d9fdd0035f16595b06262f39c49cb5293e3201712ae0b59e7b6f2fa714",
+      "output_sha256": "57c9bfbdf0eaf5f58f7a695f5010266ffa568a8b4469aa98d458481abab3c7a3",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Last frame of the movie: a checkerboard of two sections placed in one volume, cell outlines continuing across the squares, captioned 'Every section joins one volume'.",
-      "release_tag": "media-2026-12-05"
+      "release_tag": "media-2026-12-05b"
     },
     "nornir-pipeline/nornir-pipeline.vtt": {
       "script": "media/scripts/nornir_pipeline_movie.py",
@@ -514,102 +514,102 @@
           "sha256": "96f0a5549757f45e6a9e966c06cbf77b26c0133dc96e59af41fa99ba2fc69981"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
-          "sha256": "743998a5988c821e6364409ebd5fe182d916b906904b4767535d5c049d07aee9"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Stage.mosaic",
+          "sha256": "54e84b075b343dd3009b025cc430db74bc7b619b9605c9a40ada7690af9117d0"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\000.png",
-          "sha256": "bffac3a5d98685901c2193e238280c1bf410e776a8f6197cc07b46de615a266f"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\000.png",
+          "sha256": "02df7d81a123f96b53350d10f0e4f64d864d1513eb8dc69376c99bf5cd2ad122"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\015.png",
-          "sha256": "87c7a2acf4926521b2b1d867a1d34515a79e67f376a1e0ba6ed7e6ad4d2441e0"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\001.png",
+          "sha256": "d5f77899de4a34af691b424786311e97d3a6f902c837c3b46db30eda34e1efb2"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\397.png",
-          "sha256": "efbd7afe8b79f0269002e98fbd9bf33df85fab690b1e2dc7f01ee6bf3f4672fd"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\002.png",
+          "sha256": "3d5c3449dbbd409081b1e57c3660a6ab17e8c12048ebec52f64af272b008803d"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\398.png",
-          "sha256": "ec8cd1a29c02451d9a3d26a18e9d928924e0155d72d472f8186475fb364b8920"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\008\\003.png",
+          "sha256": "fbb977953a755fc3504e933f4c4c2dd2a56b347eb5b98498a2dd600d3c0a02b6"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Translated_Prune_Max0.5.mosaic",
-          "sha256": "acde69fa880bc63ad8f2662066e426ed91abf9266bd3595336930e90e7ec12db"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Translated_Prune_Max0.5.mosaic",
+          "sha256": "31f92b60454fe8fb866c818a84d10238e9f345ffd690a9c6167813f2a23e67e3"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it5_sp4.mosaic",
-          "sha256": "a0c6cbf87a941464b5a4a6b578024f80112107089cb7054759cacc495977a259"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it5_sp4.mosaic",
+          "sha256": "4c625abcc08ad53af3b3ac84e9560b3ff0549fb3030f9a370f5af1215866af4d"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\000.png",
-          "sha256": "d66f3b14483e710a146c0e9138b5b26504d88b37b08c1dadb007e27e6f797b6b"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\000.png",
+          "sha256": "efa7926f5548d5aa3974a4f1f58297228df008ce8af58fa82bac2ab5f68c1394"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\015.png",
-          "sha256": "574d9aeafc1faeeb7377e48bb957bf9c2008a0f4c8f01f7ce3c753ea13b7677c"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\001.png",
+          "sha256": "085b268c9a02def39cdf393b5165dc831bb4db32e2138a00d2b71fe71c1d6b36"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\397.png",
-          "sha256": "ae90a1985bc3248e692dbf55e02faebef4edb0d5884eb537ef9e2f0a2ba85c5e"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\002.png",
+          "sha256": "22247ce0fc69cd1a2ca8dc88ec17d34949e6c24637febd4a4892cbd535c25c22"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\398.png",
-          "sha256": "33968f9aa7322f8185574eee858c4875b044d9f8af1d7617babbdea37349d348"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\004\\003.png",
+          "sha256": "f4b92915b0edeb45163951015b3a44ffde8b9cd2c58a4849d33e9abaabbcd79f"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\000.png",
-          "sha256": "3bb356d9025d554a34d2e2f4ff4ddadddf683c7bb039ca21538a9df1630645df"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\000.png",
+          "sha256": "7a17fb057412828367acd6f78af7752a5122dc5e8a5f7a418d08007c2dec0771"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\015.png",
-          "sha256": "e5efbe381d6909efe04c5b8be32826377b0f868090b8969fca159f605e184905"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\001.png",
+          "sha256": "ea7c531581e3e6e2e1a72f4b7cfe7323fe6df0e5daf44aa3fd979900bb05be6e"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\397.png",
-          "sha256": "51b031e85b8eb8165a65b9a59b73376909f8720c702a7fb7b5d1693dd013e749"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\002.png",
+          "sha256": "4fd7f6b6759310679bf0c8f0cbf4c1d61a30014f9f0be4e7459b16a0661d9359"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\398.png",
-          "sha256": "bc2e8709ddf0e083e7721db2f772e3bd4b3f3d3c743d29f63cbd9fbf043fe8c6"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\TilePyramid\\016\\003.png",
+          "sha256": "544486d2ff9b320f773f3325909bd56cb06d628b338417eff315ad079b33af29"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
-          "sha256": "d6dd6638a367de1d614b09ac0f59231e690c3f8a75ce81e0767896c3c6cf7ed4"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "fa31a148472827954c377c705cedc487c17d1964816c6106b745c8ebcf8b4f36"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\TEM\\Blob\\Images\\016\\0690_TEM_Blob.png",
-          "sha256": "77c0c9971840a3739ec452298bcc5db9db6521f3f12a6e388a30af3c01e1efa3"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\TEM\\Blob\\Images\\016\\0690_TEM_Blob.png",
+          "sha256": "e422342c941bb8d103c91458f2aabe2eb95c2e50197281e0db2cb2a326989094"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
-          "sha256": "8b39f0d358a313161fc32f85bcbc3d121e036423f18c0fb85833099b214079a2"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
-          "sha256": "5ee21c5561b4a49e1b032ce413cb1ee3cdcd7be1db1396e1d4258c3b3b6a8df8"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
-          "sha256": "cbe5b916169928786465db544b9837aafe3f83bd19fb9ffb10cfebb0c7d6c70b"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+          "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
-          "sha256": "0436004ae99a8bbbe299322ac891dc7bdd2de1c5f51da62a34d9b4081c810198"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "21500b14e751d6da084e3f58a51da9dcf5b421f99be4c6604f4d112da4d62672"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0690\\Registered_TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
-          "sha256": "d3296904d52205c86b88097c8bf24c3eb7b1995a37d73e527f3d136946284beb"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0690\\Registered_TEM\\Leveled\\Images\\016\\0690_TEM_Leveled.png",
+          "sha256": "feb766a10c9737cf8f7a78f8c983ae846f86ed97130828dfee0409959d6fc3e9"
         },
         {
-          "path": "C:\\Temp\\Nornir\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
-          "sha256": "e66559c062fc8c17ccc0485de0604bc5803c738bc8a0fd24c197033567f9a556"
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "ebd5d9d019a7f013c37826653383686cc954f2e3f6c00b3b5877625ec0530d07"
         }
       ],
       "output_sha256": "27f64d75bafbe27e9c21c9d6f793514785391cfdb227b9ef9d599b7dfc6c93b5",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Captions of the movie, one line per stage, in WebVTT.",
-      "release_tag": "media-2026-12-05"
+      "release_tag": "media-2026-12-05b"
     }
   }
 }

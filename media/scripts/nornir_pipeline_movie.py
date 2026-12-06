@@ -1,3 +1,9 @@
+# To regenerate (from D:\src\git\connectomes-docs; the build is read from NORNIR_DOCS_TESTBUILD, default below):
+#   set NORNIR_DOCS_TESTBUILD=D:\nornir-test-output\TestIDocBuild   (optional; this is the default)
+#   D:\src\git\nornir\venv\pyre314\Scripts\python.exe media\scripts\nornir_pipeline_figures.py
+#   D:\src\git\nornir\venv\pyre314\Scripts\python.exe media\scripts\nornir_pipeline_movie.py --manifest-snippet <file.json>
+# Figures write the 7 PNGs and update media/manifest.json; the movie writes webm, mp4, still and vtt, and its manifest
+# entries go to the snippet file (merge them into media/manifest.json). Raw tiles come from D:\nornir-testdata.
 """Captioned movie "What the Nornir TEM pipeline does to the images", one stage after another.
 
 Takes the before/after ``Panel`` frames from ``nornir_pipeline_figures.build_figures()`` (the same Nornir test data and
@@ -38,6 +44,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nornir_pipeline_figures import Data, Figure, Panel, build_figures, sha256  # noqa: E402
 
+DEFAULT_BUILD_DIR = r"D:\nornir-test-output\TestIDocBuild"  # durable build of the Nornir TestIDocBuild test
 SCRIPT_REL = "media/scripts/nornir_pipeline_movie.py"
 #: Output base name (without extension).
 BASE = "nornir-pipeline"
@@ -259,11 +266,11 @@ def manifest_entries(figures: list[Figure], out_dir: Path, names: dict[str, str]
 
 def main() -> None:
     """Build the frames, encode, and write the side files."""
-    test_out = os.environ.get("TESTOUTPUTPATH", r"D:\nornir-test-output")
+    build_dir = os.environ.get("NORNIR_DOCS_TESTBUILD", DEFAULT_BUILD_DIR)
     test_in = os.environ.get("NORNIR_TESTINPUTPATH", os.environ.get("TESTINPUTPATH", r"D:\nornir-testdata"))
     repo = Path(__file__).resolve().parents[2]
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--build-dir", type=Path, default=Path(test_out) / "TestIDocBuild")
+    p.add_argument("--build-dir", type=Path, default=Path(build_dir))
     p.add_argument("--input-dir", type=Path, default=Path(test_in))
     p.add_argument("--out-dir", type=Path, default=Path(r"D:\Docker\Data\connectomes-docs\media\nornir-pipeline"))
     p.add_argument("--static-dir", type=Path, default=repo / "source" / "_static" / "figures" / "nornir-pipeline")
