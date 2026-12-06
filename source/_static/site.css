@@ -19,3 +19,8 @@ body pre.mermaid > svg {  /* body: outranks the rule the extension injects at ru
    the page background in light and dark. */
 .mermaid .edgeLabel, .mermaid .edgeLabel p, .mermaid .edgeLabel span { color: var(--color-foreground-primary) !important; }
 .mermaid .edgeLabel, .mermaid .edgeLabel .labelBkg { background-color: transparent !important; }
+
+/* Download button (index.md, how-to/install-viking.md). Theme colours keep it readable in light and dark mode. */
+a.download-button { display: inline-block; padding: 0.6rem 1.2rem; border-radius: 0.4rem; font-weight: 600;
+    background: var(--color-brand-primary); color: var(--color-background-primary) !important; text-decoration: none; }
+a.download-button:hover, a.download-button:focus { filter: brightness(1.15); text-decoration: underline; }

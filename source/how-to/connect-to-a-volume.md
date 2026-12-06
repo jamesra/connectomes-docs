@@ -26,7 +26,7 @@ more than one), pick a segmentation service. Each step below names the buttons a
 
 ## Log in
 
-1. Start Viking. The **Viking Login** window opens.
+1. Start Viking ([Install Viking](install-viking.md) if you don't have it). The **Viking Login** window opens.
 2. Type your **Username** and **Password**. Leave **Identity Server URL** as it is unless the lab gave you a different
    address.
 3. Tick **Remember my credentials** if you want Viking to fill them in next time. The password is kept encrypted for
