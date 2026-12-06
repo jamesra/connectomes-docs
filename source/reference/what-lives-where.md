@@ -148,6 +148,15 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Cell depth in the retina (IPL stratification) | [Place cells by depth in the retina](../how-to/place-cells-by-depth-in-the-retina.md) | new |
 | Partner classes of a cell class | [Find the partner classes of a cell class](../how-to/find-the-partner-classes-of-a-cell-class.md) | new |
 | How far to trust labels | [Which labels to trust](../explanation/which-labels-to-trust.md) | new |
+| Reviewing a finished cell | [Review a finished cell](../how-to/review-a-finished-cell.md) | new |
+| Bookmarks, Set Scale, Measure Line | [Bookmarks and measuring](../how-to/bookmarks-and-measuring.md) | new |
+| Updating volume positions after registration work | [Update volume positions](../how-to/update-volume-positions.md) | new |
+| Host recovery after a reboot or power cut | [Recover a host after a reboot](../how-to/recover-a-host-after-a-reboot.md) | new |
+| Rotating a secret or client secret | [Rotate a secret](../how-to/rotate-a-secret.md) | new |
+| Patching the OS, Docker or NVIDIA driver | [Patch a host](../how-to/patch-a-host.md) | new |
+| Per-section contrast and prune cutoff | [Change contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md) | new |
+| Backing up and restoring one section | [Back up and restore a section](../how-to/back-up-and-restore-a-section.md) | new |
+| Adopting an old Viking-layout volume | [Adopt an old Viking volume](../how-to/adopt-an-old-viking-volume.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

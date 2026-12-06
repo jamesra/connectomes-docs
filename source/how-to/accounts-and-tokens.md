@@ -10,6 +10,7 @@ sources:
   - Viking:deploy/stacks.psd1
   - Viking:deploy/examples/*
   - Viking:Servers/IdentityServer/docker-compose-all.yml
+  - Viking:.cursor/skills/deploy-identity-server/SKILL.md
   - Sam2Trainer:deploy/stacks.psd1
   - Sam2Trainer:deploy/examples/example.viking-segmentation.run.env
   - Sam2Trainer:docker/example.cursor-dev.run.env
@@ -25,6 +26,14 @@ reads it.
 
 Do this once per installation, before the first `stack <stack> up`. Ports and firewall rules are on
 [Ports and remote access](../reference/ports-and-remote-access.md).
+
+```{note}
+The Identity annotators sign in to today, `identity.codepharm.net`, is not set up this way. It runs on a workstation
+and keeps its SQL login, client secrets and licence in that workstation's env files; its back-up, restore and
+rollback are on [Update the Identity server safely](update-the-identity-server-safely.md). The `viking-identity`
+rows on this page set up the web host's stack, which is a placeholder for network tests until Identity moves there.
+A client secret that another stack shares with Identity must hold the same value on the workstation.
+```
 
 ## Where secrets go
 
@@ -83,7 +92,7 @@ On each host, edit the files below with what you got in step 1.
 
 | Value | File | Keys |
 |---|---|---|
-| Identity SQL login | `Run/viking-identity/viking-identity.run.env` | `SQL_SERVER_HOST`, `SQL_SERVER_USER`, `SQL_SERVER_PASSWORD`, `SQL_SERVER_IDENTITY_DB`, `SQL_SERVER_CONFIG_DB`, `SQL_SERVER_GRANTS_DB` |
+| Identity SQL login | `Run/viking-identity/viking-identity.run.env` | `SQL_SERVER_HOST`, `SQL_SERVER_USER`, `SQL_SERVER_PASSWORD`, `SQL_SERVER_IDENTITY_DB`, `SQL_SERVER_GRANTS_DB` |
 | Annotation SQL login | `Run/viking-annotation/viking-annotation.run.env` | `ConnectionStrings__AnnotationConnection` |
 | Duende licence | `Run/viking-identity/secrets/Duende_License.key` | the file itself |
 | SMTP relay | `Run/viking-identity/secrets/secrets.json` | the `Email` section (template: Viking `deploy/examples/example.secrets.json`) |

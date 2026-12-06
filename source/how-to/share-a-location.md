@@ -89,14 +89,7 @@ and press Enter or click **Go** ([Find a cell](find-a-cell.md) covers the same b
 Bookmarks are named, saved positions, kept per volume on your PC. They are listed on the **Bookmarks** tab next to the
 **Sections** tab, and drawn in the viewer as stars.
 
-Make a bookmark:
-
-1. On the **Bookmarks** tab, right-click empty space (or a folder) and choose **Place Bookmark...**.
-2. Click the spot in the viewer. Viking saves a bookmark named after its position, for example `X:64047 Y:51001 Z:3`.
-3. To rename it or add a note, right-click it and choose **Properties...**; edit **Name** and **Comment**.
-
-Organise them: right-click empty space and choose **New Folder**, or right-click a folder and choose **New
-Folder...**. Double-click a bookmark to go to it. **Bookmarks → Hide Bookmarks** hides the stars in the viewer.
+Make and organise bookmarks as in [bookmarks and measuring](bookmarks-and-measuring.md).
 
 Send bookmarks to a collaborator:
 

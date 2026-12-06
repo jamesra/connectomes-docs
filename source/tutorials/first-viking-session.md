@@ -193,7 +193,8 @@ drives cells 94622 and 5303. That chain of links, for every cell, is the circuit
 ## 8. Find a gap junction
 
 1. Press **F11**, type `11942` and click **OK**. Structure 11942 is a gap junction on cell 180.
-2. Viking opens one of sections 255 to 259 and zooms in. Zoom out until you can read the labels.
+2. Viking opens one of sections 255 to 259 and zooms in. Labels on small structures such as gap junctions show only
+   close up: if you can't read them, roll the mouse wheel away from you to zoom in.
 
 You should see a short bar of two parallel lines with blue ends, labelled **G 11942** and **G 11949**, where a thin
 branch of cell 180 touches cell 6169 (class "GAC Aii", an AII amacrine cell). G is the type Gap Junction; one half

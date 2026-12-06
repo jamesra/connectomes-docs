@@ -92,7 +92,7 @@ where they are.
 |---|---|
 | `-Locked 0` on any lock pipeline | What it matches. |
 | `SetPruneCutoff` | Every filter in the section's channel. Its mosaics stay locked. |
-| `SetContrast` | The filter whose contrast it sets. |
+| `SetContrast` | Its input filter (for example `Raw8`), not `Leveled`. It does not take effect today: see [change contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md). |
 | A missing file | That transform, image set or tileset; it is then rebuilt. |
 
 ## What locks without asking

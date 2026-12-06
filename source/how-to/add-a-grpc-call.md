@@ -42,7 +42,8 @@ and the commit order across repositories. This page is the worked path for one a
 | Reference | `Documentation/source/developerdocs/grpc/annotate-*.rst` |
 
 Viking {term}`Net4.8` needs no change for an annotation RPC: the WCF client it ships does not use the annotation
-protos.
+protos. Its copies of the servers and protos (`Servers/GrpcAnnotationService`, `gRPCAnnotationServiceTypes/Protos`)
+are stale; Viking `dev` and gRPC_Protos are the source.
 
 ## 1. Add the RPC to the proto
 

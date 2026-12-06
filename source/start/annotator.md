@@ -18,7 +18,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 6. [Glossary](../reference/glossary.md): terms used in Viking.
 7. [Connect to a volume](../how-to/connect-to-a-volume.md): sign in with your account and open a volume.
 8. [Find a cell](../how-to/find-a-cell.md) and [share a location](../how-to/share-a-location.md): go to a cell by
-   its number and send others to a spot.
+   its number and send others to a spot. [Bookmarks and measuring](../how-to/bookmarks-and-measuring.md): keep your
+   own spots and measure distances.
 9. [Choose a segmentation service](../how-to/choose-a-segmentation-service.md): pick the server and model.
    [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
    [How automatic segmentation works](../explanation/automatic-segmentation.md): what the proposals are and how far
@@ -28,7 +29,8 @@ For people who trace cells, synapses and gap junctions in Viking.
    Then [mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md) and
    [label, tag and add notes](../how-to/label-tag-and-note-a-structure.md): finish a cell so others know what is done.
    [Work alongside other annotators](../how-to/work-alongside-other-annotators.md): status tags, Last Editor and
-   Review-only actions.
+   Review-only actions. [Review a finished cell](../how-to/review-a-finished-cell.md): a checklist for a cell marked
+   Check or Done.
 10. [Structure types and links](../reference/structure-types-and-links.md): which types may link to which. To find
     unlabelled cells, unlinked synapses or cells tagged Needs Work, [list the structures of a
     type](../how-to/list-structures-by-type.md).

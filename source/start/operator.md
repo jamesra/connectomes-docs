@@ -24,6 +24,9 @@ For people who build volumes with Nornir and run the servers.
    [keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md);
    [re-run a build after a change](../how-to/re-run-a-build-after-a-change.md) and
    [lock and no-delete pipelines](../reference/nornir-locks-and-no-delete.md). Log messages: [Nornir build messages](../reference/nornir-build-messages.md).
+   [Change the contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md) of a few sections;
+   [back up and restore one section](../how-to/back-up-and-restore-a-section.md) before a risky change. After
+   registration work, [update volume positions](../how-to/update-volume-positions.md).
 7. [Run the build appliance](../how-to/run-the-build-appliance.md) and
    [watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): build in the container and follow
    progress.
@@ -34,7 +37,8 @@ For people who build volumes with Nornir and run the servers.
    [Roll back an image](../how-to/roll-back-an-image.md) when an update goes wrong;
    [operate the section-correction service](../how-to/operate-the-section-correction-service.md).
    [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md) and
-   [update the Identity server safely](../how-to/update-the-identity-server-safely.md).
+   [update the Identity server safely](../how-to/update-the-identity-server-safely.md);
+   [patch the OS, Docker or NVIDIA driver](../how-to/patch-a-host.md).
 9. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md),
    [manage users and permissions](../how-to/manage-users-and-permissions.md) and
    [back up the server data](../how-to/back-up-the-server-data.md), then [test a restore](../how-to/test-a-restore.md).
@@ -44,11 +48,14 @@ For people who build volumes with Nornir and run the servers.
 11. [Host layout](../reference/host-layout.md) and [stack commands](../reference/stack-commands.md): the folders on a
     host and every `stack.ps1` option.
 12. [Ports and remote access](../reference/ports-and-remote-access.md): open the right ports.
-13. [Accounts and tokens](../how-to/accounts-and-tokens.md): set up the service accounts, secrets and tokens.
+13. [Accounts and tokens](../how-to/accounts-and-tokens.md): set up the service accounts, secrets and tokens;
+    [rotate a secret](../how-to/rotate-a-secret.md).
 14. [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md) and
-    [free disk space on a host](../how-to/free-disk-space-on-a-host.md).
+    [free disk space on a host](../how-to/free-disk-space-on-a-host.md);
+    [recover a host after a reboot or power cut](../how-to/recover-a-host-after-a-reboot.md).
 15. [Migrate from the old Docker layout](../how-to/migrate-from-the-old-docker-layout.md): only for a host that
-    predates `stack.ps1`.
+    predates `stack.ps1`. [Adopt an old Viking-layout volume](../how-to/adopt-an-old-viking-volume.md): bring a
+    volume made before Nornir's VolumeData.xml under Nornir.
 16. [What lives where](../reference/what-lives-where.md): find a topic's page.
 17. [Glossary](../reference/glossary.md).
 18. [Nornir reference](https://nornir.github.io/): pipelines, packages and settings.
