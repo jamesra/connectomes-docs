@@ -7,6 +7,10 @@ body pre.mermaid > svg {  /* body: outranks the rule the extension injects at ru
     max-width: 28rem !important;
 }
 
+/* Tables: long inline code (paths, messages, variable names) may break anywhere, so a table fits the text column
+   instead of hiding its last column behind a horizontal scroll bar. */
+article table.docutils code.literal { overflow-wrap: anywhere; }
+
 /* Version stamp under the title and the report-a-problem link (templates/page.html, _ext/checked.py). */
 .checked-stamp { color: var(--color-foreground-secondary); font-size: 0.875rem; margin-top: -0.5rem; }
 .report-problem { margin-top: 2rem; font-size: 0.875rem; }

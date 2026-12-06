@@ -1,13 +1,13 @@
 ---
 page-kind: explanation
 sources:
-  - Viking/deploy/stacks.psd1
-  - Viking/Documentation/source/deployment/index.rst
-  - Viking/Documentation/source/deployment/tls.rst
-  - connectomes-deploy/stacks.psd1
-  - connectomes-deploy/release/images.psd1
-  - Sam2Trainer/deploy/stacks.psd1
-  - nornir/nornir-docker
+  - Viking:deploy/stacks.psd1
+  - Viking:Documentation/source/deployment/index.rst
+  - Viking:Documentation/source/deployment/tls.rst
+  - connectomes-deploy:stacks.psd1
+  - connectomes-deploy:release/images.psd1
+  - Sam2Trainer:deploy/stacks.psd1
+  - nornir:nornir-docker
 ---
 
 # System context

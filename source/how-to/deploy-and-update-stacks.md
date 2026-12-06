@@ -79,6 +79,5 @@ Without `-Target` the same commands act on the machine you are on.
 | `NORNIR_REPO_ROOT_HOST (D:\src\git\nornir) branch 'dev' is not pushed (HEAD != upstream). Push before -Sync.` | Local commits not on GitHub. | Push, then run the command again. |
 | `<VAR> (<path>) has uncommitted changes; they will NOT reach compute.` | A warning: uncommitted work stays on the dev box. | Commit and push if it should be deployed. |
 | `[compute] git sync of /srv/src/nornir failed (exit 1)` | The target's checkout has local changes or diverged. | Never edit files on a server; on the target, `git -C <checkout> status` and discard the stray change. |
-| `Stack viking-identity is not configured. Fix the items above (stack.ps1 doctor lists everything).` | A required key or secret file is missing; the red lines above it name the file. | Fill it in on the target host ([Accounts and tokens](accounts-and-tokens.md)). |
 
 More: [Troubleshoot the server hosts](troubleshoot-server-hosts.md).

@@ -50,7 +50,7 @@ Viking stores each annotation in its section's mosaic coordinates.
 
 ## Question types
 
-The site has six types. Use the answers below; there are no others. If none fits, use the type's note answer
+Each type below lists every answer it offers; there are no others. If none fits, use the type's note answer
 (**Unsure**, **Needs work…** or **Other**) and say what you would need.
 
 ### How do these two images overlap? (`image_overlap`)

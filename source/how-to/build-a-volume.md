@@ -148,5 +148,4 @@ Viking reads `SliceToVolume.VikingXML` from the volume's web server. Annotators 
 |---|---|---|
 | A section's tile blocks are joined in the wrong place; `NeedsReview="1"` | The stage positions were off by more than Translate searches. | A manual offset (step 3). |
 | A section is rotated or shifted against its neighbours in `Grid32` | The brute-force search chose a wrong pose (torn or folded section). | [Correct a registration in Pyre](correct-a-registration-in-pyre.md). |
-| `BlockingIOError` in the log | Two pipelines ran on one volume at once. | Run one script per volume at a time; re-run the one that failed. |
 | A script stops with an error | See {ref}`tem-scripts-troubleshooting`. | |

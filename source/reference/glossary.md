@@ -268,6 +268,20 @@ volume space
 
   Also called: section (local, unaligned) coordinates and global (aligned, world) coordinates.
 
+OData
+  The read-only web query service each volume's annotation database offers at
+  `https://websvc.codepharm.net/<volume>/OData/`: structures, locations, links and their types as tables you can
+  filter from Python, R or Excel. See [Export annotations](../how-to/export-annotations.md).
+
+  Also called: REST API, query endpoint.
+
+SAM2
+  Segment Anything Model 2 (Meta), the image segmentation model behind Viking's segmentation servers. It proposes a
+  cell outline from a circle or painted strokes; an annotator accepts or corrects it
+  ([Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md)).
+
+  Also called: automatic segmentation, auto-segment.
+
 structure
   One annotated biological object, such as a cell, a synapse or an organelle. A structure has a
   {term}`structure type`, can have a parent structure (a synapse's parent is the cell it sits on), and is drawn as

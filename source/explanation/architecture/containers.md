@@ -1,17 +1,17 @@
 ---
 page-kind: explanation
 sources:
-  - connectomes-deploy/stacks.psd1
-  - connectomes-deploy/release/images.psd1
-  - Viking/deploy/stacks.psd1
-  - Viking/Servers/proxy/docker-compose.yml
-  - Viking/Documentation/source/deployment/
-  - Viking/.cursor/rules/deploy-hosts.mdc
-  - nornir/nornir-docker/compose.dashboard.yaml
-  - nornir/nornir-docker/start-nornir-build.ps1
-  - Sam2Trainer/deploy/stacks.psd1
-  - Sam2Trainer/SegmentationServer/docker-compose.yml
-  - Sam2Trainer/docker/compose.cursor-dev.yaml
+  - connectomes-deploy:stacks.psd1
+  - connectomes-deploy:release/images.psd1
+  - Viking:deploy/stacks.psd1
+  - Viking:Servers/proxy/docker-compose.yml
+  - Viking:Documentation/source/deployment/
+  - Viking:.cursor/rules/deploy-hosts.mdc
+  - nornir:nornir-docker/compose.dashboard.yaml
+  - nornir:nornir-docker/start-nornir-build.ps1
+  - Sam2Trainer:deploy/stacks.psd1
+  - Sam2Trainer:SegmentationServer/docker-compose.yml
+  - Sam2Trainer:docker/compose.cursor-dev.yaml
 ---
 
 # Containers
@@ -20,8 +20,8 @@ Every program and server of the Connectomes system, where it runs and how the pa
 and outside systems are on [System context](context.md).
 
 Servers run as *stacks*: one Docker Compose project each (plus one IIS deployment), started with `stack.ps1` from
-connectomes-deploy. Port numbers behind the proxy are in Viking's
-[ports table](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/ports_and_remote_access.rst).
+connectomes-deploy. Port numbers behind the proxy are in
+[Ports and remote access](../../reference/ports-and-remote-access.md).
 
 ## Hosts
 

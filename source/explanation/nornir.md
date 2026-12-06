@@ -79,9 +79,8 @@ Reference stays on the Nornir site, next to the code: [Pipelines](https://nornir
 [TEM script flags](https://nornir.github.io/guides/tem_scripts.html) and the
 [package and API pages](https://nornir.github.io/packages/index.html).
 
-## Origin
+## Citation
 
-Nornir grew out of the NCR Toolset, written by the Marc lab and the Scientific Computing and Imaging Institute at the
-University of Utah, which built RC1, the first retinal connectome. Anderson JR et al. (2009) A computational
+The mosaicking and registration framework Nornir builds on is described in Anderson JR et al. (2009) A computational
 framework for ultrastructural mapping of neural circuitry. *PLoS Biology* 7(3): e1000074
 [doi:10.1371/journal.pbio.1000074](https://doi.org/10.1371/journal.pbio.1000074).
