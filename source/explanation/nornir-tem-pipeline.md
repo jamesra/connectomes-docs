@@ -1,9 +1,8 @@
 ---
 page-kind: explanation
 sources:
-  - "nornir:docs/guides/build_volume.rst"
+  - "nornir:nornir-buildmanager/scripts/TEM*"
   - "nornir:docs/guides/tem_scripts.rst"
-  - "nornir:docs/overview_alignment_theory.rst"
   - "nornir:docs/pipelines.rst"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
   - "Papers:19855814.pdf (Anderson et al. 2009, PLoS Biology)"
@@ -15,7 +14,8 @@ sources:
 What each stage of Nornir's TEM path does to the tissue images, from SerialEM tiles to a registered volume, and why
 each stage matters for tracing neurons and synapses.
 
-The commands and flags are in Nornir's [TEM build scripts](https://nornir.github.io/guides/tem_scripts.html); the
+The commands are in [Build a volume](../how-to/build-a-volume.md) and the flags in Nornir's
+[TEM build scripts](https://nornir.github.io/guides/tem_scripts.html); the
 theory is in [Alignment theory](alignment-theory.md). This page shows the effect
 on the images.
 
@@ -97,7 +97,7 @@ section 690, downsample 4.
 ## Assemble
 
 `Assemble` renders the tiles through the mosaic's {term}`transform` into one image per section, at several
-{term}`downsample` levels (8, 16 and 32 in the lab script). For crushed imports, the contrast is set on these
+{term}`downsample` levels (16 and 32 in the lab script for crushed sections, 8, 16 and 32 for legacy ones). For crushed imports, the contrast is set on these
 assembled images (`AdjustAssembledContrast`), giving the `Leveled` images that the later stages read. Viking does not
 need these images to show a section: it draws the tiles through the same transform.
 

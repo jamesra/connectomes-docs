@@ -19,7 +19,8 @@ Why Nornir aligns a volume in the order it does, which kind of error each transf
 is left over shows up when you trace neurons and synapses.
 
 For what each stage does to the images, with figures, see [Nornir TEM pipeline](nornir-tem-pipeline.md). For the
-commands and flags, see Nornir's [TEM build scripts](https://nornir.github.io/guides/tem_scripts.html).
+commands, see [Build a volume](../how-to/build-a-volume.md); for the flags, Nornir's
+[TEM build scripts](https://nornir.github.io/guides/tem_scripts.html).
 
 ## Three coordinate systems
 

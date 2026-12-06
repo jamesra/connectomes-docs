@@ -132,8 +132,8 @@ From the dev box:
    nvidia-smi                       # nornir:cupy only
    ```
 
-4. Run the lab build: `TEMImport`, `TEMBuild` and `TEMAlign` are on the `PATH`; what each does is
-   [TEM scripts](https://nornir.github.io/guides/tem_scripts.html).
+4. Run the lab build: `TEMImport`, `TEMBuild` and `TEMAlign` are on the `PATH`; the order of the work is
+   [Build a volume](build-a-volume.md), and the script options are [Run the TEM scripts](run-the-tem-scripts.md).
 
 Watch progress at `http://127.0.0.1:8087` after `stack.ps1 tunnel -Target compute`
 ([Watch builds on the dashboard](watch-builds-on-the-dashboard.md)). Logs persist in `Logs/nornir-build` on the host.

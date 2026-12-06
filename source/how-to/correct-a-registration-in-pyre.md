@@ -1,0 +1,134 @@
+---
+page-kind: how-to
+sources:
+  - "nornir:docs/guides/pyre_use.rst"
+  - "nornir:nornir-pyre/pyre/README.txt"
+  - "nornir:nornir-pyre/pyre/ui/windows/stoswindow.py"
+  - "nornir:nornir-pyre/pyre/ui/windows/stosfilebrowser.py"
+  - "nornir:nornir-pyre/pyre/commands/navigationcommandbase.py"
+  - "nornir:nornir-pyre/pyre/stos_manual_paths.py"
+  - "nornir:nornir-pyre/pyre/open_request.py"
+  - "nornir:nornir-pyre/pyre/review_session.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/stosgroupnode.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py"
+  - "nornir:nornir-buildmanager/scripts/TEMAlign.sh"
+---
+
+# Correct a registration in Pyre
+
+Fix a pair of neighbouring sections that Nornir registered wrongly, by hand in {term}`Pyre`, so that the next
+`TEMAlign` run uses your registration.
+
+Each pair's registration is a {term}`slice-to-slice transform` (`.stos` file) that maps the mapped section onto its
+neighbour, the control section ({term}`control section`). A wrong pair shows as a section rotated or shifted against
+its neighbours, or membranes that do not continue across sections. Why it matters: a tracer follows a neurite from
+section to section, so a wrong pair becomes a wrong connection. Background:
+[Alignment theory](../explanation/alignment-theory.md).
+
+## Before you start
+
+- Pyre installed on Windows: [Installing Pyre on Windows](https://nornir.github.io/packages/pyre_install.html)
+  (Nornir site).
+- The volume folder reachable from the PC, by drive letter or network path.
+- `TEMAlign` has run at least through the grid refines
+  ([Build a volume](build-a-volume.md), step 4), and you know the pair, written `<mapped>-<control>` (for example
+  `565-566`).
+- A pair a build session asked you about on the review site opens differently: see
+  {ref}`pairs-from-the-review-site` below.
+
+## 1. Open the pair from its group folder
+
+1. In Pyre, choose **File → Open STOS Folder Browser…** and open the volume's `Grid32` folder, for example
+   `Y:\Volumes\MyVolume\TEM\Grid32`.
+2. Find the pair's row (`565-566_ctrl-TEM_Leveled_map-TEM_Leveled.stos`). The ZNCC column scores how well each pair
+   matches; low scores are tinted magenta and are the first to check.
+3. Double-click the row. Pyre opens the Source (mapped section), Target (control section) and Composite (both)
+   windows.
+
+`Grid32` holds the first grid refine, on `Leveled` images at {term}`downsample` 32, where membranes are visible.
+Rows marked `[Manual]` already have a hand fix.
+
+## 2. Look at the pair
+
+In the Composite window, zoom with the mouse wheel, pan with a right-drag or W, A, S, D. Press **M** to match the
+Source and Target windows to the Composite view, and **L** to show or hide the grid lines.
+
+## 3. Get the pose roughly right
+
+For a section that is rotated, shifted or flipped against its neighbour, start from a rigid transform:
+
+1. **Transform → Convert Transform Type → Rigid**.
+2. Drag in the Composite window to move the mapped section. **Ctrl+scroll** rotates it about the cursor
+   (**Ctrl+Shift+scroll** in finer steps). **F** flips it.
+3. Press **Shift+Space** to search the angle (±7.5° in 1° steps), translation and scale from there, or **Space** to
+   refine translation and scale at the current angle. Both are also in the **Registration** menu.
+
+For a section that is far off, **Registration → Estimate Rotation and Translation → Brute Force (Slow)** asks which
+angles, scales and flips to search, then keeps the best.
+
+## 4. Refine the detail
+
+For a pair that is close but wrong in places, keep (or convert to) a grid or mesh transform and move control points:
+
+- Drag a point to move it. **Space** auto-aligns the selected points and the point under the cursor; **Shift+Space**
+  on a mesh auto-aligns every point.
+- On a grid transform, **Shift+Space** runs one grid-refine pass; **Registration → Refine w/ Grid…** runs several.
+- **Esc** cancels running alignments. **Ctrl+Z** undoes, **Ctrl+X** redoes.
+
+Every binding: **Help → Mouse and Keyboard Controls** (F1) in Pyre.
+
+## 5. Save it as the pair's hand fix
+
+1. **File → Save STOS File…** (Ctrl+S). Opened from the folder browser, the dialog starts in the group's `Manual`
+   folder (`Grid32\Manual`) with the pair's file name.
+2. Keep that folder and name. Nornir uses a file in `Manual` only when its name is the same as the pair's file in the
+   group folder.
+
+A file in `Grid32\Manual` replaces that pair's `Grid32` result; the second refine then refines it at downsample 16.
+
+## 6. Re-run the refines
+
+In the build appliance shell:
+
+```bash
+TEMAlign /storage4/Volumes/MyVolume -start-at RefineSectionAlignment#1 -stop-after RefineSectionAlignment#2
+```
+
+The log says `Copy manual override stos file to output: <file name>` for each hand fix. Other pairs are reused
+unchanged. Check the pair again, then fix the next one. When every pair is right, build the volume
+([Build a volume](build-a-volume.md), step 6).
+
+(pairs-from-the-review-site)=
+
+## Pairs from the review site
+
+A build session can ask for a hand registration on the review site. Its **Open in Pyre** button starts Pyre, which
+downloads the pair's `.stos`, images and masks. Fix the pair as in steps 2 to 4, then choose
+**File → Submit to Review…**; the session installs your registration as the pair's hand fix.
+This needs Pyre 1.8.16 or later. More: [Answer volume review questions](answer-review-questions.md).
+
+## Troubleshooting
+
+| Message or symptom | Cause | Fix |
+|---|---|---|
+| The fix is ignored; no `Copy manual override stos file to output` line in the log | The file is not in the group's `Manual` folder, or its name differs from the pair's file. | Save it again as step 5. |
+| An older hand fix wins over a new one | A file in `Grid32\Manual` always wins. | Replace that file with the new fix. |
+| `Save STOS to another volume?` | The pair's images belong to a different volume than the folder you are saving to. | Cancel, and open the pair from this volume's group folder. |
+| `The STOS file does not exist or cannot be reached:` | A `pyre://open` link or a double-clicked file names a path this PC cannot reach. | Map the drive or use the network path. |
+| `Download failed (HTTP 404):` | A review link's file is no longer on the review site. | Reload the review page and open it again. |
+| `The review site refused the .stos (HTTP ...)` | The review question was answered or closed. | Reload the review page. |
+| Blank or black windows | Graphics driver. | Update the driver ([Installing Pyre on Windows](https://nornir.github.io/packages/pyre_install.html), troubleshooting). |
+
+Pyre's session logs are in `%LOCALAPPDATA%\Nornir\Pyre\logs`; send that folder, zipped, with a problem report.
+
+## Less common
+
+- **Fix the brute-force result instead.** A file saved in `StosBrute64\Manual` (on the {term}`blob filter` images
+  at downsample 64) replaces the brute-force pose, and both grid refines then improve it. Re-run with
+  `TEMAlign <volume> -start-at AlignSections -stop-after RefineSectionAlignment#2`.
+- **Register two images from scratch:** **File → Open Source Image…** and **File → Open Target Image…**, then the
+  steps above, then **File → Save STOS File…**.
+- **Open a `.stos` from outside Pyre:** double-click it in Explorer (when the installer registered Pyre for `.stos`),
+  run `pyre.exe <path>.stos`, or follow a link `pyre://open?stos=<path>`, where `<path>` is the percent-encoded full
+  drive or network path (JavaScript `encodeURIComponent(path)`, Python `urllib.parse.quote(path, safe='')`). Pyre
+  refuses any other link and says why.

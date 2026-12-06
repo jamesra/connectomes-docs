@@ -95,9 +95,9 @@ Protocols: gRPC and HTTPS are both TLS on the service's own port, reached on 443
 
 | Container | Runs on | Technology | Talks to | Component docs |
 |---|---|---|---|---|
-| `nornir-build` (build appliance) | Compute host | Python, Docker (`nornir:cupy` GPU or `nornir:prod`) | NAS (SMB/CIFS), MQTT broker | [Nornir packages](https://github.com/jamesra/nornir/blob/dev/docs/architecture.rst), [Build a volume](https://nornir.github.io/guides/build_volume.html) |
+| `nornir-build` (build appliance) | Compute host | Python, Docker (`nornir:cupy` GPU or `nornir:prod`) | NAS (SMB/CIFS), MQTT broker | [Nornir packages](https://github.com/jamesra/nornir/blob/dev/docs/architecture.rst), [Build a volume](../../how-to/build-a-volume.md) |
 | Build dashboard and MQTT broker (`nornir-dashboard`) | Compute host, loopback only | Python web UI, Mosquitto (MQTT, 1883) | Receives build progress from `nornir-build` | [Nornir packages](https://github.com/jamesra/nornir/blob/dev/docs/architecture.rst) |
-| Pyre (stos editor) | Workstation | Python desktop app, Windows installer | `.stos` and mosaic files on the NAS | [Use Pyre](https://nornir.github.io/guides/pyre_use.html) |
+| Pyre (stos editor) | Workstation | Python desktop app, Windows installer | `.stos` and mosaic files on the NAS | [Correct a registration in Pyre](../../how-to/correct-a-registration-in-pyre.md) |
 | viking-proxy | Web host, ports 80 and 443 | nginx, SNI passthrough | Every server below | [Proxy](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/proxy.rst) |
 | viking-certs | Web host | certbot (Let's Encrypt or ACME with an account key) | Certificate authority; restarts services after renewal; copies go to the compute and IIS hosts | [TLS](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/tls.rst) |
 | Identity (issuer, management site, WebApi) | Web host | ASP.NET Core, Duende IdentityServer, OIDC | SQL Server | [Identity](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/identity.rst) |

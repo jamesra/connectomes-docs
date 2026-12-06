@@ -25,7 +25,6 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 
 | Topic | Site | Path |
 |---|---|---|
-| Nornir overview | Nornir | `overview.rst` |
 | Nornir concepts | Nornir | `concepts.rst` |
 | Viking overview and install | Viking | `index.rst` |
 | Viking server architecture | umbrella (pulled from Viking dev) | `Documentation/source/server/architecture.rst`, [page](viking/server/server/architecture.rst) |
@@ -35,10 +34,6 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 
 | Topic | Site | Path |
 |---|---|---|
-| Getting started with Nornir | Nornir | `start.rst` |
-| Build a volume | Nornir | `guides/build_volume.rst` |
-| Use Pyre (stos editor) | Nornir | `guides/pyre_use.rst` |
-| TEM scripts | Nornir | `guides/tem_scripts.rst` |
 | Viking usage | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/useage.rst`, [page](viking/client/useage.rst) |
 | Viking installation errors | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/installationerror.rst`, [page](viking/client/installationerror.rst) |
 | Viking video tutorials (2-hour recordings) | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/movies.rst`, [page](viking/client/movies.rst) |
@@ -68,6 +63,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 |---|---|---|
 | Nornir packages and API | Nornir | `packages/`, `api/` |
 | Nornir pipelines | Nornir | `pipelines.rst` |
+| TEM script stages and flags, import crush format, Translate report and manual offsets | Nornir | `guides/tem_scripts.rst` |
+| Pyre in-app controls help | Nornir | `nornir-pyre/pyre/README.txt` (Help → Mouse and Keyboard Controls) |
 | Nornir Docker images | Nornir | `docker/` |
 | Nornir development and releases | Nornir | `development/` |
 | Viking developer docs (gRPC, mesh) | umbrella (pulled from Viking dev) | `Documentation/source/developerdocs/`, [page](viking/server/developerdocs/toctree.rst) |
@@ -107,3 +104,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Build dashboard (`nornir-dashboard`) | [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md) | Nornir `deployment/dashboard.rst` |
 | Server host troubleshooting | [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md) | Nornir `deployment/troubleshooting.rst` |
 | Migrating from the old Docker layout | [Migrate from the old Docker layout](../how-to/migrate-from-the-old-docker-layout.md) | Nornir `deployment/migrating_from_old_layout.rst` |
+| Nornir overview | [Nornir](../explanation/nornir.md) | Nornir `overview.rst` |
+| Getting started with Nornir | [Get started with Nornir](../how-to/get-started-with-nornir.md) | Nornir `start.rst` |
+| Build a volume | [Build a volume](../how-to/build-a-volume.md) | Nornir `guides/build_volume.rst` |
+| TEM scripts (how to run them) | [Run the TEM scripts](../how-to/run-the-tem-scripts.md) | Nornir `guides/tem_scripts.rst` (stage flags and file formats stay there as reference) |
+| Use Pyre (stos editor) | [Correct a registration in Pyre](../how-to/correct-a-registration-in-pyre.md) | Nornir `guides/pyre_use.rst` |
