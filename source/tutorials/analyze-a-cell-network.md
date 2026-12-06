@@ -5,6 +5,8 @@ sources:
   - connectomes-docs:media/scripts/export_rc1_example.py
   - "RC1 Export:https://websvc.codepharm.net/RC1/Export/Network/gml?ids=180&hops=1"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ Structures(180)/Children, StructureSpatialCaches, StructureTypes"
+  - connectomes-docs:media/scripts/cell_network_json.py
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ Structures(410)/Children, Structures, Locations"
 ---
 
 # Analyse cell 180's connections in Python
@@ -284,6 +286,29 @@ and arrows, as well as colour, tell the link types apart.
 
 `draw_partner_graph` places the partners in rows and draws them with NetworkX on a Matplotlib figure. Read it in
 the script to change the layout or the number of partners per row (`per_row`).
+
+## Explore cell 410's partners
+
+The movie on the [home page](../index.md) ends with RC1 cell 410, an AII amacrine cell like cell 180's strongest
+partner, 6169. The explorer below shows cell 410's partners grouped by class: inputs above the cell, gap junction
+partners beside it, outputs and the rest below. Select a partner (click, tap, or Tab to it) to see its contacts with
+cell 410 and a `viking://` link or Ctrl+G position that opens it in Viking
+([Share a location](../how-to/share-a-location.md)). The check boxes show or hide each contact type.
+
+```{raw} html
+<link rel="stylesheet" href="../_static/interactive/cell-network.css">
+<div class="cnx" data-src="../_static/interactive/rc1_cell410_network.json"
+     data-fallback="../_static/figures/cell-network/rc1_cell410_partners.png"
+     data-alt="Cell 410 (AII amacrine) in the middle, its partner cells grouped by class around it. Above: 12 rod bipolar cells (95 ribbon synapses onto cell 410, solid arrows) and 189 other amacrine cells (187 conventional synapses onto it, 9 from it, dashed arrows). Beside it: 8 AII amacrine cells (76 gap junctions) and 15 ON cone bipolar cells (41 gap junctions), dotted lines without arrows. Below: 11 OFF cone bipolar cells (25 conventional synapses from cell 410, 13 ribbon synapses onto it) and 23 cells of other or no class. A legend names each line style.">
+  <noscript><img class="cnx-still" src="../_static/figures/cell-network/rc1_cell410_partners.png" alt="Cell 410 (AII amacrine) in the middle, its partner cells grouped by class around it. Above: 12 rod bipolar cells (95 ribbon synapses onto cell 410, solid arrows) and 189 other amacrine cells (187 conventional synapses onto it, 9 from it, dashed arrows). Beside it: 8 AII amacrine cells (76 gap junctions) and 15 ON cone bipolar cells (41 gap junctions), dotted lines without arrows. Below: 11 OFF cone bipolar cells (25 conventional synapses from cell 410, 13 ribbon synapses onto it) and 23 cells of other or no class. A legend names each line style."></noscript>
+</div>
+<script src="../_static/interactive/cell-network.js" defer></script>
+```
+
+The counts are links as in step 5, without the other contacts. The explorer's data come from
+{download}`cell_network_json.py <../../media/scripts/cell_network_json.py>`, which uses `synapse_links` from this
+tutorial's script and adds one annotation point per partner from the OData `Locations` table. Run
+`python analyze_cell_network.py --cell 410` for the same tables in Python.
 
 ## Read the numbers with care
 
