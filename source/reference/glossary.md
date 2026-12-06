@@ -163,7 +163,7 @@ pyramid level
 slice-to-slice transform
 .stos
   A transform that warps one section (the {term}`mapped section`) onto its neighbour (the {term}`control section`),
-  stored as a `.stos` file. Nornir finds it in two steps: a brute-force rotation and translation search on
+  stored as a `.stos` file. Nornir finds it in two steps: a brute-force rotation, scale and translation search on
   downsampled blob images, then a grid refinement.
 
   Also called: section-to-section or pairwise registration; z-alignment.

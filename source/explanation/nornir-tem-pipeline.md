@@ -16,7 +16,7 @@ What each stage of Nornir's TEM path does to the tissue images, from SerialEM ti
 each stage matters for tracing neurons and synapses.
 
 The commands and flags are in Nornir's [TEM build scripts](https://nornir.github.io/guides/tem_scripts.html); the
-theory is in [Alignment theory](https://nornir.github.io/overview_alignment_theory.html). This page shows the effect
+theory is in [Alignment theory](alignment-theory.md). This page shows the effect
 on the images.
 
 ```{mermaid}
