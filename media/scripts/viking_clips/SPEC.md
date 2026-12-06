@@ -63,6 +63,7 @@ annotations.
 | `contrast` | `black`, `white` (optional `gamma`) OR `auto: true` | window for crushed channels only (the TEM on RC1); see below; no frame of its own |
 | `segment` | `endpoint`, `hold`, and `x`,`y` and/or `strokes` (optional `tls_name`, `radius`, `model`, `paint_frames`, `accept_hold`) | paint Viking's brush on the current section, ask the segmentation server for an outline, write `hold` frames of it, then cancel; see below |
 | `ui`      | `dialog`, `text`, `hold` (optional `type_frames`) | draw a Viking dialog over the view with `text` typed in; see below |
+| `pen`     | `points`, `frames`, `hold` (optional `choose`, `choose_hold`) | draw a Pen Mode stroke and show its choice buttons; see below |
 
 Clips start with `open` then `hold`.
 
@@ -73,6 +74,17 @@ right, Ctrl+G centred. It is shown at the screen's scale, so it covers more of a
 the text over N frames; then the whole text is held for `hold` frames (frames: `type_frames` + `hold`). Nothing is
 looked up or opened, so the view does not move: follow with an `open` step to show where the dialog goes. The F11 and
 F12 buttons show enabled, as for an ID that exists. Title bars are drawn inactive (grey title).
+
+**pen** (Viking-Net4.8 52f01fb1 or later, snapshot `viking-release\52f01fb1`): the real Pen Mode stroke. `points` is
+the stroke, `[[x, y], ...]` in volume pixels on the current section, at least two; it is drawn over `frames` frames
+(an equal share of the points per frame). Then the pen lifts, Viking builds its choice buttons from what the stroke
+crossed (Replace boundary, Cut hole, Link locations, ... and one button per favourite structure type), and they are
+held for `hold` frames. `choose: <caption>` then shows that choice as hovering its button does (only its preview,
+and the button's glow) for `choose_hold` frames; captions match with case and line breaks ignored. A caption the
+stroke did not offer fails the step, and the message lists the captions it did offer. No choice runs and nothing is
+saved. Needs overlays on (the stroke hit-tests the annotations). A closed loop needs the stroke to cross itself: end
+past the start. The structure-type buttons are the recording user's favourite types, so set the favourites before
+recording if the clip shows them.
 
 `overlays`, `channel` and `contrast` need Viking-Net4.8 5fb8fef3 or later (FileVersion still 1.2.157); older builds
 exit 2 with "unknown op". The runner checks their fields before it starts Viking.
