@@ -3063,6 +3063,24 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "RC1 section 43 over the soma of cell 143 (labelled GAC). Its location on section 42 shows as a purple circle with an arrow in the middle of the soma. An orange pen stroke starts on the arrow, runs out to the cell's membrane, follows the membrane round and ends past where it joined it. When the pen lifts, a column of round buttons appears on the right, one of them Linked location; choosing it previews the outline, filled in blue, as the cell's new location on section 43. Nothing is saved. Captions in WebVTT.",
       "release_tag": "media-2026-12-06z"
+    },
+    "viking-clips/segment-vs-trace.png": {
+      "script": "media/scripts/segment_vs_trace_figure.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\segment-vs-trace.yaml",
+          "sha256": "cd206d66b8852bbf76018159be62161adc283cf6416e2e4578680d9a70b50bfe"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "b674aa0a"
+        }
+      ],
+      "output_sha256": "8bd9099566f780199f11efd6dc2ba403cf47944781ea7e8e9e6ebf65ea9e5054",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); annotators' polygons from RC1",
+      "alt": "Three RC1 cells in rows: an AII amacrine cell body (section 70), a rod bipolar cell axon terminal (section 224) and a ganglion cell dendrite (section 267). Left, the outline an annotator traced, filled in the cell's colour with Viking's labels. Right, the same view without annotations: a blue brush mark painted inside the cell and the red outline SAM2 proposes from it. The cell body and the dendrite outlines follow the traced membrane closely; for the rod bipolar terminal the proposal covers the central part but leaves out the branch at the top and the end of the arm on the right, which the annotator included.",
+      "release_tag": "media-2026-12-07a"
     }
   }
 }

@@ -1,0 +1,39 @@
+# Frames for the figure on explanation/automatic-segmentation.md (SAM2 proposal beside the annotator's trace), composed
+# by media/scripts/segment_vs_trace_figure.py; not published as a movie. Three RC1 cells whose polygons were traced by
+# hand years before SAM2 (2009-2011), each opened by location ID on its own section:
+#   C 410 (GAC Aii) cell body, location 18609, section 70, ds 5 (brush point and radius from intro-segment.yaml);
+#   C 10897 (RodBC) axon terminal, location 1368174, section 224, ds 3;
+#   C 29198 (GC) dendrite, location 443145, section 267, ds 3.
+# Brush points are at each location's position (RC1 OData VolumeX/Y, checked on a probe frame: inside the profile).
+# Per cell: 1 frame of the trace (overlays on), 1 frame of the brush alone and 1 of the proposal (overlays off), then
+# 1 frame of the proposal over the trace (overlays on). Nothing is saved.
+# The server is named only by environment variable (SPEC.md, segment): set VIKING_CLIP_SEG_ENDPOINT and
+# VIKING_CLIP_SEG_TLS_NAME before running. Needs Viking-Net4.8 5f07df88 or later (paint_frames).
+name: segment-vs-trace
+title: SAM2 proposals beside annotators' traces
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1280
+height: 720
+alt: >-
+  Three RC1 cells, each shown with the outline an annotator traced and with the outline SAM2 proposes from one brush
+  mark painted inside the cell.
+steps:
+  - {op: open, location_id: 18609, ds: 5}
+  - {op: hold, frames: 1}
+  - {op: overlays, show: false}
+  - {op: segment, endpoint: $VIKING_CLIP_SEG_ENDPOINT, tls_name: $VIKING_CLIP_SEG_TLS_NAME, x: 26843, y: 49606, radius: 400, paint_frames: 1, hold: 1}
+  - {op: overlays, show: true}
+  - {op: segment, endpoint: $VIKING_CLIP_SEG_ENDPOINT, tls_name: $VIKING_CLIP_SEG_TLS_NAME, x: 26843, y: 49606, radius: 400, hold: 1}
+  - {op: open, location_id: 1368174, ds: 3}
+  - {op: hold, frames: 1}
+  - {op: overlays, show: false}
+  - {op: segment, endpoint: $VIKING_CLIP_SEG_ENDPOINT, tls_name: $VIKING_CLIP_SEG_TLS_NAME, x: 51089, y: 39082, radius: 150, paint_frames: 1, hold: 1}
+  - {op: overlays, show: true}
+  - {op: segment, endpoint: $VIKING_CLIP_SEG_ENDPOINT, tls_name: $VIKING_CLIP_SEG_TLS_NAME, x: 51089, y: 39082, radius: 150, hold: 1}
+  - {op: open, location_id: 443145, ds: 3}
+  - {op: hold, frames: 1}
+  - {op: overlays, show: false}
+  - {op: segment, endpoint: $VIKING_CLIP_SEG_ENDPOINT, tls_name: $VIKING_CLIP_SEG_TLS_NAME, x: 55353, y: 64705, radius: 90, paint_frames: 1, hold: 1}
+  - {op: overlays, show: true}
+  - {op: segment, endpoint: $VIKING_CLIP_SEG_ENDPOINT, tls_name: $VIKING_CLIP_SEG_TLS_NAME, x: 55353, y: 64705, radius: 90, hold: 1}

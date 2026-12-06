@@ -29,9 +29,11 @@ For people who build volumes with Nornir and run the servers.
    [deploy and update stacks](../how-to/deploy-and-update-stacks.md): run the servers.
    [Check the services each day](../how-to/check-the-services-each-day.md) and
    [operate the segmentation server](../how-to/operate-the-segmentation-server.md).
+   [Roll back an image](../how-to/roll-back-an-image.md) when an update goes wrong;
+   [operate the section-correction service](../how-to/operate-the-section-correction-service.md).
 9. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md),
    [manage users and permissions](../how-to/manage-users-and-permissions.md) and
-   [back up the server data](../how-to/back-up-the-server-data.md).
+   [back up the server data](../how-to/back-up-the-server-data.md), then [test a restore](../how-to/test-a-restore.md).
 10. [Export a training set](../how-to/export-a-training-set.md),
     [train a segmentation model](../how-to/train-a-segmentation-model.md) and
     [review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md).

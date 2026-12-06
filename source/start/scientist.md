@@ -25,13 +25,15 @@ For biologists and analysts who use the volumes and traced cells to answer quest
     its number and send a collaborator to a spot.
 11. [View molecular channels](../how-to/view-molecular-channels.md): see the CMP light-microscopy channels over the electron micrographs.
 12. [Export annotations](../how-to/export-annotations.md): a cell's synapses and gap junctions as CSV.
+    [Get a cell's skeleton](../how-to/get-a-cell-skeleton.md): an SWC file in nm for NEURON or navis.
 13. [Annotation records](../reference/annotation-records.md): the fields of each record in an export or OData query.
     [Query annotations with OData](../how-to/query-annotations-with-odata.md): ready-made queries for cells,
     synapses, partners and positions, from a browser, Python, R or MATLAB.
 14. [Make figures from a volume](../how-to/capture-images-and-frames.md): images for a paper, with their scale and
     citation.
 15. [Analyse a cell's network](../tutorials/analyze-a-cell-network.md): from one cell to its partners and a network
-    you can analyse, with cell 410 to explore.
+    you can analyse, with cell 410 to explore. [Compare the cells of one
+    class](../tutorials/compare-cells-of-one-class.md): synapse counts, and how far each cell was traced.
 16. [Structure types and links](../reference/structure-types-and-links.md): which structure types exist and how
     they connect.
 17. [Cite the data and tools](../reference/cite-the-data-and-tools.md): papers to cite and what to record so your

@@ -109,7 +109,7 @@ is at `https://websvc.codepharm.net/RC1/OData/`.
 | GraphML (network graph) | `https://websvc.codepharm.net/RC1/Export/Network/gml?ids=180&hops=1` | Works; reads in NetworkX (`networkx.read_graphml`) |
 | DOT (Graphviz), TLP (Tulip), JSON | Same URL with `dot`, `tlp` or `json` in place of `gml` | Downloads; not opened in Graphviz or Tulip for this page |
 | Morphology (3D skeleton) | `https://websvc.codepharm.net/RC1/Export/Morphology/tlp?ids=180`, opens in [Tulip](https://tulip.labri.fr/) | TLP works; JSON returns empty objects today (fixed in the source; it reaches RC1 with the next server deploy) |
-| SWC (NEURON, neuron viewers) | None current | Not available; the old `py-connectome-analysis` example is Python 2 |
+| SWC (NEURON, neuron viewers) | [Get a cell's skeleton in Python](get-a-cell-skeleton.md) | Works (Python 3 script, nm) |
 | Neuroglancer | None | Not available |
 
 The [export portal](https://websvc.codepharm.net/Export/) builds Network, Morphology and Motif URLs from a list of
