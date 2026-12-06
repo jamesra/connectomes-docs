@@ -52,6 +52,19 @@ Rows marked `[Manual]` already have a hand fix.
 In the Composite window, zoom with the mouse wheel, pan with a right-drag or W, A, S, D. Press **M** to match the
 Source and Target windows to the Composite view, and **L** to show or hide the grid lines.
 
+The Composite window draws the mapped section (Source) in magenta over the control section (Target) in green. Where
+they are in register the overlay is gray and each membrane appears once. Where they are not, each membrane appears
+twice, once in each colour, side by side.
+
+```{figure} ../_static/figures/pyre-correction/01-wrong-pair.jpg
+:alt: Pyre's Composite window showing sections 695 (magenta) and 694 (green) overlaid. The magenta section is rotated and shifted against the green one, so every membrane appears twice, once in each colour; yellow circles mark the grid of control points.
+
+A wrong pair in Pyre's Composite window: section 695 (magenta) is rotated and shifted against section 694 (green),
+so membranes appear twice. Check that membranes continue from one section into the next; a tracer following a
+neurite across this pair would jump to a different cell. The yellow circles are the control points. Drawn by Pyre
+from Nornir's test data (RC2 sections 695 and 694, downsample 8); the error was introduced for this demonstration.
+```
+
 ## 3. Get the pose roughly right
 
 For a section that is rotated, shifted or flipped against its neighbour, start from a rigid transform:
@@ -73,6 +86,41 @@ For a pair that is close but wrong in places, keep (or convert to) a grid or mes
   on a mesh auto-aligns every point.
 - On a grid transform, **Shift+Space** runs one grid-refine pass; **Registration → Refine w/ Grid…** runs several.
 - **Esc** cancels running alignments. **Ctrl+Z** undoes; **Ctrl+Y** (or **Ctrl+X**) redoes. **Tab** cycles the view mode in the current window.
+
+Zoom in until you can see single membranes, then move the points nearest to where they appear twice. A selected
+point is drawn blue with a white centre.
+
+```{figure} ../_static/figures/pyre-correction/02-move-points.jpg
+:alt: Pyre's Composite window zoomed in on one grid cell after the rough pose is right. One control point is selected and has been moved into place; around the three corners not yet moved, membranes still appear twice, in magenta and green, offset from each other.
+
+The same pair after the rough pose, zoomed in. The selected point (blue) is in place; around the other corners of
+its grid cell, membranes still appear twice.
+```
+
+```{figure} ../_static/figures/pyre-correction/03-registered.jpg
+:alt: The same zoomed view after the four control points are back in place. The overlay is mostly gray and each membrane appears once, running continuously from section 695 into 694.
+
+After the points are moved: each membrane appears once and continues from section 695 into 694. This is what to
+check before saving: a membrane that still appears twice can send a traced neurite into the wrong cell.
+```
+
+The whole correction, from the wrong pair to registered:
+
+```{raw} html
+<video controls muted playsinline preload="none" width="900" style="width:100%;height:auto" poster="../_static/figures/pyre-correction/correction-poster.jpg">
+  <source src="../_static/figures/pyre-correction/correction.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/pyre-correction/correction.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Pyre's Composite window, drawn by Pyre from Nornir's test data (RC2 sections 695 and 694, {term}`downsample` 8). The
+error was introduced for this demonstration, and a script moves the points along straight paths; in Pyre you drag
+them or press **Space**.
+
+Text version of the movie: the wrong pair from the first figure is rotated and shifted into rough register (step 3).
+The view then zooms in on a grid cell where membranes still appear twice, and its four control points are selected
+and moved one at a time until each membrane appears once and continues from one section into the next.
 
 Every binding: **Help → Mouse and Keyboard Controls** (F1) in Pyre.
 

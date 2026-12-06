@@ -2109,6 +2109,180 @@
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Captions of the grid refinement movie in WebVTT.",
       "release_tag": "media-2026-12-06g"
+    },
+    "pyre-correction/01-wrong-pair.jpg": {
+      "script": "media/scripts/pyre_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\Grid8\\695-694_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "1c25b59ea5209532d49c6d324c33a4818d4a9775e2db6a7cf8c871f75fb91ea7"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+          "sha256": "0e917185d71bb607e71f878f88083e74ab882cdfd1ca3e03a03daf228b31c2bd"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0694\\TEM\\Mask\\Images\\008\\0694_TEM_Mask.png",
+          "sha256": "8c6d8f709e1fec0eca21361eb2fe4ad7fafc0724ba8d7b751d8932ccb856d980"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0695\\TEM\\Leveled\\Images\\008\\0695_TEM_Leveled.png",
+          "sha256": "d6add4728bc3da1fa5a3b8d227044229b17473e0dc30351653933436780c614d"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0695\\TEM\\Mask\\Images\\008\\0695_TEM_Mask.png",
+          "sha256": "ea36abf6bc2dd8f4228d11f63c465c08c71e385d389a3dd0517092df768b4c93"
+        }
+      ],
+      "output_sha256": "24be72ed92936b2ad7d91ffdbdfe80ff448fc1d6366a5a371662a415192049ff",
+      "data": "Nornir test data RC2_4Square_Aligned, Grid8 695-694, rendered by Pyre",
+      "alt": "Pyre's Composite window showing sections 695 (magenta) and 694 (green) overlaid. The magenta section is rotated and shifted against the green one, so every membrane appears twice, once in each colour; yellow circles mark the grid of control points.",
+      "release_tag": "media-2026-12-06l"
+    },
+    "pyre-correction/02-move-points.jpg": {
+      "script": "media/scripts/pyre_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\Grid8\\695-694_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "1c25b59ea5209532d49c6d324c33a4818d4a9775e2db6a7cf8c871f75fb91ea7"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+          "sha256": "0e917185d71bb607e71f878f88083e74ab882cdfd1ca3e03a03daf228b31c2bd"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0694\\TEM\\Mask\\Images\\008\\0694_TEM_Mask.png",
+          "sha256": "8c6d8f709e1fec0eca21361eb2fe4ad7fafc0724ba8d7b751d8932ccb856d980"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0695\\TEM\\Leveled\\Images\\008\\0695_TEM_Leveled.png",
+          "sha256": "d6add4728bc3da1fa5a3b8d227044229b17473e0dc30351653933436780c614d"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0695\\TEM\\Mask\\Images\\008\\0695_TEM_Mask.png",
+          "sha256": "ea36abf6bc2dd8f4228d11f63c465c08c71e385d389a3dd0517092df768b4c93"
+        }
+      ],
+      "output_sha256": "47ba660cd2ced52d26147f6c26bc4a8df970ced2735d947524c18e64ca6bfbda",
+      "data": "Nornir test data RC2_4Square_Aligned, Grid8 695-694, rendered by Pyre",
+      "alt": "Pyre's Composite window zoomed in on one grid cell after the rough pose is right. One control point is selected and has been moved into place; around the three corners not yet moved, membranes still appear twice, in magenta and green, offset from each other.",
+      "release_tag": "media-2026-12-06l"
+    },
+    "pyre-correction/03-registered.jpg": {
+      "script": "media/scripts/pyre_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\Grid8\\695-694_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "1c25b59ea5209532d49c6d324c33a4818d4a9775e2db6a7cf8c871f75fb91ea7"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+          "sha256": "0e917185d71bb607e71f878f88083e74ab882cdfd1ca3e03a03daf228b31c2bd"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0694\\TEM\\Mask\\Images\\008\\0694_TEM_Mask.png",
+          "sha256": "8c6d8f709e1fec0eca21361eb2fe4ad7fafc0724ba8d7b751d8932ccb856d980"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0695\\TEM\\Leveled\\Images\\008\\0695_TEM_Leveled.png",
+          "sha256": "d6add4728bc3da1fa5a3b8d227044229b17473e0dc30351653933436780c614d"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0695\\TEM\\Mask\\Images\\008\\0695_TEM_Mask.png",
+          "sha256": "ea36abf6bc2dd8f4228d11f63c465c08c71e385d389a3dd0517092df768b4c93"
+        }
+      ],
+      "output_sha256": "d40991f8a367bb786a15fc473a81ed415d73ee91076ed88361c75083c893d9ef",
+      "data": "Nornir test data RC2_4Square_Aligned, Grid8 695-694, rendered by Pyre",
+      "alt": "The same zoomed view after the four control points are back in place. The overlay is mostly gray and each membrane appears once, running continuously from section 695 into 694.",
+      "release_tag": "media-2026-12-06l"
+    },
+    "pyre-correction/correction.mp4": {
+      "script": "media/scripts/pyre_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\Grid8\\695-694_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "1c25b59ea5209532d49c6d324c33a4818d4a9775e2db6a7cf8c871f75fb91ea7"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+          "sha256": "0e917185d71bb607e71f878f88083e74ab882cdfd1ca3e03a03daf228b31c2bd"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0694\\TEM\\Mask\\Images\\008\\0694_TEM_Mask.png",
+          "sha256": "8c6d8f709e1fec0eca21361eb2fe4ad7fafc0724ba8d7b751d8932ccb856d980"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0695\\TEM\\Leveled\\Images\\008\\0695_TEM_Leveled.png",
+          "sha256": "d6add4728bc3da1fa5a3b8d227044229b17473e0dc30351653933436780c614d"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0695\\TEM\\Mask\\Images\\008\\0695_TEM_Mask.png",
+          "sha256": "ea36abf6bc2dd8f4228d11f63c465c08c71e385d389a3dd0517092df768b4c93"
+        }
+      ],
+      "output_sha256": "abcb846a538450929e07286de8ca5d3da22d055cbca3ea6e8d69196952421c28",
+      "data": "Nornir test data RC2_4Square_Aligned, Grid8 695-694, rendered by Pyre",
+      "alt": "Clip of Pyre's Composite window: a wrongly registered pair is rotated and shifted into rough register, the view zooms in on a grid cell where membranes still appear twice, and four control points are moved one at a time until each membrane appears once.",
+      "release_tag": "media-2026-12-06l"
+    },
+    "pyre-correction/correction-poster.jpg": {
+      "script": "media/scripts/pyre_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\Grid8\\695-694_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "1c25b59ea5209532d49c6d324c33a4818d4a9775e2db6a7cf8c871f75fb91ea7"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+          "sha256": "0e917185d71bb607e71f878f88083e74ab882cdfd1ca3e03a03daf228b31c2bd"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0694\\TEM\\Mask\\Images\\008\\0694_TEM_Mask.png",
+          "sha256": "8c6d8f709e1fec0eca21361eb2fe4ad7fafc0724ba8d7b751d8932ccb856d980"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0695\\TEM\\Leveled\\Images\\008\\0695_TEM_Leveled.png",
+          "sha256": "d6add4728bc3da1fa5a3b8d227044229b17473e0dc30351653933436780c614d"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0695\\TEM\\Mask\\Images\\008\\0695_TEM_Mask.png",
+          "sha256": "ea36abf6bc2dd8f4228d11f63c465c08c71e385d389a3dd0517092df768b4c93"
+        }
+      ],
+      "output_sha256": "81c4b4d81a9bdf19bae00b14e9d413f69bd1c6023a6bd8c739a412f9b96ba0d4",
+      "data": "Nornir test data RC2_4Square_Aligned, Grid8 695-694, rendered by Pyre",
+      "alt": "Last frame of the clip: the zoomed Composite view after correction, membranes appearing once, with the caption 'Registered'.",
+      "release_tag": "media-2026-12-06l"
+    },
+    "pyre-correction/correction.vtt": {
+      "script": "media/scripts/pyre_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\Grid8\\695-694_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "1c25b59ea5209532d49c6d324c33a4818d4a9775e2db6a7cf8c871f75fb91ea7"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+          "sha256": "0e917185d71bb607e71f878f88083e74ab882cdfd1ca3e03a03daf228b31c2bd"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0694\\TEM\\Mask\\Images\\008\\0694_TEM_Mask.png",
+          "sha256": "8c6d8f709e1fec0eca21361eb2fe4ad7fafc0724ba8d7b751d8932ccb856d980"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0695\\TEM\\Leveled\\Images\\008\\0695_TEM_Leveled.png",
+          "sha256": "d6add4728bc3da1fa5a3b8d227044229b17473e0dc30351653933436780c614d"
+        },
+        {
+          "path": "D:\\nornir-testdata\\PlatformRaw\\IDOC\\RC2_4Square_Aligned\\TEM\\0695\\TEM\\Mask\\Images\\008\\0695_TEM_Mask.png",
+          "sha256": "ea36abf6bc2dd8f4228d11f63c465c08c71e385d389a3dd0517092df768b4c93"
+        }
+      ],
+      "output_sha256": "961f6c09494ba7ff9989798234a3e7a94187db04c8fbb60b3a23668a133c8ec7",
+      "data": "Nornir test data RC2_4Square_Aligned, Grid8 695-694, rendered by Pyre",
+      "alt": "Captions for the Pyre correction clip.",
+      "release_tag": "media-2026-12-06l"
     }
   }
 }
