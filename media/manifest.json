@@ -2355,6 +2355,78 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Viking in another part of RC1 with the Enter Location ID box open at the bottom right and 22544 typed in, then jumping to section 185, close in on a ribbon synapse on cell 180. Captions in WebVTT.",
       "release_tag": "media-2026-12-06o"
+    },
+    "viking-clips/why-registration-matters.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters.yaml",
+          "sha256": "df89e3d5523e9e85648f62dd4357bd1d0980aba9f4c3e0f6a4376a6b87413eba"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\u000biking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "8ea78463e51f1d79d69721732d2625bcf85a09c15db8614bbb2ee895defe52f2",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: Thirty consecutive TEM sections of RC1 shown one after another at the same place, three per second. The cell bodies and processes keep their places from section to section and change outline gradually, so each one can be followed through the stack. (VP9 WebM)",
+      "release_tag": "media-2026-12-06n"
+    },
+    "viking-clips/why-registration-matters.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters.yaml",
+          "sha256": "df89e3d5523e9e85648f62dd4357bd1d0980aba9f4c3e0f6a4376a6b87413eba"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\u000biking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "010448a46ec1997a7841ef086c1b4235ad0fbc908971f3e558fcf852c361580e",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: Thirty consecutive TEM sections of RC1 shown one after another at the same place, three per second. The cell bodies and processes keep their places from section to section and change outline gradually, so each one can be followed through the stack. (H.264 MP4)",
+      "release_tag": "media-2026-12-06n"
+    },
+    "viking-clips/why-registration-matters-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters.yaml",
+          "sha256": "df89e3d5523e9e85648f62dd4357bd1d0980aba9f4c3e0f6a4376a6b87413eba"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\u000biking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "dbe9a9af10ccdeaaf3be470d04fca79749d1d80fac9f03e63b69f7f99e195287",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Thirty consecutive TEM sections of RC1 shown one after another at the same place, three per second. The cell bodies and processes keep their places from section to section and change outline gradually, so each one can be followed through the stack. Last frame of the clip.",
+      "release_tag": "media-2026-12-06n"
+    },
+    "viking-clips/why-registration-matters.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters.yaml",
+          "sha256": "df89e3d5523e9e85648f62dd4357bd1d0980aba9f4c3e0f6a4376a6b87413eba"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\u000biking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "df8dc8301249da5321c8c3b1eeb2900c964778f0ece75cc16112f0cf3bd11598",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Thirty consecutive TEM sections of RC1 shown one after another at the same place, three per second. The cell bodies and processes keep their places from section to section and change outline gradually, so each one can be followed through the stack. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06n"
     }
   }
 }

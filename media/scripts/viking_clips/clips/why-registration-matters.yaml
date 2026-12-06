@@ -1,0 +1,82 @@
+# Why registration matters: step up through 30 consecutive RC1 TEM sections at one place, as a tracer does, with the
+# volume's registration (SliceToVolume1, the default). Each cell keeps its place and changes shape slowly.
+# Sections 122 to 151: 30 numbers with no gap, all plain TEM (121 and 152 are CMP sections, drawn in colour).
+# Overlays off so only the tissue moves. Only upward section steps (SPEC.md).
+# No unregistered half yet: record mode has no op to choose the volume transform (op request sent to Viking Client).
+# Used on explanation/nornir-tem-pipeline.md. 24 fps: 48 + 29 x 8 + 44 = 324 frames, 13.5 s (29 steps: 122 to 151).
+name: why-registration-matters
+title: Why registration matters
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1280
+height: 720
+alt: >-
+  Thirty consecutive TEM sections of RC1 shown one after another at the same place, three per second. The cell
+  bodies and processes keep their places from section to section and change outline gradually, so each one can be
+  followed through the stack.
+steps:
+  - {op: open, x: 64047, y: 51000, z: 122, ds: 5}
+  - {op: overlays, show: false}
+  - {op: caption, text: "RC1 sections 122 to 151 at one place, registered"}
+  - {op: hold, frames: 48}
+  - {op: caption, text: "Watch one cell near the centre: it stays put and its outline changes slowly"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: caption, text: "Registration keeps each cell in place, so a tracer follows the right process"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: caption, text: "A wrong registration shifts the cells, and a tracer jumps to the wrong process"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 51}

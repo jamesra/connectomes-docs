@@ -7,6 +7,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
   - "Papers:19855814.pdf (Anderson et al. 2009, PLoS Biology)"
   - "connectomes-docs:media/scripts/nornir_pipeline_figures.py"
+  - "connectomes-docs:media/scripts/viking_clips/clips/why-registration-matters.yaml"
 ---
 
 # What the Nornir TEM pipeline does to the images
@@ -167,6 +168,25 @@ volume and follow a cell from section to section.
 A checkerboard of the center section 693 and section 690, which is two steps away (690 to 691 to 693). Mosaics as
 built (left) and both sections in volume space (right). Nornir test data, RC2 sections 690 and 693, downsample 16.
 ```
+
+### Why registration matters
+
+What registration buys a tracer: stepping through the registered RC1 volume, each cell stays in place and its
+outline changes a little from one section to the next (13 s, captioned, no sound). Watch one cell near the centre.
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/why-registration-matters-still.png">
+  <source src="../_static/figures/viking-clips/why-registration-matters.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/why-registration-matters.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/why-registration-matters.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: RC1 sections 122 to 151 shown one after another at the same place in Viking, about three sections a
+second. Cell bodies and processes keep their places; each outline grows, shrinks or splits gradually, so one cell can
+be followed through all 30 sections. If a section were registered wrongly, its cells would jump sideways, and a tracer
+following one process would continue on a different cell's process: a wrong connection in the circuit.
 
 ## Further reading
 
