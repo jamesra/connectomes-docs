@@ -62,7 +62,7 @@ need the image already roughly in place.
 Almost every measurement in Nornir answers one question: by how much is image B shifted against image A? Nornir
 answers it by correlating the two images with Fourier transforms, which scores every possible shift at once; the best
 shift is the peak. Anderson et al. (2009) used phase correlation for its speed on large images. Nornir now uses masked
-normalized cross-correlation (Padfield 2012) for most measurements: pixels outside the tissue or the overlap are left
+normalized cross-correlation (Padfield 2012) for every shift (tile overlaps, section offsets, grid refinement): pixels outside the tissue or the overlap are left
 out of the score instead of being filled in, so near a tissue edge or a fold the peak stays at the true shift.
 
 Nornir measures on small images first and on larger ones later. A {term}`downsample` of 4 has one sixteenth of the
@@ -99,8 +99,9 @@ its edge is cut or doubled.
 
 ## Registering sections to each other
 
-Brute force tries a sweep of rotation angles of one section against its neighbour on blob images, also estimates a
-small change of scale, and keeps the rotation, scale and shift whose correlation peak is strongest. The result
+Brute force compares one section with its neighbour on blob images. Phase correlation of the two images' Fourier
+magnitudes, in log-polar form, estimates the rotation and a small change of scale; masked cross-correlation then finds
+the shift at each candidate angle, and the rotation, scale and shift with the most significant peak win. The result
 is a {term}`slice-to-slice transform`: the {term}`mapped section` is warped onto the {term}`control section`.
 
 Brute force is the step most likely to go wrong, for example on a torn or folded section. A wrong pair is corrected
