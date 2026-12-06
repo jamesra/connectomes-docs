@@ -49,7 +49,7 @@ One row per volume with capture on. Read `log_reuse_wait_desc`:
 |---|---|---|
 | `NOTHING`, `CHECKPOINT` | Normal. | None. |
 | `ACTIVE_TRANSACTION` | A long transaction is open (a big merge, a schema update). | Normal for minutes; if it lasts hours, find the session (`sys.dm_tran_active_transactions`). |
-| `LOG_BACKUP` | The database is in `FULL` recovery and waits for a log backup. | Normal between log backups. If it persists, no log backups run: there are none automated yet ([Back up the server data](back-up-the-server-data.md)). `CreateUpdateDatabase.sql` creates volumes in `SIMPLE`. |
+| `LOG_BACKUP` | The database is in `FULL` recovery and waits for a log backup. | Normal between log backups. If it persists, no log backups run: set them up with [Back up the annotation transaction log](back-up-the-annotation-transaction-log.md). `CreateUpdateDatabase.sql` creates volumes in `SIMPLE`. |
 | `REPLICATION` | The capture job is stopped or behind. | Steps 2 and 3. |
 
 ## 2. How full is each log?
@@ -132,7 +132,7 @@ Only the database owner changes the server.
 | `log_reuse_wait_desc` = `REPLICATION`, Agent `Stopped` | SQL Server Agent not running (often after a server restart with the Agent set to manual start). | Start the Agent and set it to start automatically; the capture jobs resume and the log is reused again. |
 | `REPLICATION`, Agent running, the capture job has a `stop_execution_date` | The capture job stopped. | In that database: `EXEC sys.sp_cdc_start_job @job_type = N'capture';` |
 | Recent rows in `sys.dm_cdc_errors` | Capture failed on a log record. | Read `error_message`; fix that first, then start the job. |
-| `The transaction log for database '<db>' is full due to 'REPLICATION'.` (error 9002) in the SQL Server log or in Viking save errors | The log filled while capture was stopped. | Free or add space on the log drive, then start the Agent or job as above. Do not switch capture off to free the log: that deletes the volume's history. |
+| `The transaction log for database '<db>' is full due to 'REPLICATION' and the holdup lsn is (<lsn>).` (error 9002; SQL Server 2019 and older end after `'REPLICATION'.`) in the SQL Server log or in Viking save errors | The log filled while capture was stopped. | Free or add space on the log drive, then start the Agent or job as above. Do not switch capture off to free the log: that deletes the volume's history. |
 | `The transaction log for database '<db>' is full due to 'LOG_BACKUP'.` | `FULL` recovery with no log backups. | The database owner takes a log backup (`BACKUP LOG [<db>] TO DISK = N'<file>.trn'`), then decides between regular log backups and the `SIMPLE` model `CreateUpdateDatabase.sql` sets. |
 | `cdc` tables near the free disk space | History kept for ever by design. | Ask the lab lead before anything is removed. |
 

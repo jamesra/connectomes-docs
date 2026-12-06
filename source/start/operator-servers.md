@@ -27,6 +27,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Apply a security fix to a container image](../how-to/apply-a-security-fix-to-a-container-image.md): when an
   advisory names software in a server container.
 - [Patch the OS, Docker or NVIDIA driver](../how-to/patch-a-host.md): update the host under the containers.
+- [Move a workstation service to its stack](../how-to/move-a-workstation-service-to-its-stack.md): replace a legacy
+  deploy with its `stack.ps1` stack.
 
 ## Identity, users and certificates
 
@@ -61,6 +63,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   read an edit's history; the database owner runs it.
 - [Watch the change-data-capture job and transaction log](../how-to/watch-the-change-data-capture-job-and-transaction-log.md):
   keep the edit history from filling the log.
+- [Back up the annotation transaction log](../how-to/back-up-the-annotation-transaction-log.md): scheduled full and
+  log backups, restore to a point in time.
 
 ## When a host fails
 

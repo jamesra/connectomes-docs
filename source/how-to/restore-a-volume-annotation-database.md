@@ -99,11 +99,14 @@ RESTORE DATABASE [<db>_restore] FROM DISK = N'<full backup>.bak'
   WITH MOVE N'<data file>' TO N'<data folder>\<db>_restore.mdf',
        MOVE N'<log file>' TO N'<data folder>\<db>_restore_log.ldf', NORECOVERY;
 RESTORE LOG [<db>_restore] FROM DISK = N'<log backup>.trn'
-  WITH STOPAT = '<restore point, UTC converted to the SQL Server''s local time>', RECOVERY;
+  WITH STOPAT = '<restore point, UTC converted to the SQL Server''s local time>', RECOVERY, KEEP_CDC;
 ```
 
 Apply each log backup in order, the last with `STOPAT`. Without log backups, restore the last full backup before the
-restore point (`WITH MOVE ..., RECOVERY`); everything after that backup is lost from the copy.
+restore point (`WITH MOVE ..., RECOVERY, KEEP_CDC`); everything after that backup is lost from the copy.
+`KEEP_CDC` keeps the edit history (change data capture); without it a database restored under a new name or on
+another server may lose it. After the swap the database owner checks the capture job exists
+([Back up the annotation transaction log](back-up-the-annotation-transaction-log.md) has the commands).
 `RESTORE FILELISTONLY` gives the logical file names ([Test a restore](test-a-restore.md), step 2).
 
 Check the copy has what was lost:
