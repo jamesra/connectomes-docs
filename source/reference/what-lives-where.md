@@ -142,6 +142,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Re-running a build after a change | [Re-run a build after a change](../how-to/re-run-a-build-after-a-change.md) | new |
 | Nornir locks and `-no-delete` | [Locks and no-delete](nornir-locks-and-no-delete.md) | new |
 | Training set from another lab's volume (remote VikingXML) | [Export from another lab's volume](../how-to/export-a-training-set-from-another-labs-volume.md) | new |
+| Client code against the local test stack | [Run client code against the local test stack](../how-to/run-client-code-against-the-local-test-stack.md) | new |
+| Adding a gRPC call end to end | [Add a gRPC call](../how-to/add-a-grpc-call.md) | new; Viking `developerdocs/grpc` stays the reference |
+| Debugging the IIS services (OData, Export, WCF) | [Debug the IIS services](../how-to/debug-the-iis-services.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

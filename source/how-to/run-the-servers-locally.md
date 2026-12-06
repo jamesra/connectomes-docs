@@ -153,7 +153,9 @@ Viking cannot use this server: its segmentation channel trusts only certificates
   no other.
 - **gRPC clients accept self-signed certificates on loopback only.** VikingAU and the gRPC Viking client accept a
   certificate that fails validation when the host is `localhost`, `127.0.0.1` or `::1`, and nowhere else.
-  `host.docker.internal` is not loopback, so a client signing in to DevTest Identity needs its certificate trusted.
+  `host.docker.internal` is not loopback, so a client signing in to DevTest Identity needs its certificate trusted. Test code
+  trusts it by pinning (`TestServerTls`); Viking and VikingAU cannot sign in to DevTest at all
+  ([run client code against the local test stack](run-client-code-against-the-local-test-stack.md)).
 
 ## Troubleshooting
 

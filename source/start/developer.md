@@ -19,7 +19,9 @@ For people who change Nornir, Viking or the servers, and for agents working in t
 7. [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md): protos, database schema, OData,
    client mirror. [Add a structure type or an annotation field](../how-to/add-a-structure-type-or-annotation-field.md),
    [write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md) and
-   [run the servers locally](../how-to/run-the-servers-locally.md).
+   [run the servers locally](../how-to/run-the-servers-locally.md),
+   [run client code against the local test stack](../how-to/run-client-code-against-the-local-test-stack.md),
+   [add a gRPC call end to end](../how-to/add-a-grpc-call.md) and [debug the IIS services](../how-to/debug-the-iis-services.md).
 8. [Add or change a page on this site](../how-to/contribute-to-this-site.md).
 9. [What lives where](../reference/what-lives-where.md): which docs belong on this site and which stay in each repository.
 10. [Glossary](../reference/glossary.md) and [example volumes](../reference/example-volumes.md).
