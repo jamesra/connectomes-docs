@@ -135,6 +135,7 @@ go back to the set in the volume file, choose **Greyscale** (which removes the s
 without a set of its own (all RC1 sections not in the table above) draws that set; the sections in the table keep
 their own. A set with a single channel draws that channel. Before Viking 1.2.157 **Setup Channels...** had no effect.
 
+(molecular-channels-troubleshooting)=
 ## If it doesn't work
 
 | What you see | Why | What to do |

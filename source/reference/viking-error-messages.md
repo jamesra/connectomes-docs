@@ -12,8 +12,8 @@ The messages the Viking client (the WCF client, branch `Net4.8`) shows in dialog
 each with its cause and what to do.
 
 Text in `{braces}` is a value Viking fills in (a name, an ID, the server's own error text). Messages that appear
-in a dialog are marked **dialog** with the dialog's title; the others appear on a status line. Login, volume and
-server messages that the how-to pages already explain are not repeated here:
+in a dialog are marked **dialog** with the dialog's title; the others appear on a status line. A message that a
+how-to page already explains has a one-line row here that links to it. These are not listed at all:
 
 - Login, volume list, volume address, **Authentication Error**, **Volume Load Failed**, **Transforms Missing**,
   **Viking could not load annotations**: [Connect to a volume and log in](../how-to/connect-to-a-volume.md).
@@ -37,7 +37,8 @@ When you report a message, copy its text (Ctrl+C in a dialog) and add the Viking
 | `Segmentation service endpoint is not available. Please enter one manually.` | The chosen service has no address. | Choose another service or type its address. |
 | `No annotation servers were listed for this volume.` | The volume lists no annotation server. | You can view images only. Ask the volume's owner. |
 | `Failed to copy URL: {reason}` and `Failed to copy endpoint: {reason}` | Another program held the Windows clipboard. | Click the copy button again. |
-| **Volume Load Failed** dialog: `Could not load the volume from: {URL} ... Reason: {text}`, and **Loading Error**: `Error loading volume: {text}` | The volume's files could not be read. Viking closes. | Read the **Reason** line, then see [Connect to a volume and log in](../how-to/connect-to-a-volume.md). |
+| **Volume Load Failed** dialog: `Could not load the volume from: {URL} ... Reason: {text}` | See [Connect to a volume](../how-to/connect-to-a-volume.md#connect-troubleshooting). | |
+| **Loading Error** dialog: `Error loading volume: {text}` | The volume's files could not be read. Viking closes. | Start Viking again; if it repeats, see [Connect to a volume](../how-to/connect-to-a-volume.md#connect-troubleshooting). |
 | **Volume Load Failed** dialog, reason: `Could not find the "path" attribute in this volume's description (VikingXML), so Viking does not know where the volume's images are. The volume's description is probably out of date; ask the person who manages this volume to update it.`. Before Viking 1.2.157: no explanation; Viking failed with a null-reference error. | The `.VikingXML` file lacks a path Viking needs. | Ask the volume's owner to update the `.VikingXML` file. |
 | **Error** dialog: `The name of each directory in a volume must start with a number indicating which section the directory contains.` | A section folder in the volume has a name without a section number. | Report the folder named in the dialog to the volume's owner. |
 | **Update Available** dialog: `A new version of Viking ({new version}) is available.` | A newer release is published. | Click **Yes** to install; Viking closes and restarts. |
@@ -60,9 +61,9 @@ When you report a message, copy its text (Ctrl+C in a dialog) and add the Viking
 | **Delete structure** dialog (warning): `{structure} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.` | You tried to delete another user's structure without Review access. | Ask a reviewer to delete it, or ask for Review access. |
 | **Delete structure** dialog (question): `Delete {structure} and its {n} locations? This permanently erases ... It cannot be undone.` | Confirmation, not an error. | **No** is the default button. Click **Yes** only when sure. |
 | **Merge polygons** dialog: `The new outline overlaps another polygon of this structure (location {ID}). Merge them into one?` | A change type or redraw made an outline overlap another polygon of the same structure. | **Yes** merges them; **No** keeps both. |
-| **Goto Location** dialog: `Location ID {ID} was not found in volume {volume}. Structure and Location IDs are numbered per volume.` | The ID does not exist in this volume. | Check the volume. The same number in another volume is a different location. |
-| **Goto Location** dialog: `Location ID {ID} could not be loaded in volume {volume} because the annotation service denied access. The ID may still exist.` | Your account may not read that location. | Ask for access. |
-| **Structure not found** dialog: `There is no structure #{ID} in this volume. Each volume numbers its structures separately, so an ID from another volume points to a different structure or to none. Check that the right volume is open.`. Before Viking 1.2.157: title **Error**: `No structure found with that ID`. | The structure ID does not exist in this volume. | Check the number and the open volume. |
+| **Goto Location** dialog: `Location ID {ID} was not found in volume {volume}. ...` | See [Share a location](../how-to/share-a-location.md), Troubleshooting. | |
+| **Goto Location** dialog: `Location ID {ID} could not be loaded in volume {volume} because the annotation service denied access. ...` | See [Share a location](../how-to/share-a-location.md), Troubleshooting. | |
+| **Structure not found** dialog: `There is no structure #{ID} in this volume. ...` (before Viking 1.2.157: **Error**: `No structure found with that ID`) | See [Find a cell](../how-to/find-a-cell.md#find-a-cell-open-structure). | |
 | **Go to Structure** dialog: `Structure {ID} has no locations to go to.` | The structure has no locations yet. | Nothing to show; delete it if it is stray. |
 | **Go to Structure** dialog: `Could not go to structure {ID}: this annotation server has no OData service to find its locations.` (also `Could not load location {L} of structure {ID}.` and `Could not go to structure {ID}: {reason}.`) | The server answering for this volume cannot list locations, or the request failed. | Report the server and the reason. |
 | Status line: `This annotation server has no OData service to list {things} from.` | The structure or location list needs the server's OData service, which this server lacks. | Report the server. |
@@ -105,13 +106,13 @@ Exporting annotations is a separate tool, not part of the client: see
 
 | Message | Cause | What to do |
 |---|---|---|
-| **Export Tiles** dialog: `Could not export tiles: {reason}` and **Export frames**: `Could not export frames: {reason}` | The destination folder could not be written (permissions, full disk) or the tiles could not be read. | Pick another folder with free space. |
-| **Frame list** dialog: `Row {n} of the frame list could not be read: X, Y and Z must be filled in, and every cell must be a number.` then `OK = skip this row and export the others. Cancel = go back and fix the row.` and `Details: {reason}`. Before Viking 1.2.157: title **Error**: `Could not parse row #{n} skipping` (OK or Cancel). | A row of the frame list has an empty or non-numeric cell. | Fill in X, Y and Z with numbers, or click **OK** to skip the row. |
+| **Export Tiles** dialog: `Could not export tiles: {reason}`; **Export frames** dialog: `Could not export frames: {reason}` | See [Make figures from a volume](../how-to/capture-images-and-frames.md), Troubleshooting. | |
+| **Frame list** dialog: `Row {n} of the frame list could not be read: ...` (before Viking 1.2.157: **Error**: `Could not parse row #{n} skipping`) | See [Make figures from a volume](../how-to/capture-images-and-frames.md), Troubleshooting. | |
 | **Error** dialog: `There is no section # {Z} in the volume.` | The section number is outside the volume. | Use a number that exists. |
-| **Screen capture** dialog: `Could not save the screenshot: {reason}` | The target file could not be written. | Choose another folder or file name. |
-| **Error** dialog: `Error creating meta-data file for screen capture: ...` | The screenshot's side file could not be written. | Choose a folder you may write to. |
+| **Screen capture** dialog: `Could not save the screenshot: {reason}` | See [Make figures from a volume](../how-to/capture-images-and-frames.md), Troubleshooting. | |
+| **Error** dialog: `Error creating meta-data file for screen capture: ...` | See [Make figures from a volume](../how-to/capture-images-and-frames.md), Troubleshooting. | |
 | **No section selected** dialog: `Please select a section or press cancel.` | OK pressed with no section chosen. | Pick a section. |
-| **Contrast** dialog: `The channel on screen is not a crushed channel that Viking can adjust.` | The contrast editor works only on channels Viking can adjust, and this one is not. | Switch to a different channel. |
+| **Contrast** dialog: `The channel on screen is not a crushed channel that Viking can adjust.` | See [View molecular channels](../how-to/view-molecular-channels.md#molecular-channels-troubleshooting). | |
 | Status line: `Image cache could not be fully cleared.`, with the dialog **Exception clearing cache**: `An exception occurred deleting the cache at {path} ... You may continue to use Viking` | A cache file was in use. | Close other Viking windows, then clear it again; or delete the folder named in the dialog. |
 
 ## Settings, bookmarks and graphics
@@ -128,16 +129,3 @@ Exporting annotations is a separate tool, not part of the client: see
 | **GPU device removed** window, a report with the graphics driver's text | Windows reset the graphics driver while Viking was drawing. Viking saves the report and shows it once. | Restart Viking. Update the graphics driver. If it repeats, report the saved report file. |
 | **Graphics card not supported** dialog: `Viking cannot draw images on this computer: its main graphics card does not support the 3D graphics (DirectX) features Viking needs. Update the graphics card driver ... On a remote desktop or virtual machine, run Viking on a computer with its own graphics card instead.`. Before Viking 1.2.157: title-less box `Default graphics adapter does not support XNA`. | The computer's default graphics card is too old, or Windows picked the wrong one. | Update the driver. If the computer has two graphics cards, choose the faster one for Viking in Windows graphics settings. |
 | **Viking error** window: `Viking hit an unexpected error. You can keep working, but save your work soon; if Viking misbehaves, restart it. Please press Copy and send the text to the Viking developers with a note of what you were doing.` then `Details:` and a stack trace. Before Viking 1.2.157: window titled **Unhandled exception** showing only the stack trace. | A program error Viking did not expect. | Press **Copy**, save your work, restart Viking if it misbehaves, and report the text. |
-
-## Regenerate the raw list
-
-The list of strings in the code, with file and line, comes from a script. Run it after the client changes and compare
-with this page:
-
-```text
-python media/scripts/viking_error_strings.py > viking_error_strings.md
-```
-
-It needs only the Python standard library and reads `D:\src\git\Viking-Net4.8\Clients` (`--root` changes that). It
-lists every string passed to `MessageBox.Show`, `ErrorDialog.Show`, `ShowTransientStatus`, `SetStatus`,
-`SetViewModelStatusMessage`, `LogAndShowOnce` and `StatusMessage =`, except inside `#if DEBUG`.

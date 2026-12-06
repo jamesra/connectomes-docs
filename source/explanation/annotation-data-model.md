@@ -28,7 +28,8 @@ sources:
 # How annotations are stored
 
 What the records in an exported Viking annotation database mean, so you can measure cells and connections from them
-correctly. To get the data out, see [Export annotations](../how-to/export-annotations.md).
+correctly. The field-by-field tables are in [Annotation records](../reference/annotation-records.md). To get the
+data out, see [Export annotations](../how-to/export-annotations.md).
 
 Viking stores four kinds of record: {term}`structure`s (a cell, a synapse), {term}`location`s (where a structure is
 on one section), {term}`location link`s (the same structure continued on another section) and
@@ -48,71 +49,22 @@ flowchart TB
 
 ## Structures
 
-A structure is one biological object: a cell, a synapse, a gap junction, an organelle. Its fields:
-
-| Field | Meaning |
-|---|---|
-| `ID` | The structure's number, the one you type into Viking to find it. |
-| `TypeID` | Its {term}`structure type` (Cell, Ribbon Synapse, Postsynapse, Gap Junction, ...); see [Types and tags](#types-and-tags). |
-| `ParentID` | The structure it belongs to, or empty. A synapse's parent is the cell it sits on. A cell has none. |
-| `Label` | The cell class, when one is assigned (cell 180: `CBb6`). |
-| `Notes` | Free text from annotators. |
-| `Tags` | Named attributes as XML, for example cell 180's `<Attrib Name="CLS" Value="DONE" />`. |
-| `Confidence`, `Verified` | Annotator's certainty and review flag; the defaults are 0.5 and false. |
-| `Created`, `LastModified`, `Username` | When and by whom it was made and last changed. |
-
-A structure has no position of its own. Its shape is the set of its locations.
+A structure is one biological object: a cell, a synapse, a gap junction, an organelle. Its `ParentID` says what it
+belongs to: a synapse's parent is the cell it sits on, and a cell has none. A structure has no position of its own.
+Its shape is the set of its locations. Fields: [Structures](../reference/annotation-records.md#records-structures).
 
 ## Locations
 
-A location is one shape on one section that marks where a structure is. `ParentID` is the structure it belongs to
-and `Z` is the {term}`section` number. `TypeCode` says what kind of shape it is:
-
-| `TypeCode` | Shape |
-|---|---|
-| 0 | Point |
-| 1 | Circle; for a cell process, the largest circle that fits inside it on that section (Anderson et al. 2011) |
-| 3 | Polyline with a width |
-| 4 | Polygon (outline) |
-| 5 | Open curve: a smoothed line with a width (synapse 844) |
-| 6 | Closed curve: a smoothed outline |
-| 7 | Closed curve ring: a smoothed ring with a width (RC1 has none) |
-
-Type 2 (ellipse) is defined but not used.
-
-The shape is stored twice, as [well-known text (WKT)](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry):
-
-| Field | Meaning |
-|---|---|
-| `MosaicShape` | The shape in {term}`mosaic space` of section `Z`. This is the stored annotation. |
-| `VolumeShape` | The same shape in {term}`volume space`, computed from `MosaicShape` (see [Mosaic space and volume space](#mosaic-space-and-volume-space)). |
-| `X`, `Y` | Centre of `MosaicShape`. **0 for lines** (types 3, 5, 7): use the shape itself. |
-| `VolumeX`, `VolumeY` | Centre of `VolumeShape`; for lines, the centre of its bounding box. |
-| `Radius` | In mosaic pixels. A circle's radius; for a polygon, the radius of a circle of the same area; for a line, half its length; 0 for a point. |
-| `Width` | Line width in mosaic pixels for types 3, 5 and 7; empty for the others. |
-| `Terminal` | An annotator marked this as the end of the process. |
-| `OffEdge` | The process leaves the imaged volume here. |
-| `Tags` | Attributes as XML, for example `Untraceable` or `Varicosity Cap`, which also end a process. |
-
-A circle's centre is `X`, `Y`, not the first point of the `CURVEPOLYGON` ring, which lies on the rim. For the curve
-types (5, 6, 7) `MosaicShape` holds the control points the annotator placed, and `VolumeShape` the smoothed curve
-through them: location 5783 of cell 180 has 28 points in mosaic space and 260 in volume space.
-
-One RC1 record, location 6735 of cell 180 (shapes shortened):
-
-```json
-{"ID": 6735, "ParentID": 180, "Z": 2, "TypeCode": 1,
- "X": 68005.49, "Y": 53819.40, "VolumeX": 64026.74, "VolumeY": 50930.43,
- "Radius": 1197.16, "Width": null, "Terminal": false, "OffEdge": false,
- "MosaicShape": "CURVEPOLYGON (CIRCULARSTRING (69202.64 53819.40, ...))",
- "VolumeShape": "CURVEPOLYGON (CIRCULARSTRING (65236.84 50930.43, ...))"}
-```
+A location is one shape on one {term}`section` that marks where a structure is: a point, a circle, a line with a
+width, or an outline. For a cell process the usual mark is a circle, the largest circle that fits inside the process
+on that section (Anderson et al. 2011). The shape is stored in the section's own coordinates, and a copy in volume
+coordinates is kept beside it (see [Mosaic space and volume space](#mosaic-space-and-volume-space)). Fields and shape
+codes: [Locations](../reference/annotation-records.md#records-locations).
 
 ## Location links
 
 A location link joins two locations of the same structure on different sections and says the process continues
-across the cut. It has two fields, `A` and `B` (location IDs, by convention `A` < `B`), and no direction. Viking
-refuses a link between two locations on the same section.
+across the cut. It has no direction. Viking refuses a link between two locations on the same section.
 
 Location 6735 (section 2) is linked to 6747 (section 1) and 5520 (section 3). A location with three or more links is
 a branch point. A location with fewer than two links and none of the end marks (`Terminal`, `OffEdge`,
@@ -125,25 +77,24 @@ The locations of a structure and its location links form its skeleton, a graph w
 
 ## Structure links
 
-A structure link joins two different structures; it makes the circuit. Its fields are `SourceID`, `TargetID` and
-`Bidirectional`.
+A structure link joins two different structures; it makes the circuit.
 
 - **Chemical synapse:** one-way, from the presynaptic structure (source) to the postsynaptic one (target). Synapse
-  844 (Ribbon Synapse, parent cell 180) links to 95383 (Postsynapse, parent cell 95382) with `Bidirectional` false:
-  cell 180 is presynaptic to cell 95382.
-- **Gap junction:** `Bidirectional` true; source and target carry no meaning.
+  844 (Ribbon Synapse, parent cell 180) links to 95383 (Postsynapse, parent cell 95382): cell 180 is presynaptic to
+  cell 95382.
+- **Gap junction:** bidirectional; source and target carry no meaning.
 
 Structure links join the child structures, not the cells. To get the cell-to-cell circuit, follow each end's
-`ParentID` to its cell. The database refuses a second link in the opposite direction between the same two
-structures. Which types annotators link, and in which direction, is listed in
+`ParentID` to its cell. Fields: [Structure links](../reference/annotation-records.md#records-structure-links). Which
+types annotators link, and in which direction, is listed in
 [Structure types and links](../reference/structure-types-and-links.md).
 
 (types-and-tags)=
 ## Types and tags
 
-Each volume has its own list of {term}`structure type`s (`StructureTypes`: `ID`, `Name`, `Code`, `ParentID`,
-`MarkupType`, `Notes`). A type's `ParentID` says which type its structures normally belong to; in RC1 most types sit
-under Cell. Type names are stored as fixed-width text, so strip trailing spaces. The RC1 list is in
+Each volume has its own list of {term}`structure type`s. A type's parent says which type its structures normally
+belong to; in RC1 most types sit under Cell. Fields:
+[Structure types](../reference/annotation-records.md#records-structure-types); the RC1 list is in
 [Structure types and links](../reference/structure-types-and-links.md).
 
 Tags on structures, locations and structure links are XML attribute lists (`<Attrib Name="..." Value="..." />`).
@@ -192,16 +143,11 @@ where a link skips sections. For lines, take the centre from `VolumeShape`, sinc
 Its radius estimates the process's thickness; πr² underestimates its cross-sectional area. Radii are in mosaic
 pixels; for volume-space work take the radius from `VolumeShape`.
 
-(structure-cache)=
-**Synapse and cell sizes** (`StructureSpatialCaches`, one row per structure, computed from the mosaic shapes):
-
-| Field | Meaning |
-|---|---|
-| `MinZ`, `MaxZ` | First and last section with a location. |
-| `Area` | Summed length of all location outlines and lines × xy × z, in nm². For a synapse drawn as a line on each section this is the synapse's area (synapse 844: 6,088 nm²). For a cell drawn with circles it is the summed circle circumferences, not the membrane area. |
-| `Volume` | Summed shape areas in pixels² × xy × z. **Not nm³**: multiply by xy once more (2.176 on RC1). The Viking source fixes this (DBVersion 105 makes `Volume` nm³); until it is deployed to a volume's database, keep this correction. |
-
-For the curve types, `Area` and `Radius` come from the control points, not the smoothed curve.
+**Synapse and cell sizes.** `StructureSpatialCaches` holds one precomputed row per structure: its section range,
+`Area` and `Volume`, computed from the mosaic shapes. For a synapse drawn as a line on each section, `Area` is the
+synapse's area; for a cell drawn with circles it is the summed circle circumferences, not the membrane area. `Volume`
+needs a unit correction until DBVersion 105 is deployed to the volume's database; see
+[Structure sizes](../reference/annotation-records.md#structure-cache).
 
 **After a re-registration.** The volume fields follow the registration only after the cache is refreshed. The mosaic
 shapes do not change.

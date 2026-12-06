@@ -97,6 +97,7 @@ box to go back to the list.
 
 The address is added to **Recent Volumes**, so next time you can double-click it there.
 
+(connect-troubleshooting)=
 ## If it doesn't work
 
 Copy the message text from the status line or the dialog. Messages appear in two places: the status line under the

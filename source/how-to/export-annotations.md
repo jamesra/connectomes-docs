@@ -141,7 +141,7 @@ Checked on RC1 on 2026-12-05 (`Network/json?ids=180&hops=0` and `Network/gml?ids
   children by parent cell to reproduce the totals.
 - **Volume:** on databases that have not run DBVersion 105, `Volume` is too small by one factor of the xy scale
   (2.176 on RC1) and is not in nm³. See
-  [the note on `Volume` in the annotation data model](../explanation/annotation-data-model.md#structure-cache). After
+  [Structure sizes in Annotation records](../reference/annotation-records.md#structure-cache). After
   DBVersion 105 it is in nm³ and the note goes away.
 
 ## Troubleshooting

@@ -27,7 +27,7 @@ Every port the Nornir and Viking stacks use, who must reach it, and how operator
 
 Hosts: **web host** (`viking-proxy` and the Viking services), **compute host** (GPU: `nornir-build`,
 `nornir-dashboard`, `viking-segmentation`), **IIS host** (Windows, legacy `viking-iis`), **SQL Server**, and the
-**workstation** you deploy from. Secrets for these services: [Set up accounts and tokens](../how-to/accounts-and-tokens.md).
+**[dev box](host-layout.md#dev-box)** you deploy from. Secrets for these services: [Set up accounts and tokens](../how-to/accounts-and-tokens.md).
 
 ## Every port
 
@@ -57,7 +57,7 @@ Host ports are the defaults; the variable in brackets changes it.
 | IIS host | 443/tcp | `viking-iis` (websvc: WCF annotation, OData, export, tiles) | all | Web host only |
 | IIS host | 80/tcp | `viking-iis` plain HTTP | all | Web host only, and only while `VIKING_HTTP_UPSTREAM_WEBSVC` is set |
 | SQL Server | 1433/tcp | Identity, annotation and IIS databases | | Web host and IIS host only |
-| workstation | 8097/tcp | `review-kit` (Nornir dev stack, `REVIEW_KIT_HOST_PORT`) | `REVIEW_KIT_BIND_HOST` (LAN) | LAN only, no proxy route |
+| dev box | 8097/tcp | `review-kit` (Nornir dev stack, `REVIEW_KIT_HOST_PORT`) | `REVIEW_KIT_BIND_HOST` (LAN) | LAN only, no proxy route |
 | every host | 22/tcp | SSH (Windows OpenSSH on the IIS host) | all | Campus or VPN; key only |
 
 Servers that write data (Identity, annotation, corrections) publish HTTPS only; there is no plain HTTP port.
@@ -135,7 +135,7 @@ host with `openssl s_client -connect <IP>:443 -servername segmentation.<domain>`
 
 ## Tunnels
 
-`stack.ps1 tunnel -Target <name>`, run on the workstation, opens every forward in that target's `Tunnels` list in
+`stack.ps1 tunnel -Target <name>`, run on the dev box, opens every forward in that target's `Tunnels` list in
 `Run/_host/targets.psd1` and holds them until Ctrl+C.
 
 | Target | Forward | Opens |
@@ -149,7 +149,7 @@ Plain SSH does the same: `ssh -N -L 8087:127.0.0.1:80 deploy@<compute host>`.
 
 ## SSH access
 
-`stack.ps1 -Target` and `tunnel` need key login without a password prompt. From the workstation (PowerShell):
+`stack.ps1 -Target` and `tunnel` need key login without a password prompt. From the dev box (PowerShell):
 
 ```powershell
 ssh-keygen -t ed25519 -C "deploy from <your name>"
@@ -177,7 +177,7 @@ icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "
 Keys for an administrator account go in `C:\ProgramData\ssh\administrators_authorized_keys`. Once key login works,
 set `PasswordAuthentication no` in `C:\ProgramData\ssh\sshd_config` and run `Restart-Service sshd`.
 
-The servers need no keys on each other: `stack.ps1 certs push -From web` runs on the workstation.
+The servers need no keys on each other: `stack.ps1 certs push -From web` runs on the dev box.
 
 ## Other ways in
 

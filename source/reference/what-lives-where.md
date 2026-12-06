@@ -97,6 +97,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Install Viking | [Install Viking](../how-to/install-viking.md) | Viking `index.rst` ("Viking Client Installation") |
 | Share a location (positions, location numbers, bookmarks, `viking://` links) | [Share a location](../how-to/share-a-location.md) | new |
 | Annotation data model (structures, locations, links) | [Annotation data model](../explanation/annotation-data-model.md) | new |
+| Annotation record fields (structures, locations, links, types, sizes) | [Annotation records](annotation-records.md) | new (split from the annotation data model) |
 | View the CMP molecular channels | [View molecular channels](../how-to/view-molecular-channels.md) | new |
 | Make figures from a volume (Capture Screen, Export Frames, Export Tiles, scale, citing) | [Make figures from a volume](../how-to/capture-images-and-frames.md) | new |
 | Analyse a cell's network (tutorial) | [Analyse a cell's network](../tutorials/analyze-a-cell-network.md) | new |

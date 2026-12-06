@@ -45,6 +45,7 @@ Text version: the view starts on a crowd of labelled cell bodies in another part
 1. Press **F12**, or choose **Annotation → Goto Location**. The **Enter Location ID** box opens.
 2. Type the location number and press Enter or click **Go**. Viking opens that location's section and centres on it.
 
+(find-a-cell-open-structure)=
 ## See a structure's details without moving
 
 **Annotation → Open Structure** asks for a structure number and opens its properties window without moving the

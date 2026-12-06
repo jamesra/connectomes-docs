@@ -14,6 +14,10 @@ sources:
 The folders every server host keeps under one root, which file holds what, and the variables `stack.ps1` gives each
 stack.
 
+(dev-box)=
+The **dev box** is the Windows machine operators deploy from: it holds `Run/_host/targets.psd1` and runs
+`stack.ps1 -Target <name>` against the other hosts.
+
 Every machine that runs a stack (dev box, compute host, web host, IIS host) has the same tree under one root,
 `NORNIR_DOCKER_USER_ROOT`: `D:\Docker` on Windows, `/srv/docker` on Ubuntu. `Initialize-DockerHost.ps1` creates it
 and copies the templates in; it never overwrites a file, so re-run it after adding a stack to a host. Nothing under

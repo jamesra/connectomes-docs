@@ -30,7 +30,8 @@ connectomes-deploy. Port numbers behind the proxy are in
 | Web host (Ubuntu) | viking-proxy, viking-certs, Identity, gRPC annotation, corrections, viking-docs |
 | Compute host (Ubuntu, GPU) | Segmentation servers, `nornir-build`, build dashboard and MQTT broker |
 | IIS host (Windows Server) | Legacy services: WCF annotation, OData, DataExport, tiles |
-| Workstation (Windows) | Viking client, Pyre, VikingAU, galleries; also live Identity and annotation instances still served from there |
+| [Dev box](../../reference/host-layout.md#dev-box) (Windows) | Deploys every stack. The dev box still serves the production services (Identity, gRPC annotation for RC1/RC2 on 5011/5013, section correction, galleries) from legacy deploys, until they move to the Pitt hosts. |
+| Workstation (Windows) | Viking client, Pyre, VikingAU: any user's computer |
 | External | SQL Server (annotation and Identity databases), lab NAS (volumes) |
 
 ## Build a volume
@@ -104,7 +105,7 @@ Protocols: gRPC and HTTPS are both TLS on the service's own port, reached on 443
 | gRPC annotation server | Web host | ASP.NET Core, gRPC | SQL Server, Identity, correction maps | [Viking servers](https://github.com/jamesra/Viking/blob/dev/Documentation/source/server/architecture.rst), [Annotation (gRPC)](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/annotation_grpc.rst) |
 | Corrections server | Web host | ASP.NET Core, gRPC | SQL Server (or OData), Identity | [Section correction](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/corrections.rst) |
 | Segmentation server (SAM2) | Compute host (GPU), one container per model | Python, PyTorch, gRPC | Identity; clients send the tiles | [SegmentationServer](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/SegmentationServer/README.md) |
-| Galleries (TEM, SEM, router) | Workstation; the proxy also routes gallery names on the web host | Python web app behind nginx | OData, Identity (sign-in), annotation crops on disk | [Annotation gallery](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/annotation-gallery/README.md) |
+| Galleries (TEM, SEM, router) | Dev box; the proxy also routes gallery names on the web host | Python web app behind nginx | OData, Identity (sign-in), annotation crops on disk | [Annotation gallery](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/annotation-gallery/README.md) |
 | Legacy IIS services (WCF annotation, OData, DataExport, tiles) | IIS host | .NET Framework, WCF, OData v4, static files | SQL Server; tiles from volume folders | [Viking servers](https://github.com/jamesra/Viking/blob/dev/Documentation/source/server/architecture.rst), [IIS services](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/iis_legacy_services.rst) |
 | SQL Server | External server | Microsoft SQL Server | (none) | [SQL](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/sql.rst) |
 | Viking client (WCF, Net4.8): the one users run | Workstation | .NET Framework 4.8, WinForms, XNA | IIS (WCF, tiles), Identity, segmentation, corrections | [Viking usage](https://github.com/jamesra/Viking/blob/Net4.8/Documentation/source/Client/useage.rst) |
