@@ -106,7 +106,7 @@ is at `https://websvc.codepharm.net/RC1/OData/`.
 | CSV | The Python script above | Works |
 | GraphML (network graph) | `https://websvc.codepharm.net/RC1/Export/Network/gml?ids=180&hops=1` | Works; reads in NetworkX (`networkx.read_graphml`) |
 | DOT (Graphviz), TLP (Tulip), JSON | Same URL with `dot`, `tlp` or `json` in place of `gml` | Downloads; not opened in Graphviz or Tulip for this page |
-| Morphology (3D skeleton) | `https://websvc.codepharm.net/RC1/Export/Morphology/tlp?ids=180`, opens in [Tulip](https://tulip.labri.fr/) | TLP works; JSON returns empty objects |
+| Morphology (3D skeleton) | `https://websvc.codepharm.net/RC1/Export/Morphology/tlp?ids=180`, opens in [Tulip](https://tulip.labri.fr/) | TLP works; JSON returns empty objects today (fixed in the source; it reaches RC1 with the next server deploy) |
 | SWC (NEURON, neuron viewers) | None current | Not available; the old `py-connectome-analysis` example is Python 2 |
 | Neuroglancer | None | Not available |
 
@@ -117,6 +117,9 @@ adds cells up to that many links away; the file grows fast (RC1 cell 180: about 
 Do not request `Motif` exports or exports without `ids` on RC1: they cover the whole volume, run for many minutes, and
 other export requests to the volume can stop answering while they run.
 
+In Viking, **Export > Motifs > To Tulip Format** now works (from Viking 1.2.157). Before, it opened the instruction page
+instead of the motif file. It runs the whole-volume Motif export, so the warning above applies.
+
 In GraphML the node IDs are 0, 1, 2, ...; the structure ID is the last line of each node's `Label` and the end of its
 `StructureURL`.
 
@@ -126,7 +129,7 @@ In GraphML the node IDs are 0, 1, 2, ...; the structure ID is the last line of e
 |---|---|---|
 | An export URL returns a web page titled "Instructions for file export" (HTTP 200) | The report or format in the path is misspelled, for example `Network/csv` or `motifs/tlp` | Use `Network`, `Morphology` or `Motif` and one of `tlp`, `json`, `dot`, `gml` |
 | Every `/RC1/Export/...` request times out with no reply, while `/RC1/OData/` still answers | A whole-volume export (for example `Motif/dot`) is running and holds the volume's export service | Use the OData path (the Python script) meanwhile; try the export again later |
-| `{"Morphology":[{}]}` | Morphology JSON returns one empty object per cell (a server bug) | Use `Morphology/tlp` |
+| `{"Morphology":[{}]}` | Morphology JSON returns one empty object per cell (a server bug, fixed in the source and live after the next server deploy) | Use `Morphology/tlp` until then |
 | An ID list exports the whole volume | The IDs were a range (`1-10`) or labels; the service reads numeric IDs only, and no IDs means everything | List numeric IDs, or use the export portal |
 | `400 Bad Request - Invalid URL` or `404` on a long `$filter` | IIS limits a URL path segment to 260 characters and a query string to about 2048 | Send IDs in chunks of about 100, as the script does |
 | Only 2048 rows from `Structures` or `StructureSpatialCaches` | The service pages results | Follow `@odata.nextLink` until it is absent (`get_all` in the script) |

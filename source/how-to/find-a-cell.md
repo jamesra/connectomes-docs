@@ -48,4 +48,4 @@ Text version: the view starts on a crowd of labelled cell bodies in another part
 ## See a structure's details without moving
 
 **Annotation → Open Structure** asks for a structure number and opens its properties window without moving the
-view. If the number is not in this volume, Viking says "Structure not found".
+view. If the number is not in this volume, Viking shows a **Structure not found** box that says "There is no structure #{number} in this volume" and to check that the right volume is open. Before Viking 1.2.157 the box was titled **Error** and said only "No structure found with that ID".
