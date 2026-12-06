@@ -1043,13 +1043,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "186c67ad"
+          "commit": "94a68c11"
         }
       ],
-      "output_sha256": "7cf2ac6a884950ffc84ce27e00a2bca1e31ea5e96e0bc2920b1345624acabcde",
+      "output_sha256": "e73261de2bf357514322b9e53ada7f32d8e19b774bdcc24a17aad499865cd6dd",
       "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); cell 410's links from RC1's public OData",
       "alt": "Movie, 40 seconds, with captions: AII amacrine cell 410 in RC1 in four chapters. Volume: a whole section, then a zoom onto the cell body. Annotation: its traced outline through sections, then its dendrites beside partner cells. Segmentation: one click and the outline SAM2 proposes. Analysis: its partners grouped by cell class with synapse and gap junction counts. (VP9 WebM)",
-      "release_tag": "media-2026-12-06e"
+      "release_tag": "media-2026-12-06f"
     },
     "intro/intro.mp4": {
       "script": "media/scripts/intro_movie.py",
@@ -1077,13 +1077,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "186c67ad"
+          "commit": "94a68c11"
         }
       ],
-      "output_sha256": "6ae129cd214fe0877337e7361b3d5b9974e27213cbe6ef280b3cbf83a34f50cc",
+      "output_sha256": "d9568490b7bca3676cb8f73560338f7b8aa9da9626416aca2bbbedc858ddd37e",
       "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); cell 410's links from RC1's public OData",
       "alt": "Movie, 40 seconds, with captions: AII amacrine cell 410 in RC1 in four chapters. Volume: a whole section, then a zoom onto the cell body. Annotation: its traced outline through sections, then its dendrites beside partner cells. Segmentation: one click and the outline SAM2 proposes. Analysis: its partners grouped by cell class with synapse and gap junction counts. (H.264 MP4)",
-      "release_tag": "media-2026-12-06e"
+      "release_tag": "media-2026-12-06f"
     },
     "intro/intro-still.jpg": {
       "script": "media/scripts/intro_movie.py",
@@ -1111,13 +1111,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "186c67ad"
+          "commit": "94a68c11"
         }
       ],
-      "output_sha256": "8e3e1ad03f0f9df29ed7a6c96ef4c0c9b298aa1c7c2ef787291cbb463eb53076",
+      "output_sha256": "3dbfcb6c816d789b80413a2c3f349f7da6dba9c760774c19d15407ee02a7403d",
       "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); cell 410's links from RC1's public OData",
       "alt": "The cell body of AII amacrine cell 410 filled with its traced outline, labelled C 410.",
-      "release_tag": "media-2026-12-06e"
+      "release_tag": "media-2026-12-06f"
     },
     "intro/intro.vtt": {
       "script": "media/scripts/intro_movie.py",
@@ -1145,13 +1145,13 @@
         {
           "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "186c67ad"
+          "commit": "94a68c11"
         }
       ],
       "output_sha256": "2373fd065e722692da598dbea8472faf6c86d1823e86d03e1552fbca40f5bc31",
       "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); cell 410's links from RC1's public OData",
       "alt": "Captions of the intro movie in WebVTT.",
-      "release_tag": "media-2026-12-06e"
+      "release_tag": "media-2026-12-06f"
     }
   }
 }

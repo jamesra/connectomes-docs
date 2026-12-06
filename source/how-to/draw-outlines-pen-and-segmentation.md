@@ -97,7 +97,7 @@ than **Auto Polygonize Min Size** (40 nm by default) are skipped. **Shift+F8** s
    - On a circle: right-click it, then **Change Shape > Segment to Polygon...**. The circle is the starting paint.
    - On a proposal: right double-click its outline, then **Paint mask**.
    - For a new structure: select its type in the Structure Types panel, then press **Tab** over the viewer.
-2. Left-drag over the cell to paint it (green).
+2. Left-drag over the cell to paint it (blue from Viking 1.2.157; green before).
 3. **Shift**+left-drag to paint what is not the cell (red). **Shift**+left-drag that starts on paint erases.
    **Shift**+wheel changes the brush size.
 4. Stop. A third of a second after you release, the paint is sent, and the outline that comes back is shown.
