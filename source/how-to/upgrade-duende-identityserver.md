@@ -33,7 +33,7 @@ database).
 
 | Upgrade | What changes | Example |
 |---|---|---|
-| Patch or minor in the same major (7.3 to 7.4) | Package versions. The grants tables usually stay the same; step 4 tells. | 7.3.1 to 7.4.15: builds unchanged, no grants change. |
+| Patch or minor in the same major (7.3 to 7.4) | Package versions. The grants tables usually stay the same; step 4 tells. | 7.3 to 7.4.15: builds unchanged, no grants change. |
 | Major (7 to 8) | Package versions, the .NET version, and Duende's interfaces. | 8.0 needs .NET 10 and EF Core 10, and adds a `CancellationToken` to the store and validator interfaces Identity implements (`IClientStore`, `IResourceStore`, `IExtensionGrantValidator`, `ICustomTokenRequestValidator`, `ISigningKeyStore`, `IKeyManager`). |
 
 Read Duende's release notes and, for a major, its upgrade guide for the target version
@@ -158,6 +158,6 @@ After the deploy, the grants database's `__EFMigrationsHistory` lists the new mi
 | `No value found for configuration variable ...` | A `${NAME}` in `appsettings*.json` has no value. | Add `NAME=` to `.env` ([debug page, step 3](debug-the-identity-server-locally.md)). |
 | `The Entity Framework tools version '<x>' is older than that of the runtime '<y>'.` | The pinned tool is older than the EF Core runtime. | Harmless within a major. For a new major: `dotnet tool update dotnet-ef --version <major>.*` in that folder, and commit the manifest. |
 | `error CS0535: '<class>' does not implement interface member '<interface>.<method>(..., CancellationToken)'` | A Duende major changed the interface. | Add the parameter and pass it on (step 3). |
-| `You do not have a valid license key for the Duende software.` in the log | The sign-in server did not load the license. It reads the file named by `DUENDE_KEY_PATH` only when `HOSTING_ENVIRONMENT` is `Local` (`Program.cs`). | Locally, set `DUENDE_KEY_PATH` and leave `HOSTING_ENVIRONMENT` unset. |
+| `You do not have a valid license key for the Duende software.` in the log | The sign-in server did not load the license. From Viking dev 82c4f38b it reads `DUENDE_KEY_PATH` if that file exists, else `/app/Duende_License.key`, and logs which; before that it read the key only when `HOSTING_ENVIRONMENT` was `Local`, so Docker deploys never loaded it. | Check the start-up log line naming the key file; put the key at that path. Deploys built before 82c4f38b need a rebuild. |
 | `Invalid column name '<column>'` at start | The grants database is behind the code: a migration was not applied or not committed. | `dotnet ef migrations list -c PersistedGrantDbContext`; commit the missing files. |
 | `Deleting IdentityServer signing key <kid> because its data-protection key is not in the key ring.` | The data-protection keys do not match the grants database (not caused by the upgrade itself). | [Update the Identity server safely](update-the-identity-server-safely.md), Troubleshooting. |
