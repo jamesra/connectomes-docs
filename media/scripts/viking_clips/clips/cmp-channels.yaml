@@ -1,0 +1,23 @@
+# One RC1 molecular (CMP) channel as Viking draws it by default: section 184 blends its GABA channel (red) over its
+# TEM image (RC1 VikingXML <ChannelInfo>: TEM.Quantized white + GABA.VikingTEM 0xFF0000, checked 2026-12-05;
+# Anderson et al. 2011, Figure 2C, shows the same section). Section 184 is in the inner plexiform layer, where
+# few annotation discs cover the colour at this scale; record mode always draws annotations.
+# The CMP tilesets stop at downsample 32, so ds 16 only enlarges the optical pixels; the TEM stays sharp.
+# Stays on one section: stepping from 184 to 152 in record mode failed (Viking 1.2.157, 365f2b40).
+# 24 fps: 72 + 96 + 72 = 240 frames, 10 s.
+name: cmp-channels
+title: RC1 GABA channel in Viking
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1280
+height: 720
+alt: >-
+  Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many
+  neurites are red (GABA-rich), others stay grey. The view zooms in until single profiles and their membranes show.
+steps:
+  - {op: open, x: 64000, y: 66240, z: 184, ds: 48}
+  - {op: caption, text: "Section 184: GABA channel in red over the EM image"}
+  - {op: hold, frames: 72}
+  - {op: caption, text: "Red profiles hold GABA; bipolar cell terminals and glia stay grey"}
+  - {op: zoom, ds: 16, frames: 96}
+  - {op: hold, frames: 72}

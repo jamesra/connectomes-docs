@@ -17,8 +17,8 @@ For biologists and analysts who use the volumes and traced cells to answer quest
    they mean in the tissue.
 8. [Find a cell](../how-to/find-a-cell.md) and [share a location](../how-to/share-a-location.md): go to a cell by
    its number and send a collaborator to a spot.
-9. View molecular channels (page in progress): see the CMP light-microscopy channels over the electron micrographs.
+9. [View molecular channels](../how-to/view-molecular-channels.md): see the CMP light-microscopy channels over the electron micrographs.
 10. [Export annotations](../how-to/export-annotations.md): a cell's synapses and gap junctions as CSV.
-11. Analyse a cell's network (tutorial in progress): from one cell to its partners and a network you can analyse.
+11. [Analyse a cell's network](../tutorials/analyze-a-cell-network.md): from one cell to its partners and a network you can analyse.
 12. [Structure types and links](../reference/structure-types-and-links.md): which structure types exist and how
     they connect.

@@ -909,6 +909,95 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "One whole section of RC1 at low magnification, assembled from many microscope tiles into one seamless image. Last frame of the clip.",
       "release_tag": "media-2026-12-06a"
+    },
+    "cell-network/rc1_cell180_partners.png": {
+      "script": "media/scripts/analyze_cell_network.py",
+      "inputs": [
+        {
+          "path": "https://websvc.codepharm.net/RC1/Export/Network/gml?ids=180&hops=1",
+          "sha256": "9be6bdedabe6457049de58f8dfb64c355dd81cf2582341a9067acc689d05927b"
+        },
+        {
+          "path": "rc1_cell180_links.csv (media/scripts/export_rc1_example.py, RC1 OData)",
+          "sha256": "3cf5a8bcdc9c724eb0162ef33c6e7de1b0515ebd1f655d1ba4848af118f7448a"
+        }
+      ],
+      "output_sha256": "d8e3b75bb073b15ec379d5da33e991423ec9315ade751781bfdc11a820560682",
+      "data": "RC1 public Network export and OData, cell 180, 2026-12-05 (python analyze_cell_network.py --cell 180)",
+      "alt": "Graph of cell 180 (CBb6) and its strongest partners, top to bottom: five cells with conventional synapses onto it above (dashed orange arrows), two AII amacrine cells joined by gap junctions beside it (dotted teal lines, 13 and 4), five cells receiving its ribbon synapses below (solid blue arrows); each line is labelled with its synapse count.",
+      "release_tag": "media-2026-12-06b"
+    },
+    "viking-clips/cmp-channels.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\cmp-channels.yaml",
+          "sha256": "c342fa9e7eec44a683a0dfa58689153e8d433862dd31427dfa694a6a2b6b2709"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "365f2b40"
+        }
+      ],
+      "output_sha256": "eecc537237c797ab1410cea7bc3344eff6df914ecbee5226eda38c8e0ccc6902",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. The view zooms in until single profiles and their membranes show. (VP9 WebM)",
+      "release_tag": "media-2026-12-06b"
+    },
+    "viking-clips/cmp-channels.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\cmp-channels.yaml",
+          "sha256": "c342fa9e7eec44a683a0dfa58689153e8d433862dd31427dfa694a6a2b6b2709"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "365f2b40"
+        }
+      ],
+      "output_sha256": "142930aabec7370906badfe772559d0134173ceda812ce75bd0e863f7d42c5c6",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. The view zooms in until single profiles and their membranes show. (H.264 MP4)",
+      "release_tag": "media-2026-12-06b"
+    },
+    "viking-clips/cmp-channels-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\cmp-channels.yaml",
+          "sha256": "c342fa9e7eec44a683a0dfa58689153e8d433862dd31427dfa694a6a2b6b2709"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "365f2b40"
+        }
+      ],
+      "output_sha256": "cdd38440d322ca91e33b3b96f0497acc00498b1d3c704926e05424b785bafcfb",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. The view zooms in until single profiles and their membranes show. Last frame of the clip.",
+      "release_tag": "media-2026-12-06b"
+    },
+    "viking-clips/cmp-channels.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\cmp-channels.yaml",
+          "sha256": "c342fa9e7eec44a683a0dfa58689153e8d433862dd31427dfa694a6a2b6b2709"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "365f2b40"
+        }
+      ],
+      "output_sha256": "4be13c5a153608d65a0e5e88c3d12670af53d77e0b9e7d8373d24907ad75115c",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. The view zooms in until single profiles and their membranes show. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06b"
     }
   }
 }
