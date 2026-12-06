@@ -51,11 +51,12 @@ BRUTE_DOWNSAMPLE, DOWNSAMPLE = 16, 8
 GRID_SPACING, CELL_SIZE, ITERATIONS = 192, 256, 10
 #: Arrows are drawn this many times longer than the offset they show.
 ARROW_SCALE = 2.0
-#: The last ~80 px stay blank: the player's controls cover them.
+#: The caption band is on top; the last ~80 px stay blank: the player's controls cover them.
 HEIGHT = 1100
-IMG_TOP, IMG_SIZE = 52, 760
-LEGEND_Y = 820
-CAPTION_TOP = 866
+TOP = ac.CAPTION_BAND  # the caption band is above the header
+IMG_TOP, IMG_SIZE = TOP + 52, 760
+LEGEND_Y = TOP + 820
+CAPTION_TOP = 8
 #: Side of the close-up at the end, in pixels of the downsample-8 image; the close-up itself is drawn from the
 #: full-resolution (downsample 1) Leveled images through the same transforms.
 ZOOM_SIZE = 150
@@ -205,7 +206,7 @@ def main() -> None:
     def box(left: float, top: float, bw: float, bh: float) -> list[float]:
         return [left / W, 1 - (top + bh) / H, bw / W, bh / H]
 
-    fig.text(16 / W, 1 - 10 / H, "Grid refinement: fit 694 to 693 point by point", va="top", ha="left",
+    fig.text(16 / W, 1 - (TOP + 10) / H, "Grid refinement: fit 694 to 693 point by point", va="top", ha="left",
              fontsize=ac.px_to_pt(ac.HEADER_PX), fontweight="bold")
     ax = fig.add_axes(box((W - IMG_SIZE) / 2, IMG_TOP, IMG_SIZE, IMG_SIZE))
     ax.set_axis_off()

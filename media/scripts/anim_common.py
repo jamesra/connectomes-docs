@@ -1,7 +1,7 @@
 """Shared parts of the Nornir algorithm animations (``anim_*.py``): frame layout, encoding, captions, manifest.
 
-Each animation draws its frames with matplotlib (Agg) in a fixed top-to-bottom layout, 800 px wide: a header line,
-the image, an optional plot, and a burned-in caption. Frames are piped to ffmpeg as they are drawn and written as a
+Each animation draws its frames with matplotlib (Agg) in a fixed top-to-bottom layout, 800 px wide: a burned-in
+caption band, a header line, the image and an optional plot. Frames are piped to ffmpeg as they are drawn and written as a
 VP9 WebM and an H.264 MP4 (no audio). The caption of each segment is also written as a WebVTT cue, and the last
 frame is saved as the still image (poster and fallback).
 
@@ -29,11 +29,14 @@ WIDTH = 800
 #: Caption type size in pixels. At a 420 px phone width it is still about 16 px.
 CAPTION_PX = 30
 HEADER_PX = 30
+#: Height of the caption band at the top of every frame: up to four lines of ``CAPTION_PX`` type. The player's
+#: controls cover the bottom of a paused video, so captions sit above the picture, never below it.
+CAPTION_BAND = 160
 #: Tick and label size of plots, in pixels.
 PLOT_PX = 22
 FPS = 15
 MAX_BYTES = 3 * 1024 * 1024
-RELEASE_TAG = "media-2026-12-06g"
+RELEASE_TAG = "media-2026-12-06p"
 GROUP = "nornir-algorithms"
 DEFAULT_BUILD_DIR = r"D:\nornir-test-output\TestIDocBuild"  # durable build of the Nornir TestIDocBuild test
 DATA = "Nornir test data RC2_4Square (TestIDocBuild output)"

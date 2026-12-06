@@ -291,10 +291,10 @@
           "sha256": "ebd5d9d019a7f013c37826653383686cc954f2e3f6c00b3b5877625ec0530d07"
         }
       ],
-      "output_sha256": "7a0516560d098824622f7e25e2783b89b3020caab38c136be85ee1aabc88bdc1",
+      "output_sha256": "e4f5871768d07f6599fbb87fbae6d6516db12d3bbe6e9d3efc209ca020896363",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Movie, 31 seconds, with captions: one section of tissue through eight stages of the Nornir TEM pipeline. Each stage fades from the image before to the image after, with a caption saying what changed. (VP9 WebM)",
-      "release_tag": "media-2026-12-05b"
+      "release_tag": "media-2026-12-06p"
     },
     "nornir-pipeline/nornir-pipeline.mp4": {
       "script": "media/scripts/nornir_pipeline_movie.py",
@@ -396,10 +396,10 @@
           "sha256": "ebd5d9d019a7f013c37826653383686cc954f2e3f6c00b3b5877625ec0530d07"
         }
       ],
-      "output_sha256": "4c5173c3e5d883e6bf03c14389f93d72b58d553dbd4a1602ccc4587860e3bf22",
+      "output_sha256": "a71904e8370b60c5a8a132d1a51658d21a1882b446a77c8bc6cc24a76cc404fe",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Movie, 31 seconds, with captions: one section of tissue through eight stages of the Nornir TEM pipeline. Each stage fades from the image before to the image after, with a caption saying what changed. (H.264 MP4)",
-      "release_tag": "media-2026-12-05b"
+      "release_tag": "media-2026-12-06p"
     },
     "nornir-pipeline/nornir-pipeline-still.png": {
       "script": "media/scripts/nornir_pipeline_movie.py",
@@ -501,10 +501,10 @@
           "sha256": "ebd5d9d019a7f013c37826653383686cc954f2e3f6c00b3b5877625ec0530d07"
         }
       ],
-      "output_sha256": "57c9bfbdf0eaf5f58f7a695f5010266ffa568a8b4469aa98d458481abab3c7a3",
+      "output_sha256": "da2c0cda68832865d33f78c62e74ebe4c351768188e872b002ab0b82ff50fc32",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Last frame of the movie: a checkerboard of two sections placed in one volume, cell outlines continuing across the squares, captioned 'Every section joins one volume'.",
-      "release_tag": "media-2026-12-05b"
+      "release_tag": "media-2026-12-06p"
     },
     "nornir-pipeline/nornir-pipeline.vtt": {
       "script": "media/scripts/nornir_pipeline_movie.py",
@@ -609,7 +609,7 @@
       "output_sha256": "27f64d75bafbe27e9c21c9d6f793514785391cfdb227b9ef9d599b7dfc6c93b5",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Captions of the movie, one line per stage, in WebVTT.",
-      "release_tag": "media-2026-12-05b"
+      "release_tag": "media-2026-12-06p"
     },
     "viking-clips/open-rc1.webm": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -1822,10 +1822,10 @@
           "sha256": "d1a3e9fe0a9ce8b84daddf466bc75419c1c625ed483646f73c10714db8a13e2a"
         }
       ],
-      "output_sha256": "30f204cabbac3e1afe63369c801c59a974cbd36ba359f52c3e9be56a1f2634c8",
+      "output_sha256": "490d43f94cc3175d70c594ad6e2c7dc6508fd446cd9eaded8e70ac500772a339",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Movie, about 26 seconds, with captions. Top: two blob-filtered sections overlaid, section 693 in magenta and section 694 in green, while 694 turns through every angle in 2 degree steps. Below: a plot of the match score for each angle, which stays low except for one sharp peak near 136 degrees. At that angle the magenta and green shapes overlap. The movie ends on a checkerboard of the two sections in which cell outlines continue across the squares. (VP9 WebM)",
-      "release_tag": "media-2026-12-06g"
+      "release_tag": "media-2026-12-06p"
     },
     "nornir-algorithms/brute-force.mp4": {
       "script": "media/scripts/anim_brute_force.py",
@@ -1867,10 +1867,10 @@
           "sha256": "d1a3e9fe0a9ce8b84daddf466bc75419c1c625ed483646f73c10714db8a13e2a"
         }
       ],
-      "output_sha256": "4094a3c625f86cb538c4fb2655c62ae90fecfc8c8aca7f52748bc5ec0f44feda",
+      "output_sha256": "67d13fdd0760337f251e8e147aa20d536a8cc3525cd1b8937b427a75a5b8645c",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Movie, about 26 seconds, with captions. Top: two blob-filtered sections overlaid, section 693 in magenta and section 694 in green, while 694 turns through every angle in 2 degree steps. Below: a plot of the match score for each angle, which stays low except for one sharp peak near 136 degrees. At that angle the magenta and green shapes overlap. The movie ends on a checkerboard of the two sections in which cell outlines continue across the squares. (H.264 MP4)",
-      "release_tag": "media-2026-12-06g"
+      "release_tag": "media-2026-12-06p"
     },
     "nornir-algorithms/brute-force-still.png": {
       "script": "media/scripts/anim_brute_force.py",
@@ -1912,10 +1912,10 @@
           "sha256": "d1a3e9fe0a9ce8b84daddf466bc75419c1c625ed483646f73c10714db8a13e2a"
         }
       ],
-      "output_sha256": "4a5572e086af9670fcc1eeee27b142067d1a37608bdbaf0ef86c83211e3f2c48",
+      "output_sha256": "e27b42d13414fd86e122b6db138667363a267d8b031eae24ff32c0745f280471",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Last frame of the brute-force movie: a checkerboard of sections 693 and 694 after brute force, cell outlines continuing across the squares, above the score plot with one sharp peak near 136 degrees.",
-      "release_tag": "media-2026-12-06g"
+      "release_tag": "media-2026-12-06p"
     },
     "nornir-algorithms/brute-force.vtt": {
       "script": "media/scripts/anim_brute_force.py",
@@ -1960,7 +1960,7 @@
       "output_sha256": "a8c218bfc1bc996929cf3e1b1ab756df985bdd47e92f20c83e1d3a9e4f1ff9ad",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Captions of the brute-force movie in WebVTT.",
-      "release_tag": "media-2026-12-06g"
+      "release_tag": "media-2026-12-06p"
     },
     "nornir-algorithms/grid-refine.webm": {
       "script": "media/scripts/anim_grid_refine.py",
@@ -1994,10 +1994,10 @@
           "sha256": "1238eebb76676bc78e0d0deaaea2576bfe9b4904e5725a5469ba6044ddf65937"
         }
       ],
-      "output_sha256": "136d28c3d429d6aba0e5819987ab821d5d356292854e8f9e92d4e48de71bfc99",
+      "output_sha256": "f4475a136c3579c2b2cfca9db71980964397fcc00756b30e66b3d29998b57d91",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Movie, about 27 seconds, with captions. Sections 693 (magenta) and 694 (green) of the Nornir test data overlaid after brute force; gray where they agree, coloured fringes where membranes miss. A 5 by 5 grid of points appears, each with an arrow showing how far its patch has to move to match. The section warps so each point moves by its arrow; points that stop moving are marked as locked squares, and a second pass measures the rest. The movie ends on a full-resolution close-up that switches between brute force, with patches of magenta and green where the sections disagree, and grid refinement, where the membranes of both sections line up as dark lines. (VP9 WebM)",
-      "release_tag": "media-2026-12-06g"
+      "release_tag": "media-2026-12-06p"
     },
     "nornir-algorithms/grid-refine.mp4": {
       "script": "media/scripts/anim_grid_refine.py",
@@ -2031,10 +2031,10 @@
           "sha256": "1238eebb76676bc78e0d0deaaea2576bfe9b4904e5725a5469ba6044ddf65937"
         }
       ],
-      "output_sha256": "d269db843303284b14e1f2c734b841d56ea752d866f9a07277a462ce0b18cb5c",
+      "output_sha256": "73f9b03656c2c3547bb631cb04d4bf5139c8e962311391d1a82dc4ee705da51b",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Movie, about 27 seconds, with captions. Sections 693 (magenta) and 694 (green) of the Nornir test data overlaid after brute force; gray where they agree, coloured fringes where membranes miss. A 5 by 5 grid of points appears, each with an arrow showing how far its patch has to move to match. The section warps so each point moves by its arrow; points that stop moving are marked as locked squares, and a second pass measures the rest. The movie ends on a full-resolution close-up that switches between brute force, with patches of magenta and green where the sections disagree, and grid refinement, where the membranes of both sections line up as dark lines. (H.264 MP4)",
-      "release_tag": "media-2026-12-06g"
+      "release_tag": "media-2026-12-06p"
     },
     "nornir-algorithms/grid-refine-still.png": {
       "script": "media/scripts/anim_grid_refine.py",
@@ -2068,10 +2068,10 @@
           "sha256": "1238eebb76676bc78e0d0deaaea2576bfe9b4904e5725a5469ba6044ddf65937"
         }
       ],
-      "output_sha256": "a31c64878bb90110dea6d5af57cfa122b24b05fe65d38de09119d1fdbcabf6b6",
+      "output_sha256": "0b86420bc5de59950f3af532c9456ad48c9375b76b7d78ec2297dcd39b1c5194",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Last frame of the grid refinement movie: a full-resolution close-up of sections 693 and 694 after grid refinement, the membranes of both sections lined up as dark lines.",
-      "release_tag": "media-2026-12-06g"
+      "release_tag": "media-2026-12-06p"
     },
     "nornir-algorithms/grid-refine.vtt": {
       "script": "media/scripts/anim_grid_refine.py",
@@ -2108,7 +2108,7 @@
       "output_sha256": "211f573a8c49752d360e31552749f54e02f3e86396ec52e429baa75f04faca54",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "Captions of the grid refinement movie in WebVTT.",
-      "release_tag": "media-2026-12-06g"
+      "release_tag": "media-2026-12-06p"
     },
     "pyre-correction/01-wrong-pair.jpg": {
       "script": "media/scripts/pyre_figures.py",

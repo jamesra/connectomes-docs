@@ -8,7 +8,7 @@
 
 Takes the before/after ``Panel`` frames from ``nornir_pipeline_figures.build_figures()`` (the same Nornir test data and
 transforms as the page's figures; nothing is drawn by hand), cross-fades before to after for each of eight stages, and
-burns a plain-words caption under the image. Writes, into ``--out-dir``:
+burns a plain-words caption above the image. Writes, into ``--out-dir``:
 
 * ``nornir-pipeline.webm`` (VP9) and ``nornir-pipeline.mp4`` (H.264), no audio;
 * ``nornir-pipeline-still.png``, the poster and fallback image (the last stage, after the fade);
@@ -23,7 +23,7 @@ script's test build exists::
 
 ffmpeg is found on ``PATH``, else through ``imageio-ffmpeg`` (``pip install imageio-ffmpeg`` in that venv).
 
-Layout at 800 x 832 px: a header line (step and name), the image, the caption in 30 px type, then blank space the player controls cover (the page shows the
+Layout at 800 x 832 px: a caption band in 30 px type, a header line (step and name), the image, then blank space the player controls cover (the page shows the
 video at 100 % width, so it stays at least 24 px-equivalent down to a 420 px wide phone screen at 800 px width).
 Meaning is carried by words and position, not by red or green; the magenta/green overlay of the figures is kept.
 """
@@ -50,6 +50,7 @@ SCRIPT_REL = "media/scripts/nornir_pipeline_movie.py"
 BASE = "nornir-pipeline"
 #: Frame size in pixels. Both even, as H.264 4:2:0 needs.
 WIDTH, HEIGHT = 800, 832
+CAPTION_H = 160  # caption band above the picture (4 lines); the player's controls cover the bottom instead
 HEADER_H = 52
 IMAGE_H = 548
 CAPTION_SIZE = 30
@@ -143,20 +144,23 @@ def draw_frame(image: Image.Image, state_label: str, index: int, stage: Stage) -
     frame = Image.new("RGB", (WIDTH, HEIGHT), "white")
     draw = ImageDraw.Draw(frame)
     head = load_font(HEADER_SIZE, bold=True)
-    draw.text((16, 10), f"{index + 1} of {len(STAGES)}: {stage.title}", fill="black", font=head)
+    draw.text((16, CAPTION_H + 10), f"{index + 1} of {len(STAGES)}: {stage.title}", fill="black", font=head)
     # Progress bar: filled to this stage, with a dark outline so it does not rely on colour.
-    bar_y = HEADER_H - 8
+    bar_y = CAPTION_H + HEADER_H - 8
     draw.rectangle((0, bar_y, WIDTH - 1, bar_y + 5), outline="black", fill="white")
     draw.rectangle((0, bar_y, round(WIDTH * (index + 1) / len(STAGES)), bar_y + 5), fill="black")
-    frame.paste(fit_image(image, (WIDTH, IMAGE_H)), (0, HEADER_H))
+    top = CAPTION_H + HEADER_H
+    frame.paste(fit_image(image, (WIDTH, IMAGE_H)), (0, top))
     badge_font = load_font(26, bold=True)
     pad = 8
     w = int(badge_font.getlength(state_label)) + 2 * pad
-    draw.rectangle((10, HEADER_H + 10, 10 + w, HEADER_H + 10 + 26 + 2 * pad), fill="white", outline="black", width=2)
-    draw.text((10 + pad, HEADER_H + 10 + pad - 2), state_label, fill="black", font=badge_font)
+    draw.rectangle((10, top + 10, 10 + w, top + 10 + 26 + 2 * pad), fill="white", outline="black", width=2)
+    draw.text((10 + pad, top + 10 + pad - 2), state_label, fill="black", font=badge_font)
     cap_font = load_font(CAPTION_SIZE)
-    y = HEADER_H + IMAGE_H + 10
-    for line in wrap(stage.caption, cap_font, WIDTH - 32):
+    lines = wrap(stage.caption, cap_font, WIDTH - 32)
+    assert len(lines) <= 4, stage.caption
+    y = 8
+    for line in lines:
         draw.text((16, y), line, fill="black", font=cap_font)
         y += CAPTION_SIZE + 6
     return frame

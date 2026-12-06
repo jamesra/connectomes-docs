@@ -49,13 +49,14 @@ CONTROL, MAPPED = "0693", "0694"
 DOWNSAMPLE = 16
 #: Downsample of the images in the close-up at the end.
 FINE_DOWNSAMPLE = 8
-#: The last ~80 px stay blank: the player's controls cover them.
+#: The caption band is on top; the last ~80 px stay blank: the player's controls cover them.
 HEIGHT = 1100
 #: Pixel layout (from the top) of the 800 x HEIGHT frame.
-IMG_TOP, IMG_SIZE = 56, 500
-LEGEND_Y = 568
-PLOT_TOP, PLOT_H = 624, 180
-CAPTION_TOP = 896
+TOP = 128  # caption band above the header: three lines (``wrap`` asserts it); the x label must clear the controls
+IMG_TOP, IMG_SIZE = TOP + 56, 500
+LEGEND_Y = TOP + 568
+PLOT_TOP, PLOT_H = TOP + 624, 180
+CAPTION_TOP = 8
 #: Side of the close-up at the end, in pixels of the downsample-16 image (about 70 µm of RC2 tissue).
 ZOOM_SIZE = 200
 
@@ -73,7 +74,9 @@ ALTS = {
 
 def wrap(text: str) -> str:
     """Wrap a caption to the frame width at ``CAPTION_PX``."""
-    return "\n".join(textwrap.wrap(text, 46))
+    lines = textwrap.wrap(text, 46)
+    assert len(lines) <= 3, text
+    return "\n".join(lines)
 
 
 def band(img: NDArray) -> NDArray[np.float32]:
@@ -165,7 +168,7 @@ def main() -> None:
     def box(left: float, top: float, w: float, h: float) -> list[float]:
         return [left / W, 1 - (top + h) / H, w / W, h / H]
 
-    fig.text(16 / W, 1 - 12 / H, "Brute force: turn section 694 to fit 693", va="top", ha="left",
+    fig.text(16 / W, 1 - (TOP + 12) / H, "Brute force: turn section 694 to fit 693", va="top", ha="left",
              fontsize=ac.px_to_pt(ac.HEADER_PX), fontweight="bold")
     ax_img = fig.add_axes(box((W - IMG_SIZE) / 2, IMG_TOP, IMG_SIZE, IMG_SIZE))
     ax_img.set_axis_off()
