@@ -19,12 +19,13 @@ mutation, benchmarks) do not apply to page-only changes.
    marked as in [docs.md](docs.md) (Examples run in the build); CI runs it too.
 5. **Style (docs.md):** one-line summary first; short, literal sentences; numbered steps with copy-paste commands;
    names capitalized (Nornir, Viking, Pyre); one source of truth (link, don't restate); no hand-kept counts.
-6. **Readable:** every page with a diagram, figure or table wider than text is screenshotted with headless Edge at
-   1280 and 420 px and looked at. Desktop: `$EDGE --headless=new --disable-gpu --virtual-time-budget=8000
-   --window-size=1280,1300 --screenshot=<png> file:///<built page>`. Phone: headless Edge clips a narrow window's
-   right edge (an artifact), so load the page in a 420 px wide `<iframe>` inside a wider wrapper page and screenshot
-   that. Diagrams top-to-bottom; text in a figure at least body
-   size at 1280 px.
+6. **Readable:** the primary view is an iPad or larger (James, 2026-12-06). Every page with a diagram, figure or
+   table wider than text is screenshotted with headless Edge at 768, 1024 and 1280 px and must read well there:
+   `$EDGE --headless=new --disable-gpu --virtual-time-budget=8000 --window-size=1024,1300 --screenshot=<png>
+   file:///<built page>`. At 420 px (phone) it must only be free of errors: no horizontal overflow, cut-off tables or
+   broken navigation. Headless Edge clips a narrow window's right edge (an artifact), so load the page in a 420 px
+   wide `<iframe>` inside a wider wrapper page and screenshot that. Diagrams top-to-bottom; text in a figure at
+   least body size at 768 px.
 7. **Public-safe:** no secrets, tokens, private hostnames or internal IPs; tissue images only from volumes in
    `source/reference/example-volumes.md`; nobody's personal data in screenshots.
 8. **Accessible:** every image has alt text that says what it shows; every movie has captions and a still image;

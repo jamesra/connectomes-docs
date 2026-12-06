@@ -191,7 +191,7 @@ working path, puts rare options in reference, and names the rough edge plainly. 
 ## 7. Audit (weekly)
 
 Every 7 days (`lastAuditAt`): run every command and example on the umbrella that can run on this host, re-screenshot
-every diagram at 1280 and 420 px, compare what-lives-where with both old sites' toctrees (a page on neither list is a
+every diagram at 768, 1024 and 1280 px (and check 420 px for errors only), compare what-lives-where with both old sites' toctrees (a page on neither list is a
 finding), spot-check five reference pages in the code repos against their code, check the 404 summary and the open
 `termFlags`, and re-run the colour-vision simulation on every figure and movie on the site. Each finding becomes a candidate,
 a `reportedMismatches` entry, or a backlog line. The audit wake itself publishes only fixes it can finish in the time
