@@ -8,7 +8,10 @@ Run with the Nornir venv (it has PyYAML and imageio-ffmpeg; ffmpeg on PATH is us
 
     D:\\src\\git\\nornir\\venv\\pyre314\\Scripts\\python.exe media\\scripts\\viking_clips\\runner.py [clip names]
 
-Environment: ``VIKING_EXE`` overrides the Viking path (default: the Velopack install in %LOCALAPPDATA%\\Viking).
+Viking: ``--viking <path>``, else ``VIKING_EXE``, else Viking Test (``%LOCALAPPDATA%\\VikingTest\\current``), else
+production Viking (``%LOCALAPPDATA%\\Viking\\current``). Installed builds are used only from FileVersion 1.2.157 (the
+first with record mode; older builds open the login window and wait). An explicit ``--viking`` or ``VIKING_EXE`` below
+that version is used with a warning (dev builds). Viking is killed (by PID) when it overruns its timeout.
 Output: ``D:\\Docker\\Data\\connectomes-docs\\media\\viking-clips\\`` unless ``--out`` is given.
 """
 
@@ -32,16 +35,82 @@ DEFAULT_OUT = Path(r"D:\Docker\Data\connectomes-docs\media\viking-clips")
 SCRIPT_REL = "media/scripts/viking_clips/runner.py"
 DATA = "RC1 public volume, anonymous access (Viking --demo --record)"
 OPS = {"open", "section", "pan", "zoom", "hold", "caption"}
-TIMEOUT_SECONDS = 900
+MIN_VERSION = (1, 2, 157)
+# Startup and sign-in, then a budget per rendered frame (Viking waits up to 60 s for one frame's tiles; this is the
+# typical case with margin, not the worst case).
+TIMEOUT_BASE_SECONDS = 180
+TIMEOUT_PER_FRAME_SECONDS = 5
 
 
-def default_viking_exe() -> Path:
-    """Viking.exe from ``VIKING_EXE``, else the per-user Velopack install (``current\\Viking.exe``)."""
-    env = os.environ.get("VIKING_EXE")
-    if env:
-        return Path(env)
+def file_version(exe: Path) -> tuple[tuple[int, ...], str]:
+    """(FileVersion as ints, ProductVersion string) of a Windows executable; ((), "") if it has none."""
+    import ctypes
+    from ctypes import wintypes
+
+    ver = ctypes.WinDLL("version", use_last_error=True)
+    size = ver.GetFileVersionInfoSizeW(str(exe), None)
+    if not size:
+        return (), ""
+    buf = ctypes.create_string_buffer(size)
+    if not ver.GetFileVersionInfoW(str(exe), 0, size, buf):
+        return (), ""
+    ptr = ctypes.c_void_p()
+    length = wintypes.UINT()
+    numbers: tuple[int, ...] = ()
+    if ver.VerQueryValueW(buf, "\\", ctypes.byref(ptr), ctypes.byref(length)) and length.value:
+        ms, ls = ctypes.cast(ptr, ctypes.POINTER(wintypes.DWORD * 4)).contents[2:4]
+        numbers = (ms >> 16, ms & 0xFFFF, ls >> 16, ls & 0xFFFF)
+    product = ""
+    if ver.VerQueryValueW(buf, "\\VarFileInfo\\Translation", ctypes.byref(ptr), ctypes.byref(length)) and length.value:
+        lang, codepage = ctypes.cast(ptr, ctypes.POINTER(wintypes.WORD * 2)).contents
+        key = f"\\StringFileInfo\\{lang:04x}{codepage:04x}\\ProductVersion"
+        if ver.VerQueryValueW(buf, key, ctypes.byref(ptr), ctypes.byref(length)) and length.value:
+            product = ctypes.wstring_at(ptr.value, length.value).rstrip("\0")
+    return numbers, product
+
+
+def version_text(numbers: tuple[int, ...]) -> str:
+    """``1.2.157.0`` from a version tuple."""
+    return ".".join(str(n) for n in numbers) or "unknown"
+
+
+def choose_viking_exe(explicit: Path | None) -> Path:
+    """The Viking.exe to record with (see the module docstring for the order)."""
+    explicit = explicit or (Path(os.environ["VIKING_EXE"]) if os.environ.get("VIKING_EXE") else None)
+    if explicit is not None:
+        if not explicit.is_file():
+            raise SystemExit(f"Viking not found at {explicit}.")
+        numbers, _ = file_version(explicit)
+        if numbers[:3] < MIN_VERSION:
+            print(f"warning: {explicit} is version {version_text(numbers)}, below "
+                  f"{version_text(MIN_VERSION)}; using it because it was given explicitly", file=sys.stderr)
+        return explicit
     local = Path(os.environ.get("LOCALAPPDATA", ""))
-    return local / "Viking" / "current" / "Viking.exe"
+    tried = []
+    for exe in (local / "VikingTest" / "current" / "Viking.exe", local / "Viking" / "current" / "Viking.exe"):
+        if not exe.is_file():
+            tried.append(f"{exe} (missing)")
+            continue
+        numbers, _ = file_version(exe)
+        if numbers[:3] >= MIN_VERSION:
+            return exe
+        tried.append(f"{exe} ({version_text(numbers)})")
+    raise SystemExit(f"No Viking with record mode (>= {version_text(MIN_VERSION)}) found: " + "; ".join(tried)
+                     + ". Pass --viking <path> or set VIKING_EXE to a dev build.")
+
+
+def frames_rendered(spec: dict[str, Any]) -> int:
+    """Frames Viking renders (a hold renders once and copies the rest), for the timeout."""
+    n = 0
+    for step in spec["steps"]:
+        op = step["op"]
+        if op == "hold":
+            n += 1
+        elif op in ("pan", "zoom"):
+            n += int(step["frames"])
+        elif op == "section":
+            n += abs(int(step["delta"]))
+    return n
 
 
 def find_ffmpeg() -> str:
@@ -62,6 +131,8 @@ def load_spec(path: Path) -> dict[str, Any]:
     for key in ("name", "volume", "fps", "width", "height", "steps"):
         if key not in spec:
             raise SystemExit(f"{path.name}: missing '{key}'")
+    if not str(spec["volume"]).lower().startswith(("https://", "http://")):
+        raise SystemExit(f"{path.name}: 'volume' must be the volume's VikingXML URL")
     for i, step in enumerate(spec["steps"]):
         if step.get("op") not in OPS:
             raise SystemExit(f"{path.name}: step {i} has unknown op {step.get('op')!r}")
@@ -73,23 +144,28 @@ def to_viking_json(spec: dict[str, Any]) -> dict[str, Any]:
     return {k: spec[k] for k in ("name", "volume", "fps", "width", "height", "steps")}
 
 
-def run_viking(exe: Path, clip_json: Path, out_dir: Path) -> None:
-    """Run Viking in record mode; fail clearly if Viking is missing or too old to know ``--record``."""
-    if not exe.is_file():
-        raise SystemExit(f"Viking not found at {exe}. Install Viking or set VIKING_EXE.")
+def run_viking(exe: Path, clip_json: Path, out_dir: Path, timeout: int) -> None:
+    """Run Viking in record mode; kill it (by PID) if it overruns ``timeout`` seconds; fail with its reason."""
     cmd = [str(exe), "--demo", "--record", str(clip_json), "--out", str(out_dir)]
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT_SECONDS)
+        out, err = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired as exc:
-        raise SystemExit(f"Viking did not exit within {TIMEOUT_SECONDS} s for {clip_json.name}") from exc
-    err = (proc.stderr or "") + (proc.stdout or "")
-    if "unknown option" in err.lower() and "record" in err.lower():
-        raise SystemExit(f"{exe} does not support --record yet (needs the Viking build with record mode).")
+        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+        proc.kill()
+        proc.communicate()
+        raise SystemExit(f"Viking (PID {proc.pid}) did not exit within {timeout} s for {clip_json.name}; killed it. "
+                         "A build without record mode opens the login window and waits.") from exc
+    err = (err or "") + (out or "")
+    error_txt = out_dir / "error.txt"
+    if error_txt.is_file():
+        err += "\n" + error_txt.read_text(encoding="utf-8", errors="replace")
     if proc.returncode != 0:
-        raise SystemExit(f"Viking exited {proc.returncode} for {clip_json.name}:\n{err.strip()[-2000:]}")
+        meaning = {2: "bad arguments or clip", 3: "sign-in, volume or step failed"}.get(proc.returncode, "")
+        raise SystemExit(f"Viking exited {proc.returncode} ({meaning}) for {clip_json.name}:\n{err.strip()[-2000:]}")
     if not (out_dir / "steps.json").is_file() or not (out_dir / "frames" / "frame_000001.png").is_file():
         raise SystemExit(f"Viking exited 0 but wrote no frames or steps.json in {out_dir}. "
-                         "Old Viking builds ignore unknown options: check the build has --record.")
+                         "Check the build has record mode.")
 
 
 def timestamp(seconds: float) -> str:
@@ -118,10 +194,12 @@ def encode(ffmpeg: str, frames_dir: Path, fps: int, out: Path, name: str) -> dic
     """Encode frames to WebM, MP4 and a poster PNG (the last frame); return the paths."""
     pattern = str(frames_dir / "frame_%06d.png")
     base = [ffmpeg, "-y", "-loglevel", "error", "-framerate", str(fps), "-i", pattern]
+    # Capped near 2.2 Mbit/s so a 10 s clip stays under about 3 MB; labels and membranes stay legible at 420 px.
     jobs = {
-        "webm": [*base, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "34", "-row-mt", "1", "-an", "-pix_fmt", "yuv420p"],
-        "mp4": [*base, "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-movflags", "+faststart", "-an",
-                "-pix_fmt", "yuv420p"],
+        "webm": [*base, "-c:v", "libvpx-vp9", "-b:v", "2200k", "-crf", "36", "-row-mt", "1", "-an",
+                 "-pix_fmt", "yuv420p"],
+        "mp4": [*base, "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", "2200k", "-bufsize", "4400k",
+                "-movflags", "+faststart", "-an", "-pix_fmt", "yuv420p"],
     }
     paths: dict[str, Path] = {}
     for ext, cmd in jobs.items():
@@ -143,7 +221,8 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def manifest_entries(spec: dict[str, Any], paths: dict[str, Path], clip_yaml: Path) -> dict[str, dict[str, Any]]:
+def manifest_entries(spec: dict[str, Any], paths: dict[str, Path], clip_yaml: Path,
+                     viking: dict[str, str]) -> dict[str, dict[str, Any]]:
     """Entries in the shape of media/manifest.json, keyed ``viking-clips/<file>``."""
     alt = spec.get("alt", spec.get("title", spec["name"]))
     kinds = {"webm": " (VP9 WebM)", "mp4": " (H.264 MP4)", "still": " Last frame of the clip.",
@@ -151,7 +230,7 @@ def manifest_entries(spec: dict[str, Any], paths: dict[str, Path], clip_yaml: Pa
     return {
         f"viking-clips/{p.name}": {
             "script": SCRIPT_REL,
-            "inputs": [{"path": str(clip_yaml), "sha256": sha256(clip_yaml)}],
+            "inputs": [{"path": str(clip_yaml), "sha256": sha256(clip_yaml)}, viking],
             "output_sha256": sha256(p),
             "data": DATA,
             "alt": "Movie with captions: " + alt + kinds[kind] if kind in ("webm", "mp4") else alt + kinds[kind],
@@ -161,8 +240,9 @@ def manifest_entries(spec: dict[str, Any], paths: dict[str, Path], clip_yaml: Pa
     }
 
 
-def record_clip(clip_yaml: Path, exe: Path, out_root: Path, work_root: Path, ffmpeg: str) -> dict[str, dict[str, Any]]:
-    """Convert, record, encode one clip; return its manifest entries."""
+def record_clip(clip_yaml: Path, exe: Path, out_root: Path, work_root: Path, ffmpeg: str,
+                viking: dict[str, str]) -> dict[str, dict[str, Any]]:
+    """Convert, record, encode one clip; return its manifest entries. The frames stay in the work folder to check."""
     spec = load_spec(clip_yaml)
     name = spec["name"]
     work = work_root / name
@@ -171,7 +251,8 @@ def record_clip(clip_yaml: Path, exe: Path, out_root: Path, work_root: Path, ffm
     work.mkdir(parents=True)
     clip_json = work / f"{name}.json"
     clip_json.write_text(json.dumps(to_viking_json(spec), indent=2), encoding="utf-8")
-    run_viking(exe, clip_json, work)
+    timeout = TIMEOUT_BASE_SECONDS + TIMEOUT_PER_FRAME_SECONDS * frames_rendered(spec)
+    run_viking(exe, clip_json, work, timeout)
     steps = json.loads((work / "steps.json").read_text(encoding="utf-8"))
     frames_dir = work / "frames"
     frame_count = len(list(frames_dir.glob("frame_*.png")))
@@ -180,8 +261,7 @@ def record_clip(clip_yaml: Path, exe: Path, out_root: Path, work_root: Path, ffm
     vtt = out_root / f"{name}.vtt"
     vtt.write_text(build_vtt(steps, int(spec["fps"]), frame_count), encoding="utf-8", newline="\n")
     paths["vtt"] = vtt
-    shutil.rmtree(work)
-    return manifest_entries(spec, paths, clip_yaml)
+    return manifest_entries(spec, paths, clip_yaml, viking)
 
 
 def main() -> None:
@@ -190,7 +270,8 @@ def main() -> None:
     p.add_argument("clips", nargs="*", help="clip names (default: all in clips/)")
     p.add_argument("--out", type=Path, default=DEFAULT_OUT)
     p.add_argument("--work", type=Path, default=Path(os.environ.get("TEMP", ".")) / "viking-clips-work")
-    p.add_argument("--viking", type=Path, default=None, help="Viking.exe (default: $VIKING_EXE or the install)")
+    p.add_argument("--viking", type=Path, default=None, help="Viking.exe (default: $VIKING_EXE, then Viking Test, then Viking, "
+                   "installed builds only from 1.2.157)")
     p.add_argument("--manifest-snippet", type=Path, default=None, help="also write the entries to this JSON file")
     args = p.parse_args()
 
@@ -200,12 +281,16 @@ def main() -> None:
         missing = set(args.clips) - {y.stem for y in yamls}
         if missing:
             raise SystemExit(f"no such clip: {', '.join(sorted(missing))}")
-    exe = args.viking or default_viking_exe()
+    exe = choose_viking_exe(args.viking)
+    numbers, product = file_version(exe)
+    commit = product.partition("+")[2][:8]
+    viking = {"path": str(exe), "version": version_text(numbers), "commit": commit}
+    print(f"Viking {viking['version']} ({commit or 'commit unknown'}) at {exe}", file=sys.stderr)
     ffmpeg = find_ffmpeg()
     entries: dict[str, dict[str, Any]] = {}
     for y in yamls:
         print(f"recording {y.stem} ...", file=sys.stderr)
-        entries.update(record_clip(y, exe, args.out, args.work, ffmpeg))
+        entries.update(record_clip(y, exe, args.out, args.work, ffmpeg, viking))
     text = json.dumps(entries, indent=2)
     if args.manifest_snippet:
         args.manifest_snippet.write_text(text + "\n", encoding="utf-8")

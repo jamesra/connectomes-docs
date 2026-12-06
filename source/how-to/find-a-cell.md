@@ -1,0 +1,51 @@
+---
+page-kind: how-to
+sources:
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/StructureLocations/StructureGoTo.cs
+  - Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/GoToActionForm.xaml*
+---
+
+# Find a cell by its number
+
+How to jump to a cell, or any other {term}`structure`, when you know its number, and to one {term}`location` when you
+know the location's number.
+
+Structure and location numbers belong to one volume: number 180 in RC1 is a different structure, or none, in another
+volume. Open the right volume first ([Connect to a volume](connect-to-a-volume.md)).
+
+## Go to a structure
+
+1. Click once on the section near where you want to look. Viking goes to the structure's location nearest the last
+   place you clicked, counting the distance across sections too.
+2. Press **F11**, or choose **Annotation → Goto Structure**. The **Enter Structure ID** box opens at the top right of
+   the viewer.
+3. Type the structure number, for example `180`. **Go** and **OK** become available once Viking finds that number in
+   the volume.
+4. Press Enter or click **Go** to jump there and keep the box open for the next number. Click **OK** to jump and close
+   it.
+
+What you'll see (9.5 s, captioned, no sound):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/find-a-cell-still.png">
+  <source src="../_static/figures/viking-clips/find-a-cell.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/find-a-cell.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/find-a-cell.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: the view starts on a crowd of labelled cell bodies in another part of RC1, jumps to cell 180 (labelled
+"C 180", type CBb6), then pans right to its neighbour, cell 179.
+
+## Go to a location
+
+1. Press **F12**, or choose **Annotation → Goto Location**. The **Enter Location ID** box opens.
+2. Type the location number and press Enter or click **Go**. Viking opens that location's section and centres on it.
+
+## See a structure's details without moving
+
+**Annotation → Open Structure** asks for a structure number and opens its properties window without moving the
+view. If the number is not in this volume, Viking says "Structure not found".

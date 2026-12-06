@@ -1,18 +1,20 @@
-# Go to a structure: viking://open?location=<id> is what Go To Structure does for a structure's first location.
+# Go to a structure: Goto Structure (F11) goes to the structure's location nearest the last click; the clip opens
+# that location (5520, structure 180) directly.
+# 24 fps: 48 + 60 + 96 + 24 = 228 frames, 9.5 s.
 name: find-a-cell
 title: Find a cell
-volume: RC1
-fps: 30
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
 width: 1280
 height: 720
-alt: Viking jumping from an overview of RC1 to cell 180 using its location, then panning along the cell.
+alt: Viking jumping from another part of RC1 to cell 180 using its location, then panning right to its neighbour, cell 179.
 steps:
-  - {op: open, x: 64047, y: 51000, z: 3, ds: 32}
-  - {op: caption, text: "Start from an overview"}
-  - {op: hold, frames: 45}
+  - {op: open, x: 50000, y: 51000, z: 3, ds: 16}
+  - {op: caption, text: "Start somewhere else in RC1"}
+  - {op: hold, frames: 48}
   - {op: caption, text: "Go to structure 180"}
-  - {op: open, location_id: 5520}
+  - {op: open, location_id: 5520, ds: 4}
   - {op: hold, frames: 60}
-  - {op: caption, text: "Pan along the cell"}
-  - {op: pan, dx: 600, dy: 0, frames: 90}
-  - {op: hold, frames: 30}
+  - {op: caption, text: "Pan to the neighbouring cells"}
+  - {op: pan, dx: 1600, dy: 0, frames: 96}
+  - {op: hold, frames: 24}

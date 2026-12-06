@@ -87,6 +87,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | What the Nornir TEM pipeline does to the images | [Nornir TEM pipeline](../explanation/nornir-tem-pipeline.md) | new |
 | C4 context and containers | [Architecture](../explanation/architecture/index.md) | new |
 | Connect to a volume | [Connect to a volume](../how-to/connect-to-a-volume.md) | new |
+| Find a cell by its number | [Find a cell](../how-to/find-a-cell.md) | new |
 | Pen Mode and segmentation | [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |

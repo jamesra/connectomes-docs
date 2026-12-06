@@ -49,6 +49,38 @@ You need an account to annotate. Ask in the lab's Slack for one, or for a passwo
    segmentation. You can change it later with **Annotation → Select Segmentation Service…**.
 6. A small window shows the download of the volume's section transforms, then the main window opens.
 
+### What you'll see
+
+Viking opens RC1 at one location of a labelled cell and zooms in (10 s, captioned, no sound):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/open-rc1-still.png">
+  <source src="../_static/figures/viking-clips/open-rc1.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/open-rc1.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/open-rc1.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: the view opens on a field of cell bodies in RC1, each traced cell filled with a colour and labelled
+with its structure number ("C 180"). It zooms in on cell 180 until the membranes around it and the texture of its
+nucleus are visible.
+
+Press + and - (or the mouse's back and forward buttons) to move between sections at the same place (10 s):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/move-between-sections-still.png">
+  <source src="../_static/figures/viking-clips/move-between-sections.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/move-between-sections.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/move-between-sections.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: Viking steps up through seven serial sections of RC1, one per second, at the same place. The section
+number on the left counts up. Cell 180 is outlined on some sections; on the others a ring marks where it continues,
+and the neighbouring cells change shape from section to section.
+
 ## Open a volume from its address (custom endpoint)
 
 Use this for a volume that is not in **Available Volumes**, for example a test copy or a volume on another server.

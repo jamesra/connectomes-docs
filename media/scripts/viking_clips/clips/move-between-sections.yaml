@@ -1,18 +1,30 @@
-# Step through serial sections at the same place, then back.
+# Step up through serial sections at the same place, one second per section.
+# A section step writes one frame per section passed, so each step is followed by a hold.
+# Only upward: a section revisited on the way back drew without its neighbours' annotations (Viking 1.2.157).
+# 24 fps: 48 + 7 x 24 + 24 = 240 frames, 10 s.
 name: move-between-sections
 title: Move between sections
-volume: RC1
-fps: 30
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
 width: 1280
 height: 720
-alt: Viking stepping through five serial sections of RC1 at the same place; the cell outline shifts as the tissue changes from section to section.
+alt: Viking stepping up through seven serial sections of RC1 at the same place. Cell 180 is outlined on some sections; on the others a ring marks where it continues, and the neighbouring cells change shape from section to section.
 steps:
   - {op: open, x: 64047, y: 51000, z: 3, ds: 4}
   - {op: caption, text: "Each section is a 70 nm slice of tissue"}
-  - {op: hold, frames: 45}
-  - {op: caption, text: "Step to the next section"}
-  - {op: section, delta: 4}
-  - {op: hold, frames: 30}
-  - {op: caption, text: "Step back"}
-  - {op: section, delta: -4}
-  - {op: hold, frames: 30}
+  - {op: hold, frames: 48}
+  - {op: caption, text: "Step up one section at a time"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 23}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 23}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 23}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 23}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 23}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 23}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 47}
