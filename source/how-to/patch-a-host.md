@@ -162,4 +162,5 @@ Tell the owners from step 2 that the appliance is back. They start their builds 
 ([Run the TEM scripts](run-the-tem-scripts.md)).
 
 Patching the images themselves (a security fix in nginx or a base image) is a different task: pull and recreate the
-stack, as in [Deploy and update stacks](deploy-and-update-stacks.md), then check the version inside the container.
+stack and check the version inside the container: [apply a security fix to a container
+image](apply-a-security-fix-to-a-container-image.md).

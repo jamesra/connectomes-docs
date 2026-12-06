@@ -18,6 +18,10 @@ sources:
   - "Viking-Net4.8:Clients/WebAnnotationWPFControls/MockData/MockData.cs"
   - "Papers:19855814.pdf (Anderson et al. 2009, PLoS Biology)"
   - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision)"
+  - "Viking:Servers/IdentityServer/DevTest/Config.cs"
+  - "Viking:.cursor/skills/deploy-iis-services/SKILL.md"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (Pipeline, PythonCall, NoDelete)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (status tag keys)"
 ---
 
 # Glossary
@@ -155,6 +159,15 @@ image set
 
   Also called: assembled or stitched image; overview image.
 
+locked
+lock
+  A mark (`Locked="1"` in {term}`VolumeData.xml`) on a section's {term}`transform` (mosaic) or {term}`filter` that
+  stops Nornir from deleting or rebuilding it when its inputs change. Lock a mosaic that annotations were traced on
+  before rebuilding around it. Set with `SetMosaicLock`, `SetTransformLock` and `SetFilterLock`; see
+  [Lock and no-delete pipelines](nornir-locks-and-no-delete.md).
+
+  Also called: frozen or pinned alignment.
+
 mask
   A 1-bit image that marks which pixels of an assembled section hold tissue (covered by tiles) and which are empty.
   `Assemble` writes it into a `Mask` filter beside each assembled image, and every slice-to-slice registration uses
@@ -167,6 +180,19 @@ mosaic
   made from it is also called the mosaic.
 
   Also called: montage (SerialEM, IMOD, TrakEM2); stitched image (general image processing).
+
+no-delete
+  A `nornir-build` run that deletes nothing: each output it would clean is logged and kept. Set per run with the
+  global flag `-no-delete`, or always for one pipeline with `NoDelete="True"` in `Pipelines.xml`. It is not a dry run:
+  stages still run and create missing outputs. See
+  [Lock and no-delete pipelines](nornir-locks-and-no-delete.md).
+
+pipeline
+  One `nornir-build` command, defined as a `<Pipeline>` element in Nornir's `Pipelines.xml`, such as `Prune`,
+  `Assemble` or `SetMosaicLock`. Its arguments are the command's options; its body walks the volume tree and runs
+  {term}`stage`s. See [Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md).
+
+  Also called: workflow, task.
 
 prune
   Drop tiles with too little texture to align from a mosaic transform before tile registration. The images are kept;
@@ -199,6 +225,14 @@ slice-to-volume transform
   to the {term}`center section`. The `SliceToVolume` pipeline builds it.
 
   Also called: global alignment; transform to the aligned stack.
+
+stage
+  One step of a {term}`pipeline`: a `<PythonCall>` element that runs one function from
+  `nornir_buildmanager.operations` on each node the pipeline selects. See
+  [Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md). Not the same as the `Stage` mosaic, the
+  tile positions imported from the microscope.
+
+  Also called: step, task.
 
 StosGroup
   A named set of slice-to-slice (or slice-to-volume) transforms made at one {term}`downsample`, such as `Grid32` or
@@ -277,6 +311,13 @@ gap junction
 
   Also called: electrical synapse.
 
+Last Editor
+  A column in Viking's structure lists: the user who last saved any change to that structure or location. With the
+  {term}`status tag`s it shows who is working on a cell. See
+  [Work alongside other annotators](../how-to/work-alongside-other-annotators.md).
+
+  Also called: last modified by.
+
 location
   One shape on one section that marks where a structure is: a circle, a point, a line or an outline (polygon or
   curve). It belongs to one structure and is stored in mosaic space.
@@ -320,6 +361,21 @@ SAM2
 
   Also called: automatic segmentation, auto-segment.
 
+skeleton
+  A cell's {term}`location`s joined by its {term}`location link`s: a tree of points, one or more per section, with no
+  smoothing or resampling. Export it as an {term}`SWC` file with
+  [Get a cell's skeleton in Python](../how-to/get-a-cell-skeleton.md).
+
+  Also called: skeleton or neuron (CATMAID); tree (webKnossos); centerline tracing.
+
+status tag
+  A {term}`tag` that says where a cell stands, set with one key and given your user name as its value:
+  such as `In Progress`, `Check`, `Done` or `Needs Work` (for example `Done: jsmith`). See
+  [Work alongside other annotators](../how-to/work-alongside-other-annotators.md) and
+  [Review a finished cell](../how-to/review-a-finished-cell.md).
+
+  Also called: review state, proofreading status.
+
 structure
   One annotated biological object, such as a cell, a synapse or an organelle. A structure has a
   {term}`structure type`, can have a parent structure (a synapse's parent is the cell it sits on), and is drawn as
@@ -339,6 +395,11 @@ structure type
   links).
 
   Also called: class, label or ontology term.
+
+SWC
+  A plain-text file format for neuron skeletons: one row per point with its number, type, x, y, z, radius and parent
+  row. NEURON, navis and Vaa3D read it. See [Get a cell's skeleton in Python](../how-to/get-a-cell-skeleton.md) and the
+  [SWC specification](https://swc-specification.readthedocs.io/).
 
 tag
   A name and an optional value attached to a {term}`structure` or a {term}`location`, drawn as `Name: Value` (for
@@ -407,6 +468,13 @@ prompt
   Viking a circle, painted strokes or a polygon becomes the prompt. See
   [How automatic segmentation works](../explanation/automatic-segmentation.md).
 
+segmentation service
+  One segmentation server running one {term}`SAM2` model, which Viking sends circles and paint to for proposed
+  outlines. Your account may use the services your volume's administrator grants. See
+  [Choose a segmentation service and model in Viking](../how-to/choose-a-segmentation-service.md).
+
+  Also called: segmentation server, inference server.
+
 training set
   The images and masks exported from the annotation database to train a model, named `v<SET>` (`v4.1` is a
   re-export with the same rules). A changed export recipe is a new set number. See
@@ -416,24 +484,103 @@ training set
 ## Servers and source code
 
 ```{glossary}
+correction set
+section-correction map
+  For one volume and one {term}`StosGroup`, how far points still sit from the consensus of the neighbouring sections
+  after registration, stored as a sparse grid of offsets in volume nanometres. The section-correction service
+  (`viking-corrections`) builds them from the annotations without changing them, and Viking uses them to straighten
+  cells across sections. See
+  [Operate the section-correction service](../how-to/operate-the-section-correction-service.md).
+
+  Also called: residual field, correction map.
+
 DBVersion step
   One numbered schema upgrade of an annotation database, written in Viking's `CreateUpdateDatabase.sql`. The
   database owner applies each step; operators do not.
   See [Back up the server data](../how-to/back-up-the-server-data.md).
 
+DevTest Identity
+  A small Identity server for tests (`Servers/IdentityServer/DevTest`, container `identity-devtest`) with one test
+  user and the test clients, all in memory. The {term}`test stack`'s annotation server accepts only its tokens. See
+  [Run the servers locally](../how-to/run-the-servers-locally.md); to debug the real Identity, see
+  [Debug the Identity server locally](../how-to/debug-the-identity-server-locally.md).
+
+digest
+  The `sha256:...` hash that names one container image exactly. A tag can move to a new image; a digest cannot. See
+  [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md).
+
+  Also called: image ID (for the local image), content hash.
+
+IIS services
+  The services that still run on Windows IIS rather than Docker: OData, Export and the WCF annotation server. All
+  volumes run one shared copy of each. See
+  [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md).
+
+  Also called: legacy services, `viking-iis`.
+
+image tag
+SHA tag
+  The name after the `:` in a container image reference, such as `:latest`. A floating tag (`latest`, `cupy`) moves
+  on every push; a versioned tag stays put. Viking and segmentation images get the first 8 characters of their build
+  commit as their versioned tag (the SHA tag). See
+  [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md) and
+  [Roll back an image](../how-to/roll-back-an-image.md).
+
+migration
+  One Entity Framework schema change to a database, applied in order. Identity applies the ones its databases lack
+  each time its container starts, and some delete rows; a rollback then needs the database backup. See
+  [Update the Identity server safely](../how-to/update-the-identity-server-safely.md). Annotation databases use
+  {term}`DBVersion step`s instead.
+
+  Also called: schema migration.
+
 Net4.8
 dev
   The two branches of the Viking repository. `Net4.8` holds the Viking client people install (WCF), VikingAU and the
   WCF annotation server, in .NET Framework 4.8; `dev` holds the gRPC servers, Docker files and the gRPC clients, in
-  .NET 10. See [Build and test from source](../how-to/build-and-test-from-source.md).
+  .NET 9 and 10. See [Build and test from source](../how-to/build-and-test-from-source.md).
 
 submodule pointer
   The commit of a submodule's repository that the parent repository records. After you commit inside a submodule,
   commit the new pointer in the parent too. `git submodule status` shows `+` where they differ. See
   [Build and test from source](../how-to/build-and-test-from-source.md).
 
+test stack
+  The throwaway annotation server, SQL Server (database `AnnotationTest`) and {term}`DevTest Identity` that
+  `Start-AnnotationTestStack.ps1` starts in Docker on your machine, rebuilt from the same data each run. Integration
+  tests refuse to run against anything else. See [Run the servers locally](../how-to/run-the-servers-locally.md).
+
 VikingAU
   Viking's command-line tool for bulk annotation maintenance, such as recomputing the stored volume positions
   (`update-positions`) after a registration improves. See
   [Annotation data model](../explanation/annotation-data-model.md).
+```
+
+## The retina
+
+Layer names as the RC1 pages use them. For the anatomy, see [Webvision](https://www.webvision.pitt.edu/).
+
+```{glossary}
+GCL
+ganglion cell layer
+  The innermost cell layer of the retina, holding the ganglion cells (whose axons form the optic nerve) and displaced
+  amacrine cells. It lies below the {term}`IPL`.
+
+INL
+inner nuclear layer
+  The cell layer that holds the cell bodies of bipolar, amacrine, horizontal and Müller cells. It lies above the
+  {term}`IPL`; a soma in the INL has a negative {term}`IPL depth`.
+
+IPL
+inner plexiform layer
+  The synaptic layer between the {term}`INL` and the {term}`GCL`, where bipolar, amacrine and ganglion cells connect.
+
+IPL depth
+stratification
+  Where in the {term}`IPL` a process or synapse lies: 0 at the INL/IPL border, 1 at the IPL/GCL border. Cells of one
+  class branch at a typical depth (they stratify there); OFF pathways sit in the outer part (below 0.5) and ON
+  pathways in the inner part. In RC1 the borders are marked with the structure types `INL-IPL Boundary` and
+  `IPL-GCL Boundary`. See [Place cells by depth in the retina](../how-to/place-cells-by-depth-in-the-retina.md).
+
+  Also called: stratification depth, IPL percentage (0 to 100 %).
 ```

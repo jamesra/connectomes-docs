@@ -38,7 +38,9 @@ For people who build volumes with Nornir and run the servers.
    [operate the section-correction service](../how-to/operate-the-section-correction-service.md).
    [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md) and
    [update the Identity server safely](../how-to/update-the-identity-server-safely.md);
-   [patch the OS, Docker or NVIDIA driver](../how-to/patch-a-host.md).
+   [patch the OS, Docker or NVIDIA driver](../how-to/patch-a-host.md);
+   [apply a security fix to a container image](../how-to/apply-a-security-fix-to-a-container-image.md);
+   [change a NAS address or SMB encryption](../how-to/change-a-nas-address-or-smb-encryption.md) on a build host.
 9. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md),
    [manage users and permissions](../how-to/manage-users-and-permissions.md) and
    [back up the server data](../how-to/back-up-the-server-data.md), then [test a restore](../how-to/test-a-restore.md).

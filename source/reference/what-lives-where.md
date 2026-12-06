@@ -157,6 +157,10 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Per-section contrast and prune cutoff | [Change contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md) | new |
 | Backing up and restoring one section | [Back up and restore a section](../how-to/back-up-and-restore-a-section.md) | new |
 | Adopting an old Viking-layout volume | [Adopt an old Viking volume](../how-to/adopt-an-old-viking-volume.md) | new |
+| Debugging the Identity server and management site locally | [Debug the Identity server locally](../how-to/debug-the-identity-server-locally.md) | new |
+| How the IIS services are deployed (Debug/Release, test apps, redirects, rollback) | [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md) | new |
+| NAS address or SMB encryption on a build host | [Change a NAS address or SMB encryption](../how-to/change-a-nas-address-or-smb-encryption.md) | new |
+| Security fix to a container image | [Apply a security fix to a container image](../how-to/apply-a-security-fix-to-a-container-image.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

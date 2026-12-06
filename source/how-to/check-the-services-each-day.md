@@ -8,6 +8,7 @@ sources:
   - Viking:Servers/proxy/docker-compose.yml
   - Viking:Servers/proxy/templates/http.conf.template
   - Viking:Servers/IdentityServer/docker-compose-all.yml
+  - Viking:.cursor/skills/deploy-identity-server/SKILL.md
   - Viking:Servers/IdentityServer/scripts/wait-for-sql.sh
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Program.cs
   - Viking:Servers/GrpcAnnotationService/Startup.cs
@@ -24,8 +25,8 @@ sources:
 
 # Check the services each day
 
-A five-minute check, from the dev box, that every server host is up, every service answers, the certificate is not
-about to expire and no log is filling with errors.
+A five-minute check, from the dev box, that every server host and the working Identity are up, every service
+answers, no certificate is about to expire and no log is filling with errors.
 
 Annotators notice a dead service only when Viking fails in front of them. This check finds it first. Every command
 runs on the dev box in PowerShell 7; each option is in [stack.ps1 commands](../reference/stack-commands.md).
@@ -71,7 +72,7 @@ What each health check asks:
 | Stack | Health URL (checked by `status`) | Normal answer | Container health check |
 |---|---|---|---|
 | `viking-proxy` | `http://127.0.0.1/healthz` on the web host | `200`, body `ok` | Same URL |
-| `viking-identity` | `https://<identity host>/.well-known/openid-configuration` | `200`, JSON | A script in the image |
+| `viking-identity` | `https://<identity host>/.well-known/openid-configuration` | `200`, JSON | A script in the image. This stack is a placeholder for network tests; the working Identity is checked below. |
 | `viking-annotation` | `https://<annotation host>/` | `200`, `Communication with gRPC endpoints must be made through a gRPC client. ...` | none |
 | `viking-corrections` | `https://<corrections host>/` | `200`, the same sentence | none |
 | `viking-iis` | `https://websvc.<domain>/` | below 500 | IIS |
@@ -81,13 +82,30 @@ What each health check asks:
 `status` runs on the host itself, so a green line does not prove the service is reachable from outside.
 Step 4 checks that.
 
+### The working Identity
+
+The Identity annotators sign in to, `identity.codepharm.net`, is not a `stack.ps1` stack: it runs in Docker Desktop on
+a workstation ([Update the Identity server safely](update-the-identity-server-safely.md), "Which Identity"). On that
+workstation:
+
+% check: skip runs on the workstation that hosts Identity
+```powershell
+docker ps --filter name=identity --format '{{.Names}} {{.Status}}'
+Invoke-WebRequest https://identity.codepharm.net:5001/.well-known/openid-configuration -UseBasicParsing | Select-Object StatusCode
+docker exec identity-certbot-renewer certbot certificates
+```
+
+Normal: `identityserver-identity-all-services-1` is `Up ... (healthy)` and `identity-certbot-renewer` is `Up`; the
+discovery document answers `200`; the certificate line reads `VALID: <n> days` with 30 days or more. The renewer
+renews it by itself; under 30 days, read the renewer's log (step 3).
+
 ## 3. Read the logs for errors
 
 `stack.ps1 <stack> logs` shows a container's console output (`-Tail 200` by default, `-Follow` to watch). Scan
 the last day of each stack on its host:
 
 ```powershell
-stack.ps1 viking-identity logs -Target web -Tail 500
+stack.ps1 viking-corrections logs -Target web -Tail 500
 ```
 
 Where each service writes:
@@ -96,7 +114,9 @@ Where each service writes:
 |---|---|---|
 | `viking-proxy` | nginx access and error lines | none |
 | `viking-certs` | `[viking-certs] ...` lines: each renewal cycle | `<root>/Logs/viking-certs/letsencrypt.log` (certbot's own log) |
-| `viking-identity` | `wait-for-sql.sh`, then the three processes | `<root>/Logs/viking-identity/identity-server/`, `identity-webapi/`, `identity-standalone/`: one JSON file per day |
+| Working Identity (workstation) | `docker logs --tail 500 identityserver-identity-all-services-1` | `D:\src\git\Viking\Servers\IdentityServer\logs\identity-server\`, `identity-webapi\`, `identity-standalone\`: one JSON file per day |
+| Its certificate renewer | `docker logs --tail 50 identity-certbot-renewer` | inside the container: `/var/log/letsencrypt/letsencrypt.log` |
+| `viking-identity` (placeholder) | `wait-for-sql.sh`, then the three processes | `<root>/Logs/viking-identity/identity-server/`, `identity-webapi/`, `identity-standalone/`: one JSON file per day |
 | `viking-annotation` | ASP.NET Core log | none |
 | `viking-corrections` | ASP.NET Core log, including each rebuild | none |
 | `viking-segmentation` | Python log, one line per request | none; `-Service segmentation-<prefix>` for a model row |
@@ -107,7 +127,7 @@ Normal lines to expect, and the ones that need action:
 | Stack | Normal | Needs action |
 |---|---|---|
 | `viking-certs` | `Certificate unchanged.`; after a renewal `Published <name> to ...` and `Restarting <container> to load the new certificate.` | `certbot failed; details in /var/log/letsencrypt/letsencrypt.log (STACK_LOGS_DIR on the host).` then `Cycle failed; retrying in <n> minutes.` |
-| `viking-identity` | `SQL Server is ready at <host>:<port>; settling ...` once per start | `ERROR: Timed out after <n>s waiting for SQL Server at <host>:<port>`: SQL Server down or unreachable. |
+| Identity (both) | `SQL Server is ready at <host>:<port>; settling ...` once per start | `ERROR: Timed out after <n>s waiting for SQL Server at <host>:<port>`: SQL Server down or unreachable. `Deleting IdentityServer signing key <kid> ...`: see [Update the Identity server safely](update-the-identity-server-safely.md), Troubleshooting. |
 | `viking-corrections` | `Rebuilding corrections for <database> / <StosGroup> ...` after annotation edits | `Section-correction rebuild failed for ...`, `Scheduled section-correction rebuild failed.`, `Skipping <database>: no annotation SQL mapping and no OData endpoint.`, `Identity assignments unavailable (attempt ...)` |
 | `viking-segmentation` | `Using device: cuda`, `Server started, TLS gRPC on ...`, `Switched to compiled image encoder` | `Using device: cpu` (no GPU in the container), `CUDA context lost (...); exiting so Docker can restart the process` more than once a day, `Cannot start: ...`, `Background image-encoder compile failed; staying on eager` |
 
@@ -118,8 +138,8 @@ Segmentation problems in detail: [Operate the segmentation server](operate-the-s
 The checks above run on the hosts. Annotators connect from anywhere, so once a day open, from a machine off the
 campus network (a phone on mobile data works):
 
-1. `https://<identity host>/.well-known/openid-configuration`: JSON.
-2. `https://<identity host>/manage/`: the sign-in page.
+1. `https://identity.codepharm.net:5001/.well-known/openid-configuration`: JSON.
+2. `https://identity.codepharm.net:4001/`: the management site.
 3. `https://websvc.<domain>/<volume>/OData/`: the OData service document of one volume.
 
 Then open one volume in Viking and move a few sections ([Connect to a volume](connect-to-a-volume.md)): this is

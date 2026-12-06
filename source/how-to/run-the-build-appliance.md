@@ -98,7 +98,7 @@ The container mounts the shares itself; the host does not. On the build host:
 
 A share that is offline at start does not stop the container: its mount point becomes an empty read-only folder, so a
 build that uses it fails at once instead of writing inside the container. When the server is back, run
-`stack.ps1 nornir-build restart`.
+`stack.ps1 nornir-build rebuild` at an idle point: the share list is read only when the container is created.
 
 ## 3. Start a build session
 
@@ -166,7 +166,7 @@ Folders a running container mounts are never removed.
 | Message | Cause | Fix |
 |---|---|---|
 | `Missing shared CIFS layout: /srv/docker/Run/nornir-net-mounts/net-mounts/nas-mounts.tsv` | Step 2 not done. | Run `Initialize-DockerHost.ps1` again, then fill in step 2. |
-| `mount-network-shares: /storage4 is OFFLINE; an empty read-only tmpfs is mounted there, ...` | The NAS did not answer on port 445 at start. | Fix the network, then `stack.ps1 nornir-build restart`. |
+| `mount-network-shares: /storage4 is OFFLINE; an empty read-only tmpfs is mounted there, ...` | The NAS did not answer on port 445 at start. | Fix the network, then `stack.ps1 nornir-build rebuild`. |
 | CIFS `mount error(13): Permission denied` | Wrong login in the `.cred` file, a share permission, or `credentials=` names a file that does not exist. | Check the file name and login. |
 | CIFS `mount error(2)` | The `cifs` driver is not loaded in the host (or WSL2) kernel. | Step 1; `grep cifs /proc/filesystems`. |
 | `Read-only file system` while building | The target share was offline at start. | As for `OFFLINE` above. |

@@ -9,6 +9,7 @@ sources:
   - Viking:deploy/examples/example.viking-corrections.run.env
   - Viking:Servers/IdentityServer/docker-compose-all.yml
   - Viking:Servers/IdentityServer/Identity.Configuration/SigningKeyRecovery.cs
+  - Viking:.cursor/skills/deploy-identity-server/SKILL.md
   - Viking:Servers/GrpcAnnotationService/docker-compose.yml
   - Viking:Servers/AnnotationDatabase/dbo/Tables/Structure.sql
   - Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql
@@ -31,18 +32,25 @@ but have not been tried; report what happens to the Docs session so the page can
 ```
 
 You need: a scratch Ubuntu server set up as in [Set up the server hosts, step 2](set-up-server-hosts.md) that users
-cannot reach, the newest web-host archive (`viking-web-<date>.tgz`) and the `.bak` files from the same night.
+cannot reach, the newest web-host archive (`viking-web-<date>.tgz`), the newest Identity archive from the workstation
+that runs Identity (`identity-<stamp>.zip`, made in
+[Update the Identity server safely](update-the-identity-server-safely.md), step 2) and the `.bak` files from the same
+night.
 
-## 1. Check the archive
+The test starts Identity from the web host's `viking-identity` stack on the scratch host. It runs the same image as
+the working Identity on the workstation, so it shows whether the restored databases and keys belong together.
+
+## 1. Check the archives
 
 On the scratch host:
 
 ```bash
-tar -tzf viking-web-<date>.tgz | grep -E 'host.env|run.env|DataProtectionKeys/' | head -n 20
+tar -tzf viking-web-<date>.tgz | grep -E 'host.env|run.env' | head -n 20
+unzip -l identity-<stamp>.zip | grep DataProtectionKeys/
 ```
 
-Expect `Run/_host/host.env`, a `Run/<stack>/<stack>.run.env` for every web stack, and at least one file under
-`Data/viking-identity/DataProtectionKeys/`. No key files there means a restored Identity signs everyone out.
+Expect `Run/_host/host.env` and a `Run/<stack>/<stack>.run.env` for every web stack, then at least one file under
+`DataProtectionKeys/`. No key files there means a restored Identity signs everyone out.
 
 ## 2. Restore the databases on a scratch SQL Server
 
@@ -98,14 +106,21 @@ the backup is old or incomplete.
    sudo tar -xzf viking-web-<date>.tgz -C /srv/docker
    ```
 
-3. **Before starting any stack**, point every run env at the scratch SQL Server. The restored files name the
+3. Put the workstation's data-protection keys where the `viking-identity` stack reads them:
+
+   ```bash
+   sudo unzip -o identity-<stamp>.zip 'DataProtectionKeys/*' -d /srv/docker/Data/viking-identity
+   ```
+
+4. **Before starting any stack**, point every run env at the scratch SQL Server. The restored files name the
    production server and its login, so a stack started now would write to production.
    - `Run/viking-identity/viking-identity.run.env`: `SQL_SERVER_HOST`, `SQL_SERVER_PORT`, `SQL_SERVER_USER`,
-     `SQL_SERVER_PASSWORD`.
+     `SQL_SERVER_PASSWORD`, and `SQL_SERVER_IDENTITY_DB`, `SQL_SERVER_GRANTS_DB` set to the names you restored (the
+     workstation's databases, not the placeholder's).
    - `Run/viking-annotation/viking-annotation.run.env`: `ConnectionStrings__AnnotationConnection`.
    - `Run/viking-corrections/viking-corrections.run.env`: every `AnnotationConnections__<database>` and
      `AnnotationConnectionTemplate`.
-4. In `Run/_host/host.env`, set `NORNIR_DOCKER_HOST_STACKS=viking-identity`, so `all` starts nothing else. Leave
+5. In `Run/_host/host.env`, set `NORNIR_DOCKER_HOST_STACKS=viking-identity`, so `all` starts nothing else. Leave
    `viking-proxy` and `viking-certs` off: the scratch host must not answer the public names or request certificates.
 
 ## 5. Start Identity on the restored data
