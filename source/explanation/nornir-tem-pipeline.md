@@ -8,6 +8,8 @@ sources:
   - "Papers:19855814.pdf (Anderson et al. 2009, PLoS Biology)"
   - "connectomes-docs:media/scripts/nornir_pipeline_figures.py"
   - "connectomes-docs:media/scripts/viking_clips/clips/why-registration-matters.yaml"
+  - "connectomes-docs:media/scripts/viking_clips/clips/why-registration-matters-before.yaml"
+  - "connectomes-docs:media/scripts/before_after.py"
 ---
 
 # What the Nornir TEM pipeline does to the images
@@ -171,8 +173,9 @@ built (left) and both sections in volume space (right). Nornir test data, RC2 se
 
 ### Why registration matters
 
-What registration buys a tracer: stepping through the registered RC1 volume, each cell stays in place and its
-outline changes a little from one section to the next (13 s, captioned, no sound). Watch one cell near the centre.
+What registration buys a tracer: the same 30 RC1 sections stepped through in Viking twice at once, before
+registration (left) and with the volume's registration (right) (13 s, captioned, no sound). Watch one cell near the
+centre of each half.
 
 ```{raw} html
 <video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/why-registration-matters-still.png">
@@ -184,9 +187,12 @@ outline changes a little from one section to the next (13 s, captioned, no sound
 ```
 
 Text version: RC1 sections 122 to 151 shown one after another at the same place in Viking, about three sections a
-second. Cell bodies and processes keep their places; each outline grows, shrinks or splits gradually, so one cell can
-be followed through all 30 sections. If a section were registered wrongly, its cells would jump sideways, and a tracer
-following one process would continue on a different cell's process: a wrong connection in the circuit.
+second, in two halves. Left, "Not registered": Viking draws each section in its own mosaic coordinates, as the
+section was built and before slice-to-slice registration, so the same place in the view shows different tissue in
+each section and a cell cannot be followed. Right, "Registered": the volume's slice-to-volume transforms put every section in one
+space, so cell bodies and processes keep their places and each outline grows, shrinks or splits gradually; one cell
+can be followed through all 30 sections. Where sections are misaligned, a tracer following one process continues on a
+different cell's process: a wrong connection in the circuit.
 
 ## Further reading
 

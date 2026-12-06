@@ -1,25 +1,28 @@
-# Why registration matters: step up through 30 consecutive RC1 TEM sections at one place, as a tracer does, with the
-# volume's registration (SliceToVolume1, the default). Each cell keeps its place and changes shape slowly.
+# Why registration matters, right half ("Registered"): step up through 30 consecutive RC1 TEM sections at one place,
+# as a tracer does, with the volume's registration (SliceToVolume1, the default). Each cell keeps its place and
+# changes shape slowly. The left half is why-registration-matters-before.yaml (no transform); media/scripts/
+# before_after.py puts the two side by side, labels them and encodes why-registration-matters.webm/.mp4.
 # Sections 122 to 151: 30 numbers with no gap, all plain TEM (121 and 152 are CMP sections, drawn in colour).
-# Overlays off so only the tissue moves. Only upward section steps (SPEC.md).
-# No unregistered half yet: record mode has no op to choose the volume transform (op request sent to Viking Client).
+# Overlays off so only the tissue moves. Only upward section steps (SPEC.md). Half width (640), ds 8 so each half
+# shows about the field the full-width ds 5 clip did. Steps and captions match the left half frame for frame.
 # Used on explanation/nornir-tem-pipeline.md. 24 fps: 48 + 29 x 8 + 44 = 324 frames, 13.5 s (29 steps: 122 to 151).
 name: why-registration-matters
-title: Why registration matters
+title: Why registration matters (registered half)
 volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
 fps: 24
-width: 1280
+width: 640
 height: 720
 alt: >-
-  Thirty consecutive TEM sections of RC1 shown one after another at the same place, three per second. The cell
-  bodies and processes keep their places from section to section and change outline gradually, so each one can be
-  followed through the stack.
+  Thirty consecutive TEM sections of RC1 shown one after another at the same place, three per second, registered.
+  The cell bodies and processes keep their places from section to section and change outline gradually, so each one
+  can be followed through the stack.
 steps:
-  - {op: open, x: 64047, y: 51000, z: 122, ds: 5}
+  - {op: transform, name: SliceToVolume1}
+  - {op: open, x: 64047, y: 51000, z: 122, ds: 8}
   - {op: overlays, show: false}
-  - {op: caption, text: "RC1 sections 122 to 151 at one place, registered"}
+  - {op: caption, text: "RC1 sections 122 to 151 at one place: not registered (left), registered (right)"}
   - {op: hold, frames: 48}
-  - {op: caption, text: "Watch one cell near the centre: it stays put and its outline changes slowly"}
+  - {op: caption, text: "Watch one cell near the centre in each half"}
   - {op: section, delta: 1}
   - {op: hold, frames: 7}
   - {op: section, delta: 1}
@@ -48,11 +51,7 @@ steps:
   - {op: hold, frames: 7}
   - {op: section, delta: 1}
   - {op: hold, frames: 7}
-  - {op: section, delta: 1}
-  - {op: hold, frames: 7}
-  - {op: caption, text: "Registration keeps each cell in place, so a tracer follows the right process"}
-  - {op: section, delta: 1}
-  - {op: hold, frames: 7}
+  - {op: caption, text: "Left: each section is still in its own mosaic coordinates, so the cells jump"}
   - {op: section, delta: 1}
   - {op: hold, frames: 7}
   - {op: section, delta: 1}
@@ -65,7 +64,11 @@ steps:
   - {op: hold, frames: 7}
   - {op: section, delta: 1}
   - {op: hold, frames: 7}
-  - {op: caption, text: "A wrong registration shifts the cells, and a tracer jumps to the wrong process"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: caption, text: "Right: registered, each cell stays put, so a tracer follows the right process"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
   - {op: section, delta: 1}
   - {op: hold, frames: 7}
   - {op: section, delta: 1}

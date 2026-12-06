@@ -2357,76 +2357,92 @@
       "release_tag": "media-2026-12-06o"
     },
     "viking-clips/why-registration-matters.webm": {
-      "script": "media/scripts/viking_clips/runner.py",
+      "script": "media/scripts/before_after.py",
       "inputs": [
         {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters.yaml",
-          "sha256": "df89e3d5523e9e85648f62dd4357bd1d0980aba9f4c3e0f6a4376a6b87413eba"
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters-before.yaml",
+          "sha256": "2354a053a0a68bdd1a4deff92b38e6be63e97b973a9fe3f25683d35bca92557f"
         },
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\u000biking-release\\ab14ad1c\\Viking.exe",
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters.yaml",
+          "sha256": "a9f704291f5145951f674c3f44bbb241b7718fd37c17f001869126bb8de1cf57"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\977aee0f\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "ab14ad1c"
+          "commit": "977aee0f"
         }
       ],
-      "output_sha256": "8ea78463e51f1d79d69721732d2625bcf85a09c15db8614bbb2ee895defe52f2",
+      "output_sha256": "72ed6c344fd2aa26d9961da654b802134e33407c762894bc7f1350bc080c15ce",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: Thirty consecutive TEM sections of RC1 shown one after another at the same place, three per second. The cell bodies and processes keep their places from section to section and change outline gradually, so each one can be followed through the stack. (VP9 WebM)",
-      "release_tag": "media-2026-12-06n"
+      "alt": "Movie with captions: Two views side by side of thirty consecutive TEM sections of RC1 at one place, three per second. Left, not registered: each section is drawn in its own mosaic coordinates, so the tissue changes completely from one section to the next and no cell can be followed. Right, registered: the cell bodies and processes keep their places and change outline gradually, so each one can be followed through the stack. (VP9 WebM)",
+      "release_tag": "media-2026-12-06t"
     },
     "viking-clips/why-registration-matters.mp4": {
-      "script": "media/scripts/viking_clips/runner.py",
+      "script": "media/scripts/before_after.py",
       "inputs": [
         {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters.yaml",
-          "sha256": "df89e3d5523e9e85648f62dd4357bd1d0980aba9f4c3e0f6a4376a6b87413eba"
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters-before.yaml",
+          "sha256": "2354a053a0a68bdd1a4deff92b38e6be63e97b973a9fe3f25683d35bca92557f"
         },
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\u000biking-release\\ab14ad1c\\Viking.exe",
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters.yaml",
+          "sha256": "a9f704291f5145951f674c3f44bbb241b7718fd37c17f001869126bb8de1cf57"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\977aee0f\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "ab14ad1c"
+          "commit": "977aee0f"
         }
       ],
-      "output_sha256": "010448a46ec1997a7841ef086c1b4235ad0fbc908971f3e558fcf852c361580e",
+      "output_sha256": "a7cab1e1cd217e75405df5a6557a9a4545450a85b5c87421588aaa9572eb911f",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: Thirty consecutive TEM sections of RC1 shown one after another at the same place, three per second. The cell bodies and processes keep their places from section to section and change outline gradually, so each one can be followed through the stack. (H.264 MP4)",
-      "release_tag": "media-2026-12-06n"
+      "alt": "Movie with captions: Two views side by side of thirty consecutive TEM sections of RC1 at one place, three per second. Left, not registered: each section is drawn in its own mosaic coordinates, so the tissue changes completely from one section to the next and no cell can be followed. Right, registered: the cell bodies and processes keep their places and change outline gradually, so each one can be followed through the stack. (H.264 MP4)",
+      "release_tag": "media-2026-12-06t"
     },
     "viking-clips/why-registration-matters-still.png": {
-      "script": "media/scripts/viking_clips/runner.py",
+      "script": "media/scripts/before_after.py",
       "inputs": [
         {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters.yaml",
-          "sha256": "df89e3d5523e9e85648f62dd4357bd1d0980aba9f4c3e0f6a4376a6b87413eba"
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters-before.yaml",
+          "sha256": "2354a053a0a68bdd1a4deff92b38e6be63e97b973a9fe3f25683d35bca92557f"
         },
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\u000biking-release\\ab14ad1c\\Viking.exe",
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters.yaml",
+          "sha256": "a9f704291f5145951f674c3f44bbb241b7718fd37c17f001869126bb8de1cf57"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\977aee0f\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "ab14ad1c"
+          "commit": "977aee0f"
         }
       ],
-      "output_sha256": "dbe9a9af10ccdeaaf3be470d04fca79749d1d80fac9f03e63b69f7f99e195287",
+      "output_sha256": "eb84b07b4be05af0abbb98f4b49a1407a26720a05d667bcf50774f2fa5fa0e65",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Thirty consecutive TEM sections of RC1 shown one after another at the same place, three per second. The cell bodies and processes keep their places from section to section and change outline gradually, so each one can be followed through the stack. Last frame of the clip.",
-      "release_tag": "media-2026-12-06n"
+      "alt": "Two views side by side of thirty consecutive TEM sections of RC1 at one place, three per second. Left, not registered: each section is drawn in its own mosaic coordinates, so the tissue changes completely from one section to the next and no cell can be followed. Right, registered: the cell bodies and processes keep their places and change outline gradually, so each one can be followed through the stack. Still from the movie.",
+      "release_tag": "media-2026-12-06t"
     },
     "viking-clips/why-registration-matters.vtt": {
-      "script": "media/scripts/viking_clips/runner.py",
+      "script": "media/scripts/before_after.py",
       "inputs": [
         {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters.yaml",
-          "sha256": "df89e3d5523e9e85648f62dd4357bd1d0980aba9f4c3e0f6a4376a6b87413eba"
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters-before.yaml",
+          "sha256": "2354a053a0a68bdd1a4deff92b38e6be63e97b973a9fe3f25683d35bca92557f"
         },
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\u000biking-release\\ab14ad1c\\Viking.exe",
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\why-registration-matters.yaml",
+          "sha256": "a9f704291f5145951f674c3f44bbb241b7718fd37c17f001869126bb8de1cf57"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\977aee0f\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "ab14ad1c"
+          "commit": "977aee0f"
         }
       ],
-      "output_sha256": "df8dc8301249da5321c8c3b1eeb2900c964778f0ece75cc16112f0cf3bd11598",
+      "output_sha256": "14a64c5421e9a4962b20242b9dc5d25d599cf7c7e6e46fb6d077ce952de0d397",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Thirty consecutive TEM sections of RC1 shown one after another at the same place, three per second. The cell bodies and processes keep their places from section to section and change outline gradually, so each one can be followed through the stack. Captions in WebVTT.",
-      "release_tag": "media-2026-12-06n"
+      "alt": "Two views side by side of thirty consecutive TEM sections of RC1 at one place, three per second. Left, not registered: each section is drawn in its own mosaic coordinates, so the tissue changes completely from one section to the next and no cell can be followed. Right, registered: the cell bodies and processes keep their places and change outline gradually, so each one can be followed through the stack. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06t"
     },
     "viking-clips/autopoly-accept.webm": {
       "script": "media/scripts/viking_clips/runner.py",

@@ -1,0 +1,83 @@
+# Why registration matters, left half ("Not registered"): the same 30 RC1 sections (122 to 151) and timing as
+# why-registration-matters.yaml, with no volume transform, so each section is drawn in its own mosaic coordinates,
+# as it was built and before slice-to-slice registration. The camera keeps its numbers from section to section, so the
+# tissue jumps and drifts. This is the raw state before registration, not an error.
+# x, y are section 122's mosaic coordinates of volume point 64047, 51000 (the registered half's centre), from an
+# affine fit of 23 RC1 OData locations on section 122 (mosaic X,Y against VolumeX,VolumeY; max residual 26 px).
+# media/scripts/before_after.py puts this beside the registered half.
+name: why-registration-matters-before
+title: Why registration matters (unregistered half)
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 640
+height: 720
+alt: >-
+  The same thirty TEM sections of RC1 with no registration, each in its own mosaic coordinates: from one section to
+  the next the tissue jumps sideways, so a cell cannot be followed.
+steps:
+  - {op: transform, name: null}
+  - {op: open, x: 66207, y: 56611, z: 122, ds: 8}
+  - {op: overlays, show: false}
+  - {op: caption, text: "RC1 sections 122 to 151 at one place: not registered (left), registered (right)"}
+  - {op: hold, frames: 48}
+  - {op: caption, text: "Watch one cell near the centre in each half"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: caption, text: "Left: each section is still in its own mosaic coordinates, so the cells jump"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: caption, text: "Right: registered, each cell stays put, so a tracer follows the right process"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 7}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 51}
