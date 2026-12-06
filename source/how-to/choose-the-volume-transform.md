@@ -42,7 +42,9 @@ which one the annotation context was set up for.
 Switching ends a command you are in the middle of, as **Esc** would, because its points were placed under the old
 registration. Finish or cancel a polygon before you switch.
 
-Viking starts with the volume's default transform each time it opens a volume; your choice is not saved.
+Viking starts with the volume's default transform each time it opens a volume; your choice is not saved. From Viking
+1.2.157 the default is the volume's `DefaultStosGroup` (VikingXML) if it loads, otherwise the first transform listed; before
+1.2.157 it was whichever transform finished loading first (almost always the first listed).
 
 ## Which one to use
 
