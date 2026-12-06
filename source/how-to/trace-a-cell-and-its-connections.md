@@ -61,7 +61,8 @@ the process there.
 1. Press **+** (up) or **-** (down) to move to the next section. The cell's location on the section you left shows as
    a circle with an arrow.
 2. Put the mouse on the cell's middle on this section and press **Enter** (or **F3**). A circle the size of the last
-   one follows the mouse; click to place it. Viking links it to the location you placed or edited last.
+   one follows the mouse; click to place it. Viking links it to the location you placed last
+   (moving or reshaping a location doesn't count).
 3. Or drag from the arrow circle to the cell's middle on this section and release: Viking places a circle there,
    linked to the arrow's location.
 4. In Pen Mode, draw a closed loop round the cell's profile, ending across its own start, and draw it through the

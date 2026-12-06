@@ -87,7 +87,7 @@ visible.
 
 ## 4. Step through the sections
 
-1. Press **+** to go up one section, **-** to go down one. Shift with **+** or **-** moves ten sections. The side
+1. Press **+** to go up one section, **-** to go down one. Shift with **+** or **-** moves ten section numbers. The side
    buttons of a five-button mouse do the same: forward goes up, back goes down.
 2. Press **+** a few times, slowly, and watch one cell.
 

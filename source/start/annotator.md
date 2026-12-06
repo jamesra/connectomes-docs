@@ -22,16 +22,20 @@ For people who trace cells, synapses and gap junctions in Viking.
    own spots and measure distances.
 9. [Choose a segmentation service](../how-to/choose-a-segmentation-service.md): pick the server and model.
    [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
+   [Set up a pen tablet](../how-to/set-up-a-pen-tablet.md): Windows Ink, the barrel button and what each part of the
+   pen does.
    [How automatic segmentation works](../explanation/automatic-segmentation.md): what the proposals are and how far
    to trust them.
    Then [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): follow a cell through
    the sections, mark its synapses and gap junctions, link them, and fix mistakes.
+   [Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md).
    Then [mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md) and
    [label, tag and add notes](../how-to/label-tag-and-note-a-structure.md): finish a cell so others know what is done.
    [Work alongside other annotators](../how-to/work-alongside-other-annotators.md): status tags, Last Editor and
    Review-only actions. [Review a finished cell](../how-to/review-a-finished-cell.md): a checklist for a cell marked
    Check or Done.
-10. [Structure types and links](../reference/structure-types-and-links.md): which types may link to which. To find
+10. [Structure types and links](../reference/structure-types-and-links.md): which types may link to which.
+    [Locations and Child Structures tab columns](../reference/locations-and-child-structures-columns.md). To find
     unlabelled cells, unlinked synapses or cells tagged Needs Work, [list the structures of a
     type](../how-to/list-structures-by-type.md).
 11. [Answer review questions](../how-to/answer-review-questions.md): the review site's questions.

@@ -161,6 +161,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | How the IIS services are deployed (Debug/Release, test apps, redirects, rollback) | [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md) | new |
 | NAS address or SMB encryption on a build host | [Change a NAS address or SMB encryption](../how-to/change-a-nas-address-or-smb-encryption.md) | new |
 | Security fix to a container image | [Apply a security fix to a container image](../how-to/apply-a-security-fix-to-a-container-image.md) | new |
+| Locations and Child Structures tab columns | [Tab columns](locations-and-child-structures-columns.md) | new |
+| Damaged and missing sections, annotator's view | [Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md) | new |
+| Pen tablet set-up | [Set up a pen tablet](../how-to/set-up-a-pen-tablet.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

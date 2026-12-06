@@ -67,7 +67,10 @@ links from the volume's public OData service and lists:
 
 - **pieces**: groups of locations that no link joins to the rest of the cell. A second piece is usually a missed link
   or a fragment traced separately.
-- **links by sections skipped**: `0` is a link between neighbouring sections, `1` skips one section, and so on. The
+- **links by sections skipped**: `0` is a link between neighbouring sections, `1` skips one section number, and so on.
+  Section numbers missing from the volume count here; the script in
+  [recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md)
+  leaves them out. The
   annotation guide prefers locations on alternating sections and skips damaged sections
   ([Annotation conventions](../explanation/annotation-conventions.md)), so `1` is common. The script prints each
   link that skips two or more sections.
