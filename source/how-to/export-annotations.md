@@ -135,9 +135,10 @@ Checked on RC1 on 2026-12-05 (`Network/json?ids=180&hops=0` and `Network/gml?ids
   volume's spatial cache. Nodes get `Area` (nm²), `Volume`, `MaxDimension`, `MinZ` and `MaxZ`; edges get
   `TotalSourceArea`, `TotalTargetArea`, `MinZ` and `MaxZ`. A structure or edge side with no cache row prints `null` in
   JSON, no `data` element in GraphML, and 0 in Tulip (TLP cannot hold a missing number). DOT prints none of them.
-- **Edge sides:** for a non-directional edge (gap junction, adherens) `TotalSourceArea` and `TotalTargetArea` follow the
-  direction each link was drawn, not `SourceStructureID` and `TargetStructureID`. For a total per cell, sum the areas of
-  the children in the edge's linked structures by their parent.
+- **Edge sides** (after the same deploy): `TotalSourceArea` sums the linked children on the `SourceStructureID` cell
+  and `TotalTargetArea` those on the `TargetStructureID` cell, also for a non-directional edge (gap junction, adherens)
+  whose links were drawn both ways. The edge's linked structures still list each link as it was drawn, so sum their
+  children by parent cell to reproduce the totals.
 - **Volume:** on databases that have not run DBVersion 105, `Volume` is too small by one factor of the xy scale
   (2.176 on RC1) and is not in nm³. See
   [the note on `Volume` in the annotation data model](../explanation/annotation-data-model.md#structure-cache). After

@@ -179,7 +179,7 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 | `Segment skipped: zoom in (max downsample …).` on the status bar | The paintbrush request was made zoomed out past the limit. | Zoom in and paint again. |
 | `No segmentation service is selected.` after **Tab** | No segmentation service is chosen. | Click **Seg Off** on the status bar and choose a service. |
 | Resegment turns the polygon yellow and nothing shows it is working. | Viking older than 1.2.151. | Update Viking: the mask is teal, and **Seg Busy** shows while the server works. |
-| Green points placed with **Segment** were dropped from the outline. | Older versions dropped them while simplifying or clipping. The point-placing **Segment** tool is now replaced by the paintbrush. | Update Viking; paint over the parts that must be inside the cell. |
+| Foreground points placed with **Segment** (green before Viking 1.2.157) were dropped from the outline. | Older versions dropped them while simplifying or clipping. The point-placing **Segment** tool is now replaced by the paintbrush. | Update Viking; paint over the parts that must be inside the cell. |
 | Circles of child structures were turned into polygons. | Viking older than 1.2.137 proposed outlines for every circle. | Update Viking; automatic proposals are made only for cells. |
 | **Simplify Shape** does nothing the second time. | It uses the same threshold each time. | Raise **Pen Simplify Threshold** and choose **Simplify Shape** again. |
 | Control points cannot be dragged. | Pen Mode hides them. | Turn Pen Mode off, or clear **Hide polygon points in pen mode**. |
@@ -189,7 +189,8 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 
 On one section, an area should belong to one cell only. Viking clips segmentation proposals against the outlines of
 other cells already saved on that section; existing outlines win. It keeps an overlap only where clipping would cut
-off a green point you placed inside the cell. Outlines drawn with the pen are not clipped.
+off a foreground point you placed inside the cell (blue from Viking 1.2.157; green before). Outlines drawn with
+the pen are not clipped.
 
 Where two cells' outlines overlap, Viking shades the area as a checkerboard of both cells' colours; right
 double-click it and choose **Give overlap to** to cut it out of the other cell. Outlines of the same cell may

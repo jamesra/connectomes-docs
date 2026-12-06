@@ -91,8 +91,8 @@ fragment with a red X. **Start from** picks a version as the starting layout.
 
 | Answer | What it changes |
 |---|---|
-| **Save layout** | Every moved fragment's tiles move rigidly in the section's translated mosaic; your groups become one fragment; removed fragments' tiles are left out. The session turns the answer into `ManualOffsets.csv` rows for the tile pairs where a fragment you moved (or a group you made with **Group selected**) overlaps another fragment, scores each row by how well the two images match, and warns you in its reply when a pair scores poorly. A fragment that only sits next to one you moved is not joined unless the match scores well. Answering the same question again replaces its earlier rows. Then refine rebuilds the section's mosaics. |
-| **_version_ is right** | That version's layout is used. |
+| **Save layout** | Every moved fragment's tiles move rigidly in the section's translated mosaic; your groups become one fragment; removed fragments' tiles are left out. The session turns the answer into `ManualOffsets.csv` rows for the tile pairs where a fragment you moved (or a group you made with **Group selected**) overlaps another fragment, scores each row by how well the two images match, and warns you in its reply when a pair scores poorly. A movable fragment you leave where the question put it is confirmed there, but its rows are written only where its overlaps score well. Answering the same question again replaces its earlier rows. Then refine rebuilds the section's mosaics. |
+| **_version_ is right** | That version's layout is used. Movable fragments it does not move count as left in place: joined only where their overlaps score well. |
 | **No overlap** | No movable fragment shares tissue with the fixed fragment or with another fragment. They stay where they are, nothing is joined, and the question is not asked again. Fragments you marked with **Remove selected** and bad seams you marked still count. |
 | **Unsure** (note required) | Also saves the pieces as placed. |
 

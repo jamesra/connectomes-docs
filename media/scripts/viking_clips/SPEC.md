@@ -73,7 +73,7 @@ gamma for that window; `auto: true` returns to the Auto window. Channels that ar
 in use are narrow: section 184's Auto window is 16-42. The step logs each crushed channel's Auto window
 (`[ClipRecorder] ... Auto window 16-42`). Record mode never uses the contrast a user saved in Viking.
 
-**segment** (Viking-Net4.8 186c67ad or later): the real paint-brush segmentation. The disc (green) is painted at `x`,
+**segment** (Viking-Net4.8 186c67ad or later): the real paint-brush segmentation. The disc (blue from 94a68c11; green before) is painted at `x`,
 `y` with radius `radius` volume pixels (default 20 screen pixels), the server's proposal is drawn as Viking draws it,
 also with overlays off, and held for `hold` frames (one render plus copies). Nothing is saved and no sign-in is needed.
 `model` makes the step fail when the server reports another model id. The step fails with the reason after a server

@@ -63,12 +63,14 @@ With the pen, scribbling back and forth between two structures proposes a struct
 
 ## Which types may link
 
-No rule on structure types is enforced. Viking, the annotation server and the database accept a structure link
-between any two types; only the structural rules in [Refusals](#refusals) apply.
+No rule on structure types is enforced on the volumes in use. Viking, the annotation server and the database accept
+a structure link between any two types; only the structural rules in [Refusals](#refusals) apply. The gRPC
+annotation server (in development; no released Viking uses it) does enforce the link rules below: it refuses a link
+whose pair of types has no rule, and saves nothing.
 
 Each volume's database can store link rules (table `PermittedStructureLink`: source type, target type, either
-direction). You see and edit them in Structure Type Management ({kbd}`F7`), tab **Link Rules**. At present they
-are a record of intent only: nothing checks a new link against them. RC1 stores none (below).
+direction). You see and edit them in Structure Type Management ({kbd}`F7`), tab **Link Rules**. On the volumes
+in use they are a record of intent only: nothing checks a new link against them. RC1 stores none (below).
 
 Follow the type's own notes for direction. For example RC1's Glial Adjacency (267) says: a marker for glial membrane
 next to a chemical synapse, child of the glial cell, linked as the post side of the presynaptic structure. So:

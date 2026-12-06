@@ -111,7 +111,9 @@ On the web host:
 
 2. Generate the optional clients you use. An empty secret means Identity does not serve that client, and a plain
    `secrets new` generates none of them, so name each one you need. They go in the host secrets file
-   `Run/_host/secrets/secrets.env`, where Identity and the stack that uses the client read the same name:
+   `Run/_host/secrets/secrets.env`, where Identity and the stack that uses the client read the same name. Don't
+   also put them in a run env: it is read after the host secrets file, so a line there, even an empty one, hides
+   the value.
 
    ```bash
    stack secrets new viking-identity VIKING_CORRECTIONS_CLIENT_SECRET VIKING_SEGMENTATION_CLIENT_SECRET
@@ -159,6 +161,8 @@ On the web host:
 | `No empty *_SECRET / *_TOKEN / *_PASSWORD keys to generate.` | Every key already has a value. | Nothing to do; to rotate, see below. |
 | `denied` from `docker pull ghcr.io/...` | No `docker login ghcr.io` on this host, or the token lacks **Packages: read** or has expired. | Step 2. |
 | The corrections or segmentation server is refused by Identity. | Its host's `VIKING_<CLIENT>_CLIENT_SECRET` differs from the one on the Identity host. | Copy it again with `stack secrets copy` (step 4.3) and restart both stacks. |
+| Identity does not serve a client (for example SBFSEM-tools) although `Run/_host/secrets/secrets.env` has its secret. | The stack's run env also has a line for that key, perhaps empty; the run env wins. | Delete the line from the run env (step 4.2) and restart the stack. |
+| `required variable VIKING_GALLERY_TEM_CLIENT_SECRET is missing a value: copy VIKING_GALLERY_TEM_CLIENT_SECRET from the Identity host secrets.env into docker/.env (...)` (or `SEM`) | The galleries are not a `stack.ps1` stack and do not read the host secrets file. | Copy the value from the Identity host's `Run/_host/secrets/secrets.env` into Sam2Trainer `docker/.env`, same name. |
 
 ## Less common
 
