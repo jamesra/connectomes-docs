@@ -71,7 +71,7 @@ Sam2Trainer repository; the proxy routes those names to port 8442 on the web hos
 | `restart` | `compose up -d --force-recreate --remove-orphans` | `docker restart nornir-build` (`up` when absent) |
 | `rebuild` | `compose build --pull`, then `up -d --force-recreate` | `nornir-build`: remove the container and `up` again (new `Work/` folder, picks up a pulled image). Dashboard: `start-dashboard.ps1 -Rebuild` (Mosquitto keeps running). |
 | `build` | `compose build` (needs no secrets) | through the stack's compose files, when it has them |
-| `pull` | `compose pull --ignore-buildable`, then pulls buildable services whose image names a registry (for example `SEGMENTATION_IMAGE=ghcr.io/...`) | `nornir-build`: `docker-pull.ps1` (`nornir:prod`, `nornir:cupy`) |
+| `pull` | `compose pull --ignore-buildable`, then pulls buildable services whose image names a registry (for example `VIKING_SEGMENTATION_IMAGE=ghcr.io/...`) | `nornir-build`: `docker-pull.ps1` (`nornir:prod`, `nornir:cupy`) |
 | `push` | not supported | `nornir-build`: `docker-push.ps1` (maintainers) |
 | `logs` | `compose logs --tail <Tail> [-f] [<Service>]` | `docker logs --tail <Tail> [-f] nornir-build` |
 | `ps`, `status` | `compose ps`; `status` also probes the health URL | `docker ps -a` for the container |
@@ -93,7 +93,8 @@ Sam2Trainer repository; the proxy routes those names to port 8442 on the web hos
 | `list` | Registered stacks, engines, and which ones this host runs. |
 | `targets` | The targets in `Run/_host/targets.psd1`. |
 | `doctor` | Checks the layout folders, `host.env`, Docker and compose v2, each host stack's settings and `compose config`, launchers, the Viking checkout's branch, GPU runtime (GPU stacks), the certificate and its names, DNS for every `VIKING_HOSTNAME_*`, the proxy's upstreams, sshd (Linux). Exit code 1 when any line is `[FAIL]`. |
-| `secrets new <stack> [KEY ...]` | Fills every empty or `REPLACE_WITH_GENERATED...` `*_SECRET`, `*_TOKEN` and `*_PASSWORD` key with a random value, and any key named. Keeps keys that have a value; never generates SQL passwords or connection strings. Details: [Accounts and tokens](../how-to/accounts-and-tokens.md). |
+| `secrets new <stack> [KEY ...]` | Gives a random value to the stack's required `*_SECRET`, `*_TOKEN` and `*_PASSWORD` keys that are empty, to keys still holding `REPLACE_WITH_GENERATED...`, and to any key named. Shared client secrets (`VIKING_<CLIENT>_CLIENT_SECRET`) go to `Run/_host/secrets/secrets.env`, the rest to the stack's `secrets/secrets.env` or where the placeholder is. Keeps keys that have a value; never generates SQL passwords or connection strings. Details: [Accounts and tokens](../how-to/accounts-and-tokens.md). |
+| `secrets copy <KEY> -From <target> -To <target>` | Copies one shared client secret (`VIKING_<CLIENT>_CLIENT_SECRET`) from one host's `Run/_host/secrets/secrets.env` to another's over SSH, without printing it; `local` is this machine. Refuses any other key. |
 | `certs status` | Installed certificate: key match, issuer, days left, intermediates, names covered, last renewal. |
 | `certs letsencrypt` | One-off `viking-certs` issue by HTTP-01 (needs port 80 open to the web host and `viking-proxy` up), then starts the renewer. |
 | `certs acme-eab` | The same against `TLS_ACME_SERVER` with External Account Binding. |

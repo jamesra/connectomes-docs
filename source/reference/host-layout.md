@@ -27,7 +27,7 @@ the root is in git. Set-up steps: [Set up the server hosts](../how-to/set-up-ser
   Run/
     _host/
       host.env                      settings for every stack on this host
-      secrets/secrets.env           secrets for every stack on this host (GITHUB_TOKEN)
+      secrets/secrets.env           secrets for every stack on this host (GITHUB_TOKEN, VIKING_*_CLIENT_SECRET)
       targets.psd1                  remote targets (only on the machine you deploy from)
     <stack>/
       <stack>.run.env               settings for one stack

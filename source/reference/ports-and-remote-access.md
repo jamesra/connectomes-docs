@@ -47,9 +47,9 @@ Host ports are the defaults; the variable in brackets changes it.
 | web host | 8442/tcp | SAM2 gallery router (Sam2Trainer, `GALLERY_ROUTER_HTTPS_PUBLISH`) | all | Proxy only |
 | web host | none | `viking-docs` (TLS on 8450 inside the proxy's Docker network) | not published | Proxy, when `VIKING_UPSTREAM_LANDING=viking-docs:8450` |
 | compute host | 40443/tcp | `viking-segmentation` default model (`SEGMENTATION_HTTPS_PORT`) | all | Web host only |
-| compute host | 40444/tcp | `viking-segmentation` demo page (`SEGMENTATION_DEMO_PORT`) | 127.0.0.1 (`SEGMENTATION_DEMO_HOST_BIND`) | Web host only, when the demo page is on |
+| compute host | 40444/tcp | `viking-segmentation` demo page (`SEGMENTATION_DEMO_PORT`) | 127.0.0.1 | Web host only, when the demo page is on |
 | compute host | 40445/tcp and up | `viking-segmentation`, one per `models.json` row with `"network": "published"` (`port` field) | all | Web host only |
-| compute host | row port + 100 | plain-HTTP demo page of each model row | 127.0.0.1 (`SEGMENTATION_MODEL_DEMO_HOST_BIND`) | Tunnel only |
+| compute host | row port + 100 | plain-HTTP demo page of each model row | 127.0.0.1 | Tunnel only |
 | compute host | 80/tcp | `nornir-dashboard` UI (`NORNIR_DASHBOARD_HOST_PORT`) | 127.0.0.1 (`NORNIR_DASHBOARD_BIND_HOST`) | Tunnel only |
 | compute host | 1883/tcp | `nornir-dashboard` Mosquitto broker, no authentication | 127.0.0.1 (`NORNIR_MQTT_BIND_HOST`) | Tunnel only |
 | compute host | 5678/tcp | `nornir-build` debugpy (`NORNIR_DEBUGPY=1`, `NORNIR_DEBUGPY_PORT`) | 127.0.0.1 | Tunnel only |
@@ -125,7 +125,7 @@ ports.
 | Mode | Default server | `models.json` rows |
 |---|---|---|
 | Published ports | The default: host ports 40443 and 40444. | `"network": "published"` (default without `VIKING_BACKEND_NETWORK`): host port `port`, reached as `SEGMENTATION_UPSTREAM_HOST:<port>` (default `VIKING_COMPUTE_HOST`). |
-| Own MAC and IP (macvlan, Linux) | `STACK_COMPOSE_OVERLAYS=stacks/viking-segmentation/compose.macvlan.yaml` with `SEGMENTATION_MACVLAN_PARENT`, `SEGMENTATION_LAN_SUBNET`, `SEGMENTATION_LAN_GATEWAY`, `SEGMENTATION_MAC_ADDRESS`, `SEGMENTATION_LAN_IP`. Listens on `<IP>:443`; nothing published. Set `VIKING_UPSTREAM_SEGMENTATION=<IP>:443` on the web host. | `"network": "macvlan"` with `mac`, `ip`, `dhcpHostname`. |
+| Own MAC and IP (macvlan, Linux) | `STACK_COMPOSE_OVERLAYS=stacks/viking-segmentation/compose.macvlan.yaml` with `SEGMENTATION_LAN_PARENT`, `SEGMENTATION_LAN_SUBNET`, `SEGMENTATION_LAN_GATEWAY`, `SEGMENTATION_LAN_MAC`, `SEGMENTATION_LAN_IP`. Listens on `<IP>:443`; nothing published. Set `VIKING_UPSTREAM_SEGMENTATION=<IP>:443` on the web host. | `"network": "macvlan"` with `mac`, `ip`, `dhcpHostname`. |
 | Backend network | not used | `"network": "backend"` (default with `VIKING_BACKEND_NETWORK`): only when `viking-proxy` runs on the same host; nothing published. |
 
 macvlan traffic bypasses ufw and `DOCKER-USER`, and the host cannot reach its own container's IP: test from the web

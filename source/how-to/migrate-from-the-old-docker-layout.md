@@ -5,6 +5,11 @@ sources:
   - connectomes-deploy:Initialize-DockerHost.ps1
   - connectomes-deploy:lib/StackLib.ps1
   - connectomes-deploy:host/example.targets.psd1
+  - connectomes-deploy:host/example.host.env
+  - connectomes-deploy:host/example.host.secrets.env
+  - Viking:deploy/examples/*
+  - Sam2Trainer:deploy/examples/example.viking-segmentation.run.env
+  - Sam2Trainer:docker/example.cursor-dev.run.env
 ---
 
 # Migrate from the old Docker layout
@@ -74,6 +79,36 @@ them has a `<root>/stack.ps1` that still forwards there and a `host.env` without
 
 6. `stack.ps1 doctor`, then start the stacks ([Deploy and update stacks](deploy-and-update-stacks.md)).
 7. Delete the old files once the stacks run.
+
+## Hosts set up before the December 2026 setting names
+
+The stacks read only the names in the right-hand column; the old names are no longer read.
+
+1. Add each new key next to its old one, with the same value, in the file the table names. A client secret goes
+   once per host in `Run/_host/secrets/secrets.env`; Identity and the stack that uses the client read that one line.
+   A key that is unset today stays unset.
+2. Restart in this order, checking each stack's health URL and a sign-in: `viking-certs`, `viking-identity`,
+   `viking-annotation`, `viking-corrections`, `viking-segmentation`, the galleries, `viking-proxy`.
+3. On the compute host, run `stack viking-segmentation model <prefix>` once per `models.json` row, so the generated
+   compose file uses the new names.
+4. Delete the old keys.
+
+| Old key (where) | New key (where) |
+|---|---|
+| `CORRECTION_SERVICE_CLIENT_SECRET` (`viking-identity`), `IdentityServer__ClientSecret` (`viking-corrections`) | `VIKING_CORRECTIONS_CLIENT_SECRET` (host secrets) |
+| `SEGMENTATION_SERVICE_CLIENT_SECRET` (`viking-identity`, `viking-segmentation`) | `VIKING_SEGMENTATION_CLIENT_SECRET` (host secrets) |
+| `GALLERY_TEM_CLIENT_SECRET`, `GALLERY_SEM_CLIENT_SECRET`, `SBFSEM_TOOLS_CLIENT_SECRET` (`viking-identity`) | `VIKING_GALLERY_TEM_CLIENT_SECRET`, `VIKING_GALLERY_SEM_CLIENT_SECRET`, `VIKING_SBFSEM_TOOLS_CLIENT_SECRET` (host secrets) |
+| `IdentityServer__ClientSecret` (`viking-annotation`) | `VIKING_ANNOTATION_CLIENT_SECRET` (host secrets) |
+| `IDENTITY_AUTHORITY`, `IdentityServer__Endpoint`, `SEGMENTATION_IDENTITY_ENDPOINT` | `VIKING_IDENTITY_URL` (`host.env`; leave it out when it equals `https://<VIKING_HOSTNAME_IDENTITY>/`) |
+| `IDENTITY_WEBAPI_PUBLIC_URL`, `IdentityServer__ApiEndpoint`, `SEGMENTATION_IDENTITY_API_ENDPOINT` | `VIKING_IDENTITY_API_URL` (`host.env`; leave it out when it equals the default `.../webapi/`) |
+| `IdentityServer__ClientId` (`viking-segmentation` only) | `VIKING_SEGMENTATION_CLIENT_ID` |
+| `GRPC_ANNOTATION_CORRECTIONS_PATH` | `VIKING_CORRECTIONS_DIR` (`host.env`) |
+| `SECTION_CORRECTION_CONFIG_PATH` | `VIKING_CORRECTIONS_CACHE_DIR`; the value gains `/cache` (the cache folder itself) |
+| `SEGMENTATION_IMAGE` | `VIKING_SEGMENTATION_IMAGE` |
+| `SEGMENTATION_DEMO_HOST_BIND`, `SEGMENTATION_MODEL_DEMO_HOST_BIND` | none: the demo pages publish on 127.0.0.1 |
+| `<STACK>_MACVLAN_PARENT`, `<STACK>_MAC_ADDRESS`, `SEGMENTATION_DHCP_HOSTNAME` | `<STACK>_LAN_PARENT`, `<STACK>_LAN_MAC`, `SEGMENTATION_LAN_DHCP_HOSTNAME` |
+| Galleries (Sam2Trainer `docker/.env`): `GALLERY_TEM_OIDC_CLIENT_ID`, `GALLERY_TEM_OIDC_CLIENT_SECRET` and the `SEM` pair | `VIKING_GALLERY_TEM_CLIENT_ID`, `VIKING_GALLERY_TEM_CLIENT_SECRET` and the `SEM` pair; also `VIKING_IDENTITY_URL` and `VIKING_IDENTITY_API_URL`, now required |
+| Galleries: `LETSENCRYPT_*`, `CERTBOT_*`, `GALLERY_SSL_*`, `CF_DNS_*` | none: the gallery router takes its certificate from `viking-certs` (`DOCKER_CERTS_DIR`, `TLS_CERT_NAME`, required) |
 
 ## Old to new
 

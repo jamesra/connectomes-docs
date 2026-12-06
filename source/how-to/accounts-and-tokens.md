@@ -12,6 +12,7 @@ sources:
   - Viking:Servers/IdentityServer/docker-compose-all.yml
   - Sam2Trainer:deploy/stacks.psd1
   - Sam2Trainer:deploy/examples/example.viking-segmentation.run.env
+  - Sam2Trainer:docker/example.cursor-dev.run.env
   - nornir:nornir-docker/dev-stacks.psd1
   - nornir:nornir-docker/example.nornir-cursor-worker.run.env
   - nornir:.github/workflows/docs.yml
@@ -32,8 +33,8 @@ creates. On a Linux host it also adds the `stack` alias for `pwsh <root>/stack.p
 
 | File | Holds |
 |---|---|
-| `<root>/Run/_host/secrets/secrets.env` | Secrets for every stack on this host (`GITHUB_TOKEN`) |
-| `<root>/Run/<stack>/<stack>.run.env` | The stack's settings; Viking templates also keep client secrets here |
+| `<root>/Run/_host/secrets/secrets.env` | Secrets for every stack on this host: `GITHUB_TOKEN` and the client secrets that Identity shares with another stack (`VIKING_<CLIENT>_CLIENT_SECRET`) |
+| `<root>/Run/<stack>/<stack>.run.env` | The stack's settings; the `viking-identity` template also keeps Identity's own client secrets here |
 | `<root>/Run/<stack>/secrets/` | The stack's secret files (`secrets.env`, `secrets.json`, licence keys) |
 | `<root>/Run/nornir-net-mounts/secrets/net-creds/*.cred` | NAS share logins for `nornir-build` |
 
@@ -95,8 +96,8 @@ The IIS host keeps its SQL connection strings in the IIS application settings, n
 
 ## 4. Generate the service secrets
 
-Client secrets are random values you make, not accounts. `stack secrets new <stack>` fills every empty or
-`REPLACE_WITH_GENERATED...` value among the stack's `*_SECRET`, `*_TOKEN` and `*_PASSWORD` keys, and any key you
+Client secrets are random values you make, not accounts. `stack secrets new <stack>` fills the stack's empty
+required `*_SECRET`, `*_TOKEN` and `*_PASSWORD` keys, every `REPLACE_WITH_GENERATED...` value, and any key you
 name. It keeps values that are already set, so it is safe to re-run. It never generates SQL passwords or
 connection strings.
 
@@ -108,26 +109,33 @@ On the web host:
    stack secrets new viking-identity
    ```
 
-2. Generate the optional clients you use. An empty secret leaves that client switched off, so name only those you
-   need:
+2. Generate the optional clients you use. An empty secret means Identity does not serve that client, and a plain
+   `secrets new` generates none of them, so name each one you need. They go in the host secrets file
+   `Run/_host/secrets/secrets.env`, where Identity and the stack that uses the client read the same name:
 
    ```bash
-   stack secrets new viking-identity CORRECTION_SERVICE_CLIENT_SECRET SEGMENTATION_SERVICE_CLIENT_SECRET
+   stack secrets new viking-identity VIKING_CORRECTIONS_CLIENT_SECRET VIKING_SEGMENTATION_CLIENT_SECRET
    ```
 
-3. Copy each optional secret to the service that uses it, **before** running `secrets new` on that service's stack
-   (otherwise it gets a different random value):
+3. A stack on the same host reads the secret as it is. For a stack on another host, copy it there **before**
+   running `secrets new` on that host (otherwise it gets a different random value). `-From` and `-To` are keys in
+   `Run/_host/targets.psd1`; `local` is this machine:
 
-   | Generated in `viking-identity` | Copy to |
+   ```bash
+   stack secrets copy VIKING_SEGMENTATION_CLIENT_SECRET -From local -To <compute host target>
+   ```
+
+   | Secret | Used by |
    |---|---|
-   | `CORRECTION_SERVICE_CLIENT_SECRET` | `viking-corrections` run env, as `IdentityServer__ClientSecret` |
-   | `SEGMENTATION_SERVICE_CLIENT_SECRET` | `viking-segmentation` run env (compute host), same key name |
-   | `GALLERY_TEM_CLIENT_SECRET`, `GALLERY_SEM_CLIENT_SECRET` | the SAM2 gallery's env in the Sam2Trainer repository |
-   | `SBFSEM_TOOLS_CLIENT_SECRET` | the SBFSEM-tools operators |
+   | `VIKING_CORRECTIONS_CLIENT_SECRET` | `viking-corrections` |
+   | `VIKING_SEGMENTATION_CLIENT_SECRET` | `viking-segmentation` (compute host) |
+   | `VIKING_GALLERY_TEM_CLIENT_SECRET`, `VIKING_GALLERY_SEM_CLIENT_SECRET` | the SAM2 galleries; copy the value into their env file in the Sam2Trainer repository (`docker/.env`), same name |
+   | `VIKING_SBFSEM_TOOLS_CLIENT_SECRET` | the SBFSEM-tools operators |
 
 4. Annotation service: choose a client id, set it as `IdentityServer__ClientId` in the `viking-annotation` run env,
-   generate its secret, then register that id and secret, with introspection rights for `Viking.Annotation`, in the
-   Identity management site (`https://<identity host>/manage/`):
+   generate its secret (`VIKING_ANNOTATION_CLIENT_SECRET`, written to the host secrets file), then register that id
+   and secret, with introspection rights for `Viking.Annotation`, in the Identity management site
+   (`https://<identity host>/manage/`):
 
    ```bash
    stack secrets new viking-annotation
@@ -150,7 +158,7 @@ On the web host:
 | `SQL_SERVER_PASSWORD is an existing account's password: set it by hand` | `secrets new` never invents SQL passwords. | Enter the password from the SQL Server administrator. |
 | `No empty *_SECRET / *_TOKEN / *_PASSWORD keys to generate.` | Every key already has a value. | Nothing to do; to rotate, see below. |
 | `denied` from `docker pull ghcr.io/...` | No `docker login ghcr.io` on this host, or the token lacks **Packages: read** or has expired. | Step 2. |
-| The corrections or segmentation server is refused by Identity. | Its client secret differs from the one in `viking-identity`. | Copy the value again (step 4.3) and restart both stacks. |
+| The corrections or segmentation server is refused by Identity. | Its host's `VIKING_<CLIENT>_CLIENT_SECRET` differs from the one on the Identity host. | Copy it again with `stack secrets copy` (step 4.3) and restart both stacks. |
 
 ## Less common
 
