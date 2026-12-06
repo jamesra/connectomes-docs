@@ -27,7 +27,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 |---|---|---|
 | Viking overview | Viking | `index.rst` (its install section is superseded by [Install Viking](../how-to/install-viking.md)) |
 | Viking server architecture | umbrella (pulled from Viking dev) | `Documentation/source/server/architecture.rst`, [page](viking/server/server/architecture.rst) |
-| Viking client architecture | Viking-Net4.8 | `Documentation/source/Client/architecture.rst` |
+| Viking client architecture | umbrella | [Viking: how annotators trace circuits](../explanation/viking.md) (Viking-Net4.8 has no client architecture page) |
 
 ## Tutorials and how-to
 
@@ -119,6 +119,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Server host troubleshooting | [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md) | Nornir `deployment/troubleshooting.rst` |
 | Migrating from the old Docker layout | [Migrate from the old Docker layout](../how-to/migrate-from-the-old-docker-layout.md) | Nornir `deployment/migrating_from_old_layout.rst` |
 | Nornir overview | [Nornir](../explanation/nornir.md) | Nornir `overview.rst` |
+| Viking overview (what it is for, ideas, client/server split) | [Viking: how annotators trace circuits](../explanation/viking.md) | new (Viking `index.rst` keeps its welcome text) |
 | Nornir concepts (volume folder structure, glossary) | [How a Nornir volume folder is organised](../explanation/nornir-volume-structure.md), [Glossary](glossary.md) | Nornir `concepts.rst` |
 | Getting started with Nornir | [Get started with Nornir](../how-to/get-started-with-nornir.md) | Nornir `start.rst` |
 | Build a volume | [Build a volume](../how-to/build-a-volume.md) | Nornir `guides/build_volume.rst` |
