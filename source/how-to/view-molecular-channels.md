@@ -121,8 +121,9 @@ To judge how strong one molecule is in a cell, show that channel alone in grey (
 A **Multi-channel** set is saved on this computer for that section and loaded the next time you open the volume. To
 go back to the set in the volume file, choose **Greyscale** (which removes the saved set) and restart Viking.
 
-**Section → Setup Channels...** edits a default channel set for the whole volume. Every RC1 section already has its
-own set, so it does not change what RC1 shows.
+**Section → Setup Channels...** edits a default channel set for the whole volume, in the same rows. Every section
+without a set of its own (all RC1 sections not in the table above) draws that set; the sections in the table keep
+their own. A set with a single channel draws that channel. Before Viking 1.2.157 **Setup Channels...** had no effect.
 
 ## If it doesn't work
 

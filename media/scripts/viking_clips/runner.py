@@ -34,7 +34,10 @@ CLIPS_DIR = HERE / "clips"
 DEFAULT_OUT = Path(r"D:\Docker\Data\connectomes-docs\media\viking-clips")
 SCRIPT_REL = "media/scripts/viking_clips/runner.py"
 DATA = "RC1 public volume, anonymous access (Viking --demo --record)"
-OPS = {"open", "section", "pan", "zoom", "hold", "caption"}
+OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast"}
+# overlays, channel and contrast need a build from Viking-Net4.8 5fb8fef3 or later (still FileVersion 1.2.157); an
+# older build exits 2 with "unknown op".
+OPS_5FB8FEF3 = {"overlays", "channel", "contrast"}
 MIN_VERSION = (1, 2, 157)
 # Startup and sign-in, then a budget per rendered frame (Viking waits up to 60 s for one frame's tiles; this is the
 # typical case with margin, not the worst case).
@@ -136,7 +139,30 @@ def load_spec(path: Path) -> dict[str, Any]:
     for i, step in enumerate(spec["steps"]):
         if step.get("op") not in OPS:
             raise SystemExit(f"{path.name}: step {i} has unknown op {step.get('op')!r}")
+        problem = check_new_op(step)
+        if problem:
+            raise SystemExit(f"{path.name}: step {i} ({step['op']}): {problem}")
     return spec
+
+
+def check_new_op(step: dict[str, Any]) -> str:
+    """The rule an overlays, channel or contrast step breaks (Viking's ClipStep.Parse rules), or "" if none."""
+    op = step["op"]
+    if op == "overlays" and not isinstance(step.get("show"), bool):
+        return "'show' must be true or false"
+    if op == "channel" and ("name" not in step or not (step["name"] is None or isinstance(step["name"], str))):
+        return "'name' must be a channel name (e.g. GABA.VikingTEM), or null for each section's own channels"
+    if op == "contrast":
+        if step.get("auto") is True:
+            return ""
+        black, white, gamma = step.get("black"), step.get("white"), step.get("gamma")
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (black, white)):
+            return "give 'black' and 'white' (stored codes 0-255), or 'auto: true'"
+        if black < 0 or white > 255 or white <= black:
+            return "'black' and 'white' are stored codes 0 to 255, and 'white' must be above 'black'"
+        if gamma is not None and (not isinstance(gamma, (int, float)) or isinstance(gamma, bool) or gamma <= 0):
+            return "'gamma' must be a positive number, or omitted for Auto gamma"
+    return ""
 
 
 def to_viking_json(spec: dict[str, Any]) -> dict[str, Any]:

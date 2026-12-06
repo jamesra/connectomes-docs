@@ -47,13 +47,29 @@ annotations.
 | op        | fields                          | meaning                                                                    |
 |-----------|---------------------------------|----------------------------------------------------------------------------|
 | `open`    | `location_id` (optional `ds`) OR `x`,`y`,`z`,`ds` | go to a location ID, or volume pixel x,y, section z, downsample ds; emits no frame |
-| `section` | `delta` (int, +n or -n)         | change section by n; one frame per section passed (follow with `hold` to show a section longer) |
+| `section` | `delta` (int, +n or -n)         | move n sections the volume has, as the up and down keys do (not section numbers: missing numbers are skipped, so +29 from 1 lands on 32 when two numbers are missing); one frame per section passed (follow with `hold` to show a section longer) |
 | `pan`     | `dx`, `dy` (volume pixels), `frames` | move the view smoothly over N frames (linear), the last at the target |
 | `zoom`    | `ds` (target), `frames`         | change downsample smoothly (log-linear) over N frames, the last at the target; ds smaller = closer |
 | `hold`    | `frames`                        | 1 rendered frame plus N-1 copies of it                                     |
 | `caption` | `text` (string, may be empty)   | caption for the frames that follow, until the next caption; empty clears it; no frame of its own |
+| `overlays` | `show` (true or false)         | from this step on, hide (false) or show (true, the default) annotations and the other overlays (scale bar, section-number strip); while hidden, frames don't wait for annotations; no frame of its own |
+| `channel` | `name` (channel name, or null)  | every section draws that one channel in greyscale; null returns to each section's own channel set; no frame of its own |
+| `contrast` | `black`, `white` (optional `gamma`) OR `auto: true` | window for crushed channels only (the TEM on RC1); see below; no frame of its own |
 
 Clips start with `open` then `hold`.
+
+`overlays`, `channel` and `contrast` need Viking-Net4.8 5fb8fef3 or later (FileVersion still 1.2.157); older builds
+exit 2 with "unknown op". The runner checks their fields before it starts Viking.
+
+**channel:** names are exact (YAML `name: null` for none). An unknown name fails the step (exit 3) and the message
+lists the volume's channels. RC1_Crush has `AGB.VikingTEM`, `Aspartate.VikingTEM`, `GABA.VikingTEM`,
+`Glutamate.VikingTEM`, `Glutamine.VikingTEM`, `Glycine.VikingTEM`, `Taurine.VikingTEM`, `TEM.Quantized` and
+`TEM.Quantized.Pyramid`.
+
+**contrast:** `black` and `white` are stored codes 0-255 with `white` above `black`; `gamma` omitted means Auto
+gamma for that window; `auto: true` returns to the Auto window. Channels that are not crushed draw unchanged. The codes
+in use are narrow: section 184's Auto window is 16-42. The step logs each crushed channel's Auto window
+(`[ClipRecorder] ... Auto window 16-42`). Record mode never uses the contrast a user saved in Viking.
 
 ## steps.json (written by Viking)
 
