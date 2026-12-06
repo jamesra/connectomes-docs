@@ -62,8 +62,17 @@ annotations.
 | `channel` | `name` (channel name, or null)  | every section draws that one channel in greyscale; null returns to each section's own channel set; no frame of its own |
 | `contrast` | `black`, `white` (optional `gamma`) OR `auto: true` | window for crushed channels only (the TEM on RC1); see below; no frame of its own |
 | `segment` | `endpoint`, `hold`, and `x`,`y` and/or `strokes` (optional `tls_name`, `radius`, `model`, `paint_frames`, `accept_hold`) | paint Viking's brush on the current section, ask the segmentation server for an outline, write `hold` frames of it, then cancel; see below |
+| `ui`      | `dialog`, `text`, `hold` (optional `type_frames`) | draw a Viking dialog over the view with `text` typed in; see below |
 
 Clips start with `open` then `hold`.
+
+**ui** (Viking-Net4.8 6fbaa5a4 or later, snapshot `viking-release\6fbaa5a4`): `dialog` is `goto_location` (Ctrl+G;
+`text` is "x, y, z, ds" and fills the four fields in order), `goto_structure` (F11, structure ID) or `goto_location_id`
+(F12, location ID). The real dialog is drawn where Viking puts it: F11 at the view's top right, F12 at its bottom
+right, Ctrl+G centred. It is shown at the screen's scale, so it covers more of a smaller frame. `type_frames: N` types
+the text over N frames; then the whole text is held for `hold` frames (frames: `type_frames` + `hold`). Nothing is
+looked up or opened, so the view does not move: follow with an `open` step to show where the dialog goes. The F11 and
+F12 buttons show enabled, as for an ID that exists. Title bars are drawn inactive (grey title).
 
 `overlays`, `channel` and `contrast` need Viking-Net4.8 5fb8fef3 or later (FileVersion still 1.2.157); older builds
 exit 2 with "unknown op". The runner checks their fields before it starts Viking.

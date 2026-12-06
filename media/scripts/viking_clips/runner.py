@@ -37,7 +37,9 @@ CLIPS_DIR = HERE / "clips"
 DEFAULT_OUT = Path(r"D:\Docker\Data\connectomes-docs\media\viking-clips")
 SCRIPT_REL = "media/scripts/viking_clips/runner.py"
 DATA = "RC1 public volume, anonymous access (Viking --demo --record)"
-OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment"}
+OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment", "ui"}
+#: ui dialogs (Viking-Net4.8 6fbaa5a4 or later).
+UI_DIALOGS = ("goto_location", "goto_structure", "goto_location_id")
 # overlays, channel and contrast need a build from Viking-Net4.8 5fb8fef3 or later (still FileVersion 1.2.157); an
 # older build exits 2 with "unknown op". segment needs Viking-Net4.8 186c67ad or later.
 OPS_5FB8FEF3 = {"overlays", "channel", "contrast"}
@@ -122,6 +124,8 @@ def frames_rendered(spec: dict[str, Any]) -> int:
             n += 1
         elif op in ("pan", "zoom"):
             n += int(step["frames"])
+        elif op == "ui":
+            n += 1
         elif op == "section":
             n += abs(int(step["delta"]))
         elif op == "segment":
@@ -175,6 +179,15 @@ def check_new_op(step: dict[str, Any]) -> str:
             return "'black' and 'white' are stored codes 0 to 255, and 'white' must be above 'black'"
         if gamma is not None and (not isinstance(gamma, (int, float)) or isinstance(gamma, bool) or gamma <= 0):
             return "'gamma' must be a positive number, or omitted for Auto gamma"
+    if op == "ui":
+        if str(step.get("dialog", "")).lower() not in UI_DIALOGS:
+            return f"'dialog' must be one of {', '.join(UI_DIALOGS)}"
+        if not isinstance(step.get("text"), str):
+            return "'text' (what is typed into the dialog) is required"
+        for key in ("hold", "type_frames"):
+            required = key == "hold"
+            if (required or step.get(key) is not None) and (not isinstance(step.get(key), int) or step[key] < 1):
+                return f"'{key}' must be a positive whole number"
     if op == "segment":
         def is_number(v: Any) -> bool:
             return isinstance(v, (int, float)) and not isinstance(v, bool)
