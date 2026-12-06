@@ -157,6 +157,12 @@ Act at about 85 % full. The segmentation caches are the largest; see
 [Operate the segmentation server](operate-the-segmentation-server.md) for what can go. `stack.ps1 prune -Target
 compute` lists old build workspaces, and `-Force` removes them.
 
+## 6. Once a week: the annotation databases' capture job
+
+Each volume's database keeps the history of every edit with change data capture. If its SQL Server Agent job stops,
+the transaction log grows until annotators can no longer save. The database owner runs the read-only checks in
+[Watch the change-data-capture job and transaction log](watch-the-change-data-capture-job-and-transaction-log.md).
+
 ## When something is down
 
 | What you see | First command |

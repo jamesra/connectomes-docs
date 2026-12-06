@@ -35,6 +35,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Renew the Identity certificate](../how-to/renew-the-identity-certificate.md): keep sign-in working.
 - [Rotate the Cloudflare token and the Let's Encrypt account](../how-to/rotate-the-cloudflare-token-and-lets-encrypt-account.md):
   replace the credentials certificate renewal uses.
+- [Set up and check the Duende licence key](../how-to/set-up-and-check-the-duende-licence-key.md): license sign-in
+  and confirm it loaded.
+- [Move a workstation service to viking-certs](../how-to/move-a-workstation-service-to-viking-certs.md): retire the
+  per-service certificate renewers.
 - [Rotate a secret](../how-to/rotate-a-secret.md): replace any other secret or token.
 
 ## Segmentation and section correction
@@ -55,6 +59,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Restore one volume's annotation database](../how-to/restore-a-volume-annotation-database.md): after a bad edit.
 - [Recover annotation history from change data capture](../how-to/recover-annotation-history-from-change-data-capture.md):
   read an edit's history; the database owner runs it.
+- [Watch the change-data-capture job and transaction log](../how-to/watch-the-change-data-capture-job-and-transaction-log.md):
+  keep the edit history from filling the log.
 
 ## When a host fails
 
