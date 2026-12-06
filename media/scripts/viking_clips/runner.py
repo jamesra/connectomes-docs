@@ -37,7 +37,7 @@ CLIPS_DIR = HERE / "clips"
 DEFAULT_OUT = Path(r"D:\Docker\Data\connectomes-docs\media\viking-clips")
 SCRIPT_REL = "media/scripts/viking_clips/runner.py"
 DATA = "RC1 public volume, anonymous access (Viking --demo --record)"
-OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment", "ui", "pen", "resegment"}
+OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment", "ui", "pen", "resegment", "autopoly"}
 #: ui dialogs (Viking-Net4.8 6fbaa5a4 or later).
 UI_DIALOGS = ("goto_location", "goto_structure", "goto_location_id")
 # overlays, channel and contrast need a build from Viking-Net4.8 5fb8fef3 or later (still FileVersion 1.2.157); an
@@ -129,6 +129,8 @@ def frames_rendered(spec: dict[str, Any]) -> int:
         elif op == "section":
             n += abs(int(step["delta"]))
         elif op == "segment":
+            n += 1 + TIMEOUT_PER_SEGMENT_SECONDS // TIMEOUT_PER_FRAME_SECONDS
+        elif op == "autopoly":
             n += 1 + TIMEOUT_PER_SEGMENT_SECONDS // TIMEOUT_PER_FRAME_SECONDS
         elif op == "resegment":
             n += int(step.get("grow_frames") or 1) + TIMEOUT_PER_SEGMENT_SECONDS // TIMEOUT_PER_FRAME_SECONDS
@@ -241,11 +243,21 @@ def check_new_op(step: dict[str, Any]) -> str:
             if key in step and step[key] is not None and (not isinstance(step[key], int) or step[key] < 1):
                 return f"'{key}' must be a positive whole number"
         return check_service_fields(step)
+    if op == "autopoly":
+        if not isinstance(step.get("hold"), int) or step["hold"] < 1:
+            return "'hold' (frames the proposals are shown) must be a positive whole number"
+        accept = step.get("accept")
+        if accept is not None:
+            if not isinstance(accept, int) or isinstance(accept, bool) or accept < 1:
+                return "'accept' must be the location ID of a circle that gets a proposal"
+            if not isinstance(step.get("accept_hold"), int) or step["accept_hold"] < 1:
+                return "'accept' needs 'accept_hold' (frames)"
+        return check_service_fields(step)
     return ""
 
 
 def check_service_fields(step: dict[str, Any]) -> str:
-    """segment and resegment: the service fields name environment variables; "" when they do."""
+    """segment, resegment and autopoly: the service fields name environment variables; "" when they do."""
     for key in SEGMENT_ENV_FIELDS:
         value = step.get(key)
         required = key == "endpoint" or value is not None
@@ -256,8 +268,8 @@ def check_service_fields(step: dict[str, Any]) -> str:
 
 
 def expand_env(step: dict[str, Any]) -> dict[str, Any]:
-    """A segment or resegment step with its ``$NAME`` fields replaced by the environment's values (other steps unchanged)."""
-    if step["op"] not in ("segment", "resegment"):
+    """A segment, resegment or autopoly step with its ``$NAME`` fields replaced by the environment's values (other steps unchanged)."""
+    if step["op"] not in ("segment", "resegment", "autopoly"):
         return step
     out = dict(step)
     for key in SEGMENT_ENV_FIELDS:

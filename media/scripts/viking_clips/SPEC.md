@@ -65,6 +65,7 @@ annotations.
 | `ui`      | `dialog`, `text`, `hold` (optional `type_frames`) | draw a Viking dialog over the view with `text` typed in; see below |
 | `pen`     | `points`, `frames`, `hold` (optional `choose`, `choose_hold`) | draw a Pen Mode stroke and show its choice buttons; see below |
 | `resegment` | `location_id`, `edit_hold`, `hold`, `endpoint` (optional `grow_nm`, `grow_frames`, `pending_hold`, `accept_hold`, `model`, `tls_name`) | Resegment a polygon from its grown or shrunk mask; see below |
+| `autopoly` | `hold`, `endpoint` (optional `accept` + `accept_hold`, `model`, `tls_name`) | Auto Polygonize proposals for the circles in view; see below |
 
 Clips start with `open` then `hold`.
 
@@ -94,6 +95,16 @@ mask edit starts from the polygon (shown dashed) and grows by `grow_nm` nanometr
 Accepting shows the mask dimmed over the old outline for `pending_hold` frames (optional), then it is sent like
 `segment` (same `endpoint`, `model`, `tls_name` rules) and the server's outline is held for `hold` frames, then the
 accepted outline for `accept_hold` (optional). Nothing is saved. The growth is clamped as the wheel clamps it.
+
+**autopoly** (Viking-Net4.8 0f2b7f4c or later, snapshot `viking-release\0f2b7f4c`): Auto Polygonize on the circles in
+view. One batch is sent to the segmentation service (same `endpoint`, `model`, `tls_name` rules as `segment`); its
+proposals are drawn with their check/X buttons and eyes for `hold` frames. `accept: <circle location ID>` then
+replaces that proposal with the outline its check would save (carved against the other cells the same way), filled,
+for `accept_hold` frames; the other proposals stay. Nothing is saved, and Auto Polygonize is left on or off as the
+recording user had it. The clip's zoom is used even above the user's Auto Polygonize max-downsample preference.
+Needs overlays on. A circle with no proposal fails the step, and the message lists the circles that got one. Which
+circles get a proposal can differ between runs (an RC1 s181 view at ds 3 gave 9, then 7), so pick an `accept` circle
+that is proposed every time and dry-run it twice; 969475 (C 172 at 58204,58122, ds 3) was.
 
 `overlays`, `channel` and `contrast` need Viking-Net4.8 5fb8fef3 or later (FileVersion still 1.2.157); older builds
 exit 2 with "unknown op". The runner checks their fields before it starts Viking.
