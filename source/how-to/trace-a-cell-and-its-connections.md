@@ -199,7 +199,8 @@ changes the cell's output in every export.
 <!-- clip wanted: Ctrl+Z after a shape edit; needs runner op undo -->
 
 **Ctrl+Z** undoes the last 50 edits of an existing location: shape changes (pen, control points), moves, shape
-conversions, **Terminal** and **Off Edge**, and **Give overlap to**. It cannot undo creating or deleting a location,
+conversions, **Terminal** and **Off Edge** (before Viking 1.2.157, not a Terminal set with **Shift+X**), and
+**Give overlap to**. It cannot undo creating or deleting a location,
 a link or a structure, a merge or a split; those are saved at once. Undo history is lost when Viking closes.
 
 Why it matters: a wrong merge joins two cells into one, so each inherits the other's synapses; a wrong split leaves

@@ -58,8 +58,8 @@ which a later analysis will take as fact. To say why it is untraceable, add a no
 
 To remove a mark, do the same again: each item and each hotkey turns its mark on and off.
 
-**Ctrl+Z** undoes a **Terminal** or **Off Edge** set from the right-click menu. A mark set with **Shift+X** is not in
-the undo history; press **Shift+X** again to remove it.
+**Ctrl+Z** undoes a **Terminal** or **Off Edge** mark. Before Viking 1.2.157 it undoes only a mark set from the
+right-click menu; a mark set with **Shift+X** is removed by pressing **Shift+X** again.
 
 ## See which ends are finished
 
