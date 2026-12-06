@@ -25,6 +25,8 @@ For people who build volumes with Nornir and run the servers.
    progress.
 8. [Set up the server hosts](../how-to/set-up-server-hosts.md) and
    [deploy and update stacks](../how-to/deploy-and-update-stacks.md): run the servers.
+   [Check the services each day](../how-to/check-the-services-each-day.md) and
+   [operate the segmentation server](../how-to/operate-the-segmentation-server.md).
 9. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md),
    [manage users and permissions](../how-to/manage-users-and-permissions.md) and
    [back up the server data](../how-to/back-up-the-server-data.md).

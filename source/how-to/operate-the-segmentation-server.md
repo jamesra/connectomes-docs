@@ -1,0 +1,172 @@
+---
+page-kind: how-to
+sources:
+  - Sam2Trainer:deploy/stacks.psd1
+  - Sam2Trainer:deploy/examples/example.viking-segmentation.run.env
+  - Sam2Trainer:SegmentationServer/docker-compose.yml
+  - Sam2Trainer:SegmentationServer/Dockerfile
+  - Sam2Trainer:SegmentationServer/rebuild-and-start.ps1
+  - Sam2Trainer:SegmentationServer/README.md
+  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/__main__.py
+  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/server.py
+  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/segmentation_service.py
+  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/healthcheck.py
+  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/embedding_store.py
+  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/tile_store.py
+  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/result_store.py
+  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/model_manifest.py
+  - connectomes-deploy:stack.ps1
+  - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/SegmentationServices/Create.cshtml
+---
+
+# Operate the segmentation server
+
+Add, swap or retire a {term}`SAM2` model on the GPU compute host, check that the GPU is in use, and keep the
+caches in bounds, with `stack.ps1 viking-segmentation`.
+
+The segmentation server proposes outlines for Viking's Pen Mode and the gallery
+([Automatic segmentation](../explanation/automatic-segmentation.md)). A model that was trained on a different
+prompt encoding, or that runs on the CPU, does not fail loudly: it gives worse or slower outlines. The checks below
+catch both. How the stack is put together (ports, proxy routes, macvlan, TLS, prebuilt images):
+[Segmentation deployment](../reference/viking/server/deployment/segmentation.rst). Every command runs on the dev
+box in PowerShell 7.
+
+## What runs
+
+- `segmentation-server`: the default model, served as `segmentation.<domain>`. Its weights file is `SAM2_CHECKPOINT`
+  in `Run/viking-segmentation/viking-segmentation.run.env`.
+- `segmentation-<prefix>`: one container per row of `Run/viking-segmentation/models.json`, served as
+  `<prefix>.segmentation.<domain>`.
+
+All of them run the same image and share the GPU. Weights and their `<stem>.model.json` manifests sit in
+`<root>/Data/viking-segmentation/models` (mounted read-only at `/models`).
+
+## Check the servers
+
+1. Container state. Normal is `Up ... (healthy)` for every server; a fresh start shows `(health: starting)` for up
+   to 10 minutes while it waits for the certificate and loads the model:
+
+   ```powershell
+   stack.ps1 viking-segmentation status -Target compute
+   ```
+
+2. The server's own start-up lines:
+
+   ```powershell
+   stack.ps1 viking-segmentation logs -Target compute -Tail 2000
+   ```
+
+   Add `-Service segmentation-<prefix>` for a model row. Normal, in order: `Using device: cuda`,
+   `Serving <model>` (the name, version and prompt encoding from the manifest), `Server started, TLS gRPC on ...`,
+   and a few minutes later `Switched to compiled image encoder`.
+
+3. Ask the server directly. Prints nothing and exits 0 when it answers; otherwise
+   `segmentation server is not healthy: <reason>`:
+
+   % check: skip runs inside the segmentation container on the GPU host
+   ```powershell
+   stack.ps1 viking-segmentation exec -Service segmentation-server -Target compute -- python3 -m segmentation_server.healthcheck
+   ```
+
+## Check the GPU
+
+1. On the host, `stack.ps1 doctor -Target compute` prints `[OK  ] GPU: <name>, <driver>` and
+   `docker GPU runtime available`.
+2. Inside a server:
+
+   % check: skip runs inside the segmentation container on the GPU host
+   ```powershell
+   stack.ps1 viking-segmentation exec -Service segmentation-server -Target compute -- nvidia-smi
+   ```
+
+   Every server process holds GPU memory, up to its cap on cached encoded tiles (16 GiB by default). If training or
+   a Nornir build shares the GPU, give the server a smaller cap: `cacheMaxMemoryBytes` in its `models.json` row.
+3. The image needs an Ada (sm_89) or newer GPU and host driver 595 or newer. On an older GPU or driver the container
+   does not start.
+
+## Add a model
+
+You need the exported weights `<name>.pt` and their `<name>.model.json`
+([Train a segmentation model](train-a-segmentation-model.md), step 7).
+
+1. Copy both files into the models folder on the compute host, for example into a subfolder
+   `<root>/Data/viking-segmentation/models/v7/`.
+2. Add the row and start its server. The prefix becomes the host name `v7.segmentation.<domain>`:
+
+   ```powershell
+   stack.ps1 viking-segmentation model v7 v7/v7.3.pt -Target compute
+   ```
+
+   The script checks the weights file, writes `models.json` and `compose.generated.yaml`, starts the container,
+   and lists every server with `*` beside the ones it started. It warns, without stopping, when the certificate
+   does not cover the new name.
+3. A new name needs a DNS record (`*.segmentation.<domain>` covers every prefix) and a certificate that covers it.
+   When the proxy runs on another host, copy the proxy map it reports there as described in
+   [Segmentation deployment](../reference/viking/server/deployment/segmentation.rst), then:
+
+   ```powershell
+   stack.ps1 viking-proxy restart -Target web
+   ```
+
+4. Check it as in [Check the servers](#check-the-servers), with `-Service segmentation-v7`. The `Serving ...` line
+   must name the model and encoding you expect.
+5. Make it selectable in Viking: in the Identity management site, **Resources > Segmentation Services > Create**,
+   Endpoint `https://v7.segmentation.<domain>/`. Then on the service **Edit**, add the annotation contexts under
+   **Assigned resources**, and in **Manage Permissions** grant **User** to the groups who should see it
+   ([Manage users and permissions](manage-users-and-permissions.md)).
+6. Open a volume in Viking, pick the new service in **Annotation > Select Segmentation Service…**, and segment a
+   few cells you know.
+
+## Swap or retire a model
+
+% check: skip-inline -Remove and -DryRun reach rebuild-and-start.ps1 through stack.ps1's remaining arguments, which the checker does not follow
+| Task | Command or step |
+|---|---|
+| Serve different weights under the same prefix | Copy the files, then `stack.ps1 viking-segmentation model v7 v7/v7.4.pt -Target compute` |
+| Reload a row after replacing its file in place | `stack.ps1 viking-segmentation model v7 -Target compute` (weights load only at start) |
+| Recreate every row | `stack.ps1 viking-segmentation model -Target compute` |
+| Change the default model | Set `SAM2_CHECKPOINT=/models/<file>.pt` in the run env, then `stack.ps1 viking-segmentation restart -Target compute` |
+| Retire a model | `stack.ps1 viking-segmentation model -Remove v7 -Target compute`, then delete its Segmentation Service in Identity |
+| See what a change would write, without writing it | `stack.ps1 viking-segmentation model v7 v7/v7.4.pt -DryRun -Target compute` |
+
+Results are cached per model version, so new weights never reuse the old model's outlines.
+
+## Caches
+
+Every path is under `<root>/Data/viking-segmentation/cache/` (`SEGMENTATION_CACHE_DIR`). `<name>` is `default` or the
+row's prefix.
+
+| Folder | Holds | Safe to delete? |
+|---|---|---|
+| `segmentation-<name>-inductor` | The compiled image encoder (torch inductor). | Yes, with that server stopped. The next start compiles again, which takes minutes; outlines are served meanwhile. |
+| `segmentation-<name>-embeddings` | `tiles/`: uploaded tile images, capped by `SEGMENTATION_TILE_CACHE_MAX_BYTES` (8 GiB). Encoded-tile files only when `SEGMENTATION_EMBEDDING_CACHE_MAX_BYTES` is set; otherwise the server removes old ones at start. | Yes, with that server stopped. Clients upload the tiles again. |
+| `segmentation-results` | One SQLite file per volume, shared by every server: finished outlines, **manual traces from the gallery** and jobs. Capped per volume by `SEGMENTATION_RESULTS_MAX_BYTES` (16 GiB) and optionally by `SEGMENTATION_RESULTS_MAX_AGE_DAYS`. | **No.** Manual traces exist nowhere else. Lower the caps in the run env and restart instead; the server evicts the least recently used outlines, never traces or rows linked to a job. |
+
+To clear one server's inductor or tile cache, on the compute host:
+
+% check: skip -Remove reaches rebuild-and-start.ps1 through stack.ps1's remaining arguments, which the checker does not follow
+```bash
+stack viking-segmentation model -Remove v7
+sudo rm -r /srv/docker/Data/viking-segmentation/cache/segmentation-v7-inductor
+stack viking-segmentation model v7 v7/v7.3.pt
+```
+
+For the default server use `stack viking-segmentation down` and `up` around the `rm`. Never point a cache at a
+network share: the results store is SQLite.
+
+## Troubleshooting
+
+| Message (server log unless noted) | Cause | Fix |
+|---|---|---|
+| `Using device: cpu` | The container sees no GPU. | `stack.ps1 doctor -Target compute`: driver and `nvidia-container-toolkit`. Then `restart`. |
+| `Waiting up to 120s for TLS certificate files (cert=/tls/fullchain.pem, key=/tls/privkey.pem)`, then `Cannot start: TLS certificate files not found after 120s ...` | No certificate on the compute host. | `stack.ps1 certs push -From web`. The container retries by itself. |
+| `PermissionError: [Errno 13] Permission denied: '/tls/privkey.pem'` | The key is group-restricted and the server (uid 1001) is not in that group. | Set `TLS_KEY_GID` in `host.env` to the key's group, then `restart`. |
+| `CUDA context lost (...); exiting so Docker can restart the process` | A GPU reset or host sleep. Docker restarts the server. | Nothing, if it happens rarely. Repeated: check the host's GPU and power settings. |
+| `Background image-encoder compile failed; staying on eager` | Compile failed or did not match the eager encoder. Outlines are still correct, only slower. | Delete that server's inductor cache (above) and restart. Report it if it repeats. |
+| `<file>.pt has no <stem>.model.json or ...; treating it as a tiled model with the legacy flat mask prompt` | The manifest is missing. A model trained on another encoding gives worse outlines without an error. | Copy the `.model.json` next to the weights and reload the row. |
+| The server refuses to start, naming an encoding | The manifest names a prompt encoding this image does not implement. | Update the image ([Deploy and update stacks](deploy-and-update-stacks.md)), or serve another model. |
+| `Model file not found: <path>` (from `model`) | Wrong path, or the file is not in the models folder. | Paths are relative to the models folder: `v7/v7.3.pt`. |
+| `'<prefix>' is not in .../models.json. Give a weights file: model <prefix> <file.pt>` (from `model`) | A new prefix without weights. | Add the file name. |
+| `Rows '<a>' and '<b>' both use port <n>.` (from `model`) | Two rows share a port. | Edit `models.json` or drop `port` from one row. |
+| `<prefix>.segmentation.<domain>` fails, the default model works | Proxy map or certificate. | [Troubleshoot the server hosts](troubleshoot-server-hosts.md), **Proxied names**. |
+| Viking does not list the new model | No Segmentation Service in Identity, no assigned context, or no **User** grant. | Step 5 of [Add a model](#add-a-model). |

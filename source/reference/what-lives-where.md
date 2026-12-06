@@ -120,6 +120,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Damaged and missing sections | [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md) | new |
 | Replace a section's mosaic and move its annotations | [Replace a section's mosaic](../how-to/replace-a-section-mosaic.md) | new |
 | Nornir build log messages | [Nornir build messages](../reference/nornir-build-messages.md) | new |
+| Daily service checks, log locations | [Check the services each day](../how-to/check-the-services-each-day.md) | new |
+| Segmentation models: add, swap, caches, GPU | [Operate the segmentation server](../how-to/operate-the-segmentation-server.md) | new; reference stays in the Viking deployment pages |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

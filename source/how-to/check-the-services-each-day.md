@@ -1,0 +1,151 @@
+---
+page-kind: how-to
+sources:
+  - connectomes-deploy:stack.ps1
+  - connectomes-deploy:lib/DockerHostCerts.ps1
+  - connectomes-deploy:stacks.psd1
+  - Viking:deploy/stacks.psd1
+  - Viking:Servers/proxy/docker-compose.yml
+  - Viking:Servers/proxy/templates/http.conf.template
+  - Viking:Servers/IdentityServer/docker-compose-all.yml
+  - Viking:Servers/IdentityServer/scripts/wait-for-sql.sh
+  - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Program.cs
+  - Viking:Servers/GrpcAnnotationService/Startup.cs
+  - Viking:Servers/GrpcSectionCorrectionService/Startup.cs
+  - Viking:Servers/GrpcSectionCorrectionService/CorrectionRebuildHostedService.cs
+  - Viking:Servers/GrpcSectionCorrectionService/CorrectionRebuildRunner.cs
+  - Viking:Servers/certbot/docker-compose.yml
+  - Viking:Servers/certbot/renew-loop.sh
+  - Sam2Trainer:deploy/stacks.psd1
+  - Sam2Trainer:SegmentationServer/docker-compose.yml
+  - Sam2Trainer:SegmentationServer/Dockerfile
+  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/server.py
+---
+
+# Check the services each day
+
+A five-minute check, from the dev box, that every server host is up, every service answers, the certificate is not
+about to expire and no log is filling with errors.
+
+Annotators notice a dead service only when Viking fails in front of them. This check finds it first. Every command
+runs on the dev box in PowerShell 7; each option is in [stack.ps1 commands](../reference/stack-commands.md).
+
+## 1. Run the doctor on every host
+
+```powershell
+stack.ps1 doctor -Target all
+```
+
+Each line starts with `[OK  ]`, `[WARN]`, `[FAIL]` or `[INFO]`. Normal is no `[FAIL]` and the last line
+`All checks passed.` for each host. Read these lines first:
+
+| Line | Normal | Act when |
+|---|---|---|
+| `cert <name> issued by '...', expires <date> (<n> days)` | `[OK  ]`, 30 days or more | `[WARN]` under 30 days: the renewer should have renewed it, read its log (step 3). `[FAIL] ... - renew now` under 14 days, or `- EXPIRED`. |
+| `certificate covers all <n> hostnames` | `[OK  ]` | `[FAIL] certificate does not cover: ...` |
+| `GPU: <name>, <driver>` (compute host) | `[OK  ]` | `[WARN] nvidia-smi not on PATH` or `nvidia-smi present but failed`: the driver is gone, often after a kernel update. |
+| `[viking-proxy] upstream <host>:<port> reachable` (web host) | `[OK  ]` for every upstream | `[WARN] ... did not answer within 3 s`: that service or its host is down. |
+| `DNS <name> -> ...` | `[OK  ]` | `[WARN] DNS <name> does not resolve yet` |
+
+A `[WARN] privkey.pem is not readable by this user` line is normal for a deploy user outside the key's group.
+Fixes for every other line: [Troubleshoot the server hosts](troubleshoot-server-hosts.md).
+
+## 2. Check that every stack is up and answers
+
+```powershell
+stack.ps1 all status -Target all
+```
+
+For each stack this prints the containers (`docker compose ps`) and, for stacks with a health URL, one line
+`health <url> -> <code>`. Normal:
+
+- every container's `STATUS` is `Up ...`, with `(healthy)` where the container has a health check;
+- every `health` line is green: an HTTP code below 500.
+
+`(health: starting)` is normal for a few minutes after a start (Identity waits up to 15 minutes for SQL Server; a
+segmentation server up to 10 minutes for its model). `(unhealthy)`, `Restarting` or `Exited` is not: read that
+stack's log (step 3).
+
+What each health check asks:
+
+| Stack | Health URL (checked by `status`) | Normal answer | Container health check |
+|---|---|---|---|
+| `viking-proxy` | `http://127.0.0.1/healthz` on the web host | `200`, body `ok` | Same URL |
+| `viking-identity` | `https://<identity host>/.well-known/openid-configuration` | `200`, JSON | A script in the image |
+| `viking-annotation` | `https://<annotation host>/` | `200`, `Communication with gRPC endpoints must be made through a gRPC client. ...` | none |
+| `viking-corrections` | `https://<corrections host>/` | `200`, the same sentence | none |
+| `viking-iis` | `https://websvc.<domain>/` | below 500 | IIS |
+| `viking-segmentation` | none (gRPC only) | | `GetServerStatus` over TLS, every 30 s |
+| `viking-certs`, `viking-docs` | none | | `viking-docs`: its own page in the container |
+
+`status` runs on the host itself, so a green line does not prove the service is reachable from outside.
+Step 4 checks that.
+
+## 3. Read the logs for errors
+
+`stack.ps1 <stack> logs` shows a container's console output (`-Tail 200` by default, `-Follow` to watch). Scan
+the last day of each stack on its host:
+
+```powershell
+stack.ps1 viking-identity logs -Target web -Tail 500
+```
+
+Where each service writes:
+
+| Stack | Console (`stack.ps1 <stack> logs`) | Files on the host (`<root>` is `/srv/docker` on Ubuntu) |
+|---|---|---|
+| `viking-proxy` | nginx access and error lines | none |
+| `viking-certs` | `[viking-certs] ...` lines: each renewal cycle | `<root>/Logs/viking-certs/letsencrypt.log` (certbot's own log) |
+| `viking-identity` | `wait-for-sql.sh`, then the three processes | `<root>/Logs/viking-identity/identity-server/`, `identity-webapi/`, `identity-standalone/`: one JSON file per day |
+| `viking-annotation` | ASP.NET Core log | none |
+| `viking-corrections` | ASP.NET Core log, including each rebuild | none |
+| `viking-segmentation` | Python log, one line per request | none; `-Service segmentation-<prefix>` for a model row |
+| `viking-iis` | not a container | IIS logs on the IIS host (IIS Manager, **Logging**) |
+
+Normal lines to expect, and the ones that need action:
+
+| Stack | Normal | Needs action |
+|---|---|---|
+| `viking-certs` | `Certificate unchanged.`; after a renewal `Published <name> to ...` and `Restarting <container> to load the new certificate.` | `certbot failed; details in /var/log/letsencrypt/letsencrypt.log (STACK_LOGS_DIR on the host).` then `Cycle failed; retrying in <n> minutes.` |
+| `viking-identity` | `SQL Server is ready at <host>:<port>; settling ...` once per start | `ERROR: Timed out after <n>s waiting for SQL Server at <host>:<port>`: SQL Server down or unreachable. |
+| `viking-corrections` | `Rebuilding corrections for <database> / <StosGroup> ...` after annotation edits | `Section-correction rebuild failed for ...`, `Scheduled section-correction rebuild failed.`, `Skipping <database>: no annotation SQL mapping and no OData endpoint.`, `Identity assignments unavailable (attempt ...)` |
+| `viking-segmentation` | `Using device: cuda`, `Server started, TLS gRPC on ...`, `Switched to compiled image encoder` | `Using device: cpu` (no GPU in the container), `CUDA context lost (...); exiting so Docker can restart the process` more than once a day, `Cannot start: ...`, `Background image-encoder compile failed; staying on eager` |
+
+Segmentation problems in detail: [Operate the segmentation server](operate-the-segmentation-server.md).
+
+## 4. Check from outside the campus network
+
+The checks above run on the hosts. Annotators connect from anywhere, so once a day open, from a machine off the
+campus network (a phone on mobile data works):
+
+1. `https://<identity host>/.well-known/openid-configuration`: JSON.
+2. `https://<identity host>/manage/`: the sign-in page.
+3. `https://websvc.<domain>/<volume>/OData/`: the OData service document of one volume.
+
+Then open one volume in Viking and move a few sections ([Connect to a volume](connect-to-a-volume.md)): this is
+the only check that exercises the annotation, tile and segmentation paths together.
+
+## 5. Check disk space
+
+The caches and logs grow. On each Linux host:
+
+```bash
+df -h /srv/docker
+```
+
+Act at about 85 % full. The segmentation caches are the largest; see
+[Operate the segmentation server](operate-the-segmentation-server.md) for what can go. `stack.ps1 prune -Target
+compute` lists old build workspaces, and `-Force` removes them.
+
+## When something is down
+
+| What you see | First command |
+|---|---|
+| A container `Exited` or `Restarting` | `stack.ps1 <stack> logs -Target <host> -Tail 500`, then `stack.ps1 <stack> up -Target <host>` |
+| A health line red with a code of 500 or more | The same stack's log |
+| Every `health` line on one host fails | `stack.ps1 doctor -Target <host>`: Docker or the certificate |
+| `[FAIL]` on the certificate | [TLS](../reference/viking/server/deployment/tls.rst), then `stack.ps1 certs push -From web` for the other hosts |
+| Works on the host, fails from outside | The proxy's upstream lines in step 1, then [Ports and remote access](../reference/ports-and-remote-access.md) |
+
+Before restarting Identity or a database-backed stack after a crash, make sure a recent backup exists
+([Back up the server data](back-up-the-server-data.md)).
