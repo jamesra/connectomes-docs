@@ -164,6 +164,10 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Locations and Child Structures tab columns | [Tab columns](locations-and-child-structures-columns.md) | new |
 | Damaged and missing sections, annotator's view | [Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md) | new |
 | Pen tablet set-up | [Set up a pen tablet](../how-to/set-up-a-pen-tablet.md) | new |
+| EF Core migrations for Identity | [Add an Identity migration](../how-to/add-an-identity-migration.md) | new; supersedes the migration sections of Viking `Servers/Identity.DataContext/README.md` |
+| Running the WCF annotation server locally | [Run the WCF annotation server locally](../how-to/run-the-wcf-annotation-server-locally.md) | new |
+| Identity certificate renewal | [Renew the Identity certificate](../how-to/renew-the-identity-certificate.md) | new |
+| Restoring one volume's annotation database | [Restore a volume's annotation database](../how-to/restore-a-volume-annotation-database.md) | new; untested on a real backup |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

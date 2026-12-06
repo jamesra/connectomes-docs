@@ -23,7 +23,9 @@ For people who change Nornir, Viking or the servers, and for agents working in t
    [run client code against the local test stack](../how-to/run-client-code-against-the-local-test-stack.md),
    [add a gRPC call end to end](../how-to/add-a-grpc-call.md) and [debug the IIS services](../how-to/debug-the-iis-services.md);
    [debug the Identity server locally](../how-to/debug-the-identity-server-locally.md) and
-   [how the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md).
+   [how the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md);
+   [add an EF Core migration to Identity](../how-to/add-an-identity-migration.md) and
+   [run the WCF annotation server locally](../how-to/run-the-wcf-annotation-server-locally.md).
 8. [Add or change a page on this site](../how-to/contribute-to-this-site.md).
 9. [What lives where](../reference/what-lives-where.md): which docs belong on this site and which stay in each repository.
 10. [Glossary](../reference/glossary.md) and [example volumes](../reference/example-volumes.md).

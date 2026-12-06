@@ -32,7 +32,7 @@ WCF annotation server through their tests and the test applications.
 |---|---|---|
 | Export | Viking `dev`: `Servers/DataExport` (.NET 9, ASP.NET Core) | Yes: `dotnet run`, reading a volume's {term}`OData` |
 | OData | Viking `dev`: `Servers/ConnectomeODataV4` (.NET Framework 4.8, Web API) | No. Unit tests only |
-| WCF annotation server | Viking `Net4.8`: `Servers/AnnotationService` (.NET Framework 4.8, WCF) | No |
+| WCF annotation server | Viking `Net4.8`: `Servers/AnnotationService` (.NET Framework 4.8, WCF) | Partly: under IIS Express with a local config ([Run the WCF annotation server against a local SQL Server](run-the-wcf-annotation-server-locally.md)); Viking can't call it yet |
 
 ## Debug the export service
 
@@ -102,6 +102,9 @@ Neither has a way to run outside IIS today:
   never tested. Its connection-string environment variable isn't read by a .NET Framework `Web.config`, so it can't
   reach a database either.
 - The WCF server's `Program.cs` has a self-hosting `Main`, but the project builds a library, so nothing runs it.
+  IIS Express can host its build with a hand-made local `web.config`
+  ([Run the WCF annotation server against a local SQL Server](run-the-wcf-annotation-server-locally.md)), but Viking
+  can't be pointed at it yet.
 
 What to do instead:
 

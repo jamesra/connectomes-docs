@@ -37,13 +37,15 @@ For people who build volumes with Nornir and run the servers.
    [Roll back an image](../how-to/roll-back-an-image.md) when an update goes wrong;
    [operate the section-correction service](../how-to/operate-the-section-correction-service.md).
    [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md) and
-   [update the Identity server safely](../how-to/update-the-identity-server-safely.md);
+   [update the Identity server safely](../how-to/update-the-identity-server-safely.md) and
+   [renew its certificate](../how-to/renew-the-identity-certificate.md);
    [patch the OS, Docker or NVIDIA driver](../how-to/patch-a-host.md);
    [apply a security fix to a container image](../how-to/apply-a-security-fix-to-a-container-image.md);
    [change a NAS address or SMB encryption](../how-to/change-a-nas-address-or-smb-encryption.md) on a build host.
 9. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md),
    [manage users and permissions](../how-to/manage-users-and-permissions.md) and
    [back up the server data](../how-to/back-up-the-server-data.md), then [test a restore](../how-to/test-a-restore.md).
+   After a bad edit, [restore one volume's annotation database](../how-to/restore-a-volume-annotation-database.md).
 10. [Export a training set](../how-to/export-a-training-set.md),
     [train a segmentation model](../how-to/train-a-segmentation-model.md) and
     [review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md).
