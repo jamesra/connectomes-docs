@@ -145,6 +145,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Client code against the local test stack | [Run client code against the local test stack](../how-to/run-client-code-against-the-local-test-stack.md) | new |
 | Adding a gRPC call end to end | [Add a gRPC call](../how-to/add-a-grpc-call.md) | new; Viking `developerdocs/grpc` stays the reference |
 | Debugging the IIS services (OData, Export, WCF) | [Debug the IIS services](../how-to/debug-the-iis-services.md) | new |
+| Cell depth in the retina (IPL stratification) | [Place cells by depth in the retina](../how-to/place-cells-by-depth-in-the-retina.md) | new |
+| Partner classes of a cell class | [Find the partner classes of a cell class](../how-to/find-the-partner-classes-of-a-cell-class.md) | new |
+| How far to trust labels | [Which labels to trust](../explanation/which-labels-to-trust.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

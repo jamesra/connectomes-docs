@@ -36,5 +36,9 @@ For biologists and analysts who use the volumes and traced cells to answer quest
     class](../tutorials/compare-cells-of-one-class.md): synapse counts, and how far each cell was traced.
 16. [Structure types and links](../reference/structure-types-and-links.md): which structure types exist and how
     they connect.
-17. [Cite the data and tools](../reference/cite-the-data-and-tools.md): papers to cite and what to record so your
+17. [Place cells by depth in the retina](../how-to/place-cells-by-depth-in-the-retina.md) and
+    [find the partner classes of a cell class](../how-to/find-the-partner-classes-of-a-cell-class.md): stratification
+    and connectivity for a whole class.
+18. [Which labels to trust](../explanation/which-labels-to-trust.md): label history, review tags and tracing extent.
+19. [Cite the data and tools](../reference/cite-the-data-and-tools.md): papers to cite and what to record so your
     numbers can be reproduced.

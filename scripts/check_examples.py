@@ -168,7 +168,7 @@ def parse_lines(rel: str, lines: list[str], offset: int) -> list[Block]:
             lang = info.split()[0].lower() if info else ""
             indent = len(m["indent"])
             blocks.append(Block(rel, line_no, "fence", lang,
-                                [b[indent:] if b[:indent].isspace() else b.lstrip() for b in body], mark=mark))
+                                [b if indent == 0 else b[indent:] if b[:indent].isspace() else b.lstrip() for b in body], mark=mark))
     return blocks
 
 
