@@ -17,6 +17,7 @@ extensions = [
     "checked",
     # Viking's pulled reference pages (scripts/pull_reference.py) use the HTTP domain (.. http:get::).
     "sphinxcontrib.httpdomain",
+    "sphinx_sitemap",
 ]
 
 # reference/viking/ is copied from the Viking repos at build time; those pages gain page-kind and alt text over time.
@@ -38,3 +39,6 @@ html_extra_path = ["_extra"]
 
 # The 404 page is served for any missing path, so its links must be absolute.
 notfound_urls_prefix = "/"
+
+# sitemap.xml at the site root (html_baseurl is the host); no language/version prefix in the URLs.
+sitemap_url_scheme = "{link}"

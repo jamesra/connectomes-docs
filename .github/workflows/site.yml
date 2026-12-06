@@ -40,6 +40,13 @@ jobs:
 
       - run: sphinx-build -W --keep-going -b html source _build/html
 
+      # WCAG 2 AA check of every built page (pa11y-ci). Errors on umbrella pages fail the build; the legacy pages under
+      # reference/viking/ are pulled from the Viking repo, so their errors are only counted in the log.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python scripts/check_a11y.py _build/html
+
       - name: Publish to the site branch
         if: github.event_name != 'pull_request'
         uses: peaceiris/actions-gh-pages@v4

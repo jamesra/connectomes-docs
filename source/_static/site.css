@@ -10,3 +10,12 @@ body pre.mermaid > svg {  /* body: outranks the rule the extension injects at ru
 /* Version stamp under the title and the report-a-problem link (templates/page.html, _ext/checked.py). */
 .checked-stamp { color: var(--color-foreground-secondary); font-size: 0.875rem; margin-top: -0.5rem; }
 .report-problem { margin-top: 2rem; font-size: 0.875rem; }
+
+/* Submit button for the sidebar search form (templates/sidebar/search.html): hidden but focusable and operable. */
+.visually-hidden-submit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; }
+.visually-hidden-submit:focus { position: static; width: auto; height: auto; clip: auto; }
+
+/* Mermaid edge labels: mermaid's own label colours are 4.43:1 in dark mode (WCAG AA needs 4.5:1). Use the theme's text on
+   the page background in light and dark. */
+.mermaid .edgeLabel, .mermaid .edgeLabel p, .mermaid .edgeLabel span { color: var(--color-foreground-primary) !important; }
+.mermaid .edgeLabel, .mermaid .edgeLabel .labelBkg { background-color: transparent !important; }

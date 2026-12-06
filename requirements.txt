@@ -4,3 +4,4 @@ myst-parser>=4
 sphinx-notfound-page>=1.0
 sphinxcontrib-mermaid>=1.0
 sphinxcontrib-httpdomain>=1.8
+sphinx-sitemap>=2.6

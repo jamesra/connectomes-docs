@@ -1,0 +1,8 @@
+{# Furo's search form has no submit button (WCAG 3.2.2, H32.2); add a visually hidden one so the form is keyboard-submittable. #}
+<form class="sidebar-search-container" method="get" action="{{ pathto('search') }}" role="search">
+  <input class="sidebar-search" placeholder="{{ _("Search") }}" name="q" aria-label="{{ _("Search" ) }}">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+  <button type="submit" class="visually-hidden-submit">{{ _("Search") }}</button>
+</form>
+<div id="searchbox"></div>
