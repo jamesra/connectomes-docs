@@ -3081,6 +3081,84 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); annotators' polygons from RC1",
       "alt": "Three RC1 cells in rows: an AII amacrine cell body (section 70), a rod bipolar cell axon terminal (section 224) and a ganglion cell dendrite (section 267). Left, the outline an annotator traced, filled in the cell's colour with Viking's labels. Right, the same view without annotations: a blue brush mark painted inside the cell and the red outline SAM2 proposes from it. The cell body and the dendrite outlines follow the traced membrane closely; for the rod bipolar terminal the proposal covers the central part but leaves out the branch at the top and the end of the arm on the right, which the annotator included.",
       "release_tag": "media-2026-12-07a"
+    },
+    "synapse-size/rc1_GAC_Aii_contact_depth.png": {
+      "script": "media/scripts/synapse_size_depth.py",
+      "inputs": [
+        {
+          "path": "rc1_GAC_Aii_contacts.csv (media/scripts/synapse_size_depth.py, RC1 OData)",
+          "sha256": "3b23b6fcdcb0a48877a043a00f6b169d0a364dd12946b1aa5a272f04ce325fd5"
+        }
+      ],
+      "output_sha256": "a4c3a751541bcafd1650396663e85b3e6f173a1e6692fc76f0463bacdd3ffa51",
+      "data": "RC1 public OData, cells labelled GAC Aii, 2026-12-06 (python synapse_size_depth.py --label \"GAC Aii\" --figure)",
+      "alt": "Three bar charts side by side, one per contact type of RC1's AII amacrine cells, each with IPL depth on the vertical axis (0, the INL border, at the top; 1, the GCL border, at the bottom; the IPL shaded grey) and the number of contacts on the horizontal axis. Conventional synapses form one peak in the outer third of the IPL. Postsynaptic sites are spread through the outer half and form a large peak near the GCL border. Gap junctions sit in the inner half, rising toward the GCL border. Each panel's title gives its number of contacts and median area in square micrometres.",
+      "release_tag": "media-2026-12-07b"
+    },
+    "connectivity/rc1_chemical_matrix.png": {
+      "script": "media/scripts/connectivity_matrix.py",
+      "inputs": [
+        {
+          "path": "rc1_matrix_links.csv (media/scripts/connectivity_matrix.py, RC1 OData)",
+          "sha256": "1d27cead1b95c7fcd45353f2f67d747fde9aaaf4f1ad96d81f394080b668debd"
+        }
+      ],
+      "output_sha256": "94e63a8b9b7b524dfd949344b2bbf01702bf7c8c7a4d69903575c88a33beac05",
+      "data": "RC1 public OData, all Structures and StructureLinks, 2026-12-06 (python connectivity_matrix.py --min-cells 15 --figure)",
+      "alt": "A heat map with one row per presynaptic RC1 cell class and one column per postsynaptic class, labels alphabetical with \"(other labels)\" and \"(no label)\" last. Each square holds the number of synapse links from the row class to the column class, shaded from light blue for one link to dark blue for over a thousand on a log scale; blank squares have none. A bar chart to the right gives, for each row, the percentage of that class's output synapses that are linked; a bar chart below gives, for each column, the percentage of its postsynaptic sites that are linked. The rod bipolar row has its darkest square in the AII amacrine column; most cone bipolar rows have their largest numbers in the amacrine, ganglion cell and unlabelled columns, and their output bars are short.",
+      "release_tag": "media-2026-12-07b"
+    },
+    "mosaic-report/mosaic-report-row.png": {
+      "script": "media/scripts/nornir_mosaic_report_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\MosaicReport.html",
+          "sha256": "69fbd084b6059b6ac0d4fcf1f734da913d939b934945d175f0d8cdc1f0907a18"
+        }
+      ],
+      "output_sha256": "d607efb11151c1b3b1e0ad1b6ab821a309eb82915cf71ba2fdf37c5140bf77b5",
+      "data": "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod)",
+      "alt": "One row of a Nornir mosaic report, for section 696. From left: the assembled section image with an Unoptimized and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with the microscope settings below it; a plot of stage drift against dwell time and a grid of capture positions, with capture times and drift figures below; links to the manual offsets, translate settings and translate report; a histogram of tile prune scores with the threshold 400 marked. A grey notes bar runs along the bottom.",
+      "release_tag": "media-2026-12-07c"
+    },
+    "mosaic-report/mosaic-report-image-defocus.png": {
+      "script": "media/scripts/nornir_mosaic_report_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\MosaicReport.html",
+          "sha256": "69fbd084b6059b6ac0d4fcf1f734da913d939b934945d175f0d8cdc1f0907a18"
+        }
+      ],
+      "output_sha256": "54a8a26adf6b06d5d690dcd4fec889194275fe21cd734dd5de07660dd4db9685",
+      "data": "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod)",
+      "alt": "Left part of a mosaic report row for section 696: the assembled section image, grey tissue full of cell profiles, with a thin dark strip along the bottom-left edge where no tile covers; below it the labels Unoptimized, Unlocked, 15 - 35 and Gamma 1. To the right a 3D surface titled Defocus deviation from planar fit, mostly flat with a few spikes, and the settings Exposure Time 0.5 sec, Magnification 5000 X, Pixel Spacing 21.76, Spot Size 2, Target Defocus -0.5.",
+      "release_tag": "media-2026-12-07c"
+    },
+    "mosaic-report/mosaic-report-drift.png": {
+      "script": "media/scripts/nornir_mosaic_report_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\MosaicReport.html",
+          "sha256": "69fbd084b6059b6ac0d4fcf1f734da913d939b934945d175f0d8cdc1f0907a18"
+        }
+      ],
+      "output_sha256": "784b17760886beac1241563d6bd3544f9ceeca28d615ad883e5e76cc9d96f59c",
+      "data": "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod)",
+      "alt": "Middle part of a mosaic report row for section 696: a line plot titled Stage settle time, max drift 5.42, drift in nm per second against dwell time in seconds, one line per tile, falling to about 2 to 4 nm per second; a grid of grey squares, one per capture position, in a circle; below, tables of capture timing (813 tiles, total time 5:17:14) and tile drift (average 2.22, min 0.8, max 5.42 nm per second).",
+      "release_tag": "media-2026-12-07c"
+    },
+    "mosaic-report/mosaic-report-prune.png": {
+      "script": "media/scripts/nornir_mosaic_report_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1732\\volume\\MosaicReport.html",
+          "sha256": "69fbd084b6059b6ac0d4fcf1f734da913d939b934945d175f0d8cdc1f0907a18"
+        }
+      ],
+      "output_sha256": "6a4ab44ccfee79b071674c7c02767e46824c37d1ef1d15bc14cae7f3a190eb03",
+      "data": "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod)",
+      "alt": "Right part of a mosaic report row for section 696: links Manual Offsets, Translate Mosaic Settings and Translate Report, and a histogram titled Threshold 400.0 of tile prune scores (counts against intensity 400 to 700), with a green line at 400 and every bar to the right of it, near 650 and 700.",
+      "release_tag": "media-2026-12-07c"
     }
   }
 }

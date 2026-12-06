@@ -168,6 +168,11 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Running the WCF annotation server locally | [Run the WCF annotation server locally](../how-to/run-the-wcf-annotation-server-locally.md) | new |
 | Identity certificate renewal | [Renew the Identity certificate](../how-to/renew-the-identity-certificate.md) | new |
 | Restoring one volume's annotation database | [Restore a volume's annotation database](../how-to/restore-a-volume-annotation-database.md) | new; untested on a real backup |
+| Whole-volume metadata backup and rollback | [Back up and roll back a volume](../how-to/back-up-and-roll-back-a-volume.md) | new |
+| Reading the mosaic report | [Read the mosaic report](../how-to/read-the-mosaic-report.md) | new |
+| Code histograms for older crushed volumes | [Compute code histograms](../how-to/compute-code-histograms-for-older-crushed-volumes.md) | new |
+| Synapse size and position across a class | [Measure synapse size and position](../how-to/measure-synapse-size-and-position.md) | new |
+| Class-by-class connectivity matrix | [Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

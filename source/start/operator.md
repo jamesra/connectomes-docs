@@ -25,7 +25,10 @@ For people who build volumes with Nornir and run the servers.
    [re-run a build after a change](../how-to/re-run-a-build-after-a-change.md) and
    [lock and no-delete pipelines](../reference/nornir-locks-and-no-delete.md). Log messages: [Nornir build messages](../reference/nornir-build-messages.md).
    [Change the contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md) of a few sections;
-   [back up and restore one section](../how-to/back-up-and-restore-a-section.md) before a risky change. After
+   [back up and restore one section](../how-to/back-up-and-restore-a-section.md) before a risky change, or
+   [back up and roll back a whole volume](../how-to/back-up-and-roll-back-a-volume.md) before a big rebuild.
+   [Read the mosaic report](../how-to/read-the-mosaic-report.md) to decide what to fix;
+   [compute code histograms for older crushed volumes](../how-to/compute-code-histograms-for-older-crushed-volumes.md). After
    registration work, [update volume positions](../how-to/update-volume-positions.md).
 7. [Run the build appliance](../how-to/run-the-build-appliance.md) and
    [watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): build in the container and follow
