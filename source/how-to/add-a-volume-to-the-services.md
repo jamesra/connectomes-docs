@@ -78,7 +78,6 @@ a folder and application pool for the volume, the connection strings, and the **
 The Export application is created by the deploy script once the volume is listed in `VIKING_IIS_VOLUMES` in
 `Run/viking-iis/viking-iis.run.env`. Run it on the IIS host as administrator, in the Viking checkout:
 
-% check: skip Deploy-VikingIis.ps1 is in the Viking repo, which the checker does not search
 ```powershell
 .\deploy\Deploy-VikingIis.ps1 -Action Export
 ```

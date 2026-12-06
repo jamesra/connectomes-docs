@@ -12,6 +12,9 @@ sources:
   - "Viking:Documentation/source/methods/viking-methods-paper.md"
   - "Viking:Documentation/source/Client/useage.rst"
   - "Viking:AnnotationVizLib/AttributeMapping/*.cs"
+  - "Viking:Clients/VikingAU/Program.cs (update-positions)"
+  - "Viking:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql (DBVersion)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/blocknode.py (NonStosSectionNumbers)"
   - "Viking-Net4.8:Clients/WebAnnotationWPFControls/MockData/MockData.cs"
   - "Papers:19855814.pdf (Anderson et al. 2009, PLoS Biology)"
   - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision)"
@@ -114,6 +117,13 @@ mapped section
   move.
 
   Also called: fixed and moving image (general image registration, ITK, elastix); target and source.
+
+damaged section
+  A section listed in its {term}`block`'s `NonStosSectionNumbers`: it is still registered to a neighbour, but no
+  other section is registered to it, so the registration chain steps over it. See
+  [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md).
+
+  Also called: bad section, excluded reference section.
 
 downsample
   The integer factor by which an image is reduced from full resolution: 1 is full resolution, 4 is one quarter of
@@ -240,6 +250,26 @@ annotation
   reconstruction. Not the same as a CATMAID annotation (a text label on a neuron) or a webKnossos annotation (a whole
   tracing document).
 
+annotation context
+  What a user opens in Viking: one volume bound to its {term}`annotation server`, plus its registration
+  ({term}`StosGroup`) and services. Identity holds the list of contexts and who may open each one. See
+  [Add a volume to the services](../how-to/add-a-volume-to-the-services.md).
+
+  Also called: volume (in Viking's volume list); dataset (webKnossos); project (CATMAID).
+
+annotation server
+  The service that stores one annotation database ({term}`structure`s, {term}`location`s and links) and answers
+  Viking's reads and saves. Read, Annotate and Review rights are granted on it and apply to every
+  {term}`annotation context` that uses its database. See
+  [Manage users and permissions](../how-to/manage-users-and-permissions.md).
+
+entity set
+  One table of the {term}`OData` service, such as `Structures`, `Locations` or `StructureLinks`. A query names an
+  entity set, or one record of it, then options after `?`. See
+  [Query annotations with OData](../how-to/query-annotations-with-odata.md).
+
+  Also called: table, resource, collection.
+
 gap junction
   An electrical synapse: a patch where two cell membranes come very close and are joined by channels. In Viking it is
   a structure of type "Gap Junction" on each of the two cells, joined by a structure link. See Webvision for the
@@ -268,6 +298,13 @@ volume space
 
   Also called: section (local, unaligned) coordinates and global (aligned, world) coordinates.
 
+organizational unit
+  A lab or group in Identity that owns {term}`annotation context`s. An Administrator of the unit manages its
+  contexts and their permissions; the role gives no annotation rights by itself. See
+  [Manage users and permissions](../how-to/manage-users-and-permissions.md).
+
+  Also called: organization, lab.
+
 OData
   The read-only web query service each volume's annotation database offers at
   `https://websvc.codepharm.net/<volume>/OData/`: structures, locations, links and their types as tables you can
@@ -278,7 +315,8 @@ OData
 SAM2
   Segment Anything Model 2 (Meta), the image segmentation model behind Viking's segmentation servers. It proposes a
   cell outline from a circle or painted strokes; an annotator accepts or corrects it
-  ([Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md)).
+  ([Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md)). How it works and how accurate it is:
+  [How automatic segmentation works](../explanation/automatic-segmentation.md).
 
   Also called: automatic segmentation, auto-segment.
 
@@ -301,6 +339,22 @@ structure type
   links).
 
   Also called: class, label or ontology term.
+
+tag
+  A name and an optional value attached to a {term}`structure` or a {term}`location`, drawn as `Name: Value` (for
+  example `CLS: DONE`). Annotators use tags to say what is done or doubtful. See
+  [Label, tag and add notes to a cell](../how-to/label-tag-and-note-a-structure.md).
+
+  Also called: label or annotation (CATMAID text label); property.
+
+terminal
+end mark
+  A mark on the last {term}`location` of a branch that says why the trace stops: **Terminal** (the tip is
+  visible), **Off Edge** (the process leaves the imaged volume), and the tags **Untraceable** (it cannot be
+  followed further) and **Varicosity Cap** (it ends in a swelling). See
+  [Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md).
+
+  Also called: ending or end node (CATMAID, webKnossos).
 
 synapse
 ribbon synapse
@@ -326,4 +380,60 @@ VikingXML
 
   Also called: info file (Neuroglancer precomputed); datasource-properties.json (webKnossos); stack definition
   (CATMAID).
+```
+
+## Segmentation (SAM2)
+
+```{glossary}
+core recall
+  The share of a cell's interior (10 pixels or more inside the traced edge) that SAM2's proposal covers. The goal is
+  97.5 % or more. See {ref}`What accuracy to expect <what-accuracy-to-expect>`.
+
+gold set
+  A fixed, randomly drawn sample of locations whose masks a person has checked, used to measure every model the
+  same way. See [Review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md).
+
+merge rate
+  The share of cells whose proposal covers 5 % or more of one neighbour's interior. Lower is better. See
+  {ref}`What accuracy to expect <what-accuracy-to-expect>`.
+
+model version
+  The name of a trained model, `v<VERSION>.<EPOCH>`, for example `v5.7`: training run 5 after its pass 7 (counted
+  from 0). It is not the number of the {term}`training set`. See
+  [Train a segmentation model](../how-to/train-a-segmentation-model.md).
+
+prompt
+  What you give {term}`SAM2` to say which object you mean: clicks inside or outside it, a box, or a rough mask. In
+  Viking a circle, painted strokes or a polygon becomes the prompt. See
+  [How automatic segmentation works](../explanation/automatic-segmentation.md).
+
+training set
+  The images and masks exported from the annotation database to train a model, named `v<SET>` (`v4.1` is a
+  re-export with the same rules). A changed export recipe is a new set number. See
+  [Train a segmentation model](../how-to/train-a-segmentation-model.md).
+```
+
+## Servers and source code
+
+```{glossary}
+DBVersion step
+  One numbered schema upgrade of an annotation database, written in Viking's `CreateUpdateDatabase.sql`. The
+  database owner applies each step; operators do not.
+  See [Back up the server data](../how-to/back-up-the-server-data.md).
+
+Net4.8
+dev
+  The two branches of the Viking repository. `Net4.8` holds the Viking client people install (WCF), VikingAU and the
+  WCF annotation server, in .NET Framework 4.8; `dev` holds the gRPC servers, Docker files and the gRPC clients, in
+  .NET 10. See [Build and test from source](../how-to/build-and-test-from-source.md).
+
+submodule pointer
+  The commit of a submodule's repository that the parent repository records. After you commit inside a submodule,
+  commit the new pointer in the parent too. `git submodule status` shows `+` where they differ. See
+  [Build and test from source](../how-to/build-and-test-from-source.md).
+
+VikingAU
+  Viking's command-line tool for bulk annotation maintenance, such as recomputing the stored volume positions
+  (`update-positions`) after a registration improves. See
+  [Annotation data model](../explanation/annotation-data-model.md).
 ```

@@ -72,8 +72,6 @@ Needs Windows and the .NET SDK named in `global.json` (10.0).
 4. The gRPC annotation integration tests create and delete annotations, so they need a throwaway SQL Server and
    Identity server in Docker. Start them with:
 
-   % check: skip Viking scripts are not in check_examples.py's .ps1 search list
-
    ```powershell
    Viking/Servers/GrpcAnnotationService/scripts/Start-AnnotationTestStack.ps1 -Build
    ```

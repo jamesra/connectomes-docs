@@ -13,18 +13,22 @@ For people who trace cells, synapses and gap junctions in Viking.
 4. [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
    each action.
 5. [Recognise structures in the tissue](../explanation/recognise-structures.md): what each structure type looks like
-   and what you mark.
+   and what you mark. [Annotation conventions](../explanation/annotation-conventions.md): where to place
+   annotations and how to link them.
 6. [Glossary](../reference/glossary.md): terms used in Viking.
 7. [Connect to a volume](../how-to/connect-to-a-volume.md): sign in with your account and open a volume.
 8. [Find a cell](../how-to/find-a-cell.md) and [share a location](../how-to/share-a-location.md): go to a cell by
    its number and send others to a spot.
-9. [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
+9. [Choose a segmentation service](../how-to/choose-a-segmentation-service.md): pick the server and model.
+   [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
    [How automatic segmentation works](../explanation/automatic-segmentation.md): what the proposals are and how far
    to trust them.
    Then [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): follow a cell through
    the sections, mark its synapses and gap junctions, link them, and fix mistakes.
    Then [mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md) and
    [label, tag and add notes](../how-to/label-tag-and-note-a-structure.md): finish a cell so others know what is done.
+   [Work alongside other annotators](../how-to/work-alongside-other-annotators.md): status tags, Last Editor and
+   Review-only actions.
 10. [Structure types and links](../reference/structure-types-and-links.md): which types may link to which. To find
     unlabelled cells, unlinked synapses or cells tagged Needs Work, [list the structures of a
     type](../how-to/list-structures-by-type.md).

@@ -39,7 +39,7 @@ What each server does is on [Containers](../explanation/architecture/containers.
 | `gRPC_Protos/` `Segmentation/SAM2/*.proto` | Sam2Trainer: `SegmentationServer/segmentation_grpc` (committed Python stubs) and the copies in `annotation-gallery/seg_proto`; Viking `dev` and `Net4.8`: `SegmentationServiceTypes.gRPC` |
 | `gRPC_Protos/` `Common/geometry.proto` | Everything above |
 | Annotation database schema | Viking `dev`: `Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql` and its copies (below) |
-| OData model (`Servers/ConnectomeODataV4`, `Servers/ConnectomeDataModelCore`) | Nornir `nornir-buildmanager/nornir_buildmanager/operations/segmentationtraining` (training-set export); Sam2Trainer annotation gallery and converter; outside tools that read OData |
+| OData model (`Servers/ConnectomeODataV4`, built on the EF6 model `Servers/ConnectomeDataModel`) | Nornir `nornir-buildmanager/nornir_buildmanager/operations/segmentationtraining` (training-set export); Sam2Trainer annotation gallery and converter; outside tools that read OData |
 | Viking client code (`Clients/` in `Net4.8`) | The same file under `Clients/` in Viking `dev`, where the code matches |
 
 Before you edit, search every checkout for the name you are changing (message, field, RPC, OData property, column)
@@ -95,15 +95,12 @@ Real annotation databases are created and upgraded only by `Servers/SQL/Database
 1. Append a new step numbered one past the highest `DBVersionID` in the script, in the same shape as the steps
    before it. Never edit an earlier step: databases that ran it will not run it again.
 2. Mirror the change in the copies that hold the same object, in the same commit: the SSDT project
-   (`Servers/AnnotationDatabase`), `Servers/AnnotationDatabase/scripts/minimal-schema.sql`, and the EF model in
-   `Servers/ConnectomeDataModelCore`. A change made only in a copy never reaches a deployed database.
-3. Test the step on the throwaway `AnnotationTest` database, twice (the second run must skip it):
-
-   % check: skip Viking scripts are not in check_examples.py's .ps1 search list
-
-   ```powershell
-   Viking/Servers/AnnotationDatabase/scripts/Reset-AnnotationTestDatabase.ps1
-   ```
+   (`Servers/AnnotationDatabase`), `Servers/AnnotationDatabase/scripts/minimal-schema.sql`, and the EF models in
+   `Servers/ConnectomeDataModelCore` (gRPC) and `Servers/ConnectomeDataModel` (EF6, OData). A change made only in a copy never reaches a deployed database.
+3. Test the step on the throwaway `AnnotationTest` database, then run the script again over the same database to show
+   the step is skipped. The steps are in
+   [add a structure type or an annotation field](add-a-structure-type-or-annotation-field.md);
+   `Reset-AnnotationTestDatabase.ps1` drops the database each time, so it cannot show the skip.
 
 4. Never run it against a real database. The maintainer deploys new database versions.
 

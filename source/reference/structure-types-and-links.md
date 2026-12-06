@@ -15,7 +15,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs"
   - "Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/StructureTypeManagementForm.xaml"
   - "Viking-Net4.8:Servers/AnnotationService/AnnotationService/AnnotateService.cs"
-  - "Viking-Net4.8:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql"
+  - "Viking:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql"
   - "Viking:Servers/GrpcAnnotationService/Services/StructureService.cs"
   - "Viking:Servers/ConnectomeODataV4/App_Start/WebApiConfig.cs"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/StructureTypes, StructureLinks"

@@ -48,6 +48,8 @@ MOVED_STUB = re.compile(r"This page (?:has )?moved.{0,200}?https://connectomes\.
 #: A line that gives a password value (e.g. ``"admin" with password "administrator"``). The site is public, so such
 #: lines are left out of the pulled pages and reported to the page's owner as a fixup.
 CREDENTIAL_LINE = re.compile(r"password\s*(?:is|=|:|of)?\s*[\"'`][^\"'`\s]+[\"'`]", re.IGNORECASE)
+#: An RFC 1918 address (10/8, 172.16/12, 192.168/16): internal, so it is replaced on the public site.
+PRIVATE_IP = re.compile(r"\b(?:10(?:\.\d{1,3}){3}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}|192\.168(?:\.\d{1,3}){2})\b")
 
 #: rst ``.. image::``/``.. figure::`` (also ``.. figure ::``, substitutions and grid-table cells) and MyST
 #: ``{image}``/``{figure}`` targets.
@@ -420,6 +422,9 @@ class PullRun:
             if CREDENTIAL_LINE.search(line):
                 self.fixups.add(f"{self.where(page)}:{number}", "states a password; line left out of the site")
                 continue
+            if PRIVATE_IP.search(line):
+                self.fixups.add(f"{self.where(page)}:{number}", "names an internal IP address; replaced on the site")
+                line = PRIVATE_IP.sub("<internal address>", line)
             kept.append(line)
         return "".join(kept)
 

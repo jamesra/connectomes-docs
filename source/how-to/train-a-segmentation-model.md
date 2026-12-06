@@ -51,7 +51,6 @@ Review the masks before training: [Review masks in the segmentation gallery](rev
 On the WSL host, from the Sam2Trainer checkout. `-clone-from` hardlinks the previous set, so unchanged files take no
 space, and carries the gallery's approve and reject lists over:
 
-% check: skip Sam2Trainer script; check_examples.py does not search the Sam2Trainer repo for scripts
 ```bash
 scripts/WSL/sync_training_data.sh -n -noselect -clone-from v3 v4
 scripts/WSL/sync_training_data.sh -noselect -clone-from v3 v4
@@ -62,7 +61,6 @@ where it is.
 
 ## 3. Start the trainer container
 
-% check: skip Sam2Trainer script; check_examples.py does not search the Sam2Trainer repo for scripts
 ```powershell
 & D:\src\git\Sam2Trainer\docker\run-cursor-dev.ps1 -Modality TEM
 ```
@@ -149,7 +147,6 @@ Select Segmentation Service…**, which lists each service's model. Details:
 
 ## Troubleshooting
 
-% check: skip-inline Sam2Trainer script; check_examples.py does not search the Sam2Trainer repo for scripts
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | `set SAM2_MODALITY via TEM.env or SEM.env (pass --env-file <Modality>.env)` when Compose starts | The container was started without a modality (for example by **Reopen in Container**). | Start it with `run-cursor-dev.ps1 -Modality TEM` and attach to it. |

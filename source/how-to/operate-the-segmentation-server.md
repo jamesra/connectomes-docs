@@ -119,7 +119,6 @@ You need the exported weights `<name>.pt` and their `<name>.model.json`
 
 ## Swap or retire a model
 
-% check: skip-inline -Remove and -DryRun reach rebuild-and-start.ps1 through stack.ps1's remaining arguments, which the checker does not follow
 | Task | Command or step |
 |---|---|
 | Serve different weights under the same prefix | Copy the files, then `stack.ps1 viking-segmentation model v7 v7/v7.4.pt -Target compute` |
@@ -144,7 +143,6 @@ row's prefix.
 
 To clear one server's inductor or tile cache, on the compute host:
 
-% check: skip -Remove reaches rebuild-and-start.ps1 through stack.ps1's remaining arguments, which the checker does not follow
 ```bash
 stack viking-segmentation model -Remove v7
 sudo rm -r /srv/docker/Data/viking-segmentation/cache/segmentation-v7-inductor

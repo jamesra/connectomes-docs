@@ -190,7 +190,7 @@ changes the cell's output in every export.
 | Delete a structure link | Right-click the link, **Delete**. |
 | Reverse a synapse link | Right-click the link, **Flip Direction**. |
 | Make a link two-way | Right-click the link, **Bidirectional**. |
-| Split a cell traced into a neighbour | Right-click the location link where the wrong part starts, **Split structure**. In **Split Structures**, check **Keep ID:** (keeps the cell's number) and **Split ID:** (becomes a new structure), then **Split**. |
+| Split a cell traced into a neighbour | Right-click the location link where the wrong part starts, **Split structure**. In **Split Structures**, check **Keep ID:** (keeps the cell's number) and **Split ID:** (becomes a new structure), then **Split**. Needs Review rights; without them, ask a reviewer. |
 | Merge two structures that are one cell | **Annotation > Merge Structures**. Enter **Keep Structure ID:** and **Merge Structure ID:**, then **Merge**. The merge ID is lost. The window says "Administrators Only". |
 | Move a child to the right cell | Right-click its location, **Change Parent...**, click the cell. |
 | Undo | **Ctrl+Z**, while no other command runs. |

@@ -21,8 +21,10 @@ Every page under ``source/`` except ``reference/viking/`` (pulled from the Vikin
     actions, ``certs``/``secrets`` sub-actions, parameter names, ``ValidateSet`` values, ``-Target`` keys of
     ``host/example.targets.psd1``); ``TEM*`` (nornir-buildmanager ``scripts/TEM*.sh`` exists, its options are
     nornir-build global options or ``Pipelines.xml`` arguments, ``-start-at``/``-stop-after`` steps are in the
-    script's chain); any ``*.ps1`` (found by name, parameters and ``ValidateSet`` values from its ``param()``
-    block, ``-WhatIf`` needs ``SupportsShouldProcess``); any ``*.sh`` (found by name, ``--flags`` appear in it);
+    script's chain); any ``*.ps1`` (found by name in connectomes-deploy, nornir-docker, nornir-buildmanager, Viking
+    dev and Sam2Trainer master, the repos the page's ``sources:`` name first; parameters and ``ValidateSet`` values from its ``param()``
+    block, ``-WhatIf`` needs ``SupportsShouldProcess``; parameters ``stack.ps1 <stack> model`` forwards are checked against
+    the stack's ``ModelScript``); any ``*.sh`` (found by name, ``--flags`` appear in it);
     ``git clone`` (repository and ``-b`` branch exist); ``curl`` of raw.githubusercontent.com (HEAD 200);
     ``pytest -m`` (markers declared in nornir ``pytest.ini``); ``python <media script> --opt`` (option is an
     ``add_argument``); ``nornir-docker/...`` paths (file exists). Not checked: anything needing a host, GPU,
@@ -84,7 +86,12 @@ SCRIPT_ALIASES = {
     "build-nornir-images.ps1": ("nornir-docker", "docker-build.ps1"),
 }
 #: Repos searched for a *.ps1 / *.sh named on a page.
-SCRIPT_REPOS = ["deploy", "nornir-docker", "buildmanager"]
+SCRIPT_REPOS = ["deploy", "nornir-docker", "buildmanager", "viking", "sam2"]
+#: Prefix of a page's ``sources:`` entry -> repo key; a script name found in several repos prefers the page's repos.
+SOURCE_PREFIX_REPOS = {"Viking": "viking", "Sam2Trainer": "sam2", "nornir-docker": "nornir-docker",
+                       "connectomes-deploy": "deploy", "nornir-buildmanager": "buildmanager"}
+#: Repos named by the ``sources:`` of the page being checked (set by check_exists).
+PAGE_REPOS: list[str] = []
 RUN_LANGS = {"python", "console", "pycon"}
 SHELL_LANGS = {"bash", "sh", "shell", "console", "powershell", "pwsh", "ps1"}
 POWERSHELL_COMMON = {"verbose", "debug", "erroraction", "warningaction", "informationaction", "errorvariable",
@@ -333,6 +340,19 @@ def stack_model():
     return text, set(tools), set(actions), certs, secrets, stacks, targets
 
 
+def check_model_script(where: str, pos: list[str], args: list[str], rep: Report):
+    """Check parameters that `stack.ps1 <stack> model` forwards against that stack's ModelScript."""
+    key = next((t for t in pos if t != "model"), "")
+    for repo, path in STACK_REGISTRIES:
+        m = re.search(rf"(?ms)^\s{{8}}'{re.escape(key)}'\s*=\s*@\{{(.*?)^\s{{8}}\}}", need(repo, path))
+        script = re.search(r"ModelScript\s*=\s*'([^']+)'", m[1]) if m else None
+        if script:
+            text = need(repo, script[1])
+            check_ps_args(where, f"{script[1].split('/')[-1]} (via stack.ps1 {key} model)", text, args, rep)
+            return
+    rep.fail(where, f"stack {key} model: the stack has no ModelScript to take {args}")
+
+
 def check_stack(where: str, args: list[str], rep: Report):
     text, tools, actions, certs, secrets, stacks, targets = stack_model()
     pos, named, i = [], [], 0
@@ -353,7 +373,21 @@ def check_stack(where: str, args: list[str], rep: Report):
         else:
             pos.append(a)
         i += 1
+    forwarded: list[str] = []
+    if "model" in pos[:2]:
+        # `model` passes parameters stack.ps1 does not declare on to the stack's ModelScript (ValueFromRemainingArguments).
+        own = ps_params(text)[0]
+        mine, k = [], 0
+        while k < len(named):
+            n = named[k]
+            group = [n] + ([named[k + 1]] if k + 1 < len(named) and not named[k + 1].startswith("-") else [])
+            k += len(group)
+            known = n[1:].rstrip(":").lower() in own or n[1:].lower() in POWERSHELL_COMMON | {"whatif", "confirm"}
+            (mine if known else forwarded).extend(group)
+        named = mine
     check_ps_args(where, "stack.ps1", text, named, rep)
+    if forwarded:
+        check_model_script(where, pos, forwarded, rep)
     if not pos or placeholder(pos[0]):
         return
     if len(pos) > 1 and pos[0] in actions and (pos[1] in stacks or pos[1] == "all"):
@@ -419,7 +453,7 @@ def find_script(name: str, hint: str) -> tuple[str, str] | None:
     if name in SCRIPT_ALIASES:
         return SCRIPT_ALIASES[name]
     hint = hint.replace("\\", "/").lstrip("./")
-    for repo in SCRIPT_REPOS:
+    for repo in PAGE_REPOS + [r for r in SCRIPT_REPOS if r not in PAGE_REPOS]:
         hits = [p for p in tree(repo) if p.split("/")[-1].lower() == name.lower()]
         if len(hits) > 1:
             hits = [p for p in hits if hint.lower().endswith(p.lower()) or p.count("/") == 0] or hits
@@ -573,9 +607,21 @@ INLINE = re.compile(r"(?<!`)`([^`\n]+)`(?!`)")
 INLINE_HEADS = re.compile(r"^(?:pwsh\s+(?:-File\s+)?)?(?:\S*[\\/])?(stack(?:\.ps1)?\s|TEM[A-Z]\w*\s|[\w.-]+\.(?:ps1|sh)\b)")
 
 
+def page_repos(text: str) -> list[str]:
+    """Repo keys named by the page's front-matter ``sources:`` list, in order."""
+    m = re.match(r"(?s)---\n(.*?)\n---", text)
+    out: list[str] = []
+    for src in re.findall(r'(?m)^\s+-\s+"?([\w.-]+):', m[1] if m else ""):
+        repo = SOURCE_PREFIX_REPOS.get(src)
+        if repo and repo not in out:
+            out.append(repo)
+    return out
+
+
 def check_exists(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report):
     print("(c) commands against the code on GitHub")
     for page, bl in blocks.items():
+        PAGE_REPOS[:] = page_repos(texts[page])
         for b in bl:
             if b.kind != "fence" or b.lang not in SHELL_LANGS or b.mark.startswith("skip"):
                 continue

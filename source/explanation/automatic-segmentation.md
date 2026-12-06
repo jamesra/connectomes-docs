@@ -119,7 +119,8 @@ annotator.
 
 Models are named `v<VERSION>.<EPOCH>`, for example `v5.7`: run 5 after training pass 7 (counted from 0). The training
 data has its own numbers (set `v3`, set `v4`), so "model v5" and "set v3" are different things. Viking's **Select
-Segmentation Service** dialog shows the model each service runs.
+Segmentation Service** dialog shows the model each service runs. The numbers below are for `v5.7`, the best pass
+of run 5; the lab's workstation service runs `v5.10`, the last pass of the same run.
 
 (what-accuracy-to-expect)=
 

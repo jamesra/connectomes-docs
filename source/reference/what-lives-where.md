@@ -122,6 +122,12 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Nornir build log messages | [Nornir build messages](../reference/nornir-build-messages.md) | new |
 | Daily service checks, log locations | [Check the services each day](../how-to/check-the-services-each-day.md) | new |
 | Segmentation models: add, swap, caches, GPU | [Operate the segmentation server](../how-to/operate-the-segmentation-server.md) | new; reference stays in the Viking deployment pages |
+| Working alongside other annotators: status tags, Last Editor, Review-only actions | [Work alongside other annotators](../how-to/work-alongside-other-annotators.md) | new |
+| Choosing a segmentation service and model | [Choose a segmentation service](../how-to/choose-a-segmentation-service.md) | new |
+| Annotation conventions (placement, linking) | [Annotation conventions](../explanation/annotation-conventions.md) | new; from the 2014 Marshak-lab guide and code defaults |
+| Writing a Nornir pipeline stage | [Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md) | new; the nornir skill `nornir-pipelines-xml` stays for agents |
+| Adding a structure type or annotation field | [Add a structure type or an annotation field](../how-to/add-a-structure-type-or-annotation-field.md) | new |
+| Running the servers locally for development | [Run the servers locally](../how-to/run-the-servers-locally.md) | new; detail stays in Viking `deployment/annotation_grpc.rst` |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |
