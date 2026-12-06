@@ -97,3 +97,9 @@ a.landing-secondary-button:hover, a.landing-secondary-button:focus { background:
 /* Featured clip and the closing image strip. */
 video.landing-video { display: block; width: 100%; height: auto; border-radius: 0.5rem; background: #000; color: #fff; }
 img.landing-footer-strip { display: block; width: 100%; height: auto; margin-top: 2.5rem; border-radius: 0.5rem; }
+
+/* Structure gallery (explanation/recognise-structures.md): the tissue and annotated images of one example side by
+   side in the text column, stacked on a phone. Each image keeps its own alt text. */
+.structure-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem; margin: 1rem 0 0.5rem; }
+.structure-pair p { margin: 0; }
+.structure-pair img { display: block; width: 100%; height: auto; }

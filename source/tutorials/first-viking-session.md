@@ -229,6 +229,8 @@ cell body to a chemical synapse and an electrical synapse, each linked to a part
 - [Find a cell by its number](../how-to/find-a-cell.md): Goto Location (F12) and a cell's details without moving.
 - [Structure types and links](../reference/structure-types-and-links.md): what parent, child and link mean, and how
   links are made.
+- [Recognise structures in the tissue](../explanation/recognise-structures.md): what ribbons, synapses, gap junctions
+  and adherens junctions look like in the electron micrograph, with and without their annotations.
 - [Glossary](../reference/glossary.md): the terms used on this page.
 - [Export annotations](../how-to/export-annotations.md): get cell 180's synapses and partners out of Viking as data.
 - [From tissue to circuit](../explanation/tissue-to-circuit.md): how RC1 was built, from tissue block to volume.

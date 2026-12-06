@@ -1529,6 +1529,258 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "An axon terminal full of synaptic vesicles in RC1 section 248, without annotations. A round brush mark is painted inside it and the outline the segmentation model proposes, filled orange, appears along its membrane. Captions in WebVTT.",
       "release_tag": "media-2026-12-06i"
+    },
+    "structure-gallery/ribbon-synapse-tissue.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "4e1f65177d200c1186a617464d84a36f8e4b61b1835e64ee1ea0fbc3daae809d",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 6060, location 466091, section 250",
+      "alt": "Electron micrograph, RC1 section 250: a bipolar cell axon terminal with a dark bar, the synaptic ribbon, standing at the membrane and ringed by small round vesicles; two smaller processes across the membrane below it, each with a dark thickening on its membrane.",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/ribbon-synapse-annotated.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "e97c7162146fca862eefb626b8157c6cb8798d85d6ceb2f1178f2b78adbe8c2c",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 6060, location 466091, section 250",
+      "alt": "The same view with Viking's annotations: ribbon synapse R 6060 on cell 180 at the ribbon, and two postsynaptic densities (PSD) on the two processes below it, linked to the ribbon by thin lines.",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/postsynapse-tissue.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "ae8d3d7c4e721cdc02ff7ffcc9b0011c53d2daf09f6d932ea11e987d3b6e2ea1",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 94659, location 1059141, section 233",
+      "alt": "Electron micrograph, RC1 section 233: a long dark ribbon lies along the membrane of a bipolar cell terminal, ringed by vesicles; across the narrow cleft, the membrane of the process below is darker and thicker for the same length, and that process has no vesicle cloud at the contact.",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/postsynapse-annotated.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "4dffb90ea67a72da5f29da18b508c6f7c2995ad41bea233737d4f23b96c6e113",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 94659, location 1059141, section 233",
+      "alt": "The same view with Viking's annotations: a green line on the ribbon (ribbon synapse R 6056 on cell 180) and a brown line just below it on the thickened membrane (postsynaptic density PSD 94659 on cell 94633).",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/conventional-synapse-tissue.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "703c38c7f1b20e950c415d7e9d22891f1e1304f03bc141e274ab7de146e9411f",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 96012, location 1318029, section 232",
+      "alt": "Electron micrograph, RC1 section 232: a long membrane runs diagonally across the view between a bipolar cell terminal (upper left) and an amacrine cell process (lower right), with small round vesicles near it and no ribbon.",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/conventional-synapse-annotated.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "6665c2718c708f4c52f5a0800137a4a40140bfb9ff835ae8bdbeb72dbc83f19c",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 96012, location 1318029, section 232",
+      "alt": "The same view with Viking's annotations: conventional synapse CS 96012 on amacrine cell 96011, drawn as a long line along that membrane, and the postsynaptic density PSD 14153 on cell 180.",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/bc-conventional-synapse-tissue.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "ca35d47ad6f9707d98a035d8e2f4df58d8162be6bf9a95f04c379d9a544b726d",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 95352, location 1063995, section 292",
+      "alt": "Electron micrograph, RC1 section 292: a bipolar cell terminal full of small round vesicles, with no ribbon, meets a small process at a short stretch of dark, thickened membrane.",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/bc-conventional-synapse-annotated.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "d9e1d569ff59a826629ef41f237b911aeb63ab333ed41c0462d4a67e475d6271",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 95352, location 1063995, section 292",
+      "alt": "The same view with Viking's annotations: a line along that contact for BC conventional synapse BCS 95352 on cell 180 (CBb6), and the postsynaptic density PSD 95353 on cell 95349 beside it.",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/ribbon-cluster-tissue.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "21832b3182d632c87d5e82f1f4a9f3d391fb517f4166ffd55c618add0408b408",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 133046, location 1318595, section 231",
+      "alt": "Electron micrograph, RC1 section 231 at higher magnification: inside a bipolar cell terminal, a dark, irregular clump of ribbon material lies among the vesicles, away from the membrane.",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/ribbon-cluster-annotated.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "dbcdc2e3db67f8244989c6ee86d027fbbb3c1dd461e95fcd6f2bf72bdef28ee9",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 133046, location 1318595, section 231",
+      "alt": "The same view with Viking's annotations: an orange disc labelled RibCl 133046 on the clump, inside the disc of cell 180 (CBb6).",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/gap-junction-tissue.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "3fb6c513e6eeeb6d019163824f60e19331fc013d7baca4b7da664ee01989998f",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 16167, location 299908, section 255",
+      "alt": "Electron micrograph, RC1 section 255: two neighbouring processes whose membranes run straight, parallel and very close for a short stretch, darker than the membranes around them.",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/gap-junction-annotated.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "0af086f096a40ceeec4c5404b13b9ac90bcc4fa1d009a53df5e615702491894d",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 16167, location 299908, section 255",
+      "alt": "The same view with Viking's annotations: gap junction G 16167 on cell 180 and G 16166 on cell 6169, an AII amacrine cell, drawn as a short bar along the contact.",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/adherens-tissue.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "951acaf5174aab47d7086f2e5fc6b5c3d796253032a26d971c80dcd29d303226",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 95288, location 1063611, section 300",
+      "alt": "Electron micrograph, RC1 section 300: two processes joined by a short, symmetric patch of dense material on both membranes, with a slightly widened gap between them and no vesicles gathered at it.",
+      "release_tag": "media-2026-12-06j"
+    },
+    "structure-gallery/adherens-annotated.jpg": {
+      "script": "media/scripts/structure_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "5a73f00839d228b00406514cca8be57d1fee934dc0eb903d760cd542fd8fca0e"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\ab14ad1c\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "ab14ad1c"
+        }
+      ],
+      "output_sha256": "1afca96cf3211bd12be6e859316b4e3212c9eb1b2ff81b15423547cb3e52748f",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 95288, location 1063611, section 300",
+      "alt": "The same view with Viking's annotations: adherens A 95288 on cell 180 and A 95289 on cell 6169, an AII amacrine cell, drawn as a short bar with blue ends along the contact.",
+      "release_tag": "media-2026-12-06j"
     }
   }
 }

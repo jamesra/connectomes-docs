@@ -27,6 +27,9 @@ sources:
 Which {term}`structure type`s can be linked to which in Viking, what parent, child and link mean, and why Viking
 refuses a link.
 
+To see what the common types look like in the tissue, with and without their annotations, see
+[Recognise structures in the tissue](../explanation/recognise-structures.md).
+
 ## Terms
 
 - **{term}`Structure type`**: the kind of a {term}`structure` (Cell, Ribbon Synapse, Postsynapse, Glial Adjacency, ...).
