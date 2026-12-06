@@ -69,8 +69,14 @@ and WCF, OData, export and tiles on the IIS host.
 
 The proxy passes TLS through unchanged (SNI routing), so each service presents the shared certificate itself. Two
 names are the exception: the proxy terminates TLS for Identity (to route `/manage/` and `/webapi/` by path) and for
-its built-in landing page. Port 80 serves only certificate challenges and redirects to HTTPS. Unknown names go to the
-IIS host. The galleries' names are routed too (see the table).
+its built-in landing page. Port 80 serves only certificate challenges and redirects to HTTPS. The galleries' names
+are routed too (see the table).
+
+Today (checked 2026-12-06): Pitt's load balancer passes TLS through to the proxy, and one wildcard certificate covers
+every `*.connectomes.pitt.edu` name, so TLS and routing are ready for any name. Each new public name still needs a
+DNS record from Pitt IT. Public DNS has records only for `connectomes.pitt.edu` (the proxy), `identity` (its own
+address, not through the proxy) and `segmentation` (the compute host directly); annotation and corrections are
+planned. Unknown names reach these docs.
 
 ## Who calls whom
 
