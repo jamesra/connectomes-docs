@@ -40,7 +40,14 @@ side (barrel) button and eraser separately; drawing itself is in
    button and the eraser don't work.
 3. Leave the pen's lower side button at **Right Click** (the Windows default). Windows reports it as the barrel
    button.
-4. Set the upper side button to **Middle Click**, if you want it for menus and erasing (see the table below).
+4. Set the upper side button to **Middle Click**, if you want it for erasing and turning the view (see the table
+   below).
+
+Viking doesn't open the annotation menu from a pen button itself. The menu opens on the mouse double-click the tablet
+driver sends: press a side button set to **Right Click** or **Middle Click** twice quickly while the pen hovers over
+the annotation. A single press doesn't open it. So both the lower button left at **Right Click** and an upper button
+set to **Middle Click** open the menu when double-pressed. This is read from Viking's code and has not been tried with
+a pen.
 
 ## 2. Tell Viking which button is the barrel button
 
@@ -74,7 +81,7 @@ Nothing is saved until you tap a choice. **Esc** also cancels.
 | Tap | Presses a button drawn over the image (choices, red **X**, segmentation check and X). |
 | Barrel button | Cancels a stroke you are drawing. In the segmentation paintbrush it works like **Shift**: paints what is not the cell, or erases. |
 | Eraser end, drag | Across a stroke you are drawing: erases the stroke back to that point. Elsewhere: moves the view. It never presses buttons. |
-| Middle button, double-click | Opens the menu of the annotation under the pen, the same as a right double-click of the mouse. |
+| Side button set to **Right Click** or **Middle Click**, pressed twice quickly while hovering | Opens the menu of the annotation under the pen, the same as a right double-click of the mouse. A single press doesn't. (Read from code, not tried with a pen.) |
 | Middle button, drag | Across a stroke you are drawing: erases it back to that point. Elsewhere: **turns (rotates) the view**. |
 | Tap a number in the section number column | Goes to that section (a missing number goes to the next section that exists). |
 

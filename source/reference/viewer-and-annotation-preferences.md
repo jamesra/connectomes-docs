@@ -26,8 +26,8 @@ Both windows change only how Viking draws and loads on your computer. None of th
 images or the stored {term}`annotation`s, and other annotators don't see your choices. They are saved for your
 Windows account and kept when Viking updates.
 
-The defaults below are what a new Viking install starts with. The **Reset to Defaults** button sets a few settings to
-other values; those are marked "Reset gives".
+The defaults below are what a new Viking install starts with. From Viking 1.2.157, **Reset to Defaults** gives the
+same values. Before 1.2.157 it set a few settings to other values; those are marked "Reset before 1.2.157".
 
 Both windows preview slider changes at once. **Apply** saves without closing, **OK** saves and closes, **Cancel** puts
 back what you had when the window opened (or at the last **Apply**). Click a slider, then use the arrow keys to move it
@@ -47,8 +47,8 @@ The column of {term}`section` numbers at the edge of the view. Missing sections 
 | **Enable Section Number Overlay** | On; off for a plain image stack (a volume with no registration) | On, off | Shows the column. Viking keeps one choice for registered volumes and one for image stacks. |
 | **Sections Above/Below** | 4 | 1 to 50 | How many section numbers are shown above and below the current one. More numbers are drawn smaller. |
 | **Animation Acceleration** | 1 | 0.1 to 100 | How fast the column scrolls to a new section, in screen heights per second². Higher is snappier. |
-| **Opacity** | 1 (Reset gives 0.7) | 0 to 1 | Opacity of the numbers: 0 invisible, 1 opaque. |
-| **Min opacity (non-center)** | 0.3 (Reset gives 0.5) | 0 to 0.8 | Opacity of the numbers furthest from the current section. |
+| **Opacity** | 1 (Reset before 1.2.157: 0.7) | 0 to 1 | Opacity of the numbers: 0 invisible, 1 opaque. |
+| **Min opacity (non-center)** | 0.3 (Reset before 1.2.157: 0.5) | 0 to 0.8 | Opacity of the numbers furthest from the current section. |
 | **Center Magnification** | 3 | 1 to 4 | How much larger the current section's number is drawn. |
 | **Display Edge** | Left | Left, Right | Which edge of the view holds the column. |
 
@@ -62,7 +62,7 @@ stutters while tiles arrive.
 | **Load textures for adjacent sections when changing section** | On | On, off | Preloads the images of the sections above and below while Viking is idle, so **+** and **-** show images sooner. Turn off on a computer with a slow processor or little graphics memory. Annotations on adjacent sections load either way. |
 | **Image Loading Window (ms)** | 30 | 5 to 200 | How long Viking spends adding loaded images each frame. Shorter keeps the view responsive; longer fills the screen sooner. |
 | **Min images loaded per window** | 3 | 1 to 100 | Images added each frame even when the window is used up. Slow processors may load faster with more. |
-| **Update loading priorities (ms)** | 500 (Reset gives 1000) | 200 to 10000 | How often Viking re-sorts the queue so the tiles on screen load first. Too often slows the view; too rarely delays the tiles you look at after moving. |
+| **Update loading priorities (ms)** | 500 (Reset before 1.2.157: 1000) | 200 to 10000 | How often Viking re-sorts the queue so the tiles on screen load first. Too often slows the view; too rarely delays the tiles you look at after moving. |
 | **Max Concurrent Texture Requests** | 0 (Auto) | 0 to 32 | Image downloads at once. Auto sets it from the tile size: 32 for 256 × 256 tiles, 16 for 512 × 512, 8 for 1024 × 1024. Too many slows every download. **Default** sets it back to Auto. |
 
 ### Animation PID Controller (Advanced)
@@ -112,18 +112,18 @@ Annotations. "With parent" means a structure that belongs to another, such as a 
 | **Circle Opacity (Parentless)** | 0.5 | 0 to 1 | Opacity of circles of top-level structures. |
 | **Circle Opacity (With Parent)** | 1 | 0 to 1 | Opacity of circles of child structures. |
 | **Adjacent Section Radius** | 0.5 | 0.1 to 2 | Size of the annotations shown from the sections above and below, relative to their true size. |
-| **Smallest Rendered Size** | 1 (Reset gives 0.5) | 0.5 to the page width | On-screen diameter, in screen pixels, below which an annotation is not drawn. The circle under the slider shows the size. |
+| **Smallest Rendered Size** | 1 (Reset before 1.2.157: 0.5) | 0.5 to the page width | On-screen diameter, in screen pixels, below which an annotation is not drawn. The circle under the slider shows the size. |
 | **Curve Display Points** | 3 | 2 to 20 | Points drawn between control points of a curve. More is smoother and slower to draw and edit. |
 
 Control points:
 
 | Setting | Default | Range | What it changes |
 |---|---|---|---|
-| **Polygon Point Radius** | 10 (Reset gives 6) | 1 to the page width | Radius, in screen pixels, of the control points on polygons. |
+| **Polygon Point Radius** | 10 (Reset before 1.2.157: 6) | 1 to the page width | Radius, in screen pixels, of the control points on polygons. |
 | **Polygon Point Opacity** | 0.75 | 0 to 1 | Opacity of those control points. |
 | **Hide polygon points in pen mode** | On | On, off | Hides the control points while Pen Mode is on ([Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md)). |
 | **Show hide (closed eye) buttons on annotations** | On | On, off | The small eye icon on each annotation; click it to hide that annotation for a while, as **Del** does. |
-| **Segmentation Point Radius** | 8 (Reset gives 5) | 1 to the page width | Radius, in screen pixels, of segmentation prompt points. |
+| **Segmentation Point Radius** | 8 (Reset before 1.2.157: 5) | 1 to the page width | Radius, in screen pixels, of segmentation prompt points. |
 
 Location links (the lines between {term}`location`s on different sections, see {term}`location link`):
 
