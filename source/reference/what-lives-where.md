@@ -117,6 +117,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Backups and restore | [Back up the server data](../how-to/back-up-the-server-data.md) | new |
 | Query annotations with OData (cookbook, Python/R/MATLAB) | [Query annotations with OData](../how-to/query-annotations-with-odata.md) | new |
 | Cite the data and tools | [Cite the data and tools](../reference/cite-the-data-and-tools.md) | new |
+| Damaged and missing sections | [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md) | new |
+| Replace a section's mosaic and move its annotations | [Replace a section's mosaic](../how-to/replace-a-section-mosaic.md) | new |
+| Nornir build log messages | [Nornir build messages](../reference/nornir-build-messages.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

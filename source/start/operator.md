@@ -17,6 +17,9 @@ For people who build volumes with Nornir and run the servers.
 6. [Alignment theory](../explanation/alignment-theory.md) and
    [correct a registration in Pyre](../how-to/correct-a-registration-in-pyre.md): why the order matters, and how to fix
    a pair of sections that registered wrongly.
+   [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md) and
+   [replace a section's mosaic](../how-to/replace-a-section-mosaic.md): keep bad sections out of the chain, and move
+   annotations with a new mosaic. Log messages: [Nornir build messages](../reference/nornir-build-messages.md).
 7. [Run the build appliance](../how-to/run-the-build-appliance.md) and
    [watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): build in the container and follow
    progress.

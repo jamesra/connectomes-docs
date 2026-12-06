@@ -1,0 +1,87 @@
+---
+page-kind: reference
+sources:
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/idoc.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/stos_brute_pairs.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/stosgroup_workers.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/stosgroupnode.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/stosmapnode.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/xresourceelementwrapper.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py"
+---
+
+# Nornir build log messages
+
+Warnings and errors that Nornir writes to the build log, what each means for the images, and what to do. Messages
+from the TEM scripts themselves (wrong folder, wrong `-start-at` name) are in
+{ref}`Run the TEM scripts <tem-scripts-troubleshooting>`.
+
+`<...>` stands for a path, section number or value that differs from run to run. A run can end with exit code 0 and
+still have skipped work, so search the log for `ERROR`, `WARNING` and `Traceback`, not only its last line:
+
+```bash
+grep -nE 'ERROR|WARNING|Traceback' <log file>
+```
+
+## Import
+
+| Message | Meaning | What to do |
+|---|---|---|
+| `<n> of <m> tiles named by the idoc are not on disk in <folder> and will be skipped: <files>` | The `.idoc` lists tiles that are not in the capture folder. The section is built without them; the mosaic may have a hole. | Copy the missing files in and import again, or accept the hole. A different upper/lower case in the extension also counts as missing on Linux. |
+| `<n> tiles in <folder> have pixel data that does not decode (e.g. <file>: <error>); importing the section again without them` | Corrupt tile files. They are listed in `UndecodableTiles.json` in the import cache and left out. | Replace them from a backup if you have good copies, then import again. |
+
+## Mosaic and assemble
+
+| Message | Meaning | What to do |
+|---|---|---|
+| `<mosaic> has a negative origin (MinX <x>, MinY <y>); Assemble draws from (0, 0) and keeps only <p>% of the mosaic. ...` | Part of the section lies at negative coordinates and is cut off the assembled image. | Translate the mosaic to a zero origin before assembling (the message names the function). |
+| `Replacing <image>: assembled from a crushed filter without crush metadata` (also `... from tiles of another quantization`, `... with other tile gains`) | An assembled image is out of date with its tiles and is rebuilt. | Nothing. |
+| `Tileset level <d> is missing <n> of its tiles; rebuilding it: <path>` | A run was stopped while writing that level. | Nothing; it is rebuilt. |
+| `Could not delete resource with locked flag set: <path>` | A stage wanted to replace a locked mosaic or filter and left it alone. | Expected for a hand-fixed or installed mosaic. To rebuild it, unlock it first (`SetMosaicLock -Locked 0` or `SetFilterLock -Locked 0`). |
+
+## Section registration
+
+| Message | Meaning | What to do |
+|---|---|---|
+| `Sections dropped from registration: no channel matching <c> with a filter matching <f>: <sections>` | Those sections have no images of the filter registration reads, so they are left out of the chain. | Run `TEMBuild` so they get them. |
+| `Requested center section <n> was invalid.  Using <m>` | The center section is marked damaged or has no images. | Nothing, or choose another center. |
+| `Requested center section <n> has changed from current value of <m>.  Replacing existing mappings.` | A new center: every pair of the chain is chosen again. | Expected only if you changed the center on purpose. |
+| `StosBrute <pair>: ambiguous pose (weight <w> < 3.0); it may differ between runs or platforms, check it before trusting it` | The search found no clearly best rotation and shift for that pair. | Look at its overlay; fix it in [Pyre](../how-to/correct-a-registration-in-pyre.md) if wrong. |
+| `Manual override <file> is ignored: StosGroup <group> uses Manual/<name> for section pair <pair>` | A hand fix with the wrong file name. | Rename it to the name in the message. |
+| `Manual override <file> for <m> -> <c> was NOT used: input group <group> has no <m> -> <c> transform ...` | A hand fix for a pair with no brute-force result to carry it, so the pair will be missing and `SliceToVolume` stops. | Register the pair (`StosBrutePair`) and refine again, as the message says. |
+| `Refine output exists but is stale (<reason>): <path>` | The pair's input changed; it is refined again. | Nothing. |
+| `<n> of <m> slices produced no refined transform in <group>. Those pairs were left out of the group; ...` | Refine failed for those pairs. | Read the errors above it; re-run the refine after fixing them. |
+| `Mappings for control section <n> removed due to existence in NonStosSectionNumbers element` | Pairs to a section marked damaged were dropped. | Nothing ([Handle damaged sections](../how-to/handle-damaged-and-missing-sections.md)). |
+
+## Volume
+
+| Message | Meaning | What to do |
+|---|---|---|
+| `<m> -> <c> mapping does not have a .stos transform at <group>` | A pair in the chain has no registration, so that section and every section placed through it are missing from the volume. | Register the pair, then run `SliceToVolume` again. |
+| `<section>: Could not find <c> -> <center> .stos transform (an earlier hop failed)` | Follows the message above for every section beyond the missing link. | Fix the first one. |
+| `... ORIENTATION_SIGN_FLIP` | Blending a section's transform toward a rigid fit flipped its orientation. | Look at that section in the volume. |
+
+## GPU
+
+Every stage runs on the GPU (CuPy) when the build appliance has one, and on the CPU (NumPy) otherwise. The results
+come from the same code; the CPU is slower. `NORNIR_COMPUTATIONAL_LIBRARY` chooses
+([Run the TEM scripts](../how-to/run-the-tem-scripts.md), settings by environment variable).
+
+| Message | Meaning | What to do |
+|---|---|---|
+| `StosBruteAll: -GpuWorkers <n> needs the CuPy backend; the active backend is NumPy, ...` | No GPU in use, so pairs register one at a time. | If the host has a GPU, see [Run the build appliance](../how-to/run-the-build-appliance.md), troubleshooting. |
+| `StosBruteAll: <n> GPU workers exceed the <m> the GPU's free memory fits ...` | Too many workers for the GPU's memory. | Lower `-GpuWorkers`, or leave it at 0 (automatic). |
+| `StosBrute pair <pair>: GPU out of memory (...); returning cached GPU memory and retrying in <s> s` | Another job holds GPU memory. | Nothing; it retries, then falls back to the CPU. |
+| `StosBrute pair <pair>: GPU still out of memory after <n> retries (...); registering it on NumPy` | That pair ran on the CPU. | Nothing; check what else uses the GPU if it happens often. |
+| `Section <n>: GPU still out of memory after the strip retries (...); assembling the section's remaining tiles on NumPy ...` | As above, for Assemble. | As above. |
+| `STOS group workers capped to 1 with CuPy backend (requested <n>); ...` | One GPU runs one refine worker. | Nothing. |
+
+## Any stage
+
+| Message | Meaning | What to do |
+|---|---|---|
+| `Select matched nothing; skipping the rest of this step. Pipeline <p>, step <s>, ...` | The stage found nothing to work on in the volume: a wrong `-Channels`/`-Filters` pattern, or an earlier stage has not run. | Check the names in the message against the volume; run the earlier stage. |
+| `Ignoring unreadable StageTimings.json at <path> (...); starting a fresh timing log` | A run was killed while writing its timing log. | Nothing. |
+| `BlockingIOError` | Two pipelines on one volume. | Run one at a time ({ref}`Run the TEM scripts <tem-scripts-troubleshooting>`). |
