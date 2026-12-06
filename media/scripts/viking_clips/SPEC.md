@@ -64,6 +64,7 @@ annotations.
 | `segment` | `endpoint`, `hold`, and `x`,`y` and/or `strokes` (optional `tls_name`, `radius`, `model`, `paint_frames`, `accept_hold`) | paint Viking's brush on the current section, ask the segmentation server for an outline, write `hold` frames of it, then cancel; see below |
 | `ui`      | `dialog`, `text`, `hold` (optional `type_frames`) | draw a Viking dialog over the view with `text` typed in; see below |
 | `pen`     | `points`, `frames`, `hold` (optional `choose`, `choose_hold`) | draw a Pen Mode stroke and show its choice buttons; see below |
+| `resegment` | `location_id`, `edit_hold`, `hold`, `endpoint` (optional `grow_nm`, `grow_frames`, `pending_hold`, `accept_hold`, `model`, `tls_name`) | Resegment a polygon from its grown or shrunk mask; see below |
 
 Clips start with `open` then `hold`.
 
@@ -85,6 +86,14 @@ stroke did not offer fails the step, and the message lists the captions it did o
 saved. Needs overlays on (the stroke hit-tests the annotations). A closed loop needs the stroke to cross itself: end
 past the start. The structure-type buttons are the recording user's favourite types, so set the favourites before
 recording if the clip shows them.
+
+**resegment** (Viking-Net4.8 fdf9c832 or later, snapshot `viking-release\fdf9c832`): Resegment from a polygon's
+context menu. `location_id` is a polygon on the section in view (open it first; another section fails the step). The
+mask edit starts from the polygon (shown dashed) and grows by `grow_nm` nanometres (negative shrinks; default 0) over
+`grow_frames` frames (default 1), with Viking's "+40 nm" label and check/X buttons, then holds `edit_hold` frames.
+Accepting shows the mask dimmed over the old outline for `pending_hold` frames (optional), then it is sent like
+`segment` (same `endpoint`, `model`, `tls_name` rules) and the server's outline is held for `hold` frames, then the
+accepted outline for `accept_hold` (optional). Nothing is saved. The growth is clamped as the wheel clamps it.
 
 `overlays`, `channel` and `contrast` need Viking-Net4.8 5fb8fef3 or later (FileVersion still 1.2.157); older builds
 exit 2 with "unknown op". The runner checks their fields before it starts Viking.

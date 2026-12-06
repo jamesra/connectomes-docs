@@ -37,7 +37,7 @@ CLIPS_DIR = HERE / "clips"
 DEFAULT_OUT = Path(r"D:\Docker\Data\connectomes-docs\media\viking-clips")
 SCRIPT_REL = "media/scripts/viking_clips/runner.py"
 DATA = "RC1 public volume, anonymous access (Viking --demo --record)"
-OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment", "ui", "pen"}
+OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment", "ui", "pen", "resegment"}
 #: ui dialogs (Viking-Net4.8 6fbaa5a4 or later).
 UI_DIALOGS = ("goto_location", "goto_structure", "goto_location_id")
 # overlays, channel and contrast need a build from Viking-Net4.8 5fb8fef3 or later (still FileVersion 1.2.157); an
@@ -130,6 +130,8 @@ def frames_rendered(spec: dict[str, Any]) -> int:
             n += abs(int(step["delta"]))
         elif op == "segment":
             n += 1 + TIMEOUT_PER_SEGMENT_SECONDS // TIMEOUT_PER_FRAME_SECONDS
+        elif op == "resegment":
+            n += int(step.get("grow_frames") or 1) + TIMEOUT_PER_SEGMENT_SECONDS // TIMEOUT_PER_FRAME_SECONDS
         elif op == "pen":
             n += int(step["frames"]) + 2
     return n
@@ -224,18 +226,38 @@ def check_new_op(step: dict[str, Any]) -> str:
                 return f"'{key}' must be a positive whole number"
         if not isinstance(step.get("hold"), int) or step["hold"] < 1:
             return "'hold' (frames the proposal is shown) must be a positive whole number"
-        for key in SEGMENT_ENV_FIELDS:
-            value = step.get(key)
-            required = key == "endpoint" or value is not None
-            if required and not (isinstance(value, str) and value.startswith("$") and len(value) > 1):
-                return f"'{key}' must name an environment variable, e.g. $VIKING_CLIP_SEG_" \
-                       f"{'ENDPOINT' if key == 'endpoint' else 'TLS_NAME'}; clip files hold no server address"
+        return check_service_fields(step)
+    if op == "resegment":
+        location = step.get("location_id")
+        if not isinstance(location, int) or isinstance(location, bool) or location < 1:
+            return "'location_id' must be a location ID (a polygon on the current section)"
+        grow = step.get("grow_nm", 0)
+        if grow is not None and (not isinstance(grow, (int, float)) or isinstance(grow, bool)):
+            return "'grow_nm' must be a number of nanometres (negative shrinks)"
+        for key in ("edit_hold", "hold"):
+            if not isinstance(step.get(key), int) or step[key] < 1:
+                return f"'{key}' must be a positive whole number"
+        for key in ("grow_frames", "pending_hold", "accept_hold"):
+            if key in step and step[key] is not None and (not isinstance(step[key], int) or step[key] < 1):
+                return f"'{key}' must be a positive whole number"
+        return check_service_fields(step)
+    return ""
+
+
+def check_service_fields(step: dict[str, Any]) -> str:
+    """segment and resegment: the service fields name environment variables; "" when they do."""
+    for key in SEGMENT_ENV_FIELDS:
+        value = step.get(key)
+        required = key == "endpoint" or value is not None
+        if required and not (isinstance(value, str) and value.startswith("$") and len(value) > 1):
+            return f"'{key}' must name an environment variable, e.g. $VIKING_CLIP_SEG_" \
+                   f"{'ENDPOINT' if key == 'endpoint' else 'TLS_NAME'}; clip files hold no server address"
     return ""
 
 
 def expand_env(step: dict[str, Any]) -> dict[str, Any]:
-    """A segment step with its ``$NAME`` fields replaced by the environment's values (other steps unchanged)."""
-    if step["op"] != "segment":
+    """A segment or resegment step with its ``$NAME`` fields replaced by the environment's values (other steps unchanged)."""
+    if step["op"] not in ("segment", "resegment"):
         return step
     out = dict(step)
     for key in SEGMENT_ENV_FIELDS:
@@ -243,7 +265,7 @@ def expand_env(step: dict[str, Any]) -> dict[str, Any]:
             name = out[key][1:]
             value = os.environ.get(name, "").strip()
             if not value:
-                raise SystemExit(f"segment step: environment variable {name} is not set (it gives the '{key}')")
+                raise SystemExit(f"{step['op']} step: environment variable {name} is not set (it gives the '{key}')")
             out[key] = value
     return out
 
