@@ -178,6 +178,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Channels and contrast while tracing | [Change channels and contrast while tracing](../how-to/change-channels-and-contrast-while-tracing.md) | new |
 | Viking mesh views (Section menu) | [Check a registration with the mesh views](../how-to/check-a-registration-with-the-mesh-views.md) | new |
 | Review Changes feed | [Watch others' edits with the review feed](../how-to/watch-others-edits-with-the-review-feed.md) | new |
+| Annotation history from change data capture | [Recover annotation history](../how-to/recover-annotation-history-from-change-data-capture.md) | new; untested on live data |
+| Duende IdentityServer upgrades | [Upgrade Duende IdentityServer](../how-to/upgrade-duende-identityserver.md) | new |
+| Cloudflare token and Let's Encrypt account | [Rotate the Cloudflare token and Let's Encrypt account](../how-to/rotate-the-cloudflare-token-and-lets-encrypt-account.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |
