@@ -276,7 +276,9 @@ def main() -> None:
     p.add_argument("--viking", type=Path, default=None, help="Viking.exe (default: $VIKING_EXE, then Viking Test, then Viking, "
                    "installed builds only from 1.2.157)")
     p.add_argument("--viking-commit", default="", help="Viking source commit to record when the build's ProductVersion "
-                   "lacks or has a stale one")
+                   "lacks one (builds before Viking-Net4.8 2f5e98b8)")
+    p.add_argument("--allow-dirty", action="store_true", help="record with a build stamped '.dirty' (uncommitted "
+                   "changes); never for published clips")
     p.add_argument("--manifest-snippet", type=Path, default=None, help="also write the entries to this JSON file")
     args = p.parse_args()
 
@@ -288,7 +290,11 @@ def main() -> None:
             raise SystemExit(f"no such clip: {', '.join(sorted(missing))}")
     exe = choose_viking_exe(args.viking)
     numbers, product = file_version(exe)
-    commit = args.viking_commit[:8] or product.partition("+")[2][:8]
+    stamp = product.partition("+")[2]
+    if stamp.endswith(".dirty") and not args.allow_dirty:
+        raise SystemExit(f"{exe} was built from a checkout with uncommitted changes ({product}); published clips must "
+                         "come from a committed build. Rebuild from a clean checkout, or pass --allow-dirty for a test.")
+    commit = args.viking_commit[:8] or stamp[:8]
     viking = {"path": str(exe), "version": version_text(numbers), "commit": commit}
     print(f"Viking {viking['version']} ({commit or 'commit unknown'}) at {exe}", file=sys.stderr)
     ffmpeg = find_ffmpeg()
