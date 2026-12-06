@@ -136,7 +136,7 @@ TEMAlign "$VOL" -start-at SliceToVolume
    downsample 32 (`Registered_*` channels, exported to `$VOL/Registered`) and a volume report. On crushed sections
    this needs Nornir 1.7.32 or later; with 1.7.31 `Assemble` only logs
    `WARNING ... Input filter .../Leveled has no tile pyramid` and no `Registered` folder is written. The volume itself
-   (step 7) is not affected. The volume report from `MosaicReport` is still empty for crushed sections.
+   (step 7) is not affected.
 
 Existing results are reused by checksum, so re-running a script only redoes what changed.
 
