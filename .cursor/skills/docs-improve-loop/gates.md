@@ -15,7 +15,8 @@ mutation, benchmarks) do not apply to page-only changes.
    current head: run commands that can run here (`nornir-build <Pipeline> --help`, `stack.ps1 help`, VikingAU
    `--help`, Python snippets), and read the code for the rest. A command that cannot run here is marked in the
    commit message. Scientific claims (resolution, section thickness, what a stage does to the image) cite the source
-   or paper. A page whose example fails is not pushed.
+   or paper. A page whose example fails is not pushed. `$PY scripts\check_examples.py` passes, with new examples
+   marked as in [docs.md](docs.md) (Examples run in the build); CI runs it too.
 5. **Style (docs.md):** one-line summary first; short, literal sentences; numbered steps with copy-paste commands;
    names capitalized (Nornir, Viking, Pyre); one source of truth (link, don't restate); no hand-kept counts.
 6. **Readable:** every page with a diagram, figure or table wider than text is screenshotted with headless Edge at

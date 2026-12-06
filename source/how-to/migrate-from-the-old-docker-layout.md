@@ -135,6 +135,7 @@ What `Move-DockerHostLayout.ps1` copies:
 
 What replaces the rest, by hand:
 
+% check: skip-inline the Old column names retired scripts
 | Old | New |
 |---|---|
 | `C:\Docker` (old default root) | `D:\Docker` on Windows, `/srv/docker` on Ubuntu; `NORNIR_DOCKER_USER_ROOT` keeps another root |

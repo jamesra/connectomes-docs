@@ -1,0 +1,813 @@
+"""Check that the commands and examples on the umbrella pages run, or at least name things that exist.
+
+Every page under ``source/`` except ``reference/viking/`` (pulled from the Viking repo) is read. Three classes:
+
+(a)+(b) **Run.** A ``python`` or ``console`` block, or a ``{literalinclude}`` snippet (``:start-after:``), marked
+    with a MyST comment line ``% check: run`` right above it, is run as a reader would: per page, in a fresh
+    virtual environment and an empty folder that holds the files the page offers ({download} and literalinclude
+    targets). ``python -m pip install ...`` lines install into that environment, ``python <script> ...`` lines run,
+    and the Python blocks run in order as one session (the reader's ``>>>`` prompt) after the console lines. A
+    non-zero exit fails the check. Printed output is not compared (the counts grow as annotators trace).
+    Every such block must carry ``% check: run`` or ``% check: skip <reason>``; an unmarked one fails the check.
+(b) **RC1, read-only.** Every literal ``https://websvc.codepharm.net/RC1/OData/...`` or ``.../RC1/Export/...`` URL on
+    a page is fetched with GET (first 64 KiB only, 60 s timeout); a bare OData entity set gets ``$top=1``. Motif
+    exports are never fetched. Other websvc URLs (the site root, installers) get HEAD. A ``json`` block marked
+    ``% check: odata <path>`` (e.g. ``Locations(6735)``) is compared key by key with that RC1 record: numbers to
+    the page's precision, strings ending in ``...)`` by prefix. Every ``json`` block must parse. RC1 unreachable
+    fails the check with that message.
+(c) **Exists.** Lines in ``bash``/``powershell``/``console`` blocks and inline code spans that start with a known
+    command are checked against the code on GitHub (default branches the deploy uses), not run:
+    ``stack``/``stack.ps1`` (connectomes-deploy ``stack.ps1``: tool verbs, stack keys from all four registries,
+    actions, ``certs``/``secrets`` sub-actions, parameter names, ``ValidateSet`` values, ``-Target`` keys of
+    ``host/example.targets.psd1``); ``TEM*`` (nornir-buildmanager ``scripts/TEM*.sh`` exists, its options are
+    nornir-build global options or ``Pipelines.xml`` arguments, ``-start-at``/``-stop-after`` steps are in the
+    script's chain); any ``*.ps1`` (found by name, parameters and ``ValidateSet`` values from its ``param()``
+    block, ``-WhatIf`` needs ``SupportsShouldProcess``); any ``*.sh`` (found by name, ``--flags`` appear in it);
+    ``git clone`` (repository and ``-b`` branch exist); ``curl`` of raw.githubusercontent.com (HEAD 200);
+    ``pytest -m`` (markers declared in nornir ``pytest.ini``); ``python <media script> --opt`` (option is an
+    ``add_argument``); ``nornir-docker/...`` paths (file exists). Not checked: anything needing a host, GPU,
+    Windows GUI or credentials (Docker, systemd, ssh, Viking), argument values other than the above, and
+    placeholders like ``<name>``. ``% check: skip <reason>`` above a block leaves it out; ``% check: skip-inline
+    <reason>`` above a paragraph or table leaves out its inline code (e.g. names of retired scripts).
+
+Usage: python scripts/check_examples.py [--offline] [--only run|rc1|exists] [-v]
+``--offline`` skips (b) and the runs that need RC1. Set GITHUB_TOKEN to raise GitHub's API rate limit.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+import venv
+from dataclasses import dataclass, field
+from functools import cache
+from pathlib import Path
+
+SITE_ROOT = Path(__file__).resolve().parent.parent
+SOURCE = SITE_ROOT / "source"
+EXCLUDE = ("reference/viking/",)
+#: Pages another agent holds; their blocks are checked once they are released (remove the entry then).
+HELD = {
+    "tutorials/build-your-first-volume.md": "held for review (2026-12-06)",
+}
+
+RC1 = "https://websvc.codepharm.net/RC1"
+TIMEOUT = 60
+UA = {"User-Agent": "connectomes-docs-example-check"}
+
+#: (owner/repo, branch) of the code the pages describe.
+REPOS = {
+    "deploy": ("jamesra/connectomes-deploy", "main"),
+    "nornir": ("jamesra/nornir", "dev"),
+    "buildmanager": ("jamesra/nornir-buildmanager", "dev"),
+    "nornir-docker": ("jamesra/nornir-docker", "main"),
+    "viking": ("jamesra/Viking", "dev"),
+    "sam2": ("jamesra/Sam2SegmentationTrainer", "master"),
+}
+STACK_REGISTRIES = [("deploy", "stacks.psd1"), ("viking", "deploy/stacks.psd1"),
+                    ("nornir-docker", "dev-stacks.psd1"), ("sam2", "deploy/stacks.psd1")]
+#: Script names that exist on a host only as links to a repo file.
+SCRIPT_ALIASES = {
+    "stack.ps1": ("deploy", "stack.ps1"),
+    "stack.sh": ("deploy", "scripts/stack.sh"),
+    # Initialize-NornirCursorWorkerLayout.ps1 links D:\Docker\Builds\nornir\build-nornir-images.ps1 to it.
+    "build-nornir-images.ps1": ("nornir-docker", "docker-build.ps1"),
+}
+#: Repos searched for a *.ps1 / *.sh named on a page.
+SCRIPT_REPOS = ["deploy", "nornir-docker", "buildmanager"]
+RUN_LANGS = {"python", "console", "pycon"}
+SHELL_LANGS = {"bash", "sh", "shell", "console", "powershell", "pwsh", "ps1"}
+POWERSHELL_COMMON = {"verbose", "debug", "erroraction", "warningaction", "informationaction", "errorvariable",
+                     "warningvariable", "outvariable", "outbuffer", "pipelinevariable"}
+
+
+# --------------------------------------------------------------------------------------------------------- pages
+
+@dataclass
+class Block:
+    page: str
+    line: int
+    kind: str  # "fence" or "literalinclude"
+    lang: str
+    body: list[str]
+    options: dict[str, str] = field(default_factory=dict)
+    arg: str = ""
+    mark: str = ""  # text after "% check:", or ""
+
+
+FENCE = re.compile(r"^(?P<indent>\s*)(?P<fence>`{3,}|~{3,})\s*(?P<info>.*)$")
+MARK = re.compile(r"^\s*%\s*check:\s*(?P<mark>.*?)\s*$")
+
+
+def pages() -> list[Path]:
+    out = []
+    for p in sorted(SOURCE.rglob("*.md")):
+        rel = p.relative_to(SOURCE).as_posix()
+        if not rel.startswith(EXCLUDE):
+            out.append(p)
+    return out
+
+
+def parse_blocks(path: Path) -> list[Block]:
+    return parse_lines(path.relative_to(SOURCE).as_posix(), path.read_text(encoding="utf-8").splitlines(), 0)
+
+
+def parse_lines(rel: str, lines: list[str], offset: int) -> list[Block]:
+    blocks: list[Block] = []
+    i = 0
+    while i < len(lines):
+        m = FENCE.match(lines[i])
+        if not m:
+            i += 1
+            continue
+        fence, info, start = m["fence"], m["info"].strip(), i
+        body = []
+        i += 1
+        while i < len(lines) and not re.match(rf"^\s*{re.escape(fence[0])}{{{len(fence)},}}\s*$", lines[i]):
+            body.append(lines[i])
+            i += 1
+        i += 1
+        prev = start - 1
+        while prev >= 0 and not lines[prev].strip():
+            prev -= 1
+        mm = MARK.match(lines[prev]) if prev >= 0 else None
+        mark = mm["mark"] if mm else ""
+        line_no = offset + start + 1
+        d = re.match(r"^\{(?P<name>[\w-]+)\}\s*(?P<arg>.*)$", info)
+        if d and d["name"] != "literalinclude":
+            # Directives may nest fences ({container}); scan their body as well.
+            blocks += parse_lines(rel, body, line_no)
+        elif d:
+            options, rest = {}, []
+            for b in body:
+                om = re.match(r"^\s*:([\w-]+):\s*(.*)$", b)
+                if om and not rest:
+                    options[om[1]] = om[2].strip().strip('"').strip("'")
+                else:
+                    rest.append(b)
+            blocks.append(Block(rel, line_no, "literalinclude", options.get("language", ""), rest, options,
+                                d["arg"].strip(), mark))
+        else:
+            lang = info.split()[0].lower() if info else ""
+            indent = len(m["indent"])
+            blocks.append(Block(rel, line_no, "fence", lang,
+                                [b[indent:] if b[:indent].isspace() else b.lstrip() for b in body], mark=mark))
+    return blocks
+
+
+def strip_fences(text: str) -> str:
+    """Page text without fenced blocks (for inline code spans and URLs in prose)."""
+    return re.sub(r"(?ms)^\s*(`{3,}|~{3,}).*?^\s*\1\s*$", "", text)
+
+
+# --------------------------------------------------------------------------------------------------------- report
+
+class Report:
+    def __init__(self, verbose: bool):
+        self.verbose = verbose
+        self.failures: list[str] = []
+        self.counts: dict[str, int] = {}
+
+    def ok(self, where: str, what: str, cls: str):
+        self.counts[cls] = self.counts.get(cls, 0) + 1
+        if self.verbose:
+            print(f"  ok   {where}: {what}")
+
+    def fail(self, where: str, what: str):
+        self.failures.append(f"{where}: {what}")
+        print(f"  FAIL {where}: {what}")
+
+    def note(self, where: str, what: str):
+        self.counts["unchecked"] = self.counts.get("unchecked", 0) + 1
+        if self.verbose:
+            print(f"  --   {where}: {what}")
+
+
+# --------------------------------------------------------------------------------------------------------- http
+
+def http(url: str, method: str = "GET", limit: int = 65536) -> tuple[int, bytes]:
+    headers = dict(UA)
+    if "api.github.com" in url and os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    req = urllib.request.Request(url, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            return r.status, (r.read(limit) if method == "GET" else b"")
+    except urllib.error.HTTPError as e:
+        return e.code, b""
+
+
+@cache
+def raw(repo: str, path: str) -> str | None:
+    name, branch = REPOS[repo]
+    status, body = http(f"https://raw.githubusercontent.com/{name}/{branch}/{path}", limit=8 * 2**20)
+    return body.decode("utf-8", "replace") if status == 200 else None
+
+
+@cache
+def tree(repo: str) -> list[str]:
+    name, branch = REPOS[repo]
+    status, body = http(f"https://api.github.com/repos/{name}/git/trees/{branch}?recursive=1", limit=32 * 2**20)
+    if status != 200:
+        raise RuntimeError(f"GitHub tree of {name}@{branch}: HTTP {status} (set GITHUB_TOKEN if rate-limited)")
+    return [t["path"] for t in json.loads(body)["tree"] if t["type"] == "blob"]
+
+
+def need(repo: str, path: str) -> str:
+    text = raw(repo, path)
+    if text is None:
+        raise RuntimeError(f"{REPOS[repo][0]}@{REPOS[repo][1]}: {path} not found")
+    return text
+
+
+# --------------------------------------------------------------------------------------------------------- (c) exists
+
+def ps_params(text: str) -> tuple[dict[str, list[str] | None], bool]:
+    """Script-level param() names (lower case; aliases too) -> ValidateSet values or None; SupportsShouldProcess."""
+    m = re.search(r"(?im)^\s*param\s*\(", text)
+    if not m:
+        return {}, False
+    depth, i = 0, m.end() - 1
+    for j in range(i, len(text)):
+        depth += {"(": 1, ")": -1}.get(text[j], 0)
+        if depth == 0:
+            break
+    body = text[i + 1:j]
+    parts, depth, cur = [], 0, ""
+    for ch in body:
+        depth += {"(": 1, ")": -1, "[": 1, "]": -1, "{": 1, "}": -1}.get(ch, 0)
+        if ch == "," and depth == 0:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    parts.append(cur)
+    params: dict[str, list[str] | None] = {}
+    for part in parts:
+        part = re.sub(r"(?m)#.*$", "", part)
+        vs = re.search(r"\[ValidateSet\(([^)]*)\)\]", part, re.I)
+        values = [v.lower() for v in re.findall(r"'([^']*)'|\"([^\"]*)\"", vs[1]) for v in v if v] if vs else None
+        aliases = re.findall(r"\[Alias\(([^)]*)\)\]", part, re.I)
+        bare = part
+        while re.search(r"\[[^\[\]]*\]", bare):
+            bare = re.sub(r"\[[^\[\]]*\]", "", bare)  # attributes and types, e.g. [Parameter(Mandatory = $true)]
+        names = re.findall(r"\$(\w+)", bare)
+        if not names:
+            continue
+        for n in [names[0]] + [a for al in aliases for a in re.findall(r"'([^']+)'", al)]:
+            params[n.lower()] = values
+    should = bool(re.search(r"SupportsShouldProcess\s*(=\s*\$true)?", text[:m.start()], re.I))
+    return params, should
+
+
+def check_ps_args(where: str, name: str, text: str, args: list[str], rep: Report):
+    params, should = ps_params(text)
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--":
+            break
+        if re.match(r"^-[A-Za-z]\w*:?$", a):
+            p = a[1:].rstrip(":").lower()
+            if p in ("whatif", "confirm"):
+                (rep.ok if should else rep.fail)(where, f"{name} {a}" + ("" if should else ": no SupportsShouldProcess"),
+                                                 *(("exists",) if should else ()))
+            elif p in POWERSHELL_COMMON:
+                rep.ok(where, f"{name} {a}", "exists")
+            elif p not in params:
+                rep.fail(where, f"{name}: no parameter {a}")
+            else:
+                vals = params[p]
+                if vals is not None and i + 1 < len(args) and not placeholder(args[i + 1]):
+                    v = args[i + 1].lower()
+                    (rep.ok(where, f"{name} {a} {v}", "exists") if v in vals
+                     else rep.fail(where, f"{name} {a}: '{args[i + 1]}' not in {vals}"))
+                else:
+                    rep.ok(where, f"{name} {a}", "exists")
+                if i + 1 < len(args) and not args[i + 1].startswith("-") and not switch(text, p):
+                    i += 1
+        i += 1
+
+
+def switch(text: str, p: str) -> bool:
+    return bool(re.search(rf"\[switch\]\s*\${p}\b", text, re.I))
+
+
+def placeholder(a: str) -> bool:
+    return a.startswith("<") or a in ("...", "…") or a.startswith("$")
+
+
+@cache
+def stack_model():
+    text = need("deploy", "stack.ps1")
+    tools = re.findall(r"'([\w-]+)'", re.search(r"\$ToolVerbs\s*=\s*@\(([^)]*)\)", text)[1])
+    actions = re.findall(r"'([\w-]+)'", re.search(r"\$StackActions\s*=\s*@\(([^)]*)\)", text)[1])
+
+    def sub_actions(func: str) -> set[str]:
+        body = re.search(rf"(?ms)^function {func}\b.*?^\}}", text)[0]  # ends at the first column-0 brace
+        found = set(re.findall(r"(?m)^\s*'([\w-]+)'\s*\{", body))
+        for grp in re.findall(r"\$_ -in ([^}]+)\}", body):
+            found |= set(re.findall(r"'([\w-]+)'", grp))
+        return found
+
+    certs = sub_actions("Invoke-CertsTool")
+    sec = re.search(r"(?ms)^\s*'secrets'\s*\{.*?default", text)[0]
+    secrets = set(re.findall(r"'([\w-]+)'\s*\{", sec)) | set(re.findall(r"'([\w-]+)'", "".join(
+        re.findall(r"\$_ -in ([^}]+)\}", sec))))
+    secrets.discard("secrets")
+    stacks = set()
+    for repo, path in STACK_REGISTRIES:
+        reg = need(repo, path)
+        stacks |= set(re.findall(r"(?m)^\s{8}'([\w-]+)'\s*=\s*@\{", reg))
+    targets = set(re.findall(r"(?m)^\s{8}([\w-]+)\s*=\s*@\{", need("deploy", "host/example.targets.psd1")))
+    return text, set(tools), set(actions), certs, secrets, stacks, targets
+
+
+def check_stack(where: str, args: list[str], rep: Report):
+    text, tools, actions, certs, secrets, stacks, targets = stack_model()
+    pos, named, i = [], [], 0
+    while i < len(args):
+        a = args[i]
+        if a == "--":
+            break
+        if a.startswith("-") and len(a) > 1:
+            named.append(a)
+            if i + 1 < len(args) and not args[i + 1].startswith("-") and not switch(text, a[1:]):
+                named.append(args[i + 1])
+                p, v = a[1:].lower(), args[i + 1]
+                if p in ("target", "from", "to") and not placeholder(v):
+                    ok = v in targets or v == "all" and p == "target" or v == "local" and p in ("from", "to")
+                    (rep.ok(where, f"stack {a} {v}", "exists") if ok
+                     else rep.fail(where, f"stack {a}: '{v}' is not a target in host/example.targets.psd1"))
+                i += 1
+        else:
+            pos.append(a)
+        i += 1
+    check_ps_args(where, "stack.ps1", text, named, rep)
+    if not pos or placeholder(pos[0]):
+        return
+    if len(pos) > 1 and pos[0] in actions and (pos[1] in stacks or pos[1] == "all"):
+        pos[0], pos[1] = pos[1], pos[0]  # stack.ps1 takes stack and action in either order
+    first = pos[0]
+    act = pos[1] if len(pos) > 1 else ""
+    if first in tools:
+        valid = {"certs": certs, "secrets": secrets}.get(first)
+        if valid is not None and act and not placeholder(act):
+            (rep.ok(where, f"stack {first} {act}", "exists") if act in valid
+             else rep.fail(where, f"stack {first}: no action '{act}' (has {sorted(valid)})"))
+            if first == "secrets" and act == "new" and len(pos) > 2 and not placeholder(pos[2]):
+                (rep.ok(where, f"stack secrets new {pos[2]}", "exists") if pos[2] in stacks
+                 else rep.fail(where, f"stack secrets new: no stack '{pos[2]}'"))
+        else:
+            rep.ok(where, f"stack {first}", "exists")
+    elif first in stacks or first == "all":
+        if act and not placeholder(act) and act not in actions:
+            rep.fail(where, f"stack {first}: no action '{act}' (has {actions and sorted(actions)})")
+        else:
+            rep.ok(where, f"stack {first} {act}".strip(), "exists")
+    else:
+        rep.fail(where, f"stack: '{first}' is neither a stack key nor a tool verb")
+
+
+@cache
+def tem_model():
+    build = need("buildmanager", "nornir_buildmanager/build.py")
+    pipelines = need("buildmanager", "nornir_buildmanager/config/Pipelines.xml")
+    flags = set(re.findall(r"add_argument\(\s*'(-[\w-]+)'", build)) | set(re.findall(r'flag="(-[\w-]+)"', pipelines))
+    return flags
+
+
+def check_tem(where: str, cmd: str, args: list[str], rep: Report):
+    script = raw("buildmanager", f"scripts/{cmd}.sh")
+    if script is None:
+        rep.fail(where, f"{cmd}: no nornir-buildmanager scripts/{cmd}.sh")
+        return
+    rep.ok(where, cmd, "exists")
+    flags = tem_model()
+    chain = re.findall(r"(?:-m nornir_buildmanager.*?\"\$VOLUME_DIR\"\s*\\\s*\n\s*|--then )([A-Z]\w+)", script, re.S)
+    for i, a in enumerate(args):
+        if not a.startswith("-") or re.match(r"^-\d", a):
+            continue
+        if a not in flags:
+            rep.fail(where, f"{cmd}: option {a} is not a nornir-build or pipeline option")
+            continue
+        rep.ok(where, f"{cmd} {a}", "exists")
+        if a in ("-start-at", "-stop-after") and i + 1 < len(args):
+            step = args[i + 1]
+            m = re.match(r"^(\w+?)(?:#(\d+))?$", step)
+            if step.isdigit() or not chain:
+                continue
+            n, k = m[1], int(m[2] or 0)
+            count = chain.count(n)
+            if count == 0 or k > count or (k == 0 and count > 1):
+                rep.fail(where, f"{cmd} {a} {step}: chain has {count} '{n}' step(s): {chain}")
+            else:
+                rep.ok(where, f"{cmd} {a} {step}", "exists")
+
+
+def find_script(name: str, hint: str) -> tuple[str, str] | None:
+    if name in SCRIPT_ALIASES:
+        return SCRIPT_ALIASES[name]
+    hint = hint.replace("\\", "/").lstrip("./")
+    for repo in SCRIPT_REPOS:
+        hits = [p for p in tree(repo) if p.split("/")[-1].lower() == name.lower()]
+        if len(hits) > 1:
+            hits = [p for p in hits if hint.lower().endswith(p.lower()) or p.count("/") == 0] or hits
+        if hits:
+            return repo, hits[0]
+    return None
+
+
+def check_script(where: str, token: str, args: list[str], rep: Report):
+    name = re.split(r"[\\/]", token)[-1]
+    found = find_script(name, token)
+    if not found:
+        rep.fail(where, f"{name}: not found in {[REPOS[r][0] for r in SCRIPT_REPOS]}")
+        return
+    text = need(*found)
+    rep.ok(where, f"{name} -> {REPOS[found[0]][0]}/{found[1]}", "exists")
+    if name.endswith(".ps1"):
+        check_ps_args(where, name, text, args, rep)
+    else:
+        for a in args:
+            if a.startswith("--") and len(a) > 2:
+                (rep.ok(where, f"{name} {a}", "exists") if a in text else rep.fail(where, f"{name}: no option {a}"))
+
+
+def check_git_clone(where: str, args: list[str], rep: Report):
+    url = next((a for a in args if a.startswith("https://")), None)
+    branch = args[args.index("-b") + 1] if "-b" in args else None
+    if not url:
+        return
+    cmd = ["git", "ls-remote", "--heads", url] + ([branch] if branch else [])
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT)
+    if r.returncode != 0 or (branch and not r.stdout.strip()):
+        rep.fail(where, f"git clone {url}" + (f" -b {branch}" if branch else "") + ": repository or branch not found")
+    else:
+        rep.ok(where, f"git clone {url} {branch or ''}".strip(), "exists")
+
+
+def check_pytest(where: str, args: list[str], rep: Report):
+    if "-m" not in args:
+        return
+    expr = args[args.index("-m") + 1]
+    ini = need("nornir", "pytest.ini")
+    declared = set(re.findall(r"(?m)^\s+(\w+):", ini.split("markers", 1)[1]))
+    for name in set(re.findall(r"\w+", expr)) - {"not", "and", "or"}:
+        (rep.ok(where, f"pytest marker {name}", "exists") if name in declared
+         else rep.fail(where, f"pytest marker '{name}' not declared in nornir pytest.ini"))
+
+
+def check_media_python(where: str, args: list[str], rep: Report):
+    script = SITE_ROOT / "media" / "scripts" / args[0]
+    if not script.is_file():
+        return
+    text = script.read_text(encoding="utf-8")
+    for a in args[1:]:
+        if a.startswith("--"):
+            (rep.ok(where, f"{args[0]} {a}", "exists") if re.search(rf"add_argument\(\s*\"{a}\"", text)
+             else rep.fail(where, f"{args[0]}: no option {a}"))
+
+
+def split_commands(line: str) -> list[str]:
+    out, cur, q = [], "", ""
+    i = 0
+    while i < len(line):
+        ch = line[i]
+        if q:
+            q = "" if ch == q else q
+        elif ch in "'\"":
+            q = ch
+        elif line.startswith(("&&", "||"), i) or ch in "|;":
+            out.append(cur)
+            cur = ""
+            i += 2 if line.startswith(("&&", "||"), i) else 1
+            continue
+        elif ch == "#" and (i == 0 or line[i - 1].isspace()):
+            break
+        cur += ch
+        i += 1
+    out.append(cur)
+    return [c.strip() for c in out if c.strip()]
+
+
+def tokens(cmd: str) -> list[str]:
+    lex = shlex.shlex(cmd, posix=False, punctuation_chars=False)
+    lex.whitespace_split, lex.commenters = True, ""
+    try:
+        toks = [t[1:-1] if len(t) > 1 and t[0] == t[-1] and t[0] in "'\"" else t for t in lex]
+    except ValueError:
+        toks = cmd.split()
+    return [t.strip("[]") for t in toks if t.strip("[]")]
+
+
+def check_command(where: str, cmd: str, rep: Report, inline: bool = False) -> bool:
+    """Check one command line; returns False when no rule applies (only reported for blocks)."""
+    toks = tokens(cmd)
+    while toks and (toks[0] in ("sudo", "&", ".", "bash", "sh", "exec") or toks[0] == "pwsh"
+                    or toks[0].startswith("-") and toks[0] in ("-File", "-NoProfile", "-NoLogo")):
+        toks = toks[1:]
+    while toks and re.match(r"^[A-Za-z_]\w*=", toks[0]):
+        toks = toks[1:]
+    if not toks:
+        return True
+    head = toks[0]
+    base = re.split(r"[\\/]", head)[-1]
+    positional = [t for t in toks[1:] if not t.startswith("-")]
+    for t in toks:
+        m = re.search(r"nornir-docker[\\/]([\w./\\-]+)", t)
+        creates = base in ("New-Item", "ni", "mkdir", "touch") or (
+            base in ("cp", "Copy-Item", "copy", "mv", "Move-Item", "ln") and positional and t == positional[-1])
+        if m and not placeholder(t) and not creates:
+            p = m[1].replace("\\", "/")
+            (rep.ok(where, f"nornir-docker/{p}", "exists") if p in tree("nornir-docker")
+             else rep.fail(where, f"nornir-docker/{p} does not exist"))
+    if base in ("stack", "stack.ps1", "stack.sh"):
+        check_stack(where, toks[1:], rep)
+    elif re.match(r"^TEM[A-Z]\w*$", base):
+        check_tem(where, base, toks[1:], rep)
+    elif base.endswith((".ps1", ".sh")) and not placeholder(base):
+        check_script(where, head, toks[1:], rep)
+    elif base == "git" and len(toks) > 1 and toks[1] == "clone":
+        check_git_clone(where, toks[2:], rep)
+    elif base == "curl":
+        for u in (t for t in toks if t.startswith("https://raw.githubusercontent.com/")):
+            s, _ = http(u, "HEAD")
+            (rep.ok(where, u, "exists") if s == 200 else rep.fail(where, f"{u}: HTTP {s}"))
+    elif base == "pytest":
+        check_pytest(where, toks[1:], rep)
+    elif base == "python" and len(toks) > 1 and toks[1].endswith(".py"):
+        check_media_python(where, toks[1:], rep)
+    else:
+        if not inline:
+            rep.note(where, f"not checked: {cmd}")
+        return False
+    return True
+
+
+def logical_lines(body: list[str]) -> list[str]:
+    out, cur = [], ""
+    for line in body:
+        s = line.rstrip()
+        if s.endswith(("\\", "`")) and not s.endswith("\\\\"):
+            cur += s[:-1] + " "
+            continue
+        out.append(cur + s)
+        cur = ""
+    if cur:
+        out.append(cur)
+    return [re.sub(r"^\s*(\$|PS [^>]*>|>)\s+", "", l) for l in out if l.strip()]
+
+
+INLINE = re.compile(r"(?<!`)`([^`\n]+)`(?!`)")
+INLINE_HEADS = re.compile(r"^(?:pwsh\s+(?:-File\s+)?)?(?:\S*[\\/])?(stack(?:\.ps1)?\s|TEM[A-Z]\w*\s|[\w.-]+\.(?:ps1|sh)\b)")
+
+
+def check_exists(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report):
+    print("(c) commands against the code on GitHub")
+    for page, bl in blocks.items():
+        for b in bl:
+            if b.kind != "fence" or b.lang not in SHELL_LANGS or b.mark.startswith("skip"):
+                continue
+            for line in logical_lines(b.body):
+                for cmd in split_commands(line):
+                    if b.lang == "console" and cmd.startswith("python") and b.mark == "run":
+                        continue  # run by (a)/(b)
+                    check_command(f"{page}:{b.line}", cmd, rep)
+        skipping = False
+        for line in strip_fences(texts[page]).splitlines():
+            mm = MARK.match(line)
+            if mm and mm["mark"].startswith("skip-inline"):
+                skipping = True  # until the end of the paragraph or table
+            skipping = skipping and bool(line.strip())
+            if skipping:
+                continue
+            for m in INLINE.finditer(line):
+                code = m[1].strip()
+                if INLINE_HEADS.match(code + " "):
+                    check_command(f"{page} (inline)", code, rep, inline=True)
+
+
+# --------------------------------------------------------------------------------------------------------- (b) RC1
+
+URL = re.compile(r"https://websvc\.codepharm\.net/[^\s`<>\"'\]]*")
+
+
+def clean_url(u: str) -> str:
+    u = u.rstrip(".,;:")
+    while u.endswith(")") and u.count(")") > u.count("("):
+        u = u[:-1]
+    return u
+
+
+def check_rc1(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report):
+    print("(b) RC1 OData and Export, read-only")
+    try:
+        s, _ = http(f"{RC1}/OData/", limit=4096)
+    except OSError as e:
+        s = str(e)
+    if s != 200:
+        rep.fail("RC1", f"{RC1}/OData/ is unreachable ({s}); the RC1 examples cannot be checked. Check the server "
+                        "(or run with --offline to skip them)")
+        return False
+    urls: dict[str, str] = {}
+    for page, text in texts.items():
+        for m in URL.finditer(text):
+            u = clean_url(m[0])
+            if "<" not in u and "{" not in u:
+                urls.setdefault(u, page)
+    for u, page in sorted(urls.items()):
+        path = urllib.parse.urlsplit(u).path
+        if "motif" in u.lower():
+            rep.note(page, f"Motif export not fetched: {u}")
+            continue
+        if path.startswith("/RC1/OData/") or path.startswith("/RC1/Export/"):
+            get = u
+            if re.fullmatch(r"/RC1/OData/\w+", path) and "?" not in u:
+                get = u + "?$top=1"
+            fetch = urllib.parse.quote(get, safe=":/?&=$(),%")
+            s, _ = http(fetch)
+        elif re.search(r"\.(exe|zip|msi|nupkg)$", path):
+            s, _ = http(u, "HEAD")
+        else:
+            s, _ = http(u, limit=4096)
+        (rep.ok(page, u, "rc1") if s == 200 else rep.fail(page, f"{u}: HTTP {s}"))
+    for page, bl in blocks.items():
+        for b in bl:
+            if b.lang == "json" and b.mark.startswith("odata "):
+                compare_record(f"{page}:{b.line}", b, b.mark.split(None, 1)[1], rep)
+    return True
+
+
+def same_prefix(page: str, live: str) -> bool:
+    """The page's shortened text starts the live one; numbers agree to the page's decimal places."""
+    tok = re.compile(r"-?\d+(?:\.\d+)?|[A-Za-z]+|[^\s\w]")
+    p, l = tok.findall(page), tok.findall(live)
+    if len(l) < len(p):
+        return False
+    for a, b in zip(p, l):
+        if re.fullmatch(r"-?\d+(?:\.\d+)?", a):
+            places = len(a.split(".")[1]) if "." in a else 0
+            if not re.fullmatch(r"-?\d+(?:\.\d+)?", b) or round(float(b), places) != float(a):
+                return False
+        elif a != b:
+            return False
+    return True
+
+
+def compare_record(where: str, b: Block, path: str, rep: Report):
+    text = "\n".join(b.body)
+    page_rec = json.loads(text)
+    s, body = http(urllib.parse.quote(f"{RC1}/OData/{path}", safe=":/?&=$(),%"))
+    if s != 200:
+        rep.fail(where, f"OData {path}: HTTP {s}")
+        return
+    live = json.loads(body)
+    for k, v in page_rec.items():
+        lv = live.get(k, "<missing>")
+        if isinstance(lv, dict) and "Geometry" in lv:
+            lv = lv["Geometry"].get("WellKnownText")  # OData spatial value; the page shows its WKT
+        if isinstance(v, str) and re.search(r"\.\.\.\)*$", v):  # shortened on the page
+            good = isinstance(lv, str) and same_prefix(re.sub(r",?\s*\.\.\.\)*$", "", v), lv)
+        elif isinstance(v, float):
+            places = len(re.search(rf'"{k}":\s*-?\d+\.(\d+)', text)[1])
+            good = isinstance(lv, (int, float)) and round(lv, places) == v
+        else:
+            good = lv == v
+        (rep.ok(where, f"{path}.{k} = {v}", "rc1") if good
+         else rep.fail(where, f"{path}.{k}: page {v!r}, RC1 {str(lv)[:80]!r}"))
+
+
+# --------------------------------------------------------------------------------------------------------- (a) run
+
+def snippet(b: Block) -> str:
+    src = (SOURCE / b.page).parent / b.arg
+    text = src.read_text(encoding="utf-8")
+    o = b.options
+    if "start-after" in o:
+        text = text.split(o["start-after"], 1)[1].split("\n", 1)[1]
+    if "end-before" in o:
+        text = text.split(o["end-before"], 1)[0]
+        text = text[:text.rfind("\n") + 1] if "\n" in text else text
+    if "dedent" in o:
+        n = int(o["dedent"])
+        text = "\n".join(l[n:] if l[:n].isspace() else l.lstrip() for l in text.splitlines())
+    return text
+
+
+def check_run(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report, offline: bool):
+    print("(a) runnable examples")
+    for page, bl in blocks.items():
+        for b in bl:
+            runnable = (b.kind == "fence" and b.lang in RUN_LANGS) or (
+                b.kind == "literalinclude" and b.lang == "python" and "start-after" in b.options)
+            if runnable and not b.mark:
+                rep.fail(f"{page}:{b.line}", f"{b.lang} example has no '% check: run' or '% check: skip <reason>' "
+                                             "line above it")
+            if b.lang == "json":
+                try:
+                    json.loads("\n".join(b.body))
+                    rep.ok(f"{page}:{b.line}", "json parses", "run")
+                except ValueError as e:
+                    rep.fail(f"{page}:{b.line}", f"json does not parse: {e}")
+        run = [b for b in bl if b.mark == "run"]
+        if not run:
+            continue
+        if offline:
+            rep.note(page, "runs skipped (--offline)")
+            continue
+        run_page(page, run, texts[page], rep)
+
+
+def run_page(page: str, run: list[Block], text: str, rep: Report):
+    work = Path(tempfile.mkdtemp(prefix="docs-example-"))
+    try:
+        env_dir = work / ".venv"
+        venv.EnvBuilder(with_pip=True).create(env_dir)
+        py = env_dir / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        here = (SOURCE / page).parent
+        offered = re.findall(r"\{download\}`[^`<]*<([^>]+)>`", text) + [b.arg for b in run if b.kind == "literalinclude"]
+        offered += re.findall(r"```\{literalinclude\}\s+(\S+)", text)
+        for f in set(offered):
+            shutil.copy2(here / f, work / Path(f).name)
+        env = dict(os.environ, MPLBACKEND="Agg", PYTHONIOENCODING="utf-8", PIP_DISABLE_PIP_VERSION_CHECK="1")
+        session: list[str] = []
+        for b in run:
+            where = f"{page}:{b.line}"
+            if b.kind == "literalinclude" or b.lang == "python":
+                session.append(snippet(b) if b.kind == "literalinclude" else "\n".join(b.body))
+                continue
+            for line in logical_lines(b.body):
+                toks = tokens(line)
+                if toks == ["python"]:
+                    continue  # starts the >>> session that the python blocks run in
+                if toks[0] != "python":
+                    rep.fail(where, f"run: only python commands can run here: {line}")
+                    continue
+                if toks[1:3] == ["-m", "pip"]:
+                    toks = toks[:3] + ["-q"] + toks[3:]
+                proc(where, [str(py)] + toks[1:], work, env, line, rep)
+        if session:
+            script = work / "_page_session.py"
+            script.write_text("\n\n".join(session), encoding="utf-8")
+            proc(f"{page}", [str(py), script.name], work, env, f"{len(session)} Python blocks as one session", rep)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def proc(where: str, cmd: list[str], cwd: Path, env: dict, label: str, rep: Report):
+    try:
+        r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=900,
+                           encoding="utf-8", errors="replace")
+    except subprocess.TimeoutExpired:
+        rep.fail(where, f"timed out: {label}")
+        return
+    if r.returncode != 0:
+        tail = "\n".join((r.stderr or r.stdout).strip().splitlines()[-15:])
+        rep.fail(where, f"exit {r.returncode}: {label}\n{tail}")
+    else:
+        rep.ok(where, label, "run")
+
+
+# --------------------------------------------------------------------------------------------------------- main
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--offline", action="store_true", help="skip RC1 requests and the runs that need them")
+    ap.add_argument("--only", choices=("run", "rc1", "exists"))
+    ap.add_argument("-v", "--verbose", action="store_true")
+    a = ap.parse_args()
+    rep = Report(a.verbose)
+    blocks, texts = {}, {}
+    for p in pages():
+        rel = p.relative_to(SOURCE).as_posix()
+        if rel in HELD:
+            print(f"  held {rel}: {HELD[rel]}")
+            continue
+        texts[rel] = p.read_text(encoding="utf-8")
+        blocks[rel] = parse_blocks(p)
+    try:
+        if a.only in (None, "exists"):
+            check_exists(blocks, texts, rep)
+        if a.only in (None, "rc1") and not a.offline:
+            check_rc1(blocks, texts, rep)
+        if a.only in (None, "run"):
+            check_run(blocks, texts, rep, a.offline)
+    except RuntimeError as e:
+        rep.fail("source", str(e))
+    print(f"checked: {dict(sorted(rep.counts.items()))}; failures: {len(rep.failures)}")
+    return 1 if rep.failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

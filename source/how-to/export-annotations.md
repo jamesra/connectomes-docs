@@ -30,6 +30,7 @@ for example a ribbon synapse on the bipolar cell to the postsynaptic density on 
 
 1. Install Python 3.10 or later, then the two packages the script needs:
 
+   % check: run
    ```console
    python -m pip install requests pandas
    ```
@@ -38,6 +39,7 @@ for example a ribbon synapse on the bipolar cell to the postsynaptic density on 
 
 3. Run it with the cell ID:
 
+   % check: run
    ```console
    python export_rc1_example.py --cell 180 --out .
    ```

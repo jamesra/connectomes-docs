@@ -27,6 +27,7 @@ services are public and read-only.
 2. Install the four packages the scripts use (a [virtual environment](https://docs.python.org/3/library/venv.html)
    keeps them apart from your other Python work):
 
+   % check: run
    ```console
    python -m pip install requests pandas networkx matplotlib
    ```
@@ -37,12 +38,14 @@ services are public and read-only.
    [Export annotations](../how-to/export-annotations.md); step 5 uses it).
 4. Start Python in the folder:
 
+   % check: run
    ```console
    python
    ```
 
 5. Paste these lines at the `>>>` prompt:
 
+   % check: run
    ```python
    from pathlib import Path
    import networkx as nx
@@ -64,6 +67,7 @@ names the earlier ones made.
 The Network export returns a cell, every cell linked to it, and the links between them (`hops=1`), as GraphML, a
 graph format NetworkX reads.
 
+% check: run
 ```{literalinclude} ../../media/scripts/analyze_cell_network.py
 :language: python
 :start-after: "# [download]"
@@ -91,6 +95,7 @@ direction. Some edges join two partners to each other rather than to cell 180.
 
 ## 3. List the partners by cell class
 
+% check: run
 ```{literalinclude} ../../media/scripts/analyze_cell_network.py
 :language: python
 :start-after: "# [partners]"
@@ -132,6 +137,7 @@ have no class yet: annotators have not classified them.
 
 ## 4. List the partners by link type
 
+% check: run
 ```{literalinclude} ../../media/scripts/analyze_cell_network.py
 :language: python
 :start-after: "# [link-types]"
@@ -175,6 +181,7 @@ The GraphML file has one edge per partner and link type, so it can't say how man
 OData service can: `export_cell` from `export_rc1_example.py` writes one row per {term}`structure link`, and
 `synapse_links` reads that file and names each link by its presynaptic half.
 
+% check: run
 ```{literalinclude} ../../media/scripts/analyze_cell_network.py
 :language: python
 :start-after: "# [count]"
@@ -236,6 +243,7 @@ by gap junctions, also contact them with chemical synapses, and rarely couple wi
 
 ## 6. Total the synapses by partner class
 
+% check: run
 ```{literalinclude} ../../media/scripts/analyze_cell_network.py
 :language: python
 :start-after: "# [by-class]"
@@ -266,6 +274,7 @@ its conventional input comes from amacrine cells, and 19 of its 21 gap junctions
 
 ## 7. Draw the strongest partners
 
+% check: run
 ```{literalinclude} ../../media/scripts/analyze_cell_network.py
 :language: python
 :start-after: "# [draw]"

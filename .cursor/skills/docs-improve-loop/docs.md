@@ -48,3 +48,19 @@ name the problem.
 - Numbered steps with one command each; real error messages in troubleshooting tables.
 - MyST Markdown for new pages.
 - Diagrams: mermaid, top-to-bottom, short labels; scripted figures for anything with image data.
+
+## Examples run in the build
+
+Every command and example runs in the CI build (`scripts/check_examples.py`; its docstring lists what is and isn't
+checked). Mark a block with a MyST comment line directly above it (invisible on the page):
+
+- `% check: run` above a `python` or `console` block, or a `{literalinclude}` snippet: the build runs it the way a
+  reader would (fresh virtual environment, the page's downloads, Python blocks as one `>>>` session). Every such
+  block needs `run` or `% check: skip <reason>`.
+- `% check: odata <path>` above a `json` block, e.g. `Locations(6735)`: each key is compared with that RC1 record.
+- `bash` and `powershell` blocks and inline `stack.ps1`/`TEM*`/`*.ps1` commands need no mark: their scripts,
+  stacks, actions, options and pipeline steps are checked against the code on GitHub. `% check: skip <reason>` leaves
+  a block out; `% check: skip-inline <reason>` above a paragraph or table leaves out its inline code (retired names).
+- Every literal `https://websvc.codepharm.net/RC1/...` URL is fetched (Motif exports never).
+
+Run it before pushing: `$PY scripts\check_examples.py` (`--offline` skips RC1, `-v` lists every check).

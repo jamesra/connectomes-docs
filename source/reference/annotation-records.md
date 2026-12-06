@@ -74,6 +74,7 @@ through them: location 5783 of cell 180 has 28 points in mosaic space and 260 in
 
 One RC1 record, location 6735 of cell 180 (shapes shortened):
 
+% check: odata Locations(6735)
 ```json
 {"ID": 6735, "ParentID": 180, "Z": 2, "TypeCode": 1,
  "X": 68005.49, "Y": 53819.40, "VolumeX": 64026.74, "VolumeY": 50930.43,

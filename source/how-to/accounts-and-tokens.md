@@ -23,7 +23,7 @@ sources:
 Get every account, licence and secret the Nornir and Viking server stacks need, and put each one in the file that
 reads it.
 
-Do this once per installation, before the first `stack up`. Ports and firewall rules are on
+Do this once per installation, before the first `stack <stack> up`. Ports and firewall rules are on
 [Ports and remote access](../reference/ports-and-remote-access.md).
 
 ## Where secrets go
