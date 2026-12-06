@@ -101,6 +101,9 @@ numbered items below:
 16. **Root files browsers and crawlers ask for** (from the first 404 summary, 2026-12-05): `favicon.ico` (scripted
     from a site icon; `html_favicon`), `sitemap.xml` (sphinx-sitemap, once robots.txt allows indexing), and
     `/.well-known/security.txt` (needs a contact address: decision for James).
+    **Indexing** (James, 2026-12-05: "Not until you consider the site complete. Wait a few days"): robots.txt keeps
+    `Disallow: /` until the backlog is done and the site has been stable a few days; then switch to `Allow: /` with
+    the sitemap and tell James.
 17. **Proposal, not a page:** Viking's reference has no current published site (`gh-pages` dates from 2016). Raise a
     decision with options (build Viking's reference into the umbrella under `/reference/viking/`, or publish it from
     Viking dev by CI) before item 6 links to it.
