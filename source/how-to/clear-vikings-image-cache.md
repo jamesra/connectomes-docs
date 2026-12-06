@@ -69,7 +69,9 @@ Contrast settings from **Section → Contrast...** are in `%LOCALAPPDATA%\Viking
 ([View the molecular channels](view-molecular-channels.md), "Adjust the contrast").
 
 To free disk space, clear the cache of a volume you no longer open: open it and clear as above. Viking also trims the
-tile cache by itself, removing the tiles used longest ago when it grows past about 1 GB.
+tile cache by itself, removing the tiles used longest ago when it grows past about 1 GB. From Viking 1.2.157 it trims only
+`Textures\`. Before 1.2.157 trimming could also delete files beside it (bookmarks, `section-references.json`,
+`UserSettings.xml`) once the cache passed 1 GB; back up `Bookmarks\` if you rely on them.
 
 ## Troubleshooting
 
