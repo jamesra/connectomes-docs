@@ -30,8 +30,12 @@ when the timeout passes.
       "volume": "https://.../SliceToVolume.VikingXML",   // the volume's VikingXML URL (a name cannot be looked up)
       "fps": 24,
       "width": 1280, "height": 720,    // render size in pixels
+      "poster_frame": 120,             // optional: 1-based frame used as the still (default: the last frame)
       "steps": [ <step>, ... ]
     }
+
+`poster_frame` needs Viking-Net4.8 ab14ad1c or later: Viking copies that frame to `poster.png` next to `frames`, and
+the runner uses it as the still. A number past the clip's last frame fails the run (exit 3).
 
 The YAML may also hold `title` and `alt` (docs only; not sent to Viking).
 

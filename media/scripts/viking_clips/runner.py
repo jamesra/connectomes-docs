@@ -208,6 +208,8 @@ def to_viking_json(spec: dict[str, Any]) -> dict[str, Any]:
     """The subset of the spec Viking reads (docs-only keys such as title and alt are dropped), with segment steps'
     environment variables filled in."""
     out = {k: spec[k] for k in ("name", "volume", "fps", "width", "height")}
+    if spec.get("poster_frame") is not None:
+        out["poster_frame"] = spec["poster_frame"]
     out["steps"] = [expand_env(s) for s in spec["steps"]]
     return out
 
@@ -262,7 +264,8 @@ def build_vtt(steps: list[dict[str, Any]], fps: int, frame_count: int) -> str:
 
 
 def encode(ffmpeg: str, frames_dir: Path, fps: int, out: Path, name: str) -> dict[str, Path]:
-    """Encode frames to WebM, MP4 and a poster PNG (the last frame); return the paths."""
+    """Encode frames to WebM, MP4 and a poster PNG (Viking's poster.png when the clip set poster_frame, else the last
+    frame); return the paths."""
     pattern = str(frames_dir / "frame_%06d.png")
     base = [ffmpeg, "-y", "-loglevel", "error", "-framerate", str(fps), "-i", pattern]
     # Capped at 2.2 Mbit/s (labels and membranes stay legible at 420 px), lower for clips over about 10 s so each file
@@ -283,9 +286,10 @@ def encode(ffmpeg: str, frames_dir: Path, fps: int, out: Path, name: str) -> dic
         paths[ext] = path
         if path.stat().st_size > MAX_BYTES:
             raise SystemExit(f"{path} is {path.stat().st_size} bytes, over the {MAX_BYTES}-byte limit; shorten the clip")
-    last = sorted(frames_dir.glob("frame_*.png"))[-1]
+    poster = frames_dir.parent / "poster.png"
+    source = poster if poster.exists() else sorted(frames_dir.glob("frame_*.png"))[-1]
     still = out / f"{name}-still.png"
-    shutil.copyfile(last, still)
+    shutil.copyfile(source, still)
     paths["still"] = still
     return paths
 
