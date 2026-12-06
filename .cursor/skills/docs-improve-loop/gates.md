@@ -19,8 +19,9 @@ mutation, benchmarks) do not apply to page-only changes.
    marked as in [docs.md](docs.md) (Examples run in the build); CI runs it too.
 5. **Style (docs.md):** one-line summary first; short, literal sentences; numbered steps with copy-paste commands;
    names capitalized (Nornir, Viking, Pyre); one source of truth (link, don't restate); no hand-kept counts.
-6. **Readable:** the primary view is an iPad or larger (James, 2026-12-06). Every page with a diagram, figure or
-   table wider than text is screenshotted with headless Edge at 768, 1024 and 1280 px and must read well there:
+6. **Readable:** most readers use a desktop and the site must look fantastic there; iPad comes second (James,
+   2026-12-06). Every page with a diagram, figure or table wider than text is screenshotted with headless Edge at
+   1920, 1280, 1024 and 768 px and must read well there:
    `$EDGE --headless=new --disable-gpu --virtual-time-budget=8000 --window-size=1024,1300 --screenshot=<png>
    file:///<built page>`. At 420 px (phone) it must only be free of errors: no horizontal overflow, cut-off tables or
    broken navigation. Headless Edge clips a narrow window's right edge (an artifact), so load the page in a 420 px

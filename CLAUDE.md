@@ -18,5 +18,6 @@ session (agent definition `D:\src\git\.claude\agents\docs.md`); other agents add
 - **Diagrams must be readable in the text column** (James, 2026-12-05): draw them top-to-bottom with short labels,
   and look at a screenshot at iPad (768 and 1024 px) and desktop (1280 px) width before publishing, e.g.
   `msedge --headless=new --virtual-time-budget=8000 --window-size=1024,1300 --screenshot=<png> file:///<page>.html`.
-- **Screens** (James, 2026-12-06): the primary view is an iPad or larger. On a phone (420 px) the site must have no
-  visual or navigation errors (overflow, cut-off tables, broken menus), but needn't be comfortable to read.
+- **Screens** (James, 2026-12-06): most readers use a desktop, and the site must look fantastic there (1280 to
+  1920 px and wider). iPad (768, 1024) comes second. On a phone (420 px) the site must have no visual or navigation
+  errors (overflow, cut-off tables, broken menus), but needn't be comfortable to read.
