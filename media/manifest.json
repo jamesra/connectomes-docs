@@ -1030,7 +1030,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-segment.yaml",
-          "sha256": "cc637ff63f1e773597a4a9c8e5170ac733347c9092f2b6f51ad62766d9343743"
+          "sha256": "05e283ae4417bce85e01aa117158ac5e02c537ec89f2c6df005e076652094de5"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\intro_analysis_animation.py",
@@ -1041,15 +1041,15 @@
           "sha256": "328939969b96d026f0292c53561a313e96aa40d80bf1feaec0dbedc97c319869"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\5f07df88\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "5f07df88"
         }
       ],
-      "output_sha256": "e73261de2bf357514322b9e53ada7f32d8e19b774bdcc24a17aad499865cd6dd",
+      "output_sha256": "a9be7948935a8474ba3ea7cded045970e1376c8d80bb3dca74cfcf3ad1c988fd",
       "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); cell 410's links from RC1's public OData",
-      "alt": "Movie, 40 seconds, with captions: AII amacrine cell 410 in RC1 in four chapters. Volume: a whole section, then a zoom onto the cell body. Annotation: its traced outline through sections, then its dendrites beside partner cells. Segmentation: one click and the outline SAM2 proposes. Analysis: its partners grouped by cell class with synapse and gap junction counts. (VP9 WebM)",
-      "release_tag": "media-2026-12-06f"
+      "alt": "Movie, 41 seconds, with captions: AII amacrine cell 410 in RC1 in four chapters. Volume: a whole section, then a zoom onto the cell body. Annotation: its traced outline through sections, then its dendrites beside partner cells. Segmentation: one click and the outline SAM2 proposes. Analysis: its partners grouped by cell class with synapse and gap junction counts. (VP9 WebM)",
+      "release_tag": "media-2026-12-06m"
     },
     "intro/intro.mp4": {
       "script": "media/scripts/intro_movie.py",
@@ -1064,7 +1064,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-segment.yaml",
-          "sha256": "cc637ff63f1e773597a4a9c8e5170ac733347c9092f2b6f51ad62766d9343743"
+          "sha256": "05e283ae4417bce85e01aa117158ac5e02c537ec89f2c6df005e076652094de5"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\intro_analysis_animation.py",
@@ -1075,15 +1075,15 @@
           "sha256": "328939969b96d026f0292c53561a313e96aa40d80bf1feaec0dbedc97c319869"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\5f07df88\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "5f07df88"
         }
       ],
-      "output_sha256": "d9568490b7bca3676cb8f73560338f7b8aa9da9626416aca2bbbedc858ddd37e",
+      "output_sha256": "912e338b31b73b97453ed10cf279dcd4461055cc68582a7acb75ecb303bc984c",
       "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); cell 410's links from RC1's public OData",
-      "alt": "Movie, 40 seconds, with captions: AII amacrine cell 410 in RC1 in four chapters. Volume: a whole section, then a zoom onto the cell body. Annotation: its traced outline through sections, then its dendrites beside partner cells. Segmentation: one click and the outline SAM2 proposes. Analysis: its partners grouped by cell class with synapse and gap junction counts. (H.264 MP4)",
-      "release_tag": "media-2026-12-06f"
+      "alt": "Movie, 41 seconds, with captions: AII amacrine cell 410 in RC1 in four chapters. Volume: a whole section, then a zoom onto the cell body. Annotation: its traced outline through sections, then its dendrites beside partner cells. Segmentation: one click and the outline SAM2 proposes. Analysis: its partners grouped by cell class with synapse and gap junction counts. (H.264 MP4)",
+      "release_tag": "media-2026-12-06m"
     },
     "intro/intro-still.jpg": {
       "script": "media/scripts/intro_movie.py",
@@ -1098,7 +1098,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-segment.yaml",
-          "sha256": "cc637ff63f1e773597a4a9c8e5170ac733347c9092f2b6f51ad62766d9343743"
+          "sha256": "05e283ae4417bce85e01aa117158ac5e02c537ec89f2c6df005e076652094de5"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\intro_analysis_animation.py",
@@ -1109,15 +1109,15 @@
           "sha256": "328939969b96d026f0292c53561a313e96aa40d80bf1feaec0dbedc97c319869"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\5f07df88\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "5f07df88"
         }
       ],
-      "output_sha256": "3dbfcb6c816d789b80413a2c3f349f7da6dba9c760774c19d15407ee02a7403d",
+      "output_sha256": "237520aa7dc49dff93d3912579a270278507b81ba0cd88c9856e151034ae8fc3",
       "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); cell 410's links from RC1's public OData",
       "alt": "The cell body of AII amacrine cell 410 filled with its traced outline, labelled C 410.",
-      "release_tag": "media-2026-12-06f"
+      "release_tag": "media-2026-12-06m"
     },
     "intro/intro.vtt": {
       "script": "media/scripts/intro_movie.py",
@@ -1132,7 +1132,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\intro-segment.yaml",
-          "sha256": "cc637ff63f1e773597a4a9c8e5170ac733347c9092f2b6f51ad62766d9343743"
+          "sha256": "05e283ae4417bce85e01aa117158ac5e02c537ec89f2c6df005e076652094de5"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\intro_analysis_animation.py",
@@ -1143,15 +1143,15 @@
           "sha256": "328939969b96d026f0292c53561a313e96aa40d80bf1feaec0dbedc97c319869"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\5f07df88\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "5f07df88"
         }
       ],
-      "output_sha256": "2373fd065e722692da598dbea8472faf6c86d1823e86d03e1552fbca40f5bc31",
+      "output_sha256": "a85e9925d977730082983929d7fa23a57d4fc3b0f4f0ef7e123111cd79df3f22",
       "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the SAM2 segmentation server); cell 410's links from RC1's public OData",
       "alt": "Captions of the intro movie in WebVTT.",
-      "release_tag": "media-2026-12-06f"
+      "release_tag": "media-2026-12-06m"
     },
     "cell-network/rc1_cell410_partners.png": {
       "script": "media/scripts/cell_network_json.py",
@@ -1463,72 +1463,72 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\paintbrush-segment.yaml",
-          "sha256": "4b3c55ff9e0547821262e2229957c7ea57063ffaaaef8789c22681db496e31b4"
+          "sha256": "3aeaab08dc677e1ee5495f2ef54e0ff730616a9781aacf43e1f27fd1b24c02bb"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\5f07df88\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "5f07df88"
         }
       ],
-      "output_sha256": "3853a68dbb8d0749b01248bf1ef1d5be88673405bff9bf98d389a5943442c840",
+      "output_sha256": "e74f793f93ae3e2602d85a5792599293e4fc5944870ef04fdc5a4ea0ce685663",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: An axon terminal full of synaptic vesicles in RC1 section 248, without annotations. A round brush mark is painted inside it and the outline the segmentation model proposes, filled orange, appears along its membrane. (VP9 WebM)",
-      "release_tag": "media-2026-12-06i"
+      "alt": "Movie with captions: An axon terminal full of synaptic vesicles in RC1 section 248, without annotations. A round brush mark is painted inside it, the outline the segmentation model proposes appears along its membrane, and the accepted outline is then filled. (VP9 WebM)",
+      "release_tag": "media-2026-12-06m"
     },
     "viking-clips/paintbrush-segment.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\paintbrush-segment.yaml",
-          "sha256": "4b3c55ff9e0547821262e2229957c7ea57063ffaaaef8789c22681db496e31b4"
+          "sha256": "3aeaab08dc677e1ee5495f2ef54e0ff730616a9781aacf43e1f27fd1b24c02bb"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\5f07df88\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "5f07df88"
         }
       ],
-      "output_sha256": "67d1cc8258b56c35d2a59f0999f000bee395b8055f1c23b6855d04f6aa47d74e",
+      "output_sha256": "2cbe6f88d84e2f809412511ee0dd6eeb97c380c22daff593a539a02284e41fb7",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: An axon terminal full of synaptic vesicles in RC1 section 248, without annotations. A round brush mark is painted inside it and the outline the segmentation model proposes, filled orange, appears along its membrane. (H.264 MP4)",
-      "release_tag": "media-2026-12-06i"
+      "alt": "Movie with captions: An axon terminal full of synaptic vesicles in RC1 section 248, without annotations. A round brush mark is painted inside it, the outline the segmentation model proposes appears along its membrane, and the accepted outline is then filled. (H.264 MP4)",
+      "release_tag": "media-2026-12-06m"
     },
     "viking-clips/paintbrush-segment-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\paintbrush-segment.yaml",
-          "sha256": "4b3c55ff9e0547821262e2229957c7ea57063ffaaaef8789c22681db496e31b4"
+          "sha256": "3aeaab08dc677e1ee5495f2ef54e0ff730616a9781aacf43e1f27fd1b24c02bb"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\5f07df88\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "5f07df88"
         }
       ],
-      "output_sha256": "30206bd66812ff2ddfcbbe012fa96ed6365855d3e1f1c2222c07539a7d4d7143",
+      "output_sha256": "cf834d26b9465d8f066944d4f8e9323846f774dcdc011b5bd80737311124af77",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "An axon terminal full of synaptic vesicles in RC1 section 248, without annotations. A round brush mark is painted inside it and the outline the segmentation model proposes, filled orange, appears along its membrane. Last frame of the clip.",
-      "release_tag": "media-2026-12-06i"
+      "alt": "An axon terminal full of synaptic vesicles in RC1 section 248, without annotations. A round brush mark is painted inside it, the outline the segmentation model proposes appears along its membrane, and the accepted outline is then filled. Last frame of the clip.",
+      "release_tag": "media-2026-12-06m"
     },
     "viking-clips/paintbrush-segment.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\paintbrush-segment.yaml",
-          "sha256": "4b3c55ff9e0547821262e2229957c7ea57063ffaaaef8789c22681db496e31b4"
+          "sha256": "3aeaab08dc677e1ee5495f2ef54e0ff730616a9781aacf43e1f27fd1b24c02bb"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\5f07df88\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "5f07df88"
         }
       ],
-      "output_sha256": "da3a6169e26684df4082e56ee6f302aef129ca18117062564ca6b728ff48f3e6",
+      "output_sha256": "1232ecb10f1d7111208bb66d274486270db6efd9404cc0b05201e58011e04739",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "An axon terminal full of synaptic vesicles in RC1 section 248, without annotations. A round brush mark is painted inside it and the outline the segmentation model proposes, filled orange, appears along its membrane. Captions in WebVTT.",
-      "release_tag": "media-2026-12-06i"
+      "alt": "An axon terminal full of synaptic vesicles in RC1 section 248, without annotations. A round brush mark is painted inside it, the outline the segmentation model proposes appears along its membrane, and the accepted outline is then filled. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06m"
     },
     "structure-gallery/ribbon-synapse-tissue.jpg": {
       "script": "media/scripts/structure_gallery.py",

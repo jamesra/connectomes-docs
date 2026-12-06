@@ -117,9 +117,9 @@ Paint, then the proposal (7 s, captioned, no sound; annotations are hidden in th
 </video>
 ```
 
-Text version: an axon terminal full of synaptic vesicles in RC1 section 248. A round brush mark is painted inside
-it, and the outline SAM2 proposes, filled orange, appears along the terminal's membrane. The movie stops before
-accepting; nothing is saved.
+Text version: an axon terminal full of synaptic vesicles in RC1 section 248. A round blue brush mark is painted inside
+it, then the outline SAM2 proposes appears as a thin red line along the terminal's membrane, with the paint still
+visible on top. Last, the outline is shown as it looks once accepted. The recording saves nothing.
 
 ## Accept or reject a proposal
 
