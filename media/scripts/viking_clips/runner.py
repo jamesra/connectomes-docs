@@ -207,6 +207,13 @@ def check_new_op(step: dict[str, Any]) -> str:
                 return f"'{key}' must be a positive whole number"
         if step.get("choose") is not None and (not isinstance(step.get("choose_hold"), int) or step["choose_hold"] < 1):
             return "'choose' needs 'choose_hold' (frames)"
+        if step.get("keep") is not None:
+            if not isinstance(step["keep"], bool):
+                return "'keep' must be true or false"
+            if step["keep"] and step.get("choose") is None:
+                return "'keep' needs 'choose' (the choice to run)"
+            if step["keep"] and (not isinstance(step.get("keep_hold"), int) or step["keep_hold"] < 1):
+                return "'keep' needs 'keep_hold' (frames)"
     if op == "segment":
         def is_number(v: Any) -> bool:
             return isinstance(v, (int, float)) and not isinstance(v, bool)

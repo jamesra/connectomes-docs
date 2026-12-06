@@ -64,7 +64,7 @@ annotations.
 | `contrast` | `black`, `white` (optional `gamma`) OR `auto: true` | window for crushed channels only (the TEM on RC1); see below; no frame of its own |
 | `segment` | `endpoint`, `hold`, and `x`,`y` and/or `strokes` (optional `tls_name`, `radius`, `model`, `paint_frames`, `accept_hold`) | paint Viking's brush on the current section, ask the segmentation server for an outline, write `hold` frames of it, then cancel; see below |
 | `ui`      | `dialog`, `text`, `hold` (optional `type_frames`) | draw a Viking dialog over the view with `text` typed in; see below |
-| `pen`     | `points`, `frames`, `hold` (optional `choose`, `choose_hold`) | draw a Pen Mode stroke and show its choice buttons; see below |
+| `pen`     | `points`, `frames`, `hold` (optional `choose`, `choose_hold`, `keep`, `keep_hold`) | draw a Pen Mode stroke and show its choice buttons; see below |
 | `resegment` | `location_id`, `edit_hold`, `hold`, `endpoint` (optional `grow_nm`, `grow_frames`, `pending_hold`, `accept_hold`, `model`, `tls_name`) | Resegment a polygon from its grown or shrunk mask; see below |
 | `autopoly` | `hold`, `endpoint` (optional `accept` + `accept_hold`, `model`, `tls_name`) | Auto Polygonize proposals for the circles in view; see below |
 
@@ -88,6 +88,12 @@ stroke did not offer fails the step, and the message lists the captions it did o
 saved. Needs overlays on (the stroke hit-tests the annotations). A closed loop needs the stroke to cross itself: end
 past the start. The structure-type buttons are the recording user's favourite types, so set the favourites before
 recording if the clip shows them.
+
+`keep: true` (Viking-Net4.8 80cb7275 or later, snapshot `viking-release\80cb7275`) runs the `choose` choice as a click
+would and shows the result for `keep_hold` frames; later steps see the edited outline (a second `pen` step edits it
+again). Only Replace boundary, Replace line, Cut hole and Fill part of hole can be kept; any other choice fails the
+step. Nothing reaches the server: in record mode every save stays in memory, and one that would create or delete an
+annotation fails the step. The edit lasts until the recording ends.
 
 **resegment** (Viking-Net4.8 fdf9c832 or later, snapshot `viking-release\fdf9c832`): Resegment from a polygon's
 context menu. `location_id` is a polygon on the section in view (open it first; another section fails the step). The
