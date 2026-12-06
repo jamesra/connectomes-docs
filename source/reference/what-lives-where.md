@@ -128,6 +128,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Writing a Nornir pipeline stage | [Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md) | new; the nornir skill `nornir-pipelines-xml` stays for agents |
 | Adding a structure type or annotation field | [Add a structure type or an annotation field](../how-to/add-a-structure-type-or-annotation-field.md) | new |
 | Running the servers locally for development | [Run the servers locally](../how-to/run-the-servers-locally.md) | new; detail stays in Viking `deployment/annotation_grpc.rst` |
+| Disk space and run time for a volume | [Disk space and run time](volume-disk-space-and-run-time.md) | new |
+| Keeping annotations safe while rebuilding (locks, no-delete) | [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md) | new |
+| Exporting a segmentation training set | [Export a training set](../how-to/export-a-training-set.md) | moved here; the nornir skill `segmentation-training-export` stays for agents |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

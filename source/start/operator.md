@@ -11,7 +11,8 @@ For people who build volumes with Nornir and run the servers.
 2. [How a volume folder is organised](../explanation/nornir-volume-structure.md): where each build output lands.
 3. [Architecture: context and containers](../explanation/architecture/index.md): what runs where.
 4. [Get started with Nornir](../how-to/get-started-with-nornir.md) and [build a volume](../how-to/build-a-volume.md):
-   install Nornir and run a build.
+   install Nornir and run a build. Plan with [disk space and run time for a
+   volume](../reference/volume-disk-space-and-run-time.md).
 5. [Run the TEM scripts](../how-to/run-the-tem-scripts.md): `TEMImport`, `TEMBuild` and `TEMAlign`, and what to do
    when one stops.
 6. [Alignment theory](../explanation/alignment-theory.md) and
@@ -19,7 +20,8 @@ For people who build volumes with Nornir and run the servers.
    a pair of sections that registered wrongly.
    [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md) and
    [replace a section's mosaic](../how-to/replace-a-section-mosaic.md): keep bad sections out of the chain, and move
-   annotations with a new mosaic. Log messages: [Nornir build messages](../reference/nornir-build-messages.md).
+   annotations with a new mosaic. Before rebuilding an annotated volume, read
+   [keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md). Log messages: [Nornir build messages](../reference/nornir-build-messages.md).
 7. [Run the build appliance](../how-to/run-the-build-appliance.md) and
    [watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): build in the container and follow
    progress.
@@ -30,7 +32,8 @@ For people who build volumes with Nornir and run the servers.
 9. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md),
    [manage users and permissions](../how-to/manage-users-and-permissions.md) and
    [back up the server data](../how-to/back-up-the-server-data.md).
-10. [Train a segmentation model](../how-to/train-a-segmentation-model.md) and
+10. [Export a training set](../how-to/export-a-training-set.md),
+    [train a segmentation model](../how-to/train-a-segmentation-model.md) and
     [review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md).
 11. [Host layout](../reference/host-layout.md) and [stack commands](../reference/stack-commands.md): the folders on a
     host and every `stack.ps1` option.
