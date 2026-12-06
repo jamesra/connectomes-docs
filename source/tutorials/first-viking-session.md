@@ -235,4 +235,6 @@ cell body to a chemical synapse and an electrical synapse, each linked to a part
 - [Export annotations](../how-to/export-annotations.md): get cell 180's synapses and partners out of Viking as data.
 - [From tissue to circuit](../explanation/tissue-to-circuit.md): how RC1 was built, from tissue block to volume.
 - [Accounts and tokens](../how-to/accounts-and-tokens.md): get an account, to trace cells yourself.
+- [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): with an account, place
+  cells, follow them through the sections, and link their synapses and gap junctions.
 - [Keyboard shortcuts](../reference/viking/client/shortcuts.md): every key Viking binds.

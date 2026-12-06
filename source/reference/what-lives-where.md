@@ -101,7 +101,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | View the CMP molecular channels | [View molecular channels](../how-to/view-molecular-channels.md) | new |
 | Make figures from a volume (Capture Screen, Export Frames, Export Tiles, scale, citing) | [Make figures from a volume](../how-to/capture-images-and-frames.md) | new |
 | Analyse a cell's network (tutorial) | [Analyse a cell's network](../tutorials/analyze-a-cell-network.md) | new |
+| Build your first volume with Nornir (tutorial: RC2 test sections 695-696) | [Build your first volume](../tutorials/build-your-first-volume.md) | new |
 | Pen Mode and segmentation | [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md) | new |
+| Trace a cell, link synapses and gap junctions, fix mistakes | [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |

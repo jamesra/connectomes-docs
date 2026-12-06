@@ -19,6 +19,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 8. [Find a cell](../how-to/find-a-cell.md) and [share a location](../how-to/share-a-location.md): go to a cell by
    its number and send others to a spot.
 9. [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
+   Then [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): follow a cell through
+   the sections, mark its synapses and gap junctions, link them, and fix mistakes.
 10. [Structure types and links](../reference/structure-types-and-links.md): which types may link to which.
 11. [Answer review questions](../how-to/answer-review-questions.md): the review site's questions.
 12. [Make figures from a volume](../how-to/capture-images-and-frames.md): save images with a scale bar for a paper or
