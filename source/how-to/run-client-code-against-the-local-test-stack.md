@@ -9,6 +9,8 @@ sources:
   - Viking:Servers/GrpcAnnotationService/docker-compose.test-identity.yml
   - Viking:Servers/GrpcAnnotationService/scripts/Start-AnnotationTestStack.ps1
   - Viking:Servers/GrpcAnnotationService/scripts/Deploy-AnnotationGrpc.ps1
+  - Viking:Servers/GrpcAnnotationService/scripts/AnnotationTest.VikingXML
+  - Viking:Servers/IdentityServer/DevTest/Controllers/PermissionsController.cs
   - Viking:Clients/Viking.Tokens/BearerTokenUtils.cs
   - Viking:Clients/Viking.Tokens/TokenErrorHelper.cs
   - Viking:Clients/Common/IdentityEndpoints.cs
@@ -24,27 +26,12 @@ sources:
 
 # Run client code against the local test stack
 
-Exercise the gRPC Viking client code (the annotation stores that Viking, Jotunn and {term}`VikingAU` share) against
-the throwaway annotation server on your machine, and trust its self-signed certificates the way the code does.
+Run the Viking app, {term}`VikingAU` or your own client code against the throwaway annotation server and DevTest
+Identity on your machine, without touching a real volume or a real Identity server.
 
-**You can't point the Viking app or VikingAU at the test stack today.** Neither one can sign in to its Identity
-server. Run the client code through the test host instead (steps 3 and 4). It builds the same annotation stores the
-app builds.
-
-## Why Viking and VikingAU can't sign in to the test stack
-
-The test stack's annotation server accepts tokens only from DevTest Identity: it trusts that issuer and no other
-(`docker-compose.test-identity.yml`). A token from the real Identity server gets 401 (`Deploy-AnnotationGrpc.ps1`).
-Signing in to DevTest Identity fails in three places:
-
-| Step in the client's sign-in | What the client needs | What DevTest Identity has |
-|---|---|---|
-| Token request (`VolumeAuthHelper`, `LoginViewModel`) | A client named `Viking` | Only `client`, `ro.viking`, `grpc-annotation` and `mvc` (`Config.cs`). The request gets `invalid_client`, which the client shows as "Authentication configuration error. Please contact support." |
-| Rights check (`IdentityApiHelper`) | The Identity WebApi (`/Permissions`, accessible volumes) on port 6001 or under `/webapi/` (`IdentityEndpoints.cs`) | No WebApi |
-| Opening the volume | A VikingXML file whose `VolumeToEndpoint` names the server, plus section images and transforms | No volume: the `AnnotationTest` database holds only the seed rows |
-
-The default volume that a dev build of Viking shows at sign-in (`DefaultVolumeUrl` in `Program.cs`) names an
-annotation server on `localhost:5011` and the real Identity server. It is not the test stack.
+From Viking `dev` 61984542, Viking and VikingAU can sign in to the test stack and open its `AnnotationTest` volume.
+An older checkout cannot: its DevTest Identity has no `Viking` client and no Permissions routes. The volume has no
+images, one blank section and the seed rows, so it suits testing sign-in, rights and annotation code, not tracing.
 
 ## 1. Start the test stack
 
@@ -56,12 +43,10 @@ files in `%TEMP%`:
 | `viking-annotation-test-stack.pem` | The gRPC annotation server, `https://localhost:5019` | `localhost`, `127.0.0.1` |
 | `viking-identity-test-stack.pem` | DevTest Identity, `https://host.docker.internal:5020` | `host.docker.internal`, `localhost`, `identity-devtest`, `127.0.0.1` |
 
-Each container makes its own certificate the first time it starts and keeps it in a Docker volume, so the files
-change only when that volume is deleted.
+The annotation certificate changes every time the script recreates the annotation container. The Identity
+certificate lasts as long as the `identity-devtest-certs` Docker volume.
 
-## 2. Check that both servers answer
-
-Pass each certificate to `curl` with `--cacert`. That trusts the certificate for this one command only:
+Check that both servers answer. `--cacert` trusts a certificate for that one command only:
 
 % check: skip needs the local test stack
 
@@ -73,11 +58,57 @@ curl.exe --cacert "$env:TEMP\viking-annotation-test-stack.pem" https://localhost
 The first prints the Identity discovery document. The second must print
 `{"testStack":true,"database":"AnnotationTest"}`: only the test stack answers that route.
 
+## 2. Open the volume in Viking or VikingAU
+
+### Trust the two certificates
+
+Viking and VikingAU check certificates against the Windows store, so import both files into the current user's
+trusted roots (Windows asks you to confirm each one):
+
+% check: skip changes the Windows certificate store and needs the local test stack
+
+```powershell
+Import-Certificate -FilePath $env:TEMP\viking-identity-test-stack.pem -CertStoreLocation Cert:\CurrentUser\Root
+Import-Certificate -FilePath $env:TEMP\viking-annotation-test-stack.pem -CertStoreLocation Cert:\CurrentUser\Root
+```
+
+Import the annotation certificate again after every run of `Start-AnnotationTestStack.ps1`. Remove both when you are
+done: `Get-Help Start-AnnotationTestStack.ps1 -Full` has the command and the rest of this procedure.
+
+### The volume file
+
+`Servers/GrpcAnnotationService/scripts/AnnotationTest.VikingXML` (next to the start script) names:
+
+- annotations: `https://localhost:5019`
+- sign-in: `https://host.docker.internal:5020/`, with the Permissions routes under `/webapi/`
+- images: none
+
+DevTest Identity has one user, `testuser`. Its password is set in `Servers/IdentityServer/DevTest/Config.cs` and
+printed in the start script's help. It grants that user Read, Annotate and Review on `AnnotationTest`.
+
+### VikingAU
+
+% check: skip needs the local test stack
+
+```powershell
+VikingAU -v <path of AnnotationTest.VikingXML> -u testuser -p <the test password> --identity-server-url https://host.docker.internal:5020/
+```
+
+Without `--identity-server-url`, VikingAU signs in to the real Identity server.
+
+### Viking
+
+1. Start Viking. In the login window, set **Identity Server** to `https://host.docker.internal:5020/`.
+2. Sign in as `testuser`.
+3. Open the volume by the path of `AnnotationTest.VikingXML`. The volume picker after login does not list it yet:
+   it asks port 6001 of the Identity host, which DevTest does not serve.
+
 ## 3. Write the client code as a test
 
-`AnnotationStoresTestHost` in `Clients/WebAnnotationModel.gRPC.Tests` composes the annotation stores as Viking and
-VikingAU do (`ConfigureAnnotationModel`). It signs in as the DevTest test user, trusts the two pinned certificates,
-and binds the process-wide `Store`. Add an NUnit fixture in that project:
+The second route needs no certificates in the Windows store and no running app. `AnnotationStoresTestHost` in
+`Clients/WebAnnotationModel.gRPC.Tests` composes the annotation stores as Viking and VikingAU do
+(`ConfigureAnnotationModel`). It signs in as the DevTest test user, trusts the two pinned certificates, and binds the
+process-wide `Store`. Add an NUnit fixture in that project:
 
 ```csharp
 [TestFixture]
@@ -136,6 +167,8 @@ store. No script in the repository installs either one in the store.
 | Message | Cause | Fix |
 |---|---|---|
 | `schannel: SEC_E_UNTRUSTED_ROOT (0x80090325) - The certificate chain was issued by an authority that is not trusted.` (curl) | `--cacert` is missing or names the other server's file | Use `viking-identity-test-stack.pem` for port 5020 and `viking-annotation-test-stack.pem` for 5019 |
-| `{"error":"invalid_client"}` from `/connect/token`, or "Authentication configuration error. Please contact support." in Viking or VikingAU | The client ID is not one DevTest Identity knows (Viking and VikingAU sign in as `Viking`) | Sign in through `AnnotationStoresTestHost`, which uses the `IdentityClient` settings in `appsettings.json` |
-| HTTP 404 from `https://host.docker.internal:5020/Permissions` | DevTest Identity has no WebApi | No fix on the test stack. Rights checks can't be tested locally |
+| `{"error":"invalid_client"}` from `/connect/token`, or "Authentication configuration error. Please contact support." in Viking or VikingAU | The `identity-devtest` container was built before Viking `dev` 61984542 and has no `Viking` client | Run `Start-AnnotationTestStack.ps1` again from an updated checkout |
+| HTTP 401 or 404 from `https://host.docker.internal:5020/webapi/Permissions/AccessibleVolumes` | The same old container (no Permissions routes), or the request has no token (401 is correct without one) | Run the start script again from an updated checkout |
+| Viking or VikingAU says the certificate is not trusted | The two `.pem` files are not in `CurrentUser\Root`, or the annotation certificate is from an earlier run | Step 2, Trust the two certificates |
+| VikingAU signs in to the real Identity server | `--identity-server-url` is missing | Add it (step 2) |
 | The TLS handshake fails in a test after the stack was rebuilt | The `.pem` in `%TEMP%` is older than the container's certificate | Run `Start-AnnotationTestStack.ps1` again. It copies both certificates afresh |
