@@ -1,0 +1,15 @@
+# One whole RC1 section at a high downsample: what Nornir produces, an assembled and registered section.
+# Section 250 is in the inner plexiform layer, where few annotations show at this scale (section 3, in the cell
+# body layer, was covered in labelled discs). 1920x1080 leaves room to crop away the section-number column on the
+# left; media/scripts/landing_images.py crops it to 16:9 and resizes it for the landing page's Nornir card.
+# 1 frame.
+name: rc1-section-overview
+title: One assembled RC1 section
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1920
+height: 1080
+alt: One whole section of RC1 at low magnification, assembled from many microscope tiles into one seamless image.
+steps:
+  - {op: open, x: 64000, y: 66240, z: 250, ds: 160}
+  - {op: hold, frames: 1}

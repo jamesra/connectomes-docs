@@ -24,3 +24,64 @@ body pre.mermaid > svg {  /* body: outranks the rule the extension injects at ru
 a.download-button { display: inline-block; padding: 0.6rem 1.2rem; border-radius: 0.4rem; font-weight: 600;
     background: var(--color-brand-primary); color: var(--color-background-primary) !important; text-decoration: none; }
 a.download-button:hover, a.download-button:focus { filter: brightness(1.15); text-decoration: underline; }
+
+/* Landing page (index.md). The hero's banner, lead and buttons sit in the same grid as the page's real <h1>, so the
+   title is drawn over the banner without a second heading. :has() scopes the grid to the section holding the banner.
+   Phones (narrow content): banner on top, title and buttons below it on the page background. */
+section:has(> .landing-hero-image) { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem;
+    grid-template-rows: minmax(6rem, 1fr) auto auto; }
+section:has(> .landing-hero-image)::before { content: ""; grid-row: 1 / 4; grid-column: 1; z-index: 1; border-radius: 0.5rem;
+    background: linear-gradient(90deg, rgba(8, 10, 14, 0.9) 0%, rgba(8, 10, 14, 0.82) 50%, rgba(8, 10, 14, 0.6) 80%, rgba(8, 10, 14, 0.35) 100%); }
+.landing-hero-image { grid-row: 1 / 4; grid-column: 1; width: 100%; height: 100%; min-height: 26rem; object-fit: cover;
+    object-position: center 35%; border-radius: 0.5rem; display: block; }
+section:has(> .landing-hero-image) > h1 { grid-row: 1; grid-column: 1; z-index: 2; align-self: end; margin: 0;
+    padding: 2.5rem 2rem 0; max-width: 34rem; color: #fff; font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1.15;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+section:has(> .landing-hero-image) > h1 .headerlink { color: #fff; }
+.landing-lead { grid-row: 2; grid-column: 1; z-index: 2; margin: 0.9rem 0 0; padding: 0 2rem; max-width: 34rem;
+    color: #fff; font-size: 1.15rem; line-height: 1.5; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+.landing-actions { grid-row: 3; grid-column: 1; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.75rem;
+    margin: 1.5rem 0 0; padding: 0 2rem 2.25rem; }
+.landing-actions a { margin: 0; }
+a.landing-secondary-button { display: inline-block; padding: calc(0.6rem - 2px) calc(1.2rem - 2px); border-radius: 0.4rem;
+    font-weight: 600; text-decoration: none; border: 2px solid rgba(255, 255, 255, 0.9); color: #fff !important;
+    background: rgba(0, 0, 0, 0.35); }
+a.landing-secondary-button:hover, a.landing-secondary-button:focus { background: rgba(255, 255, 255, 0.15); text-decoration: underline; }
+@media (max-width: 40em) {
+    section:has(> .landing-hero-image) { grid-template-rows: auto; }
+    section:has(> .landing-hero-image)::before { display: none; }
+    .landing-hero-image { grid-row: 1; height: auto; min-height: 0; aspect-ratio: 1367 / 812; }
+    section:has(> .landing-hero-image) > h1 { grid-row: 2; padding: 1.25rem 0 0; color: var(--color-foreground-primary); text-shadow: none; }
+    section:has(> .landing-hero-image) > h1 .headerlink { color: var(--color-foreground-secondary); }
+    .landing-lead { grid-row: 3; padding: 0; color: var(--color-foreground-primary); font-size: 1.05rem; text-shadow: none; }
+    .landing-actions { grid-row: 4; padding: 0; }
+    a.landing-secondary-button { color: var(--color-foreground-primary) !important; background: transparent;
+        border-color: var(--color-foreground-primary); }
+}
+
+/* Cards: the three tools and the four roles. The title link covers the whole card, so the card is one target. */
+.landing-cards, .landing-roles { display: grid; gap: 1rem; margin: 1rem 0 1.5rem; }
+.landing-cards { grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+.landing-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 30em) { .landing-cards, .landing-roles { grid-template-columns: minmax(0, 1fr); } }
+.landing-card, .landing-role { position: relative; display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid var(--color-background-border); border-radius: 0.5rem; background: var(--color-background-secondary);
+    transition: border-color 0.15s, box-shadow 0.15s; }
+.landing-card:hover, .landing-role:hover, .landing-card:focus-within, .landing-role:focus-within {
+    border-color: var(--color-brand-primary); box-shadow: 0 0.25rem 0.9rem rgba(0, 0, 0, 0.15); }
+.landing-card > img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin: 0;
+    background: #000; border-bottom: 1px solid var(--color-background-border); }
+.landing-card > p, .landing-role > p { margin: 0 1rem; }
+.landing-card > p:first-of-type, .landing-role > p:first-of-type { margin-top: 0.9rem; font-size: 1.1rem; font-weight: 600; }
+.landing-card > p:last-of-type, .landing-role > p:last-of-type { margin: 0.3rem 1rem 1rem;
+    color: var(--color-foreground-secondary); line-height: 1.45; }
+.landing-card > p:first-of-type a, .landing-role > p:first-of-type a { text-decoration: none; color: var(--color-brand-content); }
+.landing-card > p:first-of-type a::after, .landing-role > p:first-of-type a::after { content: ""; position: absolute; inset: 0; }
+.landing-card > p:first-of-type a:focus-visible, .landing-role > p:first-of-type a:focus-visible { outline: none; }
+.landing-card:has(a:focus-visible), .landing-role:has(a:focus-visible) { outline: 2px solid var(--color-brand-primary); outline-offset: 2px; }
+.landing-more { color: var(--color-foreground-secondary); }
+.landing-more a { white-space: nowrap; }
+
+/* Featured clip and the closing image strip. */
+video.landing-video { display: block; width: 100%; height: auto; border-radius: 0.5rem; background: #000; }
+img.landing-footer-strip { display: block; width: 100%; height: auto; margin-top: 2.5rem; border-radius: 0.5rem; }

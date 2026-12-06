@@ -826,6 +826,89 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Viking jumping from another part of RC1 to cell 180 using its location, then panning right to its neighbour, cell 179. Captions in WebVTT.",
       "release_tag": "media-2026-12-05d"
+    },
+    "landing/banner.jpg": {
+      "script": "media/scripts/landing_images.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Documentation\\source\\Banner_V2.jpg",
+          "sha256": "30b2eac550777b769b4928bc43acf6ea49f9563da93ddf40fddffd79871bd212"
+        }
+      ],
+      "output_sha256": "d4189474ed4d08be6e396ca266fe573f0ac9cb1950b6621ebb08ecc043a4fa2f",
+      "data": "RC1 (pictures from the old Viking documentation site)",
+      "alt": "Top: an electron micrograph of retina in Viking, with traced cells filled in blue, orange and green and labelled with their structure numbers. Bottom: the same kind of traced cells as 3D reconstructions on black, a green neuron with coloured synapse markers on the left and a dense network of cyan processes on the right.",
+      "release_tag": "media-2026-12-06a"
+    },
+    "landing/footer.jpg": {
+      "script": "media/scripts/landing_images.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Documentation\\source\\Footer_V2.jpg",
+          "sha256": "6e7d0a5968e43f8221b90af4f05f37a4651ab099b30f472629362d9c53e87522"
+        }
+      ],
+      "output_sha256": "4b0233c400c63e3d858f66bc2249b3dab879d3c0023e8d9b8c70a83e2228adea",
+      "data": "RC1 (pictures from the old Viking documentation site)",
+      "alt": "3D reconstructions of traced retinal neurons on black: a green neuron studded with coloured synapse markers and a dense network of cyan processes.",
+      "release_tag": "media-2026-12-06a"
+    },
+    "landing/network.jpg": {
+      "script": "media/scripts/landing_images.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Documentation\\source\\export\\Network_2014_11_25.png",
+          "sha256": "8d0d0b59c40e054656f9eb39da04f9a912d6c696776e57c33c7fa57e55bcf448"
+        }
+      ],
+      "output_sha256": "b1a20d986e89941795678ec8ff1ef8975bb3538e63621dba3b586646fd2dfb12",
+      "data": "RC1 (pictures from the old Viking documentation site)",
+      "alt": "A network graph exported from Viking on black: thousands of cyan, yellow and red edges branching from a dense centre, with fan-shaped clusters where one cell connects to many partners.",
+      "release_tag": "media-2026-12-06a"
+    },
+    "landing/nornir-section.jpg": {
+      "script": "media/scripts/landing_images.py",
+      "inputs": [
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\media\\viking-clips\\rc1-section-overview-still.png",
+          "sha256": "4fcc76715a67c3aee57c27c128b3c7011cba1c41a0d8abd51184d2c37986979c"
+        }
+      ],
+      "output_sha256": "eec7c52b32b735a7a4112f1ff8279faf6bcb87afcc423bb10c4562da969262d9",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "One whole section of RC1 seen in Viking at low magnification: a disc of gray tissue about 250 \u00b5m across, assembled from many microscope tiles into one seamless image. Its stepped rim shows where the tiles end.",
+      "release_tag": "media-2026-12-06a"
+    },
+    "landing/open-rc1-poster.jpg": {
+      "script": "media/scripts/landing_images.py",
+      "inputs": [
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\media\\viking-clips\\open-rc1.mp4",
+          "sha256": "9e1dd6cc0a08c9b4c228faa8eb1eeebcb65887d2687bfc1448e46d482e746c8c"
+        }
+      ],
+      "output_sha256": "fe291fcf2c17d47ff12620dc3ac0dd4a70ed58bbda2d738b1e9133a197000f66",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Viking showing a field of cell bodies in RC1, each traced cell filled with a colour and labelled with its number, with cell 180 in the middle.",
+      "release_tag": "media-2026-12-06a"
+    },
+    "viking-clips/rc1-section-overview-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\rc1-section-overview.yaml",
+          "sha256": "9e5b5040bf6a5a4a51a72683fc7cf9bcd1953d58eefbe826b2584bc9f4cd32dc"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "365f2b40"
+        }
+      ],
+      "output_sha256": "4fcc76715a67c3aee57c27c128b3c7011cba1c41a0d8abd51184d2c37986979c",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "One whole section of RC1 at low magnification, assembled from many microscope tiles into one seamless image. Last frame of the clip.",
+      "release_tag": "media-2026-12-06a"
     }
   }
 }

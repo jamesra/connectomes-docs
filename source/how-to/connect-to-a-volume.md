@@ -54,7 +54,7 @@ You need an account to annotate. Ask in the lab's Slack for one, or for a passwo
 Viking opens RC1 at one location of a labelled cell and zooms in (10 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/open-rc1-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/landing/open-rc1-poster.jpg">
   <source src="../_static/figures/viking-clips/open-rc1.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/open-rc1.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/open-rc1.vtt" srclang="en" label="English" default>
