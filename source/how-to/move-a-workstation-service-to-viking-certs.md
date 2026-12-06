@@ -31,12 +31,16 @@ copies of the Cloudflare token and four ways to fail. The `stack.ps1` hosts alre
 
 | Old renewer | Deploy | Certificate path the service reads now | Change in step 3 |
 |---|---|---|---|
-| `annotation-gallery-certbot-renewer` | Sam2Trainer `docker\compose.cursor-dev.yaml` | `/tls/` in `gallery-router` | Already done in the Sam2Trainer checkout (`27795d0`): recreate `gallery-router` |
+| `annotation-gallery-certbot-renewer` | Sam2Trainer `docker\compose.cursor-dev.yaml` | `gallery-letsencrypt` in `gallery-router` | Change `gallery.conf` to `/tls/`, the compose router mount, and recreate `gallery-router`, all in one step (see below) |
 | `segmentation-certbot-renewer` | `D:\Docker\Builds\SegmentationServer\` (`docker-compose.legacy.yml`, `docker-compose.models.yml`, `rebuild-and-start.ps1`) | `/etc/letsencrypt/live/<name>/` from the `segmentation-letsencrypt` volume | `SEGMENTATION_SSL_CERT_CONTAINER_PATH`, `SEGMENTATION_SSL_KEY_CONTAINER_PATH` |
 | `section-correction-certbot-renewer` | `D:\Docker\Builds\SectionCorrectionService\docker-compose.legacy.yml` | `/etc/letsencrypt/live/<name>/` from `section-correction-letsencrypt` | `SECTION_CORRECTION_SSL_CERT_CONTAINER_PATH`, `SECTION_CORRECTION_SSL_KEY_CONTAINER_PATH` |
 | `identity-certbot-renewer` | `D:\Docker\Builds\IdentityServer\docker-compose.legacy.yml` | `/etc/letsencrypt/live/<name>/` from `identity-letsencrypt` | `SSL_CERT_PATH`, `SSL_KEY_PATH`, `SSL__CertificatePath`, `SSL__KeyPath` (set in the file) |
 
-Move them in that order: the gallery first (least used, already wired), Identity last (everyone signs in through
+Move each service in one step: its config, its mount and the container recreation together, only after `viking-certs`
+holds a certificate with that service's live names. Changing the config alone takes the service down: on 2026-12-06
+the gallery's HTTPS was down for ten hours that way (Sam2Trainer `docs/status.md`).
+
+Move them in that order: the gallery first (least used), Identity last (everyone signs in through
 it). Every command runs on the workstation in PowerShell 7. The Cloudflare token is a secret: never print
 `cloudflare.ini`.
 
@@ -178,6 +182,6 @@ When all four are gone, delete the old token copies (`D:\Docker\Builds\cloudflar
 | `Cloudflare credentials file not found at /run/secrets/viking-certs/cloudflare.ini.` | Step 2.2 not done. | Copy the file, then `stack.ps1 viking-certs restart`. |
 | `certbot failed; details in /var/log/letsencrypt/letsencrypt.log (STACK_LOGS_DIR on the host).` then `Cycle failed; retrying in <n> minutes.` | A name not in the Cloudflare zone, or the token lacks DNS edit rights. | Read `D:\Docker\Logs\viking-certs\letsencrypt.log`; fix `TLS_HOSTNAMES` or the token. |
 | `[FAIL] certificate does not cover: ...` from `certs status` | A name missing from `TLS_HOSTNAMES`. | Add it; the next cycle reissues (`--expand`). |
-| nginx `cannot load certificate "/tls/fullchain.pem": BIO_new_file() failed` in `gallery-router`, which keeps restarting | The gallery config already reads `/tls/`, but `D:\Docker\Certs\<domain>\` is empty or the container still has the old mounts. | Step 2, then recreate `gallery-router`. |
+| nginx `cannot load certificate "/tls/fullchain.pem": BIO_new_file() failed` in `gallery-router`, which keeps restarting | The gallery config reads `/tls/`, but `D:\Docker\Certs\<domain>\` is empty or the container still has the old mounts. | Point `gallery.conf` back at `gallery-letsencrypt` and recreate `gallery-router`; then do step 2 and move it again in one step. |
 | A service still sends the old certificate | Not recreated, or still mounting the old volume. | `docker inspect <container>` mounts; recreate it. |
 | `No Docker socket at /var/run/docker.sock; restart the TLS services yourself.` | The renewer can't restart labelled services. | `stack.ps1 certs reload` after each renewal, and check `DOCKER_SOCKET_PATH`. |
