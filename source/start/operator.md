@@ -31,6 +31,8 @@ For people who build volumes with Nornir and run the servers.
    [operate the segmentation server](../how-to/operate-the-segmentation-server.md).
    [Roll back an image](../how-to/roll-back-an-image.md) when an update goes wrong;
    [operate the section-correction service](../how-to/operate-the-section-correction-service.md).
+   [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md) and
+   [update the Identity server safely](../how-to/update-the-identity-server-safely.md).
 9. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md),
    [manage users and permissions](../how-to/manage-users-and-permissions.md) and
    [back up the server data](../how-to/back-up-the-server-data.md), then [test a restore](../how-to/test-a-restore.md).
@@ -41,7 +43,8 @@ For people who build volumes with Nornir and run the servers.
     host and every `stack.ps1` option.
 12. [Ports and remote access](../reference/ports-and-remote-access.md): open the right ports.
 13. [Accounts and tokens](../how-to/accounts-and-tokens.md): set up the service accounts, secrets and tokens.
-14. [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md).
+14. [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md) and
+    [free disk space on a host](../how-to/free-disk-space-on-a-host.md).
 15. [Migrate from the old Docker layout](../how-to/migrate-from-the-old-docker-layout.md): only for a host that
     predates `stack.ps1`.
 16. [What lives where](../reference/what-lives-where.md): find a topic's page.

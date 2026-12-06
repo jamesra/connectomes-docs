@@ -93,7 +93,9 @@ Remove the pin (or set it back to `:latest`) when a fixed image is published, or
 Most stacks build their image on the host (`-Images build`, the default) and tag it `<stack>:latest`. A `rebuild`
 moves that tag to the new image; the old one stays on the host, untagged, until images are pruned.
 
-**Quick: re-tag the old image.** On the host, with the image ID from step 1:
+**Quick: re-tag the old image.** This brings back the old code only. Settings files mounted from the host checkout
+(Identity's `appsettings*.json`) stay at the new version; if the update changed them, use the full path below. On
+the host, with the image ID from step 1:
 
 ```bash
 docker image inspect <old image ID> --format '{{.Id}}'

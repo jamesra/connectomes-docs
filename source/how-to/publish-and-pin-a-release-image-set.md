@@ -1,0 +1,140 @@
+---
+page-kind: how-to
+sources:
+  - nornir-docker:docker-push.ps1
+  - nornir-docker:docker-build.ps1
+  - nornir-docker:docker-pull.ps1
+  - connectomes-deploy:release/images.psd1
+  - connectomes-deploy:release/Update-ImageLock.ps1
+  - connectomes-deploy:docs/conventions.md
+  - connectomes-deploy:stack.ps1
+  - connectomes-deploy:lib/StackLib.ps1
+  - Viking:Servers/IdentityServer/docker-compose-all.yml
+  - Viking:Servers/IdentityServer.Dockerfile
+  - Sam2Trainer:SegmentationServer/docker-compose.yml
+  - Sam2Trainer:SegmentationServer/Dockerfile
+---
+
+# Publish and pin a release image set
+
+Push the server images to GitHub's container registry (GHCR), record the exact image of each one in
+`release/images.psd1`, and check later that the record still matches the registry.
+
+A tag such as `:latest` or `:cupy` moves each time someone pushes. A digest (`sha256:...`) names one image and never
+changes. Pinning the digests of a release means you can say which code registered a volume's sections or served its
+annotations, and run that same code again. For maintainers, on the dev box, in PowerShell 7.
+
+```{note}
+`release/images.psd1` is a record and a check. No stack reads it: a host runs the image its run env names, or
+the one `docker-pull.ps1` fetched. Step 6 shows how to make a host run the pinned images.
+```
+
+You need `docker login ghcr.io` on the dev box with a token that can read and write packages
+([Accounts and tokens, step 2](accounts-and-tokens.md)).
+
+## 1. Build each image from a clean, pushed checkout
+
+Commit and push first. Publishing refuses an image whose `org.opencontainers.image.revision` label is missing or
+ends in `-dirty` (tracked files were modified when it was built).
+
+| Images | Build command |
+|---|---|
+| Nornir `prod`, `cupy` | `.\nornir-docker\docker-build.ps1 -Images prod,cupy` (in the Nornir checkout) |
+| Viking Identity, annotation, corrections, certificates | `stack.ps1 viking-identity build` (and `viking-annotation`, `viking-corrections`, `viking-certs`) |
+| Segmentation server | `stack.ps1 viking-segmentation build` (built from the Sam2Trainer checkout) |
+
+`stack.ps1 <stack> build` without `-Target` builds on the dev box and stamps the image with the checkout's commit.
+How Nornir names and tags its images: [Nornir Docker images](https://nornir.github.io/docker/images.html).
+
+## 2. See what would be pushed
+
+```powershell
+.\nornir-docker\docker-push.ps1 -Images backend -List
+```
+
+`backend` is every image a server host runs: Nornir `prod` and `cupy`, the dashboard, the annotation gallery and
+the five Viking images. Each row shows the floating tag and the versioned tag:
+
+| State | Meaning |
+|---|---|
+| `clean` | GHCR already has this exact image under that tag. |
+| `dirty` | The tag is missing on GHCR or holds a different image. |
+| `missing` | The image is not built on this machine. The push prints the command that builds it. |
+| `unknown` | The registry check failed; a push will be tried. |
+
+The versioned tag is `prod-<VERSION>` and `cupy-<VERSION>` for Nornir, `<VERSION>` for the dashboard and gallery
+(`VERSION` is the file at the Nornir checkout's root), and the first 8 characters of the build commit for the Viking
+and segmentation images.
+
+## 3. Push
+
+```powershell
+.\nornir-docker\docker-push.ps1 -Images backend
+```
+
+Unchanged tags are skipped. After each push the script reads the tag back from GHCR and stops if the digest is not
+the local image's. It ends with `Done. Pushed and verified <n> tag(s), skipped <m> image(s).`
+
+Name a smaller set when only some images changed, for example `-Images cupy,prod` or `-Images segmentation`.
+
+## 4. Pin the versioned tags
+
+In the connectomes-deploy checkout:
+
+1. In `release/images.psd1`, set `Tag` of each image you pushed to its versioned tag from step 2 (never a floating
+   tag such as `latest`). A new image gets a new entry with `Repository`, `Tag` and `Stacks`; leave the other
+   fields empty.
+2. Fill in the digests:
+
+   ```powershell
+   pwsh release/Update-ImageLock.ps1
+   ```
+
+   It looks up each tag on its registry and writes `Digest`, `Created`, and `Revision` and `Source` from the image's
+   labels. `-Name nornir-prod,nornir-cupy` refreshes only those entries.
+3. Read `git diff release/images.psd1`. Each changed `Revision` must be the commit you built in step 1.
+4. Commit and push.
+
+## 5. Check the pins
+
+```powershell
+pwsh release/Update-ImageLock.ps1 -Check
+```
+
+It changes nothing. It prints `[<entry>] <image> ok` for each pin and ends with `All pins match the registry.`, or
+warns about each mismatch and exits 1. Run it before you deploy a release, and after any push to GHCR.
+
+## 6. Run the pinned images on a host
+
+- **Viking and segmentation stacks:** set the stack's image variable in its run env to the pinned tag, then pull
+  and recreate. The variable for each stack and the exact commands: [Roll back an image, step 2](roll-back-an-image.md).
+- **Nornir build appliance:** `-Sync` brings the host's Nornir checkout, and its `VERSION`, to what you pushed. Then,
+  on the compute host:
+
+  ```bash
+  pwsh /srv/src/nornir/nornir-docker/docker-pull.ps1 -PreferVersioned
+  ```
+
+  It pulls `prod-<VERSION>` and `cupy-<VERSION>` and tags them `nornir:prod` and `nornir:cupy`. Then
+  `stack.ps1 nornir-build rebuild -Target compute` from the dev box ([Run the build appliance](run-the-build-appliance.md)).
+- **Upstream images** (nginx, Mosquitto, Alpine): the compose files name their tags; the pins record which image the
+  tag meant at release time.
+
+Check on the host that a container runs the pinned image: the pinned digest must be in
+
+```bash
+docker image inspect "$(docker inspect <c> --format '{{.Image}}')" --format '{{json .RepoDigests}}'
+```
+
+## Troubleshooting
+
+| Message | Cause | Fix |
+|---|---|---|
+| `imagetools inspect ghcr.io/jamesra/<image>:<tag> failed: ERROR: ghcr.io/jamesra/<image>:<tag>: not found` (`Update-ImageLock.ps1`) | That tag was never pushed. | Push it (steps 1 to 3), or pin a tag that exists. |
+| `[<entry>] <image> is sha256:..., lock has sha256:...` | The tag was pushed again after it was pinned: the registry now holds a different image under the same versioned tag. | If the new image is the one you want, `Update-ImageLock.ps1 -Name <entry>` and commit. Otherwise the old image is lost from that tag; pin a newer version. |
+| `Not pushing anything: these images were not built from this checkout (failed or partial build?)` | A Nornir `prod` or `cupy` image's version or revision label is not this checkout's `VERSION` and `HEAD`: a failed build left an older image. | Build again with the command the message names. |
+| `Not pushing <image>: built from a dirty checkout (...)` or `no org.opencontainers.image.revision label` | Built from modified files, or not through `stack.ps1`. | Commit, push, and build again (step 1). |
+| `Local image not found: <image> (build it first: <command>)` | You named an image that is not built here. | Run the command it names. |
+| `Pushed <ref> but GHCR reports '<digest>' ...` | The registry did not end up with the local image. | Run the push again; if it repeats, check GHCR's status. |
+| `denied` on push | The token can't write packages, or `docker login ghcr.io` is missing. | [Accounts and tokens](accounts-and-tokens.md). |
+| `Unknown image '<name>'. Run .\nornir-docker\docker-push.ps1 -List` | Not a catalogue name, group or local tag. | Use a name from `-List`. |

@@ -136,6 +136,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Restore test | [Test a restore](../how-to/test-a-restore.md) | new; steps not yet run end to end |
 | Cell skeleton (SWC) export | [Get a cell's skeleton](../how-to/get-a-cell-skeleton.md) | new; replaces py-connectome-analysis `CreateSWC.py` |
 | Comparing the cells of one class | [Compare cells of one class](../tutorials/compare-cells-of-one-class.md) | new |
+| Release image pins | [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md) | new |
+| Identity updates and migrations | [Update the Identity server safely](../how-to/update-the-identity-server-safely.md) | new |
+| Disk space on a host | [Free disk space on a host](../how-to/free-disk-space-on-a-host.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |
