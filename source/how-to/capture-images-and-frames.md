@@ -128,16 +128,17 @@ To check a distance in Viking, use **Measurement → Measure Line**.
    | **Down Sample** | Downsample of the image | 1 |
 
    To paste rows from a spreadsheet, select the first row and press **Ctrl+V**. Paste numbers only, one row per line,
-   columns separated by tabs. The text **Ctrl+C** copies in the viewer (`X: 64047.3 Y: ...`) has labels and does not
-   paste here; type its numbers into the row.
+   columns separated by tabs. From Viking 1.2.157 you can also paste the text **Ctrl+C** copies in the viewer
+   (`X: 64047.3 Y: ...`): it fills X, Y, Z and the downsample and leaves the size at its default. Before 1.2.157 that
+   text does not paste here; type its numbers into the row.
 3. Set **Path** (the folder; **...** picks one), **File Prefix** and **1st Frame #**. Check or clear **Include
    Overlays**.
 4. Click **Export**. A progress window shows each frame; cancel stops after the frame in progress. Rows on sections
    the volume does not have are skipped. The viewer goes back to your section when the export ends.
 
 Each image is named `<File Prefix><frame number>` plus the same `_Z..._DS...` ending as a capture, for example
-`cell180_1_Z3_X64047_Y51001_W1600_H900_DS1.png` for prefix `cell180_`. The first time, **Path** is Viking's own
-working folder; set it to a folder of your own.
+`cell180_1_Z3_X64047_Y51001_W1600_H900_DS1.png` for prefix `cell180_`. The first time, **Path** is your Pictures
+folder from Viking 1.2.157 (before: Viking's own working folder); set it to a folder of your own.
 
 ## Export whole sections as tiles
 
@@ -164,12 +165,12 @@ Cite the paper that describes the volume, and say which sections, downsample and
 
 | What you see | Cause | Fix |
 |---|---|---|
-| A capture shows old overlays or an older version of the annotations | A file with the same name was already in the folder; Viking reuses it instead of drawing again. The name does not record whether overlays were on. | Choose a new or empty folder, or a new **File** name, and capture again. |
+| A capture shows old overlays or an older version of the annotations | Before Viking 1.2.157, a file with the same name already in the folder was reused instead of drawn again; the name does not record whether overlays were on. From 1.2.157 Viking always draws again and overwrites it. | Use Viking 1.2.157 or later, or choose a new or empty folder or a new **File** name and capture again. |
 | Several PNGs instead of one | The image is wider or taller than 2048 pixels. | Join the tiles, or capture at a larger downsample. |
 | Message box **Screen capture**: `Could not save the screenshot: {reason}` | The PNG could not be written: disk full, folder missing, file locked or read-only. | Pick another folder with **...** and capture again. |
 | `Error creating meta-data file for screen capture:` and a reason | The `.txt` beside the image could not be written. | The image may still be saved; check the folder, or pick a writable one. |
 | Message box **Export frames**: `Could not export frames: {reason}` | A frame could not be drawn or written. | Check the folder and free space; frames already written are kept. |
 | `Row {n} of the frame list could not be read: X, Y and Z must be filled in, and every cell must be a number.` | A row has an empty X, Y or Z, or a cell with text in it. | **Cancel** to fix the row, or **OK** to skip it and export the others. From Viking 1.2.157; before, the message was `Could not parse row #{n} skipping`, counting rows from 0. |
 | Message box **Export Tiles**: `Could not export tiles: {reason}` | A tile could not be drawn or written; the export stopped. The section that failed has no `.xml`. | Fix the cause and run it again; tiles already on disk are not redone. |
-| A folder named `%UserProfile%` appears in an odd place after **Export Tiles** | The dialog's starting **Output Directory** is the text `%UserProfile%`, which Export Tiles does not expand. | Pick the folder with **...** before **OK**. |
+| A folder named `%UserProfile%` appears in an odd place after **Export Tiles** | Before Viking 1.2.157, the dialog's starting **Output Directory** is the text `%UserProfile%`, which Export Tiles does not expand. From 1.2.157 it starts in your user folder. | Pick the folder with **...** before **OK**. |
 | Export Tiles stops with an error on a volume with molecular channels | Before Viking 1.2.155, a channel missing at one of the sections stopped the export. | Use Viking 1.2.155 or later ([Install Viking](install-viking.md)). |
