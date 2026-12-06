@@ -112,7 +112,7 @@ synapse and gap junction counts.
 - Anderson JR et al. (2011) Exploring the retinal connectome. *Molecular Vision* 17: 355-379.
   [PMID 21311605](https://pubmed.ncbi.nlm.nih.gov/21311605/)
 - [Marc lab](http://marclab.org/): the retina lab that made RC1.
-- [Jones lab](https://bwjoneslab.com/): Bryan William Jones carries the Marc lab's work forward since Robert Marc
+- [Jones lab](https://bwjoneslab.com/): Bryan William Jones has carried the Marc lab's work forward since Robert Marc
   retired.
 
 Topics move onto this site one at a time. Until a topic moves, its page stays on the Nornir or Viking site, and
