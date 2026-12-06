@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (CreateVikingXML -Host -OutputFile -StosGroup -StosMap)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (CreateVikingXML: -Host sets path; RecursiveMergeAboutXML, MergeAboutXML, UpdateVolumePath, CopyNewAttributes; previous path kept from 1.7.33)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (CreateVikingXML: -Host sets path; RecursiveMergeAboutXML, MergeAboutXML, UpdateVolumePath, CopyNewAttributes; previous path kept from 1.7.34)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh, TEMBuild.sh (CreateVikingXML without -Host)"
   - "Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/AnnotationContextsController.cs (Mirrors, AddMirror, UpdateMirror, RemoveMirror, Resync)"
   - "Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/AnnotationContexts/Mirrors.cshtml, Details.cshtml"
@@ -75,8 +75,8 @@ That also adds a `host` attribute to the VikingXML, so Identity sees new content
 
 ### After a later TEMAlign
 
-`TEMAlign` writes the VikingXML files without `-Host`. Nornir 1.7.33 and later keep the `path` the file had;
-1.7.32 drops it. After any later run, repeat the check above and step 2 if the `path` is gone.
+`TEMAlign` writes the VikingXML files without `-Host`. Nornir 1.7.34 and later keep the `path` the file had;
+earlier versions (1.7.32) drop it. After any later run, repeat the check above and step 2 if the `path` is gone.
 
 ## 3. Open the volume from the new address
 

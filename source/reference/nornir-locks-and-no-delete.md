@@ -52,8 +52,8 @@ nornir-build SetFilterLock "$VOL" -Locked 0 -Sections 512 -Filters Leveled
 - **From Nornir 1.7.34, neither `SetMosaicLock` nor `SetTransformLock` checks the transforms**: both lock whatever is
   there. Before 1.7.34, `SetMosaicLock` let the transforms be validated as it walked them, so in the code an
   out-of-date, unlocked mosaic could be cleaned (deleted) instead of locked. A test on 1.7.32 did not show this (an
-  out-of-date `Grid` was kept), so don't rely on it either way: lock before you change an input, and on 1.7.33 or
-  earlier use `SetTransformLock` to lock a mosaic that may already be out of date.
+  out-of-date `Grid` was kept), so don't rely on it either way: lock before you change an input, and before 1.7.34
+  use `SetTransformLock` to lock a mosaic that may already be out of date.
 - None of them reaches the {term}`slice-to-slice transform`s in a block's StosGroups.
 
 To list what is locked:

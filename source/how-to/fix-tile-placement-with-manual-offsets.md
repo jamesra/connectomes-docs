@@ -7,6 +7,7 @@ sources:
   - "nornir:nornir-imageregistration/nornir_imageregistration/translate_report.py (TranslateReport fields, review_reasons, load_known_offsets)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/factory.py (ParseRigid2DTransform: vp angle X Y)"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh (Mosaic -RegistrationDownsample 4)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/xcontainerelementwrapper.py (Clean forgets the file signature: no false 'Could not re-read'; 2a7bac0, from 1.7.34)"
   - "connectomes-docs:media/scripts/tile_overlap_ncc.py"
   - "image:ghcr.io/jamesra/nornir:prod 1.7.32 (sha256:244b2f01060e), run on a copy of the Nornir tutorial volume"
 ---
@@ -174,10 +175,10 @@ assembled image shows a seam, and the loop check agrees.
 | Symptom or message | Cause | Fix |
 |---|---|---|
 | Nothing was rebuilt after editing the offsets file | The mosaic is locked: `Skipping locked transform <path>`. | Unlock it ([Re-run a build after a change](re-run-a-build-after-a-change.md)), then `TEMBuild`. |
-| `Known offset 15 -> 999 ignored: tile(s) [999] not in the mosaic.` | A tile number that is not in the section's mosaic (a typo, or a pruned tile). The row is listed in `known_offsets_skipped`. | Correct or remove the row. Any edit, even a skipped row, rebuilds the section. |
+| `Known offset 15 -> 999 ignored: tile(s) [999] not in the mosaic.` | A tile number that is not in the section's mosaic (a typo, or a pruned tile). The row is listed in `known_offsets_skipped`. Adding it still rebuilds the section once: Nornir rebuilds when the file's contents change, before it knows which rows apply. The next builds do not rebuild while the file stays the same. This is intended. | Correct or remove the row (that is another edit, so one more rebuild). |
 | `Known offset <A> -> <B> ignored: the pair also has a known offset.` | A `nan nan` (no overlap) row for a pair that also has an offset row. | Keep one of the two. |
 | `Could not parse histogram line #<n>: ...` | A row that is not `A B Y X [comment]`, separated by spaces. The row is left out. | Fix the row; numbers only in the first four columns. |
 | `Manual offsets file <path> was missing; restored <n> offsets from <report>` (logged as an error before Nornir 1.7.34, as information from 1.7.34) | The offsets file was deleted, or not copied with the volume; Translate wrote it again from the report. | Nothing; check the restored rows. |
 | `Manual offsets file <path> is missing, and <mosaic> was built with <n> manual offsets that cannot be restored. Not rebuilding it; ...` | Both the offsets file and the report are gone. The existing mosaic is kept. | Restore the offsets file from a backup. To rebuild without offsets, delete the mosaic. |
-| `Could not re-read VolumeData.xml under <channel>/Quantized/Tileset before saving: [Errno 2] No such file or directory` (logged as `ERROR`) | The section's Viking tiles were being made again. | Nothing; the tiles and their `VolumeData.xml` are written in the same run. |
+| `Could not re-read VolumeData.xml under <channel>/Quantized/Tileset before saving: [Errno 2] No such file or directory` (logged as `ERROR`, before Nornir 1.7.34) | The section's Viking tiles were being made again; the message is false. From 1.7.34 it is not logged. | Nothing; the tiles and their `VolumeData.xml` are written in the same run. |
 | The block moved, but the seam is now elsewhere | The offset was measured with A and B swapped, or as A minus B. | Swap the signs of `Y` and `X`, or the tile numbers, and rebuild. |
