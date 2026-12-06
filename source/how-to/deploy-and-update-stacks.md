@@ -1,0 +1,84 @@
+---
+page-kind: how-to
+sources:
+  - connectomes-deploy:stack.ps1
+  - connectomes-deploy:lib/StackLib.ps1
+  - connectomes-deploy:host/example.targets.psd1
+  - connectomes-deploy:docs/conventions.md
+---
+
+# Deploy and update stacks
+
+Roll a pushed change out to a server host, check it came up, and read its logs, all from the dev box.
+
+Every command here runs on the dev box (the Windows machine with `Run/_host/targets.psd1`) in PowerShell 7. Each
+option and action: [stack.ps1 commands](../reference/stack-commands.md). First-time set-up:
+[Set up the server hosts](set-up-server-hosts.md).
+
+## Roll out a change
+
+1. Check the target host; fix every `[FAIL]` line before going on:
+
+   ```powershell
+   stack.ps1 doctor -Target compute
+   ```
+
+2. Push the commits you want deployed (submodule commits first, then the parent repository). `-Sync` deploys what is
+   on GitHub, not your working tree, and stops if your branch is not pushed.
+3. Rebuild the stack on the target from the pushed code:
+
+   ```powershell
+   stack.ps1 viking-segmentation rebuild -Target compute -Sync
+   ```
+
+   Use `up` instead of `rebuild` when the image did not change.
+4. Check it:
+
+   ```powershell
+   stack.ps1 viking-segmentation status -Target compute
+   ```
+
+   `status` prints the container list and, for stacks with a health URL, the HTTP code (green below 500).
+5. If anything looks wrong, read the logs:
+
+   ```powershell
+   stack.ps1 viking-segmentation logs -Target compute -Tail 500
+   ```
+
+## Use published images instead of building
+
+On a host that pulls from GHCR (it needs `docker login ghcr.io`, see
+[Accounts and tokens](accounts-and-tokens.md)):
+
+```powershell
+stack.ps1 all up -Target web -Sync -Images ghcr
+```
+
+`-Images ghcr` pulls before `up`. Use `up`, not `rebuild`: `rebuild` builds again after the pull.
+
+## Everyday commands
+
+| Task | Command |
+|---|---|
+| Health of every host | `stack.ps1 doctor -Target all`, then `stack.ps1 all status -Target all` |
+| Follow a stack's log | `stack.ps1 viking-identity logs -Follow -Target web` |
+| Run a command in a container | `stack.ps1 viking-annotation exec -Service <service> -Target web -- ls /app` |
+| Restart a stack (same image) | `stack.ps1 viking-identity restart -Target web` |
+| Stop every stack on a host | `stack.ps1 all down -Target web` |
+| Open the dashboard and debugger ports | `stack.ps1 tunnel -Target compute` |
+| Build shell on the compute host | `stack.ps1 nornir-build shell -Target compute` ([Run the build appliance](run-the-build-appliance.md)) |
+| Renew or replace the certificate | `stack.ps1 certs letsencrypt -Target web` (or `acme-eab`, `manual`), then `stack.ps1 certs push -From web` |
+| Remove old build workspaces | `stack.ps1 prune -Target compute`, then again with `-Force` |
+
+Without `-Target` the same commands act on the machine you are on.
+
+## Troubleshooting
+
+| Message | Cause | Fix |
+|---|---|---|
+| `NORNIR_REPO_ROOT_HOST (D:\src\git\nornir) branch 'dev' is not pushed (HEAD != upstream). Push before -Sync.` | Local commits not on GitHub. | Push, then run the command again. |
+| `<VAR> (<path>) has uncommitted changes; they will NOT reach compute.` | A warning: uncommitted work stays on the dev box. | Commit and push if it should be deployed. |
+| `[compute] git sync of /srv/src/nornir failed (exit 1)` | The target's checkout has local changes or diverged. | Never edit files on a server; on the target, `git -C <checkout> status` and discard the stray change. |
+| `Stack viking-identity is not configured. Fix the items above (stack.ps1 doctor lists everything).` | A required key or secret file is missing; the red lines above it name the file. | Fill it in on the target host ([Accounts and tokens](accounts-and-tokens.md)). |
+
+More: [Troubleshoot the server hosts](troubleshoot-server-hosts.md).

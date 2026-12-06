@@ -1,0 +1,200 @@
+---
+page-kind: how-to
+sources:
+  - connectomes-deploy:bootstrap-ubuntu.sh
+  - connectomes-deploy:Initialize-DockerHost.ps1
+  - connectomes-deploy:stack.ps1
+  - connectomes-deploy:lib/StackLib.ps1
+  - connectomes-deploy:host/example.host.env
+  - connectomes-deploy:host/example.targets.psd1
+  - Viking:deploy/stacks.psd1
+  - Sam2Trainer:deploy/stacks.psd1
+---
+
+# Set up the server hosts
+
+Bring up the compute, web and IIS hosts behind `connectomes.pitt.edu` from bare machines to running stacks, driven
+from one Windows dev box.
+
+| Host | Machine | Stacks |
+|---|---|---|
+| compute | Ubuntu server with an NVIDIA GPU | `nornir-build`, `nornir-dashboard`, `viking-segmentation` |
+| web | Ubuntu server | `viking-proxy`, `viking-certs`, `viking-identity`, `viking-annotation`, `viking-corrections` |
+| iis | Windows Server with IIS | `viking-iis` |
+| dev box | Windows with Docker Desktop and PowerShell 7 | deploys to all of them with `-Target <name>` |
+
+What each stack is: [stack.ps1 commands](../reference/stack-commands.md). The folders this creates:
+[Host layout](../reference/host-layout.md). Every public name is `<service>.connectomes.pitt.edu` and resolves to
+the web host, whose proxy passes each TLS connection on unopened.
+
+## 1. Request what takes time
+
+Send the DNS, firewall, certificate and account requests first:
+[Accounts and tokens, step 1](accounts-and-tokens.md). The firewall rules are in
+[Ports and remote access](../reference/ports-and-remote-access.md).
+
+## 2. Prepare each Ubuntu server
+
+On the compute host, install the NVIDIA driver first: `sudo ubuntu-drivers install`, then reboot.
+
+On each server, logged in as the account you will deploy as (it must be able to `sudo`):
+
+1. Install Docker, PowerShell 7 and the rest:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/jamesra/connectomes-deploy/main/bootstrap-ubuntu.sh -o bootstrap-ubuntu.sh
+   sudo bash bootstrap-ubuntu.sh --gpu        # compute host
+   sudo bash bootstrap-ubuntu.sh --open-web   # web host
+   ```
+
+   Log out and back in (this adds you to the `docker` group).
+2. Clone connectomes-deploy:
+
+   ```bash
+   git clone https://github.com/jamesra/connectomes-deploy.git /srv/connectomes-deploy
+   ```
+
+3. Clone the source checkouts the host's stacks run from.
+
+   Compute host:
+
+   ```bash
+   git clone --recurse-submodules https://github.com/jamesra/nornir.git /srv/src/nornir
+   git clone --recurse-submodules https://github.com/jamesra/Sam2SegmentationTrainer.git /srv/src/Sam2Trainer
+   ```
+
+   Web host (Viking needs only its `gRPC_Protos` submodule):
+
+   ```bash
+   git clone -b dev https://github.com/jamesra/Viking.git /srv/src/Viking
+   git -C /srv/src/Viking submodule update --init gRPC_Protos
+   ```
+
+4. Create the host layout.
+
+   Compute host:
+
+   ```bash
+   pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -NornirRepoRoot /srv/src/nornir -SetUserEnv
+   ```
+
+   Web host:
+
+   ```bash
+   pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role web -VikingRepoRoot /srv/src/Viking -SetUserEnv
+   ```
+
+5. Compute host only: `Initialize-DockerHost.ps1` has no option for the Sam2Trainer checkout. Set it in
+   `/srv/docker/Run/_host/host.env`:
+
+   ```text
+   SAM2TRAINER_REPO_ROOT_HOST=/srv/src/Sam2Trainer
+   ```
+
+   Then run step 4 again so it copies the `viking-segmentation` templates.
+6. Log out and back in. `stack` is now an alias for `pwsh /srv/docker/stack.ps1`.
+
+## 3. Prepare the dev box
+
+In PowerShell 7, with the checkouts under `D:\src\git`:
+
+1. Create the layout and the targets file:
+
+   ```powershell
+   D:\src\git\connectomes-deploy\Initialize-DockerHost.ps1 -Role dev -NornirRepoRoot D:\src\git\nornir -VikingRepoRoot D:\src\git\Viking -WithTargets -SetUserEnv
+   ```
+
+2. Edit `D:\Docker\Run\_host\targets.psd1`: `Ssh`, `Root` and `Repos` for each target. Add
+   `SAM2TRAINER_REPO_ROOT_HOST = '/srv/src/Sam2Trainer'` to the compute target's `Repos` (the template lacks it), so
+   `-Sync` updates it.
+3. Set up key login to every server and turn off password login:
+   SSH access in [Ports and remote access](../reference/ports-and-remote-access.md). The IIS host needs Windows OpenSSH with `pwsh`
+   as its default shell (same section).
+
+## 4. Fill in the settings
+
+On each host, `Initialize-DockerHost.ps1` copied a template into every file below. Edit them on that host.
+
+- `Run/_host/host.env`: `VIKING_DOMAIN`, `TLS_MODE`, `TLS_EMAIL`. On the web host also `VIKING_COMPUTE_HOST` and
+  `VIKING_IIS_HOST` (LAN names or addresses the proxy uses). The checkout paths and `NORNIR_DOCKER_HOST_STACKS` are
+  already filled in.
+- `Run/<stack>/<stack>.run.env` for every stack the host runs. Each key is described in the template; Viking
+  service keys are in the [Viking deployment pages](../reference/viking/server/deployment/toctree.rst).
+- Compute host: the NAS shares ({ref}`appliance-nas-shares`).
+- Accounts and generated secrets: [Accounts and tokens, steps 2 to 4](accounts-and-tokens.md).
+
+Web host, before the first `viking-identity` start: put the Identity data-protection keys from the machine where
+Identity ran before into `/srv/docker/Data/viking-identity/DataProtectionKeys/`. Without them every user is signed
+out. They are not in git.
+
+## 5. Check every host
+
+```powershell
+stack.ps1 doctor -Target all
+```
+
+Fix every `[FAIL]` line. Certificate lines fail until step 6, and DNS lines warn until the DNS request is done.
+
+## 6. Start the web host and get the certificate
+
+1. Start the proxy (Let's Encrypt checks the name through it on port 80), then get and check the certificate:
+
+   ```powershell
+   stack.ps1 viking-proxy up -Target web
+   stack.ps1 certs letsencrypt -Target web
+   stack.ps1 certs status -Target web
+   ```
+
+   Without port 80, use `TLS_MODE=acme-eab` and `stack.ps1 certs acme-eab -Target web`, or install Pitt IT's
+   certificate with `stack.ps1 certs manual -Target web -Cert <crt> -Key <key> -Chain <chain>`
+   ([Viking TLS](../reference/viking/server/deployment/tls.rst)).
+2. Copy the certificate to the hosts that terminate TLS themselves (every target with `CertPush = $true`: compute
+   and iis):
+
+   ```powershell
+   stack.ps1 certs push -From web
+   ```
+
+3. Start the rest of the web host:
+
+   ```powershell
+   stack.ps1 all up -Target web
+   ```
+
+4. Start the SAM2 annotation gallery from the Sam2Trainer repository on the web host (it is not a `stack.ps1`
+   stack; it listens on 8442 for the proxy).
+
+## 7. Start the compute host
+
+Start the dashboard first, so the build container joins its network:
+
+```powershell
+stack.ps1 nornir-dashboard up -Target compute
+stack.ps1 nornir-build up -Target compute
+stack.ps1 viking-segmentation up -Target compute
+```
+
+`viking-segmentation up` starts the default model. Add the others on the compute host with
+`stack viking-segmentation model <prefix> <file.pt>`
+([Viking segmentation](../reference/viking/server/deployment/segmentation.rst)).
+
+## 8. Deploy the IIS host
+
+```powershell
+stack.ps1 viking-iis deploy -Target iis
+```
+
+`certs push` in step 6 already installed the certificate there; after changing the PFX by hand, run
+`stack.ps1 certs install-iis -Target iis`. What the deploy installs:
+[IIS legacy services](../reference/viking/server/deployment/iis_legacy_services.rst).
+
+## 9. Final check
+
+```powershell
+stack.ps1 doctor -Target all
+stack.ps1 all status -Target all
+```
+
+Every line should be `[OK]` and every health URL green. From here on, updates are
+[Deploy and update stacks](deploy-and-update-stacks.md); problems are
+[Troubleshoot the server hosts](troubleshoot-server-hosts.md).

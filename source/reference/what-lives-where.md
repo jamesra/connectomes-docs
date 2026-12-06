@@ -56,11 +56,11 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Topic | Site | Path |
 |---|---|---|
 | Nornir host requirements | Nornir | `host_requirements.rst` |
-| Nornir deployment | Nornir | `deployment/` |
+| Nornir deployment settings and debugging | Nornir | `deployment/configuration_reference.rst`, `deployment/debugging.rst` |
 | Nornir performance | Nornir | `performance/` |
 | Viking server deployment (proxy, TLS, Identity, SQL, segmentation, IIS) | umbrella (pulled from Viking dev) | `Documentation/source/deployment/`, [page](viking/server/deployment/toctree.rst) |
 | Viking server operation | umbrella (pulled from Viking dev) | `Documentation/source/server/`, [page](viking/server/server/toctree.rst) |
-| Host stacks (`stack.ps1`) | connectomes-deploy | `docs/` |
+| connectomes-deploy guides (proxy on the public VLAN, segmentation host) | connectomes-deploy | `docs/` |
 
 ## Reference (stays in the repo with the code)
 
@@ -97,3 +97,13 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Export annotations (CSV, OData, network and morphology formats) | [Export annotations](../how-to/export-annotations.md) | new (Viking `export/` reference stays pulled) |
 | Structure types and allowed links | [Structure types and links](structure-types-and-links.md) | new |
 | Viking error messages | [Viking error messages](viking-error-messages.md) | new |
+| Set up the server hosts | [Set up the server hosts](../how-to/set-up-server-hosts.md) | Nornir `deployment/index.rst` ("Zero to running") |
+| Host layout | [Host layout](host-layout.md) | Nornir `deployment/host_layout.rst` |
+| `stack.ps1` commands | [stack.ps1 commands](stack-commands.md) | Nornir `deployment/stacks_and_commands.rst` |
+| Deploy and update stacks | [Deploy and update stacks](../how-to/deploy-and-update-stacks.md) | Nornir `deployment/stacks_and_commands.rst` |
+| Build appliance (`nornir-build`) | [Run the build appliance](../how-to/run-the-build-appliance.md) | Nornir `deployment/nornir_build_appliance.rst` |
+| Programmer shell (`nornir-dev`) | [Start the Nornir programmer shell](../how-to/nornir-programmer-shell.md) | Nornir `deployment/nornir_dev_and_worker.rst` |
+| Cursor worker (`nornir-cursor-worker`) | [Run the Cursor worker](../how-to/run-the-cursor-worker.md) | Nornir `deployment/nornir_dev_and_worker.rst` |
+| Build dashboard (`nornir-dashboard`) | [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md) | Nornir `deployment/dashboard.rst` |
+| Server host troubleshooting | [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md) | Nornir `deployment/troubleshooting.rst` |
+| Migrating from the old Docker layout | [Migrate from the old Docker layout](../how-to/migrate-from-the-old-docker-layout.md) | Nornir `deployment/migrating_from_old_layout.rst` |

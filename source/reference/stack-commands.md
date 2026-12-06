@@ -1,0 +1,128 @@
+---
+page-kind: reference
+sources:
+  - connectomes-deploy:stack.ps1
+  - connectomes-deploy:lib/StackLib.ps1
+  - connectomes-deploy:lib/DockerHostCerts.ps1
+  - connectomes-deploy:stacks.psd1
+  - connectomes-deploy:host/example.host.env
+  - connectomes-deploy:host/example.targets.psd1
+  - Viking:deploy/stacks.psd1
+  - Sam2Trainer:deploy/stacks.psd1
+  - nornir:nornir-docker/dev-stacks.psd1
+---
+
+# stack.ps1 commands
+
+Every stack, action, tool and option of `stack.ps1`, the one command that starts, stops and inspects every Nornir and
+Viking server stack, on this machine or on a remote host.
+
+For the everyday tasks in order, see [Deploy and update stacks](../how-to/deploy-and-update-stacks.md).
+`Get-Help <root>/stack.ps1 -Full` prints the script's own help.
+
+```text
+stack.ps1 [<stack>|all|<tool>] [<action>] [-Target <name>|all] [-Sync] [-Images build|ghcr|load]
+          [-Profile <p>[,<p>]] [-Service <svc>] [-Follow] [-Tail <n>] [-Force] [-Days <n>] [-From <target>]
+          [-Root <path>] [-Cert <file> -Key <file> [-Chain <file>] [-PfxPassword <pw>]] [-- <command for exec>]
+```
+
+- No arguments runs `list`. A stack with no action runs `status`.
+- Stack and action may come in either order: `stack.ps1 viking-identity up` = `stack.ps1 up viking-identity`.
+- `all` means the stacks in this host's `NORNIR_DOCKER_HOST_STACKS`, in that order (`down` runs in reverse). It stops
+  at the first failure, except for `status`.
+- On Ubuntu, after `Initialize-DockerHost.ps1 -SetUserEnv` and a new login, `stack` is an alias for
+  `pwsh <root>/stack.ps1`.
+
+## Stacks
+
+A stack key is also its `Run/<stack>/` folder name and its compose project name. `stack.ps1 list` prints the
+stacks of every loaded registry; the `ThisHost` column marks those in `NORNIR_DOCKER_HOST_STACKS`.
+
+| Stack | Engine | Usual host | What it is | Registry |
+|---|---|---|---|---|
+| `nornir-build` | script | compute | Build appliance container (`nornir:cupy` or `nornir:prod`) with its own NAS mounts. [Run the build appliance](../how-to/run-the-build-appliance.md) | connectomes-deploy |
+| `nornir-dashboard` | script | compute, dev box | Mosquitto broker and build dashboard. [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md) | connectomes-deploy |
+| `viking-proxy` | compose | web | nginx: TLS passthrough by name on 443; ACME HTTP-01 and https redirect on 80 | Viking |
+| `viking-certs` | compose | web | The one certificate renewer (`letsencrypt`, `acme-eab`; idle in `manual`) | Viking |
+| `viking-identity` | compose | web | Duende IdentityServer: sign-in, WebApi, management site | Viking |
+| `viking-annotation` | compose | web | gRPC annotation service | Viking |
+| `viking-corrections` | compose | web | gRPC section-correction service | Viking |
+| `viking-docs` | compose | web | Documentation site on the bare domain (nginx on 8450, passed through by `viking-proxy`) | Viking |
+| `viking-iis` | iis | iis | Legacy IIS sites behind `websvc.<domain>` | Viking |
+| `viking-segmentation` | compose | compute | SAM2 segmentation servers (GPU): the default model plus one per row of `Run/viking-segmentation/models.json` | Sam2Trainer |
+| `nornir-dev` | script | dev box | Nornir programmer shell. [Start the Nornir programmer shell](../how-to/nornir-programmer-shell.md) | Nornir |
+| `nornir-cursor-worker` | script | dev box | Cursor self-hosted agent worker. [Run the Cursor worker](../how-to/run-the-cursor-worker.md) | Nornir |
+| `review-kit` | compose | dev box | Internal review service (LAN only) | Nornir |
+
+Registries: connectomes-deploy `stacks.psd1`, plus those named by `STACK_EXTRA_REGISTRIES` in `host.env`. The
+default reads `<VIKING_REPO_ROOT_HOST>/deploy/stacks.psd1`, `<NORNIR_REPO_ROOT_HOST>/nornir-docker/dev-stacks.psd1`
+and `<SAM2TRAINER_REPO_ROOT_HOST>/deploy/stacks.psd1`; a registry whose checkout variable is unset is skipped, and
+`none` reads only connectomes-deploy's own.
+
+The SAM2 annotation gallery (`gallery`, `gallery-tem`, `gallery-sem`) is not a `stack.ps1` stack: start it from the
+Sam2Trainer repository; the proxy routes those names to port 8442 on the web host.
+
+## Stack actions
+
+| Action | Compose stacks | Script stacks |
+|---|---|---|
+| `up` | `compose up -d --remove-orphans`, then the health check | `nornir-build`: starts a kept, detached container `nornir-build`; starts it if stopped; does nothing if running. Dashboard: `start-dashboard.ps1`. |
+| `down` | `compose down` | `nornir-build`: `docker stop -t 30`, then `docker rm -f`. Dashboard: `start-dashboard.ps1 -Down`. |
+| `restart` | `compose up -d --force-recreate --remove-orphans` | `docker restart nornir-build` (`up` when absent) |
+| `rebuild` | `compose build --pull`, then `up -d --force-recreate` | `nornir-build`: remove the container and `up` again (new `Work/` folder, picks up a pulled image). Dashboard: `start-dashboard.ps1 -Rebuild` (Mosquitto keeps running). |
+| `build` | `compose build` (needs no secrets) | through the stack's compose files, when it has them |
+| `pull` | `compose pull --ignore-buildable`, then pulls buildable services whose image names a registry (for example `SEGMENTATION_IMAGE=ghcr.io/...`) | `nornir-build`: `docker-pull.ps1` (`nornir:prod`, `nornir:cupy`) |
+| `push` | not supported | `nornir-build`: `docker-push.ps1` (maintainers) |
+| `logs` | `compose logs --tail <Tail> [-f] [<Service>]` | `docker logs --tail <Tail> [-f] nornir-build` |
+| `ps`, `status` | `compose ps`; `status` also probes the health URL | `docker ps -a` for the container |
+| `exec` | `compose exec <Service> <command after -->` | `docker exec -it nornir-build <command after -->` |
+| `shell` | bash (or sh) in `<Service>` | `nornir-build`: bash in the running container, otherwise a new interactive `--rm` container |
+| `config` | `compose config --quiet` (checks the merged settings and files) | through the stack's compose files, when it has them |
+| `deploy` | `viking-iis` only: runs Viking's IIS deploy script (`up` and `rebuild` are aliases) | not supported |
+| `model` | Stacks with a models table (`viking-segmentation`): `model <prefix> <file>` adds or changes a row of `Run/<stack>/models.json` and starts that server; `model <prefix>` recreates it; `model` alone recreates every row; `model -Remove <prefix>` deletes it. | not supported |
+
+- `-Service` defaults to the registry's `DefaultService`.
+- `up`, `restart`, `rebuild` and `config` first check the stack's required keys and secret files, and stop with the
+  list of what is missing.
+- `model` writes `Run/<stack>/compose.generated.yaml`, merged after the compose files on every later action.
+
+## Tools
+
+| Command | What it does |
+|---|---|
+| `list` | Registered stacks, engines, and which ones this host runs. |
+| `targets` | The targets in `Run/_host/targets.psd1`. |
+| `doctor` | Checks the layout folders, `host.env`, Docker and compose v2, each host stack's settings and `compose config`, launchers, the Viking checkout's branch, GPU runtime (GPU stacks), the certificate and its names, DNS for every `VIKING_HOSTNAME_*`, the proxy's upstreams, sshd (Linux). Exit code 1 when any line is `[FAIL]`. |
+| `secrets new <stack> [KEY ...]` | Fills every empty or `REPLACE_WITH_GENERATED...` `*_SECRET`, `*_TOKEN` and `*_PASSWORD` key with a random value, and any key named. Keeps keys that have a value; never generates SQL passwords or connection strings. Details: [Accounts and tokens](../how-to/accounts-and-tokens.md). |
+| `certs status` | Installed certificate: key match, issuer, days left, intermediates, names covered, last renewal. |
+| `certs letsencrypt` | One-off `viking-certs` issue by HTTP-01 (needs port 80 open to the web host and `viking-proxy` up), then starts the renewer. |
+| `certs acme-eab` | The same against `TLS_ACME_SERVER` with External Account Binding. |
+| `certs manual -Cert <pem> -Key <pem> [-Chain <pem>] [-PfxPassword <pw>] [-Force]` | Checks that key and certificate match, that it is valid now and covers every name (or `TLS_HOSTNAMES`), then writes `Certs/<name>/` (old files kept in `previous-<stamp>/`) and restarts containers labelled `viking.tls-reload=true`. Refuses a certificate that expires sooner than the installed one unless `-Force`. |
+| `certs push [-From <target>] [-Target <name>]` | Copies `Certs/<name>/` to the given targets, or to every target with `CertPush = $true`, then reloads TLS there (`certs install-iis` on Windows). `-From` fetches the certificate from that target first, so it runs from the dev box. |
+| `certs reload` | Restarts running containers labelled `viking.tls-reload=true`. |
+| `certs install-iis` | On the IIS host: imports `Certs/<name>/cert.pfx` and binds it to `VIKING_HOSTNAME_WEBSVC`. |
+| `tunnel -Target <name>` | `ssh -N` with one `-L` forward per entry in that target's `Tunnels` ([Ports and remote access](ports-and-remote-access.md)). |
+| `prune [-Days 14] [-Force]` | Lists `Work/nornir-build-*` (and old `mounted-configs/nornir-build-*`) folders older than `-Days`, skipping folders a running container mounts. `-Force` deletes them. |
+
+## Options
+
+| Option | Meaning |
+|---|---|
+| `-Target <name>`, `-Target a,b`, `-Target all` | Run the same arguments on each target over SSH (`pwsh -File <Root>/stack.ps1 ...`). The target uses its own layout and files; nothing from this machine's `Run/` is sent. `shell`, `exec` and `logs -Follow` get a TTY. `tunnel` and `certs push` run here instead. |
+| `-Sync` | With `-Target`: for each checkout in the target's `Repos`, stop unless the local branch is pushed (HEAD equals its upstream) and warn about uncommitted changes; then `git pull --ff-only` and `git submodule update --recursive` on the target. Submodules not yet initialized there are not added. |
+| `-Images build` | Default: the target builds its images. |
+| `-Images ghcr` | Before `up`, `restart` or `rebuild`, run `pull` on the target (it must be logged in to GHCR). Use `up`, not `rebuild`, since `rebuild` builds again. |
+| `-Images load` | `docker save` each image here and `docker load` it on the target, for hosts that cannot reach the registry. Images missing here are skipped with a warning. |
+| `-Profile` | Extra compose profiles. |
+| `-Service`, `-Follow`, `-Tail` | For `exec`, `shell`, `logs` (`-Tail` default 200). |
+| `-Days`, `-Force` | For `prune`; `-Force` also for `certs manual`. |
+| `-Root` | Another layout root. |
+
+## Exit codes
+
+- A stack action exits with docker's or the launcher's exit code (0 on success).
+- `all` exits with the first failing stack's code and stops there (`status` keeps going).
+- `doctor` exits 1 when any check is `[FAIL]`.
+- With `-Target`, the exit code is the last non-zero code from any target (0 when all succeed); a failing `-Sync`
+  stops before the command runs.
+- A configuration error (unknown stack, missing required key, unknown target) exits 1.
