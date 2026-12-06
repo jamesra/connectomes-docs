@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent / "_ext"))
 
 project = "Connectomes: Nornir and Viking"
 author = "James Anderson and contributors"
-copyright = "University of Pittsburgh and contributors"
+html_show_copyright = False
 
 extensions = [
     "myst_parser",
