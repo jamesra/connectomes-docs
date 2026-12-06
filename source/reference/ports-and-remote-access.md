@@ -44,7 +44,7 @@ Host ports are the defaults; the variable in brackets changes it.
 | web host | 5011/tcp | `viking-annotation` gRPC (`GRPC_ANNOTATION_HTTPS_PORT`) | all | Proxy only |
 | web host | 1433/tcp | `viking-annotation` test SQL (`ANNOTATION_SQL_HOST_PORT`) | all | Local tests only; profile `local-sql` |
 | web host | 41443/tcp | `viking-corrections` gRPC (`SECTION_CORRECTION_HTTPS_PORT`) | all | Proxy only |
-| web host | 8442/tcp | SAM2 gallery router (Sam2Trainer, `GALLERY_ROUTER_HTTPS_PUBLISH`) | all | Proxy only |
+| web host | 8442/tcp | SAM2 gallery router (Sam2Trainer, `GALLERY_ROUTER_HTTPS_PUBLISH`). Planned: no stack deploys a gallery to the web host yet; the galleries run on the dev box | all | Proxy only |
 | web host | none | `viking-docs` (TLS on 8450 inside the proxy's Docker network) | not published | Proxy, when `VIKING_UPSTREAM_LANDING=viking-docs:8450` |
 | compute host | 40443/tcp | `viking-segmentation` default model (`SEGMENTATION_HTTPS_PORT`) | all | Web host only |
 | compute host | 40444/tcp | `viking-segmentation` demo page (`SEGMENTATION_DEMO_PORT`) | 127.0.0.1 | Web host only, when the demo page is on |
@@ -114,7 +114,7 @@ ports.
 | Identity issuer, management, WebApi | `host.docker.internal:5001`, `:4001`, `:6001` | `VIKING_UPSTREAM_IDENTITY`, `_IDENTITY_MANAGEMENT`, `_IDENTITY_WEBAPI` |
 | Annotation | `host.docker.internal:5011` | `VIKING_UPSTREAM_ANNOTATION` |
 | Corrections | `host.docker.internal:41443` | `VIKING_UPSTREAM_CORRECTIONS` |
-| Galleries | `host.docker.internal:8442` | `VIKING_UPSTREAM_GALLERY`, `_TEM_GALLERY`, `_SEM_GALLERY` |
+| Galleries | `host.docker.internal:8442` (a placeholder: nothing listens there until a gallery stack runs on the web host) | `VIKING_UPSTREAM_GALLERY`, `_TEM_GALLERY`, `_SEM_GALLERY` |
 | Segmentation, its demo page | `<VIKING_COMPUTE_HOST>:40443`, `:40444` | `VIKING_UPSTREAM_SEGMENTATION`, `_SEGMENTATIONDEMO` |
 | Segmentation model rows | written by `stack viking-segmentation model` to `Data/viking-proxy/models.d/segmentation.map` | the row's `network` |
 | websvc (IIS) and unknown names | `<VIKING_IIS_HOST>:443` | `VIKING_UPSTREAM_WEBSVC`, `VIKING_UPSTREAM_DEFAULT` |
