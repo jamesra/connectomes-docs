@@ -59,8 +59,8 @@ All four tiles of the test section have tissue and pass, so there is no figure f
 
 ## Mosaic: translate, then grid refine
 
-`Mosaic` runs two steps. **Translate** measures how far each pair of overlapping tiles is offset, by phase
-correlation of the overlap, then moves all tiles together until the offsets agree as well as possible. This removes
+`Mosaic` runs two steps. **Translate** measures how far each pair of overlapping tiles is offset, by correlating
+the overlap (masked normalized cross-correlation), then moves all tiles together until the offsets agree as well as possible. This removes
 the stage error. **Grid refine** then lays a grid over each tile and moves each grid point separately, because tiles
 are also slightly distorted by the microscope and cannot be matched by moving them as a whole.
 

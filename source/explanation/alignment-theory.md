@@ -57,11 +57,13 @@ Each step fixes a different physical cause, from the largest and simplest to the
 Coarse transforms come first because the fine steps search only a small area around their starting point: they
 need the image already roughly in place.
 
-## Measuring an offset: phase correlation
+## Measuring an offset: correlation
 
 Almost every measurement in Nornir answers one question: by how much is image B shifted against image A? Nornir
-answers it with phase correlation: it compares the two images in the Fourier domain, and the result has a sharp peak
-at the shift. Anderson et al. (2009) chose this Fourier-shift method for its speed on large images.
+answers it by correlating the two images with Fourier transforms, which scores every possible shift at once; the best
+shift is the peak. Anderson et al. (2009) used phase correlation for its speed on large images. Nornir now uses masked
+normalized cross-correlation (Padfield 2012) for most measurements: pixels outside the tissue or the overlap are left
+out of the score instead of being filled in, so near a tissue edge or a fold the peak stays at the true shift.
 
 Nornir measures on small images first and on larger ones later. A {term}`downsample` of 4 has one sixteenth of the
 pixels, so a search over it is much faster, and the result is refined at a lower downsample. The
@@ -98,7 +100,7 @@ its edge is cut or doubled.
 ## Registering sections to each other
 
 Brute force tries a sweep of rotation angles of one section against its neighbour on blob images, also estimates a
-small change of scale, and keeps the rotation, scale and shift whose phase correlation peak is strongest. The result
+small change of scale, and keeps the rotation, scale and shift whose correlation peak is strongest. The result
 is a {term}`slice-to-slice transform`: the {term}`mapped section` is warped onto the {term}`control section`.
 
 Brute force is the step most likely to go wrong, for example on a torn or folded section. A wrong pair is corrected
@@ -142,3 +144,5 @@ Viking applies these transforms to the tiles as it draws them, so it needs no re
   *PLoS Biology* 7(3): e1000074. [doi:10.1371/journal.pbio.1000074](https://doi.org/10.1371/journal.pbio.1000074)
 - Anderson JR et al. (2011) Exploring the retinal connectome. *Molecular Vision* 17: 355-379.
   [PMID 21311605](https://pubmed.ncbi.nlm.nih.gov/21311605/)
+- Padfield D (2012) Masked object registration in the Fourier domain. *IEEE Transactions on Image Processing*
+  21(5): 2706-2718. [doi:10.1109/TIP.2011.2181402](https://doi.org/10.1109/TIP.2011.2181402)
