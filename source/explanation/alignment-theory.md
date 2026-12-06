@@ -97,8 +97,8 @@ place. Two checks guard against it:
 - **Manual offsets.** An operator can give a known offset between two tiles. It outweighs every measured offset ten
   to one, so one correct offset across a misjoin pulls the whole block into place.
 
-The report and the offsets file are described in Nornir's
-[Translate report and manual offsets](https://nornir.github.io/guides/tem_scripts.html#translate-report-and-manual-offsets).
+The report, the offsets file and how to use them are in
+[Fix a section's tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md).
 
 For tracing, a misjoined block is serious: membranes look continuous inside the block, but every cell that crosses
 its edge is cut or doubled.

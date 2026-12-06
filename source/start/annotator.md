@@ -51,6 +51,10 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Report a bad section or registration](../how-to/report-a-bad-section.md): tell the operators.
 - [Check a registration with the mesh views](../how-to/check-a-registration-with-the-mesh-views.md): see whether
   sections line up.
+- [Choose the volume transform](../how-to/choose-the-volume-transform.md): see sections registered, rigid, or
+  unregistered.
+- [Section corrections for annotators](../explanation/section-corrections-for-annotators.md): what the
+  **Corrections:** item in the status bar means.
 
 ## Finish a cell
 

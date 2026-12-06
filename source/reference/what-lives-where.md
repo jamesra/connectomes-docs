@@ -62,7 +62,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 |---|---|---|
 | Nornir packages and API | Nornir | `packages/`, `api/` |
 | Nornir pipelines | Nornir | `pipelines.rst` |
-| TEM script stages and flags, import crush format, Translate report and manual offsets | Nornir | `guides/tem_scripts.rst` |
+| TEM script stages and flags, import crush format | Nornir | `guides/tem_scripts.rst` |
 | Pyre in-app controls help | Nornir | `nornir-pyre/pyre/README.txt` (Help → Mouse and Keyboard Controls) |
 | Nornir Docker images | Nornir | `docker/` |
 | Nornir development and releases | Nornir | `development/` |
@@ -181,9 +181,14 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Annotation history from change data capture | [Recover annotation history](../how-to/recover-annotation-history-from-change-data-capture.md) | new; untested on live data |
 | Duende IdentityServer upgrades | [Upgrade Duende IdentityServer](../how-to/upgrade-duende-identityserver.md) | new |
 | Cloudflare token and Let's Encrypt account | [Rotate the Cloudflare token and Let's Encrypt account](../how-to/rotate-the-cloudflare-token-and-lets-encrypt-account.md) | new |
+| Translate report and manual offsets | [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md) | Nornir `guides/tem_scripts.rst` (link left) |
+| Copy or move a volume | [Copy or move a volume](../how-to/copy-or-move-a-volume.md) | new |
+| Find bad section pairs | [Find bad section pairs](../how-to/find-bad-section-pairs.md) | new |
+| Section corrections (annotator view) | [Section corrections for annotators](../explanation/section-corrections-for-annotators.md) | new |
+| Volume → Transform choices | [Choose the volume transform](../how-to/choose-the-volume-transform.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
-| Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets moved to Nornir `guides/tem_scripts.rst`) |
+| Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |
 | Export annotations (CSV, OData, network and morphology formats) | [Export annotations](../how-to/export-annotations.md) | new (Viking `export/` reference stays pulled) |
 | Structure types and allowed links | [Structure types and links](structure-types-and-links.md) | new |
 | What each structure type looks like in the tissue (RC1 gallery) | [Recognise structures in the tissue](../explanation/recognise-structures.md) | new |

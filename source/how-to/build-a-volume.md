@@ -86,9 +86,8 @@ Sections imported with `-NoCrush` (and volumes imported before crushing) are ski
    ```
 
 3. Fix a misjoined block with a manual offset, then run `TEMBuild "$VOL"` again; only the changed sections are
-   rebuilt. The file format is in
-   [Translate report and manual offsets](https://nornir.github.io/guides/tem_scripts.html#translate-report-and-manual-offsets)
-   (Nornir site).
+   rebuilt: [Fix a section's tile placement with manual
+   offsets](fix-tile-placement-with-manual-offsets.md).
 
 A mosaic error here becomes a broken membrane or a doubled structure that a tracer can follow into the wrong cell, so
 fix mosaics before registering sections.

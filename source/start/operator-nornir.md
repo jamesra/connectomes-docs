@@ -39,6 +39,9 @@ is on [Run the servers](operator-servers.md).
 ## When a registration is wrong
 
 - [Alignment theory](../explanation/alignment-theory.md): why the order matters.
+- [Find bad section pairs](../how-to/find-bad-section-pairs.md): scores, overlays and the volume report.
+- [Fix a section's tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md): when
+  the Translate report shows tiles placed wrongly.
 - [Correct a registration in Pyre](../how-to/correct-a-registration-in-pyre.md): fix a pair of sections that
   registered wrongly.
 - [Update volume positions](../how-to/update-volume-positions.md): after registration work.
@@ -49,6 +52,7 @@ is on [Run the servers](operator-servers.md).
   this first.
 - [Back up and restore one section](../how-to/back-up-and-restore-a-section.md): before a risky change.
 - [Back up and roll back a whole volume](../how-to/back-up-and-roll-back-a-volume.md): before a big rebuild.
+- [Copy or move a volume](../how-to/copy-or-move-a-volume.md): keep file times so nothing rebuilds.
 - [Re-run a build after a change](../how-to/re-run-a-build-after-a-change.md): change one input and let Nornir rebuild what depends on it.
 - [Lock and no-delete pipelines](../reference/nornir-locks-and-no-delete.md): protect outputs from a re-run.
 - [Adopt an old Viking-layout volume](../how-to/adopt-an-old-viking-volume.md): bring a volume made before Nornir's

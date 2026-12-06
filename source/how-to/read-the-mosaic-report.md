@@ -121,9 +121,8 @@ For each one, open its **Translate Report** link (`Translated_Prune_TranslateRep
 | `<n> overlaps along <k> line(s) do not match although both of their tiles match the tiles around them, ...` | A row or column of tiles is shifted against its neighbours. |
 | `A group of <n> tiles overlaps no other tile, so only its stage position placed it and nothing can check it.` | Nothing in the images confirms where that group sits. |
 
-Look at the join in the assembled image. If it is wrong, fix it with a manual offset; the file format is in
-[Translate report and manual offsets](https://nornir.github.io/guides/tem_scripts.html#translate-report-and-manual-offsets)
-(Nornir site).
+Look at the join in the assembled image. If it is wrong, fix it with a manual offset:
+[Fix a section's tile placement with manual offsets](fix-tile-placement-with-manual-offsets.md).
 
 ## Decide what to fix
 
