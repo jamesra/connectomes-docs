@@ -6,15 +6,30 @@ page-kind: landing
 
 For people who build volumes with Nornir and run the servers.
 
-1. [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md): the pipeline from tiles to volume.
-2. [Architecture: context and containers](../explanation/architecture/index.md): what runs where.
-3. [Get started with Nornir](../how-to/get-started-with-nornir.md) and [build a volume](../how-to/build-a-volume.md):
+   PC in about 20 minutes.
+1. [Nornir](../explanation/nornir.md) and [how Nornir builds a volume](../explanation/nornir-tem-pipeline.md): what
+   it is, and the pipeline from tiles to volume.
+3. [How a volume folder is organised](../explanation/nornir-volume-structure.md): where each build output lands.
+4. [Architecture: context and containers](../explanation/architecture/index.md): what runs where.
+5. [Get started with Nornir](../how-to/get-started-with-nornir.md) and [build a volume](../how-to/build-a-volume.md):
    install Nornir and run a build.
-4. [Set up the server hosts](../how-to/set-up-server-hosts.md) and
+6. [Run the TEM scripts](../how-to/run-the-tem-scripts.md): `TEMImport`, `TEMBuild` and `TEMAlign`, and what to do
+   when one stops.
+7. [Alignment theory](../explanation/alignment-theory.md) and
+   [correct a registration in Pyre](../how-to/correct-a-registration-in-pyre.md): why the order matters, and how to fix
+   a pair of sections that registered wrongly.
+8. [Run the build appliance](../how-to/run-the-build-appliance.md) and
+   [watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): build in the container and follow
+   progress.
+9. [Set up the server hosts](../how-to/set-up-server-hosts.md) and
    [deploy and update stacks](../how-to/deploy-and-update-stacks.md): run the servers.
-5. [Ports and remote access](../reference/ports-and-remote-access.md): open the right ports.
-6. [Accounts and tokens](../how-to/accounts-and-tokens.md): set up the service accounts, secrets and tokens.
-7. [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md).
-8. [What lives where](../reference/what-lives-where.md): find a topic's page.
-9. [Glossary](../reference/glossary.md).
-10. [Nornir reference](https://nornir.github.io/): pipelines, packages and settings.
+10. [Host layout](../reference/host-layout.md) and [stack commands](../reference/stack-commands.md): the folders on a
+    host and every `stack.ps1` option.
+11. [Ports and remote access](../reference/ports-and-remote-access.md): open the right ports.
+12. [Accounts and tokens](../how-to/accounts-and-tokens.md): set up the service accounts, secrets and tokens.
+13. [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md).
+14. [Migrate from the old Docker layout](../how-to/migrate-from-the-old-docker-layout.md): only for a host that
+    predates `stack.ps1`.
+15. [What lives where](../reference/what-lives-where.md): find a topic's page.
+16. [Glossary](../reference/glossary.md).
+17. [Nornir reference](https://nornir.github.io/): pipelines, packages and settings.

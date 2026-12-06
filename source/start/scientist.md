@@ -9,18 +9,25 @@ For biologists and analysts who use the volumes and traced cells to answer quest
 1. [From tissue to circuit](../explanation/tissue-to-circuit.md): how tissue becomes a traced circuit.
 2. [Glossary](../reference/glossary.md): terms used on every page.
 3. [Example volumes](../reference/example-volumes.md): the volumes the documentation uses.
-4. [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md): what each step does to the tissue images.
+4. [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md): what each step does to the tissue images;
+   [alignment theory](../explanation/alignment-theory.md) shows how a leftover error looks when you trace.
 5. [Install Viking](../how-to/install-viking.md) and [your first Viking session](../tutorials/first-viking-session.md):
    open RC1 without an account and follow one cell to its synapses.
-6. [Connect to a volume](../how-to/connect-to-a-volume.md): sign in and open the volume you need.
-7. [Annotation data model](../explanation/annotation-data-model.md): structures, locations and links, and what
+6. [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
+   each action.
+7. [Recognise structures in the tissue](../explanation/recognise-structures.md): what synapses, gap junctions and
+   the common structure types look like in the image.
+8. [Connect to a volume](../how-to/connect-to-a-volume.md): sign in and open the volume you need.
+9. [Annotation data model](../explanation/annotation-data-model.md): structures, locations and links, and what
    they mean in the tissue.
-8. [Find a cell](../how-to/find-a-cell.md) and [share a location](../how-to/share-a-location.md): go to a cell by
-   its number and send a collaborator to a spot.
-9. [View molecular channels](../how-to/view-molecular-channels.md): see the CMP light-microscopy channels over the electron micrographs.
-10. [Export annotations](../how-to/export-annotations.md): a cell's synapses and gap junctions as CSV.
-11. [Make figures from a volume](../how-to/capture-images-and-frames.md): images for a paper, with their scale and
+10. [Find a cell](../how-to/find-a-cell.md) and [share a location](../how-to/share-a-location.md): go to a cell by
+    its number and send a collaborator to a spot.
+11. [View molecular channels](../how-to/view-molecular-channels.md): see the CMP light-microscopy channels over the electron micrographs.
+12. [Export annotations](../how-to/export-annotations.md): a cell's synapses and gap junctions as CSV.
+13. [Annotation records](../reference/annotation-records.md): the fields of each record in an export or OData query.
+14. [Make figures from a volume](../how-to/capture-images-and-frames.md): images for a paper, with their scale and
     citation.
-12. [Analyse a cell's network](../tutorials/analyze-a-cell-network.md): from one cell to its partners and a network you can analyse.
-13. [Structure types and links](../reference/structure-types-and-links.md): which structure types exist and how
+15. [Analyse a cell's network](../tutorials/analyze-a-cell-network.md): from one cell to its partners and a network
+    you can analyse, with cell 410 to explore.
+16. [Structure types and links](../reference/structure-types-and-links.md): which structure types exist and how
     they connect.

@@ -10,14 +10,20 @@ For people who trace cells, synapses and gap junctions in Viking.
 2. [Your first Viking session](../tutorials/first-viking-session.md): open RC1 without an account and follow one
    cell to its synapses.
 3. [From tissue to circuit](../explanation/tissue-to-circuit.md): what you are tracing and why.
-4. [Glossary](../reference/glossary.md): terms used in Viking.
-5. [Connect to a volume](../how-to/connect-to-a-volume.md): sign in with your account and open a volume.
-6. [Find a cell](../how-to/find-a-cell.md) and [share a location](../how-to/share-a-location.md): go to a cell by
+4. [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
+   each action.
+5. [Recognise structures in the tissue](../explanation/recognise-structures.md): what each structure type looks like
+   and what you mark.
+6. [Glossary](../reference/glossary.md): terms used in Viking.
+7. [Connect to a volume](../how-to/connect-to-a-volume.md): sign in with your account and open a volume.
+8. [Find a cell](../how-to/find-a-cell.md) and [share a location](../how-to/share-a-location.md): go to a cell by
    its number and send others to a spot.
-7. [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
-8. [Structure types and links](../reference/structure-types-and-links.md): which types may link to which.
-9. [Answer review questions](../how-to/answer-review-questions.md): the review site's questions.
-10. [Keyboard shortcuts](../reference/viking/client/shortcuts.md) and
+9. [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
+10. [Structure types and links](../reference/structure-types-and-links.md): which types may link to which.
+11. [Answer review questions](../how-to/answer-review-questions.md): the review site's questions.
+12. [Make figures from a volume](../how-to/capture-images-and-frames.md): save images with a scale bar for a paper or
+    talk.
+13. [Keyboard shortcuts](../reference/viking/client/shortcuts.md) and
     [Viking error messages](../reference/viking-error-messages.md).
-11. [Example volumes](../reference/example-volumes.md): the volumes you can open.
-12. [Viking reference](../reference/viking/index.md): the tracing tools and the change log.
+14. [Example volumes](../reference/example-volumes.md): the volumes you can open.
+15. [Viking reference](../reference/viking/index.md): the tracing tools and the change log.
