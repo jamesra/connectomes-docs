@@ -116,7 +116,8 @@ numbered items below:
     cause and fix in a troubleshooting table; unclear messages become usability proposals.
 16. **Root files browsers and crawlers ask for** (from the first 404 summary, 2026-12-05): `favicon.ico` (scripted
     from a site icon; `html_favicon`), `sitemap.xml` (sphinx-sitemap, once robots.txt allows indexing), and
-    `/.well-known/security.txt` (needs a contact address: decision for James).
+    `/.well-known/security.txt` (done 2026-12-05, James #138: GitHub private vulnerability report on Viking;
+    renew its `Expires:` before 2027-12-05 in a weekly audit).
     **Indexing** (James, 2026-12-05: "Not until you consider the site complete. Wait a few days"): robots.txt keeps
     `Disallow: /` until the backlog is done and the site has been stable a few days; then switch to `Allow: /` with
     the sitemap and tell James.
