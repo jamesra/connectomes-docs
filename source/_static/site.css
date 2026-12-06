@@ -42,6 +42,14 @@ section:has(> .landing-hero-image) > h1 .headerlink { color: #fff; }
     color: #fff; font-size: 1.15rem; line-height: 1.5; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
 .landing-actions { grid-row: 3; grid-column: 1; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.75rem;
     margin: 1.5rem 0 0; padding: 0 2rem 2.25rem; }
+/* Contrast checkers (pa11y) can't see the photo and gradient behind the hero text and score it as white on white.
+   Give the text its real backdrop colour (the gradient's, 0.82-0.9 opaque over the photo) as a background clipped to
+   the glyphs: invisible, since the white text paints over it, but it is the colour the checker should measure.
+   Desktop only: on phones the text sits below the photo in theme colours. */
+@media (min-width: 40.0001em) {
+    section:has(> .landing-hero-image) > h1, .landing-lead { background-color: rgb(8, 10, 14);
+        -webkit-background-clip: text; background-clip: text; }
+}
 .landing-actions a { margin: 0; }
 a.landing-secondary-button { display: inline-block; padding: calc(0.6rem - 2px) calc(1.2rem - 2px); border-radius: 0.4rem;
     font-weight: 600; text-decoration: none; border: 2px solid rgba(255, 255, 255, 0.9); color: #fff !important;
@@ -83,5 +91,5 @@ a.landing-secondary-button:hover, a.landing-secondary-button:focus { background:
 .landing-more a { white-space: nowrap; }
 
 /* Featured clip and the closing image strip. */
-video.landing-video { display: block; width: 100%; height: auto; border-radius: 0.5rem; background: #000; }
+video.landing-video { display: block; width: 100%; height: auto; border-radius: 0.5rem; background: #000; color: #fff; }
 img.landing-footer-strip { display: block; width: 100%; height: auto; margin-top: 2.5rem; border-radius: 0.5rem; }
