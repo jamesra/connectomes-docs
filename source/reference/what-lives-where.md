@@ -189,6 +189,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Duende licence key | [Set up and check the Duende licence key](../how-to/set-up-and-check-the-duende-licence-key.md) | new |
 | Change-data-capture job and transaction log | [Watch the CDC job and transaction log](../how-to/watch-the-change-data-capture-job-and-transaction-log.md) | new; untested |
 | Workstation certificates to viking-certs | [Move a workstation service to viking-certs](../how-to/move-a-workstation-service-to-viking-certs.md) | new; untested |
+| Registered vs corrected positions in exports | [Corrected positions in exports](../explanation/corrected-positions-in-exports.md) | new |
+| Viking image cache | [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md) | new |
+| Per-section mosaic, channels, references and contrast | [Make one section look different](../how-to/make-one-section-look-different.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |

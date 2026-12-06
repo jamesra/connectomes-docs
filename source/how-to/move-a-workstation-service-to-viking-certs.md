@@ -52,7 +52,10 @@ foreach ($r in 'annotation-gallery','segmentation','section-correction','identit
 ```
 
 Write down every name on the `Domains:` lines. The gallery's are not the `viking-certs` defaults (it uses
-`tem.gallery.<domain>`, not `gallery-tem.<domain>`), so list the names explicitly in step 2.
+`tem.gallery.<domain>`, not `gallery-tem.<domain>`). The stack defaults are one level deep on purpose, so one
+`*.<domain>` wildcard covers them; the workstation's two-level names are not covered. Either set
+`VIKING_HOSTNAME_TEM_GALLERY` and `VIKING_HOSTNAME_SEM_GALLERY` to the workstation's names (DNS-01 issues them
+explicitly), or rename the sites.
 
 ## 2. Start viking-certs on the workstation (once)
 
@@ -131,8 +134,10 @@ Identity, `docker-build.ps1` in Sam2Trainer `docker\` for the gallery).
 
 ```{warning}
 Identity signs its tokens with this certificate's key and wraps its data-protection key ring with it. A new key, as
-at every renewal, can sign everyone out and log `Deleting IdentityServer signing key <kid> ...`. Move Identity at a
-quiet time and tell annotators they may have to sign in again.
+at every renewal, signs everyone out, makes Identity delete its automatic signing keys at start-up
+(`Deleting IdentityServer signing key <kid> ...`), and makes access tokens signed with the old key fail once
+services refresh their key list. This follows from the code; it has not been tested live. Move Identity at a quiet
+time and tell annotators they will have to sign in again.
 ```
 
 ## 4. Check the service serves the new certificate

@@ -51,6 +51,8 @@ not need to program.
 - [Annotation records](../reference/annotation-records.md): the fields of each record in an export or OData query.
 - [Structure types and links](../reference/structure-types-and-links.md): which structure types exist and how they
   connect.
+- [Corrected positions in exports](../explanation/corrected-positions-in-exports.md): registered or corrected
+  positions, and which to use.
 
 ## Analyse a cell class
 

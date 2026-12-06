@@ -43,6 +43,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Change channels and contrast while tracing](../how-to/change-channels-and-contrast-while-tracing.md): see the
   tissue more clearly.
 - [Example volumes](../reference/example-volumes.md): the volumes you can open.
+- [Make one section look different](../how-to/make-one-section-look-different.md): its own mosaic, channels,
+  neighbours or contrast.
 
 ## When a section looks wrong
 
@@ -53,6 +55,7 @@ For people who trace cells, synapses and gap junctions in Viking.
   sections line up.
 - [Choose the volume transform](../how-to/choose-the-volume-transform.md): see sections registered, rigid, or
   unregistered.
+- [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md): when tiles look stale after a rebuild.
 - [Section corrections for annotators](../explanation/section-corrections-for-annotators.md): what the
   **Corrections:** item in the status bar means.
 
