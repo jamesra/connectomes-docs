@@ -1,0 +1,59 @@
+---
+page-kind: landing
+---
+
+# Start here: build volumes with Nornir
+
+For people who turn microscope tiles into an aligned volume with Nornir. Running the servers that publish a volume
+is on [Run the servers](operator-servers.md).
+
+## First steps
+
+1. [Nornir](../explanation/nornir.md): what it is and which packages it has.
+2. [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md): the pipeline from tiles to volume, and what
+   each step does to the tissue images.
+3. [How a volume folder is organised](../explanation/nornir-volume-structure.md): where each build output lands.
+4. [Get started with Nornir](../how-to/get-started-with-nornir.md): install Nornir.
+5. [Build a volume](../how-to/build-a-volume.md): run a build from tiles to volume.
+6. [Run the TEM scripts](../how-to/run-the-tem-scripts.md): `TEMImport`, `TEMBuild` and `TEMAlign`, and what to do
+   when one stops.
+7. [Run the build appliance](../how-to/run-the-build-appliance.md): build in the container.
+
+## Plan and follow a build
+
+- [Disk space and run time for a volume](../reference/volume-disk-space-and-run-time.md): what a build needs.
+- [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): follow progress.
+- [Nornir build messages](../reference/nornir-build-messages.md): what each log message means.
+- [Change a NAS address or SMB encryption](../how-to/change-a-nas-address-or-smb-encryption.md): on a build host.
+
+## When a section is bad
+
+- [Read the mosaic report](../how-to/read-the-mosaic-report.md): decide what to fix.
+- [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md): keep bad sections out of
+  the chain.
+- [Change the contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md): for a few sections.
+- [Compute code histograms for older crushed volumes](../how-to/compute-code-histograms-for-older-crushed-volumes.md):
+  add the histogram and display range to volumes imported before Nornir kept them.
+- [Replace a section's mosaic](../how-to/replace-a-section-mosaic.md): move annotations with a new mosaic.
+
+## When a registration is wrong
+
+- [Alignment theory](../explanation/alignment-theory.md): why the order matters.
+- [Correct a registration in Pyre](../how-to/correct-a-registration-in-pyre.md): fix a pair of sections that
+  registered wrongly.
+- [Update volume positions](../how-to/update-volume-positions.md): after registration work.
+
+## Rebuild an annotated volume safely
+
+- [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md): read
+  this first.
+- [Back up and restore one section](../how-to/back-up-and-restore-a-section.md): before a risky change.
+- [Back up and roll back a whole volume](../how-to/back-up-and-roll-back-a-volume.md): before a big rebuild.
+- [Re-run a build after a change](../how-to/re-run-a-build-after-a-change.md): change one input and let Nornir rebuild what depends on it.
+- [Lock and no-delete pipelines](../reference/nornir-locks-and-no-delete.md): protect outputs from a re-run.
+- [Adopt an old Viking-layout volume](../how-to/adopt-an-old-viking-volume.md): bring a volume made before Nornir's
+  VolumeData.xml under Nornir.
+
+## Look it up
+
+- [Nornir reference](https://nornir.github.io/): pipelines, packages and settings.

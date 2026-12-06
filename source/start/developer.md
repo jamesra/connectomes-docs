@@ -6,29 +6,61 @@ page-kind: landing
 
 For people who change Nornir, Viking or the servers, and for agents working in the repositories.
 
+## First steps
+
 1. [From tissue to circuit](../explanation/tissue-to-circuit.md): the scientific goal your changes serve.
 2. [Architecture: context and containers](../explanation/architecture/index.md): the systems and how they connect.
-3. [Nornir](../explanation/nornir.md) and [how Nornir builds a volume](../explanation/nornir-tem-pipeline.md): the
-   packages and the processing pipeline.
-4. [How a volume folder is organised](../explanation/nornir-volume-structure.md) and
-   [annotation records](../reference/annotation-records.md): the on-disk and database shapes your code reads.
-5. [Nornir programmer shell](../how-to/nornir-programmer-shell.md) and
-   [the Cursor worker](../how-to/run-the-cursor-worker.md): set up a dev environment.
-6. [Build and test the tools from source](../how-to/build-and-test-from-source.md): clone each repository on its
+3. [What lives where](../reference/what-lives-where.md): which docs belong on this site and which stay in each
+   repository.
+4. [Build and test the tools from source](../how-to/build-and-test-from-source.md): clone each repository on its
    branch, build and test.
-7. [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md): protos, database schema, OData,
-   client mirror. [Add a structure type or an annotation field](../how-to/add-a-structure-type-or-annotation-field.md),
-   [write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md) and
-   [run the servers locally](../how-to/run-the-servers-locally.md),
-   [run client code against the local test stack](../how-to/run-client-code-against-the-local-test-stack.md),
-   [add a gRPC call end to end](../how-to/add-a-grpc-call.md) and [debug the IIS services](../how-to/debug-the-iis-services.md);
-   [debug the Identity server locally](../how-to/debug-the-identity-server-locally.md) and
-   [how the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md);
-   [add an EF Core migration to Identity](../how-to/add-an-identity-migration.md) and
-   [run the WCF annotation server locally](../how-to/run-the-wcf-annotation-server-locally.md).
-8. [Add or change a page on this site](../how-to/contribute-to-this-site.md).
-9. [What lives where](../reference/what-lives-where.md): which docs belong on this site and which stay in each repository.
-10. [Glossary](../reference/glossary.md) and [example volumes](../reference/example-volumes.md).
-11. [Ports and remote access](../reference/ports-and-remote-access.md) and [accounts and tokens](../how-to/accounts-and-tokens.md).
-12. Code-level documentation: [Nornir](https://nornir.github.io/), [Viking reference](../reference/viking/index.md)
-   (written in the Viking repository and copied here at each build).
+5. [Run the servers locally](../how-to/run-the-servers-locally.md): a local stack to test against.
+6. [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md): protos, database schema, OData,
+   client mirror.
+7. [Add or change a page on this site](../how-to/contribute-to-this-site.md): document what you changed.
+
+## Understand the systems
+
+- [Nornir](../explanation/nornir.md): the packages.
+- [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md): the processing pipeline.
+- [How a volume folder is organised](../explanation/nornir-volume-structure.md): the on-disk shape your code reads.
+- [Annotation records](../reference/annotation-records.md): the database shape your code reads.
+- [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md): where the IIS services
+  run and how they get there.
+
+## Set up a dev environment
+
+- [Nornir programmer shell](../how-to/nornir-programmer-shell.md): a Linux container with your checkout, test data and a
+  GPU.
+- [The Cursor worker](../how-to/run-the-cursor-worker.md): Cursor's self-hosted cloud agent for Nornir.
+
+## Change Nornir
+
+- [Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md): add a step to the pipeline.
+
+## Change Viking and the servers
+
+- [Add a structure type or an annotation field](../how-to/add-a-structure-type-or-annotation-field.md): every place
+  a new type or field must go.
+- [Add a gRPC call end to end](../how-to/add-a-grpc-call.md): proto, server and client.
+- [Run client code against the local test stack](../how-to/run-client-code-against-the-local-test-stack.md): point
+  a client at your local servers.
+- [Run the WCF annotation server locally](../how-to/run-the-wcf-annotation-server-locally.md): a Debug build in
+  IIS Express on the local test database.
+- [Debug the IIS services](../how-to/debug-the-iis-services.md): run and debug the export and OData services.
+
+## Change the Identity server
+
+- [Debug the Identity server locally](../how-to/debug-the-identity-server-locally.md): run it under a debugger.
+- [Add an EF Core migration to Identity](../how-to/add-an-identity-migration.md): change its database schema.
+- [Upgrade Duende IdentityServer](../how-to/upgrade-duende-identityserver.md): move to a new IdentityServer
+  release.
+
+## Look it up
+
+- [Glossary](../reference/glossary.md): terms used across the site.
+- [Example volumes](../reference/example-volumes.md): the volumes examples may use.
+- [Ports and remote access](../reference/ports-and-remote-access.md): which service listens where.
+- [Accounts and tokens](../how-to/accounts-and-tokens.md): the service accounts, secrets and tokens.
+- [Nornir code reference](https://nornir.github.io/): pipelines, packages and settings.
+- [Viking reference](../reference/viking/index.md): written in the Viking repository and copied here at each build.

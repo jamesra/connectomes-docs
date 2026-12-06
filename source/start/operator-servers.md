@@ -1,0 +1,65 @@
+---
+page-kind: landing
+---
+
+# Start here: run the servers
+
+For people who run the hosts and services that publish volumes to Viking. Building the volumes is on
+[Build volumes with Nornir](operator-nornir.md).
+
+## First steps
+
+1. [Architecture: context and containers](../explanation/architecture/index.md): what runs where.
+2. [Host layout](../reference/host-layout.md): the folders on a host.
+3. [Set up the server hosts](../how-to/set-up-server-hosts.md): prepare a host from a bare OS.
+4. [Ports and remote access](../reference/ports-and-remote-access.md): open the right ports.
+5. [Accounts and tokens](../how-to/accounts-and-tokens.md): set up the service accounts, secrets and tokens.
+6. [Deploy and update stacks](../how-to/deploy-and-update-stacks.md): start the servers.
+7. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md): publish a volume.
+8. [Check the services each day](../how-to/check-the-services-each-day.md): the daily health check.
+
+## Update the services
+
+- [Stack commands](../reference/stack-commands.md): every `stack.ps1` option.
+- [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md): record the
+  exact image each host runs.
+- [Roll back an image](../how-to/roll-back-an-image.md): when an update goes wrong.
+- [Apply a security fix to a container image](../how-to/apply-a-security-fix-to-a-container-image.md): when an
+  advisory names software in a server container.
+- [Patch the OS, Docker or NVIDIA driver](../how-to/patch-a-host.md): update the host under the containers.
+
+## Identity, users and certificates
+
+- [Manage users and permissions](../how-to/manage-users-and-permissions.md): who may open and edit each volume.
+- [Update the Identity server safely](../how-to/update-the-identity-server-safely.md): deploy a new Identity build.
+- [Renew the Identity certificate](../how-to/renew-the-identity-certificate.md): keep sign-in working.
+- [Rotate the Cloudflare token and the Let's Encrypt account](../how-to/rotate-the-cloudflare-token-and-lets-encrypt-account.md):
+  replace the credentials certificate renewal uses.
+- [Rotate a secret](../how-to/rotate-a-secret.md): replace any other secret or token.
+
+## Segmentation and section correction
+
+- [Operate the segmentation server](../how-to/operate-the-segmentation-server.md): run the models Viking calls.
+- [Operate the section-correction service](../how-to/operate-the-section-correction-service.md): see when each
+  volume's correction maps were built, and rebuild them.
+- [Export a training set](../how-to/export-a-training-set.md): image crops and masks from traced
+  outlines.
+- [Train a segmentation model](../how-to/train-a-segmentation-model.md): fine-tune on a training set.
+- [Review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md): check a model's
+  output.
+
+## Back up and restore data
+
+- [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.
+- [Test a restore](../how-to/test-a-restore.md): prove the backups work.
+- [Restore one volume's annotation database](../how-to/restore-a-volume-annotation-database.md): after a bad edit.
+- [Recover annotation history from change data capture](../how-to/recover-annotation-history-from-change-data-capture.md):
+  read an edit's history; the database owner runs it.
+
+## When a host fails
+
+- [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md): symptoms, causes and fixes.
+- [Free disk space on a host](../how-to/free-disk-space-on-a-host.md): when a disk fills.
+- [Recover a host after a reboot or power cut](../how-to/recover-a-host-after-a-reboot.md): bring the services back.
+- [Migrate from the old Docker layout](../how-to/migrate-from-the-old-docker-layout.md): only for a host that
+  predates `stack.ps1`.
