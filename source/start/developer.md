@@ -12,4 +12,5 @@ For people who change Nornir, Viking or the servers, and for agents working in t
 4. [What lives where](../reference/what-lives-where.md): which docs belong on this site and which stay in each repository.
 5. [Glossary](../reference/glossary.md) and [example volumes](../reference/example-volumes.md).
 6. [Ports and remote access](../reference/ports-and-remote-access.md) and [accounts and tokens](../how-to/accounts-and-tokens.md).
-7. Code-level documentation: [Nornir](https://nornir.github.io/), [Viking](https://github.com/jamesra/Viking/tree/dev/Documentation/source).
+7. Code-level documentation: [Nornir](https://nornir.github.io/), [Viking reference](../reference/viking/index.md)
+   (written in the Viking repository and copied here at each build).

@@ -10,5 +10,15 @@ For biologists and analysts who use the volumes and traced cells to answer quest
 2. [Glossary](../reference/glossary.md): terms used on every page.
 3. [Example volumes](../reference/example-volumes.md): the volumes the documentation uses.
 4. [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md): what each step does to the tissue images.
-5. [Viking documentation](https://github.com/jamesra/Viking/tree/dev/Documentation/source): view and export annotations.
-6. [Accounts and tokens](../how-to/accounts-and-tokens.md): get access to a volume.
+5. [Install Viking](../how-to/install-viking.md) and [your first Viking session](../tutorials/first-viking-session.md):
+   open RC1 without an account and follow one cell to its synapses.
+6. [Connect to a volume](../how-to/connect-to-a-volume.md): sign in and open the volume you need.
+7. [Annotation data model](../explanation/annotation-data-model.md): structures, locations and links, and what
+   they mean in the tissue.
+8. [Find a cell](../how-to/find-a-cell.md) and [share a location](../how-to/share-a-location.md): go to a cell by
+   its number and send a collaborator to a spot.
+9. View molecular channels (page in progress): see the CMP light-microscopy channels over the electron micrographs.
+10. [Export annotations](../how-to/export-annotations.md): a cell's synapses and gap junctions as CSV.
+11. Analyse a cell's network (tutorial in progress): from one cell to its partners and a network you can analyse.
+12. [Structure types and links](../reference/structure-types-and-links.md): which structure types exist and how
+    they connect.

@@ -1,0 +1,151 @@
+---
+page-kind: how-to
+sources:
+  - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs
+  - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/GoToLocationForm.cs
+  - Viking-Net4.8:Clients/Viking/NGVV/Util/Util.cs
+  - Viking-Net4.8:Clients/Viking/NGVV/VikingDeepLinkParser.cs
+  - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/VikingMain.cs
+  - Viking-Net4.8:Clients/Viking/Viking/Program.cs
+  - Viking-Net4.8:Clients/Viking/Viking/VikingProtocolRegistration.cs
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs
+  - Viking-Net4.8:Clients/Viking/LocalBookmarks/**
+  - Viking-Net4.8:VikingChangelog.md
+  - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/VikingLaunchController.cs
+  - Viking:Servers/IdentityServer/Viking.Identity.Server.Extensions/Services/VikingLaunchCodeService.cs
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/Locations (location 5520 of cell 180)"
+---
+
+# Share a location in a volume
+
+How to send a collaborator to the spot you are looking at in a volume: as a position they paste into Viking, as a
+{term}`location` number, as bookmarks, or as a link that opens Viking there.
+
+Positions and location numbers belong to one {term}`volume`. Say which volume (for example RC1) every time you share
+one; your collaborator must open the same volume ([Connect to a volume](connect-to-a-volume.md)).
+
+| Method | Best for | Needs |
+|---|---|---|
+| Copy the position (Ctrl+C, then Ctrl+G) | One spot, sent in chat or email | Any Viking release |
+| Location number (F12) | An annotated spot: a synapse, a gap junction, a point on a cell | Any Viking release |
+| Bookmarks (Export XML) | A list of spots with names and comments | Any release; **Open File...** as a separate list needs 1.2.64 or later |
+| `viking://` link | One click from the chat to the spot | Viking 1.2.64 or later on the receiving PC |
+
+## Copy the position you are looking at
+
+1. Point the mouse at the spot in the viewer. The status bar shows the position under the mouse.
+2. Press **Ctrl+C**. Viking copies the position as text, for example:
+
+   ```text
+   X: 64047.3	Y: 51000.9	Z: 3	DS: 2.00
+   ```
+
+   X and Y are in {term}`volume space`, Z is the {term}`section` number, and DS is the zoom ({term}`downsample`).
+3. Paste the text into your message, with the volume name.
+
+To open a position someone sent you:
+
+1. Copy their text (all four numbers, in order).
+2. In Viking, press **Ctrl+G**, or choose **Commands → Go To Location**. The **Go to location** box opens with X, Y, Z
+   and Downsample.
+3. Press **Ctrl+V** in the box. Viking fills the four fields from the pasted text, in order; labels such as `X:` are
+   ignored.
+4. Click **Go!**.
+
+## Share a location number
+
+Every annotation point has a location number. It is the most exact way to point at a synapse or gap junction, because
+the number follows the annotation if it is moved.
+
+1. Right-click the annotation and choose **Copy Location ID: {number}**. Viking copies the number.
+2. Send the number and the volume name.
+
+To open it: press **F12**, or choose **Annotation → Goto Location**. Type the number in the **Enter Location ID** box
+and press Enter or click **Go** ([Find a cell](find-a-cell.md) covers the same box for structures).
+
+## Keep and share bookmarks
+
+Bookmarks are named, saved positions, kept per volume on your PC. They are listed on the **Bookmarks** tab next to the
+**Sections** tab, and drawn in the viewer as stars.
+
+Make a bookmark:
+
+1. On the **Bookmarks** tab, right-click empty space (or a folder) and choose **Place Bookmark...**.
+2. Click the spot in the viewer. Viking saves a bookmark named after its position, for example `X:64047 Y:51001 Z:3`.
+3. To rename it or add a note, right-click it and choose **Properties...**; edit **Name** and **Comment**.
+
+Organise them: right-click empty space and choose **New Folder**, or right-click a folder and choose **New
+Folder...**. Double-click a bookmark to go to it. **Bookmarks → Hide Bookmarks** hides the stars in the viewer.
+
+Send bookmarks to a collaborator:
+
+1. Right-click the folder to share and choose **Export → XML...**. Save the file.
+2. Send the file, with the volume name.
+
+Open bookmarks someone sent you (Viking 1.2.64 or later):
+
+1. On the **Bookmarks** tab, right-click empty space and choose **Open File...**, or drag the `.xml` file onto the
+   tab.
+2. The file appears as its own list. Viking saves changes to that list back into that file, not into your own
+   bookmarks. To stop showing it, right-click its top folder and choose **Remove**; the file is not deleted.
+
+To copy someone's bookmarks into your own list instead, right-click one of your folders and choose **Import into
+folder...**.
+
+**Export → HTML...** writes a web page listing each bookmark's name, position and comment. Its links point at an old
+Viking installer address and do not open current Viking; copy the position under each name instead.
+
+## Send a link that opens Viking
+
+Viking registers the `viking://` link type for your Windows account each time it starts. A link has this form:
+
+```text
+viking://open?volumeName=RC1&location=5520
+viking://open?volumeName=RC1&location=64047,51001,3,2
+```
+
+- `volumeName` is the volume's name as listed in Viking's **Select Volume** page.
+- `location` is a location number, or `X,Y,Z` with an optional fourth number for the downsample. Use whole numbers:
+  a comma inside a number breaks the list. A location number wins over coordinates.
+
+Location 5520 is a point on cell 180 in RC1, on section 3.
+
+To open a link: paste it into the Windows **Run** box (**Win+R**) or a browser's address bar and allow it to open
+Viking. Chat apps and email programs may not make `viking://` text clickable.
+
+What happens:
+
+- Viking already has that volume open: the open Viking goes to the spot.
+- Otherwise: a new Viking starts with the volume chosen. Sign in (or click **Anonymous** for a public volume such as
+  RC1), and Viking opens the volume at the spot.
+
+**Viking Test** registers `viking-test://` instead, so it never takes over links meant for Viking. Write
+`viking-test://open?...` to open a spot in Viking Test.
+
+### From the Identity website
+
+The Identity website (where you manage your account) has an **Open in Viking** button on each volume's page. It signs
+you in through the website and opens Viking on that volume without the login window. A volume with several copies
+under one name, such as RC1, opens in the Viking that has that exact copy open (Viking 1.2.147 or later).
+
+The same route can carry a spot. Add this path to the Identity website's address:
+
+```text
+/VikingLaunch/CreateCode?volumeName=RC1&location=5520
+```
+
+The collaborator needs an account on the Identity website with access to the volume; the website asks them to sign in
+first.
+
+## Troubleshooting
+
+| What you see | Cause | Fix |
+|---|---|---|
+| **Goto Location** box: `Location ID {number} was not found in volume {volume}.` and `Structure and Location IDs are numbered per volume.` | The number belongs to another volume, or the annotation was deleted. | Open the volume it came from. Ask the sender which volume they meant. |
+| **Goto Location** box: `Location ID {number} could not be loaded in volume {volume} because the annotation service denied access.` | Your account (or Anonymous) may not read this volume's annotations. | Sign in with an account that has access, or ask for access. |
+| Login window: `The launch link could not be used ({reason}); please sign in.` | An **Open in Viking** link's one-use code expired (it lasts 5 minutes), was already used, or the Identity server could not be reached. | Sign in in that window; Viking still opens the volume. Click **Open in Viking** again for a fresh code. |
+| **Go** stays disabled in the **Enter Location ID** box | The number is not in the open volume. | Check the volume and the number. |
+| Clicking or running a `viking://` link does nothing, or Windows asks which app to use | Viking is not installed for this Windows account, or has not started since it was installed. | Install Viking ([Install Viking](install-viking.md)) and start it once. |
+| A link opens Viking but the view stays at the volume's default place | The coordinates are not three numbers (for example a decimal comma split them), or the link uses the Ctrl+C text. | Write `location=X,Y,Z` with whole numbers, or use a location number. |
+| A bookmark HTML page's links do not open Viking | The HTML export still writes the old installer address. | Use the positions in the page with Ctrl+G, or send the XML export. |

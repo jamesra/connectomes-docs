@@ -63,6 +63,22 @@ numbered items below:
 - F. **What's new in Viking** (reference): the user changelog published, linked from Help > Change Log.
 - G. **Structure types and allowed links** (reference): which types may link to which (users hit refusals).
 
+**Next, from the coverage audit** (2026-12-05):
+
+- H. **Annotation data model** (explanation): structures, locations, links and what each means in the tissue.
+- I. **View the CMP channels** (how-to): show the light-microscopy molecular channels over the EM in Viking.
+- J. **Analyse a cell's network** (tutorial): from one cell to its partners and a network file you can analyse.
+- K. **Share a location** (how-to): Ctrl+C / Ctrl+G positions, location numbers, bookmarks, `viking://` links.
+- L. **Capture images and frames** (how-to): blocked until we know which released build has working Export Frames and
+  Export Tiles.
+- M. **Accuracy, limits and citing** (explanation): blocked on James's wording.
+- N. **Segmentation assist** (explanation): blocked on the Sam2Trainer owner's current model and metrics.
+- O. **CMP and light-microscopy path** (explanation): blocked on CMP test data from Nornir: General.
+- P. **Trace a cell and mark a synapse** (how-to; = item 7): blocked on a write-capable demo volume.
+- Q. **Pulled Viking stubs** (`deployment/accounts_and_tokens.rst`, `ports_and_remote_access.rst`):
+  `pull_reference.py` already marks them orphan and drops them from the toctrees, but Viking dev
+  `deployment/index.rst` still links to them; ask Viking to link the umbrella pages and delete the stubs.
+
 1. **Glossary** (reference): section, tile, mosaic, transform, `.stos`, volume, downsample, structure, location,
    location link, synapse, gap junction, CMP, annotation, StosGroup. One or two lines each, defined once; pages link
    terms to it. Each entry also lists what peer tools call the same thing ("Also called": CATMAID, webKnossos,

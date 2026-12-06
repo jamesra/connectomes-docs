@@ -26,8 +26,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Topic | Site | Path |
 |---|---|---|
 | Nornir concepts | Nornir | `concepts.rst` |
-| Viking overview and install | Viking | `index.rst` |
-| Viking server architecture | umbrella (pulled from Viking dev) | `Documentation/source/server/architecture.rst`, [page](viking/server/server/architecture.rst) |
+| Viking overview | Viking | `index.rst` (its install section is superseded by [Install Viking](../how-to/install-viking.md)) || Viking server architecture | umbrella (pulled from Viking dev) | `Documentation/source/server/architecture.rst`, [page](viking/server/server/architecture.rst) |
 | Viking client architecture | Viking-Net4.8 | `Documentation/source/Client/architecture.rst` |
 
 ## Tutorials and how-to
@@ -67,6 +66,12 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Pyre in-app controls help | Nornir | `nornir-pyre/pyre/README.txt` (Help → Mouse and Keyboard Controls) |
 | Nornir Docker images | Nornir | `docker/` |
 | Nornir development and releases | Nornir | `development/` |
+| Nornir package dependencies (component architecture) | Nornir | `architecture.rst` |
+| Nornir agents, contributors and checkout layout | Nornir | `agents.rst` |
+| Nornir developer notes | Nornir | `developer_notes.rst` |
+| Nornir publication notes (citations, formulas, method decisions) | Nornir | `publication_notes.md` |
+| Viking credits (programmers and contributors) | Viking | `about.rst` (dev and Net4.8) |
+| Viking methods (paper drafts, factsheets) | Viking | `methods/` (dev only) |
 | Viking developer docs (gRPC, mesh) | umbrella (pulled from Viking dev) | `Documentation/source/developerdocs/`, [page](viking/server/developerdocs/toctree.rst) |
 | Viking client version history (1.1.x) | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/versionhistory.rst`, [page](viking/client/versionhistory.rst) |
 | Viking client change log | umbrella (pulled from Viking-Net4.8) | `VikingChangelog.md`, [page](viking/client/changelog.md) |
@@ -89,6 +94,11 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Connect to a volume | [Connect to a volume](../how-to/connect-to-a-volume.md) | new |
 | Find a cell by its number | [Find a cell](../how-to/find-a-cell.md) | new |
 | First Viking session (tutorial: RC1, cell 180) | [First Viking session](../tutorials/first-viking-session.md) | new |
+| Install Viking | [Install Viking](../how-to/install-viking.md) | Viking `index.rst` ("Viking Client Installation") |
+| Share a location (positions, location numbers, bookmarks, `viking://` links) | [Share a location](../how-to/share-a-location.md) | new |
+| Annotation data model (structures, locations, links) | [Annotation data model](../explanation/annotation-data-model.md) | new |
+| View the CMP molecular channels | View molecular channels (`how-to/view-molecular-channels.md`, in progress) | new |
+| Analyse a cell's network (tutorial) | Analyse a cell's network (`tutorials/analyze-a-cell-network.md`, in progress) | new |
 | Pen Mode and segmentation | [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
