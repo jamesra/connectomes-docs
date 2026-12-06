@@ -7,6 +7,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/StructureLink_ContextMenuView.cs"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/LinkAnnotationsCommand.cs"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/LinkStructureToParentCommand.cs"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/ParentStructureRule.cs"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/CreateNewLinkedLocationCommand.cs"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/PlaceStructureCommand.cs"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/Pen/PenInteractionLogExtensions.cs"
@@ -33,7 +34,12 @@ refuses a link.
 - **Parent and child**: a child structure (a synapse, a gap junction, an organelle) belongs to one parent structure,
   usually a cell. A type with a parent type in the type list (in RC1, most types sit under Cell) makes Viking ask
   for a parent when you create one: the line labelled "Select Parent Structure" follows the mouse until you click
-  the parent. Viking accepts any structure as the parent; it does not check the parent's type.
+  the parent. From Viking 1.2.157 the parent must be of the child type's parent type, or of a type above it in the
+  type list (a ribbon cluster may go under its ribbon synapse or under the cell); over any other structure the line
+  turns red with `Cannot be the parent: {reason}`, for example `a Glial Adjacency goes under a Cell, not a
+  Conventional`. Before 1.2.157 Viking accepted any structure as the parent.
+  To move a child to another parent (from 1.2.157), right-click one of its annotations, choose **Change Parent...**
+  and click the new parent; its annotations, links and notes stay.
 - **{term}`Structure link`**: joins two different structures, usually the two sides of a {term}`synapse` (presynaptic
   structure as source, Postsynapse as target) or of a {term}`gap junction` (both ways).
 - **{term}`Location link`**: joins two {term}`location`s of the same structure on different sections; it says the
@@ -217,7 +223,7 @@ did nothing. The "What you see" column below describes that older behaviour; the
 | What you see | Cause | What to do |
 |---|---|---|
 | Line does not snap between two structures | The two are already linked, in either direction. | Right-click the existing link to flip it or make it two-way. |
-| Line does not snap between a child and a structure on another cell, for example a presynaptic structure and a Glial Adjacency | One of them is the other's parent, grandparent or child, or their parents (or a parent and the other structure) are already linked to each other. Viking does not link up or down one parent chain. Most often the child was given the wrong parent, such as the synapse instead of the cell. | Check the child's parent (ParentID in its properties). Viking has no command to change a parent: delete the child and place it again, clicking the cell when asked for the parent (Glial Adjacency: the glial cell). |
+| Line does not snap between a child and a structure on another cell, for example a presynaptic structure and a Glial Adjacency | One of them is the other's parent, grandparent or child, or their parents (or a parent and the other structure) are already linked to each other. Viking does not link up or down one parent chain. Most often the child was given the wrong parent, such as the synapse instead of the cell. | Check the child's parent (ParentID in its properties). From Viking 1.2.157: right-click the child's annotation, choose **Change Parent...** and click the cell (Glial Adjacency: the glial cell). Before 1.2.157: delete the child and place it again, clicking the cell when asked for the parent. |
 | Line does not snap to your own cell | A child cannot be linked to its own parent. | None needed: the parent link already records this. |
 | No line snaps to a location on the same structure | That location is already location-linked to this one, or it is on the same section. | Link to a location on an adjacent section, or draw a polygon for a long, thin shape. |
 | "The new linked location must be on a different section. Location links cannot be linked on the same section. (Perhaps a polygon would be appropriate if it is a long thin shape?)" (title "Recoverable Error") | You started a linked location on the section of the location it extends. | Move to an adjacent section and place it there. |
