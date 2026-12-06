@@ -29,13 +29,15 @@ For people who trace cells, synapses and gap junctions in Viking.
    Then [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): follow a cell through
    the sections, mark its synapses and gap junctions, link them, and fix mistakes.
    [Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md)
-   and [report a bad section or registration](../how-to/report-a-bad-section.md).
+   and [report a bad section or registration](../how-to/report-a-bad-section.md);
+   [check a registration with the mesh views](../how-to/check-a-registration-with-the-mesh-views.md).
    [Change channels and contrast while tracing](../how-to/change-channels-and-contrast-while-tracing.md).
    Then [mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md) and
    [label, tag and add notes](../how-to/label-tag-and-note-a-structure.md): finish a cell so others know what is done.
    [Work alongside other annotators](../how-to/work-alongside-other-annotators.md): status tags, Last Editor and
    Review-only actions. [Review a finished cell](../how-to/review-a-finished-cell.md): a checklist for a cell marked
-   Check or Done.
+   Check or Done. [Watch others' edits with the review feed](../how-to/watch-others-edits-with-the-review-feed.md)
+   (Review rights).
 10. [Structure types and links](../reference/structure-types-and-links.md): which types may link to which.
     [Locations and Child Structures tab columns](../reference/locations-and-child-structures-columns.md);
     [Viewer and Annotation Preferences](../reference/viewer-and-annotation-preferences.md): every setting and its default. To find
