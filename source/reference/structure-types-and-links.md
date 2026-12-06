@@ -43,8 +43,9 @@ refuses a link.
 
 1. Left-drag from the link ring of a location (the band between the circle's centre, which moves it, and its edge,
    which resizes it).
-2. Release over another location. Over a valid target the line snaps to it and turns green; over a refused one it
-   stays white and does not snap.
+2. Release over another location. Over a valid target the line snaps to it and turns green. From Viking 1.2.157 a
+   refused target gets a red line with the reason beside it ("Cannot link: ..."), and releasing there shows the reason
+   in a dialog (see [Refusals](#refusals)). Before: the line stayed white and did not snap, with no reason.
    - Same structure, other section: Viking makes a location link.
    - Different structure: Viking makes a structure link. It is two-way when both structures have the same type
      (Gap Junction to Gap Junction, Adherens to Adherens); otherwise it runs from the structure you dragged from
@@ -204,7 +205,14 @@ What annotators have linked so far, most common first. A pair that is not listed
 (refusals)=
 ## Refusals
 
-Most refusals are silent: the line stays white, does not snap to the target, and releasing the mouse does nothing.
+From Viking 1.2.157, a refused target shows a red line to it with the reason beside it ("Cannot link: {reason}").
+Releasing the mouse there shows the dialog **Link refused**: "No link was made: {reason}." The reasons are: a structure
+cannot be linked to itself; these structures are already linked; {ID} is a parent of the other structure, and a
+structure cannot be linked to its parents; both annotations belong to one structure on one section (link them across
+sections); these annotations are already linked.
+
+Before 1.2.157 most refusals were silent: the line stayed white, did not snap to the target, and releasing the mouse
+did nothing. The "What you see" column below describes that older behaviour; the cause and the fix are the same.
 
 | What you see | Cause | What to do |
 |---|---|---|
@@ -216,5 +224,7 @@ Most refusals are silent: the line stays white, does not snap to the target, and
 | "Could not create link between structures." followed by "Reciprocal structure links are not allowed" | The reverse link was saved, often by another annotator, after your view loaded. The database refuses a second link in the opposite direction. | Reload the section; right-click the existing link to make it two-way if both directions are meant. |
 | "Could not create link between structures." or "Could not create link between locations." followed by a database message | The server refused the save; the second line is its reason (for example a duplicate link). | Reload the section and check whether the link already exists. |
 | "The server did not confirm this change, so it was probably not saved." (title "Change not saved"; before Viking 1.2.157: "Server did not send proper response to save request.  The change was probably not saved." with title "Client <-> Server Error") after **Flip Direction** or **Bidirectional** | The server refused the change. These commands delete the link first, so it can be gone afterwards. | Reload the section and recreate the link if it is missing. |
+| "The link from structure {A} to {B} was deleted, but the server did not confirm the new link, so it was probably not created." (title "Link deleted, not re-created"; from Viking 1.2.157; before: the "Change not saved" text above, and a dropped connection or timeout was not caught) after **Flip Direction** or **Bidirectional** | Viking changes the link by deleting it and drawing it again. The delete worked and the second step failed. | Check whether the link is still shown. If not, draw it again. |
+| "The server did not confirm the change, so the link from structure {A} to {B} was probably not flipped." (or "made one-way", "made bidirectional"; title "Link not changed"; from Viking 1.2.157) | The delete failed, so the link is unchanged. | Check your network connection, then try again. |
 
 See {doc}`viking/client/shortcuts` for the keys and mouse actions.

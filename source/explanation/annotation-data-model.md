@@ -192,13 +192,14 @@ where a link skips sections. For lines, take the centre from `VolumeShape`, sinc
 Its radius estimates the process's thickness; πr² underestimates its cross-sectional area. Radii are in mosaic
 pixels; for volume-space work take the radius from `VolumeShape`.
 
+(structure-cache)=
 **Synapse and cell sizes** (`StructureSpatialCaches`, one row per structure, computed from the mosaic shapes):
 
 | Field | Meaning |
 |---|---|
 | `MinZ`, `MaxZ` | First and last section with a location. |
 | `Area` | Summed length of all location outlines and lines × xy × z, in nm². For a synapse drawn as a line on each section this is the synapse's area (synapse 844: 6,088 nm²). For a cell drawn with circles it is the summed circle circumferences, not the membrane area. |
-| `Volume` | Summed shape areas in pixels² × xy × z. **Not nm³**: multiply by xy once more (2.176 on RC1). |
+| `Volume` | Summed shape areas in pixels² × xy × z. **Not nm³**: multiply by xy once more (2.176 on RC1). The Viking source fixes this (DBVersion 105 makes `Volume` nm³); until it is deployed to a volume's database, keep this correction. |
 
 For the curve types, `Area` and `Radius` come from the control points, not the smoothed curve.
 
