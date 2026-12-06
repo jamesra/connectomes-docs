@@ -12,7 +12,8 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py, idoc.py (locked filter crush and gains; locked Stage)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (AutolevelTiles: locked filter)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py, pruneobj.py (Skipping locked transform)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/general.py (RemoveChannelChildNode)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/general.py (RemoveChannelChildNode; 5df38da, from 1.7.34)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (CompressTransforms, TransformNodeToZeroOrigin skip locked; fe005d2, from 1.7.34)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (Iterate Validate, locked elements not cleaned, NoDelete)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/build.py (-no-delete)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/no_delete.py"
@@ -48,9 +49,11 @@ nornir-build SetFilterLock "$VOL" -Locked 0 -Sections 512 -Filters Leveled
 - A regular expression matches from the start of the name: `Translated` matches `Translated_Prune`, and `Grid`
   matches `Grid`. A section's mosaics are `Stage`, `Prune`, `Translated_Prune` and `Grid`.
 - The flag is `-Transforms` on `SetMosaicLock` and `-Transform` on `SetTransformLock`.
-- **`SetMosaicLock` checks each transform before locking it.** An out-of-date, unlocked transform is cleaned (deleted)
-  instead of locked. `SetTransformLock` does not check the transforms, so it locks whatever is there. Lock before you change an
-  input; to lock a mosaic that is already out of date, use `SetTransformLock`.
+- **From Nornir 1.7.34, neither `SetMosaicLock` nor `SetTransformLock` checks the transforms**: both lock whatever is
+  there. Before 1.7.34, `SetMosaicLock` let the transforms be validated as it walked them, so in the code an
+  out-of-date, unlocked mosaic could be cleaned (deleted) instead of locked. A test on 1.7.32 did not show this (an
+  out-of-date `Grid` was kept), so don't rely on it either way: lock before you change an input, and on 1.7.33 or
+  earlier use `SetTransformLock` to lock a mosaic that may already be out of date.
 - None of them reaches the {term}`slice-to-slice transform`s in a block's StosGroups.
 
 To list what is locked:
@@ -69,6 +72,8 @@ grep -rl 'Locked="1"' "$VOL" --include=VolumeData.xml
 - Images, tiles and pairs built from a locked mosaic are still checked against it, and rebuilt if they are out of
   date.
 - **Exception:** a locked transform whose file is missing from disk is unlocked and rebuilt.
+- **Before Nornir 1.7.34:** `Prune` and `Mosaic` compress (rewrite, to six significant digits) a locked mosaic that
+  has no `Compressed` mark, such as an adopted Viking volume's. From 1.7.34 they skip locked transforms.
 
 ## What a filter lock does
 
@@ -92,7 +97,7 @@ where they are.
 |---|---|
 | `-Locked 0` on any lock pipeline | What it matches. |
 | `SetPruneCutoff` | Every filter in the section's channel. Its mosaics stay locked. |
-| `SetContrast` | Its input filter (for example `Raw8`), not `Leveled`. It does not take effect today: see [change contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md). |
+| `SetContrast` | From Nornir 1.7.34: the locked filters built from the histogram it changed (for example `Leveled`), so the next `AdjustContrast` rebuilds them; the input filter keeps its lock. Before 1.7.34: its input filter (for example `Raw8`), not `Leveled`, and the change did not take effect. See [change contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md). |
 | A missing file | That transform, image set or tileset; it is then rebuilt. |
 
 ## What locks without asking
@@ -103,8 +108,17 @@ where they are.
 
 ## Removing a locked element
 
-`RemoveTransform` removes a transform from the volume. Its `-IgnoreLock` flag is marked required, so every run
-removes locked transforms too: check `-Sections` and `-Transform` before running it.
+`RemoveTransform` removes the transforms that `-Transform <regex>` matches in `-Sections` (both required). A locked
+transform is never removed:
+
+- From Nornir 1.7.34, `-IgnoreLock` is optional and locks hold without it: a locked transform is logged as
+  `Node Locked. Ignoring: <path>`. With `-IgnoreLock` the pipeline skips that check, but the transform's own lock still
+  refuses the delete (`Could not delete resource with locked flag set: <path>`).
+- Before 1.7.34, `-IgnoreLock` is marked required, so every run skips the pipeline's lock check; the transform's own
+  lock still refuses the delete, with the same `Could not delete resource ...` warning.
+
+Unlock it first (`SetTransformLock -Locked 0`) to remove it. Check `-Sections` and `-Transform` before running: every
+unlocked match is deleted.
 
 ## No-delete
 
@@ -129,6 +143,8 @@ TEMBuild "$VOL" -no-delete
 | `Could not delete resource with locked flag set: <path>` | A stage asked to delete a locked transform or filter; it was kept. |
 | `Did not clean locked element <path>` | An out-of-date locked element was selected and kept. |
 | `Transform is locked` | The validity reason given for a locked transform. |
+| `Skipping compression of locked transform: <path>` | Nornir 1.7.34 and later: `Prune` or `Mosaic` left a locked mosaic file unchanged. |
+| `Node Locked. Ignoring: <path>` | Nornir 1.7.34 and later: `RemoveTransform` kept a locked transform. |
 | ` --- NO-DELETE: Would clean <element> (<reason>); keeping.` | `-no-delete`: what a normal run would have removed. |
 | `NO-DELETE: Would remove <path> (<reason>); keeping.` | The same, for a file. |
 | `NO-DELETE WOULD_HAVE_REGENERATED: <path> (...)` | `-no-delete`: an out-of-date pair kept. |

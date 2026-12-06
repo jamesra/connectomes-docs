@@ -60,7 +60,7 @@ the five Viking images. Each row shows the floating tag and the versioned tag:
 | `clean` | GHCR already has this exact image under that tag. |
 | `dirty` | The tag is missing on GHCR or holds a different image. |
 | `missing` | The image is not built on this machine. The push prints the command that builds it. |
-| `unknown` | The registry check failed; a push will be tried. |
+| `unknown` | The registry check failed. A floating tag is pushed anyway; a versioned tag is refused. |
 
 The versioned tag is `prod-<VERSION>` and `cupy-<VERSION>` for Nornir, `<VERSION>` for the dashboard and gallery
 (`VERSION` is the file at the Nornir checkout's root), and the first 8 characters of the build commit for the Viking
@@ -72,7 +72,10 @@ and segmentation images.
 .\nornir-docker\docker-push.ps1 -Images backend
 ```
 
-Unchanged tags are skipped. After each push the script reads the tag back from GHCR and stops if the digest is not
+Unchanged tags are skipped. Versioned tags never move (nornir-docker 6bd336a, 2026-12-06): a versioned tag is pushed
+only when GHCR does not have it yet. If GHCR already holds it with another image, or cannot be checked, the script
+pushes nothing at all, and `-Force` does not override this; do what the message says (for Nornir, bump `VERSION`)
+and build again. Floating tags still move. After each push the script reads the tag back from GHCR and stops if the digest is not
 the local image's. It ends with `Done. Pushed and verified <n> tag(s), skipped <m> image(s).`
 
 Name a smaller set when only some images changed, for example `-Images cupy,prod` or `-Images segmentation`.
@@ -131,7 +134,9 @@ docker image inspect "$(docker inspect <c> --format '{{.Image}}')" --format '{{j
 | Message | Cause | Fix |
 |---|---|---|
 | `imagetools inspect ghcr.io/jamesra/<image>:<tag> failed: ERROR: ghcr.io/jamesra/<image>:<tag>: not found` (`Update-ImageLock.ps1`) | That tag was never pushed. | Push it (steps 1 to 3), or pin a tag that exists. |
-| `[<entry>] <image> is sha256:..., lock has sha256:...` | The tag was pushed again after it was pinned: the registry now holds a different image under the same versioned tag. | If the new image is the one you want, `Update-ImageLock.ps1 -Name <entry>` and commit. Otherwise the old image is lost from that tag; pin a newer version. |
+| `Not pushing anything: versioned tags are immutable`, then `<image>: <tag> already exists on GHCR with digest <d>; local <image> is <d2>. Versioned tags are immutable: <hint> and rebuild` | A versioned tag you selected is already on GHCR with another image. | Do what `<hint>` says (for Nornir, bump `VERSION`), build, and push again. |
+| `... could not read <tag> from GHCR (...), so cannot confirm the versioned tag is new; fix the registry check and rerun` | The registry check failed for a versioned tag. | Check `docker login ghcr.io` and GHCR's status; push again. |
+| `[<entry>] <image> is sha256:..., lock has sha256:...` | The tag was pushed again after it was pinned (possible with a `docker-push.ps1` older than nornir-docker 6bd336a): the registry now holds a different image under the same versioned tag. | If the new image is the one you want, `Update-ImageLock.ps1 -Name <entry>` and commit. Otherwise the old image is lost from that tag; pin a newer version. |
 | `Not pushing anything: these images were not built from this checkout (failed or partial build?)` | A Nornir `prod` or `cupy` image's version or revision label is not this checkout's `VERSION` and `HEAD`: a failed build left an older image. | Build again with the command the message names. |
 | `Not pushing <image>: built from a dirty checkout (...)` or `no org.opencontainers.image.revision label` | Built from modified files, or not through `stack.ps1`. | Commit, push, and build again (step 1). |
 | `Local image not found: <image> (build it first: <command>)` | You named an image that is not built here. | Run the command it names. |

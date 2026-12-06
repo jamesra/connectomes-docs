@@ -3,7 +3,7 @@ page-kind: how-to
 sources:
   - "nornir:nornir-docker/agent/skills/nornir-volume-backup/SKILL.md (file list, outside the volume, mtimes, once a week)"
   - "nornir:nornir-docker/agent/skills/nornir-volume-rollback/SKILL.md (preview, orphans, ValidationTime, SyncValidationTimes)"
-  - "nornir:nornir-docker/prod/Dockerfile (no rsync in the image; tar, cp, cmp are)"
+  - "nornir:nornir-docker/prod/Dockerfile (rsync from 1.7.34, cc6d131; tar, cp, cmp in every version)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (ListStosGroups, SyncValidationTimes, ExportMetadata, SetPruneCutoff)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/metadata/shadow_write.py (VolumeData.db)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (StosGrid: refine output stale, input images outdated)"
@@ -71,7 +71,8 @@ BACKUPS=/storage4/_nornir_backups
    does not start with a digit), with its pairs and its `Manual` corrections; each {term}`section`; each
    {term}`channel`'s mosaics, translate settings and manual offsets; each {term}`filter`'s metadata and prune scores.
 
-3. Copy them. `tar` keeps the modification times, which Nornir's checks use (the build appliance has no `rsync`):
+3. Copy them. `tar` keeps the modification times, which Nornir's checks use. (The build appliance image has `rsync`
+   from Nornir 1.7.34, none before; these steps use `tar` and `cp -p`, which work in every version.)
 
    ```bash
    tar -cf - -T "$DEST.files" | tar -xpf - -C "$DEST"
@@ -151,7 +152,7 @@ without moving the annotations back leaves those annotations on the wrong tissue
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `bash: rsync: command not found` | The build appliance image has no `rsync`. | Use the `tar` and `cp -p` commands above. |
+| `bash: rsync: command not found` | The build appliance image before Nornir 1.7.34 has no `rsync`. | Use the `tar` and `cp -p` commands above. |
 | `tar: ...: Cannot stat: No such file or directory` | A file was removed between listing and copying (a pipeline is running). | Wait for the pipeline to end; make the backup again. |
 | After the rollback `TEMBuild` rebuilds sections you did not change | Files were copied without their times (`cp` without `-p`). | Restore again with `cp -rp`. |
 | `TEMAlign` applies a correction you did not expect | A `Manual/` `.stos` made after the backup was left in place. | Step 2; move it to the orphans folder. |

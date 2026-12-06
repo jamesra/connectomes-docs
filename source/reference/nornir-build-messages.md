@@ -40,6 +40,7 @@ grep -nE 'ERROR|WARNING|Traceback' <log file>
 | `Replacing <image>: assembled from a crushed filter without crush metadata` (also `... from tiles of another quantization`, `... with other tile gains`) | An assembled image is out of date with its tiles and is rebuilt. | Nothing. |
 | `Tileset level <d> is missing <n> of its tiles; rebuilding it: <path>` | A run was stopped while writing that level. | Nothing; it is rebuilt. |
 | `Could not delete resource with locked flag set: <path>` | A stage wanted to replace a locked mosaic or filter and left it alone. | Expected for a hand-fixed or installed mosaic. To rebuild it, unlock it first (`SetMosaicLock -Locked 0` or `SetFilterLock -Locked 0`). |
+| `Skipping compression of locked transform: <path>` (Nornir 1.7.34 and later) | `Prune` or `Mosaic` left a locked mosaic byte for byte as it was. Before 1.7.34 they rewrote it ([Adopt an old Viking volume](../how-to/adopt-an-old-viking-volume.md)). | Nothing. |
 
 ## Section registration
 
@@ -83,5 +84,6 @@ come from the same code; the CPU is slower. `NORNIR_COMPUTATIONAL_LIBRARY` choos
 | Message | Meaning | What to do |
 |---|---|---|
 | `Select matched nothing; skipping the rest of this step. Pipeline <p>, step <s>, ...` | The stage found nothing to work on in the volume: a wrong `-Channels`/`-Filters` pattern, or an earlier stage has not run. | Check the names in the message against the volume; run the earlier stage. |
+| `Stage implementation not found: <module>.<function>` (Nornir 1.7.34 and later; before 1.7.34 a `TypeError: can only concatenate str (not "bytes") to str` hides it) | `Pipelines.xml` names a stage function that the installed Nornir does not have. | A Nornir bug or a mismatched install: report it with the message. |
 | `Ignoring unreadable StageTimings.json at <path> (...); starting a fresh timing log` | A run was killed while writing its timing log. | Nothing. |
 | `BlockingIOError` | Two pipelines on one volume. | Run one at a time ({ref}`Run the TEM scripts <tem-scripts-troubleshooting>`). |

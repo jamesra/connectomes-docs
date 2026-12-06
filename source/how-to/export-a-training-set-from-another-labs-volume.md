@@ -91,6 +91,7 @@ Keep the tile cache: by default `remote_tiles` in `_work_cache/<output folder na
 | `ExportTrainingData -VikingXML <src>: <src> is not valid VikingXML: ...` or `...: expected a Volume element, found <tag>` | The address returns a web page or an error page. | Use the address of the file itself. |
 | `ExportTrainingData -VikingXML <src>: -TileRevalidate must be once, always, never or a number of hours, got '...'` | A typo in `-TileRevalidate`. | Use one of those values. |
 | `ExportTrainingData: section <z> has no SEM.Leveled tileset in the VikingXML` | `-Channels` or `-Filters` does not match the tileset. | Step 1. |
+| `No Tileset on filter SEM/Leveled in section <z>; filters with a Tileset: <name>. Pass -Filters <name>.` (Nornir 1.7.34 and later, before any export) | `-Filters` matches none of the section's tilesets of that channel. | Pass the filter it names. |
 | `Remote tile <url>/<file>: HTTP 404, not stored` in the log | The tile base address is wrong or the server lacks that level. | Open one tile address in a browser; set `-TileHost` if the base is wrong. |
 | `ExportTrainingData cannot tell what the volume is called: ... Pass -VolumeName.` | Neither the VikingXML nor the OData root names the volume. | Add `-VolumeName <name>`. |
 | Crops still show old tiles after the other lab rebuilt their volume | A changed remote tile is fetched again only when its crop is restitched for another reason. | Re-export those sections with `-Force -Sections <list>`. |

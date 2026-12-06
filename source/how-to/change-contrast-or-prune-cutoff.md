@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (SetPruneCutoff, ListPruneCutoff, Prune, SetContrast, PrintContrast, ComputeCodeHistograms, AdjustContrast, AdjustAssembledContrast, SetFilterLock, ImportIDoc -Min/-Max)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/setters.py (SetPruneThreshold, SetContrastRange, PrintContrast)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/setters.py (SetPruneThreshold, SetContrastRange, RefuseCrushedContrast, PrintContrast; 36d3e4a and b48a819, from 1.7.34)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/pruneobj.py (_GetThreshold, _TryUpdateUndefinedThresholdFromParameter, PruneMosaic)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/codehistogram.py (ComputeCodeHistogram)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (AutolevelTiles, _ClearInvalidHistogramElements, CutoffValuesForHistogram, PrepareAssembledContrastFilter, AutolevelAssembledImage)"
@@ -112,8 +112,8 @@ that the recorded value wins, so changing `-DefaultThreshold` does nothing for s
 ## Change the contrast of a crushed section
 
 On a crushed section the display range is part of the `Quantized` filter: the codes that cut off the darkest and
-brightest fraction of pixels (`CrushDisplayMin`, `CrushDisplayMax`). `SetContrast` does not change it (see
-Troubleshooting below).
+brightest fraction of pixels (`CrushDisplayMin`, `CrushDisplayMax`). `SetContrast` does not change it: before
+Nornir 1.7.34 it silently does nothing, from 1.7.34 it stops with an error that names the command below.
 
 1. Print the range in use. On a crushed section it shows on `Leveled`, in stored codes:
 
@@ -122,6 +122,11 @@ Troubleshooting below).
    ```
 
    The columns are section, channel, filter, low, high and gamma, for example `695 TEM Leveled 12 33 1`.
+
+   From Nornir 1.7.34, `-Filters Quantized` prints the crushed filter's own values instead: its display range in
+   codes and its noise step in source counts (`<low> <high> display range in codes; noise step <n> counts (k=<k> x
+   sigma=<sigma>)`), or `no display range (run ComputeCodeHistograms)`. Before 1.7.34 it prints `nan` for all three
+   columns on `Quantized`; use `Leveled`.
 
    ```{figure} ../_static/figures/nornir-pipeline/contrast.png
    :alt: Four panels from RC2 section 695. A bar chart of how many pixels have each stored code, with dashed lines at the display range; the same strip of one tile from raw counts and from stored codes, both mapped over that range; the intensity along a line across two membranes.
@@ -179,12 +184,22 @@ lock the result so the script's defaults do not replace it:
 A later `SetPruneCutoff` on the section unlocks its filters, and the next build returns it to the default cutoffs;
 repeat these steps after a prune change.
 
+From Nornir 1.7.34, `SetContrast` also works on a legacy section. It records the range (intensities of the input
+filter) on the histograms `AdjustContrast` reads and unlocks the locked filters built from them, so the next
+`TEMBuildLegacy` rebuilds `Leveled` with it; the input filter's own lock is not touched. Before 1.7.34 it changes
+nothing (see Troubleshooting).
+
+```bash
+nornir-build SetContrast "$VOL" -Sections 690 -Channels TEM -Filters Raw8 -Min 55 -Max 185
+```
+
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `SetContrast` logs `Select matched nothing; skipping the rest of this step. Pipeline SetContrast, ... Select HistogramNode XPath Histogram` | A crushed filter has no `Histogram` element; its range is `CrushDisplayMin/Max`. | Use `ComputeCodeHistograms ... -Force` (crushed sections, above). |
-| `SetContrast` on a legacy section runs, but the next build keeps the old range | It writes the hint on the import's `RawDataHistogram`, which `AdjustContrast` does not read. | Use `AdjustContrast` and `SetFilterLock` (legacy sections, above). |
+| `SetContrast does not apply to the crushed filter <path>: crushed filters have no Histogram to hold contrast values. Set its display range with: nornir-build ComputeCodeHistograms <volume> -Sections <sections> -Filters Quantized -Min <low fraction> -Max <high fraction> -Force ...` (Nornir 1.7.34 and later) | A crushed filter's range is `CrushDisplayMin/Max`, not a histogram hint. | Run the command it names (crushed sections, above). `-Min`/`-Max` are cumulative fractions, not intensities. |
+| `SetContrast` logs `Select matched nothing; skipping the rest of this step. Pipeline SetContrast, ... Select HistogramNode XPath Histogram` (before 1.7.34) | The same: a crushed filter has no `Histogram` element, and `SetContrast` did nothing. | As above. |
+| `SetContrast` on a legacy section runs, but the next build keeps the old range (before 1.7.34) | It writes the hint on the import's `RawDataHistogram`, which `AdjustContrast` does not read. | Use `AdjustContrast` and `SetFilterLock` (legacy sections, above), or Nornir 1.7.34. |
 | A new `-DefaultThreshold` has no effect | The recorded cutoff wins. | `SetPruneCutoff`. |
 | `ComputeCodeHistograms` changed nothing | The filter already had a histogram. | Add `-Force`. |
 | `Skipping contrast on existing locked filter <path>` | `Leveled` is locked. | Expected after a legacy contrast change; unlock with `SetFilterLock -Locked 0` to return to the defaults. |

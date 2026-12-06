@@ -48,7 +48,8 @@ On Linux or in the build appliance:
 cp -a "$SRC" "$DEST"
 ```
 
-`rsync -a "$SRC/" "$DEST/"` does the same where `rsync` is installed (the build appliance image has none).
+`rsync -a "$SRC/" "$DEST/"` does the same where `rsync` is installed. The build appliance image has it from Nornir
+1.7.34; before 1.7.34 it has none.
 
 On Windows:
 
@@ -90,13 +91,16 @@ Nornir updating `VolumeData.db` for the copy, which is expected.
 
 ## 4. If the volume moved: update where it is served
 
-- The volume's `.VikingXML` files keep the web address they were made with, even after `TEMAlign` runs again. If the
-  volume is served from a new address, write them again with `-Host`, for example:
+- The volume's `.VikingXML` files name the web address they were made with. If the volume is served from a new
+  address, write them again with `-Host`, for example:
 
   ```bash
   nornir-build CreateVikingXML "$DEST" -OutputFile SliceToVolume -StosGroup SliceToVolume1 \
     -StosGroup SliceToVolumeLinear1 -StosMap SliceToVolume -Host https://<new address>/MyVolume
   ```
+
+  From Nornir 1.7.33, a later `TEMAlign` (which runs `CreateVikingXML` without `-Host`) keeps that address. On
+  1.7.32 it drops the address (`path`) from the files: run the command above again after every `TEMAlign`.
 
 - The annotation services name the volume's address too: [Add a volume to the services](add-a-volume-to-the-services.md).
 - The build appliance and any scheduled builds name the volume path: change them to `$DEST`.

@@ -34,8 +34,8 @@ The report has one row per section, highest section number first, 50 rows to a p
 :alt: One row of a Nornir mosaic report, for section 696. From left: the assembled section image with an Unoptimized and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with the microscope settings below it; a plot of stage drift against dwell time and a grid of capture positions, with capture times and drift figures below; links to the manual offsets, translate settings and translate report; a histogram of tile prune scores with the threshold 400 marked. A grey notes bar runs along the bottom.
 
 One row of the report. Nornir test data, RC2 section 696 (the test data keep 4 of the 813 tiles the capture log
-records). Rendered with the report's `bgcolor="None"` cell attribute removed: browsers draw those cells nearly
-black, which hides the black text.
+records). Rendered with the `bgcolor="None"` cell attribute that Nornir before 1.7.34 writes removed: browsers draw
+those cells nearly black, which hides the black text. Nornir 1.7.34 and later no longer write it.
 ```
 
 ## Read each column
@@ -60,7 +60,7 @@ The labels under it:
 
 | Label | Meaning |
 |---|---|
-| `Optimized` / `Unoptimized` | Whether this filter has Viking tiles (a {term}`tileset`). A crushed section's tiles are in its `Quantized` filter, so its `Leveled` filter always shows `Unoptimized`; that is not a problem. |
+| `Optimized` / `Unoptimized` | Whether this filter has Viking tiles (a {term}`tileset`). A crushed section's tiles are in its `Quantized` filter. From Nornir 1.7.34 its `Leveled` filter shows `Optimized (Quantized)` or `Unoptimized (Quantized)`, the state of those tiles. Before 1.7.34 it always shows `Unoptimized`; that is not a problem. |
 | `Locked` / `Unlocked` | Whether the filter is {term}`locked`: a later build keeps it as it is. |
 | `15 - 35`, `Gamma 1` | The display range, in stored codes, that maps to black and white in the `Leveled` image ([Change the contrast or prune cutoff](change-contrast-or-prune-cutoff.md)). |
 
@@ -81,9 +81,10 @@ Stage drift and capture times from the SerialEM log. RC2 section 696.
 
 From the SerialEM log. The line plot shows, for each tile, the stage drift in nm/s while the microscope waited
 before taking it. A tile taken while the stage still moved is smeared along the drift. The grid has one square per
-capture position: the larger the square, the more the stage still drifted when that tile was taken. (Its title
-reads "radius = dwell time ^ 2, color = # of tries"; the code sizes the squares by the last drift and draws them all
-grey.) The tables give the tile count, capture times and the average, lowest and highest drift. Compare `Max` with
+capture position: the larger the square, the more the stage still drifted when that tile was taken. From Nornir
+1.7.34 its title says so: "Last drift reading at each capture position in mosaic, square area grows with sqrt(last
+drift)". (Before 1.7.34 the title reads "radius = dwell time ^ 2, color = # of tries"; the squares are sized the
+same way and all grey.) The tables give the tile count, capture times and the average, lowest and highest drift. Compare `Max` with
 other sections of the same run.
 
 ### Translate links and prune scores
@@ -146,7 +147,7 @@ first: a rebuilt mosaic moves the tissue under its annotations. For many section
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| The report's cells are black and the text cannot be read | Nornir writes `bgcolor="None"` on the table cells, which browsers draw nearly black. | Select the text, or use the browser's reader view. |
+| The report's cells are black and the text cannot be read | Nornir before 1.7.34 writes `bgcolor="None"` on the table cells, which browsers draw nearly black. | Select the text, or use the browser's reader view. From Nornir 1.7.34 the next `TEMBuild` writes the report without it. |
 | No thumbnails; the log says `Missing image file: <path>` | An assembled image is missing. | Run `TEMBuild "$VOL"` again. |
 | No defocus or drift plots for a section | The section has no `.idoc` or SerialEM log in the volume. | Expected for sections imported without them. |
 | A crushed section shows no contrast histogram | Crushed sections have a code histogram instead, which the report does not draw. | See it in Viking's contrast window. |

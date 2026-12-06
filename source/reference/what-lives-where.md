@@ -195,6 +195,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse density along a cell | [Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md) | new; script `media/scripts/synapse_density.py` |
 | Reciprocal and serial motifs | [Find reciprocal and serial motifs](../how-to/find-reciprocal-and-serial-motifs.md) | new; script `media/scripts/motifs.py` |
 | Reproducible analyses, OData snapshots | [Make an analysis reproducible](../how-to/make-an-analysis-reproducible.md) | new; script `media/scripts/odata_snapshot.py` |
+| Lock and unlock a mosaic or section | [Lock and unlock a mosaic or section by hand](../how-to/lock-and-unlock-a-mosaic-or-section.md) | new |
+| Score a hand registration fix | [Score a hand fix against the automatic pair](../how-to/score-a-hand-fix-against-the-automatic-pair.md) | new |
+| Move a volume's image hosting, mirrors, About.xml | [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |

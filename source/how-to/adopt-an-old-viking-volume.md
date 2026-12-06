@@ -105,11 +105,15 @@ nornir-build AdoptVikingVolume "$DEST" "$SRC"
 
 ## Do not rebuild an adopted volume yet
 
-Do not run `TEMBuild`, `TEMBuildLegacy`, `Prune` or `Mosaic` on an adopted volume. Adopted mosaics carry no
-`Compressed` mark, and these stages rewrite such a mosaic even when it is locked (open Nornir issue C13-B001). On a
-test volume one `Prune` run rewrote the locked `Stage.mosaic`. The rewrite keeps six significant digits, so on a
-large volume tile positions can move by up to half a pixel, which moves the tissue under the annotations. Ask the
-Nornir owner before any rebuild step on an adopted volume.
+Adopted mosaics carry no `Compressed` mark. Before Nornir 1.7.34, `Prune` and `Mosaic` (and so `TEMBuild` and
+`TEMBuildLegacy`) rewrite such a mosaic even when it is locked (Nornir issue C13-B001): on a test volume one `Prune`
+run rewrote the locked `Stage.mosaic`. The rewrite keeps six significant digits, so on a large volume tile positions
+can move by up to half a pixel, which moves the tissue under the annotations. On 1.7.33 or earlier, do not run these
+stages on an adopted volume.
+
+This is fixed in Nornir 1.7.34: those stages skip a locked transform (`Skipping compression of locked transform:
+<path>`), and its file and checksum stay byte for byte the same. Even then, ask the Nornir owner before any rebuild
+step on an adopted volume.
 
 ## Troubleshooting
 

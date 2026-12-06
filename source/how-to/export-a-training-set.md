@@ -55,7 +55,8 @@ nornir-build ExportTrainingData "$VOL" -OData https://websvc.codepharm.net/RC1/O
 - `-SetDescription "<text>"` stores a note about the set in `training_set.json`.
 
 The first step, `CheckTrainingSet`, refuses a bad set number or changed creation rules within seconds, before any
-work. The last step writes `training_set.json`; a folder without it is an export that did not finish.
+work. From Nornir 1.7.34 it also refuses a `-Filters` that has no Viking tiles in sections where another filter
+does, and names the filter to pass. The last step writes `training_set.json`; a folder without it is an export that did not finish.
 
 ## 2. Check the export
 
@@ -110,7 +111,8 @@ folder into `SAM2TrainingData/TEM/v5.1/<volume>/` (step 3).
 | `ExportTrainingData requires exactly one of -OData or -Geometries` | No annotation source (also on `-Update` runs), or both. | Add `-OData <root>`. |
 | `ExportTrainingData -Update cannot be combined with -Force` | Both flags given. | Drop one. |
 | `ExportTrainingData -Repair cannot be combined with -Force, -Update, -RefreshOData, or -Cleanup` | `-Repair` with another mode. | Run `-Repair` on its own. |
-| `No Tileset on filter <path>` in the log, and few or no crops | `-Filters` names a filter without Viking tiles (often `Leveled` on a new volume). | Use the filter that has `Tileset` (`-Filters Quantized`). `-FailMissingTileset` turns this into an error. |
+| `No Tileset on filter TEM/Leveled in section 12; filters with a Tileset: Quantized. Pass -Filters Quantized.` (Nornir 1.7.34 and later, from `CheckTrainingSet` before any export) | `-Filters` names a filter without Viking tiles where another filter of the channel has them (the default `Leveled` on a crushed volume). | Pass the filter it names. |
+| `No Tileset on filter <path>` in the log, and few or no crops (before 1.7.34) | The same; the export skips each such section. | Use the filter that has `Tileset` (`-Filters Quantized`). `-FailMissingTileset` turns this into an error. From 1.7.34 this log line remains only for unbuilt sections, where no filter has tiles. |
 | `ExportTrainingData cannot tell what the volume is called: ... Pass -VolumeName.` | Neither the VikingXML nor the OData root names the volume. | Add `-VolumeName <name>`. |
 | `OData $filter exceeds the server MaxNodeCount of ...; shorten -ODataFilter.` | A long custom `-ODataFilter`. | Shorten it, or use `-StructureTypeId`. |
 | `OData request failed: <url>` | The OData service did not answer. | Open the URL in a browser; check the volume name in it. |

@@ -44,6 +44,8 @@ is on [Run the servers](operator-servers.md).
   the Translate report shows tiles placed wrongly.
 - [Correct a registration in Pyre](../how-to/correct-a-registration-in-pyre.md): fix a pair of sections that
   registered wrongly.
+- [Score a hand fix against the automatic pair](../how-to/score-a-hand-fix-against-the-automatic-pair.md): decide
+  which registration the volume keeps.
 - [Update volume positions](../how-to/update-volume-positions.md): after registration work.
 
 ## Rebuild an annotated volume safely
@@ -53,6 +55,10 @@ is on [Run the servers](operator-servers.md).
 - [Back up and restore one section](../how-to/back-up-and-restore-a-section.md): before a risky change.
 - [Back up and roll back a whole volume](../how-to/back-up-and-roll-back-a-volume.md): before a big rebuild.
 - [Copy or move a volume](../how-to/copy-or-move-a-volume.md): keep file times so nothing rebuilds.
+- [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md): a new image address, and
+  Identity's mirrors.
+- [Lock and unlock a mosaic or section by hand](../how-to/lock-and-unlock-a-mosaic-or-section.md): before changing
+  settings on an annotated volume.
 - [Re-run a build after a change](../how-to/re-run-a-build-after-a-change.md): change one input and let Nornir rebuild what depends on it.
 - [Lock and no-delete pipelines](../reference/nornir-locks-and-no-delete.md): protect outputs from a re-run.
 - [Adopt an old Viking-layout volume](../how-to/adopt-an-old-viking-volume.md): bring a volume made before Nornir's
