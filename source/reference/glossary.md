@@ -1,7 +1,7 @@
 ---
 page-kind: reference
 sources:
-  - "nornir:docs/concepts.rst"
+  - "nornir:docs/concepts.rst (moved here and to explanation/nornir-volume-structure.md)"
   - "nornir:docs/overview_alignment_theory.rst"
   - "nornir:docs/pipelines.rst"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
@@ -81,7 +81,8 @@ assemble
 
 block
   The resin-embedded tissue sample before it is cut. In Nornir's volume tree a block groups the sections cut from it
-  and is the unit of batch processing.
+  and is the unit of batch processing; it also holds the slice-to-slice transforms between its sections (see
+  [How a Nornir volume folder is organised](../explanation/nornir-volume-structure.md)).
 
   Also called: sample. In chunked image formats (N5, Zarr, Neuroglancer precomputed) "block" or "chunk" means a
   storage cube, not a tissue sample.
@@ -124,7 +125,8 @@ downsample
 
 filter
   One processed version of a {term}`channel`'s images, such as raw, leveled (contrast-corrected) or blob. Pipelines
-  pick their input by filter name (`-InputFilter`).
+  pick their input by filter name (`-InputFilter`). A filter holds a {term}`tile pyramid`, an {term}`image set`, or
+  both.
 
   Also called: no direct peer word. Elsewhere "filter" means an image operation (a Gaussian filter), not its result;
   the closest peer words are layer or image version.
@@ -135,6 +137,20 @@ grid
   that holds a section in the microscope.
 
   Also called: (1) mesh, B-spline or elastic transform, deformation field; (2) EM grid, slot grid.
+
+image set
+  The whole section assembled into one image at a few {term}`downsample`s, kept in a {term}`filter`'s `Images`
+  folder with one subfolder per level. `Assemble` writes it; contrast setting, blob filters and section
+  registration read it.
+
+  Also called: assembled or stitched image; overview image.
+
+mask
+  A 1-bit image that marks which pixels of an assembled section hold tissue (covered by tiles) and which are empty.
+  `Assemble` writes it into a `Mask` filter beside each assembled image, and every slice-to-slice registration uses
+  it so empty borders do not count.
+
+  Also called: tissue mask, foreground mask, valid-data mask.
 
 mosaic
   All tiles of one section plus the transform that places each tile, stored as a `.mosaic` file. The assembled image
@@ -186,6 +202,14 @@ StosMap
 
   Also called: alignment pair list, section adjacency.
 
+tile pyramid
+  A {term}`filter`'s microscope {term}`tile`s, each stored at every {term}`pyramid level` (`TilePyramid/001`,
+  `TilePyramid/002`, ...). The tiles stay separate and overlapping; mosaic registration measures them, and Viking can
+  draw them through the mosaic transform.
+
+  Also called: image pyramid or mipmaps of the raw tiles. Not the same as a {term}`tileset`, which is cut from the
+  assembled section.
+
 transform
   A mapping of points from one image space to another. Nornir uses them at two scales: per tile in a `.mosaic` file
   (tile to section) and per section in a `.stos` file (section to section). They are stored in ITK text format.
@@ -194,13 +218,15 @@ transform
 
 volume
   The registered stack of all sections of one sample. On disk, Nornir's volume is a folder tree of blocks, sections,
-  channels, filters and levels.
+  channels, filters and levels; [How a Nornir volume folder is organised](../explanation/nornir-volume-structure.md)
+  walks through it.
 
   Also called: dataset (webKnossos); stack or project (CATMAID); volume (Neuroglancer precomputed).
 
 VolumeData.xml
   Nornir's build record: one file in each folder of the volume tree, listing what that folder holds and the inputs
-  each product was built from. Only Nornir reads it; Viking reads the {term}`VikingXML` file.
+  each product was built from. Only Nornir reads it; Viking reads the {term}`VikingXML` file. See
+  [How a Nornir volume folder is organised](../explanation/nornir-volume-structure.md).
 ```
 
 ## Viewing and annotating (Viking)
@@ -274,7 +300,8 @@ conventional synapse
 
 tileset
   The images Viking displays: each pyramid level cut into fixed-size tiles (usually 256 x 256 pixels) on a grid,
-  with no overlap. Nornir writes them from the assembled mosaic.
+  with no overlap. Nornir's `AssembleTiles` renders them from a {term}`tile pyramid` and the mosaic transform into a
+  filter's `Tileset` folder.
 
   Also called: tile pyramid; precomputed chunks (Neuroglancer); tile source (CATMAID).
 

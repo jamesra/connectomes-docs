@@ -71,8 +71,11 @@ After Nornir, annotators trace the volume in Viking, and the annotations can be 
    and [Run the TEM scripts](../how-to/run-the-tem-scripts.md).
 5. [Correct a registration in Pyre](../how-to/correct-a-registration-in-pyre.md).
 
-Reference stays on the Nornir site, next to the code: [Concepts](https://nornir.github.io/concepts.html),
-[Pipelines](https://nornir.github.io/pipelines.html), the
+How the volume folder is laid out (blocks, sections, channels, filters, levels) is
+[How a Nornir volume folder is organised](nornir-volume-structure.md); the words are in the
+[Glossary](../reference/glossary.md).
+
+Reference stays on the Nornir site, next to the code: [Pipelines](https://nornir.github.io/pipelines.html), the
 [TEM script flags](https://nornir.github.io/guides/tem_scripts.html) and the
 [package and API pages](https://nornir.github.io/packages/index.html).
 
