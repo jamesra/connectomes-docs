@@ -116,4 +116,5 @@ folder into `SAM2TrainingData/TEM/v5.1/<volume>/` (step 3).
 | `OData request failed: <url>` | The OData service did not answer. | Open the URL in a browser; check the volume name in it. |
 
 Every option, including the ones for volumes on another lab's server (`-VikingXML`, `-TileHost`, `-TileCache`), is in
-the pipeline's help: `nornir-build help ExportTrainingData`.
+the pipeline's help: `nornir-build help ExportTrainingData`. For a volume on another lab's server, see
+[export a training set from another lab's volume](export-a-training-set-from-another-labs-volume.md).

@@ -21,7 +21,9 @@ For people who build volumes with Nornir and run the servers.
    [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md) and
    [replace a section's mosaic](../how-to/replace-a-section-mosaic.md): keep bad sections out of the chain, and move
    annotations with a new mosaic. Before rebuilding an annotated volume, read
-   [keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md). Log messages: [Nornir build messages](../reference/nornir-build-messages.md).
+   [keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md);
+   [re-run a build after a change](../how-to/re-run-a-build-after-a-change.md) and
+   [lock and no-delete pipelines](../reference/nornir-locks-and-no-delete.md). Log messages: [Nornir build messages](../reference/nornir-build-messages.md).
 7. [Run the build appliance](../how-to/run-the-build-appliance.md) and
    [watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): build in the container and follow
    progress.

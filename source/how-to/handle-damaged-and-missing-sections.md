@@ -117,14 +117,15 @@ volume must be rebuilt.
    there always wins, and it was drawn on the old mosaic. If the new mosaic moved the tissue, the old hand fix is
    now wrong: move it aside and redo the pair in [Pyre](correct-a-registration-in-pyre.md).
 2. Re-register the section's pairs and rebuild the volume: steps 3 and 4 above.
-3. A single pair missing from `StosBrute64` (for example after you deleted a wrong one) can be registered on its
+3. A single pair missing from `StosBrute64` can be registered on its
    own, with the same settings `AlignSections` uses:
 
    ```bash
    nornir-build StosBrutePair "$VOL" -Control 511 -Mapped 512 -Downsample 64 -Filters Blob
    ```
 
-   A current `.stos` for the pair is kept; delete it first to recompute it.
+   A current `.stos` for the pair is kept. It is recomputed by itself when either section's images change; don't
+   delete it by hand ([re-run a build after a change](re-run-a-build-after-a-change.md)).
 
 ## Troubleshooting
 

@@ -89,7 +89,8 @@ Two rules follow from moving by tile:
 - Before installing a mosaic, back up the section's channel folder: its `VolumeData.xml`, the `.mosaic` files and
   the images built from them. The old mosaic is also what you need to undo an annotation move.
 - `nornir-build -no-delete <Pipeline> ...` runs a pipeline without deleting anything: every clean is logged as what
-  would have been removed. Use it to see what a run would throw away on a volume you are unsure of.
+  would have been removed. It is not a dry run: the stages still run, against the outputs it kept. See
+  [locks and no-delete](../reference/nornir-locks-and-no-delete.md).
 
 ## One pipeline per volume
 
