@@ -1,0 +1,17 @@
+# A figure-style view of RC1 with every overlay off (annotations, scale bar, section-number strip): what
+# Commands > Capture Screen writes with "Include overlays" cleared. Section 3, around location 5520 (cell 180), at
+# downsample 8, so one image pixel is 8 x 2.176 = 17.408 nm (RC1 OData Scale(), checked 2026-12-05).
+# Used on how-to/capture-images-and-frames.md. 1 frame.
+name: capture-clean-figure
+title: RC1 without overlays, as a figure
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+width: 1280
+height: 720
+alt: >-
+  An electron micrograph of RC1 section 3 at downsample 8 with no annotations, labels or scale bar drawn over it:
+  a cluster of cell bodies with large round nuclei, in grey, as Viking captures it for a figure.
+steps:
+  - {op: overlays, show: false}
+  - {op: open, x: 64047, y: 51001, z: 3, ds: 8}
+  - {op: hold, frames: 1}

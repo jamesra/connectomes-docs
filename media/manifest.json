@@ -998,6 +998,24 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Viking showing RC1 section 184 with the GABA channel in red over the grey electron microscope image: many neurites are red (GABA-rich), others stay grey. Then the GABA channel alone in grey, where brighter means more GABA, then the colour again. The view zooms in and the electron microscope contrast changes from Viking's automatic window to a narrower one, which darkens membranes and brightens the space between them. Captions in WebVTT.",
       "release_tag": "media-2026-12-06c"
+    },
+    "viking-clips/capture-clean-figure-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\capture-clean-figure.yaml",
+          "sha256": "01f3372bcc89839e6f1f37b6f502aa7640049297e5e7b91eaabfcb9e872c73b0"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "f8c0bd9f"
+        }
+      ],
+      "output_sha256": "56f205d070eb9568541dda4d4a314cb8c5d0d77ee41877d62fde0c2860481e7b",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "An electron micrograph of RC1 section 3 at downsample 8 with no annotations, labels or scale bar drawn over it: a cluster of cell bodies with large round nuclei, in grey, as Viking captures it for a figure.",
+      "release_tag": "media-2026-12-06d"
     }
   }
 }

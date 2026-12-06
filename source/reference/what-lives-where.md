@@ -98,6 +98,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Share a location (positions, location numbers, bookmarks, `viking://` links) | [Share a location](../how-to/share-a-location.md) | new |
 | Annotation data model (structures, locations, links) | [Annotation data model](../explanation/annotation-data-model.md) | new |
 | View the CMP molecular channels | [View molecular channels](../how-to/view-molecular-channels.md) | new |
+| Make figures from a volume (Capture Screen, Export Frames, Export Tiles, scale, citing) | [Make figures from a volume](../how-to/capture-images-and-frames.md) | new |
 | Analyse a cell's network (tutorial) | [Analyse a cell's network](../tutorials/analyze-a-cell-network.md) | new |
 | Pen Mode and segmentation | [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |

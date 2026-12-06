@@ -19,6 +19,8 @@ For biologists and analysts who use the volumes and traced cells to answer quest
    its number and send a collaborator to a spot.
 9. [View molecular channels](../how-to/view-molecular-channels.md): see the CMP light-microscopy channels over the electron micrographs.
 10. [Export annotations](../how-to/export-annotations.md): a cell's synapses and gap junctions as CSV.
-11. [Analyse a cell's network](../tutorials/analyze-a-cell-network.md): from one cell to its partners and a network you can analyse.
-12. [Structure types and links](../reference/structure-types-and-links.md): which structure types exist and how
+11. [Make figures from a volume](../how-to/capture-images-and-frames.md): images for a paper, with their scale and
+    citation.
+12. [Analyse a cell's network](../tutorials/analyze-a-cell-network.md): from one cell to its partners and a network you can analyse.
+13. [Structure types and links](../reference/structure-types-and-links.md): which structure types exist and how
     they connect.
