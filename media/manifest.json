@@ -2781,6 +2781,78 @@
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "alt": "A column of section numbers from top to bottom, 690, 691, 692 (missing, dashed), 693 (center, bold), 694, 695, 696, 697. Curved arrows point from each section to the section it is registered to; every arrow leads toward the center section, and the arrow from 691 skips over the missing section to 693. Below, a checkerboard of sections 691 and 693 after grid refinement: cell outlines continue across the square borders.",
       "release_tag": "media-2026-12-06w"
+    },
+    "viking-clips/pen-replace-boundary.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\pen-replace-boundary.yaml",
+          "sha256": "6f6727be1583afa88d982ba327f12eb7de356581109f337aff2422f883fd74ee"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\80cb7275\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "80cb7275"
+        }
+      ],
+      "output_sha256": "042fb62ef5083e9992c596e4283ec3e6ec3a0cb57798b081c81554dbb958916b",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 179, the outline of cell C 185663. For this demo a straight pen stroke is drawn across the left end of the cell and kept with Replace boundary, so the outline's left edge cuts across the cytoplasm. Then a second stroke follows the cell's membrane around the left end; Replace boundary is chosen and the outline again runs along the membrane. Nothing is saved. (VP9 WebM)",
+      "release_tag": "media-2026-12-06x"
+    },
+    "viking-clips/pen-replace-boundary.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\pen-replace-boundary.yaml",
+          "sha256": "6f6727be1583afa88d982ba327f12eb7de356581109f337aff2422f883fd74ee"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\80cb7275\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "80cb7275"
+        }
+      ],
+      "output_sha256": "d060cccfecbf090bcb736cf2ce5d0d1f326336715300fad61a05e53b6125de10",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 179, the outline of cell C 185663. For this demo a straight pen stroke is drawn across the left end of the cell and kept with Replace boundary, so the outline's left edge cuts across the cytoplasm. Then a second stroke follows the cell's membrane around the left end; Replace boundary is chosen and the outline again runs along the membrane. Nothing is saved. (H.264 MP4)",
+      "release_tag": "media-2026-12-06x"
+    },
+    "viking-clips/pen-replace-boundary-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\pen-replace-boundary.yaml",
+          "sha256": "6f6727be1583afa88d982ba327f12eb7de356581109f337aff2422f883fd74ee"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\80cb7275\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "80cb7275"
+        }
+      ],
+      "output_sha256": "eab6444704744c574e270f797d23b7b39c7d272e43cf246d7abcc7eddeecf9fb",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 179, the outline of cell C 185663. For this demo a straight pen stroke is drawn across the left end of the cell and kept with Replace boundary, so the outline's left edge cuts across the cytoplasm. Then a second stroke follows the cell's membrane around the left end; Replace boundary is chosen and the outline again runs along the membrane. Nothing is saved. Last frame of the clip.",
+      "release_tag": "media-2026-12-06x"
+    },
+    "viking-clips/pen-replace-boundary.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\pen-replace-boundary.yaml",
+          "sha256": "6f6727be1583afa88d982ba327f12eb7de356581109f337aff2422f883fd74ee"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\80cb7275\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "80cb7275"
+        }
+      ],
+      "output_sha256": "66d3fc9ddc34beda363097eef29818831e39ae73edcb6631236ebebefdb8fa9a",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 179, the outline of cell C 185663. For this demo a straight pen stroke is drawn across the left end of the cell and kept with Replace boundary, so the outline's left edge cuts across the cytoplasm. Then a second stroke follows the cell's membrane around the left end; Replace boundary is chosen and the outline again runs along the membrane. Nothing is saved. Captions in WebVTT.",
+      "release_tag": "media-2026-12-06x"
     }
   }
 }

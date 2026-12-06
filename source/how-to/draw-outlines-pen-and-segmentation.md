@@ -18,6 +18,7 @@ sources:
   - Viking-Net4.8:VikingChangelog.md
   - "connectomes-docs:media/scripts/viking_clips/clips/paintbrush-segment.yaml"
   - "connectomes-docs:media/scripts/viking_clips/clips/pen-draw-outline.yaml"
+  - "connectomes-docs:media/scripts/viking_clips/clips/pen-replace-boundary.yaml"
   - "connectomes-docs:media/scripts/viking_clips/clips/autopoly-proposals.yaml"
   - "connectomes-docs:media/scripts/viking_clips/clips/autopoly-accept.yaml"
   - "connectomes-docs:media/scripts/viking_clips/clips/resegment.yaml"
@@ -79,8 +80,9 @@ up and the new outline is previewed, filled. The recording saves nothing.
 ## Correct an outline with the pen
 
 1. Turn Pen Mode on.
-2. Start the stroke outside the outline, draw along the membrane where the outline should be, and end outside
-   again, so that the stroke crosses the outline twice.
+2. Draw along the membrane where the outline should be, crossing the outline twice:
+   - to shrink the outline, start and end the stroke outside it;
+   - to enlarge it out to the membrane, start and end the stroke inside it.
 3. Release and click **Replace boundary**. Only the stretch you drew changes; the rest of the outline keeps its
    points.
 4. To cut a hole, hold **Ctrl** and draw a loop inside the outline, or draw the loop and click **Cut hole**.
@@ -89,8 +91,23 @@ up and the new outline is previewed, filled. The recording saves nothing.
 A stroke that crosses the outline more than twice cuts out the region it encloses, or adds it when the stroke ends
 inside; each piece is offered as a choice. To drag single control points instead, turn Pen Mode off and drag a point.
 
-<!-- Clip pen-replace-boundary (clips/pen-replace-boundary.yaml) is held: the stretch it adds may belong to Müller
-cell C 8886, not C 8887; publish after a biology check. -->
+A staged rough edge, then a stroke along the membrane that corrects it (11 s, captioned, no sound):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/pen-replace-boundary-still.png">
+  <source src="../_static/figures/viking-clips/pen-replace-boundary.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/pen-replace-boundary.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/pen-replace-boundary.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: the outline of cell C 185663 in RC1 section 179, which follows the cell's membrane. To stage a mistake
+for this demo, a straight pen stroke is drawn across the left end of the cell and kept with **Replace boundary**: the
+outline's left edge now cuts straight across the cytoplasm. A second stroke starts inside the outline, runs along the
+membrane around the left end and ends inside the outline again. **Replace boundary** is chosen, and the outline once
+more runs along the membrane. To enlarge an outline, as here, start and end the stroke inside it; a stroke that
+starts outside cuts the outline instead. The recording saves nothing.
 
 ## Get a segmentation proposal
 

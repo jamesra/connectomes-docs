@@ -1,0 +1,50 @@
+# Pen Mode: correct an outline with Replace boundary. RC1 section 179, cell C 185663 (location 1496768), an isolated
+# profile with a crisp membrane and no annotated neighbours. Step 1 is a staged mistake: a straight stroke across the
+# cell's own cytoplasm near its left end, kept with Replace boundary, so the outline's left edge cuts across the cell.
+# (Step 1 is drawn bottom to top: the first of its two Replace boundary choices is then the large piece.)
+# Step 2 draws along the true membrane of the left end and is kept with Replace boundary, which restores the edge.
+# It starts and ends inside the outline: to enlarge an outline the stroke must leave it first; a stroke that starts
+# outside makes a shrink (two Replace boundary choices, each a cut piece).
+# Points are volume pixels measured on a frame of this view (ds 1.5, centre 62224,45913). Nothing is saved: in record
+# mode a kept edit stays in memory. Used on how-to/draw-outlines-pen-and-segmentation.md.
+# 24 fps: 12 + (30 + 6 + 12 + 36) + (60 + 12 + 24 + 72) = 264 frames, 11 s. Needs Viking-Net4.8 80cb7275 or later
+# (pen keep).
+name: pen-replace-boundary
+title: Correct an outline with Replace boundary
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+poster_frame: 168
+width: 1280
+height: 720
+alt: >-
+  RC1 section 179, the outline of cell C 185663. For this demo a straight pen stroke is drawn across the left end of
+  the cell and kept with Replace boundary, so the outline's left edge cuts across the cytoplasm. Then a second stroke
+  follows the cell's membrane around the left end; Replace boundary is chosen and the outline again runs along the
+  membrane. Nothing is saved.
+steps:
+  - {op: open, location_id: 1496768, ds: 1.5}
+  - {op: caption, text: "Staged for this demo. A rough outline: this edge cuts across the cell"}
+  - {op: hold, frames: 12}
+  - op: pen
+    points: [[61816, 45313], [61816, 45374], [61816, 45436], [61816, 45498], [61816, 45559], [61816, 45620],
+             [61816, 45682], [61816, 45744], [61816, 45805], [61816, 45866], [61816, 45928], [61816, 45990],
+             [61816, 46051], [61816, 46112], [61816, 46174], [61816, 46236]]
+    frames: 30
+    hold: 6
+    choose: Replace boundary
+    choose_hold: 12
+    keep: true
+    keep_hold: 36
+  - {op: caption, text: "Follow the membrane; choose Replace boundary"}
+  - op: pen
+    points: [[61894, 46056], [61856, 46086], [61822, 46102], [61786, 46105], [61752, 46093], [61699, 46063],
+             [61654, 46026], [61609, 45980], [61564, 45936], [61526, 45890], [61496, 45846], [61484, 45793],
+             [61483, 45733], [61489, 45673], [61507, 45620], [61537, 45576], [61574, 45538], [61616, 45500],
+             [61662, 45470], [61714, 45445], [61762, 45428], [61792, 45424], [61822, 45436], [61856, 45456],
+             [61894, 45478]]
+    frames: 60
+    hold: 12
+    choose: Replace boundary
+    choose_hold: 24
+    keep: true
+    keep_hold: 72
