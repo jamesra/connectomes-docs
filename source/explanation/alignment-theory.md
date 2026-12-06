@@ -6,6 +6,10 @@ sources:
   - "nornir:nornir-imageregistration/nornir_imageregistration/translate_report.py"
   - "nornir:nornir-imageregistration/nornir_imageregistration/blob_filter.py"
   - "nornir:nornir-imageregistration/nornir_imageregistration/stos_brute.py"
+  - "nornir:nornir-imageregistration/nornir_imageregistration/local_distortion_correction.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
+  - "connectomes-docs:media/scripts/anim_brute_force.py"
+  - "connectomes-docs:media/scripts/anim_grid_refine.py"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/addition.py"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/meshwithrbffallback.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py"
@@ -105,11 +109,52 @@ magnitudes, in log-polar form, estimates the rotation and a small change of scal
 the shift at each candidate angle, and the rotation, scale and shift with the most significant peak win. The result
 is a {term}`slice-to-slice transform`: the {term}`mapped section` is warped onto the {term}`control section`.
 
+When the log-polar estimate is unsure, Nornir falls back to scoring angles one at a time (`AlignSections -Method
+BruteForce` always does): it turns the mapped section through each angle, finds the best shift, and scores that pose
+by masked cross-correlation.
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/nornir-algorithms/brute-force-still.png">
+  <source src="../_static/figures/nornir-algorithms/brute-force.webm" type="video/webm">
+  <source src="../_static/figures/nornir-algorithms/brute-force.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/nornir-algorithms/brute-force.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+The angle search on real sections: only one rotation makes the two sections' shapes overlap, and a wrong one would
+put every traced cell beside the wrong neighbour. Nornir test data, RC2 sections 693 and 694, {term}`downsample` 16.
+
+Text version of the movie: section 694 turns through every angle in 2 degree steps over section 693, and a plot below
+records the match score of each angle. The score stays low except for one sharp peak at 136 degrees, where the two
+sections' shapes overlap. Nornir refines angle and scale near the peak, and a checkerboard of the two sections then
+shows cell outlines continuing from square to square. For this pair the default log-polar estimate was also unsure,
+fell back to scoring angles, and found the same pose.
+
 Brute force is the step most likely to go wrong, for example on a torn or folded section. A wrong pair is corrected
 by hand in {term}`Pyre` before the grid refinements are trusted.
 
 Grid refinement then lays a {term}`grid` of points over the pair and measures a local offset at each point, first at
-downsample 32 and then at 16 in the lab script.
+downsample 32 and then at 16 in the lab script. Each pass builds a new mesh transform from the offsets it trusts and
+locks points that stop moving; the next pass measures only the rest.
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/nornir-algorithms/grid-refine-still.png">
+  <source src="../_static/figures/nornir-algorithms/grid-refine.webm" type="video/webm">
+  <source src="../_static/figures/nornir-algorithms/grid-refine.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/nornir-algorithms/grid-refine.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Grid refinement on real sections: each point is pulled by its own local match until membranes line up, so a neurite
+traced across the pair stays on the same cell. Nornir test data, RC2 sections 693 and 694, downsample 8.
+
+Text version of the movie: sections 693 (magenta) and 694 (green) are overlaid after brute force; gray means they
+agree. A 5 by 5 grid of points appears, each with an arrow for how far its patch must move. The section warps so each
+point moves by its arrow, the points that stop moving are locked, and a second and third pass measure the rest. A
+close-up at full resolution then switches between brute force, where colours show the sections disagree, and grid
+refinement, where the membranes of both sections line up.
 
 ## Composing the volume
 

@@ -1781,6 +1781,336 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record); examples from RC1 OData, 2026-12-06; structure 95288, location 1063611, section 300",
       "alt": "The same view with Viking's annotations: adherens A 95288 on cell 180 and A 95289 on cell 6169, an AII amacrine cell, drawn as a short bar with blue ends along the contact.",
       "release_tag": "media-2026-12-06j"
+    },
+    "files": {
+      "nornir-algorithms/brute-force.webm": {
+        "script": "media/scripts/anim_brute_force.py",
+        "inputs": [
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Blob\\Images\\016\\0693_TEM_Blob.png",
+            "sha256": "f726109b75371c9d523c0630525aba4d78d82f24bd98bc44f9100126bb7a06fd"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Blob\\Images\\016\\0694_TEM_Blob.png",
+            "sha256": "9bfec1a42d4d76358f88750693d44d725c76e861edf44af3bd3c79b4f0e92c5b"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Mask\\Images\\016\\0693_TEM_Mask.png",
+            "sha256": "0892bce4fdabbddc91710e52a311c6cbe5064ed52a37cf1dd49eaceb22cb5c20"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Mask\\Images\\016\\0694_TEM_Mask.png",
+            "sha256": "cc0ab4ab4deebc2a1ead82716020d70ff96f9c584179f0beec31ea2567839bb5"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+            "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+            "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+            "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\008\\0693_TEM_Leveled.png",
+            "sha256": "c05e4016b2acde6ff9e9fef1fedc8cef42a480f255b5461230f8d29b670f69d5"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+            "sha256": "d1a3e9fe0a9ce8b84daddf466bc75419c1c625ed483646f73c10714db8a13e2a"
+          }
+        ],
+        "output_sha256": "30f204cabbac3e1afe63369c801c59a974cbd36ba359f52c3e9be56a1f2634c8",
+        "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+        "alt": "Movie, about 26 seconds, with captions. Top: two blob-filtered sections overlaid, section 693 in magenta and section 694 in green, while 694 turns through every angle in 2 degree steps. Below: a plot of the match score for each angle, which stays low except for one sharp peak near 136 degrees. At that angle the magenta and green shapes overlap. The movie ends on a checkerboard of the two sections in which cell outlines continue across the squares. (VP9 WebM)",
+        "release_tag": "media-2026-12-06g"
+      },
+      "nornir-algorithms/brute-force.mp4": {
+        "script": "media/scripts/anim_brute_force.py",
+        "inputs": [
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Blob\\Images\\016\\0693_TEM_Blob.png",
+            "sha256": "f726109b75371c9d523c0630525aba4d78d82f24bd98bc44f9100126bb7a06fd"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Blob\\Images\\016\\0694_TEM_Blob.png",
+            "sha256": "9bfec1a42d4d76358f88750693d44d725c76e861edf44af3bd3c79b4f0e92c5b"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Mask\\Images\\016\\0693_TEM_Mask.png",
+            "sha256": "0892bce4fdabbddc91710e52a311c6cbe5064ed52a37cf1dd49eaceb22cb5c20"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Mask\\Images\\016\\0694_TEM_Mask.png",
+            "sha256": "cc0ab4ab4deebc2a1ead82716020d70ff96f9c584179f0beec31ea2567839bb5"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+            "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+            "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+            "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\008\\0693_TEM_Leveled.png",
+            "sha256": "c05e4016b2acde6ff9e9fef1fedc8cef42a480f255b5461230f8d29b670f69d5"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+            "sha256": "d1a3e9fe0a9ce8b84daddf466bc75419c1c625ed483646f73c10714db8a13e2a"
+          }
+        ],
+        "output_sha256": "4094a3c625f86cb538c4fb2655c62ae90fecfc8c8aca7f52748bc5ec0f44feda",
+        "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+        "alt": "Movie, about 26 seconds, with captions. Top: two blob-filtered sections overlaid, section 693 in magenta and section 694 in green, while 694 turns through every angle in 2 degree steps. Below: a plot of the match score for each angle, which stays low except for one sharp peak near 136 degrees. At that angle the magenta and green shapes overlap. The movie ends on a checkerboard of the two sections in which cell outlines continue across the squares. (H.264 MP4)",
+        "release_tag": "media-2026-12-06g"
+      },
+      "nornir-algorithms/brute-force-still.png": {
+        "script": "media/scripts/anim_brute_force.py",
+        "inputs": [
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Blob\\Images\\016\\0693_TEM_Blob.png",
+            "sha256": "f726109b75371c9d523c0630525aba4d78d82f24bd98bc44f9100126bb7a06fd"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Blob\\Images\\016\\0694_TEM_Blob.png",
+            "sha256": "9bfec1a42d4d76358f88750693d44d725c76e861edf44af3bd3c79b4f0e92c5b"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Mask\\Images\\016\\0693_TEM_Mask.png",
+            "sha256": "0892bce4fdabbddc91710e52a311c6cbe5064ed52a37cf1dd49eaceb22cb5c20"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Mask\\Images\\016\\0694_TEM_Mask.png",
+            "sha256": "cc0ab4ab4deebc2a1ead82716020d70ff96f9c584179f0beec31ea2567839bb5"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+            "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+            "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+            "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\008\\0693_TEM_Leveled.png",
+            "sha256": "c05e4016b2acde6ff9e9fef1fedc8cef42a480f255b5461230f8d29b670f69d5"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+            "sha256": "d1a3e9fe0a9ce8b84daddf466bc75419c1c625ed483646f73c10714db8a13e2a"
+          }
+        ],
+        "output_sha256": "4a5572e086af9670fcc1eeee27b142067d1a37608bdbaf0ef86c83211e3f2c48",
+        "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+        "alt": "Last frame of the brute-force movie: a checkerboard of sections 693 and 694 after brute force, cell outlines continuing across the squares, above the score plot with one sharp peak near 136 degrees.",
+        "release_tag": "media-2026-12-06g"
+      },
+      "nornir-algorithms/brute-force.vtt": {
+        "script": "media/scripts/anim_brute_force.py",
+        "inputs": [
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Blob\\Images\\016\\0693_TEM_Blob.png",
+            "sha256": "f726109b75371c9d523c0630525aba4d78d82f24bd98bc44f9100126bb7a06fd"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Blob\\Images\\016\\0694_TEM_Blob.png",
+            "sha256": "9bfec1a42d4d76358f88750693d44d725c76e861edf44af3bd3c79b4f0e92c5b"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Mask\\Images\\016\\0693_TEM_Mask.png",
+            "sha256": "0892bce4fdabbddc91710e52a311c6cbe5064ed52a37cf1dd49eaceb22cb5c20"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Mask\\Images\\016\\0694_TEM_Mask.png",
+            "sha256": "cc0ab4ab4deebc2a1ead82716020d70ff96f9c584179f0beec31ea2567839bb5"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+            "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+            "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+            "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\008\\0693_TEM_Leveled.png",
+            "sha256": "c05e4016b2acde6ff9e9fef1fedc8cef42a480f255b5461230f8d29b670f69d5"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+            "sha256": "d1a3e9fe0a9ce8b84daddf466bc75419c1c625ed483646f73c10714db8a13e2a"
+          }
+        ],
+        "output_sha256": "a8c218bfc1bc996929cf3e1b1ab756df985bdd47e92f20c83e1d3a9e4f1ff9ad",
+        "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+        "alt": "Captions of the brute-force movie in WebVTT.",
+        "release_tag": "media-2026-12-06g"
+      },
+      "nornir-algorithms/grid-refine.webm": {
+        "script": "media/scripts/anim_grid_refine.py",
+        "inputs": [
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\008\\0693_TEM_Leveled.png",
+            "sha256": "c05e4016b2acde6ff9e9fef1fedc8cef42a480f255b5461230f8d29b670f69d5"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+            "sha256": "d1a3e9fe0a9ce8b84daddf466bc75419c1c625ed483646f73c10714db8a13e2a"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Mask\\Images\\008\\0693_TEM_Mask.png",
+            "sha256": "af14727434c08a87548ec219e509d13bea188a04f424ba0069fde5f6f345ca92"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Mask\\Images\\008\\0694_TEM_Mask.png",
+            "sha256": "8e85c740a059b7db78f92594131bc9c19c7ea5e5aee6d2ecaa815d4ccb25cfb8"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+            "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\001\\0693_TEM_Leveled.png",
+            "sha256": "d7ba8696fc37adbc89b2c229de00258965c4927c34f7d97786b9ba13706131fb"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\001\\0694_TEM_Leveled.png",
+            "sha256": "1238eebb76676bc78e0d0deaaea2576bfe9b4904e5725a5469ba6044ddf65937"
+          }
+        ],
+        "output_sha256": "136d28c3d429d6aba0e5819987ab821d5d356292854e8f9e92d4e48de71bfc99",
+        "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+        "alt": "Movie, about 27 seconds, with captions. Sections 693 (magenta) and 694 (green) of the Nornir test data overlaid after brute force; gray where they agree, coloured fringes where membranes miss. A 5 by 5 grid of points appears, each with an arrow showing how far its patch has to move to match. The section warps so each point moves by its arrow; points that stop moving are marked as locked squares, and a second pass measures the rest. The movie ends on a full-resolution close-up that switches between brute force, with patches of magenta and green where the sections disagree, and grid refinement, where the membranes of both sections line up as dark lines. (VP9 WebM)",
+        "release_tag": "media-2026-12-06g"
+      },
+      "nornir-algorithms/grid-refine.mp4": {
+        "script": "media/scripts/anim_grid_refine.py",
+        "inputs": [
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\008\\0693_TEM_Leveled.png",
+            "sha256": "c05e4016b2acde6ff9e9fef1fedc8cef42a480f255b5461230f8d29b670f69d5"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+            "sha256": "d1a3e9fe0a9ce8b84daddf466bc75419c1c625ed483646f73c10714db8a13e2a"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Mask\\Images\\008\\0693_TEM_Mask.png",
+            "sha256": "af14727434c08a87548ec219e509d13bea188a04f424ba0069fde5f6f345ca92"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Mask\\Images\\008\\0694_TEM_Mask.png",
+            "sha256": "8e85c740a059b7db78f92594131bc9c19c7ea5e5aee6d2ecaa815d4ccb25cfb8"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+            "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\001\\0693_TEM_Leveled.png",
+            "sha256": "d7ba8696fc37adbc89b2c229de00258965c4927c34f7d97786b9ba13706131fb"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\001\\0694_TEM_Leveled.png",
+            "sha256": "1238eebb76676bc78e0d0deaaea2576bfe9b4904e5725a5469ba6044ddf65937"
+          }
+        ],
+        "output_sha256": "d269db843303284b14e1f2c734b841d56ea752d866f9a07277a462ce0b18cb5c",
+        "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+        "alt": "Movie, about 27 seconds, with captions. Sections 693 (magenta) and 694 (green) of the Nornir test data overlaid after brute force; gray where they agree, coloured fringes where membranes miss. A 5 by 5 grid of points appears, each with an arrow showing how far its patch has to move to match. The section warps so each point moves by its arrow; points that stop moving are marked as locked squares, and a second pass measures the rest. The movie ends on a full-resolution close-up that switches between brute force, with patches of magenta and green where the sections disagree, and grid refinement, where the membranes of both sections line up as dark lines. (H.264 MP4)",
+        "release_tag": "media-2026-12-06g"
+      },
+      "nornir-algorithms/grid-refine-still.png": {
+        "script": "media/scripts/anim_grid_refine.py",
+        "inputs": [
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\008\\0693_TEM_Leveled.png",
+            "sha256": "c05e4016b2acde6ff9e9fef1fedc8cef42a480f255b5461230f8d29b670f69d5"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+            "sha256": "d1a3e9fe0a9ce8b84daddf466bc75419c1c625ed483646f73c10714db8a13e2a"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Mask\\Images\\008\\0693_TEM_Mask.png",
+            "sha256": "af14727434c08a87548ec219e509d13bea188a04f424ba0069fde5f6f345ca92"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Mask\\Images\\008\\0694_TEM_Mask.png",
+            "sha256": "8e85c740a059b7db78f92594131bc9c19c7ea5e5aee6d2ecaa815d4ccb25cfb8"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+            "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\001\\0693_TEM_Leveled.png",
+            "sha256": "d7ba8696fc37adbc89b2c229de00258965c4927c34f7d97786b9ba13706131fb"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\001\\0694_TEM_Leveled.png",
+            "sha256": "1238eebb76676bc78e0d0deaaea2576bfe9b4904e5725a5469ba6044ddf65937"
+          }
+        ],
+        "output_sha256": "a31c64878bb90110dea6d5af57cfa122b24b05fe65d38de09119d1fdbcabf6b6",
+        "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+        "alt": "Last frame of the grid refinement movie: a full-resolution close-up of sections 693 and 694 after grid refinement, the membranes of both sections lined up as dark lines.",
+        "release_tag": "media-2026-12-06g"
+      },
+      "nornir-algorithms/grid-refine.vtt": {
+        "script": "media/scripts/anim_grid_refine.py",
+        "inputs": [
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\008\\0693_TEM_Leveled.png",
+            "sha256": "c05e4016b2acde6ff9e9fef1fedc8cef42a480f255b5461230f8d29b670f69d5"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\008\\0694_TEM_Leveled.png",
+            "sha256": "d1a3e9fe0a9ce8b84daddf466bc75419c1c625ed483646f73c10714db8a13e2a"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Mask\\Images\\008\\0693_TEM_Mask.png",
+            "sha256": "af14727434c08a87548ec219e509d13bea188a04f424ba0069fde5f6f345ca92"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Mask\\Images\\008\\0694_TEM_Mask.png",
+            "sha256": "8e85c740a059b7db78f92594131bc9c19c7ea5e5aee6d2ecaa815d4ccb25cfb8"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+            "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\001\\0693_TEM_Leveled.png",
+            "sha256": "d7ba8696fc37adbc89b2c229de00258965c4927c34f7d97786b9ba13706131fb"
+          },
+          {
+            "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\001\\0694_TEM_Leveled.png",
+            "sha256": "1238eebb76676bc78e0d0deaaea2576bfe9b4904e5725a5469ba6044ddf65937"
+          }
+        ],
+        "output_sha256": "211f573a8c49752d360e31552749f54e02f3e86396ec52e429baa75f04faca54",
+        "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+        "alt": "Captions of the grid refinement movie in WebVTT.",
+        "release_tag": "media-2026-12-06g"
+      }
     }
   }
 }
