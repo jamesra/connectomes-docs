@@ -1,0 +1,18 @@
+# Step through serial sections at the same place, then back.
+name: move-between-sections
+title: Move between sections
+volume: RC1
+fps: 30
+width: 1280
+height: 720
+alt: Viking stepping through five serial sections of RC1 at the same place; the cell outline shifts as the tissue changes from section to section.
+steps:
+  - {op: open, x: 64047, y: 51000, z: 3, ds: 4}
+  - {op: caption, text: "Each section is a 70 nm slice of tissue"}
+  - {op: hold, frames: 45}
+  - {op: caption, text: "Step to the next section"}
+  - {op: section, delta: 4}
+  - {op: hold, frames: 30}
+  - {op: caption, text: "Step back"}
+  - {op: section, delta: -4}
+  - {op: hold, frames: 30}

@@ -1,0 +1,18 @@
+# Go to a structure: viking://open?location=<id> is what Go To Structure does for a structure's first location.
+name: find-a-cell
+title: Find a cell
+volume: RC1
+fps: 30
+width: 1280
+height: 720
+alt: Viking jumping from an overview of RC1 to cell 180 using its location, then panning along the cell.
+steps:
+  - {op: open, x: 64047, y: 51000, z: 3, ds: 32}
+  - {op: caption, text: "Start from an overview"}
+  - {op: hold, frames: 45}
+  - {op: caption, text: "Go to structure 180"}
+  - {op: open, location_id: 5520}
+  - {op: hold, frames: 60}
+  - {op: caption, text: "Pan along the cell"}
+  - {op: pan, dx: 600, dy: 0, frames: 90}
+  - {op: hold, frames: 30}

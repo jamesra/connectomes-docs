@@ -1,0 +1,16 @@
+# Open RC1 at one location of cell (structure) 180, then zoom in.
+# Location 5520: structure 180, Z 3, VolumeX 64047.277, VolumeY 51000.871 (public OData, 2026-12-05).
+name: open-rc1
+title: Open RC1 at a cell
+volume: RC1
+fps: 30
+width: 1280
+height: 720
+alt: Viking opening the RC1 volume at one location of a labelled cell, then zooming in to the membranes.
+steps:
+  - {op: open, location_id: 5520}
+  - {op: caption, text: "Viking opens RC1 at a location of one cell"}
+  - {op: hold, frames: 60}
+  - {op: caption, text: "Zoom in to see the membranes"}
+  - {op: zoom, ds: 2, frames: 90}
+  - {op: hold, frames: 45}
