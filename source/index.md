@@ -14,7 +14,7 @@ system tissue.
 
 | I want to... | Go to |
 |---|---|
-| Use volumes and traced cells to answer science questions | [Scientist](start/scientist.md) |
+| Use volumes and traced cells to answer questions | [Scientist](start/scientist.md) |
 | Trace cells and connections | [Annotator](start/annotator.md) |
 | Build volumes and run the servers | [Operator](start/operator.md) |
 | Change the tools | [Developer](start/developer.md) |
