@@ -187,6 +187,8 @@ More: [Troubleshoot the server hosts](troubleshoot-server-hosts.md).
 - **Live packages:** `start-nornir-build.ps1 -Clone [-CloneBranch <b>]` clones the repository into the session
   folder and uses `nornir:dev-cursor-base`.
 - **One command without the appliance:** `nornir-docker/nd-build.ps1 [-Gpu] -- <nornir-build arguments>` runs
-  `nornir-build` in a throwaway container with the current folder as `/workspace` (no NAS mounts; image from
-  `NORNIR_DOCKER_IMAGE`, default `nornir:dev`).
+  `nornir-build` in a throwaway container with the current folder as `/workspace` (no NAS mounts). Its image is
+  `nornir:cupy` with a GPU and `nornir:prod` without; set `NORNIR_DOCKER_IMAGE=nornir:dev` for a local dev build.
+- **Force GPU or CPU:** `NORNIR_DOCKER_GPU=1` forces the GPU and `0` forces CPU; unset, the launcher probes. The
+  launcher's `-Gpu` / `-NoGpu` switches win over the variable.
 - **Image tags and publishing:** [Nornir Docker images](https://nornir.github.io/docker/images.html).

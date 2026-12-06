@@ -26,7 +26,7 @@ Once, in PowerShell 7 with Developer Mode on (or elevated, for the links it make
 ```
 
 It creates `D:\Docker\Builds\nornir\` (image build settings), `D:\Docker\Run\nornir-cursor-worker\` (the settings
-file) and `D:\Docker\mounted-configs\nornir-cursor-worker\` (one folder per run).
+file) and `D:\Docker\Work\nornir-cursor-worker\` (one folder per run; `DOCKER_WORK_DIR`).
 
 ## 2. Fill in the settings
 
@@ -49,7 +49,7 @@ This also builds `nornir:dev-cursor-base`, which the worker image starts from.
 D:\Docker\stack.ps1 nornir-cursor-worker up
 ```
 
-Each run gets a new empty folder under `D:\Docker\mounted-configs\nornir-cursor-worker\` mounted at `/workspace`, and
+Each run gets a new empty folder under `D:\Docker\Work\nornir-cursor-worker\` mounted at `/workspace`, and
 the container clones into it.
 
 ## 5. Clean up old run folders
@@ -75,3 +75,6 @@ The launcher passes other switches to `nornir-docker\start-cursor-worker.ps1`: `
 `-RemoveCloneAfter` (delete the run folder afterwards unless it has changes), and `-DevParityMounts` (the same test
 data, `/data`, test output and NAS mounts as the programmer shell). `Get-Help .\nornir-docker\start-cursor-worker.ps1
 -Full` lists the rest.
+
+An old `D:\Docker\mounted-configs\nornir-cursor-worker\` folder is no longer used; the launcher warns while it
+exists. Delete it once its runs are no longer needed.
