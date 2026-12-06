@@ -60,6 +60,7 @@ annotations.
 | `caption` | `text` (string, may be empty)   | caption for the frames that follow, until the next caption; empty clears it; no frame of its own |
 | `overlays` | `show` (true or false)         | from this step on, hide (false) or show (true, the default) annotations and the other overlays (scale bar, section-number strip); while hidden, frames don't wait for annotations; no frame of its own |
 | `channel` | `name` (channel name, or null)  | every section draws that one channel in greyscale; null returns to each section's own channel set; no frame of its own |
+| `transform` | `name` (volume transform name, or null) | switch the volume transform as the viewer's menu does; null is none (each section in its own mosaic coordinates); no frame of its own; see below |
 | `contrast` | `black`, `white` (optional `gamma`) OR `auto: true` | window for crushed channels only (the TEM on RC1); see below; no frame of its own |
 | `segment` | `endpoint`, `hold`, and `x`,`y` and/or `strokes` (optional `tls_name`, `radius`, `model`, `paint_frames`, `accept_hold`) | paint Viking's brush on the current section, ask the segmentation server for an outline, write `hold` frames of it, then cancel; see below |
 | `ui`      | `dialog`, `text`, `hold` (optional `type_frames`) | draw a Viking dialog over the view with `text` typed in; see below |
@@ -105,6 +106,14 @@ recording user had it. The clip's zoom is used even above the user's Auto Polygo
 Needs overlays on. A circle with no proposal fails the step, and the message lists the circles that got one. Which
 circles get a proposal can differ between runs (an RC1 s181 view at ds 3 gave 9, then 7), so pick an `accept` circle
 that is proposed every time and dry-run it twice; 969475 (C 172 at 58204,58122, ds 3) was.
+
+**transform** (Viking-Net4.8 977aee0f or later, snapshot `viking-release\977aee0f`): `name` is one of the volume's
+transforms (RC1_Crush: SliceToVolume1, the default, and SliceToVolumeLinear1); null (YAML `name: null`) is none, so
+each section is drawn in its own mosaic coordinates, unregistered. An unknown name fails the step (exit 3) and the
+message lists the names. The camera keeps its numbers while the space changes under it, so the same x, y show a
+different place in each transform (on RC1 s181 none moves the view by a few hundred to a few thousand pixels): follow
+with an `open` (or a location `open`) to frame the same tissue. With none, the markers for adjacent sections are drawn
+where those unregistered sections put them, which is the visible "before".
 
 `overlays`, `channel` and `contrast` need Viking-Net4.8 5fb8fef3 or later (FileVersion still 1.2.157); older builds
 exit 2 with "unknown op". The runner checks their fields before it starts Viking.

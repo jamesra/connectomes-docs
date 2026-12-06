@@ -37,7 +37,7 @@ CLIPS_DIR = HERE / "clips"
 DEFAULT_OUT = Path(r"D:\Docker\Data\connectomes-docs\media\viking-clips")
 SCRIPT_REL = "media/scripts/viking_clips/runner.py"
 DATA = "RC1 public volume, anonymous access (Viking --demo --record)"
-OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment", "ui", "pen", "resegment", "autopoly"}
+OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment", "ui", "pen", "resegment", "autopoly", "transform"}
 #: ui dialogs (Viking-Net4.8 6fbaa5a4 or later).
 UI_DIALOGS = ("goto_location", "goto_structure", "goto_location_id")
 # overlays, channel and contrast need a build from Viking-Net4.8 5fb8fef3 or later (still FileVersion 1.2.157); an
@@ -175,6 +175,8 @@ def check_new_op(step: dict[str, Any]) -> str:
         return "'show' must be true or false"
     if op == "channel" and ("name" not in step or not (step["name"] is None or isinstance(step["name"], str))):
         return "'name' must be a channel name (e.g. GABA.VikingTEM), or null for each section's own channels"
+    if op == "transform" and ("name" not in step or not (step["name"] is None or isinstance(step["name"], str))):
+        return "'name' must be a volume transform name (e.g. SliceToVolumeLinear1), or null for none (unregistered)"
     if op == "contrast":
         if step.get("auto") is True:
             return ""
