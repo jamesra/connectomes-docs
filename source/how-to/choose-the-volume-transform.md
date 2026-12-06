@@ -3,7 +3,7 @@ page-kind: how-to
 sources:
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (menuVolume_DropDownOpening, OnVolumeTransformClicked, OnVolumeTransformChanged, CancelCommandOnTransformChange)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs (Volume menu, Transform item)
-  - Viking-Net4.8:Clients/Viking/NGVV/UI/Command/DefaultCommand.cs (right double-click menu)
+  - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs (menuStrip: Edit, Volume, Section, Commands, merged into the main menu bar)
   - Viking-Net4.8:Clients/Viking/NGVV/ViewModels/VolumeViewModel.cs (ActiveVolumeTransform starts at DefaultVolumeTransform; identity for a section the transform lacks)
   - Viking-Net4.8:Clients/VolumeModel/Volume.cs (StosGroup names, DefaultVolumeTransform)
   - Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasureCommand.cs (mosaic distance only with a transform)
@@ -36,9 +36,8 @@ which one the annotation context was set up for.
 
 ## Switch the transform
 
-1. Right double-click on the image to open the viewer menu.
-2. Choose **Volume → Transform**. The current transform is ticked.
-3. Choose another name. The view redraws with the new placement.
+1. In the menu bar of Viking's main window, choose **Volume → Transform**. The current transform is ticked.
+2. Choose another name. The view redraws with the new placement.
 
 Switching ends a command you are in the middle of, as **Esc** would, because its points were placed under the old
 registration. Finish or cancel a polygon before you switch.
