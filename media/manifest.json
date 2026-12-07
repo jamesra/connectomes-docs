@@ -4700,6 +4700,471 @@
       "data": "RC1 public OData, every Location with OffEdge true, and Locations, child Structures, NetworkLinks and StructureSpatialCaches of every cell labelled GAC Aii and of their partners, 2026-12-06 (python edge_effects.py --label \"GAC Aii\" --figure)",
       "alt": "Two scatter plots, one above the other, sharing a horizontal axis of soma distance from the volume's lateral edge, from 0 to about 110 micrometres, with light vertical lines every 20 micrometres. One point per whole AII amacrine cell; filled orange squares have 70 percent or more of their contacts linked, hollow grey circles less. Top, partners per cell on a log axis: cells within 40 micrometres of the edge mostly have 1 to 30 partners, cells further in mostly 15 to 60, and four well-linked cells between 50 and 90 micrometres have about 250 to 350. Bottom, contacts per cell on a log axis, with the same shape: under 100 for most cells near the edge, 50 to 700 further in.",
       "release_tag": "media-2026-12-07v"
+    },
+    "damaged-sections/fold.jpg": {
+      "script": "media/scripts/damaged_section_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\damaged_section_figures.py",
+          "sha256": "fbdb1e9b0a0d79f4e8847c216d5d014fb5c9b651a1ddb381027693449eb66e32"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
+          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "76893e41381d3cb842cdc145c2f1446e4e1357c861eb89fa0d521cf14385731f"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0252/TEM/Quantized/Tileset/008/Raw8_X018_Y009.png",
+          "sha256": "96e21e3b3b87910fe19037010f70db3da89b734c5ea30d897a90d672b03cae8f"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0252/TEM/Quantized/Tileset/008/Raw8_X019_Y009.png",
+          "sha256": "5efeb90573607d89625f62f9b5d6ccf2a08f3b1d303cdcc001ec22cdb60a9522"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0252/TEM/Quantized/Tileset/008/Raw8_X018_Y010.png",
+          "sha256": "b29973f8089538a6c3b27e5103e5ae297eff9a574b532c2bfbecdf547676ffb8"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0252/TEM/Quantized/Tileset/008/Raw8_X019_Y010.png",
+          "sha256": "696763ab16c1aaaae3931f1aa1734edd1e518cc6700741c3d0fed2e105237ab0"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/008/Raw8_X018_Y009.png",
+          "sha256": "df03fa6d192dfb07a2244150474aab9fcc8f589452239d04a8876b69b2acba89"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/008/Raw8_X019_Y009.png",
+          "sha256": "29eb3bd2e66fd96c73b94ce66ad81a4ea4f96bef469e59961269a3ff499f6a92"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/008/Raw8_X018_Y010.png",
+          "sha256": "dc9fc49e2c6aef77a7ad8e995da357227be978c39b5cf711af2ba350f9ed9be5"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/008/Raw8_X019_Y010.png",
+          "sha256": "6aae39543f9cae0612048cec4a66a6a2ac52bb06a0548d784e29268c74f014e6"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/008/Raw8_X020_Y015.png",
+          "sha256": "331127cb6b60456dfaedac9838f8b82ffeb572de80b8a448b47ee33b3e93bc94"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/008/Raw8_X021_Y015.png",
+          "sha256": "0bde57cdf93470d01da371ecd6a739cfb10ec6b98f07b2b696009d4b2c6d7430"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/008/Raw8_X020_Y016.png",
+          "sha256": "d311e764dde2d3606d3cb24a6f6887bde7f63cd80f14e54e467160aa1bef098b"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/008/Raw8_X021_Y016.png",
+          "sha256": "efbc59e8ff31cda656ab9cf267675879951ba22903d0cfea61ee33e3ac0b0aff"
+        }
+      ],
+      "output_sha256": "b60a88b66c0ddabecefbba589b0fd2f2fa15867d2ac4e7c2ee7377c30e9e3849",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Fold on section 253, centre at section 253 mosaic X 76500 Y 40000 (volume X 48325.8 Y 37929.8, inverse fit from 30 circles, residual median 9.1 px); sections 252, 253, 254, view downsample 8.0; section 252 map from 67 circles, residual median 7.0 px max 20.9 px; section 253 map from 31 circles, residual median 9.5 px max 24.3 px; section 254 map from 61 circles, residual median 6.7 px max 17.1 px",
+      "alt": "Three electron micrographs of the same place on RC1 sections 252, 253 and 254, side by side, yellow ticks pointing at the centre. On 253, labelled fold, a black area with straight edges covers the lower left of the view, with fainter overlapping layers inside it, and a thin dark crease runs from it to the right edge; neurites show in the rest of the view. On 252 and 254 the same place shows neurites and their membranes, with no black area.",
+      "release_tag": "media-2026-12-07w"
+    },
+    "damaged-sections/tear.jpg": {
+      "script": "media/scripts/damaged_section_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\damaged_section_figures.py",
+          "sha256": "fbdb1e9b0a0d79f4e8847c216d5d014fb5c9b651a1ddb381027693449eb66e32"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
+          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "76893e41381d3cb842cdc145c2f1446e4e1357c861eb89fa0d521cf14385731f"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0256/TEM/Quantized/Tileset/008/Raw8_X005_Y013.png",
+          "sha256": "da4570c58d33c71d25884bac394febd831b2a5276242b75bd9f072453ad1454b"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0256/TEM/Quantized/Tileset/008/Raw8_X006_Y013.png",
+          "sha256": "c71328e35b9f63e80e92dd4012aad653082685386965bfb74f60fd208573b8e8"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0256/TEM/Quantized/Tileset/008/Raw8_X005_Y014.png",
+          "sha256": "b957e05c0411b99bd6fdd3b16b86f51a28c6cf2ef71d4c82f39c35110e173ad8"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0256/TEM/Quantized/Tileset/008/Raw8_X006_Y014.png",
+          "sha256": "a41007689ac6bc357ee387f7fab8f6a9a53e37980ea34a8743fd0edfdbc14824"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0257/TEM/Quantized/Tileset/008/Raw8_X006_Y012.png",
+          "sha256": "ed14f9cae56a1875a03949c2d1fbdcde35c77f1eefdd79802e0beac414b5978f"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0257/TEM/Quantized/Tileset/008/Raw8_X007_Y012.png",
+          "sha256": "3d6aa713b6b8ab26dbf60ab3a87db30630f43aa996cd0a589d76d420e562d373"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0257/TEM/Quantized/Tileset/008/Raw8_X006_Y013.png",
+          "sha256": "a0baf88cc1484566559f7329e13538837119d210ff3d32ab66757652621cc165"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0257/TEM/Quantized/Tileset/008/Raw8_X007_Y013.png",
+          "sha256": "d2a5cfba86f5aad158a1ed371084d9dcec2a1d9b148d98bb516f7dad4cd38883"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0258/TEM/Quantized/Tileset/008/Raw8_X017_Y021.png",
+          "sha256": "76707e3a3721e03bf40dcf45421f938e275724c0d8505fd5efc80c021c260f56"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0258/TEM/Quantized/Tileset/008/Raw8_X018_Y021.png",
+          "sha256": "19f03c7250e895fdff3eb22613cfd335aaf75a0dbd917dcedd20230ccd63748e"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0258/TEM/Quantized/Tileset/008/Raw8_X017_Y022.png",
+          "sha256": "527cf467aeddcdc41c068f64d778a435e969398772d050c3af7429e296177d89"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0258/TEM/Quantized/Tileset/008/Raw8_X018_Y022.png",
+          "sha256": "d355c46ce5878c3774bbdb92a362dfa3108f5f3eea6c6b51f93e5ca039e6ecb3"
+        }
+      ],
+      "output_sha256": "0f469d6b5a483cec641f925c6c8c8063da192bf95c4f62a357087beb700160e0",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Tear on section 257, centre at section 257 mosaic X 30000 Y 52500 (volume X 47279.1 Y 27607.3, inverse fit from 7 circles, residual median 3.3 px); sections 256, 257, 258, view downsample 8.0; section 256 map from 26 circles, residual median 6.3 px max 14.2 px; section 257 map from 11 circles, residual median 13.8 px max 40.5 px; section 258 map from 19 circles, residual median 2.9 px max 15.9 px",
+      "alt": "Three electron micrographs of the same place on RC1 sections 256, 257 and 258, side by side, yellow ticks pointing at the centre. On 257, labelled tear, a white band with ragged edges runs from top to bottom through the centre: there is no tissue in it. On 256 and 258 the same place shows neurites with no gap.",
+      "release_tag": "media-2026-12-07w"
+    },
+    "damaged-sections/dirt.jpg": {
+      "script": "media/scripts/damaged_section_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\damaged_section_figures.py",
+          "sha256": "fbdb1e9b0a0d79f4e8847c216d5d014fb5c9b651a1ddb381027693449eb66e32"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
+          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "76893e41381d3cb842cdc145c2f1446e4e1357c861eb89fa0d521cf14385731f"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0259/TEM/Quantized/Tileset/008/Raw8_X008_Y011.png",
+          "sha256": "32cba91f72d949caefbfd8e895c83fb099fecb27f12e51062415ecf21125ba31"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0259/TEM/Quantized/Tileset/008/Raw8_X009_Y011.png",
+          "sha256": "a34686b6c3ca791d6b4183af248e94187ae393bcca330b141f963d63c07b16c5"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0259/TEM/Quantized/Tileset/008/Raw8_X008_Y012.png",
+          "sha256": "fd3a3091fbcbed552b906eccf060b57d1bc1abead613502c6f8c7ae2f7a54507"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0259/TEM/Quantized/Tileset/008/Raw8_X009_Y012.png",
+          "sha256": "b0eabb16e58f5b21db5d6549555750baa26179ef3bb5278da265af4f00fe5b7e"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0261/TEM/Quantized/Tileset/008/Raw8_X019_Y016.png",
+          "sha256": "ccbed5632bf27aa322d179215398dade93bd07d52499a59e025de574d7cec480"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0261/TEM/Quantized/Tileset/008/Raw8_X020_Y016.png",
+          "sha256": "20792b53672db263bedd7d71ec81b81bad7c2ab65ee7c7fa533a63f1020ebb2e"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0261/TEM/Quantized/Tileset/008/Raw8_X019_Y017.png",
+          "sha256": "c5e720480b4bdbef7936ef9d27a0be1e606ff0e3c80b00556ddbe25f2b275804"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0261/TEM/Quantized/Tileset/008/Raw8_X020_Y017.png",
+          "sha256": "3669aef68aaa489a1628ac46520454a2395e5430721f386282991b0a9eeb9407"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0262/TEM/Quantized/Tileset/008/Raw8_X008_Y013.png",
+          "sha256": "d10bb9e6933f6d1a37a2dc78e0d5d7b6b8c7674779821d209c766504ed40e07e"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0262/TEM/Quantized/Tileset/008/Raw8_X008_Y014.png",
+          "sha256": "78f6b6771c779f5278f3f6f0f948df9f978989b391731a58960e8f89f6bbcde5"
+        }
+      ],
+      "output_sha256": "6dfe5b4f87e2a4663a73f1003421e8ea8a27f72bd8aa13a78053b059903c487b",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Dirt on section 261, centred on Gap Junction 92521's location 1041497 (volume X 88971.3 Y 57640.7); sections 259, 261, 262, view downsample 8.0; section 259 map from 48 circles, residual median 5.9 px max 15.9 px; section 261 map from 45 circles, residual median 6.3 px max 16.3 px; section 262 map from 44 circles, residual median 5.6 px max 17.7 px",
+      "alt": "Three electron micrographs of the same place on RC1 sections 259, 261 and 262, side by side, yellow ticks pointing at the centre. On 261, labelled dirt, the tissue is hazy and low in contrast, membranes are blurred, and black specks of different sizes lie over it. On 259 and 262 the same neurites show with sharp membranes and no specks.",
+      "release_tag": "media-2026-12-07w"
+    },
+    "gap-junction-or-adherens/oblique-gap-junction.jpg": {
+      "script": "media/scripts/gap_junction_or_adherens_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\gap_junction_or_adherens_figures.py",
+          "sha256": "8b1c1072814c65500d691e2d6e819658bb49b5b920b659ce52fbcafaf76fc2a5"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
+          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "76893e41381d3cb842cdc145c2f1446e4e1357c861eb89fa0d521cf14385731f"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0246/TEM/Quantized/Tileset/001/Raw8_X105_Y153.png",
+          "sha256": "742008a359c6ef779a7533f0fbca681860bf6cc15d1a5bea3c0a63a387cad3ec"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0246/TEM/Quantized/Tileset/001/Raw8_X106_Y153.png",
+          "sha256": "a1c0608a6c3d959a836c1ec8f7222217120acb54dc14363c52c3466636e0a38c"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0246/TEM/Quantized/Tileset/001/Raw8_X105_Y154.png",
+          "sha256": "fb367e3f6b6ff60d68b2301e70d3d14cb6781e35a3f1695056d2eb897f03c137"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0246/TEM/Quantized/Tileset/001/Raw8_X106_Y154.png",
+          "sha256": "0fbb9401a24301a83effa414729e4c4d56660bef4d0c5d883b53859a32dc6b60"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0247/TEM/Quantized/Tileset/001/Raw8_X097_Y148.png",
+          "sha256": "1f2cadec38a31b2faaa0d06948110bd867755dc6fc0748508fbbed2f2268b39b"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0247/TEM/Quantized/Tileset/001/Raw8_X098_Y148.png",
+          "sha256": "3bb99fb510e4941a488a122a23784e46432a783316e5a13e045e16697c5e7f0f"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0247/TEM/Quantized/Tileset/001/Raw8_X097_Y149.png",
+          "sha256": "67989825dcab433d1a053a3c40658fd1b4440c7a710141e0275c7d21c5ea1f10"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0247/TEM/Quantized/Tileset/001/Raw8_X098_Y149.png",
+          "sha256": "705b659e9cff23382813f3f2c8db818cfc5fd14ae8a8b454afdd794016b56fb8"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0248/TEM/Quantized/Tileset/001/Raw8_X160_Y109.png",
+          "sha256": "496e8f413094d2f9a3cb343c7aab0796e92aae9ec110c8da0b80244bf0ed8aca"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0248/TEM/Quantized/Tileset/001/Raw8_X161_Y109.png",
+          "sha256": "c74d4cc97bc571214ceeb649d539a0ba9f705a54fb282ca910274842fe3b38be"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0248/TEM/Quantized/Tileset/001/Raw8_X160_Y110.png",
+          "sha256": "5fd8a2d3d44d313f144727817072379054211733ddcffc0ce75b7843d5ff105e"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0248/TEM/Quantized/Tileset/001/Raw8_X161_Y110.png",
+          "sha256": "f5f5ce1f6ee55acd2e29ffc828173156c2cd9bc2e8c6c4ef9af44507c9195862"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0249/TEM/Quantized/Tileset/001/Raw8_X158_Y112.png",
+          "sha256": "e9cb4f6f3c6daccaad3c6b234240eb28a4135110c93cc36b77491fa7e51baaa9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0249/TEM/Quantized/Tileset/001/Raw8_X158_Y113.png",
+          "sha256": "40b44c5b08f4c3ae75fd8ae7aebca52317fc98a6700f678d5e76bba56751b253"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0250/TEM/Quantized/Tileset/001/Raw8_X093_Y147.png",
+          "sha256": "a74217326ee14def1f65b83c4f01fad4c242187fb0cb6f0a2e01d93780c91d96"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0250/TEM/Quantized/Tileset/001/Raw8_X094_Y147.png",
+          "sha256": "941e6e6a5c37d57d8f21c6ae1f1479ebe34e422073e860d0f2ea1e6206fd2ab6"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0250/TEM/Quantized/Tileset/001/Raw8_X093_Y148.png",
+          "sha256": "2d05d1a2296651e3aaa78dfb610bda8e1d4ba6e35be2850173ad2b02d1d6e433"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0250/TEM/Quantized/Tileset/001/Raw8_X094_Y148.png",
+          "sha256": "adf48e86202393c5b191c866000c14997f944ed84daba9afb2ef90c56f624e5e"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0251/TEM/Quantized/Tileset/001/Raw8_X081_Y136.png",
+          "sha256": "bd72d8071a0f7ff8a9872d2bf3e6eb7d3158089f0a6797cd05d4df4657c437f5"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0251/TEM/Quantized/Tileset/001/Raw8_X082_Y136.png",
+          "sha256": "231dc40e12440569dfbb30a0703d7c27becf78f547a10a45079227c65541539f"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0251/TEM/Quantized/Tileset/001/Raw8_X081_Y137.png",
+          "sha256": "8a671c930d75dba71271c406b242b8acb415ed08efe52a49ebe4bc0b0f92efbe"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0251/TEM/Quantized/Tileset/001/Raw8_X082_Y137.png",
+          "sha256": "1552013edade512b80ad93cfc69e64e73a344a8d97ce59bbc1abb0b58b8ac66e"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0251/TEM/Quantized/Tileset/001/Raw8_X081_Y138.png",
+          "sha256": "e7c3575cb67ea0a2cb7c17616220790124c828936320cb3c112bb4f68cadc2d2"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0251/TEM/Quantized/Tileset/001/Raw8_X082_Y138.png",
+          "sha256": "e6b2c66302dfa4e2fa0aba931856b994310112d061b82d88e500888f77f29f3a"
+        }
+      ],
+      "output_sha256": "fb90673acca45029115b658fa71d56197be82f5d7ec6de1604f0b2c421195f1e",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; structure 53818 (type 28, cell 593, partner 53826), annotated on sections 247, 248, 249, 250, 251, notes: 'TEM recapture 9-10/2013. Goniometric tilt series at 40K mag. Gap junction id confirmed (file name: 53818; plus 40/45 deg tilt). CLS'; centred on location 732155 (volume X 67415.2 Y 36685.7); sections 246-251, view downsample 1.0; section 246 map from 39 circles, residual median 5.7 px max 19.4 px; section 247 map from 41 circles, residual median 1.4 px max 8.1 px; section 248 map from 40 circles, residual median 1.8 px max 7.1 px; section 249 map from 40 circles, residual median 4.0 px max 10.6 px; section 250 map from 46 circles, residual median 1.3 px max 4.1 px; section 251 map from 42 circles, residual median 0.4 px max 2.8 px",
+      "alt": "Six electron micrographs of the same place on RC1 sections 246 to 251, in two rows of three, yellow ticks pointing at the centre. Two vesicle-filled processes meet along a membrane that runs from left to right. On 247, 248 and 249, labelled G, a stretch of that membrane at the centre is dark and thickened, without a visible gap between the two cells; on 250 and 251 the membrane and its dark stretch lie above the centre, broader and fuzzier; on 246 the membrane is thin.",
+      "release_tag": "media-2026-12-07w"
+    },
+    "gap-junction-or-adherens/oblique-adherens.jpg": {
+      "script": "media/scripts/gap_junction_or_adherens_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\gap_junction_or_adherens_figures.py",
+          "sha256": "8b1c1072814c65500d691e2d6e819658bb49b5b920b659ce52fbcafaf76fc2a5"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
+          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "76893e41381d3cb842cdc145c2f1446e4e1357c861eb89fa0d521cf14385731f"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0236/TEM/Quantized/Tileset/001/Raw8_X098_Y125.png",
+          "sha256": "d64c1ee62980fd8ed0e9117b102ae92249e6a76c33b1a2f045930c0ec2de56cc"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0236/TEM/Quantized/Tileset/001/Raw8_X099_Y125.png",
+          "sha256": "197a50faa2e576b398d18512b12cb703e665db44b5d90716b5c10516700bac66"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0236/TEM/Quantized/Tileset/001/Raw8_X098_Y126.png",
+          "sha256": "d45fd373a21d5a718cc54992325198e08874a641760bc82265fbd58d151c3658"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0236/TEM/Quantized/Tileset/001/Raw8_X099_Y126.png",
+          "sha256": "0b289d53d97160552203ee594d17b19829ea9fca1ef13a06c6fe7ef99bf63594"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0237/TEM/Quantized/Tileset/001/Raw8_X115_Y092.png",
+          "sha256": "c4903b0e909456adbc7904ae4cdf69cdba2553404f4fa173c8a7aa21a0f669fd"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0237/TEM/Quantized/Tileset/001/Raw8_X116_Y092.png",
+          "sha256": "840e03a2746fe848f3f8cf1cc4f3fa04be4ec0e413474986db2cbecb94945ec5"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0237/TEM/Quantized/Tileset/001/Raw8_X115_Y093.png",
+          "sha256": "c85e4955d8213eceae8676af4ab3ce4dc48046effb4a654242a4e12b65e1d92c"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0237/TEM/Quantized/Tileset/001/Raw8_X116_Y093.png",
+          "sha256": "4f02c275c9ffdabf7d9c1601ffc40ec05ef5abf37f781230ffe775185a840651"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X120_Y095.png",
+          "sha256": "bd967462660d351f6c70e4a3384c6339a2103f507ea9bb1160fac45a2ea76abd"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X121_Y095.png",
+          "sha256": "8060e6a3985e7e94f43a75c1ea880d16b77fb92c7b0e6c74b6b5f253617c9f5f"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X120_Y096.png",
+          "sha256": "f2da5825afff64b9aff7309a41586e999b839c1dfc030e8b076174450170126c"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X121_Y096.png",
+          "sha256": "eea9b501e83ba1538b118568cb9623dbe3e7e152584adc63af31a1114410b133"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0239/TEM/Quantized/Tileset/001/Raw8_X114_Y136.png",
+          "sha256": "4434d633b2c229d4881df5d2179f81adfa2f09e85132510011060cc8b256e763"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0239/TEM/Quantized/Tileset/001/Raw8_X115_Y136.png",
+          "sha256": "900c860d595c56233f70e12fd3b2550ff90f45c1d1bc7c974759b36ac1aeefc0"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0239/TEM/Quantized/Tileset/001/Raw8_X114_Y137.png",
+          "sha256": "eeaba3e7505a590a363625d04bbf827c13a06a6ee5114b5c4e16cd7fdbfb34f9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0239/TEM/Quantized/Tileset/001/Raw8_X115_Y137.png",
+          "sha256": "06f24ef32c2b3c5c3ff9cdd6cc61a380001002d9311c49264f26b8d8d026c413"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0240/TEM/Quantized/Tileset/001/Raw8_X106_Y136.png",
+          "sha256": "c7f6a14b8dded2fd8decc3f41b907c5132551a9450f34158062b842e845f6ea0"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0240/TEM/Quantized/Tileset/001/Raw8_X107_Y136.png",
+          "sha256": "c5d60cdc380ce8d8b5a3f973abe5275fe86d548bb477f2085d566653997e970a"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0241/TEM/Quantized/Tileset/001/Raw8_X122_Y092.png",
+          "sha256": "84aac71bba064432676cef17bba5f8ee0857328e734c855d915dbdc33ee92e9b"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0241/TEM/Quantized/Tileset/001/Raw8_X123_Y092.png",
+          "sha256": "463982bc5cf0b066502e74e1a956d9c4a64157eec0c19ce1e71b2a732d788495"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0241/TEM/Quantized/Tileset/001/Raw8_X122_Y093.png",
+          "sha256": "d2ad153da7531bb32e06921f87e1c3978721a86331482dd08f94101fad836b45"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0241/TEM/Quantized/Tileset/001/Raw8_X123_Y093.png",
+          "sha256": "e36700e21440339e56ec53ed4c9cd65d538df603b04436d6b0ad6fa93be38c9e"
+        }
+      ],
+      "output_sha256": "45742c5581ce00cf7ad7fd91c635f7a560d5c853f83dbb333f9cadf23a451595",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; structure 66308 (type 85, cell 180, partner 66309), annotated on sections 238, 239, 240, notes: 'TEM recapture March2015. Goniometric tilt series at 40K mag. Adherens id confirmed (file name: 66308; sec239; plus 45-55 deg tilt). CLS\\nTEM recapture Aug2016. Goniometric tilt series at 40K mag. Adherens id confirmed (file name: 66308_sec238; plus 50/53 deg tilt). CLS'; centred on location 846776 (volume X 65696.3 Y 46292.9); sections 236-241, view downsample 1.0; section 236 map from 48 circles, residual median 3.1 px max 10.0 px; section 237 map from 44 circles, residual median 1.7 px max 7.1 px; section 238 map from 41 circles, residual median 1.9 px max 9.7 px; section 239 map from 42 circles, residual median 1.9 px max 9.7 px; section 240 map from 46 circles, residual median 2.8 px max 13.7 px; section 241 map from 46 circles, residual median 1.9 px max 7.3 px",
+      "alt": "Six electron micrographs of the same place on RC1 sections 236 to 241, in two rows of three, yellow ticks pointing at the centre. On 238, 239 and 240, labelled A, a fuzzy dark patch sits on the membrane where two processes meet, with no sharp edges and no visible gap between the cells; on 236, 237 and 241 the membranes at the centre are thin.",
+      "release_tag": "media-2026-12-07w"
     }
   }
 }

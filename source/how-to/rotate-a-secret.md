@@ -46,8 +46,9 @@ Commands run on the [dev box](../reference/host-layout.md#dev-box) in PowerShell
 | Cloudflare API token (DNS check for the Identity certificate) | Cloudflare | The dev box's `identity-certbot-renewer` | See [replace the Cloudflare token](renew-the-identity-certificate.md) (step 5) |
 | `VIKING_SBFSEM_TOOLS_CLIENT_SECRET` | Identity | SBFSEM-tools users | Identity; send the new value to them |
 | `VIKING_REVIEW_CLIENT_SECRET`, `VIKING_REVIEW_AGENT_WORKSTATION_CLIENT_SECRET`, `VIKING_REVIEW_AGENT_BUILD2_CLIENT_SECRET` | Identity | The review site and its agents | Identity, the review site |
-| `VIKING_ANNOTATION_CLIENT_SECRET` | Registered in the Identity management site | `viking-annotation` | `viking-annotation` |
-| `IDENTITY_SERVER_API_SECRET`, `IDENTITY_SERVER_MVC_SECRET`, `IDENTITY_SERVER_RO_VIKING_SECRET` | Identity | Identity's own apps | Identity |
+| `VIKING_ANNOTATION_CLIENT_SECRET` | Identity (`IDENTITY_SERVER_API_SECRET`) | The gRPC annotation services | [Its own page](register-or-replace-the-grpc-annotation-introspection-client.md) |
+| `IDENTITY_SERVER_API_SECRET` | Identity | Identity's own apps and the gRPC annotation services | Identity, then each annotation service ({ref}`its page <replace-the-introspection-secret>`) |
+| `IDENTITY_SERVER_MVC_SECRET`, `IDENTITY_SERVER_RO_VIKING_SECRET` | Identity | Identity's own apps | Identity |
 | `IDENTITY_SERVER_SECRET` | Identity | Viking desktop and the IIS services | See Less common, below |
 | `NORNIR_DASHBOARD_TOKEN` | `nornir-dashboard` | People who open the dashboard | `nornir-dashboard` |
 | `SEGMENTATION_DEMO_TOKEN` | `viking-segmentation` | People who use the demo page | `viking-segmentation` |
@@ -136,11 +137,8 @@ hand (an editor, not the terminal), or send it to their users through an encrypt
 
 ## Other secrets
 
-- **The annotation service's introspection secret** (`VIKING_ANNOTATION_CLIENT_SECRET`): on the web host, empty it in
-  the file that holds it, then `stack secrets new viking-annotation VIKING_ANNOTATION_CLIENT_SECRET`. Enter the
-  same value for that client (`IdentityServer__ClientId` in the `viking-annotation` run env) in the Identity
-  management site (`/manage/`), then `stack viking-annotation restart`. Copy it from the file in an editor; don't
-  print it.
+- **The annotation service's introspection secret** (`VIKING_ANNOTATION_CLIENT_SECRET`, equal to Identity's
+  `IDENTITY_SERVER_API_SECRET`): [Register or replace the gRPC annotation introspection client](register-or-replace-the-grpc-annotation-introspection-client.md).
 - **A stack's own token or password** (`NORNIR_DASHBOARD_TOKEN`, `SEGMENTATION_DEMO_TOKEN`, Identity's
   `IDENTITY_SERVER_API_SECRET`, `_MVC_SECRET`, `_RO_VIKING_SECRET`): empty it where it is, then
   `stack secrets new <stack> <KEY>` and `stack <stack> restart` on that host. For the dev box's Identity, use

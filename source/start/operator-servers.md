@@ -160,5 +160,9 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   what stops, the window, and the checks afterwards.
 - [Operate the dev box's gRPC annotation services for RC1 and RC2](../how-to/operate-the-dev-boxs-grpc-annotation-services.md):
   check, restart and redeploy the containers VikingAU uses.
+- [Point VikingAU at a dev box gRPC annotation service safely](../how-to/point-vikingau-at-a-dev-box-grpc-annotation-service.md):
+  a local VikingXML with the endpoint swapped, read-only first; the database owner approves writes.
+- [Register or replace the gRPC annotation introspection client](../how-to/register-or-replace-the-grpc-annotation-introspection-client.md):
+  check the pair without printing it, copy it from Identity, replace it.
 - [Add, change or remove a name on the dev box's reverse proxy safely](../how-to/add-change-or-remove-a-name-on-the-dev-boxs-reverse-proxy.md):
   `stream.conf` edits, `nginx -t`, roll back.

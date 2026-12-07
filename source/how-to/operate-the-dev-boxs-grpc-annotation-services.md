@@ -49,7 +49,10 @@ The container is the project name followed by `-grpc-annotation-service-1`, for 
   reached on the dev box itself.
 - **Tokens come from the working Identity.** The env file's `VIKING_IDENTITY_URL` is the issuer, and
   `IdentityServer__ClientId` with `VIKING_ANNOTATION_CLIENT_SECRET` is the introspection client registered there.
-  Rotating that secret: [Rotate a secret](rotate-a-secret.md).
+  Checking, registering and replacing that pair:
+  [Register or replace the gRPC annotation introspection client](register-or-replace-the-grpc-annotation-introspection-client.md).
+  Running VikingAU against these ports:
+  [Point VikingAU at a dev box gRPC annotation service](point-vikingau-at-a-dev-box-grpc-annotation-service.md).
 
 Two other annotation containers run on the dev box and are **not** RC1 or RC2. They belong to the {term}`test stack`
 (compose project `viking-annotation`, started by `Start-AnnotationTestStack.ps1`):
@@ -155,9 +158,9 @@ Before you start:
   of `Servers\GrpcAnnotationService\docker-compose.yml`.
 - **One image tag for both.** Both projects run `viking-annotation:latest`. Rebuilding for RC2 doesn't change the
   running RC1, but RC1 gets the new build at its next recreate.
-- **Always pass `-Environment Production -ConfirmProduction`** for RC1 and RC2. The script knows a deploy is
-  production only from that switch: with an existing env file and the default `-Environment Test`, it deploys
-  against whatever database the env file names without asking.
+- **Always pass `-Environment Production -ConfirmProduction`** for RC1 and RC2. From Viking `dev` 7a4b2bd1 the
+  script also refuses, whatever `-Environment` says, when the env file names a SQL server or Identity issuer other
+  than the local test hosts. Older checkouts deploy against whatever database the env file names without asking.
 
 Steps:
 
@@ -206,6 +209,7 @@ annotation database".
 | Message | Cause | Fix |
 |---|---|---|
 | `Refusing a Production deployment without -ConfirmProduction. Re-run with -Environment Production -ConfirmProduction.` | `-Environment Production` without the switch | Add `-ConfirmProduction` once you have the go-ahead. |
+| `Refusing: <env file> reaches production (<host>). Re-run with -ConfirmProduction if that is intended.` | The env file names a production SQL server or Identity issuer (Viking `dev` 7a4b2bd1 and later) | Add `-Environment Production -ConfirmProduction` once you have the go-ahead. |
 | `The env file still has placeholders for:` followed by key names, then `Fill in <file>, then re-run.` | A key still holds `REPLACE_WITH_...` | Fill in the named keys; the script never prints their values. |
 | `Compose is missing:` `Identity issuer: ...` or `Introspection client secret: ...` | Neither `host.env`, the process nor the env file sets the issuer or the secret | Set `VIKING_IDENTITY_URL` and `VIKING_ANNOTATION_CLIENT_SECRET` in the env file. |
 | `Port <n> is already in use on this host.` | `-Port` names a port another program listens on | Leave `-Port` out: a running project keeps its own port. |

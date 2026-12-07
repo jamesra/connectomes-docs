@@ -145,6 +145,10 @@ def auto_window(hist: list[int]) -> tuple[float, float, float]:
     """Viking's Auto window and gamma for a crushed section (CrushInfo.AutoRange, AutoGamma): black, white, gamma."""
     counts = hist[1:]  # bin 0 is the empty area round the section
     total = sum(counts)
+    if total == 0:
+        # Some sections' Tilesets carry no CodeHistogram (on RC1, the "Quantized_" sections from about 287 up).
+        raise SystemExit("this section's Tileset has no CodeHistogram, so Viking's Auto window can't be reproduced; "
+                         "pick another section")
     low = high = None
     running = 0
     for code, n in enumerate(counts, start=1):

@@ -141,14 +141,8 @@ On the web host:
    | `VIKING_GALLERY_TEM_CLIENT_SECRET`, `VIKING_GALLERY_SEM_CLIENT_SECRET` | the SAM2 galleries; copy the value into their env file in the Sam2Trainer repository (`docker/.env`), same name |
    | `VIKING_SBFSEM_TOOLS_CLIENT_SECRET` | the SBFSEM-tools operators |
 
-4. Annotation service: choose a client id, set it as `IdentityServer__ClientId` in the `viking-annotation` run env,
-   generate its secret (`VIKING_ANNOTATION_CLIENT_SECRET`, written to the host secrets file), then register that id
-   and secret, with introspection rights for `Viking.Annotation`, in the Identity management site
-   (`https://<identity host>/manage/`):
-
-   ```bash
-   stack secrets new viking-annotation
-   ```
+4. Annotation service: its introspection id and secret are copied from Identity, not generated:
+   [Register or replace the gRPC annotation introspection client](register-or-replace-the-grpc-annotation-introspection-client.md).
 
 5. Check every stack on the host:
 

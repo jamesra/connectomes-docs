@@ -42,6 +42,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   contrast and adjacent sections before you mark a small profile.
 - [Tell a conventional synapse from an oblique membrane cut or a fold](../how-to/tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md):
   four signs and the adjacent sections.
+- [Tell an oblique gap junction from an adherens junction](../how-to/tell-an-oblique-gap-junction-from-an-adherens-junction.md):
+  when a slanted cut hides the difference, and what to mark.
 
 ## Understand the tool
 

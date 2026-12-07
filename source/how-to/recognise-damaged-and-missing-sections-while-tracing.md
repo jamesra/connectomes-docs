@@ -12,6 +12,8 @@ sources:
   - Viking-Net4.8:Clients/Viking.UI.WPF/Forms/ViewerPreferencesDialog.xaml (Section Number Overlay)
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (section numbers; 2026-12-06)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (LocationLinks of cell 180: 5689-5690 sections 100-103, 5821-5825 sections 204-207; 2026-12-06)"
+  - "connectomes-docs:media/scripts/damaged_section_figures.py (fold on 253, tear on 257, dirt on 261: views fitted from OData circles, Viking's Auto contrast)"
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structure 92521 Notes: section 261 blown, cannot recapture; 2026-12-06)"
 ---
 
 # Recognise damaged and missing sections while tracing
@@ -54,8 +56,42 @@ compare with the neighbours:
 | Dark spots or a haze over the membranes | Stain precipitate or dirt. | Often yes, with care at membranes and synapses. |
 | The whole field shifts or turns against the sections above and below | A registration error, not damage to the tissue. | Don't trace across it: links would join different cells. Tell the volume's administrator, with the position (**Ctrl+C**, [Share a location](share-a-location.md)). |
 
-<!-- media wanted: three crops from RC1 at the same zoom, a fold, a tear and a black no-image area, each beside the
-same spot on the neighbouring good section; captions name each. Needs an annotator to point to examples in RC1. -->
+The three examples below are RC1, each damaged section between its neighbours at the same place and the same zoom,
+drawn in the registered volume's orientation as Viking shows them. The yellow ticks point at the same place on every
+section. The fold and the tear run much further than the view: each crosses the whole section.
+
+```{image} ../_static/figures/damaged-sections/fold.jpg
+:alt: Three electron micrographs of the same place on RC1 sections 252, 253 and 254, side by side, yellow ticks pointing at the centre. On 253, labelled fold, a black area with straight edges covers the lower left of the view, with fainter overlapping layers inside it, and a thin dark crease runs from it to the right edge; neurites show in the rest of the view. On 252 and 254 the same place shows neurites and their membranes, with no black area.
+:target: ../_static/figures/damaged-sections/fold.jpg
+```
+
+**Fold**, section 253, between 252 and 254. Where the section folded over, the beam passes through two or more
+layers, so the fold is darker than any membrane and its edges are straight. Beside it a thin crease crosses the
+neurites. The neurites under the fold are on 252 and 254: trace them there. A narrower fold, on section 205, is in
+[Tell a conventional synapse from an oblique membrane cut or a fold](tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md), "A fold".
+
+```{image} ../_static/figures/damaged-sections/tear.jpg
+:alt: Three electron micrographs of the same place on RC1 sections 256, 257 and 258, side by side, yellow ticks pointing at the centre. On 257, labelled tear, a white band with ragged edges runs from top to bottom through the centre: there is no tissue in it. On 256 and 258 the same place shows neurites with no gap.
+:target: ../_static/figures/damaged-sections/tear.jpg
+```
+
+**Tear**, section 257, between 256 and 258. The gap holds no tissue, so it is white. The tissue on either side of a
+tear has moved apart, so the two edges don't fit together, and on one side the neurites may sit a little off their
+places on the neighbouring sections. Don't link across the gap on this section; carry the cell from 256 to 258.
+
+```{image} ../_static/figures/damaged-sections/dirt.jpg
+:alt: Three electron micrographs of the same place on RC1 sections 259, 261 and 262, side by side, yellow ticks pointing at the centre. On 261, labelled dirt, the tissue is hazy and low in contrast, membranes are blurred, and black specks of different sizes lie over it. On 259 and 262 the same neurites show with sharp membranes and no specks.
+:target: ../_static/figures/damaged-sections/dirt.jpg
+```
+
+**Dirt and haze**, section 261, between 259 and 262 (RC1 has no section 260, so **-** steps from 261 to 259).
+Black specks lie over the tissue and the membranes are blurred, but the neurites are the same ones as on 259 and 262.
+You can follow large processes across it. Don't judge a synapse or gap junction from this section alone: check the
+neighbours. The notes of gap junction 92521 call this section "blown": it could not be imaged again at higher
+magnification.
+
+<!-- media wanted: a black no-image area (tiles missing) in RC1 beside the same spot on a neighbouring good section,
+same layout as the three strips above. -->
 
 ## Carry a cell across a damaged section
 
@@ -139,3 +175,10 @@ volume, change `volume_xml` to the address under **Selected URL:** when you open
 | **Enter** links to the wrong location | It links to the location you *placed* last; moving or reshaping one does not count. | Delete the wrong link (right or middle double-click it, **Delete Link**). If the cell's location on the last good section was placed earlier, there is no direct way to link across; tell your lab lead. |
 | No numbers are red although **+** skips numbers | The volume has no registration (a plain image stack), so Viking does not colour missing numbers. | Use the **Sections** tab. |
 | The cell's last location shows no arrow on the next good section | A damaged section that exists lies between them; arrows show only the adjacent section. | Use **Enter** (step 3 above). |
+
+## How these images were made
+
+[`media/scripts/damaged_section_figures.py`](https://github.com/jamesra/connectomes-docs/blob/main/media/scripts/damaged_section_figures.py)
+reads circles near each view from RC1's public OData service, fits each section's map from volume to section
+coordinates from them, and samples the section's tiles from RC1's public tile server in Viking's default contrast. It
+only reads annotations.
