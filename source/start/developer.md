@@ -47,6 +47,10 @@ in the programmer shell, reverted.
   GPU.
 - [The Cursor worker](../how-to/run-the-cursor-worker.md): Cursor's self-hosted cloud agent for Nornir.
 - [Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md): add a step to the pipeline.
+- [Debug and profile Nornir Python](../how-to/debug-and-profile-nornir-python.md): pdb, debugpy, py-spy and gdb in
+  the programmer shell.
+- [Read a Nornir build log](../how-to/read-a-nornir-build-log.md): where the log files are, what the lines mean,
+  and how to find a crash.
 
 ## Change Viking and the servers
 

@@ -56,6 +56,8 @@ is on [Run the servers](operator-servers.md).
   of a group by ZNCC, and read the scores.
 - [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md): see where a pair bends
   the tissue.
+- [Read a Nornir build log](../how-to/read-a-nornir-build-log.md): where the log files are, what the lines mean,
+  and how to find a crash.
 
 ## Fix a pair
 
