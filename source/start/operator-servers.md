@@ -321,3 +321,7 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   without losing an answer, and restore from the hourly snapshot.
 - [Restore the documentation site on a new web host](../how-to/restore-the-documentation-site-on-a-new-web-host.md):
   viking-docs after the proxy, DOCS_SYNC_UID ownership, then point the bare domain at it.
+- [Replace a failed compute host](../how-to/replace-a-failed-compute-host.md): restore Run/ and the models from the
+  archive, push the certificate, start the stacks and model rows, point the proxy at the new machine, check.
+- [Take over a host from another operator](../how-to/take-over-a-host-from-another-operator.md): read-only audit of
+  stacks against the host list, settings and secrets by name, certificates, backups, open ports and logins; what to fix first.

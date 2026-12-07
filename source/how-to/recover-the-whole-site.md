@@ -181,11 +181,10 @@ Follow [Build or rebuild the IIS host](build-or-rebuild-the-iis-host.md), steps 
 
 ## 6. The compute host
 
-1. Prepare the server with the NVIDIA driver ([Set up the server hosts, step 2](set-up-server-hosts.md)).
-2. Unpack `viking-compute-<date>.tgz` into `/srv/docker`. It holds the settings and the segmentation models; a model
-   not in it must be fetched from where it was trained or trained again
-   ([Train a segmentation model](train-a-segmentation-model.md)).
-3. Start the stacks ([Set up the server hosts, step 7](set-up-server-hosts.md)).
+Bring it back after the web host, which issues the certificate it needs and runs the proxy that routes to it. Follow
+[Replace a failed compute host](replace-a-failed-compute-host.md) from step 1, with `viking-compute-<date>.tgz`. Skip
+its "Before you start" items 1 and 5: this recovery is already the incident, and the network requests were sent in
+step 1 here.
 
 ## 7. Check and tell people
 
