@@ -5873,6 +5873,76 @@
       "data": "RC1 public OData, all Structures and StructureLinks, 2026-12-07 (python partner_outliers.py --out . --figure)",
       "alt": "A strip plot with one row per RC1 class, 15 rows from AC at the top to yAC Ai at the bottom, each with the number of cells tested. Each cell is a hollow blue circle placed by its distance from the rest of its class, from 0 to 1. The bipolar classes and yAC Ai lie mostly between 0.1 and 0.5; the broad labels AC, GC, GAC and yAC lie between 0.45 and 0.95. One orange diamond, the only outlier, lies at 0.96 in the yAC row.",
       "release_tag": "media-2026-12-08p"
+    },
+    "matrix-square-ci/rc1_GAC_Aii_row_ci.png": {
+      "script": "media/scripts/matrix_square_ci.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\matrix_square_ci.py",
+          "sha256": "0dcdea5d0e842b62e496bb5c2a60fee6ad3574af3b585c86968aeb5fb85799ae"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\class_pair_tests.py",
+          "sha256": "4d7549c1c0cd1c5e37bd45bc256f710d3c82f1a550f0858acce578fbe08610e0"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\connectivity_matrix.py",
+          "sha256": "a67f63ec59834acb3460f87eeb697e276bd56072284d6a6510ff0786c091e888"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
+          "sha256": "cd6e7d7e6167fdd0e0bb5d0112a50fa0608e88ecd35401461af4d85bd2ccaab4"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        },
+        {
+          "path": "rc1_GAC_Aii_row_ci.csv (media/scripts/matrix_square_ci.py, RC1 OData)",
+          "sha256": "a25170d4479ef6fa30bda28c1f370fbe095faa32aae51271cefe15a586300ebb"
+        }
+      ],
+      "output_sha256": "993d823bc5e83042959e1f3b652ccc76f86e364c2acc13f3a755330b50997f53",
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink; bootstrap seed 1, 10000 draws over cells; 2026-12-07 (python matrix_square_ci.py --pre \"GAC Aii\" --post CBa --out . --figure)",
+      "alt": "Two panels, one above the other. Top, titled GAC Aii to CBa, 23 cells: one hollow blue circle per AII amacrine cell, placed by the share of its labelled outputs onto CBa cells, spread from 0 to about 89 percent with no clear cluster; below them an orange dot at 45 percent with an error bar from about 35 to 55 percent. Bottom, one row per postsynaptic class of the AII row, from CBa at the top to GAC at the bottom, each with three horizontal intervals: the mean share with its bootstrap interval in orange, the pooled share with its bootstrap interval in blue, and the pooled share with the interval that treats synapses as independent in grey. For CBa the orange interval runs from about 35 to 55 percent, the blue from about 42 to 62 and the grey only from about 50 to 59. In most rows the grey interval is the narrowest.",
+      "release_tag": "media-2026-12-08q"
+    },
+    "class-split-test/rc1_CBb3_vs_CBb3n_split.png": {
+      "script": "media/scripts/class_split_test.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\class_split_test.py",
+          "sha256": "7327255a4901a180c88f42e5ca848cc37a2c8f1f33907f79a723e27d71e817f7"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_outliers.py",
+          "sha256": "47c36012f95fec7fe2f8b60bb6bf1d78740f0ca82df7bafae3051b10fe13b1cb"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\class_pair_tests.py",
+          "sha256": "4d7549c1c0cd1c5e37bd45bc256f710d3c82f1a550f0858acce578fbe08610e0"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\connectivity_matrix.py",
+          "sha256": "a67f63ec59834acb3460f87eeb697e276bd56072284d6a6510ff0786c091e888"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
+          "sha256": "cd6e7d7e6167fdd0e0bb5d0112a50fa0608e88ecd35401461af4d85bd2ccaab4"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        },
+        {
+          "path": "rc1_CBb3_vs_CBb3n_cells.csv (media/scripts/class_split_test.py, RC1 OData)",
+          "sha256": "ecb13f0423dd580e4741a89f0c770acb16bafdd84f42def0a0cd904efb2af50c"
+        }
+      ],
+      "output_sha256": "4f325bf7d47131c596a064201e06b41ddd0a1930dd45ea3fdab131084ec09a31",
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink; relabelling seed 1, 10000 relabellings; 2026-12-07 (python class_split_test.py --a CBb3 --b CBb3n --out . --figure)",
+      "alt": "Two panels, one above the other. Top, a square scatter plot with one point per cell: the horizontal axis is the cell's distance from the mean CBb3 partner profile and the vertical axis its distance from the mean CBb3n profile, both from 0 to about 0.8, with a dashed diagonal. Blue circles are the 25 cells labelled CBb3 and lie mostly above the diagonal, nearer CBb3; orange triangles are the 46 cells labelled CBb3n and lie mostly below it, nearer CBb3n. Two circles and two triangles lie on the wrong side, close to the line. Bottom, a grey histogram of the balanced accuracy of 10,000 random relabellings, centred on 0.5 and spread from about 0.2 to 0.75, with an orange vertical line far to the right at 0.94, labelled p = 0.0001.",
+      "release_tag": "media-2026-12-08q"
     }
   }
 }

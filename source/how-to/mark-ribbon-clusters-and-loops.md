@@ -104,7 +104,7 @@ RC1's type for this is **Ribbon cluster** (ID 227, code `RibCl`, parent type Rib
 has no key: in the Structure Types tab it sits under **Cell**, then **Ribbon Synapse**. Every RC1 ribbon cluster sits
 under a cell, most are circles, and some carry a note with the number of ribbons in them.
 
-Ribbon cluster 35574 lies in cell 142 (`CBb3n`, an OFF cone bipolar cell), on sections 190 to 198, one circle per
+Ribbon cluster 35574 lies in cell 142 (`CBb3n`, an ON cone bipolar cell), on sections 190 to 198, one circle per
 section. Press **F12** (**Goto Location**) and enter `543494`, its circle on section 193. Cell 180 (`CBb6`) has
 several, among them 133046 on sections 231 and 232, the one shown in
 [Recognise structures](../explanation/recognise-structures.md). A few RC1 clusters are linked to a postsynaptic half,

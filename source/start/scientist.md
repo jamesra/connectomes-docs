@@ -78,6 +78,8 @@ not need to program.
   class connects to.
 - [Build a class-by-class connectivity matrix](../tutorials/build-a-connectivity-matrix.md): RC1's wiring, with how
   much of it is linked.
+- [Put a confidence interval on one connectivity-matrix square](../how-to/put-a-confidence-interval-on-one-connectivity-matrix-square.md):
+  resample cells, not synapses; mean against pooled share.
 - [Find reciprocal and serial motifs](../how-to/find-reciprocal-and-serial-motifs.md): loops such as rod bipolar →
   AI amacrine → rod bipolar, and how far apart their synapses are.
 - [Map a gap-junction coupling network](../how-to/map-a-gap-junction-coupling-network.md): AII amacrine cells and
@@ -148,6 +150,8 @@ not need to program.
   keep the evidence that defines a type apart from the evidence that tests it.
 - [Cluster cells by stratification and test the clusters with their partners](../tutorials/cluster-cells-by-stratification-and-test-with-partners.md):
   candidate types from one kind of evidence, tested on held-out cells with another.
+- [Check whether splitting a cell class is supported](../how-to/check-whether-splitting-a-cell-class-is-supported.md):
+  held-out partner profiles and relabelling, e.g. CBb3 against CBb3n; evidence for a classification, not the decision.
 - [Type an unlabelled cell from CMP, stratification and partners together](../tutorials/type-an-unlabelled-cell-from-cmp-stratification-and-partners.md):
   three kinds of evidence combined, tested by hiding labels.
 - [Check that a class is complete](../how-to/check-that-a-class-is-complete-before-population-statistics.md): one
