@@ -198,6 +198,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   contact with its partner and sections, decide each from the tissue, then retype, delete or confirm it.
 - [Find unlinked location islands inside a cell](../how-to/find-unlinked-location-islands-inside-a-cell.md): a
   read-only script that finds locations no link joins to the rest of their cell, and whether to link or delete each.
+- [Settle one-way links between same-type halves](../how-to/settle-one-way-links-between-same-type-halves.md):
+  list a volume's one-way gap junction, adherens and Unknown links and same-type links of directed halves, then fix each.
+- [Find structures with no locations or with locations on a missing section](../how-to/find-structures-with-no-locations-or-with-locations-on-a-missing-section.md):
+  structures Viking can't show, grouped by what they still hold, and what to do with each.
 - [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md):
   every half with no partner link on all your cells, and what to do with each.
 
