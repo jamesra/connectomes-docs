@@ -72,6 +72,7 @@ two halves on a shared section, and a location to jump to. It reads only.
    % check: run
    ```python
    import math
+   import re
    import requests
 
    odata = "https://websvc.codepharm.net/RC1/OData"
@@ -89,7 +90,7 @@ two halves on a shared section, and a location to jump to. It reads only.
 
    def points(location):  # the shape's points, in the section's own (mosaic) pixels
        wkt = location["MosaicShape"]["Geometry"]["WellKnownText"]
-       text = wkt[wkt.index("("):].replace("(", "").replace(")", "")
+       text = re.sub(r"[A-Za-z()]+", " ", wkt)  # also CURVEPOLYGON(CIRCULARSTRING(...)) circles
        return [tuple(map(float, p.split()[:2])) for p in text.split(",")]
 
    def sections(structure):

@@ -68,8 +68,10 @@ The first printed line gives the class's gap junctions and the share linked, the
 For AII cells most are linked, far more than for most synapse types
 ([Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md), step 3).
 
-A self gap junction on an AII cell is not a keyhole: AII cells don't form them (Marc et al. 2013). The few in RC1
-are on well-traced AII cells; open one in Viking before you trust that cell's tracing. Counted as unlinked, they
+A self gap junction on an AII cell is not a keyhole: AII cells don't form them (Marc et al. 2013). It can join
+sister branches of one cell (Sigulinsky et al. 2020 report some on RC1 AII cells), or be a tracing error; open it in
+Viking ([Audit a cell's self gap junctions](audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md)) before
+you trust that cell's tracing. Counted as unlinked, they
 would lower a class's linked share, most for the classes with keyholes (`CBb4w`, `CBb4`, `CBb5`); the partner
 class table below leaves them out. Then read the partner class table:
 

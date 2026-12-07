@@ -499,6 +499,14 @@ fragment
 
   Also called: orphan, stub, partial reconstruction.
 
+pooled share
+  A class's share computed over all its cells' sites together: every cell's hits added, divided by every cell's
+  sites. It weights each cell by its number of sites, so the most completely traced cells set it. Compare it with
+  the median of the per-cell shares before reporting it; see
+  [Report a pooled share or a median of cells](../how-to/choose-a-pooled-share-or-a-median-of-cells.md).
+
+  Also called: pooled rate, pooled proportion.
+
 linking completeness
   The share of a cell's synapse or gap junction halves that are joined by a {term}`structure link` to a partner
   half on another cell. Partner counts rise with it, so it is measured before any partner analysis. See
@@ -843,6 +851,11 @@ amacrine cell
   An interneuron of the inner retina, with its soma at the inner edge of the {term}`INL` (or displaced to the
   {term}`GCL`) and processes in the {term}`IPL`. Most have no axon: the same processes receive and release, mostly
   GABA or glycine. See [Recognise and trace an amacrine cell](../how-to/recognise-and-trace-an-amacrine-cell.md).
+
+autapse
+  A chemical synapse from a cell onto itself. In Viking it shows as a link whose presynaptic and postsynaptic halves
+  have the same parent cell; such a link can also be an annotation error, so each is checked before it is counted. See
+  [Audit same-cell chemical synapses](../how-to/audit-same-cell-chemical-synapses-autapse-or-merged-cells.md).
 
 axon terminal
   The branched end of an axon, where the cell releases onto its partners: in the retina, for example, a bipolar

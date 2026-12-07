@@ -172,6 +172,10 @@ not need to program.
   cells as samples, the 1 µm rule, and why RC1 has too few linked OFF cells for a firm answer.
 - [Plot reciprocal share against linking for every bipolar cell](../how-to/plot-reciprocal-share-against-linking-for-every-bipolar-cell.md):
   one point per cone bipolar cell, ON against OFF, to see whether linking sets a cell's share.
+- [Use self gap junctions per class as a tracing-quality check](../how-to/use-self-gap-junctions-per-class-as-a-tracing-quality-check.md):
+  the self gap junction rate per class against what the papers expect; classes that should have none point to cells to audit.
+- [Report a pooled share or a median of cells](../how-to/choose-a-pooled-share-or-a-median-of-cells.md):
+  which to report for which question, and a check of how far unequal tracing per cell moves the pooled share.
 - [Which partner classes share a ribbon (dyad composition)](../how-to/which-partner-classes-share-a-ribbon-dyad-composition-per-bipolar-class.md):
   amacrine + ganglion against amacrine + amacrine per cell and class, and how unlabelled partners limit it.
 - [Test whether a class tiles the retina](../how-to/test-whether-a-class-tiles-the-retina.md): nearest-neighbour and
