@@ -55,8 +55,9 @@ Viking, uninstall it from Windows **Settings → Apps**.
 | `packages\` | Downloaded update packages | Yes, while Viking is closed; the next update downloads again |
 | `velopack.log` | The installer's and updater's log | Yes |
 
-Your data folders below sit inside this folder. Before you uninstall, copy what you want to keep (bookmarks, section
-settings, contrast).
+Your data folders below sit inside this folder, so uninstalling Viking probably deletes them too, bookmarks included
+(not tested). Before you uninstall, copy `Cache\<volume>\Bookmarks\` and anything else you want to keep (section
+settings, `CrushContrast.xml`).
 
 ## Settings and preferences
 
@@ -98,7 +99,9 @@ Viking trims a volume's tile cache by itself when it grows past about 1 GB, dele
 
 ## Logs
 
-`%LOCALAPPDATA%\Viking\Logs\`. All safe to delete while Viking is closed. Send the newest when you report a problem
+`%LOCALAPPDATA%\Viking\Logs\`, one file per session. From Viking 1.2.157 Viking keeps the newest 50 and deletes older
+ones (never the log of another Viking that is still running); before 1.2.157 they were never deleted. All safe to
+delete while Viking is closed. Send the newest when you report a problem
 ([Connect to a volume](../how-to/connect-to-a-volume.md), "Reporting a problem").
 
 | File | Written | Kept |
