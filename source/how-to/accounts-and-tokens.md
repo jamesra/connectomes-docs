@@ -67,9 +67,9 @@ Ask for these first; each needs someone else.
 
 ## 2. Give every host access to the images
 
-1. On github.com, open **Settings > Developer settings > Personal access tokens > Fine-grained** and create a
-   token with **Packages: read**. Add **Contents: read** on `jamesra/nornir` and `jamesra/Viking` only if those
-   repositories are private. Use one token per host, with a short expiry.
+1. On github.com, open **Settings > Developer settings > Personal access tokens > Tokens (classic)** and create a
+   token with only the **read:packages** scope (GitHub's container registry does not accept fine-grained tokens).
+   Use one token per host, with a short expiry.
 2. Add it to `<root>/Run/_host/secrets/secrets.env`:
 
    ```text
@@ -82,7 +82,7 @@ Ask for these first; each needs someone else.
    docker login ghcr.io -u <github-user>
    ```
 
-The machine that publishes images needs **Packages: read and write** instead.
+The machine that publishes images needs **write:packages** instead.
 
 ## 3. Fill in the account values
 
@@ -161,7 +161,7 @@ On the web host:
 | `missing secret file .../Run/viking-identity/secrets/Duende_License.key` | Licence or `secrets.json` not copied. | Step 3. |
 | `SQL_SERVER_PASSWORD is an existing account's password: set it by hand` | `secrets new` never invents SQL passwords. | Enter the password from the SQL Server administrator. |
 | `No empty *_SECRET / *_TOKEN / *_PASSWORD keys to generate.` | Every key already has a value. | Nothing to do; to rotate, see below. |
-| `denied` from `docker pull ghcr.io/...` | No `docker login ghcr.io` on this host, or the token lacks **Packages: read** or has expired. | Step 2. |
+| `denied` from `docker pull ghcr.io/...` | No `docker login ghcr.io` on this host, or the token lacks **read:packages**, is fine-grained, or has expired. | Step 2. |
 | The corrections or segmentation server is refused by Identity. | Its host's `VIKING_<CLIENT>_CLIENT_SECRET` differs from the one on the Identity host. | Copy it again with `stack secrets copy` (step 4.3) and restart both stacks. |
 | Identity does not serve a client (for example SBFSEM-tools) although `Run/_host/secrets/secrets.env` has its secret. | The stack's run env also has a line for that key, perhaps empty; the run env wins. | Delete the line from the run env (step 4.2) and restart the stack. |
 | `required variable VIKING_GALLERY_TEM_CLIENT_SECRET is missing a value: copy VIKING_GALLERY_TEM_CLIENT_SECRET from the Identity host secrets.env into docker/.env (...)` (or `SEM`) | The galleries are not a `stack.ps1` stack and do not read the host secrets file. | Copy the value from the Identity host's `Run/_host/secrets/secrets.env` into Sam2Trainer `docker/.env`, same name. |

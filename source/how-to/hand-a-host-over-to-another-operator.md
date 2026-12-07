@@ -106,12 +106,9 @@ Each of these stops working when your account goes. Replace it first, check it, 
 | The Duende licence, when the licence account is yours | Their account on the licence | [Set up and check the Duende licence key](set-up-and-check-the-duende-licence-key.md) |
 | A NAS share login that is your own | A service login from the NAS owner | [Set up accounts and tokens](accounts-and-tokens.md), step 1 item 7 |
 
-After each `GITHUB_TOKEN` change, check that the host still pulls, with a stack that uses published images (on the
-compute host, `nornir-build`):
-
-```powershell
-stack.ps1 nornir-build pull -Target compute
-```
+After each `GITHUB_TOKEN` change, check the new login against a private package, as in
+[Check and renew the hosts' registry tokens](check-and-renew-the-hosts-registry-tokens.md) (a public image pulls
+with no login at all, so a pull proves nothing).
 
 Then delete your old token on github.com.
 

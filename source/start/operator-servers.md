@@ -68,6 +68,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   down, host lists, its name on the proxy and certificate, then images and Data/ after a 14-day keep period.
 - [Add a new host to the deployment](../how-to/add-a-new-host-to-the-deployment.md):
   layout, host.env, host secrets, targets.psd1 entry, certificate push, first stack, checks.
+- [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md): a Windows or Linux machine that
+  deploys with `-Target` and runs no services; checkouts, targets file, your own key, and what it must not hold.
+- [Check and renew the hosts' registry tokens](../how-to/check-and-renew-the-hosts-registry-tokens.md): which GitHub
+  token each host pulls with (name and expiry only), renew without downtime, delete the old one.
 - [Find where a stack's setting or secret is set](../how-to/find-where-a-stacks-setting-or-secret-is-set.md):
   which env file wins, what stack.ps1 adds, what the compose file overrides, and the container compared with each file without printing values.
 
