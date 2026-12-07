@@ -46,6 +46,9 @@ name the problem.
 
 - One purpose per page; the first line says what the page is for.
 - Short literal sentences; peer-to-peer tone; no history, no design essays (decision records hold those).
+- Current behaviour only: never "not yet released"; a version only for a major change; no "before, X happened".
+- No names or initials (RC1 tag names are initials). Annotation examples use polygons, not circle chains.
+- A glossary term goes in with the page it links, in the same commit, or the `-W` build fails.
 - Numbered steps with one command each; real error messages in troubleshooting tables.
 - MyST Markdown for new pages.
 - Diagrams: mermaid, top-to-bottom, short labels; scripted figures for anything with image data.

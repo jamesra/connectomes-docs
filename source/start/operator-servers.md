@@ -230,6 +230,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md): symptoms, causes and fixes.
 - [Run an incident from first report to all-clear](../how-to/run-an-incident-from-first-report-to-all-clear.md): the
   order from the first report to the all-clear and the notes, linking each step's page.
+- [Write a post-incident review](../how-to/write-a-post-incident-review.md): the template, and where to keep it
+  after the incident folder is deleted.
 - [Free disk space on a host](../how-to/free-disk-space-on-a-host.md): when a disk fills.
 - [Recover a host after a reboot or power cut](../how-to/recover-a-host-after-a-reboot.md): bring the services back.
 - [Migrate from the old Docker layout](../how-to/migrate-from-the-old-docker-layout.md): only for a host that
@@ -262,6 +264,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   what comes back by itself, what doesn't, and the order to check.
 - [Free disk space on the dev box](../how-to/free-disk-space-on-the-dev-box.md): Docker
   Desktop images and build cache, and why pruning doesn't shrink the disk.
+- [Keep a Windows dev box's C: drive from filling](../how-to/keep-a-windows-dev-boxs-c-drive-from-filling.md): what
+  grows on C:, read-only checks, and what each cleanup costs.
 - [Update Docker Desktop on the dev box safely](../how-to/update-docker-desktop-on-the-dev-box-safely.md):
   what stops, the window, and the checks afterwards.
 - [Operate the dev box's gRPC annotation services for RC1 and RC2](../how-to/operate-the-dev-boxs-grpc-annotation-services.md):

@@ -119,8 +119,9 @@ volume.
 
 ### Automatic trimming
 
-Viking trims a volume's tile cache by itself when it grows past about 1 GB, deleting the tiles used longest ago.
-Trimming only deletes files in `Textures\`.
+While a volume is open, Viking trims its tile cache by itself when it grows past about 1 GB, deleting the tiles used longest ago.
+Trimming only deletes files in `Textures\`, and only for the volume that is open: a volume you no longer open keeps its
+whole cache until you clear it ([Clear Viking's image cache](../how-to/clear-vikings-image-cache.md)).
 
 ## Logs
 
