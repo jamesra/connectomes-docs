@@ -356,6 +356,10 @@ annotation server
   {term}`annotation context` that uses its database. See
   [Manage users and permissions](../how-to/manage-users-and-permissions.md).
 
+arrow circle
+  The marker Viking draws on the adjacent section for a location on this one; half the location's size by default
+  (**Adjacent Section Radius**).
+
 boundary marker
   A special kind of annotation: a point on the border between two tissue layers, with no parent and no links.
   Analyses join the markers of one border into a surface and read each annotation's depth between two such
@@ -425,6 +429,10 @@ volume space
   all sections line up. Viking stores annotations in mosaic space; volume positions are computed from them.
 
   Also called: section (local, unaligned) coordinates and global (aligned, world) coordinates.
+
+Off Edge
+  An end mark on a location: the process leaves the volume there. Stored as `OffEdge`. A mark exists only where an
+  annotator set it; see [Estimate how much of a cell lies outside the volume](../how-to/estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md).
 
 organizational unit
   A lab or group in Identity that owns {term}`annotation context`s. An Administrator of the unit manages its
@@ -826,6 +834,10 @@ endfoot
 endothelial cell
   The thin cell that lines the inside of a blood vessel, facing the lumen, inside the {term}`basal lamina`. See
   [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
+
+fascicle
+  A bundle of processes of similar size running side by side, as in the IPL and the nerve fibre layer. See
+  [Trace a process through a bundle](../how-to/trace-a-process-through-a-bundle-of-same-size-neighbours.md).
 
 ganglion cell
   The output neuron of the retina, with its soma in the {term}`GCL`, dendrites in the {term}`IPL` and one axon that

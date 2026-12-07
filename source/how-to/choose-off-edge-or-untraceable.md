@@ -33,7 +33,7 @@ Go to the last location you could place, and step two or three sections each way
 | What you see where the process should go on | Mark |
 | --- | --- |
 | The tissue ends: the process runs to the edge of the imaged area, and past it the view is empty on this section and on the sections around it | **Off Edge**: right double-click the location, **Off Edge** |
-| The process reaches the first or last section of the volume, still going | **Off Edge** |
+| The process reaches the first or last section of the volume, still going | **Off Edge**, if your volume's convention marks end sections (RC1 mostly doesn't: [find cut cells by their end sections](estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md)) |
 | The tissue goes on, but a fold, tear, stain or a black patch of missing tiles covers the process | **Untraceable**: mouse on the location, **Shift+U** |
 | The tissue is fine, but you cannot tell which of several profiles is the process | **Untraceable** |
 | The process becomes too thin or faint to follow | **Untraceable** |

@@ -76,6 +76,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   the axon, output synapses, the molecular signal and soma size, and how to record an undecided cell.
 - [Trace a wide-field process across many sections efficiently](../how-to/trace-a-wide-field-process-across-many-sections-efficiently.md):
   look ahead without editing, one section at a time, jumps and what they clear, waypoints and a note others can follow.
+- [Trace a process through a bundle of same-size neighbours](../how-to/trace-a-process-through-a-bundle-of-same-size-neighbours.md):
+  keep your place among identical processes in IPL fascicles and the NFL, and what to do when you lose it.
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
@@ -174,6 +176,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   script that lists circles reaching into a neighbour, and how to fix each.
 - [Check a cell's volume positions are current before an analysis](../how-to/check-a-cells-volume-positions-are-current-before-an-analysis.md):
   compare each section's saves with its registration file and the last refresh, and what to ask a reviewer.
+- [Estimate how much of a cell lies outside the volume before measuring it](../how-to/estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md):
+  the volume's edges and end sections, Off Edge marks and their gaps, and a read-only check.
 
 ## Work with others
 
