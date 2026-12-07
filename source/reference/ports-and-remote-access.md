@@ -58,6 +58,11 @@ Host ports are the defaults; the variable in brackets changes it.
 | IIS host | 80/tcp | `viking-iis` plain HTTP | all | Web host only, and only while `VIKING_HTTP_UPSTREAM_WEBSVC` is set |
 | SQL Server | 1433/tcp | Identity, annotation and IIS databases | | Web host and IIS host only |
 | dev box | 8097/tcp | `review-kit` (Nornir dev stack, `REVIEW_KIT_HOST_PORT`) | `REVIEW_KIT_BIND_HOST` (LAN) | LAN only, no proxy route |
+| dev box | 8060/tcp | TensorBoard in the SAM2 training container (Sam2Trainer `compose.cursor-dev.yaml`, container port 6006). Only while that container runs | all | This machine; no sign-in, so keep it closed at the firewall |
+| dev box | 8080/tcp | SAM2 `gallery-router`, redirect to HTTPS (`GALLERY_ROUTER_HTTP_PUBLISH`) | all | Nothing needs it from outside; it only redirects to HTTPS |
+| dev box | 8442/tcp | SAM2 `gallery-router`, HTTPS for `gallery.`, `tem.gallery.` and `sem.gallery.<domain>` (`GALLERY_ROUTER_HTTPS_PUBLISH`) | all | Proxy only |
+| dev box | 8081/tcp | TEM mask gallery, plain HTTP | 127.0.0.1 | This machine only (checks; sign-in needs the HTTPS names) |
+| dev box | 8082/tcp | SEM mask gallery, plain HTTP | 127.0.0.1 | This machine only |
 | every host | 22/tcp | SSH (Windows OpenSSH on the IIS host) | all | Campus or VPN; key only |
 
 Servers that write data (Identity, annotation, corrections) publish HTTPS only; there is no plain HTTP port.
@@ -79,7 +84,7 @@ The rules to send to Pitt IT. "Campus/VPN" is the Pitt campus network and the Pi
 | compute host | 445/tcp outbound | To the NAS |
 | SQL Server | 1433/tcp | Web host and IIS host only |
 
-Never open these: the build dashboard and Mosquitto, debuggers (4024, 5678), the Docker daemon API (2375, 2376),
+Never open these: the build dashboard and Mosquitto, TensorBoard (8060, no sign-in), debuggers (4024, 5678), the Docker daemon API (2375, 2376),
 WinRM (5985, 5986) and Remote Desktop (3389). Reach them through an SSH tunnel.
 
 ## Docker and ufw

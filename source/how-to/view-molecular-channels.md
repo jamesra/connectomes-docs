@@ -39,6 +39,7 @@ the cell classes).
 The optical images were captured at 70 nm per pixel, so the colour is soft at high zoom while the TEM stays sharp:
 the colour says which cell a profile belongs to, not where a membrane is.
 
+(which-rc1-sections-carry-colour)=
 ## Which RC1 sections carry colour
 
 Only these sections have a channel set in the RC1 volume file; all others are greyscale TEM.
@@ -51,6 +52,7 @@ Only these sections have a channel set in the RC1 volume file; all others are gr
 | 58, 61, 184, 341 | TEM + GABA (red) | |
 | 90, 212 | TEM + AGB (blue) | |
 | 121 | TEM + taurine (orange) | |
+| 131 | TEM only (no channel is drawn by default) | taurine |
 | 371 | TEM + GABA (red), glycine (green), glutamate (blue) | AGB, aspartate, glutamine, taurine |
 
 The status bar names the channels on screen after **Channels:**, each name in its channel's colour (white channels

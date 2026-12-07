@@ -112,7 +112,8 @@ sam2-em-eval --goal --checkpoint /storage4/Sam2Trainer/runs/sam2_em_v7/best_mode
 sam2-em-eval --goal --zero-shot --split /storage4/Sam2Trainer/runs/sam2_em_v7/split.json --out /outputs/goal_zero_shot
 ```
 
-Read the `circle_mask` family first: it is how Viking seeds a circle. A better model has higher core recall and
+Read the `circle_annotator` family first: it is the family that selects checkpoints (Sam2Trainer
+`card_scores.py`). A better model has higher core recall and
 share at target, and no higher merge rate, spill or fragmentation. Merges outweigh edge accuracy. The measures are
 defined in {ref}`what-accuracy-to-expect`.
 

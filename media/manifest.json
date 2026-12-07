@@ -4230,6 +4230,40 @@
       "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Dense Core Vesicle 164992 (circled on sections 238, 239, 240), centred on volume X 26129.1 Y 38264.9 (location 1414693); sections 236-241, view downsample 0.5; section 236 map from 9 circles, residual median 0.7 px max 1.7 px; section 237 map from 10 circles, residual median 1.4 px max 5.2 px; section 238 map from 12 circles, residual median 3.1 px max 8.7 px; section 239 map from 10 circles, residual median 0.5 px max 1.9 px; section 240 map from 10 circles, residual median 1.9 px max 7.6 px; section 241 map from 7 circles, residual median 4.1 px max 6.8 px",
       "alt": "Six electron micrographs of the same place on RC1 sections 236 to 241, in two rows of three, yellow ticks pointing at the centre. The dark-cored vesicle shows at the centre on sections 238, 239 and 240, labelled circled; on 236, 237 and 241 the centre holds membranes and cytoplasm but no dark-cored vesicle.",
       "release_tag": "media-2026-12-07t"
+    },
+    "convergence/rc1_convergence_RodBC_GACAii_linked.png": {
+      "script": "media/scripts/convergence.py",
+      "inputs": [
+        {
+          "path": "rc1_convergence_RodBC_GACAii_post.csv (media/scripts/convergence.py, RC1 OData)",
+          "sha256": "23078e76f0519f803c89f43bfb413acd51c8ceed2a96ef513484e13b733013d2"
+        },
+        {
+          "path": "rc1_convergence_RodBC_GACAii_pre.csv (media/scripts/convergence.py, RC1 OData)",
+          "sha256": "252dbf5f70dd5e4106ff3561e59031f4accf9b0a9fa6e4af147523005b48284c"
+        }
+      ],
+      "output_sha256": "52079a82e0d40e6cfc2479fd602abb58fde3527b1f7eaf42a5da5e3062b6ec59",
+      "data": "RC1 public OData, all Structures and StructureLinks, StructureSpatialCaches and Locations of the RodBC and GAC Aii cells, 2026-12-06 (python convergence.py --pre RodBC --post \"GAC Aii\" --figure)",
+      "alt": "Two scatter plots, one above the other, one point per cell, each against the share of that cell's contacts linked to a partner, from 0 to 100 percent, with a dotted vertical line at 70 percent. Hollow grey circles are fragments or cells with a process off the edge; filled orange squares span at least 100 sections with nothing off the edge. Top, convergence: rod bipolar cells onto one AII cell. Cells with no inputs linked sit at zero; between 20 and 60 percent linked, most orange squares lie between 1 and 10 partners; the three orange squares at 100 percent linked have 10, 14 and 17 partners. Bottom, divergence: AII cells reached by one rod bipolar cell. Points spread from 0 to 6 at every linked share above about 30 percent, most between 1 and 3.",
+      "release_tag": "media-2026-12-07q"
+    },
+    "cmp-intensity/rc1_cmp_cells.png": {
+      "script": "media/scripts/cmp_intensity.py",
+      "inputs": [
+        {
+          "path": "rc1_cmp_cells.csv (media/scripts/cmp_intensity.py, RC1 tiles and OData)",
+          "sha256": "1eabbf2c966bdcdc95e53669a55d4aa3113025d62b02ddcfd8b003844eb2bf9c"
+        },
+        {
+          "path": "rc1_cmp_samples.csv (media/scripts/cmp_intensity.py, RC1 tiles and OData)",
+          "sha256": "7b4d0a1b3b611ff26da2e83ac868aac12dc07f9b989bc2fdc44901e1390d0cb1"
+        }
+      ],
+      "output_sha256": "6c3e508204d44555e2684883212b026141d9070d4be31e003ea09579f54e1923",
+      "data": "RC1 CMP tiles (storage2.connectomes.pitt.edu/RC1_Crush, Tileset level 032 and 128) and public OData Locations of every cell labelled GAC Aii, RodBC, yAC, yAC Ai, GAC, CBa, GC, 2026-12-06 (python cmp_intensity.py --label \"GAC Aii\" --label RodBC --label yAC --label \"yAC Ai\" --label GAC --label CBa --label GC --figure)",
+      "alt": "Four strip plots stacked top to bottom, one per channel (AGB, GABA, glycine, taurine), sharing a horizontal axis of soma percentile from 0 to 100. Each plot has one row per label (yAC Ai, yAC, RodBC, GC, GAC Aii, GAC, Cba, CBa) with one marker per cell; each label keeps its colour and marker shape in every plot. In the GABA plot the yAC and yAC Ai cells sit together between about 70 and 95, the ganglion cells spread from 30 to 90, and every other label lies mostly below 65. In the glycine plot the GAC and GAC Aii cells sit mostly between 70 and 93, the rod bipolar cells between 3 and 35, and the others in between. In the AGB plot the ganglion cells and CBa cells sit high, from 60 to 92, and the yAC Ai cells low, from 18 to 50. In the taurine plot the ganglion cells sit lowest, from 5 to 15.",
+      "release_tag": "media-2026-12-07q"
     }
   }
 }

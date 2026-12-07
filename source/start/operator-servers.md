@@ -108,6 +108,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   start, stop and check the trainer and the TEM and SEM galleries, and what each outage stops.
 - [Watch a training run's health](../how-to/watch-a-training-runs-health.md): log markers, dashboard and TensorBoard,
   and when to tell the run's owner.
+- [Evaluate a model and decide whether to serve it](../how-to/evaluate-a-model-and-decide-whether-to-serve-it.md):
+  which numbers decide, and the hand-off to the segmentation server.
+- [Mirror and select a training set on the WSL disk](../how-to/mirror-and-select-a-training-set-on-the-wsl-disk.md):
+  check space, copy a set, move `current` safely.
 
 ## Back up and restore data
 

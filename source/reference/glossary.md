@@ -730,10 +730,19 @@ cable length
 
   Also called: total neurite length, cable.
 
+convergence
+  For a pathway from class A to class B, the number of different A cells with a linked synapse onto one B cell.
+  {term}`divergence` is the reverse. Both run low where links are missing. See
+  [Measure convergence and divergence of a pathway](../how-to/measure-convergence-and-divergence-of-a-pathway.md).
+
 coverage factor
   For one cell class, the mean number of cells' fields (each the convex hull of a cell seen en face) over a point of
   the region. Near 1 means the class tiles the retina. See
   [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md).
+
+divergence
+  For a pathway from class A to class B, the number of different B cells one A cell makes a linked synapse onto. The
+  reverse of {term}`convergence`.
 
 path distance
   The distance from the soma to a point measured along the cell's processes, not in a straight line. See

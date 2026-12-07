@@ -69,6 +69,8 @@ not need to program.
   registration work (needs Review rights).
 - [Choose cells for a compartmental model](../how-to/choose-cells-for-a-compartmental-model.md): soma, one tree,
   sizes and synapses checked; ranked cells written as labelled SWC in µm.
+- [Export molecular (CMP) channel intensities per cell](../how-to/export-cmp-channel-intensities-per-cell.md):
+  GABA, glycine, AGB and taurine inside each soma, as type evidence.
 
 ## Connectivity
 
@@ -82,6 +84,8 @@ not need to program.
   their coupled ON cone bipolar cells, with how much is linked.
 - [Find where two classes contact each other in the IPL](../how-to/find-where-two-classes-contact-each-other-in-the-ipl.md):
   depth of the linked synapses and gap junctions between two classes, by direction.
+- [Measure convergence and divergence of a pathway](../how-to/measure-convergence-and-divergence-of-a-pathway.md):
+  how many cells of one class feed one cell of another, and the reverse, with linking-bias controls.
 
 ## Shape and position
 
