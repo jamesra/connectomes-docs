@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (BuildTilePyramids: a level is built from the level above; a failed shrink removes its output tile, deletes the source only when IsValidImageOrRaise proves it damaged ('Suspected bad input file to pyramid, deleting the source image'), and raises 'BuildTilePyramids: <n> tile(s) of level <level> under <path> could not be built'; a level whose tile count equals NumberOfTiles and the source's count is skipped after checking one sample tile, so a damaged tile in a full level is not found by it; the readers' level check: 'Tile pyramid level <path> has <found> of <expected> tiles; building it from the existing levels'; commit 6cf4616: tiles a call writes into a level are rebuilt in the next coarser level and on into the existing coarser levels, and a first level with fewer tiles than NumberOfTiles is built from the next finer one, logging '<level> has <n> of <m> tiles; building it from level <d>'; commit 8094279: a source that is a folder ('the source is not a file (a directory)') or empty ('the source is empty (0 bytes)') fails the level naming it, a folder in an output tile's place adds '(the output is a directory)', and the folder is never deleted)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (BuildTilePyramids: a level is built from the level above; a failed shrink removes its output tile, deletes the source only when IsValidImageOrRaise proves it damaged ('Suspected bad input file to pyramid, deleting the source image'), and raises 'BuildTilePyramids: <n> tile(s) of level <level> under <path> could not be built'; a level whose tile count equals NumberOfTiles and the source's count is skipped after checking one sample tile, so a damaged tile in a full level is not found by it; the readers' level check: 'Tile pyramid level <path> has <found> of <expected> tiles; building it from the existing levels'; commit 6cf4616: tiles a call writes into a level are rebuilt in the next coarser level and on into the existing coarser levels, and a first level with fewer tiles than NumberOfTiles is built from the next finer one, logging '<level> has <n> of <m> tiles; building it from level <d>'; commit 8094279: a source that is a folder ('the source is not a file (a directory)') fails the level naming it, a folder in an output tile's place adds '(the output is a directory)', and the folder is never deleted; commit e0a7715 with nornir-shared 039fd96: an empty source is no longer stat'ed first, its shrink fails and IsValidImageOrRaise proves it corrupt, so it is deleted and named '<source>: the source is missing, empty or not a valid image; deleted so a rerun can add it again')"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh (commit 4e9becf: BuildTilePyramids -Downsample 32 before CreateVikingXML)"
   - "nornir:nornir-imageregistration commits 490b5b7 (an unreadable first tile is listed by AssembleTileError with the others) and 07b97ae (LoadImage raises '[Errno 21] Is a directory' for a folder in a tile's place)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (commit 81cecad: MissingMaskError adds 'Section <n> has no assembled mask at any level, so its Assemble did not finish: ...' when the Mask filter has no image at any level)"
@@ -29,8 +29,10 @@ How it happens:
 
 - A tile file is damaged on disk (a full disk, a copy that stopped, a storage fault). `Assemble` stops with
   `Unable to read tile <path>: image file is truncated`, listing every tile it could not read.
-- A folder or an empty file is in a tile's place. `Assemble` says `[Errno 21] Is a directory`; `BuildTilePyramids`
-  stops naming the tile: `the source is not a file (a directory)` or `the source is empty (0 bytes)`.
+- A folder is in a tile's place. `Assemble` says `[Errno 21] Is a directory`; `BuildTilePyramids` stops naming the
+  tile: `the source is not a file (a directory)`.
+- A tile file is empty (0 bytes). `BuildTilePyramids` cannot shrink it, deletes it as corrupt and stops
+  (`the source is missing, empty or not a valid image; deleted so a rerun can add it again`).
 - `BuildTilePyramids` finds that a level-16 tile is damaged while it shrinks it to level 32, deletes it and stops
   (`Suspected bad input file to pyramid, deleting the source image`). The next `TEMBuild` makes the level-16 tile
   again from level 4, and the level-32 tile from it.
@@ -115,7 +117,8 @@ Nothing listed and `0 unreadable tile(s)`: every level is whole; the fault is el
 ## 3. Remove the bad tiles
 
 Remove each tile that step 2 or the error message named, in a level coarser than `001` only: a damaged file, an empty
-(0 byte) file, or a folder in a tile's place. Each is a shrunk copy, and the next run makes it again from the level
+(0 byte) file, or a folder in a tile's place. `BuildTilePyramids` has already deleted a source it proved damaged or empty,
+so only a folder, or a file that step 2 found, is left to remove. Each is a shrunk copy, and the next run makes it again from the level
 above:
 
 ```bash
@@ -170,7 +173,8 @@ can leave a level short without an error. Repair by hand:
 |---|---|---|
 | `Unable to read tile <path>/TilePyramid/016/015.png: image file is truncated`, and the traceback ends `AssembleTileError: Assemble failed: 1 tile(s) could not be read or warped` | A damaged tile in a level that `Assemble` reads. | Steps 2 to 4. |
 | `Unable to read tile <path>: [Errno 21] Is a directory: <path>` in the `AssembleTileError` list | A folder is in the tile's place. | `rm -r` the folder (step 3), then step 4. |
-| `RuntimeError: BuildTilePyramids: <n> tile(s) of level <level> under <path> could not be built:` with `<source>: the source is not a file (a directory)`, `<source>: the source is empty (0 bytes)`, or `<source> -> <tile>: ... (the output is a directory)` | A folder or an empty file in a tile's place. Nornir never deletes a folder. | Remove it (step 3), then step 4. |
+| `RuntimeError: BuildTilePyramids: <n> tile(s) of level <level> under <path> could not be built:` with `<source>: the source is not a file (a directory)` or `<source> -> <tile>: ... (the output is a directory)` | A folder in a tile's place. Nornir never deletes a folder. | Remove it (step 3), then step 4. |
+| The same `RuntimeError`, with `<source>: the source is missing, empty or not a valid image; deleted so a rerun can add it again` | The source tile was empty (0 bytes) or damaged, and is now deleted. | Step 4: `TEMBuild` makes the level-16 tile and the level-32 tile from it. |
 | `*** Suspected bad input file to pyramid, deleting the source image.`, then `RuntimeError: BuildTilePyramids: 1 tile(s) of level 032 under <path> could not be built:` and `<path>/016/015.png -> <path>/032/015.png: image file is truncated` | The level-16 tile was damaged and was deleted. | Step 4: `TEMBuild` makes the level-16 tile and the level-32 tile from it. |
 | `<source>: kept, could not be read to check it: [Errno 12] Cannot allocate memory` | The tile was not proven damaged; the host ran out of memory. | Nothing to delete. [Size a build host's memory and concurrency](size-a-build-hosts-memory-and-concurrency.md), then run the script again. |
 | `MissingMaskError: No Assemble mask for <path>/Leveled at downsample 16: ...`, ending `Section <n> has no assembled mask at any level, so its Assemble did not finish: TEMBuild stops a section at Assemble when a tile cannot be read. Fix or remove the tile TEMBuild named for section <n>, re-run TEMBuild, then TEMAlign`, from `TEMAlign` | `TEMBuild` stopped at the section's `Assemble` on a tile it could not read. | Find the tile in the `TEMBuild` log, remove it (step 3), run `TEMBuild` to the end, then `TEMAlign`. |

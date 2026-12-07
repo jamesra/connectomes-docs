@@ -58,7 +58,8 @@ empty one there (only the line `#Section Min Max Gamma`); on a read-only capture
   ([Run the build appliance](run-the-build-appliance.md)) or a throwaway container.
 - A writable folder for the caches, outside the capture, on a disk that is kept as long as the volume is rebuilt
   from this capture (the caches save time, not data: losing them costs one re-measurement).
-- Capture and section folder names without spaces. Avoid spaces in capture folder names.
+- A capture that can be renamed. Import renames a section folder whose own name has a space, replacing each space with an
+  underscore (`693 b` becomes `693_b`), and reads from the new name; a read-only capture is imported from where it is.
 
 ## 1. Choose a cache folder for this capture
 
