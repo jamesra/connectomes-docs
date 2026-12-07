@@ -166,7 +166,9 @@ The IIS host serves the WCF annotation service, OData, export and tiles: what th
    ```
 
 3. The per-volume folders, application pools, connection strings and scale settings are IIS configuration, not
-   files the deploy writes, and no backup on this site covers them. Create them again for each volume
+   files the deploy writes. Restore them from the export in
+   [Back up and restore the IIS host's per-volume configuration](back-up-and-restore-the-iis-volume-configuration.md);
+   without an export, create them again for each volume
    ([Add a volume to the services, step 3](add-a-volume-to-the-services.md)), with each volume's scales from
    [Create and register a volume database, step 8](create-and-register-a-volume-database.md).
 4. Check: `https://websvc.<domain>/<volume>/OData/` answers with the OData service document for every volume.

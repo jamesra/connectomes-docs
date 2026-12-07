@@ -204,6 +204,9 @@ Repeat step 1. Expected:
 
 ## Bring a retired volume back
 
+To publish it for viewing only, follow [Bring a retired volume back read-only](bring-a-retired-volume-back-read-only.md).
+To return it to full service:
+
 Restore the archive under the same name ([Restore one volume's annotation database](restore-a-volume-annotation-database.md)
 for the commands), or `ALTER DATABASE [<database>] SET ONLINE;` if it is still on the server, start its capture job
 again (`EXEC sys.sp_cdc_add_job @job_type = N'capture';` in the database), and follow

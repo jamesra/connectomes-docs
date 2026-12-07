@@ -220,7 +220,9 @@ instead and deploy again (step 4).
 2. Have the SQL Server owner restore the Identity and grants databases from step 2.
 3. Put back the data-protection keys from the same archive: replace
    `D:\src\git\Viking\Servers\IdentityServer\DataProtectionKeys` with the archive's `DataProtectionKeys` folder.
-   Leave the certificate volume as it is; its `archive` folder still holds the certificate that wrapped the keys.
+   Identity unwraps the keys only with the certificate it is running with now; it does not try the older ones in the
+   volume's `archive` folder. If the certificate changed since the keys were written, users are signed out
+   ([Moving the working Identity off the workstation](../explanation/moving-identity-off-the-workstation.md)).
    Restore it from the step 2 `.tgz` only if the volume was lost
    ([Recover the whole site, the workstation](recover-the-whole-site.md#the-workstation)).
 4. Revert the commit in Viking, push, and deploy (step 4), or go back to the old image as in the first case.

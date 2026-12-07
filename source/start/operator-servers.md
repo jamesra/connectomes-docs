@@ -43,6 +43,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Move a workstation service to viking-certs](../how-to/move-a-workstation-service-to-viking-certs.md): retire the
   per-service certificate renewers.
 - [Rotate a secret](../how-to/rotate-a-secret.md): replace any other secret or token.
+- [Moving the working Identity off the workstation](../explanation/moving-identity-off-the-workstation.md): what
+  the move does to the key ring (under review).
 
 ## Segmentation and section correction
 
@@ -67,6 +69,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Back up the annotation transaction log](../how-to/back-up-the-annotation-transaction-log.md): scheduled full and
   log backups, restore to a point in time.
 - [Retire a volume](../how-to/retire-a-volume.md): take a volume out of service and archive its database.
+- [Back up and restore the IIS host's per-volume configuration](../how-to/back-up-and-restore-the-iis-volume-configuration.md):
+  pools, applications, connection strings and scales.
+- [Bring a retired volume back read-only](../how-to/bring-a-retired-volume-back-read-only.md): a public, view-only
+  volume.
 
 ## When a host fails
 
