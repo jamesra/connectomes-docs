@@ -54,7 +54,7 @@ section and adds up along a process.
 | The CSV script in [Export annotations](../how-to/export-annotations.md) | Registered (it reads OData) |
 | The SWC script in [Get a cell's skeleton](../how-to/get-a-cell-skeleton.md) | Registered (it reads OData) |
 | Network exports (TLP, JSON, GraphML) | No positions to correct: cells and their connections only |
-| Morphology export (`/Export/Morphology/tlp` or `json`, a 3D skeleton) | Corrected by the map alone when the export service is set up with a correction service; otherwise registered. **RC1 today: registered** (checked on cell 180, 2026-12-06). |
+| Morphology export (`/Export/Morphology/tlp` or `json`, a 3D skeleton) | Registered today. The deployed export writes the stored positions even when a correction service is set up; Viking `bf104e6b` makes `viewLayout` and the JSON `Shape` corrected (by the map alone) once the export service is redeployed. **RC1: registered** (checked on cell 180, 2026-12-06). |
 | `CorrectStructures` with `CORRECTION_MODE_NEIGHBOR` (the default) | Corrected: the map, then a fit on damaged sections (below) |
 | `CorrectStructures` with `CORRECTION_MODE_NONE` | Registered, mapped by the correction service itself |
 | What you see in Viking | Viking shifts the picture by the map and leaves the annotations where they are stored; see [Section corrections for annotators](section-corrections-for-annotators.md) |
@@ -74,7 +74,7 @@ the good sections either side, up to seven of them each way, so a run of damaged
 good sections get the map alone. On 48 cells this raised the mean overlap of links that touch a damaged section from
 0.649 to 0.728 (Viking `docs/publication_notes.md`, service 1.7.0).
 
-Only `CorrectStructures` does this step. The Morphology export and Viking apply the map alone, so near a damaged
+Only `CorrectStructures` does this step. Viking, and the Morphology export once redeployed, apply the map alone, so near a damaged
 section their corrected positions differ from `CorrectStructures`' answer.
 
 ## Which to use

@@ -55,6 +55,8 @@ not need to program.
   connect.
 - [Corrected positions in exports](../explanation/corrected-positions-in-exports.md): registered or corrected
   positions, and which to use.
+- [Morphology export fields](../reference/morphology-export-fields.md): every field of a cell's 3D skeleton (TLP,
+  JSON), its units, and how to load it in Python or Tulip.
 
 ## Analyse a cell class
 

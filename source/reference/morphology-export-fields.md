@@ -51,7 +51,9 @@ What a request includes:
 | Z in `LocationInViking` | section number | As Viking shows it |
 
 Positions are **registered**, not corrected, on RC1 today: `viewLayout` equals OData `VolumeX` and `VolumeY` times
-2.176 nm (checked on cell 180, 2026-12-06). Registered or corrected, and which you need for lengths and 3D
+2.176 nm (checked on cell 180, 2026-12-06). A fix (Viking `bf104e6b`) makes `viewLayout` and the JSON `Shape` use corrected
+positions once the export service is redeployed; `LocationInViking` stays at the stored position, where Viking shows
+the annotation. Registered or corrected, and which you need for lengths and 3D
 renderings, is explained in [Corrected positions in exports](../explanation/corrected-positions-in-exports.md).
 
 ## TLP file
@@ -81,7 +83,7 @@ looked up in OData as `Locations(<node number>)`.
 | `Terminal` | bool | The location is marked **Terminal** ([Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md)) |
 | `OffEdge` | string `"true"`/`"false"` | The location is marked **Off Edge**: the process leaves the volume here |
 | `Untraceable` | bool | The location has an `Untraceable` tag |
-| `Vericosity Cap` | bool | The location has a tag named `Vericosity Cap`, spelled so. Viking writes the tag as `Varicosity Cap`, so this column is false for those locations; read the `Tags` column instead |
+| `Vericosity Cap` | bool | The location has a varicosity-cap tag. Until the export service is redeployed with Viking `85e06aef` it matches only the misspelling `Vericosity Cap`, so it is false for tags Viking writes (`Varicosity Cap`); read the `Tags` column instead. |
 | `Tags` | string | The location's tags as `name=value;name=value` (empty when none) |
 | `StructureTags` | string | The structure's tags in the same form, for example `CLS=DONE;Soma=1.0` |
 | `StructureURL` | string | The OData address of the **location** (not the structure): `.../RC1/OData/Locations(<ID>)` |
@@ -188,5 +190,5 @@ column open, at 1280 px. -->
 | No synapses or gap junctions in the file | The export leaves child structures out | Get them from OData ([Query annotations with OData](../how-to/query-annotations-with-odata.md)) |
 | A web page titled "Instructions for file export" instead of a file | The report or format in the URL is misspelled | Use `Morphology/tlp` or `Morphology/json` ([Export annotations](../how-to/export-annotations.md)) |
 | `Type` values compare unequal to `"Cell"` | The name is padded with spaces | `.strip()` it |
-| `Vericosity Cap` is false where Viking shows a varicosity cap | The export looks for the tag spelled `Vericosity Cap` | Look for `Varicosity Cap` in `Tags` |
+| `Vericosity Cap` is false where Viking shows a varicosity cap | The deployed export matches only the misspelling (fixed in Viking `85e06aef`, live after the next redeploy) | Look for `Varicosity Cap` in `Tags` |
 | Processes step sideways from section to section in 3D | Registered positions keep the registration's leftover error | See [Corrected positions in exports](../explanation/corrected-positions-in-exports.md) |

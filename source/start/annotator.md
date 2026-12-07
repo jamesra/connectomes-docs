@@ -90,3 +90,5 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Viewer and Annotation Preferences](../reference/viewer-and-annotation-preferences.md): every setting and its
   default.
 - [Viking reference](../reference/viking/index.md): the tracing tools and the change log.
+- [Viking's local files](../reference/vikings-local-files.md): what Viking keeps on your computer and what is safe to
+  delete.
