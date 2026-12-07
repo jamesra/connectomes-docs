@@ -156,6 +156,10 @@ not need to program.
   one permutation test on each cell's whole partner profile, split into outputs, inputs and gap junctions.
 - [Test whether a class tiles the retina](../how-to/test-whether-a-class-tiles-the-retina.md): nearest-neighbour and
   Voronoi regularity against random placement, and whether two labels form two mosaics or one.
+- [Test whether two cell classes are placed independently](../how-to/test-whether-two-cell-classes-are-placed-independently.md):
+  cross nearest-neighbour distance and cross density profile against random shifts; halves of one mosaic as the control.
+- [Compare two labels' stratification profiles](../how-to/compare-two-labels-stratification-profiles.md):
+  a permutation test on depth profiles with cells as samples; evidence for a split, not the decision.
 - [Type an unlabelled cell from CMP, stratification and partners together](../tutorials/type-an-unlabelled-cell-from-cmp-stratification-and-partners.md):
   three kinds of evidence combined, tested by hiding labels.
 - [Check that a class is complete](../how-to/check-that-a-class-is-complete-before-population-statistics.md): one

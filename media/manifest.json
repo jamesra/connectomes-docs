@@ -5969,6 +5969,84 @@
       "data": "RC1 public OData, Scale(), Off Edge Locations, Structures and Locations of cells labelled CBb3 and CBb3n, 2026-12-07 (python class_tiling.py --a CBb3 --b CBb3n --out . --figure)",
       "alt": "Three panels. Top left, a map of the RC1 volume about 250 micrometres across with its edge as a dashed polygon and 20 dark blue dots for CBb3 somata, evenly spread, each in its Voronoi domain; the 9 domains wholly inside the edge are shaded light blue. Top right, the same for 37 orange triangles for CBb3n somata, closer together and also evenly spread, with 21 whole domains shaded light orange. Bottom, a grey histogram of the mean nearest-neighbour regularity index of 1000 random splits of the 57 somata into groups of 20 and 37, from about 1.9 to 5.2 with its peak near 2.7, and an orange line at 5.35 for the two labels, beyond every random split.",
       "release_tag": "media-2026-12-08r"
+    },
+    "class-independence/rc1_GAC_Aii_x_CBb5_cross.png": {
+      "script": "media/scripts/class_independence.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\class_independence.py",
+          "sha256": "29e4cf9d3ac993ae40030b07ec4af25b3bd95983a6083831a9063a0d2447d46a"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\mosaic_regularity.py",
+          "sha256": "78e8ebb2e0da2ddc7ce45bf58135501c266e65b05985a919b4e30728b81ebfc1"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\edge_effects.py",
+          "sha256": "27ea021f7dbc44fc1cce510eb997e8b87a79e2f5f463730acd3f2970bc486afc"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
+          "sha256": "cd6e7d7e6167fdd0e0bb5d0112a50fa0608e88ecd35401461af4d85bd2ccaab4"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\morphometrics.py",
+          "sha256": "49be8a7a8f5f5090d8e16a83af9738071ef6fb22ce13ec2479d358b96d4bfb8b"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\cable_distance.py",
+          "sha256": "06e612d390c9d9e2d5fec0885df7ac6dca0a59a4983e85d456950b662b0ee944"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\synapse_density.py",
+          "sha256": "6108380d0c9aa114559cdd388a776c9e2733d91bdd336785f5a7ab2fb4d0a55d"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\cell_skeleton.py",
+          "sha256": "b7207b329ee7320a988720d1de6ed9778506c9c3d5b5f35bde34ab9de7ac9585"
+        }
+      ],
+      "data": "RC1 public OData, Scale(), every Location with OffEdge true, Structures and Locations of every cell labelled exactly GAC Aii and CBb5, 2026-12-07 (python class_independence.py --a \"GAC Aii\" --b CBb5 --figure; 1000 random shifts of 20 to 80 um, seed 1)",
+      "alt": "Three panels, one above the other. Top, a map of the RC1 volume about 250 micrometres across with its edge as a dashed polygon, 39 dark blue circles for AII amacrine somata and 20 orange triangles for CBb5 somata, both spread evenly and mixed with no visible pattern between them. Middle, the density of CBb5 somata around AII somata in 5 micrometre rings from 0 to 60 micrometres, as a ratio of the mean density: an orange step line between about 0.8 and 1.6, inside a grey band for 95 percent of random shifts that is widest near 0 (0 to 3.4) and narrows to about 0.6 to 1.5 at 60 micrometres; a dashed line marks 1. Bottom, two rows: AII to nearest CBb5 at 17.8 micrometres and CBb5 to nearest AII at 14.5, each an orange diamond inside a grey bar for 95 percent of random shifts, near the bar's median tick.",
+      "output_sha256": "d458f6e3d50c24b781bed99121bd4c662ce510af0fc96baf780a38ec37507138",
+      "release_tag": "media-2026-12-08s"
+    },
+    "stratification-test/rc1_CBb3_vs_CBb3n_strata_test.png": {
+      "script": "media/scripts/stratification_test.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\stratification_test.py",
+          "sha256": "63c81e0c6deb52e80945f24890dbae53456ada1b147a83e9a97be8135f1909aa"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\stratification.py",
+          "sha256": "341c4ac63cff557e67c7ebc955403c60768f9b75bbfd1c629829b2c314b685b8"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\ipl_depth.py",
+          "sha256": "4d98b83c6b3bdcc62b8cecf1a1c11ca9d260ddec0af4ab24f618bd09af19ee8d"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\synapse_density.py",
+          "sha256": "6108380d0c9aa114559cdd388a776c9e2733d91bdd336785f5a7ab2fb4d0a55d"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\cell_skeleton.py",
+          "sha256": "b7207b329ee7320a988720d1de6ed9778506c9c3d5b5f35bde34ab9de7ac9585"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        }
+      ],
+      "data": "RC1 public OData, Scale(), INL-IPL and IPL-GCL Boundary markers, Structures, Locations and LocationLinks of every cell labelled exactly CBb3 and CBb3n, 2026-12-07 (python stratification_test.py --a CBb3 --b CBb3n --figure; 10,000 relabellings, seed 1)",
+      "alt": "Two panels, one above the other. Top, IPL depth running down the page from 0 to 1, and the share of a cell's IPL cable across, 0 to 0.3. A solid blue line for the mean of 29 CBb3 cells and a dashed orange line for 47 CBb3n cells, each with a pale band for the middle half of the cells. Both are near zero above 0.35 and below 0.8 and peak at 0.60 to 0.65; the blue CBb3 line rises earlier, with more cable at 0.40 to 0.55, and the orange CBb3n line is higher at 0.60 to 0.75. Bottom, a grey histogram of the distance between the mean profiles for 10,000 random relabellings of the same cells, from about 0.02 to 0.2 with its peak near 0.06, and an orange line at 0.13 for CBb3 against CBb3n, in the right tail.",
+      "output_sha256": "afb038483be0d54519b05afcca09c561db4056ae53d6ed7fd921530b4edc790d",
+      "release_tag": "media-2026-12-08s"
     }
   }
 }
