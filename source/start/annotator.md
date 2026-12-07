@@ -34,6 +34,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Choose a segmentation service](../how-to/choose-a-segmentation-service.md): pick the server and model.
 - [Set up a pen tablet](../how-to/set-up-a-pen-tablet.md): Windows Ink, the barrel button and what each part of the
   pen does.
+- [Move Viking to a new computer](../how-to/move-viking-to-a-new-computer.md): take your bookmarks, section settings
+  and preferences with you.
 
 ## Move around a volume
 

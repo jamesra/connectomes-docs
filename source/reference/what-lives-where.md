@@ -220,6 +220,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Morphometrics per class (cable, branch points, Sholl, field size) | [Measure morphometrics across a class](../how-to/measure-morphometrics-across-a-class.md) | new; script `media/scripts/morphometrics.py` |
 | Comparing two classes statistically | [Compare two cell classes statistically](../how-to/compare-two-cell-classes-statistically.md) | new; script `media/scripts/class_stats.py` |
 | Dendritic field coverage and tiling | [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md) | new; script `media/scripts/field_coverage.py` |
+| Network export fields (JSON, GraphML, TLP, DOT) | [Network export fields](network-export-fields.md) | new |
+| Move Viking to a new computer | [Move Viking to a new computer](../how-to/move-viking-to-a-new-computer.md) | new |
+| Render a cell in 3D | [Render a cell in 3D](../how-to/render-a-cell-in-3d.md) | new; script `media/scripts/render_cell_3d.py` |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |

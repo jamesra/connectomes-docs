@@ -3309,6 +3309,19 @@
       "data": "RC1 public OData, every cell labelled CBb5, IPL depth 0 to 1.2, 2026-12-06 (python field_coverage.py --label CBb5 --min-cable 100 --figure)",
       "alt": "Two maps of the same area, about 10 to 245 micrometres in x and 15 to 215 in y. Left, titled CBb5: 24 fields, each cell's axon terminal field drawn as a coloured convex outline with light fill, and each cell's root as a black dot. The outlines abut like irregular tiles, most touching their neighbours along an edge, with a few clear gaps between them and a few overlapping pairs; one pair near x 60, y 110 overlaps by about half. A dashed line joins the outermost roots (the sampled region) and a dotted line inside it marks the inner region. Right, titled fields covering each point, the same area shaded by how many fields cover each point: white for none, light blue for one over most of the area, darker blue for two in small slivers where outlines overlap, and one larger patch of two near x 60, y 110; the same dashed and dotted lines are drawn on top, with a colour bar from 0 to 4.",
       "release_tag": "media-2026-12-07g"
+    },
+    "render-cell-3d/rc1_cell180_3d.png": {
+      "script": "media/scripts/render_cell_3d.py",
+      "inputs": [
+        {
+          "path": "https://websvc.codepharm.net/RC1/Export/Morphology/tlp?ids=180 (RC1 Morphology export, 2026-12-06)",
+          "sha256": "3afb79e6c4f16cfd6d8e56565456c7957bf0f6f8e4ebca294829b46dabb50b15"
+        }
+      ],
+      "output_sha256": "dfdad30513bc213b0d3af56cdcbc8fb412189c799c4cb9c9d50b87b1523bae8f",
+      "data": "RC1 public Morphology export of cell 180 (CBb6), registered positions, 2026-12-06 (python render_cell_3d.py --cell 180 --out .; matplotlib 3.x, Python 3.14)",
+      "alt": "RC1 cell 180, a CBb6 bipolar cell, drawn as lines in 3D at true scale. Top, an oblique view: a single process rises from near the bottom of the volume and branches into a wide, flat arbor about 18 to 21 \u00b5m deep, spreading about 50 \u00b5m in x and 30 \u00b5m in y. Bottom, a side view of x against depth showing the same flat arbor near the top and the single process below it. Colour runs from dark purple at the bottom to yellow at the top and repeats the depth axis.",
+      "release_tag": "media-2026-12-07i"
     }
   }
 }

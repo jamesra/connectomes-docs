@@ -57,6 +57,10 @@ not need to program.
   positions, and which to use.
 - [Morphology export fields](../reference/morphology-export-fields.md): every field of a cell's 3D skeleton (TLP,
   JSON), its units, and how to load it in Python or Tulip.
+- [Network export fields](../reference/network-export-fields.md): every field of the cell-and-connection export,
+  its units, and a parser.
+- [Render a cell in 3D](../how-to/render-a-cell-in-3d.md): a true-scale figure or an interactive view of a traced
+  cell.
 
 ## Analyse a cell class
 
