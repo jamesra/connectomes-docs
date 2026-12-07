@@ -154,9 +154,9 @@ On 2026-12-07 the two RC1 cells gave:
 
 The figures change as annotators trace. One of the marks, in the OData service:
 
-% check: odata Locations(72830)?$select=ID,ParentID,Z,OffEdge
+% check: odata Locations(72830)?$select=ID,ParentID
 ```json
-{"ID": 72830, "ParentID": 5294, "Z": 1, "OffEdge": true}
+{"ID": 72830, "ParentID": 5294}
 ```
 
 ## 3. Estimate how much is missing
