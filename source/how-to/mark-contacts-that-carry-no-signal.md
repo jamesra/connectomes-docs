@@ -70,7 +70,7 @@ project convention: ask your lab lead. Adherens junctions between two neurons us
 
 | Type | Key | What to do |
 | --- | --- | --- |
-| Touch (229) | **T** (**Annotate Touch**) | RC1's type has no notes; halves of the same type link both ways. When to use it is a project convention: ask your lab lead. |
+| Touch (229) | **T** (**Annotate Touch**) | RC1's type has no notes; halves of the same type link both ways. When to use it: [When to use Touch](when-to-use-touch.md). |
 | Flat Contact (258) | None by default; add it to your favourite structure types (**F6**), and its button shows after a Pen Mode loop | Not a contact without signal: RC1's type notes cite the cone pedicle paper (Haverkamp et al., *Neuron* 27:85-95, 2000), where flat contacts are the basal synapses of bipolar cell dendrites at cone terminals. RC1 has none. Ask your lab lead before using it. |
 
 ## Troubleshooting

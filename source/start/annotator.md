@@ -46,6 +46,9 @@ For people who trace cells, synapses and gap junctions in Viking.
   when a slanted cut hides the difference, and what to mark.
 - [Choose Peri GJ Adherens or Adherens](../how-to/choose-peri-gj-adherens-or-adherens.md): which adherens type
   beside a gap junction, while RC1's rule is open.
+- [Annotate annular gap junctions and GJ Endo](../how-to/annotate-annular-gap-junctions-and-gj-endo.md): a gap
+  junction a cell is taking in, and which child type to mark.
+- [When to use Touch](../how-to/when-to-use-touch.md): two neurons that meet with no junction or synapse.
 
 ## Understand the tool
 
