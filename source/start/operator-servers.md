@@ -234,6 +234,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   after the incident folder is deleted.
 - [Free disk space on a host](../how-to/free-disk-space-on-a-host.md): when a disk fills.
 - [Recover a host after a reboot or power cut](../how-to/recover-a-host-after-a-reboot.md): bring the services back.
+- [Find containers a host runs outside its stacks](../how-to/find-containers-a-host-runs-outside-its-stacks.md):
+  compare NORNIR_DOCKER_HOST_STACKS with what Docker runs, find each owner, stop what nobody needs.
 - [Migrate from the old Docker layout](../how-to/migrate-from-the-old-docker-layout.md): only for a host that
   predates `stack.ps1`.
 - [Recover the whole site after losing several hosts](../how-to/recover-the-whole-site.md): the order to bring
