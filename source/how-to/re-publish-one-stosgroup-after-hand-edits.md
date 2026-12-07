@@ -7,6 +7,7 @@ sources:
   - "nornir:nornir-shared/nornir_shared/files.py at release 1.7.35 (is_significantly_newer, 2 s tolerance)"
   - "Viking-Net4.8:Clients/VolumeModel/Volume.cs at 24ed20409 (UpdateCachedStosEntry: a cached .stos is replaced when its bytes differ; Viking 1.2.157)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume after TEMAlign, 2026-12-06: Grid32 and SliceToVolume1 pairs edited by hand and re-published; an edited file dated 2 hours back left the zip unchanged until touched; one -StosGroup dropped SliceToVolumeLinear1 from the file; a wrong -StosMap wrote no groups with exit 0; a wrong -StosGroup logged 'StosGroup <name> not found' with exit 0"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.36 (release 1.7.36, revision b2575db), a copy of the Nornir tutorial volume, 2026-12-07: a wrong -StosMap or -StosGroup exits 1 with the messages quoted; leaving out a group logs the warning; a .stos replaced by other bytes one day older rewrote the zip; a hand-edited SliceToVolume1 pair was kept and SliceToVolumeLinear1 rebuilt by TEMAlign -start-at SliceToVolume (buildmanager 17afdbc, 6ecb35c, f9b134b, b302721, 7ed43b5)"
 ---
 
 # Re-publish one StosGroup after hand edits without re-running TEMAlign
@@ -20,8 +21,13 @@ edited in the group folder, saved over in Pyre or copied in from elsewhere does 
 files are written again. `CreateVikingXML` alone does that in seconds; it registers nothing.
 
 What it does not do: derive anything from your edit. A `Grid32` edit does not change `Grid16` or `SliceToVolume1`,
-and a `SliceToVolume1` edit does not change `SliceToVolumeLinear1`. To carry a pair fix through the volume, use the
-group's `Manual` folder and re-run the steps after it
+and a `SliceToVolume1` edit does not change `SliceToVolumeLinear1`. From Nornir 1.7.36, `TEMAlign "$VOL" -start-at
+SliceToVolume` does: it notices a `.stos` edited in place and rebuilds what is made from it, `SliceToVolume1` from an
+edited `Grid16` pair and `SliceToVolumeLinear1` from an edited `SliceToVolume1` pair, keeping your edit and any
+locked output. It logs `LinearBlendStosGroup: input .stos changed since it was written, outputs built from it will be
+rebuilt: <path>`, and writes the VikingXML and zips at its end. Nornir 1.7.35 and earlier rebuild nothing from such an
+edit. To carry a pair fix through the volume from the start, use the group's `Manual` folder and re-run the steps
+after it
 ([Correct a registration in Pyre](correct-a-registration-in-pyre.md),
 [Protect a slice-to-slice pair](protect-a-slice-to-slice-pair.md)). On an annotated volume, a changed
 `SliceToVolume1` moves where every annotation is drawn: follow
@@ -29,7 +35,8 @@ group's `Manual` folder and re-run the steps after it
 
 ## Before you start
 
-- You are in the build appliance shell ([Run the build appliance](run-the-build-appliance.md)), Nornir 1.7.35.
+- You are in the build appliance shell ([Run the build appliance](run-the-build-appliance.md)), Nornir 1.7.35 or
+  1.7.36 (`cat /etc/nornir-image-info` prints `release=`). Where they differ, the steps say so.
 - `VOL` is the volume folder, and you know which group you edited:
 
   ```bash
@@ -65,8 +72,11 @@ A trial group's StosMap is the one you exported it with
 
 ## 2. Make sure the edited files are newer than the zip
 
-`CreateVikingXML` writes the zip again only when a `.stos` file is more than 2 seconds newer than it. A file copied
-with its time kept (`cp -p`, a restore, a download) can be older. List the files it will pick up:
+From Nornir 1.7.36, skip this step: `CreateVikingXML` compares each file's size and contents with the zip's copy and
+writes the zip again whenever one differs, whatever its time.
+
+In 1.7.35, `CreateVikingXML` writes the zip again only when a `.stos` file is more than 2 seconds newer than it. A
+file copied with its time kept (`cp -p`, a restore, a download) can be older. List the files it will pick up:
 
 ```bash
 find "$VOL/TEM/$GROUP" -maxdepth 1 -name '*.stos' -newer "$VOL/TEM/$GROUP.zip"
@@ -126,10 +136,11 @@ cleared.
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| `VikingXML zip up to date: TEM/<group>.zip` for the group you edited, and `cmp` reports `differ` | The edited file is not newer than the zip (copied with its time kept, or saved less than 2 seconds after the zip was written). | Step 2: `touch` it, then step 3 again. |
-| The VikingXML lists fewer groups than before | A `-StosGroup` was left out. | Run step 3 again with every group, in the old order (step 1). |
-| No `<StosGroup>` in the file, `grep -c` prints `0`, no error, exit code 0 | `-StosMap` names a map the volume does not have; it is skipped without a message. Viking then shows every section unregistered. | Run again with the map from step 1 (`nornir-build ListBlockStosMaps "$VOL"` lists them). |
-| `StosGroup <name> not found.  No slice-to-slice transforms are being included` | The group name is wrong (`Grid32`, not `Grid`). | Use the name `ListStosGroups` shows ([nornir-build utility commands](../reference/nornir-build-utility-commands.md)). |
+| `VikingXML zip up to date: TEM/<group>.zip` for the group you edited, and `cmp` reports `differ` | Nornir 1.7.35: the edited file is not newer than the zip (copied with its time kept, or saved less than 2 seconds after the zip was written). | Step 2: `touch` it, then step 3 again. |
+| `<file> had StosGroup(s) <groups>, which this export leaves out (only the -StosGroup names given are exported: ...)` (1.7.36), or the VikingXML lists fewer groups than before | A `-StosGroup` was left out. | Run step 3 again with every group, in the old order (step 1). |
+| `CreateVikingXML: StosMap '<map>' is not in the volume; existing StosMaps: ...`, exit 1, nothing written (1.7.36) | `-StosMap` names a map the volume does not have. | Run again with the map from step 1, one of those listed. |
+| No `<StosGroup>` in the file, `grep -c` prints `0`, no error, exit code 0 (1.7.35) | The same: in 1.7.35 the map is skipped without a message. Viking then shows every section unregistered. | Run again with the map from step 1 (`nornir-build ListBlockStosMaps "$VOL"` lists them). |
+| `CreateVikingXML: StosGroup '<name>' is not in the volume; existing StosGroups: ...`, exit 1 (1.7.36), or `StosGroup <name> not found.  No slice-to-slice transforms are being included` (1.7.35) | The group name is wrong (`Grid32`, not `Grid`). | Use a name from the list, as `ListStosGroups` shows it ([nornir-build utility commands](../reference/nornir-build-utility-commands.md)). |
 | `No Section Mapping found in <group> for <mapped> -> <control>`, then `CreateVikingXML wrote <file> without <n> slice-to-volume transform(s) named by StosMap '<map>'` | The StosMap names a pair the group has no `.stos` for, for example after you removed one. | Put the pair back, or [edit the StosMap](edit-a-stosmap.md). The file is written anyway; Viking shows those sections unregistered. |
-| `Skipping missing .stos for VikingXML zip: <path>` | A pair's `.stos` file is missing on disk; the VikingXML lists it, the zip does not. | Restore the file and run step 3 again. |
+| `StosGroup <group>: .stos for <mapped> -> <control> is missing at <path>; left out of the VikingXML and the group zip` (1.7.36), or `Skipping missing .stos for VikingXML zip: <path>` (1.7.35: the VikingXML still lists it, the zip does not) | A pair's `.stos` file is missing on disk. | Restore the file and run step 3 again. |
 | Viking still shows the old registration | Viking had the volume open before step 3, or the server serves a copy that was not updated (step 4.3). | Close the volume and open it again; if it is still old, [check the annotator's cache](check-annotators-viking-caches-after-a-registration-change.md). |

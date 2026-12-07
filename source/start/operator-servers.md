@@ -38,6 +38,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   compared with the running image, the registry and the pinned release, read-only.
 - [Update a stack after a floating-tag pull](../how-to/update-a-stack-after-a-floating-tag-pull.md): pull, recreate,
   and prove by digest the container moved.
+- [Check that the documentation site serves the latest build, and roll it back](../how-to/check-and-roll-back-the-documentation-site.md):
+  a stale or bad build, the sync log, and putting an earlier build back.
 
 ## IIS host
 
@@ -218,3 +220,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   token lifetimes, certificates, log order; read-only checks.
 - [Rotate Docker console logs on the dev box](../how-to/rotate-docker-console-logs-on-the-dev-box.md): which containers
   rotate, the compose change, who makes it.
+- [Check, restart and restore the review site](../how-to/check-restart-and-restore-the-review-site.md): restart
+  without losing an answer, and restore from the hourly snapshot.

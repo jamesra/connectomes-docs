@@ -35,6 +35,8 @@ keeps no WCF code.
 
 ```{mermaid}
 flowchart TB
+    accTitle: One copy of the IIS service binaries
+    accDescr: Committed code is built as Debug and Release. Services\Release serves every volume's apps, such as /RC1/OData and /RC1/Export, and Services\Debug serves the test apps, such as /RC1Test.
     commit["Committed code"] --> build["Build Debug and Release"]
     build --> rel["Services\Release"]
     build --> dbg["Services\Debug"]

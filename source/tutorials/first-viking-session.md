@@ -73,7 +73,7 @@ space bar to hide the coloured discs and see only the tissue; let go to bring th
 Zooming in on a cell body looks like this (10 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/landing/open-rc1-poster.jpg">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Open RC1 movie: Viking shows labelled cell bodies in RC1 and zooms in on cell 180. Text version below." poster="../_static/figures/landing/open-rc1-poster.jpg">
   <source src="../_static/figures/viking-clips/open-rc1.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/open-rc1.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/open-rc1.vtt" srclang="en" label="English" default>
@@ -96,7 +96,7 @@ few sections (1, 30, 58, ...) carry the colour markers. Each cell body changes s
 the next, because each section is a slice 70 nm further into the tissue (10 s):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/move-between-sections-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Move between sections movie: Viking steps up through seven serial sections of RC1 at the same place. Text version below." poster="../_static/figures/viking-clips/move-between-sections-still.png">
   <source src="../_static/figures/viking-clips/move-between-sections.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/move-between-sections.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/move-between-sections.vtt" srclang="en" label="English" default>
@@ -120,7 +120,7 @@ Stop on any section below 20.
 You should see the view jump to cell 180's cell body and zoom in on it (9.5 s):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/find-a-cell-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Go to cell 180 movie: the view jumps to cell 180's cell body in RC1 and pans to its neighbour, cell 179. Text version below." poster="../_static/figures/viking-clips/find-a-cell-still.png">
   <source src="../_static/figures/viking-clips/find-a-cell.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/find-a-cell.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/find-a-cell.vtt" srclang="en" label="English" default>
@@ -174,7 +174,7 @@ You should see, at the edge of cell 180:
 Going to structure 847 and zooming out (9 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/synapse-dyad-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Synapse dyad movie: ribbon synapse 847 of cell 180 on section 185, linked to two postsynaptic densities on cells 94622 and 5303. Text version below." poster="../_static/figures/viking-clips/synapse-dyad-still.png">
   <source src="../_static/figures/viking-clips/synapse-dyad.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/synapse-dyad.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/synapse-dyad.vtt" srclang="en" label="English" default>
@@ -203,7 +203,7 @@ belongs to each cell, and a two-way structure link joins them.
 Press **+** a few times: the junction continues on sections 255 to 259 (7.5 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/gap-junction-sections-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Gap junction movie: the gap junction between cell 180 and cell 6169, stepped through sections 255 to 259. Text version below." poster="../_static/figures/viking-clips/gap-junction-sections-still.png">
   <source src="../_static/figures/viking-clips/gap-junction-sections.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/gap-junction-sections.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/gap-junction-sections.vtt" srclang="en" label="English" default>

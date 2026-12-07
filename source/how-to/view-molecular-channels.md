@@ -70,7 +70,7 @@ electron microscope image.
 What you'll see (14 s, captioned, no sound; annotations are hidden in the movie):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/cmp-channels-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Molecular channels movie: the GABA channel over the EM image of RC1 section 184, then on its own, then EM contrast settings. Text version below." poster="../_static/figures/viking-clips/cmp-channels-still.png">
   <source src="../_static/figures/viking-clips/cmp-channels.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/cmp-channels.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/cmp-channels.vtt" srclang="en" label="English" default>

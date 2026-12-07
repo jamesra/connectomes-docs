@@ -29,7 +29,7 @@ volume. Open the right volume first ([Connect to a volume](connect-to-a-volume.m
 What you'll see (10 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/find-a-cell-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Find a cell movie: 180 is typed in the Enter Structure ID box and the view jumps to cell 180 in RC1. Text version below." poster="../_static/figures/viking-clips/find-a-cell-still.png">
   <source src="../_static/figures/viking-clips/find-a-cell.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/find-a-cell.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/find-a-cell.vtt" srclang="en" label="English" default>
@@ -50,7 +50,7 @@ What you'll see (7 s, captioned, no sound): the **Enter Location ID** box at the
 then the jump to that location.
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/go-to-location-id-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Go to a location movie: 22544 is typed in the Enter Location ID box and the view jumps to that location. Text version below." poster="../_static/figures/viking-clips/go-to-location-id-still.png">
   <source src="../_static/figures/viking-clips/go-to-location-id.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/go-to-location-id.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/go-to-location-id.vtt" srclang="en" label="English" default>

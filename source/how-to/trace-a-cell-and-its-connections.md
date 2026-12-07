@@ -80,7 +80,7 @@ its length, branching and the synapses past the gap are no longer counted as one
 The pen route over a circle's arrow, then **Linked location** (12 s, captioned, no sound; Viking 1.2.157):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/continue-pen-linked-location-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Linked location movie: a pen stroke from the arrow of cell 143's circle traces its membrane on RC1 section 43, then Linked location is chosen. Text version below." poster="../_static/figures/viking-clips/continue-pen-linked-location-still.png">
   <source src="../_static/figures/viking-clips/continue-pen-linked-location.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/continue-pen-linked-location.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/continue-pen-linked-location.vtt" srclang="en" label="English" default>

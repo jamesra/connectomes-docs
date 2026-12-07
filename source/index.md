@@ -86,7 +86,7 @@ More: [From tissue to circuit](explanation/tissue-to-circuit.md) ·
 ## Follow one cell from volume to analysis
 
 ```{raw} html
-<video class="landing-video" controls muted playsinline preload="none" width="960" height="624" poster="_static/figures/intro/intro-still.jpg">
+<video class="landing-video" controls muted playsinline preload="none" width="960" height="624" aria-label="Follow one cell movie: RC1 cell 410, an AII amacrine cell, from the assembled section to its traced outline, a segmentation proposal and its partner cells. Text version below." poster="_static/figures/intro/intro-still.jpg">
   <source src="_static/figures/intro/intro.webm" type="video/webm">
   <source src="_static/figures/intro/intro.mp4" type="video/mp4">
   <track kind="captions" src="_static/figures/intro/intro.vtt" srclang="en" label="English">

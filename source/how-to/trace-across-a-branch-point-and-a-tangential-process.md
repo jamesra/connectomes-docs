@@ -48,7 +48,7 @@ Example, RC1 cell 180 (CBb6): location 6050 on section 266 links down to 6051 on
 784047 on section 267, about 0.7 µm apart.
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/branch-point-fork-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Branch point movie: location 6050 of RC1 cell 180 on section 266, then its two branches on section 267, both linked to it. Text version below." poster="../_static/figures/viking-clips/branch-point-fork-still.png">
   <source src="../_static/figures/viking-clips/branch-point-fork.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/branch-point-fork.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/branch-point-fork.vtt" srclang="en" label="English" default>
@@ -95,7 +95,7 @@ that order. Each is 0.5 to 0.8 µm across the section from the one before, while
 process climbs about one section per half micrometre.
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/tangential-hopscotch-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Tangential process movie: locations of RC1 cell 180 alternate between sections 291 and 292, linked in a zigzag along the process. Text version below." poster="../_static/figures/viking-clips/tangential-hopscotch-still.png">
   <source src="../_static/figures/viking-clips/tangential-hopscotch.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/tangential-hopscotch.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/tangential-hopscotch.vtt" srclang="en" label="English" default>

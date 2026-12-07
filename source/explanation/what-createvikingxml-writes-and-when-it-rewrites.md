@@ -9,6 +9,8 @@ sources:
   - "Viking-Net4.8:VikingChangelog.md (1.2.157, not yet released: restored registrations reach every viewer; stos-derived caches rebuilt once)"
   - "_stos_group_zip_is_fresh from release 1.7.35, run on a scratch zip on James's workstation, 2026-12-06: unchanged True; member replaced by an older file with other bytes True; by a file 1.5 s newer True; 3 s newer False; member list changed False"
   - "RC1 https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML and TEM/SliceToVolume1.zip, read 2026-12-06 (member times 8 hours behind the served Last-Modified when read in Pacific time)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at release 1.7.36 (umbrella b2575db, buildmanager 33c84a1): _require_stos_map_and_groups (f9b134b), WarnDroppedStosGroups (b302721), KeepExistingDefaultStosGroup warning (ccf86b0), _drop_missing_stos (7ed43b5), .VikingXML.tmp and os.replace (1d4e00a), _stos_group_zip_is_fresh names, sizes and CRC32 (6ecb35c, 29ec7fe), About.xml mismatch warning (a8be930), UpdateVolumePath About.xml path (1373514)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.36, CreateVikingXML on a copy of the Nornir tutorial volume, 2026-12-07: unknown -StosMap and -StosGroup exit 1 with the messages quoted; leaving out SliceToVolumeLinear1 logged the dropped-group warning; a .stos replaced by other bytes one day older rewrote the zip; a missing .stos logged the error and its group was left out"
 ---
 
 # What CreateVikingXML writes and when it rewrites the VikingXML and group zips
@@ -18,7 +20,8 @@ from the old files, and how it decides that a group zip is current.
 
 Viking never reads Nornir's `VolumeData.xml`. It reads the {term}`VikingXML` file and, for each {term}`StosGroup`,
 one zip of `.stos` files. Those files are the published volume: a registration that is not in them does not exist
-for annotators, however good it is on the build host. This page describes Nornir 1.7.35.
+for annotators, however good it is on the build host. This page describes Nornir 1.7.36 and says where 1.7.35 and
+earlier differ.
 
 ## What it writes
 
@@ -40,6 +43,11 @@ A pair the StosMap names but the group has no transform for is left out of both 
 `CreateVikingXML wrote <file> without <n> slice-to-volume transform(s) named by StosMap '<map>'; Viking shows those
 sections unregistered`.
 
+From Nornir 1.7.36, a `-StosMap` or `-StosGroup` the volume does not have stops the run before anything is written:
+`CreateVikingXML: StosMap '<map>' is not in the volume; existing StosMaps: ...` or `CreateVikingXML: StosGroup
+'<group>' is not in the volume; existing StosGroups: ...`. In 1.7.35 and earlier a wrong `-StosMap` wrote a
+VikingXML with no groups and a wrong `-StosGroup` only logged `not found`; both exited 0.
+
 ## The VikingXML is rewritten every run
 
 The whole file is written again on every run, even when nothing changed, so its modified time is always the last
@@ -48,35 +56,45 @@ run's. Everything in it is rebuilt from the volume's metadata, except four thing
 | Kept | When | See |
 |---|---|---|
 | Volume and section names | Always, once a name is in the file | [Rename sections and volumes in the VikingXML](../how-to/rename-sections-and-volumes-in-the-vikingxml.md) |
-| The web address (`path`) | When the run has no `-Host` and no `About.xml` gives a host | [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md) |
-| `DefaultStosGroup` | When that group is still in the new file; it is then listed first | [SliceToVolume1 and SliceToVolumeLinear1](slicetovolume1-and-slicetovolumelinear1.md) |
+| The web address (`path`) | When the run has no `-Host` and no `About.xml` gives a host or, from Nornir 1.7.36, a `path` | [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md) |
+| `DefaultStosGroup` | When that group is still in the new file; it is then listed first. Otherwise it is dropped with a warning naming the groups exported | [SliceToVolume1 and SliceToVolumeLinear1](slicetovolume1-and-slicetovolumelinear1.md) |
 | Elements and attributes from `About.xml` files | Merged in at every run, from the volume folder and each folder above it | [How About.xml works](how-about-xml-works.md) |
 
-Any other hand edit is lost at the next run. The file is written in place, not swapped in, so a Viking that opens
-the volume during those seconds can read half a file; opening again fixes it.
+Any other hand edit is lost at the next run. Only the `-StosGroup` names given are exported; from Nornir 1.7.36 a
+run that leaves out a group the old file had logs a warning: `<file> had StosGroup(s) <groups>, which this export
+leaves out (only the -StosGroup names given are exported: ...)`.
 
-## A group zip is rewritten only when a file looks newer
+From Nornir 1.7.36 the new file is written to `<name>.VikingXML.tmp` beside the old one and swapped in once, so a
+Viking that opens the volume during a run reads the old file or the new one. In 1.7.35 and earlier it is written in
+place, several times, and a Viking that opens the volume during those seconds can read half a file; opening again
+fixes it.
 
-Rewriting a zip of several hundred `.stos` files on every run would be slow, so in Nornir 1.7.35 `CreateVikingXML`
-keeps the existing zip unless it can see a reason to write it again. It looks at file times and names, not at the
-contents:
+## When a group zip is rewritten
 
-| Since the zip was written | Zip rewritten? |
-|---|---|
-| Nothing changed | No: `VikingXML zip up to date: <zip>` |
-| A `.stos` was written again by Nornir or Pyre (it is now newer than the zip) | Yes: `Writing VikingXML zip (stale or membership changed): <zip>` |
-| A pair was added to or removed from the StosMap or the group | Yes |
-| The zip is missing or not a readable zip | Yes |
-| A `.stos` was replaced by an **older** file, for example restored from a backup or copied with its time kept | **No**: the zip keeps the replaced registration |
-| A `.stos` was replaced less than 2 seconds after the zip was written | **No** |
+Rewriting a zip of several hundred `.stos` files on every run would be slow, so `CreateVikingXML` keeps the existing
+zip unless it sees a reason to write it again. From Nornir 1.7.36 it compares contents as well as times: the zip is
+kept only when it holds exactly the group's files, each with the same size and CRC32 checksum as the file on disk,
+and no file is newer than the zip. Nornir 1.7.35 and earlier look only at file times and names:
+
+| Since the zip was written | Zip rewritten from 1.7.36? | In 1.7.35 and earlier? |
+|---|---|---|
+| Nothing changed | No: `VikingXML zip up to date: <zip>` | No |
+| A `.stos` was written again by Nornir or Pyre (it is now newer than the zip) | Yes: `Writing VikingXML zip (stale or membership changed): <zip>` | Yes |
+| A pair was added to or removed from the StosMap or the group | Yes | Yes |
+| The zip is missing or not a readable zip | Yes | Yes |
+| A `.stos` was replaced by an **older** file with other contents, for example restored from a backup or copied with its time kept | Yes | **No**: the zip keeps the replaced registration |
+| A `.stos` was replaced by other contents less than 2 seconds after the zip was written | Yes | **No** |
 
 The 2 seconds allow for network shares that stamp a file a little after it is written; the environment variable
-`NORNIR_MTIME_SKEW_TOLERANCE_SEC` changes it. A new zip is written to `<zip>.tmp` first and then put in place, so a
+`NORNIR_MTIME_SKEW_TOLERANCE_SEC` changes it. From 1.7.36 the check reads every `.stos` of the group once per run. A new zip is written to `<zip>.tmp` first and then put in place, so a
 reader always sees a whole zip. A zip whose group is no longer exported stays on disk; nothing reads it.
 
-A `.stos` the group lists but that is missing on disk is left out of the zip (`Skipping missing .stos for VikingXML
-zip: <path>`) and still listed in the VikingXML. The VikingXML and its zip then disagree, and Viking has to fetch
-that file on its own
+From Nornir 1.7.36, a `.stos` the group lists but that is missing on disk is left out of both the VikingXML and the
+zip, with one error per pair: `StosGroup <group>: .stos for <mapped> -> <control> is missing at <path>; left out of
+the VikingXML and the group zip`. The run goes on (exit 0), and that section is unregistered in Viking; a group with
+no file left is left out of the VikingXML altogether, and the dropped-group warning above names it. In 1.7.35 and earlier
+it is left out of the zip (`Skipping missing .stos for VikingXML zip: <path>`) but still listed in the VikingXML;
+the two then disagree, and Viking has to fetch that file on its own
 ([Check that a restored registration reached the server](../how-to/check-that-a-restored-registration-reached-the-server.md),
 `MISMATCH`).
 
@@ -87,26 +105,26 @@ built from Viking dev after 2026-12-06), it replaces a cached `.stos` whenever t
 contents, older or newer, and stamps the replaced file with the current time so that the transforms Viking derives
 from it are rebuilt too
 ([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)). Older Viking builds
-replace a cached `.stos` only with a newer one, the same rule as Nornir.
+replace a cached `.stos` only with a newer one, the rule Nornir 1.7.35 and earlier use for the zip.
 
 ```{mermaid}
 flowchart TB
-    S[".stos files<br/>on the build host"] -->|"rewritten if a file<br/>is newer than the zip"| Z["Group zip<br/>on the server"]
+    S[".stos files<br/>on the build host"] -->|"rewritten if a file<br/>differs from the zip"| Z["Group zip<br/>on the server"]
     Z -->|"downloaded<br/>at every open"| V["Viking"]
     V -->|"replaced if the zip's copy<br/>differs from the cached one"| C["Cache on the<br/>annotator's computer"]
 ```
 
 A registration that moves forward in time, the usual case (a re-run `TEMAlign`, a pair fixed in Pyre), passes both
 steps: annotators get it the next time they open the volume. A registration that moves back in time, a restore,
-does not pass the first: the zip on the server keeps the newer files. Nothing reports it; cells only sit in a frame
-that the stored volume positions and the correction set do not match. Once the zip holds the restored files, Viking
-1.2.157 and later load them at the next open; older builds keep their newer cached copies until the cache is cleared.
-The fixes:
+passes the first step from Nornir 1.7.36, at the next `CreateVikingXML`. With 1.7.35 and earlier it does not: the
+zip on the server keeps the newer files. Nothing reports it; cells only sit in a frame that the stored volume
+positions and the correction set do not match. Once the zip holds the restored files, Viking 1.2.157 and later load
+them at the next open; older builds keep their newer cached copies until the cache is cleared. The fixes:
 
 - **On the server:** restore the group zip together with its `.stos` files
   ([Back up and roll back a whole volume](../how-to/back-up-and-roll-back-a-volume.md)). Without a backup of the
-  zip, move it aside and run the same `CreateVikingXML` again: a missing zip is always written. Then check what the
-  server serves:
+  zip, run the same `CreateVikingXML` again with Nornir 1.7.36 or later; with 1.7.35 or earlier, move the zip aside
+  first, since a missing zip is always written. Then check what the server serves:
   [Check that a restored registration reached the server](../how-to/check-that-a-restored-registration-reached-the-server.md).
 - **On each annotator's computer** running Viking before 1.2.157: clear the transform cache:
   [Check that annotators' Viking caches match the server](../how-to/check-annotators-viking-caches-after-a-registration-change.md).

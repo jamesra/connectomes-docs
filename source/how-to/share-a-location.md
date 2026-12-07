@@ -60,7 +60,7 @@ The view moves to that section, place and zoom. The movie shows the **Go to loca
 (7 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/go-to-a-position-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Go to a position movie: X, Y, Z and downsample are filled in the Go to location box and the view moves to RC1 section 185 at that point. Text version below." poster="../_static/figures/viking-clips/go-to-a-position-still.png">
   <source src="../_static/figures/viking-clips/go-to-a-position.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/go-to-a-position.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/go-to-a-position.vtt" srclang="en" label="English" default>

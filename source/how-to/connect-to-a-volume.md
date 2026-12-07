@@ -54,7 +54,7 @@ You need an account to annotate. Ask in the lab's Slack for one, or for a passwo
 Viking opens RC1 at one location of a labelled cell and zooms in (10 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/landing/open-rc1-poster.jpg">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Open RC1 movie: Viking opens RC1 on labelled cell bodies and zooms in on cell 180. Text version below." poster="../_static/figures/landing/open-rc1-poster.jpg">
   <source src="../_static/figures/viking-clips/open-rc1.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/open-rc1.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/open-rc1.vtt" srclang="en" label="English" default>
@@ -69,7 +69,7 @@ nucleus are visible.
 Press + and - (or the mouse's back and forward buttons) to move between sections at the same place (10 s):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/move-between-sections-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Move between sections movie: plus and minus step through neighbouring sections at the same place. Text version below." poster="../_static/figures/viking-clips/move-between-sections-still.png">
   <source src="../_static/figures/viking-clips/move-between-sections.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/move-between-sections.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/move-between-sections.vtt" srclang="en" label="English" default>

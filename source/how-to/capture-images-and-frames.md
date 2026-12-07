@@ -140,7 +140,7 @@ To check a distance in Viking, use **Measurement → Measure Line**.
 Holding **Space** and letting go (8 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/hide-overlays-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Hide overlays movie: holding Space hides the annotations on RC1 section 3, leaving the grey micrograph. Text version below." poster="../_static/figures/viking-clips/hide-overlays-still.png">
   <source src="../_static/figures/viking-clips/hide-overlays.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/hide-overlays.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/hide-overlays.vtt" srclang="en" label="English" default>

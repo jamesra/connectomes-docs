@@ -40,6 +40,8 @@ bipolar cell) and its ribbon synapse 844.
 
 ```{mermaid}
 flowchart TB
+    accTitle: The four kinds of annotation record, cell 180 as the example
+    accDescr: Cell 180 is a structure with a circle location on each of sections 1 to 3, joined by location links. It is the parent of ribbon synapse 844, which has line locations on sections 184 and 185, and a structure link runs from the synapse to postsynapse 95383 on cell 95382.
     C["Cell 180<br/>structure"] --> L1["Circle<br/>section 1"]
     L1 ---|"location link"| L2["Circle<br/>section 2"]
     L2 ---|"location link"| L3["Circle<br/>section 3"]

@@ -26,6 +26,8 @@ one section's images sit below it.
 
 ```{mermaid}
 flowchart TB
+    accTitle: The folder levels of a Nornir volume
+    accDescr: A volume (with its VikingXML and reports) holds a TEM block (with its StosGroups and StosMaps), which holds sections such as 0690. Each section holds a TEM channel with its .mosaic transforms, the channel holds a Leveled filter, and the filter holds a TilePyramid of tiles by level and Images of the whole section by level.
     V["Volume<br/>VikingXML, reports"] --> B["Block: TEM<br/>StosGroups, StosMaps"]
     B --> S["Section: 0690"]
     S --> C["Channel: TEM<br/>.mosaic transforms"]

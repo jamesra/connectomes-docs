@@ -14,6 +14,7 @@ sources:
   - nornir:nornir-docker/compose.cursor-dev.yaml (TESTINPUTPATH, TESTOUTPUTPATH, INPUT_NORNIR_DATA, gpus all)
   - "Checked 2026-12-06 in a throwaway nornir:dev-cursor-base container (no GPU) on a git-archive copy of nornir dev e9ea648, with an empty /nornir-testdata: the marker filter, a needs-data failure, a GPU-test collection error, and the A-class list"
   - "GitHub Actions run 47738776315 (nornir dev, 2026-12-07): A-class passed, fixture download 'release not found', B-class skipped"
+  - "Release 1.7.36 (umbrella b2575db): e6369ba markers attached; 4ab64a9 missing fixture pack fails CI; nornir-buildmanager ca5e536 and nornir-imageregistration 6332712 needs_data skips; nornir-imageregistration d0623a3, ff9ad44, e665e7f GPU tests skip on HasCudaDevice (commit messages: A-class with CUDA_VISIBLE_DEVICES=-1 and empty TESTINPUTPATH, 43 failed -> 0). Unit-tests workflow on master b2575db concluded failure, 2026-12-07; gh release view ci-testdata-v1: release not found"
 ---
 
 # Run the Nornir test suites
@@ -44,9 +45,13 @@ python -m pytest -m "not graphical and not slow and not gpu and not needs_data" 
 Run it from `/workspace` (the umbrella root): `pytest.ini` there sets the import paths and the packages to search.
 Name a package folder, a file or one test (`<file>::<Class>::<test>`) to run less.
 
-**The markers are not on every test yet.** `gpu` and `needs_data` are on only a few tests. Most tests that read
-test data still fail with an assertion when the folder is empty (step 4), and some GPU-only files fail at collection
-on a machine without a GPU (troubleshooting). For a run that must pass without test data, use the CI list (step 3).
+**From Nornir 1.7.36 (umbrella `b2575db`) the markers are attached.** `gpu` is on the CuPy-only tests, and they also
+skip at run time when no CUDA device answers. `needs_data` is on the tests measured to need the corpus, and the
+shared test bases skip with a `needs_data: ...` reason instead of failing when `TESTINPUTPATH` is unset, missing or
+holds only empty folders. A corpus that is present but lacks one file still fails. In 1.7.35 and earlier the markers
+are on only a few tests: most tests that read test data fail with an assertion when the folder is empty (step 4), and
+some GPU-only files fail at collection on a machine without a GPU (troubleshooting). For a run that must pass
+without test data, use the CI list (step 3).
 
 Pyre's Qt driver scripts (`*_qt.py` and a few others) are never collected when PyQt6 is missing; the programmer shell
 has no PyQt6.
@@ -84,8 +89,9 @@ runs two fixed lists of test files:
 - **A-class:** files that pass with no test data. Run this list before you push a change to `nornir-shared`,
   `nornir-pools`, `nornir-imageregistration` or `nornir-buildmanager`.
 - **B-class:** files that need the small `ci-testdata-v1` fixture pack. The workflow downloads it from a release of
-  `nornir-imageregistration`; that release does not exist at present, so CI skips the B-class step and still reports
-  success.
+  `nornir-imageregistration`. That release does not exist at present (checked 2026-12-07). From umbrella `4ab64a9`
+  (in 1.7.36) a missing pack fails the run, so the unit-test workflow is red until the pack is published; before
+  that commit CI skipped the B-class step and still reported success.
 
 Run the A-class list in the programmer shell, read straight from the workflow so it stays current:
 
@@ -102,8 +108,9 @@ mkdir -p /tmp/empty-testdata/Images /tmp/empty-testdata/Transforms
 TESTINPUTPATH=/tmp/empty-testdata xargs python -m pytest -q < /tmp/a-class.txt
 ```
 
-CI installs no CuPy, so every test runs on NumPy there. The programmer shell has CuPy: started without a GPU, it
-still picks CuPy, and dozens of A-class tests then fail with `cudaErrorInsufficientDriver` (troubleshooting). Add
+CI installs no CuPy, so every test runs on NumPy there. The programmer shell has CuPy. From 1.7.36, started
+without a GPU, Nornir finds no device and uses NumPy, and the GPU tests skip. In 1.7.35 and earlier it still picks
+CuPy, and dozens of A-class tests then fail with `cudaErrorInsufficientDriver` (troubleshooting); add
 `NORNIR_COMPUTATIONAL_LIBRARY=numpy` in front of the command to run them as CI does.
 
 A new test that needs no data belongs in the A-class list: add its file to the workflow in the same commit.
@@ -115,8 +122,9 @@ the first failure only: later failures often follow from it.
 
 | What you see | What it usually means |
 |---|---|
-| `AssertionError: False is not true` on a line like `self.assertTrue(os.path.exists(ReferenceImagePath))` | The test-data file is missing: `TESTINPUTPATH` is empty, wrong, or an older corpus. Not a code fault. |
-| `EnvironmentError: TESTINPUTPATH environment variable should specfify input data directory` | `TESTINPUTPATH` is not set (step 2). |
+| `SKIPPED ... needs_data: ...` (with `-rs`; Nornir 1.7.36) | `TESTINPUTPATH` is unset, missing or empty (step 2). Not a failure. |
+| `AssertionError: False is not true` on a line like `self.assertTrue(os.path.exists(ReferenceImagePath))` | The test-data file is missing: `TESTINPUTPATH` is wrong or an older corpus (or, before 1.7.36, empty). Not a code fault. |
+| `EnvironmentError: TESTINPUTPATH environment variable should specfify input data directory` | Nornir 1.7.35 or earlier: `TESTINPUTPATH` is not set (step 2). |
 | `ERROR collecting <file>` and `Interrupted: 1 error during collection` | The file failed to import, so **no** test ran. Fix or `--ignore=<file>` it, then run again. |
 | `FAILED` with a numeric assertion (`assert_allclose`, `Mismatched elements`) | A real result change. Look in `$TESTOUTPUTPATH/<TestClass>/<test>/` for the images the test wrote. |
 | `LEAKED <n> child process(es) after pool shutdown` at the end, and exit code 1 though every test passed | A test left pool workers running (`nornir-imageregistration` check). They were killed. Find the test with `-x` and fix its pool shutdown. |
@@ -128,8 +136,8 @@ To stop at the first failure and look at the variables there, add `-x --pdb`
 
 | Message | Cause | Fix |
 |---|---|---|
-| `cupy_backends.cuda.api.runtime.CUDARuntimeError: cudaErrorInsufficientDriver: CUDA driver version is insufficient for CUDA runtime version` during collection | A GPU-only test file asks CuPy for the device count at import, in a container started without a GPU. | Start the shell with the GPU (the programmer shell does), or `--ignore=` that file. |
-| The same `cudaErrorInsufficientDriver` in many ordinary tests (for example `test_stosgroup_workers.py`) | CuPy is installed but there is no GPU, and Nornir picks CuPy whenever it imports. | Set `NORNIR_COMPUTATIONAL_LIBRARY=numpy` for the run, or start the container with the GPU. |
+| `cupy_backends.cuda.api.runtime.CUDARuntimeError: cudaErrorInsufficientDriver: CUDA driver version is insufficient for CUDA runtime version` during collection | Nornir 1.7.35 or earlier: a GPU-only test file asks CuPy for the device count at import, in a container started without a GPU. | Start the shell with the GPU (the programmer shell does), `--ignore=` that file, or use 1.7.36. |
+| The same `cudaErrorInsufficientDriver` in many ordinary tests (for example `test_stosgroup_workers.py`) | Nornir 1.7.35 or earlier: CuPy is installed but there is no GPU, and Nornir picks CuPy whenever it imports. From 1.7.36: `NORNIR_COMPUTATIONAL_LIBRARY=cupy` is set. | Set `NORNIR_COMPUTATIONAL_LIBRARY=numpy` for the run, or start the container with the GPU. |
 | `Test exceeded 180s timeout: <test>` | A `nornir-pools` test ran over its per-test limit. | Usually a hung pool worker: run that test alone with `-x`. |
 | `ClosePools timed out during tearDown` | A test's pool did not close within 120 s. | As above. |
 | A test passes alone and fails in the full run | Shared state between tests. | Run the file alone, then with its neighbours, to find the pair. |

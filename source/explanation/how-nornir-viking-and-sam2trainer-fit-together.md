@@ -31,6 +31,8 @@ other moves an outline off its membrane without an error. What runs where is on
 
 ```{mermaid}
 flowchart TB
+    accTitle: The data loop between Nornir, Viking and Sam2Trainer
+    accDescr: Nornir's nornir-build turns raw TEM tiles into volume files, which annotators trace in the Viking client, saving annotations to SQL Server. ExportTrainingData reads the annotations over OData with the volume files to make a training set, Sam2Trainer trains a model on it, and the segmentation server serves the model and sends proposed outlines back to Viking.
     raw[("Raw TEM tiles")] --> nb["nornir-build<br/>(Nornir)"]
     nb --> vf[("Volume files: tiles,<br/>.mosaic, .stos, VikingXML")]
     vf --> vk["Viking client<br/>(Viking Net4.8)"]
@@ -57,6 +59,8 @@ VikingXML and tiles itself when it segments a saved annotation.
 
 ```{mermaid}
 flowchart TB
+    accTitle: One set of .proto files
+    accDescr: The one set of .proto files feeds three checkouts: Viking dev, Viking Net4.8 and Sam2Trainer.
     pr[(".proto files")] --> vd["Viking<br/>dev"]
     pr --> vn["Viking<br/>Net4.8"]
     pr --> st["Sam2<br/>Trainer"]

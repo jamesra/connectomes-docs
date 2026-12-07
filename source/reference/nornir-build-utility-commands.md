@@ -14,6 +14,7 @@ sources:
   - "nornir:nornir-buildmanager (release 1.7.35 fixes: c9b15c3 warp metrics keep .stos, eb38c23 -MaxAngle help, c42a916 RemoveTransform -IgnoreLock, d53bcc0 RemoveStosGroup, 09918d9 CopyStosGroup and ListGroupSectionMappings, e00fe34 AddToStosMap, c68dca0 SetFilterMaskName, 7f22013 ReportVolumeBounds, 07a4e90 RepairStosAngles, 00c0e40 RecoverNotes dry run, 57af6ea console encoding, fbab37b and 6b85388 layout SVG headless)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/views/transformwarp.py (degrees, section orientation; 71c4e50)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), run on copies of the Nornir tutorial volume, 2026-12-06"
+  - "nornir:nornir-buildmanager (release 1.7.36: 1632307 per-pipeline help, 94ac10d and 5bc7625 warp histogram in degrees); nornir-imageregistration 6845c87 (120 bins over 0..pi/12)"
 ---
 
 # nornir-build utility commands
@@ -23,7 +24,9 @@ a tested example of each.
 
 They are not part of `TEMBuild` or `TEMAlign`. None of them changes a tile, a mosaic or an assembled image. Run them
 in the build appliance with the volume folder in `VOL`, as in [Build a volume](../how-to/build-a-volume.md), and
-with no other pipeline running on the volume. `nornir-build help <Command>` prints a command's options.
+with no other pipeline running on the volume. `nornir-build help <Command>` prints a command's options; from Nornir
+1.7.36 it also prints what the command does for commands such as `LinearizeVolume` and `ScoreStosGroupQuality`, whose
+help was blank before.
 
 ## Which command
 
@@ -48,7 +51,7 @@ with no other pipeline running on the volume. `nornir-build help <Command>` prin
 | [`ListGroupSectionMappings`](#listgroupsectionmappings) | Nothing | List the pairs in one StosGroup. |
 | [`ReportVolumeBounds`](#reportvolumebounds) | Nothing | Print the area the sections' mosaics cover together. |
 
-[Not working in 1.7.35](#not-working) lists the commands that still fail or do nothing, and
+[Not working in 1.7.36](#not-working) lists the commands that still fail or do nothing, and
 [Fixed in 1.7.35](#fixed-in-1735) the ones that did in 1.7.34.
 
 ## ListStosGroups
@@ -80,7 +83,7 @@ nornir-build ListGroupSectionMappings "$VOL" -StosGroup Grid -Downsample 32
 
 From Nornir 1.7.35 (in 1.7.34 it stops with `AttributeError: SourceSectionNumber`). Prints one line per pair in the
 group: the mapped section, channel and filter, then the control section, channel and filter, and the transform type.
-On the tutorial volume:
+From 1.7.36 a row whose `.stos` file is gone ends in `MISSING FILE <path>`. On the tutorial volume:
 
 ```text
 696       TEM       Leveled   695       TEM       Leveled   Grid
@@ -179,7 +182,8 @@ For each pair in the map, writes two images into the group folder: `warp_<pair>.
 more than the rest shows up as a hot spot: look there for a fold or a bad pair. `-MaxAngle 20` (degrees) uses the
 same colour scale for every pair, so pairs can be compared. Images are drawn only when missing: delete the group's
 `warp_*` files before a run with a new `-MaxAngle`. From 1.7.35 the colour bar is in degrees and the map is the same
-way up as the section; older images are in radians and upside down. How to read the maps:
+way up as the section; older images are in radians and upside down. From 1.7.36 the histogram is in degrees too, in
+bins of 1/8 degree from 0 to 15 degrees; the next run redraws histograms an older image wrote. How to read the maps:
 [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md).
 
 ## RecoverNotes
@@ -255,7 +259,7 @@ angle went from `1.6689...` to `-1.6689...`, and setting the old time again and 
 
 (not-working)=
 
-## Not working in 1.7.35
+## Not working in 1.7.36
 
 | Command | What happens | Instead |
 |---|---|---|

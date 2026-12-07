@@ -85,7 +85,7 @@ record in the volume's OData service:
 The stack, one location at a time (9 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/varicosity-stack-of-coins-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Varicosity movie: the circles of RC1 cell 4890 from section 230 to 220 grow to their widest on section 224 and shrink again. Text version below." poster="../_static/figures/viking-clips/varicosity-stack-of-coins-still.png">
   <source src="../_static/figures/viking-clips/varicosity-stack-of-coins.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/varicosity-stack-of-coins.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/varicosity-stack-of-coins.vtt" srclang="en" label="English" default>
@@ -136,7 +136,7 @@ Section 271 holds 833573 and 833575; section 272 holds 833574 and 833576. One of
 The four locations in turn (7 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/narrowing-process-zigzag-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Narrowing process movie: four ever smaller circles of RC1 cell 4890 alternate between sections 271 and 272 along a tapering dendrite. Text version below." poster="../_static/figures/viking-clips/narrowing-process-zigzag-still.png">
   <source src="../_static/figures/viking-clips/narrowing-process-zigzag.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/narrowing-process-zigzag.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/narrowing-process-zigzag.vtt" srclang="en" label="English" default>

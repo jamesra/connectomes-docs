@@ -49,6 +49,8 @@ work. So the order is: get the annotations safe and served first, then sign-in, 
 
 ```{mermaid}
 flowchart TB
+    accTitle: Order to recover the whole site
+    accDescr: Recover in seven steps: 1, take stock, 2, SQL Server and the NAS, 3, the dev box and Identity, 4, the web host, 5, the IIS host, 6, the compute host, 7, check and tell people.
     A["1. Take stock"] --> B["2. SQL Server<br/>and NAS"]
     B --> C["3. Dev box<br/>and Identity"]
     C --> D["4. Web host"]

@@ -37,6 +37,8 @@ The dev box's front door is one container, `reverseproxy-app-1` (Nginx Proxy Man
 
 ```{mermaid}
 flowchart TB
+    accTitle: Two ways into the dev box proxy
+    accDescr: Viking and browsers connect on HTTPS 443 to the router, which forwards port 444 to the proxy's TLS stream that routes by name to Identity, segmentation, corrections, galleries and the IIS host. They also connect over HTTPS through Cloudflare, which forwards HTTP port 80 to the proxy's HTTP hosts: the dashboard, review site and TensorBoard.
     c["Viking, browsers"] -->|"HTTPS 443"| r["Router"]
     c -->|"HTTPS"| cf["Cloudflare"]
     r -->|"port 444"| s["Proxy: TLS stream<br/>routes by name"]

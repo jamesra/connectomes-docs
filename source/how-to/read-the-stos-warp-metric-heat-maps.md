@@ -10,6 +10,7 @@ sources:
   - "connectomes-docs:media/scripts/nornir_warp_metric_figures.py"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5), run on copies of the Nornir tutorial volume"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume, 2026-12-06: three runs without -no-delete kept the .stos byte for byte; colour bar in degrees; map in the section's orientation"
+  - "nornir:release 1.7.36 (umbrella b2575db): nornir-buildmanager 94ac10d histogram in degrees, 5bc7625 rebuilds integer-bin histograms; nornir-imageregistration 6845c87 120 bins over 0..pi/12; nornir-shared 38c6d5a continuous bins"
 ---
 
 # Read the stos warp-metric heat maps
@@ -111,9 +112,10 @@ nornir-build CalculateStosGroupWarpMetrics "$VOL" -StosGroup Grid -Downsample 16
 From Nornir 1.7.35, `nornir-build help CalculateStosGroupWarpMetrics` says this too.
 
 Pick the scale from the pairs: a little above the largest value of a typical pair, so a pair that bends much more
-than the rest is the brightest. The histograms help: their x axis is still in radians, from 0 to 0.26 rad (15°) in
-bins of 1/8 degree, and every point above 15° is counted in the last bin, so a bar at the right-hand end means a
-strongly bent patch.
+than the rest is the brightest. The histograms help. From Nornir 1.7.36 their x axis is `Angle delta (degrees)`,
+from 0 to 15° in bins of 1/8 degree, and every point above 15° is counted in the last bin, so a bar at the right-hand
+end means a strongly bent patch. Histograms written by 1.7.35 or earlier are in radians, with bins that do not match
+those edges; a 1.7.36 run redraws them by itself, without deleting anything.
 
 ## 5. Look at the hot pairs
 

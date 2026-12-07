@@ -66,6 +66,8 @@ fallback take the same path:
 
 ```{mermaid}
 flowchart TB
+  accTitle: How Viking picks and refreshes UserSettings.xml
+  accDescr: When a volume opens, Viking uses the Uri the VikingXML names, or the fallback Uri if it names none. With no cached file it downloads one. With a cached file it sends a HEAD request and downloads again only if the server's Last-Modified is later than the cached file, the header is missing or the request failed, and then loads the cached file.
   A["Volume opens"] --> B{"VikingXML names a Uri?"}
   B -- yes --> U["Use that Uri"]
   B -- no --> V["Use the fallback Uri"]

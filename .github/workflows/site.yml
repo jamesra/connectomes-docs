@@ -15,7 +15,9 @@ on:
 
 concurrency:
   group: site
-  cancel-in-progress: true
+  # Let the running build finish; GitHub keeps one pending run per group, so the newest push publishes next
+  # (with true, back-to-back pushes cancelled 91 of 100 runs, 2026-12-07).
+  cancel-in-progress: false
 
 jobs:
   build:

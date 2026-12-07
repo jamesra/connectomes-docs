@@ -1,11 +1,11 @@
 ---
 page-kind: how-to
 sources:
-  - nornir:nornir-docker/review-kit/README.md
-  - nornir:nornir-docker/review-kit/schema/types/*.json
-  - nornir:nornir-docker/review-kit/web/*.js
-  - nornir:nornir-docker/review-kit/web/types/*.js
-  - nornir:nornir-docker/review-kit/web/app.css
+  - agent-hub:review-kit/README.md
+  - agent-hub:review-kit/schema/types/*.json
+  - agent-hub:review-kit/web/*.js
+  - agent-hub:review-kit/web/types/*.js
+  - agent-hub:review-kit/web/app.css
   - nornir:.cursor/skills/review-service-questions/SKILL.md
   - nornir:.cursor/skills/rescue-damaged-section/SKILL.md
   - nornir:.cursor/skills/repair-section-registration/SKILL.md

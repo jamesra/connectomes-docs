@@ -92,4 +92,5 @@ Changing the default moves every stored volume position and the correction set t
 volume follow [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md).
 From Nornir 1.7.35, `CreateVikingXML` (and so `TEMAlign`) keeps a hand-added `DefaultStosGroup` and lists that group
 first, so Viking versions that ignore the attribute open it too. If the new file no longer has that group, it drops
-the attribute and logs why. Nornir 1.7.34 and earlier drop the attribute on every rewrite.
+the attribute and logs why, from Nornir 1.7.36 as a warning that names the StosGroups it did export. Nornir 1.7.34
+and earlier drop the attribute on every rewrite.

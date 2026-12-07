@@ -54,6 +54,8 @@ writes:
 
 ```{mermaid}
 flowchart TB
+    accTitle: FinalStosMap chain onto center section 693
+    accDescr: Section 690 registers onto 691, which registers onto the center section 693. On the other side, 697 registers onto 696, then 695, then 694, which registers onto 693.
     f690["690"] --> f691["691"] --> f693(["693 center"])
     f697["697"] --> f696["696"] --> f695["695"] --> f694["694"] --> f693
 ```

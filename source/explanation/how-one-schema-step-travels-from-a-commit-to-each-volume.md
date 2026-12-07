@@ -26,6 +26,8 @@ failed saves and wrong export values come from.
 
 ```{mermaid}
 flowchart TB
+  accTitle: How one schema step reaches each volume
+  accDescr: Step N is added to CreateUpdateDatabase.sql on Viking dev, with its copies and models updated in the same commit, and tested on the throwaway AnnotationTest database. Pushing changes no database or server. James then applies step N to each volume's database, and the servers that use the change are rebuilt and deployed.
   A["Step N added to<br/>CreateUpdateDatabase.sql<br/>(Viking dev)"] --> B["Copies and models<br/>updated in the same commit"]
   B --> C["Tested on the<br/>throwaway AnnotationTest"]
   C --> D["Pushed: no database<br/>and no server changed"]

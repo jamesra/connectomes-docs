@@ -46,6 +46,8 @@ connectomes-deploy. Port numbers behind the proxy are in
 
 ```{mermaid}
 flowchart TB
+    accTitle: Build a volume
+    accDescr: Microscopes send tiles to the lab NAS. Pyre reads and writes .stos files there, nornir-build reads and writes the volume there over SMB and reports progress over MQTT to the broker and dashboard, and the IIS tile server reads the finished tiles from it.
     bMic["Microscopes"] -->|"tiles"| bNAS[("Lab NAS<br/>volumes")]
     bPyre["Pyre"] <-->|".stos"| bNAS
     bNAS <-->|"SMB"| bNB["nornir-build"]
@@ -60,6 +62,8 @@ dashboard; Pyre edits section registrations on the NAS; IIS serves the finished 
 
 ```{mermaid}
 flowchart TB
+    accTitle: Public entry through one proxy
+    accDescr: Clients and browsers connect on HTTPS port 443 to Pitt DNS and the load balancer, which pass them to viking-proxy. The proxy routes each connection by name to the web host, the compute host or the IIS host.
     pU["Clients,<br/>browsers"] -->|"HTTPS 443"| pLB["Pitt DNS,<br/>load balancer"]
     pLB --> pP["viking-proxy<br/>routes by name"]
     pP --> pWeb["Web<br/>host"]
@@ -86,6 +90,8 @@ planned. Unknown names reach these docs.
 
 ```{mermaid}
 flowchart TB
+    accTitle: Who calls whom
+    accDescr: The Viking client calls the IIS services for WCF and tiles and the segmentation and corrections services over gRPC. Galleries and the segmentation and corrections services read from the IIS services over OData, the gRPC client and VikingAU call the gRPC annotation service, and the IIS services, corrections and gRPC annotation all store their data in SQL Server.
     cVW["Viking client<br/>(WCF)"] -->|"WCF, tiles"| cIis["IIS services"]
     cVW -->|"gRPC"| cSC["Segmentation,<br/>corrections"]
     cGal["Galleries"] -->|"OData"| cIis

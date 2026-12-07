@@ -57,7 +57,7 @@ Host ports are the defaults; the variable in brackets changes it.
 | IIS host | 443/tcp | `viking-iis` (websvc: WCF annotation, OData, export, tiles) | all | Web host only |
 | IIS host | 80/tcp | `viking-iis` plain HTTP | all | Web host only, and only while `VIKING_HTTP_UPSTREAM_WEBSVC` is set |
 | SQL Server | 1433/tcp | Identity, annotation and IIS databases | | Web host and IIS host only |
-| dev box | 8097/tcp | `review-kit` (Nornir dev stack, `REVIEW_KIT_HOST_PORT`) | `REVIEW_KIT_BIND_HOST` (LAN) | Public as `review.<domain>` through the dev box proxy until review-kit's login ships (decided by James) |
+| dev box | 8097/tcp | `review-kit` (agent-hub stack, `REVIEW_KIT_HOST_PORT`) | `REVIEW_KIT_BIND_HOST` (LAN) | Public as `review.<domain>` through the dev box proxy until review-kit's login ships (decided by James) |
 | dev box | 8060/tcp | TensorBoard in the SAM2 training container (Sam2Trainer `compose.cursor-dev.yaml`, container port 6006). Only while that container runs | all | No sign-in. The dev box proxy also routes `tensor.<domain>` to it through Cloudflare, so it is reachable from outside; whether that stays is open with James |
 | dev box | 8080/tcp | SAM2 `gallery-router`, redirect to HTTPS (`GALLERY_ROUTER_HTTP_PUBLISH`) | all | Nothing needs it from outside; it only redirects to HTTPS |
 | dev box | 8442/tcp | SAM2 `gallery-router`, HTTPS for `gallery.`, `tem.gallery.` and `sem.gallery.<domain>` (`GALLERY_ROUTER_HTTPS_PUBLISH`) | all | Proxy only |

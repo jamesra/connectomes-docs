@@ -107,7 +107,7 @@ check before saving: a membrane that still appears twice can send a traced neuri
 The whole correction, from the wrong pair to registered:
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="900" style="width:100%;height:auto" poster="../_static/figures/pyre-correction/correction-poster.jpg">
+<video controls muted playsinline preload="none" width="900" style="width:100%;height:auto" aria-label="Pyre correction movie: control points are moved in Pyre's Composite window until RC2 sections 695 and 694 are registered. Text version below." poster="../_static/figures/pyre-correction/correction-poster.jpg">
   <source src="../_static/figures/pyre-correction/correction.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/pyre-correction/correction.vtt" srclang="en" label="English" default>
   Your browser cannot play this movie. It is described below.

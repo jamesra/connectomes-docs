@@ -8,6 +8,7 @@ sources:
   - "nornir:nornir-imageregistration/nornir_imageregistration/stos_brute.py (SliceToSliceRigidRegistration: None -> every 2 degrees 0-356, a given list becomes a set, 'AngleSearchRange should contain 0 degrees', estimate_angle adds the log-polar angle for BruteForce; LogPolar takes its angle from the log-polar transform and uses the range only in the third fallback sweep; the flipped search runs only when try_flipped)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/settings/stos_brute.py (StosBruteSettings.angle_range)"
   - "nornir:.cursor/skills/repair-section-registration/SKILL.md (Pitfalls: AngleSearchRange '' gave a wrong 110-degree pose; leave it None)"
+  - "nornir: release 1.7.36 (umbrella b2575db): nornir-imageregistration 65552de (SliceToSliceRigidRegistration: an empty AngleSearchRange means no range); nornir-buildmanager 33c84a1 (AlignSections -AngleRange and -NoFlipCheck help in Pipelines.xml)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35, 2026-12-07, CPU, on copies of a four-section volume from the Nornir tutorial capture (694 = 696, 697 = 695; the tutorial pair is rotated by about -96 degrees): AlignSections on every pair with the default, -AngleRange=-10:10, -AngleRange -10:10, -AngleRange '', -NoFlipCheck, -Method BruteForce alone, with -AngleRange=-10:10, with -AngleRange=-100:-90 and with -NoFlipCheck; a copy with section 694's 64x Blob image and mask turned upside down, with and without -NoFlipCheck; SliceToSliceRigidRegistration called with AngleSearchRange None and ''."
 ---
 
@@ -94,7 +95,10 @@ The middle line is the step as `TEMAlign` runs it, plus the option. For a narrow
 `-Method BruteForce -AngleRange=-10:10` instead of `-NoFlipCheck`, or both.
 
 `-AngleRange` takes `start:end` in degrees, in steps of 1 degree, or `start:step:end` (`-10:0.5:10`).
-`-AngleRange=-10:10` and `-AngleRange -10:10` gave the same result. Include 0 in the range.
+`-AngleRange=-10:10` and `-AngleRange -10:10` gave the same result. Include 0 in the range. From Nornir 1.7.36,
+`nornir-build help AlignSections` gives the same advice: what `-AngleRange` does under each `-Method`, and that
+`-NoFlipCheck` about halves the time of `-Method BruteForce` while `-Method LogPolar` takes about the same time
+either way.
 
 ## 4. Check the result
 
@@ -113,7 +117,7 @@ always searches every angle and both sides
 
 | Pitfall | What happens | Instead |
 |---|---|---|
-| `AngleSearchRange=""` in a Python script that calls Nornir's registration functions (for example `block.StosBruteAll` or `stos_brute.SliceToSliceRigidRegistration`) | An empty string is an empty list of angles, not "every angle", and the log says `AngleSearchRange should contain 0 degrees ...`. With `BruteForce` only the log-polar estimate is tried: on the test pair -99.82 degrees, weight 2.96, against -96.75 and 3.71 with the full search. A repair on a large volume got a wrong 110-degree pose this way. | Pass `None` (or leave the argument out) for the full search. On the command line, `-AngleRange ""` is read as no range and searches everything (tested). |
+| `AngleSearchRange=""` in a Python script that calls Nornir's registration functions (for example `block.StosBruteAll` or `stos_brute.SliceToSliceRigidRegistration`), before Nornir 1.7.36 | An empty string is an empty list of angles, not "every angle", and the log says `AngleSearchRange should contain 0 degrees ...`. With `BruteForce` only the log-polar estimate is tried: on the test pair -99.82 degrees, weight 2.96, against -96.75 and 3.71 with the full search. A repair on a large volume got a wrong 110-degree pose this way. From 1.7.36 an empty string or empty list means no range, the same as `None`. | Pass `None` (or leave the argument out) for the full search, in any version. On the command line, `-AngleRange ""` is read as no range and searches everything (tested). |
 | A range without 0, such as `-AngleRange=-100:-90` | Logs `AngleSearchRange should contain 0 degrees to ensure the best match is found` once per pair. | Include 0, or accept the warning when you know every pair is in the range. |
 | `RefineSectionAlignment -AngleRange` | A different option: the rotations tried for each grid cell of the refinement, not the brute force. | Use the `AlignSections` option for the brute force. |
 | `TEMAlign "$VOL" -NoFlipCheck` stops at once with `Buildscript: error: argument command: invalid choice: '<volume>'` (exit 2) | `TEMAlign` passes options after the volume to `nornir-build` as global options; these are not global options. | Step 3. |

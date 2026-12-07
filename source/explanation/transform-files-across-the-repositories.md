@@ -41,6 +41,8 @@ error. What the transforms do to the images: [Alignment theory](alignment-theory
 
 ```{mermaid}
 flowchart TB
+    accTitle: Three transform files, five readers
+    accDescr: nornir-build and Pyre, in Python, write the .mosaic, .stos and VikingXML files. Four readers use them: the Viking client and VikingAU (C#), the corrections server (C#), the segmentation server, and the SAM2 trainer.
     nb["nornir-build, Pyre<br/>(Python, writes)"] --> f[".mosaic, .stos,<br/>VikingXML"]
     f --> vc["Viking client,<br/>VikingAU (C#)"]
     f --> cs["Corrections<br/>server (C#)"]

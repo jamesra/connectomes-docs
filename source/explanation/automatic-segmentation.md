@@ -38,6 +38,8 @@ neuron is; it finds the region the prompt points at, bounded by what look like e
 
 ```{mermaid}
 flowchart TB
+    accTitle: From a prompt to an outline
+    accDescr: The annotator draws a circle, paint or polygon prompt. The server reads tiles at mosaic scale, downsample 1, runs SAM2 window by window while the walk grows the mask, Viking turns the mask into a contour and clips other cells, and the annotator accepts, corrects or rejects it.
     A["Annotator: circle,<br/>paint or polygon"] --> S["Server: tiles at<br/>mosaic, downsample 1"]
     S --> W["SAM2 per window;<br/>the walk grows the mask"]
     W --> C["Viking contours it,<br/>clips other cells"]

@@ -23,6 +23,8 @@ volumes) and the SAM2 segmentation servers that propose cell outlines. See
 
 ```{mermaid}
 flowchart TB
+    accTitle: People who use the system
+    accDescr: Annotators, volume builders and operators, scientists, and developers all use the Connectomes system (Nornir, Viking, SAM2) to trace, export, build and deploy.
     subgraph ppl["People"]
         direction TB
         pAnn["Annotators"] ~~~ pBld["Volume builders,<br/>operators"]
@@ -44,6 +46,8 @@ Summary: four groups of people use the system: annotators, scientists, volume bu
 
 ```{mermaid}
 flowchart TB
+    accTitle: Neighbouring systems
+    accDescr: SerialEM and CMP microscopes send images to the lab NAS, and the Connectomes system reads and writes volumes there. Users reach the system on HTTPS port 443 through Pitt DNS and the load balancer, and supporting services (GitHub and GHCR, Slack, a certificate authority) sit beside it.
     nMic["SerialEM and<br/>CMP microscopes"] -->|"images"| nNAS["Lab NAS"]
     nNAS <-->|"volumes"| nS["Connectomes<br/>system"]
     nNet["Pitt DNS,<br/>load balancer"] -->|"HTTPS 443"| nS

@@ -9,6 +9,8 @@ tracing neurons and their synapses.
 
 ```{mermaid}
 flowchart TB
+    accTitle: From tissue to circuit
+    accDescr: A tissue block is cut into serial sections about 70 nm thick. Each section is imaged by TEM (SerialEM) as overlapping tiles at about 2 nm per pixel, or by light microscopy as CMP molecular marker images. Nornir builds one mosaic per section and registers the sections into a volume, annotators trace cells, synapses and gap junctions in Viking with SAM2 proposing outlines, and the circuit data are exported for analysis.
     T["Tissue block"] -->|"cut, ~70 nm"| S["Serial sections"]
     S -->|"TEM, SerialEM"| Tiles["Overlapping tiles<br/>~2 nm/pixel"]
     S -->|"light, CMP"| CMP["Molecular<br/>marker images"]

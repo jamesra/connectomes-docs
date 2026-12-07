@@ -110,6 +110,8 @@ rebuild stops half-way:
 
 ```{mermaid}
 flowchart TB
+    accTitle: Order to stop services for maintenance
+    accDescr: Stop in this order: 1, the compute host (segmentation, builds), 2, the web host (corrections, annotation), 3, the IIS host services, 4, Identity, 5, SQL Server, which its database owner stops.
     A["1. Compute host:<br/>segmentation, builds"] --> B["2. Web host:<br/>corrections, annotation"]
     B --> C["3. IIS host<br/>services"]
     C --> D["4. Identity"]

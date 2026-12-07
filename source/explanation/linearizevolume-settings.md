@@ -94,7 +94,7 @@ thin process.
 
 From 1.7.35, the command list (`nornir-build -h`) describes `LinearizeVolume` again (1.7.34 lists it with no
 text), and `nornir-build help LinearizeVolume` gives the unit of `-reblend_tolerance`: pixels of the input group's
-downsample.
+downsample. From 1.7.36 `nornir-build help LinearizeVolume` also opens with that description.
 
 ## Trying a setting
 

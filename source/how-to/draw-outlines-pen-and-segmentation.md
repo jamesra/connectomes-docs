@@ -65,7 +65,7 @@ To hide the choice buttons and click the shape previews instead, clear **Annotat
 A loop around a neurite, then the type (10 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/pen-draw-outline-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Pen outline movie: a pen loop around a neurite on RC1 section 181, then the structure type buttons and the Cell outline preview. Text version below." poster="../_static/figures/viking-clips/pen-draw-outline-still.png">
   <source src="../_static/figures/viking-clips/pen-draw-outline.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/pen-draw-outline.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/pen-draw-outline.vtt" srclang="en" label="English" default>
@@ -96,7 +96,7 @@ inside; each piece is offered as a choice. To drag single control points instead
 A staged rough edge, then a stroke along the membrane that corrects it (11 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/pen-replace-boundary-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Replace boundary movie: a staged rough edge on cell 185663, then a pen stroke along the membrane that corrects it. Text version below." poster="../_static/figures/viking-clips/pen-replace-boundary-still.png">
   <source src="../_static/figures/viking-clips/pen-replace-boundary.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/pen-replace-boundary.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/pen-replace-boundary.vtt" srclang="en" label="English" default>
@@ -130,7 +130,7 @@ than **Auto Polygonize Min Size** (40 nm by default) are skipped. **Shift+F8** s
 Proposals for the circles in view (8 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/autopoly-proposals-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="AutoPoly proposals movie: proposed outlines appear around the circles of cells on RC1 section 181. Text version below." poster="../_static/figures/viking-clips/autopoly-proposals-still.png">
   <source src="../_static/figures/viking-clips/autopoly-proposals.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/autopoly-proposals.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/autopoly-proposals.vtt" srclang="en" label="English" default>
@@ -162,7 +162,7 @@ colour, with a gray eye, a green check and a red X inside it. The recording save
 Paint, then the proposal (7 s, captioned, no sound; annotations are hidden in the movie):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/paintbrush-segment-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Paintbrush movie: paint inside an axon terminal on RC1 section 248, then the outline SAM2 proposes. Text version below." poster="../_static/figures/viking-clips/paintbrush-segment-still.png">
   <source src="../_static/figures/viking-clips/paintbrush-segment.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/paintbrush-segment.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/paintbrush-segment.vtt" srclang="en" label="English" default>
@@ -196,7 +196,7 @@ For a paintbrush proposal, accept with **Enter**, a double-click on the result, 
 A proposal, then the outline it saves when accepted (8 s, captioned, no sound; the clicks are not shown):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/autopoly-accept-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Accept a proposal movie: the proposal for cell 172 on RC1 section 181 becomes the outline that accepting it saves. Text version below." poster="../_static/figures/viking-clips/autopoly-accept-still.png">
   <source src="../_static/figures/viking-clips/autopoly-accept.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/autopoly-accept.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/autopoly-accept.vtt" srclang="en" label="English" default>
@@ -223,7 +223,7 @@ An accepted outline merges with any polygon of the same structure that it overla
 Resegment, grow the mask, accept, and the new outline (10 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/resegment-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Resegment movie: the mask over Müller cell 8887 grows by 40 nm, is accepted, and the new outline appears. Text version below." poster="../_static/figures/viking-clips/resegment-still.png">
   <source src="../_static/figures/viking-clips/resegment.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/resegment.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/resegment.vtt" srclang="en" label="English" default>
