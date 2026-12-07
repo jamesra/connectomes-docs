@@ -39,7 +39,7 @@ For every cell of the class, one row:
 | `Contacts` | Synapses and gap junctions on the cell, linked or not | How much of the cell was annotated. |
 | `Linked %` | Share of those contacts linked to a partner | An unlinked contact hides a partner. |
 | `Partners per linked contact` | `Partners` divided by the linked contacts | Falls near the edge if partners are lost there while the cell's own contacts are not. |
-| `Fragment partners %`, `Unlabelled partners %` | Partners spanning under `--min-sections` sections, or with no label | Rise near the edge if partners beyond it appear only as pieces. |
+| `Fragment partners %`, `Unlabelled partners %` | Partners spanning under `--min-sections` sections, or with no label or a doubtful one (`GC?`) | Rise near the edge if partners beyond it appear only as pieces. |
 | `Sections`, `OffEdge` | Sections the cell spans; its locations marked Off Edge | A cell spanning few sections is a fragment itself. |
 
 The class summary uses only **whole cells** (spanning `--min-sections` or more, default 100, as in the convergence

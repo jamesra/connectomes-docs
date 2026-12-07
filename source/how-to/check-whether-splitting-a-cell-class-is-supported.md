@@ -103,10 +103,10 @@ The partners that differ most, as mean shares of each label's cells' linked cont
 
 | Partner | `CBb3` | `CBb3n` | q |
 |---|---|---|---|
-| `gj = CBb3\|CBb3n` (gap junctions with either label) | 46.0 % | 25.6 % | 0.0007 |
-| `gj = GAC Aii` (gap junctions with AII amacrine cells) | 0.0 % | 19.8 % | 0.0007 |
-| `out > GC` (synapses onto ganglion cells) | 9.8 % | 2.5 % | 0.0007 |
-| `gj = CBb4` | 3.3 % | 9.3 % | 0.009 |
+| `gj = CBb3\|CBb3n` (gap junctions with either label) | 46.1 % | 25.6 % | 0.0006 |
+| `gj = GAC Aii` (gap junctions with AII amacrine cells) | 0.0 % | 19.8 % | 0.0006 |
+| `out > GC` (synapses onto ganglion cells) | 9.8 % | 2.5 % | 0.0006 |
+| `gj = CBb4` | 3.3 % | 9.3 % | 0.008 |
 
 - **The partners separate the labels.** Held out, almost every cell is nearer its own label's mean, far beyond
   what any relabelling gave. The clearest difference is coupling to AII amacrine cells: about a fifth of a `CBb3n`

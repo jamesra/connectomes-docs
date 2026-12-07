@@ -7,7 +7,8 @@ group per partner class appears in turn, its cell and link counts growing. Meani
 says "95 ribbon in") and line style (solid ribbon, dashed conventional, dotted gap junction), never by colour alone;
 colours are the tutorial's. Text is at least 27 px tall in the 960 px frame, so about 12 px in a 420 px wide player.
 
-Usage (needs ``requests``, ``pandas`` and ``matplotlib``, like analyze_cell_network.py)::
+Usage (needs ``requests``, ``pandas`` and ``matplotlib``, like analyze_cell_network.py, and
+``compare_cell_class.py`` in the same folder)::
 
     python media/scripts/intro_analysis_animation.py --cell 410 --out <frames folder>
 
@@ -32,6 +33,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from analyze_cell_network import EDGE_STYLE, LINK_TYPES, OTHER, synapse_links  # noqa: E402
+from compare_cell_class import doubtful  # noqa: E402
 
 WIDTH, HEIGHT, DPI = 960, 540, 100
 FPS = 24
@@ -65,7 +67,12 @@ class Group:
 
 
 def partner_group(label: str) -> str | None:
-    """The group a partner class label belongs to (RC1 labels: RodBC, GAC Aii, CBb5, CBa1, AC, yAC Ai, ...)."""
+    """The group a partner class label belongs to (RC1 labels: RodBC, GAC Aii, CBb5, CBa1, AC, yAC Ai, ...).
+
+    A doubtful label (``GAC Aii?``) joins no group: it is left out like a cell with no label.
+    """
+    if doubtful(label):
+        return None
     if label.startswith("RodBC"):
         return "Rod bipolar"
     if "Aii" in label:

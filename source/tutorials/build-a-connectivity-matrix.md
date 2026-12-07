@@ -56,8 +56,10 @@ It reads every structure and every link in RC1 (about half a minute), prints the
 | `rc1_chemical_matrix.png` | The synapse matrix with its coverage, as below. |
 
 `--min-cells 15` gives a label its own row and column when at least 15 cells carry it. Rarer labels go into
-`(other labels)`; cells with no label, or the text `NULL`, into `(no label)`
-([Which labels to trust](../explanation/which-labels-to-trust.md) explains both).
+`(other labels)`; cells with no label, the text `NULL`, or a doubtful label with a `?` (`GC?`) into `(no label)`
+([Which labels to trust](../explanation/which-labels-to-trust.md) explains these;
+[Record a cell's class](../how-to/record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md)
+explains the `?`).
 
 ## 3. Read the coverage first
 

@@ -24,7 +24,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from compare_cell_class import get_all
+from compare_cell_class import doubtful, get_all
 from partner_classes import structure_types
 
 #: Presynaptic structure types, by their RC1 names; the postsynaptic side of a chemical synapse is ``POST``.
@@ -37,10 +37,14 @@ OTHER = "(other labels)"
 
 # [classes]
 def cell_classes(structures: pd.DataFrame, min_cells: int) -> pd.Series:
-    """The class of every cell: its label if at least ``min_cells`` cells carry it, else a catch-all."""
+    """The class of every cell: its label if at least ``min_cells`` cells carry it, else a catch-all.
+
+    A doubtful label (``GC?``) is no class: such a cell is unlabelled, like one with no label.
+    """
     cells = structures[structures["Type"] == "Cell"]
     label = cells["Label"].fillna("").str.strip()
     label = label.where(~label.isin(["", "NULL"]), NO_LABEL)  # empty and the text NULL both mean "not classified"
+    label = label.where(~label.map(doubtful), NO_LABEL)
     counts = label.value_counts()
     return label.where(label.map(counts) >= min_cells, OTHER).where(label != NO_LABEL, NO_LABEL)
 # [/classes]

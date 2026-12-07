@@ -77,8 +77,8 @@ every cell):
 Only class cells with at least 50 µm of cable in the IPL are compared; the script prints how many that leaves.
 
 The second table lists the cell's linked partners by contact type, direction and partner label, as a share of its
-links to labelled cells, next to the share each class gives the same partners. Partners with no label or the label
-`NULL` are left out, and so are links from a cell to itself.
+links to labelled cells, next to the share each class gives the same partners. Partners with no label, the label
+`NULL` or a doubtful label (`GC?`) are left out, and so are links from a cell to itself.
 
 On 2026-12-06 cell 7446 stratified between CBb3 and CBb4: its centroid lay above every CBb3 cell's and inside the CBb4
 range, its profile overlapped CBb4's mean most, and it fell inside CBb4's range on every measure. Most of its links

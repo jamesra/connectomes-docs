@@ -37,7 +37,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import CONTACTS, chunks, class_cells, get_all, tracing_extent
+from compare_cell_class import CONTACTS, chunks, class_cells, doubtful, get_all, label_stem, tracing_extent
 from morphometrics import convex_hull, polygon_area
 from partner_classes import partner_links
 
@@ -115,7 +115,7 @@ def edge_table(label: str, partner: str | None = None, edge: np.ndarray | None =
         spans += get_all("StructureSpatialCaches", {"$filter": f"ID in ({chunk})", "$select": "ID,MinZ,MaxZ"})
     spans = pd.DataFrame(spans, columns=["ID", "MinZ", "MaxZ"]).set_index("ID")
     pairs["Fragment"] = pairs["PartnerCell"].map(spans["MaxZ"] - spans["MinZ"] + 1).fillna(1) < MIN_SECTIONS
-    pairs["Unlabelled"] = pairs["PartnerLabel"].isin(NO_CLASS)
+    pairs["Unlabelled"] = pairs["PartnerLabel"].isin(NO_CLASS) | pairs["PartnerLabel"].map(doubtful)
     by_cell = pairs.groupby("Cell")
     table["Partners"] = by_cell.size()
     table["Fragment partners %"] = (by_cell["Fragment"].mean() * 100).round()
@@ -191,7 +191,7 @@ def main() -> None:
         parser.error(str(error))
     summary = bands(table, args.min_sections)
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = args.out / f"rc1_{args.label.replace(' ', '_')}_edge"
+    stem = args.out / f"rc1_{label_stem(args.label)}_edge"
     table.to_csv(f"{stem}.csv")
     summary.to_csv(f"{stem}_bins.csv")
     counted = f"{args.partner} partners" if args.partner else "partners"

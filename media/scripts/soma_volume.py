@@ -33,7 +33,7 @@ Usage::
 prints the summary and writes ``rc1_<label>_soma_volume.csv`` (one row per cell), ``rc1_outline_inflation.csv`` (one
 row per outline), ``rc1_outlined_soma_volumes.csv`` (one row per soma traced with outlines) and, with ``--figure``,
 ``rc1_soma_volume.png``. Needs ``requests``, ``numpy`` and ``pandas`` (``matplotlib`` too for ``--figure``),
-``soma_circle_agreement.py`` (the glia labels) and the scripts ``soma_size.py`` reads, in the same folder. Python 3.10
+``soma_circle_agreement.py`` (``cell_group``) and the scripts ``soma_size.py`` reads, in the same folder. Python 3.10
 or later.
 """
 
@@ -46,9 +46,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import NO_CLASS, chunks, get_all
+from compare_cell_class import chunks, get_all, label_stem
 from edge_effects import nm_per_px
-from soma_circle_agreement import GLIA
+from soma_circle_agreement import cell_group
 from soma_size import HEIGHT_SHARE, cross_sections, height_run, soma_table
 from z_truncation import MIN_SOMA_UM, volume_ends
 
@@ -186,8 +186,7 @@ def outline_inflation(min_radius_um: float = MIN_SOMA_UM) -> pd.DataFrame:
     labels = pd.DataFrame(labels, columns=["ID", "Label"]).set_index("ID")["Label"].fillna("").str.rstrip()
     shapes = shapes[shapes["ParentID"].isin(labels.index)].copy()  # cells only
     shapes["Label"] = shapes["ParentID"].map(labels)
-    shapes["Group"] = np.select([shapes["Label"].isin(GLIA), shapes["Label"].isin(NO_CLASS)],
-                                ["glia", "unlabelled"], default="neuron")
+    shapes["Group"] = cell_group(shapes["Label"])
     shapes["Area_um2"] = np.pi * (shapes["Radius"] * um) ** 2  # Viking's Radius is sqrt(area / pi)
     fitted, covering = [], []
     for wkt in shapes["MosaicShape"].map(lambda shape: shape["Geometry"]["WellKnownText"]):
@@ -281,7 +280,7 @@ def main() -> None:
     except ValueError as error:
         parser.error(str(error))
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = f"rc1_{args.label.replace(' ', '_')}_soma_volume"
+    stem = f"rc1_{label_stem(args.label)}_soma_volume"
     volumes.to_csv(args.out / f"{stem}.csv")
     whole = volumes[volumes["Keep"] & (volumes["HeightOpen"] == False)].dropna(subset=["Volume_um3"])  # noqa: E712
     print(f"{args.label}: {len(volumes)} cells, {len(whole)} with a whole soma and a closed run of sections")

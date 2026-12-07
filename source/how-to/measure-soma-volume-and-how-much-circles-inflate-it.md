@@ -6,7 +6,7 @@ sources:
   - connectomes-docs:media/scripts/z_truncation.py (volume_ends, MIN_SOMA_UM)
   - connectomes-docs:media/scripts/edge_effects.py (nm_per_px)
   - connectomes-docs:media/scripts/compare_cell_class.py (class_cells, get_all)
-  - connectomes-docs:media/scripts/soma_circle_agreement.py (GLIA, NO_CLASS)
+  - connectomes-docs:media/scripts/soma_circle_agreement.py (cell_group, GLIA)
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (Radius: sqrt(area / pi) of a shape with an area, from MosaicShape)"
   - "Viking:AnnotationInterfaces/LocationType.cs (TypeCode: 1 circle, 4 polygon, 6 curve polygon)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); Structures and Locations of every cell labelled GAC Aii; every Location with TypeCode 4 or 6 and a radius of 2 µm or more, with its MosaicShape, and the Structures it belongs to; 2026-12-06)"
@@ -110,9 +110,9 @@ What RC1 showed (2026-12-06):
   fitted circle adds a median of 17 % of area (quartiles 2 to 128 %); the covering circle adds 156 % (quartiles 51
   to 672 %). Outlines with a process leaving them make the long tail. No neuron soma in RC1 is traced with
   outlines through its height, so there is no neuron volume to compare.
-- **Glia.** Neurons are cells with a class label other than the glia labels `MC` (Müller cells) and `uG`, `uG?`
-  (microglia). On 2456 outlines of Müller cells the fitted circle adds 27 % and the covering circle 180 %: their
-  cross-sections are irregular. On 124 outlines of 3 microglia the fitted circle adds 3 % and the covering circle
+- **Glia.** Neurons are cells with a firm class label other than the glia labels `MC` (Müller cells) and `uG`
+  (microglia); a cell with no label or a doubtful one (`uG?`, `GC?`) is neither. On 2456 outlines of Müller cells
+  the fitted circle adds 27 % and the covering circle 180 %: their cross-sections are irregular. On 124 outlines of 3 microglia the fitted circle adds 3 % and the covering circle
   58 %. On the two microglial somata traced with outlines (cells 5016 and 18999) the fitted circles would add 17
   and 11 % to the volume, the covering circles 138 and 88 %.
 

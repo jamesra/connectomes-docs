@@ -10,7 +10,8 @@ Reads RC1's public, read-only OData service (no account):
   structures and their parent cells;
 * one annotation point per partner: ``Locations?$filter=ParentID in (...)`` on the partner's side of one contact.
 
-Partners are grouped by class label as in the intro movie (``intro_analysis_animation.partner_group``). Contacts
+Partners are grouped by class label as in the intro movie (``intro_analysis_animation.partner_group``; a doubtful
+label such as ``GAC Aii?`` joins no class group: it is under "Other or no class" with the unlabelled partners). Contacts
 that are not synapses or gap junctions (adherens, touch, unknown) are left out of the explorer and the still, but
 counted in ``other_contacts``. The JSON's ``alt`` is the still's alt text and summary, built from the data
 (``alt_text``); copy it into the still's manifest entry. The page's own alt text carries no counts.
@@ -184,7 +185,7 @@ def alt_text(data: dict) -> str:
     out (adherens, touch, unknown, ...), so the text accounts for every link of the cell.
     """
     cell, types = data["cell"], {t["key"]: t for t in data["types"]}
-    name = "AII amacrine" if "Aii" in cell["label"] else cell["label"]
+    name = "AII amacrine" if partner_group(cell["label"]) == "AII amacrine" else cell["label"]
     parts = [f"Cell {cell['id']} ({name}) in the middle, its partner cells grouped by class around it."]
     groups = summary(data)
     for row in ("top", "middle", "bottom"):
@@ -270,7 +271,7 @@ def draw_png(data: dict, path: Path) -> None:
             t = types[k]
             arrow(*((end, start) if t["direction"] == "out" else (start, end)), t)
     ax.add_patch(plt.Circle(centre, radius, facecolor="#e8e8e8", edgecolor="black", lw=2))
-    name = "AII" if "Aii" in data["cell"]["label"] else data["cell"]["label"]
+    name = "AII" if partner_group(data["cell"]["label"]) == "AII amacrine" else data["cell"]["label"]
     ax.text(*centre, f"{name}\n{data['cell']['id']}", ha="center", va="center", fontsize=14, fontweight="bold")
     # Legend: one row per link type, its line style and how to read the arrow.
     seen: dict[str, dict] = {}

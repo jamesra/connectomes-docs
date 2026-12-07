@@ -113,7 +113,7 @@ example:
 
 | Analysis | What happens to `GC?` |
 | --- | --- |
-| Every class script that takes `--label` (stratification, morphometrics, soma size, partner classes, ...; they share `class_cells` in `compare_cell_class.py`) | Not in class `GC`: the label must match exactly. `--label "GC?"` selects only the doubtful cells. The server's own `Label eq 'GC'` does not return them either. |
+| Every class script that takes `--label` (stratification, morphometrics, soma size, partner classes, ...; they share `class_cells` in `compare_cell_class.py`) | Not in class `GC`: the label must match exactly. `--label "GC?"` selects only the doubtful cells; their output files are named `rc1_GC-_...`, as a Windows file name can't hold `?`. The server's own `Label eq 'GC'` does not return them either. |
 | [Connectivity matrix](../tutorials/build-a-connectivity-matrix.md), and the analyses built on its classes (class pair tests, partner outliers, motifs, convergence, gap-junction network, ribbon partners) | Unlabelled: in `(no label)`, never a row of its own. |
 | [Dyad composition](which-partner-classes-share-a-ribbon-dyad-composition-per-bipolar-class.md), [unlabelled partners](check-whether-unlabelled-partners-are-fragments.md) | Unlabelled. |
 | [ON and OFF reciprocal share](compare-on-and-off-bipolar-classes-on-the-reciprocal-share.md) | Unlabelled, so in neither the OFF (`CBa…`) nor the ON (`CBb…`) group. |

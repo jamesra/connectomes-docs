@@ -28,6 +28,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from compare_cell_class import doubtful, label_stem
 from connectivity_matrix import matrix_links
 from ribbon_partners import RIBBON, per_cell, release_sites
 
@@ -43,7 +44,7 @@ MIN_LINKED_PERCENT = 50
 
 def group(label: str) -> str:
     """Broad group of one partner label; ``unlabelled`` for no label or an uncertain one (with a ``?``)."""
-    if label == "(no label)" or "?" in label:
+    if label == "(no label)" or doubtful(label):
         return UNLABELLED
     for prefix, name in GROUPS:
         if label.startswith(prefix):
@@ -174,8 +175,8 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     sites, cells, table = run(args.label)
     for label in args.label:
-        sites[label].to_csv(args.out / f"rc1_{label}_dyad_sites.csv", index=False)
-        cells[label].to_csv(args.out / f"rc1_{label}_dyad_cells.csv", index=False)
+        sites[label].to_csv(args.out / f"rc1_{label_stem(label)}_dyad_sites.csv", index=False)
+        cells[label].to_csv(args.out / f"rc1_{label_stem(label)}_dyad_cells.csv", index=False)
     table.to_csv(args.out / "rc1_dyad_composition.csv", index=False)
     print("wrote rc1_<label>_dyad_sites.csv, rc1_<label>_dyad_cells.csv and rc1_dyad_composition.csv", flush=True)
     if args.figure:

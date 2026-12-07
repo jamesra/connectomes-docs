@@ -33,7 +33,7 @@ import numpy as np
 import pandas as pd
 
 from cable_distance import MIN_BRANCH_UM
-from compare_cell_class import class_cells, get_all
+from compare_cell_class import class_cells, doubtful, get_all
 from ipl_depth import IPL, load_ipl
 from morphometrics import measure_cell
 from partner_classes import partner_links
@@ -92,11 +92,12 @@ def compare(cell_row: dict, cell_profile_: pd.DataFrame, cells: pd.DataFrame, pr
 def partner_table(cell: int, candidates: list[str]) -> pd.DataFrame:
     """The cell's linked partner labels (per contact type and direction) and the share each class gives them.
 
-    Shares are of all links to a partner with a label (not ``NO_CLASS``) on another cell, so a cell and a class
-    with many more links compare fairly.
+    Shares are of all links to a partner with a firm label (not ``NO_CLASS``, not doubtful) on another cell, so a
+    cell and a class with many more links compare fairly.
     """
     def shares(links: pd.DataFrame) -> pd.Series:
-        labelled = links[~links["PartnerLabel"].isin(NO_CLASS) & ~links["SameCell"]]
+        unlabelled = links["PartnerLabel"].isin(NO_CLASS) | links["PartnerLabel"].map(doubtful)
+        labelled = links[~unlabelled & ~links["SameCell"]]
         return labelled.groupby(["Contact", "Direction", "PartnerLabel"]).size() / max(len(labelled), 1)
 
     own, _ = partner_links(cells=[cell])

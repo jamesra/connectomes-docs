@@ -1162,13 +1162,13 @@
         },
         {
           "path": "source/_static/interactive/rc1_cell410_network.json (same run; adds RC1 OData Locations)",
-          "sha256": "62db22ff83ba4928cee43ebe76d1b6ace5692ba12c8fd82baa2e13297adeab6e"
+          "sha256": "5ef935c8cada55c1a8282c3166cabcf64bb6b7eca7ed9730ffd7931970e8fa4b"
         }
       ],
-      "output_sha256": "a9ab33e242f011cfa84e533570c1314ea1d58759d9830da6e4f7526d65245de5",
-      "data": "RC1 public OData, cell 410, 2026-12-06 (python media/scripts/cell_network_json.py --cell 410 --work <tmp> --json source/_static/interactive/rc1_cell410_network.json --png <media>/cell-network/rc1_cell410_partners.png)",
-      "alt": "Cell 410 (AII amacrine) in the middle, its partner cells grouped by class around it. Above: 12 rod bipolar cells (95 ribbon synapses onto cell 410, 1 BC conventional synapse onto cell 410, 1 conventional synapse from cell 410); 189 other amacrine cells (187 conventional synapses onto cell 410, 9 conventional synapses from cell 410). Beside it: 8 AII amacrine cells (76 gap junctions); 15 ON cone bipolar cells (41 gap junctions, 1 ribbon synapse onto cell 410). Below: 11 OFF cone bipolar cells (25 conventional synapses from cell 410, 13 ribbon synapses onto cell 410); 23 cells of other or no class (22 conventional synapses from cell 410, 2 gap junctions, 2 ribbon synapses onto cell 410). Lines: ribbon synapse, solid lines with arrows; conventional synapse, dashed lines with arrows; BC conventional synapse, dash-dot lines with arrows; gap junction, dotted lines without arrows. Not drawn: 59 other contacts that are not synapses (55 adherens, 2 peri GJ adherens, 2 unknown). A legend names each line style.",
-      "release_tag": "media-2026-12-06h"
+      "data": "RC1 public OData, cell 410, 2026-12-07; doubtful labels (with '?') counted as unlabelled (python media/scripts/cell_network_json.py --cell 410 --work <tmp> --json source/_static/interactive/rc1_cell410_network.json --png <media>/cell-network/rc1_cell410_partners.png)",
+      "alt": "Cell 410 (AII amacrine) in the middle, its partner cells grouped by class around it. Above: 12 rod bipolar cells (95 ribbon synapses onto cell 410, 1 BC conventional synapse onto cell 410, 1 conventional synapse from cell 410); 189 other amacrine cells (187 conventional synapses onto cell 410, 9 conventional synapses from cell 410). Beside it: 8 AII amacrine cells (76 gap junctions); 15 ON cone bipolar cells (41 gap junctions, 1 ribbon synapse onto cell 410). Below: 9 OFF cone bipolar cells (22 conventional synapses from cell 410, 10 ribbon synapses onto cell 410); 25 cells of other or no class (25 conventional synapses from cell 410, 5 ribbon synapses onto cell 410, 2 gap junctions). Lines: ribbon synapse, solid lines with arrows; conventional synapse, dashed lines with arrows; BC conventional synapse, dash-dot lines with arrows; gap junction, dotted lines without arrows. Not drawn: 59 other contacts that are not synapses (55 adherens, 2 peri GJ adherens, 2 unknown). A legend names each line style.",
+      "output_sha256": "6a61ce908004bcc98c4f2b12b7463f39f0a30352427394a23610b63dba27f0f7",
+      "release_tag": "media-2026-12-09b"
     },
     "viking-clips/go-to-a-position.webm": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -3100,13 +3100,13 @@
       "inputs": [
         {
           "path": "rc1_matrix_links.csv (media/scripts/connectivity_matrix.py, RC1 OData)",
-          "sha256": "1d27cead1b95c7fcd45353f2f67d747fde9aaaf4f1ad96d81f394080b668debd"
+          "sha256": "22f96fe4d9e2a8cae6afaf959fea6e742cb1cdbcdb3879e914ee122c973a3f03"
         }
       ],
-      "output_sha256": "94e63a8b9b7b524dfd949344b2bbf01702bf7c8c7a4d69903575c88a33beac05",
-      "data": "RC1 public OData, all Structures and StructureLinks, 2026-12-06 (python connectivity_matrix.py --min-cells 15 --figure)",
+      "data": "RC1 public OData, all Structures and StructureLinks, 2026-12-07; doubtful labels (with '?') counted as unlabelled (python connectivity_matrix.py --min-cells 15 --figure)",
       "alt": "A heat map with one row per presynaptic RC1 cell class and one column per postsynaptic class, labels alphabetical with \"(other labels)\" and \"(no label)\" last. Each square holds the number of synapse links from the row class to the column class, shaded from light blue for one link to dark blue for over a thousand on a log scale; blank squares have none. A bar chart to the right gives, for each row, the percentage of that class's output synapses that are linked; a bar chart below gives, for each column, the percentage of its postsynaptic sites that are linked. The rod bipolar row has its darkest square in the AII amacrine column; most cone bipolar rows have their largest numbers in the amacrine, ganglion cell and unlabelled columns, and their output bars are short.",
-      "release_tag": "media-2026-12-07b"
+      "output_sha256": "29884b21f8cecdfdd48b52e3e1ddc0f804eb0cf398f65728699f64f2468fa698",
+      "release_tag": "media-2026-12-09b"
     },
     "mosaic-report/mosaic-report-row.png": {
       "script": "media/scripts/nornir_mosaic_report_figures.py",
@@ -5555,7 +5555,7 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\soma_circle_agreement.py",
-          "sha256": "4f5e45cc150c826fd0f99a5ac0c7b7581ca89e5d2103bc852c6d75efe5ee693e"
+          "sha256": "d51914e07e66a74e57e6fd85b060daf6d43d7e11b0d553e552e0165a1fe1a01f"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\soma_size.py",
@@ -5567,19 +5567,19 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\edge_effects.py",
-          "sha256": "27ea021f7dbc44fc1cce510eb997e8b87a79e2f5f463730acd3f2970bc486afc"
+          "sha256": "8ead24ae316e00a9b2e846dfb567b0c43a1b84073bb422b2bec976db8602a1cf"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+          "sha256": "ed96bc162c6411dcb3baa97daad67febba4eb52dc233bddeac42fb1c8a116352"
         },
         {
           "path": "rc1_soma_annotator_offsets.csv (media/scripts/soma_circle_agreement.py, RC1 OData)",
-          "sha256": "fac2f1dfc8ed24ceb25d360103cc7e23ae8b9557daa0d6ec531a1232aab8428c"
+          "sha256": "c70287d9706c010c39ad0c5612ab6d3f5e1937885e752bc8f082acb4797dc13a"
         },
         {
           "path": "rc1_soma_steps.csv (media/scripts/soma_circle_agreement.py, RC1 OData)",
-          "sha256": "63faf266c7add606256f8d52ad74c944a40e84b9973714115b36957e7a4afac8"
+          "sha256": "e788428e3e36e5293376cfb2c2b63210cf17f0a9e38549f67457fcfd925d9700"
         },
         {
           "path": "rc1_soma_circle_vs_outline.csv (media/scripts/soma_circle_agreement.py, RC1 OData)",
@@ -5590,10 +5590,10 @@
           "sha256": "30a09660a8fec0553357397785813303b49aa00a26dc4655517046b20966f88d"
         }
       ],
-      "output_sha256": "3aa35534548f1a54c49e5d44e64bed0f0049bcf462901bbf6f6e4fd0b6664b4f",
-      "data": "RC1 public OData, Scale(), every Location with TypeCode 1, 4 or 6 and a radius of 2 um or more with its Username (replaced by anonymous ids; names not kept), the Structures they belong to; 2026-12-06 (python soma_circle_agreement.py --out . --figure)",
+      "data": "RC1 public OData, Scale(), every Location with TypeCode 1, 4 or 6 and a radius of 2 um or more with its Username (replaced by anonymous ids; names not kept), the Structures they belong to; 2026-12-07; doubtful labels (with '?') counted as unlabelled (python soma_circle_agreement.py --out . --figure)",
       "alt": "Three panels, one above the other. Top, a dot plot of 13 anonymous annotators, each dot the median area of their soma circles against other annotators' shapes nearby, with a 95 percent interval; the dots run from about minus 3 percent (A05) to plus 5 percent (A16), and the dashed line for all annotators is at 0. Middle, two histograms of the area change between consecutive sections drawn as circles; the same-annotator histogram (green, median 5.9 percent) is taller near 0 than the handover histogram (orange, median 7.8 percent), and both have long tails. Bottom, one row per cell drawn partly with circles and partly with outlines, each dot a circle's area over the nearby outline's: 11 neurons (green) lie mostly between 0.5 and 0.9, one at 1.1; glia (orange) lie between 0.36 and 0.6 except one M\u00fcller cell at about 1.2.",
-      "release_tag": "media-2026-12-08f"
+      "output_sha256": "2b5b317df024b4ebb5e14c704d0501a6c59ba3f95cef784f80fbcfbcf0978d3f",
+      "release_tag": "media-2026-12-09b"
     },
     "synapse-agreement/rc1_synapse_length_agreement.png": {
       "script": "media/scripts/synapse_length_agreement.py",
@@ -5799,7 +5799,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\connectivity_matrix.py",
-          "sha256": "a67f63ec59834acb3460f87eeb697e276bd56072284d6a6510ff0786c091e888"
+          "sha256": "443862b6b2f38b39aac257502aeb2e107a21a56b2ff108b3fb1317a28e68d863"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
@@ -5807,17 +5807,17 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+          "sha256": "ed96bc162c6411dcb3baa97daad67febba4eb52dc233bddeac42fb1c8a116352"
         },
         {
           "path": "rc1_class_pair_tests.csv (media/scripts/class_pair_tests.py, RC1 OData)",
-          "sha256": "70b31ee09692bd5fa3e1ac6fe5106c2c2c3335cd8049d7bfe1f86d9a7eed7761"
+          "sha256": "3f4731b83378f4f168edd46e6e27c311b004fc1144f7ba47ae6369125848ef7d"
         }
       ],
-      "output_sha256": "0b353c5f72634ae5d9e02a5b22438043d9fe957ce924fc5dd9dc5953fc2f16d0",
-      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink; permutation seed 1, 20000 label shuffles per test; 2026-12-07 (python class_pair_tests.py --out . --figure)",
-      "alt": "Two panels, one above the other. Top, a grid with 14 presynaptic RC1 classes as rows and 21 postsynaptic classes as columns. Each square is coloured by how much more (orange) or less (purple) of its outputs the row class sends to the column class than all other presynaptic cells do, from minus 90 to plus 90 percentage points; most squares are near white. Black dots mark squares with q below 0.05 and crosses squares with p below 0.05 only. The strongest orange squares are RodBC to GAC Aii, yAC Ai to RodBC, and GAC Aii to CBa, all with dots; the cone bipolar rows have dots in the AC column. Bottom, the 294 p-values sorted from smallest, on a log axis, against their rank, with a rising Benjamini-Hochberg line from about 0.0002 to 0.05, a dashed horizontal line at 0.05 and a dotted one at 0.05 divided by 294. The p-values lie below the Benjamini-Hochberg line up to about rank 53 and below the dashed line up to about rank 79.",
-      "release_tag": "media-2026-12-08n"
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink; permutation seed 1, 20000 label shuffles per test; 2026-12-07; doubtful labels (with '?') counted as unlabelled (python class_pair_tests.py --out . --figure)",
+      "alt": "Two panels, one above the other. Top, a grid with 14 presynaptic RC1 classes as rows and 20 postsynaptic classes as columns. Each square is coloured by how much more (orange) or less (purple) of its outputs the row class sends to the column class than all other presynaptic cells do, from minus 90 to plus 90 percentage points; most squares are near white. Black dots mark squares with q below 0.05 and crosses squares with p below 0.05 only. The strongest orange squares are RodBC to GAC Aii, yAC Ai to RodBC, and GAC Aii to CBa, all with dots; the cone bipolar rows have dots in the AC column. Bottom, the 280 p-values sorted from smallest, on a log axis, against their rank, with a rising Benjamini-Hochberg line from about 0.0002 to 0.05, a dashed horizontal line at 0.05 and a dotted one at 0.05 divided by 280. The p-values lie below the Benjamini-Hochberg line up to about rank 53 and below the dashed line up to about rank 76.",
+      "output_sha256": "482ccb6a68cce31a4d25c5ce10d8f3e0ee15054f1b41921edf0fb7626ff49ff9",
+      "release_tag": "media-2026-12-09b"
     },
     "contacts-on-cell/rc1_GAC_Aii_contacts_on_cell.png": {
       "script": "media/scripts/contacts_on_cell.py",
@@ -5866,13 +5866,13 @@
       "inputs": [
         {
           "path": "rc1_partner_outliers.csv (media/scripts/partner_outliers.py, RC1 OData)",
-          "sha256": "97cd88493a680defb83d5c97fad9df03866a6fc2c1c920dc00d81b770d16a269"
+          "sha256": "ff96b8c9d29243d7257a6de78fdb388ef563d60589d3b6512a19ce5473da935f"
         }
       ],
-      "output_sha256": "f1f3fdaf4814396014a193e73ab60d99f6a5e011376bbe5ece6975159388f5fa",
-      "data": "RC1 public OData, all Structures and StructureLinks, 2026-12-07 (python partner_outliers.py --out . --figure)",
+      "data": "RC1 public OData, all Structures and StructureLinks, 2026-12-07; doubtful labels (with '?') counted as unlabelled (python partner_outliers.py --out . --figure)",
       "alt": "A strip plot with one row per RC1 class, 15 rows from AC at the top to yAC Ai at the bottom, each with the number of cells tested. Each cell is a hollow blue circle placed by its distance from the rest of its class, from 0 to 1. The bipolar classes and yAC Ai lie mostly between 0.1 and 0.5; the broad labels AC, GC, GAC and yAC lie between 0.45 and 0.95. One orange diamond, the only outlier, lies at 0.96 in the yAC row.",
-      "release_tag": "media-2026-12-08p"
+      "output_sha256": "c087b59a86d848fb70117e902fc4aff8294cd9505a5825d491de70685ba58933",
+      "release_tag": "media-2026-12-09b"
     },
     "matrix-square-ci/rc1_GAC_Aii_row_ci.png": {
       "script": "media/scripts/matrix_square_ci.py",
@@ -5887,7 +5887,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\connectivity_matrix.py",
-          "sha256": "a67f63ec59834acb3460f87eeb697e276bd56072284d6a6510ff0786c091e888"
+          "sha256": "443862b6b2f38b39aac257502aeb2e107a21a56b2ff108b3fb1317a28e68d863"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
@@ -5895,17 +5895,17 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+          "sha256": "ed96bc162c6411dcb3baa97daad67febba4eb52dc233bddeac42fb1c8a116352"
         },
         {
           "path": "rc1_GAC_Aii_row_ci.csv (media/scripts/matrix_square_ci.py, RC1 OData)",
-          "sha256": "a25170d4479ef6fa30bda28c1f370fbe095faa32aae51271cefe15a586300ebb"
+          "sha256": "30469430b3449b0f48ff78ca2e803abca70a468858c516a81009b2fb0523b898"
         }
       ],
-      "output_sha256": "993d823bc5e83042959e1f3b652ccc76f86e364c2acc13f3a755330b50997f53",
-      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink; bootstrap seed 1, 10000 draws over cells; 2026-12-07 (python matrix_square_ci.py --pre \"GAC Aii\" --post CBa --out . --figure)",
-      "alt": "Two panels, one above the other. Top, titled GAC Aii to CBa, 23 cells: one hollow blue circle per AII amacrine cell, placed by the share of its labelled outputs onto CBa cells, spread from 0 to about 89 percent with no clear cluster; below them an orange dot at 45 percent with an error bar from about 35 to 55 percent. Bottom, one row per postsynaptic class of the AII row, from CBa at the top to GAC at the bottom, each with three horizontal intervals: the mean share with its bootstrap interval in orange, the pooled share with its bootstrap interval in blue, and the pooled share with the interval that treats synapses as independent in grey. For CBa the orange interval runs from about 35 to 55 percent, the blue from about 42 to 62 and the grey only from about 50 to 59. In most rows the grey interval is the narrowest.",
-      "release_tag": "media-2026-12-08q"
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink; bootstrap seed 1, 10000 draws over cells; 2026-12-07; doubtful labels (with '?') counted as unlabelled (python matrix_square_ci.py --pre \"GAC Aii\" --post CBa --out . --figure)",
+      "alt": "Two panels, one above the other. Top, titled GAC Aii to CBa, 23 cells: one hollow blue circle per AII amacrine cell, placed by the share of its labelled outputs onto CBa cells, spread from 0 to about 89 percent with no clear cluster; below them an orange dot at 45 percent with an error bar from about 35 to 55 percent. Bottom, one row per postsynaptic class of the AII row, from CBa at the top to GAC at the bottom, each with three horizontal intervals: the mean share with its bootstrap interval in orange, the pooled share with its bootstrap interval in blue, and the pooled share with the interval that treats synapses as independent in grey. For CBa the orange interval runs from about 35 to 55 percent, the blue from about 43 to 63 and the grey only from about 50 to 60. In most rows the grey interval is the narrowest.",
+      "output_sha256": "7f1784ff391fc01f1033471d4e1e50efd086a1b8a719bd259ac550810f14269e",
+      "release_tag": "media-2026-12-09b"
     },
     "class-split-test/rc1_CBb3_vs_CBb3n_split.png": {
       "script": "media/scripts/class_split_test.py",
@@ -5924,7 +5924,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\connectivity_matrix.py",
-          "sha256": "a67f63ec59834acb3460f87eeb697e276bd56072284d6a6510ff0786c091e888"
+          "sha256": "443862b6b2f38b39aac257502aeb2e107a21a56b2ff108b3fb1317a28e68d863"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
@@ -5932,30 +5932,30 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+          "sha256": "ed96bc162c6411dcb3baa97daad67febba4eb52dc233bddeac42fb1c8a116352"
         },
         {
           "path": "rc1_CBb3_vs_CBb3n_cells.csv (media/scripts/class_split_test.py, RC1 OData)",
-          "sha256": "ecb13f0423dd580e4741a89f0c770acb16bafdd84f42def0a0cd904efb2af50c"
+          "sha256": "394612dfe920e29a7f6d2fc61241a8409e83e0b42c33d3f755107b82c6633e17"
         }
       ],
-      "output_sha256": "4f325bf7d47131c596a064201e06b41ddd0a1930dd45ea3fdab131084ec09a31",
-      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink; relabelling seed 1, 10000 relabellings; 2026-12-07 (python class_split_test.py --a CBb3 --b CBb3n --out . --figure)",
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink; relabelling seed 1, 10000 relabellings; 2026-12-07; doubtful labels (with '?') counted as unlabelled (python class_split_test.py --a CBb3 --b CBb3n --out . --figure)",
       "alt": "Two panels, one above the other. Top, a square scatter plot with one point per cell: the horizontal axis is the cell's distance from the mean CBb3 partner profile and the vertical axis its distance from the mean CBb3n profile, both from 0 to about 0.8, with a dashed diagonal. Blue circles are the 25 cells labelled CBb3 and lie mostly above the diagonal, nearer CBb3; orange triangles are the 46 cells labelled CBb3n and lie mostly below it, nearer CBb3n. Two circles and two triangles lie on the wrong side, close to the line. Bottom, a grey histogram of the balanced accuracy of 10,000 random relabellings, centred on 0.5 and spread from about 0.2 to 0.75, with an orange vertical line far to the right at 0.94, labelled p = 0.0001.",
-      "release_tag": "media-2026-12-08q"
+      "output_sha256": "499e52ddd68f4666f9b67de3166c690c00dafb9c64114ac527d69b6919c6dfb5",
+      "release_tag": "media-2026-12-09b"
     },
     "partner-profile-test/rc1_CBb5_vs_CBb6_profiles.png": {
       "script": "media/scripts/partner_profile_test.py",
       "inputs": [
         {
           "path": "rc1_CBb5_vs_CBb6_profile_test.csv (media/scripts/partner_profile_test.py, RC1 OData)",
-          "sha256": "a4d11c166861aff4ffffcc403fa6eaa0127529b5c0d347410039eb1d82e92773"
+          "sha256": "e1ab62a59b03705698a6b06bda08b14f18404dbf96ffd2b336f84822cb42b11e"
         }
       ],
-      "output_sha256": "cf8ff802288263e203f3a50a4519bb138e8128c0d90e93928c7a91ae8b065e42",
-      "data": "RC1 public OData, all Structures and StructureLinks, 2026-12-07 (python partner_profile_test.py --a CBb5 --b CBb6 --out . --figure)",
-      "alt": "Two panels, one above the other. Top, horizontal bar pairs for the 10 partners that differ most between CBb5 (22 cells, solid dark blue) and CBb6 (15 cells, hatched orange), as the mean share of a cell's linked contacts. Gap junctions with GAC Aii are about 15 percent for CBb5 and 35 for CBb6; inputs from AC about 28 for CBb5 and 12 for CBb6; gap junctions with CBb5 or CBb6 about 17 for CBb5 and 2 for CBb6; the other seven bars are under 11 percent. Bottom, one row each for the whole profile, outputs, inputs and gap junctions: a grey bar for 95 percent of random relabellings with a tick at their median, and an orange diamond for the two classes. The whole profile diamond is at 0.39, far right of its grey bar, p = 0.0001; outputs at 0.08 lie inside their grey bar, p = 0.14; inputs at 0.12 and gap junctions at 0.18 lie right of theirs, p = 0.0003 and 0.0001.",
-      "release_tag": "media-2026-12-08r"
+      "data": "RC1 public OData, all Structures and StructureLinks, 2026-12-07; doubtful labels (with '?') counted as unlabelled (python partner_profile_test.py --a CBb5 --b CBb6 --out . --figure)",
+      "alt": "Two panels, one above the other. Top, horizontal bar pairs for the 10 partners that differ most between CBb5 (22 cells, solid dark blue) and CBb6 (15 cells, hatched orange), as the mean share of a cell's linked contacts. Gap junctions with GAC Aii are about 15 percent for CBb5 and 36 for CBb6; inputs from AC about 28 for CBb5 and 12 for CBb6; gap junctions with CBb5 or CBb6 about 17 for CBb5 and 2 for CBb6; the other seven bars are at most 11 percent. Bottom, one row each for the whole profile, outputs, inputs and gap junctions: a grey bar for 95 percent of random relabellings with a tick at their median, and an orange diamond for the two classes. The whole profile diamond is at 0.38, far right of its grey bar, p = 0.0001; outputs at 0.07 lie inside their grey bar, p = 0.16; inputs at 0.12 and gap junctions at 0.19 lie right of theirs, p = 0.0003 and 0.0001.",
+      "output_sha256": "7dc3767ac93eb56f95e4cd07cb032e9c9c3e2c2395b3280b77c01f2c381c44b7",
+      "release_tag": "media-2026-12-09b"
     },
     "class-tiling/rc1_CBb3_vs_CBb3n_tiling.png": {
       "script": "media/scripts/class_tiling.py",

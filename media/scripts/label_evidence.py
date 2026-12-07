@@ -27,7 +27,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from compare_cell_class import get_all
+from compare_cell_class import doubtful, get_all
 
 #: An earlier label in the notes: "Original Label:  CBb5i", "formerly:  CBb5-6i 01222016", "formerly CBb5w".
 FORMER_LABEL = re.compile(r"(?:original\s+label|formerly)\s*:?\s*([^\s\[\]]+)", re.IGNORECASE)
@@ -50,7 +50,7 @@ def label_evidence() -> pd.DataFrame:
     table = pd.DataFrame(index=cells.index)
     table["Label"] = label
     table["Unlabelled"] = label.isin(["", "NULL"])
-    table["Uncertain"] = label.str.contains("?", regex=False)
+    table["Uncertain"] = label.map(doubtful)
     table["FormerLabels"] = notes.map(lambda text: " ".join(FORMER_LABEL.findall(text)))
     table["Merges"] = notes.map(lambda text: len(MERGE.findall(text)))
     table["DoneBy"] = tags.map(lambda t: " ".join(sorted(

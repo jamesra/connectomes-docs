@@ -33,6 +33,35 @@ NETWORK_CHARS = 200
 CONTACTS = ["Ribbon Synapse", "Conventional", "BC Conventional Synapse", "Postsynapse", "Gap Junction"]
 #: Labels that name no class (see "Which labels to trust").
 NO_CLASS = ("", "NULL", "Reference Annotation")
+#: The mark of a doubtful label (RC1: ``GC?``, ``GAC Aii?``, ``uG?``); see "Record a cell's class when the soma is
+#: outside the volume or the class is uncertain".
+DOUBT = "?"
+
+
+def doubtful(label: str | None) -> bool:
+    """True when a label records a doubt (holds a ``?``).
+
+    The rule every script follows: a doubtful label is never a class. Where cells are grouped by class or broad group
+    (matrix rows, partner groups, neuron or glia), a doubtful cell counts as unlabelled. Where labels are listed as
+    written (partner labels, label tables), it appears under its own text, apart from the firm class; ``--label "GC?"``
+    selects such cells on request.
+    """
+    return isinstance(label, str) and DOUBT in label  # no label (None, NaN) is not doubtful
+
+
+#: Characters a Windows file name can't hold; ``label_stem`` writes each as ``-``.
+UNSAFE_IN_FILE_NAME = re.compile(r'[<>:"/\\|?*]')
+
+
+def label_stem(label: str) -> str:
+    r"""A label as it appears in output file names: spaces as ``_``, each of ``<>:"/\|?*`` as ``-``.
+
+    ``GAC Aii`` gives ``rc1_GAC_Aii_...`` and the doubtful ``GAC Aii?`` gives ``rc1_GAC_Aii-_...``, a file name that
+    is valid on Windows, macOS and Linux. Every script names its output files with it.
+    """
+    return UNSAFE_IN_FILE_NAME.sub("-", label.replace(" ", "_"))
+
+
 #: A Username that is a network address was written by early clients; it names a computer, not a person.
 ADDRESS = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
 
@@ -90,7 +119,7 @@ def class_cells(label: str) -> pd.DataFrame:
     # from trailing spaces ('CBb3n ' is CBb3n), as connectivity_matrix.py's classes do.
     cells["Label"] = cells["Label"].str.rstrip()
     cells = cells[cells["Label"] == label].copy()
-    # Tags are XML attributes, e.g. <Attrib Name="CLS" Value="DONE" />; keep the ones whose value is DONE.
+    # Tags are XML attributes, e.g. <Attrib Name="<initials>" Value="DONE" />; keep the ones whose value is DONE.
     cells["Done"] = cells["Tags"].fillna("").map(
         lambda tags: ",".join(re.findall(r'Name="([^"]+)" Value="DONE"', tags)))
     return cells.drop(columns="Tags")
@@ -154,7 +183,7 @@ def main() -> None:
     args = parser.parse_args()
     table = compare_class(args.label)
     args.out.mkdir(parents=True, exist_ok=True)
-    path = args.out / f"rc1_{args.label}_compare.csv"
+    path = args.out / f"rc1_{label_stem(args.label)}_compare.csv"
     table.to_csv(path)
     with pd.option_context("display.width", 200, "display.max_columns", 20):
         print(table)

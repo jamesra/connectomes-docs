@@ -101,7 +101,7 @@ Two checks come with it:
 ## Read the result
 
 ```{figure} ../_static/figures/partner-profile-test/rc1_CBb5_vs_CBb6_profiles.png
-:alt: Two panels, one above the other. Top, horizontal bar pairs for the 10 partners that differ most between CBb5 (22 cells, solid dark blue) and CBb6 (15 cells, hatched orange), as the mean share of a cell's linked contacts. Gap junctions with GAC Aii are about 15 percent for CBb5 and 35 for CBb6; inputs from AC about 28 for CBb5 and 12 for CBb6; gap junctions with CBb5 or CBb6 about 17 for CBb5 and 2 for CBb6; the other seven bars are under 11 percent. Bottom, one row each for the whole profile, outputs, inputs and gap junctions: a grey bar for 95 percent of random relabellings with a tick at their median, and an orange diamond for the two classes. The whole profile diamond is at 0.39, far right of its grey bar, p = 0.0001; outputs at 0.08 lie inside their grey bar, p = 0.14; inputs at 0.12 and gap junctions at 0.18 lie right of theirs, p = 0.0003 and 0.0001.
+:alt: Two panels, one above the other. Top, horizontal bar pairs for the 10 partners that differ most between CBb5 (22 cells, solid dark blue) and CBb6 (15 cells, hatched orange), as the mean share of a cell's linked contacts. Gap junctions with GAC Aii are about 15 percent for CBb5 and 36 for CBb6; inputs from AC about 28 for CBb5 and 12 for CBb6; gap junctions with CBb5 or CBb6 about 17 for CBb5 and 2 for CBb6; the other seven bars are at most 11 percent. Bottom, one row each for the whole profile, outputs, inputs and gap junctions: a grey bar for 95 percent of random relabellings with a tick at their median, and an orange diamond for the two classes. The whole profile diamond is at 0.38, far right of its grey bar, p = 0.0001; outputs at 0.07 lie inside their grey bar, p = 0.16; inputs at 0.12 and gap junctions at 0.19 lie right of theirs, p = 0.0003 and 0.0001.
 :width: 85%
 
 `CBb5` against `CBb6`: the partners that differ most (top), and each part of the distance against random
@@ -113,21 +113,21 @@ What RC1 gave (2026-12-07): 22 `CBb5` and 15 `CBb6` cells with at least 10 linke
 
 | Part | Distance | Relabellings: median | p, cells as samples | p, contacts as samples |
 |---|---|---|---|---|
-| Whole profile | 0.39 | 0.14 | 0.0001 | 0.0001 |
-| Outputs | 0.08 | 0.05 | 0.14 | 0.0001 |
+| Whole profile | 0.38 | 0.13 | 0.0001 | 0.0001 |
+| Outputs | 0.07 | 0.05 | 0.16 | 0.0001 |
 | Inputs | 0.12 | 0.03 | 0.0003 | 0.0001 |
-| Gap junctions | 0.18 | 0.05 | 0.0001 | 0.0001 |
+| Gap junctions | 0.19 | 0.05 | 0.0001 | 0.0001 |
 
 - **The classes connect differently.** About two fifths of the contacts in one class's mean profile would have to
-  change partner to make the two means equal; random relabellings of the same cells give about a seventh.
+  change partner to make the two means equal; random relabellings of the same cells give about an eighth.
 - **Through coupling and inputs, not outputs.** Gap junctions carry the largest part: `CBb6` cells give about a
   third of their contacts to gap junctions with AII amacrine cells, `CBb5` cells about a sixth; and `CBb5` cells
   give about a sixth to gap junctions with `CBb5` or `CBb6` cells, `CBb6` cells almost none. `CBb5` cells receive more of their inputs from amacrine cells (`in < AC`).
   The outputs part is within what relabelling gives.
-- **Contacts as samples would have said otherwise.** Pooling the 3,315 contacts calls the outputs different at
+- **Contacts as samples would have said otherwise.** Pooling the 3,247 contacts calls the outputs different at
   p = 0.0001. The cells disagree about their outputs as much as the two classes do; only the cell-level test sees
   that.
-- **Spread:** 0.29 for `CBb5` and 0.36 for `CBb6` (p = 0.16), so the result is not an artefact of one class
+- **Spread:** 0.29 for `CBb5` and 0.35 for `CBb6` (p = 0.25), so the result is not an artefact of one class
   varying more.
 
 As a check that the test sees a difference everyone expects, OFF against ON cone bipolar cells (`--a CBa --b CBb5`)

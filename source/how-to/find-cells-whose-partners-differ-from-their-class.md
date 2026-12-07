@@ -101,7 +101,7 @@ outlier at q < 0.05.
 - **Few outliers is the usual result.** The test is strict: the reference draws carry both the class's real
   variation and the noise of a small sample. A cell that passes is far from its class by any standard. The cells
   at p < 0.05 but q ≥ 0.05 are worth a look when you check a class, not a finding.
-- **The nearest class is a hint, not a vote.** 124 cells are nearer another class's mean than their own: 90 of
+- **The nearest class is a hint, not a vote.** 125 cells are nearer another class's mean than their own: 90 of
   them carry the broad labels, and 14 are `CBa` and `CBa2` cells nearer each other's class. Classes that share most
   of their partners, such as the ON cone bipolar classes, swap nearest classes easily. Read it beside the distance:
   a cell near a typed class and far from its own broad one is a candidate for typing.

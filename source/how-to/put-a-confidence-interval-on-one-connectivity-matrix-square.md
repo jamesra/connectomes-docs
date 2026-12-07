@@ -85,7 +85,7 @@ is too narrow whenever cells differ.
 ## Read the result
 
 ```{figure} ../_static/figures/matrix-square-ci/rc1_GAC_Aii_row_ci.png
-:alt: Two panels, one above the other. Top, titled GAC Aii to CBa, 23 cells: one hollow blue circle per AII amacrine cell, placed by the share of its labelled outputs onto CBa cells, spread from 0 to about 89 percent with no clear cluster; below them an orange dot at 45 percent with an error bar from about 35 to 55 percent. Bottom, one row per postsynaptic class of the AII row, from CBa at the top to GAC at the bottom, each with three horizontal intervals: the mean share with its bootstrap interval in orange, the pooled share with its bootstrap interval in blue, and the pooled share with the interval that treats synapses as independent in grey. For CBa the orange interval runs from about 35 to 55 percent, the blue from about 42 to 62 and the grey only from about 50 to 59. In most rows the grey interval is the narrowest.
+:alt: Two panels, one above the other. Top, titled GAC Aii to CBa, 23 cells: one hollow blue circle per AII amacrine cell, placed by the share of its labelled outputs onto CBa cells, spread from 0 to about 89 percent with no clear cluster; below them an orange dot at 45 percent with an error bar from about 35 to 55 percent. Bottom, one row per postsynaptic class of the AII row, from CBa at the top to GAC at the bottom, each with three horizontal intervals: the mean share with its bootstrap interval in orange, the pooled share with its bootstrap interval in blue, and the pooled share with the interval that treats synapses as independent in grey. For CBa the orange interval runs from about 35 to 55 percent, the blue from about 43 to 63 and the grey only from about 50 to 60. In most rows the grey interval is the narrowest.
 :width: 90%
 
 The AII amacrine (`GAC Aii`) row of RC1's synapse matrix: each cell's share onto OFF cone bipolar cells (`CBa`,
@@ -93,18 +93,18 @@ top) and every square of the row with its three intervals (bottom), from
 `matrix_square_ci.py --pre "GAC Aii" --post CBa --figure` (RC1 OData, 2026-12-07).
 ```
 
-What RC1 gave (2026-12-07): 23 AII cells with at least 5 labelled linked outputs, 429 such outputs in all.
+What RC1 gave (2026-12-07): 23 AII cells with at least 5 labelled linked outputs, 423 such outputs in all.
 
 | `GAC Aii` → `CBa` | Estimate | 95 % interval |
 |---|---|---|
-| Mean share, bootstrap over cells | 45.0 % | 34.7 to 55.2 % |
-| Pooled share, bootstrap over cells | 54.3 % | 42.5 to 62.4 % |
-| Pooled share, synapses as independent | 54.3 % | 49.6 to 59.0 % |
+| Mean share, bootstrap over cells | 45.3 % | 34.8 to 55.5 % |
+| Pooled share, bootstrap over cells | 55.1 % | 42.8 to 63.3 % |
+| Pooled share, synapses as independent | 55.1 % | 50.3 to 59.8 % |
 
 - **The cells disagree.** The top panel shows single AII cells sending anywhere from none to almost 90 % of their
   labelled outputs to `CBa`. That spread is why the bootstrap interval is about twice as wide as the synapse-level one.
-  The narrow interval is not wrong arithmetic; it answers a question about these 429 synapses, not about AII cells.
-- **Mean and pooled differ by 9 points.** The AII cells traced furthest send more of their output to `CBa` than the
+  The narrow interval is not wrong arithmetic; it answers a question about these 423 synapses, not about AII cells.
+- **Mean and pooled differ by 10 points.** The AII cells traced furthest send more of their output to `CBa` than the
   typical cell does, and the pooled share follows them. Say which one you report. When the two differ this much,
   look at whether the heavily traced cells are typical ([Compare the cells of one class](../tutorials/compare-cells-of-one-class.md)).
 - **Small squares need care.** For a square most cells never reach (`GAC Aii` → `RodBC`: 5 links from 5 cells),

@@ -27,7 +27,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from compare_cell_class import get_all
+from compare_cell_class import doubtful, get_all
 from connectivity_matrix import matrix_links
 from reciprocal_ribbons import MIN_LINKED_SITES, NEAR_UM, per_cell, reciprocal_partners
 from ribbon_partners import RIBBON
@@ -44,7 +44,7 @@ def on_off_cells(near: float = NEAR_UM, fetch=get_all) -> pd.DataFrame:
     links, children = matrix_links(min_cells=1, fetch=fetch)  # every label is its own class
     ribbons = children[children["Type"] == RIBBON]
     labels = sorted(label for label in ribbons.loc[ribbons["Counted"], "Class"].unique()
-                    if label.startswith(tuple(GROUPS)) and "?" not in label)
+                    if label.startswith(tuple(GROUPS)) and not doubtful(label))
     tables = []
     for label in labels:
         try:

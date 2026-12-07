@@ -29,8 +29,10 @@ For that, see [Measure soma volume from outlined cells (Cavalieri) and how much 
 `soma_circle_agreement.py` reads every circle or outline in RC1 that is at least 2 µm in radius (for an outline,
 the radius of a circle of the same area) on a cell. Per cell and section it keeps the widest shape. It keeps the run
 of sections around the cell's widest cross-section where the cell stays at least half as wide, the soma rule of
-[Measure soma size per class](measure-soma-size-per-class.md). Neurons are cells with a class label other than the
-glia labels `MC` (Müller cells) and `uG`, `uG?` (microglia).
+[Measure soma size per class](measure-soma-size-per-class.md). Neurons are cells with a firm class label other than
+the glia labels `MC` (Müller cells) and `uG` (microglia). A cell with no label or a doubtful one (`GC?`, `uG?`) is
+unlabelled, neither neuron nor glia
+([Record a cell's class](record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md)).
 
 | Output | Means |
 |---|---|
@@ -88,18 +90,18 @@ annotator kept drawing and where another took over (middle), and circles against
 
 What RC1 showed (2026-12-06):
 
-- **Many hands per soma.** 716 neuron somata carry soma-sized shapes, almost all circles (99.9 %). A soma's
-  sections were last changed by a median of 5 named annotators; 24 of 714 somata were drawn by one. 29 % of the
+- **Many hands per soma.** 715 neuron somata carry soma-sized shapes, almost all circles (99.9 %). A soma's
+  sections were last changed by a median of 5 named annotators; 24 of 713 somata were drawn by one. 29 % of the
   shapes have no usable user name.
-- **Annotators agree within a few per cent.** 12,236 circles on 691 cells had other annotators' shapes within 2
+- **Annotators agree within a few per cent.** 12,229 circles on 690 cells had other annotators' shapes within 2
   sections. 13 annotators drew enough to be rated. Their median offsets run from -3.1 % (A05) to +5.1 % (A16) of
-  area, a standard deviation of 2 % between annotators. For the four who drew most (A01 to A04, 510 to 613 cells
+  area, a standard deviation of 2 % between annotators. For the four who drew most (A01 to A04, 509 to 612 cells
   each) the offset is within ±0.5 %. In diameter these are half as large: +5 % of area is +2.5 % of diameter.
 - **One circle against its neighbours varies more than annotators do.** Single circles sit between -6.6 and
   +6.5 % of their neighbours' area (quartiles), whoever drew them. Most of the scatter is the drawing of each circle,
   not a habit of the annotator.
 - **Handovers add a little.** Between consecutive sections the area changes by a median of 5.9 % when the same
-  annotator drew both (14,718 pairs) and 7.8 % at a handover (5,866 pairs).
+  annotator drew both (14,672 pairs) and 7.8 % at a handover (5,860 pairs).
 - **Class mixes cancel out.** Every class with 5 or more traced somata was drawn by 8 or more annotators, and the
   largest share any one annotator drew is two thirds (`yAC SAC`, 7 cells). The offset the mix alone gives a class
   is under 0.5 % of area for every class.

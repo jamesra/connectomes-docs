@@ -44,7 +44,7 @@ shuffling the class labels of the presynaptic cells 20,000 times.
   ([Statistics across cells and tracing bias](../explanation/statistics-across-cells-and-tracing-bias.md)).
 - **Shares, not counts.** A cell with many traced synapses and one with few weigh the same. A class whose cells were
   traced further does not win every square for that reason alone.
-- **Only labelled partners.** Synapses onto cells with no label, or with a label fewer than 15 cells carry, are left
+- **Only labelled partners.** Synapses onto cells with no label, a doubtful label (`GC?`), or a label fewer than 15 cells carry, are left
   out of the counts and the totals, as in the matrix's `(no label)` and `(other labels)` columns. A share is "of the
   partners whose class is known".
 - **Rows need 5 cells.** A class with fewer than 5 cells that pass the 5-synapse rule gets no row: shuffling a
@@ -92,33 +92,33 @@ square's q-value is the smallest FDR at which it would pass, so "q < 0.05" is th
 ## Read the result
 
 ```{figure} ../_static/figures/class-pair-tests/rc1_class_pair_tests.png
-:alt: Two panels, one above the other. Top, a grid with 14 presynaptic RC1 classes as rows and 21 postsynaptic classes as columns. Each square is coloured by how much more (orange) or less (purple) of its outputs the row class sends to the column class than all other presynaptic cells do, from minus 90 to plus 90 percentage points; most squares are near white. Black dots mark squares with q below 0.05 and crosses squares with p below 0.05 only. The strongest orange squares are RodBC to GAC Aii, yAC Ai to RodBC, and GAC Aii to CBa, all with dots; the cone bipolar rows have dots in the AC column. Bottom, the 294 p-values sorted from smallest, on a log axis, against their rank, with a rising Benjamini-Hochberg line from about 0.0002 to 0.05, a dashed horizontal line at 0.05 and a dotted one at 0.05 divided by 294. The p-values lie below the Benjamini-Hochberg line up to about rank 53 and below the dashed line up to about rank 79.
+:alt: Two panels, one above the other. Top, a grid with 14 presynaptic RC1 classes as rows and 20 postsynaptic classes as columns. Each square is coloured by how much more (orange) or less (purple) of its outputs the row class sends to the column class than all other presynaptic cells do, from minus 90 to plus 90 percentage points; most squares are near white. Black dots mark squares with q below 0.05 and crosses squares with p below 0.05 only. The strongest orange squares are RodBC to GAC Aii, yAC Ai to RodBC, and GAC Aii to CBa, all with dots; the cone bipolar rows have dots in the AC column. Bottom, the 280 p-values sorted from smallest, on a log axis, against their rank, with a rising Benjamini-Hochberg line from about 0.0002 to 0.05, a dashed horizontal line at 0.05 and a dotted one at 0.05 divided by 280. The p-values lie below the Benjamini-Hochberg line up to about rank 53 and below the dashed line up to about rank 76.
 :width: 90%
 
 Every tested square of RC1's synapse matrix (top) and the sorted p-values against the three thresholds (bottom),
 from `class_pair_tests.py --figure` (RC1 OData, 2026-12-07).
 ```
 
-What RC1 gave (2026-12-07): 381 presynaptic cells, 14 classes with a row, 294 squares tested.
+What RC1 gave (2026-12-07): 378 presynaptic cells, 14 classes with a row, 280 squares tested.
 
 | Threshold | Squares that pass |
 |---|---|
-| p < 0.05 for each test alone | 79 |
+| p < 0.05 for each test alone | 76 |
 | Benjamini-Hochberg, q < 0.05 | 53 |
-| Bonferroni, p < 0.05 / 294 | 20 |
+| Bonferroni, p < 0.05 / 280 | 20 |
 
 The script then reruns the whole test 20 times with the presynaptic cells' class labels shuffled, so no square has
-a real difference. Each run had about 13 squares at p < 0.05, close to the 15 that chance predicts; q < 0.05 found
-a square in 1 run of the 20. That is what the procedure promises when nothing is real.
+a real difference. Each run had about 12 squares at p < 0.05, close to the 14 that chance predicts; q < 0.05 found
+no square in any of the 20 runs. That is what the procedure promises when nothing is real.
 
 - **The discoveries** include the pathways you would expect: rod bipolar cells (`RodBC`) send 76 % of their
   labelled outputs to AII amacrine cells (`GAC Aii`), against 5 % for other cells; `yAC Ai` (AI amacrine cells)
   send 95 % back to `RodBC`; `GAC Aii` send 45 % to OFF cone bipolar cells (`CBa`). Some are avoidances:
   rod bipolar cells send almost nothing to ganglion cells (`GC`).
-- **The 26 squares with p < 0.05 but q ≥ 0.05** are where the correction matters. About 15 of the 79 would pass by
+- **The 23 squares with p < 0.05 but q ≥ 0.05** are where the correction matters. About 14 of the 76 would pass by
   chance alone, and nothing on their own p-value tells you which. Report them, if at all, as leads to test on new
   cells, not as findings.
-- **Bonferroni keeps only 20.** It controls a stricter error (any false positive among all 294) and gives up the
+- **Bonferroni keeps only 20.** It controls a stricter error (any false positive among all 280) and gives up the
   33 discoveries between it and Benjamini-Hochberg. Use it when one false positive would be costly; use the FDR
   when you screen a matrix for what to study next.
 
