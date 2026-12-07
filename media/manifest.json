@@ -5789,6 +5789,64 @@
       "data": "RC1 public OData, Scale(), StructureTypes, every Gap Junction Structure with its cell, every cell's Label, every StructureLink (SourceID, TargetID, Bidirectional) and the TypeID of each non-gap-junction end, every Location with TypeCode 3 or 5 with Radius and Username (annotators anonymised, no names kept), the lowest Location ID of each listed half; 2026-12-07 (python gap_junction_halves.py --figure)",
       "alt": "Two panels, one above the other. Top, horizontal bars of gap junction halves per finding, on a log scale, under the title 8751 gap junction halves, 3962 linked pairs: no partner 826, two partners 3, partner not a gap junction 8, one-way link 0, stored twice 0, same cell 172, sections differ 133. Bottom, two histograms on a log count axis of one half's line length over the other's on a section, on a log axis from one quarter to four, copies left out: a solid green line for 1196 section pairs one annotator drew twice (86 percent of 8417 are copies), narrow and peaked at 1, almost all between 0.8 and 1.3; a dashed orange line for 32 pairs two annotators drew (94 percent of 510 are copies), scattered from about 0.7 to 2.2.",
       "release_tag": "media-2026-12-08m"
+    },
+    "class-pair-tests/rc1_class_pair_tests.png": {
+      "script": "media/scripts/class_pair_tests.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\class_pair_tests.py",
+          "sha256": "4d7549c1c0cd1c5e37bd45bc256f710d3c82f1a550f0858acce578fbe08610e0"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\connectivity_matrix.py",
+          "sha256": "a67f63ec59834acb3460f87eeb697e276bd56072284d6a6510ff0786c091e888"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
+          "sha256": "cd6e7d7e6167fdd0e0bb5d0112a50fa0608e88ecd35401461af4d85bd2ccaab4"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        },
+        {
+          "path": "rc1_class_pair_tests.csv (media/scripts/class_pair_tests.py, RC1 OData)",
+          "sha256": "70b31ee09692bd5fa3e1ac6fe5106c2c2c3335cd8049d7bfe1f86d9a7eed7761"
+        }
+      ],
+      "output_sha256": "0b353c5f72634ae5d9e02a5b22438043d9fe957ce924fc5dd9dc5953fc2f16d0",
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink; permutation seed 1, 20000 label shuffles per test; 2026-12-07 (python class_pair_tests.py --out . --figure)",
+      "alt": "Two panels, one above the other. Top, a grid with 14 presynaptic RC1 classes as rows and 21 postsynaptic classes as columns. Each square is coloured by how much more (orange) or less (purple) of its outputs the row class sends to the column class than all other presynaptic cells do, from minus 90 to plus 90 percentage points; most squares are near white. Black dots mark squares with q below 0.05 and crosses squares with p below 0.05 only. The strongest orange squares are RodBC to GAC Aii, yAC Ai to RodBC, and GAC Aii to CBa, all with dots; the cone bipolar rows have dots in the AC column. Bottom, the 294 p-values sorted from smallest, on a log axis, against their rank, with a rising Benjamini-Hochberg line from about 0.0002 to 0.05, a dashed horizontal line at 0.05 and a dotted one at 0.05 divided by 294. The p-values lie below the Benjamini-Hochberg line up to about rank 53 and below the dashed line up to about rank 79.",
+      "release_tag": "media-2026-12-08n"
+    },
+    "contacts-on-cell/rc1_GAC_Aii_contacts_on_cell.png": {
+      "script": "media/scripts/contacts_on_cell.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\contacts_on_cell.py",
+          "sha256": "6ed5edebb85d17bd40fcc2452c0c9efd1f290bb6d41177bd641ffd82731ff27c"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\synapse_density.py",
+          "sha256": "6108380d0c9aa114559cdd388a776c9e2733d91bdd336785f5a7ab2fb4d0a55d"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\cell_skeleton.py",
+          "sha256": "b7207b329ee7320a988720d1de6ed9778506c9c3d5b5f35bde34ab9de7ac9585"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        },
+        {
+          "path": "rc1_GAC_Aii_contacts_on_cell.csv (media/scripts/contacts_on_cell.py, RC1 OData)",
+          "sha256": "2c8b35cd5652cc3487adc84d61a9b1ab5e98da88698358c0c713123712c51624"
+        }
+      ],
+      "output_sha256": "c5fcdb24290a9d2faf84c683e819c7504b565e3707fe3176fcdfa506a46e3460",
+      "data": "RC1 public OData, Scale(), StructureTypes, every cell labelled GAC Aii: Locations with VolumeShape, LocationLinks, child Structures of the five contact types and their Locations, NetworkLinks(Hops=0); 2026-12-07 (python contacts_on_cell.py --label \"GAC Aii\" --out . --figure)",
+      "alt": "A histogram of contacts against the worst distance of each contact outside its parent cell, in micrometres from minus 1 to about 11, on a log count axis from 1 to about 2000. A dashed line marks 1 micrometre. Dark blue bars for contacts on the cable form a narrow peak centred on 0 that falls off by 1 micrometre. Purple bars for contacts on an unlinked piece lie under the same peak. Orange bars for contacts off the cell start at 1 micrometre, with a few contacts each up to about 4 micrometres and two near 10 and 10.5.",
+      "release_tag": "media-2026-12-08n"
     }
   }
 }

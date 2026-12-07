@@ -103,6 +103,8 @@ not need to program.
   the two halves of each synapse, one annotator against two, and the copied lines.
 - [Check that both halves of a gap junction agree](../how-to/check-that-both-halves-of-a-gap-junction-agree.md):
   unpartnered halves, one-way or wrong-type links, same-cell pairs, unequal sections, and how well the two lines agree.
+- [Check that a cell's synapses and gap junctions lie on its traced cable](../how-to/check-that-a-cells-synapses-and-gap-junctions-lie-on-its-cable.md):
+  3D distance from each contact to its parent cell; contacts off the cell or on unlinked pieces, before any analysis.
 - [Compare a class's synapse depths with its arbor](../how-to/compare-synapse-depths-with-the-arbor.md): where a
   class makes and receives synapses beside where its cable runs.
 - [Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md): contacts per µm,
@@ -134,6 +136,8 @@ not need to program.
   model with cell and annotator as random effects, and what it does to the confidence interval.
 - [Estimate how many cells you need to compare two classes](../how-to/estimate-how-many-cells-you-need-to-compare-two-classes.md):
   power by simulation from RC1's cell and annotator variance, and what mixing annotators buys.
+- [Test many class pairs at once](../how-to/test-many-class-pairs-at-once.md): every square of the synapse matrix
+  tested with cells as samples, and the false discovery rate kept at 5 % (Benjamini-Hochberg).
 - [Match an unlabelled cell to a class](../how-to/match-an-unlabelled-cell-to-a-class.md): stratification, field and
   partners against candidate classes; the result is a hypothesis.
 - [Clustering cells into types, and why it can be circular](../explanation/clustering-cells-into-types-and-circularity.md):
