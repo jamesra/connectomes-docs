@@ -79,8 +79,10 @@ What the split does:
 - It deletes the link, and gives every location connected to **Split ID:** a new structure number.
 - The new structure gets a copy of the cell's label, tags, notes and confidence, including status tags such as
   `Done` or `In Progress`.
-- Each synapse, gap junction and other child structure goes to the part with the nearest location on its section. A
-  child annotated on several sections can stay with the kept part, wherever it sits.
+- Each synapse, gap junction and other child structure goes to the part with the nearest location on one section:
+  the child's average section, rounded down. A child with no location of either part on that section stays with the
+  kept part, wherever it sits. A rule measuring in 3D is written but not yet on the volumes' databases
+  ([Check a cell after someone else merged or split it](check-a-cell-after-someone-else-merged-or-split-it.md)).
 
 Then:
 
@@ -146,6 +148,6 @@ The **Split error** and **Merge error** dialogs end with `Server's reason: {text
 | `Merged structures must have the same type. Merged {type} is not a {type}` | Merge joins only structures of one type. | Check the two numbers. To change a type, see {ref}`Trace a cell and its connections, "Change a structure's type" <change-a-structures-type>`. |
 | `Structures #{KeepID} and #{MergeID} are both linked to #{ID}, .... ... Delete #{MergeID}'s link to each of them, then merge again.` in **Merge Structures** (Viking 1.2.157) | Both structures link to the same partners; the database allows one link per pair. Before 1.2.157 this showed only as a **Merge error**. | Delete the merged structure's link to each partner named, then merge again. |
 | `Cannot merge structure to itself` or `No structure matches Keep ID` | The two numbers are the same, or one does not exist. | Check the numbers with **F11** ([Find a cell](find-a-cell.md)). |
-| After a split, a synapse stays on the wrong part | It is annotated on several sections, so the split left it with the kept part. | Right double-click it, **Change Parent...** (Viking 1.2.157). |
+| After a split, a synapse stays on the wrong part | The split judged it on its average section only, where the wrong part was nearer or neither part had a location. | Right double-click it, **Change Parent...** (Viking 1.2.157). |
 
 More messages: [Viking error messages](../reference/viking-error-messages.md).

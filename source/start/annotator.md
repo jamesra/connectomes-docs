@@ -118,6 +118,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   or cells tagged Needs Work.
 - [Find and fix common tracing mistakes](../how-to/find-and-fix-common-tracing-mistakes.md): how each mistake shows,
   and a script that checks a cell's link directions.
+- [Check a cell after someone else merged or split it](../how-to/check-a-cell-after-someone-else-merged-or-split-it.md):
+  what changed, the synapses near the cut, copied tags, and a read-only check.
+- [Find synapse halves whose link points the wrong way](../how-to/find-synapse-halves-whose-link-points-the-wrong-way.md):
+  a read-only script over all your cells, with rules taken from the volume.
 - [Split or merge a cell](../how-to/split-or-merge-a-cell.md): fix a cell traced into its neighbour, or join two
   pieces.
 - [Fix a synapse half on the wrong cell or of the wrong type](../how-to/fix-a-synapse-half-on-the-wrong-cell-or-type.md):
