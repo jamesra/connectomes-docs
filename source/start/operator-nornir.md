@@ -38,6 +38,8 @@ is on [Run the servers](operator-servers.md).
 - [Replace a section's mosaic](../how-to/replace-a-section-mosaic.md): move annotations with a new mosaic.
 - [Fix a section's tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md): when
   the Translate report shows tiles placed wrongly.
+- [Choose a registration layout for a series with many damaged sections](../how-to/choose-a-registration-layout-for-a-series-with-many-damaged-sections.md):
+  mark damaged, -NumAdjacentSections 2 or StosMap edits, and the checks after each.
 
 ## Understand the transforms
 
@@ -133,6 +135,8 @@ is on [Run the servers](operator-servers.md).
   VolumeData.xml under Nornir.
 - [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md): VikingXML,
   Identity Registration, correction set, volume positions and export, in order.
+- [Clean up stale SliceToVolume files after a center change](../how-to/clean-up-stale-slicetovolume-files-after-a-center-change.md):
+  move the old frame's transforms aside, and why not Cleanup.
 
 ## Move a volume
 

@@ -7,6 +7,7 @@ sources:
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (AlignSections runs without -Center; MosaicToVolume, Assemble and CreateVikingXML after SliceToVolume)"
   - "nornir:nornir-docker/agent/rules/build-agent-rules.md (changing -Center on an existing build needs the volume owner's OK)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35, 2026-12-07, CPU, on a five-section volume made from the Nornir tutorial capture (694 = 696 with noise, 697 = 695 with a dark band, 698 = 696 with noise): full TEMImport, TEMBuild, TEMAlign (center 696 by default); then AlignSections -Center 695 with and without removing FinalStosMap 695 <- 696 first; TEMAlign -start-at AssembleStosOverlays#1; md5 of every .stos and .mosaic before and after; a second plain TEMAlign; -Center 700 (no such section); -Center 695 with 695 marked damaged."
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.36 (sha256:50bc0b94f54a), 2026-12-07, CPU, a nine-section volume made the same way (690 to 698, center 694): AlignSections -Center 696 and TEMAlign -start-at AssembleStosOverlays#1 without RemoveFromStosMap (row removed by SelectBestRegistrationChain); a plain TEMAlign afterwards; -Center 700 built toward 698 with exit 0. Same plain-run image cleaning seen on 1.7.35 with the nine-section volume."
 ---
 
 # Choose or change the center section
@@ -41,9 +42,10 @@ The line `Center Section: 696` names it.
 - **An undamaged section with whole tissue.** Its outline, rotation and scale become the volume's, and every pair
   touching it anchors half the volume. A section marked damaged is refused: `AlignSections` logs
   `Requested center section 695 was invalid.  Using 696` and uses the nearest undamaged section.
-- **A section number that exists.** A number that is not in the volume (`-Center 700` on 694 to 698) is saved as
-  given while the pairs are built toward the nearest section, and the next step stops with a cycle error
-  (Troubleshooting).
+- **A section number that exists.** Nornir does not refuse a number that is not in the volume. With `-Center 700`
+  on a volume ending at 698, the pairs were built toward the nearest section, 698, at the end of the series. Nornir
+  1.7.35 then stopped with a cycle error (Troubleshooting); 1.7.36 built the whole volume toward 698 without an
+  error.
 
 For a new volume, give the choice on the first registration (steps 2 to 4 below on a volume that has no
 `PotentialRegistrationChain` yet need no removal in step 3).
@@ -95,18 +97,21 @@ grep -E 'Requested center section|pair\(s\) to register' align-center.txt
 Expect `Requested center section 695 has changed from current value of 696.  Replacing existing mappings.` and the
 reversed pairs registered (`StosBruteAll: 1 pair(s) to register`).
 
-## 3. Remove the new center's old row
+## 3. Remove the new center's old row (only before Nornir 1.7.36)
 
-In `prod-1.7.35` and earlier, `SelectBestRegistrationChain` keeps the `FinalStosMap` row that registered the new
-center to its old control, and stops with a cycle error. Find that row in `center-before.txt` (the new center on the
-right) and remove it:
+From Nornir 1.7.36, skip this step: `SelectBestRegistrationChain` removes the row itself and logs
+`Removed 1 FinalStosMap row(s) whose mapped section is no longer mapped in PotentialRegistrationChain: 696 -> 695`
+(tested, center moved from 694 to 696).
+
+In 1.7.35 and earlier, `SelectBestRegistrationChain` keeps the `FinalStosMap` row that registered the new center to
+its old control, and stops with a cycle error. Find that row in `center-before.txt` (the new center on the right)
+and remove it:
 
 ```bash
 nornir-build RemoveFromStosMap "$VOL" -Block TEM -Name FinalStosMap -ControlSection 696 -MappedSection 695
 ```
 
-Here 695 is the new center and 696 the section it was registered to. On a later image the row is removed by
-itself, and this step does no harm.
+Here 695 is the new center and 696 the section it was registered to.
 
 ## 4. Build the volume in the new frame
 
@@ -125,7 +130,12 @@ grep -o '<stos [^>]*>' "$VOL/SliceToVolume.VikingXML" | grep -vc 'controlSection
 ```
 
 `0` means every slice-to-volume entry in the VikingXML is relative to the new center. Later plain `TEMAlign` runs
-reuse the saved center (tested: `0 pair(s) to register` and no file changed).
+reuse the saved center (tested on 1.7.35 and 1.7.36: `0 pair(s) to register` and no `.stos` file changed). Each
+such run still logs `--- Cleaning` for the `diff_`, `overlay_` and `warped_` images of the pair registered toward the
+new center (`695-696_...` in `StosBrute64` and `Grid32` for center 696); that does not change the registration.
+
+The old center's slice-to-volume files stay in the folders:
+[Clean up stale SliceToVolume files after a center change](clean-up-stale-slicetovolume-files-after-a-center-change.md).
 
 ## 6. Bring the annotations' derived data into the new frame
 
@@ -147,8 +157,9 @@ to 6 again with the old center.
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| `Stos map FinalStosMap has a cycle (695 <- 696 <- 695, each section registered onto the one before it), so those sections cannot reach the center.` | Step 3 was skipped. | Step 3, then `TEMAlign "$VOL" -start-at SelectBestRegistrationChain`. |
-| `Stos map FinalStosMap has a cycle (697 <- 698 <- 697, ...)` after `-Center 700` | No section 700: the pairs were built toward the nearest section (698), but 700 was saved as the center. | Run step 2 again with a section that exists. |
+| `Stos map FinalStosMap has a cycle (695 <- 696 <- 695, each section registered onto the one before it), so those sections cannot reach the center.` | Step 3 was skipped (Nornir 1.7.35 and earlier). | Step 3, then `TEMAlign "$VOL" -start-at SelectBestRegistrationChain`. |
+| `Stos map FinalStosMap has a cycle (697 <- 698 <- 697, ...)` after `-Center 700` (1.7.35) | No section 700: the pairs were built toward the nearest section (698), but 700 was saved as the center. | Run step 2 again with a section that exists. |
+| The `SliceToVolume` map's center is not the one you gave (1.7.36) | The number is not a section of the volume; Nornir used the nearest one. | Run step 2 again with a section that exists. |
 | `Requested center section 695 was invalid.  Using 696` | 695 is marked damaged or has no `Blob` images. | Choose another section, or [mark it undamaged](handle-damaged-and-missing-sections.md). |
 | `Buildscript: error: argument command: invalid choice: '<volume>'` | `-Center` was given to `TEMAlign`. | Step 2. |
 | Annotations sit on the right tissue but measurements across sections are wrong | Volume positions and the correction set are still in the old frame. | Step 6. |

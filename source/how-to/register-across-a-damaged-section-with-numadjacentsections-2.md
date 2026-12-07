@@ -6,6 +6,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (CreateOrUpdateSectionToSectionMapping; SelectBestRegistrationChain: candidates scored by the ImageMagick mean of their Diff_Brute image, lowest wins (_pick_best_mean_transform); only controls that are no longer candidates are removed, so the old row of a section whose winner changed stays; SliceToVolumeFromRegistrationTreeNode: a direct-to-center copy is replaced when its input changed only since 17afdbc)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (AlignSections -NumAdjacentSections 1)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35, 2026-12-07, CPU, on a five-section volume made from the Nornir tutorial capture (694 = 696 with noise, 697 = 695 with a dark band across 40% of every tile, 698 = 696 with noise; center 696): full build with -NumAdjacentSections 1; then AlignSections -NumAdjacentSections 2, the rest of TEMAlign, with and without removing the old FinalStosMap rows and moving the stale SliceToVolume16 files aside; md5 of every .stos before and after; a second -NumAdjacentSections 2 run; a plain TEMAlign afterwards."
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.36 (sha256:50bc0b94f54a), 2026-12-07, CPU, a nine-section volume made the same way (690 to 698, center 694; 692, 693, 697 with the dark band): AlignSections -NumAdjacentSections 2 to SelectBestRegistrationChain left 4 sections under two controls; losing rows removed; the rest of TEMAlign without moving files aside rewrote 690, 691, 696, 697 and 698, including 696, newly registered to the center; a plain TEMAlign afterwards removed the extra pairs."
 ---
 
 # Register across a damaged section with -NumAdjacentSections 2
@@ -78,8 +79,8 @@ the `diff_` images in `StosBrute64`; on the test volume, 698: `698-696` 2296 aga
 controls and the old chain is still used. List the sections with two controls:
 
 ```bash
-nornir-build ListStosMap "$VOL" -Block TEM -Name FinalStosMap 2>/dev/null |
-  awk '/^Control/{f=1;next} f&&NF>1{for(i=2;i<=NF;i++){m=$i; sub(",","",m); n[m]++; c[m]=c[m]" "$1}} END{for(m in n) if(n[m]>1) print m ":" c[m]}'
+nornir-build ListStosMap "$VOL" -Block TEM -Name FinalStosMap 2>/dev/null | sed -n '/^Control/,/^$/p' |
+  awk 'NR>1 && NF>1 {for(i=2;i<=NF;i++){m=$i; sub(",","",m); n[m]++; c[m]=c[m]" "$1}} END{for(m in n) if(n[m]>1) print m ":" c[m]}'
 ```
 
 Each line is a section and its two controls, for example `698: 696 697`. Remove the row that is not the winner from
@@ -101,9 +102,12 @@ diff chain-before.txt <(nornir-build ListStosMap "$VOL" -Block TEM -Name FinalSt
 Check every new pair ([Find bad section pairs](find-bad-section-pairs.md)). A wrong one can be fixed in
 [Pyre](correct-a-registration-in-pyre.md).
 
-## 5. Move aside the stale volume transforms of sections now registered to the center
+## 5. Move aside the stale volume transforms of sections now registered to the center (only before Nornir 1.7.36)
 
-In `prod-1.7.35` and earlier, a section whose new pair goes straight to the center keeps its old
+From Nornir 1.7.36, skip this step: step 6 rewrites these files itself (tested: the section newly registered to the
+center was placed again, with `Copy mapped to volume center stos transform` in the log).
+
+In 1.7.35 and earlier, a section whose new pair goes straight to the center keeps its old
 {term}`slice-to-volume transform` (the log says `Outdated transform 698-696_...` but the file is not rewritten). For
 each such section (a winner in step 2 whose control is the center), move its file aside, outside the volume:
 
@@ -111,8 +115,6 @@ each such section (a winner in step 2 whose control is the center), move its fil
 mkdir -p "$VOL/../set-aside"
 mv "$VOL/TEM/SliceToVolume16/698-696_ctrl-TEM_Leveled_map-TEM_Leveled.stos" "$VOL/../set-aside/"
 ```
-
-Images after the fix rewrite it by themselves; the step then does no harm.
 
 ## 6. Build the volume
 
@@ -123,8 +125,8 @@ md5sum -c s2v-before.md5 | grep -v ': OK$'
 
 The second command lists the sections whose placement changed: the sections that now skip the damaged one, and every
 section placed through them. On the test volume, 694 and 698 (and the log says
-`Copy mapped to volume center stos transform` for each). If a section you expected is missing from the list, step 5
-was needed for it.
+`Copy mapped to volume center stos transform` for each). If a section you expected is missing from the list on
+Nornir 1.7.35 or earlier, step 5 was needed for it.
 
 Then, on a volume with annotations, refresh what depends on the volume transforms, once:
 [Rebuild SliceToVolume1 on an annotated volume](rebuild-slicetovolume1-on-an-annotated-volume.md), steps 3 to 5, and
@@ -142,8 +144,8 @@ instead ([Handle damaged and missing sections](handle-damaged-and-missing-sectio
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| A section is listed under two controls in `FinalStosMap` | The old row was kept when another candidate won. | Step 3. |
-| `Outdated transform <pair>` in the log, but `md5sum -c` shows the section unchanged | A pair straight to the center on `prod-1.7.35` or earlier. | Step 5, then step 6 again. |
+| A section is listed under two controls in `FinalStosMap` | The old row was kept when another candidate won (still so in Nornir 1.7.36). | Step 3. |
+| `Outdated transform <pair>` in the log, but `md5sum -c` shows the section unchanged | A pair straight to the center on Nornir 1.7.35 or earlier. | Step 5, then step 6 again. |
 | `Removing 698 -> 696: No longer considered a valid control section.` | `AlignSections` ran with `1` (a plain `TEMAlign`). | Steps 1 to 6 again, or mark the section damaged. |
 | `ambiguous pose (weight ... < 3.0)` for a pair with the damaged section | No clear best pose, as expected for a torn or folded section. | Nothing, if the other candidate won (step 2). |
 | `Buildscript: error: argument command: invalid choice: '<volume>'` | The option was given to `TEMAlign`. | Step 1. |
