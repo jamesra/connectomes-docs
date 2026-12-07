@@ -3112,27 +3112,27 @@
       "script": "media/scripts/nornir_mosaic_report_figures.py",
       "inputs": [
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1734\\volume\\MosaicReport.html",
-          "sha256": "5f6e97b826dc1a88a68a0e24e2422ba51f134ea3b5a96c2e380772577aa5abfa"
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1735\\volume\\MosaicReport.html",
+          "sha256": "0725ff00817cce2de7e7d2a496d35bff188845fb2d7539ea33bf1e839a66f004"
         }
       ],
-      "output_sha256": "55afc7ba625b0544a57854542f1d1622317f1338d3b7b02e8c14cb1cef74c096",
-      "data": "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.34)",
-      "alt": "One row of a Nornir mosaic report, for section 696. From left: the assembled section image with an Unoptimized (Quantized) and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with the microscope settings below it; a plot of stage drift against dwell time and a grid of capture positions, with capture times and drift figures below; links to the manual offsets, translate settings and translate report; a histogram of tile prune scores with the threshold 400 marked. A grey notes bar runs along the bottom.",
-      "release_tag": "media-2026-12-07h"
+      "output_sha256": "249ac7d1c7301dcf7144ca0e0ecdf6f5a714cd38ce1359081cf048c7937bb9dd",
+      "data": "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.35)",
+      "alt": "One row of a Nornir mosaic report, for section 696. From left: the assembled section image with an Optimized (Quantized) and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with the microscope settings below it; a plot of stage drift against dwell time and a grid of capture positions, with capture times and drift figures below; links to the manual offsets, translate settings and translate report; a histogram of tile prune scores with the threshold 400 marked. A grey notes bar runs along the bottom.",
+      "release_tag": "media-2026-12-07s"
     },
     "mosaic-report/mosaic-report-image-defocus.png": {
       "script": "media/scripts/nornir_mosaic_report_figures.py",
       "inputs": [
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1734\\volume\\MosaicReport.html",
-          "sha256": "5f6e97b826dc1a88a68a0e24e2422ba51f134ea3b5a96c2e380772577aa5abfa"
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1735\\volume\\MosaicReport.html",
+          "sha256": "0725ff00817cce2de7e7d2a496d35bff188845fb2d7539ea33bf1e839a66f004"
         }
       ],
-      "output_sha256": "4586c2ebe6f1ce3dd0db3dd14cde0c9bd2b7945db3908b9843c9fcd476bf5c3b",
-      "data": "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.34)",
-      "alt": "Left part of a mosaic report row for section 696: the assembled section image, grey tissue full of cell profiles, with a thin dark strip along the bottom-left edge where no tile covers; below it the labels Unoptimized (Quantized), Unlocked, 15 - 35 and Gamma 1. To the right a 3D surface titled Defocus deviation from planar fit, mostly flat with a few spikes, and the settings Exposure Time 0.5 sec, Magnification 5000 X, Pixel Spacing 21.76, Spot Size 2, Target Defocus -0.5.",
-      "release_tag": "media-2026-12-07h"
+      "output_sha256": "6f9f75dccc3161c3140f8864bd83f3529440de387d6d80ee7b501abf42ee94ea",
+      "data": "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.35)",
+      "alt": "Left part of a mosaic report row for section 696: the assembled section image, grey tissue full of cell profiles, with a thin dark strip along the bottom-left edge where no tile covers; below it the labels Optimized (Quantized), Unlocked, 15 - 35 and Gamma 1. To the right a 3D surface titled Defocus deviation from planar fit, mostly flat with a few spikes, and the settings Exposure Time 0.5 sec, Magnification 5000 X, Pixel Spacing 21.76, Spot Size 2, Target Defocus -0.5.",
+      "release_tag": "media-2026-12-07s"
     },
     "mosaic-report/mosaic-report-drift.png": {
       "script": "media/scripts/nornir_mosaic_report_figures.py",

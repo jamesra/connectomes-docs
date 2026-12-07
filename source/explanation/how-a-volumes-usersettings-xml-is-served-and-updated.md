@@ -2,8 +2,10 @@
 page-kind: explanation
 sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/Global.cs (GetEndpointFromXML, UserSettingsUri, LoadUserPreferencesAsyncInternal, CachedResourceIsValidAsync, LoadServerUserSettingsAsync, ReplaceUnreadableUserSettingsFromServerAsync, TryLoadLocalUserSettings, the 10 s timeout)
+  - "Viking-Net4.8 d5129f8b1 and Viking dev c6c55d255 (1.2.157: UserSettingsUri returns the fallback, an unreadable download is traced)"
   - Viking-Net4.8:Clients/Viking/NGVV/UI/State.cs (VolumeCachePath)
-  - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (hotkey lookup in Global.UserSettings)
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (hotkey lookup in Global.UserSettings, first match in file order; OverlayKeyTable claims F6, F7 and Ctrl+Z before it)
+  - "http://rogue1.codepharm.net/RABBIT/WebAnnotationUserSettings.xml (RC1's fallback file, fetched 2026-12-06, Last-Modified 2026-09-24)"
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml
   - Viking-Net4.8:Clients/Viking/WebAnnotation/WebAnnotationUserSettings.xsd
   - Viking-Net4.8:Clients/Viking/WebAnnotationTests/GlobalEndpointFromXmlTests.cs
@@ -49,9 +51,9 @@ The {term}`VikingXML` `Volume` element may hold one element:
   volume opens with images but no annotations.
 - Without the element, Viking logs
   `The Volume element has no <DefaultWebAnnotationUserSettings>; using the default user settings.` and uses a
-  fixed fallback, `http://rogue1.codepharm.net/RABBIT/WebAnnotationUserSettings.xml` (in `LoadServerUserSettingsAsync`).
+  fixed fallback, `http://rogue1.codepharm.net/RABBIT/WebAnnotationUserSettings.xml` (`UserSettingsUri`).
   On 2026-12-06 RC1's `SliceToVolume.VikingXML` had no such element, and the fallback file differed from the
-  repository copy (for example `In Progress` on **F6**, not **F4**), so the shortcuts page and RC1 clients disagree.
+  repository copy, so the shortcuts page and RC1 clients disagree ({ref}`RC1's keys <rc1-keys>`).
 - `CreateVikingXML` does not write the element. To keep it across rebuilds put it in the volume's `About.xml`, as
   for `VolumeToEndpoint` ([Add a volume to the services](../how-to/add-a-volume-to-the-services.md), step 1).
 
@@ -59,33 +61,40 @@ The {term}`VikingXML` `Volume` element may hold one element:
 
 Viking loads the file while it opens the volume, before the annotation store starts, and waits at most 10 seconds.
 
+From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)) the named file and the
+fallback take the same path:
+
 ```{mermaid}
 flowchart TB
   A["Volume opens"] --> B{"VikingXML names a Uri?"}
-  B -- yes --> C{"Cached file exists?"}
+  B -- yes --> U["Use that Uri"]
+  B -- no --> V["Use the fallback Uri"]
+  U --> C{"Cached file exists?"}
+  V --> C
   C -- no --> G["Download"]
   C -- yes --> D["HEAD request to the Uri"]
   D --> E{"Server Last-Modified<br/>after the cached file's<br/>write time?"}
   E -- "no" --> L["Load the cached file"]
   E -- "yes, no header,<br/>or request failed" --> G
-  B -- no --> F{"WebAnnotation folder<br/>exists in the cache?"}
-  F -- no --> H["Download the fallback"]
-  F -- yes --> L
   G --> L
-  H --> L
 ```
+
+Before 1.2.157 a volume without a `Uri` skips the date check (last bullet below).
 
 - **The test is a date, not a content check.** The cache is fresh when the server's `Last-Modified` is not later than
   the cached file's write time. Downloading writes the file, so its write time is the download time.
 - **A failed download keeps the old copy.** If the server is down, Viking loads the cached file it has.
 - **An unreadable cache is replaced.** If the cached file cannot be parsed (not XML, or not a `UserSettings`
-  document), Viking downloads the server copy once more and loads that.
+  document), Viking downloads the server copy once more and loads that. If that copy cannot be parsed either, from
+  1.2.157 Viking logs `The downloaded user settings (<Uri>) could not be read; annotation hotkeys are off: ...` and
+  opens the volume with its annotations but no hotkeys. Earlier versions open it without annotations.
 - **Timeout.** After 10 seconds Viking logs `LoadUserPreferences timed out during initialization.` and opens the
   volume without hotkeys; the next key press starts the load again, and keys work once it finishes.
-- **Without a `Uri`, the fallback is downloaded once.** Viking checks only whether the cache's `WebAnnotation` folder
-  exists, never the server's date. Clients that already have the folder never see a change to the fallback file, and
-  a client whose folder exists but whose `UserSettings.xml` was deleted loads nothing: no annotation hotkeys work
-  until the whole `WebAnnotation` folder is deleted.
+- **Before 1.2.157, without a `Uri`, the fallback is downloaded once.** Viking checks only whether the cache's
+  `WebAnnotation` folder exists, never the server's date. Clients that already have the folder never see a change to
+  the fallback file, and a client whose folder exists but whose `UserSettings.xml` was deleted loads nothing: no
+  annotation hotkeys work until the whole `WebAnnotation` folder is deleted. From 1.2.157 the fallback is refreshed
+  when the server copy is newer, and a deleted copy is downloaded again.
 
 ## What an operator's change does
 
@@ -93,10 +102,10 @@ flowchart TB
 |---|---|
 | Edit the server file in place (the web server reports the edit time as `Last-Modified`) | Each client downloads it the next time it opens the volume. Clients with the volume open keep the old keys until they reopen it. |
 | Copy a file in with its old timestamp kept (`cp -p`, `robocopy` defaults, an archive restore) | Clients whose cached copy is newer than that timestamp keep their copy. Touch the file after copying (`touch UserSettings.xml`). |
-| Add `<DefaultWebAnnotationUserSettings Uri=...>` to a volume that had none | Every client downloads the named file at the next open: it is newer than nothing, and the cache now has a `Uri` to compare against. |
-| Edit the fallback file | Reaches only clients that never opened a volume without a `Uri` before. Name a `Uri` instead. |
+| Add `<DefaultWebAnnotationUserSettings Uri=...>` to a volume that had none | Before 1.2.157 every client downloads the named file at the next open: it is newer than nothing. From 1.2.157 the cached fallback copy is compared with the named file's date, so a client downloads it only if it is newer than that copy. Touch the named file when you add the element. |
+| Edit the fallback file | Before 1.2.157: reaches only clients that never opened a volume without a `Uri` before. From 1.2.157: each client downloads it the next time it opens such a volume, as for a named file. The fallback serves every volume without a `Uri`; to change one volume, name a `Uri` instead. |
 | Commit to the repository copy only | Nothing on any client. The shortcuts page changes after the next site build. |
-| Serve a file that cannot be parsed (broken XML, wrong root element or namespace) | Each client that downloads it overwrites its good cached copy, fails to read it, downloads it again, fails again, and opens the volume without annotations (`Failed to initialize` in the log). Validate first (below). |
+| Serve a file that cannot be parsed (broken XML, wrong root element or namespace) | Each client that downloads it overwrites its good cached copy, fails to read it, downloads it again and fails again. Before 1.2.157 it then opens the volume without annotations (`Failed to initialize` in the log); from 1.2.157 with annotations but no hotkeys. Validate first (below). |
 
 Before publishing an edited file, validate it against the schema the client uses: the
 `UserSettingsSchemaTests.DefaultUserSettingsXmlIsValidPerSchema` test does that for the repository copy, so the
@@ -104,6 +113,29 @@ safe path is to change the repository copy, run that test
 ([Viking repository checks in the client tests](../reference/viking-repository-checks-in-the-client-tests.md)), and
 publish the same file to the server. How to add a new key or action to the schema:
 "A per-volume hotkey or action" in [Add a Viking user setting or preference end to end](../how-to/add-a-viking-user-setting-or-preference.md).
+
+(rc1-keys)=
+## RC1's keys that differ from the repo file
+
+RC1 uses the fallback file (checked 2026-12-06; the file was last changed 2026-09-24). These bindings differ from the
+repository copy, which the [keyboard shortcuts page](../reference/viking/client/shortcuts.md) lists. Five of RC1's
+keys never fire in any current Viking: Viking handles the key itself before it reads the file, or an earlier line of
+the file binds the same key. Without a working key, add a structure tag in the properties window
+([Label, tag and note a structure](../how-to/label-tag-and-note-a-structure.md)) and place a structure as in
+[Place a structure type that has no key](../how-to/place-a-structure-type-that-has-no-key.md).
+
+| Action | RC1's file | Repository file |
+|---|---|---|
+| Toggle `In Progress` tag | **F6**: never fires (F6 opens the favorite structure types) | **F4** |
+| Toggle `Check` tag | **F7**: never fires (F7 opens structure type management) | **Shift+F4** |
+| IPL-GCL Boundary (235) | **Ctrl+Z**: never fires (Ctrl+Z undoes the last annotation edit) | **Ctrl+Shift+I** |
+| Toggle `Cell Morphology Region Boundary` tag | **Shift+R**: never fires (toggles `Ribbon`, listed first) | **Ctrl+Shift+R** |
+| Toggle `Study Specific Marker` tag | **Shift+M**: never fires (toggles `mNTA`, listed first) | **Ctrl+Shift+M** |
+| Multivesicular body (225), **V** | Starts a line | Starts a circle |
+| Cilium (183), **I** | Starts a line | Starts a circle |
+
+<!-- RC1 fallback-file differences: remove this section and the "(on RC1: ...)" notes on the how-to pages
+     (grep "rc1-keys") once the fallback and repository files are unified (Dispatcher #192). -->
 
 ## Jotunn on `dev`
 

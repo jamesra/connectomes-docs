@@ -213,7 +213,7 @@ The same data as a skeleton file, with each unmarked tip listed:
 ## Finish the review
 
 1. Put the mouse on the cell and set its status tag:
-   - Passed: press **Shift+F4** to remove `Check`, then **F8** for `Done: <your user name>`.
+   - Passed: press **Shift+F4** (on RC1: no key, {ref}`RC1's keys <rc1-keys>`) to remove `Check`, then **F8** for `Done: <your user name>`.
    - Not passed: press **F9** for `Needs Work: <your user name>`, and leave `Check` or `Done` as the team agrees.
 2. In the cell's **Notes**, write what you checked, what you fixed and what is left, with positions (**Ctrl+C** over
    a spot copies it; [Share a location](share-a-location.md)).

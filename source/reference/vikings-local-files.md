@@ -11,7 +11,7 @@ sources:
   - "Viking-Net4.8:Clients/VolumeModel/TilesToSectionMapping.cs (<section>_<mosaic>.cache, revalidated with Last-Modified)"
   - "Viking-Net4.8:Clients/VolumeModel/SectionToVolumeMapping.cs (<name> <transform>_stos.cache)"
   - "Viking-Net4.8:Clients/Viking/LocalBookmarks/Global.cs (Bookmarks folder)"
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/Global.cs (WebAnnotation\\UserSettings.xml downloaded from the volume, CachedResourceIsValidAsync)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/Global.cs (WebAnnotation\\UserSettings.xml downloaded from the volume, CachedResourceIsValidAsync; fallback refreshed from 1.2.157, Net4.8 d5129f8b1)"
   - "Viking-Net4.8:Clients/Viking.UI.WPF/Models/SectionReferenceSettings.cs (section-references.json)"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/CrushContrastStore.cs (CrushContrast.xml)"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/ChangelogStartup.cs (LocalUserAppDataPath\\ChangelogShown)"
@@ -82,7 +82,7 @@ Viking also registers `viking://` links for your Windows user ([Share a location
 | `<section>_<mosaic>.cache` | Each section's mosaic transform, as downloaded | Yes; Viking checks it against the server and downloads again |
 | `<name> <transform>_stos.cache` | Each section's transform into the volume | Yes; rebuilt on the next open |
 | `Stos\`, `StosZip\<StosGroup>\` | Downloaded registration (`.stos`) files and Viking's compiled copies | Yes; downloaded again (opening the volume is slower once) |
-| `WebAnnotation\UserSettings.xml` | The volume's list of annotation actions (which structure type each create command makes), downloaded from the volume | Yes, but only if the volume names its file: then it is downloaded again when you open the volume. A volume that names none (RC1 today) uses a fallback file, which is not downloaded again while the `WebAnnotation` folder exists: delete the whole folder ([How a volume's UserSettings.xml is served](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md)) |
+| `WebAnnotation\UserSettings.xml` | The volume's list of annotation actions (which structure type each create command makes), downloaded from the volume | Yes. From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)) it is downloaded again when you open the volume, whether the volume names its file or uses the fallback file (RC1 today). Before 1.2.157 that holds only if the volume names its file; the fallback file is not downloaded again while the `WebAnnotation` folder exists: delete the whole folder ([How a volume's UserSettings.xml is served](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md)) |
 | `Bookmarks\` | Your bookmarks ([Bookmarks and measuring](../how-to/bookmarks-and-measuring.md)) | **No**: only on this computer. To keep a copy, export them (**Export → XML...**) |
 | `section-references.json` | Per-section channel sets and reference sections ([Make one section look different](../how-to/make-one-section-look-different.md)) | **No**: only on this computer |
 

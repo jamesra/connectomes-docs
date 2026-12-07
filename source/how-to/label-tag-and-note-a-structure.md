@@ -58,8 +58,8 @@ A tag is a name and an optional value. Tags are drawn as a line of text under th
 
 | Key | Tag | On |
 | --- | --- | --- |
-| **F4** | `In Progress: <your user name>` | Structure |
-| **Shift+F4** | `Check: <your user name>` | Structure |
+| **F4** (on RC1: no key, {ref}`RC1's keys <rc1-keys>`; use the properties window below) | `In Progress: <your user name>` | Structure |
+| **Shift+F4** (on RC1: no key) | `Check: <your user name>` | Structure |
 | **F8** | `Done: <your user name>` | Structure |
 | **F9** | `Needs Work: <your user name>` | Structure |
 | **Shift+Q** | `Questionable: <your user name>` | Location |

@@ -31,11 +31,11 @@ from pathlib import Path
 
 from PIL import Image
 
-DEFAULT_VOLUME = r"D:\Docker\Data\connectomes-docs\nornir-tutorial-1734\volume"
+DEFAULT_VOLUME = r"D:\Docker\Data\connectomes-docs\nornir-tutorial-1735\volume"
 DEFAULT_OUT = r"D:\Docker\Data\connectomes-docs\media\mosaic-report"
 DEFAULT_EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 SCRIPT_REL = "media/scripts/nornir_mosaic_report_figures.py"
-DATA = "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.34)"
+DATA = "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.35)"
 #: Browser window for the render, wide enough that no report column wraps.
 WINDOW = (2300, 1400)
 #: Crops of the raw screenshot, (left, top, right, bottom) in pixels, for the first section row (section 696).
@@ -50,7 +50,7 @@ CROPS: dict[str, tuple[int, int, int, int]] = {
 FIGURES: dict[str, str] = {
     "mosaic-report/mosaic-report-row.png":
         "One row of a Nornir mosaic report, for section 696. From left: the assembled section image with an "
-        "Unoptimized (Quantized) and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with "
+        "Optimized (Quantized) and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with "
         "the microscope settings below it; a plot of stage drift against dwell time and a grid of capture "
         "positions, with capture times and drift figures below; links to the manual offsets, translate settings "
         "and translate report; a histogram of tile prune scores with the threshold 400 marked. A grey notes bar "
@@ -58,7 +58,7 @@ FIGURES: dict[str, str] = {
     "mosaic-report/mosaic-report-image-defocus.png":
         "Left part of a mosaic report row for section 696: the assembled section image, grey tissue full of cell "
         "profiles, with a thin dark strip along the bottom-left edge where no tile covers; below it the labels "
-        "Unoptimized (Quantized), Unlocked, 15 - 35 and Gamma 1. To the right a 3D surface titled Defocus deviation from planar "
+        "Optimized (Quantized), Unlocked, 15 - 35 and Gamma 1. To the right a 3D surface titled Defocus deviation from planar "
         "fit, mostly flat with a few spikes, and the settings Exposure Time 0.5 sec, Magnification 5000 X, Pixel "
         "Spacing 21.76, Spot Size 2, Target Defocus -0.5.",
     "mosaic-report/mosaic-report-drift.png":
@@ -109,7 +109,7 @@ def main() -> None:
     parser.add_argument("--work-dir", type=Path, default=None)
     parser.add_argument("--edge", type=Path, default=Path(DEFAULT_EDGE))
     parser.add_argument("--manifest-snippet", type=Path, default=None)
-    parser.add_argument("--release-tag", default="media-2026-12-07h")
+    parser.add_argument("--release-tag", default="media-2026-12-07s")
     args = parser.parse_args()
 
     work = args.work_dir or Path(tempfile.mkdtemp(prefix="mosaic-report-"))

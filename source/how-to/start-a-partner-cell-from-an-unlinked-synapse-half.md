@@ -110,7 +110,7 @@ will continue pulses; check it before you press.
 2. Drag from the cell's arrow circle into its profile and release. Viking places a circle there, linked to the cell,
    and that circle is now the location you placed last.
 3. Go on with **+** or **-** and **Enter** as usual ([Trace a cell and its connections](trace-a-cell-and-its-connections.md)).
-4. Claim the cell: mouse on a location, **F4** for `In Progress`, and write in the **Notes** tab which synapse you
+4. Claim the cell: mouse on a location, **F4** for `In Progress` (on RC1: no key, {ref}`RC1's keys <rc1-keys>`), and write in the **Notes** tab which synapse you
    started it from, for example "started from ribbon 31273 of cell 180"
    ([Pick a cell to trace and hand it on](pick-a-cell-and-hand-it-on.md)).
 

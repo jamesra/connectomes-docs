@@ -53,7 +53,8 @@ A structure stores only its last editor, and tagging a cell makes you its **Last
 
 ## Claim it
 
-1. Put the mouse on any location of the cell and press **F4**. The tag `In Progress: <your user name>` appears under
+1. Put the mouse on any location of the cell and press **F4** (on RC1: no key works; add the tag under
+   **Properties**, see {ref}`RC1's keys <rc1-keys>`). The tag `In Progress: <your user name>` appears under
    the cell's number and is saved at once.
 2. If the tag that appears is not yours (someone else's was there and **F4** removed it), press **F4** again only
    after that person agrees. **F4** removes any `In Progress` tag, whoever set it.
@@ -79,11 +80,11 @@ Do this when you stop for more than a day, when you finish, or when someone else
    ```
 
    Anyone can paste that line into **Go To Location** (**Ctrl+G**) ([Share a location](share-a-location.md)).
-4. **Change the status tag.** Press **F4** to remove your `In Progress`, then one of:
+4. **Change the status tag.** Press **F4** (on RC1: no key) to remove your `In Progress`, then one of:
 
    | The cell is | Press | Tag |
    | --- | --- | --- |
-   | Traced as far as you can and ready for a reviewer | **Shift+F4** | `Check: <your user name>` |
+   | Traced as far as you can and ready for a reviewer | **Shift+F4** (on RC1: no key) | `Check: <your user name>` |
    | Not finished, or has errors you could not fix | **F9** | `Needs Work: <your user name>` |
 
    A reviewer sets `Done` ([Review a finished cell](review-a-finished-cell.md)).

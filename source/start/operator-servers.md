@@ -104,6 +104,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   error of the correction service, what Viking and exports show, and the fix.
 - [Run training and serving on one GPU safely](../how-to/run-training-and-serving-on-one-gpu.md): pause and resume a
   training run around segmentation, Nornir registration and evaluation.
+- [Operate the training container and the galleries](../how-to/operate-the-training-container-and-the-galleries.md):
+  start, stop and check the trainer and the TEM and SEM galleries, and what each outage stops.
+- [Watch a training run's health](../how-to/watch-a-training-runs-health.md): log markers, dashboard and TensorBoard,
+  and when to tell the run's owner.
 
 ## Back up and restore data
 
