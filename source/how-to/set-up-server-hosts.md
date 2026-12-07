@@ -9,6 +9,8 @@ sources:
   - connectomes-deploy:host/example.targets.psd1
   - Viking:deploy/stacks.psd1
   - Viking:deploy/Deploy-VikingIis.ps1
+  - Viking:deploy/examples/example.viking-docs.run.env
+  - Viking:Servers/docs/docker-compose.yml
   - Sam2Trainer:deploy/stacks.psd1
 ---
 
@@ -20,7 +22,7 @@ from one Windows dev box.
 | Host | Machine | Stacks |
 |---|---|---|
 | compute | Ubuntu server with an NVIDIA GPU | `nornir-build`, `nornir-dashboard`, `viking-segmentation` |
-| web | Ubuntu server | `viking-proxy`, `viking-certs`, `viking-identity`, `viking-annotation`, `viking-corrections` |
+| web | Ubuntu server | `viking-proxy`, `viking-docs`, `viking-certs`, `viking-identity`, `viking-annotation`, `viking-corrections` |
 | iis | Windows Server with IIS | `viking-iis` |
 | dev box | Windows with Docker Desktop and PowerShell 7 | deploys to all of them with `-Target <name>` |
 
@@ -79,10 +81,11 @@ On each server, logged in as the account you will deploy as (it must be able to 
    pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -NornirRepoRoot /srv/src/nornir -SetUserEnv
    ```
 
-   Web host:
+   Web host (the `web` role's preset leaves out `viking-docs`, so name the stacks; `viking-docs` must come after
+   `viking-proxy`, whose network it joins):
 
    ```bash
-   pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role web -VikingRepoRoot /srv/src/Viking -SetUserEnv
+   pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Stacks viking-proxy,viking-docs,viking-certs,viking-identity,viking-annotation,viking-corrections -VikingRepoRoot /srv/src/Viking -SetUserEnv
    ```
 
 5. Compute host only: `Initialize-DockerHost.ps1` has no option for the Sam2Trainer checkout. Set it in
@@ -120,6 +123,8 @@ On each host, `Initialize-DockerHost.ps1` copied a template into every file belo
   already filled in.
 - `Run/<stack>/<stack>.run.env` for every stack the host runs. Each key is described in the template; Viking
   service keys are in the [Viking deployment pages](../reference/viking/server/deployment/toctree.rst).
+- Web host: `DOCS_REPO` and `DOCS_SYNC_UID` in `Run/viking-docs/viking-docs.run.env`
+  ([Restore the documentation site on a new web host](restore-the-documentation-site-on-a-new-web-host.md), step 3).
 - Compute host: the NAS shares ({ref}`appliance-nas-shares`).
 - Accounts and generated secrets: [Accounts and tokens, steps 2 to 4](accounts-and-tokens.md).
 
@@ -161,8 +166,9 @@ Fix every `[FAIL]` line. Certificate lines fail until step 6, and DNS lines warn
    stack.ps1 all up -Target web
    ```
 
-4. Start the SAM2 annotation gallery from the Sam2Trainer repository on the web host (it is not a `stack.ps1`
-   stack; it listens on 8442 for the proxy).
+4. Check the documentation site and send the bare domain to it:
+   [Restore the documentation site on a new web host](restore-the-documentation-site-on-a-new-web-host.md), steps 5
+   to 9.
 
 ## 7. Start the compute host
 

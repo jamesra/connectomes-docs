@@ -18,8 +18,8 @@ sources:
 # Switch the web host between Let's Encrypt and ACME-EAB without a sign-out gap
 
 Change which certificate authority `viking-certs` on the web host asks (`TLS_MODE=letsencrypt` or `acme-eab`, for
-example InCommon through your IT department), so that people are signed out once, at a time you chose, and no
-renewal fails in between.
+example InCommon through your IT department), so that people signed in through the web host's Identity are signed
+out once, at a time you chose, and no renewal fails in between.
 
 How the certificate then travels to the other hosts: [How one certificate reaches every host](../explanation/how-one-certificate-reaches-every-host.md).
 In the commands, `<root>` is the web host's `NORNIR_DOCKER_USER_ROOT`, `<name>` is `TLS_CERT_NAME` and `<domain>`
@@ -33,7 +33,7 @@ your domain.
 | Account | The first check after the switch registers an account at the new authority. With `acme-eab` that is where the EAB key is used and checked. | The old account stays in the stack's `letsencrypt` volume and is used again if you switch back |
 | Challenge | `letsencrypt` proves every name over HTTP on port 80. `acme-eab` for a domain your IT department validated asks for none. | |
 | Names | `letsencrypt` can't issue wildcards; `acme-eab` can, inside the validated domain ([Add a name](add-a-name-to-the-shared-certificate.md), step 2) | `VIKING_HOSTNAME_*`, `TLS_HOSTNAMES`, `names.d` |
-| Key | The first certificate from the new authority has a new private key. Identity signs tokens with it: everyone is signed out once. | |
+| Key | The first certificate from the new authority has a new private key. The Identity on the web host signs its tokens with it: everyone signed in through that Identity is signed out once. | The working Identity on the dev box, which signs with its own certificate, and its users' sign-ins |
 
 **The switch itself issues nothing.** Certbot reissues a certificate only when it is due (fewer than 30 days left),
 when the names change, or when forced. After the switch the renewer says `Certificate not yet due for renewal` and
@@ -41,7 +41,7 @@ when the names change, or when forced. After the switch the renewer says `Certif
 have two ways:
 
 - **A. Ride on the next renewal.** The new authority's certificate comes at the renewal that would have signed
-  everyone out anyway. No extra sign-out.
+  out the web host's Identity users anyway. No extra sign-out.
 - **B. Bring it forward.** Force one issue from the new authority at an hour you choose (step 4). One sign-out, at
   that hour.
 
@@ -237,7 +237,7 @@ in chat.
 
    The first command ends in `Successfully received certificate.`; the account registered in step 2 is used, so no
    EAB values are typed. The second prints `Published <name> ...` and one `Restarting <container> ...` line per
-   labelled service: that is the sign-out. Certbot saves the new authority in the lineage's renewal file, so later
+   labelled service: that is the web host's Identity's sign-out. Certbot saves the new authority in the lineage's renewal file, so later
    renewals go there too.
 
 5. **Check and copy it on.**
@@ -275,4 +275,4 @@ in chat.
 | An error with `CAA record for <name> prevents issuance` (from Let's Encrypt) | The domain's CAA records allow only the other authority. | Ask whoever runs the DNS to add `letsencrypt.org`, or stay on `acme-eab`. |
 | `Client with the currently selected authenticator does not support any combination of challenges that will satisfy the CA.` | A wildcard in the list with `letsencrypt`. | Replace it with plain names, or stay on `acme-eab`. |
 | `[viking-certs] The current certificate is from a staging CA; forcing a production issuance.` | The live certificate came from a staging server. | Nothing: the next lines issue a real one. Then step 5. |
-| Users signed out, services log `IDX10503` for up to an hour | The expected effect of the new key. | [Check Identity's token-signing keys](check-identitys-token-signing-keys-and-what-idx10503-means.md). |
+| Users of the web host's Identity signed out, services that trust it log `IDX10503` for up to an hour | The expected effect of the new key. | [Check Identity's token-signing keys](check-identitys-token-signing-keys-and-what-idx10503-means.md). |

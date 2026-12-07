@@ -24,7 +24,8 @@ can go wrong:
 - **One host expired (usual).** The web host renewed, but nobody pushed the new certificate to the compute host or
   the IIS host. Their old copy expires about 30 days after the renewal. A push fixes it, and nobody is signed out.
 - **The web host expired.** Its renewals have failed for 30 days. Then every host sends the expired certificate,
-  because the push had nothing newer to send. Fix the renewal first; the new certificate signs everyone out.
+  because the push had nothing newer to send. Fix the renewal first; the new certificate signs out everyone signed
+  in through the web host's Identity (the working Identity on the dev box has its own certificate).
 
 In the commands, `<root>` is the host's `NORNIR_DOCKER_USER_ROOT` ([Host layout](../reference/host-layout.md)),
 `<name>` is `TLS_CERT_NAME` and `<domain>` your domain.
@@ -50,7 +51,7 @@ What the Viking client shows was not tested; ask an annotator for the exact mess
 ```{mermaid}
 flowchart TB
     accTitle: Order of recovery from an expired certificate
-    accDescr: Find which names send an expired certificate. If the web host's own file is current, push it to the host that expired. If the web host's file is expired, fix its renewal first, which signs everyone out, then push. Check from outside and tell people.
+    accDescr: Find which names send an expired certificate. If the web host's own file is current, push it to the host that expired. If the web host's file is expired, fix its renewal first, which signs out the web host's Identity users, then push. Check from outside and tell people.
     find["Find the expired<br/>names"] --> web{"Web host's<br/>file current?"}
     web -->|"yes"| push["Push to<br/>that host"]
     web -->|"no"| fix["Fix renewal<br/>(sign-out)"]
@@ -100,8 +101,9 @@ stack.ps1 certs status
 ## 3. Fix the web host's renewal (only when its file is expired or failing)
 
 This step issues a new certificate with a new key. `viking-certs` then restarts every labelled container on the web
-host, Identity among them, and **everyone is signed out**
+host, Identity among them, and **everyone signed in through the web host's Identity is signed out**
 ([Tell users before an Identity certificate renewal](tell-users-before-an-identity-certificate-renewal.md) says why).
+The working Identity on the dev box signs with its own certificate; its users stay signed in.
 While the certificate is expired nobody can sign in anyway, so don't wait for a quiet hour.
 
 1. Read why the renewal fails:
@@ -174,9 +176,9 @@ Post in the same thread ([Tell users about a change](tell-users-about-a-change.m
 Fixed: <service> works again since <time> <time zone>. Nothing was lost.
 ```
 
-After step 3, add: "Everyone was signed out. Close and reopen Viking and sign in again; sign in again on any web page
-that asks." For about an hour after it, services may refuse tokens signed with the old key (`IDX10503`); signing in
-again fixes that
+After step 3, if people sign in through the web host's Identity, add: "Everyone was signed out. Close and reopen
+Viking and sign in again; sign in again on any web page that asks." For about an hour after it, services that trust
+that Identity may refuse tokens signed with the old key (`IDX10503`); signing in again fixes that
 ([Check Identity's token-signing keys](check-identitys-token-signing-keys-and-what-idx10503-means.md)).
 
 Then make sure it doesn't happen again: push after each renewal

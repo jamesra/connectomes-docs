@@ -7,6 +7,7 @@ sources:
   - "Viking:Servers/certbot/renew-loop.sh at f8dddf017 (publish_lineage keeps a published certificate whose notBefore is later than the lineage's, 'Keeping the published certificate ...', after a failed or a successful certbot run; acme_cycle; manual_cycle and publish_manual: TLS_MANUAL_POLL_SECONDS 300, derives cert.pem, chain.pem, cert.pfx, appends the cross-certificates and restarts the labelled containers when the files changed; the start line mode=... cert=...)"
   - "Viking:Servers/certbot/docker-compose.yml (TLS_MODE default manual, TLS_MANUAL_POLL_SECONDS)"
   - "connectomes-docs:source/reference/viking/server/deployment/tls.rst (Modes, Cross-certificates, Switching modes)"
+  - "Viking:Servers/IdentityServer/IdentityServerStandalone/Program.cs (ConfigureSigningCredentials: Identity signs tokens with its TLS certificate; no other server signs with it)"
   - "Step 5's install over root-owned files: the owner's WSL Ubuntu test for connectomes-deploy 4d388f1 (root-owned and 0:<gid> 640 files replaced, key 640, backup kept, staging removed). The other steps follow the code; no live certificate, container or host was touched."
 ---
 
@@ -29,9 +30,11 @@ Commands run on the web host in the layout root (`/srv/docker`, written `<root>`
 [stack.ps1 commands](../reference/stack-commands.md).
 
 ```{warning}
-A new certificate has a new private key. When Identity restarts with it, **everyone is signed out**
+A new certificate has a new private key. The Identity on the web host (`viking-identity`) signs its tokens with
+that key, so when it restarts with the new one, **everyone signed in through that Identity is signed out**
 ([Tell users before an Identity certificate renewal](tell-users-before-an-identity-certificate-renewal.md) says
-why). Post a notice before step 4 ([Tell users about a change](tell-users-about-a-change.md)).
+why). The working Identity on the dev box signs with its own certificate; its users stay signed in. If people sign in
+through the web host's Identity, post a notice before step 4 ([Tell users about a change](tell-users-about-a-change.md)).
 ```
 
 The private key unlocks every service's traffic. Never print it, paste it into chat or a ticket, or e-mail it. Every
@@ -46,7 +49,7 @@ stays even while its renewals fail. Switch it to `manual` anyway (step 3), for t
   clients, among them the released Viking client, need ([TLS](../reference/viking/server/deployment/tls.rst),
   Cross-certificates), rebuilds `cert.pfx`, and restarts the TLS services so they load the result.
 - In `letsencrypt` or `acme-eab` mode, the first renewal that works replaces your certificate at once, at whatever
-  hour that happens, and signs everyone out. In `manual` mode you choose that moment (step 7).
+  hour that happens, and signs out the web host's Identity users. In `manual` mode you choose that moment (step 7).
 
 ## 1. List the names the certificate must cover (read-only)
 
@@ -124,8 +127,8 @@ It changes nothing when a check fails (see Troubleshooting). When the checks pas
 2. prints `Installed <name> (<names>), expires <date> (<n> days), chain: <n> cert(s).`, a reminder to set
    `TLS_MODE=manual` (done in step 3), and `Previous files saved to ...`;
 3. restarts the containers labelled `viking.tls-reload=true` that mount the certificates folder
-   (`Restarting: <names>`), Identity among them; it lists the labelled ones it leaves alone. Everyone is signed out
-   now.
+   (`Restarting: <names>`), Identity among them; it lists the labelled ones it leaves alone. Everyone signed in
+   through the web host's Identity is signed out now.
 
 Within 5 minutes the renewer sees the new files, rebuilds `cert.pem`, `chain.pem` and `cert.pfx` from them with the
 cross-certificates, and restarts the same containers once more, so they load the finished files. Its log shows
@@ -166,7 +169,7 @@ back to automatic renewal before then:
 
 | The log shows | Meaning |
 |---|---|
-| `[viking-certs] Published <name> to /certs/<name> (notAfter=...).` and `Restarting <container> ...` lines | The renewal worked and replaced your certificate; everyone is signed out again. Push it (step 6). |
+| `[viking-certs] Published <name> to /certs/<name> (notAfter=...).` and `Restarting <container> ...` lines | The renewal worked and replaced your certificate; the web host's Identity signs its users out again. Push it (step 6). |
 | `[viking-certs] certbot failed; ...`, then `Keeping the published certificate (issued <date>); the lineage's is older (<date>).` | The renewal still fails; your certificate stays. Fix the cause, or set `TLS_MODE=manual` again (step 3). |
 | `Keeping the published certificate ...` without a failure | The renewer's own certificate is not due yet; it renews, and replaces yours, when it is. |
 
@@ -186,6 +189,6 @@ back to automatic renewal before then:
 
 | What you see later | Cause | Fix |
 |---|---|---|
-| A renewal replaced the certificate, and signed everyone out, at an hour you did not choose | The renewer still ran in `letsencrypt` or `acme-eab` mode: a `TLS_MODE` line in `viking-certs.run.env` won, or step 3's restart was skipped. | Push the new certificate (step 6); it is valid. Do step 3 next time. |
+| A renewal replaced the certificate, and signed out the web host's Identity users, at an hour you did not choose | The renewer still ran in `letsencrypt` or `acme-eab` mode: a `TLS_MODE` line in `viking-certs.run.env` won, or step 3's restart was skipped. | Push the new certificate (step 6); it is valid. Do step 3 next time. |
 | `[viking-certs] manual mode: waiting for /certs/<name>/fullchain.pem and privkey.pem (stack.ps1 certs manual).` | `TLS_CERT_NAME` differs between `host.env` and the renewer's run env, so they look at different folders. | Make them the same. |
 | `[viking-certs] openssl could not write cert.pfx (does privkey.pem match fullchain.pem?).` | The folder holds a key and certificate that don't match (a half-finished copy). | Install again with `certs manual`, which checks the pair. |
