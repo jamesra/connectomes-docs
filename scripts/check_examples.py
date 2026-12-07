@@ -22,7 +22,10 @@ Every page under ``source/`` except ``reference/viking/`` (pulled from the Vikin
     actions, ``certs``/``secrets`` sub-actions, parameter names, ``ValidateSet`` values, ``-Target`` keys of
     ``host/example.targets.psd1``); ``TEM*`` (nornir-buildmanager ``scripts/TEM*.sh`` exists, its options are
     nornir-build global options or ``Pipelines.xml`` arguments, ``-start-at``/``-stop-after`` steps are in the
-    script's chain); any ``*.ps1`` (found by name in connectomes-deploy, nornir-docker, nornir-buildmanager, Viking
+    script's chain); ``nornir-build`` (each ``--then`` segment's pipeline is in ``Pipelines.xml`` or is a build.py
+    command such as ``help``; options before the first pipeline are build.py root options, the others are that
+    pipeline's ``Arguments`` or the file-level ones, matched exactly although argparse would accept a prefix;
+    ``-start-at``/``-stop-after`` steps are in the chain; ``help <Pipeline>`` names a pipeline); any ``*.ps1`` (found by name in connectomes-deploy, nornir-docker, nornir-buildmanager, Viking
     dev and Sam2Trainer master, the repos the page's ``sources:`` name first; parameters and ``ValidateSet`` values from its ``param()``
     block, ``-WhatIf`` needs ``SupportsShouldProcess``; parameters ``stack.ps1 <stack> model`` forwards are checked against
     the stack's ``ModelScript``); any ``*.sh`` (found by name, ``--flags`` appear in it);
@@ -52,6 +55,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import venv
+import xml.etree.ElementTree as ElementTree
 from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
@@ -452,16 +456,97 @@ def check_tem(where: str, cmd: str, args: list[str], rep: Report):
             continue
         rep.ok(where, f"{cmd} {a}", "exists")
         if a in ("-start-at", "-stop-after") and i + 1 < len(args):
-            step = args[i + 1]
-            m = re.match(r"^(\w+?)(?:#(\d+))?$", step)
-            if step.isdigit() or not chain:
+            check_step(where, cmd, a, args[i + 1], chain, rep)
+
+
+def check_step(where: str, cmd: str, opt: str, step: str, chain: list[str], rep: Report):
+    """``-start-at``/``-stop-after`` STEP: a 1-based number, Name#k, or a Name the chain has once (names ignore case)."""
+    if placeholder(step) or not chain:
+        return
+    m = re.match(r"^(\w+?)(?:#(\d+))?$", step)
+    if step.isdigit():
+        good = 1 <= int(step) <= len(chain)
+    elif m:
+        count, k = [c.lower() for c in chain].count(m[1].lower()), int(m[2] or 0)
+        good = count > 0 and (1 <= k <= count if m[2] else count == 1)
+    else:
+        good = False
+    (rep.ok(where, f"{cmd} {opt} {step}", "exists") if good
+     else rep.fail(where, f"{cmd} {opt} {step}: not a step of the chain {chain}"))
+
+
+@cache
+def nornir_build_model():
+    """nornir-build's commands and options, from build.py and Pipelines.xml (as build.py builds its parsers)."""
+    build = need("buildmanager", "nornir_buildmanager/build.py")
+    xml = ElementTree.fromstring(need("buildmanager", "nornir_buildmanager/config/Pipelines.xml").lstrip("﻿"))
+
+    def flags(elem) -> set[str]:  # an Argument's flag attribute is a comma-separated list
+        return {f.strip() for a in elem.findall("Arguments/Argument") for f in a.get("flag", "").split(",")
+                if f.strip().startswith("-")}
+
+    def frozen(name: str) -> set[str]:
+        return set(re.findall(r"'(-[\w-]+)'", re.search(rf"{name}\s*=\s*frozenset\(\{{([^}}]*)\}}\)", build)[1]))
+
+    pipelines = {p.get("Name"): flags(p) | flags(xml) for p in xml.findall("Pipeline")}  # file-level Arguments: all
+    utilities = set(re.findall(r"'(\w+)'", re.search(r"commands = \[([^\]]*)\]", build)[1]))  # help, RecoverLinks, ...
+    util_flags = {f for call in re.findall(r"add_argument\(([^)]*)", build) for f in re.findall(r"'(-[\w-]+)'", call)}
+    return pipelines, frozen("_ROOT_FLAGS_NO_VALUE"), frozen("_ROOT_FLAGS_WITH_VALUE"), utilities, util_flags
+
+
+def check_nornir_build(where: str, args: list[str], rep: Report):
+    """``nornir-build [root options] <Pipeline> <volume> [-Option value ...] [--then <Pipeline> [-Option ...]]...``"""
+    pipelines, no_value, with_value, utilities, util_flags = nornir_build_model()
+    root, helps = no_value | with_value, {"-h", "--help"}
+    segments: list[list[str]] = [[]]
+    for a in args:
+        segments.append([]) if a == "--then" else segments[-1].append(a)
+    steps, first, i = [], segments[0], 0
+    while i < len(first) and first[i].startswith("-"):  # root options come before the pipeline name
+        a = first[i]
+        (rep.ok(where, f"nornir-build {a}", "exists") if a in root | helps
+         else rep.fail(where, f"nornir-build: {a} is not a root option (has {sorted(root)})"))
+        if a in with_value and i + 1 < len(first):
+            if a in ("-start-at", "-stop-after"):
+                steps.append((a, first[i + 1]))
+            i += 1
+        i += 1
+    segments[0] = first[i:]
+    commands = pipelines.keys() | utilities
+    if len(segments[0]) > 1 and segments[0][0] not in commands and segments[0][1] in commands:
+        segments[0][:2] = segments[0][1::-1]  # build.py also takes <volume> <Pipeline>
+    names = []
+    for seg in segments:
+        if not seg or placeholder(seg[0]):
+            continue
+        name = seg[0]
+        names.append(name)
+        if name == "help":
+            if len(seg) > 1 and not placeholder(seg[1]):
+                (rep.ok(where, f"nornir-build help {seg[1]}", "exists") if seg[1] in commands
+                 else rep.fail(where, f"nornir-build help: no pipeline '{seg[1]}' in Pipelines.xml"))
+            continue
+        if name in utilities:
+            valid = util_flags
+        elif name in pipelines:
+            valid = pipelines[name]
+        else:
+            near = [p for p in pipelines if p.lower() == name.lower()]
+            rep.fail(where, f"nornir-build: no pipeline '{name}' in Pipelines.xml" + (f" (did you mean {near[0]}?)"
+                                                                                       if near else ""))
+            continue
+        rep.ok(where, f"nornir-build {name}", "exists")
+        for a in seg[1:]:
+            if not a.startswith("-") or re.match(r"^-\d", a) or a in helps:
                 continue
-            n, k = m[1], int(m[2] or 0)
-            count = chain.count(n)
-            if count == 0 or k > count or (k == 0 and count > 1):
-                rep.fail(where, f"{cmd} {a} {step}: chain has {count} '{n}' step(s): {chain}")
+            if a in valid:
+                rep.ok(where, f"nornir-build {name} {a}", "exists")
+            elif a in root:
+                rep.fail(where, f"nornir-build {name}: {a} is a root option; it goes before the first pipeline name")
             else:
-                rep.ok(where, f"{cmd} {a} {step}", "exists")
+                rep.fail(where, f"nornir-build {name}: no option {a} (has {sorted(valid)})")
+    for opt, step in steps:
+        check_step(where, "nornir-build", opt, step, names, rep)
 
 
 def find_script(name: str, hint: str) -> tuple[str, str] | None:
@@ -590,6 +675,8 @@ def check_command(where: str, cmd: str, rep: Report, inline: bool = False) -> bo
         check_stack(where, toks[1:], rep)
     elif re.match(r"^TEM[A-Z]\w*$", base):
         check_tem(where, base, toks[1:], rep)
+    elif base == "nornir-build":
+        check_nornir_build(where, toks[1:], rep)
     elif base.endswith((".ps1", ".sh")) and not placeholder(base):
         check_script(where, head, toks[1:], rep)
     elif base == "git" and len(toks) > 1 and toks[1] == "clone":
@@ -624,7 +711,7 @@ def logical_lines(body: list[str]) -> list[str]:
 
 
 INLINE = re.compile(r"(?<!`)`([^`\n]+)`(?!`)")
-INLINE_HEADS = re.compile(r"^(?:pwsh\s+(?:-File\s+)?)?(?:\S*[\\/])?(stack(?:\.ps1)?\s|TEM[A-Z]\w*\s|[\w.-]+\.(?:ps1|sh)\b)")
+INLINE_HEADS = re.compile(r"^(?:pwsh\s+(?:-File\s+)?)?(?:\S*[\\/])?(stack(?:\.ps1)?\s|TEM[A-Z]\w*\s|nornir-build\s+(?:[-A-Z<]|help\s)|[\w.-]+\.(?:ps1|sh)\b)")
 
 
 def page_repos(text: str) -> list[str]:
