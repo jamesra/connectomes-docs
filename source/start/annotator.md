@@ -213,6 +213,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   small pieces holding both halves of one synapse, found by a read-only script, and Change Parent for the wrong half.
 - [Record a cell's class when the soma is outside the volume or the class is uncertain](../how-to/record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md):
   a label that says only what you know, the doubt mark, the evidence in the notes, and how analyses treat `?` labels.
+- [Settle a doubtful cell and relabel it](../how-to/settle-a-doubtful-cell-and-relabel-it.md): list a volume's
+  doubt-marked labels, decide each from the tissue, relabel and keep the old label with the evidence in the notes.
+- [Merge a fragment into its cell](../how-to/merge-a-fragment-into-its-cell.md): check that it is the same process,
+  its links and its children, prepare and merge it, then link and check the cell.
 - [Find circles larger than their membrane](../how-to/find-circles-larger-than-their-membrane.md): a read-only
   script that lists circles reaching into a neighbour, and how to fix each.
 - [Check a cell's volume positions are current before an analysis](../how-to/check-a-cells-volume-positions-are-current-before-an-analysis.md):
