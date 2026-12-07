@@ -132,3 +132,7 @@ in the programmer shell, reverted.
   text over images, transparent colours, both colour schemes, the theme colours.
 - [Run the site's accessibility check](../how-to/run-the-sites-accessibility-check-and-read-its-output.md): what each
   pa11y error means and how to fix it.
+- [Check a page with the keyboard and a screen reader](../how-to/check-a-page-with-the-keyboard-and-a-screen-reader.md):
+  focus order, skip link, diagrams, movies and tables with NVDA or Narrator.
+- [Write alt text and a text version for a tissue figure](../how-to/write-alt-text-and-a-text-version-for-a-tissue-figure.md):
+  volume, section, scale and what is marked, and when the numbers go in a text version.
