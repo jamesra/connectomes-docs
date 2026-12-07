@@ -14,7 +14,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/Properties/Settings.LocationLinks.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/Properties/Settings.Segmentation.cs (UpgradeFromPreviousVersionIfNeeded, ResolveAutoPolygonizeMinRadiusNanometers)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/App.config
-  - Viking-Net4.8:Clients/Viking/WebAnnotation/Global.cs (AnnotationSettings, AnnotationSettings.ResetToDefaults, UserSettingsUri)
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/Global.cs (AnnotationSettings, UserSettingsUri)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs (dialog open, ApplyLiveSettings, SaveSettingsFromViewModel)
   - Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/AnnotationPreferencesDialogViewModel.cs
   - Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/AnnotationPreferencesDialog.xaml
@@ -75,7 +75,7 @@ viewer preference, read `TextureLoadingWindow` the same way.
 
    `VikingCore.csproj` runs `SettingsSingleFileGenerator` on `Settings.settings`, so saving that file in Visual Studio
    rewrites `Settings.Designer.cs`; keep the two in step either way. Leave `app.config` alone unless the setting is
-   a section number overlay or PID setting, which the tests also compare there (step 7).
+   a section number overlay or PID setting, which the tests also compare there (step 6).
 
 2. **Read and save it in one place.** Annotation settings go through `Global.AnnotationSettings`
    (`Clients/Viking/WebAnnotation/Global.cs`): a static property that clamps the value, sets
@@ -113,11 +113,7 @@ viewer preference, read `TextureLoadingWindow` the same way.
    A live preview must also undo itself: Cancel and Reset raise `PropertyChanged` with an empty name, and the preview
    handlers treat that as "every property".
 
-6. **Keep `Global.AnnotationSettings.ResetToDefaults` in step** (annotation settings only). It holds a second list of
-   defaults. No caller of it was found at `Net4.8` `0080cf71f` and no test checks it, so a stale value there goes
-   unnoticed.
-
-7. **Write the setting's own tests and run the guards.** Pin the default, Cancel, Reset and any clamping in a test
+6. **Write the setting's own tests and run the guards.** Pin the default, Cancel, Reset and any clamping in a test
    like `AnnotationPreferencesBarrelButtonTests` ([Write a Viking client unit test](write-a-viking-client-unit-test.md)).
    Then run the guard tests; what each enforces and its failure messages are in
    [Viking repository checks in the client tests](../reference/viking-repository-checks-in-the-client-tests.md) (sections on viewer and annotation preferences):
@@ -128,7 +124,7 @@ viewer preference, read `TextureLoadingWindow` the same way.
    dotnet test Clients/Viking/WebAnnotationTests/WebAnnotationTests.csproj --filter "FullyQualifiedName~AnnotationPreferences"
    ```
 
-8. **Tell users.** Add a bullet to `VikingChangelog.md` ([The Viking user changelog](../reference/the-viking-user-changelog.md))
+7. **Tell users.** Add a bullet to `VikingChangelog.md` ([The Viking user changelog](../reference/the-viking-user-changelog.md))
    and a row to [Viewer and Annotation Preferences](../reference/viewer-and-annotation-preferences.md) with the
    default, the range and what it changes.
 
@@ -136,7 +132,7 @@ viewer preference, read `TextureLoadingWindow` the same way.
 
 The `DefaultSettingValue` attribute is the value of every user who never saved that setting, so changing it changes
 their Viking at the next update. Ask the Viking maintainer before changing one. Change the attribute, the `Default...` constant or
-`ResetToDefaults` line, `Global.AnnotationSettings.ResetToDefaults`, and (overlay and PID settings) `app.config` and
+`ResetToDefaults` line, and (overlay and PID settings) `app.config` and
 `Settings.settings` in one commit.
 
 Users who saved the old default keep it. To move them too, migrate the stored value once on start, as

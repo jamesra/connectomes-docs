@@ -122,6 +122,7 @@ examples below are on `Net4.8`.
    | 32-bit test host, no graphics device, unprimed local data | `Assert.Inconclusive` | `WinMsgInputWordTests` |
    | The code returns the wrong value | fail | every ordinary assert |
    | A search found nothing to check | fail | `Setting not compared: <name>` in `AnnotationPreferencesResetToDefaultsTests` |
+   | The fixture no longer reaches the case the test is about | fail | `PolygonHoleFillTests`: `Catmull–Rom smoothing no longer expands the hole on this fixture; ...` (`Net4.8`) |
 
 10. **Tag tests that need a live service** with `[TestCategory("IntegrationTest")]`. Only `AnnotationVizLibTests` and
     `WebAnnotationModelTest` skip that category by default, through this line in the project file; add it to any

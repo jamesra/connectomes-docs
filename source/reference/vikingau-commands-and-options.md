@@ -12,6 +12,7 @@ sources:
   - "Viking-Net4.8:Clients/VikingAU/Program.cs (no verbs, WCF credentials, calls Volume.Initialize from commit 0080cf71f)"
   - "Viking commit 6ced64741 and Viking-Net4.8 commit 0080cf71f (-s reads every comma-separated chunk; exit code 2 on failed updates)"
   - "Viking commit 648480642 and Viking-Net4.8 commit e5ee3bda0 (-c/-o removed, -m help, Endpoint line break)"
+  - "Viking commit 158f4eb3c and Viking-Net4.8 commit bb073a727 (an unreadable -s chunk stops the run; Could not map and invalid count toward exit code 2)"
   - "VikingAU.exe --help, <verb> --help and --version: Viking dev build 26b60e80f (2026-12-06) and Viking-Net4.8 build 5c8fd9c5f, run 2026-12-06"
 ---
 
@@ -94,9 +95,12 @@ pixel. What the stored position is for: [Annotation data model](../explanation/a
 
 **`-s` reads every comma-separated chunk** (`dev` commit 6ced64741, `Net4.8` commit 0080cf71f). Older builds used
 only the first range of a list such as `1-100,250` and ignored the rest without a warning. A chunk that is neither a
-number nor a range is skipped without a message, and **when no chunk is readable, every section is processed**, as
-if `-s` were left out: check the `-s` text before a write. Numbers the volume has no section for are skipped
-without a message. Leave `-s` out to process every section.
+number nor a range stops the run before any section is processed, with
+`ArgumentException: -s: "<chunk>" is not a section number or range (example: -s 1-100,250)` and a nonzero exit code
+(`dev` commit 158f4eb3c, `Net4.8` commit bb073a727). Empty chunks (`1,,2`) are skipped. Builds before those commits
+skipped an unreadable chunk without a message, and when no chunk was readable they processed every section, as if
+`-s` were left out. Numbers the volume has no section for are skipped without a message. Leave `-s` out to process
+every section.
 
 **`-m` / `--translate` is dangerous.** It reads a JSON file of per-section X and Y offsets. On each listed section,
 every location last modified before a cutoff date (per section, else the file's default, else the file's own
@@ -129,7 +133,7 @@ In order:
 | `Unable to repair type for Location <id>` | Type and shape disagree and there is no rule for it. |
 | `Location <id>: the repaired shape could not be saved: <message>` | A type repair failed; the location is unchanged. |
 | `Location <id> was not translated: <reason>` | With `-m`: the location lies partly outside the area the transform maps. |
-| `<n> location or section updates failed; exit code 2.` | Last line when any `could not be updated` or `Failed to apply updates` line was printed. |
+| `<n> location or section updates failed; exit code 2.` | Last line when any `could not be updated` or `Failed to apply updates` line was printed, and (from `dev` commit 158f4eb3c, `Net4.8` commit bb073a727) any `Could not map location ID` or `Location <id> invalid` line. |
 
 What to do about each: {ref}`Refresh volume positions headless with VikingAU, "Read the log" <vikingau-read-the-log>`.
 
@@ -188,6 +192,7 @@ clipped, `Wrote <dropped log>`. How to read the report:
 | `Volume element not found in XML`, `Volume name not found in XML` | The address does not serve a VikingXML. | Crash |
 | `No mapping found for section <n>` | The default group has no transform for that section, or its `.stos` failed to load. Sections already saved stay saved. | Crash |
 | `Translation file not found <path>` | `-m` names a missing file. | Crash |
+| `ArgumentException: -s: "<chunk>" is not a section number or range (example: -s 1-100,250)` | A `-s` chunk is neither a number nor a range (`dev` commit 158f4eb3c, `Net4.8` commit bb073a727). It appears after sign-in and the structure preload, before any section is processed. | Crash |
 
 "Crash" is an unhandled .NET exception: a stack trace and a nonzero exit code other than 1.
 
@@ -197,9 +202,9 @@ clipped, `Wrote <dropped log>`. How to read the report:
 
 | Code | `update-positions` | `remap-to-tiles` | `remap-from-tiles` |
 |---|---|---|---|
-| 0 | The run finished with no failed update. `Could not map location ID` and `Location <id> invalid` lines don't change the code: search the output for them. | The file was written. | Saved (or dry run done), and every delete worked. |
+| 0 | The run finished with no failed update. | The file was written. | Saved (or dry run done), and every delete worked. |
 | 1 | Bad options, or sign-in failed. | Bad options, or sign-in failed. | Bad options, sign-in failed, a bad input file, the save failed (`SAVE FAILED` in the report), or a delete failed. |
-| 2 | The run finished, but a section's save failed (`Failed to apply updates`) or a location threw a mapping error (`could not be updated`). From `dev` commit 6ced64741 and `Net4.8` commit 0080cf71f; older builds exit 0. | | |
+| 2 | The run finished, but a section's save failed (`Failed to apply updates`) or a location was not saved (`could not be updated`, `Could not map location ID`, `Location <id> invalid`). From `dev` commit 6ced64741 and `Net4.8` commit 0080cf71f; older builds exit 0. `Could not map` and `invalid` count from `dev` commit 158f4eb3c and `Net4.8` commit bb073a727; before them those lines left the code at 0. | | |
 | Other | Crash (see above). | Crash. | Crash. |
 
 `--help`, `help <verb>` and `--version` exit with 0.

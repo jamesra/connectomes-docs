@@ -10,6 +10,7 @@ sources:
   - "Viking commit 1092c08f4 (VikingAU loads sections and .stos before update-positions)"
   - "Viking-Net4.8:Clients/VikingAU/Program.cs (no verbs, WCF, calls Volume.Initialize from commit 0080cf71f)"
   - "Viking commit 6ced64741 and Viking-Net4.8 commit 0080cf71f (-s reads every chunk; exit code 2 on failed updates)"
+  - "Viking commit 158f4eb3c and Viking-Net4.8 commit bb073a727 (an unreadable -s chunk stops the run; Could not map and invalid count toward exit code 2)"
   - "VikingAU.exe --help and update-positions --help, Viking dev build of 2026-12-06"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (VolumeToEndpoint Endpoint is the WCF .svc address, checked 2026-12-06)"
   - "media/scripts/volume_frame_check.py (the acceptance test)"
@@ -112,9 +113,10 @@ Then check that section (step 6) before you go on.
 ## 5. Refresh the rest (writes)
 
 `-s` takes sections and ranges, comma-separated (`-s 120`, `-s 100-180`, `-s 1-100,250`). Builds before `dev`
-commit 6ced64741 (`Net4.8` 0080cf71f) cut a list to its first range without a warning. A chunk that is not a number
-or range is skipped, and if none is readable every section is processed ({ref}`details <vikingau-update-positions>`).
-For example:
+commit 6ced64741 (`Net4.8` 0080cf71f) cut a list to its first range without a warning. From `dev` commit 158f4eb3c
+(`Net4.8` bb073a727) a chunk that is not a number or range stops the run before any section is processed; older
+builds skipped it, and processed every section when no chunk was readable, so check the `-s` text before running
+one of those ({ref}`details <vikingau-update-positions>`). For example:
 
 ```powershell
 & $au update-positions -v <VikingXML address> -u <user> -p <password> -s 100-180 *>&1 | Tee-Object update-positions-100-180.log
@@ -134,9 +136,9 @@ The password is given on the command line, so it lands in the shell history. Cle
 
 ### Read the log
 
-The run exits with code 2 when a section's save failed or a location threw a mapping error (`dev` commit
-6ced64741, `Net4.8` 0080cf71f; older builds exit 0). `Could not map` and `invalid` lines leave the code at 0, so
-search the log either way:
+The run exits with code 2 when a section's save failed or a location was not saved (`dev` commit 6ced64741,
+`Net4.8` 0080cf71f; older builds exit 0). `Could not map` and `invalid` lines count from `dev` commit 158f4eb3c
+(`Net4.8` bb073a727). The code says only that something failed, so search the log for what:
 
 ```powershell
 Select-String -Path update-positions-*.log -Pattern 'Failed to apply|could not be updated|Could not map|invalid|Unable to repair|Repaired Type|faulted'
@@ -177,4 +179,5 @@ number was in a range you ran and that its log line is there.
 | No `Loaded <n> sections.` line and no `Section` lines | A `Net4.8` VikingAU from before commit 0080cf71f was used. | Build from `dev` (step 1), or from `Net4.8` at or after that commit for a WCF volume. |
 | `Loaded <n> sections.` but no `Section` lines | `-s` named sections the volume does not have. | Check the numbers. |
 | `ERROR: Unable to parse command line arguments.` | A misspelt option, or `-v` missing. | `update-positions --help`. |
+| `ArgumentException: -s: "<chunk>" is not a section number or range (example: -s 1-100,250)` and the run stops | A `-s` chunk is neither a number nor a range, for example `-s 120a`. Nothing was saved. | Fix the `-s` text: numbers and ranges separated by commas. |
 | A section's locations still show under `none` after a clean run | Viking or VikingAU used an old cached `.stos` after a rollback. | [Roll back a SliceToVolume1 rebuild](roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md), step 3. |

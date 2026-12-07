@@ -9,7 +9,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/Properties/Settings.Designer.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/Properties/Settings.LocationLinks.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/Properties/Settings.Segmentation.cs
-  - Viking-Net4.8:Clients/Viking/WebAnnotation/Global.cs (AnnotationSettings, ResetToDefaults)
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/Global.cs (AnnotationSettings)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (NumSectionsInMemory)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs (Annotation Preferences menu item)
   - Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/AnnotationPreferencesDialog.xaml

@@ -24,7 +24,7 @@ messages Viking shows before it reaches a server are in [Viking error messages](
 
 | Where | What it holds |
 |---|---|
-| Viking's status line | `Segment failed: <reason>`. For a timeout, a limit or a model mismatch, `<reason>` is a sentence followed by the server's detail in brackets; for any other status it is `Status(StatusCode="<code>", Detail="<detail>")`. |
+| Viking's status line | `Segment failed: <reason>`. For a timeout, a limit or a model mismatch, `<reason>` is a sentence followed by the server's detail in brackets; for another `FailedPrecondition` it is a sentence followed by `: <detail>` (table below); for any other status it is `Status(StatusCode="<code>", Detail="<detail>")`. |
 | Viking's **Seg** status-bar chip | `Seg Error`, red, when the server failed (not for `FailedPrecondition`, `NotFound` or a cancelled call). Its tooltip: `The segmentation service is not working: <reason>` and `Viking tries again with the next request.` |
 | `%TEMP%\viking-seg-diag.log` on the annotator's computer | `<method> req=<id> <code>: <detail>` for each failure ([Viking's local files](vikings-local-files.md)). |
 | Server log (`stack.ps1 viking-segmentation logs -Target compute`) | Lines starting `SegmentTiles req=<id>`, `Request refused: ...`, `NO_MATCHING_MASK: ...`, `SegmentLocation context=<id> refused: ...`. The `req=<id>` matches the client log. |
@@ -40,13 +40,16 @@ before any restart.
 | `DeadlineExceeded` | `the segmentation request timed out; try again (<detail>)` | Yes |
 | `ResourceExhausted` | `the segmentation server is busy or the request was over a limit; try again in a moment (<detail>)` | Yes |
 | `FailedPrecondition`, detail starts `NO_MATCHING_MASK` | `NO_MATCHING_MASK <detail>` | No |
-| `FailedPrecondition`, any other detail | `the segmentation server is serving a different model than this request was built for; try again (<detail>)`; Viking also forgets the server's model and asks again | No |
+| `FailedPrecondition`, detail starts `MODEL_MISMATCH` or `This server serves model` | `the segmentation server is serving a different model than this request was built for; try again (<detail>)`; Viking also forgets the server's model and asks again | No |
+| `FailedPrecondition`, any other detail | `the segmentation server cannot do this request: <detail>`; Viking also forgets the server's model and asks again | No |
 | Anything else | `Status(StatusCode="<code>", Detail="<detail>")` | Yes, except `NotFound` and `Cancelled` |
 
 ```{note}
-Viking calls every `FailedPrecondition` other than `NO_MATCHING_MASK` a model mismatch. The server also uses
-`FailedPrecondition` for an unreadable VikingXML, a missing OData root, a section without a tileset and a missing
-result cache (table below). Read the detail in brackets, not the sentence before it.
+The two `FailedPrecondition` rows above apply from [Viking 1.2.157](../how-to/install-viking.md#viking-versions)
+(`Net4.8` `6fed74ef4`, `dev` `e0bcde4bd`). Earlier versions call every `FailedPrecondition` other than
+`NO_MATCHING_MASK` a model mismatch, although the server also uses it for an unreadable VikingXML, a missing OData
+root, a section without a tileset and a missing result cache (table below); there, read the detail in brackets, not
+the sentence before it.
 ```
 
 ## The prompt found nothing
@@ -98,6 +101,9 @@ These come from `SegmentLocation` (the gallery and location-based requests), whi
 | `Unimplemented`: `This server has no prompt provider for SegmentLocation.` | The model serves tile requests only. | Point the gallery at a server with a prompt provider. |
 
 ## Model mismatch (`FailedPrecondition`)
+
+Viking recognizes these by the start of the detail: `This server serves model` today, and `MODEL_MISMATCH` once the
+server adds that prefix.
 
 | Detail | Cause | Fix |
 |---|---|---|

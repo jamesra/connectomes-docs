@@ -109,5 +109,6 @@ When the current service has failed, the dialog opens with a red line at the top
 | Status bar **Seg Error** | The last request failed. Point at **Seg** for the reason. | Click **Seg** and choose another service, or try again. |
 | `the segmentation request timed out; try again` | The server gave up waiting for image tiles. | Try again; pick a less busy service. |
 | `the segmentation server is busy or the request was over a limit; try again in a moment` | The server is at its limit. | Wait, or pick a less busy service. |
-| `the segmentation server is serving a different model than this request was built for; try again` | The server's model changed while you worked. | Try again. |
+| `the segmentation server is serving a different model than this request was built for; try again` | The server's model changed while you worked. Before [Viking 1.2.157](install-viking.md#viking-versions) this also showed for other server refusals; read the text in brackets. | Try again. |
+| `the segmentation server cannot do this request: <server detail>` (from Viking 1.2.157) | The server cannot read this volume or section (for example, a section with no images). | Try another section; if it repeats, report the server detail ([Segmentation server error messages](../reference/segmentation-server-error-messages.md)). |
 | `No segmentation service is selected.` | **Seg Off**. | Click **Seg** and choose a service. |
