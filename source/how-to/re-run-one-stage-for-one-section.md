@@ -114,7 +114,6 @@ Annotators who opened the volume before have the old images cached:
 | `Buildscript: error: unrecognized arguments: -Sections 696` | A step that covers the whole volume (`CreateVikingXML`, `MosaicReport`, and `TEMAlign`'s pair and volume steps) was given `-Sections`. | Remove `-Sections` from that step. Nothing ran: every step is checked first. |
 | `Buildscript: error: unknown pipeline in chain segment: Asemble` | A typo in a step name. | Copy the name from the script. |
 | The run ends at once with exit 0, and step 3 lists nothing | No section has the number you gave. | `ls "$VOL/TEM"`: section folders are four-digit numbers (`0696`); pass the number (`696`). |
-| `Input Transform was created after the existing optimized tileset` for your section on each later run, also without a change | `AssembleTiles` compares file times, not contents. After the section's `Grid` mosaic was rebuilt, it rebuilds the section's Viking tiles on later runs too. | Nothing: it costs time only, and the tiles come out the same. |
 | Other sections are listed in step 3 | A step without `-Sections` ran over the whole volume. | Check every step of the command for its `-Sections`. |
 
 ## Less common

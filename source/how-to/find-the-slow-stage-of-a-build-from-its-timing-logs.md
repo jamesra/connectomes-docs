@@ -109,6 +109,8 @@ LinearBlendStosGroup                  1159.5 s
 ```
 
 A pair is written `control <- mapped`; `785 <- 786, 787` is one control section with two sections registered to it.
+This day included a re-align that replaced every pair's transform, so `AssembleStosOverlays` re-rendered every
+pair once; on a re-run with unchanged pairs it renders nothing.
 
 ## 3. Act on it
 
@@ -117,8 +119,8 @@ A pair is written `control <- mapped`; `785 <- 786, 787` is one control section 
 | `StosGridRefine` | Refines a section pair on a grid (`RefineSectionAlignment`). | Build on a host with a GPU, in the `nornir:cupy` image ([Run the build appliance](run-the-build-appliance.md)). Memory and workers: [Size a build host's memory and concurrency](size-a-build-hosts-memory-and-concurrency.md). |
 | One pair many times the median | That pair took far longer than the others. | Look at its overlay before trusting it: [Find bad section pairs](find-bad-section-pairs.md). |
 | `StosBruteAll` | The brute-force search of the block's pairs (`AlignSections`); one record for the whole block, not per pair. | [Run brute-force registration on GPU workers](run-brute-force-registration-on-gpu-workers.md); [Narrow the brute-force search with -AngleRange and -NoFlipCheck](narrow-the-brute-force-search-with-anglerange-and-noflipcheck.md). |
-| `AssembleStosOverlays` | The overlay and difference images of every pair, for checking; `TEMAlign` makes them twice. | Nothing to tune; it is one record for the whole block. |
-| `AssembleTilesetNumpy`, `BuildTilesetPyramid`, `AssembleTransform` | The Viking tiles and assembled images of a section. | The same section slow on every run: [Re-run one stage for one section](re-run-one-stage-for-one-section.md), troubleshooting. All sections slow: check the share's speed and the worker count. |
+| `AssembleStosOverlays` | The overlay and difference images of every changed pair, for checking; pairs that didn't change are skipped. | Nothing to tune: it is large only after many transforms changed, mostly writing previews to the share. |
+| `AssembleTilesetNumpy`, `BuildTilesetPyramid`, `AssembleTransform` | The Viking tiles and assembled images of a section. | One section slow: rebuild only it ([Re-run one stage for one section](re-run-one-stage-for-one-section.md)). All sections slow: check the share's speed and the worker count. |
 | A stage at almost 0 s per section | It found its output current and reused it. | Nothing. |
 
 The stage times are wall time, so other work on the same host makes them longer. The seconds in `Timing.txt` are
