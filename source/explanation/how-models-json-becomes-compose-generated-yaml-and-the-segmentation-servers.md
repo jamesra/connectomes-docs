@@ -137,7 +137,8 @@ Two things follow:
 
 - **A row without `network` follows `host.env`.** Adding or removing `VIKING_BACKEND_NETWORK` changes every such row
   from `backend` to `published` or back at the next `model`, and with it every line of the map. The containers and
-  the map change together only when you run `model` for every row and then restart the proxy.
+  the map change together only when you run `model` for every row and then reload the proxy
+  ([Reload or restart](../how-to/route-a-name-through-the-web-hosts-proxy.md#proxy-reload-or-restart)).
 - **`port` is kept for every row, and never reused.** `model` gives a new row a port one above the highest any row
   has had, from 40445, even when it is a `backend` row; it is used only when the row is `published`. The highest is
   kept as `lastPort` in `models.json`, so a removed row's port is never handed to other weights: anything that still

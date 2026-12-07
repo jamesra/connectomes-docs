@@ -15,6 +15,7 @@ sources:
   - Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (writes segmentation.map; SEGMENTATION_PROXY_MAP_DIR)
   - "Rehearsal 2026-12-07 in throwaway containers on the dev box (nginx:stable, the Viking proxy templates at c3d3320cd, a self-signed certificate for example.org): nginx -t with a good, an unterminated and a duplicate models.d line; curl with and without SNI against the default, the bare domain, an unknown name, a models.d name and a name with no upstream; the proxy's error log for each"
   - "Read-only checks from the dev box, 2026-12-07: curl to the public site with and without SNI, and curl --connect-to for an unknown name"
+  - "Reload or restart, rehearsed 2026-12-07 on the dev box, throwaway only: Viking Servers/proxy at 6e3f42e38 under docker compose on high ports (nginx:stable) with two TLS stand-ins. A models.d line switched, and a new *.map file added, then nginx -t and nginx -s reload: no failed request in a curl loop every 0.1 s; up -d --force-recreate (what stack.ps1 restart runs) failed requests. A line without ';': nginx -t and nginx -s reload both refuse with [emerg], the old map keeps serving; a restart then loops (Restarting (1)) with every name down. A template edit: not seen after a reload, seen after a restart (20-envsubst-on-templates.sh runs at start). A new certificate in /certs/<name>/: served on the next handshake for the bare domain and Identity with no reload; a stand-in with a fixed ssl_certificate path needed nginx -s reload."
 ---
 
 # Route a name through the web host's proxy
@@ -35,8 +36,27 @@ the built-in landing page are decrypted in the proxy. The full routing, and each
 [Ports and remote access](../reference/ports-and-remote-access.md). The dev box has a different proxy:
 [Add, change or remove a name on the dev box's reverse proxy](add-change-or-remove-a-name-on-the-dev-boxs-reverse-proxy.md).
 
-Every name the proxy routes stops for a few seconds when it restarts, and open connections (gRPC streams, long
-exports) are cut. Restart at a quiet time.
+(proxy-reload-or-restart)=
+
+## Reload or restart
+
+A **reload** (`stack.ps1 viking-proxy exec -- nginx -s reload`) makes nginx read its files again in the running
+container. New connections follow the new configuration at once; open connections (gRPC streams, long exports) stay
+where they are. If the files fail the test, nginx refuses the reload with the `[emerg]` line and keeps serving the
+configuration it has.
+
+A **restart** (`stack.ps1 viking-proxy restart`) recreates the container. Every name stops for a few seconds and open
+connections are cut. If the files fail the test, the container restarts again and again, and every name stays down
+until the files are fixed.
+
+| What changed | Do |
+|---|---|
+| A file in `Data/viking-proxy/models.d/` (`segmentation.map` or your own `*.map`): added, edited or deleted | `nginx -t`, then reload |
+| The shared certificate in the certificates folder | Nothing for the proxy: the Identity name and the landing page read it at each new connection. Every other name is passed through, so the service behind it presents the certificate. |
+| A key in `viking-proxy.run.env` or `host.env` (`VIKING_UPSTREAM_*`, `VIKING_HOSTNAME_*`, `PROXY_*`) | Restart, at a quiet time: the templates are filled in from these keys only when the container starts |
+| The proxy's `nginx.conf` or a template (a Viking update), or its image | Restart, at a quiet time |
+
+A reload never fills the templates in again: after a run-env change it keeps the old values without a warning.
 
 ## Choose where the route goes
 
@@ -83,8 +103,8 @@ On the web host:
    stack.ps1 viking-proxy config
    ```
 
-4. Restart the proxy. The templates are rendered when the container starts, so a run-env change needs a restart,
-   not a reload:
+4. Restart the proxy at a quiet time. The templates are rendered when the container starts, so a run-env change
+   needs a restart, not a reload ([Reload or restart](#proxy-reload-or-restart)):
 
    ```bash
    stack.ps1 viking-proxy restart
@@ -98,7 +118,8 @@ back to that service's default upstream. To refuse a name, point it at a closed 
 ## B. Add another name with a models.d file
 
 The proxy includes every `*.map` file in `Data/viking-proxy/models.d/` in its name map. The folder is mounted into
-the running container, so you can test a new file before anything restarts.
+the running container, so you can test a new file before the proxy loads it, and load it with a reload: no name
+stops.
 
 1. Write one line per name, `<name> <host:port>;`, in a file of your own (not `segmentation.map`):
 
@@ -113,15 +134,18 @@ the running container, so you can test a new file before anything restarts.
    ```
 
    It must end with `test is successful`. If not, fix or delete the file ([Troubleshooting](#troubleshooting)).
-3. Restart the proxy so it loads the map:
+3. Reload the proxy so it loads the map. Open connections are not cut
+   ([Reload or restart](#proxy-reload-or-restart)):
 
    ```bash
-   stack.ps1 viking-proxy restart
+   stack.ps1 viking-proxy exec -- nginx -s reload
    ```
+
+   It prints only a `signal process started` notice. An `[emerg]` line means nothing was loaded; fix the file.
 
 4. [Check the route](#check-a-route).
 
-To remove the name, delete its line (or the file), run `nginx -t` again and restart.
+To remove the name, delete its line (or the file), run `nginx -t` again and reload.
 
 ## C. The default upstream
 
@@ -196,6 +220,7 @@ the proxy has its own address on the VLAN (the macvlan overlay), which the host 
 | `nginx -t`: `unexpected end of file, expecting ";" or "}" in /etc/nginx/models.d/<file>.map:<line>` | A line in the file lacks its closing `;`. | End every line with `;`. |
 | `curl` prints `000 TLS connect error: error:0A000126:SSL routines::unexpected eof while reading` | The proxy took the connection but could not reach the upstream, and closed it. | Read the proxy's log (`stack.ps1 viking-proxy logs -Tail 50`); the line names the upstream. [Find the log line behind a reported failure](find-the-log-line-behind-a-failure.md) explains `connect() failed`, `upstream timed out` and `could not be resolved`. |
 | `curl` prints `000 SSL: no alternative certificate subject name matches target hostname '<name>'` | The route works, but the service's certificate does not name the host. | Get a certificate that covers the name ([Before you start](#before-you-start), step 2). |
-| The name shows the documentation site, the landing page or the IIS site instead of its service | The map does not list the name, so it took the default: a typo, or the proxy was not restarted after the change. | Step 2 of [Check a route](#check-a-route); restart the proxy. |
-| After a restart the proxy restarts again and again, and every name is down | The rendered configuration fails; `stack.ps1 viking-proxy logs -Tail 20` shows an `[emerg]` line. | Put the run-env backup back (or delete the new map file) and restart. |
+| The name shows the documentation site, the landing page or the IIS site instead of its service | The map does not list the name, so it took the default: a typo, or the proxy was not reloaded after a `models.d` change (restarted after a run-env change). | Step 2 of [Check a route](#check-a-route); then reload, or restart for a run-env key ([Reload or restart](#proxy-reload-or-restart)). |
+| `nginx -s reload` prints `[emerg] ... in /etc/nginx/models.d/<file>.map:<line>` | A `models.d` file fails the test. The proxy refused the reload and still serves the old map. | Fix the line (rows above), `nginx -t`, reload again. |
+| After a restart the proxy restarts again and again, and every name is down | The rendered configuration fails; `stack.ps1 viking-proxy logs -Tail 20` shows an `[emerg]` line. | Put the run-env backup back (or delete the new map file) and restart. A `models.d` change loaded with a reload instead never takes the proxy down. |
 | `stack.ps1 doctor`: `[viking-proxy] neither VIKING_IIS_HOST nor VIKING_UPSTREAM_DEFAULT is set: default falls back to the proxy itself and loops` | No IIS host and no default upstream. | [Section C](#c-the-default-upstream). |

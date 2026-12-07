@@ -130,10 +130,12 @@ for each row you meant to move, and it ends with
 
 ```bash
 stack.ps1 viking-proxy exec -- nginx -t
-stack.ps1 viking-proxy restart
+stack.ps1 viking-proxy exec -- nginx -s reload
 ```
 
-`nginx -t` must end with `test is successful` before you restart.
+`nginx -t` must end with `test is successful` before you reload. The proxy already joined the network in step 6, so
+a reload is enough and no name stops
+([Reload or restart](route-a-name-through-the-web-hosts-proxy.md#proxy-reload-or-restart)).
 
 (backend-check)=
 

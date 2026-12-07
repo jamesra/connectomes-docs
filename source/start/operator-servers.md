@@ -53,7 +53,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Check that the documentation site serves the latest build, and roll it back](../how-to/check-and-roll-back-the-documentation-site.md):
   a stale or bad build, the sync log, and putting an earlier build back.
 - [Route a name through the web host's proxy](../how-to/route-a-name-through-the-web-hosts-proxy.md): VIKING_UPSTREAM_*
-  keys, models.d files, the default upstream the load balancer's health checks reach; nginx -t and curl checks first.
+  keys, models.d files, the default upstream the load balancer's health checks reach; nginx -t and curl checks first;
+  reload or restart: which change needs which.
 - [Run the web host's proxy behind a TLS-terminating load balancer](../how-to/run-the-web-hosts-proxy-behind-a-tls-terminating-load-balancer.md):
   PROXY_HTTP_REDIRECT=off, what port 80 answers, the balancer's health checks.
 
@@ -191,6 +192,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   through the proxy, the Serving line, Viking's diagnostic log, the result store, and what the model_id check covers.
 - [Move a segmentation model between networks without a gap](../how-to/move-a-segmentation-model-between-networks-without-a-gap.md):
   a second row on the new network, swap host names, nginx reload, retire the old row.
+- [Compare two segmentation models on the same cells](../how-to/compare-two-segmentation-models-on-the-same-cells.md):
+  card scores of both models in the gallery, both proposals in Viking, and which model the result store holds for each cell.
 ## Back up and restore data
 
 - [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.

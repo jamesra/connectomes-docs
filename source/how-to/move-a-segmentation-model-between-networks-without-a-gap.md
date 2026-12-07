@@ -106,7 +106,7 @@ The example moves row `v7` from `published` to `backend`; other moves differ onl
    ```
 
    With `SEGMENTATION_PROXY_MAP_DIR` set it ends with `Wrote the proxy map to ... Restart viking-proxy to load it.`
-   Don't restart it yet.
+   Don't load it yet: step 7 does, with a reload instead of a restart.
 
 5. Wait until the new server is healthy and has loaded the right model. `status` must show
    `segmentation-v7b ... Up ... (healthy)`, and the log `Serving model v7 (v7.3); ...`:

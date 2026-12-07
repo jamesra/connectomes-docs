@@ -8,6 +8,7 @@ sources:
   - connectomes-deploy:stack.ps1 (model action, exec, doctor's viking-proxy upstream checks of models.d lines)
   - connectomes-deploy:docs/segmentation-host.md (More models)
   - "Rehearsal 2026-12-07 on the dev box: rebuild-and-start.ps1 at Sam2Trainer 32fc590 run against scratch Run/Data folders (no SEGMENTATION_UPSTREAM_HOST, with it, with VIKING_BACKEND_NETWORK); throwaway nginx:stable containers with the Viking proxy templates at c3d3320cd and a self-signed certificate for example.org; each generated map line loaded, nginx -t, curl through the proxy, the proxy's error log"
+  - "Reload instead of restart for a map change: rehearsal of 2026-12-07 listed on route-a-name-through-the-web-hosts-proxy.md (Viking proxy at 6e3f42e38; no failed request across nginx -s reload, a broken line refused with the old map still serving)"
 ---
 
 # Route a segmentation model from a compute host to the web host's proxy
@@ -22,7 +23,7 @@ that rehearsal. Nothing was changed on the web or compute host while writing thi
 
 `stack.ps1 viking-segmentation model` starts a model's container and writes one proxy line per model,
 `<host name> <host:port>;`. When the proxy runs on the same host, setting `SEGMENTATION_PROXY_MAP_DIR` puts the
-line straight into the proxy's `models.d` folder, and only a proxy restart is left
+line straight into the proxy's `models.d` folder, and only a proxy reload is left
 ([Segmentation deployment](../reference/viking/server/deployment/segmentation.rst)). This page is for the other case:
 the model on the compute host, the proxy on the web host. Adding the model itself (weights, manifest, Identity
 resource): [Operate the segmentation server](operate-the-segmentation-server.md). How the proxy's name map works:
@@ -66,6 +67,7 @@ back in step 4 catches it.
 
    It ends with `Proxy map: .../proxy-models.map. On the proxy host, put it in viking-proxy's models.d folder as
    segmentation.map and restart viking-proxy.` and lists every model with its network, which must be `published`.
+   A reload is enough for a map file (step 5 on the web host); the message asks for more than is needed.
 
 3. Read the files it wrote:
 
@@ -132,11 +134,14 @@ back in step 4 catches it.
 
    It must end with `test is successful`.
 
-5. Restart the proxy so it loads the map. Every name it routes stops for a few seconds:
+5. Reload the proxy so it loads the map. No name stops and open connections stay
+   ([Reload or restart](route-a-name-through-the-web-hosts-proxy.md#proxy-reload-or-restart)):
 
    ```bash
-   stack.ps1 viking-proxy restart
+   stack.ps1 viking-proxy exec -- nginx -s reload
    ```
+
+   An `[emerg]` line means the map was not loaded and the old one still serves: go back to step 4.
 
 ## Check the route
 
@@ -176,11 +181,11 @@ The routing part is below. Before you start, read
 row can re-issue the certificate, frees its port for the next row, and leaves saved addresses in annotators' Viking.
 
 1. On the compute host: `stack.ps1 viking-segmentation model -Remove v7`. The map is written again without it.
-2. On the web host: copy the map in again (step 2), `nginx -t`, restart the proxy. The name then falls to the
-   proxy's default upstream.
+2. On the web host: copy the map in again (step 2), `nginx -t`, reload the proxy (step 5). The name then falls to
+   the proxy's default upstream.
 3. Delete the model's Segmentation Service in Identity, and ask Pitt IT to remove the DNS record.
 
-To undo a map change, copy the backup back over `segmentation.map` and restart the proxy.
+To undo a map change, copy the backup back over `segmentation.map`, run `nginx -t` and reload the proxy.
 
 ## Troubleshooting
 
@@ -194,6 +199,6 @@ Messages from `curl` in [Check the route](#check-the-route), step 3, and from th
 | Same `curl` line, log: `connect() failed (111: Connection refused) while connecting to upstream` | The model's container is not running, or its port differs from the line. | `stack.ps1 viking-segmentation status` on the compute host; compare the port in `models.json` with the line. |
 | Log: `upstream timed out (110: Connection timed out) while connecting to upstream`; `doctor`: `did not answer within 3 s` | The compute host's firewall or the network drops the web host's connection. | Open the port to the web host only ([Ports and remote access](../reference/ports-and-remote-access.md)). |
 | `curl`: `SSL: no alternative certificate subject name matches target hostname` | The certificate lacks `*.segmentation.<domain>`. | Step 3 of [On the web host](#on-the-web-host), or get the name added to the manual certificate. |
-| The model's name shows the documentation site or the landing page | The name is not in the loaded map: the file was not copied, or the proxy was not restarted. | [Check the route](#check-the-route), step 1; restart the proxy. |
+| The model's name shows the documentation site or the landing page | The name is not in the loaded map: the file was not copied, or the proxy was not reloaded. | [Check the route](#check-the-route), step 1; reload the proxy (step 5 on the web host). |
 | `nginx -t`: `conflicting parameter "<name>"` | The name is in another `models.d` file too. | Keep one line per name ([Route a name through the web host's proxy](route-a-name-through-the-web-hosts-proxy.md), Troubleshooting). |
 | `model`: `Row '<prefix>': network backend needs VIKING_BACKEND_NETWORK in host.env` | The row says `"network": "backend"` on a host without the backend network. | Set the row's network to `published`. |

@@ -96,11 +96,14 @@ commands, `<root>` is the host's `NORNIR_DOCKER_USER_ROOT` ([Host layout](../ref
      nginx:stable-alpine
    ```
 
-5. Restart the proxy (it reads `models.d` at start) and the renewer (it checks at start, and adds the new name):
+5. Load the new `models.d` line in the proxy with a test and a reload (no other name stops;
+   [Reload or restart](route-a-name-through-the-web-hosts-proxy.md#proxy-reload-or-restart)), then restart the
+   renewer (it checks at start, and adds the new name):
 
    ```powershell
-   stack.ps1 restart viking-proxy
-   stack.ps1 restart viking-certs
+   stack.ps1 viking-proxy exec -- nginx -t
+   stack.ps1 viking-proxy exec -- nginx -s reload
+   stack.ps1 viking-certs restart
    ```
 
 6. Check: [step C](#c-check-the-certificate-the-server-sends).

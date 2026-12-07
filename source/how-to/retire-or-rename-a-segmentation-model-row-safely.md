@@ -53,7 +53,7 @@ recreating the other models; compose removes the old container as an orphan.
 |---|---|---|
 | The row in `models.json` | Gone. A second `-Remove` stops with `'<prefix>' is not in <path>/models.json.` | Nothing to do. |
 | The container `segmentation-<prefix>` (and `segmentation-net-<prefix>` for a `macvlan` row) | Removed. The other models keep running. | Nothing to do. |
-| `proxy-models.map` | Written without the name. With `SEGMENTATION_PROXY_MAP_DIR` set it is already in the proxy's `models.d` folder. | You: copy it to the proxy's host if the proxy runs elsewhere, then restart the proxy ([step 4](#retire-model-steps)). |
+| `proxy-models.map` | Written without the name. With `SEGMENTATION_PROXY_MAP_DIR` set it is already in the proxy's `models.d` folder. | You: copy it to the proxy's host if the proxy runs elsewhere, then reload the proxy ([step 4](#retire-model-steps)). |
 | `cert-names.names` | Written without the name. With `SEGMENTATION_CERT_NAMES_DIR` set, `TLS_MODE` not `manual` and the name not under a wildcard, `model -Remove` **stops before writing anything** and asks for `-Force`; with `-Force`, `stack.ps1` restarts `viking-certs` at once, which re-issues the certificate. | You: plan for it ([Before you start](#retire-model-before)). |
 | The name in DNS | Still there. The proxy now sends it to its default upstream (the IIS host), which presents a certificate for another name. | Your DNS owner, on request. |
 | The Segmentation Service in Identity | Still listed, with its assigned annotation contexts and grants. | You, in the management site. |
@@ -155,17 +155,18 @@ removed name until you next replace it.` A following `model v9 ...` was given a 
    ```
 
    Both counts must be `0`.
-4. Load the new map in the proxy. On this host (`SEGMENTATION_PROXY_MAP_DIR` set), `nginx -t` and restart; with the
+4. Load the new map in the proxy. On this host (`SEGMENTATION_PROXY_MAP_DIR` set), `nginx -t` and reload; with the
    proxy on the web host, copy the map there first as in
    [Route a segmentation model from a compute host to the web host's proxy](route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md),
    On the web host, steps 1, 2, 4 and 5:
 
    ```bash
    stack.ps1 viking-proxy exec -- nginx -t
-   stack.ps1 viking-proxy restart
+   stack.ps1 viking-proxy exec -- nginx -s reload
    ```
 
-   Every name the proxy routes stops for a few seconds. Copy `cert-names.names` to the web host only in the window
+   No other name stops, and open connections stay
+   ([Reload or restart](route-a-name-through-the-web-hosts-proxy.md#proxy-reload-or-restart)). Copy `cert-names.names` to the web host only in the window
    from [Before you start](#retire-model-before), step 2; a name left on the certificate does no harm.
 5. In the Identity management site, delete the model's Segmentation Service (**Resources > Segmentation Services**,
    the service, **Delete**). Viking stops offering it at the next sign-in.

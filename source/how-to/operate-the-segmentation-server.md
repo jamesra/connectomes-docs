@@ -111,12 +111,15 @@ You need the exported weights `<name>.pt` and their `<name>.model.json`
    The re-issue may sign users out. List the wildcard, or go ahead with `-Force` in a
    [maintenance window](plan-a-maintenance-window.md)
    ([When the certificate names change](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md#models-json-certificate)).
-3. A new name needs a DNS record (`*.segmentation.<domain>` covers every prefix) and a certificate that covers it.
+3. A new name needs a DNS record of its own (there is no wildcard record) and a certificate that covers it
+   (`*.segmentation.<domain>` in `TLS_HOSTNAMES` covers every prefix).
    When the proxy runs on another host, copy the proxy map it reports there as described in
-   [Segmentation deployment](../reference/viking/server/deployment/segmentation.rst), then:
+   [Segmentation deployment](../reference/viking/server/deployment/segmentation.rst), then load it without stopping
+   the other names ([Reload or restart](route-a-name-through-the-web-hosts-proxy.md#proxy-reload-or-restart)):
 
    ```powershell
-   stack.ps1 viking-proxy restart -Target web
+   stack.ps1 viking-proxy exec -Target web -- nginx -t
+   stack.ps1 viking-proxy exec -Target web -- nginx -s reload
    ```
 
 4. Check it as in [Check the servers](#check-the-servers), with `-Service segmentation-v7`. The `Serving ...` line
