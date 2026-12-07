@@ -81,6 +81,9 @@ Sam2Trainer repository; the proxy routes those names to port 8442 on the web hos
 | `deploy` | `viking-iis` only: runs Viking's IIS deploy script (`up` and `rebuild` are aliases) | not supported |
 | `model` | Stacks with a models table (`viking-segmentation`): `model <prefix> <file>` adds or changes a row of `Run/<stack>/models.json` and starts that server; `model <prefix>` recreates it; `model` alone recreates every row; `model -Remove <prefix>` deletes it. | not supported |
 
+Before `restart`, `rebuild` and `down`, a compose stack's console logs are saved to
+`Logs/<stack>/<stack>-before-<action>-<time>.log` (the newest 20 are kept), from connectomes-deploy `1497a50`.
+
 - `-Service` defaults to the registry's `DefaultService`.
 - `up`, `restart`, `rebuild` and `config` first check the stack's required keys and secret files, and stop with the
   list of what is missing.

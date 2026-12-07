@@ -31,8 +31,10 @@ a step says "on the host"; options are in [stack.ps1 commands](../reference/stac
 
 ```{important}
 `stack.ps1 <stack> restart` recreates the container (`compose up --force-recreate`), and so do `rebuild`, `down`
-and an `up` that picks up a new image or setting. A recreated container starts with an empty console log. Save the
-log (step 3) before you restart anything.
+and an `up` that picks up a new image or setting. A recreated container starts with an empty console log. From
+connectomes-deploy `1497a50`, `restart`, `rebuild` and `down` first save the compose stack's console log to
+`Logs/<stack>/<stack>-before-<action>-<time>.log` (newest 20 kept); an `up` does not. Save the log (step 3) before
+anything else that recreates a container.
 ```
 
 ## 1. Get the facts from the person who saw it
