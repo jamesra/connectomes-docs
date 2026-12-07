@@ -137,6 +137,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   junction halves that sit away from their cell or on another cell, across all your cells, and how to move them.
 - [Link the pieces a merge left apart](../how-to/link-the-pieces-a-merge-left-apart.md): find each cell's unlinked
   pieces and the shortest links that join them.
+- [Find two cells traced through one profile](../how-to/find-two-cells-traced-through-one-profile.md): a script
+  that finds where locations of two cells cover the same area of a section, on your cells or the whole volume.
+- [Find where a trace left its cell](../how-to/find-where-a-trace-left-its-cell.md): a script that lists links
+  whose locations jump sideways farther than the cell's own radius, and the cell they land in.
 ## Work with others
 
 - [Pick a cell to trace and hand it on](../how-to/pick-a-cell-and-hand-it-on.md): check it is free, claim it, leave
