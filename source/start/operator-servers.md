@@ -122,6 +122,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [What the services see as the client address](../explanation/what-the-services-see-as-the-client-address.md):
   behind the balancer and proxy; what that means for logs, rate limits and Identity's records.
 
+- [How one certificate reaches every host](../explanation/how-one-certificate-reaches-every-host.md): viking-certs,
+  names.d, certs push to the compute and IIS hosts, and when each service reloads.
+- [Switch the web host between Let's Encrypt and ACME-EAB](../how-to/switch-the-web-host-between-lets-encrypt-and-acme-eab.md):
+  one sign-out at a time you choose; rehearse with Pebble first.
 ## Segmentation and section correction
 
 - [Operate the segmentation server](../how-to/operate-the-segmentation-server.md): run the models Viking calls.

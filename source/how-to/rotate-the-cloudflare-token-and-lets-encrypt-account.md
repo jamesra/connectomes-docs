@@ -169,7 +169,8 @@ container of the renewer image (certbot 2.10); it has not been run on the live r
 ## On `stack.ps1` hosts
 
 The web host's `viking-certs` renews by HTTP-01 (`TLS_MODE=letsencrypt`) or ACME with an account key
-(`acme-eab`) and needs no Cloudflare token. Its contact address is `TLS_EMAIL` in `Run/_host/host.env`
+(`acme-eab`) and then needs no Cloudflare token. A `viking-certs` in `dns-cloudflare` mode uses one: part A applies
+to it as to the old renewers. Its contact address is `TLS_EMAIL` in `Run/_host/host.env`
 ([Accounts and tokens](accounts-and-tokens.md)), and its account lives in the stack's `letsencrypt` volume. Parts B
 and C apply inside it (`docker compose -p viking-certs exec viking-certs sh`), except that an `acme-eab` account must
 be registered with the EAB key (`--server`, `--eab-kid`, `--eab-hmac-key`). Not tested there.
