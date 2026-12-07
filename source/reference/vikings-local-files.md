@@ -82,7 +82,7 @@ Viking also registers `viking://` links for your Windows user ([Share a location
 | `<section>_<mosaic>.cache` | Each section's mosaic transform, as downloaded | Yes; Viking checks it against the server and downloads again |
 | `<name> <transform>_stos.cache` | Each section's transform into the volume | Yes; rebuilt on the next open |
 | `Stos\`, `StosZip\<StosGroup>\` | Downloaded registration (`.stos`) files and Viking's compiled copies | Yes; downloaded again (opening the volume is slower once) |
-| `WebAnnotation\UserSettings.xml` | The volume's list of annotation actions (which structure type each create command makes), downloaded from the volume | Yes; downloaded again when you open the volume |
+| `WebAnnotation\UserSettings.xml` | The volume's list of annotation actions (which structure type each create command makes), downloaded from the volume | Yes, but only if the volume names its file: then it is downloaded again when you open the volume. A volume that names none (RC1 today) uses a fallback file, which is not downloaded again while the `WebAnnotation` folder exists: delete the whole folder ([How a volume's UserSettings.xml is served](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md)) |
 | `Bookmarks\` | Your bookmarks ([Bookmarks and measuring](../how-to/bookmarks-and-measuring.md)) | **No**: only on this computer. To keep a copy, export them (**Export → XML...**) |
 | `section-references.json` | Per-section channel sets and reference sections ([Make one section look different](../how-to/make-one-section-look-different.md)) | **No**: only on this computer |
 

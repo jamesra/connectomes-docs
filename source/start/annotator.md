@@ -117,7 +117,9 @@ For people who trace cells, synapses and gap junctions in Viking.
 
 ## Look it up
 
-- [Keyboard shortcuts](../reference/viking/client/shortcuts.md): every key and mouse action.
+- [Keyboard shortcuts](../reference/viking/client/shortcuts.md): every key and mouse action. On RC1 some keys that
+  make or tag structures may differ while RC1 uses an older settings file (for example In Progress and Check on
+  **F6** and **F7**); [why](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md).
 - [Viking error messages](../reference/viking-error-messages.md): what each message means and what to do.
 - [Structure types and links](../reference/structure-types-and-links.md): which types may link to which.
 - [Locations and Child Structures tab columns](../reference/locations-and-child-structures-columns.md): what each

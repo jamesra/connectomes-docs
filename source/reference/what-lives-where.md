@@ -257,6 +257,10 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| How a volume's UserSettings.xml is served | [How a volume's UserSettings.xml is served and updated](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md) | new |
+| Preview a WPF dialog offscreen | [Preview a WPF dialog or help control without starting Viking](../how-to/preview-a-wpf-dialog-or-help-control-without-starting-viking.md) | new |
+| Section-correction service messages | [Section-correction service messages](../reference/section-correction-service-messages.md) | new |
+| Run training and serving on one GPU | [Run training and serving on one GPU safely](../how-to/run-training-and-serving-on-one-gpu.md) | new; pause and resume not run |
 | Place a structure type that has no key | [Place a structure type that has no key](../how-to/place-a-structure-type-that-has-no-key.md) | new |
 | Organelles and markers | [Mark organelles and markers](../how-to/mark-organelles-and-markers.md) | new; several conventions wait on the lab lead |
 | VikingAU commands and options | [VikingAU commands and options](../reference/vikingau-commands-and-options.md) | new |

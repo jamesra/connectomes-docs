@@ -68,6 +68,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   applications and the pools only it used.
 - [Bring a retired volume back read-only](../how-to/bring-a-retired-volume-back-read-only.md): a public, view-only
   volume.
+- [How a volume's UserSettings.xml is served and updated](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md):
+  where annotators' hotkeys come from and when clients refresh.
 
 ## Identity, users and certificates
 
@@ -98,6 +100,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   output.
 - [Segmentation server error messages](../reference/segmentation-server-error-messages.md): what Viking shows when
   a segment request fails, and the fix.
+- [Section-correction service messages](../reference/section-correction-service-messages.md): every log line and
+  error of the correction service, what Viking and exports show, and the fix.
+- [Run training and serving on one GPU safely](../how-to/run-training-and-serving-on-one-gpu.md): pause and resume a
+  training run around segmentation, Nornir registration and evaluation.
 
 ## Back up and restore data
 

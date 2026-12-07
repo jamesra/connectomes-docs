@@ -71,6 +71,10 @@ For people who change Nornir, Viking or the servers, and for agents working in t
   default for install, Reset and the tests.
 - [Write a Viking client unit test](../how-to/write-a-viking-client-unit-test.md): shared statics, temp folders, fakes,
   categories.
+- [How a volume's UserSettings.xml is served and updated](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md):
+  where hotkeys come from, when clients refresh, what a server edit does.
+- [Preview a WPF dialog or help control without starting Viking](../how-to/preview-a-wpf-dialog-or-help-control-without-starting-viking.md):
+  render Viking.UI.WPF to a PNG.
 
 ## Change the Identity server
 
