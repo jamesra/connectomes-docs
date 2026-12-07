@@ -78,6 +78,8 @@ is on [Run the servers](operator-servers.md).
   the same refresh from the command line, with the frame check as the test.
 - [Roll back a SliceToVolume1 rebuild after positions were refreshed](../how-to/roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md):
   restore, clear cached transforms, refresh, check.
+- [Empty the section-correction service's transform cache](../how-to/empty-the-section-correction-services-transform-cache.md):
+  after older .stos files were restored.
 - [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md): drop a stale set
   such as RC1's grid16.
 

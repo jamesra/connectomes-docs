@@ -257,6 +257,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Ribbon clusters and loops | [Mark ribbon clusters and loops](../how-to/mark-ribbon-clusters-and-loops.md) | new; parent rule and Loop wait on the lab lead |
+| Empty the correction service's cache | [Empty the section-correction service's transform cache](../how-to/empty-the-section-correction-services-transform-cache.md) | new; untested |
 | Tell users about a change | [Tell users about a change](../how-to/tell-users-about-a-change.md) | new |
 | Capacity of the services | [Capacity of the services](../reference/capacity-of-the-services.md) | new; database size on disk not measured |
 | Where two classes contact in the IPL | [Find where two classes contact each other in the IPL](../how-to/find-where-two-classes-contact-each-other-in-the-ipl.md) | new; script media/scripts/class_contacts.py |

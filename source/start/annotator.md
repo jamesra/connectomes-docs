@@ -32,6 +32,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   neuron–glia adherens.
 - [Choose the type of a synapse without a ribbon](../how-to/choose-the-type-of-a-synapse-without-a-ribbon.md):
   Conventional, BC conventional, cistern and plaque-like contacts.
+- [Mark ribbon clusters and loops](../how-to/mark-ribbon-clusters-and-loops.md): ribbon material away from a release
+  site, its parent, and the unused Loop type.
 
 ## Understand the tool
 

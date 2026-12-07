@@ -94,7 +94,8 @@ printed in the start script's help. It grants that user Read, Annotate and Revie
 VikingAU -v <path of AnnotationTest.VikingXML> -u testuser -p <the test password> --identity-server-url https://host.docker.internal:5020/
 ```
 
-Without `--identity-server-url`, VikingAU signs in to the real Identity server.
+Without `--identity-server-url`, VikingAU signs in to the real Identity server. With no verb VikingAU runs
+`update-positions`, which writes to the database: here that is the throwaway `AnnotationTest` database.
 
 ### Viking
 

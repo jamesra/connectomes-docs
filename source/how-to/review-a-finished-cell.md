@@ -15,6 +15,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/StructureLocations/ODataListLoad.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (Check, Done, Needs Work, Questionable tags and keys)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/VolumeAccessRoles.cs
+  - "connectomes-docs:source/how-to/find-and-fix-common-tracing-mistakes.md and find-and-clean-up-duplicate-synapse-halves.md (their scripts, linked as steps 9 and 10)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180)/Locations, /LocationLinks, /Children with SourceOfLinks and TargetOfLinks, StructureTypes; 2026-12-06)"
 ---
 
@@ -54,6 +55,8 @@ otherwise. A middle double-click opens the same menu (on a pen, a side button se
 | 6 | Each child is on the right cell and of the right type | **Child Structures** tab, sort by **Type**; double-click rows to look | Each child sits on this cell's membrane and its type matches what you see ([Recognise structures](../explanation/recognise-structures.md)). |
 | 7 | No outline overlaps another cell's | Step through the sections with **+** and **-** | No checkerboard areas on the cell. |
 | 8 | Doubtful spots are resolved | Locations tagged `Questionable` (review script), the notes | Each one is fixed, or the reason it stays is in the notes. |
+| 9 | Links point the right way | Link-check script ([Find and fix common tracing mistakes](find-and-fix-common-tracing-mistakes.md), "Check a cell's links with a script") | It prints no link. |
+| 10 | No synapse is annotated twice | Duplicate-halves script ([Find and clean up duplicate synapse halves](find-and-clean-up-duplicate-synapse-halves.md), "List the candidates for one cell") | Every pair it lists is removed, merged, or explained in the notes. |
 
 ### 2. Ends
 
@@ -93,7 +96,11 @@ network export. For each such row of a synapse or gap junction type:
 1. Double-click the row to go there.
 2. If the partner cell is traced, place the partner half on it and link the two
    ([Trace a cell and its connections](trace-a-cell-and-its-connections.md)).
-3. If it is not, leave it and say so in the notes.
+3. If it is not, leave it and say so in the notes, or start the partner yourself
+   ([Start a partner cell from an unlinked synapse half](start-a-partner-cell-from-an-unlinked-synapse-half.md)).
+
+A ribbon cluster never has a link; one that does is a ribbon synapse typed as a cluster or a link made by mistake
+([Mark ribbon clusters and loops](mark-ribbon-clusters-and-loops.md)).
 
 Many child types never link (organelles, boundaries, markers). Which types may link to which:
 [Structure types and links](../reference/structure-types-and-links.md), section "Which types may link".
@@ -103,6 +110,20 @@ Many child types never link (organelles, boundaries, markers). Which types may l
 Viking draws an area where two cells' outlines overlap as a checkerboard of the two cells' colours. Right double-click
 it and choose **Give overlap to** the cell the area belongs to
 ([Draw outlines](draw-outlines-pen-and-segmentation.md)). Circles are not checked; only outlines are.
+
+### 9 and 10. Link directions and duplicate halves
+
+A link drawn backwards, or one synapse annotated twice, looks the same in the viewer as a correct one. Two more
+scripts find them; like the review script below they read the public OData service and change nothing. Set `cell` in
+each to the cell you review:
+
+- [Find and fix common tracing mistakes](find-and-fix-common-tracing-mistakes.md), "Check a cell's links with a
+  script": synapses linked backwards or both ways, gap junctions linked one way, both halves on one cell.
+- [Find and clean up duplicate synapse halves](find-and-clean-up-duplicate-synapse-halves.md), "List the candidates
+  for one cell": pairs of halves that may be one synapse. Fix the links (step 9) first; a merge needs Review rights
+  (below).
+
+Each page says what every printed line means and how to fix it.
 
 ## Run the review script
 
