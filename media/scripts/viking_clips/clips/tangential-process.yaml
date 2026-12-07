@@ -1,0 +1,28 @@
+# Tangential process of cell 410 (labelled GAC Aii) in RC1, traced with outlines only: on each of sections 188, 189,
+# 190 and 191 the process is one long profile, about 3,500 volume pixels (7.7 um) long, and has exactly one outline
+# round all of it: 315622 (188), 315621 (189), 315620 (190), 315619 (191), linked in that order (public OData
+# 2026-12-07). Chosen because the run is long, the outlines are each one location per continuous profile, and few other
+# annotations sit over it. Section 187 is a damaged section, so the clip starts on 188. Only upward steps (no revisit).
+name: tangential-process
+title: A process along the section traced with one outline per section
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+poster_frame: 100
+width: 1280
+height: 720
+alt: >-
+  RC1 sections 188 to 191 at a process of cell 410 that runs along the section plane, so each section shows it as a
+  long, narrow profile. On every section one purple outline covers the whole profile, and each outline is linked to
+  the one on the next section.
+steps:
+  - {op: open, location_id: 315622, ds: 4.5}
+  - {op: caption, text: "Cell 410, section 188: the process runs along the section. One outline covers the whole profile"}
+  - {op: hold, frames: 56}
+  - {op: caption, text: "Section 189: again one outline along the whole profile, linked to the one on 188"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 44}
+  - {op: caption, text: "Sections 190 and 191: one outline per section, each linked to the one before"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 40}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 56}

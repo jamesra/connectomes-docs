@@ -594,8 +594,9 @@ tag
 
 tangential process
   A process that runs along the section instead of through it, so it shows as a long profile on one to three
-  sections. It is traced by "hopscotch": locations alternate between two neighbouring sections, each linked to the one
-  before. See
+  sections. It is traced with one outline round the whole profile on each section, linked section to section. Older
+  circle-traced cells may show "Hopscotch" (locations alternating between two sections), a workaround for the old 3D
+  rendering that is no longer needed. See
   [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md).
 
 terminal

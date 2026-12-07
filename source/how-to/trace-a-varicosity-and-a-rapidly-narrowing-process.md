@@ -10,26 +10,30 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationCircleView.cs (GetMouseClickActionForPositionOnAnnotation, RadiusToResizeCircle, RadiusToLinkCircle)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationLinkView.cs (IsValidLocationLinkTarget)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/CreateNewLinkedLocationCommand.cs (same-section message)
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Pen/ActionSelectionCanvasControl.cs (Linked location)
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/View/AnnotationViewFactory.cs (CreateAdjacent: outlines on the adjacent section drawn as a marker circle)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (Toggle VaricosityCap Tag, Shift+V)
   - "connectomes-docs:source/reference/viking/client/VikingUsage_MarshakLab2014.pdf (pages 9, 11)"
-  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(4890) Label, Locations and LocationLinks; locations 832650-832679 and 833572-833578; Scale(); 2026-12-06)"
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(4890) Label, Locations and LocationLinks; locations 832650-832679; Scale(); 2026-12-06)"
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(410)/Locations and /LocationLinks; Locations(200596, 200597, 200598) MosaicShape; 2026-12-07)"
 ---
 
 # Trace a varicosity and a rapidly narrowing process
 
-How to place a cell's circles where its process swells into a varicosity, and where it narrows quickly while running
-along the section, so the circles measure the process instead of averaging it away.
+How to size a cell's annotations where its process swells into a varicosity, and how to outline it where it narrows
+quickly while running along the section, so the annotations measure the process instead of averaging it away.
 
 The rules are in [Annotation conventions](../explanation/annotation-conventions.md) ("One disc per section" and the
 "Stack of Coins"); the keys for continuing a cell are in [Trace a cell and its connections](trace-a-cell-and-its-connections.md),
 and a process that runs along the section in [Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md).
-This page covers sizing the circles, section by section and step by step.
+This page covers sizing the circles of a varicosity and outlining a narrowing process, section by section and step
+by step.
 
 Why it matters: each circle's radius is the calibre of the process at that point. Skeleton exports carry it as the
 radius of each node ([Get a cell skeleton](get-a-cell-skeleton.md)), and 3D views draw tubes of that radius
 ([Render a cell in 3D](render-a-cell-in-3d.md)). A varicosity traced with circles of one size loses the swelling,
 which is often where the synapses are. A narrowing process traced with one large circle reaches across the membrane
-into the neighbouring cells.
+into the neighbouring cells; an outline follows the taper.
 
 ## Size a circle while you place it
 
@@ -108,61 +112,66 @@ cell (PSD 64867) sits beside it, then shrinks again.
 ## Trace a rapidly narrowing process
 
 A process that runs along the section and narrows quickly (a dendrite tapering away from a thick trunk, a thin
-process leaving a soma) cannot be described by one circle per section: the first circle that fits the wide end is far
-too big for the thin end. The annotation guide names rapidly narrowing tangential processes as an exception to one
-disc per section: put several circles along the process on the same section, each sized to the profile where it sits.
+process leaving a soma) shows on each section as one profile, wide at one end and thin at the other. No single
+circle fits it: one that fits the wide end reaches across the membrane at the thin end. Trace it with outlines: one
+outline round the whole profile, wide end and thin end together, on each section, linked section to section. The
+outline follows the membrane, so it records the taper itself.
 
-A link always joins two sections ([Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)),
-so the circles step along the process alternating between two neighbouring sections, each linked to the one before.
-Each section ends up with several locations of the cell along the one process.
+The rule is the same as for any process ([Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md),
+"Rules to know first"): one annotation per continuous region per section, and a link always joins two sections.
 
-Example, RC1 cell 4890: a dendrite tapers from 0.51 µm to 0.07 µm radius in about 2 µm along sections 271 and 272.
+Example, RC1 cell 410 (labelled GAC Aii): on sections 195, 196 and 197 a process narrows from about 0.8 µm wide to
+about 0.2 µm in about 3 µm. Each section has one outline round all of it (200598, 200597 and 200596), linked in that
+order; no other location of the cell is near it on these sections. One of them in the volume's OData service:
 
-| Location | Section | Radius (µm) | Distance from the one before (µm) |
-| --- | --- | --- | --- |
-| 833573 | 271 | 0.51 | |
-| 833574 | 272 | 0.20 | 1.23 |
-| 833575 | 271 | 0.12 | 0.17 |
-| 833576 | 272 | 0.07 | 0.53 |
-
-Section 271 holds 833573 and 833575; section 272 holds 833574 and 833576. One of them in the volume's OData service:
-
-% check: odata Locations(833575)
+% check: odata Locations(200597)
 ```json
-{"ID": 833575, "ParentID": 4890, "Z": 271}
+{"ID": 200597, "ParentID": 410, "Z": 196}
 ```
 
-The four locations in turn (7 s, captioned, no sound):
+The three sections in turn (7 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Narrowing process movie: four ever smaller circles of RC1 cell 4890 alternate between sections 271 and 272 along a tapering dendrite. Text version below." poster="../_static/figures/viking-clips/narrowing-process-zigzag-still.png">
-  <source src="../_static/figures/viking-clips/narrowing-process-zigzag.webm" type="video/webm">
-  <source src="../_static/figures/viking-clips/narrowing-process-zigzag.mp4" type="video/mp4">
-  <track kind="captions" src="../_static/figures/viking-clips/narrowing-process-zigzag.vtt" srclang="en" label="English" default>
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Narrowing process movie: RC1 cell 410 on sections 195 to 197, where a process narrows quickly along the section; each section has one outline round the whole profile, wide end and thin end together, linked to the next. Text version below." poster="../_static/figures/viking-clips/narrowing-process-still.png">
+  <source src="../_static/figures/viking-clips/narrowing-process.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/narrowing-process.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/narrowing-process.vtt" srclang="en" label="English" default>
   Your browser cannot play this movie. It is described below.
 </video>
 ```
 
-Text version: RC1 cell 4890. On section 271 a large circle sits at the wide end of the dendrite, with the process
-running off to one side. The view then centres on 833574 (section 272), 833575 (back on 271, a second, much smaller
-circle of the cell on that section) and 833576 (272), each smaller than the one before.
+Text version: RC1 sections 195 to 197 at a process of cell 410 that runs along the section and narrows from a wide
+end on the left to a thin end on the right. On every section one purple outline covers the whole profile, and each
+outline is linked to the one on the next section.
 
-1. Place the location at the wide end, on the section you are on (section N), at its full size.
-2. Press **+** to section N+1. Put the mouse a little way along the process, where the profile is centred on this
-   section, and press **Enter**. Roll the wheel down until the circle fits the profile there, then click.
-3. Press **-** back to section N, move further along, press **Enter**, size the circle, click.
-4. Repeat, alternating **+** and **-**, shrinking each circle as the process narrows. Keep each step short enough
-   that each circle sits on the process, inside its membrane.
-5. When the process leaves the two sections, go on section by section as usual.
+1. On the first section where the process runs along the section, zoom out until the whole profile, wide end and thin
+   end, is in view.
+2. In Pen Mode (`*`), draw one loop along the profile's membrane, all the way round to the tip of the thin end and
+   back, through the arrow of the cell's location on the section before, and end past the start. Click **Linked
+   location**. The outline is saved, linked to that location.
+3. Press **+** (or **-**) to the next section and do the same: one outline round the whole profile, drawn through
+   the arrow of the outline you just made.
+4. Repeat until the process turns through the sections again, then go on section by section as usual.
 
-Each **Enter** links to the location you placed last, which is on the other section, so the zigzag links itself.
-The number of the location you placed last pulses, so you can see which one **Enter** will continue.
+If the thin end is too fine to follow at the zoom you drew at, zoom in on it and correct that part of the boundary:
+in Pen Mode, draw along the membrane and click **Replace boundary**
+([Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md)). Never split one profile into several
+locations, even where the wide end and the thin end look like different processes.
+
+```{note}
+**Hopscotch.** In older circle-traced cells you will meet "Hopscotch" along narrowing processes: ever smaller circles
+that step along the process, alternating between two neighbouring sections, each linked to the one before. Annotators
+did it because a circle has one size, and the 3D rendering of the time drew the process as a tube through the
+circles, so smaller and smaller circles showed the taper; it works around the rule of one annotation per continuous
+region. It is no longer needed: an outline follows the taper, and the current rendering tools show it as it is.
+Don't trace new cells this way. These zigzags will disappear as cells are migrated to polygon annotations.
+```
 
 ## Check your work
 
 The script prints the sections, radii and steps along an unbranched stretch of a cell, starting at one location and
 going away from a neighbour of it. A varicosity should show the radius rising and falling with no skipped section in
-the middle; a narrowing process should show the radius falling step by step. It reads the volume's public OData
+the middle. It reads the volume's public OData
 service, needs no account, and changes nothing.
 
 1. Install the one package it needs:
@@ -218,5 +227,5 @@ radius differs slightly ([Get a cell skeleton](get-a-cell-skeleton.md), "Radius"
 | The new circle is the size of the varicosity on a thin section | The circle starts at the size of the location it continues. | Roll the wheel before you click, or drag the edge afterwards. |
 | A drag on a circle moves it, or starts a link, instead of resizing | The drag began inside the outer eighth of the radius. | Start the drag right on the edge; zoom in if the circle is small. |
 | **Enter** does nothing | The location you placed last is on this section. | Press **+** or **-** first: each **Enter** must go to the other section. |
-| `The new linked location must be on a different section.  Location links cannot be linked on the same section.` | You started a linked location on the section of the location it continues. | Alternate between two sections as above. Viking's message suggests a polygon for a long thin shape; the outline tools are in [Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md). |
+| `The new linked location must be on a different section.  Location links cannot be linked on the same section.` | You started a linked location on the section of the location it continues, for example a second circle along a narrowing process. | Draw one outline round the whole profile instead, linked to the cell's location on the section before ("Trace a rapidly narrowing process" above; [Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md)). |
 | No arrow circle for the varicosity on the next section | Its last location has an end mark, for example `Varicosity Cap`. | If the process goes on, remove the mark: **Shift+V** again ([Mark the ends of a cell](mark-the-ends-of-a-cell.md)). |

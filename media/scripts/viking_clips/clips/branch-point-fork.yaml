@@ -1,19 +1,25 @@
-# Branch point of cell 180 (CBb6) in RC1: location 6050 on section 266 is linked to one location below and to two on
-# section 267, 6049 and 784047, about 340 volume pixels apart (public OData 2026-12-06). Only an upward step.
+# Branch point of cell 410 (labelled GAC Aii) in RC1, traced with outlines only: location 201776 on section 166 is
+# one outline round the whole profile, linked to one outline above (201778, section 167) and to two below, 201775 and
+# 201777 on section 165. On 165 the process shows as two separate profiles, 751 volume pixels (1.6 um) apart, each with
+# exactly one outline; no other location of the cell is on 165 or 166 near them (public OData 2026-12-07). Chosen
+# because both branches go on as outlines for several sections and the fork is wide. Only a downward step (no revisit).
 name: branch-point-fork
-title: A branch point linked to two locations on the next section
+title: A branch point outline linked to two outlines on the next section
 volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
 fps: 24
-poster_frame: 80
+poster_frame: 120
 width: 1280
 height: 720
 alt: >-
-  RC1 section 266 at location 6050 of cell 180, then section 267, where the cell has two locations, 6049 and 784047,
-  both linked to 6050.
+  RC1 section 166 at cell 410: one purple outline, location 201776, covers the process where it forks. Then section
+  165, where the same process shows as two separate profiles, each with one outline of its own (201775 and 201777),
+  both linked to 201776.
 steps:
-  - {op: open, location_id: 6050, ds: 1.2}
-  - {op: caption, text: "Cell 180, section 266: location 6050 is the branch point"}
-  - {op: hold, frames: 48}
-  - {op: caption, text: "Section 267: two locations, 6049 and 784047, both linked to 6050"}
-  - {op: section, delta: 1}
-  - {op: hold, frames: 71}
+  # Section 166 draws washed out at ds 3 and coarser with the Auto window; a fixed window keeps both sections crisp.
+  - {op: contrast, black: 16, white: 42}
+  - {op: open, location_id: 201776, ds: 3.5}
+  - {op: caption, text: "Cell 410, section 166: one outline (201776) covers the process. This is the branch point"}
+  - {op: hold, frames: 60}
+  - {op: caption, text: "Section 165: two separate profiles, one outline each (201775, 201777), both linked to 201776"}
+  - {op: section, delta: -1}
+  - {op: hold, frames: 95}

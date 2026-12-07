@@ -46,11 +46,11 @@ Viking links each new location to the one you placed last. Using that well is mo
 2. Step **one section at a time** while you place locations. After **Shift+Plus**, **Enter** links across all ten
    sections at once: one long link that passes any branch, synapse or neighbour on the sections between. Look ahead
    with **Shift+Plus**, then come back and trace each section.
-3. Where the process runs along the section, zigzag between two sections
-   ([Trace a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)). On a stratified
-   wide-field process this is most of the work.
+3. Where the process runs along the section, draw one outline round the whole long profile on each section, linked
+   section to section ([Trace a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)). On a
+   stratified wide-field process this is most of the work.
 4. At a branch point, continue the second branch with a drag from the branch point's arrow, not **Enter**
-   ([Two Viking rules to know first](trace-across-a-branch-point-and-a-tangential-process.md)).
+   ([Trace across a branch point](trace-across-a-branch-point-and-a-tangential-process.md)).
 5. A section that is damaged or missing is the one place a link may skip a section
    ([Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md)).
 
@@ -136,6 +136,6 @@ Speed mistakes on long processes show as links that skip sections and traces tha
 | **Enter** places nothing | You jumped (**F11**, **F12**, **Ctrl+G**, a menu), or the location you placed last is on this section | Drag from the arrow of the location to continue from, or press **Backspace**. |
 | A long link line crosses the view | **Enter** after **Shift+Plus**, or after tracing another branch | Delete the link and place the location again (step 6). |
 | **Backspace** goes somewhere unexpected | In a new session it goes to your newest location on the server | Go by location number (**F12**). |
-| The process is lost between two sections | A damaged section, or the process runs along the section | Check the neighbouring sections; zigzag along it (step 1). |
+| The process is lost between two sections | A damaged section, or the process runs along the section | Check the neighbouring sections; outline the long profile on each section (step 1). |
 | Another annotator's new locations don't show where you are | Viking shows them on the section you view and those next to it, after a delay | [Work alongside other annotators](work-alongside-other-annotators.md). |
 | Your bookmarks are not on the other PC | Bookmarks are kept per PC | Put location numbers in the cell's notes (step 5). |

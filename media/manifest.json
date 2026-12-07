@@ -3328,144 +3328,72 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\branch-point-fork.yaml",
-          "sha256": "7336246d4f0530cea4c8afcb96fb7d10c1f772d78a1fe53b9f89efa8dd50d91e"
+          "sha256": "783bb3f4fb16010444e5ce5cf30ed46623d3001ea079391d91533d6c0deff405"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e52c6cce\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "e52c6cce"
         }
       ],
-      "output_sha256": "e62ab6caf4165c8cc250cf9271370cf036735aeb2833317c8ca0466a8a397855",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: RC1 section 266 at location 6050 of cell 180, then section 267, where the cell has two locations, 6049 and 784047, both linked to 6050. (VP9 WebM)",
-      "release_tag": "media-2026-12-07l"
+      "alt": "Movie with captions: RC1 section 166 at cell 410: one purple outline, location 201776, covers the process where it forks. Then section 165, where the same process shows as two separate profiles, each with one outline of its own (201775 and 201777), both linked to 201776. (VP9 WebM)",
+      "output_sha256": "5666ab97f120d80e052df2e7700634b2a24b317aff5e3ea69c573712b2a18ea2",
+      "release_tag": "media-2026-12-09e"
     },
     "viking-clips/branch-point-fork.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\branch-point-fork.yaml",
-          "sha256": "7336246d4f0530cea4c8afcb96fb7d10c1f772d78a1fe53b9f89efa8dd50d91e"
+          "sha256": "783bb3f4fb16010444e5ce5cf30ed46623d3001ea079391d91533d6c0deff405"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e52c6cce\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "e52c6cce"
         }
       ],
-      "output_sha256": "9dd9f50f8ee7fcc1d992ea41b38a5dd0e9ab9358eec15ab9553ef7ca61c0dded",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: RC1 section 266 at location 6050 of cell 180, then section 267, where the cell has two locations, 6049 and 784047, both linked to 6050. (H.264 MP4)",
-      "release_tag": "media-2026-12-07l"
+      "alt": "Movie with captions: RC1 section 166 at cell 410: one purple outline, location 201776, covers the process where it forks. Then section 165, where the same process shows as two separate profiles, each with one outline of its own (201775 and 201777), both linked to 201776. (H.264 MP4)",
+      "output_sha256": "0e1d03438b6eff3be27e10c8b25d391685e83debfe40132d4ae26514ac89a735",
+      "release_tag": "media-2026-12-09e"
     },
     "viking-clips/branch-point-fork-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\branch-point-fork.yaml",
-          "sha256": "7336246d4f0530cea4c8afcb96fb7d10c1f772d78a1fe53b9f89efa8dd50d91e"
+          "sha256": "783bb3f4fb16010444e5ce5cf30ed46623d3001ea079391d91533d6c0deff405"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e52c6cce\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "e52c6cce"
         }
       ],
-      "output_sha256": "860a2de0515c6787bd67799b326923c69b891cf9b9af4a2a788ed6ac4141fa54",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 section 266 at location 6050 of cell 180, then section 267, where the cell has two locations, 6049 and 784047, both linked to 6050. Last frame of the clip.",
-      "release_tag": "media-2026-12-07l"
+      "alt": "RC1 section 166 at cell 410: one purple outline, location 201776, covers the process where it forks. Then section 165, where the same process shows as two separate profiles, each with one outline of its own (201775 and 201777), both linked to 201776. Last frame of the clip.",
+      "output_sha256": "b62a8a07954c6f6c67b2b8d5b1d2a501511e7f3b8417f6e17fbe7cba8e27f244",
+      "release_tag": "media-2026-12-09e"
     },
     "viking-clips/branch-point-fork.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\branch-point-fork.yaml",
-          "sha256": "7336246d4f0530cea4c8afcb96fb7d10c1f772d78a1fe53b9f89efa8dd50d91e"
+          "sha256": "783bb3f4fb16010444e5ce5cf30ed46623d3001ea079391d91533d6c0deff405"
         },
         {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e52c6cce\\Viking.exe",
           "version": "1.2.157.0",
-          "commit": "94a68c11"
+          "commit": "e52c6cce"
         }
       ],
-      "output_sha256": "c0e9762e19a7eaf3fc938f800ac81aa6a4549c3e1027121715cca9bbb60bc789",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 section 266 at location 6050 of cell 180, then section 267, where the cell has two locations, 6049 and 784047, both linked to 6050. Captions in WebVTT.",
-      "release_tag": "media-2026-12-07l"
-    },
-    "viking-clips/tangential-hopscotch.webm": {
-      "script": "media/scripts/viking_clips/runner.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\tangential-hopscotch.yaml",
-          "sha256": "b55dbacf7d0cc44bcfd81700ad6a28b11953b3e3be895219a7c63af37529d5c8"
-        },
-        {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "94a68c11"
-        }
-      ],
-      "output_sha256": "7464d4eec346aad2a153c541b7058c52c953aa3cb53f8ce43cbaf06ad62e91d3",
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: RC1 sections 291 and 292 at a process of cell 180 that runs along the section plane; its locations alternate between the two sections, linked in a zigzag. (VP9 WebM)",
-      "release_tag": "media-2026-12-07l"
-    },
-    "viking-clips/tangential-hopscotch.mp4": {
-      "script": "media/scripts/viking_clips/runner.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\tangential-hopscotch.yaml",
-          "sha256": "b55dbacf7d0cc44bcfd81700ad6a28b11953b3e3be895219a7c63af37529d5c8"
-        },
-        {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "94a68c11"
-        }
-      ],
-      "output_sha256": "e9d6ecb42332de5ef5b5ec86268cc92ae9c540327c4d8d894b8ce39bbace336b",
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: RC1 sections 291 and 292 at a process of cell 180 that runs along the section plane; its locations alternate between the two sections, linked in a zigzag. (H.264 MP4)",
-      "release_tag": "media-2026-12-07l"
-    },
-    "viking-clips/tangential-hopscotch-still.png": {
-      "script": "media/scripts/viking_clips/runner.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\tangential-hopscotch.yaml",
-          "sha256": "b55dbacf7d0cc44bcfd81700ad6a28b11953b3e3be895219a7c63af37529d5c8"
-        },
-        {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "94a68c11"
-        }
-      ],
-      "output_sha256": "219834d735a4db034dda43c8449575504e6d27058c5072eefd42ce4477fc6ce4",
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 sections 291 and 292 at a process of cell 180 that runs along the section plane; its locations alternate between the two sections, linked in a zigzag. Last frame of the clip.",
-      "release_tag": "media-2026-12-07l"
-    },
-    "viking-clips/tangential-hopscotch.vtt": {
-      "script": "media/scripts/viking_clips/runner.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\tangential-hopscotch.yaml",
-          "sha256": "b55dbacf7d0cc44bcfd81700ad6a28b11953b3e3be895219a7c63af37529d5c8"
-        },
-        {
-          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "94a68c11"
-        }
-      ],
-      "output_sha256": "4cb00475a6d5e4293a1aee189fd41ca0cb79770311e2ea6a72f08085d805f7a5",
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 sections 291 and 292 at a process of cell 180 that runs along the section plane; its locations alternate between the two sections, linked in a zigzag. Captions in WebVTT.",
-      "release_tag": "media-2026-12-07l"
+      "alt": "RC1 section 166 at cell 410: one purple outline, location 201776, covers the process where it forks. Then section 165, where the same process shows as two separate profiles, each with one outline of its own (201775 and 201777), both linked to 201776. Captions in WebVTT.",
+      "output_sha256": "663541aec66d14110948a811345a2603a74797cd986f573551def23b5e8e4383",
+      "release_tag": "media-2026-12-09e"
     },
     "warp-metrics/warp-grid32-grid16.png": {
       "script": "media/scripts/nornir_warp_metric_figures.py",
@@ -6320,6 +6248,78 @@
       "alt": "Two dot plots, one above the other, one marker per RC1 cell with at least 10 halves of that kind, one column per label, each label with its own colour and marker: CBb4w blue circles, CBb4 orange squares, CBb5 green triangles, CBb3n pink diamonds, CBb3 sky-blue downward triangles, GAC Aii vermilion plus signs, CBb6 black crosses. The number of cells is under each label. A solid black bar marks the median of the cells, a dashed bar the pooled share. Top, chemical synapse halves linked to the same cell, 0 to 6 per cent: every cell sits at 0 except one CBb4 cell at 5.5 per cent, three GAC Aii cells between 0.5 and 1 per cent and one CBb6 cell at 0.5 per cent; every median is 0. Bottom, gap junction halves linked to the same cell, 0 to 35 per cent: CBb4w cells mostly between 3 and 27 per cent, with 3 of 15 at 0 with median 15; CBb4 and CBb5 medians near 6 and 7 with cells up to 34 per cent; CBb3n, CBb3, GAC Aii and CBb6 medians 0, with a minority of cells between 1 and 13 per cent.",
       "output_sha256": "3f987496e1b1f11e5ee2b6d6962c4a74799f7adf3943d9762c9cd278e561cf3e",
       "release_tag": "media-2026-12-09a"
+    },
+    "viking-clips/tangential-process.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\tangential-process.yaml",
+          "sha256": "f9cc69db7291ab5d713009afac9e532651871be6b22aa9a4f9c75e4494741a4f"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e52c6cce\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "e52c6cce"
+        }
+      ],
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 sections 188 to 191 at a process of cell 410 that runs along the section plane, so each section shows it as a long, narrow profile. On every section one purple outline covers the whole profile, and each outline is linked to the one on the next section. (VP9 WebM)",
+      "output_sha256": "32ff80f86667ab77f1b971fda2f58a0286bc368848251142819dfbfa1e12675f",
+      "release_tag": "media-2026-12-09e"
+    },
+    "viking-clips/tangential-process.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\tangential-process.yaml",
+          "sha256": "f9cc69db7291ab5d713009afac9e532651871be6b22aa9a4f9c75e4494741a4f"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e52c6cce\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "e52c6cce"
+        }
+      ],
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 sections 188 to 191 at a process of cell 410 that runs along the section plane, so each section shows it as a long, narrow profile. On every section one purple outline covers the whole profile, and each outline is linked to the one on the next section. (H.264 MP4)",
+      "output_sha256": "e39531509571b478a30de2f9a066b22161187d553f6af60f4c41597760c21098",
+      "release_tag": "media-2026-12-09e"
+    },
+    "viking-clips/tangential-process-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\tangential-process.yaml",
+          "sha256": "f9cc69db7291ab5d713009afac9e532651871be6b22aa9a4f9c75e4494741a4f"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e52c6cce\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "e52c6cce"
+        }
+      ],
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 sections 188 to 191 at a process of cell 410 that runs along the section plane, so each section shows it as a long, narrow profile. On every section one purple outline covers the whole profile, and each outline is linked to the one on the next section. Last frame of the clip.",
+      "output_sha256": "fbd03cc5dd4c90d84aa70d6c2f47bd103172ab781e6e50817ee4ce7e6b6c1675",
+      "release_tag": "media-2026-12-09e"
+    },
+    "viking-clips/tangential-process.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\tangential-process.yaml",
+          "sha256": "f9cc69db7291ab5d713009afac9e532651871be6b22aa9a4f9c75e4494741a4f"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e52c6cce\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "e52c6cce"
+        }
+      ],
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 sections 188 to 191 at a process of cell 410 that runs along the section plane, so each section shows it as a long, narrow profile. On every section one purple outline covers the whole profile, and each outline is linked to the one on the next section. Captions in WebVTT.",
+      "output_sha256": "86fec87de0ed7069204d15e7f16f3eb58c5fbaa257ee1216b602434ab14b1792",
+      "release_tag": "media-2026-12-09e"
     }
   }
 }
