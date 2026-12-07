@@ -31,6 +31,8 @@ is on [Run the servers](operator-servers.md).
 - [Free disk space inside a volume](../how-to/free-disk-space-inside-a-volume.md): which folders can go, which come back
   on the next run, and which Viking and re-runs need.
 
+- [Verify the raw capture against the imported tiles before archiving it](../how-to/verify-the-raw-capture-against-the-imported-tiles-before-archiving-it.md):
+  tile counts per section, then an md5-checked archive copy.
 ## When a section is bad
 
 - [Read the mosaic report](../how-to/read-the-mosaic-report.md): decide what to fix.
@@ -76,6 +78,8 @@ is on [Run the servers](operator-servers.md).
   the tissue.
 - [Read a Nornir build log](../how-to/read-a-nornir-build-log.md): where the log files are, what the lines mean,
   and how to find a crash.
+- [Read the errors file: which ERROR lines are expected](../how-to/read-the-errors-file-which-error-lines-are-expected.md):
+  sort each line of a run's errors files into expected or fault.
 - [Find and fix a gap in the registration chain](../how-to/find-and-fix-a-gap-in-the-registration-chain.md): two roots
   in the SliceToVolume map, and the repair.
 - [Find the sections a failed brute-force registration skipped](../how-to/find-the-sections-a-failed-brute-force-registration-skipped.md):
