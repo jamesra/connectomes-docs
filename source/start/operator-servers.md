@@ -323,5 +323,9 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   viking-docs after the proxy, DOCS_SYNC_UID ownership, then point the bare domain at it.
 - [Replace a failed compute host](../how-to/replace-a-failed-compute-host.md): restore Run/ and the models from the
   archive, push the certificate, start the stacks and model rows, point the proxy at the new machine, check.
+- [Rebuild the web host on new hardware](../how-to/rebuild-the-web-host-on-new-hardware.md): restore Run/, the proxy on
+  its landing page, the certificate, the placeholder Identity, then the documentation site; checks.
 - [Take over a host from another operator](../how-to/take-over-a-host-from-another-operator.md): read-only audit of
   stacks against the host list, settings and secrets by name, certificates, backups, open ports and logins; what to fix first.
+- [Hand a host over to another operator](../how-to/hand-a-host-over-to-another-operator.md): the handover note, moving
+  tokens off your accounts, removing your keys and local copies.
