@@ -90,6 +90,8 @@ not need to program.
   depth of the linked synapses and gap junctions between two classes, by direction.
 - [Measure convergence and divergence of a pathway](../how-to/measure-convergence-and-divergence-of-a-pathway.md):
   how many cells of one class feed one cell of another, and the reverse, with linking-bias controls.
+- [Measure linking completeness per class before a partner analysis](../how-to/measure-linking-completeness-per-class-before-a-partner-analysis.md):
+  the share of each cell's synapse halves linked to a partner; use it as an inclusion rule or a bias control.
 - [Check for edge effects](../how-to/check-for-edge-effects-by-distance-from-the-volume-edge.md): partner counts by
   distance from the volume's lateral edge, and whether tracing or the edge explains a drop.
 
@@ -160,6 +162,8 @@ not need to program.
   ribbon release sites per axon terminal and per varicosity, cells as samples, beside a trusted pair.
 - [Count ribbon synapse partners (dyads and triads) per class](../how-to/count-ribbon-synapse-partners-dyads-and-triads-per-class.md):
   partner cells per ribbon, cells as samples, and how linking completeness drives the count.
+- [Which partner classes share a ribbon (dyad composition)](../how-to/which-partner-classes-share-a-ribbon-dyad-composition-per-bipolar-class.md):
+  amacrine + ganglion against amacrine + amacrine per cell and class, and how unlabelled partners limit it.
 - [Test whether a class tiles the retina](../how-to/test-whether-a-class-tiles-the-retina.md): nearest-neighbour and
   Voronoi regularity against random placement, and whether two labels form two mosaics or one.
 - [Test whether two cell classes are placed independently](../how-to/test-whether-two-cell-classes-are-placed-independently.md):

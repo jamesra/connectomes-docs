@@ -6142,6 +6142,60 @@
       "alt": "Scatter plot, one marker per RC1 cell with at least 10 linked ribbon sites. Horizontal axis, ribbon sites with a linked partner, 0 to 100 per cent; vertical axis, linked sites with 2 or more partners, 0 to 100 per cent. CBb3 blue circles, CBb3n orange squares, CBb5 green triangles, CBb6 pink diamonds. A dashed vertical line at 50 per cent. Left of it most cells sit between 0 and 25 per cent dyads or more; right of it most sit between 25 and 60 per cent. Only 3 CBb3 cells, 9 CBb3n, 6 CBb5 and 4 CBb6 lie right of the line.",
       "output_sha256": "53d9ebfab25ef2a3a6d743932a9b337a96b97517a1e07fd1c51e176273138ae2",
       "release_tag": "media-2026-12-08v"
+    },
+    "linking-completeness/rc1_linking_completeness.png": {
+      "script": "media/scripts/linking_completeness.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\linking_completeness.py",
+          "sha256": "8bf9b46b5b2d311edfde185d4d7a88d2a2b38c3918c4cd1f4d20f558c03889b0"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\connectivity_matrix.py",
+          "sha256": "a67f63ec59834acb3460f87eeb697e276bd56072284d6a6510ff0786c091e888"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
+          "sha256": "cd6e7d7e6167fdd0e0bb5d0112a50fa0608e88ecd35401461af4d85bd2ccaab4"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, Structures and StructureLinks of the whole volume (cells labelled exactly CBb3, CBb3n, CBb5 and CBb6 plotted), 2026-12-07 (python linking_completeness.py --label CBb3 --label CBb3n --label CBb5 --label CBb6 --figure; cells with at least 10 halves of the kind; jitter seed 1)",
+      "alt": "Two dot plots side by side, one marker per RC1 cell with at least 10 halves of that kind, one column per label: CBb3 blue circles, CBb3n orange squares, CBb5 green triangles, CBb6 pink diamonds. Vertical axis, halves linked to a partner, 0 to 100 per cent. A solid black bar marks the median of the cells, a dashed black bar the pooled share. Left, ribbon synapse halves: in every label most cells sit between 5 and 35 per cent, with a few cells between 60 and 95 per cent; the medians lie between 12 and 19 per cent and the pooled shares higher, between 30 and 45 per cent. Right, postsynaptic halves: the same pattern, medians between 9 and 17 per cent, pooled shares between 20 and 54 per cent.",
+      "output_sha256": "389754c17eef5bce5e543544f29d2850199fbe7e37a9fddbf1712bc2c7588d6d",
+      "release_tag": "media-2026-12-08w"
+    },
+    "dyad-composition/rc1_dyad_composition.png": {
+      "script": "media/scripts/dyad_composition.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\dyad_composition.py",
+          "sha256": "73ff1c648c89195c264d3c8118489ed77dc06c06a3be6a9e01dc9a39f055201e"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\ribbon_partners.py",
+          "sha256": "92b5eb765ab17ab774f868d6358212239152ed1dfd40762d44d720ee4dcae689"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\connectivity_matrix.py",
+          "sha256": "a67f63ec59834acb3460f87eeb697e276bd56072284d6a6510ff0786c091e888"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
+          "sha256": "cd6e7d7e6167fdd0e0bb5d0112a50fa0608e88ecd35401461af4d85bd2ccaab4"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, Structures and StructureLinks of the whole volume (cells labelled exactly CBb3, CBb3n, CBb5 and CBb6 and the labels of their ribbon partners), 2026-12-07 (python dyad_composition.py --label CBb3 --label CBb3n --label CBb5 --label CBb6 --figure; dyads with both partner cells labelled; rule: at least 50 % of a cell's ribbon sites linked)",
+      "alt": "Horizontal stacked bars, two per label: all cells, and cells with at least half their ribbon sites linked. Each bar splits the dyads with both partners labelled into amacrine + ganglion (blue, plain), amacrine + amacrine (orange, diagonal hatching), ganglion + ganglion (green, dotted) and other pair (pink, cross-hatched), 0 to 100 per cent. Amacrine + amacrine is the largest part of every bar, 58 to 78 per cent; amacrine + ganglion 20 to 41 per cent; ganglion + ganglion appears only for CBb3 and CBb3n, at most 10 per cent. Beside each bar: CBb3 42 dyads from 10 cells and 22 from 3; CBb3n 40 from 17 and 24 from 8; CBb5 84 from 11 and 73 from 6; CBb6 48 from 7 and 37 from 4.",
+      "output_sha256": "c8e984ed69fc8ae0530b8ba85644bd07d668800e47776434407ab41a61794aec",
+      "release_tag": "media-2026-12-08w"
     }
   }
 }

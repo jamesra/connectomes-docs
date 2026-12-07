@@ -44,6 +44,14 @@ computational molecular phenotyping
 
   Also called: small-molecule immunocytochemistry; multiplexed molecular profiling.
 
+en face
+  Seen face-on. Of a contact (a synapse or gap junction), lying flat in the section, so the section holds a slab of it
+  seen from above: a grey patch instead of a line. Analysis pages also say "en face" for the retina seen from above,
+  the plane of RC1's sections. See
+  [Tell a synapse or gap junction cut flat from a membrane cut at a slant](../how-to/tell-a-synapse-or-gap-junction-cut-flat-from-a-membrane-cut-at-a-slant.md).
+
+  Also called: face-on; cut flat; tangential section (of a contact).
+
 fold
   A crease where a section folded over on itself while it was cut or picked up: a band darker than any membrane, on one
   section only. See [Tell a conventional synapse from an oblique membrane cut or a fold](../how-to/tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md).
@@ -483,6 +491,13 @@ structure link
   target) or bidirectional. Structure links make up the circuit graph.
 
   Also called: connector link (CATMAID: presynaptic_to, postsynaptic_to); synaptic edge or connection.
+
+linking completeness
+  The share of a cell's synapse or gap junction halves that are joined by a {term}`structure link` to a partner
+  half on another cell. Partner counts rise with it, so it is measured before any partner analysis. See
+  [Measure linking completeness per class](../how-to/measure-linking-completeness-per-class-before-a-partner-analysis.md).
+
+  Also called: linked share, Linked %.
 
 structure type
   The kind of a structure, such as Cell, Ribbon Synapse, Conventional, Post-synapse or Gap Junction. A type sets the
@@ -957,6 +972,13 @@ pericyte
   A contractile cell on a capillary, inside the vessel's basal lamina, whose thin processes wrap the endothelium. See
   [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
 
+postsynaptic density
+  The dark, thickened stretch of the receiving cell's membrane across the cleft from a synapse's vesicles. In Viking
+  it is the postsynaptic half, the target of the synapse's link. See
+  [Recognise structures in the tissue](../explanation/recognise-structures.md).
+
+  Also called: PSD; postsynaptic site.
+
 reciprocal synapse
   A pair of synapses with opposite directions between the same two processes, close together; in the retina, an
   {term}`amacrine cell` process that receives a bipolar cell's ribbon and releases back onto the same terminal.
@@ -980,6 +1002,13 @@ synaptic ribbon
   [Tell a ribbon synapse from a ribbon cut obliquely across sections](../how-to/tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.md).
 
   Also called: ribbon.
+
+varicosity
+  A swelling on a thin process, often holding vesicles and synapses; on an {term}`amacrine cell` a string of them
+  runs along the {term}`IPL`, joined by stretches that can be under 100 nm across. See
+  [Tell an amacrine varicosity from a bipolar cell terminal in the IPL](../how-to/tell-an-amacrine-varicosity-from-a-bipolar-cell-terminal-in-the-ipl.md).
+
+  Also called: bouton en passant; swelling.
 
 wide-field cell
   A neuron whose processes spread far from its soma, hundreds of micrometres or more, usually at one or two depths of

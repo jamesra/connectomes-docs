@@ -86,6 +86,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   the stalk, the sheets round neurons, the endfeet at the inner limiting membrane, and what to outline.
 - [Tell a ribbon synapse from a ribbon cut obliquely across sections](../how-to/tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.md):
   one ribbon or two from the adjacent sections, and how to count each ribbon once.
+- [Tell an amacrine varicosity from a bipolar cell terminal in the IPL](../how-to/tell-an-amacrine-varicosity-from-a-bipolar-cell-terminal-in-the-ipl.md):
+  ribbons, which side of each contact, and what the swelling hangs from, before you link it to a cell.
+- [Tell a synapse or gap junction cut flat from a membrane cut at a slant](../how-to/tell-a-synapse-or-gap-junction-cut-flat-from-a-membrane-cut-at-a-slant.md):
+  the patch, the vesicle cluster and the rim on the adjacent sections, and how to draw a contact that lies in the section.
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
