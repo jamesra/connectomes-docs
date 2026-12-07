@@ -121,10 +121,13 @@ Only the Viking `dev` copy of `CreateUpdateDatabase.sql` is deployed; leave the 
 
 1. **EF Core** (`dev`): add the property to the entity in `Servers/ConnectomeDataModelCore` and its mapping in
    `AnnotationContext.cs`; add it to the procedure result classes (`*Result.cs`) whose procedure now returns it.
-2. **EF6** (`dev` and `Net4.8`): update `ConnectomeDataModel.edmx` from the `AnnotationTest` database in Visual
-   Studio (Update Model from Database); the `.tt` templates regenerate the entity classes. OData builds its model by
-   convention from these classes (`ODataConventionModelBuilder` in `WebApiConfig.cs`), so the new property appears
-   in OData with no further code.
+2. **EF6 model** (`dev` for OData, `Net4.8` for the WCF server): `ConnectomeDataModel.edmx` must map the column, or
+   OData and the WCF server silently drop it. In Visual Studio, use Update Model from Database → **Refresh** on that
+   one table only; never regenerate the whole model. Check that the diff holds only the column's three entries
+   (store property, conceptual property, mapping) and the regenerated entity class; a hand edit of those three
+   entries plus a re-run of `ConnectomeDataModel.tt` is the same. OData builds its model by convention from these
+   classes, so its `$metadata` changes: tell the people whose code reads it (Python, sbfsem-tools). A hand-written
+   partial with raw SQL (like `ConnectomeEntities.ResidualField.cs`) adds a query or an entity, not a column.
 3. **Proto**: add the field to the message in `AnnotationTypes.proto` with a new field number. Never renumber or
    reuse one.
 4. **gRPC server**: map the field both ways in `Protos/<Type>.EF.Conversion.cs`, in any hand-built message in the

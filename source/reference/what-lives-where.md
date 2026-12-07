@@ -257,6 +257,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Write a Nornir test | [Write a Nornir test](../how-to/write-a-nornir-test.md) | new |
+| Release Nornir images | [Release Nornir images](../how-to/release-nornir-images.md) | new |
 | What changes for annotators in the next Viking | [What changes in Viking 1.2.157](../explanation/what-changes-for-annotators-in-viking-1-2-157.md) | new |
 | Which build each service container runs | [Find which build each service container runs](../how-to/find-which-build-each-service-container-runs.md) | new |
 | How a schema step reaches each volume | [How one schema step travels from a commit to each volume](../explanation/how-one-schema-step-travels-from-a-commit-to-each-volume.md) | new |

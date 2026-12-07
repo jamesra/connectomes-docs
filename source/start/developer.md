@@ -54,6 +54,9 @@ in the programmer shell, reverted.
 - [Run the Nornir test suites](../how-to/run-the-nornir-test-suites.md): markers, test data, the CI list, reading a failure.
 - [Profile and debug GPU (CuPy) stages](../how-to/profile-and-debug-gpu-stages.md): which backend ran, out-of-memory, GPU
   memory logging, CPU/GPU parity.
+- [Write a Nornir test](../how-to/write-a-nornir-test.md): base classes, inputs, markers, proving it fails, the CI list.
+- [Release Nornir images](../how-to/release-nornir-images.md): VERSION, clean-clone build, publish, dev-cursor-base
+  refresh.
 
 ## Change Viking and the servers
 
