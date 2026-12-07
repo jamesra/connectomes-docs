@@ -52,6 +52,8 @@ is on [Run the servers](operator-servers.md).
   the edit.
 - [Try registration settings side by side](../how-to/try-registration-settings-side-by-side.md): refine into a trial
   group, score, adopt.
+- [Build a trial slice-to-volume and compare it in Viking](../how-to/build-a-trial-slice-to-volume-and-compare-it-in-viking.md):
+  see a trial registration through the whole stack before adopting it.
 - [Update volume positions](../how-to/update-volume-positions.md): after registration work.
 
 ## Rebuild an annotated volume safely
@@ -79,3 +81,5 @@ is on [Run the servers](operator-servers.md).
 ## Look it up
 
 - [Nornir reference](https://nornir.github.io/): pipelines, packages and settings.
+- [nornir-build utility commands](../reference/nornir-build-utility-commands.md): small list, report and repair
+  commands, and what each changes.

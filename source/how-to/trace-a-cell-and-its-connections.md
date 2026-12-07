@@ -193,7 +193,7 @@ changes the cell's output in every export.
 | Reverse a synapse link | Right double-click the link, **Flip Direction**. |
 | Make a link two-way | Right double-click the link, **Bidirectional**. |
 | Split a cell traced into a neighbour | Right double-click the location link where the wrong part starts, **Split structure**. In **Split Structures**, check the numbers in **Keep ID:** (keeps the cell's number) and **Split ID:** (becomes a new structure); swap them if the wrong side is in **Keep ID:**, then **Split**. Needs Review rights; without them, ask a reviewer. |
-| Merge two structures that are one cell | **Annotation > Merge Structures**. Enter **Keep Structure ID:** and **Merge Structure ID:**, then **Merge**. The merge ID is lost. The window says "Administrators Only", but Review rights are enough. Details and undo: [Split or merge a cell](split-or-merge-a-cell.md). |
+| Merge two structures that are one cell | **Annotation > Merge Structures**. Enter **Keep Structure ID:** and **Merge Structure ID:**, then **Merge**. The merge ID is lost. Before 1.2.157 the window says "Administrators Only"; Review rights are enough. Details and undo: [Split or merge a cell](split-or-merge-a-cell.md). |
 | Move a child to the right cell | From Viking 1.2.157: right double-click its location, **Change Parent...**, click the cell. Before 1.2.157: delete it and place it again on the right cell. |
 | Undo | **Ctrl+Z**, while no other command runs. |
 

@@ -92,8 +92,8 @@ Then:
    most of the tracing.
 2. Read the other structure's label and tags on its **Properties**. The merge keeps only its notes; copy anything
    else you need into the kept cell's notes.
-3. Choose **Annotation > Merge Structures**. The window is titled **Merge Structures (Administrators Only)**; Review
-   rights are enough.
+3. Choose **Annotation > Merge Structures**. Before Viking 1.2.157 the window is titled **Merge Structures (Administrators
+   Only)**; Review rights are enough in every version.
 4. Enter **Keep Structure ID:** and **Merge Structure ID:**, and click **Merge**. Both must be of the same type.
 
 What the merge does:

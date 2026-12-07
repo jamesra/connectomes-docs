@@ -116,6 +116,11 @@ postsynaptic density drives the amacrine cell's release site. Every network expo
 cell 516 to cell 9260, the opposite of the synapse in the tissue. The fix: press **F11**, type `39296`, right
 double-click the link line between the two halves, and choose **Flip Direction**.
 
+A common cause is a pen scribble: it always links from the structure where the stroke starts to the other one, so
+a scribble started on the postsynaptic half links backwards. From Viking 1.2.157 the pen's choice button shows the
+direction ("Link #S to #T", or "and" for a two-way link); before 1.2.157 start the scribble on the presynaptic
+half.
+
 **Both halves on one cell.** For cell 173 ("CBa", an OFF cone bipolar cell) the script prints:
 
 ```text
