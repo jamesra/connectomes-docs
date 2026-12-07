@@ -30,6 +30,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Trace a dyad or triad](../how-to/trace-a-dyad-or-triad.md): one ribbon onto two or three partners.
 - [Mark contacts that carry no signal](../how-to/mark-contacts-that-carry-no-signal.md): glia beside a synapse,
   neuron–glia adherens.
+- [Choose the type of a synapse without a ribbon](../how-to/choose-the-type-of-a-synapse-without-a-ribbon.md):
+  Conventional, BC conventional, cistern and plaque-like contacts.
 
 ## Understand the tool
 
@@ -89,6 +91,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   pieces.
 - [Fix a synapse half on the wrong cell or of the wrong type](../how-to/fix-a-synapse-half-on-the-wrong-cell-or-type.md):
   Change Parent, or replace and relink.
+- [Find and clean up duplicate synapse halves](../how-to/find-and-clean-up-duplicate-synapse-halves.md): one
+  synapse annotated twice, found by a script.
 
 ## Work with others
 
