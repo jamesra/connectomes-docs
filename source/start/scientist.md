@@ -111,6 +111,8 @@ not need to program.
   index and density recovery profile, corrected for the volume edge.
 - [Check truncation at the top and bottom of the volume](../how-to/check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md):
   which cells the first and last sections cut, and what that does to per-cell measures.
+- [Measure soma size per class](../how-to/measure-soma-size-per-class.md): en-face soma diameter, area and height,
+  leaving out somata the volume cuts.
 
 ## Compare and classify
 
@@ -126,6 +128,9 @@ not need to program.
   candidate types from one kind of evidence, tested on held-out cells with another.
 - [Type an unlabelled cell from CMP, stratification and partners together](../tutorials/type-an-unlabelled-cell-from-cmp-stratification-and-partners.md):
   three kinds of evidence combined, tested by hiding labels.
+- [Check that a class is complete](../how-to/check-that-a-class-is-complete-before-population-statistics.md): one
+  checklist (spellings, somata, mosaic gaps, the section-305 stop, top, bottom and edge) before any number that pools a
+  class.
 
 ## Publish
 

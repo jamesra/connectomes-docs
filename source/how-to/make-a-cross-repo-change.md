@@ -120,7 +120,8 @@ If the change shows in OData, update the OData consumers in the table above and 
 1. `gRPC_Protos` (`master`).
 2. Viking `dev` (pointer, servers, gRPC clients).
 3. Viking `Net4.8` (pointer, WCF client).
-4. Nornir: commit in the submodule, then the umbrella pointer.
+4. Nornir: commit in the submodule, then the umbrella pointer
+   ([Ship a Nornir change across submodules](ship-a-nornir-change-across-submodules.md)).
 5. Sam2Trainer (`master`): pointer, regenerated stubs.
 
 Deploy servers before clients: protocol and server changes first, then models, then a client release.

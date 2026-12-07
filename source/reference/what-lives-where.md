@@ -257,6 +257,12 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Check that a class is complete | [Check that a class is complete before population statistics](../how-to/check-that-a-class-is-complete-before-population-statistics.md) | new |
+| Soma size per class | [Measure soma size per class](../how-to/measure-soma-size-per-class.md) | new |
+| Ship a Nornir change across submodules | [Ship a Nornir change across submodules](../how-to/ship-a-nornir-change-across-submodules.md) | new |
+| Add a file to the Nornir test corpus | [Add a file to the Nornir test corpus](../how-to/add-a-file-to-the-nornir-test-corpus.md) | new |
+| Update a stack after a floating-tag pull | [Update a stack after a floating-tag pull](../how-to/update-a-stack-after-a-floating-tag-pull.md) | new |
+| What pruning removes from the image store | [What pruning removes from the dev box's image store](../explanation/what-pruning-removes-from-the-dev-boxs-image-store.md) | new |
 | Annular gap junctions and GJ Endo | [Annotate annular gap junctions and GJ Endo](../how-to/annotate-annular-gap-junctions-and-gj-endo.md) | new |
 | When to use Touch | [When to use Touch](../how-to/when-to-use-touch.md) | new |
 | Write a Nornir test | [Write a Nornir test](../how-to/write-a-nornir-test.md) | new |

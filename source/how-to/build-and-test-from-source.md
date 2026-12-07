@@ -139,16 +139,8 @@ Every `nornir-*` package (and `dm4`) is a git submodule of the umbrella reposito
    checkout). CI runs a fixed list from `.github/workflows/unit-tests.yml`; run that list too when you change
    `nornir-shared`, `nornir-pools` or `nornir-imageregistration`.
 
-4. Commit inside the submodule, then commit the new submodule pointer in the umbrella. `git submodule status`
-   shows `+` where a pointer is not yet committed:
-
-   ```bash
-   git -C nornir-buildmanager commit -m "<what and why>"
-   git add nornir-buildmanager
-   git commit -m "Update nornir-buildmanager: <why>"
-   ```
-
-   Push the submodule first, then the umbrella.
+4. Commit inside the package, then the new pointer in the umbrella; push packages first:
+   [Ship a Nornir change across submodules](ship-a-nornir-change-across-submodules.md).
 
 Pipelines and their arguments are declared in `nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml`;
 Nornir's [pipelines reference](https://github.com/jamesra/nornir/blob/dev/docs/pipelines.rst) lists them.

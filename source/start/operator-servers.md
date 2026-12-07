@@ -36,6 +36,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   sign-outs, outages and retired volumes.
 - [Find which build each service container runs](../how-to/find-which-build-each-service-container-runs.md): tag
   compared with the running image, the registry and the pinned release, read-only.
+- [Update a stack after a floating-tag pull](../how-to/update-a-stack-after-a-floating-tag-pull.md): pull, recreate,
+  and prove by digest the container moved.
 
 ## IIS host
 
@@ -178,3 +180,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   `stream.conf` edits, `nginx -t`, roll back.
 - [How the dev box's gRPC annotation projects differ from the web host's stack](../explanation/how-the-dev-boxs-grpc-annotation-projects-differ-from-the-web-hosts-stack.md):
   ports, images, env files, who uses each.
+- [What pruning removes from the dev box's image store](../explanation/what-pruning-removes-from-the-dev-boxs-image-store.md):
+  why "No such image" ends a rollback.

@@ -188,7 +188,10 @@ free ([Profile and debug GPU stages](profile-and-debug-gpu-stages.md), "Before y
 
 ## 6. Add it to the CI list
 
-CI does not discover tests: `.github/workflows/unit-tests.yml` names each file.
+CI does not discover tests: the umbrella's `.github/workflows/unit-tests.yml` names each file. Four packages
+(`nornir-shared`, `nornir-pools`, `nornir-imageregistration`, `nornir-buildmanager`) also list their tests in their
+own `.github/workflows/python-app.yml`; add the file there too ([Ship a Nornir change across
+submodules](ship-a-nornir-change-across-submodules.md)).
 
 | Your test | Add its file to |
 |---|---|

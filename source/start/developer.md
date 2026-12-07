@@ -57,6 +57,10 @@ in the programmer shell, reverted.
 - [Write a Nornir test](../how-to/write-a-nornir-test.md): base classes, inputs, markers, proving it fails, the CI list.
 - [Release Nornir images](../how-to/release-nornir-images.md): VERSION, clean-clone build, publish, dev-cursor-base
   refresh.
+- [Ship a Nornir change across submodules](../how-to/ship-a-nornir-change-across-submodules.md): commit order,
+  pointer bump, push order, which CI runs where.
+- [Add a file to the Nornir test corpus](../how-to/add-a-file-to-the-nornir-test-corpus.md): where test inputs live,
+  keeping them small, updating every copy and the CI pack.
 
 ## Change Viking and the servers
 
