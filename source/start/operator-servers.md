@@ -107,6 +107,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   let a gallery, the review site or SBFSEM-tools send people back to a new address.
 - [Rotate Identity's data-protection keys](../how-to/rotate-identitys-data-protection-keys.md): check the key ring,
   what rotates by itself, replace it after a leak, and what people see.
+- [Check Identity's token-signing keys and what IDX10503 means](../how-to/check-identitys-token-signing-keys-and-what-idx10503-means.md):
+  which key signs tokens, when it changes, and fixing a service that refuses tokens; read-only.
+- [Tell users before an Identity certificate renewal](../how-to/tell-users-before-an-identity-certificate-renewal.md):
+  find the renewal date and hour, and the sign-out notice.
 
 ## Segmentation and section correction
 

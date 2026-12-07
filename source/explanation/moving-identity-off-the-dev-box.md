@@ -49,14 +49,16 @@ than a redeploy.
 - **The key ring** is a folder of ASP.NET Core data-protection keys, shared by the sign-in server and the
   management site so that a sign-in on one is accepted by the other. It protects the sign-in cookie and the
   one-time links in emails, and Duende IdentityServer uses it to protect what it stores in the grants database:
-  its automatically created signing keys and, by Duende's default, the stored grants (refresh tokens among them).
+  its automatically created signing keys (published, but not used to sign while the certificate is loaded) and, by
+  Duende's default, the stored grants (refresh tokens among them).
 - **The certificate wraps the key ring.** In Docker, Identity encrypts each new key-ring file with the TLS
   certificate it loaded at start (`ProtectKeysWithCertificate`), and refuses to start without one. Only that
   certificate is offered for unwrapping. A key-ring file wrapped by another certificate cannot be read, even if the
   older certificate sits in an `archive` folder on disk.
-- **The certificate also signs.** Identity registers the same certificate as a signing credential, so tokens it
-  issues can carry a signature from the TLS key; services and clients check them against the keys Identity
-  publishes.
+- **The certificate also signs.** Identity registers the same certificate as its signing credential
+  (`AddSigningCredential`), and Duende uses a configured credential before its automatic keys, so every token it
+  issues is signed with the TLS key. Services check them against the keys Identity publishes, where the automatic
+  keys appear too, unused ([Check Identity's token-signing keys](../how-to/check-identitys-token-signing-keys-and-what-idx10503-means.md)).
 
 So the key ring is useful only together with the certificate that wrapped it, and the grants database only
 together with that key ring.
@@ -68,12 +70,16 @@ When Identity starts with a key ring it cannot unwrap:
 1. The sign-in cookie cannot be read: every browser session is signed out.
 2. `SigningKeyRecovery` finds stored signing keys whose data-protection key is missing, logs
    `Deleting IdentityServer signing key <kid> because its data-protection key is not in the key ring.`, deletes
-   them, and creates a new one. Tokens signed with the deleted keys stop validating once services and clients
-   refresh Identity's published keys.
+   them, and creates a new one. No token was signed with them, so this alone breaks nothing.
 3. Stored grants protected with the old ring, and emailed confirmation or password-reset links, no longer work.
+4. With a new certificate, tokens are signed with the new key, and the old certificate's key is no longer
+   published. Tokens signed before the restart are refused (`IDX10503`) until they expire, within an hour. The
+   IIS annotation service may refuse the new tokens for up to 12 hours, because it re-reads the published keys
+   only that often ([Check Identity's token-signing keys](../how-to/check-identitys-token-signing-keys-and-what-idx10503-means.md),
+   Troubleshooting).
 
 Nobody's account, group or grant is lost; everyone signs in again, and links sent before the move must be sent
-again. The same happens on the dev box if its key ring folder is lost, and it already happens at each
+again. Items 1 to 3 happen on the dev box if its key ring folder is lost, and all four already happen at each
 certificate renewal that makes a new private key: `viking-certs` (`renew-loop.sh`) does not pass `--reuse-key`, so
 certbot makes a new private key at every renewal, about every 60 days.
 

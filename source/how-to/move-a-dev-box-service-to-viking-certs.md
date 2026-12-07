@@ -138,10 +138,12 @@ Identity, `docker-build.ps1` in Sam2Trainer `docker\` for the gallery).
 
 ```{warning}
 Identity signs its tokens with this certificate's key and wraps its data-protection key ring with it. A new key, as
-at every renewal, signs everyone out, makes Identity delete its automatic signing keys at start-up
-(`Deleting IdentityServer signing key <kid> ...`), and makes access tokens signed with the old key fail once
-services refresh their key list. This follows from the code; it has not been tested live. Move Identity at a quiet
-time and [tell annotators](tell-users-about-a-change.md) they will have to sign in again.
+at every renewal, signs everyone out, and makes access tokens signed with the old key fail (`IDX10503`) until they
+expire, within an hour. The IIS annotation service may also refuse the new tokens for up to 12 hours. Identity may
+also log `Deleting IdentityServer signing key <kid> ...` at start-up; those automatic keys sign nothing, so that line
+alone is harmless ([Check Identity's token-signing keys](check-identitys-token-signing-keys-and-what-idx10503-means.md)).
+Move Identity at a quiet time and [tell annotators](tell-users-before-an-identity-certificate-renewal.md) they will
+have to sign in again.
 ```
 
 ## 4. Check the service serves the new certificate

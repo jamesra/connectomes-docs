@@ -90,7 +90,7 @@ docker exec identityserver-identity-all-services-1 sh -c "grep -h -A1 -E 'proces
 | Nothing | Every key was read; no new key was needed. |
 | `Creating key {<id>} with creation date ...` alone | A scheduled new key (the 90-day row above). |
 | `[ERR] An exception occurred while processing the key element '<key id="<id>" .../>'` with `Unable to retrieve the decryption key.` on the next lines | That key was wrapped with a certificate Identity no longer has. Anything it protected is unreadable; people sign in again. |
-| `Deleting IdentityServer signing key <kid> because its data-protection key is not in the key ring.` | Identity deleted a token-signing key it could no longer read and made a new one. Tokens signed with the old key stop validating. |
+| `Deleting IdentityServer signing key <kid> because its data-protection key is not in the key ring.` | Identity deleted an automatic signing key it could no longer read and made a new one. Tokens keep working: the TLS certificate signs them, and the automatic keys are published but unused ([Check Identity's token-signing keys](check-identitys-token-signing-keys-and-what-idx10503-means.md)). |
 
 ## 3. Replace the key ring on purpose
 
@@ -133,7 +133,7 @@ After step 3, a certificate change or a lost folder; not after a scheduled 90-da
 |---|---|---|
 | People on the management site or any browser application that signs in through Identity | The login page again. The issuer and management logs show `Identity.Application was not authenticated. Failure message: Unprotect ticket failed` at `[INF]`. | Sign in once. |
 | Someone with an unanswered confirmation or password-reset e-mail | The link no longer works. | Ask for a new e-mail ([Manage users and permissions](manage-users-and-permissions.md)). |
-| Viking desktop and VikingAU users | A service may refuse the token they have (`IDX10503` in the service's log) when Identity also replaced its signing key. | Sign in again. |
+| Viking desktop and VikingAU users | After step 3 or a lost folder: nothing, because the certificate that signs their tokens is unchanged. After a certificate change: services refuse the token they have (`IDX10503` in the service's log) for up to an hour, and the IIS annotation service may refuse new tokens for up to 12 hours ([Check Identity's token-signing keys](check-identitys-token-signing-keys-and-what-idx10503-means.md), Troubleshooting). | Sign in again after a certificate change. |
 | Galleries and the review site | Their own page session may continue, but calls with the old token fail until the person signs in again (the issuer logs `Token active: false`). | Sign out and in. |
 
 Accounts, groups and volume grants are not touched: they live in the Identity database, not in the ring. What each
@@ -145,5 +145,5 @@ log line means: [Troubleshoot Identity sign-in failures by log line](troubleshoo
 |---|---|---|
 | Identity does not start: `Data Protection requires the SSL certificate to encrypt keys at rest outside local Development.` | It found no certificate to wrap new keys with. | Fix the certificate mount ([Renew the Identity certificate](renew-the-identity-certificate.md)), then start again. |
 | `Unprotect ticket failed` for the same person over and over, right after a successful password | The issuer and the management site read different rings (a wrong `DataProtectionKeys` mount). | Compare the mounts: `docker inspect identityserver-identity-all-services-1 --format '{{json .Mounts}}'`; both apps run in this one container and must see one folder. |
-| Everyone signed out with no planned change | A certificate renewal followed by a restart (the second row of "What rotates by itself"). | Nothing to repair. Telling people before each renewal needs the code change on [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md), Options, option 4. |
+| Everyone signed out with no planned change | A certificate renewal followed by a restart (the second row of "What rotates by itself"). | Nothing to repair. Next time, [tell users before the renewal](tell-users-before-an-identity-certificate-renewal.md). Ending these sign-outs needs the code change on [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md), Options, option 4. |
 | Step 5 fails and you must go back | | Stop Identity, put the moved files back into the folder, start it. People who signed in during the window sign in again. |
