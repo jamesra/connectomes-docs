@@ -81,11 +81,10 @@ On each server, logged in as the account you will deploy as (it must be able to 
    pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -NornirRepoRoot /srv/src/nornir -SetUserEnv
    ```
 
-   Web host (the `web` role's preset leaves out `viking-docs`, so name the stacks; `viking-docs` must come after
-   `viking-proxy`, whose network it joins):
+   Web host:
 
    ```bash
-   pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Stacks viking-proxy,viking-docs,viking-certs,viking-identity,viking-annotation,viking-corrections -VikingRepoRoot /srv/src/Viking -SetUserEnv
+   pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role web -VikingRepoRoot /srv/src/Viking -SetUserEnv
    ```
 
 5. Compute host only: `Initialize-DockerHost.ps1` has no option for the Sam2Trainer checkout. Set it in

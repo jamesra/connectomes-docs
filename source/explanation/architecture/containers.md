@@ -2,9 +2,14 @@
 page-kind: explanation
 sources:
   - connectomes-deploy:stacks.psd1
-  - connectomes-deploy:release/images.psd1
+  - connectomes-deploy:release/Update-ImageLock.ps1
+  - connectomes-deploy:Initialize-DockerHost.ps1
+  - Viking:Servers/certbot/docker-compose.yml
   - Viking:deploy/stacks.psd1
   - Viking:Servers/proxy/docker-compose.yml
+  - Viking:Servers/proxy/nginx.conf
+  - Viking:Servers/proxy/templates/stream.conf.template
+  - Viking:Documentation/source/deployment/tls.rst
   - Viking:Documentation/source/deployment/
   - Viking:.cursor/rules/deploy-hosts.mdc
   - nornir:nornir-docker/compose.dashboard.yaml
@@ -36,9 +41,9 @@ connectomes-deploy. Port numbers behind the proxy are in
 | Host | Runs |
 |---|---|
 | Web host (Ubuntu) | viking-proxy, viking-certs, Identity, gRPC annotation, corrections, viking-docs |
-| Compute host (Ubuntu, GPU) | Segmentation servers, `nornir-build`, build dashboard and MQTT broker |
+| Compute host (Ubuntu, GPU) | Segmentation servers, `nornir-build`, build dashboard and MQTT broker, viking-certs (manual mode: receives the web host's certificate) |
 | IIS host (Windows Server) | Legacy services: WCF annotation, OData, DataExport, tiles |
-| [Dev box](../../reference/host-layout.md#dev-box) (Windows) | Deploys every stack. The dev box still serves the production services (Identity, gRPC annotation for RC1 and RC2, section correction, galleries) from legacy deploys, until they move to the Pitt hosts. |
+| [Dev box](../../reference/host-layout.md#dev-box) (Windows) | Deploys every stack. Runs the SAM2 trainer, the galleries, and the build dashboard and MQTT broker. Until the Pitt hosts take over, it also serves the production Identity, gRPC annotation (RC1 and RC2), section correction and segmentation servers from legacy deploys, behind its own proxy. |
 | Workstation (Windows) | Viking client, Pyre, VikingAU: any user's computer |
 | External | SQL Server (annotation and Identity databases), lab NAS (volumes) |
 
@@ -78,7 +83,8 @@ and WCF, OData, export and tiles on the IIS host.
 The proxy passes TLS through unchanged (SNI routing), so each service presents the shared certificate itself. Two
 names are the exception: the proxy terminates TLS for Identity (to route `/manage/` and `/webapi/` by path) and for
 its built-in landing page. Port 80 serves only certificate challenges and redirects to HTTPS. The galleries' names
-are routed too (see the table).
+are routed too (see the table). The proxy logs one line per 443 connection (client, requested name, upstream,
+status), so a passed-through connection still leaves a trace.
 
 Today (checked 2026-12-06): Pitt's load balancer passes TLS through to the proxy, and one wildcard certificate covers
 every `*.connectomes.pitt.edu` name, so TLS and routing are ready for any name. Each new public name still needs a
@@ -114,7 +120,7 @@ servers check tokens; corrections and segmentation also ask Identity which volum
 serve. Identity keeps its own databases in SQL Server. Those arrows, and the gRPC client's calls to segmentation and corrections (table below), are left out above for
 clarity.
 Corrections writes its maps to a folder that gRPC annotation reads. DataExport, on the IIS host, reads annotations through OData, not SQL Server, and asks the corrections server for correction fields. Calls to the services pass through
-viking-proxy; calls to SQL Server do not.
+a proxy (viking-proxy on the Pitt hosts, the dev box's own proxy for its legacy deploys); calls to SQL Server do not.
 
 ## Every container
 
@@ -123,14 +129,15 @@ Protocols: gRPC and HTTPS are both TLS on the service's own port, reached on 443
 | Container | Runs on | Technology | Talks to | Component docs |
 |---|---|---|---|---|
 | `nornir-build` (build appliance) | Compute host | Python, Docker (`nornir:cupy` GPU or `nornir:prod`) | NAS (SMB/CIFS), MQTT broker | [Nornir packages](https://github.com/jamesra/nornir/blob/dev/docs/architecture.rst), [Build a volume](../../how-to/build-a-volume.md) |
-| Build dashboard and MQTT broker (`nornir-dashboard`) | Compute host, loopback only | Python web UI, Mosquitto (MQTT, 1883) | Receives build progress from `nornir-build` | [Nornir packages](https://github.com/jamesra/nornir/blob/dev/docs/architecture.rst) |
+| Build dashboard and MQTT broker (`nornir-dashboard`) | Compute host and dev box, loopback only | Python web UI, Mosquitto (MQTT, 1883) | Receives progress from `nornir-build` and the SAM2 trainer | [Nornir packages](https://github.com/jamesra/nornir/blob/dev/docs/architecture.rst) |
 | Pyre (stos editor) | Workstation | Python desktop app, Windows installer | `.stos` and mosaic files on the NAS | [Correct a registration in Pyre](../../how-to/correct-a-registration-in-pyre.md) |
 | viking-proxy | Web host, ports 80 and 443 | nginx, SNI passthrough | Every server below | [Proxy](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/proxy.rst) |
-| viking-certs | Web host | certbot (Let's Encrypt or ACME with an account key) | Certificate authority; restarts services after renewal; copies go to the compute and IIS hosts | [TLS](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/tls.rst) |
+| viking-certs | Web host; compute host in manual mode | certbot (Let's Encrypt or ACME with an account key; manual mode watches copied files) | Certificate authority; restarts the TLS services after renewal. The compute host's copy receives the web host's certificate; the IIS host gets `cert.pfx` by hand | [TLS](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/tls.rst) |
 | Identity (issuer, management site, WebApi) | Web host | ASP.NET Core, Duende IdentityServer, OIDC | SQL Server | [Identity](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/identity.rst) |
 | gRPC annotation server | Web host | ASP.NET Core, gRPC | SQL Server, Identity, correction maps | [Annotation (gRPC)](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/annotation_grpc.rst) |
 | Corrections server | Web host | ASP.NET Core, gRPC | SQL Server (or OData), Identity | [Section correction](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/corrections.rst) |
-| Segmentation server (SAM2) | Compute host (GPU), one container per model | Python, PyTorch, gRPC | Identity; OData and tiles (IIS) for the volumes Identity assigns it; otherwise clients send the tiles | [SegmentationServer](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/SegmentationServer/README.md) |
+| Segmentation server (SAM2) | Compute host (GPU), one container per model; legacy deploys on the dev box | Python, PyTorch, gRPC | Identity; OData and tiles (IIS) for the volumes Identity assigns it; otherwise clients send the tiles | [SegmentationServer](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/SegmentationServer/README.md) |
+| SAM2 trainer (`sam2-trainer:dev`, TensorBoard) | Dev box (GPU) | Python, PyTorch, Docker | Training sets on local disk, checkpoints on the NAS (SMB/CIFS), MQTT broker (progress) | [Train a segmentation model](../../how-to/train-a-segmentation-model.md) |
 | Galleries (TEM, SEM, router) | Dev box. The web host's proxy has gallery routes, but no gallery runs there yet (planned) | Python web app behind nginx | OData, Identity (sign-in), segmentation, annotation crops on disk | [Annotation gallery](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/annotation-gallery/README.md) |
 | Legacy IIS services (WCF annotation, OData, DataExport, tiles) | IIS host | .NET Framework 4.8 (WCF, built from Viking `Net4.8`; OData v4), ASP.NET Core (DataExport), static files | WCF and OData: SQL Server. DataExport: OData for annotations, the corrections server for correction fields. Tiles from volume folders | [Viking servers](https://github.com/jamesra/Viking/blob/dev/Documentation/source/server/architecture.rst), [IIS services](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/iis_legacy_services.rst) |
 | SQL Server | External server | Microsoft SQL Server | (none) | [SQL](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/sql.rst) |
