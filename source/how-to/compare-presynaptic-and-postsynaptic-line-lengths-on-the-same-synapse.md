@@ -143,8 +143,8 @@ section.
   between 0.5 and 1.5 %, so nearly all are real copies.
 - **Relative, not absolute.** The page compares two lines with each other. If both stop short of the contact's end,
   it cannot see it.
-- **Gap junctions are left out.** Their two halves are the same kind of structure, and the links run both ways; the
-  same pairing would work on them with both ends of each link.
+- **Gap junctions are left out.** Their two halves are the same kind of structure, and the links run both ways:
+  [Check that both halves of a gap junction agree](check-that-both-halves-of-a-gap-junction-agree.md) pairs them.
 
 ## Troubleshooting
 

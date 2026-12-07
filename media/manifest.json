@@ -5719,6 +5719,76 @@
       "data": "RC1 public OData, Scale(), StructureTypes, every Structure of types Ribbon Synapse, Conventional, BC Conventional Synapse, Postsynapse and Gap Junction with its cell, every cell's Label, every Location with TypeCode 3 or 5 with Radius and Username (annotators anonymised, no names kept), every StructureLink (SourceID, TargetID); 2026-12-07 (python pre_post_lengths.py --figure)",
       "alt": "Three histograms, one above the other, of the presynaptic over postsynaptic line length on one section, on a log axis from one quarter to four, each with a solid green line for pairs one annotator drew and a dashed orange line for pairs two annotators drew; copies are left out. Top, Ribbon Synapse, 1 percent copies: both histograms are broad and flat, spread over the whole axis, with piles at both ends; the middle half runs from minus 47 to plus 33 percent for one annotator and minus 38 to plus 44 percent for two. Middle, Conventional, 75 percent copies: both peak sharply at 1; one annotator's peak is about twice as tall and narrow (middle half minus 7 to plus 7 percent) as two annotators' (minus 16 to plus 11 percent). Bottom, BC Conventional Synapse, 30 percent copies: the same pattern, minus 7 to plus 10 percent for one annotator and minus 10 to plus 19 percent for two.",
       "release_tag": "media-2026-12-08j"
+    },
+    "class-sample-size/rc1_CBb5_vs_CBb6_Ribbon_Synapse_power.png": {
+      "script": "media/scripts/class_sample_size.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\class_sample_size.py",
+          "sha256": "dbcdbd27a90b81ed8c72275b5810690eafbeeff3cacbd98db81da3015e6a61c2"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\annotator_mixed_model.py",
+          "sha256": "367e23814df1fe76b152c84f2825f33373f106bcb7991134d925232d158c285d"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\synapse_length_agreement.py",
+          "sha256": "4e33728ded8bf155669db86d88296bd672e1839dc05afae2c54d2383bbceda9b"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        },
+        {
+          "path": "rc1_CBb5_vs_CBb6_Ribbon_Synapse_power.csv (media/scripts/class_sample_size.py, RC1 OData)",
+          "sha256": "fd1436c4a61b1d06cf005181bf3b7f3bcd7b083cf02b8c9ed6f1ea09a6e47231"
+        },
+        {
+          "path": "rc1_CBb5_vs_CBb6_Ribbon_Synapse_cells_needed.csv (media/scripts/class_sample_size.py, RC1 OData)",
+          "sha256": "e0db821435ca82384f611e14cb9abf1328abe0247bfb48d0a8f49a04a758169b"
+        }
+      ],
+      "output_sha256": "5234b393595586c8c2eb2e51d5e9c190c4d0acdbf1b5d9ea4822ec33f3889b29",
+      "data": "RC1 public OData, Scale(), StructureTypes, every Structure of types Ribbon Synapse, Conventional, BC Conventional Synapse, Postsynapse and Gap Junction with its cell, every cell's Label, every Location with TypeCode 3 or 5 with Radius and Username (annotators anonymised, no names kept); simulation seed 1, 2000 studies per point; 2026-12-07 (python class_sample_size.py --a CBb5 --b CBb6 --figure)",
+      "alt": "Two panels, one above the other. Top, power on a vertical axis from 0 to 1 against cells per class on a log axis from 3 to 50, with a dashed line at 0.8. Four true differences, 10, 15, 20 and 30 percent, each as a solid line for annotators as in RC1 and a dotted line for the annotator part removed. Every dotted line lies above its solid line. Solid lines reach 0.8 at about 15 cells for 30 percent, 25 for 20 percent, 50 for 15 percent, and the 10 percent line stays below 0.6 at 50 cells. Dotted lines reach 0.8 at about 8, 12, 20 and 40 cells. Bottom, false positives with no true difference against cells per class: the line for annotators as in RC1 stays near the dashed line at 0.05; the line for one annotator per class starts at 0.4 with 3 cells and rises to almost 0.9 at 40 and 50 cells.",
+      "release_tag": "media-2026-12-08m"
+    },
+    "gap-junction-halves/rc1_gj_halves.png": {
+      "script": "media/scripts/gap_junction_halves.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\gap_junction_halves.py",
+          "sha256": "fae387258d774d05ecb73ed11f47cd085d6b86eda2533924646197ff0a65696f"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\pre_post_lengths.py",
+          "sha256": "cd56a35ece964537403ecb2f77526f37503d653a0c25fb02242eca6a7422cea6"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\synapse_length_agreement.py",
+          "sha256": "4e33728ded8bf155669db86d88296bd672e1839dc05afae2c54d2383bbceda9b"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        },
+        {
+          "path": "rc1_gj_checks.csv (media/scripts/gap_junction_halves.py, RC1 OData)",
+          "sha256": "47c9adcc742a26763f2da02d3f0b7353c872f841bdd25b5ff6f5c86616505213"
+        },
+        {
+          "path": "rc1_gj_pairs.csv (media/scripts/gap_junction_halves.py, RC1 OData)",
+          "sha256": "a219adb771dd3633f53b0c94d9f24da67b9ed43430f4930dd29bed2864b7589c"
+        },
+        {
+          "path": "rc1_gj_summary.csv (media/scripts/gap_junction_halves.py, RC1 OData)",
+          "sha256": "e718ff5da8716963371a39a761b820250d82c7202acaefbd75ea71b49a93b321"
+        }
+      ],
+      "output_sha256": "99b0d3a17771f111eeb9d74f4af80b05434dd724fe5a95e322ecc7fdbb6ba039",
+      "data": "RC1 public OData, Scale(), StructureTypes, every Gap Junction Structure with its cell, every cell's Label, every StructureLink (SourceID, TargetID, Bidirectional) and the TypeID of each non-gap-junction end, every Location with TypeCode 3 or 5 with Radius and Username (annotators anonymised, no names kept), the lowest Location ID of each listed half; 2026-12-07 (python gap_junction_halves.py --figure)",
+      "alt": "Two panels, one above the other. Top, horizontal bars of gap junction halves per finding, on a log scale, under the title 8751 gap junction halves, 3962 linked pairs: no partner 826, two partners 3, partner not a gap junction 8, one-way link 0, stored twice 0, same cell 172, sections differ 133. Bottom, two histograms on a log count axis of one half's line length over the other's on a section, on a log axis from one quarter to four, copies left out: a solid green line for 1196 section pairs one annotator drew twice (86 percent of 8417 are copies), narrow and peaked at 1, almost all between 0.8 and 1.3; a dashed orange line for 32 pairs two annotators drew (94 percent of 510 are copies), scattered from about 0.7 to 2.2.",
+      "release_tag": "media-2026-12-08m"
     }
   }
 }
