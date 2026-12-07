@@ -13,6 +13,7 @@ sources:
   - Viking-Net4.8:Clients/VolumeModel/VolumeModel.csproj
   - Viking-Net4.8:AnnotationInterfaces/AnnotationInterfaces.csproj
   - Viking-Net4.8:Clients/Viking/WebAnnotation/WebAnnotation.csproj
+  - Viking-Net4.8:Clients/VolumeModel/CrushInfo.cs
 ---
 
 # Shared C# libraries across `dev` and `Net4.8`
@@ -67,6 +68,11 @@ was adapted (for example WCF store calls rewritten for the gRPC stores).
   release ([From a commit to a running service](from-a-commit-to-a-running-service.md)).
 - **Fixes not yet ported.** The rule says "where practical", so some fixes wait. Until they are ported, a tool on the
   other branch keeps the old behaviour.
+- **Fixes that need other code first.** A fix ports alone only when the code it changes exists on both branches.
+  The flagging of sections registered through a failed `.stos` ported straight to `dev` (864e0d75f, "port of Net4.8
+  766491e04, D-FaultedStosLoad"). The per-level crush rule for crushed sections (`CrushLevelRule`, Net4.8 fda771fb5)
+  cannot: `dev` has none of the crushed-section code it builds on (`Clients/VolumeModel/CrushInfo.cs`, the per-tile
+  shader affine), so it waits for that code to be ported with it.
 
 To see what is waiting, list recent commits to the libraries on `Net4.8`, then look for their ports on `dev` (from a
 `dev` checkout, after `git fetch origin Net4.8`):

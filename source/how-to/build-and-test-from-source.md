@@ -50,7 +50,7 @@ Needs Windows and the .NET SDK named in `global.json` (10.0).
    git clone --recurse-submodules -b dev https://github.com/jamesra/Viking.git Viking
    ```
 
-2. Build what you changed. `Everything.sln` holds every project; `Servers/GrpcAnnotationService.sln` and
+2. Build what you changed. `Everything.sln` holds almost every project (`ArchitectureTests` is only in `gRPC.sln`); `Servers/GrpcAnnotationService.sln` and
    `Clients/Viking.sln` are smaller:
 
    ```powershell

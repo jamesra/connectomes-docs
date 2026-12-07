@@ -53,11 +53,11 @@ Both scripts print their full help with `-Help`. Each does one half of the job:
 2. Commit everything. A build from uncommitted changes carries `.dirty` in its version, and the product version names
    the commit it was built from.
 3. Set the version. The pack takes `ApplicationVersion` from `Clients/Viking/Viking/Viking.csproj` (the fourth part is
-   dropped). A Viking Test deploy does not raise it, so before each new Test build raise the patch number by hand;
-   installed clients update only to a higher version.
-4. Update `VikingChangelog.md`: Viking shows it under **Help > Change Log** and on each version's first start. The
-   rules are in the repository's `user-changelog` rule (`.cursor/rules/user-changelog.mdc`). Its newest heading must
-   be the version in `Viking.csproj`; `ChangelogTests` in `Clients/Viking/VikingCoreTests` checks this.
+   dropped). A Viking Test deploy does not raise it, so when it equals the last Test build (the "Last Viking Test
+   build" line at the top of `VikingChangelog.md`), raise the patch number of `ApplicationVersion`, `FileVersion` and
+   `AssemblyVersion` by hand before packing; installed clients update only to a higher version.
+4. Update `VikingChangelog.md` so its newest heading is the version in `Viking.csproj` and its bullets cover the
+   changes ([The Viking user changelog](../reference/the-viking-user-changelog.md) has the rules and the tests).
 5. Run the client tests ([Build and test the Viking client](build-and-test-from-source.md#viking-client-net48)),
    then commit the version and changelog together.
 
@@ -72,9 +72,9 @@ curl.exe -s https://websvc.codepharm.net/Software/VikingTest/releases.win.json
 The maintained procedure is the `deploy-viking-test` skill in Viking `Net4.8`
 (`.cursor/skills/deploy-viking-test/SKILL.md`); this is a summary of it.
 
-1. Name the changelog's newest heading `## <version> — <today> (Viking Test, unsigned)`. Mark each fix for a bug that
-   only an earlier Test build had with `<!-- test-regression: <version> -->` at the end of its bullet, so the signed
-   release can leave it out. Commit.
+1. Name the changelog's newest heading `## <version> — <today> (Viking Test, unsigned)` and mark fixes for test-only
+   bugs ([Test-only bugs and folding](../reference/the-viking-user-changelog.md#viking-changelog-folding)).
+   Commit.
 2. From `Clients/Viking/Viking`, build and pack:
 
    ```powershell
@@ -93,7 +93,9 @@ The maintained procedure is the `deploy-viking-test` skill in Viking `Net4.8`
    It copies `releases-test\*`, checks that the installer and `RELEASES` arrived, and does not change `Viking.csproj`.
 4. Check the installer downloads:
    `https://websvc.codepharm.net/Software/VikingTest/Viking-win-Setup.exe`.
-5. Announce it in the `#betatest` Slack channel: the version, the install link, and the user-visible changes since the
+5. Once the feed is live, set the "Last Viking Test build" line in the changelog's top comment to this version and
+   date, and commit.
+6. Announce it in the `#betatest` Slack channel: the version, the install link, and the user-visible changes since the
    last Test build, written for annotators (hotkeys, menus, dialogs, fixes they could notice). The skill has the
    message shape.
 
@@ -102,10 +104,9 @@ The maintained procedure is the `deploy-viking-test` skill in Viking `Net4.8`
 This needs the .NET SDK, the Windows SDK (`signtool.exe`) and the hardware key that holds the code-signing
 certificate, plugged in for the whole run.
 
-1. Fold the changelog sections since the last signed release into one `## <version> — <today> (release)` section:
-   drop every bullet marked `test-regression`, merge bullets where a later one changed an earlier one, and note in the
-   file's top comment which Test builds were folded. `ChangelogTests` fails if a `test-regression` marker is left in a
-   section that is not a Viking Test build. Commit.
+1. Fold the changelog sections since the last signed release into one `## <version> — <today> (release)` section
+   ([Test-only bugs and folding](../reference/the-viking-user-changelog.md#viking-changelog-folding)).
+   Commit.
 2. From `Clients/Viking/Viking`, build, sign and pack:
 
    ```powershell
@@ -143,7 +144,7 @@ previous full package.
 | `Error: Required files not found:` | `RELEASES` or the installer is missing from the pack folder. | Run `PublishVelopack.ps1` again and read its errors. |
 | `Error: ServerPath parameter is required when using Copy deployment method` | No `-ServerPath`. | Pass the feed folder. |
 | `Warning: Could not verify all required files were deployed` | The copy did not land; the version was not raised. | Check the share, then run `DeployVelopack.ps1` again. |
-| `ChangelogTests` fails | The newest changelog heading does not match `Viking.csproj`, or a `test-regression` marker is left in a signed section. | Fix `VikingChangelog.md` as in the steps above. |
+| `ChangelogTests` fails | The changelog breaks one of its rules. | See [its failure messages](../reference/the-viking-user-changelog.md#viking-changelog-failures). |
 
 ## Related pages
 

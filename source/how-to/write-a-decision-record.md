@@ -36,12 +36,24 @@ You do not need one for a plain bug fix, or for a choice that has only one sensi
 | Repository (branch) | Folder | Records today |
 |---|---|---|
 | Viking (`dev`) | `Documentation/source/decisions/` | Yes; also shown on this site under [Viking decision records](../reference/viking/server/decisions/index.md) |
-| Viking (`Net4.8`) | `Documentation/source/decisions/` | None yet |
+| Viking (`Net4.8`) | No `decisions/` folder (see below) | Short `D-<Name>` decisions in changelog comments and commit messages |
 | Nornir (`dev`) | `docs/decisions/` | None yet |
 | Sam2Trainer (`master`) | `docs/decisions/`, once it has a Sphinx tree | None yet |
 
 Records stay in their code repository ([What lives where](../reference/what-lives-where.md)). This site pulls
 Viking `dev`'s records at each build.
+
+**Viking `Net4.8` decisions.** A `D-<Name>` id there is a short label, not a missing record. The record is the
+developer comment in `VikingChangelog.md`, or the commit message, that carries the id, with who decided, when and
+what, for example:
+
+% check: skip a changelog comment, not a command
+```text
+<!-- … Decision D-FaultedStosLoad, user, 2026-12-05: keep the abort when a .stos load throws; fix the chained gap. -->
+```
+
+The commit that carries it out names the id too (`Flag sections registered through a failed .stos
+(D-FaultedStosLoad)`), and so does its port to `dev`.
 
 ## Steps
 

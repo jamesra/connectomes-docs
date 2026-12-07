@@ -55,6 +55,10 @@ For people who change Nornir, Viking or the servers, and for agents working in t
   release.
 - [Shared C# libraries across dev and Net4.8](../explanation/shared-csharp-libraries-across-dev-and-net48.md): why
   Geometry and VolumeModel exist twice and how fixes are ported.
+- [Viking's architecture tests](../reference/vikings-architecture-tests.md): which projects may reference which, and
+  how a rule changes.
+- [The Viking user changelog](../reference/the-viking-user-changelog.md): what goes in VikingChangelog.md and what
+  ChangelogTests checks.
 
 ## Change the Identity server
 
