@@ -13,8 +13,6 @@ sources:
 
 Why `Grid32.VikingXML` lists each section with its neighbour while `SliceToVolume.VikingXML` lists each section
 with the center section, and what goes wrong when a {term}`StosGroup` is published with the wrong {term}`StosMap`.
-This page describes Nornir 1.7.35.
-
 A StosGroup is a folder of `.stos` files, one per registered pair. A StosMap is a list of pairs: for each control
 section, the sections registered onto it. `CreateVikingXML` takes both. For every pair the map names, it looks in
 the group for the transform of that mapped section onto that control section, and lists it in the

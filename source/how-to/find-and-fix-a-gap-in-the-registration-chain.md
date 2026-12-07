@@ -50,7 +50,7 @@ nornir-build ListStosMap "$VOL" -Block TEM -Name SliceToVolume 2>/dev/null |
 ```
 
 On a whole chain it prints `One root: 695`. On the test volume, after pair 696 -> 695 was removed and
-`SliceToVolume` run again with Nornir 1.7.35, it printed:
+`SliceToVolume` run again, it printed:
 
 ```text
 Gap: root 696 holds 697

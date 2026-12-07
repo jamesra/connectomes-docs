@@ -57,6 +57,8 @@ is on [Run the servers](operator-servers.md).
 ## When a section is bad
 
 - [Read the mosaic report](../how-to/read-the-mosaic-report.md): decide what to fix.
+- [Compare two builds of one section side by side](../how-to/compare-two-builds-of-one-section-side-by-side.md):
+  one frame, how far each tile moved, a diff image of the seams.
 - [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md): keep bad sections out of
   the chain.
 - [Find damaged sections from the difference-image means](../how-to/find-damaged-sections-from-the-difference-image-means.md):
@@ -185,7 +187,7 @@ is on [Run the servers](operator-servers.md).
 - [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md): VikingXML,
   Identity Registration, correction set, volume positions and export, in order.
 - [Clean up stale SliceToVolume files after a center change](../how-to/clean-up-stale-slicetovolume-files-after-a-center-change.md):
-  for volumes whose center was moved by Nornir 1.7.36 or earlier.
+  for volumes that still hold the old center's transforms.
 
 ## Move a volume
 
