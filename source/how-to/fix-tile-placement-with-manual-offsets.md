@@ -9,7 +9,7 @@ sources:
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh (Mosaic -RegistrationDownsample 4)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/xcontainerelementwrapper.py (Clean forgets the file signature: no false 'Could not re-read'; 2a7bac0, from 1.7.34)"
   - "connectomes-docs:media/scripts/tile_overlap_ncc.py"
-  - "image:ghcr.io/jamesra/nornir:prod 1.7.32 (sha256:244b2f01060e), run on a copy of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.32 (sha256:244b2f01060e), run on a copy of the Nornir tutorial volume"
 ---
 
 # Fix a section's tile placement with manual offsets

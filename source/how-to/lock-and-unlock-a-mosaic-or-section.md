@@ -6,7 +6,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/transformnode.py (IsValid: locked transforms)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (Skipping locked transform)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/reporting.py (filter Locked / Unlocked cell)"
-  - "image:ghcr.io/jamesra/nornir:prod 1.7.32 (sha256:244b2f01060e), run on copies of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.32 (sha256:244b2f01060e), run on copies of the Nornir tutorial volume"
 ---
 
 # Lock and unlock a mosaic or section by hand

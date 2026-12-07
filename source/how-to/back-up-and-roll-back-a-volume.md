@@ -9,7 +9,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (StosGrid: refine output stale, input images outdated)"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh"
-  - "image:ghcr.io/jamesra/nornir:prod 1.7.34 (sha256:49d1418d27a5, rsync 3.5.0), every step run on a copy of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5, rsync 3.5.0), every step run on a copy of the Nornir tutorial volume"
 ---
 
 # Back up and roll back a whole volume's metadata

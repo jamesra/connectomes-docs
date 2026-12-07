@@ -87,7 +87,9 @@ When the group's file differs from the `Manual` one, the log says
 `Copy manual override stos file to output: <pair file>`; otherwise the pair is left as it is. Either way it is not
 registered again. On the tutorial volume, `Grid16` was thrown away and built again
 ([RemoveStosGroup](remove-or-re-run-a-transform-or-stosgroup.md)): with the pair in `Grid16/Manual` it came back byte
-for byte the same; without it, the pair was refined again and came back different.
+for byte the same; without it, the pair was refined again and came back different (before Nornir 1.7.35). From 1.7.35 a
+refine is reproducible, so an automatic pair refined again comes back the same, but a hand fix is still replaced by
+the automatic result.
 
 Check it against the checksum from step 2:
 
@@ -131,8 +133,9 @@ mv "$VOL/TEM/Grid16/Manual/$PAIR" "$VOL/../set-aside/"
 TEMAlign "$VOL" -start-at RefineSectionAlignment#2 -stop-after RefineSectionAlignment#2
 ```
 
-The log says `Cleaning <path to the pair>` and the pair is refined again from `Grid32`. On the tutorial volume the
-new file differed from the one that was protected, so look at the pair again afterwards.
+The log says `Cleaning <path to the pair>` and the pair is refined again from `Grid32`. On the tutorial volume
+(before Nornir 1.7.35) the new file differed from the one that was protected. A protected hand fix is always replaced by
+the automatic result, so look at the pair again afterwards.
 
 ## Troubleshooting
 

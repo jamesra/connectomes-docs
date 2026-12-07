@@ -132,7 +132,7 @@ damaged section
 DefaultStosGroup
   An attribute of the `<Volume>` element in the {term}`VikingXML` that names the {term}`StosGroup` Viking opens with
   (from Viking 1.2.157). Without it, or if that group does not load, Viking uses the first group in the file;
-  `CreateVikingXML` writes none and lists groups in `-StosGroup` order. See
+  `CreateVikingXML` writes none; from Nornir 1.7.35 it keeps a hand-added one and lists that group first, otherwise groups are in `-StosGroup` order. See
   [Choose the volume transform](../how-to/choose-the-volume-transform.md).
 
 downsample

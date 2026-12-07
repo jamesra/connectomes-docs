@@ -11,6 +11,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/stosgroup_workers.py (output transform file missing: refine)"
   - "nornir:nornir-buildmanager/scripts/TEMBuild.sh, TEMAlign.sh"
   - "image:nornir:prod-1.7.32 behaviour (a local pre-release build) and nornir-buildmanager 1.7.34, run on copies of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), copies of the Nornir tutorial volume, 2026-12-06: RemoveTransform -IgnoreLock removes a locked Grid (c42a916); RemoveStosGroup on a missing group fails (d53bcc0); Grid32 and Grid16 re-refined byte for byte the same three times (nornir-imageregistration 7c89cac)"
 ---
 
 # Remove or re-run one transform or StosGroup
@@ -60,8 +61,8 @@ StosGroups only change the registration; annotations then need **Update Volume P
    nornir-build RemoveTransform "$VOL" -Sections 696 -Transform Grid
    ```
 
-   Before Nornir 1.7.34, add `-IgnoreLock` (it is required there; see the risks below).
-   The log says `Removing <path to the .mosaic>`; the file and its entry in {term}`VolumeData.xml` are gone. Other
+   Before Nornir 1.7.34, add `-IgnoreLock` (it is required there, and does not remove a locked transform; see the
+   risks below). The log says `Removing <path to the .mosaic>`; the file and its entry in {term}`VolumeData.xml` are gone. Other
   mosaics of the section stay.
 
 3. Build again:
@@ -81,10 +82,14 @@ matches `Translated_Prune`); `-Channels` limits the channels (default all).
 
 - **Every unlocked match is removed.** Check `-Sections` and `-Transform` before you run it. `-Transform Grid` with
   `-Sections 1-9999` removes every section's `Grid`.
-- **Locks.** From Nornir 1.7.34 a locked transform is kept and logged as `Node Locked. Ignoring: <path>`. With
-  `-IgnoreLock` (and before 1.7.34, where every run needs it) the pipeline skips that check, but the transform's own
-  lock still refuses the delete: `Could not delete resource with locked flag set: <path>`. The log then still says
-  `Removing <path>`, but the file and its entry stay.
+- **Locks.** From Nornir 1.7.34 a locked transform is kept and logged as `Node Locked. Ignoring: <path>`.
+- **`-IgnoreLock` removes a locked transform** from Nornir 1.7.35: the log says `Node Locked, removing anyway
+  (-IgnoreLock): <path>`, then `Removing <path>`, and the file and its entry are gone. On an annotated section that
+  moves the tissue under the annotations when the mosaic is rebuilt; unlock on purpose instead (step 1). In 1.7.34
+  and earlier, `-IgnoreLock` skips only the pipeline's check: the transform's own lock still refuses the delete
+  (`Could not delete resource with locked flag set: <path>`), and the log says `Removing <path>` although the file and
+  its entry stay.
+- From 1.7.35 the transforms are not checked (and so never cleaned) before they are removed.
 - **A removed mosaic is rebuilt, not restored.** On the tutorial volume a removed `Grid` came back byte for byte the
   same, because its inputs had not changed; with any changed input or Nornir version it can differ. Rebuild an
   annotated section's mosaic only as in [Replace a section's mosaic](replace-a-section-mosaic.md).
@@ -105,9 +110,13 @@ TEMAlign "$VOL" -start-at RefineSectionAlignment#1 -stop-after RefineSectionAlig
 
 The log says `Refining <group>/Automatic/<pair> to <group>/<pair>` for the pair, and the next group's file is
 refined again from it (`Refine output exists but is stale (input transform file is newer than refine output)`). Other
-pairs are reused. On the tutorial volume the `Grid32` pair came back byte for byte the same, and the `Grid16` pair
-refined from it came back different, so look at the pair again afterwards
-([Find bad section pairs](find-bad-section-pairs.md)).
+pairs are reused. From Nornir 1.7.35 a refine is reproducible: the same input pair and images give the same file (tested with
+one image, `prod-1.7.35`; the `cupy` image was not compared with it).
+On the tutorial volume the `Grid32` pair came back byte for byte the same, and so did the `Grid16` pair refined from
+it, run after run. A pair refined by an earlier Nornir can still come back different the first time, and so can a
+pair whose images changed, so look at the pair again afterwards
+([Find bad section pairs](find-bad-section-pairs.md)). In 1.7.34 and earlier the `Grid16` pair came back different
+on every re-run.
 
 This is the one place to move a derived file by hand; keep it outside the volume so you can put it back.
 
@@ -125,7 +134,10 @@ nornir-build RemoveStosGroup "$VOL" -StosGroup Grid -Downsample 16
 ```
 
 - `-StosGroup` is the name without the {term}`downsample`; `-Downsample` adds it (`Grid` + `16` = `Grid16`). Without
-  `-Downsample` it means 1: the run prints `Stos group Grid1 did not exist` and changes nothing.
+  `-Downsample` it means 1. From Nornir 1.7.35 a group that does not exist stops the run (exit 1) with `Stos group
+  Grid1 with downsample 1 does not exist in block TEM. The group name is -StosGroup followed by -Downsample ...`,
+  then each existing group with its `-Downsample`;
+  1.7.34 and earlier print `Stos group Grid1 did not exist`, exit 0 and change nothing.
 - It prints `Removed Stos group Grid16 with transforms downsampled by 16`. It removes the group from the block's
   `VolumeData.xml` only. **The folder stays on disk**, with its `.stos` files and its `Manual` folder. On the next
   run the group is made again in the same folder: each pair is refined again
@@ -170,8 +182,9 @@ its tiles; after `ForceUpdateInputTransform` it cleaned nothing.
 |---|---|---|
 | `error: the following arguments are required: -IgnoreLock` | Nornir before 1.7.34. | Add `-IgnoreLock`; locked transforms are still kept. |
 | `Node Locked. Ignoring: <path>` | Nornir 1.7.34 and later: the transform is locked. | Unlock it first if you mean to rebuild it. |
-| `Could not delete resource with locked flag set: <path>` | The transform is locked; `-IgnoreLock` does not override that. | The same. |
-| `Stos group Grid1 did not exist` | `-Downsample` was left out. | Add `-Downsample 16` (or 32, 64). |
+| `Node Locked, removing anyway (-IgnoreLock): <path>` | Nornir 1.7.35 and later with `-IgnoreLock`: the locked transform is removed. | Nothing, if you meant it; otherwise restore it from the backup. |
+| `Could not delete resource with locked flag set: <path>` | Nornir 1.7.34 or earlier: the transform is locked, and `-IgnoreLock` does not override that there. | Unlock it first if you mean to rebuild it. |
+| `Stos group Grid1 with downsample 1 does not exist in block TEM` (1.7.35 and later), or `Stos group Grid1 did not exist` | `-Downsample` was left out, or the group name is wrong. | Add `-Downsample 16` (or 32, 64); the 1.7.35 message lists the groups. |
 | No `Removing` line; nothing removed | `-Sections` or `-Transform` matched nothing. | Check the names: `ls "$VOL/TEM/0696/TEM/"*.mosaic`. |
 | A re-run pair or group comes back unchanged | A file in that group's `Manual` folder. | Move it aside ([Protect a slice-to-slice pair](protect-a-slice-to-slice-pair.md)). |
 | `BlockingIOError` | Another pipeline is running on the volume. | Run one at a time. |

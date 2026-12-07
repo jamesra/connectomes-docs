@@ -6,6 +6,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (CreateOrUpdateSectionToSectionMapping, UpdateStosMapWithRegistrationTree, SelectBestRegistrationChain, _pick_best_mean_transform)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (PotentialRegistrationChain, FinalStosMap, SliceToVolume maps)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5), run on copies of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume, 2026-12-06: AddToStosMap refuses section 999 and a 695 <- 696 <- 695 cycle (e00fe34)"
 ---
 
 # Edit a StosMap
@@ -70,13 +71,21 @@ nornir-build RemoveFromStosMap "$VOL" -Block TEM -Name FinalStosMap -ControlSect
 Each prints the control section's row after the edit. Removing a pair that is not in the map changes nothing and
 exits 0; removing the last section of a row removes the row.
 
-Nornir does not check the numbers. `AddToStosMap` accepted section 999, which the tutorial volume does not have;
-the refine then logged `No transform found for mapping 999 -> 695` and went on. Read the row it prints before you go
-on.
+From Nornir 1.7.35, `AddToStosMap` checks both numbers and refuses a loop, with exit 1 and nothing added:
 
-Give a section one control only, and never make a loop. On the tutorial volume, adding 695 as mapped to 696 (with
-696 already mapped to 695) was accepted and kept by `SelectBestRegistrationChain`: the two sections then each
-point to the other.
+- A section the block does not have: `Mapped section 999 does not exist in block TEM; not added to stos map
+  FinalStosMap` (or `Control section ...`).
+- A mapping that would close a loop: `Mapping 695 -> 696 would make a cycle in stos map FinalStosMap (695 <- 696 <-
+  695, each section registered onto the one before it); not added. Remove the opposite mapping with
+  RemoveFromStosMap first.` A section in a loop has no path to the {term}`center section`.
+  `SelectBestRegistrationChain` also stops, naming the loop, if its input map has one.
+
+Nornir 1.7.34 and earlier check neither: `AddToStosMap` accepted section 999, and the refine then logged
+`No transform found for mapping 999 -> 695` and went on; adding 695 as mapped to 696 (with 696 already mapped to
+695) was kept by `SelectBestRegistrationChain`, so the two sections each pointed to the other. There, read the row
+it prints before you go on.
+
+Give a section one control only.
 
 ## 3. Register a section to a different neighbour
 
@@ -145,5 +154,7 @@ center with `AlignSections -Center`. Write down a hand edit next to the volume, 
 | `No stos map named Nope in block TEM (maps: FinalStosMap, PotentialRegistrationChain, SliceToVolume)`, exit 1 | `-Name` is not a map in the block. Names are case-sensitive. | Use a name from the list. The pipelines do not create a map. |
 | `No transform found for mapping 513 -> 511` in the refine | The pair is in `FinalStosMap` but has no brute-force registration. | Step 3.2 (`StosBrutePair`), then refine again. |
 | `Manual override <file> for 513 -> 511 was NOT used: input group StosBrute64 has no 513 -> 511 transform ...` | A hand fix for a pair with no brute-force result. | Register it (`StosBrutePair`) and refine again. |
+| `... does not exist in block TEM; not added to stos map ...`, exit 1 (Nornir 1.7.35 and later) | `-ControlSection` or `-MappedSection` is not a section of the block. | Check the number: `ls "$VOL/TEM"`. |
+| `... would make a cycle in stos map ...`, exit 1 (1.7.35 and later), or `SelectBestRegistrationChain` stops naming a cycle | The new mapping, or one already in the map, makes sections register onto each other in a loop. | Remove one mapping of the loop with `RemoveFromStosMap`. |
 | The edit is gone after a `TEMAlign` run | The run started at `AlignSections` or earlier. | Make the edit again; see [Which runs keep an edit](#which-runs-keep-an-edit). |
 | `--help` says `List all SliceToSlice mappings within a stos map` for `AddToStosMap` | Help text before 1.7.34 (1.7.32). | Nothing; the pipelines did add and remove. From 1.7.34 the help says what they do. |

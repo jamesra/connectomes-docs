@@ -12,7 +12,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py, idoc.py (locked filter crush and gains; locked Stage)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (AutolevelTiles: locked filter)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py, pruneobj.py (Skipping locked transform)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/general.py (RemoveChannelChildNode; 5df38da, from 1.7.34)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/general.py (RemoveChannelChildNode; 5df38da, from 1.7.34; -IgnoreLock clears the lock first, c42a916, from 1.7.35; tested on prod-1.7.35 sha256:d1072b325358)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (CompressTransforms, TransformNodeToZeroOrigin skip locked; fe005d2, from 1.7.34)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (Iterate Validate, locked elements not cleaned, NoDelete)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/build.py (-no-delete)"
@@ -108,17 +108,21 @@ where they are.
 
 ## Removing a locked element
 
-`RemoveTransform` removes the transforms that `-Transform <regex>` matches in `-Sections` (both required). A locked
-transform is never removed:
+`RemoveTransform` removes the transforms that `-Transform <regex>` matches in `-Sections` (both required). Without
+`-IgnoreLock` a locked transform is never removed:
 
 - From Nornir 1.7.34, `-IgnoreLock` is optional and locks hold without it: a locked transform is logged as
-  `Node Locked. Ignoring: <path>`. With `-IgnoreLock` the pipeline skips that check, but the transform's own lock still
-  refuses the delete (`Could not delete resource with locked flag set: <path>`).
-- Before 1.7.34, `-IgnoreLock` is marked required, so every run skips the pipeline's lock check; the transform's own
-  lock still refuses the delete, with the same `Could not delete resource ...` warning.
+  `Node Locked. Ignoring: <path>`.
+- From Nornir 1.7.35, **`-IgnoreLock` removes a locked transform**: it clears the transform's lock and deletes it,
+  logging `Node Locked, removing anyway (-IgnoreLock): <path>`. The transforms are not validated before they are
+  removed.
+- In 1.7.34 `-IgnoreLock` skips only the pipeline's check: the transform's own lock still refuses the delete
+  (`Could not delete resource with locked flag set: <path>`). Before 1.7.34, `-IgnoreLock` is marked required, so
+  every run skips the pipeline's lock check, and the transform's own lock refuses the delete in the same way.
 
-Unlock it first (`SetTransformLock -Locked 0`) to remove it. Check `-Sections` and `-Transform` before running: every
-unlocked match is deleted.
+To remove a locked transform on purpose, unlock it first (`SetTransformLock -Locked 0`) rather than using
+`-IgnoreLock`, so the change is visible in its metadata. Check `-Sections` and `-Transform` before running: every
+unlocked match (and, with `-IgnoreLock`, every locked one) is deleted.
 
 ## No-delete
 
@@ -145,6 +149,7 @@ TEMBuild "$VOL" -no-delete
 | `Transform is locked` | The validity reason given for a locked transform. |
 | `Skipping compression of locked transform: <path>` | Nornir 1.7.34 and later: `Prune` or `Mosaic` left a locked mosaic file unchanged. |
 | `Node Locked. Ignoring: <path>` | Nornir 1.7.34 and later: `RemoveTransform` kept a locked transform. |
+| `Node Locked, removing anyway (-IgnoreLock): <path>` | Nornir 1.7.35 and later: `RemoveTransform -IgnoreLock` removed a locked transform. |
 | ` --- NO-DELETE: Would clean <element> (<reason>); keeping.` | `-no-delete`: what a normal run would have removed. |
 | `NO-DELETE: Would remove <path> (<reason>); keeping.` | The same, for a file. |
 | `NO-DELETE WOULD_HAVE_REGENERATED: <path> (...)` | `-no-delete`: an out-of-date pair kept. |

@@ -11,7 +11,7 @@ sources:
   - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (images load from the Volume path attribute)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/viking_volume.py, identity_client.py, tile_source.py (tile host from path; context list refreshed every 600 s)"
   - "Viking:Servers/GrpcSectionCorrectionService/CorrectionServiceCore.cs (VikingXML endpoint from Identity)"
-  - "image:ghcr.io/jamesra/nornir:prod 1.7.32 (sha256:244b2f01060e), run on a copy of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.32 (sha256:244b2f01060e), run on a copy of the Nornir tutorial volume"
 ---
 
 # Move a volume to new web hosting

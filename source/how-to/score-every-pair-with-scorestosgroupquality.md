@@ -7,6 +7,9 @@ sources:
   - "nornir:nornir-imageregistration/nornir_imageregistration/refine_shared/cell_roles.py (masked_zncc)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (groups TEMAlign writes; it does not run ScoreStosGroupQuality)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5), run on a copy of the Nornir tutorial volume, 2026-12-06"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (fails when no pair was scored, failed= in the summary: 9122add; refine summary from the pair's own folder: b51fb58; both release 1.7.35)"
+  - "nornir:nornir-imageregistration/nornir_imageregistration/stos_quality.py (find_refine_diagnostics_for_stos, f25d46f) and refine_shared/runtime_config.py (NORNIR_REFINE_PASS_DIAGNOSTICS)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume, 2026-12-06: SliceToVolume1 fails with exit 1 and names the downsample folders"
 ---
 
 # Score every pair with ScoreStosGroupQuality
@@ -51,8 +54,10 @@ nornir-build ScoreStosGroupQuality "$VOL" -StosGroup Grid -Downsample 32 -StosMa
 The log ends with one line that says what it did:
 
 ```text
-ScoreStosGroupQuality: scored=1 reused=0 cache=<volume>/TEM/Grid32/stos_quality.json
+ScoreStosGroupQuality: scored=1 reused=0 failed=0 cache=<volume>/TEM/Grid32/stos_quality.json
 ```
+
+(Before Nornir 1.7.35 the line has no `failed=` part.)
 
 `scored` pairs were computed now; `reused` pairs had a score already and their `.stos` has not changed. It reads the
 images only. It writes `stos_quality.json` in the group folder and copies each score onto the pair's `Transform` in
@@ -107,8 +112,11 @@ One entry per `.stos`, keyed by its path relative to the group folder:
 | `stos_checksum`, `stos_mtime_ns` | Which version of the `.stos` was scored. |
 | `scored_at` | When, in UTC. |
 
-A `refine` field (`pass`, `lock_frac`, `median_lock_zncc`) appears only when the group folder holds the refine's
-diagnostic files (`refine_passNN_diagnostics.npz`); `TEMAlign` does not keep them.
+A `refine` field (`pass`, `lock_frac`, `median_lock_zncc`) appears only when the refine wrote diagnostic files for
+that pair. From Nornir 1.7.35 they are read from `<group>/refine_diagnostics/<pair>/refine_passNN_diagnostics.npz`,
+the pair's own folder; a refine writes them only when run with `NORNIR_REFINE_PASS_DIAGNOSTICS=1` (or plots on),
+which `TEMAlign` does not set. Before 1.7.35 every pair got the newest such file in the group folder, which could be
+another pair's: ignore `refine` fields written then.
 
 ## Score again after a change
 
@@ -130,7 +138,9 @@ Deleting the file does the same.
 | `Required Select matched nothing: XPath StosGroup[@Name='Grid3232'] under <volume>/TEM` | The downsample was given twice: `-StosGroup Grid32 -Downsample 32`. | `-StosGroup Grid -Downsample 32`. |
 | `Required Select matched nothing: XPath StosMap[@Name='<name>'] under <volume>/TEM` | No StosMap of that name. | `grep -o '<StosMap Name="[^"]*"' "$VOL/TEM/VolumeData.xml"` lists the maps; use `FinalStosMap`, or `SliceToVolume` for the slice-to-volume groups. |
 | `the following arguments are required: -Downsample` | `-Downsample` (or `-StosGroup`, `-StosMap`) left out. | All three are required, as in step 1. |
-| `ScoreStosGroupQuality failed for <stos>: Unable to load image: <volume>/TEM/0695/TEM/Leveled/Images/001/0695_TEM_Leveled.png`, then `scored=0 reused=0` | A full-resolution group: there is no single full-resolution image to score against. The command still exits 0, and the file has no entries. | Score `SliceToVolume16` instead (step 1). |
+| `ScoreStosGroupQuality: none of the 1 pairs in <volume>/TEM/SliceToVolume1 could be scored. First failure, <stos>: <volume>/TEM/0695/TEM/Leveled/Images/001/0695_TEM_Leveled.png is missing; 0695_TEM_Leveled.png exists at downsample 016, 032; ...` (Nornir 1.7.35 and later; exit 1) | A full-resolution group: there is no single full-resolution image to score against. The message names the downsample folders that have the image. | Score `SliceToVolume16` instead (step 1). |
+| `ScoreStosGroupQuality failed for <stos>: Unable to load image: <volume>/TEM/0695/TEM/Leveled/Images/001/0695_TEM_Leveled.png`, then `scored=0 reused=0` (before 1.7.35) | The same. The command still exits 0, and the file has no entries. | The same. |
+| `ScoreStosGroupQuality: scored=<n> reused=<n> failed=<n> (first: <reason>)` with `failed` above 0 (1.7.35 and later) | Some pairs could not be scored; the others were. The run exits 0. | Read the first reason; the failed pairs have no entry in `stos_quality.json`. |
 | `ScoreStosGroupQuality failed for <...>/Manual/<pair>.stos: Unable to load image: ...` | A `.stos` copied into `Manual` by hand: its image paths are relative to the folder it was saved in. | Save the fix from Pyre in this volume's group folder ([Score a hand fix against the automatic pair](score-a-hand-fix-against-the-automatic-pair.md)). |
 | `No transform found for mapping: 513 -> 512` | The StosMap names a pair the group does not have, e.g. a trial group made for a few sections. | Nothing, if you meant to leave it out; see [Try registration settings side by side](try-registration-settings-side-by-side.md). |
 | A score did not change after you edited the pair | Saved to a different file, or the group's file was not rewritten yet. | Check which file the line names; re-run the refine, or add `-Force`. |

@@ -3,12 +3,13 @@ page-kind: how-to
 sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (CalculateStosGroupWarpMetrics: -StosGroup, -Downsample, -StosMap, -MaxAngle, -RenderToTargetSection)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (CalculateStosGroupWarpMeasurementImages: output names, images drawn only when missing)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/metadatautils.py (GetOrCreateHistogramNodeHelper: cleans the input transform node on a re-run)"
-  - "nornir:nornir-imageregistration/nornir_imageregistration/views/transformwarp.py (GenerateWarpImage: radians, per-pair scale, y axis not inverted; GenerateWarpHistogram: 0 to pi/12, 120 bins)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/metadatautils.py (GetOrCreateHistogramNodeHelper: cleaned the input transform node on a re-run up to 1.7.34; fixed in c9b15c3, release 1.7.35)"
+  - "nornir:nornir-imageregistration/nornir_imageregistration/views/transformwarp.py (GenerateWarpImage: degrees, per-pair scale, y axis inverted from 71c4e50, release 1.7.35; radians and not inverted before; GenerateWarpHistogram: 0 to pi/12 radians, 120 bins)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/metrics.py (TriangleVertexAngleDelta)"
   - "nornir:nornir-shared/nornir_shared/histogram.py (MapIntensityToBin clamps to the last bin)"
   - "connectomes-docs:media/scripts/nornir_warp_metric_figures.py"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5), run on copies of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume, 2026-12-06: three runs without -no-delete kept the .stos byte for byte; colour bar in degrees; map in the section's orientation"
 ---
 
 # Read the stos warp-metric heat maps
@@ -36,8 +37,8 @@ each point by its value and blends between points.
 
 The warp metric of pair 696-695 after the first refine (`Grid32`, left) and the second (`Grid16`, right), over
 section 696, on one scale in degrees. `Grid32` keeps the section's shape; `Grid16` bends it by at most 1.6°. Nornir
-test data, RC2 sections 695 and 696 (the Nornir tutorial volume). The site's own drawing of Nornir's metric; Nornir's
-images look as described in step 3.
+test data, RC2 sections 695 and 696 (the Nornir tutorial volume). The site's own drawing of Nornir's metric, over
+the section image; Nornir's own images (step 3) have the same orientation and units from Nornir 1.7.35.
 ```
 
 Nornir sets no pass mark. Compare pairs with each other on one scale (step 4): the pair, or the patch of a pair,
@@ -53,12 +54,13 @@ that is many times hotter than its neighbours is the one to open.
 ## 1. Make the heat maps
 
 ```bash
-nornir-build -no-delete CalculateStosGroupWarpMetrics "$VOL" -StosGroup Grid -Downsample 16 -StosMap FinalStosMap -MaxAngle 15
+nornir-build CalculateStosGroupWarpMetrics "$VOL" -StosGroup Grid -Downsample 16 -StosMap FinalStosMap -MaxAngle 15
 ```
 
-- **Always give `-no-delete`.** In 1.7.34, running the command a second time on a group deletes that group's
-  `.stos` files: the log shows `--- Cleaning <group>/<pair>.stos.`, and the next run stops with
-  `FileNotFoundError`. With `-no-delete` it logs `NO-DELETE: Would clean ...` instead and keeps them.
+- **Before Nornir 1.7.35, give `-no-delete`** (`nornir-build -no-delete CalculateStosGroupWarpMetrics ...`). In
+  1.7.34 and earlier, running the command a second time on a group deletes that group's `.stos` files: the log shows
+  `--- Cleaning <group>/<pair>.stos.`, and the next run stops with `FileNotFoundError`. From 1.7.35 a re-run keeps
+  them.
 - `-StosGroup` is the group name without its {term}`downsample`; `-Downsample` adds it (`Grid` and `16` read
   `Grid16`). `nornir-build ListStosGroups "$VOL"` lists the groups.
 - `-StosMap FinalStosMap` picks the pairs the volume uses. For the slice-to-volume groups use `-StosMap SliceToVolume`
@@ -85,11 +87,14 @@ mapped to 695.
 ## 3. Read a heat map
 
 - The title is `mapped -> control`, e.g. `696 -> 695`.
-- The colour bar is labelled `Angle delta (radians)`, although `-MaxAngle` is given in degrees: 15° is 0.26 rad.
-  Without `-MaxAngle` read the top of the bar before comparing colours between pairs.
-- The map is drawn in the mapped section's space, **upside down** compared with the section image (its y axis points
-  up). Flip it top to bottom before you look for the spot in Viking or in the overlay image. `-RenderToTargetSection`
-  draws it in the control section's space instead, upside down too; use it for the slice-to-volume groups.
+- The colour bar is labelled `Angle delta (degrees)`, the unit `-MaxAngle` takes. Without `-MaxAngle` read the top
+  of the bar before comparing colours between pairs.
+- The map is drawn in the mapped section's space, the same way up as the section image, so a hot spot sits where the
+  place is in Viking or in the overlay image. `-RenderToTargetSection` draws it in the control section's space
+  instead; use it for the slice-to-volume groups.
+- **Images drawn before Nornir 1.7.35** are labelled `Angle delta (radians)` (15° is 0.26 rad) and drawn
+  **upside down** (flip them top to bottom). A later run keeps an image that exists, so delete old `warp_*` files
+  (step 4) to redraw them.
 - Blending runs between control points, so a hot spot is as coarse as the grid: on `Grid16` of the tutorial volume
   the points are about 160 pixels apart at downsample 16.
 
@@ -100,12 +105,15 @@ the group's `warp_*` files and run step 1 again with the new value:
 
 ```bash
 rm "$VOL"/TEM/Grid16/warp_*.png "$VOL"/TEM/Grid16/warpHistogram_*
-nornir-build -no-delete CalculateStosGroupWarpMetrics "$VOL" -StosGroup Grid -Downsample 16 -StosMap FinalStosMap -MaxAngle 5
+nornir-build CalculateStosGroupWarpMetrics "$VOL" -StosGroup Grid -Downsample 16 -StosMap FinalStosMap -MaxAngle 5
 ```
 
+From Nornir 1.7.35, `nornir-build help CalculateStosGroupWarpMetrics` says this too.
+
 Pick the scale from the pairs: a little above the largest value of a typical pair, so a pair that bends much more
-than the rest is the brightest. The histograms help: their x axis runs from 0 to 0.26 rad (15°) in half-degree bins,
-and every point above 15° is counted in the last bin, so a bar at the right-hand end means a strongly bent patch.
+than the rest is the brightest. The histograms help: their x axis is still in radians, from 0 to 0.26 rad (15°) in
+bins of 1/8 degree, and every point above 15° is counted in the last bin, so a bar at the right-hand end means a
+strongly bent patch.
 
 ## 5. Look at the hot pairs
 
@@ -123,9 +131,10 @@ For a pair, or a patch of a pair, that is much hotter than the rest:
 
 | Message | Cause | Fix |
 |---|---|---|
-| `FileNotFoundError: [Errno 2] No such file or directory: '<group>/<pair>.stos'` | An earlier run without `-no-delete` deleted the pair. | Run `TEMAlign "$VOL"`; it refines the missing pairs again. For `SliceToVolume1`, `TEMAlign "$VOL" -start-at SliceToVolume`. |
+| `FileNotFoundError: [Errno 2] No such file or directory: '<group>/<pair>.stos'` | Nornir 1.7.34 or earlier: an earlier run without `-no-delete` deleted the pair. | Run `TEMAlign "$VOL"`; it refines the missing pairs again. For `SliceToVolume1`, `TEMAlign "$VOL" -start-at SliceToVolume`. |
 | `ValueError: TransformWarpView requires a TriangulationTransform or a .stos file` | A rigid group (`StosBrute64`). | Use a grid group (`Grid32`, `Grid16`, `SliceToVolume1`). |
 | `Required Select matched nothing: XPath StosMap[@Name='<map>'] under <volume>/TEM` | No StosMap of that name. | `nornir-build ListBlockStosMaps "$VOL"`, then use one of those names. |
 | `Required Select matched nothing: XPath StosGroup[@Name='<group><n>'] under <volume>/TEM` | No such group at that downsample. | `nornir-build ListStosGroups "$VOL"`. |
 | `No transform found for mapping: <mapped> -> <control>` | The map lists a pair that the group lacks. | That pair is skipped; run `TEMAlign` to make it. |
 | The heat map did not change after a new `-MaxAngle` | Images are drawn only when missing. | Step 4. |
+| The colour bar says `radians`, or the hot spot is not where the overlay shows a problem | The image was drawn before Nornir 1.7.35, upside down. | Delete the group's `warp_*` files and run step 1 again (step 4). |

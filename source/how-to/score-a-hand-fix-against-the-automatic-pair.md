@@ -7,7 +7,7 @@ sources:
   - "nornir:nornir-imageregistration/nornir_imageregistration/stos_quality.py (pair_zncc, cache keys, entry_is_stale)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/files/stosfile.py (Save writes image paths relative to the .stos)"
   - "nornir:nornir-pyre/pyre/ui/windows/stosfilebrowser.py, pyre/stos_quality_browser.py, pyre/ui/widgets/stos_file_source_selector.py (File Source: Original / Manual)"
-  - "image:ghcr.io/jamesra/nornir:prod 1.7.32 (sha256:244b2f01060e), run on a copy of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.32 (sha256:244b2f01060e), run on a copy of the Nornir tutorial volume"
 ---
 
 # Score a hand fix against the automatic pair

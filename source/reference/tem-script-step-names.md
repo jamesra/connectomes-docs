@@ -11,6 +11,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (Help and defaults of each pipeline named here)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (_stos_group_zip_relpath)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5): step lists printed by each script, run on copies of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358): TEMBuild step list (5=AssembleTiles, 6=MosaicReport), 2026-12-06"
 ---
 
 # TEMImport, TEMBuild and TEMAlign step names
@@ -30,8 +31,8 @@ in [How a Nornir volume folder is organised](../explanation/nornir-volume-struct
   `RefineSectionAlignment#1` and `#2`, and `CreateVikingXML#1` and `#2`. A bare name that occurs twice is refused.
 - **Its number**, the step column below.
 
-Prefer names: numbers move when a script changes. The `TEMBuild` numbers below are from Nornir `dev`; in the
-`prod-1.7.34` image `MosaicReport` is step 5 and `AssembleTiles` step 6.
+Prefer names: numbers move when a script changes. The `TEMBuild` numbers below are from Nornir 1.7.35; in the
+`prod-1.7.34` image and earlier, `MosaicReport` is step 5 and `AssembleTiles` step 6.
 
 To print the list a script actually runs, give it a name that does not exist. Nothing runs; the error lists every
 step:

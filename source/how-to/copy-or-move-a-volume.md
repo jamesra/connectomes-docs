@@ -13,7 +13,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/metadata/sqlite_journal.py (WAL on local disks, DELETE on shares)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/metadata/sqlite_write_lock.py (VolumeData.db.lock)"
   - "nornir:nornir-docker/agent/skills/nornir-volume-backup/SKILL.md (copy with mtimes kept)"
-  - "image:ghcr.io/jamesra/nornir:prod 1.7.32 (sha256:244b2f01060e), six copies of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.32 (sha256:244b2f01060e), six copies of the Nornir tutorial volume"
 ---
 
 # Copy or move a volume safely

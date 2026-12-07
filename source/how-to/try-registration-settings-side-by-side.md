@@ -7,6 +7,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (ScoreStosGroupQuality)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (RefineSectionAlignment StosBrute64 to Grid32 to Grid16)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5), run on copies of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume, 2026-12-06: CopyStosGroup copies Grid32 byte for byte, a missing -Input fails (09918d9)"
 ---
 
 # Try registration settings side by side
@@ -150,12 +151,23 @@ mv "$VOL/TEM/GridTrial32" "$VOL/../set-aside/"
 `RemoveStosGroup` prints `Removed Stos group GridTrial32 with transforms downsampled by 32` and leaves the folder
 on disk; move it out of the volume. Remove `GridTrial32.VikingXML` and `TEM/GridTrial32.zip` too if you made them.
 
-## CopyStosGroup does not work in 1.7.34
+## Copy a group with CopyStosGroup
 
-`CopyStosGroup -Input <group> -Output <group> -Downsample <n>` is meant to copy a group's pairs into another group.
-In 1.7.34 (and before) it stops with `AttributeError: SourceSectionNumber. Did you mean: 'MappedSectionNumber'?`
-and exit 1 on any group that has pairs. With a mistyped `-Input` it exits 0, copies nothing and leaves an empty
-output folder. To keep a copy of a group before changing it, copy its folder outside the volume:
+From Nornir 1.7.35, `CopyStosGroup` copies a group's pairs into a new group of the volume, for example to keep the
+current `Grid32` beside a trial:
+
+```bash
+nornir-build CopyStosGroup "$VOL" -Input Grid -Output GridKeep -Downsample 32
+```
+
+`-Input` and `-Output` are names without the {term}`downsample`; `-Downsample` adds it to both (`GridKeep32`). On the
+tutorial volume the copied `.stos` was byte for byte the original, and `ListStosGroups` listed `GridKeep32`. A
+mistyped `-Input` stops with `Stos group <name><n> with downsample <n> does not exist in block TEM. Existing stos
+groups: ...` (exit 1) and creates nothing. Remove the copy as in step 5.
+
+In 1.7.34 and earlier it stops with `AttributeError: SourceSectionNumber. Did you mean: 'MappedSectionNumber'?` on
+any group that has pairs, and a mistyped `-Input` leaves an empty group. There, copy the group's folder outside the
+volume instead:
 `cp -a "$VOL/TEM/Grid32" /storage4/_nornir_backups/MyVolume-Grid32-$(date -u +%F)`
 ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md)).
 
@@ -167,4 +179,5 @@ output folder. To keep a copy of a group before changing it, copy its folder out
 | `Required Select matched nothing: XPath StosGroup[@Name='GridTrial3232'] ...` | `-StosGroup` takes the name without the downsample. | `-StosGroup GridTrial -Downsample 32`. |
 | `No stos group found with name Imported32` from `AddStos` | The group does not exist. | `CreateStosGroup` first. |
 | `No transform found for mapping: 513 -> 512` from `ScoreStosGroupQuality` | That pair is not in the trial group (left out by `-MappedSections`). | Nothing, or refine it into the trial too. |
-| `AttributeError: SourceSectionNumber` | `CopyStosGroup` (or `ListGroupSectionMappings`) in 1.7.34. | Copy the folder instead (above). |
+| `AttributeError: SourceSectionNumber` | `CopyStosGroup` (or `ListGroupSectionMappings`) in Nornir 1.7.34 or earlier. | Copy the folder instead (above), or use 1.7.35. |
+| `Stos group <name><n> with downsample <n> does not exist in block TEM` | `-Input` (or `-StosGroup`) names no group at that downsample; the message lists the groups. | Use a name from the list, without its downsample. |

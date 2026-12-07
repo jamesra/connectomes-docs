@@ -6,10 +6,11 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (LinearizeVolume arguments and help)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (LinearBlendStosGroup)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/utils.py (BlendWithLinear, _travel_blend_weights, BlendTransformsIterativelyWithParams, orientation guard)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (CreateVikingXML writes StosGroups in -StosGroup order; writes no DefaultStosGroup; keeps a hand-added one from nornir-buildmanager 9ea9384, after release 1.7.34)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (CreateVikingXML writes StosGroups in -StosGroup order; writes no DefaultStosGroup; keeps a hand-added one (9ea9384) and lists that group first (160ff83), both from release 1.7.35)"
   - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (DefaultStosGroup attribute, ChooseDefaultVolumeTransform)"
   - "Viking-Net4.8:Clients/Viking/NGVV/ViewModels/VolumeViewModel.cs (GetDefaultSectionToVolumeTransform: volume-position basis)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5), run on a copy of the Nornir tutorial volume, 2026-12-06 (point comparison, CreateVikingXML order, hand-added DefaultStosGroup dropped)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume, 2026-12-06: TEMAlign's CreateVikingXML kept DefaultStosGroup=SliceToVolumeLinear1 and listed it first; a default naming a missing group was dropped with an error line"
 ---
 
 # SliceToVolume1 and SliceToVolumeLinear1
@@ -89,5 +90,6 @@ through it (its `-InputGroup` default).
 
 Changing the default moves every stored volume position and the correction set to the new group, so on an annotated
 volume follow [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md).
-A hand-added `DefaultStosGroup` is dropped by the next `CreateVikingXML` in Nornir images up to 1.7.34; Nornir `dev`
-keeps it from `9ea9384`, which ships in the next release (1.7.35).
+From Nornir 1.7.35, `CreateVikingXML` (and so `TEMAlign`) keeps a hand-added `DefaultStosGroup` and lists that group
+first, so Viking versions that ignore the attribute open it too. If the new file no longer has that group, it drops
+the attribute and logs why. Nornir 1.7.34 and earlier drop the attribute on every rewrite.

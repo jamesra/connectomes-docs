@@ -17,8 +17,9 @@ sources:
   - "Viking:Servers/DataExport/Controllers/MorphologyController.cs (LoadResidualFieldAsync: blank Corrections:StosGroup means no correction and a warning, from 5d493dad; log messages) and Utils/MorphologyExportCache.cs (correction field kept for the life of the process)"
   - "Viking:Servers/DataExport/appsettings.json and web.config (Corrections block, StosGroup empty; stdout log in logs)"
   - "Viking:Scripts/Deploy-ExportApplication.ps1 (keeps the previous Corrections section on a redeploy and warns when there is none, from 5d493dad)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (CreateVikingXML writes StosGroups in -StosGroup order; KeepExistingDefaultStosGroup in 9ea9384, on local dev only on 2026-12-06)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (CreateVikingXML writes StosGroups in -StosGroup order; KeepExistingDefaultStosGroup: keeps a hand-added DefaultStosGroup, 9ea9384, and lists it first, 160ff83; both in release 1.7.35)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (CreateVikingXML -StosGroup SliceToVolume1 -StosGroup SliceToVolumeLinear1)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume, 2026-12-06: TEMAlign's CreateVikingXML command kept a hand-added DefaultStosGroup and listed that group first"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (two StosGroups of 344 .stos each, no DefaultStosGroup; 2026-12-06)"
 ---
 
@@ -113,9 +114,10 @@ Do both 2 and 3 below, so that every annotator's Viking, and every save, uses th
 4. Run the check from "Before you start" again. It must print `DefaultStosGroup: SliceToVolumeLinear1` and list
    `SliceToVolumeLinear1` first, with the same `.stos` counts as before.
 
-This does not last: the next `TEMAlign` run writes the file with `SliceToVolume1` first again, and Nornir images up to
-1.7.34 also drop a hand-added `DefaultStosGroup` when they rewrite the file (kept from the next release, 1.7.35). Repeat this step after every run that
-rewrites `SliceToVolume.VikingXML`, before anyone traces.
+From Nornir 1.7.35 this lasts: when `TEMAlign` (or `CreateVikingXML`) rewrites the file, it keeps `DefaultStosGroup`
+and lists that group first. After such a run, repeat item 4 to check. With Nornir 1.7.34 and earlier, a rewrite
+lists `SliceToVolume1` first again and drops `DefaultStosGroup`: repeat this step after every run that rewrites
+`SliceToVolume.VikingXML`, before anyone traces.
 
 ## 4. Pin the Registration in Identity (changes servers; untested)
 

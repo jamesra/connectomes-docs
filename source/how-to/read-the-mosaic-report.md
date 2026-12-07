@@ -3,14 +3,15 @@ page-kind: how-to
 sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/reporting.py (HTMLFromFilterNode: Optimized/Unoptimized, Locked/Unlocked, contrast; RowReport columns; HTMLFromIDocDataNode; HTMLFromLogDataNode; __ValueToTableRow bgcolor)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (MosaicReport ColumnXPaths)"
-  - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh (MosaicReport -AssembleFilter Leveled -AssembleDownsample 16 -Output MosaicReport)"
+  - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh (MosaicReport -AssembleFilter Leveled -AssembleDownsample 16 -Output MosaicReport; after AssembleTiles from 1571db6, release 1.7.35)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (MosaicReport -Output VolumeReport)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/idoc.py (PlotDefocusSurface)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/serialemlog.py (PlotDriftSettleTime, PlotDriftGrid)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (_SaveTranslateReport, NeedsReview)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/translate_report.py (check_joins review_reasons)"
   - "connectomes-docs:media/scripts/nornir_mosaic_report_figures.py"
-  - "image:ghcr.io/jamesra/nornir:prod 1.7.34 (sha256:49d1418d27a5), the Nornir tutorial volume (figures)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5), the Nornir tutorial volume (figures)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358): TEMBuild runs MosaicReport after AssembleTiles (step list, 2026-12-06)"
 ---
 
 # Read the mosaic report and decide what to fix
@@ -35,9 +36,9 @@ The report has one row per section, highest section number first, 50 rows to a p
 :alt: One row of a Nornir mosaic report, for section 696. From left: the assembled section image with an Unoptimized (Quantized) and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with the microscope settings below it; a plot of stage drift against dwell time and a grid of capture positions, with capture times and drift figures below; links to the manual offsets, translate settings and translate report; a histogram of tile prune scores with the threshold 400 marked. A grey notes bar runs along the bottom.
 
 One row of the report. Nornir test data, RC2 section 696 (the test data keep 4 of the 813 tiles the capture log
-records), built with Nornir 1.7.34 and shown as written. `TEMBuild` writes this report just before it makes the
-Viking tiles, so the label reads `Unoptimized (Quantized)`; the volume report `TEMAlign` writes later reads
-`Optimized (Quantized)`.
+records), built with Nornir 1.7.34 and shown as written. In 1.7.34 `TEMBuild` wrote this report just before it
+made the Viking tiles, so the label reads `Unoptimized (Quantized)`. From Nornir 1.7.35 it writes the report after
+the tiles, so the label reads `Optimized (Quantized)`, as in the volume report `TEMAlign` writes later.
 ```
 
 ## Read each column
@@ -62,7 +63,7 @@ The labels under it:
 
 | Label | Meaning |
 |---|---|
-| `Optimized` / `Unoptimized` | Whether this filter has Viking tiles (a {term}`tileset`). A crushed section's tiles are in its `Quantized` filter. From Nornir 1.7.34 its `Leveled` filter shows `Optimized (Quantized)` or `Unoptimized (Quantized)`, the state of those tiles. Before 1.7.34 it always shows `Unoptimized`; that is not a problem. |
+| `Optimized` / `Unoptimized` | Whether this filter has Viking tiles (a {term}`tileset`). A crushed section's tiles are in its `Quantized` filter. From Nornir 1.7.34 its `Leveled` filter shows `Optimized (Quantized)` or `Unoptimized (Quantized)`, the state of those tiles. Before 1.7.34 it always shows `Unoptimized`; that is not a problem. In the mosaic report from 1.7.35 on, `Unoptimized (Quantized)` means the section's Viking tiles were not made. |
 | `Locked` / `Unlocked` | Whether the filter is {term}`locked`: a later build keeps it as it is. |
 | `15 - 35`, `Gamma 1` | The display range, in stored codes, that maps to black and white in the `Leveled` image ([Change the contrast or prune cutoff](change-contrast-or-prune-cutoff.md)). |
 

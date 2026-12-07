@@ -1,7 +1,9 @@
 ---
 page-kind: explanation
 sources:
-  - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (LinearizeVolume, line 2350: -min_blend default 0.05, -max_blend, -travel_limit default 512, -reblend_iterations default 8, -reblend_tolerance default 0.5, -no_rotation, -linear_factor)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (LinearizeVolume, line 2350: -min_blend default 0.05, -max_blend, -travel_limit default 512, -reblend_iterations default 8, -reblend_tolerance default 0.5, -linear_factor; -no_rotation removed and help restored in cc48c1e, release 1.7.35)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/stosgroup_workers.py (min_blend 1 writes the rigid fit at the input's control points; 0bff19f, release 1.7.35)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume, 2026-12-06: -no_rotation is an unrecognized argument; -min_blend 1 at downsample 16 wrote a 2 x 2 GridTransform"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (LinearBlendStosGroup: travel_limit divided by the group's downsample; output rebuilt when the blend settings differ, _linear_blend_params_matched)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/utils.py (_travel_blend_weights: min + (1 - min) * smoothstep(d / travel_limit), capped at max_blend; BlendTransformsIterativelyWithParams: stop when movement < reblend_tolerance)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/converters.py (line 493: Ignore rotation is no longer supported for control points)"
@@ -82,13 +84,17 @@ thin process.
 - **Settings on RC1.** No setting other than `TEMAlign`'s has been built or viewed on an annotated volume.
 - **A chain with damaged sections.** Untested.
 
-## Options that do not work in 1.7.34
+## Options that changed in 1.7.35
 
-| Option | What happens |
-|---|---|
-| `-no_rotation` | Stops with `ValueError: Ignore rotation is no longer supported for control points`. |
-| `-min_blend 1` | Stops with `AttributeError: 'CenteredSimilarity2DTransform' object has no attribute 'TargetPoints'`. Use 0.99 for an almost rigid result. |
-| `-linear_factor` | A deprecated name for `-min_blend`. |
+| Option | From Nornir 1.7.35 | In 1.7.34 and earlier |
+|---|---|---|
+| `-no_rotation` | Removed: `error: unrecognized arguments: -no_rotation`. | Stops with `ValueError: Ignore rotation is no longer supported for control points`. |
+| `-min_blend 1` | Writes each section's rigid fit, placed at the input's control points, so the output keeps the input's grid. | Stops with `AttributeError: 'CenteredSimilarity2DTransform' object has no attribute 'TargetPoints'`; use 0.99 for an almost rigid result. |
+| `-linear_factor` | A deprecated name for `-min_blend`. | The same. |
+
+From 1.7.35, the command list (`nornir-build -h`) describes `LinearizeVolume` again (1.7.34 lists it with no
+text), and `nornir-build help LinearizeVolume` gives the unit of `-reblend_tolerance`: pixels of the input group's
+downsample.
 
 ## Trying a setting
 

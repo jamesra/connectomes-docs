@@ -65,9 +65,9 @@ For every crushed section this runs, in order:
 3. `Assemble`: renders each section into one image, at {term}`downsample` 16 and 32, with a mask of where tissue is.
 4. `AdjustAssembledContrast`: maps those images to 8 bits over the display range the import recorded, as the
    `Leveled` filter that registration reads.
-5. `MosaicReport`: a report page of the mosaics.
-6. `AssembleTiles` (Nornir 1.7.32 and later): cuts each section's `Grid` mosaic into full-resolution 512 x 512
+5. `AssembleTiles` (Nornir 1.7.32 and later): cuts each section's `Grid` mosaic into full-resolution 512 x 512
    tiles of the crushed codes, so Viking can load any region quickly.
+6. `MosaicReport`: a report page of the mosaics. (Before Nornir 1.7.35 it runs before `AssembleTiles`.)
 7. `CreateVikingXML`: `Mosaic.VikingXML`, which shows each section's mosaic in Viking.
 
 Sections imported with `-NoCrush` (and volumes imported before crushing) are skipped: build them with

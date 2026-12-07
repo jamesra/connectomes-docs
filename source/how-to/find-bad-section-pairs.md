@@ -9,8 +9,8 @@ sources:
   - "nornir:nornir-pyre/pyre/ui/windows/stosfilebrowser.py (ZNCC column from stos_quality.json, tinted by percentile)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/reporting.py (report rows)"
   - "connectomes-docs:media/scripts/nornir_volume_report_figures.py"
-  - "image:ghcr.io/jamesra/nornir:prod 1.7.32 (sha256:244b2f01060e), run on a copy of the Nornir tutorial volume"
-  - "image:ghcr.io/jamesra/nornir:prod 1.7.34 (sha256:49d1418d27a5), the Nornir tutorial volume (figures)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.32 (sha256:244b2f01060e), run on a copy of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5), the Nornir tutorial volume (figures)"
 ---
 
 # Find bad section pairs
