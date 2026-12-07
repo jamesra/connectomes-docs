@@ -11,6 +11,7 @@ sources:
   - "nornir:nornir-buildmanager/scripts/TEMAlign.cmd"
   - "nornir:nornir-buildmanager/scripts/TEMBuild.cmd"
   - "nornir:nornir-buildmanager/scripts/_nornir_tem_common.sh"
+  - "nornir:nornir-buildmanager 3b18a67 scripts/CMPBuild.sh, CMPAlign.sh, CMPIntoTEMAlign.sh (same header and global options as TEMAlign.sh)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/build.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py"
@@ -36,6 +37,9 @@ first failure. Progress goes to the [build dashboard](watch-builds-on-the-dashbo
 | `TEMBuildLegacy` | volume folder | Builds the mosaics of legacy (`Raw8`) sections. |
 | `TEMBuild-import` | capture folder, volume folder | `TEMImport`, then `TEMBuild`. |
 | `TEMAlign` | volume folder | Registers the sections and builds the volume. |
+
+The light-microscopy scripts `CMPBuild`, `CMPAlign` and `CMPIntoTEMAlign` sit next to them and take the same global
+options: [Build light-microscopy (CMP) channels and register them into a TEM volume](build-cmp-channels-and-register-them-into-a-tem-volume.md).
 
 ## 1. Run a script
 
