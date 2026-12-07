@@ -6,6 +6,9 @@ sources:
   - Viking:Servers/IdentityServer/IdentityServerStandalone/Program.cs
   - Viking:Servers/IdentityServer/IdentityServerStandalone/appsettings.Docker.json
   - Viking:Servers/IdentityServer/Identity.Configuration/SigningKeyRecovery.cs
+  - Viking:Servers/IdentityServer/Identity.Configuration/SharedIdentityDataProtection.cs
+  - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Program.cs
+  - "Workstation:D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml (mounts, checked with docker inspect 2026-12-06)"
   - Viking:Servers/IdentityServer/scripts/wait-for-sql.sh
   - Viking:Servers/Identity.DataContext/Startup.cs
   - Viking:Servers/Identity.DataContext/Migrations/20261116221121_RemoveConnectomes.cs
@@ -100,16 +103,29 @@ Take all of these from the same moment, right before the update:
 
 1. Copy-only backups of the Identity and grants databases
    ([Back up the server data, databases](back-up-the-server-data.md)).
-2. The data-protection keys and env files. The archive holds secrets: write it to encrypted storage, not a shared
-   folder.
+2. The files the container mounts from the workstation. They hold secrets: write both archives to encrypted
+   storage, not a shared folder, and never print the files to check them.
+
+   | What | Where | Why it matters |
+   |---|---|---|
+   | Data-protection keys | `D:\src\git\Viking\Servers\IdentityServer\DataProtectionKeys` | They unlock the signing keys in the grants database. A grants backup without them signs everyone out. |
+   | TLS certificate | Docker volume `identityserver_identity-letsencrypt` (mounted at `/etc/letsencrypt`) | Identity wraps (encrypts) each data-protection key with the certificate it ran with when the key was made, so a key can be read only with that certificate's private key. Restored keys without their certificate are as good as lost. Take the whole volume: its `archive` folder keeps the earlier certificates and keys. |
+   | `secrets.json` | `D:\Docker\mounted-configs\IdentityServer\secrets.json` | Read last by the management site, so it overrides the other settings: its client secret, the mail account that sends invitations and password resets, and the certificate paths. |
+   | `Duende_License.key` | `D:\Docker\mounted-configs\IdentityServer\Duende_License.key` | The IdentityServer licence. Without it sign-in runs in trial mode ([Set up and check the Duende licence key](set-up-and-check-the-duende-licence-key.md)). |
+   | Env files | `D:\Docker\Builds\IdentityServer\.env.All`, `.env.All.Production`, `.env.All.Docker` | SQL login, ports and client secrets. |
 
    % check: skip runs on the workstation that hosts Identity
    ```powershell
    $stamp = Get-Date -Format yyyyMMdd-HHmm
-   Compress-Archive -DestinationPath "<encrypted folder>\identity-$stamp.zip" -Path D:\src\git\Viking\Servers\IdentityServer\DataProtectionKeys, D:\Docker\Builds\IdentityServer\.env.All, D:\Docker\Builds\IdentityServer\.env.All.Production, D:\Docker\Builds\IdentityServer\.env.All.Docker
+   $out = '<encrypted folder>'
+   Compress-Archive -DestinationPath "$out\identity-$stamp.zip" -Path D:\src\git\Viking\Servers\IdentityServer\DataProtectionKeys, D:\Docker\Builds\IdentityServer\.env.All, D:\Docker\Builds\IdentityServer\.env.All.Production, D:\Docker\Builds\IdentityServer\.env.All.Docker, D:\Docker\mounted-configs\IdentityServer\secrets.json, D:\Docker\mounted-configs\IdentityServer\Duende_License.key
+   docker run --rm --entrypoint tar -v identityserver_identity-letsencrypt:/le:ro -v "${out}:/out" identity-certbot-renewer:latest -czf "/out/identity-letsencrypt-$stamp.tgz" -C /le .
    ```
 
-   The keys unlock the signing keys in the grants database; a grants backup without them signs everyone out.
+   The second command reads the certificate volume read-only in a throwaway container from the renewer's image; the
+   running containers are not touched. Untested as written: reading the volume with that image's `tar` was checked
+   (2026-12-06), writing the archive was not. Check that both files exist and are not empty:
+   `Get-Item "$out\identity-$stamp.zip", "$out\identity-letsencrypt-$stamp.tgz" | Select-Object Name, Length`.
 3. Keep the running image under a second name, so step 6 can go back to it:
 
    ```powershell
@@ -204,6 +220,9 @@ instead and deploy again (step 4).
 2. Have the SQL Server owner restore the Identity and grants databases from step 2.
 3. Put back the data-protection keys from the same archive: replace
    `D:\src\git\Viking\Servers\IdentityServer\DataProtectionKeys` with the archive's `DataProtectionKeys` folder.
+   Leave the certificate volume as it is; its `archive` folder still holds the certificate that wrapped the keys.
+   Restore it from the step 2 `.tgz` only if the volume was lost
+   ([Recover the whole site, the workstation](recover-the-whole-site.md#the-workstation)).
 4. Revert the commit in Viking, push, and deploy (step 4), or go back to the old image as in the first case.
 5. Check as in step 5. Accounts or grants made between the backup and the rollback are lost; ask their owners to
    redo them.

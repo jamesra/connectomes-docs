@@ -209,6 +209,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | RemoveTransform, RemoveStosGroup, ForceUpdateInputTransform | [Remove or re-run a transform or StosGroup](../how-to/remove-or-re-run-a-transform-or-stosgroup.md) | new |
 | Morphology export fields (TLP/JSON) | [Morphology export fields](morphology-export-fields.md) | new |
 | Viking's local files (cache, settings, logs) | [Viking's local files](vikings-local-files.md) | new |
+| Whole-site disaster recovery order | [Recover the whole site](../how-to/recover-the-whole-site.md) | new; untested |
+| Retire a volume | [Retire a volume](../how-to/retire-a-volume.md) | new; changing steps untested |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |

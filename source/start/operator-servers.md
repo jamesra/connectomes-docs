@@ -66,6 +66,7 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   keep the edit history from filling the log.
 - [Back up the annotation transaction log](../how-to/back-up-the-annotation-transaction-log.md): scheduled full and
   log backups, restore to a point in time.
+- [Retire a volume](../how-to/retire-a-volume.md): take a volume out of service and archive its database.
 
 ## When a host fails
 
@@ -74,3 +75,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Recover a host after a reboot or power cut](../how-to/recover-a-host-after-a-reboot.md): bring the services back.
 - [Migrate from the old Docker layout](../how-to/migrate-from-the-old-docker-layout.md): only for a host that
   predates `stack.ps1`.
+- [Recover the whole site after losing several hosts](../how-to/recover-the-whole-site.md): the order to bring
+  everything back.
