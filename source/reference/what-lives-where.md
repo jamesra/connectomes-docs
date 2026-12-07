@@ -257,6 +257,13 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Run the Nornir test suites | [Run the Nornir test suites](../how-to/run-the-nornir-test-suites.md) | new |
+| Profile and debug GPU stages | [Profile and debug GPU (CuPy) stages](../how-to/profile-and-debug-gpu-stages.md) | new |
+| Peri GJ Adherens or Adherens | [Choose Peri GJ Adherens or Adherens](../how-to/choose-peri-gj-adherens-or-adherens.md) | new |
+| Mosaic regularity and density of a class | [Measure a class's mosaic](../how-to/measure-a-class-mosaic-regularity-and-density.md) | new |
+| Truncation at the top and bottom of the volume | [Check truncation at the top and bottom of the volume](../how-to/check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md) | new |
+| A gap in the registration chain | [Find and fix a gap in the registration chain](../how-to/find-and-fix-a-gap-in-the-registration-chain.md) | new |
+| Serve a volume over HTTPS | [Serve a volume over HTTPS](../how-to/serve-a-volume-over-https-for-viking-and-the-segmentation-server.md) | new |
 | Check a volume's annotation schema version | [Check a volume's annotation schema version before publishing it](../how-to/check-a-volumes-annotation-schema-version-before-publishing-it.md) | new |
 | Dev box gRPC projects vs the web host's stack | [How the dev box's gRPC annotation projects differ from the web host's stack](../explanation/how-the-dev-boxs-grpc-annotation-projects-differ-from-the-web-hosts-stack.md) | new |
 | Publish a volume folder to the web server | [Publish a volume folder to the web server](../how-to/publish-a-volume-folder-to-the-web-server.md) | new |

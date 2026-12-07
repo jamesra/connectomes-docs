@@ -107,6 +107,10 @@ not need to program.
   Sholl and field size per cell, with root and spur checks.
 - [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md): overlap and
   coverage factor for one class.
+- [Measure a class's mosaic](../how-to/measure-a-class-mosaic-regularity-and-density.md): soma density, regularity
+  index and density recovery profile, corrected for the volume edge.
+- [Check truncation at the top and bottom of the volume](../how-to/check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md):
+  which cells the first and last sections cut, and what that does to per-cell measures.
 
 ## Compare and classify
 

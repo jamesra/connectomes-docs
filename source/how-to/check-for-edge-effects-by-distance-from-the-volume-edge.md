@@ -144,8 +144,8 @@ print(inner["Partners"].describe())
 - **`Soma_um` uses the largest location.** For a cell traced without its soma (cell 17527: "no soma - off west
   edge"), the largest location is a process, and its distance is not a soma's.
 - **The volume is also cut at the top and bottom.** RC1's first and last sections cut cells across the retina's
-  layers; that shows in `Sections` and `OffEdge`, not here. See [Statistics across cells and tracing
-  bias](../explanation/statistics-across-cells-and-tracing-bias.md).
+  layers; that shows in `Sections` and `OffEdge`, not here. See [Check truncation at the top and bottom of the
+  volume](check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md).
 - **Bands hold few cells.** With five to twelve cells per band, a median moves with one cell. Look at the figure as
   well as the table.
 

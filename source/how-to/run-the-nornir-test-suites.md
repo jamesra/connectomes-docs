@@ -1,0 +1,146 @@
+---
+page-kind: how-to
+sources:
+  - nornir:pytest.ini (markers graphical, slow, gpu, needs_data; testpaths; --import-mode=importlib)
+  - nornir:conftest.py (collect_ignore for the Pyre Qt scripts)
+  - nornir:.github/workflows/unit-tests.yml (A-class and B-class lists, empty TESTINPUTPATH, ci-testdata-v1)
+  - nornir:TEST_DATA_SETUP.md (nornir-testdata layout)
+  - nornir:nornir-imageregistration/conftest.py (NORNIR_HEADLESS default, leaked-worker check, NORNIR_ALLOW_LEAKED_WORKERS)
+  - nornir:nornir-imageregistration/tests/setup_imagetest.py (TestBase: TESTINPUTPATH, TESTOUTPUTPATH, INPUT_NORNIR_DATA, output folder per test)
+  - nornir:nornir-imageregistration/tests/grid_seam_metrics.py (NORNIR_REQUIRE_GRID_REFINE_INPUT_SECTION)
+  - nornir:nornir-pools/tests/conftest.py (180 s per-test timeout)
+  - nornir:nornir-pyre/conftest.py (Qt scripts not collected when headless)
+  - nornir:nornir-docker/compose.cursor-dev.yaml (TESTINPUTPATH, TESTOUTPUTPATH, INPUT_NORNIR_DATA, gpus all)
+  - "Checked 2026-12-06 in a throwaway nornir:dev-cursor-base container (no GPU) on a git-archive copy of nornir dev e9ea648, with an empty /nornir-testdata: the marker filter, a needs-data failure, a GPU-test collection error, and the A-class list"
+  - "GitHub Actions run 47738776315 (nornir dev, 2026-12-07): A-class passed, fixture download 'release not found', B-class skipped"
+---
+
+# Run the Nornir test suites
+
+Choose which Nornir tests to run, give them their test data, run the list CI runs, and read a failure.
+
+Run the tests in the [Nornir programmer shell](nornir-programmer-shell.md): it sets the test-data paths and installs
+your checkout. The first command for each package is in
+[Build and test the tools from source](build-and-test-from-source.md); this page is the detail behind it.
+
+## 1. Pick the tests with markers
+
+Four markers are declared in the umbrella `pytest.ini`:
+
+| Marker | The test needs | Deselect with |
+|---|---|---|
+| `graphical` | PyQt6, OpenGL or a display | `-m "not graphical"` |
+| `slow` | far longer than a routine run (measured, not guessed) | `-m "not slow"` |
+| `gpu` | a free CUDA device, not only an importable CuPy | `-m "not gpu"` |
+| `needs_data` | the test-data folder (`TESTINPUTPATH`) | `-m "not needs_data"` |
+
+The routine run in the programmer shell leaves all four out:
+
+```bash
+python -m pytest -m "not graphical and not slow and not gpu and not needs_data" -q
+```
+
+Run it from `/workspace` (the umbrella root): `pytest.ini` there sets the import paths and the packages to search.
+Name a package folder, a file or one test (`<file>::<Class>::<test>`) to run less.
+
+**The markers are not on every test yet.** `gpu` and `needs_data` are on only a few tests. Most tests that read
+test data still fail with an assertion when the folder is empty (step 4), and some GPU-only files fail at collection
+on a machine without a GPU (troubleshooting). For a run that must pass without test data, use the CI list (step 3).
+
+Pyre's Qt driver scripts (`*_qt.py` and a few others) are never collected when PyQt6 is missing; the programmer shell
+has no PyQt6.
+
+## 2. Give the tests their data
+
+| Variable | In the programmer shell | Holds |
+|---|---|---|
+| `TESTINPUTPATH` | `/nornir-testdata`, read-only (from `NORNIR_TESTDATA_HOST`) | The test corpus: `Images/`, `PlatformRaw/`, `Transforms/`, `VolumeMetaData/` |
+| `TESTOUTPUTPATH` | `/tmp/nornir-test-output` (from `NORNIR_TESTOUTPUT_HOST`, `D:\nornir-test-output` by default) | Everything a test writes |
+| `INPUT_NORNIR_DATA` | `/data`, read-only (from `NORNIR_REPRO_DATA_HOST`) | An optional large repro corpus a few diagnostic tests read |
+
+Where to get the corpus, and its folders, is in Nornir's `TEST_DATA_SETUP.md` (in the checkout). Set
+`NORNIR_TESTDATA_HOST` as in [Start the Nornir programmer shell](nornir-programmer-shell.md), step 2.
+
+Outside the programmer shell, set both variables yourself, with the output outside the checkout:
+
+```bash
+export TESTINPUTPATH=$HOME/nornir-testdata
+export TESTOUTPUTPATH=/tmp/nornir-test-output
+mkdir -p "$TESTOUTPUTPATH"
+```
+
+A test built on the `TestBase` class of `nornir-imageregistration/tests/setup_imagetest.py` writes to
+`$TESTOUTPUTPATH/<TestClass>/<test>/` and empties that folder when it starts. The output of the last run of each test
+stays there for you to look at.
+
+## 3. Run the list CI runs
+
+The workflow `.github/workflows/unit-tests.yml` runs on every push to `dev`, on Python 3.13 (the programmer shell has
+3.14), with `NORNIR_HEADLESS=1` and an **empty** `TESTINPUTPATH`. It runs two fixed lists of test files:
+
+- **A-class:** files that pass with no test data. Run this list before you push a change to `nornir-shared`,
+  `nornir-pools`, `nornir-imageregistration` or `nornir-buildmanager`.
+- **B-class:** files that need the small `ci-testdata-v1` fixture pack. The workflow downloads it from a release of
+  `nornir-imageregistration`; that release does not exist at present, so CI skips the B-class step and still reports
+  success.
+
+Run the A-class list in the programmer shell, read straight from the workflow so it stays current:
+
+```bash
+sed -n '/Run A-class unit tests/,/Run B-class/p' .github/workflows/unit-tests.yml \
+  | tr -d '\r' | grep -oE 'nornir-[^ ]+' > /tmp/a-class.txt
+xargs python -m pytest -q < /tmp/a-class.txt
+```
+
+To match CI exactly, point `TESTINPUTPATH` at an empty folder for this run:
+
+```bash
+mkdir -p /tmp/empty-testdata/Images /tmp/empty-testdata/Transforms
+TESTINPUTPATH=/tmp/empty-testdata xargs python -m pytest -q < /tmp/a-class.txt
+```
+
+CI installs no CuPy, so every test runs on NumPy there. The programmer shell has CuPy: started without a GPU, it
+still picks CuPy, and dozens of A-class tests then fail with `cudaErrorInsufficientDriver` (troubleshooting). Add
+`NORNIR_COMPUTATIONAL_LIBRARY=numpy` in front of the command to run them as CI does.
+
+A new test that needs no data belongs in the A-class list: add its file to the workflow in the same commit.
+
+## 4. Read a failure
+
+pytest prints one block per failure, then a `short test summary info` list. Read the summary first, then the block of
+the first failure only: later failures often follow from it.
+
+| What you see | What it usually means |
+|---|---|
+| `AssertionError: False is not true` on a line like `self.assertTrue(os.path.exists(ReferenceImagePath))` | The test-data file is missing: `TESTINPUTPATH` is empty, wrong, or an older corpus. Not a code fault. |
+| `EnvironmentError: TESTINPUTPATH environment variable should specfify input data directory` | `TESTINPUTPATH` is not set (step 2). |
+| `ERROR collecting <file>` and `Interrupted: 1 error during collection` | The file failed to import, so **no** test ran. Fix or `--ignore=<file>` it, then run again. |
+| `FAILED` with a numeric assertion (`assert_allclose`, `Mismatched elements`) | A real result change. Look in `$TESTOUTPUTPATH/<TestClass>/<test>/` for the images the test wrote. |
+| `LEAKED <n> child process(es) after pool shutdown` at the end, and exit code 1 though every test passed | A test left pool workers running (`nornir-imageregistration` check). They were killed. Find the test with `-x` and fix its pool shutdown. |
+
+To stop at the first failure and look at the variables there, add `-x --pdb`
+([Debug and profile Nornir Python](debug-and-profile-nornir-python.md)). Add `-rs` to list why each test was skipped.
+
+## Troubleshooting
+
+| Message | Cause | Fix |
+|---|---|---|
+| `cupy_backends.cuda.api.runtime.CUDARuntimeError: cudaErrorInsufficientDriver: CUDA driver version is insufficient for CUDA runtime version` during collection | A GPU-only test file asks CuPy for the device count at import, in a container started without a GPU. | Start the shell with the GPU (the programmer shell does), or `--ignore=` that file. |
+| The same `cudaErrorInsufficientDriver` in many ordinary tests (for example `test_stosgroup_workers.py`) | CuPy is installed but there is no GPU, and Nornir picks CuPy whenever it imports. | Set `NORNIR_COMPUTATIONAL_LIBRARY=numpy` for the run, or start the container with the GPU. |
+| `Test exceeded 180s timeout: <test>` | A `nornir-pools` test ran over its per-test limit. | Usually a hung pool worker: run that test alone with `-x`. |
+| `ClosePools timed out during tearDown` | A test's pool did not close within 120 s. | As above. |
+| A test passes alone and fails in the full run | Shared state between tests. | Run the file alone, then with its neighbours, to find the pair. |
+
+## Less common
+
+- **Only report leaked workers:** `NORNIR_ALLOW_LEAKED_WORKERS=1` makes the leak check a printed warning.
+- **The grid-refine fixture:** tests that need RC2 section 0690 under `PlatformRaw/IDOC/` skip when it is missing;
+  `NORNIR_REQUIRE_GRID_REFINE_INPUT_SECTION=1` makes them fail instead.
+- **GPU tests:** before you run them, check that the GPU is free; see
+  [Profile and debug GPU stages](profile-and-debug-gpu-stages.md).
+- **A throwaway copy:** to run tests without writing into a shared checkout (the editable install writes
+  `*.egg-info`, Python writes `__pycache__`), copy the committed tree of the umbrella and each submodule with
+  `git archive HEAD` into a scratch folder, mount it at `/workspace` in a `docker run --rm` of `nornir:dev-cursor-base`,
+  run `bash /usr/local/bin/install-monorepo-editables.sh` and then pytest with `-p no:cacheprovider` (and
+`NORNIR_COMPUTATIONAL_LIBRARY=numpy` if you leave out `--gpus all`). On a Windows bind mount this is slow: the A-class
+list took about 20 minutes there, against under 2 minutes in CI.

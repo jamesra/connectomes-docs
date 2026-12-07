@@ -12,7 +12,7 @@ sources:
   - Viking-Net4.8:Clients/Viking.UI.WPF/Forms/ViewerPreferencesDialog.xaml (Section Number Overlay)
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (section numbers; 2026-12-06)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (LocationLinks of cell 180: 5689-5690 sections 100-103, 5821-5825 sections 204-207; 2026-12-06)"
-  - "connectomes-docs:media/scripts/damaged_section_figures.py (fold on 253, tear on 257, dirt on 261: views fitted from OData circles, Viking's Auto contrast)"
+  - "connectomes-docs:media/scripts/damaged_section_figures.py (fold on 253, tear on 257, dirt on 261, no image on 86: views fitted from OData circles, Viking's Auto contrast)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structure 92521 Notes: section 261 blown, cannot recapture; 2026-12-06)"
 ---
 
@@ -56,7 +56,7 @@ compare with the neighbours:
 | Dark spots or a haze over the membranes | Stain precipitate or dirt. | Often yes, with care at membranes and synapses. |
 | The whole field shifts or turns against the sections above and below | A registration error, not damage to the tissue. | Don't trace across it: links would join different cells. Tell the volume's administrator, with the position (**Ctrl+C**, [Share a location](share-a-location.md)). |
 
-The three examples below are RC1, each damaged section between its neighbours at the same place and the same zoom,
+The four examples below are RC1, each damaged section between its neighbours at the same place and the same zoom,
 drawn in the registered volume's orientation as Viking shows them. The yellow ticks point at the same place on every
 section. The fold and the tear run much further than the view: each crosses the whole section.
 
@@ -90,8 +90,16 @@ You can follow large processes across it. Don't judge a synapse or gap junction 
 neighbours. The notes of gap junction 92521 call this section "blown": it could not be imaged again at higher
 magnification.
 
-<!-- media wanted: a black no-image area (tiles missing) in RC1 beside the same spot on a neighbouring good section,
-same layout as the three strips above. -->
+```{image} ../_static/figures/damaged-sections/black.jpg
+:alt: Three electron micrographs of the same place on RC1 sections 85, 86 and 88, side by side, yellow ticks pointing at the centre. On 86, labelled no image, a black square with straight edges, turned at an angle, covers the centre of the view; cell bodies with large round nuclei show around it. On 85 and 88 the same place shows the cell bodies and the cytoplasm and small processes between them, with no black area.
+:target: ../_static/figures/damaged-sections/black.jpg
+```
+
+**No image**, section 86, between 85 and 88 (RC1 has no section 87). A square about 6 µm across has no image: it
+stays black however long you wait, and its edges are straight. The square is turned because Viking draws the section
+in the registered volume's orientation. This view is zoomed out further than the three above (see the scale bar).
+Whatever lies under the square is on 85 and 88: trace across it from there, as in "Carry a cell across a damaged
+section" below. Don't end a cell or a process at the square's edge.
 
 ## Carry a cell across a damaged section
 

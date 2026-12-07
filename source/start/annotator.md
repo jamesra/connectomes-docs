@@ -44,6 +44,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   four signs and the adjacent sections.
 - [Tell an oblique gap junction from an adherens junction](../how-to/tell-an-oblique-gap-junction-from-an-adherens-junction.md):
   when a slanted cut hides the difference, and what to mark.
+- [Choose Peri GJ Adherens or Adherens](../how-to/choose-peri-gj-adherens-or-adherens.md): which adherens type
+  beside a gap junction, while RC1's rule is open.
 
 ## Understand the tool
 

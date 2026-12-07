@@ -51,6 +51,9 @@ in the programmer shell, reverted.
   the programmer shell.
 - [Read a Nornir build log](../how-to/read-a-nornir-build-log.md): where the log files are, what the lines mean,
   and how to find a crash.
+- [Run the Nornir test suites](../how-to/run-the-nornir-test-suites.md): markers, test data, the CI list, reading a failure.
+- [Profile and debug GPU (CuPy) stages](../how-to/profile-and-debug-gpu-stages.md): which backend ran, out-of-memory, GPU
+  memory logging, CPU/GPU parity.
 
 ## Change Viking and the servers
 

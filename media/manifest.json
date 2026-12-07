@@ -4706,7 +4706,7 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\damaged_section_figures.py",
-          "sha256": "fbdb1e9b0a0d79f4e8847c216d5d014fb5c9b651a1ddb381027693449eb66e32"
+          "sha256": "061286a46aaad7d4c947ef494caf19f56c3ede0fbb40d4dcb6ff4fe046194ae9"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
@@ -4714,7 +4714,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
-          "sha256": "76893e41381d3cb842cdc145c2f1446e4e1357c861eb89fa0d521cf14385731f"
+          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
@@ -4774,7 +4774,7 @@
         }
       ],
       "output_sha256": "b60a88b66c0ddabecefbba589b0fd2f2fa15867d2ac4e7c2ee7377c30e9e3849",
-      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Fold on section 253, centre at section 253 mosaic X 76500 Y 40000 (volume X 48325.8 Y 37929.8, inverse fit from 30 circles, residual median 9.1 px); sections 252, 253, 254, view downsample 8.0; section 252 map from 67 circles, residual median 7.0 px max 20.9 px; section 253 map from 31 circles, residual median 9.5 px max 24.3 px; section 254 map from 61 circles, residual median 6.7 px max 17.1 px",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Fold on section 253, centre at section 253 mosaic X 76500 Y 40000 (volume X 48325.8 Y 37929.8, inverse fit from 30 circles, residual median 9.1 px); sections 252, 253, 254, view downsample 8.0;section 252 map from 67 circles, residual median 7.0 px max 20.9 px; section 253 map from 31 circles, residual median 9.5 px max 24.3 px; section 254 map from 61 circles, residual median 6.7 px max 17.1 px",
       "alt": "Three electron micrographs of the same place on RC1 sections 252, 253 and 254, side by side, yellow ticks pointing at the centre. On 253, labelled fold, a black area with straight edges covers the lower left of the view, with fainter overlapping layers inside it, and a thin dark crease runs from it to the right edge; neurites show in the rest of the view. On 252 and 254 the same place shows neurites and their membranes, with no black area.",
       "release_tag": "media-2026-12-07w"
     },
@@ -4783,7 +4783,7 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\damaged_section_figures.py",
-          "sha256": "fbdb1e9b0a0d79f4e8847c216d5d014fb5c9b651a1ddb381027693449eb66e32"
+          "sha256": "061286a46aaad7d4c947ef494caf19f56c3ede0fbb40d4dcb6ff4fe046194ae9"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
@@ -4791,7 +4791,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
-          "sha256": "76893e41381d3cb842cdc145c2f1446e4e1357c861eb89fa0d521cf14385731f"
+          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
@@ -4851,7 +4851,7 @@
         }
       ],
       "output_sha256": "0f469d6b5a483cec641f925c6c8c8063da192bf95c4f62a357087beb700160e0",
-      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Tear on section 257, centre at section 257 mosaic X 30000 Y 52500 (volume X 47279.1 Y 27607.3, inverse fit from 7 circles, residual median 3.3 px); sections 256, 257, 258, view downsample 8.0; section 256 map from 26 circles, residual median 6.3 px max 14.2 px; section 257 map from 11 circles, residual median 13.8 px max 40.5 px; section 258 map from 19 circles, residual median 2.9 px max 15.9 px",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Tear on section 257, centre at section 257 mosaic X 30000 Y 52500 (volume X 47279.1 Y 27607.3, inverse fit from 7 circles, residual median 3.3 px); sections 256, 257, 258, view downsample 8.0;section 256 map from 26 circles, residual median 6.3 px max 14.2 px; section 257 map from 11 circles, residual median 13.8 px max 40.5 px; section 258 map from 19 circles, residual median 2.9 px max 15.9 px",
       "alt": "Three electron micrographs of the same place on RC1 sections 256, 257 and 258, side by side, yellow ticks pointing at the centre. On 257, labelled tear, a white band with ragged edges runs from top to bottom through the centre: there is no tissue in it. On 256 and 258 the same place shows neurites with no gap.",
       "release_tag": "media-2026-12-07w"
     },
@@ -4860,7 +4860,7 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\damaged_section_figures.py",
-          "sha256": "fbdb1e9b0a0d79f4e8847c216d5d014fb5c9b651a1ddb381027693449eb66e32"
+          "sha256": "061286a46aaad7d4c947ef494caf19f56c3ede0fbb40d4dcb6ff4fe046194ae9"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
@@ -4868,7 +4868,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
-          "sha256": "76893e41381d3cb842cdc145c2f1446e4e1357c861eb89fa0d521cf14385731f"
+          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
@@ -4920,7 +4920,7 @@
         }
       ],
       "output_sha256": "6dfe5b4f87e2a4663a73f1003421e8ea8a27f72bd8aa13a78053b059903c487b",
-      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Dirt on section 261, centred on Gap Junction 92521's location 1041497 (volume X 88971.3 Y 57640.7); sections 259, 261, 262, view downsample 8.0; section 259 map from 48 circles, residual median 5.9 px max 15.9 px; section 261 map from 45 circles, residual median 6.3 px max 16.3 px; section 262 map from 44 circles, residual median 5.6 px max 17.7 px",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Dirt on section 261, centred on Gap Junction 92521's location 1041497 (volume X 88971.3 Y 57640.7); sections 259, 261, 262, view downsample 8.0;section 259 map from 48 circles, residual median 5.9 px max 15.9 px; section 261 map from 45 circles, residual median 6.3 px max 16.3 px; section 262 map from 44 circles, residual median 5.6 px max 17.7 px",
       "alt": "Three electron micrographs of the same place on RC1 sections 259, 261 and 262, side by side, yellow ticks pointing at the centre. On 261, labelled dirt, the tissue is hazy and low in contrast, membranes are blurred, and black specks of different sizes lie over it. On 259 and 262 the same neurites show with sharp membranes and no specks.",
       "release_tag": "media-2026-12-07w"
     },
@@ -5165,6 +5165,186 @@
       "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; structure 66308 (type 85, cell 180, partner 66309), annotated on sections 238, 239, 240, notes: 'TEM recapture March2015. Goniometric tilt series at 40K mag. Adherens id confirmed (file name: 66308; sec239; plus 45-55 deg tilt). CLS\\nTEM recapture Aug2016. Goniometric tilt series at 40K mag. Adherens id confirmed (file name: 66308_sec238; plus 50/53 deg tilt). CLS'; centred on location 846776 (volume X 65696.3 Y 46292.9); sections 236-241, view downsample 1.0; section 236 map from 48 circles, residual median 3.1 px max 10.0 px; section 237 map from 44 circles, residual median 1.7 px max 7.1 px; section 238 map from 41 circles, residual median 1.9 px max 9.7 px; section 239 map from 42 circles, residual median 1.9 px max 9.7 px; section 240 map from 46 circles, residual median 2.8 px max 13.7 px; section 241 map from 46 circles, residual median 1.9 px max 7.3 px",
       "alt": "Six electron micrographs of the same place on RC1 sections 236 to 241, in two rows of three, yellow ticks pointing at the centre. On 238, 239 and 240, labelled A, a fuzzy dark patch sits on the membrane where two processes meet, with no sharp edges and no visible gap between the cells; on 236, 237 and 241 the membranes at the centre are thin.",
       "release_tag": "media-2026-12-07w"
+    },
+    "damaged-sections/black.jpg": {
+      "script": "media/scripts/damaged_section_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\damaged_section_figures.py",
+          "sha256": "061286a46aaad7d4c947ef494caf19f56c3ede0fbb40d4dcb6ff4fe046194ae9"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
+          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0085/TEM/Quantized/Tileset/016/Raw8_X003_Y003.png",
+          "sha256": "4c0241cb3ae38e469684a539a0ca2bacd1a6436716d701bb5b04f9d459fef272"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0085/TEM/Quantized/Tileset/016/Raw8_X004_Y003.png",
+          "sha256": "9e6aa2e5bf4515867ee2d25bf9e2c9b0301f6e6ce5fe95bfc3691b1888209967"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0085/TEM/Quantized/Tileset/016/Raw8_X003_Y004.png",
+          "sha256": "d50fd0b6e38090d0a76ee6b6c3f5efb7a3a04280ad1f816ff51c4a80bc72ea4a"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0085/TEM/Quantized/Tileset/016/Raw8_X004_Y004.png",
+          "sha256": "4696bd4d418ee6b4ae8db830e93fdfc71a9023b18b7fc67a1913273e50697400"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0086/TEM/Quantized/Tileset/016/Raw8_X003_Y003.png",
+          "sha256": "85f5894f91d18937331dd75b347c462cd3c114a261d6c783b7bd6b9491bdaaf4"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0086/TEM/Quantized/Tileset/016/Raw8_X004_Y003.png",
+          "sha256": "37b68d6e4f045b4d274cd6b976e4f46c3f5c9bb1dadaeb7e7c47fa914aa6a249"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0086/TEM/Quantized/Tileset/016/Raw8_X003_Y004.png",
+          "sha256": "119bef66dcad2ddf16b2db01b7c6e42d78d5684879f52e59f00205fdf8813de5"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0086/TEM/Quantized/Tileset/016/Raw8_X004_Y004.png",
+          "sha256": "6ddf4c94fe78e247fe2f930838acfb752c8eb023de0e9ad28fdf945dea480f2d"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0088/TEM/Quantized/Tileset/016/Raw8_X005_Y002.png",
+          "sha256": "e9871902648647cec7668c78bab47fde7fc41e40d64f5856c52320950fb1c164"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0088/TEM/Quantized/Tileset/016/Raw8_X006_Y002.png",
+          "sha256": "6401edc6206ed8b60bf5df14a4bb7edb294be42fcf9fd5028d8e5c6d0b7f423c"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0088/TEM/Quantized/Tileset/016/Raw8_X005_Y003.png",
+          "sha256": "b9b8741a5b75975a9e02a421bfb0bd9ac7b6d3535fbf750091b1d54d48801a01"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0088/TEM/Quantized/Tileset/016/Raw8_X006_Y003.png",
+          "sha256": "2bfe413545e46097f306d9ebd31e59b76b2f20877c8fe69fde281a13661783e6"
+        }
+      ],
+      "output_sha256": "e10a75b5dc1992d60a5d1ab1d2ba63d17b51077a9e6f9f8769e8dc107487fa59",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; No image on section 86, centre at section 86 mosaic X 30400 Y 31488 (volume X 99162.2 Y 65245.1, inverse fit from 12 circles, residual median 23.0 px); sections 85, 86, 88, view downsample 16.0;section 85 map from 12 circles, residual median 22.6 px max 38.4 px; section 86 map from 12 circles, residual median 14.5 px max 30.7 px; section 88 map from 13 circles, residual median 25.6 px max 55.4 px",
+      "alt": "Three electron micrographs of the same place on RC1 sections 85, 86 and 88, side by side, yellow ticks pointing at the centre. On 86, labelled no image, a black square with straight edges, turned at an angle, covers the centre of the view; cell bodies with large round nuclei show around it. On 85 and 88 the same place shows the cell bodies and the cytoplasm and small processes between them, with no black area.",
+      "release_tag": "media-2026-12-07z"
+    },
+    "mosaic-regularity/rc1_GAC_Aii_mosaic.png": {
+      "script": "media/scripts/mosaic_regularity.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\mosaic_regularity.py",
+          "sha256": "ab86dc405b55babc9fc8d54bad89b62722d7f393c7a62e7f746b0d64e2f4abde"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\edge_effects.py",
+          "sha256": "27ea021f7dbc44fc1cce510eb997e8b87a79e2f5f463730acd3f2970bc486afc"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\morphometrics.py",
+          "sha256": "49be8a7a8f5f5090d8e16a83af9738071ef6fb22ce13ec2479d358b96d4bfb8b"
+        },
+        {
+          "path": "rc1_GAC_Aii_mosaic.csv (media/scripts/mosaic_regularity.py, RC1 OData)",
+          "sha256": "448533fac8de2804c49548d414c0a1ee2fe2399f906942a5c67ba510c4567e91"
+        },
+        {
+          "path": "rc1_GAC_Aii_drp.csv (media/scripts/mosaic_regularity.py, RC1 OData)",
+          "sha256": "6aa015e943c15b7838b1a001008faad424fb8094f56eddea8d9aac79de5835f0"
+        },
+        {
+          "path": "rc1_GAC_Aii_no_soma.csv (media/scripts/mosaic_regularity.py, RC1 OData)",
+          "sha256": "c08f8f1e4cd02dc0acd4fc2f2460c3820339969ac0ab9d14aef4d95b9ca02b0a"
+        }
+      ],
+      "output_sha256": "aff8bc364d2d17b4a7a63f28efe7617cdabab6068e863c4f5034734a14e059a9",
+      "data": "RC1 public OData, Scale(), every Location with OffEdge true, Structures and Locations of every cell labelled exactly GAC Aii, 2026-12-06 (python mosaic_regularity.py --label \"GAC Aii\" --figure; 1000 random patterns per baseline, seed 1)",
+      "alt": "Three panels, one above the other. Top, a map of the RC1 volume, about 260 micrometres across, its edge drawn as a dashed polygon, with 39 orange dots for AII amacrine somata spread evenly across it, about 25 micrometres apart; filled dots in the middle are reference somata, hollow dots near the edge are not. Middle, the density recovery profile as bars in 5 micrometre rings from 0 to 60 micrometres: no somata closer than 15 micrometres, about 300 per square millimetre at 15 to 20, then bars around 600 to 800 with one at 1400, near a black line for the mean density of 801; a dashed orange line marks the effective radius at 20.8 micrometres. Bottom, histograms of the regularity index of random patterns: unconstrained ones peak near 1.9, ones with somata at least 9.4 micrometres apart peak near 2.8 and end before 5; an orange line for the AII somata stands alone at 6.27.",
+      "release_tag": "media-2026-12-07y"
+    },
+    "mosaic-regularity/rc1_RodBC_mosaic.png": {
+      "script": "media/scripts/mosaic_regularity.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\mosaic_regularity.py",
+          "sha256": "ab86dc405b55babc9fc8d54bad89b62722d7f393c7a62e7f746b0d64e2f4abde"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\edge_effects.py",
+          "sha256": "27ea021f7dbc44fc1cce510eb997e8b87a79e2f5f463730acd3f2970bc486afc"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\morphometrics.py",
+          "sha256": "49be8a7a8f5f5090d8e16a83af9738071ef6fb22ce13ec2479d358b96d4bfb8b"
+        },
+        {
+          "path": "rc1_RodBC_mosaic.csv (media/scripts/mosaic_regularity.py, RC1 OData)",
+          "sha256": "4f7bb9d5950faa9ea04453bf0901e272216532cfc3c859af42bb20aa43a71e32"
+        },
+        {
+          "path": "rc1_RodBC_drp.csv (media/scripts/mosaic_regularity.py, RC1 OData)",
+          "sha256": "3d7fbf9dc4a11ee8199700000afa94326e76ff39cfde11e363b2c467cd33e591"
+        },
+        {
+          "path": "rc1_RodBC_no_soma.csv (media/scripts/mosaic_regularity.py, RC1 OData)",
+          "sha256": "e1e43f83b517c2b6bd6732bbb04bc367028f4ca1c0373f4e7a994a8d7ff49fdb"
+        }
+      ],
+      "output_sha256": "e5dc723018ccd27ddff313c7071eff404991d93239f2e0eda832d5509c252177",
+      "data": "RC1 public OData, Scale(), every Location with OffEdge true, Structures and Locations of every cell labelled exactly RodBC, 2026-12-06 (python mosaic_regularity.py --label RodBC --figure; 1000 random patterns per baseline, seed 1)",
+      "alt": "The same three panels for RC1 rod bipolar cells. Top, 69 orange dots crowded in the middle and lower part of the volume, with wide empty margins at the left, top and right inside the dashed edge. Middle, the density recovery profile: no somata within 5 micrometres, about 750 per square millimetre at 5 to 10, then bars between about 1,700 and 2,500, all above the black mean-density line at 1,417. Bottom, the random-pattern histograms with the rod bipolar line at 3.15, just beyond most constrained random patterns.",
+      "release_tag": "media-2026-12-07y"
+    },
+    "z-truncation/rc1_RodBC_z.png": {
+      "script": "media/scripts/z_truncation.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\z_truncation.py",
+          "sha256": "b2040f1194b6a33f0032df3c59858c14e20ff1a83afc6d22656e32ffed4d43b8"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\ipl_depth.py",
+          "sha256": "4d98b83c6b3bdcc62b8cecf1a1c11ca9d260ddec0af4ab24f618bd09af19ee8d"
+        },
+        {
+          "path": "rc1_RodBC_z.csv (media/scripts/z_truncation.py, RC1 OData)",
+          "sha256": "92618d15354c25023dabee77d53af226db00e9489b15e08c4fb6df1e6ef238a6"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        }
+      ],
+      "output_sha256": "0c4836a46f8ae591c9f81b1ce7e1101cbce8997cca55fe717181654e8ddcc083",
+      "data": "RC1 public OData and VikingXML, 2026-12-06: TEM sections 1 to 371 from SliceToVolume.VikingXML; Scale(); INL-IPL and IPL-GCL boundary markers; Structures, Locations, StructureSpatialCaches and contact child Structures of every cell labelled exactly RodBC (python z_truncation.py --label RodBC --figure)",
+      "alt": "Two panels, one above the other. Top, a scatter of soma radius, about 2 to 4 micrometres, against the distance of the soma's widest circle from the nearer end of the volume, with a dashed diagonal where distance equals radius. Almost every point is an orange square between 0 and 1.6 micrometres from the end, left of the diagonal; three green circles lie beyond 4 micrometres. Bottom, one horizontal line per rod bipolar cell from its first to its last section, along a depth axis of 0 to 26 micrometres. Almost every line is orange and starts at the first section on the left, with a black dot for the soma at or near the start; most run to about 20 to 26 micrometres, and a group stops at the dotted purple line for section 305. A few short green lines near the right are fragments.",
+      "release_tag": "media-2026-12-07y"
     }
   }
 }

@@ -9,6 +9,10 @@ shows them.
   passes freely and the gap is white.
 - ``dirt.jpg``: section 261, with 259 and 262 (RC1 has no section 260). Black specks of stain precipitate or dirt and
   a grey haze over the membranes. Gap Junction 92521's notes call this section "blown" (it could not be re-imaged).
+- ``black.jpg``: section 86, with 85 and 88 (RC1 has no section 87). A square about 6 micrometres across with no
+  image (pixel code 0 in the section's own pyramid, so black in Viking), among cell bodies. Found as a hole of code-0
+  pixels, not touching the section's edge and filling its bounding box, on the downsample-128 overview. Few cells are
+  traced there, so this view is wider (downsample 16) and fits its maps from circles within 5000 px.
 
 Each damage was found on a downsample-128 overview of its section; its centre (``mosaic``) is in the damaged
 section's own mosaic and is mapped to volume coordinates by an inverse fit from the circles near it. Each panel is cut
@@ -69,6 +73,10 @@ class Damage:
     sections: list[int]
     mosaic: tuple[float, float]
     alt: str
+    release_tag: str = RELEASE_TAG
+    #: View downsample, and the radius whose circles fit the maps (wider where few cells are traced).
+    ds: float = DS
+    fit_radius: float = FIT_RADIUS
 
 
 DAMAGES = [
@@ -87,6 +95,12 @@ DAMAGES = [
            "pointing at the centre. On 261, labelled dirt, the tissue is hazy and low in contrast, membranes are "
            "blurred, and black specks of different sizes lie over it. On 259 and 262 the same neurites show with "
            "sharp membranes and no specks."),
+    Damage("black", "no image", 86, [85, 86, 88], (30400.0, 31488.0),
+           "Three electron micrographs of the same place on RC1 sections 85, 86 and 88, side by side, yellow ticks "
+           "pointing at the centre. On 86, labelled no image, a black square with straight edges, turned at an angle, "
+           "covers the centre of the view; cell bodies with large round nuclei show around it. On 85 and 88 the same "
+           "place shows the cell bodies and the cytoplasm and small processes between them, with no black area.",
+           "media-2026-12-07z", ds=16.0, fit_radius=5000.0),
 ]
 #: The dirt view is centred on Gap Junction 92521's location on section 261 (its notes call the section "blown").
 DIRT_STRUCTURE = 92521
@@ -106,9 +120,8 @@ def robust_lstsq(src: np.ndarray, dst: np.ndarray) -> tuple[np.ndarray, np.ndarr
     return a, res, keep
 
 
-def circles(z: int, xcol: str, ycol: str, x: float, y: float) -> list[dict]:
-    """Circles on section z within FIT_RADIUS of (x, y) in the given columns (read only)."""
-    r = FIT_RADIUS
+def circles(z: int, xcol: str, ycol: str, x: float, y: float, r: float = FIT_RADIUS) -> list[dict]:
+    """Circles on section z within r of (x, y) in the given columns (read only)."""
     # OData answers 400 to long decimals, so the bounds are whole pixels.
     flt = (f"TypeCode eq 1 and Z eq {z} and {xcol} gt {x - r:.0f} and {xcol} lt {x + r:.0f} "
            f"and {ycol} gt {y - r:.0f} and {ycol} lt {y + r:.0f}")
@@ -118,18 +131,18 @@ def circles(z: int, xcol: str, ycol: str, x: float, y: float) -> list[dict]:
     return rows
 
 
-def fit_section(z: int, vx: float, vy: float) -> Fit:
+def fit_section(z: int, vx: float, vy: float, r: float = FIT_RADIUS) -> Fit:
     """Volume-to-mosaic map of section z near volume (vx, vy), outliers dropped."""
-    rows = circles(z, "VolumeX", "VolumeY", vx, vy)
+    rows = circles(z, "VolumeX", "VolumeY", vx, vy, r)
     v = np.array([[q["VolumeX"], q["VolumeY"], 1.0] for q in rows])
     m = np.array([[q["X"], q["Y"]] for q in rows])
     a, res, keep = robust_lstsq(v, m)
     return Fit(a, int(keep.sum()), float(np.median(res[keep])), float(res[keep].max()))
 
 
-def mosaic_to_volume(z: int, mx: float, my: float) -> tuple[float, float, int, float]:
+def mosaic_to_volume(z: int, mx: float, my: float, r: float = FIT_RADIUS) -> tuple[float, float, int, float]:
     """Volume position of mosaic point (mx, my) on section z, from the circles near it, outliers dropped."""
-    rows = circles(z, "X", "Y", mx, my)
+    rows = circles(z, "X", "Y", mx, my, r)
     m = np.array([[q["X"], q["Y"], 1.0] for q in rows])
     v = np.array([[q["VolumeX"], q["VolumeY"]] for q in rows])
     a, res, keep = robust_lstsq(m, v)
@@ -161,7 +174,7 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
             cx, cy = float(loc[0]["VolumeX"]), float(loc[0]["VolumeY"])
             where = f"centred on Gap Junction {DIRT_STRUCTURE}'s location {loc[0]['ID']} (volume X {cx:.1f} Y {cy:.1f})"
         else:
-            cx, cy, n, med = mosaic_to_volume(dmg.section, *dmg.mosaic)
+            cx, cy, n, med = mosaic_to_volume(dmg.section, *dmg.mosaic, dmg.fit_radius)
             where = (f"centre at section {dmg.section} mosaic X {dmg.mosaic[0]:.0f} Y {dmg.mosaic[1]:.0f} (volume X "
                      f"{cx:.1f} Y {cy:.1f}, inverse fit from {n} circles, residual median {med:.1f} px)")
         print(f"{dmg.key}: {where}")
@@ -169,16 +182,16 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
         urls: list[str] = []
         notes = []
         for i, z in enumerate(dmg.sections):
-            fit = fit_section(z, cx, cy)
+            fit = fit_section(z, cx, cy, dmg.fit_radius)
             print(f"  section {z}: {fit.n} circles, residual median {fit.median:.1f} px, largest {fit.worst:.1f} px")
             notes.append(f"section {z} map from {fit.n} circles, residual median {fit.median:.1f} px "
                          f"max {fit.worst:.1f} px")
-            panel = render(level_for(volume, host, z, DS), fit, cx, cy, DS, PANEL, 1.0, tiles, urls)
+            panel = render(level_for(volume, host, z, dmg.ds), fit, cx, cy, dmg.ds, PANEL, 1.0, tiles, urls)
             d = ImageDraw.Draw(panel)
             ticks(d, PANEL, gap=46, length=26)
             boxed_text(d, (12, 10), f"{z}" + (f"  {dmg.label}" if z == dmg.section else ""), LABEL_PX - 8)
             if i == 0:
-                small_bar(d, PANEL, DS, 1000)
+                small_bar(d, PANEL, dmg.ds, 1000 if dmg.ds <= DS else 2000)
             grid.paste(panel, (i * (PANEL + GAP), 0))
         path = out / f"{dmg.key}.jpg"
         save_jpeg(grid, path)
@@ -190,9 +203,9 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
             "inputs": inputs,
             "output_sha256": sha256(path),
             "data": (f"{DATA}; {dmg.label.capitalize()} on section {dmg.section}, {where}; sections "
-                     f"{', '.join(map(str, dmg.sections))}, view downsample {DS}; {'; '.join(notes)}"),
+                     f"{', '.join(map(str, dmg.sections))}, view downsample {dmg.ds};{'; '.join(notes)}"),
             "alt": dmg.alt,
-            "release_tag": RELEASE_TAG,
+            "release_tag": dmg.release_tag,
         }
         print(f"{path} {path.stat().st_size} bytes")
         if static:

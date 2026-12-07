@@ -62,6 +62,8 @@ is on [Run the servers](operator-servers.md).
   the tissue.
 - [Read a Nornir build log](../how-to/read-a-nornir-build-log.md): where the log files are, what the lines mean,
   and how to find a crash.
+- [Find and fix a gap in the registration chain](../how-to/find-and-fix-a-gap-in-the-registration-chain.md): two roots
+  in the SliceToVolume map, and the repair.
 
 ## Fix a pair
 
@@ -126,6 +128,8 @@ is on [Run the servers](operator-servers.md).
 - [Change a NAS address or SMB encryption](../how-to/change-a-nas-address-or-smb-encryption.md): on a build host.
 - [Publish a volume folder to the web server](../how-to/publish-a-volume-folder-to-the-web-server.md): copy with times
   kept, then check what is served.
+- [Serve a volume over HTTPS with the headers Viking and the segmentation server need](../how-to/serve-a-volume-over-https-for-viking-and-the-segmentation-server.md):
+  the nginx configuration, tested.
 
 ## Look it up
 
