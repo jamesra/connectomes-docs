@@ -151,6 +151,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   the fingerprint each host sends, read from outside, then certs push to the hosts that differ.
 - [Recover from an expired certificate on one host](../how-to/recover-from-an-expired-certificate-on-one-host.md):
   what users see, the order, when the fix signs everyone out; with a Pebble practice run.
+- [Install the shared certificate by hand when renewal fails](../how-to/install-the-shared-certificate-by-hand-when-renewal-fails.md):
+  switch viking-certs to manual first, certs manual, push, and go back to automatic renewal.
 - [Read viking-certs' renew log](../how-to/read-viking-certs-renew-log.md): what each 12-hour check prints when it
   renews, finds nothing due or fails, the restart lines, and the cause of a failure.
 
