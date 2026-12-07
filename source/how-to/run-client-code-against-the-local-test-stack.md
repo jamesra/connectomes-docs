@@ -16,7 +16,8 @@ sources:
   - Viking:Clients/Common/IdentityEndpoints.cs
   - Viking:Clients/Viking/WebAnnotation/AnnotationBootstrap.cs
   - Viking:Clients/Viking/Viking/Program.cs
-  - Viking:Clients/VikingAU/Program.cs
+  - "Viking:Clients/VikingAU/Program.cs (InitializeAnnotationStores: net48 CreateWinHttpHandler accepts loopback hosts; net9.0 calls GrpcHttpHandlers.CreateSocketsHttpHandler with no callback, checked on dev 7a4b2bd19, 2026-12-06)"
+  - "Viking:Clients/Common/GrpcHttpHandlers.cs (CreateSocketsHttpHandler: a null callback uses the platform's validation)"
   - Viking:Clients/WebAnnotationModel.gRPC.Tests/AnnotationStoresTestHost.cs
   - Viking:Clients/WebAnnotationModel.gRPC.Tests/AnnotationStoresSmokeTests.cs
   - Viking:Clients/WebAnnotationModel.gRPC.Tests/TestServerTls.cs
@@ -158,8 +159,9 @@ store. No script in the repository installs either one in the store.
   for the gRPC channel. The paths come from `IdentityServer:CertificatePath` and `GrpcServer:CertificatePath` in the
   test project's `appsettings.json`. An empty path means the `%TEMP%` file.
 - **Loopback names need no pinning in the apps.** The gRPC handlers in `AnnotationBootstrap.cs` (Viking, Jotunn) and
-  VikingAU accept a certificate that fails validation only when the host is `localhost`, `127.0.0.1` or `::1`.
-  `host.docker.internal` is not on that list, and the Identity sign-in code has no such exception.
+  the net48 build of VikingAU accept a certificate that fails validation only when the host is `localhost`,
+  `127.0.0.1` or `::1`. The net9.0 build of VikingAU has no such exception: it trusts only certificates in the Windows
+  store. `host.docker.internal` is not on the list, and the Identity sign-in code has no such exception.
 - **Inside the annotation container**, `SSL_CERT_FILE` points at the DevTest certificate (from the shared
   `identity-devtest-certs` volume), so the server trusts that issuer and nothing else.
 

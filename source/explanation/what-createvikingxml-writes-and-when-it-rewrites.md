@@ -5,7 +5,8 @@ sources:
   - "nornir:nornir-shared/nornir_shared/files.py at release 1.7.35 (is_significantly_newer, DEFAULT_MTIME_SKEW_TOLERANCE_SEC 2.0, NORNIR_MTIME_SKEW_TOLERANCE_SEC)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml at release 1.7.35 (CreateVikingXML arguments)"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh and TEMAlign.sh at release 1.7.35 (CreateVikingXML -OutputFile Mosaic, Grid32, SliceToVolume)"
-  - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (LoadHTTPAsync: the VikingXML at every open; QueueStosGroupAsync and FetchStosZip: each group zip at every open, a cached member replaced only by a newer one)"
+  - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (LoadHTTPAsync: the VikingXML at every open; QueueStosGroupAsync and FetchStosZip: each group zip at every open; UpdateCachedStosEntry from 24ed20409, 2026-12-06: a cached member is replaced when its bytes differ and stamped with the current time; before it, only by a newer one)"
+  - "Viking-Net4.8:VikingChangelog.md (1.2.157, not yet released: restored registrations reach every viewer; stos-derived caches rebuilt once)"
   - "_stos_group_zip_is_fresh from release 1.7.35, run on a scratch zip on James's workstation, 2026-12-06: unchanged True; member replaced by an older file with other bytes True; by a file 1.5 s newer True; 3 s newer False; member list changed False"
   - "RC1 https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML and TEM/SliceToVolume1.zip, read 2026-12-06 (member times 8 hours behind the served Last-Modified when read in Pacific time)"
 ---
@@ -79,33 +80,39 @@ that file on its own
 ([Check that a restored registration reached the server](../how-to/check-that-a-restored-registration-reached-the-server.md),
 `MISMATCH`).
 
-## Why "newer" matters twice
+## Why "newer" matters on the server
 
-Viking downloads the VikingXML and every group zip each time it opens the volume. It then uses the same rule as
-Nornir: a `.stos` it already has is replaced only by a newer one
-([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)).
+Viking downloads the VikingXML and every group zip each time it opens the volume. From Viking 1.2.157 (and VikingAU
+built from Viking dev after 2026-12-06), it replaces a cached `.stos` whenever the zip's copy has different
+contents, older or newer, and stamps the replaced file with the current time so that the transforms Viking derives
+from it are rebuilt too
+([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)). Older Viking builds
+replace a cached `.stos` only with a newer one, the same rule as Nornir.
 
 ```{mermaid}
 flowchart TB
     S[".stos files<br/>on the build host"] -->|"rewritten if a file<br/>is newer than the zip"| Z["Group zip<br/>on the server"]
     Z -->|"downloaded<br/>at every open"| V["Viking"]
-    V -->|"replaced if the zip's copy<br/>is newer than the cached one"| C["Cache on the<br/>annotator's computer"]
+    V -->|"replaced if the zip's copy<br/>differs from the cached one"| C["Cache on the<br/>annotator's computer"]
 ```
 
 A registration that moves forward in time, the usual case (a re-run `TEMAlign`, a pair fixed in Pyre), passes both
 steps: annotators get it the next time they open the volume. A registration that moves back in time, a restore,
-passes neither: the zip on the server keeps the newer files, and so does every annotator's cache. Nothing reports
-it; cells only sit in a frame that the stored volume positions and the correction set do not match. The fixes:
+does not pass the first: the zip on the server keeps the newer files. Nothing reports it; cells only sit in a frame
+that the stored volume positions and the correction set do not match. Once the zip holds the restored files, Viking
+1.2.157 and later load them at the next open; older builds keep their newer cached copies until the cache is cleared.
+The fixes:
 
 - **On the server:** restore the group zip together with its `.stos` files
   ([Back up and roll back a whole volume](../how-to/back-up-and-roll-back-a-volume.md)). Without a backup of the
   zip, move it aside and run the same `CreateVikingXML` again: a missing zip is always written. Then check what the
   server serves:
   [Check that a restored registration reached the server](../how-to/check-that-a-restored-registration-reached-the-server.md).
-- **On each annotator's computer:** clear the transform cache:
+- **On each annotator's computer** running Viking before 1.2.157: clear the transform cache:
   [Check that annotators' Viking caches match the server](../how-to/check-annotators-viking-caches-after-a-registration-change.md).
 
 Zip member times carry no time zone. Nornir stores each `.stos` file's clock time in the build host's zone (UTC in
 the build appliance), and Viking reads it in the annotator's zone. On a Pacific-time computer the RC1 members read
-8 hours later than the zip's `Last-Modified`. That does not change which copy wins on one computer, but compare
-dates, not hours, when you set a member time beside a server time.
+8 hours later than the zip's `Last-Modified`. Viking 1.2.157 and later no longer compare these times at all; older
+builds did, and on computers east of UTC they could keep an out-of-date derived cache. Compare dates, not hours,
+when you set a member time beside a server time.

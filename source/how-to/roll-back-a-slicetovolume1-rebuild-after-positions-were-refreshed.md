@@ -3,7 +3,7 @@ page-kind: how-to
 sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (one zip per StosGroup, {Block}/{StosGroup}.zip; rewritten only when a member is newer than the zip)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (SliceToVolume, ScaleVolumeTransforms, LinearizeVolume, CreateVikingXML#2, MosaicToVolume)"
-  - "Viking:Clients/VolumeModel/Volume.cs (FetchStosZip keeps a cached member unless the zip's copy is newer; LoadStos reads the cached member)"
+  - "Viking:Clients/VolumeModel/Volume.cs (FetchStosZip: since 5ff48469f, 2026-12-06, replaces a cached member whose bytes differ; before it, kept a cached member unless the zip's copy was newer; LoadStos reads the cached member)"
   - "Viking:Clients/VolumeModel/SectionToVolumeMapping.cs (compiled transform cache kept while not older than its sources)"
   - "Viking:Geometry/Global.cs (IsCacheFileValid: valid when every source time is at or before the cache file's)"
   - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (same FetchStosZip rule in the installed Viking)"
@@ -22,8 +22,9 @@ turned out worse, after the stored volume positions had already been refreshed t
 Annotations are stored in {term}`mosaic space`, so neither the rebuild nor the rollback moves them on their tissue.
 What has to follow the registration back is everything derived through it: the stored volume positions that OData,
 exports and analysis scripts read, the {term}`correction set`, and every local copy of the `.stos` files. Restoring
-the files alone is not enough: Viking, VikingAU and the correction service keep a cached transform as long as it is
-**not older** than the file on the server, and the restored files are older. Step 3 clears those caches.
+the files alone is not enough for programs built before 2026-12-06 (Viking before 1.2.157): they keep a cached
+transform as long as it is **not older** than the file on the server, and the restored files are older. Step 3 clears
+those caches. Later builds replace a cached `.stos` whose contents differ from the server's at the next open.
 
 This is the reverse of [Rebuild SliceToVolume1 on an annotated volume](rebuild-slicetovolume1-on-an-annotated-volume.md)
 and needs the registration backup taken in its step 1.
@@ -66,8 +67,10 @@ the rebuild and this prints nothing, set it again
 
 ## 3. Clear the cached transforms
 
-Every program that opened the volume since the rebuild holds the rebuilt `.stos` files and keeps them, because they
-are newer than the restored ones.
+Every program that opened the volume since the rebuild holds the rebuilt `.stos` files. Builds from before
+2026-12-06 (Viking before 1.2.157) keep them, because they are newer than the restored ones; clear their caches as
+below. Later builds load the restored files at their next open, so for them closing and reopening Viking, or
+rebuilding the correction service's volume, is enough.
 
 1. **Each computer that runs Viking or VikingAU on the volume.** Close Viking, then delete the volume's transform
    caches ([Viking's local files](../reference/vikings-local-files.md); bookmarks and settings stay):

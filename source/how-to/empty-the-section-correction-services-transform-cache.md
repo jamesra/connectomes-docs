@@ -9,7 +9,7 @@ sources:
   - "Viking:Servers/SectionCorrectionBuilder/CorrectionPublisher.cs (Volume.CreateAsync with the cache, rebuild reasons and log lines, --cache default)"
   - "Viking:Servers/SectionCorrectionBuilder/StosFingerprint.cs (a section's .stos identity: transform type and the loaded file's modification time)"
   - "Viking:Servers/SectionCorrectionBuilder/Program.cs (--cache, --force)"
-  - "Viking:Clients/VolumeModel/Volume.cs (FetchStosZip: a cached member is replaced only when the zip's copy is newer)"
+  - "Viking:Clients/VolumeModel/Volume.cs (FetchStosZip/UpdateCachedStosEntry since 5ff48469f, 2026-12-06: a cached member is replaced when its bytes differ and stamped with the current time; before it, only when the zip's copy is newer)"
   - "Viking:Clients/VolumeModel/VolumePaths.cs (<cache>/<volume>/StosZip/<StosGroup>, <cache>/<volume>/Stos)"
   - "Viking:Geometry/Global.cs (IsCacheFileValid: a cache file is kept while it is not older than its sources)"
 ---
@@ -32,8 +32,12 @@ service's container.
 
 ## When the cache is stale
 
-A cached `.stos` file is replaced only when the server's copy is **newer** than it. A server copy that is older or
-the same age is ignored. So the cache goes stale when:
+A service built from Viking dev after 2026-12-06 (commit 5ff48469f) replaces a cached `.stos` file whenever the
+server's copy has different contents, and stamps it with the time it was replaced, so its next check sees the
+section as changed and rebuilds it. It needs this page only if the server itself still serves the wrong files.
+
+A service built before that replaces a cached `.stos` file only when the server's copy is **newer** than it. A server
+copy that is older or the same age is ignored. So its cache goes stale when:
 
 - a registration was restored from a backup with its original file times
   ([Roll back a SliceToVolume1 rebuild after positions were refreshed](roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md));
@@ -54,7 +58,7 @@ and rebuilds the changed sections at its next check
 | On the web host | `VIKING_CORRECTIONS_CACHE_DIR` in the host's `host.env`; by default `<STACK_DATA_DIR>/cache` |
 
 Each volume folder holds `StosZip/<StosGroup>/` (the files unpacked from each group's zip) and may hold other cached
-transforms; all of them follow the same newer-wins rule. The published maps are elsewhere
+transforms, each kept while it is not older than the `.stos` it came from. The published maps are elsewhere
 (`/corrections`); this page does not touch them.
 
 The service runs as root in its container, so the files on the host belong to root. Delete them from inside the

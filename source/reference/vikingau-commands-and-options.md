@@ -6,7 +6,7 @@ sources:
   - "Viking:Clients/VikingAU/SectionTranslation.cs (the --translate file and its cutoff dates)"
   - "Viking:Clients/VikingAU/State.cs (cache folder)"
   - "Viking:Clients/Viking.Tokens/BearerTokenUtils.cs (Review rights messages)"
-  - "Viking:Clients/VolumeModel/Volume.cs (FetchStosZip: a cached .stos is replaced only by a newer one)"
+  - "Viking:Clients/VolumeModel/Volume.cs (FetchStosZip/UpdateCachedStosEntry since 5ff48469f, 2026-12-06: a cached .stos is replaced when its bytes differ; before it, only by a newer one)"
   - "Viking:Clients/VikingAU/VikingAU.csproj (net48 and net9.0)"
   - "Viking commit 1092c08f4 (ConnectAsync loads sections and .stos files)"
   - "Viking-Net4.8:Clients/VikingAU/Program.cs (no verbs, WCF credentials, calls Volume.Initialize from commit 0080cf71f)"
@@ -75,8 +75,9 @@ The Identity permissions address is read from the VikingXML's `VolumeToEndpoint`
 `Endpoint`; it must be a gRPC server.
 
 VikingAU downloads the volume's `.stos` files into `%LOCALAPPDATA%\Viking\Cache\<volume>`, the same cache Viking
-uses ([Viking's local files](vikings-local-files.md)). A cached file is replaced only when the server's copy is
-newer, so after a registration is restored from a backup, clear the cache first
+uses ([Viking's local files](vikings-local-files.md)). A cached file is replaced whenever the server's copy has
+different contents. VikingAU built before 2026-12-06 (commit 5ff48469f) replaces it only when the server's copy is
+newer; with such a build, clear the cache after a registration is restored from a backup
 ([Roll back a SliceToVolume1 rebuild](../how-to/roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md), step 3).
 
 (vikingau-update-positions)=

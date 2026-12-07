@@ -2,6 +2,7 @@
 page-kind: how-to
 sources:
   - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (LoadHTTPAsync: VikingXML at every open; QueueStosGroupAsync and FetchStosZip: each group zip at every open, a cached member replaced only when its write time is older than the zip entry's, read in local time; LoadStos reads the cached member)"
+  - "Viking-Net4.8:Clients/VolumeModel/Volume.cs at 24ed20409, 2026-12-06, Viking 1.2.157 (UpdateCachedStosEntry: a cached member is replaced when its bytes differ, stamped with the current UTC time; Global.OldestValidStosDerivedCache rebuilds stos-derived caches once)"
   - "Viking-Net4.8:Clients/VolumeModel/VolumePaths.cs (<cache>/<volume>/StosZip/<StosGroup>, Stos folder with .stos and .stos_bin)"
   - "Viking-Net4.8:Clients/VolumeModel/SectionToVolumeMapping.cs (<name> <transform>_stos.cache used only when not older than the .stos and the mosaic)"
   - "Viking-Net4.8:Geometry/Global.cs (IsCacheFileValid: a cache file is valid when no input is newer than it)"
@@ -16,7 +17,8 @@ sources:
 What each annotator does on their own computer after the operators change a volume's registration, and a read-only
 script that shows whether that computer will load the registration the server now serves.
 
-Viking keeps every `.stos` file it downloads in its cache and keeps using it unless the server's copy is newer
+Viking keeps every `.stos` file it downloads in its cache. From Viking 1.2.157 it replaces a cached file whenever
+the server's copy has different contents; older builds keep using it unless the server's copy is newer
 ([What CreateVikingXML writes and when it rewrites](../explanation/what-createvikingxml-writes-and-when-it-rewrites.md)).
 An annotator whose Viking holds the old registration sees cells drift between sections, and every location they
 save gets its volume position in the old frame
@@ -39,8 +41,8 @@ transforms; bookmarks, settings and annotations stay.
 
 | Change | Viking on its own | Annotators must |
 |---|---|---|
-| A new or re-run registration: `TEMAlign` again, a pair fixed in Pyre, a section marked damaged | Loads it at the next open: the zip's files are newer than the cached ones | Close Viking and open the volume again |
-| A registration restored from a backup, or `.stos` files copied in with older times | Keeps the cached files, because they are newer than the server's | Close Viking, clear the transform cache (step 4), open again |
+| A new or re-run registration: `TEMAlign` again, a pair fixed in Pyre, a section marked damaged | Loads it at the next open: the zip's files differ from the cached ones | Close Viking and open the volume again |
+| A registration restored from a backup, or `.stos` files copied in with older times | Viking 1.2.157 and later load it at the next open. Older builds keep the cached files, because they are newer than the server's | 1.2.157 and later: close Viking and open the volume again. Older: close Viking, clear the transform cache (step 4), open again |
 | `DefaultStosGroup` changed in the VikingXML | Reads the VikingXML at every open | Close Viking and open the volume again |
 | A section's mosaic replaced | Checks mosaic files against the server at every open | Follow [Replace a section's mosaic](replace-a-section-mosaic.md) and [Clear Viking's image cache](clear-vikings-image-cache.md) |
 
@@ -61,7 +63,8 @@ You need to: close Viking and open RC1 again. Do not keep tracing in a Viking th
 ```
 
 For a restore, the last line is: `close Viking, clear the transform cache (link to step 4 of this page), then open
-RC1 again`. Leave out host names and file names.
+RC1 again`, while anyone still runs Viking before 1.2.157; on 1.2.157 and later closing and opening again is enough.
+Leave out host names and file names.
 
 ## 3. Run the check on the annotator's computer
 
@@ -126,18 +129,18 @@ for address in VIKINGXMLS:
             elif open(cached, "rb").read() == archive.read(info):
                 same += 1
             elif os.path.getmtime(cached) < entry_time(info) - 1:
-                replaced += 1   # Viking replaces a cached copy older than the zip's member
+                replaced += 1   # every Viking replaces a cached copy older than the zip's member
             else:
-                kept += 1       # same age or newer: Viking keeps it, though the server's differs
+                kept += 1       # same age or newer: 1.2.157 and later replace it, older Viking keeps it
         newest = max(entry_time(i) for i in members)
         first = min(entry_time(i) for i in members)
         oldest = first if oldest is None else min(oldest, first)
         print(f"  {group_name}: zip {zip_path} ({zip_modified}), {len(members)} .stos, newest {local(newest)}")
         print(f"    same as the server {same}; differ, replaced at next open {replaced}; "
-              f"differ, KEPT by Viking {kept}; not cached {missing}")
+              f"differ, KEPT by Viking before 1.2.157 {kept}; not cached {missing}")
         if kept:
-            print("    -> STALE: this computer keeps an older or newer registration than the server serves. "
-                  "Clear its transform cache.")
+            print("    -> STALE before 1.2.157: Viking 1.2.157 and later load the server's registration at the "
+                  "next open; older Viking keeps the cached one. Update Viking or clear its transform cache.")
         elif replaced or missing:
             print("    -> Viking loads the server's registration at the next open.")
         else:
@@ -164,17 +167,19 @@ byte for byte, with the copy in this computer's cache. On James's workstation on
 https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
   written Thu, 03 Dec 2026 03:05:42 GMT; volume RC1; cache C:\Users\<you>\AppData\Local\Viking\Cache\RC1
   SliceToVolume1: zip TEM/SliceToVolume1.zip (Thu, 03 Dec 2026 03:05:30 GMT), 344 .stos, newest 2026-12-03 03:05
-    same as the server 344; differ, replaced at next open 0; differ, KEPT by Viking 0; not cached 0
+    same as the server 344; differ, replaced at next open 0; differ, KEPT by Viking before 1.2.157 0; not cached 0
     -> current.
   SliceToVolumeLinear1: zip TEM/SliceToVolumeLinear1.zip (Thu, 03 Dec 2026 03:05:31 GMT), 344 .stos, newest 2026-12-03 03:05
-    same as the server 344; differ, replaced at next open 0; differ, KEPT by Viking 0; not cached 0
+    same as the server 344; differ, replaced at next open 0; differ, KEPT by Viking before 1.2.157 0; not cached 0
     -> current.
   compiled transform files: 690, written 2026-09-12 00:44 to 2026-11-06 15:01; 690 older than every .stos above (Viking rebuilds those at the next open)
 ```
 
 **Compiled transform files** are Viking's own working copies (`Stos\` and `*_stos.cache` in the volume's cache
 folder). Viking uses one only while it is not older than the `.stos` it came from, so they follow the cached
-`.stos` files by themselves, except after a restore (step 4).
+`.stos` files by themselves. Viking 1.2.157 and later stamp each `.stos` they replace with the current time, so this
+holds after a restore too, and they rebuild once every compiled file written before 7 December 2026. In older
+builds a restore leaves them current (step 4).
 
 ## 4. Read the result and clear the cache if needed
 
@@ -182,9 +187,9 @@ folder). Viking uses one only while it is not older than the `.stos` it came fro
 |---|---|---|
 | `-> current.` for every group | This computer loads what the server serves | Close Viking and open the volume again if it was open during the change |
 | `-> Viking loads the server's registration at the next open.` | Cached files are older than the server's, or missing | Close Viking and open the volume again |
-| `-> STALE: ...` (`KEPT by Viking` above 0) | Cached files differ from the server's and are not older: Viking keeps them | Close Viking, clear the transform cache, run the script again |
+| `-> STALE before 1.2.157: ...` (`KEPT by Viking before 1.2.157` above 0) | Cached files differ from the server's and are not older. Viking 1.2.157 and later replace them at the next open; older builds keep them | 1.2.157 and later: close Viking and open the volume again. Older: close Viking, clear the transform cache, run the script again |
 | `This computer has no Viking cache for this volume` | Viking never opened this volume here, or under another name | Nothing; check that the address is the one the annotator opens |
-| After a restore: `compiled transform files` written after the change you undid, and not all `older than every .stos above` | Working copies built from the undone registration; Viking still treats them as current | Clear the transform cache |
+| Viking before 1.2.157, after a restore: `compiled transform files` written after the change you undid, and not all `older than every .stos above` | Working copies built from the undone registration; that Viking still treats them as current | Clear the transform cache, or update Viking |
 
 To clear the transform cache, close Viking (and VikingAU) and run the commands in
 [Roll back a SliceToVolume1 rebuild](roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md), step 3,

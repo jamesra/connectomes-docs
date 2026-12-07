@@ -37,7 +37,7 @@ saved, and the annotator may not notice. Every step below exists to make sure no
 | IIS host | No tiles and no annotations, for every volume. | OData and exports, for scientists and other labs' tools; segmentation and corrections for volumes they read through OData. |
 | One volume's IIS pool | Only that volume, as above. Other volumes may share the pool: [Check the IIS host's health](check-the-iis-host.md), step 1, lists them. | That volume's OData and export. |
 | Web host | Every name the proxy routes, including the IIS services behind `websvc` ([Containers](../explanation/architecture/containers.md), "Public entry"). | Identity, gRPC annotation and corrections when they run there. |
-| The [dev box](../reference/host-layout.md#dev-box) | Sign-in fails (`Error: {text}` under the login page). | The services it still serves ([Containers](../explanation/architecture/containers.md), "Hosts"). |
+| The [dev box](../reference/host-layout.md#dev-box) | Sign-in fails (`Error: {text}` under the login page), and the WCF annotation service, which checks every call's token with Identity, can fail loads and saves ([Plan a window for recreating the dev box's Identity](plan-a-window-for-recreating-the-dev-boxs-identity.md)). | The services it still serves ([Containers](../explanation/architecture/containers.md), "Hosts"). |
 | Compute host | Segmentation fails (`Segment failed: {reason}`, or the service list does not load). Tracing by hand works. | Running Nornir builds stop ([Patch a host](patch-a-host.md), step 2). |
 | A certificate change on Identity | Everyone must sign in again ([What a new certificate does at start-up](../explanation/moving-identity-off-the-dev-box.md)). | Nothing else. |
 

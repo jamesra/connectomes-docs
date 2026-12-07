@@ -200,7 +200,8 @@ RC1's project was first started with an extra file, `D:\Docker\Builds\GrpcAnnota
 which publishes only port 5011. The script does not pass it; today's compose file publishes only 5011 anyway, so
 leaving it out changes nothing.
 
-Every option of the script (`-Port`, `-SqlServer`, `-EnvFile`, `-Remove`) and how a new volume's env file is made:
+To add a volume, see [Set up a gRPC annotation service for a new or WCF-only volume](set-up-a-grpc-annotation-service-for-a-new-volume.md).
+Every option of the script (`-Port`, `-SqlServer`, `-EnvFile`, `-Remove`):
 [Annotation service (gRPC)](../reference/viking/server/deployment/annotation_grpc.rst), "One deployment per
 annotation database".
 

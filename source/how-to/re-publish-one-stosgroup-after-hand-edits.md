@@ -5,6 +5,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml at release 1.7.35 (CreateVikingXML -OutputFile -StosGroup -StosMap -Host)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh at release 1.7.35 (CreateVikingXML#1 -StosGroup Grid32 -StosMap FinalStosMap -OutputFile Grid32; CreateVikingXML#2 -OutputFile SliceToVolume -StosGroup SliceToVolume1 -StosGroup SliceToVolumeLinear1 -StosMap SliceToVolume)"
   - "nornir:nornir-shared/nornir_shared/files.py at release 1.7.35 (is_significantly_newer, 2 s tolerance)"
+  - "Viking-Net4.8:Clients/VolumeModel/Volume.cs at 24ed20409 (UpdateCachedStosEntry: a cached .stos is replaced when its bytes differ; Viking 1.2.157)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume after TEMAlign, 2026-12-06: Grid32 and SliceToVolume1 pairs edited by hand and re-published; an edited file dated 2 hours back left the zip unchanged until touched; one -StosGroup dropped SliceToVolumeLinear1 from the file; a wrong -StosMap wrote no groups with exit 0; a wrong -StosGroup logged 'StosGroup <name> not found' with exit 0"
 ---
 
@@ -116,8 +117,10 @@ keeps its web address (`path`), its names and its `DefaultStosGroup`, and `About
    zip there with their times (`cp -p`).
 
 Annotators get the edit the next time they open the volume: Viking downloads the VikingXML and each zip at every
-open and replaces a cached `.stos` with a newer one
-([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)).
+open and replaces a cached `.stos` whose contents differ from the zip's
+([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)). Viking before 1.2.157
+replaces it only with a newer one, so an edit made from an older file reaches those builds only after their cache is
+cleared.
 
 ## Troubleshooting
 

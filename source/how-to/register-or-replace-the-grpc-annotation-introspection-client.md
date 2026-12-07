@@ -43,9 +43,9 @@ with the secret of Identity's own `api` client:
 | `VIKING_IDENTITY_URL` | The issuer that signs Viking's tokens | The address of that Identity |
 
 So "registering" means copying one value; "replacing" means changing Identity's API secret and copying it again.
-The management site has no page for this pair. Older text on this site and in the Viking examples says to "register
-the id and secret in the management site" and to generate the secret with `stack secrets new viking-annotation`.
-A generated value is random and Identity does not know it: introspection then fails.
+The management site has no page for this pair. Viking examples before `dev` 40f6e6bb said to register the pair there
+and to generate the secret with `stack secrets new viking-annotation`; `stack.ps1` still offers that command, but the
+value it makes is random and Identity does not know it, so introspection fails.
 
 The {term}`test stack` is different: its own throwaway Identity has a `grpc-annotation` client with a fixed test
 secret ([Run the servers locally](run-the-servers-locally.md)). Nothing on this page applies to it.
@@ -140,8 +140,9 @@ Replace it when it leaked or on schedule. The value is Identity's API secret, so
 Identity's own Permissions API uses; both are in the Identity container and change together.
 
 Plan a short window. From the moment Identity is recreated until both annotation services are redeployed, they refuse
-every call with a reference token. Annotators are not affected (the released Viking uses the WCF service), but no
-VikingAU run may be in progress: ask whoever runs one.
+every call with a reference token. Recreating Identity also stops annotators: the WCF annotation service checks every
+call's token with Identity, so plan it as in [Plan a window for recreating the dev box's
+Identity](plan-a-window-for-recreating-the-dev-boxs-identity.md). No VikingAU run may be in progress: ask whoever runs one.
 
 1. Get the database owner's go-ahead for redeploying RC1 and RC2.
 2. Rotate the value in the dev box's Identity: [Rotate a secret](rotate-a-secret.md), step 2a, with

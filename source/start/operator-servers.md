@@ -87,6 +87,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   the move does to the key ring (under review).
 - [Which public names the dev box serves](../explanation/which-public-names-the-dev-box-serves.md):
   the proxy, and each name's container, deploy and certificate.
+- [Plan a window for recreating the dev box's Identity](../how-to/plan-a-window-for-recreating-the-dev-boxs-identity.md):
+  who loses what, and the order to check the services that depend on it.
 
 ## Segmentation and section correction
 
@@ -164,5 +166,7 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   a local VikingXML with the endpoint swapped, read-only first; the database owner approves writes.
 - [Register or replace the gRPC annotation introspection client](../how-to/register-or-replace-the-grpc-annotation-introspection-client.md):
   check the pair without printing it, copy it from Identity, replace it.
+- [Set up a gRPC annotation service for a new or WCF-only volume](../how-to/set-up-a-grpc-annotation-service-for-a-new-volume.md):
+  env file, port, Identity pair, VikingXML copy, `-WhatIf` first.
 - [Add, change or remove a name on the dev box's reverse proxy safely](../how-to/add-change-or-remove-a-name-on-the-dev-boxs-reverse-proxy.md):
   `stream.conf` edits, `nginx -t`, roll back.

@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (one zip per StosGroup at {Block}/{StosGroup}.zip, members at the archive root; a zip is rewritten only when a member .stos is newer than it or the member list changed; stos path is the basename)"
-  - "Viking:Clients/VolumeModel/Volume.cs (QueueStosGroupAsync fetches {path}/{zip} at every open; FetchStosZip extracts a member only when the cached copy is missing or older than the zip entry; LoadStos reads the cached member, else {path}/{stos path})"
+  - "Viking:Clients/VolumeModel/Volume.cs (QueueStosGroupAsync fetches {path}/{zip} at every open; FetchStosZip/UpdateCachedStosEntry since 5ff48469f, 2026-12-06 (Net4.8 24ed20409, Viking 1.2.157): a member is extracted when the cached copy is missing or its bytes differ, stamped with the current UTC time; before that, only when the cached copy was missing or older than the zip entry; LoadStos reads the cached member, else {path}/{stos path})"
   - "Viking:Clients/VolumeModel/VolumePaths.cs (<cache>/<volume>/StosZip/<StosGroup>)"
   - "Viking:Geometry/Transforms/TransformFactory.cs (ParseStos: a .stos file's time is its last-write time)"
   - "Viking:Servers/SectionCorrectionBuilder/StosFingerprint.cs (manifest section_fingerprints.<z>.stos = <transform type>:<last-write ticks, UTC>)"
@@ -24,8 +24,9 @@ Two things can stop them from taking effect, and neither shows in Viking until a
 
 - The server still serves the rebuilt copy, because a group zip was not restored with the `.stos` files. Viking
   reads the zip, not the files beside it.
-- A program that opened the volume after the rebuild keeps its cached copy, because the cached copy is newer than
-  the restored one.
+- A program built before 2026-12-06 (Viking before 1.2.157) that opened the volume after the rebuild keeps its
+  cached copy, because the cached copy is newer than the restored one. Newer builds replace a cached copy whose
+  contents differ from the zip's, whatever its age.
 
 A cell then sits in a frame that the stored volume positions and the {term}`correction set` do not match. The
 annotations themselves are not moved.
@@ -36,8 +37,8 @@ Nothing on this page changes a server, a container or a cache. The fixes it poin
 
 | Program | Reads | Keeps its own copy when |
 |---|---|---|
-| Viking and VikingAU | The `<StosGroup zip="...">` zip named in the {term}`VikingXML`, fetched again at every open, from `<Volume path>/<zip>` | The cached member in `%LOCALAPPDATA%\Viking\Cache\<volume>\StosZip\<StosGroup>\` is the same age as, or newer than, the zip's member ([Viking's local files](../reference/vikings-local-files.md)) |
-| Section-correction service | The same zip, through the VikingXML address set as the {term}`annotation context`'s endpoint in Identity | Same rule, in its cache folder (`/cache/<volume>/StosZip/<StosGroup>/` in the container) |
+| Viking and VikingAU | The `<StosGroup zip="...">` zip named in the {term}`VikingXML`, fetched again at every open, from `<Volume path>/<zip>` | The cached member in `%LOCALAPPDATA%\Viking\Cache\<volume>\StosZip\<StosGroup>\` has the same contents as the zip's member ([Viking's local files](../reference/vikings-local-files.md)). Builds before 2026-12-06 (Viking before 1.2.157): the cached member is the same age as, or newer than, the zip's member |
+| Section-correction service | The same zip, through the VikingXML address set as the {term}`annotation context`'s endpoint in Identity | Same rule as the Viking code it was built from, in its cache folder (`/cache/<volume>/StosZip/<StosGroup>/` in the container) |
 | Nornir (`CreateVikingXML`) | Writes the zip from the group's `.stos` files | Keeps the existing zip when no `.stos` file is newer than it and the member list is the same |
 
 So the zip is what counts. A restore that brings back the `.stos` files but not the zip (`<block>/<StosGroup>.zip`,
@@ -124,11 +125,14 @@ for group in volume.iter("StosGroup"):
 
     cache = os.path.join(cache_root, name)
     if os.path.isdir(cache):
-        kept = [m for m, i in members.items()
-                if os.path.isfile(os.path.join(cache, m))
-                and os.path.getmtime(os.path.join(cache, m)) > zip_time(i) + 2
-                and open(os.path.join(cache, m), "rb").read() != archive.read(m)]
-        print(f"  this computer's Viking cache: {len(kept)} cached files are newer than the zip and differ from it")
+        differ = [m for m in members
+                  if os.path.isfile(os.path.join(cache, m))
+                  and open(os.path.join(cache, m), "rb").read() != archive.read(m)]
+        kept = [m for m in differ
+                if os.path.getmtime(os.path.join(cache, m)) > zip_time(members[m]) + 2]
+        print(f"  this computer's Viking cache: {len(differ)} cached files differ from the zip "
+              f"(Viking 1.2.157 and later replace them at the next open); "
+              f"{len(kept)} of them are newer than the zip (Viking before 1.2.157 keeps those)")
     else:
         print("  this computer's Viking cache: none for this group")
 ```
@@ -144,7 +148,7 @@ VikingXML https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXM
 SliceToVolume1: 344 .stos listed, zip TEM/SliceToVolume1.zip
   zip Last-Modified Thu, 03 Dec 2026 03:05:30 GMT; 344 members, oldest 2026-12-03 11:05:10 UTC, newest 2026-12-03 11:05:10 UTC
   10-1_ctrl-TEM_Quantized_map-TEM_Quantized.stos: zip copy matches the served file (Last-Modified Thu, 03 Dec 2026 03:05:10 GMT)
-  this computer's Viking cache: 0 cached files are newer than the zip and differ from it
+  this computer's Viking cache: 0 cached files differ from the zip (Viking 1.2.157 and later replace them at the next open); 0 of them are newer than the zip (Viking before 1.2.157 keeps those)
 ```
 
 Zip member times carry no time zone. Nornir writes them in the build host's zone (UTC in the build appliance);
@@ -171,9 +175,13 @@ did before the rebuild.
 
 On each computer that runs Viking or VikingAU on the volume, run the script there (it reads that computer's cache).
 
-- `0 cached files are newer than the zip and differ from it`: the next open loads the restored files.
-- Any other number: that computer keeps the rebuilt files. Close Viking and clear its transform cache
-  ([Roll back a SliceToVolume1 rebuild after positions were refreshed](roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md), step 3).
+- `0 cached files differ from the zip`: the cache already holds the restored files.
+- Viking 1.2.157 and later (and VikingAU built from Viking dev after 2026-12-06): any number of differing files is
+  fine; the next open replaces them and rebuilds the transforms derived from them.
+- Viking before 1.2.157: `0 of them are newer than the zip` means the next open replaces them. Any other number:
+  that computer keeps the rebuilt files. Close Viking and clear its transform cache
+  ([Roll back a SliceToVolume1 rebuild after positions were refreshed](roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md), step 3),
+  or update Viking.
   VikingAU uses the same cache ([VikingAU commands and options](../reference/vikingau-commands-and-options.md)).
 
 Annotators' computers are checked the same way. A computer that never opened the volume after the rebuild has
@@ -181,8 +189,10 @@ nothing to clear.
 
 ## 4. Check what the correction service built from
 
-The service keeps its own cache, so a rebuild after the restore can still use the rebuilt files. Its published
-manifest records, for each section, the time of the `.stos` file it used. These commands only read.
+The service keeps its own cache. A service built from Viking dev before 2026-12-06 keeps newer cached files, so a
+rebuild after the restore can still use the rebuilt files; a later build replaces any cached file whose contents
+differ from the zip and stamps it with the time it was replaced. Its published manifest records, for each section,
+the time of the `.stos` file it used. These commands only read.
 
 1. Read the status and note the **Built (UTC)** time of the volume's group
    ([Operate the section-correction service](operate-the-section-correction-service.md), step 2). A Built time
@@ -212,6 +222,7 @@ manifest records, for each section, the time of the `.stos` file it used. These 
 |---|---|---|
 | `volume_url` is not the address you checked in step 1 | The service reads another copy, or another address of the same folder. | Run step 1 against `volume_url`, from a computer that can reach it. |
 | `.stos` times match the zip's member times from step 1 (the container reads them in UTC: compare with the served files' `Last-Modified`) | The maps were built from the restored files. | None. |
+| Service built after 2026-12-06: the restored sections' `.stos` times are after the restore | The service replaced its cached files when it fetched the restored zip; the time is when it replaced them, not the zip's. | None. |
 | `.stos` times are the rebuild's date | The maps were built from the service's stale cache. | [Empty the section-correction service's transform cache](empty-the-section-correction-services-transform-cache.md). |
 | Sections show `none` or `missing` instead of a time | The group places no transform for those sections (damaged or missing), or the group did not load. | `missing` for every section: check the group name. |
 
