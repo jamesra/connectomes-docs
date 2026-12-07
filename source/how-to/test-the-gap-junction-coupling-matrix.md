@@ -35,7 +35,9 @@ junction joins two cells as equals: in Viking each cell carries its own gap-junc
   B's cells. The two can disagree: B may be most of A's coupling while A is a small part of B's.
 - **Both squares are in the family.** Every square tested, in either direction, counts in the m of the
   Benjamini-Hochberg line. The script then puts the two sides of each pair next to each other.
-- **The diagonal is coupling within a class** (AII to AII, CBb5 to CBb5), tested once.
+- **The diagonal is coupling within a class** (AII to AII, CBb5 to CBb5), tested once. It holds links between two
+  cells of the class only: a gap junction linked to one on its own cell (a self link, such as a {term}`keyhole`) is
+  left out, so it never adds to the diagonal.
 
 The script reuses `class_pair_tests.py`: only the shares change. Each link is turned into one row per cell:
 

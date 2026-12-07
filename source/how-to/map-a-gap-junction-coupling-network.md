@@ -7,7 +7,8 @@ sources:
   - connectomes-docs:media/scripts/compare_cell_class.py
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/StructureLink.sql"
   - "Viking:Servers/ConnectomeODataV4/Controllers/StructureLinksController.cs"
-  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (all Structures ID/ParentID/TypeID/Label, all StructureLinks, StructureTypes, StructureSpatialCaches and Locations of the GAC Aii cells; 2026-12-06)"
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (all Structures ID/ParentID/TypeID/Label, all StructureLinks, StructureTypes, StructureSpatialCaches and Locations of the GAC Aii cells; 172 Gap Junction links with both halves on one cell, 10 of them on GAC Aii cells; 2026-12-07)"
+  - "Papers:24016532.pdf (Marc et al. 2013, Prog Retin Eye Res 37:141-162, section 3.11.4: keyholes are bipolar cell self gap junctions; AII amacrine cells never form them)"
 ---
 
 # Map a gap-junction coupling network
@@ -21,6 +22,11 @@ AII cells carry rod signals into the cone pathway: they are coupled by gap junct
 bipolar cells ([Webvision](https://www.webvision.pitt.edu/)). In Viking each side of a gap junction is its own
 structure on its own cell, and a {term}`structure link` joins the two. Only a linked gap junction has a known
 partner cell, so every number below rests on the links, and the first thing to read is how many there are.
+
+A link between two gap junctions on the **same** cell is a self link, not coupling. On a cone bipolar cell it is
+usually a {term}`keyhole` ([Recognise a keyhole](recognise-a-keyhole-and-trace-the-process-through-it.md)). The
+script leaves self links out of the network, and counts their halves apart as self gap junctions, not as gap
+junctions or unlinked ones.
 
 ## 1. Set up
 
@@ -47,7 +53,7 @@ It reads every structure and link in RC1 (about half a minute) and writes:
 
 | File | Holds |
 |---|---|
-| `rc1_GAC_Aii_gj_cells.csv` | One row per AII cell: how far it was traced, its gap junctions, the share linked, and its partners. |
+| `rc1_GAC_Aii_gj_cells.csv` | One row per AII cell: how far it was traced, its gap junctions, the share linked, its self gap junctions (`SelfGJ`), and its partners. |
 | `rc1_GAC_Aii_gj_edges.csv` | One row per coupled cell pair: `CellA` (the AII cell), `CellB`, their classes, and `Links`, the linked gap junctions between them. |
 | `rc1_GAC_Aii_gj_partner_classes.csv` | One row per partner class. |
 | `rc1_GAC_Aii_gj_cells.png` | The per-cell figure below. |
@@ -58,15 +64,20 @@ so `CBb` also catches the broad label `CBb` with no subtype.
 
 ## 3. Read the coverage first
 
-The first printed line gives the class's gap junctions and the share linked. For AII cells most are linked, far more
-than for most synapse types ([Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md), step 3).
-Then read the partner class table:
+The first printed line gives the class's gap junctions and the share linked, then the self gap junctions left out.
+For AII cells most are linked, far more than for most synapse types
+([Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md), step 3).
+
+A self gap junction on an AII cell is not a keyhole: AII cells don't form them (Marc et al. 2013). The few in RC1
+are on well-traced AII cells; open one in Viking before you trust that cell's tracing. Counted as unlinked, they
+would lower a class's linked share, most for the classes with keyholes (`CBb4w`, `CBb4`, `CBb5`); the partner
+class table below leaves them out. Then read the partner class table:
 
 | Column | Means |
 |---|---|
 | `Links` | Linked gap junctions between the class and this partner class. A pair of AII cells counts once. |
 | `Cells` | Partner cells of this class coupled to at least one AII cell. |
-| `Class GJ`, `Class GJ linked %` | All gap junctions on cells of the partner class, to anyone, and the share linked. |
+| `Class GJ`, `Class GJ linked %` | All gap junctions on cells of the partner class, to anyone, and the share linked; self gap junctions left out. |
 | `Class cells with GJ` | Cells of the partner class with at least one gap junction. |
 | `Cells coupled %` | Of those, the share coupled to an AII cell. |
 
@@ -78,11 +89,11 @@ the few AII partners among them are cells nobody has classified further.
 ## 4. Look at each cell
 
 ```{figure} ../_static/figures/gap-junction-network/rc1_GAC_Aii_gj_cells.png
-:alt: A horizontal bar chart with one bar per RC1 AII amacrine cell, the most traced cell at the top and the least traced at the bottom. Each bar is the cell's gap junctions, split into links to other AII cells (solid blue), links to ON cone bipolar cells labelled CBb (orange, hatched), links to cells with other labels (green, dotted) and unlinked gap junctions (white). The top twenty or so cells have about 20 to 175 gap junctions each, with blue and orange segments of similar size and short white ends. Further down the bars get shorter; the bottom twenty cells have one to five gap junctions each, many all blue or all orange.
+:alt: A horizontal bar chart with one bar per RC1 AII amacrine cell, the most traced cell at the top and the least traced at the bottom. Each bar is the cell's gap junctions, split into links to other AII cells (solid blue), links to ON cone bipolar cells labelled CBb (orange, hatched), links to cells with other labels (green, dotted) and unlinked gap junctions (white); self gap junctions are left out. The top twenty or so cells have about 20 to 175 gap junctions each, with blue and orange segments of similar size and short white ends. Further down the bars get shorter; the bottom twenty cells have one to five gap junctions each, many all blue or all orange.
 :width: 90%
 
 Gap junctions per RC1 AII amacrine cell by partner, most traced cell at the top, from
-`gap_junction_network.py --label "GAC Aii" --figure` (RC1 OData, 2026-12-06).
+`gap_junction_network.py --label "GAC Aii" --figure` (RC1 OData, 2026-12-07).
 ```
 
 The cells at the bottom are fragments: a few sections of dendrite with one or two gap junctions. They are part of

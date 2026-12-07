@@ -1,7 +1,9 @@
 """Map the gap-junction coupling network of one RC1 cell class, with how much of it is linked.
 
 Reads Viking's public, read-only OData service for RC1; no account is needed. A gap junction counts as coupling only
-when it is linked: a structure link joins the gap junction on one cell to the gap junction on the partner cell. For
+when it is linked: a structure link joins the gap junction on one cell to the gap junction on the partner cell. A link
+between two gap junctions on the same cell (a self link, e.g. a keyhole) is not coupling: it adds no edge, and its
+two halves are counted apart as self gap junctions, not as unlinked ones. For
 every cell of the class the script lists its gap junctions, the share linked, and its partners; it writes the
 network as an edge list (one row per coupled cell pair, weighted by the number of linked gap junctions) that
 NetworkX, R igraph, Cytoscape or Gephi can read. Every number comes from the service when the script runs.
@@ -53,9 +55,15 @@ def partner_group(cls: pd.Series, label: str, prefix: str) -> pd.Series:
 
 # [cells]
 def cell_table(edges: pd.DataFrame, children: pd.DataFrame, label: str, prefix: str) -> pd.DataFrame:
-    """One row per cell of the class: how far it was traced, its gap junctions, the share linked, and its partners."""
-    own = children[(children["Class"] == label) & (children["Type"] == GAP)]
+    """One row per cell of the class: how far it was traced, its gap junctions, the share linked, and its partners.
+
+    Self gap junctions (linked to a gap junction on the same cell, e.g. a keyhole) are counted in ``SelfGJ`` and
+    left out of ``GapJunctions``, ``Linked`` and ``Linked %``: they are neither coupling nor an unlinked contact.
+    """
+    gaps = children[(children["Class"] == label) & (children["Type"] == GAP)]
+    own = gaps[~gaps["SelfLinked"]]
     table = own.groupby("Cell").agg(GapJunctions=("Counted", "size"), Linked=("Counted", "sum"))
+    table = table.join(gaps.groupby("Cell")["SelfLinked"].sum().rename("SelfGJ"))
     table["Linked %"] = (100 * table["Linked"] / table["GapJunctions"]).round()
     both = pd.concat([edges, edges[edges["ClassB"] == label].rename(columns={"CellA": "CellB", "CellB": "CellA"})])
     both = both.assign(Group=partner_group(both["ClassB"], label, prefix))
@@ -74,13 +82,14 @@ def partner_classes(edges: pd.DataFrame, children: pd.DataFrame, label: str) -> 
     """Per partner class: linked gap junctions with the class, partner cells, and that class's own coverage.
 
     ``Class GJ linked %`` is the share of all the partner class's gap junctions that are linked to anything: when it
-    is low, the class's coupling to the class you asked about may be missing, not absent.
+    is low, the class's coupling to the class you asked about may be missing, not absent. Self gap junctions are
+    left out of ``Class GJ``.
     """
     rows = edges.groupby("ClassB").agg(Links=("Links", "sum"), Cells=("CellB", "nunique"))
     same = edges[edges["ClassB"] == label]
     if len(same):  # a pair within the class has a cell of the class on both sides
         rows.loc[label, "Cells"] = len(set(same["CellA"]) | set(same["CellB"]))
-    gaps = children[children["Type"] == GAP].groupby("Class").agg(
+    gaps = children[(children["Type"] == GAP) & ~children["SelfLinked"]].groupby("Class").agg(
         **{"Class GJ": ("Counted", "size"), "Class GJ linked %": ("Counted", "mean"),
            "Class cells with GJ": ("Cell", "nunique")})
     gaps["Class GJ linked %"] = (100 * gaps["Class GJ linked %"]).round()
@@ -163,9 +172,10 @@ def main() -> None:
     cells.to_csv(f"{stem}_gj_cells.csv")
     edges.to_csv(f"{stem}_gj_edges.csv", index=False)
     partners.to_csv(f"{stem}_gj_partner_classes.csv")
-    total, linked = cells["GapJunctions"].sum(), cells["Linked"].sum()
+    total, linked, own = cells["GapJunctions"].sum(), cells["Linked"].sum(), cells["SelfGJ"].sum()
     print(f"{label}: {len(cells)} cells with gap junctions, {total} gap junctions, {linked} linked "
-          f"({100 * linked / max(total, 1):.0f} %), {len(edges)} coupled cell pairs")
+          f"({100 * linked / max(total, 1):.0f} %), {len(edges)} coupled cell pairs; "
+          f"{own} self gap junctions (linked to their own cell) left out, on {(cells['SelfGJ'] > 0).sum()} cells")
     alone = len(cells) - sum(map(len, groups))
     print(f"coupled groups within the class: {len(groups)}, sizes {[len(g) for g in groups]}; "
           f"{alone} cells with gap junctions have no linked partner of their own class")

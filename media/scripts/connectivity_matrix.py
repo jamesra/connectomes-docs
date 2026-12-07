@@ -50,8 +50,9 @@ def cell_classes(structures: pd.DataFrame, min_cells: int) -> pd.Series:
 def matrix_links(min_cells: int = 15, fetch=get_all) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Every link between contacts on two different cells, oriented pre to post, with both cells' classes.
 
-    Returns ``(links, children)``: ``children`` is every contact structure on a cell, with its class and whether a
-    counted link touches it. A chemical synapse is a link between a ``PRE`` type and ``POST``, oriented by the types
+    Returns ``(links, children)``: ``children`` is every contact structure on a cell, with its class, whether a
+    counted link touches it (``Counted``) and whether it is a gap junction linked to one on its own cell
+    (``SelfLinked``; such self links are never in ``links``). A chemical synapse is a link between a ``PRE`` type and ``POST``, oriented by the types
     (not by the link's source and target, which a few links have the wrong way round); a gap junction is a link
     between two ``GAP`` structures. ``fetch`` reads one OData query (default: the live service); pass a saved
     snapshot's reader from ``odata_snapshot.py`` to rebuild the same numbers offline.
@@ -77,9 +78,13 @@ def matrix_links(min_cells: int = 15, fetch=get_all) -> tuple[pd.DataFrame, pd.D
                           "PostChild": post["ID"], "PostCell": post["Cell"], "PostClass": post["Class"]})
     links.loc[gap.to_numpy(), "Kind"] = "gap junction"
     links = links[(pre_first | post_first | gap).to_numpy()]
-    links = links[links["PreCell"] != links["PostCell"]]  # a contact between a cell and itself is not a connection
+    same_cell = links["PreCell"] == links["PostCell"]
+    self_gap = links[same_cell & (links["Kind"] == "gap junction")]
+    links = links[~same_cell]  # a contact between a cell and itself is not a connection
     counted = set(links["PreChild"]) | set(links["PostChild"])
     children["Counted"] = children.index.isin(counted)
+    # A gap junction linked to another gap junction on its own cell (e.g. a keyhole) is a self gap junction.
+    children["SelfLinked"] = children.index.isin(set(self_gap["PreChild"]) | set(self_gap["PostChild"]))
     return links.reset_index(drop=True), children
 # [/links]
 

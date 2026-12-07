@@ -3251,13 +3251,13 @@
       "inputs": [
         {
           "path": "rc1_GAC_Aii_gj_cells.csv (media/scripts/gap_junction_network.py, RC1 OData)",
-          "sha256": "3c50414addabb3e83b75dc25c490b1303abb179240f61c2e792c803ba044e45a"
+          "sha256": "6f81bc26ca78ca0d2b4d4301f8bada2c8b31c516e1f5fc1017c0704f1f0a92ce"
         }
       ],
-      "output_sha256": "16628032051771b77e69972f9d176c2025e47638d5ae86bdd05f24cc9611895a",
-      "data": "RC1 public OData, all Structures and StructureLinks, StructureSpatialCaches and Locations of the GAC Aii cells, 2026-12-06 (python gap_junction_network.py --label \"GAC Aii\" --partner-prefix CBb --figure)",
-      "alt": "A horizontal bar chart with one bar per RC1 AII amacrine cell, the most traced cell at the top and the least traced at the bottom. Each bar is the cell's gap junctions, split into links to other AII cells (solid blue), links to ON cone bipolar cells labelled CBb (orange, hatched), links to cells with other labels (green, dotted) and unlinked gap junctions (white). The top twenty or so cells have about 20 to 175 gap junctions each, with blue and orange segments of similar size and short white ends. Further down the bars get shorter; the bottom twenty cells have one to five gap junctions each, many all blue or all orange.",
-      "release_tag": "media-2026-12-07f"
+      "output_sha256": "d22da70a3a050b6936351bfb7f1ca42dce173540d53a7d809173c8d9df829fa8",
+      "data": "RC1 public OData, all Structures and StructureLinks, StructureSpatialCaches and Locations of the GAC Aii cells, 2026-12-07, self gap junctions left out (python gap_junction_network.py --label \"GAC Aii\" --partner-prefix CBb --figure)",
+      "alt": "A horizontal bar chart with one bar per RC1 AII amacrine cell, the most traced cell at the top and the least traced at the bottom. Each bar is the cell's gap junctions, split into links to other AII cells (solid blue), links to ON cone bipolar cells labelled CBb (orange, hatched), links to cells with other labels (green, dotted) and unlinked gap junctions (white); self gap junctions are left out. The top twenty or so cells have about 20 to 175 gap junctions each, with blue and orange segments of similar size and short white ends. Further down the bars get shorter; the bottom twenty cells have one to five gap junctions each, many all blue or all orange.",
+      "release_tag": "media-2026-12-08y"
     },
     "morphometrics/rc1_GAC_Aii_morphometrics.png": {
       "script": "media/scripts/morphometrics.py",

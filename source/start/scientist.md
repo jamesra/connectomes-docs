@@ -168,6 +168,8 @@ not need to program.
 - [Check whether unlabelled partners are fragments](../how-to/check-whether-unlabelled-partners-are-fragments.md):
   partner size (shapes, sections, cable) of unlabelled against labelled partners, and what fragments do to partner
   counts, convergence and composition.
+- [Compare ON and OFF bipolar classes on the reciprocal share](../how-to/compare-on-and-off-bipolar-classes-on-the-reciprocal-share.md):
+  cells as samples, the 1 µm rule, and why RC1 has too few linked OFF cells for a firm answer.
 - [Which partner classes share a ribbon (dyad composition)](../how-to/which-partner-classes-share-a-ribbon-dyad-composition-per-bipolar-class.md):
   amacrine + ganglion against amacrine + amacrine per cell and class, and how unlabelled partners limit it.
 - [Test whether a class tiles the retina](../how-to/test-whether-a-class-tiles-the-retina.md): nearest-neighbour and
