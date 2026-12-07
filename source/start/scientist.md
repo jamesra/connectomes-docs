@@ -210,6 +210,8 @@ not need to program.
   each cell's fewest-to-most range beside cited published values; agreement judged cell by cell, without a test.
 - [Use the rod bipolar share of AII inputs as the linking rule](../how-to/use-the-rod-bipolar-share-of-aii-inputs-as-the-linking-rule-for-convergence.md):
   only possible rod bipolar inputs count toward the linking cut; compared with the all-input share at each cut.
+- [Measure divergence with the AII-only share of rod bipolar outputs as the linking rule](../how-to/measure-divergence-with-the-aii-only-share-of-rod-bipolar-outputs-as-the-linking-rule.md):
+  ribbons linked to an AII cell out of those that could be, beside the all-output rule; with the ribbon cut, the median stays 3 under every rule.
 - [Compare a median count between two classes with tracing extent as a covariate](../how-to/compare-a-median-count-between-two-classes-with-tracing-extent-as-a-covariate.md):
   quantile regression instead of extent bands, AII against AI cells; when it is better or worse, and the test of equal slopes.
 - [Compute a synapse density per µm of cable, matched on tracing extent](../how-to/compute-a-synapse-density-per-um-of-cable-matched-on-tracing-extent.md):

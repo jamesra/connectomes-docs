@@ -6504,6 +6504,19 @@
       "alt": "Scatter plot, one point per AII cell. Across, the share of all the cell's inputs linked to a partner, 0 to 100 percent; up, the share of its possible rod bipolar inputs linked to a rod bipolar cell, 0 to 100 percent. Orange squares are whole cells, open grey circles are fragments or cells with locations off the edge. A grey diagonal marks equal shares; every point lies on or below it. Dotted lines at 70 percent on both axes. Three orange squares sit at the top right near 100 and 100; one open circle at 97 across and 88 up; one at 83 and 82; the rest lie below 70 on both axes, most well below the diagonal.",
       "output_sha256": "c76c6cb017d859a55ac44189b36ba8e6e22bdb4bdbccfea11b65441f9b6b3e1c",
       "release_tag": "media-2026-12-09o"
+    },
+    "divergence-linked-share/rc1_divergence_linked_RodBC_GACAii_cells.png": {
+      "script": "media/scripts/divergence_linked_share.py",
+      "inputs": [
+        {
+          "path": "rc1_divergence_linked_RodBC_GACAii_cells.csv (media/scripts/divergence_linked_share.py, RC1 OData)",
+          "sha256": "57564a7f457079232259ada66f1c79d073e1d751eef633378f0e3218fe834de5"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink, StructureSpatialCaches and Locations of the RodBC and GAC Aii cells; read live 2026-12-07; doubtful labels (with '?') counted as unlabelled (python divergence_linked_share.py --pre RodBC --post \"GAC Aii\" --out . --figure)",
+      "alt": "Scatter plot, one point per rod bipolar cell. Across, the share of all the cell's ribbon outputs linked to a partner, 0 to 100 percent; up, the share of its possible AII outputs linked to an AII cell, 0 to 100 percent. Orange squares are whole cells with 20 or more ribbons drawn, light blue triangles whole cells with fewer, open grey circles fragments or cells off the edge. A grey diagonal marks equal shares; every point lies on or below it. Dotted lines at 70 percent on both axes. Most orange squares lie on or just below the diagonal, from about 20 to 100 percent; a few sit up to 14 points below it between 79 and 91 percent across, and one sits at 20 across and 8 up. Light blue triangles spread further below the diagonal, several at 100 percent across and 0 to 75 percent up.",
+      "output_sha256": "4bd202f4ef2c7b1989cd5db7a59b88d9203358179e2c65293fbf0606170cd22f",
+      "release_tag": "media-2026-12-09p"
     }
   }
 }

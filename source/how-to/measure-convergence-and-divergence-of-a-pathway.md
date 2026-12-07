@@ -111,9 +111,11 @@ So for convergence onto a class whose inputs are partly linked, report the well-
 are; for divergence from a well-linked class, the plain median is close.
 
 `Linked %` is measured over **all** of a cell's inputs, because an unlinked postsynaptic site does not say which
-class drove it. An AII cell also receives extensive input from amacrine cells and cone bipolar cells (Anderson et al. 2011), so a cell can have its
-rod bipolar inputs fully linked and still a low `Linked %`: AII 476 has 10 rod bipolar partners at 41 %. The
-control is conservative: it keeps too few cells, not too many.
+class drove it. An AII cell also receives extensive input from amacrine cells and cone bipolar cells (Anderson et al. 2011), so AII 476 has
+10 rod bipolar partners at 41 %, but 182 of its 309 postsynaptic sites are unlinked or linked to unlabelled cells,
+so its rod bipolar share is 33 %. The rod bipolar share can never exceed the all-input share, so the all-input rule
+is the lenient one: it can keep a cell whose rod bipolar inputs are not all found. For the stricter rule see
+[Use the rod bipolar share of AII inputs as the linking rule for convergence](use-the-rod-bipolar-share-of-aii-inputs-as-the-linking-rule-for-convergence.md).
 
 ## Work with the tables in Python
 
