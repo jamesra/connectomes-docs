@@ -5,7 +5,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking.UI.WPF/ViewModels/SegmentationServiceSelectionViewModel.cs (Permissions/AccessibleSegmentationServices; status messages; an unreachable listed server cannot be selected; a URL not in the list becomes the manual entry)"
   - "Viking-Net4.8:Clients/Viking.UI.WPF/Services/SegmentationServerStatusProbe.cs (GetServerStatus over TLS, 2 s deadline)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/SegmentationServiceSession.cs, Clients/Viking/Viking/Program.cs (last-used and recent URLs saved in Viking's settings)"
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationRpcErrors.cs (which statuses get a sentence; the rest show the status as it is; from 90c399c15 Unavailable gets UnavailableMessage naming the service)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationRpcErrors.cs (which statuses get a sentence; the rest show the status as it is; from 90c399c15 Unavailable gets UnavailableMessage naming the service; f7d84ab5f: a DNS failure gets its own sentence)"
   - "Viking-Net4.8:Clients/Viking.UI.WPF/ViewModels/SegmentationServiceSelectionViewModel.cs (90c399c15: UnlistedEndpointMessage, UnlistedSavedEndpoint not preselected, SavedEndpointNeedsPicker); Viking dev c40e8b43c is the same change"
   - "Viking-Net4.8:Clients/Viking/NGVV/VikingCore.csproj (Grpc.Core 2.38.0)"
   - "Viking:Servers/proxy/templates/stream.conf.template (6e3f42e38: ssl_preread SNI map, models.d/*.map, default VIKING_UPSTREAM_DEFAULT, resolver valid=30s)"
@@ -89,11 +89,11 @@ released Viking) receives; for these statuses Viking adds no sentence of its own
 The status may be followed by a long `DebugException` text; its `description` fields repeat the same words.
 
 ```{note}
-Fixed in the next Viking build (Net4.8 90c399c15, dev c40e8b43c; not yet released or checked in a running Viking):
-every `Unavailable` status, the DNS row included, reads
+Fixed in the next Viking build (Net4.8 90c399c15 and f7d84ab5f; not yet released or checked in a running Viking):
+a name that doesn't resolve reads `the name v7.segmentation.<domain> doesn't resolve; ask the operator to check its DNS
+record`, and every other `Unavailable` status reads
 `Segment failed: the segmentation service v7.segmentation.<domain> didn't answer; ask the operator to check the proxy route for v7.segmentation.<domain>`
-(the port is added when it is not 443). The raw status stays in Viking's segmentation log. With that build the
-status line no longer tells DNS apart from the later hops; the checks below still do.
+(the port is added when it is not 443). The raw status stays in Viking's segmentation log.
 ```
 
 The lesson of the table: apart from DNS, every failure between Viking and the model server reaches the annotator as

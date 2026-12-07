@@ -765,6 +765,12 @@ ganglion cell layer
   The innermost cell layer of the retina, holding the ganglion cells (whose axons form the optic nerve) and displaced
   amacrine cells. It lies below the {term}`IPL`.
 
+ILM
+inner limiting membrane
+  The inner surface of the retina, facing the vitreous: the {term}`basal lamina` that the {term}`endfoot` of each
+  {term}`Müller cell` rests on. It belongs to no cell. See
+  [Recognise and trace a Müller cell through the layers](../how-to/recognise-and-trace-a-muller-cell-through-the-layers.md).
+
 INL
 inner nuclear layer
   The cell layer that holds the cell bodies of bipolar, amacrine, horizontal and Müller cells. It lies above the
@@ -907,6 +913,13 @@ microtubule
   a pair of thin lines along it. Many and loosely spaced in dendrites. See
   [Tell an axon from a dendrite on a section](../how-to/tell-an-axon-from-a-dendrite-on-a-section.md).
 
+Müller cell
+  The radial glial cell of the retina. Its soma lies in the {term}`INL`; its stalk runs across the layers, with thin
+  sheets that wrap the neurons in each layer, and ends in an {term}`endfoot` at the {term}`inner limiting membrane`.
+  See [Recognise and trace a Müller cell through the layers](../how-to/recognise-and-trace-a-muller-cell-through-the-layers.md).
+
+  Also called: Müller glia, radial glia (of the retina).
+
 myelin
   Glial membrane wrapped many times round an axon and pressed together; a ring of tightly packed dark lines in TEM.
   Made by oligodendrocytes in the central nervous system. See
@@ -959,6 +972,14 @@ spherule
   processes. See [Trace a photoreceptor terminal](../how-to/trace-a-photoreceptor-terminal.md).
 
   Also called: rod spherule.
+
+synaptic ribbon
+  A plate that stands up from the membrane at a ribbon synapse's release site and holds vesicles on its faces; on a
+  section it shows as a dark bar ringed by vesicles. It is often longer than one section is thick, so one ribbon
+  shows on several sections. See
+  [Tell a ribbon synapse from a ribbon cut obliquely across sections](../how-to/tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.md).
+
+  Also called: ribbon.
 
 wide-field cell
   A neuron whose processes spread far from its soma, hundreds of micrometres or more, usually at one or two depths of

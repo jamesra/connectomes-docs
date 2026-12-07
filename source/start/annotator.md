@@ -82,6 +82,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   dendrites, soma, axon and terminal stratum, its ribbons and the synapses it receives back.
 - [Tell a crossing or touching process from a branch](../how-to/tell-a-crossing-or-touching-process-from-a-branch.md):
   membrane, contents and the sections on either side, before you link a second profile.
+- [Recognise and trace a Müller cell through the layers](../how-to/recognise-and-trace-a-muller-cell-through-the-layers.md):
+  the stalk, the sheets round neurons, the endfeet at the inner limiting membrane, and what to outline.
+- [Tell a ribbon synapse from a ribbon cut obliquely across sections](../how-to/tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.md):
+  one ribbon or two from the adjacent sections, and how to count each ribbon once.
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
