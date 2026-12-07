@@ -136,3 +136,7 @@ in the programmer shell, reverted.
   focus order, skip link, diagrams, movies and tables with NVDA or Narrator.
 - [Write alt text and a text version for a tissue figure](../how-to/write-alt-text-and-a-text-version-for-a-tissue-figure.md):
   volume, section, scale and what is marked, and when the numbers go in a text version.
+- [Check a page at phone and iPad width](../how-to/check-a-page-at-phone-and-ipad-width.md): screenshots at five
+  widths, and a Console check for overflow, cut-off tables and menus.
+- [Write a text version for a plot](../how-to/write-a-text-version-for-a-plot.md): a table of the plot's numbers,
+  built from the figure script's CSV.

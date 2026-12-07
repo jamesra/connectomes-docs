@@ -129,7 +129,8 @@ procedure. You need write access to the repository to create a release.
    python scripts/check_a11y.py _build/html
    ```
 
-   `check_a11y.py` needs Node. Open the page at 1280 px and 768 px wide and read the figure's text at both. Commit the script, the manifest and
+   `check_a11y.py` needs Node. Read the figure's text at desktop and iPad widths
+   ([Check a page at phone and iPad width](check-a-page-at-phone-and-ipad-width.md)). Commit the script, the manifest and
    the page together.
 
 ## Replace a figure
