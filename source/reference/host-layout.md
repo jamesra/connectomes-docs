@@ -92,7 +92,8 @@ For each stack `stack.ps1` reads these files; a later file wins for the same key
 Compose stacks get the files as `--env-file` arguments in this order, and every merged value is also set in the
 process environment while compose runs. Script stacks (`nornir-build`, `nornir-dashboard`, `nornir-dev`,
 `nornir-cursor-worker`) get the merged values as environment. For these keys the files win over a value already set
-in your shell; only the checkout paths (`*_REPO_ROOT_HOST`) are read from the shell first.
+in your shell; only the checkout paths (`*_REPO_ROOT_HOST`) are read from the shell, and only when the files
+leave them empty.
 
 A value with `$` must be in single quotes (`KEY='ab$cd'`): compose reads `$name` in an unquoted or double-quoted value
 as a variable, warns `The "name" variable is not set. Defaulting to a blank string.`, and the service gets `ab`.

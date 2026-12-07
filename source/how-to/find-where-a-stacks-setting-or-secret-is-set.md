@@ -1,0 +1,157 @@
+---
+page-kind: how-to
+sources:
+  - "connectomes-deploy:lib/StackLib.ps1 at 207d3c2 (Get-DockerHostLayout and Get-StackDirs: the four file paths; Read-HostEnv: host.env then the host secrets.env; Get-StackEnvironment: run env then the stack secrets.env, later wins; contract variables always set; repo roots, STACK_SOURCE_REVISION, VIKING_HOSTNAME_*, VIKING_IDENTITY_URL, VIKING_IDENTITY_API_URL and TLS_CERT_NAME filled only when empty; Get-StackEnvFileArgs: --env-file in the same order; Invoke-WithProcessEnv)"
+  - "connectomes-deploy:lib/DotEnv.ps1 at 207d3c2 (Read-NornirDotEnvFile: a later line of the same key wins, quotes removed, errors name file, line and key, never the value)"
+  - "connectomes-deploy:stack.ps1 at 207d3c2 (Invoke-ComposeStack: config prints the compose command line; ps)"
+  - "Viking:Servers/GrpcAnnotationService/docker-compose.yml, Servers/GrpcSectionCorrectionService/docker-compose.yml, Servers/IdentityServer/docker-compose-all.yml at 25205e908 (env_file: the run env; environment: entries, some fixed such as ASPNETCORE_URLS=; appsettings*.json mounted from the checkout; viking-identity's secrets.json from STACK_SECRETS_DIR)"
+  - "Viking:deploy/stacks.psd1 at 25205e908 (Secrets: files expected in the stack's secrets folder)"
+  - "Rehearsal 2026-12-07 on the dev box: the comparison script on a scratch layout under D:/nornir-test-output with a throwaway alpine container carrying compose labels; a key set in all four files, in two, in host.env only, and in none. No live container, host or file was touched; the container, image and layout were removed."
+---
+
+# Find where a stack's setting or secret is set
+
+Find which settings file sets a key for one stack, which copy the running container has, and whether a compose file
+overrides it, without printing a value.
+
+Use it before you change a key (so you edit the file that wins), when a service behaves as if a setting were
+different from what you wrote, or after copying settings between hosts. Why the files combine the way they do:
+[How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
+To put back a bad edit: [Undo a bad run-env or host.env change on one stack](undo-a-bad-run-env-or-host-env-change-on-one-stack.md).
+
+Run the commands on the host that runs the stack: `/srv/docker` is its layout root and `/srv/connectomes-deploy` its
+connectomes-deploy checkout (on the dev box, `D:/Docker` and `D:/src/git/connectomes-deploy`). `<stack>` is the stack
+key, `<KEY>` the setting. Every command is read-only.
+
+```{warning}
+These files hold passwords, client secrets and SQL logins. Don't `cat` them, `printenv` a secret, or run
+`docker compose config` or `docker inspect` on these stacks: each prints values. The commands below print file
+names, line numbers and "same" or "differs".
+```
+
+## Where a value can come from
+
+For one stack, `stack.ps1` reads four files in this order. A later file wins for the same key, and in one file a
+later line wins:
+
+| Order | File | Holds |
+|---|---|---|
+| 1 | `Run/_host/host.env` | Settings every stack on the host shares: domain, names, checkout paths. |
+| 2 | `Run/_host/secrets/secrets.env` | Secrets every stack shares: `GITHUB_TOKEN`, the shared `VIKING_<CLIENT>_CLIENT_SECRET` keys. |
+| 3 | `Run/<stack>/<stack>.run.env` | The stack's own settings. |
+| 4 | `Run/<stack>/secrets/secrets.env` | The stack's own secrets. |
+
+Then `stack.ps1` adds its own variables
+([Host layout](../reference/host-layout.md), "Variables stack.ps1 adds"):
+
+- always, whatever the files say: `NORNIR_DOCKER_USER_ROOT`, `STACK_NAME`, `STACK_RUN_DIR`, `STACK_SECRETS_DIR`,
+  `STACK_DATA_DIR`, `STACK_LOGS_DIR`, `DOCKER_CERTS_DIR`, `DOCKER_WORK_DIR`;
+- only when no file sets them: the checkout paths, `STACK_SOURCE_REVISION`, every `VIKING_HOSTNAME_*` (from
+  `VIKING_DOMAIN`), `VIKING_IDENTITY_URL`, `VIKING_IDENTITY_API_URL` and `TLS_CERT_NAME`.
+
+The compose file then decides what the container gets:
+
+| The compose file has | The container gets |
+|---|---|
+| `KEY=${KEY...}` under `environment:` | The merged value: the last of the four files that sets it, else the `stack.ps1` value, else the default written after `:-`. |
+| `KEY=<fixed value>` under `environment:` (for example `ASPNETCORE_URLS=`) | That fixed value. No settings file changes it. |
+| No `environment:` line, but `env_file:` naming the run env (`viking-identity`, `viking-annotation`, `viking-corrections`) | The run env's value, as written there. The same key in `host.env` or a `secrets.env` is not used. |
+| Neither | Nothing. A .NET service then uses its `appsettings*.json` from the checkout; `Section__Key` in the environment overrides `Section:Key` there. |
+
+Some stacks also read whole files from their `secrets/` folder, not keys: `viking-identity` mounts `secrets.json` and
+`Duende_License.key`. The registry's `Secrets` list names them.
+
+## 1. List the files that set the key
+
+On the host, names and line numbers only:
+
+```bash
+cd /srv/docker/Run && grep -nH -E '^[[:space:]]*<KEY>[[:space:]]*=' _host/host.env _host/secrets/secrets.env <stack>/<stack>.run.env <stack>/secrets/secrets.env 2>/dev/null | cut -d= -f1
+```
+
+Each line is `<file>:<line>:<KEY>`, in the merge order. The last line printed is the copy that wins for the merged
+value. No output: no file sets it, so the value comes from `stack.ps1` or the compose file.
+
+A template's default often sits in the file as a comment. To see where:
+
+```bash
+cd /srv/docker/Run && grep -nH -E '^#[[:space:]]*<KEY>=' _host/host.env <stack>/<stack>.run.env
+```
+
+## 2. Find how the key reaches the container
+
+1. Print the compose command for the stack. It checks the files and starts nothing:
+
+   ```bash
+   stack <stack> config
+   ```
+
+   The grey line lists every `--env-file` and every `-f` compose file. A path after `-f` without a leading `/` is
+   relative to the stack's checkout.
+2. Search those compose files for the key:
+
+   ```bash
+   grep -n '<KEY>' /srv/src/Viking/Servers/GrpcAnnotationService/docker-compose.yml
+   ```
+
+   Read the result with the second table above. Also check for `env_file:`: `grep -n -A2 'env_file:' <file>`.
+
+## 3. Compare the running container with each file
+
+This tells you which file's copy the container really has, without printing any value. Find the stack's service
+name in the `SERVICE` column of `stack <stack> ps`, then run in `pwsh` on the host, with the first three lines
+filled in:
+
+```powershell
+$stack = '<stack>'; $service = '<service>'; $key = '<KEY>'
+$root = '/srv/docker'
+. /srv/connectomes-deploy/lib/DotEnv.ps1
+$files = "$root/Run/_host/host.env", "$root/Run/_host/secrets/secrets.env", "$root/Run/$stack/$stack.run.env", "$root/Run/$stack/secrets/secrets.env"
+$c = docker ps -q --filter "label=com.docker.compose.project=$stack" --filter "label=com.docker.compose.service=$service" | Select-Object -First 1
+$live = if ($c) { docker exec $c printenv $key } else { $null }
+foreach ($f in $files) {
+    $v = (Read-NornirDotEnvFile $f)[$key]
+    $state = if ($null -eq $v) { 'not set' } elseif (-not $c) { 'set (no running container)' } elseif ($null -eq $live) { 'set' } elseif ($v -ceq $live) { 'set, same as the container' } else { 'set, differs from the container' }
+    '{0,-50} {1}' -f $f.Substring($root.Length + 1), $state
+}
+if ($c -and $null -eq $live) { "container: $key is not in its environment" }
+```
+
+It reads each file the way `stack.ps1` does (quotes removed) and compares it with the container's value inside
+PowerShell. A rehearsal with the key in host secrets, run env and stack secrets printed:
+
+% check: skip sample output from a rehearsal, not a command
+```text
+Run/_host/host.env                                 not set
+Run/_host/secrets/secrets.env                      set, differs from the container
+Run/demo-stack/demo-stack.run.env                  set, same as the container
+Run/demo-stack/secrets/secrets.env                 set, same as the container
+```
+
+`nornir-build` runs without compose labels: replace the `$c = ...` line with
+`$c = docker ps -q --filter name=^nornir-build$`.
+
+## 4. Read the result
+
+| What it shows | Meaning | Next |
+|---|---|---|
+| The last file that sets it says `same` | The container has the merged value. | To change it, edit that file (or a later one), then `stack <stack> up`. |
+| An earlier file says `same`, a later one `differs`, on an `env_file:` stack | The run env's copy reached the container through `env_file:`; the later file only feeds interpolation, and no `environment:` line names the key. | Change it in the run env, or keep one copy only. |
+| Every file says `differs` | The container was created before the last edit, or the compose file sets a fixed value. | Step 2; if the compose file uses `${KEY}`, `stack <stack> up` recreates it. |
+| `container: <KEY> is not in its environment` | The compose file doesn't pass the key, or it is a key only `stack.ps1` reads (`STACK_*`, the checkout paths). | Step 2. |
+| `set (no running container)` | The stack, or that service, isn't running, or the service name is wrong. | `stack <stack> ps`. |
+| Every file says `not set` | The value comes from `stack.ps1`, a compose default or `appsettings*.json`. | The first section, then step 2. |
+
+After any change, check with [Undo a bad run-env or host.env change on one stack](undo-a-bad-run-env-or-host-env-change-on-one-stack.md),
+step 5. For a stack on another host, log in to that host to run these commands: `stack.ps1 -Target` forwards only
+`stack.ps1` actions.
+
+## Troubleshooting
+
+| Message or symptom | Cause | Fix |
+|---|---|---|
+| `<file> line <n>: Unclosed double quote in the value of <KEY>` (or `single quote`) | A value in that file opens a quote and doesn't close it; `stack.ps1` refuses the whole stack the same way. | Close the quote on that line. |
+| `<file> line <n>: <KEY> contains $; compose interpolates it unless the value is in single quotes.` | A value has `$`. Compose shortens it on `env_file:` stacks, so the container may differ from the file. | Put the value in single quotes: `KEY='ab$cd'`. |
+| `Access to the path '<file>' is denied.` | A `secrets.env` belongs to another account (mode 600). | Run as the deploy account that owns the layout. |
+| `grep` prints nothing, but the container has the key | The key comes from a fixed `environment:` line, a compose default, or `stack.ps1`. | Step 2. |
+| The script prints nothing for the container and `docker ps` shows it | The service name is wrong. | Copy it from the `SERVICE` column of `stack <stack> ps`. |

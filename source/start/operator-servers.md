@@ -66,6 +66,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   viking-annotation or viking-corrections, keeping the public name; settings, secrets, maps, certificate, proxy switch, roll back.
 - [Retire a stack from a host](../how-to/retire-a-stack-from-a-host.md):
   down, host lists, its name on the proxy and certificate, then images and Data/ after a 14-day keep period.
+- [Add a new host to the deployment](../how-to/add-a-new-host-to-the-deployment.md):
+  layout, host.env, host secrets, targets.psd1 entry, certificate push, first stack, checks.
+- [Find where a stack's setting or secret is set](../how-to/find-where-a-stacks-setting-or-secret-is-set.md):
+  which env file wins, what stack.ps1 adds, what the compose file overrides, and the container compared with each file without printing values.
 
 ## IIS host
 
