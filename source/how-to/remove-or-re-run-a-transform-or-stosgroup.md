@@ -85,7 +85,8 @@ matches `Translated_Prune`); `-Channels` limits the channels (default all).
 - **Locks.** From Nornir 1.7.34 a locked transform is kept and logged as `Node Locked. Ignoring: <path>`.
 - **`-IgnoreLock` removes a locked transform** from Nornir 1.7.35: the log says `Node Locked, removing anyway
   (-IgnoreLock): <path>`, then `Removing <path>`, and the file and its entry are gone. On an annotated section that
-  moves the tissue under the annotations when the mosaic is rebuilt; unlock on purpose instead (step 1). In 1.7.34
+  moves the tissue under the annotations when the mosaic is rebuilt; unlock on purpose instead (step 1). If you do use
+  it, [back up the section](back-up-and-restore-a-section.md) first. In 1.7.34
   and earlier, `-IgnoreLock` skips only the pipeline's check: the transform's own lock still refuses the delete
   (`Could not delete resource with locked flag set: <path>`), and the log says `Removing <path>` although the file and
   its entry stay.

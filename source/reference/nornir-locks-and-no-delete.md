@@ -115,7 +115,7 @@ where they are.
   `Node Locked. Ignoring: <path>`.
 - From Nornir 1.7.35, **`-IgnoreLock` removes a locked transform**: it clears the transform's lock and deletes it,
   logging `Node Locked, removing anyway (-IgnoreLock): <path>`. The transforms are not validated before they are
-  removed.
+  removed. [Back up the section](../how-to/back-up-and-restore-a-section.md) first.
 - In 1.7.34 `-IgnoreLock` skips only the pipeline's check: the transform's own lock still refuses the delete
   (`Could not delete resource with locked flag set: <path>`). Before 1.7.34, `-IgnoreLock` is marked required, so
   every run skips the pipeline's lock check, and the transform's own lock refuses the delete in the same way.

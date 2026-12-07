@@ -80,6 +80,8 @@ is on [Run the servers](operator-servers.md).
   restore, clear cached transforms, refresh, check.
 - [Empty the section-correction service's transform cache](../how-to/empty-the-section-correction-services-transform-cache.md):
   after older .stos files were restored.
+- [Check that a restored registration reached the server](../how-to/check-that-a-restored-registration-reached-the-server.md):
+  what Viking, VikingAU and the correction service will load.
 - [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md): drop a stale set
   such as RC1's grid16.
 
