@@ -206,7 +206,7 @@ practises the order, not your DNS or port 80.
    EOF
    printf 'server { listen 443 ssl; ssl_certificate /c/fullchain.pem; ssl_certificate_key /c/privkey.pem; return 200; }\n' > site.conf
    docker build -q -t practice-viking-certs <Viking checkout>/Servers/certbot
-   docker network create practice-net
+   docker network create --subnet 10.213.250.0/24 practice-net   # a /24 no other network uses (docker network inspect)
    docker run -d --name practice-pebble --network practice-net -e PEBBLE_VA_ALWAYS_VALID=1 \
      -v "$PWD/pebble.json:/test/config/c.json:ro" ghcr.io/letsencrypt/pebble:latest -config /test/config/c.json
    ```

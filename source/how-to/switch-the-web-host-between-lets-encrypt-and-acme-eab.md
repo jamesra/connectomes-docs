@@ -113,7 +113,7 @@ carrying the label `rehearsal.tls-reload`.
            open('secrets/eab_hmac_key', 'w').write(c['pebble']['externalAccountMACKeys']['kid-1'])
    EOF
    docker build -q -t rehearsal-viking-certs <Viking checkout>/Servers/certbot
-   docker network create rehearsal-net
+   docker network create --subnet 10.213.250.0/24 rehearsal-net   # a /24 no other network uses (docker network inspect)
    for ca in le eab; do
      docker run -d --name rehearsal-pebble-$ca --network rehearsal-net -e PEBBLE_VA_ALWAYS_VALID=1 \
        -e PEBBLE_WFE_NONCEREJECT=0 -v "$PWD/$ca.json:/test/config/c.json:ro" \
