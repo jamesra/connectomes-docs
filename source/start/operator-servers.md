@@ -36,6 +36,7 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   the Debug build against one volume.
 - [Deploy and check the Export Portal](../how-to/deploy-and-check-the-export-portal.md): the static /Export page
   scientists build export URLs on.
+- [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md): the order to bring up a new IIS host.
 
 ## Identity, users and certificates
 
@@ -100,3 +101,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   load or 500s.
 - [A service account is locked or expired](../how-to/recover-a-locked-or-expired-service-account.md): find the cause,
   unlock in the right order, bring the pools back.
+- [Diagnose and repair a volume's Export application](../how-to/diagnose-and-repair-a-volumes-export-application.md):
+  exports fail or come from the wrong volume.

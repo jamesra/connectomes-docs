@@ -141,8 +141,9 @@ from step 2 to the end, in one window; its step 1 list is the one you made in st
 
 ## Prevent the next one
 
-- Put the account's `PasswordExpires` date (step 2) in the lab calendar two weeks early, and change the password
-  with [Change an IIS pool account's password](change-an-iis-pool-accounts-password.md) before it expires.
+- Put the account's password expiry date in the lab calendar two weeks early
+  ([Change an IIS pool account's password](change-an-iis-pool-accounts-password.md#see-when-the-password-expires)),
+  and change the password with that page before it expires.
 - Ask the domain administrator what the domain's lockout threshold is, and tell people never to sign in to a
   computer with the service account.
 

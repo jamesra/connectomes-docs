@@ -1,6 +1,6 @@
 # Tapering dendrite of cell 4890 (yAC SAC) in RC1: locations 833573 (271, r 0.51 um), 833574 (272, 0.20),
 # 833575 (271, 0.12), 833576 (272, 0.07), linked in that order (public OData 2026-12-06). Each step opens the next
-# location by ID: OData's VolumeX/VolumeY are a cache and can sit a few hundred pixels from where Viking draws.
+# location by ID, so each location sits at the frame centre.
 name: narrowing-process-zigzag
 title: A rapidly narrowing process traced with several circles per section
 volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML

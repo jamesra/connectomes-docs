@@ -9,6 +9,7 @@ sources:
   - connectomes-deploy:stack.ps1
   - "Microsoft Learn: Application pool identities; processModel identityType values (SpecificUser = 3)"
   - "Microsoft Learn: WAS event IDs 5021, 5057; Win32_Service Change method; Set-ScheduledTask"
+  - "Microsoft Learn: Get-ADUser; msDS-UserPasswordExpiryTimeComputed (constructed, follows fine-grained password policies)"
 ---
 
 # Change an IIS pool account's password
@@ -31,6 +32,35 @@ be fixed.
 
 Every Windows command runs in PowerShell 7 as administrator on the host named in the step. Never print a password,
 `applicationHost.config`, a `web.config` or a `.cred` file: [Rotate a secret](rotate-a-secret.md) has the rules.
+
+(see-when-the-password-expires)=
+
+## See when the password expires (read-only)
+
+Change the password before the domain expires it: an expired password stops every pool on the account at its next
+recycle ([A service account is locked or expired](recover-a-locked-or-expired-service-account.md)). On any Windows
+computer joined to the domain, with the Active Directory module (RSAT) installed (untested here):
+
+% check: skip needs the domain and the ActiveDirectory module
+```powershell
+$u = Get-ADUser '<account name>' -Properties PasswordLastSet, PasswordNeverExpires, PasswordExpired, 'msDS-UserPasswordExpiryTimeComputed'
+$t = $u.'msDS-UserPasswordExpiryTimeComputed'
+[pscustomobject]@{
+  Account         = $u.SamAccountName
+  PasswordLastSet = $u.PasswordLastSet
+  PasswordExpired = $u.PasswordExpired
+  PasswordExpires = if ($u.PasswordNeverExpires -or $t -ge [long]::MaxValue) { 'never' } elseif (-not $t) { 'must change at next sign-in' } else { [datetime]::FromFileTime($t) }
+  DaysLeft        = if ($t -gt 0 -and $t -lt [long]::MaxValue -and -not $u.PasswordNeverExpires) { [int]([datetime]::FromFileTime($t) - (Get-Date)).TotalDays } else { '' }
+}
+```
+
+`PasswordExpires` is computed by the domain controller and follows whichever password policy applies to the account
+(the domain's, or a fine-grained policy). It reads nothing from IIS and prints no password.
+
+Without the module, `net user <account name> /domain` prints `Password last set` and `Password expires`; on a domain
+with fine-grained password policies its date can be wrong, so ask the domain administrator when the two differ.
+
+Put the date in the lab calendar two weeks early, and run this page from step 1 in a quiet window before then.
 
 ## 1. Find everything that uses the account (read-only)
 
