@@ -166,7 +166,8 @@ or as one:
    ([Measure a cell's stratification profile](measure-a-cells-stratification-profile.md), with `--label CBb3
    --label CBb3n`), molecular signature
    ([Export molecular (CMP) channel intensities per cell](export-cmp-channel-intensities-per-cell.md)) and tiling
-   ([Measure dendritic field coverage and tiling](measure-dendritic-field-coverage-and-tiling.md)). Tiling is the
+   ([Measure dendritic field coverage and tiling](measure-dendritic-field-coverage-and-tiling.md); for soma spacing,
+   [Test whether a class tiles the retina](test-whether-a-class-tiles-the-retina.md)). Tiling is the
    strongest test: the cells of one type cover the retina about once, so two types each tile on their own and
    overlap each other, while two halves of one type tile only when merged.
 4. **Run the same test on a pair you trust.** A pair everyone accepts as two types (`--a CBb5 --b CBb6`) shows what
