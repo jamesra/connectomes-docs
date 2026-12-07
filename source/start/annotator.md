@@ -173,6 +173,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   open ends at a black patch inside a section or on the next section, and how to trace past it or flag it.
 - [Find synapses that sit over a hole of missing tiles](../how-to/find-synapses-that-sit-over-a-hole-of-missing-tiles.md):
   synapse and gap junction locations drawn where a section has no tiles, which gaps are holes in the tissue, and what to fix.
+- [Trace a cell across a torn section](../how-to/trace-a-cell-across-a-torn-section.md):
+  the shifted tissue beside a tear, following a process across it, a tear versus a cell boundary, and when to tag Questionable.
 - [Check a cell's links after its section's mosaic was replaced](../how-to/check-a-cells-links-after-its-sections-mosaic-was-replaced.md):
   a read-only check that your cells' linked shapes still meet and sit on the tiles after a remap.
 
@@ -180,6 +182,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 
 - [Check your own cell before you tag it Done](../how-to/check-your-own-cell-before-you-tag-it-done.md): run the
   review checklist yourself, then check the label, others' edits and child structures that sit off the cell.
+- [Review the cells you traced this week](../how-to/review-the-cells-you-traced-this-week.md):
+  a read-only list of every cell you changed, with open ends, unlinked locations, halves with no partner and your tags.
 - [Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md): show where tracing stopped and why.
 - [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md): a process that leaves the volume
   or one lost inside it.
