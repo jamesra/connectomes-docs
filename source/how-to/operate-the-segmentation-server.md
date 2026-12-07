@@ -109,8 +109,7 @@ You need the exported weights `<name>.pt` and their `<name>.model.json`
    in `TLS_HOSTNAMES`, it instead **stops before writing anything**:
    `Changing the certificate names (v7.segmentation.<domain>) restarts viking-certs, which re-issues the certificate with a new key now: ... Run again with -Force to go ahead, or list *.segmentation.<domain> in TLS_HOSTNAMES so model names need no new certificate.`
    The re-issue may sign users out. List the wildcard, or go ahead with `-Force` in a
-   [maintenance window](plan-a-maintenance-window.md), passed after `--` because `stack.ps1` keeps a trailing
-   `-Force` for itself
+   [maintenance window](plan-a-maintenance-window.md)
    ([When the certificate names change](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md#models-json-certificate)).
 3. A new name needs a DNS record (`*.segmentation.<domain>` covers every prefix) and a certificate that covers it.
    When the proxy runs on another host, copy the proxy map it reports there as described in

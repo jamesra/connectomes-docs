@@ -179,13 +179,10 @@ With `SEGMENTATION_CERT_NAMES_DIR` set, the script compares the names it is abou
 | `TLS_MODE=manual` | Writes the names; restarts nothing. | Adding: `TLS_MODE is manual, so the certificate comes from you: it must cover the new name.` Removing: `TLS_MODE is manual: the certificate may keep the removed name until you next replace it.` |
 | `-DryRun` | Writes nothing; the re-issue case is only a warning. | `WARNING: Changing the certificate names (<name>) restarts viking-certs, ...` |
 
-`-Force` belongs to the model script, but `stack.ps1` has a `-Force` switch of its own and keeps it:
-`stack.ps1 viking-segmentation model v8 v8/v8.0.pt -Force` still stops with the message above. Pass it after `--`
-from PowerShell, where `stack.ps1` hands everything after `--` to the script:
+`stack.ps1` passes `-Force` on to the model script (connectomes-deploy d1bdce3), locally and with `-Target`:
 
-% check: skip the -- -Force form is a PowerShell argument-passing detail, rehearsed on a scratch layout
-```bash
-pwsh -NoProfile -Command 'stack.ps1 viking-segmentation model v8 v8/v8.0.pt -- -Force'
+```powershell
+stack.ps1 viking-segmentation model v8 v8/v8.0.pt -Force
 ```
 
 Listing `*.segmentation.<domain>` in `TLS_HOSTNAMES` avoids the question for every later model
