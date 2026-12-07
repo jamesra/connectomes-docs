@@ -8,7 +8,8 @@ sources:
   - "Viking:Clients/VolumeModel/Volume.cs (DefaultVolumeTransform from DefaultStosGroup)"
   - "Viking:SqlGeometryAnnotationExtensions/VolumeCache.cs (the value a save writes)"
   - "Viking commit 1092c08f4 (VikingAU loads sections and .stos before update-positions)"
-  - "Viking-Net4.8:Clients/VikingAU/Program.cs (no verbs, WCF, never calls Volume.Initialize)"
+  - "Viking-Net4.8:Clients/VikingAU/Program.cs (no verbs, WCF, calls Volume.Initialize from commit 0080cf71f)"
+  - "Viking commit 6ced64741 and Viking-Net4.8 commit 0080cf71f (-s reads every chunk; exit code 2 on failed updates)"
   - "VikingAU.exe --help and update-positions --help, Viking dev build of 2026-12-06"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (VolumeToEndpoint Endpoint is the WCF .svc address, checked 2026-12-06)"
   - "media/scripts/volume_frame_check.py (the acceptance test)"
@@ -39,10 +40,14 @@ Try them on one section first and run the frame check before the whole volume.
 - **Python 3.10 or later** for the frame check.
 - **The volume's annotation server speaks gRPC.** VikingAU on `dev` talks only to the gRPC annotation server. Step 2
   checks this. RC1 does not qualify today: its VikingXML points at the WCF annotation service, so for RC1 use the
-  menu in Viking.
+  menu in Viking, or the `Net4.8` VikingAU below.
 
-The `VikingAU` on the `Net4.8` branch is not an alternative: it never loads the volume's sections, so it finds no
-section to process and changes nothing.
+**A WCF volume such as RC1:** the `VikingAU` on the `Net4.8` branch talks to the WCF annotation service, and from
+commit 0080cf71f it loads the volume's sections, so it can refresh such a volume headless. Build `Clients/VikingAU`
+from a `Net4.8` checkout at or after that commit; older builds find no section and change nothing. It has no verbs
+(run it without `update-positions`) and signs in with `-u`/`-p` at the annotation server
+([VikingAU commands and options](../reference/vikingau-commands-and-options.md), "Which build"). This has not been tested yet: start with one
+section (step 4) and the frame check.
 
 ## 1. Build VikingAU
 
@@ -59,14 +64,15 @@ $au = (Resolve-Path Clients\VikingAU\bin\Release\net9.0\VikingAU.exe).Path
 & $au update-positions --help
 ```
 
-It lists `-v, --VolumeURL`, `-u`, `-p`, `-s, --sections`, `-t, --threads` and `-m, --translate`.
+Every option: {ref}`VikingAU commands and options <vikingau-update-positions>`.
 
 ## 2. Check that the volume has a gRPC annotation server
 
 Open the VikingXML address in a browser and find the `VolumeToEndpoint` element. If its `Endpoint` ends in
 `Annotation.AnnotateService.svc`, the volume is served by the WCF service: stop, and use
 [Update volume positions](update-volume-positions.md) in Viking. A gRPC server for the volume's database is added as
-in [Add a volume to the services](add-a-volume-to-the-services.md).
+in [Add a volume to the services](add-a-volume-to-the-services.md). A `Net4.8` VikingAU (see "Before you start")
+can refresh a WCF volume instead.
 
 ## 3. Find the stale sections
 
@@ -105,8 +111,10 @@ Then check that section (step 6) before you go on.
 
 ## 5. Refresh the rest (writes)
 
-`-s` takes **one section or one range** per run (`-s 120` or `-s 100-180`). A list such as `1-100,250` is read as
-its first range only, and the rest is ignored without a warning. Run once per range:
+`-s` takes sections and ranges, comma-separated (`-s 120`, `-s 100-180`, `-s 1-100,250`). Builds before `dev`
+commit 6ced64741 (`Net4.8` 0080cf71f) cut a list to its first range without a warning. A chunk that is not a number
+or range is skipped, and if none is readable every section is processed ({ref}`details <vikingau-update-positions>`).
+For example:
 
 ```powershell
 & $au update-positions -v <VikingXML address> -u <user> -p <password> -s 100-180 *>&1 | Tee-Object update-positions-100-180.log
@@ -122,9 +130,13 @@ mosaic shapes: the annotations change place on the tissue.
 The password is given on the command line, so it lands in the shell history. Clear it afterwards
 (`Clear-History`, and delete the line from `(Get-PSReadLineOption).HistorySavePath`).
 
+(vikingau-read-the-log)=
+
 ### Read the log
 
-The exit code is 0 even when a section's save failed, so search the log:
+The run exits with code 2 when a section's save failed or a location threw a mapping error (`dev` commit
+6ced64741, `Net4.8` 0080cf71f; older builds exit 0). `Could not map` and `invalid` lines leave the code at 0, so
+search the log either way:
 
 ```powershell
 Select-String -Path update-positions-*.log -Pattern 'Failed to apply|could not be updated|Could not map|invalid|Unable to repair|Repaired Type|faulted'
@@ -162,7 +174,7 @@ number was in a range you ran and that its log line is there.
 | `Could not determine Identity API URL from volume XML or --identity-server-url` | The VikingXML names no Identity server. | Pass `--identity-server-url <Identity address>`. |
 | `Error: Invalid Identity Server URL: ...` | `--identity-server-url` is not an absolute address. | Give it with `https://`. |
 | `No mapping found for section <n>` and the run stops | The default group has no transform for that section, or its `.stos` did not load. | Leave that section out of `-s`; check the section in Viking and the `.stos` beside the VikingXML. |
-| No `Loaded <n> sections.` line and no `Section` lines | The `Net4.8` VikingAU was used. | Build from `dev` (step 1). |
+| No `Loaded <n> sections.` line and no `Section` lines | A `Net4.8` VikingAU from before commit 0080cf71f was used. | Build from `dev` (step 1), or from `Net4.8` at or after that commit for a WCF volume. |
 | `Loaded <n> sections.` but no `Section` lines | `-s` named sections the volume does not have. | Check the numbers. |
 | `ERROR: Unable to parse command line arguments.` | A misspelt option, or `-v` missing. | `update-positions --help`. |
 | A section's locations still show under `none` after a clean run | Viking or VikingAU used an old cached `.stos` after a rollback. | [Roll back a SliceToVolume1 rebuild](roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md), step 3. |

@@ -4,7 +4,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/UpdateVolumePositionsForm.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/VolumePositionUpdateLauncher.cs
-  - Viking-Net4.8:Clients/Viking/WebAnnotation/VolumePositionUpdateJob.cs
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/VolumePositionUpdateJob.cs (TryRepairLocationType, TrySetRepairedShape)"
   - "James, review question q000959 (2026-12-06): analysts update volume positions from inside Viking"
 ---
 
@@ -18,6 +18,11 @@ Each annotation is stored in its section's mosaic coordinates. Its volume positi
 re-registered, the copies are out of date until this command runs: queries that use `VolumeX`, `VolumeY` put those
 annotations in the wrong place. Viking itself still draws them correctly, and opening a view by location ID is
 always right. Annotations are not moved.
+
+The command also repairs a location whose type doesn't match its stored shape (for example a circle type on a line
+shape): it changes the type and width, and for a line saved as a polygon or the reverse it rebuilds the mosaic shape
+from the same points. VikingAU `update-positions` does the same
+([Refresh volume positions headless with VikingAU](refresh-volume-positions-headless-with-vikingau.md)).
 
 1. Open the volume in Viking and wait until it has loaded.
 2. Choose **Annotation > Update Volume Positions…**.

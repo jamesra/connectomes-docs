@@ -91,7 +91,8 @@ The positions were refreshed to the rebuilt frame, so refresh them back, for all
 
 - In Viking: [Update volume positions](update-volume-positions.md), with **Sections** blank, or
 - Headless: [Refresh volume positions headless with VikingAU](refresh-volume-positions-headless-with-vikingau.md),
-  without `-s`.
+  without `-s`. For a WCF volume such as RC1 that needs a `Net4.8` VikingAU built at or after commit 0080cf71f
+  (not tested yet); older `Net4.8` builds change nothing. An exit code of 2 means some updates failed: read the log.
 
 Do it on a computer whose cache step 3 cleared. A refresh from a stale cache writes the rebuilt frame again, and
 the check below shows it.

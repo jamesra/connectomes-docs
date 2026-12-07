@@ -108,5 +108,5 @@ Queue the runs instead (`--then` chains them in one process).
 After any registration change, and after a mosaic install once the section is re-registered, the volume cache is
 stale. Viking's **Annotation → Update Volume Positions…** (or VikingAU `update-positions`) recomputes it from the
 mosaic shapes for the whole volume. It doesn't move annotations, so it is safe to run again; run it once, after the
-last registration fix. VikingAU also repairs a location whose type doesn't match its shape (for example a circle
-stored as a line), which can change that location's type, width and mosaic shape.
+last registration fix. Both the menu and VikingAU also repair a location whose type doesn't match its shape (for
+example a circle stored as a line), which can change that location's type, width and mosaic shape.

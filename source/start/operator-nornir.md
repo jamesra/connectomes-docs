@@ -118,3 +118,5 @@ is on [Run the servers](operator-servers.md).
   commands, and what each changes.
 - [TEMImport, TEMBuild and TEMAlign step names](../reference/tem-script-step-names.md): every `-start-at` and
   `-stop-after` name, and what each step reads and writes.
+- [VikingAU commands and options](../reference/vikingau-commands-and-options.md): every verb, option, log line and
+  exit code.

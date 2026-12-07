@@ -671,7 +671,9 @@ TLS passthrough
 
 VikingAU
   Viking's command-line tool for bulk annotation maintenance, such as recomputing the stored volume positions
-  (`update-positions`) after a registration improves. See
+  (`update-positions`) after a registration improves, or moving a section's annotations to a rebuilt mosaic
+  (`remap-to-tiles`, `remap-from-tiles`). Every verb and option:
+  [VikingAU commands and options](vikingau-commands-and-options.md). Why the stored positions need refreshing:
   [Annotation data model](../explanation/annotation-data-model.md).
 ```
 

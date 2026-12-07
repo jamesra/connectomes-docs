@@ -16,7 +16,7 @@ sources:
   - Viking:Clients/Viking/VikingTests/VikingTests.csproj
   - Viking:Clients/Viking/WebAnnotationTests/WebAnnotationTests.csproj
   - Viking:Clients/Viking/WebAnnotationTests/DialogSmokeTests.cs
-  - Viking:Clients/WebAnnotationModelTest/WebAnnotationModelTests.cs
+  - "Viking commit e831f0dd2 (Everything.sln gains the client test projects; WebAnnotationModelTest deleted on dev)"
   - Viking:Clients/WebAnnotationModel.gRPC.Tests/WebAnnotationModel.gRPC.Tests.csproj
   - Viking:Clients/MonogameTestbedTests/MonogameTestbedTests.csproj
   - Viking:GeometryTests/GeometryTests.csproj
@@ -33,7 +33,8 @@ sources:
   - Viking-Net4.8:Clients/Viking/VikingTests/VikingTests.csproj
   - Viking-Net4.8:Clients/Viking/WebAnnotationTests/WebAnnotationTests.csproj
   - Viking-Net4.8:Clients/Viking/WebAnnotationTests/Commands/FrameRequestsTests.cs
-  - Viking-Net4.8:Clients/WebAnnotationModelTest/WebAnnotationModelTests.cs
+  - "Viking-Net4.8:Clients/WebAnnotationModelTest/WebAnnotationModelTests.cs (IntegrationTest, commit 812428578)"
+  - "Viking-Net4.8 commit 812428578 (Everything.sln holds every test project; global.json 10.0.100)"
   - Viking-Net4.8:AnnotationVizLibTests/AnnotationVizLibTests.csproj
   - Viking-Net4.8:GeometryTests/GeometryTests.csproj
   - Viking-Net4.8:.cursor/rules/tests-shared-state.mdc
@@ -69,7 +70,7 @@ noted.
 | `Clients/Viking/VikingCoreTests` | `net48` | `net48;net10.0-windows` | The viewer (`VikingCore`, `Clients/Viking/NGVV`), the help window, preferences, the changelog. |
 | `Clients/Viking/VikingTests` | `net9.0-windows` | `net9.0-windows` | Volume catalog, endpoints, texture cache. |
 | `Clients/Viking/WebAnnotationTests` | `net48` | `net48;net10.0-windows` | The annotation overlay, commands and views (`WebAnnotation`). The largest project. |
-| `Clients/WebAnnotationModelTest` | `net48` | `net48` | The WCF annotation model against a live server (see below). |
+| `Clients/WebAnnotationModelTest` | `net48` | — (deleted in commit e831f0dd2: `dev` keeps no WCF code) | The WCF annotation model against a live server (see below). |
 | `Clients/WebAnnotationModel.gRPC.Tests` | — | `net8.0`, NUnit | The gRPC annotation stores. |
 | `Clients/MonogameTestbedTests` | — | `net9.0-windows` | MonogameTestbed (in `Clients/Viewer.sln` only). |
 | `GeometryTests` | `net48;net9.0` | `net48;net9.0` | `Geometry`, shared by the client and the servers. Takes a minute or two per framework. |
@@ -77,8 +78,8 @@ noted.
 The shared libraries the client ships also have test projects at the root: `AnnotationVizLibTests`, `GraphLibTest`,
 `SIMeasurementTests`, `UnitsAndScaleTests`, `SqlGeometryUtilsTest`, `GeometryOGCMapperTest`.
 
-A `net48` test needs the .NET Framework 4.8 targeting pack. The `net10.0` projects need the .NET 10 SDK on both
-branches: `Net4.8`'s `global.json` asks for 9.0.100 but allows a later major version (`rollForward: latestMajor`).
+A `net48` test needs the .NET Framework 4.8 targeting pack. Both branches' `global.json` ask for the .NET 10 SDK
+(10.0.100; `Net4.8` from commit 812428578, before which it asked for 9.0.100).
 
 ### Which solution builds them
 
@@ -86,25 +87,27 @@ branches: `Net4.8`'s `global.json` asks for 9.0.100 but allows a later major ver
 
 | Project | `Clients/Viking.sln` | `Everything.sln` |
 |---|---|---|
-| `CommonTests`, `VolumeModelTests`, `Viking.SectionCorrectionClient.Tests` | no | no |
-| `LocalBookmarksTests` | yes | no |
-| `VikingCoreTests` | yes | `Net4.8` only |
-| `VikingTests`, `WebAnnotationTests`, `WebAnnotationModelTest`, `GeometryTests` | yes | yes |
+| `CommonTests`, `VolumeModelTests`, `Viking.SectionCorrectionClient.Tests` | no | yes |
+| `LocalBookmarksTests` | yes | `dev` only |
+| `VikingCoreTests`, `VikingTests`, `WebAnnotationTests`, `GeometryTests` | yes | yes |
+| `WebAnnotationModelTest` (`Net4.8`) | yes | yes |
 | `WebAnnotationModel.gRPC.Tests` (`dev`) | no | yes |
 
-So run `CommonTests`, `VolumeModelTests` and `Viking.SectionCorrectionClient.Tests` by project path; no solution
-reaches them.
+`Everything.sln` gained the first row in `Net4.8` commit 812428578 and `dev` commit e831f0dd2 (which also added
+`VikingCoreTests` and `LocalBookmarksTests` on `dev`). In older checkouts no solution reaches them: run them by
+project path.
 
 ## Categories
 
 | Category | Branch | Where | Skipped by default? |
 |---|---|---|---|
-| `IntegrationTest` | `Net4.8` | `AnnotationVizLibTests` (live WCF and OData services) | Yes: the project sets `VSTestTestCaseFilter` to `TestCategory!=IntegrationTest`. |
+| `IntegrationTest` | `Net4.8` | `AnnotationVizLibTests` (live WCF and OData services), `WebAnnotationModelTest` | Yes: the project sets `VSTestTestCaseFilter` to `TestCategory!=IntegrationTest`. |
 | `Slow` | both | `VikingCoreTests` `OCPVolumesTests.ServerNeverAnswers_ReturnsOneMessageAfterTimeout` (waits out a 100 s timeout) | No. |
 | `GPU` | `dev` | `VikingCoreTests` `GraphicsDeviceSmokeTests` | No; inconclusive without a Direct3D adapter. |
 
-`WebAnnotationModelTest` calls a WCF annotation server hard-coded in the test and has no category, so it is not
-skipped; expect it to fail where that server can't be reached.
+`WebAnnotationModelTest` (`Net4.8`) calls a WCF annotation server hard-coded in the test. From commit 812428578 it
+is tagged `IntegrationTest` and its project skips that category by default, like `AnnotationVizLibTests`; before,
+it had no category and failed wherever that server couldn't be reached.
 
 ## Running a subset
 

@@ -3,7 +3,7 @@ page-kind: how-to
 sources:
   - "Viking:Servers/ConnectomeODataV4/Controllers/StructuresController.cs (Children, Locations, SourceOfLinks, TargetOfLinks; nested $expand)"
   - "Viking-Net4.8:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql (StructureLink source_target_unique: one link per source and target; MergeStructures, DBVersion 66: moves locations and links, deletes links between the two)"
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/MergeStructuresForm.cs (Merge error dialog, same-type check)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/MergeStructuresForm.cs (Merge error dialog, same-type check, SharedLinkPartners message from commit 4296fc666, 1.2.157)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/ServerErrorText.cs (Server's reason line)"
   - "Viking-Net4.8:Servers/AnnotationService/AnnotationService/AnnotateService.cs (Merge demands Review)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Delete on a line; a half with no line left is removed)"
@@ -244,7 +244,8 @@ next reviewer does not look again ([Review a finished cell](review-a-finished-ce
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| **Merge error**: `The server did not merge structure #{MergeID} into #{KeepID}.`, right after you click **Merge** | Most often both halves are still linked to the same partner, and the database allows one link per pair. <!-- not checked: the server's reason text for this case --> Without Review rights it fails the same way. | Delete the shared links (step 1), then merge again. If none is left, ask a reviewer. |
+| **Merge Structures**: `Structures #{KeepID} and #{MergeID} are both linked to #{ID}, .... The server cannot merge them while #{MergeID} has its own copy of those links. Delete #{MergeID}'s link to each of them, then merge again.` (from Viking 1.2.157, [not yet released](install-viking.md#viking-versions)) | Both halves are still linked to the same partners, and the database allows one link per pair. Viking checks this before it asks the server. | Delete the merged half's link to each partner it names (step 1), then merge again. |
+| **Merge error**: `The server did not merge structure #{MergeID} into #{KeepID}.`, right after you click **Merge** | Before Viking 1.2.157, most often the shared links above. <!-- not checked: the server's reason text for this case --> Without Review rights it fails the same way. | Delete the shared links (step 1), then merge again. If none is left, ask a reviewer. |
 | `Merged structures must have the same type. Merged {type} is not a {type}` in **Merge Structures** | The two halves are of different types, for example a Ribbon Synapse and a BC Conventional Synapse. | Decide which type is right ([Choose the type of a synapse without a ribbon](choose-the-type-of-a-synapse-without-a-ribbon.md)), replace the wrong one, then remove it ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)). |
 | **Delete structure**: `... was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.` | The extra half is someone else's. | Ask a reviewer, with the numbers in the cell's notes. |
 | The script lists many ribbon pairs `both linked to` one postsynaptic half, on sections near each other | A terminal with several ribbons along one long density. | Look at each pair; two ribbons are two release sites. |

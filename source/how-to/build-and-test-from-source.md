@@ -82,7 +82,7 @@ Needs Windows and the .NET SDK named in `global.json` (10.0).
 (viking-client-net48)=
 ## Viking client (`Net4.8`)
 
-Needs Windows, the .NET 10 SDK (some projects target `net10.0`) and the .NET Framework 4.8 targeting pack.
+Needs Windows, the .NET 10 SDK (`global.json` asks for 10.0.100) and the .NET Framework 4.8 targeting pack.
 
 1. Clone the `Net4.8` branch into its own folder, with its own `gRPC_Protos` checkout:
 
@@ -103,6 +103,9 @@ Needs Windows, the .NET 10 SDK (some projects target `net10.0`) and the .NET Fra
    dotnet test Viking-Net4.8/GeometryTests/GeometryTests.csproj
    ```
 
+   To run every test project at once, `dotnet test Viking-Net4.8/Everything.sln` (from commit 812428578 it holds all
+   but `LocalBookmarksTests`; the list per branch is in
+   [Viking client test projects on each branch](../reference/viking-client-test-projects-on-each-branch.md)).
    Tests that call live services carry `[TestCategory("IntegrationTest")]` and are skipped by default; run them with
    `--filter TestCategory=IntegrationTest`.
 

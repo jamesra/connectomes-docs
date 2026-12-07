@@ -11,7 +11,7 @@ sources:
   - Viking-Net4.8:Clients/WebAnnotationModel/Store/StructureStore.cs (Merge, SplitAtLocationLink)
   - Viking-Net4.8:Servers/AnnotationService/AnnotationService/AnnotateService.cs (Merge and SplitAtLocationLink demand Review)
   - Viking-Net4.8:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql (MergeStructures, DBVersion 66; SplitStructure and SplitStructureAtLocationLink, DBVersion 67)
-  - Viking-Net4.8:VikingChangelog.md (1.2.157, not yet released: Change Parent...)
+  - Viking-Net4.8:VikingChangelog.md (1.2.157, not yet released: Change Parent..., Merge Structures names shared links)
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures with Notes containing 'BEGIN MERGE FROM', e.g. 168; 2026-12-06)"
 ---
 
@@ -135,6 +135,7 @@ The **Split error** and **Merge error** dialogs end with `Server's reason: {text
 | `Location IDs must be from the same structure. Structure {A} not equal to {B}` in **Split Structures** | The two locations belong to different structures. | Right double-click a link of the cell you want to split. |
 | `Location ID's must not be equal` or `No Location found` | A box holds the same number twice, or a number that is not a location. | Open the window from the link's menu so both boxes are filled. |
 | `Merged structures must have the same type. Merged {type} is not a {type}` | Merge joins only structures of one type. | Check the two numbers. To change a type, see [Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Change a structure's type". |
+| `Structures #{KeepID} and #{MergeID} are both linked to #{ID}, .... ... Delete #{MergeID}'s link to each of them, then merge again.` in **Merge Structures** (Viking 1.2.157) | Both structures link to the same partners; the database allows one link per pair. Before 1.2.157 this showed only as a **Merge error**. | Delete the merged structure's link to each partner named, then merge again. |
 | `Cannot merge structure to itself` or `No structure matches Keep ID` | The two numbers are the same, or one does not exist. | Check the numbers with **F11** ([Find a cell](find-a-cell.md)). |
 | After a split, a synapse stays on the wrong part | It is annotated on several sections, so the split left it with the kept part. | Right double-click it, **Change Parent...** (Viking 1.2.157). |
 
