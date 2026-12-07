@@ -40,11 +40,11 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   and prove by digest the container moved.
 - [Check that the documentation site serves the latest build, and roll it back](../how-to/check-and-roll-back-the-documentation-site.md):
   a stale or bad build, the sync log, and putting an earlier build back.
-
 - [Route a name through the web host's proxy](../how-to/route-a-name-through-the-web-hosts-proxy.md): VIKING_UPSTREAM_*
   keys, models.d files, the default upstream the load balancer's health checks reach; nginx -t and curl checks first.
 - [Run the web host's proxy behind a TLS-terminating load balancer](../how-to/run-the-web-hosts-proxy-behind-a-tls-terminating-load-balancer.md):
   PROXY_HTTP_REDIRECT=off, what port 80 answers, the balancer's health checks.
+
 ## IIS host
 
 - [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md): the order to bring up a new IIS host.
@@ -117,6 +117,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   which key signs tokens, when it changes, and fixing a service that refuses tokens; read-only.
 - [Tell users before an Identity certificate renewal](../how-to/tell-users-before-an-identity-certificate-renewal.md):
   find the renewal date and hour, and the sign-out notice.
+- [Add a name to the shared certificate](../how-to/add-a-name-to-the-shared-certificate.md): names.d, wildcard
+  limits, the restart that signs everyone out, and certs push to the other hosts.
+- [What the services see as the client address](../explanation/what-the-services-see-as-the-client-address.md):
+  behind the balancer and proxy; what that means for logs, rate limits and Identity's records.
 
 ## Segmentation and section correction
 

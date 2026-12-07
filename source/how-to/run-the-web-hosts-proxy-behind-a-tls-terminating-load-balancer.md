@@ -115,8 +115,9 @@ domain only), viking-proxy (443 SNI map, 80 landing/healthz/acme), services. -->
 
 ## Other things that change behind a balancer
 
-- **The address services see.** The proxy does not add the client's address on 443 (`proxy_protocol off`); logs show
-  the balancer or the proxy, not the user. Ask the balancer's team for their logs when you need the client address.
+- **The address services see.** The proxy does not add the client's address on 443 (`proxy_protocol off`); services
+  see the proxy's address, and only the proxy's own error log shows the balancer's
+  ([What the services see as the client address](../explanation/what-the-services-see-as-the-client-address.md)). Ask the balancer's team for their logs when you need the client address.
 - **Certificates.** A balancer that decrypts presents its own certificate for the names it decrypts. The proxy's
   certificate (renewed by `viking-certs`) is then seen only by the balancer. With HTTP-01 renewal, the balancer must
   forward `/.well-known/acme-challenge/` on port 80 to the proxy.
