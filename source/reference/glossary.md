@@ -862,6 +862,14 @@ central element
 
   Also called: central process, invaginating dendrite.
 
+cistern contact
+  A contact with no vesicle cluster: one flat sac of smooth endoplasmic reticulum close under the sending cell's
+  membrane, an even cleft, and a density like a {term}`postsynaptic density` on the other cell. Reported mostly on ON
+  cone bipolar cell axons; what it signals is not known. See
+  [Tell a cistern contact from a conventional synapse across sections](../how-to/tell-a-cistern-contact-from-a-conventional-synapse-across-sections.md).
+
+  Also called: axonal cistern.
+
 displaced amacrine cell
   An {term}`amacrine cell` whose soma lies in the {term}`GCL` among the ganglion cells instead of in the {term}`INL`.
   It has no axon into the {term}`NFL`, and its processes in the {term}`IPL` both receive and release. See
@@ -994,6 +1002,11 @@ spherule
   processes. See [Trace a photoreceptor terminal](../how-to/trace-a-photoreceptor-terminal.md).
 
   Also called: rod spherule.
+
+subsurface cistern
+  A flat sac of endoplasmic reticulum close under a neuron's membrane, common in retinal neurons. With no density on
+  the cell opposite it is not a contact; with one it may be a {term}`cistern contact`. See
+  [Tell a cistern contact from a conventional synapse across sections](../how-to/tell-a-cistern-contact-from-a-conventional-synapse-across-sections.md).
 
 synaptic ribbon
   A plate that stands up from the membrane at a ribbon synapse's release site and holds vesicles on its faces; on a

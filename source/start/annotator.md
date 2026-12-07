@@ -90,6 +90,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   ribbons, which side of each contact, and what the swelling hangs from, before you link it to a cell.
 - [Tell a synapse or gap junction cut flat from a membrane cut at a slant](../how-to/tell-a-synapse-or-gap-junction-cut-flat-from-a-membrane-cut-at-a-slant.md):
   the patch, the vesicle cluster and the rim on the adjacent sections, and how to draw a contact that lies in the section.
+- [Tell a cistern contact from a conventional synapse across sections](../how-to/tell-a-cistern-contact-from-a-conventional-synapse-across-sections.md):
+  the vesicle cluster, the smooth-ER sac under the membrane and the sections on either side, and what to record when your volume has no type.
+- [Recognise a ganglion cell dendrite among amacrine processes](../how-to/recognise-a-ganglion-cell-dendrite-among-amacrine-processes.md):
+  postsynaptic only, no vesicle clouds, width, and following it to the soma, before you link it to a cell.
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
