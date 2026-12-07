@@ -140,3 +140,7 @@ in the programmer shell, reverted.
   widths, and a Console check for overflow, cut-off tables and menus.
 - [Write a text version for a plot](../how-to/write-a-text-version-for-a-plot.md): a table of the plot's numbers,
   built from the figure script's CSV.
+- [Read and fix a check_examples.py failure](../how-to/read-and-fix-a-check-examples-failure.md): each FAIL
+  message, what it checked, and the fix.
+- [Find the pages a code change affects](../how-to/find-the-pages-a-code-change-affects.md): match your commit's
+  files against every page's `sources:`, and fix stale entries.

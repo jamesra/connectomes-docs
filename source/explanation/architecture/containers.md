@@ -82,9 +82,11 @@ are routed too (see the table).
 
 Today (checked 2026-12-06): Pitt's load balancer passes TLS through to the proxy, and one wildcard certificate covers
 every `*.connectomes.pitt.edu` name, so TLS and routing are ready for any name. Each new public name still needs a
-DNS record from Pitt IT. Public DNS has records only for `connectomes.pitt.edu` (the proxy), `identity` (its own
-address, not through the proxy) and `segmentation` (the compute host directly); annotation and corrections are
-planned. Unknown names reach these docs.
+DNS record from Pitt IT. Public DNS has records only for `connectomes.pitt.edu` (the proxy), `identity` and
+`segmentation` (the compute host directly). `identity` has its own address, not through the proxy, and is a
+placeholder for Pitt's security scan with an empty database; the working Identity is `identity.codepharm.net`.
+`annotation` and `corrections` have no DNS record and no service yet; they are planned. Unknown names reach these
+docs. Test these names through public DNS only: a `--resolve` to the proxy gives errors that real users never see.
 
 ## Who calls whom
 

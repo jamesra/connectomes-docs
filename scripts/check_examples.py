@@ -33,7 +33,7 @@ Every page under ``source/`` except ``reference/viking/`` (pulled from the Vikin
     <reason>`` above a paragraph or table leaves out its inline code (e.g. names of retired scripts).
 
 Usage: python scripts/check_examples.py [--offline] [--only run|rc1|exists] [-v]
-``--offline`` skips (b) and the runs that need RC1. Set GITHUB_TOKEN to raise GitHub's API rate limit.
+``--offline`` skips (b) and every page's runs (section c), not only those that need RC1. Set GITHUB_TOKEN to raise GitHub's API rate limit.
 """
 
 from __future__ import annotations
@@ -833,7 +833,7 @@ def proc(where: str, cmd: list[str], cwd: Path, env: dict, label: str, rep: Repo
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--offline", action="store_true", help="skip RC1 requests and the runs that need them")
+    ap.add_argument("--offline", action="store_true", help="skip RC1 requests and every page's runs")
     ap.add_argument("--only", choices=("run", "rc1", "exists"))
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()

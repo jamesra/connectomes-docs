@@ -19,7 +19,6 @@ sources:
   - Viking:gRPC_Tests/gRPCAnnotationServiceTests.csproj
   - Viking:Documentation/source/developerdocs/grpc/annotate-structures.rst
   - Viking:.cursor/rules/grpc-protos-folder.mdc
-  - Viking-Net4.8:gRPCAnnotationServiceTypes/AnnotationServiceTypes.gRPC.csproj
 ---
 
 # Add a gRPC call end to end

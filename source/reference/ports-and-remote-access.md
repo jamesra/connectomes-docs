@@ -17,7 +17,7 @@ sources:
   - Sam2Trainer:SegmentationServer/rebuild-and-start.ps1
   - Sam2Trainer:docker/compose.cursor-dev.yaml
   - nornir:nornir-docker/compose.dashboard.yaml
-  - nornir:nornir-docker/compose.review-kit.yaml
+  - agent-hub:review-kit/compose.yaml
   - nornir:nornir-docker/start-nornir-build.ps1
 ---
 

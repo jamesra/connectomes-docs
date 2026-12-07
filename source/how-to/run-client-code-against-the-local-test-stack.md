@@ -9,7 +9,7 @@ sources:
   - Viking:Servers/GrpcAnnotationService/docker-compose.test-identity.yml
   - Viking:Servers/GrpcAnnotationService/scripts/Start-AnnotationTestStack.ps1
   - Viking:Servers/GrpcAnnotationService/scripts/Deploy-AnnotationGrpc.ps1
-  - Viking:Servers/GrpcAnnotationService/scripts/AnnotationTest.VikingXML
+  - Viking:Servers/IdentityServer/DevTest/AnnotationTest.VikingXML
   - Viking:Servers/IdentityServer/DevTest/Controllers/PermissionsController.cs
   - Viking:Clients/Viking.Tokens/BearerTokenUtils.cs
   - Viking:Clients/Viking.Tokens/TokenErrorHelper.cs
@@ -79,7 +79,7 @@ done: `Get-Help Start-AnnotationTestStack.ps1 -Full` has the command and the res
 
 ### The volume file
 
-`Servers/GrpcAnnotationService/scripts/AnnotationTest.VikingXML` (next to the start script) names:
+`Servers/IdentityServer/DevTest/AnnotationTest.VikingXML` (the file `Start-AnnotationTestStack.ps1` serves) names:
 
 - annotations: `https://localhost:5019`
 - sign-in: `https://host.docker.internal:5020/`, with the Permissions routes under `/webapi/`
