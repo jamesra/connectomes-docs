@@ -7,6 +7,8 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/blocknode.py (NonStosSectionNumbers)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (AssembleStosOverlays -StosGroup StosBrute -Downsample 64 before SelectBestRegistrationChain; Grid -Downsample 32 after the refine)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.36 (sha256:50bc0b94f54a), 2026-12-07, CPU, a nine-section volume made from the Nornir tutorial capture (690 to 698, center 694; 692, 693 and 697 with a dark band across 40% of every tile, the rest copies of 695 and 696 with noise): full TEMImport, TEMBuild, TEMAlign; the script on StosBrute64 and Grid32 with an md5 of every file in the volume before and after; magick identify of one diff_ image; ScoreStosGroupQuality on a copy for comparison; the script again after MarkSectionsDamaged 692-693,697 and TEMAlign to RefineSectionAlignment#2"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py at release 1.7.37 (26a685f: SelectBestRegistrationChain scores candidates with stos_quality.score_stos_contrasted on Leveled ds32 images and Assemble masks; '<n>: contrasted NCC by control ...; chose <c>')"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.37 (sha256:e1e6cdb1b14a), 2026-12-07, CPU, the same nine-section volume rebuilt: AlignSections -NumAdjacentSections 2 to SelectBestRegistrationChain; the contrasted NCC lines quoted; the same six winners as 1.7.36"
 ---
 
 # Find damaged sections from the difference-image means
@@ -43,10 +45,9 @@ python3 "$VOL/../rank_diff_image_means.py" "$VOL" | tee diff-ranking.txt
 
 The first list is every pair, highest mean first. `mean` is the mean of the `diff_` image as a fraction of white;
 `x median` is that mean divided by the median of all pairs in the volume, so 1.3 means 30% brighter than a typical
-pair. On the test this was the number Nornir 1.7.36's `SelectBestRegistrationChain` compares when a section has two
-candidate controls: ImageMagick's `%[mean]` of the first image recorded for the transform, often the difference image (`diff_` on
-the test, where it is the script's mean times 65535). That is brightness, not registration quality; 1.7.37 no longer
-uses it.
+pair. Nornir 1.7.37 does not use this number to choose controls (next section). In 1.7.36 and earlier
+`SelectBestRegistrationChain` compared ImageMagick's `%[mean]` of the first image recorded for the transform, often
+this difference image, which is brightness, not registration quality.
 
 On the test volume, sections 692, 693 and 697 damaged (center 694):
 
@@ -109,14 +110,17 @@ neighbours; look at its overlay before tracing through it.
 
 ## Why mark, rather than let Nornir choose
 
-When a section has more than one candidate control (`-NumAdjacentSections 2`), `SelectBestRegistrationChain`
-keeps the candidate with the lowest mean. The mean depends on brightness as well as on the match: a pair with a dark
-fold or stain in it has darker pixels to subtract, so a dark damaged section can win as a control. On the test
-volume, 691 chose the damaged 693 over the damaged 692
-([Choose a registration layout](choose-a-registration-layout-for-a-series-with-many-damaged-sections.md)). Candidates lie only toward the center. Only a section marked damaged is never chosen as a control.
+When a section has more than one candidate control (`-NumAdjacentSections 2`), Nornir 1.7.37's
+`SelectBestRegistrationChain` keeps the candidate with the highest contrast-normalised correlation over the tissue
+masks, and logs every score, for example
+`691: contrasted NCC by control 692=-0.029 (overlap 0.89), 693=0.247 (overlap 0.99); chose 693`. A section's
+candidates lie only toward the center, so when both are damaged one of them still wins: on the test volume 691 chose
+the damaged 693 over the damaged 692, as 1.7.36 did by the mean
+([Choose a registration layout](choose-a-registration-layout-for-a-series-with-many-damaged-sections.md)). Only a
+section marked damaged is never chosen as a control.
 
-Fixed in 1.7.37: the controls are chosen by a contrast-normalised, masked correlation instead of the mean. Marking
-is still what keeps a damaged section from being a control.
+In 1.7.36 and earlier the candidate with the lowest difference-image mean won, so a dark damaged section could win
+whatever the registration.
 
 ## Cross-check with ZNCC
 

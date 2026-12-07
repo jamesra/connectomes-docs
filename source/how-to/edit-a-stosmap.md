@@ -6,6 +6,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (CreateOrUpdateSectionToSectionMapping, UpdateStosMapWithRegistrationTree, SelectBestRegistrationChain, _pick_best_mean_transform)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (PotentialRegistrationChain, FinalStosMap, SliceToVolume maps)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5), run on copies of the Nornir tutorial volume"
+  - "nornir:nornir-buildmanager release 1.7.37 (26a685f contrasted masked NCC choice; 9044f44 losing rows removed, locked ones kept); tested on prod-1.7.37 with -NumAdjacentSections 2 on a nine-section copy of the tutorial capture, 2026-12-07"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume, 2026-12-06: AddToStosMap refuses section 999 and a 695 <- 696 <- 695 cycle (e00fe34)"
 ---
 
@@ -37,7 +38,7 @@ it on every run. A hand edit is for a one-off change, and the next full `TEMAlig
 | Map | Written by | Read by |
 |---|---|---|
 | `PotentialRegistrationChain` | `AlignSections`, from the section list, on every run | `AssembleStosOverlays` and `SelectBestRegistrationChain` for the brute-force pairs |
-| `FinalStosMap` | `SelectBestRegistrationChain`: for each section, the candidate pair whose difference image is darkest | the refines (`RefineSectionAlignment`), `SliceToVolume`, `ScoreStosGroupQuality`, the `Grid32` VikingXML |
+| `FinalStosMap` | `SelectBestRegistrationChain`: for each section, the candidate pair with the best contrasted, masked correlation (from Nornir 1.7.37; before, the one whose difference image is darkest) | the refines (`RefineSectionAlignment`), `SliceToVolume`, `ScoreStosGroupQuality`, the `Grid32` VikingXML |
 | `SliceToVolume` | `SliceToVolume`, from `FinalStosMap` | `CreateVikingXML` for the volume |
 
 Edit `PotentialRegistrationChain` to offer a new candidate, `FinalStosMap` to change the chain the volume is built
@@ -99,8 +100,10 @@ chain (otherwise mark 512 damaged instead).
    nornir-build RemoveFromStosMap "$VOL" -Name PotentialRegistrationChain -ControlSection 512 -MappedSection 513
    ```
 
-   Leave the old pair in to let Nornir choose: `SelectBestRegistrationChain` keeps the candidate whose difference
-   image (`diff_` in `StosBrute64`) has the lowest mean.
+   Leave the old pair in to let Nornir choose: from Nornir 1.7.37 `SelectBestRegistrationChain` keeps the candidate
+   with the highest contrasted, masked correlation and logs every score (`513: contrasted NCC by control ...; chose
+   511`). In 1.7.36 and earlier it keeps the one whose difference image (`diff_` in `StosBrute64`) has the lowest
+   mean.
 
 2. Register the new pair by brute force, with the settings `AlignSections` uses:
 
@@ -117,8 +120,9 @@ chain (otherwise mark 512 damaged instead).
    ```
 
    `SelectBestRegistrationChain` removes from `FinalStosMap` the pairs that are no longer candidates and adds the
-   chosen one. A pair that is still a candidate but loses is **not** removed, so the section can end up listed under
-   two controls: open `FinalStosMap` afterwards and delete the losing row by hand.
+   chosen one. From Nornir 1.7.37 it also removes a candidate that lost (`Removed 1 FinalStosMap row(s) that lost to
+   ...`), unless that pair's transform is locked. In 1.7.36 and earlier a losing candidate is **not** removed, so the
+   section can end up listed under two controls: open `FinalStosMap` afterwards and delete the losing row by hand.
 
 4. Refine and build the volume, starting after `AlignSections` so the edit is kept:
 
