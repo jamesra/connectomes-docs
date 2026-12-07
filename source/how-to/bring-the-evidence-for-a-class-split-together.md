@@ -136,8 +136,9 @@ cone bipolar types.
 (class-split-evidence-positions)=
 ## RC1's volume positions are stale: what it does to the table
 
-RC1's `VolumeX` and `VolumeY` are currently stale against the 2026-12-03 registration, by up to about 1.1 µm on a
-section ({ref}`RC1 volume positions <rc1-volume-positions-stale>`). Each row reads positions differently:
+RC1's `VolumeX` and `VolumeY` are currently stale against the 2026-12-03 registration, typically by under 1 µm but by
+several µm on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); the jitter checks below use
+1.1 µm, so they bound the typical error, not the worst sections. Each row reads positions differently:
 
 | Evidence | Reads | Effect of about 1 µm |
 |---|---|---|

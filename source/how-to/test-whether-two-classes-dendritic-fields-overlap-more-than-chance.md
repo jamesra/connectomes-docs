@@ -180,12 +180,13 @@ independent, as for `CBb3` and `CBb3n`.
 ## RC1's volume positions are stale: how much it matters
 
 The fields are built from `VolumeX` and `VolumeY`, which on RC1 are currently stale against the 2026-12-03
-registration by up to about 1.1 µm on a section ({ref}`RC1 volume positions <rc1-volume-positions-stale>`). The
+registration, typically by under 1 µm but by several µm on some sections
+({ref}`RC1 volume positions <rc1-volume-positions-stale>`). The
 fields here are 29 to 33 µm across (median diameters of `CBb3n` and `CBb3`), and areas 650 to 850 µm².
 
 To bound the effect, every field outline's corners were moved by a random distance of up to 1.1 µm in a random
-direction, the fields redrawn and the test run again, 20 times (2026-12-07). That overstates the error: a section's
-locations move together, not each on its own.
+direction, the fields redrawn and the test run again, 20 times (2026-12-07). That overstates the typical error (a
+section's locations move together, not each on its own) but not the worst sections, which are off by more.
 
 | Measure | As measured | With corners moved up to 1.1 µm |
 |---|---|---|

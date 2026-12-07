@@ -156,6 +156,8 @@ not need to program.
   held-out partner profiles and relabelling, e.g. CBb3 against CBb3n; evidence for a classification, not the decision.
 - [Compare two cell classes' partner distributions](../how-to/compare-two-cell-classes-partner-distributions.md):
   one permutation test on each cell's whole partner profile, split into outputs, inputs and gap junctions.
+- [Compare ribbon counts per terminal between two classes](../how-to/compare-ribbon-counts-per-terminal-between-two-classes.md):
+  ribbon release sites per axon terminal and per varicosity, cells as samples, beside a trusted pair.
 - [Test whether a class tiles the retina](../how-to/test-whether-a-class-tiles-the-retina.md): nearest-neighbour and
   Voronoi regularity against random placement, and whether two labels form two mosaics or one.
 - [Test whether two cell classes are placed independently](../how-to/test-whether-two-cell-classes-are-placed-independently.md):
@@ -176,5 +178,7 @@ not need to program.
 
 - [Make an analysis reproducible](../how-to/make-an-analysis-reproducible.md): save the rows, dates and versions;
   export to NetworkX or R; compare two dates.
+- [Re-run an analysis after the volume positions are refreshed](../how-to/re-run-an-analysis-after-the-volume-positions-are-refreshed.md):
+  snapshot before and after; which numbers a refresh moves and which it can't.
 - [Cite the data and tools](../reference/cite-the-data-and-tools.md): papers to cite and what to record so your
   numbers can be reproduced.

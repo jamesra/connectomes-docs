@@ -20,7 +20,10 @@ Add a volume only with a citation to a paper that shows its data.
 
 RC1's stored volume positions (`VolumeX`, `VolumeY`, `VolumeShape` in OData and exports) are **stale against the
 2026-12-03 registration**: the last Update Volume Positions run was 2026-11-17/18, before the slice-to-volume
-transforms changed. Every section after 3 is off, by up to about 1.1 µm (checked 2026-12-07). Mosaic positions (`X`,
-`Y`, `MosaicShape`) are correct. Until the positions are refreshed, use mosaic positions for measurements within a
-section, and treat distances across sections from volume positions as accurate to about 1 µm
+transforms changed. Every section after 3 is off. Mapping the stored positions through the current registration (2026-12-07): half of
+the locations of four bipolar classes are off by 0.6 µm or less, one in ten by more than 3 µm and one in a hundred by
+more than 6 µm; whole sections differ (section 222: median 2.3 µm; sections 108, 349 and 371: about 1.6 µm). Mosaic
+positions (`X`, `Y`, `MosaicShape`) are correct. Until the positions are refreshed, use mosaic positions for
+measurements within a section, and check the sections an analysis depends on before trusting distances across
+sections from volume positions
 ([Check that an annotated volume's positions are in one frame](../how-to/check-that-an-annotated-volumes-positions-are-in-one-frame.md)).
