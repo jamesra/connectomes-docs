@@ -22,8 +22,9 @@ sources:
 Every setting in Viking's **Edit → Viewer Preferences** and **Edit → Annotation Preferences** windows: its default,
 its range and what it changes.
 
-Both windows change only how Viking draws and loads on your computer. None of these settings changes the tissue
-images or the stored {term}`annotation`s, and other annotators don't see your choices. They are saved for your
+Both windows change how Viking draws, loads and draws new shapes on your computer. None of these settings changes the
+tissue images or annotations already saved; the pen and segmentation settings shape the outlines you save from then on.
+Other annotators don't see your choices. They are saved for your
 Windows account and kept when Viking updates.
 
 The defaults below are what a new Viking install starts with. From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)), **Reset to Defaults** gives the

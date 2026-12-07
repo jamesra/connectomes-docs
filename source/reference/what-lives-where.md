@@ -257,6 +257,10 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Add a Viking user setting | [Add a Viking user setting or preference end to end](../how-to/add-a-viking-user-setting-or-preference.md) | new |
+| Write a Viking client unit test | [Write a Viking client unit test](../how-to/write-a-viking-client-unit-test.md) | new |
+| Size a new compute host | [Size a new compute host](../how-to/size-a-new-compute-host.md) | new; some figures not measured |
+| Segmentation server error messages | [Segmentation server error messages](../reference/segmentation-server-error-messages.md) | new |
 | Ribbon clusters and loops | [Mark ribbon clusters and loops](../how-to/mark-ribbon-clusters-and-loops.md) | new; parent rule and Loop wait on the lab lead |
 | Empty the correction service's cache | [Empty the section-correction service's transform cache](../how-to/empty-the-section-correction-services-transform-cache.md) | new; untested |
 | Tell users about a change | [Tell users about a change](../how-to/tell-users-about-a-change.md) | new |

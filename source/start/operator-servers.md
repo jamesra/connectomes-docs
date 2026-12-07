@@ -96,6 +96,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Train a segmentation model](../how-to/train-a-segmentation-model.md): fine-tune on a training set.
 - [Review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md): check a model's
   output.
+- [Segmentation server error messages](../reference/segmentation-server-error-messages.md): what Viking shows when
+  a segment request fails, and the fix.
 
 ## Back up and restore data
 
@@ -124,3 +126,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   error to the server log line.
 - [Capacity of the services](../reference/capacity-of-the-services.md): GPU memory per model, database growth, log
   growth.
+- [Size a new compute host](../how-to/size-a-new-compute-host.md): GPU, memory and disk for models, Nornir and
+  training together.

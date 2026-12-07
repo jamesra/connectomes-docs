@@ -67,6 +67,10 @@ For people who change Nornir, Viking or the servers, and for agents working in t
   one table for the key and its help line.
 - [Viking client test projects on each branch](../reference/viking-client-test-projects-on-each-branch.md): target
   frameworks, categories and filters.
+- [Add a Viking user setting or preference end to end](../how-to/add-a-viking-user-setting-or-preference.md): one
+  default for install, Reset and the tests.
+- [Write a Viking client unit test](../how-to/write-a-viking-client-unit-test.md): shared statics, temp folders, fakes,
+  categories.
 
 ## Change the Identity server
 
