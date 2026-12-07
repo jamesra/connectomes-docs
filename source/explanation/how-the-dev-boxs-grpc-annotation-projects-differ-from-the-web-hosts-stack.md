@@ -35,7 +35,7 @@ annotation database: traced cells, synapses and links. What differs is everythin
 | Certificate | The image's self-signed one (no files under `D:\Docker\Certs` for it) | The shared `viking-certs` certificate |
 | Settings | `D:\Docker\Builds\GrpcAnnotationService\<VOL>.env`, all keys in one file, plus `Run\_host\host.env` | `Run/viking-annotation/viking-annotation.run.env`, `host.env`, and the secret in `Run/_host/secrets/secrets.env` |
 | Token issuer | The working Identity (`https://identity.codepharm.net:5001/`), from the env file | `VIKING_IDENTITY_URL` in `host.env`, default `https://identity.<domain>/` |
-| Image | `viking-annotation:latest`, built on the dev box from the checkout as it is | Built on the host the same way, or a pinned `ghcr.io/jamesra/viking-annotation:<tag>` (`VIKING_ANNOTATION_IMAGE`) |
+| Image | `viking-annotation:latest`, built on the dev box from the checkout as it is | Built on the host the same way; the image is not published on GHCR |
 | Health check | `Deploy-AnnotationGrpc.ps1 -Status` | `stack.ps1 viking-annotation status` |
 | Who uses it | VikingAU: remaps and headless position refreshes | Meant for the gRPC Viking client, which is not released; nobody today |
 

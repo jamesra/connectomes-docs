@@ -207,8 +207,7 @@ port at all.
    stack.ps1 <stack> build -Target <new> -Sync
    ```
 
-   If the run env names a published image (`VIKING_ANNOTATION_IMAGE` or `VIKING_CORRECTIONS_IMAGE`), use
-   `stack.ps1 <stack> pull -Target <new>` instead; the host must be logged in to GHCR.
+   The annotation and corrections images are not published on GHCR, so each host builds them from its checkout.
 2. Start it:
 
    ```powershell

@@ -39,7 +39,7 @@ What changes is everything around them:
 | TLS certificate | Its own renewer and certificate volume | The shared `viking-certs` certificate ([Move a dev box service to viking-certs](../how-to/move-a-dev-box-service-to-viking-certs.md)) |
 | Key ring folder | The checkout's `Servers/IdentityServer/DataProtectionKeys` | `Data/viking-identity/DataProtectionKeys` |
 | Settings and secrets | Env files and `D:\Docker\mounted-configs\IdentityServer` | `Run/viking-identity/viking-identity.run.env`, the host `secrets.env`, `secrets.json` and `Duende_License.key` in the stack's secrets folder |
-| How it is updated | Built from the dev box's live checkout | `stack.ps1 viking-identity rebuild` or a published image ([Deploy and update stacks](../how-to/deploy-and-update-stacks.md)) |
+| How it is updated | Built from the dev box's live checkout | `stack.ps1 viking-identity rebuild`, built on the host from its checkout; the image is not published ([Deploy and update stacks](../how-to/deploy-and-update-stacks.md)) |
 
 The settings and secrets are a copy; the address, the certificate and the key ring are what make the move more
 than a redeploy.

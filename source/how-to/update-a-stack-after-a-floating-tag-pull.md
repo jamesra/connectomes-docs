@@ -38,7 +38,8 @@ a bash shell on the web host or compute host ([Ports and remote access](../refer
 |---|---|---|---|
 | `viking-proxy` | `nginx:${PROXY_NGINX_TAG:-stable}` | Always, unless the run env sets a fixed `PROXY_NGINX_TAG` | `stack.ps1 viking-proxy pull` |
 | `viking-docs` | `nginx:${DOCS_NGINX_TAG:-stable}` (its `alpine/git` side container is pinned) | Unless `DOCS_NGINX_TAG` is fixed | `stack.ps1 viking-docs pull` |
-| `viking-annotation`, `viking-corrections`, `viking-identity`, `viking-certs`, `viking-segmentation` | `<stack>:latest` built on the host by default; `ghcr.io/jamesra/...:latest` when the run env's image variable names it | Only with a `ghcr.io/...:latest` image variable (or `-Images ghcr`) | `stack.ps1 <stack> pull`. A host-built image moves with `rebuild` instead: [Deploy and update stacks](deploy-and-update-stacks.md). |
+| `viking-annotation`, `viking-corrections`, `viking-identity`, `viking-certs` | `<stack>:latest`, built on the host (these images are not published on GHCR) | Never | `rebuild`: [Deploy and update stacks](deploy-and-update-stacks.md) |
+| `viking-segmentation` | `<stack>:latest` built on the host by default; `ghcr.io/jamesra/viking-segmentation-server:latest` when the run env's image variable names it | Only with a `ghcr.io/...:latest` image variable | `stack.ps1 <stack> pull`. A host-built image moves with `rebuild` instead. |
 | `nornir-build` (compute host) | `nornir:cupy`, `nornir:prod` | Always: `docker-pull.ps1` re-tags the newest release | `stack.ps1 nornir-build pull`, then `rebuild` (step 4) |
 
 The image variables per stack are listed in [Roll back an image](roll-back-an-image.md), step 2.

@@ -149,8 +149,8 @@ Users stay signed in only if everything that ties tokens and cookies together mo
 
    Copy any line the new host lacks or has differently. A different `VIKING_IDENTITY_URL` makes the new copy issue
    tokens no client accepts.
-2. The build. If the run env sets `VIKING_IDENTITY_IMAGE`, the new host pulls that same tag in step 7. Otherwise
-   compare the checkouts the image is built from:
+2. The build. The Identity image is not published on GHCR; each host builds it from its own Viking checkout.
+   Compare the two checkouts:
 
    ```bash
    ssh <old-ssh> "git -C /srv/src/Viking rev-parse --short HEAD"
@@ -192,8 +192,7 @@ window. Don't start the new copy until both fingerprints match.
 stack.ps1 viking-identity build -Target <new>
 ```
 
-With `VIKING_IDENTITY_IMAGE` set, run `stack.ps1 viking-identity pull -Target <new>` instead. Leave out `-Sync`
-unless step 4.2 found the old copy at the head of `dev`.
+Leave out `-Sync` unless step 4.2 found the old copy at the head of `dev`.
 
 ## 7. In the window: copy the key ring and start the new copy
 

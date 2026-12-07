@@ -111,6 +111,9 @@ warns about each mismatch and exits 1. Run it before you deploy a release, and a
 
 - **Viking and segmentation stacks:** set the stack's image variable in its run env to the pinned tag, then pull
   and recreate. The variable for each stack and the exact commands: [Roll back an image, step 2](roll-back-an-image.md).
+  GHCR holds only the segmentation image of these today. The Identity, annotation, corrections and certificate
+  images are not published, and their stacks are built on the host; a pin for one of them works only after you push
+  it in steps 1 to 3.
 - **Nornir build appliance:** `-Sync` brings the host's Nornir checkout, and its `VERSION`, to what you pushed. Then,
   on the compute host:
 

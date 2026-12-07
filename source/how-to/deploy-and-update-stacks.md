@@ -47,11 +47,15 @@ option and action: [stack.ps1 commands](../reference/stack-commands.md). First-t
 
 ## Use published images instead of building
 
-On a host that pulls from GHCR (it needs `docker login ghcr.io`, see
-[Accounts and tokens](accounts-and-tokens.md)):
+Only the segmentation server and the Nornir images are published on GHCR. The Identity, annotation, corrections
+and certificate images are not: those stacks are built on the host from its checkout, whatever `-Images` says.
+
+For the segmentation stack, set `VIKING_SEGMENTATION_IMAGE` in its run env to a `ghcr.io/...` tag
+([Roll back an image](roll-back-an-image.md), step 2). The host needs `docker login ghcr.io`
+([Accounts and tokens](accounts-and-tokens.md)). Then:
 
 ```powershell
-stack.ps1 all up -Target web -Sync -Images ghcr
+stack.ps1 viking-segmentation up -Target compute -Sync -Images ghcr
 ```
 
 `-Images ghcr` pulls before `up`. Use `up`, not `rebuild`: `rebuild` builds again after the pull.

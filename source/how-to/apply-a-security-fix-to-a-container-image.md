@@ -54,8 +54,8 @@ Which way depends on how the stack gets its image:
 | Image | Stacks | Get the fixed image |
 |---|---|---|
 | Upstream image on a floating tag (`nginx:stable`) | `viking-proxy`, `viking-docs` | `stack.ps1 viking-proxy pull -Target web` (and `viking-docs`) |
-| Built on the host from a Dockerfile | `viking-certs`, and the Viking stacks a host builds (the default, `-Images build`) | `stack.ps1 <stack> rebuild -Target <host>`: it builds with `--pull`, so the base image is fetched again, and recreates the container (skip step 4) |
-| Published on GHCR | Hosts started with `-Images ghcr`, or a run env naming `ghcr.io/...` | A maintainer builds and publishes a new image ([Publish and pin a release image set](publish-and-pin-a-release-image-set.md)), then the host pulls it in step 4 |
+| Built on the host from a Dockerfile | `viking-identity`, `viking-annotation`, `viking-corrections` and `viking-certs` (their images are not published, so these are built on the host even with `-Images ghcr`), and any Viking stack on a host using the default `-Images build` | `stack.ps1 <stack> rebuild -Target <host>`: it builds with `--pull`, so the base image is fetched again, and recreates the container (skip step 4) |
+| Published on GHCR | `viking-segmentation` and the Nornir images, on hosts started with `-Images ghcr` or with a run env naming `ghcr.io/...` | A maintainer builds and publishes a new image ([Publish and pin a release image set](publish-and-pin-a-release-image-set.md)), then the host pulls it in step 4 |
 | The working Identity on the dev box | `identityserver-identity-all-services-1` | Deploy as in [Update the Identity server safely](update-the-identity-server-safely.md): its build runs with `--pull`, so the base image is fetched again (check the new image's `org.opencontainers.image.revision` label to see which Viking commit it holds) |
 
 Before switching, check that the new image holds the fix. On the host, for a pulled tag:

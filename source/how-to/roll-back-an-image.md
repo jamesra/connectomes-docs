@@ -52,15 +52,19 @@ newer one has migrated. Back up the Identity databases before the update
 ## 2. Roll back a published image (GHCR)
 
 For a stack that runs a published image (`-Images ghcr`, or an image variable in its run env set to `ghcr.io/...`).
+Of the Viking stacks, only `viking-segmentation` has a published image on GHCR. The Identity, annotation, corrections
+and certificate images are not published: those stacks are built on the host, so roll them back with step 3.
 
-1. Find the tag to return to. A Viking or segmentation image is published as `:latest` and as the first 8
+1. Find the tag to return to. The segmentation image is published as `:latest` and as the first 8
    characters of its build commit (`nornir-docker/docker-push.ps1`). Check the tag exists:
 
    ```bash
    docker buildx imagetools inspect ghcr.io/jamesra/viking-segmentation-server:<tag>
    ```
 
-2. On the host, pin that tag in the stack's run env (`Run/<stack>/<stack>.run.env`):
+2. On the host, pin that tag in the stack's run env (`Run/<stack>/<stack>.run.env`). The variables for the four
+   unpublished images work the same way, but only after a maintainer publishes them
+   ([Publish and pin a release image set](publish-and-pin-a-release-image-set.md)):
 
    | Stack | Variable |
    |---|---|

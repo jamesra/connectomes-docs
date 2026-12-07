@@ -75,7 +75,7 @@ the build you want anyway, recreating changes nothing you'll miss.
 
 | Where the build came from | Rollback after "No such image" |
 |---|---|
-| Published to GHCR (Viking and segmentation images carry `:latest` and the first 8 characters of their commit, from `docker-push.ps1`) | Pull that tag or its digest again: [Roll back an image](../how-to/roll-back-an-image.md), step 2. |
+| Published to GHCR (the segmentation image carries `:latest` and the first 8 characters of its commit, from `docker-push.ps1`; the Identity, annotation, corrections and certificate images are not published) | Pull that tag or its digest again: [Roll back an image](../how-to/roll-back-an-image.md), step 2. |
 | A pinned release | The digest in `release/images.psd1`: [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md). |
 | Built on the host only (most dev box images, and every image with an empty revision label) | Revert the code and rebuild ([Roll back an image](../how-to/roll-back-an-image.md), step 3, durable path). The rebuild has the same code but not the same bytes: builds run with `--pull`, so the base image may be newer. |
 | A public image on a floating tag (`nginx:1.30-alpine`, `eclipse-mosquitto:2`) | The tag has moved on; the old one exists only by digest, if `RepoDigests` was noted. Pull `<repository>@sha256:<digest>`. |
