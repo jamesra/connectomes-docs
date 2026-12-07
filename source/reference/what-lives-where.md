@@ -257,6 +257,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Which build each service container runs | [Find which build each service container runs](../how-to/find-which-build-each-service-container-runs.md) | new |
+| How a schema step reaches each volume | [How one schema step travels from a commit to each volume](../explanation/how-one-schema-step-travels-from-a-commit-to-each-volume.md) | new |
 | Run the Nornir test suites | [Run the Nornir test suites](../how-to/run-the-nornir-test-suites.md) | new |
 | Profile and debug GPU stages | [Profile and debug GPU (CuPy) stages](../how-to/profile-and-debug-gpu-stages.md) | new |
 | Peri GJ Adherens or Adherens | [Choose Peri GJ Adherens or Adherens](../how-to/choose-peri-gj-adherens-or-adherens.md) | new |

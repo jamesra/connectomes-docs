@@ -8,7 +8,7 @@ sources:
   - "Viking:Servers/GrpcAnnotationService/Services/StructureService.cs (DeepDeleteStructure, MergeStructures; no version check at start)"
   - "Viking:Servers/ConnectomeODataV4/ConnectomeODataV4.csproj (EF6, ConnectomeDataModel project)"
   - Viking:Servers/ConnectomeDataModel/ConnectomeDataModel.edmx
-  - "Viking-Net4.8:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql (an older copy; ends at a lower step)"
+  - "Viking-Net4.8:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql (from a08889fb4 only a pointer to the dev script)"
   - "Read-only checks on the dev box, 2026-12-06: both queries below against the test stack's AnnotationTest database; the PowerShell command against origin/dev"
 ---
 
@@ -54,7 +54,7 @@ shows only when a request needs it.
 |---|---|---|---|---|
 | gRPC annotation service (VikingAU, the gRPC Viking client) | Viking `dev` | EF Core (`ConnectomeDataModelCore`), kept equal to the script by `SchemaDriftTests` | The highest step in Viking `dev`'s script | The call fails with status `Unknown`; the service log has the SQL message (table below) |
 | OData (`ConnectomeODataV4`, on the IIS host) | Viking `dev` | EF6 database-first (`ConnectomeDataModel.edmx`) | The current schema, like the gRPC service | The query answers HTTP 500 |
-| WCF annotation server (the released Viking) | Viking `Net4.8` | Its own copy of the model | Not the reference | Compare with Viking `dev` anyway: the Net4.8 copy of the script ends at an older step |
+| WCF annotation server (the released Viking) | Viking `Net4.8` | Its own copy of the model | Not the reference | Compare with Viking `dev`: the Net4.8 file is only a pointer to it (from a08889fb4) |
 
 ## 1. Find the step the servers expect
 
@@ -66,8 +66,8 @@ git -C D:\src\git\Viking fetch origin dev
 (git -C D:\src\git\Viking show origin/dev:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql | Select-String -Pattern 'DBVersionID\s*=\s*(\d+)' -AllMatches).Matches | ForEach-Object { [int]$_.Groups[1].Value } | Measure-Object -Maximum | Select-Object -ExpandProperty Maximum
 ```
 
-It prints one number, the **expected** step. Use Viking `dev`, not the `Net4.8` checkout: its copy of the script
-is older.
+It prints one number, the **expected** step. Use Viking `dev`: the `Net4.8` file is only a pointer
+to it.
 
 ## 2. Ask the database owner for the database's step
 

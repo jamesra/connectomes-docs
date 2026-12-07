@@ -34,6 +34,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   start order, what to tell people.
 - [Tell users about a change](../how-to/tell-users-about-a-change.md): the channel and the notice for releases,
   sign-outs, outages and retired volumes.
+- [Find which build each service container runs](../how-to/find-which-build-each-service-container-runs.md): tag
+  compared with the running image, the registry and the pinned release, read-only.
 
 ## IIS host
 
@@ -72,6 +74,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   where annotators' hotkeys come from and when clients refresh.
 - [Check a volume's annotation schema version before publishing it](../how-to/check-a-volumes-annotation-schema-version-before-publishing-it.md):
   the read-only DBVersion comparison; James deploys missing steps.
+- [How one schema step travels from a commit to each volume](../explanation/how-one-schema-step-travels-from-a-commit-to-each-volume.md):
+  who applies it, which servers must be rebuilt, in what order.
 
 ## Identity, users and certificates
 
