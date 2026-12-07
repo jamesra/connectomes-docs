@@ -257,6 +257,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Recognise organelles | [Recognise organelles in the tissue](../explanation/recognise-organelles.md) | new |
+| Hide and show structure types | [Hide and show structure types](../how-to/hide-and-show-structure-types.md) | new |
 | Operate the training container and the galleries | [Operate the training container and the galleries](../how-to/operate-the-training-container-and-the-galleries.md) | new; from Sam2Trainer README "Run / Dev Container" and "Gallery hostnames" |
 | Watch a training run's health | [Watch a training run's health](../how-to/watch-a-training-runs-health.md) | new |
 | Check a restored registration reached the server | [Check that a restored registration reached the server](../how-to/check-that-a-restored-registration-reached-the-server.md) | new |

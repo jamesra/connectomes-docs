@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (keys and default shapes: V multivesicular body open curve, M Mitochondria curved polygon, Ctrl+D Dense Core Vesicle circle, I Cilium open curve, E Endocytosis, J Caveola, N Nucleolus, O Bubbles and Swirls circle; StartVaricosity action with no key; Ctrl+Shift+M Toggle Marker Tag, Study Specific Marker)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (keys and default shapes: V multivesicular body circle (open curve before f5c4f5514 and in RC1's fallback file), M Mitochondria curved polygon, Ctrl+D Dense Core Vesicle circle, I Cilium circle (likewise), E Endocytosis, J Caveola, N Nucleolus, O Bubbles and Swirls circle; StartVaricosity action with no key; Ctrl+Shift+M Toggle Marker Tag, Study Specific Marker)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/ParentStructureRule.cs (allowed parent types)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/Extensions.cs (an action with no AnnotationType places a circle)"
   - "Viking:AnnotationVizLibODataClient/ODataNeuronFactory.cs (network edges come only from structure links)"
@@ -12,7 +12,8 @@ sources:
 # Mark organelles and markers
 
 How to annotate an organelle (multivesicular body, Golgi, mitochondrion, dense-core vesicle, cilium and the like) or
-a marker type in a cell, which parent to give it, and what RC1 does and does not settle.
+a marker type in a cell, which parent to give it, and what RC1 does and does not settle. What five of them look like
+in the tissue: [Recognise organelles in the tissue](../explanation/recognise-organelles.md).
 
 Why it matters: an organelle is a child {term}`structure` of the cell it lies in, not a connection. Marked under the
 right cell and left unlinked, it shows in that cell's **Child Structures** tab, in OData queries and in exports as a
@@ -64,9 +65,9 @@ of these types have none.
 
 | Type (ID) | Key, shape it starts | Parent | In RC1 |
 | --- | --- | --- | --- |
-| multivesicular body (225) | **V**, line | Cell | Common; circles under the cell. |
+| multivesicular body (225) | **V**, circle (on RC1: line, {ref}`RC1's keys <rc1-keys>`) | Cell | Common; circles under the cell. |
 | Dense Core Vesicle (264) | **Ctrl+D**, circle | Cell | Common. Note: added in 2020 as "a new child type across our volumes". |
-| Cilium (183) | **I**, line | Cell | Common; circles on several sections. |
+| Cilium (183) | **I**, circle (on RC1: line) | Cell | Common; circles on several sections. |
 | Basal Body (270) | none | Cell | A few. |
 | Rootlet (255) | none | Cell | None. |
 | Endocytosis (220) | **E**, circle | Cell | Common. |
@@ -104,9 +105,9 @@ If your study wants start and end markers along a process, ask your lab lead how
 - **Marker (234)**: RC1 note "Non-biological locations". No parent; Viking saves it at once.
 - **Depth (233)**: RC1 note "Marker used to measure depth. Place the first marker at one point of interest. Place
   second at second point of interest." No parent.
-- **INL-IPL Boundary (224)** and **IPL-GCL Boundary (235)**: the layer borders, **Ctrl+I** and **Ctrl+Shift+I**; see
+- **INL-IPL Boundary (224)** and **IPL-GCL Boundary (235)**: the layer borders, **Ctrl+I** and **Ctrl+Shift+I** (on RC1: no key for IPL-GCL); see
   [Place cells by depth in the retina](place-cells-by-depth-in-the-retina.md).
-- **Study Specific Marker**: a tag on a location, not a structure (**Ctrl+Shift+M**, **Toggle Marker Tag**). What it
+- **Study Specific Marker**: a tag on a location, not a structure (**Ctrl+Shift+M**, **Toggle Marker Tag**; on RC1: no key). What it
   marks is up to each study: ask your lab lead.
 
 ## Which analyses use them

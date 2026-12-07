@@ -55,12 +55,8 @@ unlinked synapse) is a gap in the circuit someone will analyse.
 
 ## Hide a type in the view
 
-Each type in the **Structure Types** tab has an eye at the right edge. Click it to hide every annotation of that type
-from the section view; Viking also stops picking them with the mouse. Clicking a parent type's eye hides or shows all
-its child types too; a half-filled eye means some children are hidden. Click again to show them.
-
-This only changes your view, for this session: nothing is saved to the server, and the types return when Viking
-restarts.
+Each type in the **Structure Types** tab has an eye at the right edge; click it to hide or show that type and its
+child types in your view, for this session. Details: [Hide and show structure types](hide-and-show-structure-types.md).
 
 ## Troubleshooting
 

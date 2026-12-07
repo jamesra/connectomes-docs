@@ -48,6 +48,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [How automatic segmentation works](../explanation/automatic-segmentation.md): what the proposals are and how far
   to trust them.
 - [Glossary](../reference/glossary.md): terms used in Viking.
+- [Recognise organelles in the tissue](../explanation/recognise-organelles.md): multivesicular bodies, dense-core
+  vesicles, cilia, caveolae and coated pits.
 
 ## Set up your workstation
 
@@ -69,6 +71,7 @@ For people who trace cells, synapses and gap junctions in Viking.
   neighbours or contrast.
 - [Make figures from a volume](../how-to/capture-images-and-frames.md): save images with a scale bar for a paper or
   talk.
+- [Hide and show structure types](../how-to/hide-and-show-structure-types.md): the eye in the Structure Types tab.
 
 ## When a section looks wrong
 

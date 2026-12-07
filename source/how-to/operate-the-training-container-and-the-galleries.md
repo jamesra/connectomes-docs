@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - "Sam2Trainer:docker/compose.cursor-dev.yaml (services cursor-dev, annotation-gallery-tem, annotation-gallery-sem, gallery-router, annotation-gallery-certbot-renewer; ports; restart policies; required settings)"
-  - "Sam2Trainer:docker/run-cursor-dev.ps1 (compose run --rm cursor-dev)"
+  - "Sam2Trainer:docker/run-cursor-dev.ps1 (compose up -d cursor-dev, c274bda)"
   - "Sam2Trainer:docker/docker-build.ps1 (build, then up -d cursor-dev, the galleries and gallery-router)"
   - "Sam2Trainer:docker/sam2-modality.ps1 (one modality at a time, replace prompt, active.conf and router reload, error messages)"
   - "Sam2Trainer:docker/gallery-router/gallery.conf (names, redirect, upstreams)"
@@ -117,16 +117,16 @@ Pause the run first ([Run training and serving on one GPU safely](run-training-a
 A rebuild that changes nothing leaves the container running.
 ```
 
-For a short interactive session (tests, a quick evaluation), `run-cursor-dev.ps1` starts a one-off container
-instead:
+To start only the training container (no galleries, no image build), use `run-cursor-dev.ps1`:
 
 ```powershell
 & D:\src\git\Sam2Trainer\docker\run-cursor-dev.ps1 -Modality TEM
 ```
 
-It opens a shell in a container named `sam2-trainer-cursor-dev-run-<id>`, which is removed when you leave the
-shell. It is started with `docker compose run`, which does not publish the service's ports, so TensorBoard is not
-on host port 8060 (from the Compose documentation; not tried). Don't start a long run in it.
+From Sam2Trainer c274bda it starts the same lasting `sam2-trainer-cursor-dev-1` (`docker compose up -d`, TensorBoard
+on host port 8060), and leaves a running trainer of that modality alone. Open a shell with
+`docker exec -it sam2-trainer-cursor-dev-1 bash`. Before c274bda it started a throwaway `run --rm` container without
+port 8060; update your checkout.
 
 ## Switch the trainer between TEM and SEM
 
@@ -184,5 +184,5 @@ Stopping a gallery changes no training data, review list or annotation.
 | `set GALLERY_SESSION_SECRET ...`, `set VIKING_IDENTITY_URL ...` or `copy VIKING_GALLERY_TEM_CLIENT_SECRET from the Identity host secrets.env ...` when Compose starts | A required setting is missing from the shared `.env` or `host.env`. | Add it ([Accounts and tokens](accounts-and-tokens.md)); never commit it. |
 | A gallery name answers `502 Bad Gateway` | That gallery container is down or restarting. | **Check them**; start it. |
 | All gallery names fail; 8081 and 8082 answer | `gallery-router` is down, or it cannot load its certificate. | `docker logs --tail 50 gallery-router`; certificate errors: [Move a workstation service to viking-certs](move-a-workstation-service-to-viking-certs.md), **Troubleshooting**. |
-| `http://127.0.0.1:8060` does not answer | The training container is stopped, or it is a one-off `run-cursor-dev.ps1` container. | Start it with `docker-build.ps1`. |
+| `http://127.0.0.1:8060` does not answer | The training container is stopped, or it was started by `run-cursor-dev.ps1` before Sam2Trainer c274bda. | Start it with `docker-build.ps1`, or `run-cursor-dev.ps1` from an updated checkout. |
 | `gallery.<domain>` opens the wrong modality | The redirect follows the modality the trainer was last started with. | Use `tem.gallery.<domain>` or `sem.gallery.<domain>` directly. |

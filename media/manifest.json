@@ -3703,6 +3703,304 @@
       "data": "RC1 public OData, every cell labelled GAC Aii, their child Structures and Locations, NetworkLinks(IDs=[...],Hops=0); cells labelled CBa2; INL-IPL and IPL-GCL Boundary markers; 2026-12-06 (python class_contacts.py --label \"GAC Aii\" --partner CBa2 --figure)",
       "alt": "Two panels side by side. In each, IPL depth runs down the page from 0 (INL border, top) to 1 (GCL border, bottom); the horizontal axis is the share of contacts per depth bin. Left panel, CBa2 to GAC Aii, ribbon synapse: a grey area, every AII postsynapse linked or not, is low through the outer and middle IPL and peaks at about 0.85 to 0.95; a blue line with circles, the 18 contacts with CBa2, lies between about 0.15 and 0.55 and is zero below 0.6. Right panel, GAC Aii to CBa2, conventional: the grey area, every AII conventional synapse, peaks at about 0.3 and is near zero below 0.5; the blue line, 37 contacts with CBa2, follows it with a peak at about 0.3. Legends under each panel name the two profiles.",
       "release_tag": "media-2026-12-07o"
+    },
+    "organelle-gallery/multivesicular-body-tissue.jpg": {
+      "script": "media/scripts/organelle_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0245/TEM/Quantized/Tileset/001/Raw8_X171_Y154.png",
+          "sha256": "d8b229e2fc8e97dd756ec33b0e0fc6c141fb3eb96996c29a8454c9f14726e94e"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0245/TEM/Quantized/Tileset/001/Raw8_X172_Y154.png",
+          "sha256": "30cbe667a17bd64ab4f2656dd06d3455e8ba901f9b4b1dfd0ff9712ae6901bd1"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0245/TEM/Quantized/Tileset/001/Raw8_X171_Y155.png",
+          "sha256": "1e612d83949995fbbb5cf6dee24ea67a9867b46435f0af079a30e5aa329e74c2"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0245/TEM/Quantized/Tileset/001/Raw8_X172_Y155.png",
+          "sha256": "62a2d9b18ddf076b464d9fef87153872b8b9c971c85b9efe13ca9d4f3b045d5d"
+        }
+      ],
+      "output_sha256": "597717954d089a9d2f4a59544f73a530dc384dddc9d821d0e38856b59a0f4748",
+      "data": "RC1 public tiles (full-resolution Tileset) and RC1 OData, read 2026-12-06; multivesicular body 45513, location 665349, section 245, mosaic X 88205.5 Y 79351.0, radius 100.3 px, view downsample 0.6",
+      "alt": "Electron micrograph, RC1 section 245, in a ganglion cell: a round body about 0.4 micrometres across, bounded by a single membrane and filled with small round vesicles, beside a long band of membranes.",
+      "release_tag": "media-2026-12-07r"
+    },
+    "organelle-gallery/multivesicular-body-marked.jpg": {
+      "script": "media/scripts/organelle_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0245/TEM/Quantized/Tileset/001/Raw8_X171_Y154.png",
+          "sha256": "d8b229e2fc8e97dd756ec33b0e0fc6c141fb3eb96996c29a8454c9f14726e94e"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0245/TEM/Quantized/Tileset/001/Raw8_X172_Y154.png",
+          "sha256": "30cbe667a17bd64ab4f2656dd06d3455e8ba901f9b4b1dfd0ff9712ae6901bd1"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0245/TEM/Quantized/Tileset/001/Raw8_X171_Y155.png",
+          "sha256": "1e612d83949995fbbb5cf6dee24ea67a9867b46435f0af079a30e5aa329e74c2"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0245/TEM/Quantized/Tileset/001/Raw8_X172_Y155.png",
+          "sha256": "62a2d9b18ddf076b464d9fef87153872b8b9c971c85b9efe13ca9d4f3b045d5d"
+        }
+      ],
+      "output_sha256": "48b39d73ca94c4b8d565b3485818fb18877bcb842f8a31a2b4a14eaede384536",
+      "data": "RC1 public tiles (full-resolution Tileset) and RC1 OData, read 2026-12-06; multivesicular body 45513, location 665349, section 245, mosaic X 88205.5 Y 79351.0, radius 100.3 px, view downsample 0.6",
+      "alt": "The same view with the annotator's circle for multivesicular body 45513 drawn round the body.",
+      "release_tag": "media-2026-12-07r"
+    },
+    "organelle-gallery/dense-core-vesicle-tissue.jpg": {
+      "script": "media/scripts/organelle_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X041_Y089.png",
+          "sha256": "b0fb04c7abcdecdfc84d7fb3fefba7805accc4cc4b633751c78947008753cc0d"
+        }
+      ],
+      "output_sha256": "bfa678bbdb41ab6edf584b91d355f7143f484d8b96a734ba619da2e60bf7b5a8",
+      "data": "RC1 public tiles (full-resolution Tileset) and RC1 OData, read 2026-12-06; Dense Core Vesicle 164992, location 1414692, section 238, mosaic X 21140.3 Y 45869.4, radius 29.9 px, view downsample 0.4",
+      "alt": "Electron micrograph, RC1 section 238, in an AII amacrine cell process: one round vesicle about 130 nanometres across with a very dark core, larger than the clear vesicles near it.",
+      "release_tag": "media-2026-12-07r"
+    },
+    "organelle-gallery/dense-core-vesicle-marked.jpg": {
+      "script": "media/scripts/organelle_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X041_Y089.png",
+          "sha256": "b0fb04c7abcdecdfc84d7fb3fefba7805accc4cc4b633751c78947008753cc0d"
+        }
+      ],
+      "output_sha256": "bfecd21a717d9a4e6e3a0351aeb4998822fbd4df840f31371d20a4b42bfae969",
+      "data": "RC1 public tiles (full-resolution Tileset) and RC1 OData, read 2026-12-06; Dense Core Vesicle 164992, location 1414692, section 238, mosaic X 21140.3 Y 45869.4, radius 29.9 px, view downsample 0.4",
+      "alt": "The same view with the annotator's circle for dense core vesicle 164992 drawn on the dark vesicle.",
+      "release_tag": "media-2026-12-07r"
+    },
+    "organelle-gallery/cilium-tissue.jpg": {
+      "script": "media/scripts/organelle_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0060/TEM/Quantized/Tileset/001/Raw8_X054_Y174.png",
+          "sha256": "1bb81349a7c008ed663860ce6cd33b94a280917e328e6a3e49f3dc2b32cfb908"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0060/TEM/Quantized/Tileset/001/Raw8_X054_Y175.png",
+          "sha256": "cf284dd6a63d213ccdbb8b045462401f1801841ef957346d39188ea601c8800b"
+        }
+      ],
+      "output_sha256": "d2501abfa3dcf14e3dffc7e0a649d8a6b44b06b036b2b6a2233c0a2fdc9a222a",
+      "data": "RC1 public tiles (full-resolution Tileset) and RC1 OData, read 2026-12-06; Cilium 173157, location 1465300, section 60, mosaic X 27830.2 Y 89469.6, radius 58.8 px, view downsample 0.5",
+      "alt": "Electron micrograph, RC1 section 60, in an amacrine cell: a cilium cut across, a round profile about 250 nanometres across with a dark rim, sitting in a pale pocket of the cell.",
+      "release_tag": "media-2026-12-07r"
+    },
+    "organelle-gallery/cilium-marked.jpg": {
+      "script": "media/scripts/organelle_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0060/TEM/Quantized/Tileset/001/Raw8_X054_Y174.png",
+          "sha256": "1bb81349a7c008ed663860ce6cd33b94a280917e328e6a3e49f3dc2b32cfb908"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0060/TEM/Quantized/Tileset/001/Raw8_X054_Y175.png",
+          "sha256": "cf284dd6a63d213ccdbb8b045462401f1801841ef957346d39188ea601c8800b"
+        }
+      ],
+      "output_sha256": "78a7eafe253377db2482b1d5eff56cb508b0ace8ab2a3cd76bfa03e1f296dcb3",
+      "data": "RC1 public tiles (full-resolution Tileset) and RC1 OData, read 2026-12-06; Cilium 173157, location 1465300, section 60, mosaic X 27830.2 Y 89469.6, radius 58.8 px, view downsample 0.5",
+      "alt": "The same view with the annotator's circle for cilium 173157 drawn round the cross-section.",
+      "release_tag": "media-2026-12-07r"
+    },
+    "organelle-gallery/caveola-tissue.jpg": {
+      "script": "media/scripts/organelle_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0137/TEM/Quantized/Tileset/001/Raw8_X178_Y147.png",
+          "sha256": "4fe630d7d913cc8dc169efdc19b19c376dc79cd2b4b7eb9e17681ddbbfb2697b"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0137/TEM/Quantized/Tileset/001/Raw8_X178_Y148.png",
+          "sha256": "f64742846d99cb1c94e40f2f962d5ec73530be8276b9338aece957707a19351c"
+        }
+      ],
+      "output_sha256": "a3ead6e2e996f2b252028e17ece4b226f1245c9b08b1ee84c071cd9d0df385b3",
+      "data": "RC1 public tiles (full-resolution Tileset) and RC1 OData, read 2026-12-06; Caveola 164868, location 1414173, section 137, mosaic X 91290.7 Y 75754.1, radius 17.1 px, view downsample 0.35",
+      "alt": "Electron micrograph, RC1 section 137, in an AII amacrine cell: a small pale round pit, about 75 nanometres across, at the cell membrane where two processes meet.",
+      "release_tag": "media-2026-12-07r"
+    },
+    "organelle-gallery/caveola-marked.jpg": {
+      "script": "media/scripts/organelle_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0137/TEM/Quantized/Tileset/001/Raw8_X178_Y147.png",
+          "sha256": "4fe630d7d913cc8dc169efdc19b19c376dc79cd2b4b7eb9e17681ddbbfb2697b"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0137/TEM/Quantized/Tileset/001/Raw8_X178_Y148.png",
+          "sha256": "f64742846d99cb1c94e40f2f962d5ec73530be8276b9338aece957707a19351c"
+        }
+      ],
+      "output_sha256": "bafd5b89cca435430e0e65ce944e1908edbc073a9165a9131cf576134fc2a5bc",
+      "data": "RC1 public tiles (full-resolution Tileset) and RC1 OData, read 2026-12-06; Caveola 164868, location 1414173, section 137, mosaic X 91290.7 Y 75754.1, radius 17.1 px, view downsample 0.35",
+      "alt": "The same view with the annotator's circle for caveola 164868 drawn on the pit.",
+      "release_tag": "media-2026-12-07r"
+    },
+    "organelle-gallery/coated-pit-tissue.jpg": {
+      "script": "media/scripts/organelle_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0280/TEM/Quantized/Tileset/001/Raw8_X104_Y083.png",
+          "sha256": "8d5bc3129a81f1e2a42c4fac6f0509799fc11c605b0d519596c2c3296eef02b6"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0280/TEM/Quantized/Tileset/001/Raw8_X104_Y084.png",
+          "sha256": "701a1801102091db99f2acaf84628ec63411252fcf77098446d73523c0e41a27"
+        }
+      ],
+      "output_sha256": "6de0446c5440081897c8c85ac9091fbd4e729ccc33cf8267329a82719ccace15",
+      "data": "RC1 public tiles (full-resolution Tileset) and RC1 OData, read 2026-12-06; Coated Pits 174723, location 1478336, section 280, mosaic X 53470.8 Y 42874.4, radius 29.8 px, view downsample 0.4",
+      "alt": "Electron micrograph, RC1 section 280, at a Muller glial cell: a round pit about 130 nanometres across, joined to the membrane above it by a narrow neck, its rim darker than the membranes around it.",
+      "release_tag": "media-2026-12-07r"
+    },
+    "organelle-gallery/coated-pit-marked.jpg": {
+      "script": "media/scripts/organelle_gallery.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0280/TEM/Quantized/Tileset/001/Raw8_X104_Y083.png",
+          "sha256": "8d5bc3129a81f1e2a42c4fac6f0509799fc11c605b0d519596c2c3296eef02b6"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0280/TEM/Quantized/Tileset/001/Raw8_X104_Y084.png",
+          "sha256": "701a1801102091db99f2acaf84628ec63411252fcf77098446d73523c0e41a27"
+        }
+      ],
+      "output_sha256": "a33ecfa1ba0eb83641e67256e5de48711efa33fab9eb160040111750665038dd",
+      "data": "RC1 public tiles (full-resolution Tileset) and RC1 OData, read 2026-12-06; Coated Pits 174723, location 1478336, section 280, mosaic X 53470.8 Y 42874.4, radius 29.8 px, view downsample 0.4",
+      "alt": "The same view with the annotator's circle for coated pit 174723 drawn round the pit.",
+      "release_tag": "media-2026-12-07r"
     }
   }
 }

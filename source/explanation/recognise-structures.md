@@ -20,7 +20,8 @@ All examples are on or next to cell 180, the ON cone bipolar cell of
 image pixel is 2.2 nm; the ribbon cluster is at downsample 0.7, and the conventional synapse at 1.25. Each tissue
 image has a 250 nm scale bar; Viking draws its own on the annotated one. The type list
 and which types are linked to which are in [Structure types and links](../reference/structure-types-and-links.md);
-[Webvision](https://www.webvision.pitt.edu/) explains the retinal anatomy.
+[Webvision](https://www.webvision.pitt.edu/) explains the retinal anatomy. Organelles (multivesicular bodies,
+dense-core vesicles, cilia, caveolae, coated pits) are in [Recognise organelles in the tissue](recognise-organelles.md).
 
 The section is a 70 nm slice, about thirty times the pixel size. A membrane cut straight across looks sharp and thin;
 one cut at a slant looks grey and blurred. A synapse or junction is easiest to recognise where it is cut straight
