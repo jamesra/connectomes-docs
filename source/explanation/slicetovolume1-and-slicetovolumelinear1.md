@@ -55,20 +55,20 @@ For each section's transform:
 
 1. It fits the rigid transform (shift, rotation, one scale) that best matches the transform's control points.
 2. For each control point it measures how far the transform puts it from where the rigid fit would, and moves it a
-   fraction of that distance toward the rigid fit. The fraction grows smoothly with the distance, from `-min_blend`
-   for a point that is already close to `-max_blend` for a point 512 full-resolution pixels or more away
-   (`-travel_limit`).
+   fraction of that distance toward the rigid fit. The fraction starts at `-min_blend` for a point that is already close,
+   grows smoothly with the distance (`-travel_limit` sets how fast), and is capped at `-max_blend`.
 3. It repeats step 2 up to `-reblend_iterations` times, and stops early once no point moves more than
    `-reblend_tolerance` pixels.
 4. If the result would flip the section's orientation, it keeps the original transform.
 
 `TEMAlign` runs it with `-min_blend 0.005 -max_blend 0.05 -travel_limit 512 -reblend_iterations 8
--reblend_tolerance 0.5`. So each point moves at most 5% of its remaining distance per pass, and over eight passes at
-most about a third of the way toward the rigid fit; points that already lie near it barely move. `nornir-build help
-LinearizeVolume` lists the options.
+-reblend_tolerance 0.5`. So each point moves at most 5% of its remaining distance per pass, and points that already lie
+near the rigid fit barely move. `-reblend_tolerance` is in the group's own pixels, so at downsample 16 these settings
+usually stop after one pass. Measured effects of each option: [What LinearizeVolume's settings do](linearizevolume-settings.md).
 
-On the tutorial volume (two sections), every sampled point of section 696 sits 35 full-resolution pixels (77 nm at
-2.176 nm per pixel) apart between the two groups: a whole-section shift, not a local change. On a deep volume the
+On the tutorial volume (two sections), the two groups place the points of section 696 a median 18 and at most 42
+full-resolution pixels apart (at most about 90 nm at 2.176 nm per pixel), and some points not at all: a local
+change, not a whole-section shift. On a deep volume the
 difference grows with the distance from the center section.
 
 ## Which one Viking shows

@@ -41,6 +41,10 @@ is on [Run the servers](operator-servers.md).
 - [Alignment theory](../explanation/alignment-theory.md): why the order matters.
 - [SliceToVolume1 and SliceToVolumeLinear1](../explanation/slicetovolume1-and-slicetovolumelinear1.md): what
   LinearizeVolume changes and which one Viking opens with.
+- [Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md): what follows from
+  rebuilding or reordering a group.
+- [What LinearizeVolume's settings do](../explanation/linearizevolume-settings.md): what each option changes,
+  measured.
 - [Find bad section pairs](../how-to/find-bad-section-pairs.md): scores, overlays and the volume report.
 - [Score every pair with ScoreStosGroupQuality](../how-to/score-every-pair-with-scorestosgroupquality.md): rank the pairs
   of a group by ZNCC, and read the scores.
