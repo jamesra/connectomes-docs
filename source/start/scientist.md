@@ -65,6 +65,8 @@ not need to program.
   SWC in µm for every cell of a class, with root checks.
 - [Label axon and dendrite in an exported skeleton](../how-to/label-axon-and-dendrite-in-a-skeleton.md): SWC types
   inferred from each process's synapses; an inference, not an annotation.
+- [Update volume positions](../how-to/update-volume-positions.md): refresh stored positions before you export, after
+  registration work (needs Review rights).
 
 ## Connectivity
 

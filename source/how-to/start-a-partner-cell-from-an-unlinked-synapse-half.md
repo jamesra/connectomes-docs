@@ -93,16 +93,11 @@ Do this on the section where the synapse is clearest.
 
 ## Add the half on the other sections
 
-The convention is to annotate a child structure on every section where it appears
-([Annotation conventions](../explanation/annotation-conventions.md)). If the half you started from spans several
-sections, give the partner half a location on each:
-
-1. Press **+** (or **-**) to the next section of the synapse.
-2. Put the mouse on the partner's density and press **Enter**. Viking continues the location you placed last, which is
-   the partner half: a copy of its line appears centred on the pointer. Roll the wheel to resize it and drag with the right button
-   to turn it; a left-drag moves it; click to place it on the density.
-3. Repeat for each section the synapse spans. The structure link from step 3 joins the two halves on every section;
-   the new locations need no link of their own.
+If the half you started from spans several sections, give the partner half a line on each section where its own
+density is. The partner half is the location you placed last, so **Enter** on the next section continues it; do this
+before you trace the new cell (below). The steps, including **Ctrl** to copy the shape of the half already there:
+[Trace a synapse that spans several sections](trace-a-synapse-that-spans-several-sections.md#put-the-partner-half-on-the-same-sections).
+The structure link from step 3 already joins the halves on every section.
 
 ## Trace the new cell away from the synapse
 

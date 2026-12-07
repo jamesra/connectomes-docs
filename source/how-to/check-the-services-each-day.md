@@ -87,9 +87,8 @@ Step 4 checks that.
 
 ### The working Identity
 
-The Identity annotators sign in to, `identity.codepharm.net`, is not a `stack.ps1` stack: it runs in Docker Desktop on
-a workstation ([Update the Identity server safely](update-the-identity-server-safely.md), "Which Identity"). On that
-workstation:
+The working Identity is not a `stack.ps1` stack
+([Which Identity](update-the-identity-server-safely.md#which-identity)). On its workstation:
 
 % check: skip runs on the workstation that hosts Identity
 ```powershell

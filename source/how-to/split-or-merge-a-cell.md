@@ -35,7 +35,7 @@ and ask a reviewer ([Review a finished cell](review-a-finished-cell.md), "Fixes 
 | The last few locations of a branch are on the neighbour, and nobody else traced there | Delete those locations: right double-click each, **Delete**. | Annotate |
 | A longer stretch, or a branch, is the neighbour's, perhaps with synapses on it | [Split the cell](#split-cell) at the first wrong link. | Review |
 | One cell has two structure numbers | [Merge the two](#merge-cells), then link them. | Review |
-| A synapse or gap junction half sits on the wrong cell | Right double-click it, **Change Parent...**, click the right cell (Viking 1.2.157, not yet released; before, delete it and place it again). | Annotate |
+| A synapse or gap junction half sits on the wrong cell | Right double-click it, **Change Parent...**, click the right cell (Viking 1.2.157, [not yet released](install-viking.md#viking-versions); before, delete it and place it again). | Annotate |
 
 A right double-click opens the menu of the annotation under the pointer; a middle double-click does the same.
 

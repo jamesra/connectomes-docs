@@ -37,7 +37,7 @@ To see what the common types look like in the tissue, with and without their ann
 - **Parent and child**: a child structure (a synapse, a gap junction, an organelle) belongs to one parent structure,
   usually a cell. A type with a parent type in the type list (in RC1, most types sit under Cell) makes Viking ask
   for a parent when you create one: the line labelled "Select Parent Structure" follows the mouse until you click
-  the parent. From Viking 1.2.157 the parent must be of the child type's parent type, or of a type above it in the
+  the parent. From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)) the parent must be of the child type's parent type, or of a type above it in the
   type list (a ribbon cluster may go under its ribbon synapse or under the cell); over any other structure the line
   turns red with `Cannot be the parent: {reason}`, for example `a Glial Adjacency goes under a Cell, not a
   Conventional`. Before 1.2.157 Viking accepted any structure as the parent.

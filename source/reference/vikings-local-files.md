@@ -71,6 +71,7 @@ A remembered sign-in is not a file here: it is in Windows Credential Manager as 
 (**Control Panel → Credential Manager → Windows Credentials**). Untick **Remember my credentials** at sign-in, or remove it there.
 Viking also registers `viking://` links for your Windows user ([Share a location](../how-to/share-a-location.md)).
 
+(the-cache-one-folder-per-volume)=
 ## The cache: one folder per volume
 
 `%LOCALAPPDATA%\Viking\Cache\<volume>\`, for example `Cache\RC1\`. The folder name is the volume's name.
@@ -86,13 +87,15 @@ Viking also registers `viking://` links for your Windows user ([Share a location
 | `section-references.json` | Per-section channel sets and reference sections ([Make one section look different](../how-to/make-one-section-look-different.md)) | **No**: only on this computer |
 
 To free space, clear the image cache of volumes you no longer open, or delete their whole `Cache\<volume>\` folder
-when you need none of its bookmarks or section settings. Close Viking first.
+when you need none of its bookmarks or section settings. Close Viking first; with Viking closed this is safe, and
+Viking creates the folder again the next time you open the volume.
 
 ### Automatic trimming
 
 Viking trims a volume's tile cache by itself when it grows past about 1 GB, deleting the tiles used longest ago.
 
-- **From Viking 1.2.157** trimming only deletes files in `Textures\`.
+- **From Viking 1.2.157** ([not yet released](../how-to/install-viking.md#viking-versions)) trimming only deletes
+  files in `Textures\`.
 - **Before Viking 1.2.157** trimming could delete the least recently used files anywhere in `Cache\<volume>\`,
   including `Bookmarks\`, `section-references.json` and `WebAnnotation\UserSettings.xml`. If bookmarks or section
   settings vanished on an older version, this is the likely cause. Update Viking, and keep a copy of `Bookmarks\`.
@@ -106,7 +109,7 @@ delete while Viking is closed. Send the newest when you report a problem
 
 | File | Written | Kept |
 |---|---|---|
-| `<MM.dd.yyyy HH.mm.ss>.log` | One per Viking session | Never removed; delete old ones yourself |
+| `<MM.dd.yyyy HH.mm.ss>.log` | One per Viking session | From 1.2.157 the newest 50 are kept; before that, never removed |
 | `exit-stall-<date>-<process>.dmp` | When Viking hangs while closing: a memory dump for the developers | Only the newest |
 | `gpu-device-removed-<date>.log` | When the graphics driver resets under Viking | Never removed |
 | `hang-<date>.txt` | Developer (Debug) builds only, when the window freezes | Newest 50 |
@@ -129,4 +132,4 @@ In `%TEMP%\`, all safe to delete while Viking is closed:
 | Bookmarks or per-section settings gone after a long session, on a version before 1.2.157 | Old cache trimming deleted them | Update Viking; restore from a copy if you have one |
 | Tiles look old after a rebuild | Cached tiles | [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md) |
 | Preferences back to defaults after an update | The new version found no settings to copy forward | Set them again; keep the old `Viking.exe_Url_*` folders until the new version has started once |
-| `%LOCALAPPDATA%\Viking\Logs` holds hundreds of files | Session logs are never removed | Delete the old ones |
+| `%LOCALAPPDATA%\Viking\Logs` holds hundreds of files | Viking before 1.2.157 never removes session logs | Delete the old ones, or update Viking |

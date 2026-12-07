@@ -55,24 +55,9 @@ The cache for each volume is in a folder named after the volume, for RC1:
 ```
 
 **Volume → Clear Image Cache** empties only the `Textures` folder in it: the image tiles of the open volume. Other
-volumes' tiles stay. These stay too:
-
-| In `%LOCALAPPDATA%\Viking\Cache\<volume>\` | Holds | Kept because |
-|---|---|---|
-| `Bookmarks\` | Your bookmarks ([Bookmarks and measuring](bookmarks-and-measuring.md)) | Only on this computer |
-| `WebAnnotation\UserSettings.xml` | A copy of the volume's annotation actions and hotkeys, downloaded from the server | No: downloaded again when missing or when the server's copy is newer |
-| `section-references.json` | Per-section channel sets and reference sections ([Make one section look different](make-one-section-look-different.md)) | Only on this computer |
-| `Stos\` and `*.cache` files | Downloaded registration and mosaic transforms | Viking checks them against the server and refreshes them itself |
-
-Don't delete the whole volume folder by hand: you would lose your bookmarks and section settings, and gain nothing.
-Contrast settings from **Section → Contrast...** are in `%LOCALAPPDATA%\Viking\CrushContrast.xml` and are not touched
-([View the molecular channels](view-molecular-channels.md), "Adjust the contrast").
-
-To free disk space, clear the cache of a volume you no longer open: open it and clear as above. Viking also trims the
-tile cache by itself, removing the tiles used longest ago when it grows past about 1 GB. From Viking 1.2.157 it trims only
-`Textures\`. Before 1.2.157 trimming could also delete files beside it (bookmarks, `section-references.json`,
-`UserSettings.xml`) once the cache passed 1 GB; back up `Bookmarks\` if you rely on them
-([Viking's local files](../reference/vikings-local-files.md)).
+volumes' tiles, your bookmarks, your per-section settings and your contrast settings stay. What else the folder holds,
+which files are safe to delete, how to free disk space and how Viking trims the cache by itself:
+[Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume).
 
 ## Troubleshooting
 

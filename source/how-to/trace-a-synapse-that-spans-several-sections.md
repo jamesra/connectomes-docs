@@ -107,6 +107,7 @@ Turn Pen Mode off (`*` on the keypad, or **Shift+8**). The control points are th
 A drag that starts on the line but off a point does not move it: it starts a link
 ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Annotate a synapse").
 
+(put-the-partner-half-on-the-same-sections)=
 ## Put the partner half on the same sections
 
 1. Do the presynaptic half on all its sections first, then the postsynaptic half, so that **Enter** always continues

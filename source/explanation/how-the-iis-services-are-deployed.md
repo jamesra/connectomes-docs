@@ -3,6 +3,7 @@ page-kind: explanation
 sources:
   - Viking:.cursor/skills/deploy-iis-services/SKILL.md
   - Viking:deploy/Deploy-VikingIis.ps1
+  - Viking:Scripts/Deploy-ExportApplication.ps1 (keeps the Corrections section from 5d493dad)
   - Viking:deploy/examples/example.viking-iis.run.env
   - Viking:Documentation/source/deployment/iis_legacy_services.rst
   - Viking:Servers/ConnectomeODataV4/ConnectomeODataV4.csproj
@@ -79,6 +80,11 @@ adds and replaces files and never deletes (no mirror), and it skips those files:
 
 This is why a setting changed in the repository's `Web.config` does not reach the server by deploying: someone
 edits the server's copy.
+
+The binary copy keeps Export's `web.config`, `appsettings*.json` and `Resources`, but `Deploy-VikingIis.ps1 -Action
+Export` rebuilds a volume's Export folder and keeps only `logs` and `Output`, plus, from Viking `5d493dad`, the
+`Corrections` section of `appsettings.json`
+([What `-Action Export` deletes](../how-to/deploy-the-iis-services-and-roll-back.md#what-action-export-deletes)).
 
 ## Binding redirects
 

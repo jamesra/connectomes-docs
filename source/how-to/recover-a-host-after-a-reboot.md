@@ -137,8 +137,8 @@ means: [Check the services each day, step 2](check-the-services-each-day.md).
 
 ## The working Identity server
 
-The Identity that annotators sign in to today (`identity.codepharm.net`) runs on a Windows workstation, not on the
-web host ([Update the Identity server safely](update-the-identity-server-safely.md)). After that machine restarts,
+The working Identity runs on a workstation, not on the web host
+([Which Identity](update-the-identity-server-safely.md#which-identity)). After that machine restarts,
 Docker Desktop must be running for it to come back; its container also waits up to 15 minutes for SQL Server.
 Check it with:
 

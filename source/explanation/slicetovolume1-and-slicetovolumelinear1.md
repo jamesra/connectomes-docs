@@ -6,7 +6,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (LinearizeVolume arguments and help)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (LinearBlendStosGroup)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/utils.py (BlendWithLinear, _travel_blend_weights, BlendTransformsIterativelyWithParams, orientation guard)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (CreateVikingXML writes StosGroups in -StosGroup order; writes no DefaultStosGroup)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (CreateVikingXML writes StosGroups in -StosGroup order; writes no DefaultStosGroup; keeps a hand-added one from nornir-buildmanager 9ea9384, after release 1.7.34)"
   - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (DefaultStosGroup attribute, ChooseDefaultVolumeTransform)"
   - "Viking-Net4.8:Clients/Viking/NGVV/ViewModels/VolumeViewModel.cs (GetDefaultSectionToVolumeTransform: volume-position basis)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5), run on a copy of the Nornir tutorial volume, 2026-12-06 (point comparison, CreateVikingXML order, hand-added DefaultStosGroup dropped)"
@@ -74,14 +74,9 @@ difference grows with the distance from the center section.
 ## Which one Viking shows
 
 Both groups are in `SliceToVolume.VikingXML`, and both appear under **Volume → Transform** in Viking
-([Choose the volume transform](../how-to/choose-the-volume-transform.md)). Viking opens with the volume's default
-transform:
-
-- the `DefaultStosGroup` attribute of the `<Volume>` element, if the file has one and that group loads;
-- otherwise the first `<StosGroup>` in the file.
-
-Nornir never writes `DefaultStosGroup`, and `TEMAlign` lists `SliceToVolume1` first, so a volume built by Nornir opens
-in **SliceToVolume1**. An annotator's choice in the menu lasts until Viking closes.
+([Choose the volume transform](../how-to/choose-the-volume-transform.md)). A volume built by Nornir opens in
+**SliceToVolume1**, because `TEMAlign` lists it first and names no other default; the full rule, per Viking version,
+is in [Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md#which-transform-viewing).
 
 The default matters beyond the first picture. The volume positions stored with each annotation
 ([Update volume positions](../how-to/update-volume-positions.md)) are written through the default transform, and the
@@ -92,17 +87,7 @@ through it (its `-InputGroup` default).
 
 ## Making the linear version the default
 
-`CreateVikingXML` writes the groups in the order of its `-StosGroup` options, so the first one named becomes Viking's
-default:
-
-```bash
-nornir-build CreateVikingXML "$VOL" -OutputFile SliceToVolume -StosGroup SliceToVolumeLinear1 -StosGroup SliceToVolume1 -StosMap SliceToVolume
-```
-
-This choice does not last: the next `TEMAlign` run writes the file again with `SliceToVolume1` first. A
-`DefaultStosGroup` attribute added to the file by hand is also dropped by the next `CreateVikingXML`, which keeps only
-the volume and section names ([Rename sections and volumes in the VikingXML](../how-to/rename-sections-and-volumes-in-the-vikingxml.md)).
-
-On an annotated volume, changing the default changes the frame of every stored volume position: refresh them once
-afterwards ([Update volume positions](../how-to/update-volume-positions.md)), and check that the correction service
-has a set for the new default. Tell the volume's annotators before you switch.
+Changing the default moves every stored volume position and the correction set to the new group, so on an annotated
+volume follow [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md).
+A hand-added `DefaultStosGroup` is dropped by the next `CreateVikingXML` in Nornir images up to 1.7.34; Nornir `dev`
+keeps it from `9ea9384`, which ships in the next release (1.7.35).

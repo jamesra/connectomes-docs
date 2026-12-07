@@ -153,7 +153,10 @@ Reading the code, it creates `$root\$test\Export` with `logs`, `Output` and `Res
 `VolumeURL` to `https://websvc.<domain>/<volume>Test` and `ODataURL` to that plus `/OData`, copies `Content` and
 `Resources`, creates the pool `net9-<volume>Test` (No Managed Code) if it is missing, and adds the application
 `/<volume>Test/Export` on it. Run it again after a Debug deploy that changes `Content` or `Resources`; it keeps
-`logs` and `Output`.
+`logs` and `Output`, and from Viking `5d493dad` the `Corrections` section of `appsettings.json`. A new test
+application has none, so the script warns `No previous Corrections section` and its Morphology exports are
+uncorrected until `Corrections:StosGroup` is set
+([Switch a published volume's default transform safely](switch-a-volumes-default-transform.md), step 7).
 
 `Deploy-VikingIis.ps1 -Action Export` is not the tool here: its source folder is `<DeployRoot>\Release\Export`
 unless you pass `-ExportSourceFolder`.

@@ -26,6 +26,7 @@ Identity holds who may open, annotate and review each volume. It changes its own
 starts, and some of those changes delete rows. Rolling the image back does not undo them; only restoring the
 databases does. So every Identity update starts with a backup.
 
+(which-identity)=
 ## Which Identity
 
 The Identity that annotators sign in to is `identity.codepharm.net`. It runs in Docker Desktop on a Windows

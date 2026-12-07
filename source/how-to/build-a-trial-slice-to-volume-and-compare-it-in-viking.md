@@ -73,7 +73,7 @@ nornir-build CreateVikingXML "$VOL" -OutputFile Compare -StosGroup SliceToVolume
 ```
 
 It prints `Volume URL for Viking: http://localhost:8000/Compare.VikingXML`. `Compare.VikingXML` lists both groups;
-Viking 1.2.157 and later start with the first one, the volume's own. Use another file name than `SliceToVolume`, or annotators would
+Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) and later start with the first one, the volume's own. Use another file name than `SliceToVolume`, or annotators would
 see the trial. `-Host` is the address you serve the folder at in step 6.
 
 If you built the trial from another map with `-InputMap`, its sections may differ from the volume's: write the

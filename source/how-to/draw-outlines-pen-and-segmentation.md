@@ -55,7 +55,7 @@ While Pen Mode is on, a left-drag with the mouse draws a pen stroke, and the con
 3. Draw a closed loop around the cell, on empty image: end the stroke across its own start so that it crosses
    itself.
 4. Release. Choice buttons appear in a column on the right, one per favorite type, plus **Linked location** when
-   the stroke crosses the arrow of a location on the adjacent section (from Viking 1.2.157 a circle's or an
+   the stroke crosses the arrow of a location on the adjacent section (from Viking 1.2.157, [not yet released](install-viking.md#viking-versions), a circle's or an
    outline's; before, an outline's only). See "Continue onto the next section" in
    [Trace a cell and its connections](trace-a-cell-and-its-connections.md).
 5. Click the button of the type. To leave without saving, press **Esc** or click the red **X**.

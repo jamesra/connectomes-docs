@@ -14,9 +14,9 @@ sources:
   - "Viking:Servers/GrpcSectionCorrectionService/GrpcSectionCorrectionService.csproj (Version 1.8.0, built before 73fe4a7d6)"
   - "Viking:Servers/SectionCorrectionBuilder/CorrectionPublisher.cs (ParseGroups: blank uses the volume's DefaultVolumeTransform; PublishGroupAsync: 'nothing published yet' builds a new group; old sets are not deleted)"
   - "Viking:Servers/SectionCorrectionBuilder/SqlMorphologyLoader.cs (maps mosaic X, Y through the group; stored VolumeX, VolumeY not read)"
-  - "Viking:Servers/DataExport/Controllers/MorphologyController.cs (Corrections:StosGroup; log messages) and Utils/MorphologyExportCache.cs (correction field kept for the life of the process)"
-  - "Viking:Servers/DataExport/appsettings.json and web.config (Corrections block; stdout log in logs)"
-  - "Viking:Clients/Viking.SectionCorrectionClient/GrpcPublishedCorrectionLoader.cs (FindSetAsync: blank picks the first set by name)"
+  - "Viking:Servers/DataExport/Controllers/MorphologyController.cs (LoadResidualFieldAsync: blank Corrections:StosGroup means no correction and a warning, from 5d493dad; log messages) and Utils/MorphologyExportCache.cs (correction field kept for the life of the process)"
+  - "Viking:Servers/DataExport/appsettings.json and web.config (Corrections block, StosGroup empty; stdout log in logs)"
+  - "Viking:Scripts/Deploy-ExportApplication.ps1 (keeps the previous Corrections section on a redeploy and warns when there is none, from 5d493dad)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (CreateVikingXML writes StosGroups in -StosGroup order; KeepExistingDefaultStosGroup in 9ea9384, on local dev only on 2026-12-06)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (CreateVikingXML -StosGroup SliceToVolume1 -StosGroup SliceToVolumeLinear1)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (two StosGroups of 344 .stos each, no DefaultStosGroup; 2026-12-06)"
@@ -86,9 +86,9 @@ Check that each context's **Name** equals the `Name` on `<Volume>` in the Viking
 
 ## 3. Make NEW the default in the VikingXML (changes servers; untested)
 
-Viking 1.2.157 and later open the group named by `DefaultStosGroup` on `<Volume>`, if it loads, otherwise the first
-`<StosGroup>` in the file. Earlier versions ignore `DefaultStosGroup` and open, in practice, the first group listed.
-Do both, so that every annotator's Viking, and every save, uses the same group.
+Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) opens the group named by `DefaultStosGroup`;
+earlier versions open the first group listed ([Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md#which-transform-viewing)).
+Do both 2 and 3 below, so that every annotator's Viking, and every save, uses the same group.
 
 1. Back up the file outside the volume folder:
 
@@ -114,7 +114,7 @@ Do both, so that every annotator's Viking, and every save, uses the same group.
    `SliceToVolumeLinear1` first, with the same `.stos` counts as before.
 
 This does not last: the next `TEMAlign` run writes the file with `SliceToVolume1` first again, and Nornir images up to
-now also drop a hand-added `DefaultStosGroup` when they rewrite the file. Repeat this step after every run that
+1.7.34 also drop a hand-added `DefaultStosGroup` when they rewrite the file (kept from the next release, 1.7.35). Repeat this step after every run that
 rewrites `SliceToVolume.VikingXML`, before anyone traces.
 
 ## 4. Pin the Registration in Identity (changes servers; untested)
@@ -154,8 +154,10 @@ it does not wait for step 6.
 
 ## 7. Point the Morphology export at NEW (changes servers; untested)
 
-The export picks the first set by name when `Corrections:StosGroup` is empty, so once two sets exist it may pick the
-old one (on RC1 `grid16` comes before `SliceToVolume1`). Name it. On the IIS host:
+The export applies only the set named in `Corrections:StosGroup`. From Viking `5d493dad` (after the next Export
+redeploy), an empty setting means no correction: positions are exported uncorrected and the log warns once per volume
+that the setting is missing. Earlier builds took the volume's first set by name, which could be another group's
+(on RC1 `grid16` comes before `SliceToVolume1`). Name NEW. On the IIS host:
 
 1. Open `<site root>\<volume>\Export\appsettings.json` and set the group in the `Corrections` block:
 
@@ -184,9 +186,10 @@ old one (on RC1 `grid16` comes before `SliceToVolume1`). Name it. On the IIS hos
 
 The deployed export applies no correction yet, whatever this setting says, until the build that adds it is
 deployed ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)). Set it anyway.
-`Deploy-VikingIis.ps1 -Action Export` rewrites `appsettings.json` and drops this setting
-([Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), "What `-Action Export` deletes"):
-set it again after each such run.
+`Deploy-VikingIis.ps1 -Action Export` rewrites `appsettings.json`. Run from a Viking checkout at `5d493dad` or later
+it keeps the `Corrections` section and prints `Corrections kept from the previous deployment (StosGroup '...')`;
+older checkouts drop it, so set it again after such a run
+([Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), "What `-Action Export` deletes").
 
 ## 8. Check the result
 
@@ -216,4 +219,5 @@ To switch back, run the same steps with the groups swapped.
 | The status in step 5 has no row for NEW | The rebuild has not run, or failed | Read the log ([Operate the section-correction service](operate-the-section-correction-service.md), step 4) |
 | **Corrections: On** but the offset stays `0.0x, 0.0y nm` under NEW | No set for NEW yet, or the context's Registration still names OLD | Steps 4 and 5 |
 | `Correction service cannot be used (<url>). Falling back to Corrections:RootDirectory.` in the export log, with `No published correction set for volume '<volume>' StosGroup 'SliceToVolumeLinear1' on the correction service.` | The set for NEW is not built yet, or `VolumeName` does not match | Step 5, then recycle the pool again |
+| `Morphology positions are exported uncorrected: Corrections:StosGroup is not set.` in the export log | The setting is empty (Viking `5d493dad` and later), for example after an `-Action Export` run from an older checkout | Step 7 |
 | OData positions jump between nearby sections | Some sections were refreshed and others not, or someone saved before step 3 took | Run step 6 again over all sections |

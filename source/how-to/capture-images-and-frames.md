@@ -35,7 +35,7 @@ Viking has three image exports, all on the **Commands** menu:
 | **Export Frames** | One PNG per row of a table of positions | A series: the same cell on several sections, or several cells |
 | **Export Tiles** | The whole section (or a range of sections) as 512 x 512 pixel PNG tiles | Your own image pyramid or analysis software, not a figure |
 
-From Viking 1.2.157, **Ctrl+Shift+C** copies the view, as shown, to the clipboard as an image at the window's size;
+From Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)), **Ctrl+Shift+C** copies the view, as shown, to the clipboard as an image at the window's size;
 before that Viking has no "copy image" command. **Ctrl+C** copies the position as text
 ([Share a location](share-a-location.md)). A Windows screenshot (**Win+Shift+S**) works for a quick look, but it is limited to your screen's pixels and
 includes whatever is drawn over the image.
@@ -208,4 +208,4 @@ downsample and channels the figure shows.
 | `Row {n} of the frame list could not be read: X, Y and Z must be filled in, and every cell must be a number.` | A row has an empty X, Y or Z, or a cell with text in it. | **Cancel** to fix the row, or **OK** to skip it and export the others. From Viking 1.2.157; before, the message was `Could not parse row #{n} skipping`, counting rows from 0. |
 | Message box **Export Tiles**: `Could not export tiles: {reason}` | A tile could not be drawn or written; the export stopped. The section that failed has no `.xml`. | Fix the cause and run it again; tiles already on disk are not redone. |
 | A folder named `%UserProfile%` appears in an odd place after **Export Tiles** | Before Viking 1.2.157, the dialog's starting **Output Directory** is the text `%UserProfile%`, which Export Tiles does not expand. From 1.2.157 it starts in your user folder. | Pick the folder with **...** before **OK**. |
-| Export Tiles stops with an error on a volume with molecular channels | Before Viking 1.2.155, a channel missing at one of the sections stopped the export. | Use Viking 1.2.155 or later ([Install Viking](install-viking.md)). |
+| Export Tiles stops with an error on a volume with molecular channels | Before Viking 1.2.155, a channel missing at one of the sections stopped the export. | Use Viking Test 1.2.155 or later; the signed Viking has the fix from its next release ([Viking versions](install-viking.md#viking-versions)). |

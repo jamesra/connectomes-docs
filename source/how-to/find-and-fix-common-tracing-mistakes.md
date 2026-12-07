@@ -42,7 +42,7 @@ and the [review checklist](review-a-finished-cell.md).
 | A structure has the wrong type | A ribbon annotated as a conventional synapse, or the reverse ([Recognise structures](../explanation/recognise-structures.md)). | [Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Change a structure's type". |
 
 A right double-click opens the menu of the annotation under the pointer; a middle double-click does the same
-([Set up a pen tablet](set-up-a-pen-tablet.md)). **Change Parent...** is new in Viking 1.2.157 (not yet released).
+([Set up a pen tablet](set-up-a-pen-tablet.md)). **Change Parent...** is new in Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)).
 Before it, delete the half on the wrong cell and place it again on the right one.
 
 ## Check a cell's links with a script

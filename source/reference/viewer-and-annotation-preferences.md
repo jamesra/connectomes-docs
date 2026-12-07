@@ -26,7 +26,7 @@ Both windows change only how Viking draws and loads on your computer. None of th
 images or the stored {term}`annotation`s, and other annotators don't see your choices. They are saved for your
 Windows account and kept when Viking updates.
 
-The defaults below are what a new Viking install starts with. From Viking 1.2.157, **Reset to Defaults** gives the
+The defaults below are what a new Viking install starts with. From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)), **Reset to Defaults** gives the
 same values. Before 1.2.157 it set a few settings to other values; those are marked "Reset before 1.2.157".
 
 Both windows preview slider changes at once. **Apply** saves without closing, **OK** saves and closes, **Cancel** puts

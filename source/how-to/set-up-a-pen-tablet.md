@@ -91,7 +91,7 @@ The red **X** stays.
 ## A second window for a pen display
 
 **Annotation → Show Pen Input Window** opens a second viewer window on the current section, without menus or status
-bar, so you can move it to a pen display and maximise it. From Viking 1.2.157 it is titled **Pen Input** and opens at the main viewer's
+bar, so you can move it to a pen display and maximise it. From Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) it is titled **Pen Input** and opens at the main viewer's
 position and zoom; before that it starts zoomed far out. Choose the menu item again to
 hide or show it.
 

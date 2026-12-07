@@ -257,6 +257,14 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Trace a dyad or triad | [Trace a dyad or triad](../how-to/trace-a-dyad-or-triad.md) | new |
+| Fix a synapse half on the wrong cell or type | [Fix a synapse half on the wrong cell or of the wrong type](../how-to/fix-a-synapse-half-on-the-wrong-cell-or-type.md) | new |
+| Mark contacts that carry no signal | [Mark contacts that carry no signal](../how-to/mark-contacts-that-carry-no-signal.md) | new; Touch and Flat Contact wait on lab convention |
+| Viking's architecture tests | [Viking's architecture tests](../reference/vikings-architecture-tests.md) | new |
+| The Viking user changelog | [The Viking user changelog](../reference/the-viking-user-changelog.md) | new |
+| Check positions are in one frame | [Check that an annotated volume's positions are all in one frame](../how-to/check-that-an-annotated-volumes-positions-are-in-one-frame.md) | new; script media/scripts/volume_frame_check.py |
+| Rebuild SliceToVolume1 on an annotated volume | [Rebuild SliceToVolume1 on an annotated volume](../how-to/rebuild-slicetovolume1-on-an-annotated-volume.md) | new |
+| Remove a correction set | [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md) | new; removal steps untested |
 | Switch a volume's default transform | [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md) | new; server steps untested |
 | Release a Viking client build | [Release a Viking client build](../how-to/release-a-viking-client-build.md) | new; read from scripts, not run |
 | Write a decision record | [Write a decision record](../how-to/write-a-decision-record.md) | new; records stay in each repo |

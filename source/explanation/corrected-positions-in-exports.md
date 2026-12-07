@@ -6,7 +6,7 @@ sources:
   - Viking:Servers/GrpcSectionCorrectionService/SectionCorrectionsServiceV2.cs (ToFitMode)
   - Viking:AnnotationVizLib/Graph/Morphology/CorrectionMode.cs
   - Viking:AnnotationVizLib/Graph/Morphology/NeighborCorrectionField.cs (ApplyResidualField, ApplyNeighborCorrectionToCell: rigid translation per location)
-  - Viking:Servers/DataExport/Controllers/MorphologyController.cs (GetGraphAsync, ApplyPublishedResidualFieldAsync, Corrections:ServiceUrl, Corrections:RootDirectory)
+  - Viking:Servers/DataExport/Controllers/MorphologyController.cs (GetGraphAsync, ApplyPublishedResidualFieldAsync, Corrections:ServiceUrl, Corrections:RootDirectory; blank Corrections:StosGroup applies no correction from 5d493dad)
   - Viking:Servers/DataExport/appsettings.json (Corrections)
   - Viking:Documentation/source/developerdocs/grpc/annotate-section-corrections.rst (Damaged sections, Caching)
   - Viking:docs/publication_notes.md (2026-10-27 CurveFit dropped; 2026-10-22 joint fit; damaged-section fit, service 1.7.0)
@@ -54,7 +54,8 @@ section and adds up along a process.
 | The CSV script in [Export annotations](../how-to/export-annotations.md) | Registered (it reads OData) |
 | The SWC script in [Get a cell's skeleton](../how-to/get-a-cell-skeleton.md) | Registered (it reads OData) |
 | Network exports (TLP, JSON, GraphML) | No positions to correct: cells and their connections only |
-| Morphology export (`/Export/Morphology/tlp` or `json`, a 3D skeleton) | Registered today. The deployed export writes the stored positions even when a correction service is set up; Viking `bf104e6b` makes `viewLayout` and the JSON `Shape` corrected (by the map alone) once the export service is redeployed. **RC1: registered** (checked on cell 180, 2026-12-06). |
+| Morphology export (`/Export/Morphology/tlp` or `json`, a 3D skeleton) | Registered today. The deployed export writes the stored positions even when a correction service is set up; Viking `bf104e6b` makes `viewLayout` and the JSON `Shape` corrected (by the map alone) once the export service is redeployed, using the set named in the volume's
+`Corrections:StosGroup`; from Viking `5d493dad`, with that setting empty they stay registered. **RC1: registered** (checked on cell 180, 2026-12-06). |
 | `CorrectStructures` with `CORRECTION_MODE_NEIGHBOR` (the default) | Corrected: the map, then a fit on damaged sections (below) |
 | `CorrectStructures` with `CORRECTION_MODE_NONE` | Registered, mapped by the correction service itself |
 | What you see in Viking | Viking shifts the picture by the map and leaves the annotations where they are stored; see [Section corrections for annotators](section-corrections-for-annotators.md) |

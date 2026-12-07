@@ -54,9 +54,8 @@ Commands run on the dev box in PowerShell 7 unless a step says "on the host". Wh
 
 ## 1. Find the Identity that issues it
 
-The Identity that annotators sign in to today is `identity.codepharm.net`, run from a Windows workstation
-([Update the Identity server safely](update-the-identity-server-safely.md)). Its client secrets are in
-`D:\Docker\Builds\IdentityServer\.env.All.Docker`. A host that runs the `viking-identity` stack (the web host)
+The working Identity runs on a workstation ([Which Identity](update-the-identity-server-safely.md#which-identity));
+its client secrets are in `D:\Docker\Builds\IdentityServer\.env.All.Docker`. A host that runs the `viking-identity` stack (the web host)
 keeps them in `Run/_host/secrets/secrets.env`; that one is a placeholder for network tests.
 
 Each consumer signs in to the Identity named by `VIKING_IDENTITY_URL` in its host's `Run/_host/host.env` (default

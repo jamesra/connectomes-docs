@@ -230,6 +230,7 @@ For Export, new files under `logs` and `Output` show up here too; they are the s
 Repeat step 6. Keep the backup folder until the next deploy has passed step 6; then delete old backups by their
 exact names ([Free disk space on a host](free-disk-space-on-a-host.md)).
 
+(what-action-export-deletes)=
 ## What `-Action Export` deletes
 
 `Deploy-VikingIis.ps1 -Action Export` is not a binary deploy. It runs `Scripts\Deploy-ExportApplication.ps1` on
@@ -241,8 +242,11 @@ the IIS host, as administrator, once per volume, and rebuilds the volume's Expor
    `appsettings.json`, `Content`, `Resources` and anything else there. `logs` and `Output` (users' finished exports)
    are kept;
 3. writes `web.config` and `appsettings.json` again from `<Release>\Export`, pointing `web.config` at
-   `<Release>\Export\DataExport.dll` and setting only `VolumeURL` and `ODataURL` in `appsettings.json`. Any other
-   per-volume edit in those two files is lost;
+   `<Release>\Export\DataExport.dll` and setting only `VolumeURL` and `ODataURL` in `appsettings.json`. From Viking
+   `5d493dad` it also keeps the old file's `Corrections` section (which correction set the Morphology export
+   applies) and prints `Corrections kept from the previous deployment (StosGroup '<group>')`, or warns
+   `No previous Corrections section` when there was none; older checkouts drop it. Any other per-volume edit in those
+   two files is lost;
 4. copies `Content` and `Resources` from `<Release>\Export`;
 5. creates the pool `net9-<volume>` (No Managed Code) **only if it is missing**; an existing pool keeps its identity,
    recycling and limits. Then it creates the application on that pool and restarts the pool.
@@ -252,7 +256,8 @@ It does not touch OData, the WCF server, the site-root `/Export` application (th
 
 Before running it:
 
-1. Back up the volume's `web.config` and `appsettings.json` from `<volume>\Export` if they hold edits of your own.
+1. Back up the volume's `web.config` and `appsettings.json` from `<volume>\Export` if they hold edits of your own
+   (on a checkout older than `5d493dad`, the `Corrections` section too).
 2. Take the per-volume export in
    [Back up and restore the IIS host's per-volume configuration](back-up-and-restore-the-iis-volume-configuration.md).
 3. Dry-run it on the IIS host, in a Viking checkout on `dev`:

@@ -27,6 +27,9 @@ For people who trace cells, synapses and gap junctions in Viking.
   size circles where a process swells or tapers.
 - [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md): carry
   a synapse half from section to section, turn and reshape its line.
+- [Trace a dyad or triad](../how-to/trace-a-dyad-or-triad.md): one ribbon onto two or three partners.
+- [Mark contacts that carry no signal](../how-to/mark-contacts-that-carry-no-signal.md): glia beside a synapse,
+  neuron–glia adherens.
 
 ## Understand the tool
 
@@ -84,6 +87,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   and a script that checks a cell's link directions.
 - [Split or merge a cell](../how-to/split-or-merge-a-cell.md): fix a cell traced into its neighbour, or join two
   pieces.
+- [Fix a synapse half on the wrong cell or of the wrong type](../how-to/fix-a-synapse-half-on-the-wrong-cell-or-type.md):
+  Change Parent, or replace and relink.
 
 ## Work with others
 

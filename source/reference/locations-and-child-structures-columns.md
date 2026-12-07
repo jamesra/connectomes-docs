@@ -34,7 +34,7 @@ One row per {term}`location` of the structure, first loaded in order of section,
 
 | Column | Holds | Units and notes |
 | --- | --- | --- |
-| **Name** | The location's ID again. | From Viking 1.2.157 numbers inside names sort as numbers; before that, as text (`10` before `9`). |
+| **Name** | The location's ID again. | From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)) numbers inside names sort as numbers; before that, as text (`10` before `9`). |
 | **ID** | The location's number. | Paste it into **Annotation → Goto Location** (**F12**). |
 | **X**, **Y** | Centre of the shape in {term}`mosaic space` of its section. | Mosaic pixels. `0` for lines (polylines, open curves, rings). Not a position you can paste into **Go To Location**. |
 | **Z** | The section number. | Same as **Section**. |

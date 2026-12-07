@@ -70,6 +70,12 @@ is on [Run the servers](operator-servers.md).
 - [Build a trial slice-to-volume and compare it in Viking](../how-to/build-a-trial-slice-to-volume-and-compare-it-in-viking.md):
   see a trial registration through the whole stack before adopting it.
 - [Update volume positions](../how-to/update-volume-positions.md): after registration work.
+- [Check that an annotated volume's positions are all in one frame](../how-to/check-that-an-annotated-volumes-positions-are-in-one-frame.md):
+  find locations whose stored volume position is in an older frame.
+- [Rebuild SliceToVolume1 on an annotated volume](../how-to/rebuild-slicetovolume1-on-an-annotated-volume.md):
+  registration, correction set, positions, check, in that order.
+- [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md): drop a stale set
+  such as RC1's grid16.
 
 ## Rebuild an annotated volume safely
 

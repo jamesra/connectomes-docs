@@ -43,7 +43,7 @@ one; your collaborator must open the same volume ([Connect to a volume](connect-
    ```
 
    X and Y are in {term}`volume space`, Z is the {term}`section` number, and DS is the zoom ({term}`downsample`).
-   From Viking 1.2.157 the numbers always use a decimal point; before that they follow your Windows region settings,
+   From Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) the numbers always use a decimal point; before that they follow your Windows region settings,
    so they may use a decimal comma.
 3. Paste the text into your message, with the volume name.
 

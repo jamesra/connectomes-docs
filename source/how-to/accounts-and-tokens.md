@@ -28,11 +28,9 @@ Do this once per installation, before the first `stack <stack> up`. Ports and fi
 [Ports and remote access](../reference/ports-and-remote-access.md).
 
 ```{note}
-The Identity annotators sign in to today, `identity.codepharm.net`, is not set up this way. It runs on a workstation
-and keeps its SQL login, client secrets and licence in that workstation's env files; its back-up, restore and
-rollback are on [Update the Identity server safely](update-the-identity-server-safely.md). The `viking-identity`
-rows on this page set up the web host's stack, which is a placeholder for network tests until Identity moves there.
-A client secret that another stack shares with Identity must hold the same value on the workstation.
+The working Identity is not set up this way ([Which Identity](update-the-identity-server-safely.md#which-identity));
+the `viking-identity` rows on this page set up the web host's placeholder stack. A client secret that another stack
+shares with Identity must hold the same value on the workstation.
 ```
 
 ## Where secrets go

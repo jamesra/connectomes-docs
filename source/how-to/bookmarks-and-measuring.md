@@ -150,7 +150,7 @@ When only one length shows, the view has no registration, and that length is the
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
 | `"{unit}" is not a unit of measure Viking knows. Pick one from the list, for example nm or um (case matters: mm is millimetres, Mm megametres).` | The unit typed in **Set Scale** is not one Viking knows. | Pick a unit from the list. |
-| Lengths are shown in `ym` or are far too small (before Viking 1.2.157); from 1.2.157, Measure shows `<n> px (no scale: use Set Scale)` and no scale bar | The volume gives no scale. | Set the scale with **Measurement → Set Scale**; tell the volume's administrator. |
+| Lengths are shown in `ym` or are far too small (before Viking 1.2.157, [not yet released](install-viking.md#viking-versions)); from 1.2.157, Measure shows `<n> px (no scale: use Set Scale)` and no scale bar | The volume gives no scale. | Set the scale with **Measurement → Set Scale**; tell the volume's administrator. |
 | Lengths are a thousand times too large or small | The unit was changed in **Set Scale** without the number. | Restart Viking, or set both again. |
 | A bookmark's star is not in the viewer | It is on another section, or bookmarks are hidden. | Double-click it in the tree; **Bookmarks → Show Bookmarks**. |
 | `Viking could not save your bookmarks, so the last change is not saved.` | The disk is full, or the bookmark file is open in another program. | Free space or close the program, and make the change again. |

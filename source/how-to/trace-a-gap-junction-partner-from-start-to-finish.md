@@ -78,15 +78,14 @@ the partner already traced?" and "Start the partner and link it", step 1.
 
 ## 4. Place the partner's half on the same sections
 
-1. Go back to the first section. Press **G** on the partner's side of the junction, click points along the partner's
-   membrane, double-click the last one, and click the **partner** cell as parent.
-2. Press **+**, put the mouse on the junction and press **Enter**. While the copy is active, hold **Ctrl** with the
-   pointer on your cell's half on this section: the copy takes that line's shape, which follows the same contact.
-   Drag it onto the partner's membrane and release.
-3. Repeat to the last section.
+Go back to the first section and place the partner's half with **G**, clicking the **partner** cell as parent. Then
+continue it section by section as in
+[Trace a synapse that spans several sections](trace-a-synapse-that-spans-several-sections.md#put-the-partner-half-on-the-same-sections)
+(**Ctrl** copies the shape of your cell's half). Unlike a chemical synapse, both halves of a gap junction go on every
+section of the junction.
 
 The parent click decides which cell the half belongs to. A half on the wrong cell is moved with **Change Parent...**
-(right double-click the line; Viking 1.2.157 and later) or deleted and placed again
+(right double-click the line; Viking 1.2.157, [not yet released](install-viking.md#viking-versions)) or deleted and placed again
 ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Fix mistakes").
 
 ## 5. Link the two halves once

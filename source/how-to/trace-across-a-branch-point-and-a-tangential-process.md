@@ -36,7 +36,7 @@ counts as separate fragments.
   location that is.
 - **A link always joins two sections.** Viking refuses a link between two locations of one cell on the same section:
   `Cannot link: both annotations belong to one structure on one section; link them across sections` (from Viking
-  1.2.157; before, the line stayed white and nothing happened).
+  1.2.157, [not yet released](install-viking.md#viking-versions); before, the line stayed white and nothing happened).
 
 ## Trace across a branch point
 

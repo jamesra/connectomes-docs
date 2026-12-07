@@ -101,4 +101,4 @@ once per volume.
 | `Cannot find path 'C:\Users\<you>\AppData\Local\Viking\Cache' because it does not exist.` on the old computer | Viking never opened a volume there, so there are no bookmarks to copy | Nothing to move but preferences; the rest of the commands still ran |
 | Preferences are back to their defaults after the move | Viking was open while you copied, and saved over the file when it closed | Close Viking and run step 3 again |
 | No bookmarks for a volume | The volume's name differs on the two computers (the folder name under `Cache\` is the volume's name) | Copy the old folder's `Bookmarks\` into the new folder by hand, or import the XML export |
-| Bookmarks vanished on the old computer before you moved | Viking before 1.2.157 could delete them when it trimmed its cache | See [Viking's local files](../reference/vikings-local-files.md), "Automatic trimming" |
+| Bookmarks vanished on the old computer before you moved | Viking before 1.2.157 ([not yet released](install-viking.md#viking-versions)) could delete them when it trimmed its cache | See [Viking's local files](../reference/vikings-local-files.md), "Automatic trimming" |

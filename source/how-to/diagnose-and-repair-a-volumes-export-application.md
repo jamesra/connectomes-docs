@@ -135,12 +135,10 @@ robocopy exit codes 0 to 7 are success. No restart is needed; the next Morpholog
 
 ### 4.3 Anything else: rebuild the volume's Export application
 
-`Deploy-VikingIis.ps1 -Action Export` runs `Scripts\Deploy-ExportApplication.ps1` for the volumes you name. Reading
-the code (Viking `dev`), for each volume it removes the application `/<volume>/Export`, replaces every file in
-`<site root>\<volume>\Export` except `logs` and `Output`, writes `web.config` and `appsettings.json` from the
-binaries folder with this volume's `VolumeURL` and `ODataURL` (any other per-volume edit in those two files is lost),
-copies `Content` and `Resources`, creates the pool `net9-<volume>` only if it is missing (an existing pool keeps its
-settings), and creates the application on that pool.
+`Deploy-VikingIis.ps1 -Action Export` rebuilds the Export application of the volumes you name. It keeps only `logs`
+and `Output` and rewrites `web.config` and `appsettings.json`, so any per-volume edit in them is lost (from Viking
+`5d493dad` the `Corrections` section of `appsettings.json` is kept): see
+[What `-Action Export` deletes](deploy-the-iis-services-and-roll-back.md#what-action-export-deletes) before you run it.
 
 Dry run first, in the same Viking checkout:
 

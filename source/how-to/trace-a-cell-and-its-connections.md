@@ -68,7 +68,7 @@ the process there.
 4. In Pen Mode, draw a closed loop round the cell's profile, ending across its own start, and draw it through the
    arrow: start the stroke on the arrow, or let the loop run over it. A loop that only encloses the arrow offers
    nothing. Click **Linked location**: the outline is saved as a new location linked to the arrow's location.
-   From Viking 1.2.157 this works over the arrow of a circle as well as of an outline. Before 1.2.157 **Linked
+   From Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) this works over the arrow of a circle as well as of an outline. Before 1.2.157 **Linked
    location** is offered only when the location on the other section is an outline, so use **Enter** or the drag
    for circles.
 
@@ -170,10 +170,8 @@ Viking cannot change the type of a structure that is already saved: the **Type:*
 page is read-only, and the type buttons the pen offers make a new structure, not a new type for the one under the
 stroke.
 
-1. Place a new structure of the right type on each section where the wrong one is (hotkey, **Tab**, or a pen loop and
-   the type button).
-2. Link the new locations, and the new structure to its partners.
-3. Delete the wrong structure's locations (below).
+Draw a new structure of the right type, link it, then delete the wrong structure in one step from the **Child
+Structures** tab: [Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md).
 
 To change only the shape of a location (circle, line, outline), right double-click it and use **Change Shape**, or see
 [Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md).
