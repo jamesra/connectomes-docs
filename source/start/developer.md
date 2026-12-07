@@ -146,6 +146,10 @@ in the programmer shell, reverted.
   and the fresh build that shows what CI will say.
 - [Fix a page pulled from the Viking repository that breaks the build](../how-to/fix-a-page-pulled-from-the-viking-repository-that-breaks-the-build.md):
   map the warning to its Viking branch and file, read the fix-up list, reproduce on a scratch copy.
+- [Add or change a diagram and check it at every width](../how-to/add-or-change-a-diagram-and-check-it-at-every-width.md):
+  the Mermaid block, accTitle, label size at 768 px, screenshots.
+- [Write a Viking reference page that builds in both places](../how-to/write-a-viking-reference-page-that-builds-in-both-places.md):
+  folder and branch, links and labels, images, checking both builds.
 - [Find the pages a code change affects](../how-to/find-the-pages-a-code-change-affects.md): match your commit's
   files against every page's `sources:`, and fix stale entries.
 - [Read a failed site CI run](../how-to/read-a-failed-site-ci-run.md): find the failed step of the `site` workflow,
