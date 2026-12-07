@@ -51,7 +51,7 @@ NM_PER_PIXEL = 2.176
 SIZE = 720
 MAX_BYTES = 300_000
 LABEL_PX = 34
-RELEASE_TAG = "media-2026-12-06j"
+RELEASE_TAG = "media-2026-12-09q"
 
 
 @dataclass(frozen=True)
