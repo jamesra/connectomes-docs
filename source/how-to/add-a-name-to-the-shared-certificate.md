@@ -8,7 +8,8 @@ sources:
   - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (owns names.d/segmentation.names: rewrites it from models.json and restarts viking-certs when it changes)"
   - "connectomes-deploy:stack.ps1 (Invoke-CertsTool: status, push, push -From)"
   - "connectomes-deploy:lib/StackLib.ps1 (Get-CertificateHostnames: TLS_HOSTNAMES or the VIKING_HOSTNAME_* defaults, plus names.d)"
-  - "connectomes-deploy:lib/DockerHostCerts.ps1 (Test-CertificateCoversHost: exact name or a one-label wildcard; Test-DockerHostCertificate messages; Send-DockerHostCertificate: scp, then certs reload on Linux or certs install-iis on Windows)"
+  - "connectomes-deploy:lib/DockerHostCerts.ps1 (Test-CertificateCoversHost: exact name or a one-label wildcard; Test-DockerHostCertificate messages; Send-DockerHostCertificate: scp, then certs install-iis on Windows; on Linux certs reload only when no viking-certs runs there (2024de6))"
+  - "Viking:Servers/proxy/docker-compose.yml (bdb2cdb09: viking-proxy carries no viking.tls-reload; templates/identity.conf.template reads ssl_certificate per connection)"
   - "connectomes-deploy:host/example.targets.psd1 (CertPush on the compute and IIS targets)"
   - "connectomes-deploy:.cursor/skills/operate-web-host/SKILL.md (CertiNext acme-eab issues without an HTTP-01 challenge; every public name needs its own DNS record)"
   - "Rehearsal 2026-12-07 on the dev box, throwaway containers only: viking-certs built from Viking Servers/certbot at 51e198392 against a Pebble test CA (validation switched off), restarting only a container with a rehearsal-only label. A name added in names.d was on the next --once certificate although the previous one had 90 days left; each issue had a new private key; a wildcard through the webroot failed with the message below and the old certificate stayed published; removing the file reissued without the name (that certificate was short-lived, so not a clean test of removal). The start line's names= list was checked for comments, CRLF, *.txt files and wildcard collapse in manual mode. certs status coverage messages from lib/DockerHostCerts.ps1 run against the Pebble certificate."
@@ -120,7 +121,9 @@ Run these on the web host (the host whose `viking-certs` issues, `TLS_MODE` not 
    [viking-certs] Restarting <container> to load the new certificate.
    ```
 
-   The `Restarting` lines name every labelled container on the web host, Identity and the proxy among them. If the
+   The `Restarting` lines name every labelled container on the web host, Identity among them. `viking-proxy` is not
+   restarted: it reads the new files at the next connection (a proxy created before Viking `bdb2cdb09` still carries
+   the label and is listed until `stack.ps1 viking-proxy up` recreates it). If the
    `names=` list in the first line lacks your name, the file name does not end in `.names` or the name is under a
    wildcard already in the list.
 
@@ -133,16 +136,18 @@ Run these on the web host (the host whose `viking-certs` issues, `TLS_MODE` not 
    Every line `[OK  ]`, including `certificate covers all <n> hostnames`.
 
 5. Copy it to the other hosts. `certs push` copies `<root>/Certs/<TLS_CERT_NAME>/` over SSH to every target with
-   `CertPush = $true` in `targets.psd1` (the compute host and the IIS host in the example), then restarts the labelled
-   containers there (`certs reload`) or, on the IIS host, imports the PFX and rebinds IIS (`certs install-iis`):
+   `CertPush = $true` in `targets.psd1` (the compute host and the IIS host in the example). On the IIS host it then
+   imports the PFX and rebinds IIS (`certs install-iis`). On a Linux host it leaves the restart to that host's own
+   `viking-certs` when one runs, and runs `certs reload` there otherwise:
 
    ```bash
    stack.ps1 certs push
    ```
 
    From the dev box instead, fetch it from the web host first: `stack.ps1 certs push -From web`. To push to one
-   host only: `stack.ps1 certs push -Target compute`. The compute host's `viking-certs` runs in `manual` mode; it
-   would also notice the new files within 5 minutes and restart the segmentation servers itself.
+   host only: `stack.ps1 certs push -Target compute`. The compute host's `viking-certs` runs in `manual` mode: the
+   push prints `[compute] viking-certs runs there: it restarts the TLS containers itself within its cycle (about 5 min).`,
+   and the segmentation servers restart within 5 minutes.
 
 6. Check from outside, the way users reach the name:
 

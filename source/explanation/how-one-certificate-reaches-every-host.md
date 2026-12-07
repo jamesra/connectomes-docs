@@ -3,11 +3,12 @@ page-kind: explanation
 sources:
   - "Viking:Servers/certbot/renew-loop.sh (one lineage TLS_CERT_NAME; names = TLS_HOSTNAMES or every VIKING_HOSTNAME_*, plus names.d/*.names on every cycle, a name under a listed wildcard dropped; certonly --keep-until-expiring --expand, no --reuse-key; publish_lineage writes fullchain/privkey/cert/chain/cert.pfx/.renewed-at; restart_labelled restarts every running container labelled viking.tls-reload=true; manual mode polls TLS_MANUAL_POLL_SECONDS and restarts the labelled containers when fullchain.pem or privkey.pem change; append_cross_certs)"
   - "Viking:Servers/certbot/docker-compose.yml (VIKING_HOSTNAME_* defaults, names.d mount, TLS_RENEW_INTERVAL_HOURS 12, TLS_MANUAL_POLL_SECONDS 300)"
-  - "Viking:Servers/proxy/docker-compose.yml, Servers/IdentityServer/docker-compose-all.yml, Servers/GrpcAnnotationService/docker-compose.yml, Servers/GrpcSectionCorrectionService/docker-compose.yml, Servers/docs/docker-compose.yml (label viking.tls-reload)"
+  - "Viking:Servers/IdentityServer/docker-compose-all.yml, Servers/GrpcAnnotationService/docker-compose.yml, Servers/GrpcSectionCorrectionService/docker-compose.yml, Servers/docs/docker-compose.yml (label viking.tls-reload)"
+  - "Viking:Servers/proxy/docker-compose.yml (bdb2cdb09: no viking.tls-reload label), Servers/proxy/templates/identity.conf.template and landing.conf.template (ssl_certificate $viking_identity_cert, a map defaulting to /certs/${TLS_CERT_NAME}/fullchain.pem, read per handshake)"
   - "Sam2Trainer:SegmentationServer/docker-compose.yml (label viking.tls-reload); SegmentationServer/rebuild-and-start.ps1 (writes names.d/segmentation.names when SEGMENTATION_CERT_NAMES_DIR is set, then restarts viking-certs unless TLS_MODE is manual)"
   - "Viking:deploy/Install-IisCertificate.ps1 (imports cert.pfx into LocalMachine\\My, rebinds the https binding for the websvc host name, prints the serial)"
   - "connectomes-deploy:stack.ps1 (Invoke-CertsTool: status, push, push -From, reload, install-iis)"
-  - "connectomes-deploy:lib/DockerHostCerts.ps1 (Receive-DockerHostCertificate copies the six files to the local Certs folder; Send-DockerHostCertificate: scp, optional CertKeyGid chown, then certs reload on Linux or certs install-iis on Windows; Restart-TlsReloadContainers)"
+  - "connectomes-deploy:lib/DockerHostCerts.ps1 (Receive-DockerHostCertificate copies the six files to the local Certs folder; Send-DockerHostCertificate: scp, optional CertKeyGid chown, then certs install-iis on Windows; on Linux certs reload only when no viking-certs container runs there (2024de6: \"viking-certs runs there: it restarts the TLS containers itself within its cycle (about 5 min).\"); Restart-TlsReloadContainers)"
   - "connectomes-deploy:host/example.targets.psd1 (CertPush on the compute and IIS targets, not on web); docs/segmentation-host.md 5d"
   - "Rehearsal 2026-12-07 on the dev box, throwaway containers only: viking-certs built from Viking Servers/certbot at 44da99fa1 against Pebble; a second copy in manual mode on a copied Certs folder, restarting only a container with a rehearsal-only label. Copying newer files in (as certs push does) made the manual-mode renewer restart that container at its next poll."
 ---
@@ -78,18 +79,26 @@ After each check the renewer copies the lineage to `<root>/Certs/<name>/` on the
 `privkey.pem`, `cert.pem`, `chain.pem`, `cert.pfx` (for IIS) and `.renewed-at`. When the chain ends at a root that
 older gRPC clients lack, it appends a pinned cross-certificate first ([TLS](../reference/viking/server/deployment/tls.rst),
 Cross-certificates). If the files changed, it restarts every running container on that host labelled
-`viking.tls-reload=true`.
+`viking.tls-reload=true`. `viking-proxy` does not carry the label (below).
 
 ## When each service starts using it
 
-The services read the certificate files only at start. A service picks up a new certificate when it restarts, and
-not before.
+Most services read the certificate files only at start, and pick up a new certificate when they restart. `viking-proxy`
+is the exception: both of its TLS listeners (the Identity name and its landing page) read
+`/certs/<name>/fullchain.pem` again at each new connection, so it serves a new certificate at once, with no restart
+that would cut every name it routes.
 
 | Host | Services | What restarts them | When |
 |---|---|---|---|
-| Web host | `viking-proxy`, Identity, the gRPC annotation and correction services, the documentation site | The web host's `viking-certs` | At once, in the same check that got the certificate |
-| Compute host | The segmentation model servers | `stack.ps1 certs push`: it copies the files, then runs `certs reload` there. The compute host's own `viking-certs` (`TLS_MODE=manual`) sees the changed files at its next poll (every 5 minutes) and restarts them a second time. | Only after someone runs the push |
+| Web host | `viking-proxy` | Nothing: it reads the files at each new connection | At once, from the next connection |
+| Web host | Identity, the gRPC annotation and correction services, the documentation site | The web host's `viking-certs` | At once, in the same check that got the certificate |
+| Compute host | The segmentation model servers | The compute host's own `viking-certs` (`TLS_MODE=manual`): it sees the files `stack.ps1 certs push` copied at its next poll (every 5 minutes) and restarts them. When no `viking-certs` runs there, the push runs `certs reload` itself. | Within 5 minutes after someone runs the push |
 | IIS host | `websvc`: WCF annotation, OData, export, tiles | `certs push` runs `certs install-iis` there: it imports `cert.pfx` and points the `websvc` https binding at it | Only after someone runs the push; the WCF annotation server may also need its serial number changed ([Install and renew the IIS certificate](../how-to/install-and-renew-the-iis-certificate.md)) |
+
+A `viking-proxy` container created before Viking `bdb2cdb09` still carries the label, so `viking-certs` restarts it at
+each renewal, cutting every name for a few seconds. That is the case on the Pitt web host until its Viking checkout is
+updated and `stack.ps1 viking-proxy up` recreates the proxy there; `docker inspect viking-proxy` shows whether the label
+is still on it.
 
 The proxy decrypts only the Identity name and its own landing page. Every other name passes through it encrypted,
 so each service sends its own copy of the certificate: that is why each copy must be renewed.

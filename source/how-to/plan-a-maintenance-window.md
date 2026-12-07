@@ -6,6 +6,7 @@ sources:
   - Viking:deploy/stacks.psd1
   - Viking:Servers/proxy/docker-compose.yml
   - Viking:Servers/proxy/templates/stream.conf.template
+  - "Viking:Servers/proxy/templates/identity.conf.template (bdb2cdb09: ssl_certificate is a variable path read per connection; the proxy carries no viking.tls-reload)"
   - Viking:Servers/certbot/renew-loop.sh
   - Viking:Servers/IdentityServer/scripts/wait-for-sql.sh
   - Viking:Servers/IdentityServer/docker-compose-all.yml
@@ -42,7 +43,11 @@ saved, and the annotator may not notice. Every step below exists to make sure no
 | A certificate change on Identity | Everyone must sign in again ([What a new certificate does at start-up](../explanation/moving-identity-off-the-dev-box.md)). | Nothing else. |
 
 Not maintenance: after each certificate renewal, `viking-certs` restarts every container labelled
-`viking.tls-reload` (the proxy and the TLS services) by itself. That gap is seconds long and needs no notice.
+`viking.tls-reload` (the TLS services behind the proxy) by itself. That gap is seconds long and needs no notice.
+`viking-proxy` is not restarted: it reads the new certificate at the next connection
+([How one certificate reaches every host](../explanation/how-one-certificate-reaches-every-host.md)). A proxy created
+before Viking `bdb2cdb09` still carries the label and is restarted too, cutting every name for a few seconds, until
+`stack.ps1 viking-proxy up` recreates it.
 
 ## 2. Choose the time
 

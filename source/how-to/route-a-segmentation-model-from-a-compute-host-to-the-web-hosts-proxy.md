@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (2e08077: after writing the proxy map it prints the nginx -t / nginx -s reload advice, not a restart)"
   - Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (proxy-models.map, cert-names.names, SEGMENTATION_PROXY_MAP_DIR, SEGMENTATION_CERT_NAMES_DIR, SEGMENTATION_UPSTREAM_HOST, row network backend/published/macvlan, the localhost warning; 5d44ec8: ports above lastPort, the -Force check only with SEGMENTATION_CERT_NAMES_DIR set)
   - Sam2Trainer:deploy/examples/example.viking-segmentation.run.env
   - Viking:Servers/proxy/docker-compose.yml (models.d mount)
@@ -66,8 +67,9 @@ back in step 4 catches it.
    ```
 
    It ends with `Proxy map: .../proxy-models.map. On the proxy host, put it in viking-proxy's models.d folder as
-   segmentation.map and restart viking-proxy.` and lists every model with its network, which must be `published`.
-   A reload is enough for a map file (step 5 on the web host); the message asks for more than is needed.
+   segmentation.map, then check and reload it there: stack.ps1 viking-proxy exec -- nginx -t, then stack.ps1
+   viking-proxy exec -- nginx -s reload.` and lists every model with its network, which must be `published`.
+   Step 5 on the web host does that.
 
 3. Read the files it wrote:
 

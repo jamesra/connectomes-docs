@@ -8,7 +8,8 @@ sources:
   - "Sam2Trainer:annotation-gallery/static/app.js (card badge 'old→new', hover lines 'Validation score (model ...)', 'before: model ...'; the trend button), annotation-gallery/catalog.py (annotation_crops.sqlite), annotation-gallery/score.py (the SAM2 badge keeps only the latest model's score)"
   - "Sam2Trainer:docker/compose.cursor-dev.yaml (GALLERY_VOLUME_DIR /data-local/current; the TEM and SEM galleries mount their mirror at /data-local; the trainer's working_dir /workspace)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AutoPolygonize/AutoCirclePolygonizeController.cs (ResubmitVisible: drops the section's proposals, cached results and dismissals, then sends the circles in view again), UI/AnnotationOverlay.cs (Shift+F8)"
-  - "Sam2Trainer:pyproject.toml (no sam2-em-score-cards console script at 039665c, so the module is run with python -m)"
+  - "Sam2Trainer:pyproject.toml (983cb78 adds the console script sam2-em-score-cards = sam2_segmentation_trainer.card_scores:main; python -m kept, as it works before a reinstall)"
+  - "Sam2Trainer:docker/cursor-dev-entry.sh (install_editables: pip install --no-deps -e /workspace)"
   - "Read-only checks on the dev box, 2026-12-07: the card-score comparison script below run in sam2-trainer-annotation-gallery-tem-1 against RC1's live catalog (mode=ro) for models v5.9 and v5.10; the result-store query run in a segmentation container against the live RC1.sqlite (mode=ro); python -m sam2_segmentation_trainer.card_scores --help in a throwaway container from sam2-trainer:dev with the checkout mounted read-only. No score was written and no container was changed."
 ---
 
@@ -69,6 +70,11 @@ and no annotation.
    docker exec sam2-trainer-cursor-dev-1 python -m sam2_segmentation_trainer.card_scores --checkpoint /outputs/sam2_em_v7/serve/serve_epoch3.pt --volumes RC1 --locations 6735,6736,6737
    docker exec sam2-trainer-cursor-dev-1 python -m sam2_segmentation_trainer.card_scores --checkpoint /outputs/sam2_em_v8/serve/serve_epoch2.pt --volumes RC1 --locations 6735,6736,6737
    ```
+
+   From Sam2Trainer `983cb78` on, the package also installs the console script `sam2-em-score-cards`, which takes
+   the same options (`docker exec sam2-trainer-cursor-dev-1 sam2-em-score-cards --checkpoint ...`). It exists only
+   after the package is installed again, which the container's entry script does at each start. The `python -m`
+   form above works either way.
 
    Each run prints `RC1: scoring <n> cards with v7.3 (circle_annotator)` and ends with `wrote <n> card score(s)`.
    The model's name comes from the manifest beside the file and must match the version the server reports. `0` cards

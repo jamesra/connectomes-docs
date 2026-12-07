@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (2e08077: after writing the proxy map it prints the nginx -t / nginx -s reload advice, not a restart)"
   - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (5d44ec8: -Remove deletes the row only; map, names and compose.generated.yaml rewritten from the remaining rows; segmentation-init mkdir list; new ports above lastPort, never reused; a certificate re-issue refused without -Force, restartStacks viking-certs with it; \"'<prefix>' is not in <path>.\")"
   - "connectomes-deploy:stack.ps1 (d1bdce3: model forwards -Force to the model script)"
   - "connectomes-deploy:stack.ps1 (fab1e2f: Invoke-ModelAction: up -d --remove-orphans without --force-recreate after -Remove; restarts the stacks the script names when they run on this host)"
@@ -79,7 +80,7 @@ With `-Force`:
 
 % check: skip sample output from a rehearsal, not a command
 ```text
-Wrote the proxy map to <root>/Data/viking-proxy/models.d. Restart viking-proxy to load it.
+Wrote the proxy map to <root>/Data/viking-proxy/models.d. Load it with a reload, not a restart (a bad line in a restart takes every name down): stack.ps1 viking-proxy exec -- nginx -t, then stack.ps1 viking-proxy exec -- nginx -s reload.
 Wrote the certificate names to <root>/Data/viking-certs/names.d. viking-certs will be restarted to re-issue the certificate without the removed name now.
 
 Segmentation servers (models.json):

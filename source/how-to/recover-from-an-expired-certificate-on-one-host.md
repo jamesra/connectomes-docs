@@ -147,11 +147,13 @@ for that host only:
 stack.ps1 certs push -Target compute
 ```
 
-or `-Target iis`, or `stack.ps1 certs push -From web -Target compute` from the dev box. A push copies the files and
-restarts the services on that host; it does not touch Identity, so it signs nobody out.
+or `-Target iis`, or `stack.ps1 certs push -From web -Target compute` from the dev box. A push copies the files, and
+the services on that host restart; it does not touch Identity, so it signs nobody out.
 
-- **Compute host:** the push restarts the segmentation servers. Copying the files alone changes nothing: a server
-  reads the certificate only when it starts.
+- **Compute host:** the compute host's own `viking-certs` (manual mode) sees the new files within 5 minutes and
+  restarts the segmentation servers; the push prints `[compute] viking-certs runs there: it restarts the TLS
+  containers itself within its cycle (about 5 min).` When no `viking-certs` runs there, the push restarts them
+  itself (`certs reload`). A server reads the certificate only when it starts.
 - **IIS host:** the push imports the certificate and rebinds IIS, but leaves the expired one in the store. Finish with
   [Install and renew the IIS certificate](install-and-renew-the-iis-certificate.md), steps 2 to 4.
 - **After step 3:** push to both hosts, and recycle the IIS annotation service's pool if it uses the web host's

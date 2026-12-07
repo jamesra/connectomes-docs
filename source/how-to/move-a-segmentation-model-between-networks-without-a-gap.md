@@ -1,10 +1,11 @@
 ---
 page-kind: how-to
 sources:
+  - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (2e08077: after writing the proxy map it prints the nginx -t / nginx -s reload advice, not a restart)"
   - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (5d44ec8: row fields network, hostname, port, mac, ip, dhcpHostname; a row without network follows VIKING_BACKEND_NETWORK; map line per network; 'both use the host name'; the network checks; the certificate re-issue check and -Force; ports above lastPort; -DryRun)"
   - "connectomes-deploy:stack.ps1 (fab1e2f: Invoke-ModelAction runs up -d --remove-orphans --force-recreate for the selected rows only, and without --force-recreate after -Remove; exec)"
   - "connectomes-deploy:docs/segmentation-host.md (macvlan: the host itself can't reach the container's IP; traffic to it bypasses the host firewall; backend needs the proxy on the same host)"
-  - "Viking:Servers/proxy/templates/stream.conf.template (6e3f42e38: models.d/*.map in the SNI map; proxy_timeout 24h), Servers/proxy/docker-compose.yml (models.d mount; viking.tls-reload label)"
+  - "Viking:Servers/proxy/templates/stream.conf.template (6e3f42e38: models.d/*.map in the SNI map; proxy_timeout 24h), Servers/proxy/docker-compose.yml (models.d mount; no viking.tls-reload label since bdb2cdb09)"
   - "connectomes-deploy:stacks/viking-proxy/compose.backend.yaml (the proxy on default and backend networks as viking-proxy)"
   - "Rehearsal 2026-12-07 on the dev box, throwaway only. (1) rebuild-and-start.ps1 at Sam2Trainer 5d44ec8 on scratch folders: a published row v7; VIKING_BACKEND_NETWORK set without pinning it (a dry run listed v7 as backend); v7 pinned published and v7b added as backend; host names swapped in one edit; the reverse (duplicate name) refused; v7 removed; with and without *.segmentation.example.org in TLS_HOSTNAMES. (2) Two stand-in TLS gRPC servers (GetServerStatus only) from the local viking-segmentation-server image behind an nginx:stable-alpine SNI proxy on a throwaway network: a client held one channel open and opened a fresh one every 0.5 s while the map line was switched with nginx -t and nginx -s reload, then the old server was stopped. New connections reached the new server from the reload on; the held channel stayed on the old server until it stopped, then reached the new one with no failed call. Containers and network removed; no live host touched."
 ---
@@ -56,9 +57,11 @@ The example moves row `v7` from `published` to `backend`; other moves differ onl
 3. **Pin every row.** A row without `"network"` follows `VIKING_BACKEND_NETWORK`. If you set that for the first time
    for this move, every unpinned row turns into `backend` at the next `model` run, and its map line changes while its
    container stays published. Add `"network": "published"` to each row that should stay.
-4. **No certificate renewal in the next hour.** `viking-certs` restarts `viking-proxy` when it installs a new
-   certificate, and a restart loads the map from step 4 early. Look at the last renewal line:
-   `stack.ps1 viking-certs logs -Tail 500`.
+4. **No proxy restart in the next hour.** A restart loads the map from step 4 early. A renewal no longer restarts
+   `viking-proxy` (it reads the new certificate at the next connection), but a proxy created before Viking
+   `bdb2cdb09` still carries `viking.tls-reload`, and `viking-certs` restarts it at a renewal until
+   `stack.ps1 viking-proxy up` recreates it. If `docker inspect viking-proxy` still shows that label, look at the last
+   renewal line: `stack.ps1 viking-certs logs -Tail 500`.
 
 (move-model-steps)=
 
@@ -105,8 +108,9 @@ The example moves row `v7` from `published` to `backend`; other moves differ onl
    stack.ps1 viking-segmentation model v7b
    ```
 
-   With `SEGMENTATION_PROXY_MAP_DIR` set it ends with `Wrote the proxy map to ... Restart viking-proxy to load it.`
-   Don't load it yet: step 7 does, with a reload instead of a restart.
+   With `SEGMENTATION_PROXY_MAP_DIR` set it ends with `Wrote the proxy map to ... Load it with a reload, not a restart
+   (a bad line in a restart takes every name down): stack.ps1 viking-proxy exec -- nginx -t, then stack.ps1
+   viking-proxy exec -- nginx -s reload.` Don't load it yet: step 7 does.
 
 5. Wait until the new server is healthy and has loaded the right model. `status` must show
    `segmentation-v7b ... Up ... (healthy)`, and the log `Serving model v7 (v7.3); ...`:

@@ -1,10 +1,11 @@
 ---
 page-kind: how-to
 sources:
+  - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (2e08077: after writing the proxy map it prints the nginx -t / nginx -s reload advice, not a restart)"
   - "connectomes-deploy:stacks/viking-proxy/compose.backend.yaml (424cc9e: viking-proxy on networks default and backend; backend external, name ${VIKING_BACKEND_NETWORK:?...})"
   - "connectomes-deploy:stack.ps1 (Confirm-BackendNetwork on up, restart, rebuild and model; Invoke-ModelAction; Invoke-Doctor: proxy upstreams probed from this host unless the macvlan overlay is on)"
   - "connectomes-deploy:host/example.host.env (VIKING_BACKEND_NETWORK=viking-backend)"
-  - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (9c65f60: network default backend with VIKING_BACKEND_NETWORK; map line segmentation-<prefix>:443; SEGMENTATION_PROXY_MAP_DIR, SEGMENTATION_CERT_NAMES_DIR; the 'Wrote the proxy map ... Restart viking-proxy to load it.' message)"
+  - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (9c65f60: network default backend with VIKING_BACKEND_NETWORK; map line segmentation-<prefix>:443; SEGMENTATION_PROXY_MAP_DIR, SEGMENTATION_CERT_NAMES_DIR; the 'Wrote the proxy map ...' message, which since 2e08077 advises nginx -t then nginx -s reload instead of a restart)"
   - "Sam2Trainer:deploy/examples/example.viking-segmentation.run.env"
   - "Viking:Servers/proxy/docker-compose.yml (6e3f42e38: models.d mount, extra_hosts host.docker.internal:host-gateway, VIKING_UPSTREAM_SEGMENTATION default, PROXY_RESOLVER 127.0.0.11)"
   - "Viking:Servers/proxy/templates/stream.conf.template (resolver valid=30s; include /etc/nginx/models.d/*.map)"
@@ -124,7 +125,8 @@ stack.ps1 viking-segmentation model
 
 With no prefix it regenerates every row and recreates every model container. The list it prints must say `backend`
 for each row you meant to move, and it ends with
-`Wrote the proxy map to /srv/docker/Data/viking-proxy/models.d. Restart viking-proxy to load it.`
+`Wrote the proxy map to /srv/docker/Data/viking-proxy/models.d. Load it with a reload, not a restart ...`; step 8
+loads it.
 
 ## 8. Load the new map
 

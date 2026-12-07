@@ -6,7 +6,8 @@ sources:
   - "Viking:Servers/proxy/templates/stream.conf.template (the bare domain, websvc, annotation, corrections, segmentation and the model names pass through by SNI; Identity is terminated at the proxy)"
   - "Viking:Servers/docs/docker-compose.yml (the documentation site on the bare domain, label viking.tls-reload)"
   - "connectomes-deploy:stack.ps1 (Invoke-CertsTool: status, push, push -From, -Target; remote dispatch of certs status with -Target)"
-  - "connectomes-deploy:lib/DockerHostCerts.ps1 (Test-DockerHostCertificate messages and thresholds: WARN under 30 days, FAIL under 14, EXPIRED; INFO 'last installed/renewed'; Send-DockerHostCertificate: scp, then certs reload on Linux or certs install-iis on Windows, 'certs <verb> exited <n>' warning)"
+  - "connectomes-deploy:lib/DockerHostCerts.ps1 (Test-DockerHostCertificate messages and thresholds: WARN under 30 days, FAIL under 14, EXPIRED; INFO 'last installed/renewed'; Send-DockerHostCertificate: scp, then certs install-iis on Windows; on Linux certs reload only when no viking-certs container runs there, else '[<name>] viking-certs runs there: it restarts the TLS containers itself within its cycle (about 5 min).' (2024de6); 'certs <verb> exited <n>' warning)"
+  - "Viking:Servers/proxy/docker-compose.yml and templates/identity.conf.template (bdb2cdb09: viking-proxy carries no viking.tls-reload; ssl_certificate is read per connection)"
   - "connectomes-deploy:host/example.targets.psd1 (CertPush on compute and iis, not on web)"
   - "Viking:deploy/Install-IisCertificate.ps1 (called by certs install-iis without -RemoveOld)"
   - "Rehearsal 2026-12-07 on the dev box, throwaway containers only (servers50-*): viking-certs built from Viking Servers/certbot at 6f34eab71 against Pebble with 240-second certificates; a web stand-in (nginx) restarted by the issuing renewer, and a compute stand-in (nginx) with its own viking-certs in manual mode. The step 3 loop, run from a client container, printed the same fingerprint for both names while in sync, and different ones after a renewal without a push; Test-DockerHostCertificate from lib/DockerHostCerts.ps1 on the compute copy; copying the six files (what certs push does) made the manual-mode renewer restart the compute stand-in at its next poll. No live host was touched; the IIS steps were not rehearsed."
@@ -140,6 +141,9 @@ segmentation servers restart (a few seconds; a request in flight fails), and IIS
    From the dev box, fetch it from the web host first: `stack.ps1 certs push -From web`. To push to one host only,
    add `-Target compute` or `-Target iis`. Each host prints `[<host>] scp <name> -> <root>/Certs/<name>`; a
    `WARNING: [<host>] certs <verb> exited <n>` line means the copy worked but the restart or the IIS import did not.
+   A Linux host whose own `viking-certs` runs prints
+   `[<host>] viking-certs runs there: it restarts the TLS containers itself within its cycle (about 5 min).` instead
+   of restarting them: the push leaves the restart to that renewer.
 
 2. On the IIS host, finish by hand. `certs push` runs `certs install-iis`, which imports the new certificate but
    leaves the old one in the store. Follow
@@ -151,8 +155,8 @@ segmentation servers restart (a few seconds; a request in flight fails), and IIS
    The renewal changed that Identity's signing key, and the service reads Identity's key list at most every 12 hours
    ([Check Identity's token-signing keys](check-identitys-token-signing-keys-and-what-idx10503-means.md)).
 
-4. Run step 3 again. Every name has the web host's fingerprint. The compute host's own `viking-certs` (manual mode)
-   also notices the new files within 5 minutes and restarts the segmentation servers once more; that is expected.
+4. After 5 minutes, run step 3 again. Every name has the web host's fingerprint. The compute host's own
+   `viking-certs` (manual mode) notices the new files at its next poll and restarts the segmentation servers then.
 
 5. Open a volume in Viking and segment one cell; that uses the IIS host and the compute host together
    ([Check the services each day](check-the-services-each-day.md), step 4).
@@ -168,7 +172,7 @@ segmentation servers restart (a few seconds; a request in flight fails), and IIS
 | `[web] could not fetch <root>/Certs/<name>/privkey.pem` | The account that fetches can't read the key: `TLS_KEY_GID` is set on the web host and the account is not in that group. | Run the push on the web host instead, or add the account to that group. |
 | `[compute] scp failed` or `[compute] could not create .../Certs/<name>` | SSH from this machine to that host asks for a password or fails. | Test `ssh <user>@<host>`; set up the key ([Accounts and tokens](accounts-and-tokens.md)). |
 | `Permission denied` from scp for `cert.pfx` (or `privkey.pem`), then `[compute] scp failed`; no `certs reload` follows | Before connectomes-deploy e5b5d73: the compute host's `viking-certs` (root) rewrote `cert.pfx` (and, with `TLS_KEY_GID`, `privkey.pem`) as root-owned files, which the deploy user's next scp couldn't overwrite. Fixed in e5b5d73: the push stages the files and a root container moves them into place, `privkey.pem` and `fullchain.pem` last. | Update connectomes-deploy on the machine you push from, then push again. |
-| A web host name sends an older fingerprint than the file | That service lacks the `viking.tls-reload=true` label, or was stopped when `viking-certs` restarted the others. | `stack.ps1 certs reload` on the web host restarts every labelled container; this restarts Identity too, so everyone is signed out. |
+| A web host name sends an older fingerprint than the file | That service lacks the `viking.tls-reload=true` label, or was stopped when `viking-certs` restarted the others. (`viking-proxy` needs no label: it reads the files at each new connection.) | `stack.ps1 certs reload` on the web host restarts every labelled container; this restarts Identity too, so everyone is signed out. |
 | A compute name still sends the old fingerprint after the push | The segmentation server was not restarted. | Wait 5 minutes for the compute host's `viking-certs`, or run `stack.ps1 certs reload -Target compute`. |
 | `websvc.<domain>` still sends the old fingerprint after the push | IIS was not rebound: the IIS import failed, or the https binding points elsewhere. | [Install and renew the IIS certificate](install-and-renew-the-iis-certificate.md), steps 1 and 3. |
 | HTTP 500 on every `Service.svc` after the push, `Found multiple X.509 certificates` | The old certificate is still in the IIS store. | Step 5.2. |

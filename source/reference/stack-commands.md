@@ -102,7 +102,7 @@ Before `restart`, `rebuild` and `down`, a compose stack's console logs are saved
 | `certs letsencrypt` | One-off `viking-certs` issue by HTTP-01 (needs port 80 open to the web host and `viking-proxy` up), then starts the renewer. |
 | `certs acme-eab` | The same against `TLS_ACME_SERVER` with External Account Binding. |
 | `certs manual -Cert <pem> -Key <pem> [-Chain <pem>] [-PfxPassword <pw>] [-Force]` | Checks that key and certificate match, that it is valid now and covers every name (or `TLS_HOSTNAMES`), then writes `Certs/<name>/` (old files kept in `previous-<stamp>/`) and restarts containers labelled `viking.tls-reload=true`. Refuses a certificate that expires sooner than the installed one unless `-Force`. |
-| `certs push [-From <target>] [-Target <name>]` | Copies `Certs/<name>/` to the given targets, or to every target with `CertPush = $true`, then reloads TLS there (`certs install-iis` on Windows). `-From` fetches the certificate from that target first, so it runs from the dev box. |
+| `certs push [-From <target>] [-Target <name>]` | Copies `Certs/<name>/` to the given targets, or to every target with `CertPush = $true`, then reloads TLS there: `certs install-iis` on Windows; on Linux `certs reload`, unless a `viking-certs` runs there, which restarts the TLS containers itself within about 5 minutes. `-From` fetches the certificate from that target first, so it runs from the dev box. |
 | `certs reload` | Restarts running containers labelled `viking.tls-reload=true`. |
 | `certs install-iis` | On the IIS host: imports `Certs/<name>/cert.pfx` and binds it to `VIKING_HOSTNAME_WEBSVC`. |
 | `tunnel -Target <name>` | `ssh -N` with one `-L` forward per entry in that target's `Tunnels` ([Ports and remote access](ports-and-remote-access.md)). |
