@@ -41,6 +41,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Check that the documentation site serves the latest build, and roll it back](../how-to/check-and-roll-back-the-documentation-site.md):
   a stale or bad build, the sync log, and putting an earlier build back.
 
+- [Route a name through the web host's proxy](../how-to/route-a-name-through-the-web-hosts-proxy.md): VIKING_UPSTREAM_*
+  keys, models.d files, the default upstream the load balancer's health checks reach; nginx -t and curl checks first.
 ## IIS host
 
 - [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md): the order to bring up a new IIS host.
@@ -222,3 +224,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   rotate, the compose change, who makes it.
 - [Check, restart and restore the review site](../how-to/check-restart-and-restore-the-review-site.md): restart
   without losing an answer, and restore from the hourly snapshot.
+- [Restore the documentation site on a new web host](../how-to/restore-the-documentation-site-on-a-new-web-host.md):
+  viking-docs after the proxy, DOCS_SYNC_UID ownership, then point the bare domain at it.

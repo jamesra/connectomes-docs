@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - Viking:Servers/docs/docker-compose.yml
-  - Viking:Servers/docs/sync.sh
+  - Viking:Servers/docs/sync/sync.sh
   - Viking:Servers/docs/templates/default.conf.template
   - Viking:Servers/docs/placeholder/index.html.template
   - Viking:deploy/stacks.psd1
@@ -62,7 +62,7 @@ gh run list -R jamesra/connectomes-docs --workflow site --limit 10
 
 | What the list shows | Cause | What to do |
 |---|---|---|
-| The newest runs are `cancelled` | The workflow keeps one run at a time and cancels the running one when a new push arrives. A run takes about ten minutes (2026-12-07), so pushes closer together than that publish nothing until they stop. | Wait for a run that is not followed by another push, or ask the people pushing to pause. |
+| The newest runs are `cancelled` | The workflow lets the running build finish and keeps one waiting run; a newer push replaces the waiting one, which shows as `cancelled`. A run takes about ten minutes (2026-12-07). | Nothing to do: the newest push publishes after the running build. |
 | `failure` | A page broke the build: a Sphinx warning, a failing example, or an accessibility error on an umbrella page. | `gh run view <id> --log-failed` names the page. The site keeps the last good build until it is fixed. |
 | `success`, but the site branch is older than your commit | Your commit has not been pushed to `main`, or its run is still going. | `git log origin/main` in the docs checkout. |
 
@@ -109,7 +109,8 @@ earlier fetch hold it. Rotate it first ([Rotate a secret](rotate-a-secret.md)).
 
 ### In a hurry: point `current` at a kept build
 
-The web host keeps the build it serves and the two before it. Pointing `current` at an older one takes effect at
+The web host keeps the build it serves and the five before it (`KEEP=6` in `sync.sh`; a host started before
+Viking `dev` c3d3320cd keeps two until its stack is restarted). Pointing `current` at an older one takes effect at
 once, but the sync puts the newest build back on its next pass, so stop the sync first.
 
 ```{warning}
@@ -146,5 +147,5 @@ On the web host, as the user that owns `/srv/docker/Data/viking-docs` (`DOCS_SYN
    stack.ps1 viking-docs up
    ```
 
-Every successful run publishes a new build, the three-hourly scheduled one included, so the two kept builds may be
+Every successful run publishes a new build, the three-hourly scheduled one included, so the kept builds may be
 only hours old. To go back further, revert on `main`.
