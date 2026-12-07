@@ -17,10 +17,13 @@ sources:
 
 How to make Viking download a volume's images again after the operators rebuilt them, and what the cache holds.
 
-Viking saves every image tile it downloads on your computer and draws it from there the next time, without asking
-the server whether the tile changed. That makes stepping through sections fast, but when an operator rebuilds a
-section's images (new contrast, a replaced mosaic, a restored section), Viking keeps showing the old tiles until you
-clear the cache. Clearing changes nothing on the server and nothing in the annotations.
+Viking saves every image tile it downloads on your computer and draws it from there the next time. That makes
+stepping through sections fast. The signed release (1.2.152) never asks the server whether a cached tile changed, so
+when an operator rebuilds a section's images (new contrast, a replaced mosaic, a restored section), it keeps showing
+the old tiles until you clear the cache. From 1.2.153 ([Viking versions](install-viking.md#viking-versions); Viking
+Test builds so far) Viking checks each cached tile with the server in the background after drawing it, and swaps in
+the new tile when the server's copy is newer. There you rarely need to clear the cache: a tile may show old for a
+moment, then update. Clearing changes nothing on the server and nothing in the annotations.
 
 ## When to clear it
 

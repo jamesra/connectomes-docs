@@ -46,6 +46,8 @@ is on [Run the servers](operator-servers.md).
   rebuilding or reordering a group.
 - [What LinearizeVolume's settings do](../explanation/linearizevolume-settings.md): what each option changes,
   measured.
+- [What CreateVikingXML writes and when it rewrites](../explanation/what-createvikingxml-writes-and-when-it-rewrites.md):
+  why a changed registration may not reach Viking.
 
 ## Find the bad pair
 
@@ -84,6 +86,8 @@ is on [Run the servers](operator-servers.md).
   what Viking, VikingAU and the correction service will load.
 - [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md): drop a stale set
   such as RC1's grid16.
+- [Check that annotators' Viking caches match the server](../how-to/check-annotators-viking-caches-after-a-registration-change.md):
+  what each annotator does after a registration change.
 
 ## Rebuild an annotated volume safely
 

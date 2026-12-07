@@ -130,6 +130,6 @@ In `%TEMP%\`, all safe to delete while Viking is closed:
 | What you see | Cause | What to do |
 |---|---|---|
 | Bookmarks or per-section settings gone after a long session, on a version before 1.2.157 | Old cache trimming deleted them | Update Viking; restore from a copy if you have one |
-| Tiles look old after a rebuild | Cached tiles | [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md) |
+| Tiles look old after a rebuild | Cached tiles (1.2.152 never rechecks them; from 1.2.153 they update in the background) | [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md) |
 | Preferences back to defaults after an update | The new version found no settings to copy forward | Set them again; keep the old `Viking.exe_Url_*` folders until the new version has started once |
 | `%LOCALAPPDATA%\Viking\Logs` holds hundreds of files | Viking before 1.2.157 never removes session logs | Delete the old ones, or update Viking |
