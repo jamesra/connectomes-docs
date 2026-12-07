@@ -121,11 +121,12 @@ fill in the release you uploaded to, or `fetch_media.py` stops with `has no rele
 
 Copy this block (from [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md)) and change the four
 paths. Keep the attributes: `muted` and no `autoplay`, `preload="none"` so the page doesn't download the movie until
-it is played, and `poster` for the still.
+it is played, and `poster` for the still. Change the `aria-label` to name your movie and say what it shows, and
+keep "Text version below." at its end: a screen reader announces it as the movie's name.
 
 ````markdown
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/nornir-pipeline/nornir-pipeline-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Nornir TEM build movie: eight stages from import to slice to volume, each fading from the image before to the image after. Text version below." poster="../_static/figures/nornir-pipeline/nornir-pipeline-still.png">
   <source src="../_static/figures/nornir-pipeline/nornir-pipeline.webm" type="video/webm">
   <source src="../_static/figures/nornir-pipeline/nornir-pipeline.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/nornir-pipeline/nornir-pipeline.vtt" srclang="en" label="English" default>

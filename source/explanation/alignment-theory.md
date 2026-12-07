@@ -34,6 +34,8 @@ step between them.
 
 ```{mermaid}
 flowchart TB
+    accTitle: Three coordinate systems
+    accDescr: Tile space, the pixels of one camera image, becomes mosaic space for one section through one transform per tile in the .mosaic file. A .stos file maps mosaic space to the neighbouring section's mosaic space. Chaining these to the center section gives volume space for all sections.
     T["Tile space<br/>pixels of one<br/>camera image"] -->|".mosaic: one<br/>transform per tile"| M["Mosaic space<br/>one section"]
     M -->|".stos: section to<br/>its neighbour"| N["Neighbour's<br/>mosaic space"]
     N -->|"chained to the<br/>center section"| V["Volume space<br/>all sections"]
@@ -116,7 +118,7 @@ best shift, and scores that pose by masked cross-correlation. `AlignSections -Me
 estimate and scores the full circle in 2° steps.
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/nornir-algorithms/brute-force-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Brute force movie: section 694 turns through every angle over section 693 while a plot records each angle's match score, which peaks sharply at 136 degrees. Text version below." poster="../_static/figures/nornir-algorithms/brute-force-still.png">
   <source src="../_static/figures/nornir-algorithms/brute-force.webm" type="video/webm">
   <source src="../_static/figures/nornir-algorithms/brute-force.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/nornir-algorithms/brute-force.vtt" srclang="en" label="English">
@@ -142,7 +144,7 @@ locks points that stop moving; the next pass mostly measures the rest (a locked 
 new transform is unlocked and measured again).
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/nornir-algorithms/grid-refine-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Grid refine movie: a grid of points warps sections 693 and 694 until their membranes line up. Text version below." poster="../_static/figures/nornir-algorithms/grid-refine-still.png">
   <source src="../_static/figures/nornir-algorithms/grid-refine.webm" type="video/webm">
   <source src="../_static/figures/nornir-algorithms/grid-refine.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/nornir-algorithms/grid-refine.vtt" srclang="en" label="English">

@@ -33,6 +33,8 @@ on the images.
 
 ```{mermaid}
 flowchart TB
+    accTitle: Three levels of the TEM build
+    accDescr: Each section is imported, pruned, made into a mosaic and assembled. Then each pair of sections gets a blob filter, brute force and grid refine. Last, the whole volume gets slice-to-volume.
     T["Each section:<br/>import, prune,<br/>mosaic, assemble"] --> S["Each pair of sections:<br/>blob filter, brute force,<br/>grid refine"]
     S --> V["Whole volume:<br/>slice-to-volume"]
 ```
@@ -40,7 +42,7 @@ flowchart TB
 The same stages as a short movie, one stage after another (captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/nornir-pipeline/nornir-pipeline-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Nornir TEM build movie: eight stages from import to slice to volume, each fading from the image before to the image after. Text version below." poster="../_static/figures/nornir-pipeline/nornir-pipeline-still.png">
   <source src="../_static/figures/nornir-pipeline/nornir-pipeline.webm" type="video/webm">
   <source src="../_static/figures/nornir-pipeline/nornir-pipeline.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/nornir-pipeline/nornir-pipeline.vtt" srclang="en" label="English">
@@ -251,7 +253,7 @@ registration (left) and with the volume's registration (right) (13 s, captioned,
 centre of each half.
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/viking-clips/why-registration-matters-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Why registration matters movie: 30 RC1 sections stepped through twice at once, unregistered on the left and registered on the right. Text version below." poster="../_static/figures/viking-clips/why-registration-matters-still.png">
   <source src="../_static/figures/viking-clips/why-registration-matters.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/why-registration-matters.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/why-registration-matters.vtt" srclang="en" label="English" default>

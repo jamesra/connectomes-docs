@@ -109,6 +109,8 @@ replace a cached `.stos` only with a newer one, the rule Nornir 1.7.35 and earli
 
 ```{mermaid}
 flowchart TB
+    accTitle: How a changed .stos reaches an annotator
+    accDescr: The .stos files on the build host rewrite the group zip on the server if a file differs from the zip. Viking downloads the zip at every open and replaces a file in the annotator's cache if the zip's copy differs from the cached one.
     S[".stos files<br/>on the build host"] -->|"rewritten if a file<br/>differs from the zip"| Z["Group zip<br/>on the server"]
     Z -->|"downloaded<br/>at every open"| V["Viking"]
     V -->|"replaced if the zip's copy<br/>differs from the cached one"| C["Cache on the<br/>annotator's computer"]

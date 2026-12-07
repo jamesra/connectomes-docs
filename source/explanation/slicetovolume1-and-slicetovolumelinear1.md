@@ -25,6 +25,8 @@ Why `TEMAlign` publishes two whole-volume registrations, how they differ, and wh
 
 ```{mermaid}
 flowchart TB
+    accTitle: From Grid16 to the two whole-volume registrations
+    accDescr: Grid16 neighbour-pair registrations are chained to the center section as SliceToVolume16, then scaled to full resolution as SliceToVolume1. LinearizeVolume pulls SliceToVolume1 toward a rigid fit to make SliceToVolumeLinear1. Both groups are listed in SliceToVolume.VikingXML.
     G["Grid16<br/>neighbour pairs"] --> S16["SliceToVolume16<br/>chained to the center section"]
     S16 --> S1["SliceToVolume1<br/>same, at full resolution"]
     S1 --> L1["SliceToVolumeLinear1<br/>pulled toward a rigid fit"]

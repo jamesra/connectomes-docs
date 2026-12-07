@@ -27,6 +27,8 @@ tile, then through the new mosaic back to the section.
 
 ```{mermaid}
 flowchart TB
+  accTitle: Steps to replace a section's mosaic
+  accDescr: Seven steps in order. Annotators stop editing the section. Export annotations as tile positions through the old mosaic. Do a dry run through the new mosaic and read the report. Back up and install the new mosaic. Move the annotations in the real run. Rebuild images, re-register and rebuild the volume. Update Volume Positions.
   A["1. Annotators stop editing the section"] --> B["2. Export annotations as tile positions (old mosaic)"]
   B --> C["3. Dry run through the new mosaic; read the report"]
   C --> D["4. Back up, install the new mosaic"]

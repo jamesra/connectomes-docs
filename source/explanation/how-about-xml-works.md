@@ -93,6 +93,8 @@ is not well-formed XML stops the run (troubleshooting below).
 
 ```{mermaid}
 flowchart TB
+    accTitle: Order of the VikingXML merge
+    accDescr: The VikingXML is rebuilt from the metadata. The names and DefaultStosGroup are kept from the old file. Then the About.xml in the top folder is applied, then the About.xml in each lower folder down to the volume folder, then -Host or the old path sets path. The result is the VikingXML that Viking opens.
     M["VikingXML rebuilt<br/>from the metadata"] --> K["Names and DefaultStosGroup<br/>kept from the old file"]
     K --> T["About.xml in the top folder"]
     T --> L["About.xml in each lower folder,<br/>down to the volume folder"]
