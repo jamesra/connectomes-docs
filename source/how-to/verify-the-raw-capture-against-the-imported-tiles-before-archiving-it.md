@@ -39,7 +39,7 @@ names and counts instead, and the archived copy is checked by hash against the o
 |---|---|
 | `<section>/` folder, named by section number and an optional version letter (`702`, `702B`) | One section folder per number, `0702`. Of several folders with one number, only the highest version is imported. |
 | `*.idoc` | Copied as is; its md5 is the `Checksum` of `<Data Name="IDoc">` in the section's `VolumeData.xml`. |
-| Each tile the `.idoc` names (`10000.tif`, ...) | `Quantized/TilePyramid/001/<n>.png`, where `<n>` is the tile's place in the `.idoc` from `000`. With `-NoCrush` the filter is `Raw8`. A tile that is missing or unreadable is skipped and has no file. |
+| Each tile the `.idoc` names (`10000.tif`, ...) | `Quantized/TilePyramid/001/<n>.png`, where `<n>` is the tile's place in the `.idoc` from `000`. With `-NoCrush` the filter is `Raw8`. A tile that is missing or unreadable is skipped and has no file. The numbers are the capture's frame order, by design. |
 | `*.log`, `*_Notes.txt` | Copied; the notes also go into `VolumeData.xml`. |
 | `ContrastOverrides.txt`, `FlipList.txt` at the top | Read, not copied. Keep them with the capture. |
 
@@ -231,7 +231,7 @@ The fault capture of the test gave:
 | `<n> tile(s) the .idoc names are not in the folder` | The microscope recorded tiles that are not in the capture. The volume lacks them too: a hole in that section. | Find the files (another disk, a failed copy from the microscope PC), put them in the folder and run `TEMImport` again. If they are lost, record the hole. |
 | `not in the volume: <files>` | The tile is in the capture, but import skipped it, almost always because the file is damaged (the import's errors file says `not readable images`). | Replace it from the microscope PC's copy and import again. A damaged file in the archive is still worth keeping: it is all there is. |
 | `not imported (section <n> came from another folder of this capture)` | A recapture: the volume uses the other folder. This folder's tiles are not in the volume. | Not a problem. Keep it in the archive; it is the only copy of that capture. |
-| `its .idoc differs from the one section <n> was imported from` | The `.idoc` was changed or replaced after the import, so the volume may not match this capture. | Find out why before archiving. Run `TEMImport` again if the new capture is the right one. |
+| `its .idoc differs from the one section <n> was imported from` | The `.idoc` was changed or replaced after the import, so the volume may not match this capture. | Find out why before archiving. Tile numbers follow the capture's frame order, so an edited `.idoc` is a different capture: import it into a fresh volume, not over the old one (an import over it renumbers the tiles under existing annotations). |
 | `section <n> is not in the volume` | The folder was added after the import, or the import was run with `-Sections`. | Import it ([Add newly captured sections to a volume](add-newly-captured-sections-to-a-volume.md)), or record why it is left out. |
 | `volume tiles with no file in the folder` | The volume has a tile the capture folder no longer has: the file was moved or deleted after the import. | Find the file before archiving; the volume's copy is only the 8-bit import. |
 | `<n> .idoc files; check this folder by hand` | Two captures in one folder. The script does not check these. | Compare the folder with the section by hand. |
