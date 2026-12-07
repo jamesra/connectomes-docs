@@ -236,6 +236,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   unlock in the right order, bring the pools back.
 - [Find the log line behind a reported failure](../how-to/find-the-log-line-behind-a-failure.md): from a user's
   error to the server log line.
+- [Save every host's logs before a restart, for an incident](../how-to/save-every-hosts-logs-before-a-restart-for-an-incident.md):
+  container state, console and kernel logs, IIS and event-log copies in one folder, then a stripped copy to share.
+- [Tell a slow OData query from a slow script](../how-to/tell-a-slow-odata-query-from-a-slow-script.md): curl timings,
+  counting a script's requests, `$select`, `$filter`, `$expand` and paging, and what Query Store shows.
 - [Read the gRPC annotation service's log for one user report](../how-to/read-the-grpc-annotation-services-log-for-one-user-report.md):
   match a VikingAU or gRPC client failure to its status line; refused edit, rejected token or server fault.
 - [Read the IIS W3C log for one OData or Export request](../how-to/read-the-iis-w3c-log-for-one-odata-or-export-request.md):
