@@ -380,7 +380,8 @@ gap junction
   Also called: electrical synapse.
 
 Last Editor
-  A column in Viking's structure lists: the user who last saved any change to that structure or location. With the
+  A column in Viking's structure lists: the user who last saved any change to that structure or location; not who created it, and earlier
+  editors are not kept. With the
   {term}`status tag`s it shows who is working on a cell. See
   [Work alongside other annotators](../how-to/work-alongside-other-annotators.md).
 

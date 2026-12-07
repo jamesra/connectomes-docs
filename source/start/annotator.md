@@ -127,6 +127,10 @@ For people who trace cells, synapses and gap junctions in Viking.
 
 - [Pick a cell to trace and hand it on](../how-to/pick-a-cell-and-hand-it-on.md): check it is free, claim it, leave
   notes and the right tag.
+- [Hand a half-traced cell to another annotator](../how-to/hand-a-half-traced-cell-to-another-annotator.md):
+  a handover note with every open end, and what the next person checks on the server first.
+- [Read a cell's history](../how-to/read-a-cells-history-who-changed-what-and-when.md): who changed what and when,
+  and why Last Editor is only the last person to touch each annotation.
 - [Start a partner cell from an unlinked synapse half](../how-to/start-a-partner-cell-from-an-unlinked-synapse-half.md):
   finish a synapse by starting and linking the cell across it.
 - [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md):

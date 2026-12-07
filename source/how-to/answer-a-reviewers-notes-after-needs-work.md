@@ -35,6 +35,9 @@ review again"; use your team's tag if it differs.
 2. Pick the ones you traced: your name is usually still on them as `Check: <your user name>` or `Done: <your user
    name>`, or you are named in the notes.
 
+Use Viking's list for this step: OData can't filter on tags (`Tags` is stored as XML, and a `contains(Tags, ...)`
+filter returns a server error).
+
 ## 2. Read the reviewer's notes from the server
 
 Viking's **Properties** window shows Viking's own copy of the notes, which can be older than the reviewer's last

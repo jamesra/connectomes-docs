@@ -124,3 +124,7 @@ in the programmer shell, reverted.
 - [Viking reference](../reference/viking/index.md): written in the Viking repository and copied here at each build.
 - [Check a figure for colour-blind readers](../how-to/check-a-figure-for-colour-blind-readers.md): simulate
   deuteranopia, protanopia and tritanopia.
+- [Check a Viking or Pyre screenshot for colour-blind readers](../how-to/check-a-viking-or-pyre-screenshot-for-colour-blind-readers.md):
+  simulate a tool screenshot; report failures to the tool's owner.
+- [Run the site's accessibility check](../how-to/run-the-sites-accessibility-check-and-read-its-output.md): what each
+  pa11y error means and how to fix it.
