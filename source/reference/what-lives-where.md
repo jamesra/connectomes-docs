@@ -257,6 +257,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Check your own cell before Done | [Check your own cell before you tag it Done](../how-to/check-your-own-cell-before-you-tag-it-done.md) | new |
+| Annotations slow or missing in Viking | [Find why annotations load slowly or are missing](../how-to/find-why-annotations-load-slowly-or-are-missing-in-viking.md) | new |
 | Fix or delete another annotator's annotation | [Move or delete an annotation another annotator made](../how-to/move-or-delete-an-annotation-another-annotator-made.md) | new |
 | Undo an edit, recover a deleted annotation | [Undo an edit or get back a deleted annotation](../how-to/undo-an-edit-or-get-back-a-deleted-annotation.md) | new |
 | GPU resets and lost CUDA contexts | [Find why the GPU reset and a segmentation server lost its CUDA context](../how-to/find-why-the-gpu-reset-and-a-segmentation-server-lost-its-cuda-context.md) | new |

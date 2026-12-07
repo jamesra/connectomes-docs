@@ -205,7 +205,7 @@ publish it, and never point Viking at it: annotators would write through a servi
 
 | Message | Cause | Fix |
 |---|---|---|
-| `Endpoint: https://websvc.codepharm.net/.../Annotation.AnnotateService.svc` | `-v` names the published file, or the swap in step 3 did not happen. | Ctrl+C. Repeat step 3; pass `-v $xml`. |
+| `Endpoint: https://websvc.codepharm.net/<volume>/Annotation.AnnotateService.svc` | `-v` names the published file, or the swap in step 3 did not happen. | Ctrl+C. Repeat step 3; pass `-v $xml`. |
 | `Invalid URI: The format of the URI could not be determined.` | `-v` is a relative path. | Pass the full path (step 3, `$xml`). |
 | A TLS or certificate error before any `Begin preload all structures` | The `net9.0` build, which checks the certificate against the Windows store. | Use the `net48` build (step 1). |
 | A connection error to `localhost:5011` or `5013` | The service is stopped, or you are not on the dev box. | `Deploy-AnnotationGrpc.ps1 -Status` on the dev box. |

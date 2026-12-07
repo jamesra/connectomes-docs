@@ -99,9 +99,13 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md): when tiles look stale after a rebuild.
 - [Section corrections for annotators](../explanation/section-corrections-for-annotators.md): what the
   **Corrections:** item in the status bar means.
+- [Find why annotations load slowly or are missing](../how-to/find-why-annotations-load-slowly-or-are-missing-in-viking.md):
+  hidden types, zoom, the status-bar reason, server checks.
 
 ## Finish a cell
 
+- [Check your own cell before you tag it Done](../how-to/check-your-own-cell-before-you-tag-it-done.md): run the
+  review checklist yourself, then check the label, others' edits and child structures that sit off the cell.
 - [Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md): show where tracing stopped and why.
 - [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md): a process that leaves the volume
   or one lost inside it.

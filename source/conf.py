@@ -52,6 +52,10 @@ linkcheck_ignore = [
     r"https://pubmed\.ncbi\.nlm\.nih\.gov/.*",
     r"https://doi\.org/10\.1002/.*",
     r"https://doi\.org/10\.1523/.*",
+    # Publishers that answer automated requests with 403 (checked by hand 2026-12-07).
+    r"https://doi\.org/10\.1091/.*",
+    r"https://doi\.org/10\.1098/.*",
+    r"https://doi\.org/10\.1111/.*",
     r"https?://marclab\.org/.*",
     r"https://tulip\.labri\.fr/.*",
 ]

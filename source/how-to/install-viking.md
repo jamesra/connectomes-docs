@@ -20,6 +20,8 @@ Install the Viking client on a Windows PC, so you can view and trace a volume.
 
 - 64-bit Windows 10 (version 1903 or later) or Windows 11.
 - A graphics card with DirectX 11. Built-in Intel graphics work.
+- A network connection that can reach the volume's servers over HTTPS (port 443): Viking reads images and
+  annotations from them. A network that blocks them is a common cause of install and first-start errors.
 - An internet connection: Viking streams the images from the server as you move.
 
 ## Install
