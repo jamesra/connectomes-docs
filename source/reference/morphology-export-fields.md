@@ -1,7 +1,7 @@
 ---
 page-kind: reference
 sources:
-  - "Viking:Servers/DataExport/Controllers/MorphologyController.cs (routes tlp/json, GET and POST, stick, GetGraphAsync include_children: false, ApplyPublishedResidualFieldAsync, output file name)"
+  - "Viking:Servers/DataExport/Controllers/MorphologyController.cs (routes tlp/json, GET and POST, stick, GetGraphAsync include_children (true from 6b8a28d3), ApplyPublishedResidualFieldAsync, output file name)"
   - "Viking:AnnotationVizLib/Graph/Morphology/MorphologyTLPView.cs (CreateTLPNode: every node property; NodeLayout, NodeSize, NodeVikingLocation; subgraph label)"
   - "Viking:AnnotationVizLib/Graph/Morphology/MorphologyJSONView.cs (StructureID, Nodes ID/Shape, Edges A/B, Children)"
   - "Viking:AnnotationVizLib/AttributeMapping/TLPAttributes.cs (DefaultForMorphologyAttribute)"
@@ -36,8 +36,9 @@ with the outline size and end marks of every location. To download one, see
 
 What a request includes:
 
-- Only the structures you list. Child structures (synapses, gap junctions) are **not** included: the export asks for
-  the cell's own locations only. Get a cell's synapses and partners from
+- Only the structures you list. The deployed export leaves child structures (synapses, gap junctions) out; Viking
+  `6b8a28d3` includes them once the export service is redeployed (a request takes a little longer). Until then get a
+  cell's synapses and partners from
   [Query annotations with OData](../how-to/query-annotations-with-odata.md) or the Network export.
 - Every location of each listed structure, whichever section it is on.
 
@@ -105,7 +106,7 @@ server is deployed. The fixed layout, with an example, is in the export referenc
 | `Nodes[].ID` | Location ID (a number) |
 | `Nodes[].Shape` | The outline in volume space as well-known text (WKT), X and Y in nm. No Z: read the section from OData `Locations(<ID>)` |
 | `Edges[].A`, `Edges[].B` | The two location IDs of a link, as strings |
-| `Children` | Child structures in the same layout. Empty from the export service, which leaves children out (see Request) |
+| `Children` | Child structures in the same layout. Empty from the deployed export service until it is redeployed with Viking `6b8a28d3` (see Request) |
 
 ## Load it in Python
 
@@ -187,7 +188,7 @@ column open, at 1280 px. -->
 | What you see | Cause | What to do |
 |---|---|---|
 | `{"Morphology":[{}]}` | The JSON export on RC1 returns empty objects (fixed in the source, not yet deployed) | Use `Morphology/tlp` |
-| No synapses or gap junctions in the file | The export leaves child structures out | Get them from OData ([Query annotations with OData](../how-to/query-annotations-with-odata.md)) |
+| No synapses or gap junctions in the file | The deployed export leaves child structures out (fixed in Viking `6b8a28d3`, live after the next redeploy) | Get them from OData ([Query annotations with OData](../how-to/query-annotations-with-odata.md)) |
 | A web page titled "Instructions for file export" instead of a file | The report or format in the URL is misspelled | Use `Morphology/tlp` or `Morphology/json` ([Export annotations](../how-to/export-annotations.md)) |
 | `Type` values compare unequal to `"Cell"` | The name is padded with spaces | `.strip()` it |
 | `Vericosity Cap` is false where Viking shows a varicosity cap | The deployed export matches only the misspelling (fixed in Viking `85e06aef`, live after the next redeploy) | Look for `Varicosity Cap` in `Tags` |
