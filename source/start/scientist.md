@@ -158,6 +158,8 @@ not need to program.
   one permutation test on each cell's whole partner profile, split into outputs, inputs and gap junctions.
 - [Compare ribbon counts per terminal between two classes](../how-to/compare-ribbon-counts-per-terminal-between-two-classes.md):
   ribbon release sites per axon terminal and per varicosity, cells as samples, beside a trusted pair.
+- [Count ribbon synapse partners (dyads and triads) per class](../how-to/count-ribbon-synapse-partners-dyads-and-triads-per-class.md):
+  partner cells per ribbon, cells as samples, and how linking completeness drives the count.
 - [Test whether a class tiles the retina](../how-to/test-whether-a-class-tiles-the-retina.md): nearest-neighbour and
   Voronoi regularity against random placement, and whether two labels form two mosaics or one.
 - [Test whether two cell classes are placed independently](../how-to/test-whether-two-cell-classes-are-placed-independently.md):
@@ -180,5 +182,7 @@ not need to program.
   export to NetworkX or R; compare two dates.
 - [Re-run an analysis after the volume positions are refreshed](../how-to/re-run-an-analysis-after-the-volume-positions-are-refreshed.md):
   snapshot before and after; which numbers a refresh moves and which it can't.
+- [Preview what a volume-position refresh will change](../how-to/preview-what-a-volume-position-refresh-will-change-before-it-runs.md):
+  run an analysis on stored and on freshly mapped positions before the refresh, and see which numbers it will move.
 - [Cite the data and tools](../reference/cite-the-data-and-tools.md): papers to cite and what to record so your
   numbers can be reproduced.

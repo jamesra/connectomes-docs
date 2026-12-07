@@ -6117,6 +6117,31 @@
       "alt": "Two dot plots side by side, one dot per RC1 cell with a black bar at each label's median. Left, ribbon release sites per terminal, on a vertical axis from 0 to about 220: CBb3 (blue circles) spread from about 30 to 205 with a median near 78; CBb3n (orange squares) from about 10 to 110 with a median near 49; CBb5 (green triangles) from about 30 to 220 with a median near 106; CBb6 (pink diamonds) from about 45 to 185 with a median near 111. Right, release sites per 2 micrometre group, from 0 to 4: CBb3 from about 1.35 to 3.0, median 1.85; CBb3n tightly between 1.0 and 2.0, median 1.48; CBb5 from about 1.35 to 3.0, median 2.08; CBb6 from 1.5 to 3.9, median 2.62.",
       "output_sha256": "f79a9b4169b61e5f112c57cac6c74e61ff585156fdd635ff2c6675000839a0ac",
       "release_tag": "media-2026-12-08u"
+    },
+    "ribbon-partners/rc1_ribbon_partners.png": {
+      "script": "media/scripts/ribbon_partners.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\ribbon_partners.py",
+          "sha256": "92b5eb765ab17ab774f868d6358212239152ed1dfd40762d44d720ee4dcae689"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\connectivity_matrix.py",
+          "sha256": "a67f63ec59834acb3460f87eeb697e276bd56072284d6a6510ff0786c091e888"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
+          "sha256": "cd6e7d7e6167fdd0e0bb5d0112a50fa0608e88ecd35401461af4d85bd2ccaab4"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, Structures and StructureLinks of the whole volume (cells labelled exactly CBb3, CBb3n, CBb5 and CBb6 plotted), 2026-12-07 (python ribbon_partners.py --label CBb3 --label CBb3n --label CBb5 --label CBb6 --figure; cells with at least 10 linked ribbon sites)",
+      "alt": "Scatter plot, one marker per RC1 cell with at least 10 linked ribbon sites. Horizontal axis, ribbon sites with a linked partner, 0 to 100 per cent; vertical axis, linked sites with 2 or more partners, 0 to 100 per cent. CBb3 blue circles, CBb3n orange squares, CBb5 green triangles, CBb6 pink diamonds. A dashed vertical line at 50 per cent. Left of it most cells sit between 0 and 25 per cent dyads or more; right of it most sit between 25 and 60 per cent. Only 3 CBb3 cells, 9 CBb3n, 6 CBb5 and 4 CBb6 lie right of the line.",
+      "output_sha256": "53d9ebfab25ef2a3a6d743932a9b337a96b97517a1e07fd1c51e176273138ae2",
+      "release_tag": "media-2026-12-08v"
     }
   }
 }

@@ -825,6 +825,12 @@ displaced amacrine cell
   It has no axon into the {term}`NFL`, and its processes in the {term}`IPL` both receive and release. See
   [Tell a displaced amacrine cell from a ganglion cell in the GCL](../how-to/tell-a-displaced-amacrine-cell-from-a-ganglion-cell-in-the-gcl.md).
 
+dyad
+  One ribbon release site facing two postsynaptic processes; a triad faces three. See
+  [Count ribbon synapse partners](../how-to/count-ribbon-synapse-partners-dyads-and-triads-per-class.md).
+
+  Also called: triad (three partners).
+
 endfoot
   The widened end of a glial process where it meets a blood vessel or the edge of the tissue; in the retina, mostly
   Müller cell and astrocyte endfeet. See [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
@@ -922,6 +928,10 @@ reciprocal synapse
   {term}`amacrine cell` process that receives a bipolar cell's ribbon and releases back onto the same terminal.
   Annotated as two synapses, each with its own halves and link. See
   [Recognise and trace an amacrine cell](../how-to/recognise-and-trace-an-amacrine-cell.md).
+
+release site
+  One ribbon's active zone. It may be drawn as more than one presynaptic half; each analysis page says how it merges
+  them ([Count ribbon synapse partners](../how-to/count-ribbon-synapse-partners-dyads-and-triads-per-class.md)).
 
 spherule
   The small, round synaptic terminal of a rod photoreceptor, with one invagination holding its ribbon and partner
