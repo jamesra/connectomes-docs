@@ -51,6 +51,10 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Trace a cell wrapped by glia](../how-to/trace-a-cell-wrapped-by-glia.md): keep the neuron's shapes inside its own
   membrane, draw the glia as outlines with holes, and what a region outline does to the overlap checks.
 
+- [Tell glial from neuronal profiles by their contents](../how-to/tell-glial-from-neuronal-profiles-by-their-contents.md):
+  glycogen, filaments, vesicles, shape and the adjacent sections, and which structure a glial profile gets.
+- [Trace a myelinated axon and its nodes](../how-to/trace-a-myelinated-axon-and-its-nodes.md): the axon inside the
+  sheath, recognising a node, and where synapses can be (general guidance; RC1 has few).
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
