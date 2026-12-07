@@ -23,6 +23,9 @@ For people who change Nornir, Viking or the servers, and for agents working in t
 9. [Write a decision record](../how-to/write-a-decision-record.md): record why a choice was made, in the repository it
    is about.
 
+Then try [Your first change to Viking](../tutorials/your-first-change-to-viking.md): clone, change, test and revert
+one help line.
+
 ## Understand the systems
 
 - [Nornir](../explanation/nornir.md): the packages.
@@ -33,6 +36,8 @@ For people who change Nornir, Viking or the servers, and for agents working in t
   run and how they get there.
 - [Transform files across the repositories](../explanation/transform-files-across-the-repositories.md): who writes
   and who reads .mosaic, .stos and VikingXML.
+- [How Nornir, Viking and Sam2Trainer fit together](../explanation/how-nornir-viking-and-sam2trainer-fit-together.md):
+  the files and services the repositories hand each other.
 
 ## Work on Nornir
 

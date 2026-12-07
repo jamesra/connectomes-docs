@@ -257,6 +257,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Your first change to Viking | [Your first change to Viking](../tutorials/your-first-change-to-viking.md) | new |
+| How Nornir, Viking and Sam2Trainer fit together | [How Nornir, Viking and Sam2Trainer fit together](../explanation/how-nornir-viking-and-sam2trainer-fit-together.md) | new |
 | Recognise organelles | [Recognise organelles in the tissue](../explanation/recognise-organelles.md) | new |
 | Hide and show structure types | [Hide and show structure types](../how-to/hide-and-show-structure-types.md) | new |
 | Operate the training container and the galleries | [Operate the training container and the galleries](../how-to/operate-the-training-container-and-the-galleries.md) | new; from Sam2Trainer README "Run / Dev Container" and "Gallery hostnames" |

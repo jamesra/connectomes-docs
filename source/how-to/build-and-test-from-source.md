@@ -87,7 +87,7 @@ Needs Windows, the .NET 10 SDK (`global.json` asks for 10.0.100) and the .NET Fr
 1. Clone the `Net4.8` branch into its own folder, with its own `gRPC_Protos` checkout:
 
    ```powershell
-   git clone --recurse-submodules -b Net4.8 https://github.com/jamesra/Viking.git Viking-Net4.8
+   git clone -c core.longpaths=true --recurse-submodules -b Net4.8 https://github.com/jamesra/Viking.git Viking-Net4.8
    ```
 
 2. Build the client. Close any running `Viking.exe` first; it locks the Debug output.
@@ -188,4 +188,5 @@ The trainer and the segmentation server need an NVIDIA GPU for training and serv
 | `CS0518 ... IsExternalInit` | `init` or `record` used in a `net48` or `netstandard2.0` project. | Use ordinary properties and classes in those projects; build every target framework. |
 | File locked during build (`MSB3027`, `MSB3021`) | A running `Viking.exe` holds the Debug output. | Close Viking and build again. |
 | `+` in `git submodule status` | A Nornir or `gRPC_Protos` pointer differs from the recorded commit. | Commit the pointer in the parent repository (step 4 above), or `git submodule update --init` to go back. |
+| `Filename too long` and `fatal: unable to checkout working tree` during the `Net4.8` clone | Some WCF client paths pass Windows' 260-character limit. | Clone with `-c core.longpaths=true` (step 1), or set `git config --global core.longpaths true`. |
 | `.proto` not found in a C# build | `gRPC_Protos` was not cloned. | `git submodule update --init` in that checkout. |
