@@ -43,7 +43,7 @@ The same stages as a short movie, one stage after another (captioned, no sound):
 <video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/nornir-pipeline/nornir-pipeline-still.png">
   <source src="../_static/figures/nornir-pipeline/nornir-pipeline.webm" type="video/webm">
   <source src="../_static/figures/nornir-pipeline/nornir-pipeline.mp4" type="video/mp4">
-  <track kind="captions" src="../_static/figures/nornir-pipeline/nornir-pipeline.vtt" srclang="en" label="English" default>
+  <track kind="captions" src="../_static/figures/nornir-pipeline/nornir-pipeline.vtt" srclang="en" label="English">
   Your browser cannot play this movie. The stages are described below.
 </video>
 ```
@@ -198,8 +198,9 @@ brute force (right). Nornir test data, RC2 sections 693 and 694, downsample 16.
 
 `AlignSections` lists the pairs to register from the sections that exist: each section is paired with its nearest
 neighbour on the side of the {term}`center section` (`-NumAdjacentSections`), so every chain of registrations leads to
-the center. `SelectBestRegistrationChain` keeps the best pair when a section has more than one candidate. The chosen
-pairs are the build's `FinalStosMap`.
+the center. `SelectBestRegistrationChain` picks the best pair when a section has more than one candidate. The chosen
+pairs are the build's `FinalStosMap`; a re-run with more candidates can leave the earlier pair in it as well
+([Edit a StosMap](../how-to/edit-a-stosmap.md)).
 
 A section that was never captured is not in the list, so its two neighbours are registered to each other across the
 gap. A section marked damaged is still registered to a neighbour, but no other section is registered to it. Every

@@ -83,6 +83,10 @@ is on [Run the servers](operator-servers.md).
   TEMAlign runs.
 - [Edit a StosMap](../how-to/edit-a-stosmap.md): change which neighbour a section registers to, and which runs keep
   the edit.
+- [Choose or change the center section](../how-to/choose-or-change-the-center-section.md): what moving it does to
+  every transform, and to an annotated volume.
+- [Register across a damaged section with -NumAdjacentSections 2](../how-to/register-across-a-damaged-section-with-numadjacentsections-2.md):
+  let Nornir pick the neighbour or the section beyond it.
 - [Try registration settings side by side](../how-to/try-registration-settings-side-by-side.md): refine into a trial
   group, score, adopt.
 - [Build a trial slice-to-volume and compare it in Viking](../how-to/build-a-trial-slice-to-volume-and-compare-it-in-viking.md):

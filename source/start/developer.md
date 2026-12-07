@@ -126,5 +126,9 @@ in the programmer shell, reverted.
   deuteranopia, protanopia and tritanopia.
 - [Check a Viking or Pyre screenshot for colour-blind readers](../how-to/check-a-viking-or-pyre-screenshot-for-colour-blind-readers.md):
   simulate a tool screenshot; report failures to the tool's owner.
+- [Add captions and a still image to a movie on this site](../how-to/add-captions-and-a-still-image-to-a-movie-on-this-site.md):
+  WebM and MP4, WebVTT captions, the still, the text version, and a check script.
+- [Check contrast the accessibility check cannot measure](../how-to/check-contrast-the-accessibility-check-cannot-measure.md):
+  text over images, transparent colours, both colour schemes, the theme colours.
 - [Run the site's accessibility check](../how-to/run-the-sites-accessibility-check-and-read-its-output.md): what each
   pa11y error means and how to fix it.

@@ -117,7 +117,8 @@ chain (otherwise mark 512 damaged instead).
    ```
 
    `SelectBestRegistrationChain` removes from `FinalStosMap` the pairs that are no longer candidates and adds the
-   chosen one.
+   chosen one. A pair that is still a candidate but loses is **not** removed, so the section can end up listed under
+   two controls: open `FinalStosMap` afterwards and delete the losing row by hand.
 
 4. Refine and build the volume, starting after `AlignSections` so the edit is kept:
 

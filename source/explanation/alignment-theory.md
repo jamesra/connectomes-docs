@@ -119,7 +119,7 @@ estimate and scores the full circle in 2° steps.
 <video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/nornir-algorithms/brute-force-still.png">
   <source src="../_static/figures/nornir-algorithms/brute-force.webm" type="video/webm">
   <source src="../_static/figures/nornir-algorithms/brute-force.mp4" type="video/mp4">
-  <track kind="captions" src="../_static/figures/nornir-algorithms/brute-force.vtt" srclang="en" label="English" default>
+  <track kind="captions" src="../_static/figures/nornir-algorithms/brute-force.vtt" srclang="en" label="English">
   Your browser cannot play this movie. It is described below.
 </video>
 ```
@@ -145,7 +145,7 @@ new transform is unlocked and measured again).
 <video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" poster="../_static/figures/nornir-algorithms/grid-refine-still.png">
   <source src="../_static/figures/nornir-algorithms/grid-refine.webm" type="video/webm">
   <source src="../_static/figures/nornir-algorithms/grid-refine.mp4" type="video/mp4">
-  <track kind="captions" src="../_static/figures/nornir-algorithms/grid-refine.vtt" srclang="en" label="English" default>
+  <track kind="captions" src="../_static/figures/nornir-algorithms/grid-refine.vtt" srclang="en" label="English">
   Your browser cannot play this movie. It is described below.
 </video>
 ```
