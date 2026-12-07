@@ -30,6 +30,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Patch the OS, Docker or NVIDIA driver](../how-to/patch-a-host.md): update the host under the containers.
 - [Move a workstation service to its stack](../how-to/move-a-workstation-service-to-its-stack.md): replace a legacy
   deploy with its `stack.ps1` stack.
+- [Plan a maintenance window](../how-to/plan-a-maintenance-window.md): what users lose, when to do it, stop and
+  start order, what to tell people.
 
 ## IIS host
 
@@ -116,3 +118,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   everything back.
 - [A service account is locked or expired](../how-to/recover-a-locked-or-expired-service-account.md): find the cause,
   unlock in the right order, bring the pools back.
+- [Find the log line behind a reported failure](../how-to/find-the-log-line-behind-a-failure.md): from a user's
+  error to the server log line, before a restart wipes it.

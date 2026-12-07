@@ -257,6 +257,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Find the log line behind a failure | [Find the log line behind a reported failure](../how-to/find-the-log-line-behind-a-failure.md) | new |
+| Plan a maintenance window | [Plan a maintenance window](../how-to/plan-a-maintenance-window.md) | new; quiet-hours count tested on a sample log only |
 | Port a Net4.8 client fix to dev | [Port a Net4.8 client fix to dev](../how-to/port-a-net48-client-fix-to-dev.md) | new |
 | Viking repository checks in the client tests | [Viking repository checks in the client tests](../reference/viking-repository-checks-in-the-client-tests.md) | new |
 | Trace a dyad or triad | [Trace a dyad or triad](../how-to/trace-a-dyad-or-triad.md) | new |

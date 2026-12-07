@@ -116,9 +116,9 @@ Where each service writes:
 |---|---|---|
 | `viking-proxy` | nginx access and error lines | none |
 | `viking-certs` | `[viking-certs] ...` lines: each renewal cycle | `<root>/Logs/viking-certs/letsencrypt.log` (certbot's own log) |
-| Working Identity (workstation) | `docker logs --tail 500 identityserver-identity-all-services-1` | `D:\src\git\Viking\Servers\IdentityServer\logs\identity-server\`, `identity-webapi\`, `identity-standalone\`: one JSON file per day |
+| Working Identity (workstation) | `docker logs --tail 500 identityserver-identity-all-services-1` | `D:\src\git\Viking\Servers\IdentityServer\logs\identity-server\`: the management site's `IdentityManagerLogs<date>.json` and `IdentityServerManagement<date>.json`, plain text despite the name. Until Identity is redeployed from Viking `492fe434`, the token issuer's file stays inside the container and is lost when it is recreated; from then on it is in `identity-standalone\`. |
 | Its certificate renewer | `docker logs --tail 50 identity-certbot-renewer` | inside the container: `/var/log/letsencrypt/letsencrypt.log` |
-| `viking-identity` (placeholder) | `wait-for-sql.sh`, then the three processes | `<root>/Logs/viking-identity/identity-server/`, `identity-webapi/`, `identity-standalone/`: one JSON file per day |
+| `viking-identity` (placeholder) | `wait-for-sql.sh`, then the three processes | `<root>/Logs/viking-identity/identity-server/`: the same two management-site files per day |
 | `viking-annotation` | ASP.NET Core log | none |
 | `viking-corrections` | ASP.NET Core log, including each rebuild | none |
 | `viking-segmentation` | Python log, one line per request | none; `-Service segmentation-<prefix>` for a model row |
