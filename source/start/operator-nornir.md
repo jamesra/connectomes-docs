@@ -71,6 +71,10 @@ is on [Run the servers](operator-servers.md).
   mark damaged, -NumAdjacentSections 2 or StosMap edits, and the checks after each.
 - [Repair a missing or damaged pyramid tile](../how-to/repair-a-missing-or-damaged-pyramid-tile.md): find a short or
   unreadable tile pyramid level and rebuild it.
+- [Read the Translate report's needs-review split and act on it](../how-to/read-the-translate-reports-needs-review-split-and-act-on-it.md):
+  what each review reason means, misplaced block or not, and the fix.
+- [Check tile brightness gains after import](../how-to/check-tile-brightness-gains-after-import.md):
+  CrushGainFirst, the gain log line, per-tile gains, and what "Tile gains changed" means.
 
 ## Understand the transforms
 
