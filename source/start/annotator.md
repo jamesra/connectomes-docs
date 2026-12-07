@@ -220,6 +220,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   a read-only ranking of cells by child structures beyond their first or last section, and how to work through it.
 - [Find cells whose end marks contradict children beyond them](../how-to/find-cells-whose-end-marks-contradict-children-beyond-them.md):
   Terminal or Off Edge ends with the cell's own synapses past them; a read-only script, then clear the mark or move the child.
+- [Settle one cell's unmarked ends](../tutorials/settle-one-cells-unmarked-ends.md):
+  find a cell's ends with no mark, read the evidence for each, and trace on, mark Terminal or Off Edge, or flag it.
+- [Find Off Edge marks placed away from the volume's edge](../how-to/find-off-edge-marks-placed-away-from-the-volumes-edge.md):
+  a read-only script that measures each mark against its section's imaged area and lists the ones far inside, and how to settle each.
 - [Redraw a circle-traced cell with outlines](../tutorials/redraw-a-circle-traced-cell-with-outlines.md):
   a worked lesson on one RC1 cell: list its circle sections, accept proposals, pen loops where they fail, check overlaps and ends.
 - [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md):
