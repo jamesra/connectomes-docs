@@ -111,9 +111,8 @@ Lines worth acting on, beyond those in the daily check's table:
 | `viking-annotation` | `JWT authentication failed for gRPC request`, `JWT challenge on <path>. Authorization header present: False` | The client's token was rejected or missing: an expired sign-in, or a token from another Identity. |
 | `viking-certs` | `Restarting <container> to load the new certificate.` | Normal after a renewal. A failure reported within a minute of this line was the restart. |
 
-The proxy logs nothing for a working connection on 443: it passes TLS through without reading it
-(`stream.conf.template` has no access log). Only failures appear, and HTTP requests on port 80 and to the Identity
-name, which it terminates.
+The proxy logs one `sni` line per connection on 443, with the name, the upstream and the status (Viking
+e2f431ca0; an older proxy logs only failures); see [Read the proxy's logs for one name](read-the-proxys-logs-for-one-name.md).
 
 ## 5. Read the Identity files
 

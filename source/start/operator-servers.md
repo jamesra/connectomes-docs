@@ -82,6 +82,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   pools, applications, connection strings and scales.
 - [Who calls a volume's OData](../reference/who-calls-a-volumes-odata.md): find the scripts and services behind OData
   load or 500s.
+- [Read the Export service's log for one failed export](../how-to/read-the-export-services-log-for-one-failed-export.md):
+  the stdout file for the time, what each line means, OData causes and refused requests; read-only.
+- [Find why one Viking save failed on the WCF annotation server](../how-to/find-why-one-viking-save-failed-on-the-wcf-annotation-server.md):
+  the Details text, the IIS line, then event 1309 and the other Application log sources; read-only.
 
 ## Volume lifecycle
 
@@ -236,6 +240,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   match a VikingAU or gRPC client failure to its status line; refused edit, rejected token or server fault.
 - [Read the IIS W3C log for one OData or Export request](../how-to/read-the-iis-w3c-log-for-one-odata-or-export-request.md):
   find one request by UTC time and path, read status.substatus, win32 status and time-taken.
+- [Correlate one slow export across Export, OData and the database by time](../how-to/correlate-one-slow-export-across-export-odata-and-the-database.md):
+  the Export line's window, the OData calls inside it, retries, request size, and Query Store for the same minutes.
+- [What each server log records, and what it never records](../explanation/what-each-server-log-records-and-what-it-never-records.md):
+  per-request lines, time zone, retention and blind spots of every server log in one table.
 - [Capacity of the services](../reference/capacity-of-the-services.md): GPU memory per model, database growth, log
   growth.
 - [Size a new compute host](../how-to/size-a-new-compute-host.md): GPU, memory and disk for models, Nornir and

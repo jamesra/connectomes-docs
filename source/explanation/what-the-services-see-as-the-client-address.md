@@ -2,7 +2,7 @@
 page-kind: explanation
 sources:
   - "Viking:Servers/proxy/templates/stream.conf.template (443: ssl_preread, proxy_pass to a new connection, proxy_protocol off; Identity name to 127.0.0.1:8443)"
-  - "Viking:Servers/proxy/nginx.conf (no access log in stream {}; http access log format main with $remote_addr and $http_x_forwarded_for)"
+  - "Viking:Servers/proxy/nginx.conf (stream {} access log format sni from e2f431ca0, with $remote_addr; http access log format main with $remote_addr and $http_x_forwarded_for)"
   - "Viking:Servers/proxy/templates/identity.conf.template (X-Forwarded-For $proxy_add_x_forwarded_for, X-Forwarded-Proto, X-Forwarded-Host)"
   - "Viking:Servers/proxy/templates/http.conf.template (port 80 plain-HTTP websvc passthrough sets X-Forwarded-For)"
   - "Viking:Servers/IdentityServer/IdentityServerStandalone/Program.cs (no forwarded-headers handling; the no-op UseForwardedHeaders() removed in b118a8040; RaiseErrorEvents/InformationEvents/FailureEvents/SuccessEvents = true; no IEventSink registered)"
