@@ -35,6 +35,8 @@ is on [Run the servers](operator-servers.md).
   tile counts per section, then an md5-checked archive copy.
 - [Size a build host's memory and concurrency](../how-to/size-a-build-hosts-memory-and-concurrency.md): peak
   memory per worker of Assemble, AssembleTiles, brute force and refine, and MAX_PYTHON_THREADS.
+- [Measure refine memory on one full-size section pair](../how-to/measure-refine-memory-on-one-full-size-section-pair.md):
+  the memory TEMAlign's refine needs for your largest sections.
 - [Keep import caches off an archived capture](../how-to/keep-import-caches-off-an-archived-capture.md):
   NORNIR_IMPORT_CACHE_PATH, one cache folder per capture.
 ## When a section is bad
@@ -52,6 +54,8 @@ is on [Run the servers](operator-servers.md).
   the Translate report shows tiles placed wrongly.
 - [Choose a registration layout for a series with many damaged sections](../how-to/choose-a-registration-layout-for-a-series-with-many-damaged-sections.md):
   mark damaged, -NumAdjacentSections 2 or StosMap edits, and the checks after each.
+- [Repair a missing or damaged pyramid tile](../how-to/repair-a-missing-or-damaged-pyramid-tile.md): find a short or
+  unreadable tile pyramid level and rebuild it.
 
 ## Understand the transforms
 

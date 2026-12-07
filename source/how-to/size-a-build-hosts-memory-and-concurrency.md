@@ -5,7 +5,7 @@ sources:
   - "nornir:nornir-pools/nornir_pools/multiprocessthreadpool.py, threadpool.py, poolbase.py, local_machine_pool.py (default worker count multiprocessing.cpu_count(), then ApplyOSThreadLimit)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (NORNIR_TILE_IO_WORKERS, NORNIR_TILE_ENCODE_WORKERS, NORNIR_TILE_COPY_WORKERS, NORNIR_TILESET_MAX_IN_FLIGHT; EstimateMaxTempImageArea: available memory / 24 bytes per pixel, capped at 512 Mpx; NORNIR_PYRAMID_MEMORY_FRACTION 0.25)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/assemble_tiles.py (TilesToImageParallel on the global multithreading pool; any IOError reading a tile becomes 'Tile does not exist <path>' in 1.7.37)"
-  - "nornir:nornir-imageregistration commit 056b6c3 and nornir-shared commit c9f5f73 (after 1.7.37: Assemble fails naming each tile it could not read and keeps the OS error; a read error no longer counts as a corrupt image)"
+  - "nornir:nornir-imageregistration commit 056b6c3 and nornir-shared commit c9f5f73 (in 1.7.38: Assemble fails naming each tile it could not read and keeps the OS error; a read error no longer counts as a corrupt image)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/stos_brute_pairs.py (InProcessPairExecutor: on NumPy one pair at a time)"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh, TEMAlign.sh (step names)"
   - "nornir:nornir-docker/NornirDockerRun.ps1 (NORNIR_DOCKER_EXTRA_ARGS split on spaces into docker run arguments)"
@@ -22,9 +22,9 @@ for your build host so a build never runs out of memory.
 Running out of memory does more than slow a build. When `Assemble` or `AssembleTiles` cannot read a tile because the
 host is out of memory, Nornir 1.7.37 and earlier logged `Tile does not exist <path>`, left that tile out and exited
 0: the section's overview, or the tiles Viking draws, had a blank square where tissue should be, and annotators traced
-across a hole. From 1.7.38 the stage fails instead and names each tile with the real error
-(`Assemble failed: <n> tile(s) could not be read or warped`), so the build stops and must be run again. Sizing the
-worker count first avoids both.
+across a hole. From 1.7.38 the stage logs `Unable to read tile <path>: <reason>` with the real error, reads the
+other tiles, then stops with `AssembleTileError: Assemble failed: <n> tile(s) could not be read or warped` and saves
+no image, so the build must be run again. Sizing the worker count first avoids both.
 
 How much GPU memory brute-force registration needs on a GPU image is on
 [Run brute-force registration on GPU workers](run-brute-force-registration-on-gpu-workers.md); how to size a whole
@@ -122,13 +122,16 @@ Run each heavy stage at two or three settings, for example `MAX_PYTHON_THREADS` 
 | `TEMAlign` | `AlignSections` (brute force) | `-start-at AlignSections -stop-after AlignSections`, after `TEMAlign "$VOL" -stop-after CreateBlobFilter` on the copy you start from |
 | `TEMAlign` | `RefineSectionAlignment#1` (Grid32), `#2` (Grid16) | Run the steps before each one first (`-stop-after SelectBestRegistrationChain`, then `-start-at 'AssembleStosOverlays#2' -stop-after 'AssembleStosOverlays#2'`), then the refine step alone |
 
-Check each log for `Assemble failed`, `Tile does not exist`, `Traceback` and `Cannot allocate memory` before you trust a number: a run
+Check each log for `Unable to read tile`, `Assemble failed`, `Traceback` and `Cannot allocate memory` before you trust a number: a run
 that dropped tiles used less memory than a whole one.
 
 ## 3. Read the results
 
-Measured on a 32-core Docker Desktop VM, CPU image: the `Assemble` and `AssembleTiles` rows for 8 sections on `prod-1.7.38`, the others on `prod-1.7.37` (the same rows on 1.7.37 agreed within 3% in memory). Each section had four 4080 x 4080 tiles (an 8192 x 8192
-pixel section, 16 x 16 Viking tiles at full resolution):
+Measured on a 32-core Docker Desktop VM, CPU image: the `Assemble` and `AssembleTiles` rows at 1, 4 and 32 workers
+for 8 sections on `prod-1.7.38`; the 2-section, encoder, `PYTHON_CPU_COUNT`, `AlignSections` and refine rows on
+`prod-1.7.37` (the rows measured on both agreed within 3% in memory). Each section had four 4080 x 4080 tiles (an
+8192 x 8192 pixel section, 16 x 16 Viking tiles at full resolution). Refine on a real full-size pair, on 1.7.38, is
+on [Measure refine memory on one full-size section pair](measure-refine-memory-on-one-full-size-section-pair.md):
 
 | Stage | Workers (`MAX_PYTHON_THREADS`) | Sections | Peak memory | Time |
 |---|---|---|---|---|
@@ -175,14 +178,17 @@ full-size sections, or estimate it:
   distance map per pixel, one strip is about 2 GiB (computed from the code, not measured).
 - **`Assemble`:** peak = 0.4 GiB + 0.25 GiB x (workers - 1), plus the assembled section at level 16 (4 bytes per
   pixel). An RC2 section of 813 tiles is roughly 105,000 pixels across, 6,600 at level 16: about 170 MiB.
-- **Refine** works on the whole section at level 32 and level 16. The test sections were 512 pixels across at level
-  16; such an RC2 section is about 6,600, some 170 times the area. Measure refine on one full-size pair before you
-  trust any figure for it.
+- **Refine** holds the whole pair at level 32, then level 16, and hardly changes with the worker count. On a real
+  45-tile RC2 pair it needed about 0.2 GiB + 0.6 GiB per megapixel of the section at level 16: about 27 GiB for an
+  RC2 section of 813 tiles (an estimate). Measure it on your own pair:
+  [Measure refine memory on one full-size section pair](measure-refine-memory-on-one-full-size-section-pair.md).
 
 Then choose the largest worker count whose `AssembleTiles` peak, plus the other containers on the host and a few
-GiB for the system, fits in the memory you give the build. Worked example: a 64 GiB host that also runs 10 GiB of
-other services leaves about 50 GiB; 50 = 2.4 + 2 + 0.9 x (W - 1) gives W = 51, so the host's 32 cores can all work.
-The same build with 24 GiB left gives W = 22: set `MAX_PYTHON_THREADS=22`.
+GiB for the system, fits in the memory you give the build, and check that refine fits too. Worked example: a 64 GiB
+host that also runs 10 GiB of other services leaves about 50 GiB; 50 = 2.4 + 2 + 0.9 x (W - 1) gives W = 51, so the
+host's 32 cores can all work, and refine's 27 GiB fits. With 24 GiB left, `AssembleTiles` fits at W = 22
+(`MAX_PYTHON_THREADS=22`), but refine of RC2-size sections does not fit at any worker count: that host needs more
+memory.
 
 That matches Nornir's own rule of thumb of about 2 GB of memory per core, sometimes 3, once the fixed part is
 included.
@@ -212,6 +218,7 @@ another shell while a stage runs: `ps -e | grep -c python`.
 | What you see | Cause | Fix |
 |---|---|---|
 | `Assemble failed: <n> tile(s) could not be read or warped`, then `<tile path>: Unable to read tile <path>: [Errno 12] Cannot allocate memory` (1.7.38 and later) | The host or Docker's VM ran out of memory while reading the tile. Seen on Docker Desktop with the volume on a bind-mounted Windows folder. | Lower `MAX_PYTHON_THREADS`. On Docker Desktop, keep the volume in a Docker named volume or inside the WSL file system. Run the script again. |
+| The same lines with another reason, such as `image file is truncated` or `[Errno 13] Permission denied` | Not memory: the tile file is damaged or unreadable. | [Repair a missing or damaged pyramid tile](repair-a-missing-or-damaged-pyramid-tile.md). |
 | `Tile does not exist <path>` in a `TEMBuild` log, the file is there, and `[Errno 12] Cannot allocate memory` just above it; the run exited 0 (1.7.37 and earlier) | As above, but the tile was left out of the image. | As above, then rebuild the section's outputs made without the tile: [Read the errors file](read-the-errors-file-which-error-lines-are-expected.md). |
 | The build container restarts, or `dmesg` shows `Out of memory: Killed process` | The kernel killed a worker. | [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md); lower the worker count. |
 | `Bus error`, or `No space left on device` under `/dev/shm` | The container has too little shared memory for the pools. | Start it with `--shm-size` large enough (the appliance uses 64 GB). |
