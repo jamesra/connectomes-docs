@@ -20,7 +20,7 @@ Every page under ``source/`` except ``reference/viking/`` (pulled from the Vikin
     command are checked against the code on GitHub (default branches the deploy uses), not run:
     ``stack``/``stack.ps1`` (connectomes-deploy ``stack.ps1``: tool verbs, stack keys from all four registries,
     actions, ``certs``/``secrets`` sub-actions, parameter names, ``ValidateSet`` values, ``-Target`` keys of
-    ``host/example.targets.psd1``); ``TEM*`` (nornir-buildmanager ``scripts/TEM*.sh`` exists, its options are
+    ``host/example.targets.psd1``); ``TEM*`` and ``CMP*`` (nornir-buildmanager ``scripts/<name>.sh`` exists, its options are
     nornir-build global options or ``Pipelines.xml`` arguments, ``-start-at``/``-stop-after`` steps are in the
     script's chain); ``nornir-build`` (each ``--then`` segment's pipeline is in ``Pipelines.xml`` or is a build.py
     command such as ``help``; options before the first pipeline are build.py root options, the others are that
@@ -673,7 +673,7 @@ def check_command(where: str, cmd: str, rep: Report, inline: bool = False) -> bo
              else rep.fail(where, f"nornir-docker/{p} does not exist"))
     if base in ("stack", "stack.ps1", "stack.sh"):
         check_stack(where, toks[1:], rep)
-    elif re.match(r"^TEM[A-Z]\w*$", base):
+    elif re.match(r"^(?:TEM|CMP)[A-Z]\w*$", base):
         check_tem(where, base, toks[1:], rep)
     elif base == "nornir-build":
         check_nornir_build(where, toks[1:], rep)
@@ -711,7 +711,7 @@ def logical_lines(body: list[str]) -> list[str]:
 
 
 INLINE = re.compile(r"(?<!`)`([^`\n]+)`(?!`)")
-INLINE_HEADS = re.compile(r"^(?:pwsh\s+(?:-File\s+)?)?(?:\S*[\\/])?(stack(?:\.ps1)?\s|TEM[A-Z]\w*\s|nornir-build\s+(?:[-A-Z<]|help\s)|[\w.-]+\.(?:ps1|sh)\b)")
+INLINE_HEADS = re.compile(r"^(?:pwsh\s+(?:-File\s+)?)?(?:\S*[\\/])?(stack(?:\.ps1)?\s|(?:TEM|CMP)[A-Z]\w*\s|nornir-build\s+(?:[-A-Z<]|help\s)|[\w.-]+\.(?:ps1|sh)\b)")
 
 
 def page_repos(text: str) -> list[str]:
