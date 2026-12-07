@@ -43,6 +43,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 
 - [Route a name through the web host's proxy](../how-to/route-a-name-through-the-web-hosts-proxy.md): VIKING_UPSTREAM_*
   keys, models.d files, the default upstream the load balancer's health checks reach; nginx -t and curl checks first.
+- [Run the web host's proxy behind a TLS-terminating load balancer](../how-to/run-the-web-hosts-proxy-behind-a-tls-terminating-load-balancer.md):
+  PROXY_HTTP_REDIRECT=off, what port 80 answers, the balancer's health checks.
 ## IIS host
 
 - [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md): the order to bring up a new IIS host.
@@ -150,6 +152,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   before a run's save fails.
 - [How the segmentation model containers share one image tag but run different builds](../explanation/how-the-segmentation-model-containers-share-one-image-tag-but-run-different-builds.md):
   why models on one host run different server code, and when that matters.
+- [Route a segmentation model from a compute host to the web host's proxy](../how-to/route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md):
+  the map line, copying it to the proxy, and checking it read-only.
 
 ## Back up and restore data
 
