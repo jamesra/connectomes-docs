@@ -2,7 +2,8 @@
 page-kind: how-to
 sources:
   - connectomes-docs:scripts/check_examples.py (every FAIL message below; --offline, --only, -v; HELD pages)
-  - connectomes-docs:.github/workflows/site.yml (CI runs check_examples.py without --offline, with GITHUB_TOKEN)
+  - connectomes-docs:.github/workflows/site.yml (every push: check_examples.py --no-runs, with GITHUB_TOKEN)
+  - connectomes-docs:.github/workflows/examples.yml (daily: --only run; one `examples` issue via scripts/examples_issue.py)
   - connectomes-docs:.cursor/skills/docs-improve-loop/docs.md (Examples run in the build)
   - connectomes-deploy:stack.ps1 (actions, certs sub-actions, parameters the stack check reads)
   - nornir:nornir-buildmanager/scripts/TEMAlign.sh (the step chain -start-at is checked against)
@@ -14,7 +15,10 @@ sources:
 Find the example a `FAIL` line points at, tell which of the script's three checks failed, and fix the page (or the
 mark above the example).
 
-`scripts/check_examples.py` runs in the site build on every push. A failure stops the site from publishing. What it
+`scripts/check_examples.py` runs in the site build on every push without the page examples (`--no-runs`): a wrong
+command, URL or record stops the site from publishing. The examples themselves run once a day in the `examples`
+workflow (about 45 minutes against RC1); a failure there keeps one GitHub issue labelled `examples` open and does not
+stop publishing. What it
 checks, and the `% check:` marks, are introduced in [Add or change a page on this
 site](contribute-to-this-site.md); this page is for when it says no.
 
@@ -32,7 +36,8 @@ account works.
 
 | Option | Runs | Use it when |
 |---|---|---|
-| *(none)* | All three checks: commands against GitHub, RC1 fetches, and the runnable examples | Before you push a page with a `% check: run` or `% check: odata` example. This is what CI runs. |
+| *(none)* | All three checks: commands against GitHub, RC1 fetches, and the runnable examples | Before you push a page with a `% check: run` example. The daily `examples` workflow runs the examples part. |
+| `--no-runs` | Commands against GitHub and RC1 fetches; no example runs | What CI runs on every push. |
 | `--offline` | Commands against GitHub, unmarked-block and JSON-parse checks. **No RC1 fetch and no example runs at all** | Every page change; it takes seconds, not minutes. |
 | `--only exists` / `--only rc1` / `--only run` | One check, on every page | You are fixing one kind of failure. |
 | `-v` | Also prints each `ok` and `--` (not checked) line | You want to see that your block was checked at all. |
@@ -111,7 +116,8 @@ messages start with command names.
 | `exit 1: python -m pip install ...` | A `pip install` in a `console` block failed. | Fix the package name. |
 | `timed out: ...` | A command ran over 900 s. | Make the example smaller (fewer records, `$top=`). |
 
-Runs happen only without `--offline`, so a page with `% check: run` passes offline and can still fail in CI. Printed
+Runs happen only without `--offline` and `--no-runs`, so a page with `% check: run` passes those and can still fail in
+the daily `examples` run. Printed
 output is never compared with the page: counts grow as annotators trace.
 
 ## 5. RC1 records and URLs (the "rc1" check)

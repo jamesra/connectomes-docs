@@ -42,11 +42,11 @@ jobs:
 
       - run: sphinx-build -W --keep-going -b html source _build/html
 
-      # Every command and example on the pages: Python examples run against RC1 (read-only), RC1 URLs and records are
-      # fetched, and host-only commands (stack.ps1, TEM*, setup scripts) are checked against the code on GitHub.
-      # A wrong example fails; RC1 not answering only warns, so an outage never blocks publishing. The 3-hourly
-      # rebuild (Viking's pages) skips the RC1 requests and runs to keep the load on RC1 low.
-      - run: python scripts/check_examples.py ${{ github.event_name == 'schedule' && '--offline' || '' }}
+      # Every command on the pages is checked against the code on GitHub, and every RC1 URL and record is fetched
+      # (read-only). A wrong one fails; RC1 not answering only warns, so an outage never blocks publishing. The page
+      # examples themselves take about 45 minutes against RC1, so they run daily in examples.yml, not on every push.
+      # The 3-hourly rebuild (Viking's pages) makes no RC1 requests at all.
+      - run: python scripts/check_examples.py ${{ github.event_name == 'schedule' && '--offline' || '--no-runs' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

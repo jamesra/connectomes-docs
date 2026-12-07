@@ -126,6 +126,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   names.d, certs push to the compute and IIS hosts, and when each service reloads.
 - [Switch the web host between Let's Encrypt and ACME-EAB](../how-to/switch-the-web-host-between-lets-encrypt-and-acme-eab.md):
   one sign-out at a time you choose; rehearse with Pebble first.
+- [Check and push the shared certificate after each renewal](../how-to/check-and-push-the-shared-certificate-after-each-renewal.md):
+  the fingerprint each host sends, read from outside, then certs push to the hosts that differ.
+- [Recover from an expired certificate on one host](../how-to/recover-from-an-expired-certificate-on-one-host.md):
+  what users see, the order, when the fix signs everyone out; with a Pebble practice run.
 ## Segmentation and section correction
 
 - [Operate the segmentation server](../how-to/operate-the-segmentation-server.md): run the models Viking calls.

@@ -55,11 +55,12 @@ The steps run in this order; the table says what each one's failure usually mean
 | `Run python scripts/pull_reference.py` | The Viking repository's reference pages cannot be cloned. | The `git` error at the end of the log. |
 | `Run python scripts/fetch_media.py` | A figure or movie in `media/manifest.json` cannot be downloaded or does not match its hash. | {ref}`Step 4, fetch_media <site-ci-fetch-media>`. |
 | `Run sphinx-build -W --keep-going ...` | Any Sphinx warning. Every warning is an error here. | {ref}`Step 4, Sphinx <site-ci-sphinx>`. |
-| `Run python scripts/check_examples.py` | A command or example on a page does not match the code, or fails to run. | [Read and fix a check_examples.py failure](read-and-fix-a-check-examples-failure.md). |
+| `Run python scripts/check_examples.py --no-runs` | A command on a page does not match the code, or an RC1 URL or record on a page is wrong. The page examples run daily in the separate `examples` workflow. | [Read and fix a check_examples.py failure](read-and-fix-a-check-examples-failure.md). |
 | `Run python scripts/check_a11y.py _build/html` | Any accessibility error on a page of this site (not under `reference/viking/`). | [Run the site's accessibility check](run-the-sites-accessibility-check-and-read-its-output.md). |
 | `Publish to the site branch` | The push to the `site` branch was refused. Skipped on pull requests. | The action's error; tell the site's owner (Docs). |
 
-The examples step is new in the workflow: runs that list no `check_examples.py` step were made before it was added.
+The examples step is new in the workflow: runs that list no `check_examples.py` step were made before it was added,
+and the first runs with it (2026-12-07) still ran every example on each push.
 
 ## 3. Get the error from the log
 

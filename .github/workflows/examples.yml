@@ -1,0 +1,47 @@
+# Daily run of every runnable example on the site against RC1 (read-only), about 45 minutes. site.yml checks commands,
+# URLs and records on every push; this job runs the examples themselves. A wrong example fails this run and opens or
+# updates one GitHub issue labelled "examples"; the issue closes when every example runs again. RC1 not answering only
+# warns. How to read a failure: source/how-to/read-and-fix-a-check-examples-failure.md.
+
+name: examples
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: examples
+  cancel-in-progress: true
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Run every page's examples
+        id: run
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          python scripts/check_examples.py --only run | tee examples.log
+
+      - name: Open, update or close the examples issue
+        if: always() && steps.run.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python scripts/examples_issue.py examples.log

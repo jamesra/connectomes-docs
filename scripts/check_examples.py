@@ -34,7 +34,7 @@ Every page under ``source/`` except ``reference/viking/`` (pulled from the Vikin
     <reason>`` above a paragraph or table leaves out its inline code (e.g. names of retired scripts).
 
 Usage: python scripts/check_examples.py [--offline] [--only run|rc1|exists] [-v]
-``--offline`` skips (b) and every page's runs (section c), not only those that need RC1. Set GITHUB_TOKEN to raise GitHub's API rate limit.
+``--offline`` skips (b) and every page's runs (section c), not only those that need RC1. ``--no-runs`` skips only the runs (CI on every push; a daily job runs them). Set GITHUB_TOKEN to raise GitHub's API rate limit.
 """
 
 from __future__ import annotations
@@ -808,7 +808,7 @@ def check_run(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report
         if not run:
             continue
         if offline:
-            rep.note(page, "runs skipped (--offline)")
+            rep.note(page, "runs skipped (--offline or --no-runs)")
             continue
         if rep.rc1_down and RC1 in texts[page]:
             rep.warn(page, "runs skipped: RC1 is unreachable")
@@ -844,7 +844,9 @@ def run_page(page: str, run: list[Block], text: str, rep: Report):
                     continue
                 if toks[1:3] == ["-m", "pip"]:
                     toks = toks[:3] + ["-q"] + toks[3:]
-                proc(where, [str(py)] + toks[1:], work, env, line, rep)
+                if not proc(where, [str(py)] + toks[1:], work, env, line, rep):
+                    rep.warn(page, "later runs skipped: they need what RC1 did not send")
+                    return
         if session:
             script = work / "_page_session.py"
             script.write_text("\n\n".join(session), encoding="utf-8")
@@ -856,7 +858,9 @@ def run_page(page: str, run: list[Block], text: str, rep: Report):
 # A run that failed because RC1 did not answer: a time-out, refused connection or HTTP 5xx from websvc.
 RC1_OUTAGE = re.compile(r"(websvc\.codepharm\.net[^\n]*(timed out|Timeout|Connection(Error| refused| reset)|"
                         r"Max retries|HTTP Error 5\d\d|\b50[0234]\b))|((timed out|Connection(Error| refused| reset)|"
-                        r"Max retries|HTTP Error 5\d\d|\b5\d\d Server Error)[^\n]*websvc\.codepharm\.net)")
+                        r"Max retries|HTTP Error 5\d\d|\b5\d\d Server Error)[^\n]*websvc\.codepharm\.net)|"
+                        # urllib names no host when the TLS connection is dropped; the examples only call RC1.
+                        r"UNEXPECTED_EOF_WHILE_READING|SSLEOFError")
 
 
 def proc(where: str, cmd: list[str], cwd: Path, env: dict, label: str, rep: Report):
@@ -870,10 +874,11 @@ def proc(where: str, cmd: list[str], cwd: Path, env: dict, label: str, rep: Repo
         tail = "\n".join((r.stderr or r.stdout).strip().splitlines()[-15:])
         if RC1_OUTAGE.search(tail):
             rep.warn(where, f"exit {r.returncode}: {label}: RC1 did not answer (not checked)\n{tail}")
-        else:
-            rep.fail(where, f"exit {r.returncode}: {label}\n{tail}")
+            return False
+        rep.fail(where, f"exit {r.returncode}: {label}\n{tail}")
     else:
         rep.ok(where, label, "run")
+    return True
 
 
 # --------------------------------------------------------------------------------------------------------- main
@@ -881,6 +886,8 @@ def proc(where: str, cmd: list[str], cwd: Path, env: dict, label: str, rep: Repo
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--offline", action="store_true", help="skip RC1 requests and every page's runs")
+    ap.add_argument("--no-runs", action="store_true",
+                    help="check commands and RC1 URLs and records, but run no page examples (CI on every push)")
     ap.add_argument("--only", choices=("run", "rc1", "exists"))
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
@@ -899,7 +906,7 @@ def main() -> int:
         if a.only in (None, "rc1") and not a.offline:
             check_rc1(blocks, texts, rep)
         if a.only in (None, "run"):
-            check_run(blocks, texts, rep, a.offline)
+            check_run(blocks, texts, rep, a.offline or a.no_runs)
     except RuntimeError as e:
         rep.fail("source", str(e))
     print(f"checked: {dict(sorted(rep.counts.items()))}; failures: {len(rep.failures)}; "
