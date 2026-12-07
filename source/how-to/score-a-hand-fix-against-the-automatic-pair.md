@@ -37,8 +37,9 @@ nornir-build ScoreStosGroupQuality "$VOL" -StosGroup Grid -Downsample 32 -StosMa
 
 For each pair in the map it scores the group's file and, when there is one, the file of the same name in `Manual`:
 the zero-normalized cross-correlation (ZNCC) of the control section and the warped mapped section over their
-overlap, inside the tissue masks. Pairs scored before and not changed since are reused. It changes nothing in the
-volume and writes the scores to `$VOL/TEM/Grid32/stos_quality.json`.
+overlap, inside the tissue masks. Pairs scored before and not changed since are reused. It changes no image or
+transform; it writes the scores to `$VOL/TEM/Grid32/stos_quality.json` and records Nornir's pair's score as
+`PairZNCC` in the group's `VolumeData.xml`.
 
 ## 2. Compare
 

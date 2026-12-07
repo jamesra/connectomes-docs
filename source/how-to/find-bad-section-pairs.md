@@ -41,7 +41,8 @@ nornir-build ScoreStosGroupQuality "$VOL" -StosGroup Grid -Downsample 32 -StosMa
 
 This scores how well each pair's two images match where the `.stos` puts them (a zero-normalized cross-correlation,
 ZNCC, over the whole overlap) and writes the scores to `$VOL/TEM/Grid32/stos_quality.json`. It only reads the
-images; nothing is rebuilt. A second run scores only pairs that changed.
+images; nothing is rebuilt. A second run scores only pairs that changed. Other groups, the options and what the file
+holds: [Score every pair with ScoreStosGroupQuality](score-every-pair-with-scorestosgroupquality.md).
 
 List the pairs, lowest score first:
 

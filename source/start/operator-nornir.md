@@ -39,7 +39,11 @@ is on [Run the servers](operator-servers.md).
 ## When a registration is wrong
 
 - [Alignment theory](../explanation/alignment-theory.md): why the order matters.
+- [SliceToVolume1 and SliceToVolumeLinear1](../explanation/slicetovolume1-and-slicetovolumelinear1.md): what
+  LinearizeVolume changes and which one Viking opens with.
 - [Find bad section pairs](../how-to/find-bad-section-pairs.md): scores, overlays and the volume report.
+- [Score every pair with ScoreStosGroupQuality](../how-to/score-every-pair-with-scorestosgroupquality.md): rank the pairs
+  of a group by ZNCC, and read the scores.
 - [Fix a section's tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md): when
   the Translate report shows tiles placed wrongly.
 - [Correct a registration in Pyre](../how-to/correct-a-registration-in-pyre.md): fix a pair of sections that
