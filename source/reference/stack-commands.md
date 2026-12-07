@@ -120,7 +120,7 @@ Before `restart`, `rebuild` and `down`, a compose stack's console logs are saved
 | `-Profile` | Extra compose profiles. |
 | `-Service`, `-Follow`, `-Tail` | For `exec`, `shell`, `logs` (`-Tail` default 200). |
 | `-Days`, `-Force` | For `prune`; `-Force` also for `certs manual`. |
-| `-Root` | Another layout root. |
+| `-Root` | Another layout root on this machine; refused together with `-Target`. |
 
 ## Exit codes
 

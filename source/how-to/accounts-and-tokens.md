@@ -157,6 +157,7 @@ On the web host:
 | Message | Cause | Fix |
 |---|---|---|
 | `IDENTITY_SERVER_SECRET is empty or a placeholder (Run/viking-identity/viking-identity.run.env, its secrets/secrets.env, or host.env)` (any key) | A required key still holds `REPLACE_...` or nothing. | Step 3 for accounts, step 4 for secrets. |
+| `The "<name>" variable is not set. Defaulting to a blank string.`, or `<file> line <n>: <KEY> contains $; compose interpolates it unless the value is in single quotes.` | A value with `$`, often a SQL password from step 3. Compose reads `$name` in a run env as a variable, so the service gets a shortened value (`ab$cd` becomes `ab`) and its sign-in fails. | Put the value in single quotes: `SQL_SERVER_PASSWORD='ab$cd'`, then `up` the stack. |
 | `missing secret file .../Run/viking-identity/secrets/Duende_License.key` | Licence or `secrets.json` not copied. | Step 3. |
 | `SQL_SERVER_PASSWORD is an existing account's password: set it by hand` | `secrets new` never invents SQL passwords. | Enter the password from the SQL Server administrator. |
 | `No empty *_SECRET / *_TOKEN / *_PASSWORD keys to generate.` | Every key already has a value. | Nothing to do; to rotate, see below. |

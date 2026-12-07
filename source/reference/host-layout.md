@@ -94,6 +94,10 @@ process environment while compose runs. Script stacks (`nornir-build`, `nornir-d
 `nornir-cursor-worker`) get the merged values as environment. For these keys the files win over a value already set
 in your shell; only the checkout paths (`*_REPO_ROOT_HOST`) are read from the shell first.
 
+A value with `$` must be in single quotes (`KEY='ab$cd'`): compose reads `$name` in an unquoted or double-quoted value
+as a variable, warns `The "name" variable is not set. Defaulting to a blank string.`, and the service gets `ab`.
+`stack.ps1` warns `<file> line <n>: <KEY> contains $; compose interpolates it unless the value is in single quotes.`
+
 Every key: [Nornir configuration reference](https://nornir.github.io/deployment/configuration_reference.html) (Nornir
 and host keys) and the [Viking deployment pages](viking/server/deployment/toctree.rst) (Viking service keys).
 

@@ -170,8 +170,9 @@ An upstream on port 9 (`127.0.0.1:9`, a deliberate "refuse") is not probed and p
 
 ## Example: a new web host before its settings are filled in
 
-From a rehearsal on a throwaway layout (see `sources:`), with `viking-proxy` and `viking-identity` and the example
-settings unchanged; paths and addresses shortened:
+From a rehearsal on a throwaway layout (see `sources:`; how to make one:
+[Rehearse a stack change on a scratch layout](rehearse-a-stack-change-on-a-scratch-layout.md)), with `viking-proxy`
+and `viking-identity` and the example settings unchanged; paths and addresses shortened:
 
 % check: skip sample output from a rehearsal, not a command
 ```text

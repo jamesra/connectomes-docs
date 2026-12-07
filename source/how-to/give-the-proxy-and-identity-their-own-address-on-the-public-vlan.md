@@ -119,7 +119,9 @@ Before the switch, these lines are normal:
 
 A missing key shows as `[FAIL] [viking-proxy] compose config: ... required variable PROXY_LAN_IP is missing a value:
 PROXY_LAN_IP (the reserved IP) must be set for the macvlan overlay`. Every line:
-[Read `stack.ps1 doctor` output line by line](read-stack-doctor-output-line-by-line.md).
+[Read `stack.ps1 doctor` output line by line](read-stack-doctor-output-line-by-line.md). To check the overlay keys
+before the live run env changes, run `config` and `doctor` on a copy, on the web host itself:
+[Rehearse a stack change on a scratch layout](rehearse-a-stack-change-on-a-scratch-layout.md#rehearse-config).
 
 (vlan-switch)=
 
