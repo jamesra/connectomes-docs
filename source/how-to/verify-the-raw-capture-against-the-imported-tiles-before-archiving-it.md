@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/idoc.py (RemoveMissingTiles: tiles not on disk or not readable are skipped with an ERROR line; CreateTilesFromIDocTileData: a tile is named by its place in the .idoc, %03d, from 0; AddIdocNode copies the .idoc into the section; UndecodableTiles.json, Histogram files and .pickle caches written beside the tiles)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/serialem_utils.py (get_import_cache_path: the capture folder itself unless NORNIR_IMPORT_CACHE_PATH is set)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/serialem_utils.py (get_import_cache_path: the capture folder itself unless NORNIR_IMPORT_CACHE_PATH is set); importers/cache_key.py and idoc.py (commits 5118545: caches keyed to their capture; ce6ecb0: ContrastOverrides.txt read from the capture)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py (ParseMetadataFromFilename: section number then an optional version letter; the highest version is imported)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/xfileelementwrapper.py (Checksum of a Data node: md5 of the file)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/templates.py (TileCoordFormat %03d)"
@@ -45,9 +45,12 @@ names and counts instead, and the archived copy is checked by hash against the o
 | `*.log`, `*_Notes.txt` | Copied; the notes also go into `VolumeData.xml`. |
 | `ContrastOverrides.txt`, `FlipList.txt` at the top | Read, not copied. Keep them with the capture. When the capture has no `ContrastOverrides.txt` (or one with no section in it), import writes one at the top holding only the header line `#Section Min Max Gamma`; on a read-only capture it logs `Warning: Unable to create default histogram cutoff file on read-only filesystem` and goes on. |
 
-Import also writes into the capture folder: that `ContrastOverrides.txt`, a `.pickle` beside each `.idoc` and `.log`, `Histogram.gains.json`,
-`Histogram.noise.json` and, for a damaged tile, `UndecodableTiles.json`. They are caches that a later import reads
-again. They do no harm in the archive.
+Import also writes into the capture folder that `ContrastOverrides.txt` (with or without `NORNIR_IMPORT_CACHE_PATH`)
+and, unless that variable sends them elsewhere
+([Keep import caches off an archived capture](keep-import-caches-off-an-archived-capture.md)), a `.pickle` beside
+each `.idoc` and `.log`, `Histogram.gains.json`, `Histogram.noise.json` and, for a damaged tile,
+`UndecodableTiles.json`. They are caches that a later import of the same capture reads again; each records the
+capture it was measured from, so another capture never reuses them. They do no harm in the archive.
 
 ## 1. Compare the capture with the volume
 

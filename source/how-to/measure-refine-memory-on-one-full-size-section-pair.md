@@ -5,7 +5,7 @@ sources:
   - "nornir:nornir-imageregistration/nornir_imageregistration/local_distortion_correction.py (RefineStosFile, RefineTransform; _prewarp_all_tiles_for_grid_refine warps every part of the section on the global pool each pass and caches the warped parts)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (RefineSectionAlignment: -Spacing default 192, -CellArea default 256, in pixels of the refine level)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (RefineSectionAlignment#1 to Grid32 at downsample 32, AssembleStosOverlays#2, RefineSectionAlignment#2 to Grid16 at downsample 16)"
-  - "nornir:nornir-pools/nornir_pools/__init__.py (MAX_PYTHON_THREADS caps every pool)"
+  - "nornir:nornir-pools/nornir_pools/__init__.py (MAX_PYTHON_THREADS caps every nornir_pools pool, refine's included)"
   - "testdata:nornir-testdata PlatformRaw/IDOC/RC2_Micro sections 18_mini and 19_mini (RC2, 45 tiles of 4080 x 4080 each, 21.76 Å per pixel; Leveled section images 1614 x 1613 and 1614 x 1614 px at downsample 16)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU, Docker Desktop (WSL2 VM, 32 cores, 94 GiB), volume on a Docker named volume: the pair imported and taken to SelectBestRegistrationChain, then on a fresh copy per worker count (MAX_PYTHON_THREADS 1, 4, unset = 32) RefineSectionAlignment#1 and #2 each in its own throwaway container, peak anon + shmem of the container's cgroup sampled every 0.2 s (measure-peak.sh from the sizing page); the Grid16 .stos had the same md5 at all three counts"
 ---

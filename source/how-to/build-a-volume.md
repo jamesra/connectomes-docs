@@ -9,7 +9,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/build.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py"
-  - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU, a four-section copy of the Nornir tutorial capture: TEMAlign -stop-after RefineSectionAlignment#2 with Grid32.VikingXML deleted wrote none (exit 0); the CreateVikingXML line above then wrote it with 3 pairs (exit 0)"
+  - "nornir:nornir-buildmanager 4e9becf (TEMAlign.sh: CreateVikingXML -OutputFile Grid32 right after AssembleStosOverlays -StosGroup Grid, so -stop-after RefineSectionAlignment#2 writes Grid32.VikingXML; its test tests/pipeline/test_temalign_vikingxml_rerun.py checks that)"
 ---
 
 # Build a volume
@@ -109,12 +109,8 @@ This runs the section-pair half of `TEMAlign`:
 5. `RefineSectionAlignment`, twice: moves each point of a grid over the pair to match locally, at downsample 32
    (`Grid32`) and then 16 (`Grid16`).
 
-`TEMAlign` writes `Grid32.VikingXML` near its end, so this partial run does not write it. To
-page through the `Grid32` pairs in Viking before step 6, write it yourself:
-
-```bash
-nornir-build CreateVikingXML "$VOL" -StosGroup Grid32 -StosMap FinalStosMap -OutputFile Grid32
-```
+Right after the first refine it writes `Grid32.VikingXML`, so you can page through the `Grid32` pairs in Viking
+before step 6.
 
 Each pair's result is a {term}`slice-to-slice transform` (`.stos` file).
 

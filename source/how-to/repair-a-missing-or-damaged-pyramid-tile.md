@@ -1,12 +1,15 @@
 ---
 page-kind: how-to
 sources:
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (BuildTilePyramids: a level is built from the level above; a failed shrink removes its output tile, deletes the source only when IsValidImageOrRaise proves it damaged ('Suspected bad input file to pyramid, deleting the source image'), and raises 'BuildTilePyramids: <n> tile(s) of level <level> under <path> could not be built'; a level whose tile count equals NumberOfTiles and the source's count is skipped after checking one sample tile, so a damaged tile in a full level is not found by it; the readers' level check: 'Tile pyramid level <path> has <found> of <expected> tiles; building it from the existing levels')"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (BuildTilePyramids: a level is built from the level above; a failed shrink removes its output tile, deletes the source only when IsValidImageOrRaise proves it damaged ('Suspected bad input file to pyramid, deleting the source image'), and raises 'BuildTilePyramids: <n> tile(s) of level <level> under <path> could not be built'; a level whose tile count equals NumberOfTiles and the source's count is skipped after checking one sample tile, so a damaged tile in a full level is not found by it; the readers' level check: 'Tile pyramid level <path> has <found> of <expected> tiles; building it from the existing levels'; commit 6cf4616: tiles a call writes into a level are rebuilt in the next coarser level and on into the existing coarser levels, and a first level with fewer tiles than NumberOfTiles is built from the next finer one, logging '<level> has <n> of <m> tiles; building it from level <d>'; commit 8094279: a source that is a folder ('the source is not a file (a directory)') or empty ('the source is empty (0 bytes)') fails the level naming it, a folder in an output tile's place adds '(the output is a directory)', and the folder is never deleted)"
+  - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh (commit 4e9becf: BuildTilePyramids -Downsample 32 before CreateVikingXML)"
+  - "nornir:nornir-imageregistration commits 490b5b7 (an unreadable first tile is listed by AssembleTileError with the others) and 07b97ae (LoadImage raises '[Errno 21] Is a directory' for a folder in a tile's place)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (commit 81cecad: MissingMaskError adds 'Section <n> has no assembled mask at any level, so its Assemble did not finish: ...' when the Mask filter has no image at any level)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (BuildTilePyramids pipeline: -Sections, -Channels, -Filters, -Downsample; TEMBuild Assemble reads -Downsample 16,32)"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh, TEMAlign.sh (Assemble at 16 and 32 in TEMBuild; Assemble of the Registered channel at 32 in TEMAlign)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/assemble_tiles.py, exceptions.py ('Unable to read tile <path>: <reason>', AssembleTileError 'Assemble failed: <n> tile(s) could not be read or warped')"
   - "nornir:nornir-buildmanager/nornir_buildmanager/exceptions.py (MissingMaskError)"
-  - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU, Docker named volume: a two-section volume (RC2 sections 695 and 696 from nornir-testdata RC2_4Square, four tiles each) built with TEMImport, TEMBuild, TEMAlign and kept as the good copy. On fresh copies: (A) level-16 tile 015.png of 695 cut to half its size, TEMBuild; (B) the same plus level-32 015.png deleted, BuildTilePyramids -Downsample 16,32 (source deleted, exit 1), TEMBuild, TEMAlign. Each repaired as in steps 2 to 6 (also with -Downsample 4,16,32); md5 of every level-16 and level-32 tile, the Leveled section images, Grid16 and SliceToVolume1 .stos compared with the good copy; the errors files of every run read"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU, Docker named volume: a two-section volume (RC2 sections 695 and 696 from nornir-testdata RC2_4Square, four tiles each) built with TEMImport, TEMBuild, TEMAlign and kept as the good copy. On fresh copies: (A) level-16 tile 015.png of 695 cut to half its size, TEMBuild; (B) the same plus level-32 015.png deleted, BuildTilePyramids -Downsample 16,32 (source deleted, exit 1), TEMBuild, TEMAlign. Each repaired by hand with BuildTilePyramids, as in the section for older images (also with -Downsample 4,16,32); md5 of every level-16 and level-32 tile, the Leveled section images, Grid16 and SliceToVolume1 .stos compared with the good copy; the errors files of every run read"
 ---
 
 (repair-a-pyramid-tile)=
@@ -25,11 +28,15 @@ build cannot go on until the level is whole.
 How it happens:
 
 - A tile file is damaged on disk (a full disk, a copy that stopped, a storage fault). `Assemble` stops with
-  `Unable to read tile <path>: image file is truncated`.
+  `Unable to read tile <path>: image file is truncated`, listing every tile it could not read.
+- A folder or an empty file is in a tile's place. `Assemble` says `[Errno 21] Is a directory`; `BuildTilePyramids`
+  stops naming the tile: `the source is not a file (a directory)` or `the source is empty (0 bytes)`.
 - `BuildTilePyramids` finds that a level-16 tile is damaged while it shrinks it to level 32, deletes it and stops
   (`Suspected bad input file to pyramid, deleting the source image`). The next `TEMBuild` makes the level-16 tile
-  again but not the level-32 tile built from it (tested). In the test, the next `TEMAlign`
-  made it when it read level 32; until then the level has a hole.
+  again from level 4, and the level-32 tile from it.
+
+The repair is the same each time: remove what is bad and run the scripts again. They make every missing tile from
+the level above, and every coarser tile made from it.
 
 A missing or damaged tile in level `001` is a different problem: those are the imported tiles, and nothing in the
 volume can make them again. See [Verify the raw capture against the imported tiles](verify-the-raw-capture-against-the-imported-tiles-before-archiving-it.md)
@@ -40,7 +47,7 @@ and import the section again from the capture.
 - The runs have ended; no pipeline is running on the volume ([Watch builds on the dashboard](watch-builds-on-the-dashboard.md)).
 - A shell in the build appliance with the volume folder in `VOL` ([Run the build appliance](run-the-build-appliance.md)).
 - On an annotated volume, a backup of the section first ([Back up and restore one section](back-up-and-restore-a-section.md)):
-  step 5 may register the section's pairs again (see there).
+  step 4 may register the section's pairs again (see there).
 
 ## 1. Save the two checks
 
@@ -93,63 +100,47 @@ bash find-short-levels.sh "$VOL"
 python3 check-pyramid-tiles.py "$VOL"
 ```
 
-After the `BuildTilePyramids` failure above and one `TEMBuild`, the test (a volume at `/w/vol`) printed:
-
-```text
-/w/vol/TEM/0695/TEM/Quantized/TilePyramid/032 is missing: 015.png
-0 unreadable tile(s)
-```
-
-After a damaged level-16 tile:
+After a damaged level-16 tile, the test (a volume at `/w/vol`) printed:
 
 ```text
 /w/vol/TEM/0695/TEM/Quantized/TilePyramid/016/015.png: image file is truncated
 1 unreadable tile(s)
 ```
 
+A folder in a tile's place is listed as unreadable with `[Errno 21] Is a directory`.
+
 Nothing listed and `0 unreadable tile(s)`: every level is whole; the fault is elsewhere
 ([Read the errors file](read-the-errors-file-which-error-lines-are-expected.md)).
 
-## 3. Delete the damaged tiles
+## 3. Remove the bad tiles
 
-Delete each tile that step 2 named as unreadable, in a level coarser than `001` only. It is a shrunk copy, and step 4
-makes it again from the level above:
+Remove each tile that step 2 or the error message named, in a level coarser than `001` only: a damaged file, an empty
+(0 byte) file, or a folder in a tile's place. Each is a shrunk copy, and the next run makes it again from the level
+above:
 
 ```bash
 rm "$VOL/TEM/0695/TEM/Quantized/TilePyramid/016/015.png"
 ```
 
-A missing tile needs nothing here. Don't delete a whole level of a large section: step 4 would then shrink every tile
-of it again.
+For a folder, `rm -r` that folder. A missing tile needs nothing here. Don't delete a whole level of a large section:
+the next run would then shrink every tile of it again.
 
-## 4. Make the levels again
-
-Run `BuildTilePyramids` for that section and filter, with the level that was short or damaged and every coarser level
-the section has (here 16 and 32). The section number and filter are in the path from step 2:
-
-```bash
-nornir-build "$VOL" BuildTilePyramids -Channels TEM -Filters Quantized -Downsample 16,32 -Sections 695
-```
-
-It shrinks only the missing tiles, each from the same tile of the level above. Always give `-Downsample`, with the
-levels the section has: its default list runs from 1 to 256, more levels than a volume keeps. Then run step 2 again;
-it must print nothing and `0 unreadable tile(s)`.
-
-## 5. Run the scripts again
+## 4. Run the scripts again
 
 ```bash
 TEMBuild "$VOL"
 TEMAlign "$VOL"
 ```
 
-`TEMBuild` assembles the section again from the whole levels; `TEMAlign` refines the section's pairs again and
+`TEMBuild` makes each missing tile from the level above (the log says `... has 3 of 4 tiles; building it from ...`),
+rebuilds the tiles made from it in every coarser level, and assembles the section again from the whole levels. `TEMAlign` refines the section's pairs again and
 rebuilds what follows from them. In the test, every repaired tile, the section images at levels 16 and 32 and the
 `Grid16` and `SliceToVolume1` transforms came out byte for byte the same as before the damage: a shrunk tile made
-again from the same tile above is the same image, so the registration had nothing new to see. `Grid32.VikingXML` and
-`SliceToVolume.VikingXML` were unchanged; `Mosaic.VikingXML` changed only by the known first-`TEMBuild` rewrite
-([Read the errors file](read-the-errors-file-which-error-lines-are-expected.md), On a re-run).
+again from the same tile above is the same image, so the registration had nothing new to see. The VikingXML files
+change only as on any re-run ([Read the errors file](read-the-errors-file-which-error-lines-are-expected.md), On a
+re-run).
 
-## 6. Check the result
+## 5. Check the result
 
 - Step 2 prints nothing and `0 unreadable tile(s)`.
 - The errors files of the two runs hold no new line ([Read the errors file](read-the-errors-file-which-error-lines-are-expected.md), step 4).
@@ -158,13 +149,30 @@ again from the same tile above is the same image, so the registration had nothin
   [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md) before
   annotators open the volume.
 
+## On a volume built with an image older than 1.7.39
+
+There, a run does not rebuild the coarser tiles made from a remade tile, and a folder or empty file in a tile's place
+can leave a level short without an error. Repair by hand:
+
+1. Remove the folder or 0-byte file at the bad tile's path (step 3).
+2. Delete the `TilePyramid/<level>` folders from the damaged level down to the coarsest, for example `016` and `032`.
+3. Make them again, then run the scripts (step 4):
+
+   ```bash
+   nornir-build "$VOL" BuildTilePyramids -Channels TEM -Filters Quantized -Downsample 16,32 -Sections 695
+   ```
+
+   Give `-Downsample` with the levels you deleted (its default runs from 1 to 256), or run `TEMBuild` instead.
+
 ## Troubleshooting
 
 | What you see | Cause | Fix |
 |---|---|---|
-| `Unable to read tile <path>/TilePyramid/016/015.png: image file is truncated`, and the traceback ends `AssembleTileError: Assemble failed: 1 tile(s) could not be read or warped` | A damaged tile in a level that `Assemble` reads. | Steps 2 to 5. |
-| `*** Suspected bad input file to pyramid, deleting the source image.`, then `RuntimeError: BuildTilePyramids: 1 tile(s) of level 032 under <path> could not be built:` and `<path>/016/015.png -> <path>/032/015.png: image file is truncated` | The level-16 tile was damaged and was deleted. | Steps 2 to 5. A plain `TEMBuild` makes level 16 whole, not level 32. |
+| `Unable to read tile <path>/TilePyramid/016/015.png: image file is truncated`, and the traceback ends `AssembleTileError: Assemble failed: 1 tile(s) could not be read or warped` | A damaged tile in a level that `Assemble` reads. | Steps 2 to 4. |
+| `Unable to read tile <path>: [Errno 21] Is a directory: <path>` in the `AssembleTileError` list | A folder is in the tile's place. | `rm -r` the folder (step 3), then step 4. |
+| `RuntimeError: BuildTilePyramids: <n> tile(s) of level <level> under <path> could not be built:` with `<source>: the source is not a file (a directory)`, `<source>: the source is empty (0 bytes)`, or `<source> -> <tile>: ... (the output is a directory)` | A folder or an empty file in a tile's place. Nornir never deletes a folder. | Remove it (step 3), then step 4. |
+| `*** Suspected bad input file to pyramid, deleting the source image.`, then `RuntimeError: BuildTilePyramids: 1 tile(s) of level 032 under <path> could not be built:` and `<path>/016/015.png -> <path>/032/015.png: image file is truncated` | The level-16 tile was damaged and was deleted. | Step 4: `TEMBuild` makes the level-16 tile and the level-32 tile from it. |
 | `<source>: kept, could not be read to check it: [Errno 12] Cannot allocate memory` | The tile was not proven damaged; the host ran out of memory. | Nothing to delete. [Size a build host's memory and concurrency](size-a-build-hosts-memory-and-concurrency.md), then run the script again. |
-| `MissingMaskError: No Assemble mask for <path>/Leveled at downsample 16: <path>/Mask/Images cannot generate downsample 16 image` from `TEMAlign` | `TEMBuild` stopped before it made the section's mask, here on the damaged tile. | Repair the tile, run `TEMBuild` to the end, then `TEMAlign`. |
-| `Tile pyramid level <path>/032 has 3 of 4 tiles; building it from the existing levels` in a `TEMBuild` or `TEMAlign` log | A run found a short level when it needed it, and made the missing tiles itself. | Nothing; check with step 2 after the run. |
+| `MissingMaskError: No Assemble mask for <path>/Leveled at downsample 16: ...`, ending `Section <n> has no assembled mask at any level, so its Assemble did not finish: TEMBuild stops a section at Assemble when a tile cannot be read. Fix or remove the tile TEMBuild named for section <n>, re-run TEMBuild, then TEMAlign`, from `TEMAlign` | `TEMBuild` stopped at the section's `Assemble` on a tile it could not read. | Find the tile in the `TEMBuild` log, remove it (step 3), run `TEMBuild` to the end, then `TEMAlign`. |
+| `<path>/032 has 3 of 4 tiles; building it from level 16`, or `Tile pyramid level <path>/032 has 3 of 4 tiles; building it from the existing levels`, in a `TEMBuild` or `TEMAlign` log | A run found a short level when it needed it, and made the missing tiles itself. | Nothing; check with step 2 after the run. |
 | Step 2 lists level `001` | Imported tiles are missing or damaged. | Import the section again from the capture ([Verify the raw capture](verify-the-raw-capture-against-the-imported-tiles-before-archiving-it.md)). |

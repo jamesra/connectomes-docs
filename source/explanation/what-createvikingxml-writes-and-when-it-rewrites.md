@@ -11,7 +11,7 @@ sources:
   - "RC1 https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML and TEM/SliceToVolume1.zip, read 2026-12-06 (member times 8 hours behind the served Last-Modified when read in Pacific time)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at release 1.7.36 (umbrella b2575db, buildmanager 33c84a1): _require_stos_map_and_groups (f9b134b), WarnDroppedStosGroups (b302721), KeepExistingDefaultStosGroup warning (ccf86b0), _drop_missing_stos (7ed43b5), .VikingXML.tmp and os.replace (1d4e00a), _stos_group_zip_is_fresh names, sizes and CRC32 (6ecb35c, 29ec7fe), About.xml mismatch warning (a8be930), UpdateVolumePath About.xml path (1373514)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.36, CreateVikingXML on a copy of the Nornir tutorial volume, 2026-12-07: unknown -StosMap and -StosGroup exit 1 with the messages quoted; leaving out SliceToVolumeLinear1 logged the dropped-group warning; a .stos replaced by other bytes one day older rewrote the zip; a missing .stos logged the error and its group was left out"
-  - "nornir:nornir-buildmanager 54349fd, release 1.7.38 (TEMAlign.sh: both CreateVikingXML steps after AdjustAssembledContrast); image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07: TEMAlign, TEMAlign, TEMBuild, TEMBuild, TEMAlign on a four-section volume, cmp of the three VikingXML files after each"
+  - "nornir:nornir-buildmanager 4e9becf (TEMAlign.sh: Grid32's CreateVikingXML right after AssembleStosOverlays -StosGroup Grid, SliceToVolume's at the end; TEMBuildQuantized.sh: BuildTilePyramids -Downsample 32 before CreateVikingXML; its test tests/pipeline/test_temalign_vikingxml_rerun.py: a second TEMBuild + TEMAlign changes the three VikingXML files only by ChannelToVolume transform entries)"
 ---
 
 # What CreateVikingXML writes and when it rewrites the VikingXML and group zips
@@ -26,10 +26,13 @@ for annotators, however good it is on the build host.
 ## What it writes
 
 `CreateVikingXML` runs at the end of `TEMBuild` and twice in `TEMAlign`
-([step names](../reference/tem-script-step-names.md)). Both `TEMAlign` runs come after
-`MosaicToVolume` and `Assemble`, whose `ChannelToVolume` transforms and tile level 32 every VikingXML lists, so one
-`TEMAlign` writes final files and a second leaves them byte for byte. `Mosaic.VikingXML` picks those up only at the
-next `TEMBuild`, which therefore rewrites it once (reported). Each run writes:
+([step names](../reference/tem-script-step-names.md)). `TEMAlign` writes `Grid32.VikingXML` right after the first
+grid refine, so a run stopped after `RefineSectionAlignment#2` already has it for checking the pairs, and
+`SliceToVolume.VikingXML` at its end, after `MosaicToVolume` and `Assemble`. Every VikingXML lists each section's
+mosaic transforms and tile levels; `TEMBuild` builds tile level 32 before its export, so `Mosaic.VikingXML` lists it
+from the first run. The `ChannelToVolume` transforms that `MosaicToVolume` writes appear in `Grid32.VikingXML` after
+the next `TEMAlign` and in `Mosaic.VikingXML` after the next `TEMBuild`, by design: each of those files is rewritten
+once more, and later runs leave all three byte for byte. Each run writes:
 
 | File | Where | Holds |
 |---|---|---|

@@ -12,7 +12,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (_stos_group_zip_relpath)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5): step lists printed by each script, run on copies of the Nornir tutorial volume"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358): TEMBuild step list (5=AssembleTiles, 6=MosaicReport), 2026-12-06"
-  - "nornir:nornir-buildmanager 54349fd, release 1.7.38 (TEMAlign.sh: both CreateVikingXML steps after AdjustAssembledContrast); image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), TEMAlign -start-at list, 2026-12-07"
+  - "nornir:nornir-buildmanager 4e9becf (TEMAlign.sh: CreateVikingXML -OutputFile Grid32 right after AssembleStosOverlays -StosGroup Grid, CreateVikingXML -OutputFile SliceToVolume after AdjustAssembledContrast; TEMBuildQuantized.sh: BuildTilePyramids -Channels TEM -Filters Quantized -Downsample 32 before CreateVikingXML -OutputFile Mosaic)"
 ---
 
 # TEMImport, TEMBuild and TEMAlign step names
@@ -47,7 +47,7 @@ Buildscript: error: -start-at list: no pipeline named "list" in the chain (1=Cre
 ```
 
 A step that has nothing to do (its outputs are newer than its inputs) finishes quickly, so `-start-at` saves time
-mainly on the steps before it. Skipped steps are logged as `Skipping 1/17 CreateBlobFilter (start-at 8)` (`-start-at SliceToVolume`).
+mainly on the steps before it. Skipped steps are logged as `Skipping 1/17 CreateBlobFilter (start-at 9)` (`-start-at SliceToVolume`).
 
 In the tables, `<sec>` is a section folder such as `TEM/0695`, and image levels are {term}`downsample` levels.
 
@@ -71,7 +71,8 @@ In the tables, `<sec>` is a section folder such as `TEM/0695`, and image levels 
 | 4 | `AdjustAssembledContrast` | `Quantized` assembled images | `Leveled` assembled images at levels 16 and 32 (no tiles) |
 | 5 | `AssembleTiles` | `Quantized` tiles, `Grid` | `Quantized/Tileset`, the {term}`tileset` Viking draws |
 | 6 | `MosaicReport` | Prune scores, contrast, `Leveled` at level 16 | `MosaicReport.html` and `MosaicReport/` in the volume folder |
-| 7 | `CreateVikingXML` | the volume's metadata | `Mosaic.VikingXML` |
+| 7 | `BuildTilePyramids` | `Quantized` tiles at level 16 | `Quantized` tiles at level 32, which `TEMAlign`'s registered `Assemble` reads |
+| 8 | `CreateVikingXML` | the volume's metadata | `Mosaic.VikingXML` |
 
 ## TEMBuildLegacy (Raw8 sections)
 
@@ -105,27 +106,28 @@ downsample (`Grid32`).
 | 4 | `SelectBestRegistrationChain` | the `StosBrute64` overlays | the StosMap `FinalStosMap`: one neighbour per section |
 | 5 | `RefineSectionAlignment#1` | `StosBrute64` pairs, `Leveled` at level 32 | `Grid32` pairs |
 | 6 | `AssembleStosOverlays#2` | `Grid32` pairs | overlay images in `Grid32` |
-| 7 | `RefineSectionAlignment#2` | `Grid32` pairs, `Leveled` at level 16 | `Grid16` pairs |
-| 8 | `SliceToVolume` | `Grid16`, `FinalStosMap` | `SliceToVolume16`, the StosMap `SliceToVolume` ({term}`slice-to-volume transform`) |
-| 9 | `ScaleVolumeTransforms` | `SliceToVolume16` | `SliceToVolume1`, the same transforms at full resolution |
-| 10 | `LinearizeVolume` | `SliceToVolume1` | `SliceToVolumeLinear1` |
-| 11 | `MosaicToVolume` | each section's `Grid` mosaic, `SliceToVolume1` | `<sec>/TEM/ChannelToVolume.mosaic` |
-| 12 | `Assemble` | `Leveled` or `Quantized` tiles, `ChannelToVolume` | `<sec>/Registered_TEM` assembled images at level 32 |
-| 13 | `AdjustAssembledContrast` | `Registered_TEM` `Quantized` images | `Registered_TEM` `Leveled` images at level 32 |
-| 14 | `CreateVikingXML#1` | `Grid32`, `FinalStosMap` | `Grid32.VikingXML`, `TEM/Grid32.zip` |
+| 7 | `CreateVikingXML#1` | `Grid32`, `FinalStosMap` | `Grid32.VikingXML`, `TEM/Grid32.zip` |
+| 8 | `RefineSectionAlignment#2` | `Grid32` pairs, `Leveled` at level 16 | `Grid16` pairs |
+| 9 | `SliceToVolume` | `Grid16`, `FinalStosMap` | `SliceToVolume16`, the StosMap `SliceToVolume` ({term}`slice-to-volume transform`) |
+| 10 | `ScaleVolumeTransforms` | `SliceToVolume16` | `SliceToVolume1`, the same transforms at full resolution |
+| 11 | `LinearizeVolume` | `SliceToVolume1` | `SliceToVolumeLinear1` |
+| 12 | `MosaicToVolume` | each section's `Grid` mosaic, `SliceToVolume1` | `<sec>/TEM/ChannelToVolume.mosaic` |
+| 13 | `Assemble` | `Leveled` or `Quantized` tiles, `ChannelToVolume` | `<sec>/Registered_TEM` assembled images at level 32 |
+| 14 | `AdjustAssembledContrast` | `Registered_TEM` `Quantized` images | `Registered_TEM` `Leveled` images at level 32 |
 | 15 | `CreateVikingXML#2` | `SliceToVolume1`, `SliceToVolumeLinear1` | `SliceToVolume.VikingXML` and a `.zip` per group |
 | 16 | `MosaicReport` | the section and registered images | `VolumeReport.html` and `VolumeReport/` |
 | 17 | `ExportImages` | `Registered_TEM` `Leveled` at level 32 | `Registered/<sec>_Registered_TEM_Leveled.png` in the volume folder |
 
-Both `CreateVikingXML` steps run after `Assemble`, because each VikingXML lists every section's `ChannelToVolume`
-transforms and tile pyramid levels, which `MosaicToVolume` and `Assemble` write; so `-stop-after CreateVikingXML#1`
-runs the volume steps too.
+`CreateVikingXML#1` runs right after the first grid refine, so a run stopped after `RefineSectionAlignment#2` has
+`Grid32.VikingXML` for checking the pairs in Viking. `CreateVikingXML#2` runs after `MosaicToVolume` and `Assemble`,
+so `SliceToVolume.VikingXML` lists every section's `ChannelToVolume` transforms. `Grid32.VikingXML` and
+`Mosaic.VikingXML` list them after the next `TEMAlign` and `TEMBuild`, by design.
 
 Common ranges:
 
 | To | Run |
 |---|---|
-| Register pairs only, stop before the volume | `TEMAlign "$VOL" -stop-after RefineSectionAlignment#2` (writes no `Grid32.VikingXML`) |
+| Register pairs only, stop before the volume | `TEMAlign "$VOL" -stop-after RefineSectionAlignment#2` (writes `Grid32.VikingXML`) |
 | Rebuild the volume after a pair changed in `Grid16` | `TEMAlign "$VOL" -start-at SliceToVolume` |
 | Redo only the registered images and report | `TEMAlign "$VOL" -start-at MosaicToVolume` |
 

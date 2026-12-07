@@ -1,7 +1,9 @@
 ---
 page-kind: how-to
 sources:
-  - "nornir:nornir-pools/nornir_pools/__init__.py (ApplyOSThreadLimit: every pool's worker count is the smaller of the request, default the core count, and MAX_PYTHON_THREADS; blas_threads_per_worker, NORNIR_POOL_BLAS_THREADS)"
+  - "nornir:nornir-pools/nornir_pools/__init__.py (ApplyOSThreadLimit: a nornir_pools pool's worker count is the smaller of the request, default the core count, and MAX_PYTHON_THREADS; when the limit applies it logs 'Pools limited to <n> threads by MAX_PYTHON_THREADS (<m> requested)' once per process, commit 3cd59e6; blas_threads_per_worker, NORNIR_POOL_BLAS_THREADS)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py and importers/idoc.py (commit 8530917: the AssembleTiles encode and copy workers and the IDoc import's decode check are capped with ApplyOSThreadLimit)"
+  - "nornir:nornir-imageregistration/nornir_imageregistration/assemble_tiles.py (_TRANSFORM_WORKERS: min(cores, 8), used by TilesToImageThreaded on the GPU), core/_core.py (GPU pyramid loaders: cpu_count() threads), nornir-buildmanager/nornir_buildmanager/operations/stosgroup_workers.py (default_refine_scan_workers: min(32, cores + 4)): sized from the core count without MAX_PYTHON_THREADS"
   - "nornir:nornir-pools/nornir_pools/multiprocessthreadpool.py, threadpool.py, poolbase.py, local_machine_pool.py (default worker count multiprocessing.cpu_count(), then ApplyOSThreadLimit)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (NORNIR_TILE_IO_WORKERS, NORNIR_TILE_ENCODE_WORKERS, NORNIR_TILE_COPY_WORKERS, NORNIR_TILESET_MAX_IN_FLIGHT; EstimateMaxTempImageArea: available memory / 24 bytes per pixel, capped at 512 Mpx; NORNIR_PYRAMID_MEMORY_FRACTION 0.25)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/assemble_tiles.py (TilesToImageParallel on the global multithreading pool; any IOError reading a tile becomes 'Tile does not exist <path>' in 1.7.37)"
@@ -34,9 +36,9 @@ Nornir starts one worker per core unless told otherwise. These settings change t
 
 | Setting | What it limits | Default |
 |---|---|---|
-| `MAX_PYTHON_THREADS` | The worker count of every Nornir pool: the tile warps of `Assemble` and `AssembleTiles`, and the pools of refine. | The number of cores |
-| `PYTHON_CPU_COUNT` | Python's own core count (Python 3.13 and later; the image has 3.14). Every default that counts cores reads it, including the ones `MAX_PYTHON_THREADS` does not reach (the tile encoders below). | The number of cores |
-| `NORNIR_TILE_ENCODE_WORKERS` | Threads that encode `AssembleTiles` output tiles to PNG. Measured below: hardly changes memory. | The number of cores |
+| `MAX_PYTHON_THREADS` | The worker count of the pools Nornir starts through its pool library: the tile warps of `Assemble` and `AssembleTiles`, the pools of refine, the `AssembleTiles` tile encoders and copiers, and the import's decode check. Some threads are sized from the core count and ignore it: `Assemble`'s transform threads on the GPU image (at most 8), refine's file-scan threads and the GPU tile loaders. | The number of cores |
+| `PYTHON_CPU_COUNT` | Python's own core count (Python 3.13 and later; the image has 3.14). Every default that counts cores reads it, including the threads `MAX_PYTHON_THREADS` does not reach. | The number of cores |
+| `NORNIR_TILE_ENCODE_WORKERS` | Threads that encode `AssembleTiles` output tiles to PNG. Measured below: hardly changes memory. | The number of cores, capped by `MAX_PYTHON_THREADS` |
 | `AlignSections -GpuWorkers` | Section pairs registered at once on a GPU. On the CPU image pairs run one at a time whatever you set. | Automatic |
 
 Two more are sized by Nornir from the memory that is free when the stage starts, not from the cores:
@@ -129,7 +131,9 @@ Measured on a 32-core Docker Desktop VM, CPU image: the `Assemble` and `Assemble
 for 8 sections on `prod-1.7.38`; the 2-section, encoder, `PYTHON_CPU_COUNT`, `AlignSections` and refine rows on
 `prod-1.7.37` (the rows measured on both agreed within 3% in memory). Each section had four 4080 x 4080 tiles (an
 8192 x 8192 pixel section, 16 x 16 Viking tiles at full resolution). Refine on a real full-size pair, on 1.7.38, is
-on [Measure refine memory on one full-size section pair](measure-refine-memory-on-one-full-size-section-pair.md):
+on [Measure refine memory on one full-size section pair](measure-refine-memory-on-one-full-size-section-pair.md).
+In these runs the `AssembleTiles` encoders were not capped by `MAX_PYTHON_THREADS` (32 unless a row sets
+`NORNIR_TILE_ENCODE_WORKERS`); with the cap, a build at 4 workers runs 4 encoders, as the encoder row does:
 
 | Stage | Workers (`MAX_PYTHON_THREADS`) | Sections | Peak memory | Time |
 |---|---|---|---|---|
@@ -207,8 +211,14 @@ container (`stack.ps1 nornir-build rebuild`):
 NORNIR_DOCKER_EXTRA_ARGS=-e MAX_PYTHON_THREADS=22
 ```
 
-Nornir prints no line that confirms the limit took effect. Check the peak with step 2, or count the workers from
-another shell while a stage runs: `ps -e | grep -c python`.
+When the limit applies, the log has one line per process that confirms it, for example:
+
+```text
+Pools limited to 4 threads by MAX_PYTHON_THREADS (32 requested)
+```
+
+No such line means the variable is unset or not below the count a pool asked for. The line does not cover the
+threads that ignore the variable (the table above); the peak from step 2 does.
 
 (size-a-build-host-troubleshooting)=
 ## Troubleshooting
@@ -216,7 +226,7 @@ another shell while a stage runs: `ps -e | grep -c python`.
 | What you see | Cause | Fix |
 |---|---|---|
 | `Assemble failed: <n> tile(s) could not be read or warped`, then `<tile path>: Unable to read tile <path>: [Errno 12] Cannot allocate memory` | The host or Docker's VM ran out of memory while reading the tile. Seen on Docker Desktop with the volume on a bind-mounted Windows folder. | Lower `MAX_PYTHON_THREADS`. On Docker Desktop, keep the volume in a Docker named volume or inside the WSL file system. Run the script again. |
-| The same lines with another reason, such as `image file is truncated` or `[Errno 13] Permission denied` | Not memory: the tile file is damaged or unreadable. | [Repair a missing or damaged pyramid tile](repair-a-missing-or-damaged-pyramid-tile.md). |
+| The same lines with another reason, such as `image file is truncated`, `[Errno 13] Permission denied` or `[Errno 21] Is a directory` | Not memory: the tile file is damaged or unreadable, or a folder is in its place. | [Repair a missing or damaged pyramid tile](repair-a-missing-or-damaged-pyramid-tile.md). |
 | `Tile does not exist <path>` in a `TEMBuild` log, the file is there, and `[Errno 12] Cannot allocate memory` just above it; the run exited 0 (a volume built by Nornir 1.7.37 or earlier) | As above, but the tile was left out of the image. | As above, then rebuild the section's outputs made without the tile: [Read the errors file](read-the-errors-file-which-error-lines-are-expected.md). |
 | The build container restarts, or `dmesg` shows `Out of memory: Killed process` | The kernel killed a worker. | [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md); lower the worker count. |
 | `Bus error`, or `No space left on device` under `/dev/shm` | The container has too little shared memory for the pools. | Start it with `--shm-size` large enough (the appliance uses 64 GB). |

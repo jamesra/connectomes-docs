@@ -6,7 +6,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (Section, StosGroup zip and stos elements)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (ListStosMap, ListDamagedSections, ScoreStosGroupQuality)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.37 (sha256:e1e6cdb1b14a), 2026-12-07, CPU, a five-section volume made from the Nornir tutorial capture (690 to 694, copies of 695 and 696 with noise): TEMImport, TEMBuild, TEMAlign; the section check run on it, and again after a sixth section was imported and built with TEMBuild but not TEMAlign"
-  - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU, a four-section volume from the Nornir tutorial capture: after TEMImport, TEMBuild, TEMAlign, a second TEMAlign left all three VikingXML files byte for byte; the next TEMBuild added ChannelToVolume transforms and Quantized level 32 to Mosaic.VikingXML; a further TEMBuild and TEMAlign changed none"
+  - "nornir:nornir-buildmanager 4e9becf (TEMAlign writes Grid32.VikingXML after the first grid refine, SliceToVolume.VikingXML at the end; TEMBuild builds Quantized level 032 before Mosaic.VikingXML; tests/pipeline/test_temalign_vikingxml_rerun.py: a second TEMBuild + TEMAlign changes the three files only by ChannelToVolume transform entries)"
 ---
 
 (check-a-finished-volume)=
@@ -45,10 +45,10 @@ their work ([Keeping annotations safe while rebuilding](../explanation/keeping-a
 | 12 | A copy of the metadata is kept | A backup taken after the last check. | [Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md) |
 
 Fix a fault where its page says, then run the checks again from the check that found it: a fix ends with a
-`TEMBuild` or `TEMAlign` run, which writes the reports and the VikingXML again. One `TEMAlign` writes
-final `Grid32.VikingXML` and `SliceToVolume.VikingXML` files; `Mosaic.VikingXML` changes once more at the
-next `TEMBuild` (it then lists each section's `ChannelToVolume` transforms), so publish after that run if you
-publish `Mosaic.VikingXML` too.
+`TEMBuild` or `TEMAlign` run, which writes the reports and the VikingXML again. One `TEMAlign` writes the
+final `SliceToVolume.VikingXML`. `Grid32.VikingXML` and `Mosaic.VikingXML` change once more, at the next `TEMAlign`
+and the next `TEMBuild` (they then list each section's `ChannelToVolume` transforms), so publish after those runs if
+you publish them too.
 
 (check-every-section-is-in-the-volume)=
 ## Check that every section is in the volume
