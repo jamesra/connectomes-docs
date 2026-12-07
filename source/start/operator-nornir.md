@@ -43,6 +43,10 @@ is on [Run the servers](operator-servers.md).
   rebuild one section's mosaic and images with -Sections, without the whole TEMBuild.
 - [Find the slow stage of a build from its timing logs](../how-to/find-the-slow-stage-of-a-build-from-its-timing-logs.md):
   Timing.txt and StageTimings.json, per stage and per section or pair.
+- [Resume a build that was killed](../how-to/resume-a-build-that-was-killed.md):
+  check nothing runs, find why, leftovers, re-run, check the tile sets.
+- [Build light-microscopy (CMP) channels and register them into a TEM volume](../how-to/build-cmp-channels-and-register-them-into-a-tem-volume.md):
+  import, mosaic, hand registration in Pyre, volume transforms, overlay in Viking.
 
 ## When a section is bad
 
