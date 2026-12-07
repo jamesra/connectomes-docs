@@ -111,8 +111,11 @@ replacing a figure (always in a new release: overwriting an asset breaks older b
 
 ## 6. Check, then push
 
+Build into a fresh folder (`-E`): a reused one can hide a broken link on a page you didn't change, or still serve a
+page you renamed ([Preview the site locally while you edit](preview-the-site-locally-while-you-edit.md)).
+
 ```bash
-python -m sphinx -W --keep-going -b html source _build/html
+python -m sphinx -E -W --keep-going -b html source _build/html
 python scripts/check_examples.py --offline
 python scripts/check_a11y.py _build/html
 ```

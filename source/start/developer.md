@@ -142,6 +142,10 @@ in the programmer shell, reverted.
   built from the figure script's CSV.
 - [Read and fix a check_examples.py failure](../how-to/read-and-fix-a-check-examples-failure.md): each FAIL
   message, what it checked, and the fix.
+- [Preview the site locally while you edit](../how-to/preview-the-site-locally-while-you-edit.md): sphinx-autobuild,
+  and the fresh build that shows what CI will say.
+- [Fix a page pulled from the Viking repository that breaks the build](../how-to/fix-a-page-pulled-from-the-viking-repository-that-breaks-the-build.md):
+  map the warning to its Viking branch and file, read the fix-up list, reproduce on a scratch copy.
 - [Find the pages a code change affects](../how-to/find-the-pages-a-code-change-affects.md): match your commit's
   files against every page's `sources:`, and fix stale entries.
 - [Read a failed site CI run](../how-to/read-a-failed-site-ci-run.md): find the failed step of the `site` workflow,

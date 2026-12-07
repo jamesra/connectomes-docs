@@ -479,6 +479,9 @@ def find_script(name: str, hint: str) -> tuple[str, str] | None:
 
 def check_script(where: str, token: str, args: list[str], rep: Report):
     name = re.split(r"[\\/]", token)[-1]
+    if name.lower() == "activate.ps1":  # a Python virtual environment's own script, not one of ours
+        rep.note(where, token)
+        return
     found = find_script(name, token)
     if not found:
         rep.fail(where, f"{name}: not found in {[REPOS[r][0] for r in SCRIPT_REPOS]}")

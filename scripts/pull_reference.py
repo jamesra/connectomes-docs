@@ -491,9 +491,42 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--clone", action="store_true", help="clone from GitHub even when a local checkout exists")
     args = parser.parse_args(argv)
 
+    # Write into a folder under _build (which Sphinx skips) and swap it in only when the pull succeeded, so a build
+    # running in the same checkout never sees the pages half deleted. Links are relative within OUT, so they hold.
+    global OUT
+    final = OUT
+    OUT = SITE_ROOT / "_build" / f"pull-reference-{os.getpid()}"
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
+    try:
+        code = pull_all(args)
+    except BaseException:
+        shutil.rmtree(OUT, ignore_errors=True)
+        raise
+    finally:
+        built, OUT = OUT, final
+    swap_in(built, final)
+    return code
+
+
+def swap_in(built: Path, final: Path) -> None:
+    """Replace ``final`` with ``built``: two renames, with a delete-and-copy fallback when Windows holds a file open."""
+    old = built.with_name(f"{built.name}-old")
+    try:
+        if final.exists():
+            final.rename(old)
+        built.rename(final)
+    except OSError:
+        if final.exists():
+            shutil.rmtree(final, ignore_errors=True)
+        shutil.copytree(built, final, dirs_exist_ok=True)
+        shutil.rmtree(built, ignore_errors=True)
+    shutil.rmtree(old, ignore_errors=True)
+
+
+def pull_all(args: argparse.Namespace) -> int:
+    """Pull into ``OUT`` (the sibling folder main set up)."""
     fixups = FixUps()
     runs: list[PullRun] = []
     others: dict[str, list[str]] = {}

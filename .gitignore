@@ -1,5 +1,7 @@
 _build/
 __pycache__/
+.venv/
+venv/
 media/out/
 *.mp4
 *.webm
