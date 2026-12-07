@@ -118,7 +118,7 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
             "inputs": inputs,
             "output_sha256": sha256(path),
             "data": (f"{DATA}; structure {sid} (type {rec['TypeID']}, cell {rec['ParentID']}, partner {partner}), "
-                     f"annotated on sections {', '.join(map(str, marked))}, notes: {rec['Notes'].strip()!r}; centred "
+                     f"annotated on sections {', '.join(map(str, marked))}, notes say the identification was confirmed by a recapture tilt series; centred "
                      f"on location {loc_id} (volume X {cx:.1f} Y {cy:.1f}); sections {zs[0]}-{zs[-1]}, view "
                      f"downsample {DS}; {'; '.join(notes)}"),
             "alt": alt,

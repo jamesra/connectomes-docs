@@ -47,7 +47,7 @@ few sections, and narrow labels sit on cells traced through much of the volume. 
 ## Labels change, and only the notes remember
 
 The database keeps one label per cell and no history of it. Annotators who reclassify a cell often write the old
-label in the cell's notes, as `Original label: CBb5i` or `formerly CBb5-6i 01222016 CLS`. Cell 180 is an example:
+label in the cell's notes, as `Original label: CBb5i` or `formerly CBb5-6i <date> <initials>`. Cell 180 is an example:
 [`Structures(180)?$select=ID,Label,Notes`](https://websvc.codepharm.net/RC1/OData/Structures(180)?$select=ID,Label,Notes).
 The script's `Relabelled %` column is the share of a label's cells whose notes name a different earlier label.
 
@@ -65,8 +65,8 @@ notes, so the `Merges` count is a lower bound.
 
 Two kinds of tag record that a person finished with a cell:
 
-- **Initials with the value `DONE`**, such as `<Attrib Name="CLS" Value="DONE" />` on cell 180: an older lab
-  convention. The name is the reviewer's initials.
+- **Initials with the value `DONE`**, such as `<Attrib Name="<initials>" Value="DONE" />` on cell 180: an older
+  lab convention. The name is the reviewer's initials.
 - **Viking's `Done` tag**, set with **F8**, whose value is the user name
   ([Work alongside other annotators](../how-to/work-alongside-other-annotators.md)).
 

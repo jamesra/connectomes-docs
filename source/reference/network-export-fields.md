@@ -91,7 +91,7 @@ When filled, a value the cache doesn't have is `null` in JSON, absent in GraphML
 | `StructureID` | The cell's structure ID |
 | `TypeID` | Its structure type ID (`1` is Cell on RC1; names from OData `StructureTypes`) |
 | `Label` | The cell's label, for example `CBb6`; `null` when unlabelled |
-| `Tags` | The cell's tags as XML: `<Structure><Attrib Name="CLS" Value="DONE" />...</Structure>`; empty when none |
+| `Tags` | The cell's tags as XML: `<Structure><Attrib Name="Soma" Value="1.0" />...</Structure>`; empty when none |
 | `Area`, `Volume`, `MaxDimension`, `MinZ`, `MaxZ` | See [Units](#units) |
 
 ### Edges
@@ -134,7 +134,7 @@ A [Tulip](https://tulip.labri.fr/) graph file. Open it in Tulip; nodes have no p
 | Property | Tulip type | Holds |
 |---|---|---|
 | `ID` | string | The cell's structure ID |
-| `Tags` | string | The cell's tags as `name=value;name=value`, for example `CLS=DONE;Soma=1.0` |
+| `Tags` | string | The cell's tags as `name=value;name=value`, for example `<initials>=DONE;Soma=1.0` |
 | `StructureURL` | string | The cell's OData address |
 | `viewLabel` | string | `<label>` and `<ID>` on two lines |
 | `viewColor` | color | A colour per cell label from the export's colour map; grey for other labels |

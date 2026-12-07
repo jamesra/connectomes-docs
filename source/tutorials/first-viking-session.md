@@ -141,7 +141,7 @@ and inside the disc for cell 180:
   carries signals from cone photoreceptors to the inner retina
   ([Lauritzen et al. 2013](https://pubmed.ncbi.nlm.nih.gov/23042441/);
   [Webvision](https://www.webvision.pitt.edu/) for the anatomy).
-- **The small line of text** ("CLS: DONE Soma: 1.0"): tags annotators attached. "Soma" is a tag on the whole cell
+- **The small line of text** (`<initials>: DONE Soma: 1.0`, the first tag a reviewer's initials): tags annotators attached. "Soma" is a tag on the whole cell
   (F2 toggles it); see [Confirm a soma](../how-to/confirm-a-soma-nucleus-size-and-the-sections-it-spans.md).
 - **A small circle with an up or down arrow and a number, inside the disc**: the cell continues on that section, above
   (up) or below (down). These are {term}`location link`s: they chain the cell's outlines from section to section.

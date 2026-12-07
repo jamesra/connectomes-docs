@@ -67,7 +67,7 @@ print(len(ids), "cells labelled", label)
 print(cells)
 ```
 
-Each row is one cell. `Done` lists the tags an annotator set to `DONE` on the cell, such as `CLS`; these are lab
+Each row is one cell. `Done` lists the tags an annotator set to `DONE` on the cell, such as a reviewer's initials; these are lab
 notes on who reviewed the cell, not a check the database makes. An empty `Done` means nobody marked the cell.
 
 The label is the class an annotator assigned. It can change: the notes of many CBb6 cells start with an older

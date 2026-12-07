@@ -9,7 +9,7 @@ sources:
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (Radius: circle radius, or sqrt(area / pi) of an outline)"
   - "connectomes-docs:source/how-to/recognise-a-somas-nucleus-and-organelles.md, measure-soma-size-per-class.md, estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md, choose-off-edge-or-untraceable.md, find-cells-merged-from-two-cells.md, tell-a-displaced-amacrine-cell-from-a-ganglion-cell-in-the-gcl.md (linked, not repeated)"
   - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
-  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures with TypeID 1 and their Tags: Soma tag values 1.0 on most, 0 on a few, some of whose notes say the cell leaves the west edge; Structures(180) Tags CLS DONE, Soma 1.0; Structures(17527) notes say no soma, off the west edge; checked 2026-12-07)"
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures with TypeID 1 and their Tags: Soma tag values 1.0 on most, 0 on a few, some of whose notes say the cell leaves the west edge; Structures(177) Tags Soma 1.0 only; Structures(17527) notes say no soma, off the west edge; checked 2026-12-07)"
 ---
 
 # Confirm a soma: nucleus, size and the sections it spans
@@ -93,11 +93,11 @@ section are sound.
 3. In the cell's notes, write what the shapes don't show: two nuclei, an unusual nucleus, a soma cut by an end
    section ("soma still wide on section 371, the last section").
 
-The **Soma** tag on cell 180, in the RC1 OData service:
+The **Soma** tag on cell 177 (a CBb6 cell), in the RC1 OData service:
 
-% check: odata Structures(180)?$select=ID,Tags
+% check: odata Structures(177)?$select=ID,Tags
 ```json
-{"ID": 180, "Tags": "<Structure><Attrib Name=\"CLS\" Value=\"DONE\" /><Attrib Name=\"Soma\" Value=\"1.0\" /></Structure>"}
+{"ID": 177, "Tags": "<Structure><Attrib Name=\"Soma\" Value=\"1.0\" /></Structure>"}
 ```
 
 (soma-outside-the-volume)=

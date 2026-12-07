@@ -24,7 +24,7 @@ How to give a cell its class label, tag it or one of its locations, and leave no
 
 Every {term}`structure` has a **Label**, **Tags**, **Notes**, a **Confidence** and a **Verified** flag; each
 location has tags of its own ([Annotation records](../reference/annotation-records.md)). Cell 180 in RC1, for
-example, has the label `CBb6`, the tags `CLS: DONE` and `Soma: 1.0`, and notes with the positions where its tracer
+example, has the label `CBb6`, the tags `<initials>: DONE` and `Soma: 1.0`, and notes with the positions where its tracer
 started and where the process was lost.
 
 Why it matters: the label is the cell class that network exports and analyses group partners by

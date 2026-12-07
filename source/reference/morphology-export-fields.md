@@ -86,7 +86,7 @@ looked up in OData as `Locations(<node number>)`.
 | `Untraceable` | bool | The location has an `Untraceable` tag |
 | `Vericosity Cap` | bool | The location has a varicosity-cap tag. Until the export service is redeployed with Viking `85e06aef` it matches only the misspelling `Vericosity Cap`, so it is false for tags Viking writes (`Varicosity Cap`); read the `Tags` column instead. |
 | `Tags` | string | The location's tags as `name=value;name=value` (empty when none) |
-| `StructureTags` | string | The structure's tags in the same form, for example `CLS=DONE;Soma=1.0` |
+| `StructureTags` | string | The structure's tags in the same form, for example `<initials>=DONE;Soma=1.0` |
 | `StructureURL` | string | The OData address of the **location** (not the structure): `.../RC1/OData/Locations(<ID>)` |
 | `viewColor` | color | `(r,g,b,a)`: the structure's colour from the export's colour map (grey when it has none); edges get the same colour |
 | `viewShape` | int | Tulip's node shape. Nodes of a structure with structure links are drawn as glowing spheres; the rest use the default |

@@ -233,7 +233,7 @@ With `cells = [168]` and `old_numbers = [92738]`:
 92738: gone (deleted, or merged into another number)
 cells: 1
 
-168: label 'CBb3n', tags ['CNR', 'Soma'], 1412 locations in 5 piece(s)
+168: label 'CBb3n', tags ['<initials>', 'Soma'], 1412 locations in 5 piece(s)
   merged into it (from its notes): 89165, 92738, 125596
 ```
 
