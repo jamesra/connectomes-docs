@@ -43,7 +43,7 @@ The other hosts get it only when someone pushes it:
 ```{mermaid}
 flowchart TB
     accTitle: How the certificate reaches the other hosts
-    accDescr: Someone runs stack.ps1 certs push, on the web host or from the dev box. It copies the files to the compute host, where the segmentation servers restart, and to the IIS host, where the certificate is imported and websvc is rebound.
+    accDescr: Someone runs stack.ps1 certs push, on the web host or from the dev box. It copies the files to the compute host, whose own viking-certs restarts the segmentation servers within about 5 minutes (the push restarts them itself only when no viking-certs runs there), and to the IIS host, where the certificate is imported and websvc is rebound.
     pub["Web host<br/>Certs folder"] --> push["certs push<br/>(by hand)"]
     push --> comp["Compute host"]
     push --> iis["IIS host"]

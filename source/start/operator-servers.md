@@ -55,6 +55,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Route a name through the web host's proxy](../how-to/route-a-name-through-the-web-hosts-proxy.md): VIKING_UPSTREAM_*
   keys, models.d files, the default upstream the load balancer's health checks reach; nginx -t and curl checks first;
   reload or restart: which change needs which.
+- [Read the proxy's logs for one name](../how-to/read-the-proxys-logs-for-one-name.md): what the proxy logs per name,
+  finding a passed-through name's lines by its upstream, and what an SNI routing failure looks like.
 - [Run the web host's proxy behind a TLS-terminating load balancer](../how-to/run-the-web-hosts-proxy-behind-a-tls-terminating-load-balancer.md):
   PROXY_HTTP_REDIRECT=off, what port 80 answers, the balancer's health checks.
 
@@ -194,6 +196,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   a second row on the new network, swap host names, nginx reload, retire the old row.
 - [Compare two segmentation models on the same cells](../how-to/compare-two-segmentation-models-on-the-same-cells.md):
   card scores of both models in the gallery, both proposals in Viking, and which model the result store holds for each cell.
+- [Run and check the gallery's card scorer](../how-to/run-and-check-the-gallerys-card-scorer.md): start, check and stop
+  the scorer (`--serve`), its heartbeat, and "no card scorer is running for this volume".
 ## Back up and restore data
 
 - [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.

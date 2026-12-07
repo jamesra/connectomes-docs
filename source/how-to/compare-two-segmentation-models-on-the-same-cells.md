@@ -47,7 +47,8 @@ The steps below use model `v7.3` (served now) and `v8.2` (the candidate), on RC1
    trained on: from the validation split both runs share, or traced after both training sets were exported. A model
    scores higher on cells it trained on, so a training cell flatters it.
 3. **For the card scores:** the cells have cards in the current training set (the gallery shows them), and both
-   models' exported files with their manifests are under `/outputs/<run>/serve/` in the training container.
+   models' exported files with their manifests are in each run's `serve/` folder (under `$SAM2_CHECKPOINT_ROOT/runs/`), so
+   `best:<run>` finds them.
 
 (compare-models-gallery)=
 
@@ -67,8 +68,8 @@ and no annotation.
 2. Score the cards with the served model, then with the candidate:
 
    ```powershell
-   docker exec sam2-trainer-cursor-dev-1 python -m sam2_segmentation_trainer.card_scores --checkpoint /outputs/sam2_em_v7/serve/serve_epoch3.pt --volumes RC1 --locations 6735,6736,6737
-   docker exec sam2-trainer-cursor-dev-1 python -m sam2_segmentation_trainer.card_scores --checkpoint /outputs/sam2_em_v8/serve/serve_epoch2.pt --volumes RC1 --locations 6735,6736,6737
+   docker exec sam2-trainer-cursor-dev-1 python -m sam2_segmentation_trainer.card_scores --checkpoint best:sam2_em_v7 --volumes RC1 --locations 6735,6736,6737
+   docker exec sam2-trainer-cursor-dev-1 python -m sam2_segmentation_trainer.card_scores --checkpoint best:sam2_em_v8 --volumes RC1 --locations 6735,6736,6737
    ```
 
    From Sam2Trainer `983cb78` on, the package also installs the console script `sam2-em-score-cards`, which takes
@@ -195,7 +196,7 @@ The card scores stay in the catalog; they are part of each card's history and ar
 
 | What you see | Cause | Fix |
 |---|---|---|
-| `FileNotFoundError: no checkpoint /outputs/...` | The path is wrong, or the file is on the compute host only. | `docker exec sam2-trainer-cursor-dev-1 ls /outputs/<run>/serve`. |
+| `FileNotFoundError: best:<run>: ... is missing (not exported yet?)` or `no serve_epoch*.pt in ...` | The run has no exported file, or it is on the compute host only. | Check the run's `serve/` folder under `$SAM2_CHECKPOINT_ROOT/runs/<run>`. |
 | `RC1: scoring 0 cards with ...` | The ids have no cards in the current training set (new cells, or another volume). | Pick cells the gallery shows, or compare them in Viking only. |
 | The scorer names the model `serve_epoch2.pt` instead of `v8.2` | No `serve_epoch2.model.json` beside the file. | Export the manifest with the weights ([Train a segmentation model](train-a-segmentation-model.md), step 7). |
 | The table prints `0 cards, 0 scored by both` | A model name that differs from the scorer's line (`v8.2`, not `v8`), the wrong volume, or ids without scores. | Use the names from step 2's `scoring ... with <model>` lines. |
