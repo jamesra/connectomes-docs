@@ -125,7 +125,7 @@ If you added a location to the half by mistake, right double-click it and **Dele
 | `Cannot be the parent: {reason}` on the red "Select Parent Structure" line | You clicked something that cannot be the parent, such as the half itself or another child. | Click the new cell's circle. |
 | **Enter** in the partner profile placed a line, not a circle | The location you placed last is the partner half. | Right double-click the line, **Delete**; drag from the cell's arrow instead. |
 | `Cannot link: these structures are already linked` beside a red line | The two halves are linked already, perhaps the other way round. | Right double-click the link: **Flip Direction** or **Bidirectional**. |
-| **Link refused**: `No link was made: {reason}.` | Often the partner half was given the wrong parent, for example the first cell instead of the new one. | Read the reason; see [Refusals](../reference/structure-types-and-links.md#refusals). |
+| **Link refused**: `No link was made: {reason}.` (Viking 1.2.157 and later) | Often the partner half was given the wrong parent, for example the first cell instead of the new one. | Read the reason; see [Refusals](../reference/structure-types-and-links.md#refusals). |
 | **Num Links** still shows `0` | The tab may have loaded before the link was made. | Close and reopen **Properties**. |
 | Two numbers on one profile a few sections away | The partner was traced already under another number. | Ask a reviewer to merge them ([Split or merge a cell](split-or-merge-a-cell.md)). |
 

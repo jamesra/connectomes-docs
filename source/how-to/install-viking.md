@@ -60,4 +60,4 @@ the [Viking change log](../reference/viking/client/changelog.md).
 | Message | Cause | Fix |
 |---|---|---|
 | **Windows protected your PC** (SmartScreen), when running the Viking Test installer | The Viking Test installer is not signed. | Click **More info**, then **Run anyway**. |
-| **Graphics card not supported** dialog when Viking starts | The graphics card or its driver lacks DirectX 11. | See [Viking error messages](../reference/viking-error-messages.md). |
+| **Graphics card not supported** dialog when Viking starts (before Viking 1.2.157: a box `Default graphics adapter does not support XNA`) | The graphics card or its driver lacks DirectX 11. | See [Viking error messages](../reference/viking-error-messages.md). |

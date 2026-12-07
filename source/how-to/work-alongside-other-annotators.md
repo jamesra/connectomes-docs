@@ -70,7 +70,7 @@ To find cells by status, list the **Cell** type and sort by **Attributes**
 | Where | Column | What it holds |
 | --- | --- | --- |
 | **Structure Types** tab, a type's **Properties**, **Structures** tab; or a cell's **Child Structures** tab | **Last Editor** | The user who last saved any change to the structure: label, tags, notes, type, confidence, verified. |
-| A cell's **Properties**, **Locations** tab | **Last Editor**, **Modified (UTC)** | Per location: who last changed its shape, position, tags, Terminal or Off Edge mark, and when. |
+| A cell's **Properties**, **Locations** tab | **Last Editor**, **Modified (UTC)** (before Viking 1.2.157: **Modified**) | Per location: who last changed its shape, position, tags, Terminal or Off Edge mark, and when. |
 
 A structure records only its last editor, not who created it. Tagging someone else's cell (even with **F4**) makes
 you its **Last Editor**.

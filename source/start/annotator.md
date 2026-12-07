@@ -58,6 +58,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Glossary](../reference/glossary.md): terms used in Viking.
 - [Recognise organelles in the tissue](../explanation/recognise-organelles.md): multivesicular bodies, dense-core
   vesicles, cilia, caveolae and coated pits.
+- [What changes in Viking 1.2.157](../explanation/what-changes-for-annotators-in-viking-1-2-157.md): what the next
+  version changes for tracing, and how to tell which version you run.
 
 ## Set up your workstation
 

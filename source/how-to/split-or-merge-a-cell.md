@@ -78,7 +78,7 @@ Then:
 1. Go to the new structure (its number shows on the split part) and open its **Properties**. Correct the label, and
    remove the tags and notes that belong to the other cell ([Label, tag and add notes](label-tag-and-note-a-structure.md)).
 2. On the **Child Structures** tab of both cells, check that each child is on the cell whose membrane it lies on.
-   Move any that are not with **Change Parent...**.
+   Move any that are not with **Change Parent...** (Viking 1.2.157 and later; before, delete and place them again).
 3. If the split part belongs to a cell that already has its own number, merge it into that cell (below), with that
    cell's number as **Keep Structure ID:**.
 4. Write in both cells' notes what you split and why.

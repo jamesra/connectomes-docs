@@ -46,7 +46,10 @@ clear cache, it is in the volume: [Report a bad section or registration](report-
 3. Keep working. Tiles on screen download again as they are drawn. When the status bar says **Image cache cleared.**
    it is done.
 
-A large cache takes a while to delete; Viking stays usable meanwhile. Expect the first pass through each section to
+On the signed release (1.2.152) steps 2 and 3 differ: Viking waits with a busy cursor until the cache is deleted,
+then shows a **Success** box, `Texture cache was cleared at` and the folder. Click **OK**.
+
+From 1.2.153 a large cache takes a while to delete and Viking stays usable meanwhile. Expect the first pass through each section to
 load at network speed again.
 
 ## What it removes and what it keeps
