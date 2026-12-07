@@ -152,8 +152,9 @@ damaged section
 
 DefaultStosGroup
   An attribute of the `<Volume>` element in the {term}`VikingXML` that names the {term}`StosGroup` Viking opens with
-  (from Viking 1.2.157). Without it, or if that group does not load, Viking uses the first group in the file;
-  `CreateVikingXML` writes none; from Nornir 1.7.35 it keeps a hand-added one and lists that group first, otherwise groups are in `-StosGroup` order. See
+  (needs Viking 1.2.157 or later). Without it, or if that group does not load, Viking uses the first group in the
+  file. `CreateVikingXML` writes none, but keeps a hand-added one and lists that group first; otherwise groups are in
+  `-StosGroup` order. See
   [Choose the volume transform](../how-to/choose-the-volume-transform.md).
 
 downsample
@@ -464,6 +465,13 @@ OData
 
   Also called: REST API, query endpoint.
 
+Questionable
+  A {term}`tag` on one {term}`location` (**Shift+Q**) that says its tracer placed it as a best guess: a doubtful link,
+  a possible merge with a neighbour. It changes no export or count; the guess counts as a fact until someone settles
+  it. See [Settle a volume's Questionable locations](../how-to/settle-a-volumes-questionable-locations.md).
+
+  Also called: uncertain, flagged for review.
+
 SAM2
   Segment Anything Model 2 (Meta), the image segmentation model behind Viking's segmentation servers. It proposes a
   cell outline from a circle or painted strokes; an annotator accepts or corrects it
@@ -537,6 +545,14 @@ stratified permutation test
   [Match cells on tracing extent before comparing rates between classes](../how-to/match-cells-on-tracing-extent-before-comparing-rates-between-classes.md).
 
   Also called: restricted or blocked permutation test.
+
+sensitivity check
+  Running one analysis again with one choice changed, such as counting the cells with a doubtful label in their
+  stated class, to see whether the result depends on that choice. A result is robust when its direction, size and
+  decision hold both ways. See
+  [Check how a result moves when doubtful cells are counted](../how-to/check-how-a-result-moves-when-doubtful-cells-are-counted.md).
+
+  Also called: sensitivity analysis, robustness check.
 
 linking completeness
   The share of a cell's synapse or gap junction halves that are joined by a {term}`structure link` to a partner

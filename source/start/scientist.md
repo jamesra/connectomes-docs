@@ -178,6 +178,10 @@ not need to program.
   a permutation test on "has any" plus the share among cells with any, e.g. self gap junctions in CBb4w against CBb5.
 - [Match cells on tracing extent before comparing rates between classes](../how-to/match-cells-on-tracing-extent-before-comparing-rates-between-classes.md):
   compare classes within bands of halves, locations or cable; matching can hide or reveal a difference.
+- [Compute a synapse density per µm of cable, matched on tracing extent](../how-to/compute-a-synapse-density-per-um-of-cable-matched-on-tracing-extent.md):
+  synapses per µm of a class's cable with cells as samples, compared within bands of cable or locations.
+- [Check how a result moves when doubtful cells are counted](../how-to/check-how-a-result-moves-when-doubtful-cells-are-counted.md):
+  rerun with doubt-marked cells in their stated class; when a result is robust and how to report both.
 - [Report a pooled share or a median of cells](../how-to/choose-a-pooled-share-or-a-median-of-cells.md):
   which to report for which question, and a check of how far unequal tracing per cell moves the pooled share.
 - [Screen a class for same-cell chemical synapses](../how-to/screen-a-class-for-same-cell-chemical-synapses.md): per-class

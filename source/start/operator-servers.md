@@ -195,6 +195,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 
 - [Run the proxy and segmentation on one host over the backend network](../how-to/run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.md):
   `VIKING_BACKEND_NETWORK`, `compose.backend.yaml`, model rows by container name, roll back.
+- [Before creating a Docker network on a shared host](../how-to/before-creating-a-docker-network-on-a-shared-host.md):
+  an explicit 10.x /24 for every new network, so Docker never numbers one into a LAN range.
 - [Retire or rename a segmentation model row safely](../how-to/retire-or-rename-a-segmentation-model-row-safely.md):
   what `model -Remove` leaves behind and the order to clean it up.
 - [Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md): Viking, Identity, DNS,
@@ -226,6 +228,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 ## When a host fails
 
 - [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md): symptoms, causes and fixes.
+- [Run an incident from first report to all-clear](../how-to/run-an-incident-from-first-report-to-all-clear.md): the
+  order from the first report to the all-clear and the notes, linking each step's page.
 - [Free disk space on a host](../how-to/free-disk-space-on-a-host.md): when a disk fills.
 - [Recover a host after a reboot or power cut](../how-to/recover-a-host-after-a-reboot.md): bring the services back.
 - [Migrate from the old Docker layout](../how-to/migrate-from-the-old-docker-layout.md): only for a host that

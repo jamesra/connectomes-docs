@@ -217,6 +217,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   doubt-marked labels, decide each from the tissue, relabel and keep the old label with the evidence in the notes.
 - [Merge a fragment into its cell](../how-to/merge-a-fragment-into-its-cell.md): check that it is the same process,
   its links and its children, prepare and merge it, then link and check the cell.
+- [Find fragments to merge across a volume](../how-to/find-fragments-to-merge-across-a-volume.md): a read-only
+  ranking of fragment and cell pairs by overlap and continuation, and how to work through the list.
+- [Settle a volume's Questionable locations](../how-to/settle-a-volumes-questionable-locations.md): list every
+  Questionable tag with its links and touching cells, decide each from the tissue, clear or fix, note the outcome.
 - [Find circles larger than their membrane](../how-to/find-circles-larger-than-their-membrane.md): a read-only
   script that lists circles reaching into a neighbour, and how to fix each.
 - [Check a cell's volume positions are current before an analysis](../how-to/check-a-cells-volume-positions-are-current-before-an-analysis.md):
