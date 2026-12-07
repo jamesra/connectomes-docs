@@ -78,6 +78,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   look ahead without editing, one section at a time, jumps and what they clear, waypoints and a note others can follow.
 - [Trace a process through a bundle of same-size neighbours](../how-to/trace-a-process-through-a-bundle-of-same-size-neighbours.md):
   keep your place among identical processes in IPL fascicles and the NFL, and what to do when you lose it.
+- [Recognise and trace a bipolar cell to its axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md):
+  dendrites, soma, axon and terminal stratum, its ribbons and the synapses it receives back.
+- [Tell a crossing or touching process from a branch](../how-to/tell-a-crossing-or-touching-process-from-a-branch.md):
+  membrane, contents and the sections on either side, before you link a second profile.
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows

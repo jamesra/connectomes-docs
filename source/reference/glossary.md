@@ -816,9 +816,30 @@ amacrine cell
   {term}`GCL`) and processes in the {term}`IPL`. Most have no axon: the same processes receive and release, mostly
   GABA or glycine. See [Recognise and trace an amacrine cell](../how-to/recognise-and-trace-an-amacrine-cell.md).
 
+axon terminal
+  The branched end of an axon, where the cell releases onto its partners: in the retina, for example, a bipolar
+  cell's terminal in the {term}`IPL`, with its ribbons. It also receives synapses, so a postsynaptic site does not
+  make it a dendrite. See
+  [Recognise and trace a bipolar cell to its axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md).
+
+  Also called: axon arbor, terminal arbor, bouton (one swelling).
+
 basal lamina
   A thin, even layer of extracellular matrix, with no membrane, round blood vessels and some other tissues; grey in
   TEM. See [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
+
+bipolar cell
+  The neuron that carries signals from the photoreceptors to the inner retina: dendrites in the {term}`OPL`, soma in
+  the {term}`INL`, and one axon down to an {term}`axon terminal` in the {term}`IPL` that releases from ribbons. Cone
+  bipolar cells are ON or OFF by the depth of their terminal. See
+  [Recognise and trace a bipolar cell to its axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md).
+
+central element
+  A process deep in a photoreceptor terminal's invagination, below the ribbon and between the two
+  {term}`lateral element`s; usually a rod or ON cone bipolar cell dendrite. See
+  [Trace a photoreceptor terminal](../how-to/trace-a-photoreceptor-terminal.md).
+
+  Also called: central process, invaginating dendrite.
 
 displaced amacrine cell
   An {term}`amacrine cell` whose soma lies in the {term}`GCL` among the ganglion cells instead of in the {term}`INL`.
