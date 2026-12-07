@@ -214,6 +214,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   child structures on sections where their cell has none, or far to the side; stray location, wrong parent or unfinished cell, and the fix.
 - [List a volume's untraced sections](../how-to/list-a-volumes-untraced-sections.md):
   sections with no or few locations, and how to tell one nobody can trace from one nobody has traced yet.
+- [Find the sections where a cell is still drawn with circles](../how-to/find-the-sections-where-a-cell-is-still-drawn-with-circles.md):
+  a read-only list, per cell, of sections marked with circles or points instead of outlines, to plan the redrawing.
+- [Rank cells whose tracing stops short of their synapses](../how-to/rank-cells-whose-tracing-stops-short-of-their-synapses.md):
+  a read-only ranking of cells by child structures beyond their first or last section, and how to work through it.
 - [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md):
   every half with no partner link on all your cells, and what to do with each.
 

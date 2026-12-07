@@ -207,7 +207,9 @@ Text version: RC1 section 181, close in on cell C 172, marked by a circle. Propo
 neighbors' circles, each with a check, an X and an eye. Then the proposal of C 172 is replaced by the filled outline
 that accepting it saves; the other proposals stay. The recording saves nothing.
 
-An accepted outline merges with any polygon of the same structure that it overlaps on that section.
+An accepted outline merges with any polygon of the same structure that it overlaps on that section. A polygon drawn by
+hand leaves the structure's circles on that section alone; a pen loop drawn round a circle takes in the circles it
+touches or holds, and asks before it takes in polygons.
 
 ## Resegment a polygon
 
@@ -279,8 +281,8 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 
 ## Outlines of different cells
 
-On one section, an area should belong to one cell only. Viking clips segmentation proposals against the outlines of
-other cells already saved on that section; existing outlines win. It keeps an overlap only where clipping would cut
+On one section, an area should belong to one cell only. Viking clips segmentation proposals against the outlines and
+circles of other cells already saved on that section; existing annotations win. It keeps an overlap only where clipping would cut
 off a foreground point you placed inside the cell (blue). Outlines drawn with
 the pen are not clipped.
 
