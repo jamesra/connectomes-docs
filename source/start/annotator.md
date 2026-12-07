@@ -18,12 +18,15 @@ For people who trace cells, synapses and gap junctions in Viking.
 6. [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
 7. [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): follow a cell through the
    sections, mark its synapses and gap junctions, link them, and fix mistakes.
-8. [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md):
-   the second branch, and processes that run along the section.
-9. [Trace a varicosity and a rapidly narrowing process](../how-to/trace-a-varicosity-and-a-rapidly-narrowing-process.md):
-   size circles where a process swells or tapers.
-10. [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md): carry
-    a synapse half from section to section, turn and reshape its line.
+
+## Trace harder cases
+
+- [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md):
+  the second branch, and processes that run along the section.
+- [Trace a varicosity and a rapidly narrowing process](../how-to/trace-a-varicosity-and-a-rapidly-narrowing-process.md):
+  size circles where a process swells or tapers.
+- [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md): carry
+  a synapse half from section to section, turn and reshape its line.
 
 ## Understand the tool
 
@@ -53,6 +56,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Example volumes](../reference/example-volumes.md): the volumes you can open.
 - [Make one section look different](../how-to/make-one-section-look-different.md): its own mosaic, channels,
   neighbours or contrast.
+- [Make figures from a volume](../how-to/capture-images-and-frames.md): save images with a scale bar for a paper or
+  talk.
 
 ## When a section looks wrong
 
@@ -94,11 +99,6 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Watch others' edits with the review feed](../how-to/watch-others-edits-with-the-review-feed.md): needs Review
   rights.
 - [Answer review questions](../how-to/answer-review-questions.md): the review site's questions.
-
-## Make figures
-
-- [Make figures from a volume](../how-to/capture-images-and-frames.md): save images with a scale bar for a paper or
-  talk.
 
 ## Look it up
 

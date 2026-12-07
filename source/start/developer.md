@@ -34,14 +34,11 @@ For people who change Nornir, Viking or the servers, and for agents working in t
 - [Transform files across the repositories](../explanation/transform-files-across-the-repositories.md): who writes
   and who reads .mosaic, .stos and VikingXML.
 
-## Set up a dev environment
+## Work on Nornir
 
 - [Nornir programmer shell](../how-to/nornir-programmer-shell.md): a Linux container with your checkout, test data and a
   GPU.
 - [The Cursor worker](../how-to/run-the-cursor-worker.md): Cursor's self-hosted cloud agent for Nornir.
-
-## Change Nornir
-
 - [Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md): add a step to the pipeline.
 
 ## Change Viking and the servers

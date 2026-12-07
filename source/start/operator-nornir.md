@@ -24,7 +24,6 @@ is on [Run the servers](operator-servers.md).
 - [Disk space and run time for a volume](../reference/volume-disk-space-and-run-time.md): what a build needs.
 - [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): follow progress.
 - [Nornir build messages](../reference/nornir-build-messages.md): what each log message means.
-- [Change a NAS address or SMB encryption](../how-to/change-a-nas-address-or-smb-encryption.md): on a build host.
 
 ## When a section is bad
 
@@ -35,8 +34,10 @@ is on [Run the servers](operator-servers.md).
 - [Compute code histograms for older crushed volumes](../how-to/compute-code-histograms-for-older-crushed-volumes.md):
   add the histogram and display range to volumes imported before Nornir kept them.
 - [Replace a section's mosaic](../how-to/replace-a-section-mosaic.md): move annotations with a new mosaic.
+- [Fix a section's tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md): when
+  the Translate report shows tiles placed wrongly.
 
-## When a registration is wrong
+## Understand the transforms
 
 - [Alignment theory](../explanation/alignment-theory.md): why the order matters.
 - [SliceToVolume1 and SliceToVolumeLinear1](../explanation/slicetovolume1-and-slicetovolumelinear1.md): what
@@ -45,11 +46,17 @@ is on [Run the servers](operator-servers.md).
   rebuilding or reordering a group.
 - [What LinearizeVolume's settings do](../explanation/linearizevolume-settings.md): what each option changes,
   measured.
+
+## Find the bad pair
+
 - [Find bad section pairs](../how-to/find-bad-section-pairs.md): scores, overlays and the volume report.
 - [Score every pair with ScoreStosGroupQuality](../how-to/score-every-pair-with-scorestosgroupquality.md): rank the pairs
   of a group by ZNCC, and read the scores.
-- [Fix a section's tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md): when
-  the Translate report shows tiles placed wrongly.
+- [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md): see where a pair bends
+  the tissue.
+
+## Fix a pair
+
 - [Correct a registration in Pyre](../how-to/correct-a-registration-in-pyre.md): fix a pair of sections that
   registered wrongly.
 - [Score a hand fix against the automatic pair](../how-to/score-a-hand-fix-against-the-automatic-pair.md): decide
@@ -62,8 +69,6 @@ is on [Run the servers](operator-servers.md).
   group, score, adopt.
 - [Build a trial slice-to-volume and compare it in Viking](../how-to/build-a-trial-slice-to-volume-and-compare-it-in-viking.md):
   see a trial registration through the whole stack before adopting it.
-- [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md): see where a pair bends
-  the tissue.
 - [Update volume positions](../how-to/update-volume-positions.md): after registration work.
 
 ## Rebuild an annotated volume safely
@@ -72,9 +77,6 @@ is on [Run the servers](operator-servers.md).
   this first.
 - [Back up and restore one section](../how-to/back-up-and-restore-a-section.md): before a risky change.
 - [Back up and roll back a whole volume](../how-to/back-up-and-roll-back-a-volume.md): before a big rebuild.
-- [Copy or move a volume](../how-to/copy-or-move-a-volume.md): keep file times so nothing rebuilds.
-- [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md): a new image address, and
-  Identity's mirrors.
 - [Lock and unlock a mosaic or section by hand](../how-to/lock-and-unlock-a-mosaic-or-section.md): before changing
   settings on an annotated volume.
 - [Remove or re-run one transform or StosGroup](../how-to/remove-or-re-run-a-transform-or-stosgroup.md): rebuild one
@@ -89,6 +91,13 @@ is on [Run the servers](operator-servers.md).
   VolumeData.xml under Nornir.
 - [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md): VikingXML,
   Identity Registration, correction set, volume positions and export, in order.
+
+## Move a volume
+
+- [Copy or move a volume](../how-to/copy-or-move-a-volume.md): keep file times so nothing rebuilds.
+- [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md): a new image address, and
+  Identity's mirrors.
+- [Change a NAS address or SMB encryption](../how-to/change-a-nas-address-or-smb-encryption.md): on a build host.
 
 ## Look it up
 

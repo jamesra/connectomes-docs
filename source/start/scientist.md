@@ -34,8 +34,6 @@ not need to program.
 - [Which labels to trust](../explanation/which-labels-to-trust.md): label history, review tags and tracing extent.
 - [Statistics across cells and tracing bias](../explanation/statistics-across-cells-and-tracing-bias.md): one value
   per cell, choosing cells, and how unfinished tracing biases counts.
-- [Clustering cells into types, and why it can be circular](../explanation/clustering-cells-into-types-and-circularity.md):
-  keep the evidence that defines a type apart from the evidence that tests it.
 
 ## Look at cells in Viking
 
@@ -68,38 +66,46 @@ not need to program.
 - [Label axon and dendrite in an exported skeleton](../how-to/label-axon-and-dendrite-in-a-skeleton.md): SWC types
   inferred from each process's synapses; an inference, not an annotation.
 
-## Analyse a cell class
+## Connectivity
+
+- [Find the partner classes of a cell class](../how-to/find-the-partner-classes-of-a-cell-class.md): which classes a
+  class connects to.
+- [Build a class-by-class connectivity matrix](../tutorials/build-a-connectivity-matrix.md): RC1's wiring, with how
+  much of it is linked.
+- [Find reciprocal and serial motifs](../how-to/find-reciprocal-and-serial-motifs.md): loops such as rod bipolar →
+  AI amacrine → rod bipolar, and how far apart their synapses are.
+- [Map a gap-junction coupling network](../how-to/map-a-gap-junction-coupling-network.md): AII amacrine cells and
+  their coupled ON cone bipolar cells, with how much is linked.
+
+## Shape and position
+
+- [Place cells by depth in the retina](../how-to/place-cells-by-depth-in-the-retina.md): stratification for a whole
+  class.
+- [Measure a cell's stratification profile](../how-to/measure-a-cells-stratification-profile.md): cable by IPL
+  depth per cell, class profiles, and the depths two classes share.
+- [Measure synapse size and position across a class](../how-to/measure-synapse-size-and-position.md): contact areas
+  and depth per contact type.
+- [Compare a class's synapse depths with its arbor](../how-to/compare-synapse-depths-with-the-arbor.md): where a
+  class makes and receives synapses beside where its cable runs.
+- [Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md): contacts per µm,
+  with controls for incomplete tracing.
+- [Measure distance along the cable](../how-to/measure-distance-along-the-cable.md): path distance from the soma and
+  branch order of each synapse.
+- [Measure morphometrics across a class](../how-to/measure-morphometrics-across-a-class.md): cable, branch points,
+  Sholl and field size per cell, with root and spur checks.
+- [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md): overlap and
+  coverage factor for one class.
+
+## Compare and classify
 
 - [Compare the cells of one class](../tutorials/compare-cells-of-one-class.md): synapse counts, and how far each
   cell was traced.
-- [Place cells by depth in the retina](../how-to/place-cells-by-depth-in-the-retina.md): stratification for a whole
-  class.
-- [Find the partner classes of a cell class](../how-to/find-the-partner-classes-of-a-cell-class.md): which classes a
-  class connects to.
-- [Measure synapse size and position across a class](../how-to/measure-synapse-size-and-position.md): contact areas
-  and depth per contact type.
-- [Build a class-by-class connectivity matrix](../tutorials/build-a-connectivity-matrix.md): RC1's wiring, with how
-  much of it is linked.
-- [Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md): contacts per µm,
-  with controls for incomplete tracing.
-- [Find reciprocal and serial motifs](../how-to/find-reciprocal-and-serial-motifs.md): loops such as rod bipolar →
-  AI amacrine → rod bipolar, and how far apart their synapses are.
-- [Measure distance along the cable](../how-to/measure-distance-along-the-cable.md): path distance from the soma and
-  branch order of each synapse.
-- [Map a gap-junction coupling network](../how-to/map-a-gap-junction-coupling-network.md): AII amacrine cells and
-  their coupled ON cone bipolar cells, with how much is linked.
-- [Measure morphometrics across a class](../how-to/measure-morphometrics-across-a-class.md): cable, branch points,
-  Sholl and field size per cell, with root and spur checks.
 - [Compare two cell classes statistically](../how-to/compare-two-cell-classes-statistically.md): permutation tests
   and effect sizes with cells as samples.
-- [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md): overlap and
-  coverage factor for one class.
-- [Measure a cell's stratification profile](../how-to/measure-a-cells-stratification-profile.md): cable by IPL
-  depth per cell, class profiles, and the depths two classes share.
 - [Match an unlabelled cell to a class](../how-to/match-an-unlabelled-cell-to-a-class.md): stratification, field and
   partners against candidate classes; the result is a hypothesis.
-- [Compare a class's synapse depths with its arbor](../how-to/compare-synapse-depths-with-the-arbor.md): where a
-  class makes and receives synapses beside where its cable runs.
+- [Clustering cells into types, and why it can be circular](../explanation/clustering-cells-into-types-and-circularity.md):
+  keep the evidence that defines a type apart from the evidence that tests it.
 
 ## Publish
 

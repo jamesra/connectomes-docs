@@ -30,13 +30,40 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Patch the OS, Docker or NVIDIA driver](../how-to/patch-a-host.md): update the host under the containers.
 - [Move a workstation service to its stack](../how-to/move-a-workstation-service-to-its-stack.md): replace a legacy
   deploy with its `stack.ps1` stack.
+
+## IIS host
+
+- [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md): the order to bring up a new IIS host.
 - [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md): new OData, Export or
   annotation binaries, and how to put the backup back.
 - [Add or remove a volume's test IIS applications](../how-to/add-or-remove-a-volumes-test-iis-applications.md): run
   the Debug build against one volume.
 - [Deploy and check the Export Portal](../how-to/deploy-and-check-the-export-portal.md): the static /Export page
   scientists build export URLs on.
-- [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md): the order to bring up a new IIS host.
+- [Install and renew the IIS certificate](../how-to/install-and-renew-the-iis-certificate.md): put each renewed
+  certificate on the IIS host.
+- [Change an IIS pool account's password](../how-to/change-an-iis-pool-accounts-password.md): every pool, folder,
+  service and task on that account in one window.
+- [Check the IIS host's health](../how-to/check-the-iis-host.md): pools, 500s, event log and disk on the IIS host.
+- [Diagnose and repair a volume's Export application](../how-to/diagnose-and-repair-a-volumes-export-application.md):
+  exports fail or come from the wrong volume.
+- [Back up and restore the IIS host's per-volume configuration](../how-to/back-up-and-restore-the-iis-volume-configuration.md):
+  pools, applications, connection strings and scales.
+- [Who calls a volume's OData](../reference/who-calls-a-volumes-odata.md): find the scripts and services behind OData
+  load or 500s.
+
+## Volume lifecycle
+
+- [Create and register a volume database](../how-to/create-and-register-a-volume-database.md): the database a volume
+  needs before it is published.
+- [Add a volume to the services](../how-to/add-a-volume-to-the-services.md): publish a volume.
+- [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md): VikingXML,
+  Identity Registration, correction set, volume positions and export, in order.
+- [Retire a volume](../how-to/retire-a-volume.md): take a volume out of service and archive its database.
+- [Retire a volume's IIS applications and pools](../how-to/retire-a-volumes-iis-applications-and-pools.md): remove its
+  applications and the pools only it used.
+- [Bring a retired volume back read-only](../how-to/bring-a-retired-volume-back-read-only.md): a public, view-only
+  volume.
 
 ## Identity, users and certificates
 
@@ -52,10 +79,6 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Rotate a secret](../how-to/rotate-a-secret.md): replace any other secret or token.
 - [Moving the working Identity off the workstation](../explanation/moving-identity-off-the-workstation.md): what
   the move does to the key ring (under review).
-- [Install and renew the IIS certificate](../how-to/install-and-renew-the-iis-certificate.md): put each renewed
-  certificate on the IIS host.
-- [Change an IIS pool account's password](../how-to/change-an-iis-pool-accounts-password.md): every pool, folder,
-  service and task on that account in one window.
 
 ## Segmentation and section correction
 
@@ -64,11 +87,11 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   volume's correction maps were built, and rebuild them.
 - [Export a training set](../how-to/export-a-training-set.md): image crops and masks from traced
   outlines.
+- [Export a training set from another lab's volume](../how-to/export-a-training-set-from-another-labs-volume.md):
+  tiles through its VikingXML and outlines through its OData, without a copy of the volume.
 - [Train a segmentation model](../how-to/train-a-segmentation-model.md): fine-tune on a training set.
 - [Review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md): check a model's
   output.
-- [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md): pin the
-  annotation context's Registration and the export's correction group.
 
 ## Back up and restore data
 
@@ -81,13 +104,6 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   keep the edit history from filling the log.
 - [Back up the annotation transaction log](../how-to/back-up-the-annotation-transaction-log.md): scheduled full and
   log backups, restore to a point in time.
-- [Retire a volume](../how-to/retire-a-volume.md): take a volume out of service and archive its database.
-- [Retire a volume's IIS applications and pools](../how-to/retire-a-volumes-iis-applications-and-pools.md): remove its
-  applications and the pools only it used.
-- [Back up and restore the IIS host's per-volume configuration](../how-to/back-up-and-restore-the-iis-volume-configuration.md):
-  pools, applications, connection strings and scales.
-- [Bring a retired volume back read-only](../how-to/bring-a-retired-volume-back-read-only.md): a public, view-only
-  volume.
 
 ## When a host fails
 
@@ -98,10 +114,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   predates `stack.ps1`.
 - [Recover the whole site after losing several hosts](../how-to/recover-the-whole-site.md): the order to bring
   everything back.
-- [Check the IIS host's health](../how-to/check-the-iis-host.md): pools, 500s, event log and disk on the IIS host.
-- [Who calls a volume's OData](../reference/who-calls-a-volumes-odata.md): find the scripts and services behind OData
-  load or 500s.
 - [A service account is locked or expired](../how-to/recover-a-locked-or-expired-service-account.md): find the cause,
   unlock in the right order, bring the pools back.
-- [Diagnose and repair a volume's Export application](../how-to/diagnose-and-repair-a-volumes-export-application.md):
-  exports fail or come from the wrong volume.
