@@ -147,6 +147,9 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   the fingerprint each host sends, read from outside, then certs push to the hosts that differ.
 - [Recover from an expired certificate on one host](../how-to/recover-from-an-expired-certificate-on-one-host.md):
   what users see, the order, when the fix signs everyone out; with a Pebble practice run.
+- [Read viking-certs' renew log](../how-to/read-viking-certs-renew-log.md): what each 12-hour check prints when it
+  renews, finds nothing due or fails, the restart lines, and the cause of a failure.
+
 ## Segmentation and section correction
 
 - [Operate the segmentation server](../how-to/operate-the-segmentation-server.md): run the models Viking calls.
@@ -200,6 +203,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   card scores of both models in the gallery, both proposals in Viking, and which model the result store holds for each cell.
 - [Run and check the gallery's card scorer](../how-to/run-and-check-the-gallerys-card-scorer.md): start, check and stop
   the scorer (`--serve`), its heartbeat, and "no card scorer is running for this volume".
+- [Read the segmentation server's request log for one user report](../how-to/read-the-segmentation-servers-request-log-for-one-user-report.md):
+  find one annotator's request by time, location or click, read each line, and tell a timeout from a model that found
+  nothing and a server fault.
+
 ## Back up and restore data
 
 - [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.
