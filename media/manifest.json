@@ -5847,6 +5847,32 @@
       "data": "RC1 public OData, Scale(), StructureTypes, every cell labelled GAC Aii: Locations with VolumeShape, LocationLinks, child Structures of the five contact types and their Locations, NetworkLinks(Hops=0); 2026-12-07 (python contacts_on_cell.py --label \"GAC Aii\" --out . --figure)",
       "alt": "A histogram of contacts against the worst distance of each contact outside its parent cell, in micrometres from minus 1 to about 11, on a log count axis from 1 to about 2000. A dashed line marks 1 micrometre. Dark blue bars for contacts on the cable form a narrow peak centred on 0 that falls off by 1 micrometre. Purple bars for contacts on an unlinked piece lie under the same peak. Orange bars for contacts off the cell start at 1 micrometre, with a few contacts each up to about 4 micrometres and two near 10 and 10.5.",
       "release_tag": "media-2026-12-08n"
+    },
+    "gap-junction-pair-tests/rc1_gj_pair_tests.png": {
+      "script": "media/scripts/gap_junction_pair_tests.py",
+      "inputs": [
+        {
+          "path": "rc1_gj_pair_tests.csv (media/scripts/gap_junction_pair_tests.py, RC1 OData)",
+          "sha256": "e31f4c4e11c4f16642824c9e96807edb0daee63eeaa9818f39c456e9842a3bae"
+        }
+      ],
+      "output_sha256": "fbb8689da98a215017c807b0a4a03071c7e4d97d93c6d3a54382d720ae295bad",
+      "data": "RC1 public OData, all Structures and StructureLinks, 2026-12-07 (python gap_junction_pair_tests.py --out . --figure)",
+      "alt": "A grid with 8 RC1 classes as rows (CBb3, CBb3n, CBb4, CBb4w, CBb5, CBb6, GAC, GAC Aii) and 15 partner classes as columns. Each square is coloured by how much more (orange) or less (purple) of its gap junctions the row class has with the column class than all other coupled cells, from minus 70 to plus 70 percentage points. Black dots mark squares with q below 0.05 and crosses squares with p below 0.05 only. The darkest orange squares are CBb3 with CBb3n and CBb6 with GAC Aii; CBb4 with CBb4w, CBb4w with CBb4, CBb5 with CBb5 and GAC with CBb3 are also orange with dots. The GAC Aii row is pale throughout, with dots at CBb3, CBb4 and CBb6.",
+      "release_tag": "media-2026-12-08p"
+    },
+    "partner-outliers/rc1_partner_outliers.png": {
+      "script": "media/scripts/partner_outliers.py",
+      "inputs": [
+        {
+          "path": "rc1_partner_outliers.csv (media/scripts/partner_outliers.py, RC1 OData)",
+          "sha256": "97cd88493a680defb83d5c97fad9df03866a6fc2c1c920dc00d81b770d16a269"
+        }
+      ],
+      "output_sha256": "f1f3fdaf4814396014a193e73ab60d99f6a5e011376bbe5ece6975159388f5fa",
+      "data": "RC1 public OData, all Structures and StructureLinks, 2026-12-07 (python partner_outliers.py --out . --figure)",
+      "alt": "A strip plot with one row per RC1 class, 15 rows from AC at the top to yAC Ai at the bottom, each with the number of cells tested. Each cell is a hollow blue circle placed by its distance from the rest of its class, from 0 to 1. The bipolar classes and yAC Ai lie mostly between 0.1 and 0.5; the broad labels AC, GC, GAC and yAC lie between 0.45 and 0.95. One orange diamond, the only outlier, lies at 0.96 in the yAC row.",
+      "release_tag": "media-2026-12-08p"
     }
   }
 }

@@ -138,6 +138,10 @@ not need to program.
   power by simulation from RC1's cell and annotator variance, and what mixing annotators buys.
 - [Test many class pairs at once](../how-to/test-many-class-pairs-at-once.md): every square of the synapse matrix
   tested with cells as samples, and the false discovery rate kept at 5 % (Benjamini-Hochberg).
+- [Test the gap-junction coupling matrix](../how-to/test-the-gap-junction-coupling-matrix.md): every class pair's
+  coupling read from both classes, cells as samples, false discovery rate controlled.
+- [Find cells whose partners differ from their class](../how-to/find-cells-whose-partners-differ-from-their-class.md):
+  one cell's partner classes against its class's spread; outliers as tracing or classification checks.
 - [Match an unlabelled cell to a class](../how-to/match-an-unlabelled-cell-to-a-class.md): stratification, field and
   partners against candidate classes; the result is a hypothesis.
 - [Clustering cells into types, and why it can be circular](../explanation/clustering-cells-into-types-and-circularity.md):
