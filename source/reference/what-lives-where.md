@@ -257,6 +257,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Place a structure type that has no key | [Place a structure type that has no key](../how-to/place-a-structure-type-that-has-no-key.md) | new |
+| Organelles and markers | [Mark organelles and markers](../how-to/mark-organelles-and-markers.md) | new; several conventions wait on the lab lead |
 | VikingAU commands and options | [VikingAU commands and options](../reference/vikingau-commands-and-options.md) | new |
 | Add a Viking user setting | [Add a Viking user setting or preference end to end](../how-to/add-a-viking-user-setting-or-preference.md) | new |
 | Write a Viking client unit test | [Write a Viking client unit test](../how-to/write-a-viking-client-unit-test.md) | new |

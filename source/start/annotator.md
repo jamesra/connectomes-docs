@@ -34,6 +34,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   Conventional, BC conventional, cistern and plaque-like contacts.
 - [Mark ribbon clusters and loops](../how-to/mark-ribbon-clusters-and-loops.md): ribbon material away from a release
   site, its parent, and the unused Loop type.
+- [Place a structure type that has no key](../how-to/place-a-structure-type-that-has-no-key.md): the Structure Types
+  tab, favourites (F6), the parent, then the shape.
+- [Mark organelles and markers](../how-to/mark-organelles-and-markers.md): multivesicular bodies, Golgi,
+  mitochondria, cilia and varicosity markers.
 
 ## Understand the tool
 

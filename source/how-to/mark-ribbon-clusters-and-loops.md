@@ -105,12 +105,16 @@ ribbon clusters whose parent is not a cell, those with a {term}`structure link`,
 
 % check: run
 ```python
-import requests
+import json
+import urllib.parse
+import urllib.request
 
 odata = "https://websvc.codepharm.net/RC1/OData"
 
 def get(path):
-    return requests.get(f"{odata}/{path}", timeout=300).json()["value"]
+    url = f"{odata}/{urllib.parse.quote(path, safe='?$=&(),;/')}"
+    with urllib.request.urlopen(url, timeout=300) as r:
+        return json.load(r)["value"]
 
 clusters = get("Structures?$filter=TypeID eq 227&$select=ID,ParentID"
                "&$expand=Parent($select=TypeID),"
