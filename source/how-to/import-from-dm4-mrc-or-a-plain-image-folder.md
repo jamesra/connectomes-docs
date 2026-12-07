@@ -2,10 +2,11 @@
 page-kind: how-to
 sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (ImportMRC: -ext, -Min, -Max, -CameraBpp, -NoCrush, -CrushK, -CropTo, no -Sections; ImportDM4: -ext, -Sections, -overlap; ImportImages: -Scale required, -ext; BuildImagePyramids)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/mrc.py (block and channel TEM; one MRC per section, SelectOneFilePerSection; folders with spaces renamed (GetPathsWithoutSpaces); HealthProblem 'UNHEALTHY ... section skipped'; pixel size from the header; tile places from the extended header's stage positions; every tile flipped top to bottom, FlipList.txt not read; crushed tiles in Quantized, -NoCrush tiles 16-bit in Raw16, 8-bit MRCs in Raw8; -CropTo crops square frames symmetrically)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/mrc.py (block and channel TEM; one MRC per section, SelectOneFilePerSection; folders with spaces renamed (GetPathsWithoutSpaces); HealthProblem 'UNHEALTHY ... section skipped'; pixel size from the header; tile places from the extended header's stage positions; every tile flipped top to bottom, FlipList.txt not read; crushed tiles in Quantized, -NoCrush tiles 16-bit in Raw16, float32 stacks in Raw32 (bytes_per_pixel); 8-bit MRCs in Raw8; -CropTo crops square frames symmetrically; BuildScriptSummary lines)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py, config/Pipelines.xml (Prune's FilterNode Select Required='Any': _RaiseIfAnyRequiredSelectNeverMatched)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py (ParseMetadataFromFilename: section number, optional version letter; CameraBppForImport message; CropBorderForFrame messages; CRUSHED_FILTER_NAME Quantized)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/dm4.py (file name <name>_<tile>_<anything>_<section>; block and channel SEM; 16-bit tiles only, written unchanged as 16-bit PNG in Raw16; pixel size and unit from the file; tile places from the montage grid and overlap, or -overlap; a FlipList.txt or ContrastOverrides.txt entry for the section stops the import; error messages)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/sectionimage.py, filenameparser.py (file name <section>_<channel>[_<filter>][_<downsample>]; block named after the folder holding the image; filter Imported; the file is copied unchanged into an image set; names containing 'histogram' skipped)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/sectionimage.py, filenameparser.py (file name <section>_<channel>[_<filter>[_<downsample>]], ParseFilename strict=True: a leftover part raises 'Too many underscores'; block named after the folder holding the image; filter Imported; the file is copied unchanged into an image set; names containing 'histogram' skipped)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/serialem_utils.py (TryAddLogs: 'NO LOG FILE FOUND FOR CAPTURE')"
   - "nornir:nornir-buildmanager/scripts/TEMBuild.sh, TEMBuildQuantized.sh, TEMBuildLegacy.sh (TEMBuild builds Quantized, TEMBuildLegacy builds Raw8; both -Channels TEM)"
   - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.38, CPU, MQTT off, on copies under a scratch folder. MRC: nornir-testdata PlatformRaw/MRC/SmallMouse (sections 1 and 2, 16 frames of 4096 x 4096 each): ImportMRC then TEMBuild (exit 0; Errors file holds one Translate review line for section 2); -NoCrush gave 16-bit tiles in Raw16 that TEMBuildLegacy skipped ('Select matched nothing ... Raw8'), and the Raw16 chain on this page built them; -CropTo 4080 gave 4080 x 4080 tiles; -CameraBpp 14 without -NoCrush stopped with the message below. DM4: nornir-testdata PlatformRaw/DM4/Neitz (sections 476 and 477, four tiles each): ImportDM4 then the SEM chain on this page (exit 0, empty Errors file). Plain images: two 8-bit greyscale PNGs from nornir-testdata PlatformRaw/PNG/6872 renamed 0001_LM.png and 0003_LM.png, ImportImages -Scale 280 (a stand-in), then BuildImagePyramids and the registration chain on this page (exit 0). The test data are not tissue from an example volume and the pixel size of the PNGs is not known"
@@ -47,7 +48,7 @@ Each importer reads the section number from the file name. Rename before importi
 |---|---|---|---|
 | `ImportMRC` | One `.mrc` stack per section, anywhere below `$CAP` | Starts with the section number, then an optional version letter | `0005.mrc` or `5.mrc` is section 5; `0347B.mrc` is a recapture of 347 |
 | `ImportDM4` | One `.dm4` file per tile, anywhere below `$CAP` | `<name>_<tile>_<anything>_<section>.dm4` | `Glumi1_3VBSED_stack_03_slice_0476.dm4` is tile 3 of section 476 |
-| `ImportImages` | One image per section and {term}`channel`, in a subfolder of `$CAP` | `<section>_<channel>.png` | `0001_LM.png` is section 1, channel `LM` |
+| `ImportImages` | One image per section and {term}`channel`, in a subfolder of `$CAP` | `<section>_<channel>[_<filter>[_<downsample>]].png` | `0001_LM.png` is section 1, channel `LM` |
 
 - **MRC:** when two files name the same section, the higher version letter is imported, then the later file; the
   log says `Section <n>: importing <file>, skipping <file> (higher version wins, then later creation date)`. A folder
@@ -55,8 +56,9 @@ Each importer reads the section number from the file name. Rename before importi
 - **DM4:** the tile number sets the tile's place in the montage grid, row by row. A copied file such as
   `..._slice_0476 (copy).dm4` stops the import (troubleshooting); move it out first.
 - **Plain images:** the subfolder's name becomes the {term}`block` name (`$CAP/LM/0001_LM.png` goes into block
-  `LM`). A third and fourth part of the name are read as the {term}`filter` name and the {term}`downsample` level, so
-  keep other underscores out. Files with `histogram` in the name are skipped.
+  `LM`). A third part is the {term}`filter` name and a fourth the {term}`downsample` level, which must be an integer.
+  Every part must fill one of these fields: a fifth part, or a fourth that is not an integer, stops the import
+  (troubleshooting). Files with `histogram` in the name are skipped.
 
 ## 2. Run the import
 
@@ -86,12 +88,17 @@ The options that matter:
 |---|---|---|
 | `-CropTo 4080` | 0 (no crop) | Cuts every frame to this many pixels square, the same border off each side, for cameras that write an artefact border. Frames already that size are left alone, so one setting suits a volume that mixes frame sizes. Tile places move with the crop. |
 | `-CrushK` | 2.5 | Crush step in noise sigmas, as for `TEMImport`. |
-| `-NoCrush` | off | Stores contrast-stretched 16-bit tiles in `Raw16` instead of crushed codes: larger files, and built with the chain in step 4. |
+| `-NoCrush` | off | Stores contrast-stretched 16-bit tiles in `Raw16` instead of crushed codes (a 32-bit float stack goes to `Raw32`): larger files, and built with the chain in step 4. |
 | `-CameraBpp 14` | none | The camera's real bit depth; only with `-NoCrush`. |
 | `-Min`, `-Max` | 0.0001, 0.9999 | The share of darkest and brightest pixels left out of the display range. |
 
 `ImportMRC` has no `-Sections` option: it imports every `.mrc` below `$CAP`. To import a few sections, point it at a
 folder that holds only those stacks.
+
+The import ends with one line per filter it wrote, naming the build script for step 4, for example
+`Tiles in Quantized: build with TEMBuild.` For `Raw16` it says
+`Tiles in Raw16: no TEM build script reads this filter (TEMBuild reads Quantized, TEMBuildLegacy reads Raw8). ...`;
+build those tiles with the chain in step 4.
 
 ### DM4 montage tiles
 
@@ -159,7 +166,7 @@ Each image is copied unchanged into an {term}`image set` in the `Imported` filte
 |---|---|
 | MRC, crushed (`Quantized`) | `TEMBuild "$VOL"` ([Run the TEM scripts](run-the-tem-scripts.md)) |
 | MRC, 8-bit (`Raw8`) | `TEMBuildLegacy "$VOL"` |
-| MRC with `-NoCrush` (`Raw16`) | The chain below with `-Channels TEM`. `TEMBuildLegacy` builds only `Raw8` and skips these sections. |
+| MRC with `-NoCrush` (`Raw16`) | The chain below with `-Channels TEM`. `TEMBuildLegacy` builds only `Raw8`: it skips these sections, and stops with an error when no section has `Raw8`. |
 | DM4 (`Raw16`, channel `SEM`) | The chain below. `TEMBuild` and `TEMBuildLegacy` build only channel `TEM`. |
 | Plain images | No mosaic; go to step 5. |
 
@@ -214,6 +221,6 @@ hundred pixels across at that level. Then check the pairs as for TEM
 | `DM4 scale is expressed in '<unit>', which this importer cannot convert to nanometres.` | An unknown unit in the file. | Report it to the Nornir maintainers with the file. |
 | `DM4 import cannot honour the options requested for this section: ...` | The section is listed in `FlipList.txt` or `ContrastOverrides.txt` in `$CAP`. | Remove its line and import it as it is. |
 | `Tile <n> sits at grid position (Y=..., X=...), which is outside the <rows> x <columns> montage grid this DM4 file declares.` | More tiles than the montage describes, or files from two captures mixed. | Keep one capture's files per section. |
-| `Too many underscores in filename <name>` | A plain image name with more than four parts. | Rename to `<section>_<channel>.png`. |
-| `Select matched nothing; skipping the rest of this step. Pipeline Prune, ... Filter[@Name='Raw8']` from `TEMBuildLegacy` | The sections are in `Raw16` (MRC `-NoCrush`) or `Quantized`. | Step 4: the chain for `Raw16`, or `TEMBuild`. |
+| `Too many underscores in filename <name>: '<parts>' does not fit the format Section_Channel_Filter_Downsample` | A plain image name with a part left over: more than four parts, or a fourth part that is not an integer. | Rename to `<section>_<channel>.png`. |
+| `Select FilterNode matched nothing in any section: XPath Filter[@Name='Raw8']. Existing Filter: Raw16. ...` from `TEMBuildLegacy` | No section is in `Raw8`: the tiles are in `Raw16` (MRC `-NoCrush`) or `Quantized`. Sections of the other kind alone are skipped with `Select matched nothing; skipping the rest of this step`. | Step 4: the chain for `Raw16`, or `TEMBuild`. |
 | `NO LOG FILE FOUND FOR CAPTURE: <folder>` | No SerialEM `.log` beside the `.mrc`; the import goes on without it. | Nothing to do. |
