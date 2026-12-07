@@ -99,8 +99,8 @@ sections, give the partner half a location on each:
 
 1. Press **+** (or **-**) to the next section of the synapse.
 2. Put the mouse on the partner's density and press **Enter**. Viking continues the location you placed last, which is
-   the partner half: a copy of its line follows the mouse. Roll the wheel to resize it and drag with the right button
-   to turn it; click to place it on the density.
+   the partner half: a copy of its line appears centred on the pointer. Roll the wheel to resize it and drag with the right button
+   to turn it; a left-drag moves it; click to place it on the density.
 3. Repeat for each section the synapse spans. The structure link from step 3 joins the two halves on every section;
    the new locations need no link of their own.
 

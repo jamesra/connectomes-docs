@@ -95,7 +95,7 @@ These are Viking's built-in defaults (a volume can ship its own). They are not r
 | Child structure shape | Synapse, post-synaptic density, gap junction and adherens keys place an open curve (a line along the membrane), not a disc. |
 | Tags preset on creation | The ribbon and bipolar post-synaptic density keys add tags to the new structure: `Bipolar`, `Ribbon`, `Glutamate`, or `Bipolar`, `Conventional`, `Glutamate`. The conventional one adds `Conventional`. |
 | Work status | `In Progress`, `Check`, `Done` and `Needs Work` tags carry the user's name ([Work alongside other annotators](../how-to/work-alongside-other-annotators.md)). |
-| Location doubt | `Questionable` and `Untraceable` tags carry the user's name ([Label, tag and add notes](../how-to/label-tag-and-note-a-structure.md)). |
+| Location doubt | `Questionable` and `Untraceable` tags carry the user's name; older tags may have none ([Label, tag and add notes](../how-to/label-tag-and-note-a-structure.md)). |
 | Branch ends | **Terminal**, **Off Edge**, `Untraceable` and `Varicosity Cap` mark real ends ([Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md)). |
 
 Some keys the guide names now do other things: **P** no longer places a postsynaptic density (**Ctrl+S** places a

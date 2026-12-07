@@ -22,6 +22,8 @@ For people who trace cells, synapses and gap junctions in Viking.
    the second branch, and processes that run along the section.
 9. [Trace a varicosity and a rapidly narrowing process](../how-to/trace-a-varicosity-and-a-rapidly-narrowing-process.md):
    size circles where a process swells or tapers.
+10. [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md): carry
+    a synapse half from section to section, turn and reshape its line.
 
 ## Understand the tool
 
@@ -68,6 +70,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 ## Finish a cell
 
 - [Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md): show where tracing stopped and why.
+- [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md): a process that leaves the volume
+  or one lost inside it.
 - [Label, tag and add notes](../how-to/label-tag-and-note-a-structure.md): tell others what is done.
 - [List the structures of a type](../how-to/list-structures-by-type.md): find unlabelled cells, unlinked synapses
   or cells tagged Needs Work.
@@ -82,6 +86,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   notes and the right tag.
 - [Start a partner cell from an unlinked synapse half](../how-to/start-a-partner-cell-from-an-unlinked-synapse-half.md):
   finish a synapse by starting and linking the cell across it.
+- [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md):
+  both halves on every section, one two-way link, and the adherens beside it.
 - [Work alongside other annotators](../how-to/work-alongside-other-annotators.md): status tags, Last Editor and
   Review-only actions.
 - [Review a finished cell](../how-to/review-a-finished-cell.md): a checklist for a cell marked Check or Done.
