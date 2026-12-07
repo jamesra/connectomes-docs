@@ -44,8 +44,9 @@ python3 "$VOL/../rank_diff_image_means.py" "$VOL" | tee diff-ranking.txt
 The first list is every pair, highest mean first. `mean` is the mean of the `diff_` image as a fraction of white;
 `x median` is that mean divided by the median of all pairs in the volume, so 1.3 means 30% brighter than a typical
 pair. On the test this was the number Nornir 1.7.36's `SelectBestRegistrationChain` compares when a section has two
-candidate controls: ImageMagick's `%[mean]` of the first image listed for the pair, the `diff_` image, which is the
-script's mean times 65535.
+candidate controls: ImageMagick's `%[mean]` of the first image recorded for the transform, often the difference image (`diff_` on
+the test, where it is the script's mean times 65535). That is brightness, not registration quality; 1.7.37 no longer
+uses it.
 
 On the test volume, sections 692, 693 and 697 damaged (center 694):
 

@@ -22,7 +22,9 @@ RC1's stored volume positions (`VolumeX`, `VolumeY`, `VolumeShape` in OData and 
 2026-12-03 registration**: the last Update Volume Positions run was 2026-11-17/18, before the slice-to-volume
 transforms changed. Every section after 3 is off. Mapping the stored positions through the current registration (2026-12-07): half of
 the locations of four bipolar classes are off by 0.6 µm or less, one in ten by more than 3 µm and one in a hundred by
-more than 6 µm; whole sections differ (section 222: median 2.3 µm; sections 108, 349 and 371: about 1.6 µm). Mosaic
+more than 6 µm; whole sections differ (section 222: median 2.3 µm; sections 108, 349 and 371: about 1.6 µm). Section 222's
+offset is a registration fault, not only staleness: its 2026-11-22 slice-to-slice pair with 221 is worse than the
+old one, so treat its volume positions as suspect even after a refresh until the pair is fixed. Mosaic
 positions (`X`, `Y`, `MosaicShape`) are correct. Until the positions are refreshed, use mosaic positions for
 measurements within a section, and check the sections an analysis depends on before trusting distances across
 sections from volume positions
