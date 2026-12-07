@@ -25,6 +25,8 @@ For people who change Nornir, Viking or the servers, and for agents working in t
 
 Then try [Your first change to Viking](../tutorials/your-first-change-to-viking.md): clone, change, test and revert
 one help line.
+Then try [Your first change to Nornir](../tutorials/your-first-change-to-nornir.md): a pipeline help change, its tests
+in the programmer shell, reverted.
 
 ## Understand the systems
 
@@ -80,6 +82,8 @@ one help line.
   where hotkeys come from, when clients refresh, what a server edit does.
 - [Preview a WPF dialog or help control without starting Viking](../how-to/preview-a-wpf-dialog-or-help-control-without-starting-viking.md):
   render Viking.UI.WPF to a PNG.
+- [Debug the Viking client](../how-to/debug-the-viking-client.md): run under the debugger, trace output and logs,
+  attach.
 
 ## Change the Identity server
 
