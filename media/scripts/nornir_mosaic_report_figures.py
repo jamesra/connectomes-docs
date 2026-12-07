@@ -2,11 +2,9 @@
 
 Renders the report of the volume the Nornir tutorial builds (RC2 sections 695 and 696 from Nornir's test data) in
 headless Microsoft Edge and crops it into PNGs: one whole section row, and close-ups of its columns. Nothing is
-hand-drawn: every pixel is the report ``TEMBuild`` wrote.
-
-One change is made before rendering, and the figure captions say so: Nornir writes ``bgcolor="None"`` on the report's
-table cells, which browsers draw as a near-black background (black text on it is unreadable). The script removes that
-attribute so the cells are white. Everything else is the report as written.
+hand-drawn: every pixel is the report ``TEMBuild`` wrote. The volume is built with Nornir 1.7.34, which no longer
+writes the ``bgcolor="None"`` cell attribute that browsers draw near-black, so nothing is patched; the copy only gets
+a ``<base>`` element so it finds its thumbnails in the volume.
 
 Run it with the docs venv (it needs Pillow)::
 
@@ -28,15 +26,16 @@ import hashlib
 import json
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 from PIL import Image
 
-DEFAULT_VOLUME = r"D:\Docker\Data\connectomes-docs\nornir-tutorial-1732\volume"
+DEFAULT_VOLUME = r"D:\Docker\Data\connectomes-docs\nornir-tutorial-1734\volume"
 DEFAULT_OUT = r"D:\Docker\Data\connectomes-docs\media\mosaic-report"
 DEFAULT_EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 SCRIPT_REL = "media/scripts/nornir_mosaic_report_figures.py"
-DATA = "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod)"
+DATA = "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.34)"
 #: Browser window for the render, wide enough that no report column wraps.
 WINDOW = (2300, 1400)
 #: Crops of the raw screenshot, (left, top, right, bottom) in pixels, for the first section row (section 696).
@@ -51,7 +50,7 @@ CROPS: dict[str, tuple[int, int, int, int]] = {
 FIGURES: dict[str, str] = {
     "mosaic-report/mosaic-report-row.png":
         "One row of a Nornir mosaic report, for section 696. From left: the assembled section image with an "
-        "Unoptimized and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with "
+        "Unoptimized (Quantized) and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with "
         "the microscope settings below it; a plot of stage drift against dwell time and a grid of capture "
         "positions, with capture times and drift figures below; links to the manual offsets, translate settings "
         "and translate report; a histogram of tile prune scores with the threshold 400 marked. A grey notes bar "
@@ -59,7 +58,7 @@ FIGURES: dict[str, str] = {
     "mosaic-report/mosaic-report-image-defocus.png":
         "Left part of a mosaic report row for section 696: the assembled section image, grey tissue full of cell "
         "profiles, with a thin dark strip along the bottom-left edge where no tile covers; below it the labels "
-        "Unoptimized, Unlocked, 15 - 35 and Gamma 1. To the right a 3D surface titled Defocus deviation from planar "
+        "Unoptimized (Quantized), Unlocked, 15 - 35 and Gamma 1. To the right a 3D surface titled Defocus deviation from planar "
         "fit, mostly flat with a few spikes, and the settings Exposure Time 0.5 sec, Magnification 5000 X, Pixel "
         "Spacing 21.76, Spot Size 2, Target Defocus -0.5.",
     "mosaic-report/mosaic-report-drift.png":
@@ -80,9 +79,8 @@ def sha256(path: Path) -> str:
 
 
 def patched_report(volume: Path, work: Path) -> Path:
-    """Copy the report into ``work`` with ``bgcolor="None"`` removed and a base URL pointing at the volume."""
+    """Copy the report into ``work`` with a base URL pointing at the volume."""
     html = (volume / "MosaicReport.html").read_text(encoding="utf-8")
-    html = html.replace(' bgcolor="None"', "")
     base = f'<base href="{volume.as_uri()}/">'
     html = html.replace("<html>", "<html>" + base, 1)
     out = work / "MosaicReport.patched.html"
@@ -97,8 +95,11 @@ def render(edge: Path, page: Path, png: Path) -> None:
     subprocess.run([str(edge), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=5000",
                     f"--user-data-dir={profile}",
                     f"--window-size={WINDOW[0]},{WINDOW[1]}", f"--screenshot={png}", page.as_uri()], check=True)
-    if not png.exists():
-        raise SystemExit(f"Edge wrote no screenshot: {png}")
+    for _ in range(50):
+        if png.exists():
+            return
+        time.sleep(0.2)
+    raise SystemExit(f"Edge wrote no screenshot: {png}")
 
 
 def main() -> None:
@@ -108,7 +109,7 @@ def main() -> None:
     parser.add_argument("--work-dir", type=Path, default=None)
     parser.add_argument("--edge", type=Path, default=Path(DEFAULT_EDGE))
     parser.add_argument("--manifest-snippet", type=Path, default=None)
-    parser.add_argument("--release-tag", default="media-2026-12-07c")
+    parser.add_argument("--release-tag", default="media-2026-12-07h")
     args = parser.parse_args()
 
     work = args.work_dir or Path(tempfile.mkdtemp(prefix="mosaic-report-"))

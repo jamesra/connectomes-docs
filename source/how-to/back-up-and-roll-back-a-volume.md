@@ -9,6 +9,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (StosGrid: refine output stale, input images outdated)"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh"
+  - "image:ghcr.io/jamesra/nornir:prod 1.7.34 (sha256:49d1418d27a5, rsync 3.5.0), every step run on a copy of the Nornir tutorial volume"
 ---
 
 # Back up and roll back a whole volume's metadata
@@ -20,7 +21,7 @@ A rebuild that changes many sections (a new prune cutoff for every section, a re
 rewrites {term}`mosaic`s and section pairs that annotators traced on. The tiles, assembled images and Viking tiles can
 all be made again from the mosaics and pairs, so the backup holds only the small files that decide where the tissue
 sits: every {term}`VolumeData.xml`, `.mosaic` and `.stos` file, and the settings beside them. On the tutorial volume
-that is 72 files and 404 KB. Restoring them, then rebuilding, puts every section and pair back where it was.
+that is 72 paths and 376 KB. Restoring them, then rebuilding, puts every section and pair back where it was.
 
 For one section, use [Back up and restore one section](back-up-and-restore-a-section.md) instead: it is faster and
 also keeps the assembled images.
@@ -71,14 +72,17 @@ BACKUPS=/storage4/_nornir_backups
    does not start with a digit), with its pairs and its `Manual` corrections; each {term}`section`; each
    {term}`channel`'s mosaics, translate settings and manual offsets; each {term}`filter`'s metadata and prune scores.
 
-3. Copy them. `tar` keeps the modification times, which Nornir's checks use. (The build appliance image has `rsync`
-   from Nornir 1.7.34, none before; these steps use `tar` and `cp -p`, which work in every version.)
+3. Copy them. `rsync -a` keeps the modification times, which Nornir's checks use; `-r` is needed because with
+   `--files-from` `-a` does not copy the folders in the list (`Manual`, `Automatic`, `Originals`) with their contents.
 
    ```bash
-   tar -cf - -T "$DEST.files" | tar -xpf - -C "$DEST"
+   rsync -a -r --files-from="$DEST.files" "$VOL/" "$DEST/"
    wc -l < "$DEST.files"
    du -sh "$DEST"
    ```
+
+   The build appliance image has `rsync` from Nornir 1.7.34. Before 1.7.34, copy with
+   `tar -cf - -T "$DEST.files" | tar -xpf - -C "$DEST"` instead; it gives the same files and times.
 
 4. Write down what you are about to change, beside the backup:
 
@@ -102,10 +106,12 @@ without moving the annotations back leaves those annotations on the wrong tissue
 
    ```bash
    B="$BACKUPS/$(basename "$VOL")/2026-12-06"
-   (cd "$B" && find . -type f | while read -r f; do cmp -s "$f" "$VOL/$f" || echo "$f"; done)
+   rsync -ain "$B/" "$VOL/" | grep -v '^\.d'
    ```
 
-   Every file listed is one the rebuild changed. Check that the list matches what you expect to undo.
+   `-n` only lists; nothing is copied. Every file listed is one the restore will write back: `>f.st` the rebuild
+   changed it, `>f..t` only its time changed, `>f+++++++++` the rebuild removed it. (The `grep` hides folders whose
+   time changed.) Check that the list matches what you expect to undo.
 
 2. Move aside the mosaics and pairs the rebuild made that the backup does not have:
 
@@ -113,6 +119,7 @@ without moving the annotations back leaves those annotations on the wrong tissue
    O="$(dirname "$B")/_rollback_orphans/$(date -u +%F)"
    mkdir -p "$O"
    cd "$VOL"
+   shopt -s nullglob
    printf '%s\n' */[0-9]*/*/*.mosaic */[!0-9]*/*.stos */[!0-9]*/Manual/* */[!0-9]*/Automatic/* \
      | while read -r f; do [ -e "$B/$f" ] || echo "$f"; done > "$O.txt"
    cat "$O.txt"
@@ -123,11 +130,14 @@ without moving the annotations back leaves those annotations on the wrong tissue
    because it exists. A stray `.mosaic` (for example `Prune_Thr620.0.mosaic` after a new cutoff) is easy to mistake
    for new output.
 
-3. Restore, keeping the times:
+3. Restore, keeping the times, and check that nothing is left to restore (the second command prints nothing):
 
    ```bash
-   cp -rp "$B/." "$VOL/"
+   rsync -a "$B/" "$VOL/"
+   rsync -ain "$B/" "$VOL/"
    ```
+
+   Before Nornir 1.7.34 use `cp -rp "$B/." "$VOL/"`.
 
    Do not run `nornir-build SyncValidationTimes` afterwards: the restored files carry the times Nornir recorded for
    them, and resetting the times would hide a real mismatch.
@@ -152,9 +162,11 @@ without moving the annotations back leaves those annotations on the wrong tissue
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `bash: rsync: command not found` | The build appliance image before Nornir 1.7.34 has no `rsync`. | Use the `tar` and `cp -p` commands above. |
-| `tar: ...: Cannot stat: No such file or directory` | A file was removed between listing and copying (a pipeline is running). | Wait for the pipeline to end; make the backup again. |
-| After the rollback `TEMBuild` rebuilds sections you did not change | Files were copied without their times (`cp` without `-p`). | Restore again with `cp -rp`. |
+| `bash: rsync: command not found` | The build appliance image before Nornir 1.7.34 has no `rsync`. | Use the `tar` and `cp -rp` commands given under the steps. |
+| The backup has empty `Manual` or `Automatic` folders | `rsync --files-from` ran without `-r`. | Copy again with `rsync -a -r --files-from=...`. |
+| `mv: cannot stat '.../*/[!0-9]*/Manual/*'` in step 2 | `shopt -s nullglob` was not set in this shell, so a pattern with no match was listed as a file. | Harmless (nothing matched); set it and run the step again. |
+| `rsync: [sender] link_stat "<path>" failed: No such file or directory (2)` (or, with `tar`, `Cannot stat`) | A file was removed between listing and copying (a pipeline is running). | Wait for the pipeline to end; make the backup again. |
+| After the rollback `TEMBuild` rebuilds sections you did not change | Files were copied without their times (`rsync` without `-a`, `cp` without `-p`). | Restore again with `rsync -a`. |
 | `TEMAlign` applies a correction you did not expect | A `Manual/` `.stos` made after the backup was left in place. | Step 2; move it to the orphans folder. |
 | Annotations sit off the tissue after the rollback | They were moved for the new mosaics and not moved back. | Move them back ([Replace a section's mosaic](replace-a-section-mosaic.md), Undo), then check a few in Viking. |
 | `BlockingIOError` | A pipeline ran on the volume during the restore. | Wait for it to end, then restore again. |

@@ -10,6 +10,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (_SaveTranslateReport, NeedsReview)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/translate_report.py (check_joins review_reasons)"
   - "connectomes-docs:media/scripts/nornir_mosaic_report_figures.py"
+  - "image:ghcr.io/jamesra/nornir:prod 1.7.34 (sha256:49d1418d27a5), the Nornir tutorial volume (figures)"
 ---
 
 # Read the mosaic report and decide what to fix
@@ -31,11 +32,12 @@ volume share in any browser; the thumbnails and links are relative to the volume
 The report has one row per section, highest section number first, 50 rows to a page.
 
 ```{figure} ../_static/figures/mosaic-report/mosaic-report-row.png
-:alt: One row of a Nornir mosaic report, for section 696. From left: the assembled section image with an Unoptimized and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with the microscope settings below it; a plot of stage drift against dwell time and a grid of capture positions, with capture times and drift figures below; links to the manual offsets, translate settings and translate report; a histogram of tile prune scores with the threshold 400 marked. A grey notes bar runs along the bottom.
+:alt: One row of a Nornir mosaic report, for section 696. From left: the assembled section image with an Unoptimized (Quantized) and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with the microscope settings below it; a plot of stage drift against dwell time and a grid of capture positions, with capture times and drift figures below; links to the manual offsets, translate settings and translate report; a histogram of tile prune scores with the threshold 400 marked. A grey notes bar runs along the bottom.
 
 One row of the report. Nornir test data, RC2 section 696 (the test data keep 4 of the 813 tiles the capture log
-records). Rendered with the `bgcolor="None"` cell attribute that Nornir before 1.7.34 writes removed: browsers draw
-those cells nearly black, which hides the black text. Nornir 1.7.34 and later no longer write it.
+records), built with Nornir 1.7.34 and shown as written. `TEMBuild` writes this report just before it makes the
+Viking tiles, so the label reads `Unoptimized (Quantized)`; the volume report `TEMAlign` writes later reads
+`Optimized (Quantized)`.
 ```
 
 ## Read each column
@@ -43,7 +45,7 @@ those cells nearly black, which hides the black text. Nornir 1.7.34 and later no
 ### The assembled section
 
 ```{figure} ../_static/figures/mosaic-report/mosaic-report-image-defocus.png
-:alt: Left part of a mosaic report row for section 696: the assembled section image, grey tissue full of cell profiles, with a thin dark strip along the bottom-left edge where no tile covers; below it the labels Unoptimized, Unlocked, 15 - 35 and Gamma 1. To the right a 3D surface titled Defocus deviation from planar fit, mostly flat with a few spikes, and the settings Exposure Time 0.5 sec, Magnification 5000 X, Pixel Spacing 21.76, Spot Size 2, Target Defocus -0.5.
+:alt: Left part of a mosaic report row for section 696: the assembled section image, grey tissue full of cell profiles, with a thin dark strip along the bottom-left edge where no tile covers; below it the labels Unoptimized (Quantized), Unlocked, 15 - 35 and Gamma 1. To the right a 3D surface titled Defocus deviation from planar fit, mostly flat with a few spikes, and the settings Exposure Time 0.5 sec, Magnification 5000 X, Pixel Spacing 21.76, Spot Size 2, Target Defocus -0.5.
 
 The assembled section and the defocus column. RC2 section 696.
 ```

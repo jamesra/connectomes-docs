@@ -4,8 +4,8 @@ Uses the volume the Nornir tutorial builds (RC2 sections 695 and 696 from Nornir
 
 * ``volume-report/volume-report-rows.png``: the two section rows of ``VolumeReport.html``, rendered in headless
   Microsoft Edge and cropped to the first two image columns (the registered image and the section's own mosaic).
-  As for the mosaic report figures, ``bgcolor="None"`` is removed from the table cells before rendering, because
-  browsers draw it near-black; the caption says so.
+  The volume is built with Nornir 1.7.34, which no longer writes the ``bgcolor="None"`` cell attribute that
+  browsers draw near-black, so the report is rendered as written (the copy only gets a ``<base>`` element).
 * ``volume-report/pair-overlay-diff.png``: the ``overlay_`` and ``diff_`` images ``AssembleStosOverlays`` wrote for
   pair 696-695 in ``TEM/Grid32``, side by side, enlarged 2x with nearest-neighbour sampling. Nothing else is
   changed.
@@ -35,11 +35,11 @@ from pathlib import Path
 
 from PIL import Image
 
-DEFAULT_VOLUME = r"D:\Docker\Data\connectomes-docs\nornir-tutorial-1732\volume"
+DEFAULT_VOLUME = r"D:\Docker\Data\connectomes-docs\nornir-tutorial-1734\volume"
 DEFAULT_OUT = r"D:\Docker\Data\connectomes-docs\media\volume-report"
 DEFAULT_EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 SCRIPT_REL = "media/scripts/nornir_volume_report_figures.py"
-DATA = "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.32)"
+DATA = "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.34)"
 PAIR = "696-695_ctrl-TEM_Leveled_map-TEM_Leveled"
 #: Browser window for the render.
 WINDOW = (2300, 1600)
@@ -48,8 +48,9 @@ FIGURES: dict[str, str] = {
     "volume-report/volume-report-rows.png":
         "Two rows of a Nornir volume report, for sections 696 (top) and 695 (bottom). Each row has the section "
         "number, then a column captioned Registered_TEM.Leveled with the section's image in volume space, then a "
-        "column captioned TEM.Leveled with the section's own mosaic image, with the labels Unoptimized, Unlocked and the "
-        "display range under each image. The registered image of 696 is turned a few degrees, with grey corners "
+        "column captioned TEM.Leveled with the section's own mosaic image. Under each image are a lock label "
+        "(Unlocked), the display range and a tiles label: Unoptimized (Quantized) under the registered image, "
+        "Optimized (Quantized) under the mosaic. The registered image of 696 is turned a few degrees, with grey corners "
         "where it does not cover the frame; the registered image of 695, the centre section, is not turned.",
     "volume-report/pair-overlay-diff.png":
         "Left: the overlay image of section pair 696-695 at downsample 32, section 696 in magenta over section 695 "
@@ -66,9 +67,8 @@ def sha256(path: Path) -> str:
 
 
 def patched_report(volume: Path, work: Path) -> Path:
-    """Copy the report into ``work`` with ``bgcolor="None"`` removed and a base URL pointing at the volume."""
+    """Copy the report into ``work`` with a base URL pointing at the volume."""
     html = (volume / "VolumeReport.html").read_text(encoding="utf-8")
-    html = html.replace(' bgcolor="None"', "")
     html = html.replace("<html>", f'<html><base href="{volume.as_uri()}/">', 1)
     out = work / "VolumeReport.patched.html"
     out.write_text(html, encoding="utf-8")
@@ -123,7 +123,7 @@ def main() -> None:
     parser.add_argument("--work-dir", type=Path, default=None)
     parser.add_argument("--edge", type=Path, default=Path(DEFAULT_EDGE))
     parser.add_argument("--manifest-snippet", type=Path, default=None)
-    parser.add_argument("--release-tag", default="media-2026-12-07d")
+    parser.add_argument("--release-tag", default="media-2026-12-07h")
     args = parser.parse_args()
 
     work = args.work_dir or Path(tempfile.mkdtemp(prefix="volume-report-"))

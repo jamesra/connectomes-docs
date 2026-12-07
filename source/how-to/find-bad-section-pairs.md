@@ -10,6 +10,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/reporting.py (report rows)"
   - "connectomes-docs:media/scripts/nornir_volume_report_figures.py"
   - "image:ghcr.io/jamesra/nornir:prod 1.7.32 (sha256:244b2f01060e), run on a copy of the Nornir tutorial volume"
+  - "image:ghcr.io/jamesra/nornir:prod 1.7.34 (sha256:49d1418d27a5), the Nornir tutorial volume (figures)"
 ---
 
 # Find bad section pairs
@@ -97,12 +98,10 @@ section onto the wrong neighbour.
 added as the first column.
 
 ```{figure} ../_static/figures/volume-report/volume-report-rows.png
-:alt: Two rows of a Nornir volume report, for sections 696 (top) and 695 (bottom). Each row has the section number, then a column captioned Registered_TEM.Leveled with the section's image in volume space, then a column captioned TEM.Leveled with the section's own mosaic image, with the labels Unoptimized, Unlocked and the display range under each image. The registered image of 696 is turned a few degrees, with grey corners where it does not cover the frame; the registered image of 695, the centre section, is not turned.
+:alt: Two rows of a Nornir volume report, for sections 696 (top) and 695 (bottom). Each row has the section number, then a column captioned Registered_TEM.Leveled with the section's image in volume space, then a column captioned TEM.Leveled with the section's own mosaic image. Under each image are a lock label (Unlocked), the display range and a tiles label: Unoptimized (Quantized) under the registered image, Optimized (Quantized) under the mosaic. The registered image of 696 is turned a few degrees, with grey corners where it does not cover the frame; the registered image of 695, the centre section, is not turned.
 
 The first two columns of the tutorial volume's report: the registered image (`Registered_TEM.Leveled`) and the
-section's own mosaic (`TEM.Leveled`). Rendered with the `bgcolor="None"` cell attribute of Nornir before 1.7.34
-removed. RC2 test
-data.
+section's own mosaic (`TEM.Leveled`). Built with Nornir 1.7.34 and shown as written. RC2 test data.
 ```
 
 Scroll down the first column and compare each registered image with the rows above and below, as in step 3. When
