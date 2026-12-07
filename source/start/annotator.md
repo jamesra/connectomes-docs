@@ -101,6 +101,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   **Corrections:** item in the status bar means.
 - [Find why annotations load slowly or are missing](../how-to/find-why-annotations-load-slowly-or-are-missing-in-viking.md):
   hidden types, zoom, the status-bar reason, server checks.
+- [Check your cells after a section was rebuilt or remapped](../how-to/check-your-cells-after-a-section-was-rebuilt-or-remapped.md):
+  what moves, what to check, what to fix, whom to tell.
 
 ## Finish a cell
 
@@ -127,6 +129,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 
 - [Pick a cell to trace and hand it on](../how-to/pick-a-cell-and-hand-it-on.md): check it is free, claim it, leave
   notes and the right tag.
+- [List the cells you have claimed or left open](../how-to/list-the-cells-you-have-claimed-or-left-open.md): your
+  In Progress tags, and every Needs Work and Check, across the volume.
 - [Hand a half-traced cell to another annotator](../how-to/hand-a-half-traced-cell-to-another-annotator.md):
   a handover note with every open end, and what the next person checks on the server first.
 - [Read a cell's history](../how-to/read-a-cells-history-who-changed-what-and-when.md): who changed what and when,

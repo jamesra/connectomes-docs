@@ -128,6 +128,9 @@ partial save; the moved locations would move twice.
 Check a few locations from each shift cluster in Viking, then give the skipped, overlap and dropped lists to the
 annotators.
 
+The save makes the user you ran it as the **Last Editor** of every moved location, so annotators will see your name
+on their work ([Check your cells after a section was rebuilt or remapped](check-your-cells-after-a-section-was-rebuilt-or-remapped.md)).
+
 ## 6. Rebuild the images and the registration
 
 1. Rebuild the section's images from the new mosaic (the locked mosaic is kept):
