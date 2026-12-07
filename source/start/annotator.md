@@ -67,6 +67,11 @@ For people who trace cells, synapses and gap junctions in Viking.
   axon and its axon terminal, and the lateral elements they form at photoreceptor terminals.
 - [Tell an axon from a dendrite on a section](../how-to/tell-an-axon-from-a-dendrite-on-a-section.md): microtubules,
   ribosomes, vesicles, which side of each synapse, and width; where the rule breaks in the retina.
+- [Recognise and trace an amacrine cell](../how-to/recognise-and-trace-an-amacrine-cell.md): processes that both
+  receive and release, where the synapses sit, reciprocal synapses, and wide- versus narrow-field cells.
+- [Trace a ganglion cell axon to the edge of the volume](../how-to/trace-a-ganglion-cell-axon-to-the-edge-of-the-volume.md):
+  find the axon at the soma, follow it into the nerve fibre layer, and mark where it leaves the volume.
+
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
@@ -165,6 +170,7 @@ For people who trace cells, synapses and gap junctions in Viking.
   script that lists circles reaching into a neighbour, and how to fix each.
 - [Check a cell's volume positions are current before an analysis](../how-to/check-a-cells-volume-positions-are-current-before-an-analysis.md):
   compare each section's saves with its registration file and the last refresh, and what to ask a reviewer.
+
 ## Work with others
 
 - [Pick a cell to trace and hand it on](../how-to/pick-a-cell-and-hand-it-on.md): check it is free, claim it, leave

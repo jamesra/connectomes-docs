@@ -744,6 +744,14 @@ stratification
 
   Also called: stratification depth, IPL percentage (0 to 100 %).
 
+NFL
+nerve fibre layer
+  The innermost layer of the retina, inside the {term}`GCL`, where the {term}`ganglion cell` axons run along the
+  retina towards the optic disc and leave the eye as the optic nerve. See
+  [Trace a ganglion cell axon to the edge of the volume](../how-to/trace-a-ganglion-cell-axon-to-the-edge-of-the-volume.md).
+
+  Also called: optic fibre layer, retinal nerve fibre layer (RNFL).
+
 OPL
 outer plexiform layer
   The synaptic layer between the outer nuclear layer (photoreceptor somata) and the {term}`INL`, where photoreceptors
@@ -764,6 +772,11 @@ stratification profile
 General anatomy of the central nervous system, as the tracing pages use it.
 
 ```{glossary}
+amacrine cell
+  An interneuron of the inner retina, with its soma at the inner edge of the {term}`INL` (or displaced to the
+  {term}`GCL`) and processes in the {term}`IPL`. Most have no axon: the same processes receive and release, mostly
+  GABA or glycine. See [Recognise and trace an amacrine cell](../how-to/recognise-and-trace-an-amacrine-cell.md).
+
 basal lamina
   A thin, even layer of extracellular matrix, with no membrane, round blood vessels and some other tissues; grey in
   TEM. See [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
@@ -777,6 +790,13 @@ endfoot
 endothelial cell
   The thin cell that lines the inside of a blood vessel, facing the lumen, inside the {term}`basal lamina`. See
   [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
+
+ganglion cell
+  The output neuron of the retina, with its soma in the {term}`GCL`, dendrites in the {term}`IPL` and one axon that
+  runs in the {term}`NFL` to the optic nerve. See
+  [Trace a ganglion cell axon to the edge of the volume](../how-to/trace-a-ganglion-cell-axon-to-the-edge-of-the-volume.md).
+
+  Also called: retinal ganglion cell (RGC).
 
 glycogen
   A store of sugar in the cytoplasm, seen in TEM as dark granules a little larger than ribosomes, lying free. Common
@@ -848,6 +868,12 @@ pedicle
 pericyte
   A contractile cell on a capillary, inside the vessel's basal lamina, whose thin processes wrap the endothelium. See
   [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
+
+reciprocal synapse
+  A pair of synapses with opposite directions between the same two processes, close together; in the retina, an
+  {term}`amacrine cell` process that receives a bipolar cell's ribbon and releases back onto the same terminal.
+  Annotated as two synapses, each with its own halves and link. See
+  [Recognise and trace an amacrine cell](../how-to/recognise-and-trace-an-amacrine-cell.md).
 
 spherule
   The small, round synaptic terminal of a rod photoreceptor, with one invagination holding its ribbon and partner
