@@ -82,7 +82,7 @@ with [Size a new compute host](size-a-new-compute-host.md).
 On the new machine, with the stacks from "Before you start", item 2:
 
 ```bash
-pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -Stacks nornir-build,nornir-dashboard,viking-segmentation -SetUserEnv
+pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -Stacks nornir-build,nornir-dashboard,viking-certs,viking-segmentation -SetUserEnv
 ```
 
 Log out and back in. The templates it copies are replaced in step 3.
