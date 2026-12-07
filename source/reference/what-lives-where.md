@@ -226,6 +226,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | IIS certificate install and renewal | [Install and renew the IIS certificate](../how-to/install-and-renew-the-iis-certificate.md) | new; changing steps untested |
 | Deploy-VikingIis.ps1 -Action ConfigureIIS | [Run ConfigureIIS safely](../how-to/run-configure-iis-safely.md) | new; changing steps untested |
 | Deploy the IIS services, roll back, what -Action Export deletes | [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md) | new; share-writing steps untested |
+| Common tracing mistakes, link-direction check | [Find and fix common tracing mistakes](../how-to/find-and-fix-common-tracing-mistakes.md) | new |
+| Split or merge a cell | [Split or merge a cell](../how-to/split-or-merge-a-cell.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |

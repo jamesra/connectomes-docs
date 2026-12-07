@@ -67,6 +67,10 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Label, tag and add notes](../how-to/label-tag-and-note-a-structure.md): tell others what is done.
 - [List the structures of a type](../how-to/list-structures-by-type.md): find unlabelled cells, unlinked synapses
   or cells tagged Needs Work.
+- [Find and fix common tracing mistakes](../how-to/find-and-fix-common-tracing-mistakes.md): how each mistake shows,
+  and a script that checks a cell's link directions.
+- [Split or merge a cell](../how-to/split-or-merge-a-cell.md): fix a cell traced into its neighbour, or join two
+  pieces.
 
 ## Work with others
 
