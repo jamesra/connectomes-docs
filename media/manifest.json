@@ -6380,6 +6380,40 @@
       "alt": "Two panels, one above the other. Top, rod bipolar cells onto one AII cell for three bands of locations drawn, 222 to 983 (12 cells), 985 to 1910 (11 cells) and 1960 to 4837 (12 cells); hollow grey circles for the cells, then an orange dot with error bar for the median and its bootstrap interval, then a blue square with error bar for the order-statistic interval. Band 1, median 1, both intervals 0 to 2. Band 2, median 4, bootstrap 2 to 5, order-statistic 1 to 9. Band 3, median 8.5, bootstrap 6 to 10, order-statistic 5 to 10; its cells spread from 5 to 17. Bottom, share of intervals that hold the true median against cells in the band, 5 to 30, with a dotted line at 0.95: the orange bootstrap line stays between 0.95 and 0.98; the dashed blue order-statistic line starts at 6 cells and stays between 0.98 and 1.",
       "output_sha256": "c392876e991eff2651ea9431e13d9f9051f671ad86ebea5cf0a1ba3d2ba01c4e",
       "release_tag": "media-2026-12-09j"
+    },
+    "band-median-perm/rc1_band_median_perm_GACAii_yACAi_RodBC_post.png": {
+      "script": "media/scripts/band_median_perm.py",
+      "inputs": [
+        {
+          "path": "rc1_band_median_perm_GACAii_yACAi_RodBC_post_cells.csv (media/scripts/band_median_perm.py, RC1 OData)",
+          "sha256": "69cf6960e37129541c054ee13afbd891d6ce5abbbd2523c41ea637fac255ce50"
+        },
+        {
+          "path": "rc1_band_median_perm_GACAii_yACAi_RodBC_post.csv (media/scripts/band_median_perm.py, RC1 OData)",
+          "sha256": "c8a3c054a00ba2242b4ce91cd1728ff293d7ef0deb653d5d694b16f36486e509"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink, StructureSpatialCaches and Locations of the RodBC, GAC Aii and yAC Ai cells; 2026-12-07; doubtful labels (with '?') counted as unlabelled (python band_median_perm.py --a \"GAC Aii\" --b \"yAC Ai\" --partner RodBC --out . --figure)",
+      "alt": "Scatter plot, one point per cell: rod bipolar cells onto one cell (0 to 17) against locations drawn on the cell (log scale, 200 to 5000). Blue circles are AII cells, orange squares AI cells. Dotted vertical lines split three bands; above each band the cells per class: 6 to 11, 13 to 4, 16 to 1. Each band has a solid blue bar at the AII median and a dashed orange bar at the AI median. Band 1, both medians 1. Band 2, AII 2 and AI 2.5. Band 3, AII 8.5 and AI 5, the AI bar resting on its one cell. The AI squares sit mostly in band 1, below 800 locations; the AII circles spread to 4837 locations and up to 17 partners.",
+      "output_sha256": "eb1c28c51c7a950c267c548a3464c79a4da6921cf22d6e1b65343ca33a34b2b7",
+      "release_tag": "media-2026-12-09k"
+    },
+    "fragment-cut/rc1_fragment_cut_RodBC_GACAii_cut.png": {
+      "script": "media/scripts/fragment_cut_sweep.py",
+      "inputs": [
+        {
+          "path": "rc1_fragment_cut_RodBC_GACAii.csv (media/scripts/fragment_cut_sweep.py, RC1 OData)",
+          "sha256": "c81f223372f1ceaad0a12ad2d4bb07db970533406b965e8fda5b9b1f6a69e58e"
+        },
+        {
+          "path": "rc1_fragment_cut_RodBC_GACAii_spans.csv (media/scripts/fragment_cut_sweep.py, RC1 OData)",
+          "sha256": "9e5ceeea85950241fa1fb17323e10e57a306776ff0488d1eed1f18a12d5d8995"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink, StructureSpatialCaches and Locations of the RodBC and GAC Aii cells; 2026-12-07; doubtful labels (with '?') counted as unlabelled (python fragment_cut_sweep.py --pre RodBC --post \"GAC Aii\" --out . --figure)",
+      "alt": "Three panels, one above the other, sharing an x axis, the fragment cut from 0 to 300 sections, with a dotted vertical line at 100. Top, histograms of sections spanned per cell: rod bipolar cells (blue outline) and AII cells (orange hatched) form a small group under 100 sections and a large group from about 230 to 380, with only three AII cells and one rod bipolar cell between 100 and 230. Middle, median per cell against the cut: AII cells reached by one rod bipolar cell (blue circles) stays at 3 at every cut, quartiles 3 to 4; rod bipolar cells onto one AII cell (orange squares) rises from 1 at no cut to 2 at 20 and 4 from 60 to 230, then 5 from 245 and 7 at 300, with a wide shaded quartile band of about 1 to 8; the grey dotted line for whole partners only follows it except at 55 sections, where it is 2, and from 290, where it stays at 5 and then 4. Bottom, whole cells kept: rod bipolar cells with their terminal drawn stay at 36 until 270 and fall to 26 at 300; AII cells fall from 56 at no cut to 39 at 60, 35 at 100, 33 at 200 and 17 at 300.",
+      "output_sha256": "a563f1327956df9a4c3b3d28768c03212235adef418401422399f16bf5871392",
+      "release_tag": "media-2026-12-09k"
     }
   }
 }

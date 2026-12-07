@@ -198,6 +198,10 @@ not need to program.
   a permutation test on "has any" plus the share among cells with any, e.g. self gap junctions in CBb4w against CBb5.
 - [Match cells on tracing extent before comparing rates between classes](../how-to/match-cells-on-tracing-extent-before-comparing-rates-between-classes.md):
   compare classes within bands of halves, locations or cable; matching can hide or reveal a difference.
+- [Compare two classes' band medians with a permutation test within extent bands](../how-to/compare-two-classes-band-medians-with-a-permutation-test-within-extent-bands.md):
+  median counts compared within bands of tracing extent, labels shuffled only within bands; what to do when one class fills a band.
+- [Check how a rod pathway result moves with the fragment cut](../how-to/check-how-a-rod-pathway-result-moves-with-the-fragment-cut.md):
+  sweep the minimum-sections rule for a whole cell; report a cut chosen from the spans and the range over which the result is flat.
 - [Compute a synapse density per µm of cable, matched on tracing extent](../how-to/compute-a-synapse-density-per-um-of-cable-matched-on-tracing-extent.md):
   synapses per µm of a class's cable with cells as samples, compared within bands of cable or locations.
 - [Check how a result moves when doubtful cells are counted](../how-to/check-how-a-result-moves-when-doubtful-cells-are-counted.md):
