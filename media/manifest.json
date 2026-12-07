@@ -4253,17 +4253,17 @@
       "inputs": [
         {
           "path": "rc1_cmp_cells.csv (media/scripts/cmp_intensity.py, RC1 tiles and OData)",
-          "sha256": "1eabbf2c966bdcdc95e53669a55d4aa3113025d62b02ddcfd8b003844eb2bf9c"
+          "sha256": "1166f940dda9b423ccb1e34d0bb07d18c586108ba88d2f0c5dd76eafd6a1fde7"
         },
         {
           "path": "rc1_cmp_samples.csv (media/scripts/cmp_intensity.py, RC1 tiles and OData)",
-          "sha256": "7b4d0a1b3b611ff26da2e83ac868aac12dc07f9b989bc2fdc44901e1390d0cb1"
+          "sha256": "ef2a2da34373bc060d55e24633d84a987bfc2231e0e139abb33c51142b26a9ce"
         }
       ],
-      "output_sha256": "6c3e508204d44555e2684883212b026141d9070d4be31e003ea09579f54e1923",
-      "data": "RC1 CMP tiles (storage2.connectomes.pitt.edu/RC1_Crush, Tileset level 032 and 128) and public OData Locations of every cell labelled GAC Aii, RodBC, yAC, yAC Ai, GAC, CBa, GC, 2026-12-06 (python cmp_intensity.py --label \"GAC Aii\" --label RodBC --label yAC --label \"yAC Ai\" --label GAC --label CBa --label GC --figure)",
-      "alt": "Four strip plots stacked top to bottom, one per channel (AGB, GABA, glycine, taurine), sharing a horizontal axis of soma percentile from 0 to 100. Each plot has one row per label (yAC Ai, yAC, RodBC, GC, GAC Aii, GAC, Cba, CBa) with one marker per cell; each label keeps its colour and marker shape in every plot. In the GABA plot the yAC and yAC Ai cells sit together between about 70 and 95, the ganglion cells spread from 30 to 90, and every other label lies mostly below 65. In the glycine plot the GAC and GAC Aii cells sit mostly between 70 and 93, the rod bipolar cells between 3 and 35, and the others in between. In the AGB plot the ganglion cells and CBa cells sit high, from 60 to 92, and the yAC Ai cells low, from 18 to 50. In the taurine plot the ganglion cells sit lowest, from 5 to 15.",
-      "release_tag": "media-2026-12-07q"
+      "output_sha256": "eeb30f3b5da53faadb905887c98bf2decfb326a439c87559b6f5be8f56d629ef",
+      "data": "RC1 CMP tiles (storage2.connectomes.pitt.edu/RC1_Crush, Tileset level 032 and 128) and public OData Locations of every cell labelled exactly GAC Aii, RodBC, yAC, yAC Ai, GAC, CBa, GC (case-sensitive; the Cba cell left out), 2026-12-06 (python cmp_intensity.py --label \"GAC Aii\" --label RodBC --label yAC --label \"yAC Ai\" --label GAC --label CBa --label GC --figure)",
+      "alt": "Four strip plots stacked top to bottom, one per channel (AGB, GABA, glycine, taurine), sharing a horizontal axis of soma percentile from 0 to 100. Each plot has one row per label (yAC Ai, yAC, RodBC, GC, GAC Aii, GAC, CBa) with one marker per cell; each label keeps its colour and marker shape in every plot. In the GABA plot the yAC and yAC Ai cells sit together between about 70 and 95, the ganglion cells spread from 30 to 90, and every other label lies mostly below 65. In the glycine plot the GAC and GAC Aii cells sit mostly between 70 and 93, the rod bipolar cells between 3 and 35, and the others in between. In the AGB plot the ganglion cells and CBa cells sit high, from 60 to 92, and the yAC Ai cells low, from 18 to 50. In the taurine plot the ganglion cells sit lowest, from 5 to 15.",
+      "release_tag": "media-2026-12-07x"
     },
     "synapse-or-artifact/synapse-sections.jpg": {
       "script": "media/scripts/synapse_or_artifact_figures.py",

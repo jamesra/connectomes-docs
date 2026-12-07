@@ -257,6 +257,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Publish a volume folder to the web server | [Publish a volume folder to the web server](../how-to/publish-a-volume-folder-to-the-web-server.md) | new |
+| Which StosMap goes with which StosGroup | [How StosMaps pick the pairs each VikingXML lists](../explanation/how-stosmaps-pick-the-pairs-each-vikingxml-lists.md) | new |
 | Point VikingAU at a dev box gRPC service | [Point VikingAU at a dev box gRPC annotation service safely](../how-to/point-vikingau-at-a-dev-box-grpc-annotation-service.md) | new |
 | gRPC annotation introspection client | [Register or replace the gRPC annotation introspection client](../how-to/register-or-replace-the-grpc-annotation-introspection-client.md) | new |
 | Oblique gap junction vs adherens | [Tell an oblique gap junction from an adherens junction](../how-to/tell-an-oblique-gap-junction-from-an-adherens-junction.md) | new |

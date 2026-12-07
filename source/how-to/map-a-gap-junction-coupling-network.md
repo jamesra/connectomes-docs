@@ -153,7 +153,7 @@ Record the date and the options you ran with
 
 | What you see | Cause | Fix |
 |---|---|---|
-| `error: no cell labelled '<label>' has contacts; labels are case- and space-sensitive` | No cell carries that label exactly, or none has a contact | Copy the label from the list under "Find cells" in [Query annotations with OData](query-annotations-with-odata.md); quote labels with spaces |
+| `error: no cell labelled '<label>' has contacts; labels must match exactly, including case and spaces` | No cell carries that label exactly, or none has a contact | Copy the label from the list under "Find cells" in [Query annotations with OData](query-annotations-with-odata.md); quote labels with spaces |
 | `ModuleNotFoundError: No module named 'connectivity_matrix'` (or `partner_classes`, `compare_cell_class`) | A shared script is not in the folder | Download all four scripts into one folder (step 1) |
 | `ModuleNotFoundError: No module named 'networkx'` | Step 5 needs it | `python -m pip install networkx` |
 | A cell's `Links to …` columns add up to more than `Linked` | A gap junction linked to two partners counts once per link | Expected; it is rare |

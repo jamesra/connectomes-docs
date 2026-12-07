@@ -83,10 +83,9 @@ def distance_inside(points: np.ndarray, polygon: np.ndarray) -> np.ndarray:
 def edge_table(label: str, partner: str | None = None, edge: np.ndarray | None = None) -> pd.DataFrame:
     """One row per cell labelled exactly ``label``: distances from the edge, partner count and its controls."""
     cells = class_cells(label)
-    cells = cells[cells["Label"] == label]
     ids = cells.index.tolist()
     if not ids:
-        raise ValueError(f"no cell is labelled {label!r}; labels are space-sensitive")
+        raise ValueError(f"no cell is labelled {label!r}; labels must match exactly, including case and spaces")
     scale = nm_per_px() / 1000
     edge = volume_edge() if edge is None else edge
     locations = []
@@ -186,15 +185,10 @@ def main() -> None:
     scale = nm_per_px() / 1000
     print(f"edge: {len(edge)} corners; the area inside is {2 * np.sqrt(polygon_area(edge * scale) / np.pi):.0f} um "
           "across (as a circle of the same area)")
-    all_cases = class_cells(args.label)
     try:
         table = edge_table(args.label, args.partner, edge)
     except ValueError as error:
         parser.error(str(error))
-    other = sorted(set(all_cases["Label"]) - {args.label})
-    if other:
-        print(f"left out {len(all_cases) - len(table)} cells labelled {', '.join(map(repr, other))} "
-              "(OData matched them without regard to case)")
     summary = bands(table, args.min_sections)
     args.out.mkdir(parents=True, exist_ok=True)
     stem = args.out / f"rc1_{args.label.replace(' ', '_')}_edge"

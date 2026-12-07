@@ -144,7 +144,7 @@ overlap can still be told apart by their partners or their molecular signature
 | What you see | Cause | Fix |
 |---|---|---|
 | `ModuleNotFoundError: No module named 'synapse_density'` (or `ipl_depth`, `cell_skeleton`, `compare_cell_class`) | A shared script is not in the folder | Download all five scripts into one folder (step 2) |
-| `stratification.py: error: no cell is labelled 'CBB5'; labels are case- and space-sensitive` | The label is not spelled as in RC1 | Copy it from the label list in [Query annotations with OData](query-annotations-with-odata.md) |
+| `stratification.py: error: no cell is labelled 'CBB5'; labels must match exactly, including case and spaces` | The label is not spelled as in RC1 | Copy it from the label list in [Query annotations with OData](query-annotations-with-odata.md) |
 | `stratification.py: error: give at least one --label or --cell` | No cells were named | Add `--label` or `--cell` |
 | `cell <ID>: no linked locations, left out` | The structure has no location links: a synapse, or a cell drawn on one section | Use the cell's ID; open it in Viking ([Find a cell](find-a-cell.md)) |
 | A class profile has fewer cells than the class | Cells with under 50 µm of IPL cable are left out of the class profile | They are still in the per-cell files; check their tracing |

@@ -142,7 +142,7 @@ print(enough.pivot_table(index="Class", columns="Group", values=["Centroid", "Sh
 | What you see | Cause | Fix |
 |---|---|---|
 | `ModuleNotFoundError: No module named 'stratification'` (or another script) | A shared script is not in the folder | Download all six scripts into one folder (step 2) |
-| `synapse_strata.py: error: no cell is labelled 'CBB6'; labels are case- and space-sensitive` | The label is not spelled as in RC1 | Copy it from the label list in [Query annotations with OData](query-annotations-with-odata.md) |
+| `synapse_strata.py: error: no cell is labelled 'CBB6'; labels must match exactly, including case and spaces` | The label is not spelled as in RC1 | Copy it from the label list in [Query annotations with OData](query-annotations-with-odata.md) |
 | `synapse_strata.py: error: the following arguments are required: --label` | No class was named | Add `--label` |
 | `cell <ID>: no linked locations, left out` | The structure has no location links | Open it in Viking ([Find a cell](find-a-cell.md)); it may be drawn on one section |
 | A group has no line in the figure for a class | No cell of the class has 10 contacts of that group in the IPL | The per-cell rows are still in the cells file |

@@ -210,7 +210,7 @@ classes on these tables.
 | What you see | Cause | Fix |
 |---|---|---|
 | `ModuleNotFoundError: No module named 'cable_distance'` (or another script) | A shared script is not in the folder | Download all six scripts into one folder (step 2) |
-| `error: no cell is labelled 'Aii'; labels are case- and space-sensitive` | The label is not an RC1 label | Use the exact label, e.g. `"GAC Aii"`; the list is under "Find cells" in [Query annotations with OData](query-annotations-with-odata.md) |
+| `error: no cell is labelled 'Aii'; labels must match exactly, including case and spaces` | The label is not an RC1 label | Use the exact label, e.g. `"GAC Aii"`; the list is under "Find cells" in [Query annotations with OData](query-annotations-with-odata.md) |
 | `cell <id>: no linked locations, left out` | The cell has one location, or none linked | Nothing to measure; it is a placeholder or an unlinked fragment |
 | `ValueError: location <id> is not on the cell's linked skeleton` | The `--root` location is on another cell or an unlinked piece | Pick a soma location of the main piece |
 | A cell with a field of a few µm and a large `Cable_um` | Most of the cable runs along Z (an axon or a soma stack) | Expected for a cell seen end-on; use `--depth-range` for the part you mean |

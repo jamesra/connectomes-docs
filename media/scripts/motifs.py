@@ -70,7 +70,7 @@ def find_motif(a: str, b: str, c: str, fetch=get_all) -> tuple[pd.DataFrame, pd.
     classes = pd.Series(sorted(set(chemical["PreClass"]) | set(chemical["PostClass"])))
     for pattern in (a, b, c):
         if not matches(classes, pattern).any():
-            raise ValueError(f"no cell labelled {pattern!r} has a linked synapse; labels are case- and space-sensitive")
+            raise ValueError(f"no cell labelled {pattern!r} has a linked synapse; labels must match exactly, including case and spaces")
     step1 =chemical[matches(chemical["PreClass"], a) & matches(chemical["PostClass"], b)]
     step2 = chemical[matches(chemical["PreClass"], b) & matches(chemical["PostClass"], c)]
     pairs = step1.merge(step2, left_on="PostCell", right_on="PreCell", suffixes=("1", "2"))

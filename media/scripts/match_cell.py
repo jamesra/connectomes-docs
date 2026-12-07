@@ -131,7 +131,7 @@ def main() -> None:
     for label in args.candidate:
         ids = class_cells(label).index.tolist()
         if not ids:
-            parser.error(f"no cell is labelled {label!r}; labels are case- and space-sensitive")
+            parser.error(f"no cell is labelled {label!r}; labels must match exactly, including case and spaces")
         cells, profiles = [], []
         for cell in ids:
             result = measure(cell, ipl, scale) if cell != args.cell else None

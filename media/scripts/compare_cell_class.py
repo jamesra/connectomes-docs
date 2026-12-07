@@ -62,6 +62,10 @@ def class_cells(label: str) -> pd.DataFrame:
     """The cells carrying one class label, with the tracing-status tags annotators left on them."""
     rows = get_all("Structures", {"$filter": f"TypeID eq 1 and Label eq '{label}'", "$select": "ID,Label,Tags"})
     cells = pd.DataFrame(rows, columns=["ID", "Label", "Tags"]).set_index("ID").sort_index()
+    # OData's "eq" ignores case and trailing spaces ('CBa2' also returns 'Cba2'). Keep exact matches only, apart
+    # from trailing spaces ('CBb3n ' is CBb3n), as connectivity_matrix.py's classes do.
+    cells["Label"] = cells["Label"].str.rstrip()
+    cells = cells[cells["Label"] == label].copy()
     # Tags are XML attributes, e.g. <Attrib Name="CLS" Value="DONE" />; keep the ones whose value is DONE.
     cells["Done"] = cells["Tags"].fillna("").map(
         lambda tags: ",".join(re.findall(r'Name="([^"]+)" Value="DONE"', tags)))

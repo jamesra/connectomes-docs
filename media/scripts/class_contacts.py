@@ -183,7 +183,7 @@ def main() -> None:
     args = parser.parse_args()
     for name in (args.label, args.partner):
         if class_cells(name).empty:
-            parser.error(f"no cell is labelled {name!r}; labels are case- and space-sensitive")
+            parser.error(f"no cell is labelled {name!r}; labels must match exactly, including case and spaces")
     ipl = load_ipl()
     pair, background = class_contacts(args.label, args.partner, ipl)
     if pair.empty:

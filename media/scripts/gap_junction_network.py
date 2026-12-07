@@ -153,7 +153,7 @@ def main() -> None:
     label, prefix = args.label, args.partner_prefix
     links, children = matrix_links(min_cells=1)  # every label is its own class
     if not (children["Class"] == label).any():
-        parser.error(f"no cell labelled {label!r} has contacts; labels are case- and space-sensitive")
+        parser.error(f"no cell labelled {label!r} has contacts; labels must match exactly, including case and spaces")
     edges = coupling_edges(links, label)
     cells = cell_table(edges, children, label, prefix)
     partners = partner_classes(edges, children, label)

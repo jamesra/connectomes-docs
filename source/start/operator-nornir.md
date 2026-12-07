@@ -50,6 +50,8 @@ is on [Run the servers](operator-servers.md).
   why a changed registration may not reach Viking.
 - [How About.xml works](../explanation/how-about-xml-works.md): keep VolumeToEndpoint, hotkeys and the web address
   through rebuilds.
+- [How StosMaps pick the pairs each VikingXML lists](../explanation/how-stosmaps-pick-the-pairs-each-vikingxml-lists.md):
+  FinalStosMap vs SliceToVolume.
 
 ## Find the bad pair
 
@@ -122,6 +124,8 @@ is on [Run the servers](operator-servers.md).
 - [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md): a new image address, and
   Identity's mirrors.
 - [Change a NAS address or SMB encryption](../how-to/change-a-nas-address-or-smb-encryption.md): on a build host.
+- [Publish a volume folder to the web server](../how-to/publish-a-volume-folder-to-the-web-server.md): copy with times
+  kept, then check what is served.
 
 ## Look it up
 

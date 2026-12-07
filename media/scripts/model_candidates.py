@@ -129,7 +129,7 @@ def main() -> None:
     args = parser.parse_args()
     cells = class_cells(args.label)
     if cells.empty:
-        parser.error(f"no cell is labelled {args.label!r}; labels are case- and space-sensitive")
+        parser.error(f"no cell is labelled {args.label!r}; labels must match exactly, including case and spaces")
     ipl = load_ipl()
     rows = []
     for n, cell in enumerate(cells.index, start=1):

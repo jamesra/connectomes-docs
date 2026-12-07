@@ -79,7 +79,7 @@ python cmp_intensity.py --label "GAC Aii" --label RodBC --label yAC --label "yAC
 ```
 
 ```{figure} ../_static/figures/cmp-intensity/rc1_cmp_cells.png
-:alt: Four strip plots stacked top to bottom, one per channel (AGB, GABA, glycine, taurine), sharing a horizontal axis of soma percentile from 0 to 100. Each plot has one row per label (yAC Ai, yAC, RodBC, GC, GAC Aii, GAC, Cba, CBa) with one marker per cell; each label keeps its colour and marker shape in every plot. In the GABA plot the yAC and yAC Ai cells sit together between about 70 and 95, the ganglion cells spread from 30 to 90, and every other label lies mostly below 65. In the glycine plot the GAC and GAC Aii cells sit mostly between 70 and 93, the rod bipolar cells between 3 and 35, and the others in between. In the AGB plot the ganglion cells and CBa cells sit high, from 60 to 92, and the yAC Ai cells low, from 18 to 50. In the taurine plot the ganglion cells sit lowest, from 5 to 15.
+:alt: Four strip plots stacked top to bottom, one per channel (AGB, GABA, glycine, taurine), sharing a horizontal axis of soma percentile from 0 to 100. Each plot has one row per label (yAC Ai, yAC, RodBC, GC, GAC Aii, GAC, CBa) with one marker per cell; each label keeps its colour and marker shape in every plot. In the GABA plot the yAC and yAC Ai cells sit together between about 70 and 95, the ganglion cells spread from 30 to 90, and every other label lies mostly below 65. In the glycine plot the GAC and GAC Aii cells sit mostly between 70 and 93, the rod bipolar cells between 3 and 35, and the others in between. In the AGB plot the ganglion cells and CBa cells sit high, from 60 to 92, and the yAC Ai cells low, from 18 to 50. In the taurine plot the ganglion cells sit lowest, from 5 to 15.
 :width: 90%
 
 The soma percentile of each sampled cell, per channel and label, from
@@ -93,8 +93,8 @@ The labels separate as their names say: `yAC` and `yAC Ai` (γ+, GABAergic) rank
 example AII cells below 40 on glycine. Open those in Viking: the label may be wrong, the soma location may be off,
 or the cell may be the exception worth a look.
 
-Labels are matched without regard to case, so `--label CBa` also takes a cell labelled `Cba` (the separate row in
-the figure).
+`--label` keeps the label exactly as typed. The OData service ignores case, so its query for `CBa` also returns the
+cell labelled `Cba`; the script leaves that cell out. Add `--label Cba` to take it too.
 
 ## Read the table
 

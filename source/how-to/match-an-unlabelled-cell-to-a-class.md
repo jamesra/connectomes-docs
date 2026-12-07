@@ -116,7 +116,7 @@ to labelled cells were gap junctions with cells labelled `CBb3` and `CBb3n`. Tha
 | What you see | Cause | Fix |
 |---|---|---|
 | `ModuleNotFoundError: No module named 'morphometrics'` (or another helper) | A shared script is not in the folder | Download all nine scripts into one folder (step 2) |
-| `match_cell.py: error: no cell is labelled 'CBB4'; labels are case- and space-sensitive` | The candidate is not spelled as in RC1 | Copy it from the label list in [Query annotations with OData](query-annotations-with-odata.md) |
+| `match_cell.py: error: no cell is labelled 'CBB4'; labels must match exactly, including case and spaces` | The candidate is not spelled as in RC1 | Copy it from the label list in [Query annotations with OData](query-annotations-with-odata.md) |
 | `match_cell.py: error: cell <ID> has no linked locations; use the cell's ID` | The ID is a synapse or another child structure, or the cell has no links | Use the cell's ID (a child's `ParentID`) |
 | `under 50 um of cable in the IPL: too little to compare its stratification` | The cell is traced mostly outside the IPL, or is a fragment | Compare by partners only, or trace more of it first |
 | The partner table is empty | None of the cell's contacts links to a labelled cell | Partners can't help for this cell; see the linked share in [Find the partner classes of a cell class](find-the-partner-classes-of-a-cell-class.md) |

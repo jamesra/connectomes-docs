@@ -189,7 +189,7 @@ def main() -> None:
     groups = {label: class_cells(label).index.tolist() for label in args.label}
     for label, cells in groups.items():
         if not cells:
-            parser.error(f"no cell is labelled {label!r}; labels are case- and space-sensitive")
+            parser.error(f"no cell is labelled {label!r}; labels must match exactly, including case and spaces")
     for cell in args.cell:
         groups[f"cell {cell}"] = [cell]
     profiles, cells = run(groups)

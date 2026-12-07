@@ -238,7 +238,7 @@ def main() -> None:
     args = parser.parse_args()
     cells = args.cell or class_cells(args.label).index.tolist()
     if not cells:
-        parser.error(f"no cell is labelled {args.label!r}; labels are case- and space-sensitive")
+        parser.error(f"no cell is labelled {args.label!r}; labels must match exactly, including case and spaces")
     roots = {int(c): int(loc) for c, loc in (item.split(":") for item in args.root)}
     name = f"rc1_{args.label.replace(' ', '_')}" if args.label else f"rc1_cell{'_'.join(map(str, args.cell))}"
     print(f"{len(cells)} cells, branch threshold {args.min_branch:g} um"

@@ -48,6 +48,11 @@ them encoded as `%20` and quotes as `%27`, which is the same query.
 - **A family of labels** (every label starting with `CBb`). [`Structures?$filter=TypeID eq 1 and startswith(Label,'CBb')&$select=ID,Label&$orderby=Label&$count=true`](https://websvc.codepharm.net/RC1/OData/Structures?$filter=TypeID%20eq%201%20and%20startswith(Label,%27CBb%27)&$select=ID,Label&$orderby=Label&$count=true)
 - **Every cell label and how many cells carry it.** [`Structures?$apply=filter(TypeID eq 1)/groupby((Label),aggregate($count as Cells))`](https://websvc.codepharm.net/RC1/OData/Structures?$apply=filter(TypeID%20eq%201)/groupby((Label),aggregate($count%20as%20Cells)))
   A `null` or empty label is a cell nobody has classified.
+
+The server compares text without regard to case or trailing spaces. `Label eq 'CBa2'` also returns the cell labelled
+`Cba2`, `startswith(Label,'cba')` returns the `CBa` cells, and the label counts add the two spellings together (on
+2026-12-06, 23 for `CBa2`: 22 `CBa2` and 1 `Cba2`). To keep one spelling, compare the `Label` column yourself after
+the query, as the Python, R and MATLAB examples below do.
 - **Several cells by ID.** [`Structures?$filter=ID in (180,410)&$select=ID,Label`](https://websvc.codepharm.net/RC1/OData/Structures?$filter=ID%20in%20(180,410)&$select=ID,Label)
 - **Cells whose notes mention a word.** [`Structures?$filter=contains(Notes,'Aii')&$select=ID,Label`](https://websvc.codepharm.net/RC1/OData/Structures?$filter=contains(Notes,%27Aii%27)&$select=ID,Label)
 
@@ -145,6 +150,7 @@ more.
        return pd.DataFrame(rows)
 
    cells = odata_rows("Structures", filter="Label eq 'CBb6'", select="ID,Label")
+   cells = cells[cells["Label"].str.rstrip() == "CBb6"]  # the server ignores case; keep the exact label
    types = odata_rows("StructureTypes", select="ID,Name")
    types["Name"] = types["Name"].str.strip()
    children = odata_rows("Structures(180)/Children", select="ID,TypeID")
@@ -169,6 +175,7 @@ R, with the `jsonlite` package:
 library(jsonlite)
 reply <- fromJSON("https://websvc.codepharm.net/RC1/OData/Structures?$filter=Label%20eq%20%27CBb6%27&$select=ID,Label")
 cells <- reply$value   # a data frame with columns ID and Label
+cells <- cells[trimws(cells$Label, "right") == "CBb6", ]   # the server ignores case; keep the exact label
 ```
 
 MATLAB:
@@ -177,6 +184,7 @@ MATLAB:
 ```matlab
 reply = webread("https://websvc.codepharm.net/RC1/OData/Structures?$filter=Label%20eq%20%27CBb6%27&$select=ID,Label");
 cells = struct2table(reply.value);   % columns ID and Label
+cells = cells(strcmp(deblank(cells.Label), 'CBb6'), :);   % the server ignores case; keep the exact label
 ```
 
 For results longer than one page, read `reply$"@odata.nextLink"` (R) or the `x_odata_nextLink` field MATLAB makes

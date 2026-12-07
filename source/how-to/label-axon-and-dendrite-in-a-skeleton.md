@@ -161,5 +161,5 @@ For NEURON, convert the file to micrometres and check its root as in
 | `ModuleNotFoundError: No module named 'cable_distance'` (or another script) | A shared script is not in the folder | Download all six scripts into one folder (step 2) |
 | `cell <ID>: not labelled: root location <ID> is inside the IPL (depth <d>), so it is not in a soma` | The soma is not traced, or lies outside the volume | Leave the cell out, or ask an annotator to trace its soma |
 | `structure <ID> has no linked locations; use the cell's ID` | The ID is a synapse or another child structure, or a cell drawn on one section | Use the cell's ID ([Find a cell](find-a-cell.md)) |
-| `label_neurites.py: error: no cell is labelled 'CBB6'; labels are case- and space-sensitive` | The label is not spelled as in RC1 | Copy it from "Find cells" in [Query annotations with OData](query-annotations-with-odata.md) |
+| `label_neurites.py: error: no cell is labelled 'CBB6'; labels must match exactly, including case and spaces` | The label is not spelled as in RC1 | Copy it from "Find cells" in [Query annotations with OData](query-annotations-with-odata.md) |
 | Every neurite of a cell is type 0 | Too few synapses annotated, or an amacrine cell | Read the `Reason` column |

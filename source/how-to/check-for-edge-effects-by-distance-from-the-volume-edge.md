@@ -79,8 +79,8 @@ how-to) and gives the median of each column in 20 µm bands of `Soma_um`.
    ```
 
 OData compares labels without regard to case, so a query for `CBa` also returns cells labelled `Cba`. The script
-keeps only the label exactly as you typed it and prints how many cells it left out. Give each spelling you want as
-its own run. `--partner` matches exactly too.
+keeps only the label exactly as you typed it; give each spelling you want as its own run. `--partner` matches
+exactly too.
 
 ## Read the result
 
@@ -155,8 +155,7 @@ Record the date and the class you checked ([Make an analysis reproducible](make-
 
 | What you see | Cause | Fix |
 |---|---|---|
-| `edge_effects.py: error: no cell is labelled '<label>'; labels are space-sensitive` | The label is not spelled as in RC1 | Copy it from the label list in [Query annotations with OData](query-annotations-with-odata.md); quote labels with spaces |
-| `left out <n> cells labelled 'Cba'` | OData matched another spelling of the label | Expected; run again with that spelling if you want those cells |
+| `edge_effects.py: error: no cell is labelled '<label>'; labels must match exactly, including case and spaces` | The label is not spelled as in RC1 | Copy it from the label list in [Query annotations with OData](query-annotations-with-odata.md); quote labels with spaces |
 | `ModuleNotFoundError: No module named 'morphometrics'` (or another helper) | A shared script is not in the folder | Download all seven scripts into one folder (step 2) |
 | A band shows `NaN` | No whole cell has its soma in that band | Lower `--min-sections`, and say so when you report it |
 | `requests.exceptions.HTTPError: 5xx` | The OData server is busy | Run again |

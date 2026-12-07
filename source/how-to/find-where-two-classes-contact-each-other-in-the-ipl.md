@@ -144,7 +144,7 @@ print(per_pair.round(2).head(12))
 | What you see | Cause | Fix |
 |---|---|---|
 | `ModuleNotFoundError: No module named 'partner_classes'` (or another script) | A shared script is not in the folder | Download all seven scripts into one folder (step 2) |
-| `class_contacts.py: error: no cell is labelled 'CBA2'; labels are case- and space-sensitive` | A label is not spelled as in RC1 | Copy it from the label list in [Query annotations with OData](query-annotations-with-odata.md) |
+| `class_contacts.py: error: no cell is labelled 'CBA2'; labels must match exactly, including case and spaces` | A label is not spelled as in RC1 | Copy it from the label list in [Query annotations with OData](query-annotations-with-odata.md) |
 | `class_contacts.py: error: no linked contact between '<label>' and '<partner>' cells` | No synapse or gap junction of one class is linked to a cell of the other | Check the partner table in [Find the partner classes of a cell class](find-the-partner-classes-of-a-cell-class.md); the contacts may be unlinked, or the partners carry a broader label |
 | `class_contacts.py: error: the following arguments are required: --partner` | Only one class was named | Add `--partner` |
 | `ModuleNotFoundError: No module named 'matplotlib'` | `--figure` needs matplotlib | Install it (step 1), or leave out `--figure` |

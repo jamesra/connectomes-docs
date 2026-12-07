@@ -57,7 +57,7 @@ def pathway(pre: str, post: str, min_sections: int = MIN_SECTIONS, fetch=get_all
     chemical = links[(links["Kind"] == "chemical") & matches(links["PreClass"], pre) & matches(links["PostClass"], post)]
     if chemical.empty:
         raise ValueError(f"no linked synapse from a cell labelled {pre!r} onto one labelled {post!r}; "
-                         "labels are case- and space-sensitive")
+                         "labels must match exactly, including case and spaces")
     pre_types = sorted(set(chemical["Contact"]))  # e.g. Ribbon Synapse for a bipolar cell
     pairs = chemical.groupby(["PreCell", "PostCell"]).size().rename("Synapses").reset_index()
 

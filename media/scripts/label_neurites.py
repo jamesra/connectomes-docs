@@ -149,7 +149,7 @@ def main() -> None:
     args = parser.parse_args()
     cells = args.cell or class_cells(args.label).index.tolist()
     if not cells:
-        parser.error(f"no cell is labelled {args.label!r}; labels are case- and space-sensitive")
+        parser.error(f"no cell is labelled {args.label!r}; labels must match exactly, including case and spaces")
     args.out.mkdir(parents=True, exist_ok=True)
     ipl = load_ipl()
     tables, skipped = [], {}

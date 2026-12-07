@@ -72,16 +72,14 @@ separates differently:
    from stratification import MIN_IPL_CABLE_UM, run
 
    CANDIDATES = ["RodBC", "CBa2", "CBb5", "GAC Aii", "yAC Ai"]
-   found = pd.concat([class_cells(label) for label in CANDIDATES])
-   print(found["Label"].value_counts())
-   cells = found[found["Label"].isin(CANDIDATES)]
-   cells = cells[~cells.index.duplicated()]
+   cells = pd.concat([class_cells(label) for label in CANDIDATES])
+   print(cells["Label"].value_counts())
    labels = cells["Label"]
    ```
 
-   The OData service compares labels without regard to case, so the query for `CBa2` also returns a cell labelled
-   `Cba2`; the count shows it. `isin` keeps only the five spellings. Whether `Cba2` is a `CBa2` cell or a typing
-   slip is the annotator's call; leave it out rather than guess.
+   The OData service compares labels without regard to case, so its query for `CBa2` also returns the cell labelled
+   `Cba2`. `class_cells` keeps only the exact spelling. Whether `Cba2` is a `CBa2` cell or a typing slip is the
+   annotator's call; leave it out rather than guess.
 
 ## Measure the three kinds of evidence
 

@@ -166,7 +166,7 @@ print(sum(1 for _ in h.allsec()), "sections")
 | What you see | Cause | Fix |
 |---|---|---|
 | `ModuleNotFoundError: No module named 'label_neurites'` (or another script) | A shared script is not in the folder | Download all seven scripts into one folder (step 2) |
-| `model_candidates.py: error: no cell is labelled 'GAC AII'; labels are case- and space-sensitive` | The label is not spelled as in RC1 | Copy it from "Find cells" in [Query annotations with OData](query-annotations-with-odata.md) |
+| `model_candidates.py: error: no cell is labelled 'GAC AII'; labels must match exactly, including case and spaces` | The label is not spelled as in RC1 | Copy it from "Find cells" in [Query annotations with OData](query-annotations-with-odata.md) |
 | `cell <ID>: left out: structure <ID> has no linked locations; use the cell's ID` | The cell has no location links: drawn on one section, or not traced | Nothing to model; it stays out of the table |
 | `0 of <N> cells pass` | No cell of the class meets every limit | Read the `Fails` column; the class may not be traced far enough yet, or a limit does not suit the class |
 | `IndexError` in the navis block | No cell passed, so there is no file to load | As above |
