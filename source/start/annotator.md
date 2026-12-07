@@ -206,6 +206,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   a read-only check of every structure against the volume's type tree, then Change Parent, replace or merge.
 - [Check that linked halves sit on sections near each other](../how-to/check-that-linked-halves-sit-on-sections-near-each-other.md):
   linked halves that share no section and lie several sections apart; continue the halves, or report a wrong link.
+- [Find synapse halves linked to their own cell](../how-to/find-synapse-halves-linked-to-their-own-cell.md):
+  a read-only list of every link whose two halves lead up to the same cell, at any depth, and which page decides each.
+- [Find gaps inside a structure's run of sections](../how-to/find-gaps-inside-a-structures-run-of-sections.md):
+  a read-only script that lists good sections a cell or synapse half skips, and how to tell them from damaged sections.
 - [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md):
   every half with no partner link on all your cells, and what to do with each.
 
