@@ -120,7 +120,10 @@ python scripts/check_examples.py --offline
 python scripts/check_a11y.py _build/html
 ```
 
-`check_examples.py` without `--offline` also fetches the RC1 examples; `check_a11y.py` needs Node. Look at a new
+`check_examples.py` without `--offline` also fetches the RC1 examples and runs the `% check: run` blocks; CI does
+the fetches on every push (`--no-runs`) and runs the examples once a day, keeping one GitHub issue labelled `examples`
+open while any fail ([Read and fix a check_examples.py failure](read-and-fix-a-check-examples-failure.md)).
+`check_a11y.py` needs Node. Look at a new
 diagram or wide table at desktop and iPad widths, and check a phone width for errors
 ([Check a page at phone and iPad width](check-a-page-at-phone-and-ipad-width.md)). Commit by path on `main` and push; the build
 publishes the site within a few minutes.

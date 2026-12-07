@@ -759,10 +759,28 @@ stratification profile
 General anatomy of the central nervous system, as the tracing pages use it.
 
 ```{glossary}
+basal lamina
+  A thin, even layer of extracellular matrix, with no membrane, round blood vessels and some other tissues; grey in
+  TEM. See [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
+
+endfoot
+  The widened end of a glial process where it meets a blood vessel or the edge of the tissue; in the retina, mostly
+  Müller cell and astrocyte endfeet. See [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
+
+  Also called: glial endfoot, end foot.
+
+endothelial cell
+  The thin cell that lines the inside of a blood vessel, facing the lumen, inside the {term}`basal lamina`. See
+  [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
+
 glycogen
   A store of sugar in the cytoplasm, seen in TEM as dark granules a little larger than ribosomes, lying free. Common
   in astrocytes and Müller cells, rare in neurons. See
   [Tell glial from neuronal profiles](../how-to/tell-glial-from-neuronal-profiles-by-their-contents.md).
+
+heterochromatin
+  Tightly packed DNA in the nucleus, seen in TEM as dark clumps, often just inside the nuclear envelope. Glial nuclei
+  usually have more than neuronal ones. See [Recognise a soma's nucleus and organelles](../how-to/recognise-a-somas-nucleus-and-organelles.md).
 
 internode
   The stretch of a myelinated axon covered by one {term}`myelin` sheath, between two {term}`node of Ranvier`s.
@@ -781,13 +799,33 @@ node of Ranvier
 
   Also called: node.
 
+nucleolus
+  A dense, round body inside the nucleus, about 1 to 2 µm across, with no membrane, where ribosomes are made. See
+  [Recognise a soma's nucleus and organelles](../how-to/recognise-a-somas-nucleus-and-organelles.md).
+
+oligodendrocyte
+  The glial cell that makes {term}`myelin` in the central nervous system; a round, dark nucleus in dark cytoplasm. See
+  [Trace a myelinated axon](../how-to/trace-a-myelinated-axon-and-its-nodes.md).
+
 paranode
   Each end of a {term}`myelin` sheath, next to a {term}`node of Ranvier`, where the sheath opens into small
   cytoplasm-filled loops that sit on the axon.
 
+pedicle
+  The large, flat-based synaptic terminal of a cone photoreceptor, with many invaginations, each with a ribbon. See
+  [Trace a photoreceptor terminal](../how-to/trace-a-photoreceptor-terminal.md).
+
+  Also called: cone pedicle.
+
 pericyte
   A contractile cell on a capillary, inside the vessel's basal lamina, whose thin processes wrap the endothelium. See
   [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
+
+spherule
+  The small, round synaptic terminal of a rod photoreceptor, with one invagination holding its ribbon and partner
+  processes. See [Trace a photoreceptor terminal](../how-to/trace-a-photoreceptor-terminal.md).
+
+  Also called: rod spherule.
 ```
 
 ## Measuring cells

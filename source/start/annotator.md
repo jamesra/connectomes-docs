@@ -59,6 +59,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   the vessel, its endothelium and pericytes, glial endfeet, and contacts with the vessel.
 - [Recognise microglia and trace their processes](../how-to/recognise-microglia-and-trace-their-processes.md):
   the cues that set microglia apart, tracing the soma and fine processes, and what they touch.
+- [Recognise a soma's nucleus and organelles](../how-to/recognise-a-somas-nucleus-and-organelles.md): nucleus,
+  nucleolus, chromatin, ER, Golgi and mitochondria; outline the soma and decide what to mark inside.
+- [Trace a photoreceptor terminal](../how-to/trace-a-photoreceptor-terminal.md): rod spherules and cone pedicles,
+  their ribbons, and the horizontal and bipolar cell processes that enter them.
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows

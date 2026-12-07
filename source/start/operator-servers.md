@@ -24,6 +24,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Stack commands](../reference/stack-commands.md): every `stack.ps1` option.
 - [Read stack.ps1 doctor output line by line](../how-to/read-stack-doctor-output-line-by-line.md): every
   [OK]/[WARN]/[FAIL] line in order, which warnings are normal, and the fix.
+- [Undo a bad run-env or host.env change on one stack](../how-to/undo-a-bad-run-env-or-host-env-change-on-one-stack.md):
+  find what changed with values hidden, rehearse with `config -Root`, put it back, `up`, check.
+- [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md):
+  env file order, overlays, `compose.generated.yaml`, profiles and `STACK_PROFILES=none`.
 - [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md): record the
   exact image each host runs.
 - [Roll back an image](../how-to/roll-back-an-image.md): when an update goes wrong.
