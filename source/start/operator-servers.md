@@ -70,6 +70,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   volume.
 - [How a volume's UserSettings.xml is served and updated](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md):
   where annotators' hotkeys come from and when clients refresh.
+- [Check a volume's annotation schema version before publishing it](../how-to/check-a-volumes-annotation-schema-version-before-publishing-it.md):
+  the read-only DBVersion comparison; James deploys missing steps.
 
 ## Identity, users and certificates
 
@@ -170,3 +172,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   env file, port, Identity pair, VikingXML copy, `-WhatIf` first.
 - [Add, change or remove a name on the dev box's reverse proxy safely](../how-to/add-change-or-remove-a-name-on-the-dev-boxs-reverse-proxy.md):
   `stream.conf` edits, `nginx -t`, roll back.
+- [How the dev box's gRPC annotation projects differ from the web host's stack](../explanation/how-the-dev-boxs-grpc-annotation-projects-differ-from-the-web-hosts-stack.md):
+  ports, images, env files, who uses each.

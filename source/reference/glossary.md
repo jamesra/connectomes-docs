@@ -589,8 +589,8 @@ section-correction map
 
 DBVersion step
   One numbered schema upgrade of an annotation database, written in Viking's `CreateUpdateDatabase.sql`. The
-  database owner applies each step; operators do not.
-  See [Back up the server data](../how-to/back-up-the-server-data.md).
+  database owner applies each step; operators do not. The highest `DBVersionID` is the schema version: see
+  [Check a volume's annotation schema version](../how-to/check-a-volumes-annotation-schema-version-before-publishing-it.md).
 
 dev box
   The Windows machine operators deploy from: it holds `Run/_host/targets.psd1` and runs `stack.ps1` against the other

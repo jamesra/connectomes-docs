@@ -34,9 +34,9 @@ deployment per annotation database".
   asks for them on every verb). [Add a volume to the services](add-a-volume-to-the-services.md),
   [Manage users and permissions](manage-users-and-permissions.md).
 - **The database's schema is current.** The service is built against the latest annotation schema; an older
-  database answers real calls with `Invalid column name '<name>'`. Ask the database owner to compare the
-  database's highest `DBVersionID` (`SELECT MAX(DBVersionID) FROM DBVersion`) with the last step of
-  `Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql`. The database owner deploys missing steps; you don't.
+  database answers real calls with `Invalid column name '<name>'`. Check it as in [Check a volume's annotation schema
+  version before publishing it](check-a-volumes-annotation-schema-version-before-publishing-it.md); the database
+  owner deploys missing steps, you don't.
 - **A SQL login for the database**, from the database owner. You type it into the env file in an editor; it never
   goes on a command line or into chat.
 - **Work in PowerShell 7 on the dev box**, in the Viking checkout on `dev`:
