@@ -884,6 +884,11 @@ cistern contact
 
   Also called: axonal cistern.
 
+coated vesicle
+  A round vesicle, larger than a {term}`synaptic vesicle`, with a fuzzy grey coat on the outside of its membrane; it
+  forms from a coated pit when a cell takes membrane back in. An organelle, never a release site. See
+  [Tell a coated vesicle or endosome from a synaptic vesicle near the membrane](../how-to/tell-a-coated-vesicle-or-endosome-from-a-synaptic-vesicle-near-the-membrane.md).
+
 dense-core vesicle
   A vesicle with a dark, solid core, larger than the clear synaptic vesicles, that carries peptides or other
   modulators. Usually alone or a few; an organelle child of its cell, never linked. See
@@ -908,6 +913,13 @@ endfoot
   Müller cell and astrocyte endfeet. See [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
 
   Also called: glial endfoot, end foot.
+
+endosome
+  A sac of membrane inside a cell, larger than a vesicle and often flattened or irregular, that holds membrane the
+  cell has taken back in; common near release sites in busy terminals. No density on the cell opposite. See
+  [Tell a coated vesicle or endosome from a synaptic vesicle near the membrane](../how-to/tell-a-coated-vesicle-or-endosome-from-a-synaptic-vesicle-near-the-membrane.md).
+
+  Also called: endocytic cistern.
 
 endothelial cell
   The thin cell that lines the inside of a blood vessel, facing the lumen, inside the {term}`basal lamina`. See
@@ -1059,6 +1071,11 @@ synaptic ribbon
   [Tell a ribbon synapse from a ribbon cut obliquely across sections](../how-to/tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.md).
 
   Also called: ribbon.
+
+synaptic vesicle
+  A small, clear, round vesicle that holds transmitter; many of one size gather against the membrane at a
+  {term}`release site`. See
+  [Tell a coated vesicle or endosome from a synaptic vesicle near the membrane](../how-to/tell-a-coated-vesicle-or-endosome-from-a-synaptic-vesicle-near-the-membrane.md).
 
 varicosity
   A swelling on a thin process, often holding vesicles and synapses; on an {term}`amacrine cell` a string of them

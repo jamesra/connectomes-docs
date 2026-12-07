@@ -102,6 +102,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   a membrane round the group, dark cores, a density across the cleft, and the sections on either side.
 - [Link a gap junction between sister branches of one cell](../how-to/link-a-gap-junction-between-sister-branches-of-one-cell.md):
   check both branches are the cell's, place both halves on it, link once, and leave it out of counts between cells.
+- [Audit a cell's self gap junctions: keyhole or annotation error](../how-to/audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md):
+  list a cell's same-cell links, decide keyhole, sister branches or error, and fix each.
+- [Tell a coated vesicle or endosome from a synaptic vesicle near the membrane](../how-to/tell-a-coated-vesicle-or-endosome-from-a-synaptic-vesicle-near-the-membrane.md):
+  the coat, the size, a density across the membrane and the adjacent sections, and what to mark.
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
