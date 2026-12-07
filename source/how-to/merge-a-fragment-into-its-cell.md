@@ -252,8 +252,7 @@ pattern to check, not as a decided merge.
 **3. Links**
 
 - **both are linked to {ID}**: the database allows one link per pair of structures, so the merge would fail. Viking
-  1.2.157 names the partners and refuses before it sends the merge; older Viking shows only **Merge error**.
-  Delete the fragment's link to that partner first.
+  names the partners and refuses before it sends the merge. Delete the fragment's link to that partner first.
 - **child ... linked to {ID} on {parent}**: each synapse and gap junction half that moves to the cell, and the cell
   across from it. These become the cell's contacts. Read them: a partner of a class the cell never contacts is a
   hint that the fragment is not this cell's.
@@ -366,7 +365,7 @@ a new number, not its old one, and the dropped label and tags don't come back
 | `{number}: no such structure (deleted, or already merged)` before you merged | A wrong number, or someone merged or deleted it already. | Look for `BEGIN MERGE FROM {number}` in nearby cells' notes ([Check a cell after someone else merged or split it](check-a-cell-after-someone-else-merged-or-split-it.md)). |
 | The script stops with `KeyError: 'value'` or `TypeError: 'NoneType'` | The OData service answered with an error, for example a wrong volume name. | Open the `odata` URL with `/Structures?$top=1` in a browser and read the error. |
 | `Structures #{KeepID} and #{MergeID} are both linked to #{ID}, ...` in **Merge Structures** | Both link to the same partner. | Delete the fragment's link to each partner named, then merge again. |
-| **Merge error** right after you click | Most often no Review rights on this volume, or (before Viking 1.2.157) a shared partner. | Run the script and read its `3. Links` lines; otherwise ask a reviewer. |
+| **Merge error** right after you click | Most often no Review rights on this volume. | Run the script and read its `3. Links` lines; otherwise ask a reviewer. |
 | The **Merge** button stays grey, with `Merged structures must have the same type...` | The fragment is of another type. | Change its type first (see **different types** under "Read the output"). |
 | After the merge the cell has two pieces | The merge links nothing. | Step 6, item 1. |
 | After the merge the cell has a synapse onto itself | A child of the fragment was linked to a half on the cell. | [Find fragments that carry both halves of one synapse](find-fragments-that-carry-both-halves-of-one-synapse.md). |

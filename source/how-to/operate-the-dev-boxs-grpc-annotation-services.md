@@ -162,9 +162,9 @@ Before you start:
   of `Servers\GrpcAnnotationService\docker-compose.yml`.
 - **One image tag for both.** Both projects run `viking-annotation:latest`. Rebuilding for RC2 doesn't change the
   running RC1, but RC1 gets the new build at its next recreate.
-- **Always pass `-Environment Production -ConfirmProduction`** for RC1 and RC2. From Viking `dev` 7a4b2bd1 the
-  script also refuses, whatever `-Environment` says, when the env file names a SQL server or Identity issuer other
-  than the local test hosts. Older checkouts deploy against whatever database the env file names without asking.
+- **Always pass `-Environment Production -ConfirmProduction`** for RC1 and RC2. The script also refuses,
+  whatever `-Environment` says, when the env file names a SQL server or Identity issuer other than the local test
+  hosts.
 
 Steps:
 

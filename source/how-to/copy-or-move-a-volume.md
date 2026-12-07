@@ -48,8 +48,7 @@ On Linux or in the build appliance:
 cp -a "$SRC" "$DEST"
 ```
 
-`rsync -a "$SRC/" "$DEST/"` does the same where `rsync` is installed. The build appliance image has it from Nornir
-1.7.34; before 1.7.34 it has none.
+`rsync -a "$SRC/" "$DEST/"` does the same where `rsync` is installed, as in the build appliance image.
 
 On Windows:
 
@@ -66,8 +65,7 @@ stamp each file with the time it was written.
 `VolumeData.xml` to match the folders' times. The checks that compare one file's time with another's (the Translate
 settings against the translated mosaic, a section pair against its input images, the Viking tiles against their
 inputs) still see the order the copy left, and the next build redoes that work. Copy again with `cp -a` or
-`rsync -a` instead. (Its `-dryrun` lists each node it would change from Nornir 1.7.34; before 1.7.34 it prints
-nothing.)
+`rsync -a` instead. (Its `-dryrun` lists each node it would change.)
 
 Copy the whole folder, including `VolumeData.db` and any `VolumeData.db-wal` and `VolumeData.db-shm` beside it. The
 database is a copy of the `VolumeData.xml` files that Nornir keeps for speed; the XML files are what Nornir reads.
@@ -98,8 +96,7 @@ timestamps); SQLite copy refreshed`: Nornir updating `VolumeData.db` for the cop
 a `VolumeData.xml` file's size or time (to the nanosecond) differs from the one recorded in `VolumeData.db`. `cp -a`
 keeps the exact times on Linux disks, NTFS and inside a container, but a copy onto a Docker Desktop bind mount of a
 Windows folder rounds them to whole seconds, so every folder is refreshed once. That is harmless: the build checks
-are not affected. From Nornir 1.7.34 this is one line per volume (the other folders are logged at debug level);
-before 1.7.34 it is one line per folder.
+are not affected. This is one line per volume (the other folders are logged at debug level).
 
 ## 4. If the volume moved: update where it is served
 
@@ -111,8 +108,7 @@ before 1.7.34 it is one line per folder.
     -StosGroup SliceToVolumeLinear1 -StosMap SliceToVolume -Host https://<new address>/MyVolume
   ```
 
-  From Nornir 1.7.34, a later `TEMAlign` (which runs `CreateVikingXML` without `-Host`) keeps that address. Before
-  1.7.34 it drops the address (`path`) from the files: run the command above again after every `TEMAlign`.
+  A later `TEMAlign` (which runs `CreateVikingXML` without `-Host`) keeps that address.
 
 - The annotation services name the volume's address too: [Add a volume to the services](add-a-volume-to-the-services.md).
 - The build appliance and any scheduled builds name the volume path: change them to `$DEST`.
@@ -142,7 +138,6 @@ them. On a volume built by an older Nornir they need not.
 | `Removing outdated file: <output>, outdated compared to <input>` on the first build after a copy | The copy did not keep file times. | Delete the copy; copy again with `cp -a` or `robocopy`. |
 | `Input Images are Outdated`, and section pairs register again, after a copy | As above. | As above. |
 | You ran `nornir-build SyncValidationTimes` on a copy without times, and the build still redoes work | It only rewrites the `ValidationTime` recorded in `VolumeData.xml`; Nornir also compares the files' own times with each other, and those stay scrambled. | Copy again with `cp -a` or `rsync -a`. |
-| `nornir-build SyncValidationTimes <volume> -dryrun` prints nothing (before Nornir 1.7.34) | Its lines were logged below the level `nornir-build` shows. From 1.7.34 it lists each node and a count. | Nothing; the copy still needs its times kept (above). |
 | `VolumeData.xml for <folder> changed outside the pipeline ...; SQLite copy refreshed` | `VolumeData.db` is brought up to date with the copied XML (step 3). | Nothing. |
 | Viking opens the old copy, or cannot find the images | The `.VikingXML` files still name the old address. | Step 4. |
 | `tar: ...: Cannot stat: No such file or directory`, or a file changes while being copied | A pipeline is running on the volume. | Wait for it to end; copy again. |

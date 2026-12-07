@@ -98,7 +98,7 @@ annotations with the tissue; you don't move them yourself.
 
 | What you see | Cause | What to do |
 |---|---|---|
-| The pasted position uses a decimal comma | Viking before 1.2.157 ([not yet released](install-viking.md#viking-versions)) follows your Windows region settings | Send it as it is and say so, or update Viking |
+| The pasted position uses a decimal comma | Viking 1.2.156 and earlier follow your Windows region settings | Send it as it is and say so, or update Viking |
 | **Corrections: None** | The annotation context has no correction service | Nothing; report what you see |
 | The problem goes away when you turn **Corrections** off | The correction service shifts that section | Report both views; the correction may be the cause |
 | **Volume → Transform** lists only **None** | The volume is a plain image stack with no registration | Report damaged sections and tile errors only |

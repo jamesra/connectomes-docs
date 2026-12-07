@@ -87,8 +87,9 @@ Check that each context's **Name** equals the `Name` on `<Volume>` in the Viking
 
 ## 3. Make NEW the default in the VikingXML (changes servers; untested)
 
-Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) opens the group named by `DefaultStosGroup`;
-earlier versions open the first group listed ([Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md#which-transform-viewing)).
+Viking 1.2.157 and later open the group named by `DefaultStosGroup`; older versions, still installed by many
+annotators, open the first group listed
+([Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md#which-transform-viewing)).
 Do both 2 and 3 below, so that every annotator's Viking, and every save, uses the same group.
 
 1. Back up the file outside the volume folder:
@@ -114,10 +115,8 @@ Do both 2 and 3 below, so that every annotator's Viking, and every save, uses th
 4. Run the check from "Before you start" again. It must print `DefaultStosGroup: SliceToVolumeLinear1` and list
    `SliceToVolumeLinear1` first, with the same `.stos` counts as before.
 
-From Nornir 1.7.35 this lasts: when `TEMAlign` (or `CreateVikingXML`) rewrites the file, it keeps `DefaultStosGroup`
-and lists that group first. After such a run, repeat item 4 to check. With Nornir 1.7.34 and earlier, a rewrite
-lists `SliceToVolume1` first again and drops `DefaultStosGroup`: repeat this step after every run that rewrites
-`SliceToVolume.VikingXML`, before anyone traces.
+This lasts: when `TEMAlign` (or `CreateVikingXML`) rewrites the file, it keeps `DefaultStosGroup` and lists that
+group first. After such a run, repeat item 4 to check.
 
 ## 4. Pin the Registration in Identity (changes servers; untested)
 
@@ -156,10 +155,9 @@ it does not wait for step 6.
 
 ## 7. Point the Morphology export at NEW (changes servers; untested)
 
-The export applies only the set named in `Corrections:StosGroup`. From Viking `5d493dad` (after the next Export
-redeploy), an empty setting means no correction: positions are exported uncorrected and the log warns once per volume
-that the setting is missing. Earlier builds took the volume's first set by name, which could be another group's
-(on RC1 `grid16` comes before `SliceToVolume1`). Name NEW. On the IIS host:
+The export applies only the set named in `Corrections:StosGroup`. An empty setting never means NEW: depending on the
+deployed build, positions are exported uncorrected (the log warns once per volume) or corrected by the volume's first
+set by name (on RC1 `grid16`). Name NEW. On the IIS host:
 
 1. Open `<site root>\<volume>\Export\appsettings.json` and set the group in the `Corrections` block:
 
@@ -216,7 +214,7 @@ To switch back, run the same steps with the groups swapped.
 | What you see | Cause | What to do |
 |---|---|---|
 | Viking opens with OLD after step 3 | The file served is not the one you edited, or a pipeline run rewrote it | Check the file at the context's VikingXML URL; repeat step 3 |
-| Some annotators open NEW and others OLD | `DefaultStosGroup` names NEW but OLD is listed first; Viking before 1.2.157 opens the first | Repeat step 3.2 so NEW is listed first |
+| Some annotators open NEW and others OLD | `DefaultStosGroup` names NEW but OLD is listed first; Viking 1.2.156 and older open the first | Repeat step 3.2 so NEW is listed first |
 | `The volume's default transform (...) is not loaded, so volume positions cannot be updated. Reopen the volume once it loads.` | NEW had not finished loading | Reopen the volume and wait; if it recurs, a `.stos` of NEW is missing on the server |
 | The status in step 5 has no row for NEW | The rebuild has not run, or failed | Read the log ([Operate the section-correction service](operate-the-section-correction-service.md), step 4) |
 | **Corrections: On** but the offset stays `0.0x, 0.0y nm` under NEW | No set for NEW yet, or the context's Registration still names OLD | Steps 4 and 5 |

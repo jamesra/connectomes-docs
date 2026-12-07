@@ -53,9 +53,9 @@ grep -L '<CodeHistogram' "$VOL"/*/[0-9]*/*/Quantized/VolumeData.xml
 ```
 
 Each line is a crushed section's `Quantized` filter with no histogram. No output: every crushed section has one, and
-you are done. Sections built with `TEMBuildLegacy` have no `Quantized` filter and need none. From Nornir 1.7.34,
+you are done. Sections built with `TEMBuildLegacy` have no `Quantized` filter and need none.
 `nornir-build PrintContrast "$VOL" -Sections <n> -Filters Quantized` also says
-`no display range (run ComputeCodeHistograms)` for such a section (before 1.7.34 it prints `nan`).
+`no display range (run ComputeCodeHistograms)` for such a section.
 
 Collect the section numbers for the next step:
 

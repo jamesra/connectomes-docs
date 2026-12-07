@@ -73,7 +73,7 @@ nornir-build CreateVikingXML "$VOL" -OutputFile Compare -StosGroup SliceToVolume
 ```
 
 It prints `Volume URL for Viking: http://localhost:8000/Compare.VikingXML`. `Compare.VikingXML` lists both groups;
-Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) and later start with the first one, the volume's own. Use another file name than `SliceToVolume`, or annotators would
+Viking starts with the first one, the volume's own. Use another file name than `SliceToVolume`, or annotators would
 see the trial. `-Host` is the address you serve the folder at in step 6.
 
 If you built the trial from another map with `-InputMap`, its sections may differ from the volume's: write the
@@ -167,5 +167,5 @@ touch them.
 | `Select matched nothing; skipping the rest of this step. ... StosGroup[@Name='TrialS2V32']` | `-InputDownsample` of `ScaleVolumeTransforms` is not the one the trial was built at. | Use the `-Downsample` from step 2. |
 | `SliceToVolume` stops with a list of pairs that have no transform | The trial group lacks a pair the map names (e.g. a refine with `-MappedSections`). | Refine those pairs into the trial too. |
 | Re-running step 2 with other settings changes nothing | Nornir redoes a slice-to-volume only when its input pairs change; the settings are not compared. | Use a new `-OutputGroup` name for each setting you try. |
-| `has no volume path: pass -Host <volume URL> ...` | `-Host` left out in step 4. | Add `-Host` as in step 4 (needed for Viking before 1.2.157). |
+| `has no volume path: pass -Host <volume URL> ...` | `-Host` left out in step 4. | Add `-Host` as in step 4. |
 | The two transforms look the same on a two-section volume with different blend settings | With one pair there is no chain to blend: on the tutorial volume `SliceToVolume` with and without `-NoLinearBlend` wrote the same file. | Try chaining settings on a volume with more sections. |

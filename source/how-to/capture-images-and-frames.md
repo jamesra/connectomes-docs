@@ -35,8 +35,8 @@ Viking has three image exports, all on the **Commands** menu:
 | **Export Frames** | One PNG per row of a table of positions | A series: the same cell on several sections, or several cells |
 | **Export Tiles** | The whole section (or a range of sections) as 512 x 512 pixel PNG tiles | Your own image pyramid or analysis software, not a figure |
 
-From Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)), **Ctrl+Shift+C** copies the view, as shown, to the clipboard as an image at the window's size;
-before that Viking has no "copy image" command. **Ctrl+C** copies the position as text
+**Ctrl+Shift+C** copies the view, as shown, to the clipboard as an image at the window's size. **Ctrl+C** copies the
+position as text
 ([Share a location](share-a-location.md)). A Windows screenshot (**Win+Shift+S**) works for a quick look, but it is limited to your screen's pixels and
 includes whatever is drawn over the image.
 
@@ -62,9 +62,9 @@ paper that made it public. For any other volume, ask the lab that owns it before
    | **Use Viewer's Current Downsample Level** | Save at the zoom you are viewing | Checked |
    | **Downsample Factor** | Clear the box above to set the {term}`downsample` yourself | 1 |
    | **Folder**, **File** | Where the image goes; **...** opens a file picker | `%UserProfile%\Pictures`, `ScreenShot_001.png` |
-   | **Include overlays:** | Draw annotations and bookmarks into the image (before Viking 1.2.157, also the viewer's scale bar) | Checked |
-   | **Scale bar (bottom-right image)** | From Viking 1.2.157: one scale bar for the whole image in its lower-right corner ([Add a scale bar](#add-a-scale-bar)) | Checked |
-   | **Scale bar as a separate transparent file** | From Viking 1.2.157: also save the bar on its own as `<File>_scalebar.png` | Cleared |
+   | **Include overlays:** | Draw annotations and bookmarks into the image | Checked |
+   | **Scale bar (bottom-right image)** | One scale bar for the whole image in its lower-right corner ([Add a scale bar](#add-a-scale-bar)) | Checked |
+   | **Scale bar as a separate transparent file** | Also save the bar on its own as `<File>_scalebar.png` | Cleared |
 
    Changing the downsample keeps the same area and changes the number of pixels: a smaller downsample gives a larger,
    more detailed image. At downsample 1 each image pixel is one pixel of the microscope image; below 1 Viking only
@@ -102,7 +102,7 @@ of the file name).
 
 ## Add a scale bar
 
-From Viking 1.2.157, **Capture Screen** and **Export Frames** each have two check boxes for the scale bar,
+**Capture Screen** and **Export Frames** each have two check boxes for the scale bar,
 independent of the overlays, and remembered for next time:
 
 - **Scale bar (bottom-right image)** (checked at first): draws one bar, sized for the whole image, in its lower-right
@@ -116,10 +116,6 @@ independent of the overlays, and remembered for next time:
 Viking picks the bar's length the way it does for the viewer's own bar. If the volume's scale is unknown (no scale in
 the volume and none set in **Measurement → Set Scale**), no bar is added.
 
-Before 1.2.157 there are no such check boxes. The bar is the viewer's overlay, which **Measurement → Show Scale Bar**
-turns on and off: it is in a capture only when **Include overlays:** is checked, which also draws the annotations,
-and in an image saved as a grid, each PNG has its own bar.
-
 To draw the bar in your figure software instead:
 
 1. Choose the bar's length, for example 1 µm.
@@ -131,8 +127,8 @@ To check a distance in Viking, use **Measurement → Measure Line**.
 ## Leave the annotations off
 
 - In **Screenshot Parameters** or **Frame Capture Setup**, clear **Include overlays:** / **Include Overlays**. The
-  image then has only the section: no annotations, labels, links or bookmark stars (and, before Viking 1.2.157, no
-  scale bar; from 1.2.157 the **Scale bar** check boxes decide that on their own). The section number
+  image then has only the section: no annotations, labels, links or bookmark stars (the **Scale bar** check boxes
+  decide the scale bar on their own). The section number
   shown in the viewer is never drawn into a capture.
 - To see the clean view before you capture, hold **Space**: Viking hides every overlay while it is held.
 - With overlays on, **Bookmarks → Hide Bookmarks** keeps the bookmark stars out of the image.
@@ -165,18 +161,17 @@ overlays shows it; then they come back.
    | **Down Sample** | Downsample of the image | 1 |
 
    To paste rows from a spreadsheet, select the first row and press **Ctrl+V**. Paste numbers only, one row per line,
-   columns separated by tabs. From Viking 1.2.157 you can also paste the text **Ctrl+C** copies in the viewer
-   (`X: 64047.3 Y: ...`): it fills X, Y, Z and the downsample and leaves the size at its default. Before 1.2.157 that
-   text does not paste here; type its numbers into the row.
+   columns separated by tabs. You can also paste the text **Ctrl+C** copies in the viewer
+   (`X: 64047.3 Y: ...`): it fills X, Y, Z and the downsample and leaves the size at its default.
 3. Set **Path** (the folder; **...** picks one), **File Prefix** and **1st Frame #**. Check or clear **Include
-   Overlays**, and from Viking 1.2.157 the two scale bar boxes ([Add a scale bar](#add-a-scale-bar)); they apply to
+   Overlays** and the two scale bar boxes ([Add a scale bar](#add-a-scale-bar)); they apply to
    every frame.
 4. Click **Export**. A progress window shows each frame; cancel stops after the frame in progress. Rows on sections
    the volume does not have are skipped. The viewer goes back to your section when the export ends.
 
 Each image is named `<File Prefix><frame number>` plus the same `_Z..._DS...` ending as a capture, for example
 `cell180_1_Z3_X64047_Y51001_W1600_H900_DS1.png` for prefix `cell180_`. The first time, **Path** is your Pictures
-folder from Viking 1.2.157 (before: Viking's own working folder); set it to a folder of your own.
+folder; set it to a folder of your own.
 
 ## Export whole sections as tiles
 
@@ -200,12 +195,9 @@ downsample and channels the figure shows.
 
 | What you see | Cause | Fix |
 |---|---|---|
-| A capture shows old overlays or an older version of the annotations | Before Viking 1.2.157, a file with the same name already in the folder was reused instead of drawn again; the name does not record whether overlays were on. From 1.2.157 Viking always draws again and overwrites it. | Use Viking 1.2.157 or later, or choose a new or empty folder or a new **File** name and capture again. |
 | Several PNGs instead of one | The image is wider or taller than 2048 pixels. | Join the tiles, or capture at a larger downsample. |
 | Message box **Screen capture**: `Could not save the screenshot: {reason}` | The PNG could not be written: disk full, folder missing, file locked or read-only. | Pick another folder with **...** and capture again. |
 | `Error creating meta-data file for screen capture:` and a reason | The `.txt` beside the image could not be written. | The image may still be saved; check the folder, or pick a writable one. |
 | Message box **Export frames**: `Could not export frames: {reason}` | A frame could not be drawn or written. | Check the folder and free space; frames already written are kept. |
-| `Row {n} of the frame list could not be read: X, Y and Z must be filled in, and every cell must be a number.` | A row has an empty X, Y or Z, or a cell with text in it. | **Cancel** to fix the row, or **OK** to skip it and export the others. From Viking 1.2.157; before, the message was `Could not parse row #{n} skipping`, counting rows from 0. |
+| `Row {n} of the frame list could not be read: X, Y and Z must be filled in, and every cell must be a number.` | A row has an empty X, Y or Z, or a cell with text in it. | **Cancel** to fix the row, or **OK** to skip it and export the others. |
 | Message box **Export Tiles**: `Could not export tiles: {reason}` | A tile could not be drawn or written; the export stopped. The section that failed has no `.xml`. | Fix the cause and run it again; tiles already on disk are not redone. |
-| A folder named `%UserProfile%` appears in an odd place after **Export Tiles** | Before Viking 1.2.157, the dialog's starting **Output Directory** is the text `%UserProfile%`, which Export Tiles does not expand. From 1.2.157 it starts in your user folder. | Pick the folder with **...** before **OK**. |
-| Export Tiles stops with an error on a volume with molecular channels | Before Viking 1.2.155, a channel missing at one of the sections stopped the export. | Use Viking Test 1.2.155 or later; the signed Viking has the fix from its next release ([Viking versions](install-viking.md#viking-versions)). |

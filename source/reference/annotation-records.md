@@ -153,5 +153,4 @@ and in which direction, is in [Structure types and links](structure-types-and-li
 `xy` and `z` are the volume's scale (nm per pixel, nm per section) from `https://websvc.codepharm.net/<volume>/OData/Scale()`.
 For the curve types, `Area` and `Radius` come from the control points, not the smoothed curve.
 
-The Viking source fixes the `Volume` unit (DBVersion 105 makes it nm³). Until that version is deployed to a volume's
-database, keep the correction above.
+A volume database at DBVersion 105 or later stores `Volume` in nm³; there, skip the correction above.

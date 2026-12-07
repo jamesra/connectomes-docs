@@ -55,8 +55,7 @@ While Pen Mode is on, a left-drag with the mouse draws a pen stroke, and the con
 3. Draw a closed loop around the cell, on empty image: end the stroke across its own start so that it crosses
    itself.
 4. Release. Choice buttons appear in a column on the right, one per favorite type, plus **Linked location** when
-   the stroke crosses the arrow of a location on the adjacent section (from Viking 1.2.157, [not yet released](install-viking.md#viking-versions), a circle's or an
-   outline's; before, an outline's only). See "Continue onto the next section" in
+   the stroke crosses the arrow of a location on the adjacent section (a circle's or an outline's). See "Continue onto the next section" in
    [Trace a cell and its connections](trace-a-cell-and-its-connections.md).
 5. Click the button of the type. To leave without saving, press **Esc** or click the red **X**.
 
@@ -151,7 +150,7 @@ colour, with a gray eye, a green check and a red X inside it. The recording save
    - On a circle: right double-click it, then **Change Shape > Segment to Polygon...**. The circle is the starting paint.
    - On a proposal: right double-click its outline, then **Paint mask**.
    - For a new structure: select its type in the Structure Types panel, then press **Tab** over the viewer.
-2. Left-drag over the cell to paint it (blue from Viking 1.2.157; green before).
+2. Left-drag over the cell to paint it (blue).
 3. **Shift**+left-drag to paint what is not the cell (red). **Shift**+left-drag that starts on paint erases.
    **Shift**+wheel changes the brush size.
 4. Stop. A third of a second after you release, the paint is sent, and the outline that comes back is shown.
@@ -267,16 +266,13 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 | --- | --- | --- |
 | `*` does not switch Pen Mode. | The `*` key is the one on the numeric keypad, or **Shift+8**. | Use either key, or click **Pen On/Off** on the status bar. |
 | The pen's choice buttons are hard to press over a polygon; another choice is picked. | Before Viking 1.2.155 the polygon's preview under a button could take the click. | Update Viking. Meanwhile clear **Annotation > Show Pen Action Buttons** and click the shape preview, or **Esc** and draw again. |
-| Accepting a proposal needs a precise click on its thin outline. | The outline is one line wide. | Use the green check button (click, then **?**), or right double-click the circle and choose **Accept segmentation** (Viking 1.2.151 and later). |
+| Accepting a proposal needs a precise click on its thin outline. | The outline is one line wide. | Use the green check button (click, then **?**), or right double-click the circle and choose **Accept segmentation**. |
 | The check does nothing on the first click. | Each button needs two clicks, so a stray click does not accept. | Click once, wait for **?**, click **?** within 2 seconds. |
 | The proposal's buttons are missing. | Buttons fade out when they would be too small to hit at this zoom. | Zoom in, or right double-click the circle and choose **Accept segmentation**. |
 | No proposals appear; the status bar shows **AutoPoly Zoom**. | Automatic proposals run only up to **Max Auto-Segment Downsample** (default 2). The status bar's **Magnification** shows the current {term}`downsample`; larger means zoomed out further. | Zoom in until **Magnification** is at or below the limit. Raise the limit (up to 6) in **Edit > Annotation Preferences > Segmentation** only for very large cells. |
 | No proposals appear for some circles. | The circle is partly off screen, too near the edge, smaller than **Auto Polygonize Min Size**, or belongs to a child structure. | Centre the circle in the view. Child structures keep their circles. |
 | `Segment skipped: zoom in (max downsample …).` on the status bar | The paintbrush request was made zoomed out past the limit. | Zoom in and paint again. |
 | `No segmentation service is selected.` after **Tab** | No segmentation service is chosen. | Click **Seg Off** on the status bar and choose a service. |
-| Resegment turns the polygon yellow and nothing shows it is working. | Viking older than 1.2.151. | Update Viking: the mask is teal, and **Seg Busy** shows while the server works. |
-| Foreground points placed with **Segment** (green before Viking 1.2.157) were dropped from the outline. | Older versions dropped them while simplifying or clipping. The point-placing **Segment** tool is now replaced by the paintbrush. | Update Viking; paint over the parts that must be inside the cell. |
-| Circles of child structures were turned into polygons. | Viking older than 1.2.137 proposed outlines for every circle. | Update Viking; automatic proposals are made only for cells. |
 | **Simplify Shape** does nothing the second time. | It uses the same threshold each time. | Raise **Pen Simplify Threshold** and choose **Simplify Shape** again. |
 | Control points cannot be dragged. | Pen Mode hides them. | Turn Pen Mode off, or clear **Hide polygon points in pen mode**. |
 | An area is drawn as a checkerboard of two colours. | Two cells' outlines overlap there. | Right double-click it and choose **Give overlap to** one of the two cells. **Ctrl+Z** undoes it. |
@@ -285,7 +281,7 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 
 On one section, an area should belong to one cell only. Viking clips segmentation proposals against the outlines of
 other cells already saved on that section; existing outlines win. It keeps an overlap only where clipping would cut
-off a foreground point you placed inside the cell (blue from Viking 1.2.157; green before). Outlines drawn with
+off a foreground point you placed inside the cell (blue). Outlines drawn with
 the pen are not clipped.
 
 Where two cells' outlines overlap, Viking shades the area as a checkerboard of both cells' colours; right

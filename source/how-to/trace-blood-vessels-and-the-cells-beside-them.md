@@ -115,7 +115,7 @@ Only if your volume traces them (step 1):
    ([Place a structure type that has no key](place-a-structure-type-that-has-no-key.md)). Whether it is linked, and
    in which direction, follows the type's notes and the volume's link rules
    ([Structure types and links](../reference/structure-types-and-links.md)).
-3. If the contact child went on the wrong parent, from Viking 1.2.157 right double-click it and choose
+3. If the contact child went on the wrong parent, right double-click it and choose
    **Change Parent...** ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)).
 
 ## 7. Measure a vessel

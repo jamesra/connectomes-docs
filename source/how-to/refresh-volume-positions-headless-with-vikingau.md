@@ -44,9 +44,9 @@ Try them on one section first and run the frame check before the whole volume.
   checks this. RC1 does not qualify today: its VikingXML points at the WCF annotation service, so for RC1 use the
   menu in Viking, or the `Net4.8` VikingAU below.
 
-**A WCF volume such as RC1:** the `VikingAU` on the `Net4.8` branch talks to the WCF annotation service, and from
-commit 0080cf71f it loads the volume's sections, so it can refresh such a volume headless. Build `Clients/VikingAU`
-from a `Net4.8` checkout at or after that commit; older builds find no section and change nothing. It has no verbs
+**A WCF volume such as RC1:** the `VikingAU` on the `Net4.8` branch talks to the WCF annotation service and loads the
+volume's sections, so it can refresh such a volume headless. Build `Clients/VikingAU` from a current `Net4.8`
+checkout. It has no verbs
 (run it without `update-positions`) and signs in with `-u` and the password at the annotation server
 ([VikingAU commands and options](../reference/vikingau-commands-and-options.md), "Which build"). This has not been tested yet: start with one
 section (step 4) and the frame check.
@@ -122,11 +122,9 @@ Then check that section (step 6) before you go on.
 
 ## 5. Refresh the rest (writes)
 
-`-s` takes sections and ranges, comma-separated (`-s 120`, `-s 100-180`, `-s 1-100,250`). Builds before `dev`
-commit 6ced64741 (`Net4.8` 0080cf71f) cut a list to its first range without a warning. From `dev` commit 158f4eb3c
-(`Net4.8` bb073a727) a chunk that is not a number or range stops the run before any section is processed; older
-builds skipped it, and processed every section when no chunk was readable, so check the `-s` text before running
-one of those ({ref}`details <vikingau-update-positions>`). For example:
+`-s` takes sections and ranges, comma-separated (`-s 120`, `-s 100-180`, `-s 1-100,250`). A chunk that is
+not a number or range stops the run before any section is processed
+({ref}`details <vikingau-update-positions>`). For example:
 
 ```powershell
 & $au update-positions -v <VikingXML address> -u <user> -s 100-180 *>&1 | Tee-Object update-positions-100-180.log
@@ -139,17 +137,14 @@ times out.
 Never pass `-m` (`--translate`) here. It moves the locations of the listed sections by an offset and saves new
 mosaic shapes: the annotations change place on the tissue.
 
-When the runs are done, remove the password from the session: `Remove-Item Env:VIKING_PASSWORD`. VikingAU built
-before `dev` commit df8513153 (`Net4.8` 6aa350c2f) reads only `-p`; with such a build, rebuild (step 1) rather than
-put the password on the command line.
+When the runs are done, remove the password from the session: `Remove-Item Env:VIKING_PASSWORD`.
 
 (vikingau-read-the-log)=
 
 ### Read the log
 
-The run exits with code 2 when a section's save failed or a location was not saved (`dev` commit 6ced64741,
-`Net4.8` 0080cf71f; older builds exit 0). `Could not map` and `invalid` lines count from `dev` commit 158f4eb3c
-(`Net4.8` bb073a727). The code says only that something failed, so search the log for what:
+The run exits with code 2 when a section's save failed or a location was not saved, including
+`Could not map` and `invalid` lines. The code says only that something failed, so search the log for what:
 
 ```powershell
 Select-String -Path update-positions-*.log -Pattern 'Failed to apply|could not be updated|Could not map|invalid|Unable to repair|Repaired Type|faulted'
@@ -185,10 +180,10 @@ number was in a range you ran and that its log line is there.
 | `Authentication failed: Review rights are required on the volume. User has: ...` | The account can read but not review this volume. | Ask the volume's administrator ([Manage users and permissions](manage-users-and-permissions.md)). |
 | `Authentication failed: User does not have permissions in volume` | The account has no rights on this volume. | As above. |
 | `Could not determine Identity API URL from volume XML or --identity-server-url` | The VikingXML names no Identity server. | Pass `--identity-server-url <Identity address>`. |
-| `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be asked for it.` and exit code 1 (older builds: the same text after `ArgumentException:`, with a stack trace) | `VIKING_PASSWORD` is not set in this session and VikingAU has no console to ask on (a scheduled task, redirected input). | Set `VIKING_PASSWORD` (step 4) in the same session or task, then run again. |
+| `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be asked for it.` and exit code 1 | `VIKING_PASSWORD` is not set in this session and VikingAU has no console to ask on (a scheduled task, redirected input). | Set `VIKING_PASSWORD` (step 4) in the same session or task, then run again. |
 | `Error: Invalid Identity Server URL: ...` | `--identity-server-url` is not an absolute address. | Give it with `https://`. |
 | `No mapping found for section <n>` and the run stops | The default group has no transform for that section, or its `.stos` did not load. | Leave that section out of `-s`; check the section in Viking and the `.stos` beside the VikingXML. |
-| No `Loaded <n> sections.` line and no `Section` lines | A `Net4.8` VikingAU from before commit 0080cf71f was used. | Build from `dev` (step 1), or from `Net4.8` at or after that commit for a WCF volume. |
+| No `Loaded <n> sections.` line and no `Section` lines | An old `Net4.8` VikingAU was used. | Build from `dev` (step 1), or from a current `Net4.8` for a WCF volume. |
 | `Loaded <n> sections.` but no `Section` lines | `-s` named sections the volume does not have. | Check the numbers. |
 | `ERROR: Unable to parse command line arguments.` | A misspelt option, or `-v` missing. | `update-positions --help`. |
 | `ArgumentException: -s: "<chunk>" is not a section number or range (example: -s 1-100,250)` and the run stops | A `-s` chunk is neither a number nor a range, for example `-s 120a`. Nothing was saved. | Fix the `-s` text: numbers and ranges separated by commas. |

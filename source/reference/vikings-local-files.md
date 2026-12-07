@@ -37,7 +37,7 @@ work. The local files are downloads Viking keeps to be fast, your own view setti
 | Folder | Holds |
 |---|---|
 | `%LOCALAPPDATA%\Viking\` | The installed program **and** Viking's data (image cache, preferences, logs) |
-| `%APPDATA%\Viking\` | From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)): what you made yourself, bookmarks, per-section settings and contrast ([Your own files](#your-own-files)) |
+| `%APPDATA%\Viking\` | What you made yourself: bookmarks, per-section settings and contrast ([Your own files](#your-own-files)) |
 | `%LOCALAPPDATA%\VikingTest\` | The program only, when Viking Test is installed. Viking Test keeps its data in the two `Viking\` folders above, shared with Viking |
 | `%TEMP%\` | Short-lived diagnostic files |
 
@@ -58,8 +58,8 @@ Viking, uninstall it from Windows **Settings → Apps**.
 | `velopack.log` | The installer's and updater's log | Yes |
 
 The cache, preferences and logs below sit inside this folder, so uninstalling Viking probably deletes them too (not
-tested). Before Viking 1.2.157 your bookmarks, section settings and `CrushContrast.xml` were here as well; from 1.2.157
-they are in `%APPDATA%\Viking\`, outside the install folder ([Your own files](#your-own-files)). To keep your
+tested). Your bookmarks, section settings and contrast are in `%APPDATA%\Viking\`, outside the install folder
+([Your own files](#your-own-files)). To keep your
 preferences too, export them first: [Move your Viking bookmarks and settings to a new computer](../how-to/move-viking-to-a-new-computer.md).
 
 ## Settings and preferences
@@ -67,7 +67,6 @@ preferences too, export them first: [Move your Viking bookmarks and settings to 
 | In `%LOCALAPPDATA%\Viking\` | Holds | Safe to delete? |
 |---|---|---|
 | `Viking.exe_Url_<code>\<version>\user.config` | Your preferences: everything in [Viewer and Annotation Preferences](viewer-and-annotation-preferences.md), the volume addresses you opened, the sign-in server. One folder per installed version; a new version copies the newest settings forward on first start | Old version folders: yes. All of them: only to reset every preference to its default |
-| `CrushContrast.xml` | Before Viking 1.2.157 only: contrast from **Section → Contrast...**. From 1.2.157 it is in `%APPDATA%\Viking\` ([Your own files](#your-own-files)) | Only to reset contrast for every volume |
 | `Viking\<version>\ChangelogShown` | Marks that the change log was shown for that version | Yes; the change log opens again once |
 
 A remembered sign-in is not a file here: it is in Windows Credential Manager as `Viking_UserCredentials`
@@ -77,20 +76,21 @@ Viking also registers `viking://` links for your Windows user ([Share a location
 (your-own-files)=
 ## Your own files: bookmarks, section settings, contrast
 
-What you made yourself and nobody else has: no server keeps a copy. Where they are depends on the Viking version.
+What you made yourself and nobody else has: no server keeps a copy.
 
-| What | From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)) | Before 1.2.157 | Safe to delete? |
-|---|---|---|---|
-| Your bookmarks ([Bookmarks and measuring](../how-to/bookmarks-and-measuring.md)): `Bookmarks.xml`, and `BookmarksUndo01.xml` for **Undo Bookmark Change** | `%APPDATA%\Viking\Volumes\<volume>\Bookmarks\` | `%LOCALAPPDATA%\Viking\Cache\<volume>\Bookmarks\` | **No**: only on this computer. To keep a copy, export them (**Export → XML...**) |
-| Per-section channel sets and reference sections ([Make one section look different](../how-to/make-one-section-look-different.md)) | `%APPDATA%\Viking\Volumes\<volume>\section-references.json` | `%LOCALAPPDATA%\Viking\Cache\<volume>\section-references.json` | **No**: only on this computer |
-| Contrast from **Section → Contrast...** ([View the molecular channels](../how-to/view-molecular-channels.md)), all volumes | `%APPDATA%\Viking\CrushContrast.xml` | `%LOCALAPPDATA%\Viking\CrushContrast.xml` | Only to reset contrast for every volume |
+| What | Where | Safe to delete? |
+|---|---|---|
+| Your bookmarks ([Bookmarks and measuring](../how-to/bookmarks-and-measuring.md)): `Bookmarks.xml`, and `BookmarksUndo01.xml` for **Undo Bookmark Change** | `%APPDATA%\Viking\Volumes\<volume>\Bookmarks\` | **No**: only on this computer. To keep a copy, export them (**Export → XML...**) |
+| Per-section channel sets and reference sections ([Make one section look different](../how-to/make-one-section-look-different.md)) | `%APPDATA%\Viking\Volumes\<volume>\section-references.json` | **No**: only on this computer |
+| Contrast from **Section → Contrast...** ([View the molecular channels](../how-to/view-molecular-channels.md)), all volumes | `%APPDATA%\Viking\CrushContrast.xml` | Only to reset contrast for every volume |
 
-`<volume>` is the volume's name, for example `RC1`. From 1.2.157 clearing the image cache, cache trimming and
+`<volume>` is the volume's name, for example `RC1`. Clearing the image cache, cache trimming and
 uninstalling Viking do not touch these files. **File → Export settings...** copies all of them, with your preferences,
 into one `.zip` ([Move your Viking bookmarks and settings to a new computer](../how-to/move-viking-to-a-new-computer.md)).
 
-**The move from the old place.** The first time Viking 1.2.157 or later starts, it moves the files from the old place
-to the new one, before it opens a volume. For each file:
+**Files at the old place.** Viking 1.2.156 and earlier kept these files in `%LOCALAPPDATA%\Viking\Cache\<volume>\`
+and `%LOCALAPPDATA%\Viking\CrushContrast.xml`. At start, before it opens a volume, Viking moves any it finds there to
+the new place. For each file:
 
 - Nothing at the new place yet: the file is moved.
 - The old file is newer than the one at the new place: it replaces it.
@@ -110,33 +110,28 @@ Each step is written to the session log (see Logs, below) in lines containing `U
 | `<section>_<mosaic>.cache` | Each section's mosaic transform, as downloaded | Yes; Viking checks it against the server and downloads again |
 | `<name> <transform>_stos.cache` | Each section's transform into the volume | Yes; rebuilt on the next open |
 | `Stos\`, `StosZip\<StosGroup>\` | Downloaded registration (`.stos`) files and Viking's compiled copies | Yes; downloaded again (opening the volume is slower once) |
-| `WebAnnotation\UserSettings.xml` | The volume's list of annotation actions (which structure type each create command makes), downloaded from the volume | Yes. From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)) it is downloaded again when you open the volume, whether the volume names its file or uses the fallback file (RC1 today). Before 1.2.157 that holds only if the volume names its file; the fallback file is not downloaded again while the `WebAnnotation` folder exists: delete the whole folder ([How a volume's UserSettings.xml is served](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md)) |
-| `Bookmarks\`, `section-references.json` | Before Viking 1.2.157 only: your bookmarks and section settings. From 1.2.157 they are moved out ([Your own files](#your-own-files)) | **No**, on a version before 1.2.157 |
+| `WebAnnotation\UserSettings.xml` | The volume's list of annotation actions (which structure type each create command makes), downloaded from the volume | Yes. It is downloaded again when you open the volume, whether the volume names its file or uses the fallback file (RC1 today) ([How a volume's UserSettings.xml is served](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md)) |
+| `Bookmarks\`, `section-references.json` | Your bookmarks and section settings, left by an older Viking until Viking moves them ([Your own files](#your-own-files)) | **No** |
 
 To free space, clear the image cache of volumes you no longer open, or delete their whole `Cache\<volume>\` folder.
 Close Viking first; with Viking closed this is safe, and Viking creates the folder again the next time you open the
-volume. Before Viking 1.2.157, deleting the folder also deletes that volume's bookmarks and section settings.
+volume.
 
 ### Automatic trimming
 
 Viking trims a volume's tile cache by itself when it grows past about 1 GB, deleting the tiles used longest ago.
-
-- **From Viking 1.2.157** ([not yet released](../how-to/install-viking.md#viking-versions)) trimming only deletes
-  files in `Textures\`.
-- **Before Viking 1.2.157** trimming could delete the least recently used files anywhere in `Cache\<volume>\`,
-  including `Bookmarks\`, `section-references.json` and `WebAnnotation\UserSettings.xml`. If bookmarks or section
-  settings vanished on an older version, this is the likely cause. Update Viking, and keep a copy of `Bookmarks\`.
+Trimming only deletes files in `Textures\`.
 
 ## Logs
 
-`%LOCALAPPDATA%\Viking\Logs\`, one file per session. From Viking 1.2.157 Viking keeps the newest 50 and deletes older
-ones (never the log of another Viking that is still running); before 1.2.157 they were never deleted. All safe to
+`%LOCALAPPDATA%\Viking\Logs\`, one file per session. Viking keeps the newest 50 and deletes older ones (never the
+log of another Viking that is still running). All safe to
 delete while Viking is closed. Send the newest when you report a problem
 ([Connect to a volume](../how-to/connect-to-a-volume.md), "Reporting a problem").
 
 | File | Written | Kept |
 |---|---|---|
-| `<MM.dd.yyyy HH.mm.ss>.log` | One per Viking session | From 1.2.157 the newest 50 are kept; before that, never removed |
+| `<MM.dd.yyyy HH.mm.ss>.log` | One per Viking session | Newest 50 |
 | `exit-stall-<date>-<process>.dmp` | When Viking hangs while closing: a memory dump for the developers | Only the newest |
 | `gpu-device-removed-<date>.log` | When the graphics driver resets under Viking | Never removed |
 | `hang-<date>.txt` | Developer (Debug) builds only, when the window freezes | Newest 50 |
@@ -156,9 +151,7 @@ In `%TEMP%\`, all safe to delete while Viking is closed:
 
 | What you see | Cause | What to do |
 |---|---|---|
-| Bookmarks or per-section settings gone after a long session, on a version before 1.2.157 | Old cache trimming deleted them | Update Viking; restore from a copy if you have one |
 | Session log line `User data: kept <old file>; <new file> is newer and differs` | Both places held a different copy, and the one at the new place is newer, so Viking kept it and left the old one | Nothing, if your bookmarks look right. To use the old copy instead, close Viking and copy the old file over the new one (or import its bookmarks with **Import into**, [Share a location](../how-to/share-a-location.md)); then delete the old file |
 | Session log line `User data: could not move the user files to ...` | A file was locked or not writable | Close every Viking window and start Viking again |
-| Tiles look old after a rebuild | Cached tiles (1.2.152 never rechecks them; from 1.2.153 they update in the background) | [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md) |
+| Tiles look old after a rebuild | Cached tiles (Viking 1.2.152 never rechecks them) | [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md) |
 | Preferences back to defaults after an update | The new version found no settings to copy forward | Set them again; keep the old `Viking.exe_Url_*` folders until the new version has started once |
-| `%LOCALAPPDATA%\Viking\Logs` holds hundreds of files | Viking before 1.2.157 never removes session logs | Delete the old ones, or update Viking |

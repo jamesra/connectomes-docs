@@ -138,15 +138,14 @@ nornir-build SetFilterMaskName "$VOL" -InputFilter Leveled -MaskName Mask
 ```
 
 It sets which filter in the same channel is the tissue mask for the named filter (`MaskName` in its entry). Nornir's
-own filters use `Mask`. From Nornir 1.7.35 it refuses a name the channel has no filter for, changes nothing and
+own filters use `Mask`. It refuses a name the channel has no filter for, changes nothing and
 exits 1: `Mask filter NoSuchMask does not exist in section 695 channel Registered_TEM; MaskName of filter Leveled
 not changed. Filters in that channel: Leveled, Mask, Quantized`.
 
-Nornir 1.7.34 and earlier do not check the name. With `-MaskName NoSuchMask`, the next refine logged
-`<filter>: no Assemble Mask filter; registering with a full-frame mask`: a pair registered then would match the
-resin and blank film around the tissue too. From 1.7.35 that warning reads `Section <n> channel <channel> filter
-<filter>: mask filter <name> does not exist; registering with a full-frame mask (<path>)`. Pairs that already
-existed were not registered again, so a new mask does not reach them until they are re-run
+If a filter's `MaskName` names a filter that does not exist (a hand edit), a refine logs `Section <n> channel
+<channel> filter <filter>: mask filter <name> does not exist; registering with a full-frame mask (<path>)`: a pair
+registered then matches the resin and blank film around the tissue too. After you set the name, pairs that already
+exist are not registered again, so a new mask does not reach them until they are re-run
 ([Remove or re-run one transform or StosGroup](remove-or-re-run-a-transform-or-stosgroup.md)).
 
 ## Troubleshooting
@@ -159,4 +158,4 @@ existed were not registered again, so a new mask does not reach them until they 
 | `Recovered links saved (if found).` but no `Found missing` line | Nothing was missing at that depth; usually `-recurse` was left out. | Run with `-recurse -save`. |
 | `Not moving <folder>: destination <folder> already exists and is not empty` | `RenameFilter` onto an existing name. | Restore the metadata copy (Before you start). |
 | `registering with a full-frame mask` | The filter's `MaskName` names no filter in the channel. | `SetFilterMaskName ... -MaskName Mask`, then re-run the pairs registered since. |
-| `Mask filter <name> does not exist in section <n> channel <channel>; MaskName of filter <filter> not changed` (Nornir 1.7.35 and later) | `SetFilterMaskName -MaskName` names no filter of that channel; the message lists the filters. | Use a name from the list (normally `Mask`). |
+| `Mask filter <name> does not exist in section <n> channel <channel>; MaskName of filter <filter> not changed` | `SetFilterMaskName -MaskName` names no filter of that channel; the message lists the filters. | Use a name from the list (normally `Mask`). |

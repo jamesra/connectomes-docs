@@ -103,8 +103,8 @@ RC2 was built on the lab's build host with the volume on the NAS. First full run
 
 Build two or three sections first, then read what each stage cost. Every pipeline run appends a record to
 `StageTimings.json` in the volume folder: the pipeline name, a UTC time, and the seconds per stage, with the section
-or pair it ran on. `Timing.txt` beside it has an entry per pipeline run, crashed runs included: from Nornir 1.7.36 one tab-separated
-line each (in 1.7.35 and earlier the entries run together without line breaks).
+or pair it ran on. `Timing.txt` beside it has an entry per pipeline run, crashed runs included: one tab-separated
+line each.
 
 % check: skip needs a built volume folder
 ```python

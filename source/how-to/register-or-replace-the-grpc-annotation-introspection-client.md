@@ -45,9 +45,9 @@ with the secret of Identity's own `api` client:
 | `VIKING_IDENTITY_URL` | The issuer that signs Viking's tokens | The address of that Identity |
 
 So "registering" means copying one value; "replacing" means changing Identity's API secret and copying it again.
-The management site has no page for this pair. Viking examples before `dev` 40f6e6bb said to register the pair there
-and to generate the secret with `stack secrets new viking-annotation`; `stack.ps1` still offers that command, but the
-value it makes is random and Identity does not know it, so introspection fails.
+The management site has no page for this pair. Don't generate the secret with `stack secrets new viking-annotation`:
+`stack.ps1` offers that command, but the value it makes is random and Identity does not know it, so introspection
+fails.
 
 The {term}`test stack` is different: its own throwaway Identity has a `grpc-annotation` client with a fixed test
 secret ([Run the servers locally](run-the-servers-locally.md)). Nothing on this page applies to it.

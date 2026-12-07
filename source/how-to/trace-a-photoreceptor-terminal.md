@@ -135,7 +135,7 @@ each partner, and a {term}`structure link` from the ribbon to each. That is the 
 
 ## 6. Fix a mistake
 
-1. **A half on the wrong partner:** from Viking 1.2.157 right double-click it and choose **Change Parent...**
+1. **A half on the wrong partner:** right double-click it and choose **Change Parent...**
    ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)).
 2. **A location that must go:** right double-click it and choose **Delete**. Deleting removes the location's links,
    and Viking does not link its neighbours to each other, so link the locations on either side by hand.

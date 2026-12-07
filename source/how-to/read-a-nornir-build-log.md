@@ -30,9 +30,8 @@ The meaning of each warning and error, with what to do, is in
 
 ## 1. Keep the console output
 
-From Nornir 1.7.36 a run that crashes logs its Python traceback (step 5). Nornir 1.7.35 and earlier print it to the
-terminal only, not to any log file. Either way, save the terminal output of every long run with `tee`; it also holds
-the progress lines. In the build appliance shell:
+A run that crashes logs its Python traceback (step 5). Still, save the terminal output of every long run with `tee`;
+it also holds the progress lines. In the build appliance shell:
 
 ```bash
 TEMBuild /storage4/Volumes/MyVolume 2>&1 | tee /var/log/nornir/MyVolume-TEMBuild-$(date +%Y%m%d-%H%M%S).log
@@ -49,11 +48,11 @@ the Nornir images). A TEM script is one process, so one session covers all the p
 | File | Holds |
 |---|---|
 | `<volume>/logs/log-<session>.txt` | Everything the main process logs. Without `-debug`: warnings and errors only. With `-debug`: everything, down to debug lines. The TEM scripts always pass `-debug`. |
-| `<volume>/logs/log-<session>-Errors.txt` | Errors only. Empty for a clean run. From Nornir 1.7.36 it also holds a crash's traceback. |
-| `$NORNIR_LOG_ROOT/<YYYY-MM-DD>/nornir-session-<session>.log` | From Nornir 1.7.36: the main process's lines and those logged inside pool worker processes. In 1.7.35 and earlier only the worker lines; often empty. `NORNIR_LOG_ROOT` is `/var/log/nornir` in the appliance and `/workspace/.nornir-logs` in the programmer shell. |
-| `$NORNIR_LOG_ROOT/<YYYY-MM-DD>/nornir-session-<session>-errors.log` | From Nornir 1.7.36: warnings and errors only. In 1.7.35 and earlier a copy of the file above. |
+| `<volume>/logs/log-<session>-Errors.txt` | Errors only. Empty for a clean run. It also holds a crash's traceback. |
+| `$NORNIR_LOG_ROOT/<YYYY-MM-DD>/nornir-session-<session>.log` | The main process's lines and those logged inside pool worker processes. `NORNIR_LOG_ROOT` is `/var/log/nornir` in the appliance and `/workspace/.nornir-logs` in the programmer shell. |
+| `$NORNIR_LOG_ROOT/<YYYY-MM-DD>/nornir-session-<session>-errors.log` | Warnings and errors only. |
 | Your `tee` file (step 1) | Everything above, the progress lines, and the traceback of a crash. |
-| `<volume>/Timing.txt` | One line per pipeline run: date, time, name and run time, also for a run that crashed. In 1.7.35 and earlier the runs are not separated by newlines and run together. |
+| `<volume>/Timing.txt` | One line per pipeline run: date, time, name and run time, also for a run that crashed. |
 | `<volume>/StageTimings.json` | Seconds per stage and section ([Volume disk space and run time](../reference/volume-disk-space-and-run-time.md)). |
 
 List a volume's sessions, newest first:
@@ -67,7 +66,7 @@ If `NORNIR_LOG_ROOT` is not set, worker lines go to the console only, and the lo
 
 ## 3. Check how the run ended
 
-1. Look for a traceback in your `tee` file (from Nornir 1.7.36 also in the errors file). If there is one, the run
+1. Look for a traceback in your `tee` file or the errors file. If there is one, the run
    stopped there: step 5.
 
    ```bash
@@ -137,10 +136,9 @@ grep -vE ' - XElementWrapper - |nornir_buildmanager.metadata.shadow_write|nornir
 A crash has three parts, in this order:
 
 1. In the main log and the errors file: the error the code logged before it gave up, if any.
-2. The traceback, ending in the exception. From Nornir 1.7.36 it is also logged, at `ERROR`, in the main log, the
-   errors file and (with `NORNIR_LOG_ROOT`) the session log, after the line
-   `ERROR - nornir_buildmanager.build - nornir-build stopped on an uncaught exception`. In 1.7.35 and earlier it is in
-   the console only.
+2. The traceback, ending in the exception. It is on the console and logged, at `ERROR`, in the main log, the errors
+   file and (with `NORNIR_LOG_ROOT`) the session log, after the line
+   `ERROR - nornir_buildmanager.build - nornir-build stopped on an uncaught exception`.
 3. In the volume: the pipeline that crashed has no entry in `StageTimings.json`. `Timing.txt` still gets a line
    for it, so it is no proof that a pipeline finished.
 
@@ -152,7 +150,7 @@ ERROR - nornir_imageregistration.files.mosaicfile.Load - Error in /data/volume/T
 garbage
 ```
 
-The console (and, from 1.7.36, the log files) showed the rest, ending in:
+The console and the log files showed the rest, ending in:
 
 ```text
   File "/opt/nornir/nornir-buildmanager/nornir_buildmanager/pipelinemanager.py", line 934, in ProcessSelectNode
@@ -177,8 +175,6 @@ To go further, re-run the step under a debugger: [Debug and profile Nornir Pytho
 |---|---|---|
 | No `logs` folder in the volume | The run had no volume path (`nornir-build help`, a typo before the path). | Check the command line. |
 | The main log has only `WARNING` lines and the command line | The run was without `-debug`. | Normal. Add `-debug` for the full log. |
-| The run stopped but no file has a traceback | Nornir 1.7.35 or earlier: the traceback went to the terminal. | Step 1, next time, or Nornir 1.7.36. On the appliance, a run started with `docker exec` is not in `stack.ps1 nornir-build logs` either. |
-| The logs are not in `<volume>/logs` but under `$TESTOUTPUTPATH` or the temp folder | Nornir 1.7.35 or earlier, run with a relative volume path. | Give the volume as an absolute path, or use Nornir 1.7.36. |
 | `Multiprocess file logging disabled because NORNIR_LOG_ROOT is not set` | Started outside the appliance and the programmer shell (for example `docker run` of `nornir:prod`). | Lines from pool workers are on the console only; keep the `tee` file, or pass `-e NORNIR_LOG_ROOT=<folder>`. |
 | Several sessions for one TEM script run | Each `nornir-build` process is a session; `TEMBuild-import` runs two. | Read them in time order. |
 

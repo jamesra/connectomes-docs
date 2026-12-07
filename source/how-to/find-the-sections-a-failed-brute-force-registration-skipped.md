@@ -38,7 +38,7 @@ grep -nE 'StosBrute (failed|could not|skips)|pair\(s\) skipped|StosBrutePairErro
 |---|---|---|
 | `StosBrute failed for pair 697-696_ctrl-TEM_Blob_map-TEM_Blob.stos: Unable to load image: .../0697/TEM/Mask/Images/064/0697_TEM_Mask.png`, then `StosBrutePairError: StosBrute failed for 1 pair(s): ... 0 pair(s) completed and were saved.` | A pair could not be computed. `TEMAlign` stops with exit 1. Pairs already running finish and are saved; pairs not yet started are not, so they are missing too. | The pairs named, and any not yet computed: step 2 lists them. |
 | `StosBrute could not prepare pair <file>: <reason>` | The pair's inputs could not be read or made, often `no Assemble mask`. Same stop as above. | The pair named, and the pairs after it. |
-| `StosBrute skips <mapped> -> <control> (<filter> -> <filter>): <reason>`, and at the end `<n> of <m> pair(s) skipped` (Nornir 1.7.36) | An input image could not be made, or (reason `... is <w>x<h> pixels, but downsample 64 of the assembled image ... is <w>x<h>: the image was rescaled or replaced outside the pipeline`) it is not the size the section's assembled image gives. The pair is skipped and the others go on; if every pair is skipped the run stops. Nornir 1.7.35 and earlier skip a pair whose image cannot be made without naming it, and register a rescaled image. | The pairs named. |
+| `StosBrute skips <mapped> -> <control> (<filter> -> <filter>): <reason>`, and at the end `<n> of <m> pair(s) skipped` | An input image could not be made, or (reason `... is <w>x<h> pixels, but downsample 64 of the assembled image ... is <w>x<h>: the image was rescaled or replaced outside the pipeline`) it is not the size the section's assembled image gives. The pair is skipped and the others go on; if every pair is skipped the run stops. Nornir 1.7.35 and earlier skip a pair whose image cannot be made without naming it, and register a rescaled image. | The pairs named. |
 | `Sections dropped from registration: no channel matching 'TEM' with a filter matching 'Blob': 697` | The section has no `Blob` images, usually because it has no `Leveled` images. It is left out of the candidate pairs without an error, and the run goes on. | The sections listed. |
 | `StosBrute <pair>: ambiguous pose (weight 2.93 < 3.0); ...` | A result was saved, but no pose clearly beat the others. Not a skip: the pair is in the chain and may be wrong. | The pair named. |
 | `ambiguous pose (weight 0.00 < 3.0)` and, earlier, `angle 0.00, offset (0.0x, 0.0y)` | The search found nothing at all: one image is blank or the two share no tissue. The pair is kept, unrotated. | The pair named. |
@@ -69,7 +69,7 @@ comm -23 all paired | sed 's/^/  /'
 ```
 
 It checks the files, not `ListGroupSectionMappings`: that command lists the metadata entry of a pair whose file is
-gone (from Nornir 1.7.36 it adds `MISSING FILE <path>` to such a row). On the test volume after the failed mask
+gone (it adds `MISSING FILE <path>` to such a row). On the test volume after the failed mask
 (first row of step 1):
 
 ```text
@@ -158,7 +158,7 @@ step 1: it should print `One root: <center>`. Then run step 2 here again: both l
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | `TEMAlign` exits 0, but a section is out of place in the volume | A pair with a low weight, or weight `0.00`, was kept. Not an error. | `grep 'ambiguous pose'` in the output; step 3. |
-| A section is in `FinalStosMap` but the check lists it in no candidate pair | Nornir 1.7.35 and earlier: `SelectBestRegistrationChain` keeps an old row for a section that is no longer a candidate; `SliceToVolume` then stops with `... no transform in Grid16`. From 1.7.36 it removes such rows (`Removed <n> FinalStosMap row(s) whose mapped section is no longer mapped in PotentialRegistrationChain: ...`), except a row whose pair has a locked transform, which stays with a warning. | Build the section's images (step 4), or remove the row: [Edit a StosMap](edit-a-stosmap.md), step 2. |
+| A section is in `FinalStosMap` but the check lists it in no candidate pair | The row's pair has a locked transform: `SelectBestRegistrationChain` removes rows for sections that are no longer candidates (`Removed <n> FinalStosMap row(s) whose mapped section is no longer mapped in PotentialRegistrationChain: ...`), but keeps a locked one with a warning. | Build the section's images (step 4), or remove the row: [Edit a StosMap](edit-a-stosmap.md), step 2. |
 | The check lists every section, and `ListStosMap` says `No stos map found with name PotentialRegistrationChain` | `TEMAlign` has not run on the volume yet. | Nothing to find: run `TEMAlign "$VOL"`. |
 | `StosBrute ...: no Assemble mask` | The section's `Mask` filter at level 64 is missing. | `TEMBuild "$VOL"`; then step 4. |
 | The same pair fails again after a rerun | The file the log names is still unreadable. | Remove it (Nornir makes it again from the section's images), or rebuild the section with `TEMBuild`. |

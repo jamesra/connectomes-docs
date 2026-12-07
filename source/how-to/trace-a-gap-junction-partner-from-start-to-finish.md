@@ -85,8 +85,7 @@ continue it section by section as in
 section of the junction.
 
 The parent click decides which cell the half belongs to. A half on the wrong cell is moved with **Change Parent...**
-(right double-click the line; Viking 1.2.157, [not yet released](install-viking.md#viking-versions)) or deleted and placed again
-([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Fix mistakes").
+(right double-click the line; [Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Fix mistakes").
 
 ## 5. Link the two halves once
 
@@ -96,8 +95,8 @@ The parent click decides which cell the half belongs to. A half on the wrong cel
 3. Check it: right double-click the link. **Bidirectional** is checked and there is no **Flip Direction**. If
    **Flip Direction** is there, the link is one-way: click **Bidirectional**.
 
-One structure link joins the two halves on every section. Don't link them again on other sections: from Viking 1.2.157 it answers
-`Cannot link: these structures are already linked` (before, the line stays white and nothing is said).
+One structure link joins the two halves on every section. Don't link them again on other sections: Viking answers
+`Cannot link: these structures are already linked`.
 
 ## 6. Mark the adherens junctions beside it
 
@@ -135,10 +134,10 @@ linked one way and every link with both halves on one cell.
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| `Cannot be the parent: {reason}` on the red "Select Parent Structure" line (Viking 1.2.157 and later) | You clicked the other half or another child structure. | Click the cell's circle or outline. |
-| `Cannot link: these structures are already linked` beside a red line (Viking 1.2.157 and later) | The halves are linked already, perhaps one way. | Right double-click the link and check **Bidirectional**. |
+| `Cannot be the parent: {reason}` on the red "Select Parent Structure" line | You clicked the other half or another child structure. | Click the cell's circle or outline. |
+| `Cannot link: these structures are already linked` beside a red line | The halves are linked already, perhaps one way. | Right double-click the link and check **Bidirectional**. |
 | The link's menu shows **Flip Direction** | The link is one-way, often from older tracing. | Click **Bidirectional**. |
-| **Link refused**: `No link was made: {reason}.` (Viking 1.2.157 and later) | Often one half has the wrong parent, so both halves are on one cell. | Read the reason; see [Refusals](../reference/structure-types-and-links.md#refusals). |
+| **Link refused**: `No link was made: {reason}.` | Often one half has the wrong parent, so both halves are on one cell. | Read the reason; see [Refusals](../reference/structure-types-and-links.md#refusals). |
 | **Enter** continued your cell's half when you meant the partner's | **Enter** continues the location you placed last. | Right double-click the wrong line, **Delete**; drag from the partner half's arrow circle instead. |
 | The script prints `none on [...]` for one half | That half has no line on those sections. | Go to each listed section and add the line, or check for damage ([Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md)). |
 

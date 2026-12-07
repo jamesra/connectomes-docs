@@ -18,8 +18,8 @@ above, so that `Assemble` and registration see the whole section.
 Each section's tile pyramid (`TEM/<section>/TEM/<filter>/TilePyramid/`) holds the imported tiles in level `001` and
 shrunk copies of them in `004`, `016` and `032`. `Prune` and `Mosaic` read level 4; `Assemble` reads levels 16 and
 32 to make the section images that registration, the reports and the registered volume are built from; the
-`Mosaic.VikingXML` names every level. A level with a hole is a square of the section without tissue. From Nornir
-1.7.38, `Assemble` stops at such a tile instead of drawing the hole, so no wrong image reaches the volume, but the
+`Mosaic.VikingXML` names every level. A level with a hole is a square of the section without tissue. `Assemble`
+stops at such a tile instead of drawing the hole, so no wrong image reaches the volume, but the
 build cannot go on until the level is whole.
 
 How it happens:
@@ -28,7 +28,7 @@ How it happens:
   `Unable to read tile <path>: image file is truncated`.
 - `BuildTilePyramids` finds that a level-16 tile is damaged while it shrinks it to level 32, deletes it and stops
   (`Suspected bad input file to pyramid, deleting the source image`). The next `TEMBuild` makes the level-16 tile
-  again but not the level-32 tile built from it (Nornir 1.7.38, tested; reported). In the test, the next `TEMAlign`
+  again but not the level-32 tile built from it (tested). In the test, the next `TEMAlign`
   made it when it read level 32; until then the level has a hole.
 
 A missing or damaged tile in level `001` is a different problem: those are the imported tiles, and nothing in the

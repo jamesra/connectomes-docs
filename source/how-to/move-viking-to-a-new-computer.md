@@ -27,7 +27,7 @@ Your annotations need no copying: they are on the volume's server. What lives on
 | Contrast of crushed channels | `CrushContrast.xml` | Contrast goes back to Auto |
 | Preferences, volume addresses, segmentation service, favourite structures | `user.config` | Every [preference](../reference/viewer-and-annotation-preferences.md) goes back to its default |
 
-Where each file is, and where it was before Viking 1.2.157:
+Where each file is:
 [Viking's local files](../reference/vikings-local-files.md#your-own-files).
 
 The image cache is left behind; Viking downloads tiles again as you look at them. Your sign-in is not moved: it is in
@@ -35,11 +35,11 @@ Windows Credential Manager, and you sign in again on the new computer.
 
 Choose the way by the Viking version on the old computer (it is in the Viking window title):
 
-- **1.2.157 or later** ([not yet released](install-viking.md#viking-versions)): use the File menu, next section.
+- **1.2.157 or later**: use the File menu, next section.
 - **Before 1.2.157**: update Viking first if you can, then use the File menu. Otherwise copy the files with
   PowerShell ([Before Viking 1.2.157](#before-viking-1-2-157)).
 
-## From Viking 1.2.157: Export and Import settings
+## Export and Import settings (Viking 1.2.157 or later)
 
 **File → Export settings...** saves your preferences, bookmarks, per-section settings and contrast in one `.zip`.
 **File → Import settings...** loads that file on another computer. Annotation hotkeys are not in it: Viking downloads
@@ -72,8 +72,7 @@ older version.
 (before-viking-1-2-157)=
 ## Before Viking 1.2.157: copy the files by hand
 
-These commands use the folders of Viking before 1.2.157. From 1.2.157 the bookmarks, section settings and contrast are
-elsewhere ([Your own files](../reference/vikings-local-files.md#your-own-files)), so use the File menu instead.
+These commands use the folders of Viking before 1.2.157; on 1.2.157 or later use the File menu instead.
 
 ### On the old computer
 
@@ -150,4 +149,4 @@ once per volume.
 | `Cannot find path 'C:\Users\<you>\AppData\Local\Viking\Cache' because it does not exist.` on the old computer | Viking never opened a volume there, so there are no bookmarks to copy | Nothing to move but preferences; the rest of the commands still ran |
 | Preferences are back to their defaults after the move | Viking was open while you copied, and saved over the file when it closed | Close Viking and run step 3 again |
 | No bookmarks for a volume | The volume's name differs on the two computers (the folder name under `Cache\` is the volume's name) | Copy the old folder's `Bookmarks\` into the new folder by hand, or import the XML export |
-| Bookmarks vanished on the old computer before you moved | Viking before 1.2.157 ([not yet released](install-viking.md#viking-versions)) could delete them when it trimmed its cache | See [Viking's local files](../reference/vikings-local-files.md), "Automatic trimming" |
+| Bookmarks vanished on the old computer before you moved | Viking before 1.2.157 could delete them when it trimmed its cache | See [Viking's local files](../reference/vikings-local-files.md), "Automatic trimming" |

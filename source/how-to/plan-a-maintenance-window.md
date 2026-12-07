@@ -45,9 +45,9 @@ saved, and the annotator may not notice. Every step below exists to make sure no
 Not maintenance: after each certificate renewal, `viking-certs` restarts every container labelled
 `viking.tls-reload` (the TLS services behind the proxy) by itself. That gap is seconds long and needs no notice.
 `viking-proxy` is not restarted: it reads the new certificate at the next connection
-([How one certificate reaches every host](../explanation/how-one-certificate-reaches-every-host.md)). A proxy created
-before Viking `bdb2cdb09` still carries the label and is restarted too, cutting every name for a few seconds, until
-`stack.ps1 viking-proxy up` recreates it.
+([How one certificate reaches every host](../explanation/how-one-certificate-reaches-every-host.md)). If
+`viking-proxy` still carries the `viking.tls-reload` label, it is restarted too, cutting every name for a few seconds;
+`stack.ps1 viking-proxy up` recreates it without the label.
 
 ## 2. Choose the time
 

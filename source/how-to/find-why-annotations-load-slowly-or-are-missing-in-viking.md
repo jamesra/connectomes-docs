@@ -31,7 +31,7 @@ may be traced again by someone else.
 | --- | --- |
 | You are holding **Space** | **Space** hides every annotation while held; **Ctrl+Space** shows only the annotations. Release both. |
 | A structure type is hidden | **Structure Types** tab: a struck-through, grey eye beside a type. Click it ([Hide and show structure types](hide-and-show-structure-types.md)). Hidden types stay hidden until you show them or restart Viking. |
-| One annotation is hidden for a while | **Del** (or, from Viking Test 1.2.156, its small eye) hid it. Press **Insert** over the spot, or wait: it comes back by itself. From 1.2.156 an open eye at the top left of the view shows while any is hidden; click it. |
+| One annotation is hidden for a while | **Del** (or its small eye) hid it. Press **Insert** over the spot, or wait: it comes back by itself. An open eye at the top left of the view shows while any is hidden; click it. |
 | Annotations are drawn too small to see | **Edit → Annotation Preferences**, **Smallest Rendered Size**: annotations smaller on screen are not drawn ([Viewer and Annotation Preferences](../reference/viewer-and-annotation-preferences.md)). |
 
 ## 2. Zoom in
@@ -42,7 +42,7 @@ load within a few seconds.
 
 ## 3. Read the status bar
 
-From Viking 1.2.151, when the server fails to send a section's annotations, the status bar under the view shows for
+When the server fails to send a section's annotations, the status bar under the view shows for
 12 seconds:
 
 ```text
@@ -59,9 +59,6 @@ every 15 seconds, so it may not repeat while the problem lasts.
 | `The server denied access: {detail}` | Your sign-in expired, or your account lacks access to this volume. | Restart Viking and sign in again. Still denied: ask for access, and quote the detail. |
 | `Server error: {detail}` or `HTTP 500 Internal Server Error.` (or another number) | The server failed while answering. Nothing on your computer causes this. | Report it with the whole line (step 6). |
 
-Before Viking 1.2.151 a failed load left the view empty with no message. The version you run is in the window title
-([Viking versions](install-viking.md#viking-versions)).
-
 Two dialogs at start-up mean annotations are off for the whole session, not one section:
 
 - `Viking could not load annotations.` The viewer stays open with images only.
@@ -76,8 +73,7 @@ These are how loading works, not faults:
 - **The section you look at loads first**, then the sections nearest it. After a jump of many sections, the new
   section's annotations come in area by area.
 - **After you step to a section**, Viking checks about a quarter of a second later whether the view's annotations
-  arrived and asks again if not (from Viking 1.2.119). Before that, a section could stay empty until you panned or
-  zoomed.
+  arrived and asks again if not.
 - **Annotations stay in memory for nearby sections only**: **Sections in Memory** (default 10) in Annotation
   Preferences. Going back to a section further away loads it again. **Concurrent Section Loads** (default 5) sets how
   many sections load at once ([Viewer and Annotation Preferences](../reference/viewer-and-annotation-preferences.md)).
@@ -119,8 +115,6 @@ For another volume, change `RC1`.
 
 | Symptom | Cause | What to do |
 | --- | --- | --- |
-| A section is empty until you pan or zoom (before Viking 1.2.119) | The load after the step was cancelled or dropped. | Pan a little; update Viking. |
-| A cell's neighbours draw as full outlines instead of up and down markers, and its label turns orange as if it ended, after you stepped away and came back | The links to the sections above and below were dropped from memory (fixed from Viking 1.2.157, [not yet released](install-viking.md#viking-versions)). | Close and reopen the volume. |
 | Annotations show but some sections can't be saved, after a **Transforms Missing** warning | A section transform did not download. | [Connect to a volume](connect-to-a-volume.md), "If it doesn't work". |
 | Annotations sit beside the tissue, not on it | The section's registration or mosaic changed after they were placed. | [Report a bad section or registration](report-a-bad-section.md). |
 | Someone's new cell is not there after a few minutes | They saved it on another section, or the save failed on their side (their **Change not saved** dialog). | Ask them for the structure number and go to it (**F11**; [Find a cell](find-a-cell.md)). |

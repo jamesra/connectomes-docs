@@ -70,7 +70,7 @@ noted.
 | `Clients/Viking/VikingCoreTests` | `net48` | `net48;net10.0-windows` | The viewer (`VikingCore`, `Clients/Viking/NGVV`), the help window, preferences, the changelog. |
 | `Clients/Viking/VikingTests` | `net9.0-windows` | `net9.0-windows` | Volume catalog, endpoints, texture cache. |
 | `Clients/Viking/WebAnnotationTests` | `net48` | `net48;net10.0-windows` | The annotation overlay, commands and views (`WebAnnotation`). The largest project. |
-| `Clients/WebAnnotationModelTest` | `net48` | — (deleted in commit e831f0dd2: `dev` keeps no WCF code) | The WCF annotation model against a live server (see below). |
+| `Clients/WebAnnotationModelTest` | `net48` | — (`dev` keeps no WCF code) | The WCF annotation model against a live server (see below). |
 | `Clients/WebAnnotationModel.gRPC.Tests` | — | `net8.0`, NUnit | The gRPC annotation stores. |
 | `Clients/MonogameTestbedTests` | — | `net9.0-windows` | MonogameTestbed (in `Clients/Viewer.sln` only). |
 | `GeometryTests` | `net48;net9.0` | `net48;net9.0` | `Geometry`, shared by the client and the servers. Takes a minute or two per framework. |
@@ -79,7 +79,7 @@ The shared libraries the client ships also have test projects at the root: `Anno
 `SIMeasurementTests`, `UnitsAndScaleTests`, `SqlGeometryUtilsTest`, `GeometryOGCMapperTest`.
 
 A `net48` test needs the .NET Framework 4.8 targeting pack. Both branches' `global.json` ask for the .NET 10 SDK
-(10.0.100; `Net4.8` from commit 812428578, before which it asked for 9.0.100).
+(10.0.100).
 
 ### Which solution builds them
 
@@ -93,10 +93,6 @@ A `net48` test needs the .NET Framework 4.8 targeting pack. Both branches' `glob
 | `WebAnnotationModelTest` (`Net4.8`) | yes | yes |
 | `WebAnnotationModel.gRPC.Tests` (`dev`) | no | yes |
 
-`Everything.sln` gained the first row in `Net4.8` commit 812428578 and `dev` commit e831f0dd2 (which also added
-`VikingCoreTests` and `LocalBookmarksTests` on `dev`). In older checkouts no solution reaches them: run them by
-project path.
-
 ## Categories
 
 | Category | Branch | Where | Skipped by default? |
@@ -105,9 +101,8 @@ project path.
 | `Slow` | both | `VikingCoreTests` `OCPVolumesTests.ServerNeverAnswers_ReturnsOneMessageAfterTimeout` (waits out a 100 s timeout) | No. |
 | `GPU` | `dev` | `VikingCoreTests` `GraphicsDeviceSmokeTests` | No; inconclusive without a Direct3D adapter. |
 
-`WebAnnotationModelTest` (`Net4.8`) calls a WCF annotation server hard-coded in the test. From commit 812428578 it
-is tagged `IntegrationTest` and its project skips that category by default, like `AnnotationVizLibTests`; before,
-it had no category and failed wherever that server couldn't be reached.
+`WebAnnotationModelTest` (`Net4.8`) calls a WCF annotation server hard-coded in the test. It is tagged
+`IntegrationTest` and its project skips that category by default, like `AnnotationVizLibTests`.
 
 ## Running a subset
 

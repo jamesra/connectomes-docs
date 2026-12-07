@@ -79,8 +79,8 @@ project convention: ask your lab lead. Adherens junctions between two neurons us
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| `Cannot be the parent: a Glial Adjacency goes under a Cell, not a {type}` on the red line (Viking 1.2.157 and later) | The pointer is over a synapse half, not the glial cell. | Move onto the glial cell's circle or outline and click. |
-| The drag from the presynaptic half to the Glial Adjacency does not snap (before Viking 1.2.157) | The Glial Adjacency was placed under the synapse half, not the glial cell. | Fix its parent ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)). |
+| `Cannot be the parent: a Glial Adjacency goes under a Cell, not a {type}` on the red line | The pointer is over a synapse half, not the glial cell. | Move onto the glial cell's circle or outline and click. |
+| The drag from the presynaptic half to the Glial Adjacency does not snap | The Glial Adjacency was placed under the synapse half, not the glial cell. | Fix its parent ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)). |
 | The Glial Adjacency link runs from the Glial Adjacency to the synapse | The drag started on the Glial Adjacency. | Right double-click the link, **Flip Direction**. |
 | A Müller cell appears as a partner in a network export | Glial membrane was drawn as a postsynaptic half, or a Glial Adjacency is counted by the export. | Replace a postsynaptic half on glia with a Glial Adjacency ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)); in your analysis, leave out links to Glial Adjacency. |
 

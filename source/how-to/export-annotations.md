@@ -119,8 +119,7 @@ adds cells up to that many links away; the file grows fast (RC1 cell 180: about 
 Do not request `Motif` exports or exports without `ids` on RC1: they cover the whole volume, run for many minutes, and
 other export requests to the volume can stop answering while they run.
 
-In Viking, **Export > Motifs > To Tulip Format** now works (from Viking 1.2.157, [not yet released](install-viking.md#viking-versions)). Before, it opened the instruction page
-instead of the motif file. It runs the whole-volume Motif export, so the warning above applies.
+In Viking, **Export > Motifs > To Tulip Format** saves the motif file. It runs the whole-volume Motif export, so the warning above applies.
 
 In GraphML the node IDs are 0, 1, 2, ...; the structure ID is the last line of each node's `Label` and the end of its
 `StructureURL`.

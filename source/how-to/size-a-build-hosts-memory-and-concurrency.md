@@ -20,11 +20,9 @@ Measure how much memory each heavy Nornir stage takes at a given number of worke
 for your build host so a build never runs out of memory.
 
 Running out of memory does more than slow a build. When `Assemble` or `AssembleTiles` cannot read a tile because the
-host is out of memory, Nornir 1.7.37 and earlier logged `Tile does not exist <path>`, left that tile out and exited
-0: the section's overview, or the tiles Viking draws, had a blank square where tissue should be, and annotators traced
-across a hole. From 1.7.38 the stage logs `Unable to read tile <path>: <reason>` with the real error, reads the
-other tiles, then stops with `AssembleTileError: Assemble failed: <n> tile(s) could not be read or warped` and saves
-no image, so the build must be run again. Sizing the worker count first avoids both.
+host is out of memory, the stage logs `Unable to read tile <path>: <reason>` with the real error, reads the other
+tiles, then stops with `AssembleTileError: Assemble failed: <n> tile(s) could not be read or warped` and saves no
+image, so the build must be run again. Sizing the worker count first avoids that.
 
 How much GPU memory brute-force registration needs on a GPU image is on
 [Run brute-force registration on GPU workers](run-brute-force-registration-on-gpu-workers.md); how to size a whole
@@ -217,9 +215,9 @@ another shell while a stage runs: `ps -e | grep -c python`.
 
 | What you see | Cause | Fix |
 |---|---|---|
-| `Assemble failed: <n> tile(s) could not be read or warped`, then `<tile path>: Unable to read tile <path>: [Errno 12] Cannot allocate memory` (1.7.38 and later) | The host or Docker's VM ran out of memory while reading the tile. Seen on Docker Desktop with the volume on a bind-mounted Windows folder. | Lower `MAX_PYTHON_THREADS`. On Docker Desktop, keep the volume in a Docker named volume or inside the WSL file system. Run the script again. |
+| `Assemble failed: <n> tile(s) could not be read or warped`, then `<tile path>: Unable to read tile <path>: [Errno 12] Cannot allocate memory` | The host or Docker's VM ran out of memory while reading the tile. Seen on Docker Desktop with the volume on a bind-mounted Windows folder. | Lower `MAX_PYTHON_THREADS`. On Docker Desktop, keep the volume in a Docker named volume or inside the WSL file system. Run the script again. |
 | The same lines with another reason, such as `image file is truncated` or `[Errno 13] Permission denied` | Not memory: the tile file is damaged or unreadable. | [Repair a missing or damaged pyramid tile](repair-a-missing-or-damaged-pyramid-tile.md). |
-| `Tile does not exist <path>` in a `TEMBuild` log, the file is there, and `[Errno 12] Cannot allocate memory` just above it; the run exited 0 (1.7.37 and earlier) | As above, but the tile was left out of the image. | As above, then rebuild the section's outputs made without the tile: [Read the errors file](read-the-errors-file-which-error-lines-are-expected.md). |
+| `Tile does not exist <path>` in a `TEMBuild` log, the file is there, and `[Errno 12] Cannot allocate memory` just above it; the run exited 0 (a volume built by Nornir 1.7.37 or earlier) | As above, but the tile was left out of the image. | As above, then rebuild the section's outputs made without the tile: [Read the errors file](read-the-errors-file-which-error-lines-are-expected.md). |
 | The build container restarts, or `dmesg` shows `Out of memory: Killed process` | The kernel killed a worker. | [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md); lower the worker count. |
 | `Bus error`, or `No space left on device` under `/dev/shm` | The container has too little shared memory for the pools. | Start it with `--shm-size` large enough (the appliance uses 64 GB). |
 | The measured peak is far lower than step 4 predicts | The log dropped tiles, or the stage skipped its work because the copy already had the outputs. | Check the log (step 2) and measure on a fresh copy. |

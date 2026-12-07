@@ -78,11 +78,10 @@ A type with a parent type in the type list asks for a parent structure; a type w
 it takes: [Child structures](../explanation/annotation-conventions.md#child-structures).
 
 - Click the cell the structure is part of. Organelles and markers go under the cell they lie in.
-- From Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) only a structure of the type's parent
-  type, or of a type above it in the list, is accepted. Over any other structure the line turns red with the reason,
-  for example `Cannot be the parent: a Mitochondria goes under a Golgi Plaque or Cell, not a Conventional`. Before
-  1.2.157 Viking accepts any structure, so check before you click.
-- Picked the wrong one? From 1.2.157: right double-click the new structure's annotation, **Change Parent...**, and
+- Only a structure of the type's parent type, or of a type above it in the list, is accepted. Over any other
+  structure the line turns red with the reason, for example
+  `Cannot be the parent: a Mitochondria goes under a Golgi Plaque or Cell, not a Conventional`.
+- Picked the wrong one? Right double-click the new structure's annotation, **Change Parent...**, and
   click the right parent ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)).
 
 Why it matters: the parent decides whose structure it is. An organelle under the wrong cell is counted for that cell
@@ -120,6 +119,6 @@ circle ([Trace a synapse that spans several sections](trace-a-synapse-that-spans
 | Clicking the section draws nothing after you chose a type | The click landed on an annotation, which starts that annotation's own action (move, resize). | Click on empty image. |
 | A key letter places a different type | The letter in a type's **Code** is not its key. | **Esc**, then use the Structure Types tab. |
 | The type's button is missing after a pen stroke | The type is not in your favourites. | **F6**, **Add**. |
-| A red line with `Cannot be the parent: ...` (1.2.157 and later) | The pointer is over a structure that cannot be this type's parent. | Click the cell the structure lies in. |
+| A red line with `Cannot be the parent: ...` | The pointer is over a structure that cannot be this type's parent. | Click the cell the structure lies in. |
 | Pressing **1**, **2** or **3** does nothing | The mouse is not on an annotation of the current section, or another command is running. | **Esc**, put the mouse on the annotation, press the key again. |
 | The new structure does not show | Its type is hidden: the eye in the Structure Types tab is struck through. | Click the eye to show it. |

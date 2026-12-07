@@ -89,9 +89,8 @@ none"): no convention for it exists yet.
 
 ### Mitochondria
 
-RC1's type list puts Mitochondria under **Golgi Plaque**, not directly under Cell, and RC1 has no mitochondria. From
-Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) the parent may be a Golgi Plaque or a Cell; put
-it under the cell. The **M** key starts an outline (click points round it, double-click the last); RC1 has no
+RC1's type list puts Mitochondria under **Golgi Plaque**, not directly under Cell, and RC1 has no mitochondria. The parent
+may be a Golgi Plaque or a Cell; put it under the cell. The **M** key starts an outline (click points round it, double-click the last); RC1 has no
 convention for outline or circle, so ask your lab lead which your study wants.
 
 ### StartVaricosity and EndVaricosity
@@ -168,7 +167,7 @@ for tid in wanted:
 
 For another volume, change `RC1` in `odata`. A structure not under a cell, or one that is linked, is worth a look: in
 RC1 one Endocytosis sits under a gap junction and one Caveola under a postsynapse. Fix the parent with **Change
-Parent...** (1.2.157 and later; [Choose the parent](place-a-structure-type-that-has-no-key.md#choose-the-parent)), and
+Parent...** ([Choose the parent](place-a-structure-type-that-has-no-key.md#choose-the-parent)), and
 if you are not sure, write it in the cell's notes and ask your lab lead.
 
 ## Troubleshooting
@@ -176,6 +175,6 @@ if you are not sure, write it in the cell's notes and ask your lab lead.
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
 | **V** or **I** draws a line, not a circle | Those keys start a line by default. | Finish the line, then press **1** on it. |
-| `Cannot be the parent: a Mitochondria goes under a Golgi Plaque or Cell, not a ...` (1.2.157 and later) | The pointer is over another structure. | Click the cell. |
-| The organelle is missing from the cell's **Child Structures** tab | Its parent is another structure (a synapse, another cell). | **Change Parent...** to the cell (Viking 1.2.157 and later; before, delete it and place it again). |
+| `Cannot be the parent: a Mitochondria goes under a Golgi Plaque or Cell, not a ...` | The pointer is over another structure. | Click the cell. |
+| The organelle is missing from the cell's **Child Structures** tab | Its parent is another structure (a synapse, another cell). | **Change Parent...** to the cell. |
 | Pressing **M** with **Ctrl** tags the cell Stressed | **Ctrl+M** is **Toggle Stressed Tag**; **M** alone places Mitochondria. | Press **Ctrl+M** again to remove the tag. |

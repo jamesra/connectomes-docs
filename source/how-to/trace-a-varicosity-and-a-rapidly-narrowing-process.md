@@ -22,7 +22,7 @@ along the section, so the circles measure the process instead of averaging it aw
 
 The rules are in [Annotation conventions](../explanation/annotation-conventions.md) ("One disc per section" and the
 "Stack of Coins"); the keys for continuing a cell are in [Trace a cell and its connections](trace-a-cell-and-its-connections.md),
-and the zigzag along the section in [Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md).
+and a process that runs along the section in [Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md).
 This page covers sizing the circles, section by section and step by step.
 
 Why it matters: each circle's radius is the calibre of the process at that point. Skeleton exports carry it as the
@@ -46,8 +46,7 @@ the new circle at the size of the location it continues. Before you click to pla
 To resize a circle after it is placed (Pen Mode off): put the mouse on its outer edge, the outer eighth of the radius,
 and drag. Further in, a drag makes a link, and in the middle it moves the circle
 ([Keyboard shortcuts](../reference/viking/client/shortcuts.md)). The new size is saved when you release;
-**Ctrl+Z** undoes a resize from Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)); before it,
-drag the edge again to correct it.
+**Ctrl+Z** undoes a resize.
 
 Size each circle as the largest that fits inside the membrane, centred on the profile, on the section you are on.
 

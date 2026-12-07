@@ -24,9 +24,8 @@ a tested example of each.
 
 They are not part of `TEMBuild` or `TEMAlign`. None of them changes a tile, a mosaic or an assembled image. Run them
 in the build appliance with the volume folder in `VOL`, as in [Build a volume](../how-to/build-a-volume.md), and
-with no other pipeline running on the volume. `nornir-build help <Command>` prints a command's options; from Nornir
-1.7.36 it also prints what the command does for commands such as `LinearizeVolume` and `ScoreStosGroupQuality`, whose
-help was blank before.
+with no other pipeline running on the volume. `nornir-build help <Command>` prints a command's options and what it
+does.
 
 ## Which command
 
@@ -40,19 +39,19 @@ help was blank before.
 | [`ListMissingTilesets`](#listmissingtilesets) | Nothing | Find filters Viking cannot show (no {term}`tileset`). |
 | [`ExportMetadata`](#exportmetadata) | Writes one file | Snapshot all the metadata in one file. |
 | [`StosReport`](#stosreport) | Writes a web page | Page through a StosGroup's pairs in a browser. |
-| [`CalculateStosGroupWarpMetrics`](#calculatestosgroupwarpmetrics) | Writes images; adds them to the group. Before 1.7.35 a re-run without `-no-delete` deletes the group's `.stos` files. | See where each pair changes the section's shape. |
+| [`CalculateStosGroupWarpMetrics`](#calculatestosgroupwarpmetrics) | Writes images; adds them to the group. | See where each pair changes the section's shape. |
 | [`RecoverNotes`](#recovernotes) | Notes files and their entries | Bring changed capture notes into the volume. |
 | [`CleanupStos`](#cleanupstos) | Entries in `StosBrute64` | Drop brute-force pair entries whose files are gone. |
-| [`RepairStosAngles`](#repairstosangles) | From 1.7.35 nothing (it lists the files and refuses); before, `.stos` files made before 28 November 2023 | Find old rigid pairs whose rotation sign may be wrong. |
+| [`RepairStosAngles`](#repairstosangles) | Nothing (it lists the files and refuses) | Find old rigid pairs whose rotation sign may be wrong. |
 | `SyncValidationTimes` | `ValidationTime` entries | After a copy: [Copy or move a volume](../how-to/copy-or-move-a-volume.md). |
 | `RepairXML`, `RecoverLinks`, `Cleanup`, `RenameFilter`, `SetFilterMaskName` | Metadata | [Repair a volume's VolumeData.xml](../how-to/repair-a-volumes-volumedata-xml.md). |
 | `ForceUpdateInputTransform` | One checksum | [Remove or re-run one transform or StosGroup](../how-to/remove-or-re-run-a-transform-or-stosgroup.md). |
 | `CreateStosGroup`, `AddStos`, `CopyStosGroup`, `RemoveStosGroup` | StosGroups | [Try registration settings side by side](../how-to/try-registration-settings-side-by-side.md). |
 | [`ListGroupSectionMappings`](#listgroupsectionmappings) | Nothing | List the pairs in one StosGroup. |
 | [`ReportVolumeBounds`](#reportvolumebounds) | Nothing | Print the area the sections' mosaics cover together. |
+| `GenerateMosaicLayoutSVG` | Writes `Layout_<transform>.svg` in each section's channel folder | Draw a section's tile layout. |
 
-[Not working in 1.7.36](#not-working) lists the commands that still fail or do nothing, and
-[Fixed in 1.7.35](#fixed-in-1735) the ones that did in 1.7.34.
+[Not working](#not-working) lists the commands that fail or do nothing.
 
 ## ListStosGroups
 
@@ -81,9 +80,9 @@ full name (`Grid32`).
 nornir-build ListGroupSectionMappings "$VOL" -StosGroup Grid -Downsample 32
 ```
 
-From Nornir 1.7.35 (in 1.7.34 it stops with `AttributeError: SourceSectionNumber`). Prints one line per pair in the
-group: the mapped section, channel and filter, then the control section, channel and filter, and the transform type.
-From 1.7.36 a row whose `.stos` file is gone ends in `MISSING FILE <path>`. On the tutorial volume:
+Prints one line per pair in the group: the mapped section, channel and filter, then the control section, channel
+and filter, and the transform type. A row whose `.stos` file is gone ends in `MISSING FILE <path>`. On the tutorial
+volume:
 
 ```text
 696       TEM       Leveled   695       TEM       Leveled   Grid
@@ -147,7 +146,7 @@ back: it is for comparing or searching, not for restoring
 nornir-build ReportVolumeBounds "$VOL" -Channels TEM -Transforms Grid -StosMap FinalStosMap
 ```
 
-From Nornir 1.7.35. Prints the bounding box that the mosaics of the StosMap's sections cover together, in
+Prints the bounding box that the mosaics of the StosMap's sections cover together, in
 full-resolution pixels of each section's own {term}`mosaic space`; the slice-to-volume transforms are not applied. `-Channels` and `-Transforms` are
 regular expressions; all three options are required. On the tutorial volume:
 
@@ -171,19 +170,14 @@ the volume folder. [Find bad section pairs](../how-to/find-bad-section-pairs.md)
 nornir-build CalculateStosGroupWarpMetrics "$VOL" -StosGroup Grid -Downsample 32 -StosMap FinalStosMap
 ```
 
-```{warning}
-Before Nornir 1.7.35, running it again on a group without `-no-delete` deletes that group's `.stos` pair files: put
-`-no-delete` before the command name. If pairs were lost, run `TEMAlign` again to refine them. From 1.7.35 a re-run
-keeps them.
-```
-
 For each pair in the map, writes two images into the group folder: `warp_<pair>.png`, a heat map of how much the
 {term}`slice-to-slice transform` changes the shape of each part of the section (moving or turning scores zero), and `warpHistogram_<pair>.png`. A part turned much
 more than the rest shows up as a hot spot: look there for a fold or a bad pair. `-MaxAngle 20` (degrees) uses the
 same colour scale for every pair, so pairs can be compared. Images are drawn only when missing: delete the group's
-`warp_*` files before a run with a new `-MaxAngle`. From 1.7.35 the colour bar is in degrees and the map is the same
-way up as the section; older images are in radians and upside down. From 1.7.36 the histogram is in degrees too, in
-bins of 1/8 degree from 0 to 15 degrees; the next run redraws histograms an older image wrote. How to read the maps:
+`warp_*` files before a run with a new `-MaxAngle`. The colour bar is in degrees and the map is the same way up as
+the section; the histogram is in degrees too, in bins of 1/8 degree from 0 to 15 degrees. An image whose colour bar
+says radians was drawn by an older Nornir upside down: delete the group's `warp_*` files and run again. How to read
+the maps:
 [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md).
 
 ## RecoverNotes
@@ -199,11 +193,9 @@ nornir-build RecoverNotes "$VOL" /storage4/capture/MyVolume -save
 - The second argument is the capture folder, laid out as `ImportIDoc` reads it (one folder per section). For each
   section it replaces the volume's copy of a notes file that is older than, or differs from, the capture's, and
   updates the note in every channel of that section. A section that is not in the volume is created.
-- **Without `-save` it is a dry run** (from Nornir 1.7.35): nothing is written, and it lists what `-save` would do
+- **Without `-save` it is a dry run**: nothing is written, and it lists what `-save` would do
   (`Would copy <file> to <volume copy>`, `Would add <Notes> from <file> to <path>`, `Would update <Notes> ...`), then
-  `Dry run, nothing was written: run again with -save to copy the notes and save the metadata.` In 1.7.34 and
-  earlier, a run without `-save` still copies the notes files but not the metadata, which leaves the two out of step;
-  there, always give `-save`.
+  `Dry run, nothing was written: run again with -save to copy the notes and save the metadata.`
 - Without a capture folder it reads `*.txt` in the volume folder itself (except `Timing.txt` and
   `ContrastOverrides.txt`) into a volume-level note, and prints `No notes recovered from <volume>.` when there are
   none.
@@ -236,9 +228,9 @@ made to negate the angle in those files:
 nornir-build RepairStosAngles "$VOL" -StosGroup StosBrute64
 ```
 
-**From Nornir 1.7.35 it changes no file; it finds them.** Nothing in a `.stos` file or its metadata records whether
-its angle was already negated, so a repaired file restored from a backup with its old time would be turned back.
-1.7.35 therefore refuses whenever it would rewrite a file:
+**It changes no file; it finds them.** Nothing in a `.stos` file or its metadata records whether its angle was
+already negated, so a repaired file restored from a backup with its old time would be turned back. It therefore
+refuses whenever it would rewrite a file:
 
 - A pair whose metadata entry was created on or after 28 November 2023 is skipped, whatever its file's time: it was
   written the current way. On the tutorial volume (built in 2026) it changed nothing, even with the file's time set
@@ -251,37 +243,10 @@ its angle was already negated, so a repaired file restored from a backup with it
   with `No stos group in block TEM matches '<pattern>'. Existing groups: ...`.
 - `-Type` (default `Brute`) picks the transform type; only rigid transforms are considered.
 
-In 1.7.34 and earlier it does rewrite such files, picked by **modification time** alone, and points the refined pairs
-built from them at the new file, so the next `TEMAlign` refines `Grid32` and `Grid16` again. There the default
-`-StosGroup *` matches no group and changes nothing, so name the group; and never run it on files restored with
-old times after they were repaired: on a copy of the tutorial volume with the file's time set to June 2023, the
-angle went from `1.6689...` to `-1.6689...`, and setting the old time again and re-running turned it back.
-
 (not-working)=
 
-## Not working in 1.7.36
+## Not working
 
 | Command | What happens | Instead |
 |---|---|---|
 | `RepairStosAngles` | Changes no file: when a group holds a rigid `.stos` it would rewrite, it lists the files and refuses, because nothing records whether a file was already repaired ([RepairStosAngles](#repairstosangles)). | Check each listed pair's overlay; register a wrongly turned pair again. |
-
-(fixed-in-1735)=
-
-## Fixed in 1.7.35
-
-These did not work in Nornir 1.7.34 and earlier. Each was run on a copy of the tutorial volume with `prod-1.7.35`,
-except `RecoverNotes` with a capture folder and the Windows console, which are taken from the code.
-
-| Command | In 1.7.34 and earlier | From 1.7.35 |
-|---|---|---|
-| `ListGroupSectionMappings`, `CopyStosGroup` | `AttributeError: SourceSectionNumber. Did you mean: 'MappedSectionNumber'?`, exit 1, on any group with pairs; there, use `ls "$VOL/TEM/Grid32"` and copy the folder outside the volume. | Work ([ListGroupSectionMappings](#listgroupsectionmappings), [Try registration settings side by side](../how-to/try-registration-settings-side-by-side.md)). A missing source group fails and lists the groups. |
-| `ReportVolumeBounds` | `XPath variable not defined. XPath: StosBrute#StosBruteDownsample`, exit 2. | Works; `-StosMap` is required ([ReportVolumeBounds](#reportvolumebounds)). |
-| `GenerateMosaicLayoutSVG` | Exits 0 and writes nothing in the build appliance: it draws only with a display. | Writes `Layout_<transform>.svg` in each section's channel folder, also without a display. |
-| `RepairStosAngles` | The default `-StosGroup *` matches no group and changes nothing; with a group named, it picks files by modification time, so restored files can be flipped back. | `*` is every group and a pattern must match; it refuses instead of flipping (above). |
-| `RemoveStosGroup` | A missing group (often `-Downsample` left out) prints `Stos group Grid1 did not exist` and exits 0. | Fails and lists the groups ([Remove or re-run one transform or StosGroup](../how-to/remove-or-re-run-a-transform-or-stosgroup.md)). |
-| `RemoveTransform -IgnoreLock` | Logs `Removing <path>` but the locked transform stays. | Removes it ([Lock and no-delete pipelines](nornir-locks-and-no-delete.md)). |
-| `AddToStosMap` | Accepts sections the block does not have, and loops. | Refuses both ([Edit a StosMap](../how-to/edit-a-stosmap.md)). |
-| `SetFilterMaskName` | Accepts a mask filter that does not exist; later refines use a full-frame mask. | Refuses it ([Repair a volume's VolumeData.xml](../how-to/repair-a-volumes-volumedata-xml.md)). |
-| `RecoverNotes` without `-save` | Copies the notes files but not the metadata. | A dry run ([RecoverNotes](#recovernotes)). |
-| `CalculateStosGroupWarpMetrics` | A re-run without `-no-delete` deletes the group's `.stos` files; colour bar in radians; map upside down. | Keeps them; degrees; the section's orientation ([CalculateStosGroupWarpMetrics](#calculatestosgroupwarpmetrics)). |
-| Any command, output redirected on Windows | `UnicodeEncodeError` on the `→` in stage labels unless `PYTHONIOENCODING=utf-8` is set. | Characters the console cannot show are escaped. |

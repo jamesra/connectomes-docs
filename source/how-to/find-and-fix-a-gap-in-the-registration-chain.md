@@ -16,12 +16,12 @@ the chain when it is split.
 
 Nornir places each section by composing the registrations along the chain from it to the center section
 ([How StosMaps pick the pairs](../explanation/how-stosmaps-pick-the-pairs-each-vikingxml-lists.md)). If one pair is
-missing from `FinalStosMap`, the chain splits in two. From Nornir 1.7.36 `SliceToVolume` (and so `TEMAlign`) stops
-before writing anything and names the split (step 4). Nornir 1.7.35 and earlier do not stop: they place the far part
-relative to its own first section (a second root), and that section gets no transform at all. Every pair still
-looks registered to its neighbour, but the far part of the volume is out of register with the near part. A neurite
-traced across the split jumps to the wrong place, and its synapses land on the wrong cells. The check in step 1
-finds such a volume, whichever version built it.
+missing from `FinalStosMap`, the chain splits in two. `SliceToVolume` (and so `TEMAlign`) then stops before writing
+anything and names the split (step 4). A volume built with Nornir 1.7.35 or earlier can still hold a split: the far
+part is placed relative to its own first section (a second root), and that section gets no transform at all. Every
+pair still looks registered to its neighbour, but the far part of the volume is out of register with the near part.
+A neurite traced across the split jumps to the wrong place, and its synapses land on the wrong cells. The check in
+step 1 finds such a volume.
 
 ## How a gap appears
 
@@ -71,8 +71,8 @@ Read it as: section 694 is placed onto the center; section 697 is placed onto 69
 In Viking, 696 opens unregistered, at its mosaic position, and 697 follows 696 rather than the volume.
 
 The map shows the chain as of the last `SliceToVolume` run that wrote it. If `FinalStosMap` was edited since, run
-step 2 before you trust it. With Nornir 1.7.36 a split `FinalStosMap` is never written here, so a 1.7.36 run that
-stopped as in step 4 leaves the previous map in place; read the message instead.
+step 2 before you trust it. A split `FinalStosMap` is never written here, so a run that stopped as in step 4 leaves
+the previous map in place; read the message instead.
 
 ## 2. Find the missing pair
 
@@ -124,7 +124,7 @@ SliceToVolume stopped before writing: 1 pair(s) of StosMap 'FinalStosMap' have n
 
 Register the pair by brute force first ([Edit a StosMap](edit-a-stosmap.md), step 3), then run this step again.
 
-From Nornir 1.7.36, if the chain is still split (a root other than the center), `SliceToVolume` stops before writing
+If the chain is still split (a root other than the center), `SliceToVolume` stops before writing
 anything, with exit 1:
 
 ```text
@@ -160,8 +160,7 @@ Then:
 |---|---|---|
 | The check prints `One root` but some sections are in no row | They are damaged or missing, so left out on purpose, or `SliceToVolume` has not run since `FinalStosMap` changed. | Compare with the damaged list ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)); run step 4. |
 | `SliceToVolume stopped before writing: ... no transform in Grid16` | The pair you added has no registration. | Register it ([Edit a StosMap](edit-a-stosmap.md), step 3), then step 4. |
-| `SliceToVolume stopped before writing: StosMap 'FinalStosMap' has no section pairs, so no section can be registered to the volume. ...`, exit 1 (Nornir 1.7.36) | `FinalStosMap` has no rows at all; nothing is written. Seen on a two-section volume after its only pair was removed. | Put the pair back (step 3) and run step 4. |
-| `SliceToVolume stopped before writing: StosMap '<map>' splits into <n> unconnected chains ...` (Nornir 1.7.36) | A pair is missing from the chain. | Steps 2 to 4 for each section it lists. |
-| `FinalStosMap` has no rows at all, `TEMAlign` exits 0, and the `SliceToVolume` map still shows the old chain (Nornir 1.7.35 and earlier) | With no pairs, `SliceToVolume` returns without writing, so the old map and transforms stay. | Put the pair back (step 3) and run step 4. |
+| `SliceToVolume stopped before writing: StosMap 'FinalStosMap' has no section pairs, so no section can be registered to the volume. ...`, exit 1 | `FinalStosMap` has no rows at all; nothing is written. Seen on a two-section volume after its only pair was removed. | Put the pair back (step 3) and run step 4. |
+| `SliceToVolume stopped before writing: StosMap '<map>' splits into <n> unconnected chains ...` | A pair is missing from the chain. | Steps 2 to 4 for each section it lists. |
 | `... would make a cycle in stos map ...`, exit 1 | The pair you added points back along the chain. | Remove the opposite mapping first ([Edit a StosMap](edit-a-stosmap.md), step 2). |
 | The gap is back after a full `TEMAlign` run | A full run rebuilds `FinalStosMap` from the candidates; a section with no brute-force result is skipped again. | Register the pair so `SelectBestRegistrationChain` has a candidate, or mark the section damaged. |

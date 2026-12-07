@@ -177,9 +177,7 @@ For each fragment in the list:
    the next, and click.
 
 Viking saves the new parent at once. Every line of the half moves with it; its link, tags and notes stay, and the
-link now joins two cells. **Change Parent...** needs Viking 1.2.157 or later; on older Viking, delete the half and
-place it again as in
-[Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md).
+link now joins two cells.
 
 ### Nobody has traced the process across the cleft
 
@@ -251,11 +249,11 @@ These were the data on 2026-12-07; someone may have fixed them since.
 | --- | --- | --- |
 | The script stops with `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name in `odata`. | Open the `odata` URL with `/StructureTypes` in a browser and read the error. |
 | `fragments holding both halves of a link with a direction: 0` | None on this volume, or `max_locations` is lower than your fragments' size. | Raise `max_locations`, or use the audit page's query for every cell. |
-| No **Change Parent...** on the menu | Viking older than 1.2.157, or you right double-clicked the fragment's circle, which has no parent. | Right double-click the half's line; on older Viking, delete and redraw ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)). |
+| No **Change Parent...** on the menu | You right double-clicked the fragment's circle, which has no parent. | Right double-click the half's line. |
 | **Parent refused**: `That structure cannot be the parent: {reason}.` | The structure under the mouse is not of a type the half may sit under, for example the other half. | Move onto the cell's circle or outline, not onto a synapse line. |
 | **Parent not changed**: `The server did not confirm the new parent of structure {number}, so it was probably not changed (it was #{old}).` | The connection failed, or you have no write rights on the volume. | Check your connection and sign-in, then try again. |
 | A fragment you fixed is still listed | Viking saved after the script read the volume, or the change did not save. | Run the script again; if it stays, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |
 
 <!-- media wanted: RC1 fragment 94930 near section 246: the fragment's circle over the cleft, the Conventional and
-Postsynapse lines, then Change Parent... onto the process across the cleft; needs Viking 1.2.157 and a runner op
+Postsynapse lines, then Change Parent... onto the process across the cleft; needs a runner op
 menu (record mode saves nothing). -->

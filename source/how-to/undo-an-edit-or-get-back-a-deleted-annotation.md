@@ -39,11 +39,11 @@ recorded edit, up to 50, in this Viking session.
 | --- | --- |
 | Pen and control-point edits of an outline or line, and retracing its boundary | Creating or deleting a location |
 | Moving an outline | Creating or deleting a location link or structure link |
-| Moving or resizing a circle, from Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) | **Flip Direction**, **Bidirectional** |
+| Moving or resizing a circle | **Flip Direction**, **Bidirectional** |
 | Converting a location's shape (circle to outline and back) | Creating or deleting a structure |
 | Cutting a hole in an outline | **Change Parent...**, split, merge |
 | **Terminal** and **Off Edge** marks | Labels, tags, notes, confidence, verified |
-| **Give overlap to** | Moving or resizing a circle, before 1.2.157 |
+| **Give overlap to** | |
 
 The history is lost when Viking closes. Paint mode and the pen keep their own **Ctrl+Z** while they run
 ([Draw outlines](draw-outlines-pen-and-segmentation.md)).
@@ -56,7 +56,6 @@ The history is lost when Viking closes. Paint mode and the pen keep their own **
 
 | What went wrong | Put it back |
 | --- | --- |
-| Moved or resized a circle, before Viking 1.2.157 | Drag it back (centre to move, edge to resize). |
 | Deleted a location link | Link the two locations again ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Link locations"). |
 | Deleted a location | Place it again on that section and link it to the locations above and below. Its own links went with it. |
 | Deleted a structure link | Drag the link again, from the presynaptic half to the postsynaptic one ({ref}`which-types-may-link`). |
@@ -72,7 +71,7 @@ to it.
 
 Deleting a structure erases it and every location of it on every section, with its links. It happens through
 **Delete** on the structure, or by deleting its last location. Viking cannot bring it back. Deleting a location or a
-link is saved at once, without a question. From Viking 1.2.157, deleting a structure's last location needs the same
+link is saved at once, without a question. Deleting a structure's last location needs the same
 rights as deleting the structure
 ([Move or delete an annotation another annotator made](move-or-delete-an-annotation-another-annotator-made.md), step 4).
 

@@ -45,7 +45,7 @@ versions for you.
 | Date you downloaded the annotations | Your own record; keep the downloaded files |
 | Queries or export addresses | Copy them from your script or browser ([Query annotations with OData](../how-to/query-annotations-with-odata.md)) |
 | Pixel size and section thickness | [`Scale()`](https://websvc.codepharm.net/RC1/OData/Scale()) for the volume |
-| Viking version, if you traced or captured figures | The Viking window title, for example `RC1 — Viking 1.2.157` |
+| Viking version, if you traced or captured figures | The Viking window title, for example `RC1 — Viking 1.2.152` |
 | Sections, downsample and channels of each figure | See [Make figures from a volume](../how-to/capture-images-and-frames.md) |
 
 Cell classes are annotators' labels at the date you downloaded them. Say so, and say how you checked the classes

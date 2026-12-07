@@ -38,7 +38,7 @@ it on every run. A hand edit is for a one-off change, and the next full `TEMAlig
 | Map | Written by | Read by |
 |---|---|---|
 | `PotentialRegistrationChain` | `AlignSections`, from the section list, on every run | `AssembleStosOverlays` and `SelectBestRegistrationChain` for the brute-force pairs |
-| `FinalStosMap` | `SelectBestRegistrationChain`: for each section, the candidate pair with the best contrasted, masked correlation (from Nornir 1.7.37; before, the one whose difference image is darkest) | the refines (`RefineSectionAlignment`), `SliceToVolume`, `ScoreStosGroupQuality`, the `Grid32` VikingXML |
+| `FinalStosMap` | `SelectBestRegistrationChain`: for each section, the candidate pair with the best contrasted, masked correlation | the refines (`RefineSectionAlignment`), `SliceToVolume`, `ScoreStosGroupQuality`, the `Grid32` VikingXML |
 | `SliceToVolume` | `SliceToVolume`, from `FinalStosMap` | `CreateVikingXML` for the volume |
 
 Edit `PotentialRegistrationChain` to offer a new candidate, `FinalStosMap` to change the chain the volume is built
@@ -72,7 +72,7 @@ nornir-build RemoveFromStosMap "$VOL" -Block TEM -Name FinalStosMap -ControlSect
 Each prints the control section's row after the edit. Removing a pair that is not in the map changes nothing and
 exits 0; removing the last section of a row removes the row.
 
-From Nornir 1.7.35, `AddToStosMap` checks both numbers and refuses a loop, with exit 1 and nothing added:
+`AddToStosMap` checks both numbers and refuses a loop, with exit 1 and nothing added:
 
 - A section the block does not have: `Mapped section 999 does not exist in block TEM; not added to stos map
   FinalStosMap` (or `Control section ...`).
@@ -80,11 +80,6 @@ From Nornir 1.7.35, `AddToStosMap` checks both numbers and refuses a loop, with 
   695, each section registered onto the one before it); not added. Remove the opposite mapping with
   RemoveFromStosMap first.` A section in a loop has no path to the {term}`center section`.
   `SelectBestRegistrationChain` also stops, naming the loop, if its input map has one.
-
-Nornir 1.7.34 and earlier check neither: `AddToStosMap` accepted section 999, and the refine then logged
-`No transform found for mapping 999 -> 695` and went on; adding 695 as mapped to 696 (with 696 already mapped to
-695) was kept by `SelectBestRegistrationChain`, so the two sections each pointed to the other. There, read the row
-it prints before you go on.
 
 Give a section one control only.
 
@@ -100,10 +95,8 @@ chain (otherwise mark 512 damaged instead).
    nornir-build RemoveFromStosMap "$VOL" -Name PotentialRegistrationChain -ControlSection 512 -MappedSection 513
    ```
 
-   Leave the old pair in to let Nornir choose: from Nornir 1.7.37 `SelectBestRegistrationChain` keeps the candidate
-   with the highest contrasted, masked correlation and logs every score (`513: contrasted NCC by control ...; chose
-   511`). In 1.7.36 and earlier it keeps the one whose difference image (`diff_` in `StosBrute64`) has the lowest
-   mean.
+   Leave the old pair in to let Nornir choose: `SelectBestRegistrationChain` keeps the candidate with the highest
+   contrasted, masked correlation and logs every score (`513: contrasted NCC by control ...; chose 511`).
 
 2. Register the new pair by brute force, with the settings `AlignSections` uses:
 
@@ -120,9 +113,8 @@ chain (otherwise mark 512 damaged instead).
    ```
 
    `SelectBestRegistrationChain` removes from `FinalStosMap` the pairs that are no longer candidates and adds the
-   chosen one. From Nornir 1.7.37 it also removes a candidate that lost (`Removed 1 FinalStosMap row(s) that lost to
-   ...`), unless that pair's transform is locked. In 1.7.36 and earlier a losing candidate is **not** removed, so the
-   section can end up listed under two controls: open `FinalStosMap` afterwards and delete the losing row by hand.
+   chosen one. It also removes a candidate that lost (`Removed 1 FinalStosMap row(s) that lost to ...`), unless that
+   pair's transform is locked.
 
 4. Refine and build the volume, starting after `AlignSections` so the edit is kept:
 
@@ -159,7 +151,6 @@ center with `AlignSections -Center`. Write down a hand edit next to the volume, 
 | `No stos map named Nope in block TEM (maps: FinalStosMap, PotentialRegistrationChain, SliceToVolume)`, exit 1 | `-Name` is not a map in the block. Names are case-sensitive. | Use a name from the list. The pipelines do not create a map. |
 | `No transform found for mapping 513 -> 511` in the refine | The pair is in `FinalStosMap` but has no brute-force registration. | Step 3.2 (`StosBrutePair`), then refine again. |
 | `Manual override <file> for 513 -> 511 was NOT used: input group StosBrute64 has no 513 -> 511 transform ...` | A hand fix for a pair with no brute-force result. | Register it (`StosBrutePair`) and refine again. |
-| `... does not exist in block TEM; not added to stos map ...`, exit 1 (Nornir 1.7.35 and later) | `-ControlSection` or `-MappedSection` is not a section of the block. | Check the number: `ls "$VOL/TEM"`. |
-| `... would make a cycle in stos map ...`, exit 1 (1.7.35 and later), or `SelectBestRegistrationChain` stops naming a cycle | The new mapping, or one already in the map, makes sections register onto each other in a loop. | Remove one mapping of the loop with `RemoveFromStosMap`. |
+| `... does not exist in block TEM; not added to stos map ...`, exit 1 | `-ControlSection` or `-MappedSection` is not a section of the block. | Check the number: `ls "$VOL/TEM"`. |
+| `... would make a cycle in stos map ...`, exit 1, or `SelectBestRegistrationChain` stops naming a cycle | The new mapping, or one already in the map, makes sections register onto each other in a loop. | Remove one mapping of the loop with `RemoveFromStosMap`. |
 | The edit is gone after a `TEMAlign` run | The run started at `AlignSections` or earlier. | Make the edit again; see [Which runs keep an edit](#which-runs-keep-an-edit). |
-| `--help` says `List all SliceToSlice mappings within a stos map` for `AddToStosMap` | Help text before 1.7.34 (1.7.32). | Nothing; the pipelines did add and remove. From 1.7.34 the help says what they do. |

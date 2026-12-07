@@ -58,10 +58,8 @@ nornir-build SetMosaicLock "$VOL" -Locked 1 -Sections 1-9999 -Transforms "Grid|T
 - `-Transforms` is a regular expression matched from the start of the name: `Translated` matches
   `Translated_Prune`.
 - Lock **before** you change a setting. Run step 1 again to check.
-- From Nornir 1.7.34, `SetMosaicLock` locks whatever is there. Before 1.7.34 it validates the mosaics as it walks
-  them, so an out-of-date mosaic might be cleaned instead of locked (not seen in a 1.7.32 test). If a setting has
-  already changed, use `nornir-build SetTransformLock "$VOL" -Locked 1 -Sections 512 -Transform "Grid|Translated"`,
-  which never validates.
+- `SetMosaicLock` locks whatever is there, without validating it. So does
+  `nornir-build SetTransformLock "$VOL" -Locked 1 -Sections 512 -Transform "Grid|Translated"`.
 
 ## 3. Lock the filters too, to keep the contrast
 

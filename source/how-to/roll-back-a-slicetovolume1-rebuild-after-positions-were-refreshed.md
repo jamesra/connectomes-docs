@@ -22,9 +22,9 @@ turned out worse, after the stored volume positions had already been refreshed t
 Annotations are stored in {term}`mosaic space`, so neither the rebuild nor the rollback moves them on their tissue.
 What has to follow the registration back is everything derived through it: the stored volume positions that OData,
 exports and analysis scripts read, the {term}`correction set`, and every local copy of the `.stos` files. Restoring
-the files alone is not enough for programs built before 2026-12-06 (Viking before 1.2.157): they keep a cached
-transform as long as it is **not older** than the file on the server, and the restored files are older. Step 3 clears
-those caches. Later builds replace a cached `.stos` whose contents differ from the server's at the next open.
+the files alone is not enough for Viking 1.2.156 and earlier, and VikingAU built before 2026-12-06: they keep a
+cached transform as long as it is **not older** than the file on the server, and the restored files are older.
+Step 3 clears those caches.
 
 This is the reverse of [Rebuild SliceToVolume1 on an annotated volume](rebuild-slicetovolume1-on-an-annotated-volume.md)
 and needs the registration backup taken in its step 1.
@@ -67,10 +67,10 @@ the rebuild and this prints nothing, set it again
 
 ## 3. Clear the cached transforms
 
-Every program that opened the volume since the rebuild holds the rebuilt `.stos` files. Builds from before
-2026-12-06 (Viking before 1.2.157) keep them, because they are newer than the restored ones; clear their caches as
-below. Later builds load the restored files at their next open, so for them closing and reopening Viking, or
-rebuilding the correction service's volume, is enough.
+Every program that opened the volume since the rebuild holds the rebuilt `.stos` files. Viking 1.2.156 and earlier
+(and VikingAU built before 2026-12-06) keep them, because they are newer than the restored ones; clear their caches
+as below. Viking 1.2.157 and later load the restored files at their next open, so for them closing and reopening
+Viking, or rebuilding the correction service's volume, is enough.
 
 1. **Each computer that runs Viking or VikingAU on the volume.** Close Viking, then delete the volume's transform
    caches ([Viking's local files](../reference/vikings-local-files.md); bookmarks and settings stay):
@@ -94,8 +94,8 @@ The positions were refreshed to the rebuilt frame, so refresh them back, for all
 
 - In Viking: [Update volume positions](update-volume-positions.md), with **Sections** blank, or
 - Headless: [Refresh volume positions headless with VikingAU](refresh-volume-positions-headless-with-vikingau.md),
-  without `-s`. For a WCF volume such as RC1 that needs a `Net4.8` VikingAU built at or after commit 0080cf71f
-  (not tested yet); older `Net4.8` builds change nothing. An exit code of 2 means some updates failed: read the log.
+  without `-s`. For a WCF volume such as RC1 that needs a current `Net4.8` VikingAU
+  (not tested yet). An exit code of 2 means some updates failed: read the log.
 
 Do it on a computer whose cache step 3 cleared. A refresh from a stale cache writes the rebuilt frame again, and
 the check below shows it.

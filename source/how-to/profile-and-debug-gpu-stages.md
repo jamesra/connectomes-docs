@@ -52,15 +52,14 @@ The [Nornir programmer shell](nornir-programmer-shell.md) starts with the GPU (`
 
 ## 1. Check which backend a run used
 
-`nornir-build` takes `-computational_library cupy`, `numpy` or `detect` (the default). From Nornir 1.7.36 `detect`
+`nornir-build` takes `-computational_library cupy`, `numpy` or `detect` (the default). `detect`
 asks for CuPy only when a CUDA device answers; on a `nornir:cupy` image without a GPU it uses NumPy and logs once:
 
 ```text
 CuPy is installed but no CUDA device answered (CUDARuntimeError: cudaErrorInsufficientDriver: CUDA driver version is insufficient for CUDA runtime version); using the NumPy backend. Set NORNIR_COMPUTATIONAL_LIBRARY=numpy to skip this check.
 ```
 
-In 1.7.35 and earlier `detect` asks for CuPy whenever the `cupy` package imports, even when no GPU is visible, and
-the run then falls back as below. The TEM scripts pass the option for you
+The TEM scripts pass the option for you
 ([Run the TEM scripts](run-the-tem-scripts.md)).
 
 If CuPy was asked for but the GPU does not answer, the run carries on, on the CPU, and logs this warning:
@@ -159,7 +158,7 @@ is present.
 **A parity test for your change.** Run the function once per backend in the same test and compare with
 `numpy.testing.assert_allclose`. Mark it `@pytest.mark.gpu`, and skip it when the GPU does not answer the way the
 `cupy_backend` fixture in `nornir-buildmanager/tests/operations/test_stos_brute_all.py` does: switch to CuPy, and skip
-if `nornir_imageregistration.UsingCupy()` is still false; from Nornir 1.7.36, `nornir_imageregistration.HasCudaDevice()`
+if `nornir_imageregistration.UsingCupy()` is still false; `nornir_imageregistration.HasCudaDevice()`
 answers the same question directly, and the package's own GPU tests skip on it. Checking only `HasCupy()` is not
 enough (it is true without a GPU), and calling `cupy.cuda.runtime.getDeviceCount()` at import fails collection on a machine without one
 ([Run the Nornir test suites](run-the-nornir-test-suites.md), troubleshooting). Restore the previous backend at the end:
@@ -182,8 +181,8 @@ you change what counts as out of memory or what happens after it.
 | Message | Cause | Fix |
 |---|---|---|
 | `CuPy runtime probe failed; using NumPy backend ...` | The container has no GPU, or the driver is too old for the image's CUDA. | Start the container with the GPU; update the Windows NVIDIA driver. |
-| `CuPy is installed but no CUDA device answered (...); using the NumPy backend.` (Nornir 1.7.36) | The same, found before CuPy was chosen: the run uses the CPU. | Start the container with the GPU if you meant to use it; otherwise set `NORNIR_COMPUTATIONAL_LIBRARY=numpy` to skip the check. |
-| `cudaErrorInsufficientDriver: CUDA driver version is insufficient for CUDA runtime version` | Same, raised directly by CuPy. From 1.7.36: `NORNIR_COMPUTATIONAL_LIBRARY=cupy` was set, an explicit request that is not downgraded. In 1.7.35 and earlier also: code imported `nornir_imageregistration` without `nornir-build`, which then picks CuPy whenever it imports (tests, scripts). | Same, or set `NORNIR_COMPUTATIONAL_LIBRARY=numpy`. |
+| `CuPy is installed but no CUDA device answered (...); using the NumPy backend.` | The same, found before CuPy was chosen: the run uses the CPU. | Start the container with the GPU if you meant to use it; otherwise set `NORNIR_COMPUTATIONAL_LIBRARY=numpy` to skip the check. |
+| `cudaErrorInsufficientDriver: CUDA driver version is insufficient for CUDA runtime version` | Same, raised directly by CuPy: `NORNIR_COMPUTATIONAL_LIBRARY=cupy` was set, an explicit request that is not downgraded. | Same, or set `NORNIR_COMPUTATIONAL_LIBRARY=numpy`. |
 | `RuntimeError: Cupy untested in a child process; pass allow_in_child=True ...` | Code in a pool worker asked for CuPy. | Keep GPU work in the main process, or use a spawn-context worker as StosBrute does. |
 | `RuntimeError: Cupy refused in a forked child process ...` | A forked worker asked for CuPy. | Same. |
 | `GPU out of memory assembling strip at column <n>; released cached GPU memory and stopped prefetching, retry <i> of <n> in <s> s` | Another process holds GPU memory. | Nothing if it recovers; section 2 if it repeats. |

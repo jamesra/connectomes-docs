@@ -36,7 +36,7 @@ and ask a reviewer ([Review a finished cell](review-a-finished-cell.md), "Fixes 
 | The last few locations of a branch are on the neighbour, and nobody else traced there | Delete those locations: right double-click each, **Delete**. | Annotate |
 | A longer stretch, or a branch, is the neighbour's, perhaps with synapses on it | [Split the cell](#split-cell) at the first wrong link. | Review |
 | One cell has two structure numbers | [Merge the two](#merge-cells), then link them. | Review |
-| A synapse or gap junction half sits on the wrong cell | Right double-click it, **Change Parent...**, click the right cell (Viking 1.2.157, [not yet released](install-viking.md#viking-versions); before, delete it and place it again). | Annotate |
+| A synapse or gap junction half sits on the wrong cell | Right double-click it, **Change Parent...**, click the right cell. | Annotate |
 
 A right double-click opens the menu of the annotation under the pointer; a middle double-click does the same.
 
@@ -62,13 +62,11 @@ A right double-click opens the menu of the annotation under the pointer; a middl
 2. Right double-click the link between the last right location and the first wrong one (its line, or the arrow inside
    the location), and choose **Split structure**. The **Split Structures** window opens.
 3. **Keep ID:** and **Split ID:** hold the two location numbers. The location in **Keep ID:** keeps the cell's
-   number; the side of **Split ID:** becomes a new structure. Which one Viking puts in **Keep ID:**:
-   - From Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)): the end of the link with more
-     locations once the link is cut, so splitting a small wrong branch off a big cell usually needs no change. Viking
-     counts the locations just after the window opens and may swap the boxes then, unless you have already changed them (typed or clicked **Flip**). On a
-     tie, when the two ends stay connected another way (step 1), or when the count fails, the higher number is in
-     **Keep ID:**.
-   - Before 1.2.157: always the higher location number.
+   number; the side of **Split ID:** becomes a new structure. Viking puts in **Keep ID:** the end of the link with
+   more locations once the link is cut, so splitting a small wrong branch off a big cell usually needs no change.
+   Viking counts the locations just after the window opens and may swap the boxes then, unless you have already
+   changed them (typed or clicked **Flip**). On a tie, when the two ends stay connected another way (step 1), or when
+   the count fails, the higher number is in **Keep ID:**.
 
    If **Keep ID:** holds the wrong location, click the square picture button between the boxes (**Flip**) to swap
    them.
@@ -81,7 +79,7 @@ What the split does:
   `Done` or `In Progress`.
 - Each synapse, gap junction and other child structure goes to the part with the nearest location on one section:
   the child's average section, rounded down. A child with no location of either part on that section stays with the
-  kept part, wherever it sits. A rule measuring in 3D is written but not yet on the volumes' databases
+  kept part, wherever it sits
   ([Check a cell after someone else merged or split it](check-a-cell-after-someone-else-merged-or-split-it.md)).
 
 Then:
@@ -89,7 +87,7 @@ Then:
 1. Go to the new structure (its number shows on the split part) and open its **Properties**. Correct the label, and
    remove the tags and notes that belong to the other cell ([Label, tag and add notes](label-tag-and-note-a-structure.md)).
 2. On the **Child Structures** tab of both cells, check that each child is on the cell whose membrane it lies on.
-   Move any that are not with **Change Parent...** (Viking 1.2.157 and later; before, delete and place them again).
+   Move any that are not with **Change Parent...**.
 3. If the split part belongs to a cell that already has its own number, merge it into that cell (below), with that
    cell's number as **Keep Structure ID:**.
 4. Write in both cells' notes what you split and why.
@@ -103,8 +101,7 @@ Then:
    most of the tracing.
 2. Read the other structure's label and tags on its **Properties**. The merge keeps only its notes; copy anything
    else you need into the kept cell's notes.
-3. Choose **Annotation > Merge Structures**. Before Viking 1.2.157 the window is titled **Merge Structures (Administrators
-   Only)**; Review rights are enough in every version.
+3. Choose **Annotation > Merge Structures**. Review rights are enough.
 4. Enter **Keep Structure ID:** and **Merge Structure ID:**, and click **Merge**. Both must be of the same type.
 
 What the merge does:
@@ -146,8 +143,8 @@ The **Split error** and **Merge error** dialogs end with `Server's reason: {text
 | `Location IDs must be from the same structure. Structure {A} not equal to {B}` in **Split Structures** | The two locations belong to different structures. | Right double-click a link of the cell you want to split. |
 | `Location ID's must not be equal` or `No Location found` | A box holds the same number twice, or a number that is not a location. | Open the window from the link's menu so both boxes are filled. |
 | `Merged structures must have the same type. Merged {type} is not a {type}` | Merge joins only structures of one type. | Check the two numbers. To change a type, see {ref}`Trace a cell and its connections, "Change a structure's type" <change-a-structures-type>`. |
-| `Structures #{KeepID} and #{MergeID} are both linked to #{ID}, .... ... Delete #{MergeID}'s link to each of them, then merge again.` in **Merge Structures** (Viking 1.2.157) | Both structures link to the same partners; the database allows one link per pair. Before 1.2.157 this showed only as a **Merge error**. | Delete the merged structure's link to each partner named, then merge again. |
+| `Structures #{KeepID} and #{MergeID} are both linked to #{ID}, .... ... Delete #{MergeID}'s link to each of them, then merge again.` in **Merge Structures** | Both structures link to the same partners; the database allows one link per pair. | Delete the merged structure's link to each partner named, then merge again. |
 | `Cannot merge structure to itself` or `No structure matches Keep ID` | The two numbers are the same, or one does not exist. | Check the numbers with **F11** ([Find a cell](find-a-cell.md)). |
-| After a split, a synapse stays on the wrong part | The split judged it on its average section only, where the wrong part was nearer or neither part had a location. | Right double-click it, **Change Parent...** (Viking 1.2.157). |
+| After a split, a synapse stays on the wrong part | The split judged it on its average section only, where the wrong part was nearer or neither part had a location. | Right double-click it, **Change Parent...**. |
 
 More messages: [Viking error messages](../reference/viking-error-messages.md).

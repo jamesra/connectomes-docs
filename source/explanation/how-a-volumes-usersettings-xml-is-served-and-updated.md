@@ -61,8 +61,7 @@ The {term}`VikingXML` `Volume` element may hold one element:
 
 Viking loads the file while it opens the volume, before the annotation store starts, and waits at most 10 seconds.
 
-From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)) the named file and the
-fallback take the same path:
+The named file and the fallback take the same path:
 
 ```{mermaid}
 flowchart TB
@@ -81,22 +80,17 @@ flowchart TB
   G --> L
 ```
 
-Before 1.2.157 a volume without a `Uri` skips the date check (last bullet below).
-
 - **The test is a date, not a content check.** The cache is fresh when the server's `Last-Modified` is not later than
   the cached file's write time. Downloading writes the file, so its write time is the download time.
 - **A failed download keeps the old copy.** If the server is down, Viking loads the cached file it has.
 - **An unreadable cache is replaced.** If the cached file cannot be parsed (not XML, or not a `UserSettings`
-  document), Viking downloads the server copy once more and loads that. If that copy cannot be parsed either, from
-  1.2.157 Viking logs `The downloaded user settings (<Uri>) could not be read; annotation hotkeys are off: ...` and
-  opens the volume with its annotations but no hotkeys. Earlier versions open it without annotations.
+  document), Viking downloads the server copy once more and loads that. If that copy cannot be parsed either, Viking logs
+  `The downloaded user settings (<Uri>) could not be read; annotation hotkeys are off: ...` and opens the volume with
+  its annotations but no hotkeys.
 - **Timeout.** After 10 seconds Viking logs `LoadUserPreferences timed out during initialization.` and opens the
   volume without hotkeys; the next key press starts the load again, and keys work once it finishes.
-- **Before 1.2.157, without a `Uri`, the fallback is downloaded once.** Viking checks only whether the cache's
-  `WebAnnotation` folder exists, never the server's date. Clients that already have the folder never see a change to
-  the fallback file, and a client whose folder exists but whose `UserSettings.xml` was deleted loads nothing: no
-  annotation hotkeys work until the whole `WebAnnotation` folder is deleted. From 1.2.157 the fallback is refreshed
-  when the server copy is newer, and a deleted copy is downloaded again.
+- **The fallback is refreshed like a named file.** It is downloaded again when the server copy is newer, and a deleted
+  cached copy is downloaded again.
 
 ## What an operator's change does
 
@@ -104,12 +98,12 @@ Before 1.2.157 a volume without a `Uri` skips the date check (last bullet below)
 |---|---|
 | Edit the server file in place (the web server reports the edit time as `Last-Modified`) | Each client downloads it the next time it opens the volume. Clients with the volume open keep the old keys until they reopen it. |
 | Copy a file in with its old timestamp kept (`cp -p`, `robocopy` defaults, an archive restore) | Clients whose cached copy is newer than that timestamp keep their copy. Touch the file after copying (`touch UserSettings.xml`). |
-| Add `<DefaultWebAnnotationUserSettings Uri=...>` to a volume that had none | Before 1.2.157 every client downloads the named file at the next open: it is newer than nothing. From 1.2.157 the cached fallback copy is compared with the named file's date, so a client downloads it only if it is newer than that copy. Touch the named file when you add the element. |
-| Edit the fallback file | Before 1.2.157: reaches only clients that never opened a volume without a `Uri` before. From 1.2.157: each client downloads it the next time it opens such a volume, as for a named file. The fallback serves every volume without a `Uri`; to change one volume, name a `Uri` instead. |
+| Add `<DefaultWebAnnotationUserSettings Uri=...>` to a volume that had none | The cached fallback copy is compared with the named file's date, so a client downloads it only if it is newer than that copy. Touch the named file when you add the element. |
+| Edit the fallback file | Each client downloads it the next time it opens such a volume, as for a named file. The fallback serves every volume without a `Uri`; to change one volume, name a `Uri` instead. |
 | Commit to the repository copy only | Nothing on any client. The shortcuts page changes after the next site build. |
-| Give an action an `AnnotationType` Viking does not know (a misspelling such as `Circel`), or give a create action `Polygon`, `Polyline`, `Point` or `Ellipse` | From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)) the key shows a **Shortcut** warning naming the action and does nothing else; a create action can place only `Circle`, `OpenCurve`, `ClosedCurve` or `CurvePolygon`. Before 1.2.157 a misspelt type placed a circle, and those four types placed nothing, without a message. |
-| Write `SetValueToUsername="1"` on a `ToggleStructureTagCommandAction` | From Viking 1.2.157 the tag gets the annotator's user name, as `Value="@Username"` does. Before 1.2.157 the attribute was ignored. |
-| Serve a file that cannot be parsed (broken XML, wrong root element or namespace) | Each client that downloads it overwrites its good cached copy, fails to read it, downloads it again and fails again. Before 1.2.157 it then opens the volume without annotations (`Failed to initialize` in the log); from 1.2.157 with annotations but no hotkeys. Validate first (below). |
+| Give an action an `AnnotationType` Viking does not know (a misspelling such as `Circel`), or give a create action `Polygon`, `Polyline`, `Point` or `Ellipse` | The key shows a **Shortcut** warning naming the action and does nothing else; a create action can place only `Circle`, `OpenCurve`, `ClosedCurve` or `CurvePolygon`. |
+| Write `SetValueToUsername="1"` on a `ToggleStructureTagCommandAction` | The tag gets the annotator's user name, as `Value="@Username"` does. |
+| Serve a file that cannot be parsed (broken XML, wrong root element or namespace) | Each client that downloads it overwrites its good cached copy, fails to read it, downloads it again and fails again. It then opens the volume with annotations but no hotkeys. Validate first (below). |
 
 Before publishing an edited file, validate it against the schema the client uses: the
 `UserSettingsSchemaTests.DefaultUserSettingsXmlIsValidPerSchema` test does that for the repository copy, so the

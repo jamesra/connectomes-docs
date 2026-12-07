@@ -33,7 +33,7 @@ Every annotation record carries three fields
 | Field | Holds | Shown in Viking as |
 | --- | --- | --- |
 | `Created` | When the record was made (UTC). | Not shown. |
-| `LastModified` | When the record was last written (UTC). | **Modified (UTC)** on the **Locations** tab (before Viking 1.2.157: **Modified**). |
+| `LastModified` | When the record was last written (UTC). | **Modified (UTC)** on the **Locations** tab. |
 | `Username` | The **last** user to change it. | **Last Editor**. |
 
 `Username` is the last modifier only. It is not who made the record, and the record keeps no list of earlier

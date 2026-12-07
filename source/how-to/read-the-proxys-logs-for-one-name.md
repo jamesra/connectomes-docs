@@ -28,8 +28,7 @@ proxy](route-a-name-through-the-web-hosts-proxy.md). How a segmentation request 
 ## What the proxy writes
 
 The proxy reads the name a client asks for (SNI, the server name sent at the start of a TLS connection) without
-opening the connection, and passes the connection on. Since Viking e2f431ca0 it writes one line for every connection
-on port 443 when that connection closes, with the name in quotes:
+opening the connection, and passes the connection on. It writes one line for every connection on port 443 when that connection closes, with the name in quotes:
 
 | Connection | Lines |
 |---|---|
@@ -43,8 +42,8 @@ both. Times are UTC. A container that is recreated (`up` after a change, `rebuil
 `stack.ps1` saves the old one to `<root>/Logs/viking-proxy/viking-proxy-before-<action>-<time>.log` first ([Stack
 commands](../reference/stack-commands.md)).
 
-A proxy started from an older Viking checkout has no connection lines: a good passed-through connection left no trace
-there. The web host gets them at its next `stack.ps1 viking-proxy up` after its Viking checkout is updated.
+If the log has no connection lines at all, the proxy runs an old build and a good passed-through connection leaves
+no trace. Update the web host's Viking checkout and run `stack.ps1 viking-proxy up`.
 
 ## 1. Grep the name
 
@@ -116,9 +115,9 @@ own `[error]` line that has `server: identity.<domain>` and `upstream: "https://
 ```{note}
 The proxy reads `privkey.pem` at every handshake as its worker user, `nginx`. When `viking-certs` publishes the key as
 `root:<gid>` mode 640 (`TLS_KEY_GID` set in `host.env`), the proxy adds `nginx` to that group at start; its log then
-shows `15-tls-key-group.sh: user nginx joined group <group> (<gid>) to read the TLS key`. A proxy started before Viking
-e2f431ca0 lacks that step and reads the key only when the group is `nginx`'s own (101). The key error therefore means
-an old proxy with another gid, or a key whose owner or mode was changed by hand.
+shows `15-tls-key-group.sh: user nginx joined group <group> (<gid>) to read the TLS key`. A proxy
+whose log lacks that line reads the key only when the group is `nginx`'s own (101). The key error therefore means such
+a proxy with another gid (recreate it: `stack.ps1 viking-proxy up`), or a key whose owner or mode was changed by hand.
 ```
 
 ## 4. Check where the name goes

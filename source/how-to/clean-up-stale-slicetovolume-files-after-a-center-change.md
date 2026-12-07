@@ -18,19 +18,18 @@ Move the old frame's {term}`slice-to-volume transform` files out of a volume aft
 [the center section was moved](choose-or-change-the-center-section.md) with Nornir 1.7.36 or earlier, without
 touching the ones the volume uses.
 
-From Nornir 1.7.37 you don't need this page for a center moved with 1.7.37 or later: the run that writes the new
-transforms deletes the old ones (24 on the test volume below), and step 2 lists nothing. Run steps 1 and 2 to check.
-A center moved with 1.7.36 or earlier needs no steps either once the volume is on 1.7.37 or later: the next plain `TEMAlign`
-deletes the old files (tested: 23 deleted, `0 pair(s) to register`, no current file changed). Use the steps below
-only to keep a copy of the old frame's files, before that run, or on an older image.
+A center moved with Nornir 1.7.37 or later leaves no stale files: the run that writes the new transforms deletes the
+old ones, and step 2 lists nothing. For a center moved with 1.7.36 or earlier, the next plain `TEMAlign` on a current
+Nornir deletes the old files (tested: 23 deleted, `0 pair(s) to register`, no current file changed). Use the steps
+below only to keep a copy of the old frame's files before that run.
 
-In 1.7.36 and earlier, moving the {term}`center section` writes a new transform for every section, under a new name (`690-696_...` for
-center 696), and leaves the old one (`690-694_...` for the old center 694) beside it. Viking never reads the old files:
+A center moved with Nornir 1.7.36 or earlier left the old transform of every section (`690-694_...` for the old
+center 694) beside the new one (`690-696_...` for center 696). Viking never reads the old files:
 the VikingXML names only the new ones. But they look like real transforms. Anyone who copies, compares or exports
 `*.stos` from these folders mixes two coordinate frames, and annotation positions computed from an old file land in
 the wrong place. Moving them aside makes each folder hold one frame.
 
-## What stays behind (Nornir 1.7.36 and earlier)
+## What stays behind
 
 Measured on a nine-section test volume, center moved from 694 to 696:
 
@@ -45,7 +44,7 @@ Measured on a nine-section test volume, center moved from 694 to 696:
 ## Before you start
 
 - The center change is finished: [Choose or change the center section](choose-or-change-the-center-section.md),
-  steps 1 to 5, with `TEMAlign` ending without an error.
+  steps 1 to 4, with `TEMAlign` ending without an error.
 - A shell in the build appliance with the volume folder in `VOL`
   ([Run the build appliance](run-the-build-appliance.md)), and no other pipeline running on the volume.
 - A backup of the volume ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md)).
@@ -70,8 +69,8 @@ for g in SliceToVolume16 SliceToVolume1 SliceToVolumeLinear1; do
 done | tee stale-s2v.txt
 ```
 
-Expect one file per section and group (on the 1.7.35 and 1.7.36 test, 23: seven in `SliceToVolume16`, eight in each
-of the others). A center moved with Nornir 1.7.37 lists nothing: stop here.
+Expect one file per section and group (on the test, 23: seven in `SliceToVolume16`, eight in each of the others).
+If it lists nothing, stop here.
 
 ## 3. Check that the VikingXML uses none of them
 
@@ -115,28 +114,13 @@ Check the volume in Viking, then delete the folder from step 4. Until then, movi
 
 ## Cleanup after a center change
 
-From Nornir 1.7.37 `nornir-build Cleanup` is safe on a volume whose center was moved: on the test volume (center
-moved with 1.7.37) it ended with exit 0 and removed nothing, and the next `TEMAlign` registered nothing and changed no
-`.stos`. On a volume whose center was moved with 1.7.36 it also removed nothing, after the 1.7.37 `TEMAlign` had
-deleted the old files.
-
-On older images don't run it. `nornir-build Cleanup` looks like the tool to drop the leftover entries, but on the
-1.7.35 test volume it deleted much more. Without `-Sections` it deleted `Grid16/695-696_...` (the pair registered toward the new center) and then every new
-slice-to-volume transform, and the next `SliceToVolume` stopped with
-`SliceToVolume stopped before writing: 1 pair(s) of StosMap 'FinalStosMap' have no transform in Grid16`.
-`Cleanup -Sections 694` (the old center) removed only the old entries there, but it checks every pair that touches
-that section, and when the center moved by one section the deleted kind of pair touches it. Restore from the backup
-if `Cleanup` was run.
-
-On Nornir 1.7.36, `Cleanup` on the same kind of volume stopped at once with `RecursionError: maximum recursion
-depth exceeded` (exit 1) and removed nothing. The steps above work the same on 1.7.36 (tested).
+`nornir-build Cleanup` is safe on a volume whose center was moved: on the test volume it ended with exit 0 and
+removed nothing, and the next `TEMAlign` registered nothing and changed no `.stos`.
 
 ## Troubleshooting
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | Step 3 prints a `<stos ... path="...">` line | The VikingXML was written before the center change finished. | `TEMAlign "$VOL" -start-at SliceToVolume`, then step 3 again. |
-| `SliceToVolume stopped before writing: 1 pair(s) of StosMap 'FinalStosMap' have no transform in Grid16 ...` | `nornir-build Cleanup` was run on Nornir 1.7.35 or earlier (or a slice-to-slice pair was moved). | Restore the volume from the backup. |
+| `SliceToVolume stopped before writing: 1 pair(s) of StosMap 'FinalStosMap' have no transform in Grid16 ...` | A slice-to-slice pair was moved, or `nornir-build Cleanup` was run on Nornir 1.7.35 or earlier. | Restore the volume from the backup. |
 | `md5sum -c` lists a file after step 5 | A current file was moved, or the run rebuilt one. | Move it back from the step 4 folder if it is there; otherwise compare with the backup. |
-| Every plain `TEMAlign` logs `--- Cleaning .../StosBrute64/diff_695-696_...png` (and `Grid32` overlays) | Nornir 1.7.35 or 1.7.36: the run finds those images out of date after a center change, on every run (tested with and without this page's steps). 1.7.37 does not (two plain runs, no `--- Cleaning` line). | Nothing; the `.stos` files do not change. |
-| `RecursionError: maximum recursion depth exceeded` from `nornir-build Cleanup` (1.7.36) | A `Cleanup` failure on a volume after a center change ({ref}`section above <cleanup-after-a-center-change>`). | Nothing was removed; carry on without `Cleanup`, or use Nornir 1.7.37. |

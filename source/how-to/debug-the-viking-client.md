@@ -75,9 +75,8 @@ carries on. Under the debugger that means an exception does not stop the program
    example `System.NullReferenceException`) and tick only that.
 3. Repeat what the annotator did.
 
-From Viking 1.2.157 ([versions](install-viking.md#viking-versions)) the dialog's exception is also written to the
-session log as `Unhandled UI exception: <exception>`. With an older Viking it is not, so when an annotator reports
-one, ask for the copied text.
+The dialog's exception is also written to the session log as `Unhandled UI exception: <exception>` (Viking 1.2.157
+and later). When an annotator on an older Viking reports one, ask for the copied text.
 
 To stop in startup code before you can set a breakpoint, add `System.Diagnostics.Debugger.Launch();` at the top of
 `Main` in `Clients\Viking\Viking\Program.cs`, start `Viking.exe` from File Explorer and pick your Visual Studio
@@ -100,8 +99,8 @@ build resets, so you can find the newest log of a build without opening the fold
 Debug builds also write `Debug.WriteLine` messages; Release builds and the installed Viking do not.
 
 The log is buffered. When Viking closes normally it writes everything, but **Stop Debugging** (Shift+F5) ends the
-process at once and the last lines never reach the file: from 1.2.157 at most about the last 2 seconds (the log is
-flushed every 2 s), before that everything since the last flush. Close Viking from its window when you need the full
+process at once and the last lines never reach the file: at most about the last 2 seconds (the log is
+flushed every 2 s). Close Viking from its window when you need the full
 log, or read the **Output** window.
 
 Viking keeps the newest 50 session logs. The other files in the folder (hang captures, exit-stall dumps, GPU reset

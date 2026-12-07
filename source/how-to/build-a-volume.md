@@ -66,9 +66,9 @@ For every crushed section this runs, in order:
 3. `Assemble`: renders each section into one image, at {term}`downsample` 16 and 32, with a mask of where tissue is.
 4. `AdjustAssembledContrast`: maps those images to 8 bits over the display range the import recorded, as the
    `Leveled` filter that registration reads.
-5. `AssembleTiles` (Nornir 1.7.32 and later): cuts each section's `Grid` mosaic into full-resolution 512 x 512
+5. `AssembleTiles`: cuts each section's `Grid` mosaic into full-resolution 512 x 512
    tiles of the crushed codes, so Viking can load any region quickly.
-6. `MosaicReport`: a report page of the mosaics. (Before Nornir 1.7.35 it runs before `AssembleTiles`.)
+6. `MosaicReport`: a report page of the mosaics.
 7. `CreateVikingXML`: `Mosaic.VikingXML`, which shows each section's mosaic in Viking.
 
 Sections imported with `-NoCrush` (and volumes imported before crushing) are skipped: build them with
@@ -109,14 +109,12 @@ This runs the section-pair half of `TEMAlign`:
 5. `RefineSectionAlignment`, twice: moves each point of a grid over the pair to match locally, at downsample 32
    (`Grid32`) and then 16 (`Grid16`).
 
-From Nornir 1.7.38 `TEMAlign` writes `Grid32.VikingXML` near its end, so this partial run does not write it. To
+`TEMAlign` writes `Grid32.VikingXML` near its end, so this partial run does not write it. To
 page through the `Grid32` pairs in Viking before step 6, write it yourself:
 
 ```bash
 nornir-build CreateVikingXML "$VOL" -StosGroup Grid32 -StosMap FinalStosMap -OutputFile Grid32
 ```
-
-In 1.7.37 and earlier the partial run wrote it.
 
 Each pair's result is a {term}`slice-to-slice transform` (`.stos` file).
 
@@ -142,10 +140,7 @@ TEMAlign "$VOL" -start-at SliceToVolume
    variant blended toward a rigid fit (`SliceToVolumeLinear1`).
 3. `CreateVikingXML`: `SliceToVolume.VikingXML`, the file Viking opens; it offers both transform groups.
 4. `MosaicToVolume`, `Assemble`, `MosaicReport` and `ExportImages`: registered images of every section at
-   downsample 32 (`Registered_*` channels, exported to `$VOL/Registered`) and a volume report. On crushed sections
-   this needs Nornir 1.7.32 or later; with 1.7.31 `Assemble` only logs
-   `WARNING ... Input filter .../Leveled has no tile pyramid` and no `Registered` folder is written. The volume itself
-   (step 7) is not affected.
+   downsample 32 (`Registered_*` channels, exported to `$VOL/Registered`) and a volume report.
 
 Existing results are reused by checksum, so re-running a script only redoes what changed.
 

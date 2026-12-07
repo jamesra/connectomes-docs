@@ -131,8 +131,8 @@ those sections for a ribbon you have not drawn.
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| `Cannot link: these structures are already linked` beside a red line (Viking 1.2.157 and later) | This partner is already linked to the ribbon, in either direction. | Right double-click the existing link to check its direction. |
-| **Link refused**: `No link was made: these structures are already linked.` (Viking 1.2.157 and later) | You released over an already linked partner. | Drag to the next partner's line instead. |
+| `Cannot link: these structures are already linked` beside a red line | This partner is already linked to the ribbon, in either direction. | Right double-click the existing link to check its direction. |
+| **Link refused**: `No link was made: these structures are already linked.` | You released over an already linked partner. | Drag to the next partner's line instead. |
 | The link snaps to the wrong partner's line | The partners' lines lie close together, and the link snaps to the nearest one. | Zoom in until the lines are apart, then drag again. Delete a wrong link: right double-click it, **Delete**. |
 | `Cannot be the parent: {reason}` on the red "Select Parent Structure" line | The pointer is over another synapse half, not the partner cell. | Move onto the partner cell's circle or outline and click. |
 | Two presynaptic halves of one cell on the same sections, linked to the same partners (RC1 ribbons 40654 and 125090 of cell 595, both linked to Postsynapses 167259, 167260 and 167262 on section 248) | One ribbon drawn twice, or two ribbons at one site. Each partner is counted twice in network exports. | Look at the ribbon on every section. If it is one ribbon, delete one presynaptic half ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md), "Delete the old half"). |

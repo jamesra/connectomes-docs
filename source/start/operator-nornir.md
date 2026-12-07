@@ -160,7 +160,7 @@ is on [Run the servers](operator-servers.md).
 - [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md): VikingXML,
   Identity Registration, correction set, volume positions and export, in order.
 - [Clean up stale SliceToVolume files after a center change](../how-to/clean-up-stale-slicetovolume-files-after-a-center-change.md):
-  for volumes moved on Nornir 1.7.36 or earlier; from 1.7.37 the run removes them itself.
+  for volumes whose center was moved by Nornir 1.7.36 or earlier.
 
 ## Move a volume
 

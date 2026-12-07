@@ -172,7 +172,7 @@ nornir-build help AdjustAssembledContrast
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| `Stage implementation not found: nornir_buildmanager.operations.<module>.<func>` (a `PipelineError`; before Nornir 1.7.34 it is hidden behind `TypeError: can only concatenate str (not "bytes") to str`) | The function name in `Function` is wrong, or a new module is not imported in `operations/__init__.py`. | Fix the name or add the import; `test_pipelines_xml_importable_stages.py` finds these before a long run. |
+| `Stage implementation not found: nornir_buildmanager.operations.<module>.<func>` (a `PipelineError`) | The function name in `Function` is wrong, or a new module is not imported in `operations/__init__.py`. | Fix the name or add the import; `test_pipelines_xml_importable_stages.py` finds these before a long run. |
 | `Unexpected element name in Pipeline.XML: <tag>` | An element the engine does not know (a typo, or `<Parameter>` for `<Parameters>`). | Use only the elements in the table above. |
 | `List attribute missing on <RequireSetMembership> node` | `RequireSetMembership` without `List`. | Add `List="#<dest>"`. |
 | `Required Select matched nothing: XPath ... under ...` | A `Select Required="True"` found no node, for example a misspelt `StosMap` name. | Check the name the user passed; the pipeline stopped on purpose. |

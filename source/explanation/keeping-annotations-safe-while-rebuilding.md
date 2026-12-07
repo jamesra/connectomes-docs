@@ -59,9 +59,8 @@ and tiles are still rebuilt *from* the locked mosaic, so contrast and tile fixes
 - Lock or unlock: `nornir-build SetMosaicLock "$VOL" -Locked 1 -Sections 512 -Transforms "Grid|Translated"`.
   `SetTransformLock` does the same with a default of every transform. `SetFilterLock` keeps a filter's folder and
   contrast; the images inside it are still rebuilt when the mosaic they come from changes.
-- Before Nornir 1.7.34, `Prune` and `Mosaic` could rewrite a locked mosaic that has no `Compressed` mark (an adopted
-  Viking volume's): see [Adopt an old Viking volume](../how-to/adopt-an-old-viking-volume.md). From 1.7.34 they skip
-  locked transforms.
+- `Prune` and `Mosaic` skip locked transforms, also a locked mosaic that has no `Compressed` mark (an adopted Viking
+  volume's): see [Adopt an old Viking volume](../how-to/adopt-an-old-viking-volume.md).
 - Installing a repaired mosaic with the rescue tools locks `Translated` and `Grid` as part of the install
   ([Replace a section's mosaic](../how-to/replace-a-section-mosaic.md)).
 - The one exception: a locked transform whose file is missing from disk is unlocked and rebuilt, since there is

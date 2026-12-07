@@ -91,9 +91,8 @@ The red **X** stays.
 ## A second window for a pen display
 
 **Annotation → Show Pen Input Window** opens a second viewer window on the current section, without menus or status
-bar, so you can move it to a pen display and maximise it. From Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) it is titled **Pen Input** and opens at the main viewer's
-position and zoom; before that it starts zoomed far out. Choose the menu item again to
-hide or show it.
+bar, so you can move it to a pen display and maximise it. It is titled **Pen Input** and opens at the main viewer's
+position and zoom. Choose the menu item again to hide or show it.
 
 ## Troubleshooting
 
@@ -105,4 +104,3 @@ hide or show it.
 | The view is turned at an angle | A middle-button drag rotates the view. | Middle-drag the other way to turn it back. |
 | Hover previews, the barrel button or the eraser do nothing | Windows Ink is off for the tablet. | Turn **Use Windows Ink** on (step 1). |
 | Paintbrush ignores the side button | Viking listens to a different button. | Capture the button again (step 2). |
-| Hard to hit the choice buttons; another choice is picked | Before Viking 1.2.155 the preview under a button could take the tap. | Update Viking; meanwhile clear **Show Pen Action Buttons** and tap the previews. |

@@ -29,8 +29,7 @@ number, so renaming never moves or loses tracing. Names help readers: a section 
 | Volume (`Name` on `<Volume>`) | The volume folder's name when the volume was made (`volume` in the tutorial) | Window title; the name of Viking's local image cache folder |
 | Section (`Name` on `<Section>`) | The text after the number in the capture folder name (`0696_GABA` gives `GABA`), otherwise the number with four digits (`0696`) | **Sections** list and the section chooser |
 
-`CreateVikingXML` writes these into each `.VikingXML` file. From Nornir 1.7.21, when the file already exists, it
-keeps the volume name and every non-empty section name already in it, and rebuilds everything else from the volume.
+`CreateVikingXML` writes these into each `.VikingXML` file. When the file already exists, it keeps the volume name and every non-empty section name already in it, and rebuilds everything else from the volume.
 So edit the names in the file once; `TEMBuild`, `TEMAlign` and hand-run exports leave them alone.
 
 ## Before you start
@@ -100,7 +99,7 @@ the tutorial volume, `696 GABA` set to `""` came back as `0696`.
 To reset every name, export to a new file name (`-OutputFile`), which starts with no names to keep, then replace the
 old file with it. A new file also has no `path` (the volume's web address) unless an `About.xml` gives one, so pass
 `-Host <volume URL>` as in [Move a volume to new web hosting](move-a-volume-to-new-web-hosting.md), step 2. Deleting
-the old file has the same effect: from Nornir 1.7.34, an export without `-Host` keeps the `path` of the file it
+the old file has the same effect: an export without `-Host` keeps the `path` of the file it
 replaces, and there is then none to keep.
 
 ## CreateVikingXML options
@@ -110,7 +109,7 @@ replaces, and there is then none to keep.
 | `-OutputFile <name>` | Required. The file to write in the volume folder; `.VikingXML` is added if missing. Names are kept from the file of this name only. |
 | `-StosGroup <group>` | A transform group Viking can show the volume in, such as `SliceToVolume1`. Repeat it for each group. Without it, only the unregistered mosaics are written. |
 | `-StosMap <map>` | The {term}`StosMap` that says which pairs the groups use. Without it, only the unregistered mosaics are written. |
-| `-Host <url>` | The volume's web address, written as `path`. Without it, an `About.xml` host or (from Nornir 1.7.34) the old file's `path` is kept ([Move a volume to new web hosting](move-a-volume-to-new-web-hosting.md)). |
+| `-Host <url>` | The volume's web address, written as `path`. Without it, an `About.xml` host or the old file's `path` is kept ([Move a volume to new web hosting](move-a-volume-to-new-web-hosting.md)). |
 
 The names are always kept: there is no option to turn that off.
 

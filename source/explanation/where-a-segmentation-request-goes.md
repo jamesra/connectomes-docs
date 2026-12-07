@@ -89,8 +89,7 @@ released Viking) receives; for these statuses Viking adds no sentence of its own
 The status may be followed by a long `DebugException` text; its `description` fields repeat the same words.
 
 ```{note}
-Fixed in the next Viking build (Net4.8 90c399c15 and f7d84ab5f; not yet released or checked in a running Viking):
-a name that doesn't resolve reads `the name v7.segmentation.<domain> doesn't resolve; ask the operator to check its DNS
+Viking 1.2.157 and later name the service: a name that doesn't resolve reads `the name v7.segmentation.<domain> doesn't resolve; ask the operator to check its DNS
 record`, and every other `Unavailable` status reads
 `Segment failed: the segmentation service v7.segmentation.<domain> didn't answer; ask the operator to check the proxy route for v7.segmentation.<domain>`
 (the port is added when it is not 443). The raw status stays in Viking's segmentation log.
@@ -126,11 +125,10 @@ while the DNS record exists, and to a DNS failure once it is gone. Retiring a mo
 users: [Retire or rename a segmentation model row safely](../how-to/retire-or-rename-a-segmentation-model-row-safely.md).
 
 ```{note}
-Fixed in the next Viking build (Net4.8 90c399c15, dev c40e8b43c; not yet released or checked in a running Viking):
-when Identity lists segmentation services but not the saved address, the picker says
+In Viking 1.2.157 and later, when Identity lists segmentation services but not the saved address, the picker says
 `Your last service, <address>, is not listed by Identity (retired?). Pick another, or type it under "Advanced" to use it anyway.`
 and does not preselect it, and a link or launch code opens the picker instead of using it. When there is no list to
-compare with (not signed in, or the list failed to load), the saved address is still used as today.
+compare with (not signed in, or the list failed to load), the saved address is still used.
 ```
 
 (request-path-wrong-model)=

@@ -163,9 +163,8 @@ For each pair of lines:
 ### The half belongs to the neighbour
 
 Right double-click the half, choose **Change Parent...**, and click the neighbouring cell
-([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md); Viking
-1.2.157 and later). The link stays, and now joins two cells. Before 1.2.157, delete the half and place it again on the
-neighbour. If you place a postsynaptic half opposite a ribbon with **Ctrl+R**, Viking presets the tags `Bipolar`,
+([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)).
+The link stays, and now joins two cells. If you place a postsynaptic half opposite a ribbon with **Ctrl+R**, Viking presets the tags `Bipolar`,
 `Ribbon` and `Glutamate`; check them against your volume's convention.
 
 (same-cell-synapse-split)=

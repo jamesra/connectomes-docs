@@ -95,7 +95,7 @@ The middle line is the step as `TEMAlign` runs it, plus the option. For a narrow
 `-Method BruteForce -AngleRange=-10:10` instead of `-NoFlipCheck`, or both.
 
 `-AngleRange` takes `start:end` in degrees, in steps of 1 degree, or `start:step:end` (`-10:0.5:10`).
-`-AngleRange=-10:10` and `-AngleRange -10:10` gave the same result. Include 0 in the range. From Nornir 1.7.36,
+`-AngleRange=-10:10` and `-AngleRange -10:10` gave the same result. Include 0 in the range.
 `nornir-build help AlignSections` gives the same advice: what `-AngleRange` does under each `-Method`, and that
 `-NoFlipCheck` about halves the time of `-Method BruteForce` while `-Method LogPolar` takes about the same time
 either way.
@@ -117,7 +117,6 @@ always searches every angle and both sides
 
 | Pitfall | What happens | Instead |
 |---|---|---|
-| `AngleSearchRange=""` in a Python script that calls Nornir's registration functions (for example `block.StosBruteAll` or `stos_brute.SliceToSliceRigidRegistration`), before Nornir 1.7.36 | An empty string is an empty list of angles, not "every angle", and the log says `AngleSearchRange should contain 0 degrees ...`. With `BruteForce` only the log-polar estimate is tried: on the test pair -99.82 degrees, weight 2.96, against -96.75 and 3.71 with the full search. A repair on a large volume got a wrong 110-degree pose this way. From 1.7.36 an empty string or empty list means no range, the same as `None`. | Pass `None` (or leave the argument out) for the full search, in any version. On the command line, `-AngleRange ""` is read as no range and searches everything (tested). |
 | A range without 0, such as `-AngleRange=-100:-90` | Logs `AngleSearchRange should contain 0 degrees to ensure the best match is found` once per pair. | Include 0, or accept the warning when you know every pair is in the range. |
 | `RefineSectionAlignment -AngleRange` | A different option: the rotations tried for each grid cell of the refinement, not the brute force. | Use the `AlignSections` option for the brute force. |
 | `TEMAlign "$VOL" -NoFlipCheck` stops at once with `Buildscript: error: argument command: invalid choice: '<volume>'` (exit 2) | `TEMAlign` passes options after the volume to `nornir-build` as global options; these are not global options. | Step 3. |

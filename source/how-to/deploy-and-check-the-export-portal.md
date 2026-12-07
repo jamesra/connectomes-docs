@@ -147,8 +147,7 @@ A warning `Still in use, left in place: ...` means IIS still held a leftover fil
 script again later to remove it.
 
 Running it from another computer over the administrative share (`-Destination \\<iis-host>\c$\inetpub\wwwroot\Export`)
-also works. From Viking 82aad2715 the backup goes to `\\<iis-host>\c$\Services`, on the IIS host; before that it went to
-`C:\Services` on the computer you ran it from.
+also works. The backup goes to `\\<iis-host>\c$\Services`, on the IIS host.
 
 ## 6. Check (read-only)
 

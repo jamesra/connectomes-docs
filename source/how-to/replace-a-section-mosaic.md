@@ -62,8 +62,7 @@ flowchart TB
 
   Remove it when you are done (`unset VIKING_PASSWORD`). Without it, VikingAU asks for the password (hidden) when it
   runs in a console, and stops with `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be
-  asked for it.` when it doesn't ({ref}`details <vikingau-password>`). VikingAU built before `dev` commit df8513153
-  reads only `-p`: build a current one.
+  asked for it.` when it doesn't ({ref}`details <vikingau-password>`).
 - A dated folder that keeps both mosaics and every file below together, for the record and for undo.
 
 ## 1. Stop edits on the section
@@ -100,7 +99,7 @@ Read the whole report (`tiles.json.report.txt`; it starts `VikingAU remap-from-t
 | `New overlaps between different cells: ...` | Cells that now overlap. Fix them by hand after step 5. |
 | `of which clipped to the kept tiles ...` | Shapes partly on tiles the new mosaic dropped: the part on kept tiles is moved, the rest removed. |
 | `Skipped locations (look at these by hand):` | Each needs a person: redraw or move it. |
-| `Locations added since export (NOT moved): N` (VikingAU from `dev` commit 03b3dee1b) | Locations created after step 2. Each needs a person: move or redraw it onto the new mosaic. Older builds don't list them. |
+| `Locations added since export (NOT moved): N` | Locations created after step 2. Each needs a person: move or redraw it onto the new mosaic. |
 | Dropped locations (listed in `<report>.dropped.json`) | Locations wholly on dropped tiles. The real run deletes them and links their neighbours to each other in their place; the file has everything needed to recreate them. |
 
 Show the report to whoever approves the change. Go on only with their yes for this section.
@@ -172,7 +171,7 @@ hand.
 | Message | Cause | Fix |
 |---|---|---|
 | `Authentication failed: ...` | Wrong user or password, or no Review rights on the volume. | Ask the volume's administrator for Review rights. |
-| `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be asked for it.` and exit code 1 (older builds: the same text after `ArgumentException:`, with a stack trace) | `VIKING_PASSWORD` is not set in this shell (a new shell for step 5 or 7?) and VikingAU cannot prompt. | Set it again ("Before you start"). |
+| `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be asked for it.` and exit code 1 | `VIKING_PASSWORD` is not set in this shell (a new shell for step 5 or 7?) and VikingAU cannot prompt. | Set it again ("Before you start"). |
 | `tiles.json is for section 511, not 512` | `-s` differs from the export. | Use the section the file was exported for. |
 | `... holds no tile coordinates` | The export found no location it could express in tiles. | Check the old mosaic is the one the annotations were drawn on. |
 | Skipped: `... not repaired: old mosaic <path> not found` or `... changed since step 1` | The old mosaic named in `tiles.json` was moved or edited. | Put the unchanged old file back at that path. |

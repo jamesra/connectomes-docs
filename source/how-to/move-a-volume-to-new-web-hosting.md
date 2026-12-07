@@ -74,8 +74,8 @@ shows in the VikingXML, which step 4 handles.
 
 ### After a later TEMAlign
 
-`TEMAlign` writes the VikingXML files without `-Host`. Nornir 1.7.34 and later keep the `path` the file had;
-earlier versions (1.7.32) drop it. After any later run, repeat the check above and step 2 if the `path` is gone.
+`TEMAlign` writes the VikingXML files without `-Host` and keeps the `path` the file had. After any later run, repeat
+the check above, and step 2 if the `path` is gone.
 
 ## 3. Open the volume from the new address
 

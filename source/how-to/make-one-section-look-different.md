@@ -111,11 +111,11 @@ quick brightness keys that apply to every section are in
 ## Where the settings are kept
 
 Both are files on this computer only: channel sets and reference sections in `section-references.json`, one per
-volume, and contrast in `CrushContrast.xml`, one for all volumes. Viking 1.2.157 moves them out of the install and
-cache folders; where they are for your version: [Your own files](../reference/vikings-local-files.md#your-own-files).
+volume, and contrast in `CrushContrast.xml`, one for all volumes. Where they are:
+[Your own files](../reference/vikings-local-files.md#your-own-files).
 
 **Volume → Clear Image Cache** does not remove either ([Clear Viking's image cache](clear-vikings-image-cache.md)).
-**File → Export settings...** (from 1.2.157) takes both to another computer
+**File → Export settings...** takes both to another computer
 ([Move your Viking bookmarks and settings to a new computer](move-viking-to-a-new-computer.md)).
 
 ## Troubleshooting

@@ -47,7 +47,11 @@ instances." (p. 11.)
 names two approaches (p. 9):
 
 - **"Hopscotch"**, to illustrate longitudinal cells: a process that runs along the section plane is marked by discs
-  that step along it from one section to the next.
+  that step along it from one section to the next. Annotators placed these discs alternating between two neighbouring
+  sections so that the 3D rendering of the time showed the process, working around one annotation per continuous
+  region. It is no longer needed: trace a tangential process with one outline round the whole profile on each section
+  ([Trace a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md)). Hopscotch
+  zigzags in older circle-traced cells will disappear as cells are migrated to polygon annotations.
 - **"Stack of Coins"**, to illustrate varicosities and similar swellings: discs one above the other, one per section.
 
 **Damaged sections.** "Some slices may have defects that prevent finding your cell. Skip to the next good slice,
@@ -102,9 +106,8 @@ Which parent:
 - **The cell the child is part of.** A synapse half goes on the cell whose membrane carries it, an organelle or a pit
   on the cell whose cytoplasm or membrane holds it. Each side of a contact is a separate child, one on each cell.
 - **The type list decides what may be a parent.** A type's parent type (in F7) says what its structures belong to.
-  From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)) a child may go under a structure of its type's parent type or of any type above it; for
-  example a type whose parent type is Ribbon Synapse may go under a ribbon synapse or under the cell. Before 1.2.157
-  Viking accepts any parent, so check before you click.
+  A child may go under a structure of its type's parent type or of any type above it; for example a type whose parent
+  type is Ribbon Synapse may go under a ribbon synapse or under the cell.
 - **Where the type list allows a choice, the project chooses.** Example: RC1's Annular Gap Junction and GJ Endo have
   Gap Junction as their parent type, but RC1's annotators always put them under the cell, so they show in the
   cell's **Child Structures** tab and in per-cell counts.

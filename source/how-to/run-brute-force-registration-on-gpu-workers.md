@@ -77,7 +77,7 @@ grep -E 'StosBruteAll: ' align-gpu.txt
 | `StosBruteAll: automatic -GpuWorkers = <n> (<cores> cores, GPU memory fits <m>)` | `-GpuWorkers 0` chose `<n>`, the smaller of the cores and what fits. |
 | `StosBruteAll: <pairs> pair(s) to register (<n> GPU worker processes, <x> GB GPU pool cap each)` | The workers started; each may use up to the pool cap, an equal share of the free memory. |
 | `StosBruteAll: <pairs> pair(s) to register (in process)` | One pair at a time: `-GpuWorkers 1`, only one pair to register, or NumPy. |
-| `StosBruteAll: -GpuWorkers 3 needs the CuPy backend; the active backend is NumPy, so pairs register one at a time in this process` | No GPU in use. From Nornir 1.7.36 the log says so earlier: `CuPy is installed but no CUDA device answered (...); using the NumPy backend.` Check `nvidia-smi` in the shell and [Profile and debug GPU stages](profile-and-debug-gpu-stages.md), section 1. |
+| `StosBruteAll: -GpuWorkers 3 needs the CuPy backend; the active backend is NumPy, so pairs register one at a time in this process` | No GPU in use. The log says so earlier: `CuPy is installed but no CUDA device answered (...); using the NumPy backend.` Check `nvidia-smi` in the shell and [Profile and debug GPU stages](profile-and-debug-gpu-stages.md), section 1. |
 | `StosBruteAll: <n> GPU workers exceed the <m> the GPU's free memory fits (~4.5 GB each); workers may fail with out-of-memory errors` | Your `N` is too high for the free memory. Stop and lower it, or expect the retries below. |
 
 Each finished pair logs the process that ran it and, on a GPU worker, its memory:

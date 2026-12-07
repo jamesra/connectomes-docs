@@ -32,8 +32,7 @@ in [How a Nornir volume folder is organised](../explanation/nornir-volume-struct
   `RefineSectionAlignment#1` and `#2`, and `CreateVikingXML#1` and `#2`. A bare name that occurs twice is refused.
 - **Its number**, the step column below.
 
-Prefer names: numbers move when a script changes. The `TEMBuild` numbers below are from Nornir 1.7.35; in the
-`prod-1.7.34` image and earlier, `MosaicReport` is step 5 and `AssembleTiles` step 6.
+Prefer names: numbers move when a script changes.
 
 To print the list a script actually runs, give it a name that does not exist. Nothing runs; the error lists every
 step:
@@ -48,7 +47,7 @@ Buildscript: error: -start-at list: no pipeline named "list" in the chain (1=Cre
 ```
 
 A step that has nothing to do (its outputs are newer than its inputs) finishes quickly, so `-start-at` saves time
-mainly on the steps before it. Skipped steps are logged as `Skipping 1/17 CreateBlobFilter (start-at 8)` (`-start-at SliceToVolume` from Nornir 1.7.38).
+mainly on the steps before it. Skipped steps are logged as `Skipping 1/17 CreateBlobFilter (start-at 8)` (`-start-at SliceToVolume`).
 
 In the tables, `<sec>` is a section folder such as `TEM/0695`, and image levels are {term}`downsample` levels.
 
@@ -118,10 +117,9 @@ downsample (`Grid32`).
 | 16 | `MosaicReport` | the section and registered images | `VolumeReport.html` and `VolumeReport/` |
 | 17 | `ExportImages` | `Registered_TEM` `Leveled` at level 32 | `Registered/<sec>_Registered_TEM_Leveled.png` in the volume folder |
 
-From Nornir 1.7.38 both `CreateVikingXML` steps run after `Assemble`, because each VikingXML lists every section's
-`ChannelToVolume` transforms and tile pyramid levels, which `MosaicToVolume` and `Assemble` write. In 1.7.37 and
-earlier, `CreateVikingXML#1` was step 7 (after `AssembleStosOverlays#2`) and `CreateVikingXML#2` step 12 (after
-`LinearizeVolume`), so `-stop-after CreateVikingXML#1` stopped before the volume steps; on 1.7.38 it runs them all.
+Both `CreateVikingXML` steps run after `Assemble`, because each VikingXML lists every section's `ChannelToVolume`
+transforms and tile pyramid levels, which `MosaicToVolume` and `Assemble` write; so `-stop-after CreateVikingXML#1`
+runs the volume steps too.
 
 Common ranges:
 

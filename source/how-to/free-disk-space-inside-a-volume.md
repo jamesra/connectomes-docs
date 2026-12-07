@@ -62,7 +62,7 @@ Measured on a test volume of five sections of four 4080 x 4080 tiles each (246 M
 | `VolumeData.xml` (every folder), `VolumeData.db`, `*.VikingXML` | 0.6 MB | What Nornir knows about each file; what Viking opens. | **No.** |
 | `MosaicReport/`, `VolumeReport/`, and their `.html` | 16.9 MB (7%) | The reports' thumbnails. | **Yes.** The next `TEMBuild` and `TEMAlign` write them again. |
 | `TEM/<section>/TEM/*/Images` (`Quantized`, `Leveled`, `Blob`, `Mask`) | 3.0 MB (1%) | Each section assembled at downsample 16, 32 and 64: what registration, the blob filter and the reports read. | **Yes.** The next run makes them again; the pairs and volume transforms built from them came out byte for byte the same. |
-| `TEM/<section>/Registered_TEM/*/Images`, `Registered/` | 0.7 MB (0.3%) | The sections in volume space at downsample 32 (the volume report's registered column). | **Yes.** The next `TEMAlign` makes them again. From Nornir 1.7.38 a `TEMBuild` before it ends with exit 0 and the reports leave those images out; in 1.7.37 `TEMBuild` stopped in `MosaicReport` with `AttributeError: 'NoneType' object has no attribute 'FullPath'` until `TEMAlign` had run. |
+| `TEM/<section>/Registered_TEM/*/Images`, `Registered/` | 0.7 MB (0.3%) | The sections in volume space at downsample 32 (the volume report's registered column). | **Yes.** The next `TEMAlign` makes them again. A `TEMBuild` before it ends with exit 0 and the reports leave those images out. |
 | `logs/` | 1.1 MB (0.5%) | One log and one errors file per pipeline run. | **Old ones.** Keep the last runs' logs; they are how you find out what a run did ([Read a Nornir build log](read-a-nornir-build-log.md)). |
 
 The report thumbnails are a fixed size per section, and the `Images` folders hold each section at downsample 16 and
@@ -121,7 +121,6 @@ These are outside the volume, or are copies inside it:
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| `TEMBuild` stops in `MosaicReport` with `AttributeError: 'NoneType' object has no attribute 'FullPath'` | The `Registered_TEM` images were deleted and `TEMAlign` has not run since (Nornir 1.7.37; 1.7.38 and later go on). | Run `TEMAlign "$VOL"`, then `TEMBuild "$VOL"`. |
 | The reports' thumbnails show, but clicking one opens a missing image | The `Images` folders were deleted and the reports were kept. | Delete the reports too, or run `TEMBuild` and `TEMAlign`. |
 | Viking shows tissue blurred or missing at one zoom | A `Tileset` level was deleted. | Run `TEMBuild "$VOL"`; it makes the level again. |
 | The space came back | A `TEMBuild` or `TEMAlign` ran: both make every missing working image and report again. | Expected. Delete again when the volume is finished. |

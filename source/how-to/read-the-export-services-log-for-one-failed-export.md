@@ -95,7 +95,7 @@ The status says whether to read this log at all:
 | `503.0` on `/<volume>/Export/Motif/...`, `time-taken` about 300000 | From Viking 9a8ebb44: the whole-volume Motif export passed its 5-minute limit and was stopped. The caller got `The motif export passed its time limit of 5 minutes and was stopped. Try again later.` | Nothing. Read OData's lines in that window ([step 7 of the IIS page](read-iis-log-one-request-export)). |
 | `503.0` on everything under the volume | The application's pool is stopped. | Nothing; [Check the IIS host's health](check-the-iis-host.md), step 1. |
 | `500.30` to `500.38` | Export did not start. | The newest file says why; [Diagnose and repair a volume's Export application](diagnose-and-repair-a-volumes-export-application.md). |
-| `404.0` | No such report or format (a misspelt URL). From Viking bb070ee6 Export answers its help page with 404; older builds answer it with 200. | Nothing. |
+| `404.0` | No such report or format (a misspelt URL). Export also answers its help page with 404. | Nothing. |
 | `200.0` with `sc-win32-status` `64` and `sc-bytes` `0` | The caller gave up before the file was ready. | Usually nothing. |
 
 ```{note}
@@ -307,7 +307,6 @@ The `--->` cause lines say why OData failed:
 | `Morphology positions are exported uncorrected: Corrections:StosGroup is not set. ...` | From Viking 5d493dad. This volume's Morphology exports carry positions without the section correction, once per process. Normal for a volume with no correction set; otherwise set `Corrections:StosGroup` ([Switch a published volume's default transform safely](switch-a-volumes-default-transform.md)). |
 | `Correction service cannot be used ...` | From Viking 6f461a4d. The correction service did not answer, or had no correction for this volume; the line says which. Morphology positions fall back to a local copy or stay uncorrected ([Section-correction service messages](../reference/section-correction-service-messages.md)). |
 | `Could not create directory <path>. Ensure app pool has write permissions.` | At start: the pool's account cannot write in the Export folder, so `logs` or `Output` is missing and exports fail. |
-| `The WebRootPath was not found: <path>\Export\wwwroot. Static files may be unavailable.` | Seen only in logs from 2025, from older builds; the help page at `/<volume>/Export/` was missing. |
 
 ## Troubleshooting
 

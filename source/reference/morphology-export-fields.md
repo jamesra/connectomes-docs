@@ -36,8 +36,7 @@ with the outline size and end marks of every location. To download one, see
 
 What a request includes:
 
-- Only the structures you list. The deployed export leaves child structures (synapses, gap junctions) out; Viking
-  `6b8a28d3` includes them once the export service is redeployed (a request takes a little longer). Until then get a
+- Only the structures you list. The export on RC1 leaves child structures (synapses, gap junctions) out; get a
   cell's synapses and partners from
   [Query annotations with OData](../how-to/query-annotations-with-odata.md) or the Network export.
 - Every location of each listed structure, whichever section it is on.
@@ -52,9 +51,8 @@ What a request includes:
 | Z in `LocationInViking` | section number | As Viking shows it |
 
 Positions are **registered**, not corrected, on RC1 today: `viewLayout` equals OData `VolumeX` and `VolumeY` times
-2.176 nm (checked on cell 180, 2026-12-06). A fix (Viking `bf104e6b`) makes `viewLayout` and the JSON `Shape` use corrected
-positions once the export service is redeployed; `LocationInViking` stays at the stored position, where Viking shows
-the annotation. Registered or corrected, and which you need for lengths and 3D
+2.176 nm (checked on cell 180, 2026-12-06). `LocationInViking` is the stored position, where Viking shows the
+annotation. Registered or corrected, and which you need for lengths and 3D
 renderings, is explained in [Corrected positions in exports](../explanation/corrected-positions-in-exports.md).
 
 ## TLP file
@@ -84,7 +82,7 @@ looked up in OData as `Locations(<node number>)`.
 | `Terminal` | bool | The location is marked **Terminal** ([Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md)) |
 | `OffEdge` | string `"true"`/`"false"` | The location is marked **Off Edge**: the process leaves the volume here |
 | `Untraceable` | bool | The location has an `Untraceable` tag |
-| `Vericosity Cap` | bool | The location has a varicosity-cap tag. Until the export service is redeployed with Viking `85e06aef` it matches only the misspelling `Vericosity Cap`, so it is false for tags Viking writes (`Varicosity Cap`); read the `Tags` column instead. |
+| `Vericosity Cap` | bool | The location has a varicosity-cap tag. On RC1 it matches only the misspelling `Vericosity Cap`, so it is false for tags Viking writes (`Varicosity Cap`); read the `Tags` column instead. |
 | `Tags` | string | The location's tags as `name=value;name=value` (empty when none) |
 | `StructureTags` | string | The structure's tags in the same form, for example `<initials>=DONE;Soma=1.0` |
 | `StructureURL` | string | The OData address of the **location** (not the structure): `.../RC1/OData/Locations(<ID>)` |
@@ -95,8 +93,8 @@ looked up in OData as `Locations(<node number>)`.
 
 ## JSON file
 
-On RC1 today the JSON export returns one empty object per structure (`{"Morphology":[{}]}`). Use TLP until the fixed
-server is deployed. The fixed layout, with an example, is in the export reference
+On RC1 the JSON export returns one empty object per structure (`{"Morphology":[{}]}`); use TLP there. The layout,
+with an example, is in the export reference
 ([Morphology](viking/server/export/files.rst)):
 
 | Field | Holds |
@@ -106,7 +104,7 @@ server is deployed. The fixed layout, with an example, is in the export referenc
 | `Nodes[].ID` | Location ID (a number) |
 | `Nodes[].Shape` | The outline in volume space as well-known text (WKT), X and Y in nm. No Z: read the section from OData `Locations(<ID>)` |
 | `Edges[].A`, `Edges[].B` | The two location IDs of a link, as strings |
-| `Children` | Child structures in the same layout. Empty from the deployed export service until it is redeployed with Viking `6b8a28d3` (see Request) |
+| `Children` | Child structures in the same layout. Empty on RC1 (see Request) |
 
 ## Load it in Python
 
@@ -187,9 +185,9 @@ column open, at 1280 px. -->
 
 | What you see | Cause | What to do |
 |---|---|---|
-| `{"Morphology":[{}]}` | The JSON export on RC1 returns empty objects (fixed in the source, not yet deployed) | Use `Morphology/tlp` |
-| No synapses or gap junctions in the file | The deployed export leaves child structures out (fixed in Viking `6b8a28d3`, live after the next redeploy) | Get them from OData ([Query annotations with OData](../how-to/query-annotations-with-odata.md)) |
+| `{"Morphology":[{}]}` | The JSON export on RC1 returns empty objects | Use `Morphology/tlp` |
+| No synapses or gap junctions in the file | The export on RC1 leaves child structures out | Get them from OData ([Query annotations with OData](../how-to/query-annotations-with-odata.md)) |
 | A web page titled "Instructions for file export" instead of a file | The report or format in the URL is misspelled | Use `Morphology/tlp` or `Morphology/json` ([Export annotations](../how-to/export-annotations.md)) |
 | `Type` values compare unequal to `"Cell"` | The name is padded with spaces | `.strip()` it |
-| `Vericosity Cap` is false where Viking shows a varicosity cap | The deployed export matches only the misspelling (fixed in Viking `85e06aef`, live after the next redeploy) | Look for `Varicosity Cap` in `Tags` |
+| `Vericosity Cap` is false where Viking shows a varicosity cap | The export on RC1 matches only the misspelling | Look for `Varicosity Cap` in `Tags` |
 | Processes step sideways from section to section in 3D | Registered positions keep the registration's leftover error | See [Corrected positions in exports](../explanation/corrected-positions-in-exports.md) |

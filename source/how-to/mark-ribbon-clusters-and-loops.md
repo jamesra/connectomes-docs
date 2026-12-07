@@ -60,8 +60,7 @@ children, and is counted for that cell. The type list may also allow a ribbon sy
 project chooses ([Child structures](../explanation/annotation-conventions.md#child-structures)). If your project puts
 it under the ribbon, follow that.
 
-To move it to another parent (1.2.157 and later, [not yet released](install-viking.md#viking-versions)): right
-double-click it, **Change Parent...**, click the cell
+To move it to another parent: right double-click it, **Change Parent...**, click the cell
 ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)).
 
 ## Check a volume's ribbon material
@@ -130,7 +129,7 @@ no structures in RC1, RC2, RPC1 or RPC2. It is not the reciprocal loop between t
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
 | A key letter places a different type | The letter in a type's **Code** is not its key (RC1: **L** places a Plaque-like Post). | Press **Esc**; place it from the **Structure Types** tab. |
-| `Cannot be the parent: ...` beside a red line (1.2.157 and later) | The pointer is over another structure, not the cell. | Click the cell's circle or outline. |
+| `Cannot be the parent: ...` beside a red line | The pointer is over another structure, not the cell. | Click the cell's circle or outline. |
 | It is missing from the cell's **Child Structures** tab | Its parent is a ribbon synapse or another cell. | **Change Parent...** to the cell (above). |
 | The review script lists it under "children with no structure link" | Expected: it has no partner. | Nothing ([Review a finished cell](review-a-finished-cell.md)). |
 | A click in the section after choosing the type starts no new line | Each placement clears the selected type. | Click the type in the **Structure Types** tab again. |

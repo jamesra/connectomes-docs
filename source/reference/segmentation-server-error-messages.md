@@ -44,14 +44,6 @@ before any restart.
 | `FailedPrecondition`, any other detail | `the segmentation server cannot do this request: <detail>`; Viking also forgets the server's model and asks again | No |
 | Anything else | `Status(StatusCode="<code>", Detail="<detail>")` | Yes, except `NotFound` and `Cancelled` |
 
-```{note}
-The two `FailedPrecondition` rows above apply from [Viking 1.2.157](../how-to/install-viking.md#viking-versions)
-(`Net4.8` `6fed74ef4`, `dev` `e0bcde4bd`). Earlier versions call every `FailedPrecondition` other than
-`NO_MATCHING_MASK` a model mismatch, although the server also uses it for an unreadable VikingXML, a missing OData
-root, a section without a tileset and a missing result cache (table below); there, read the detail in brackets, not
-the sentence before it.
-```
-
 ## The prompt found nothing
 
 | Detail | Cause | Fix |

@@ -135,7 +135,7 @@ go back to the set in the volume file, choose **Greyscale** (which removes the s
 
 **Section → Setup Channels...** edits a default channel set for the whole volume, in the same rows. Every section
 without a set of its own (all RC1 sections not in the table above) draws that set; the sections in the table keep
-their own. A set with a single channel draws that channel. Before Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) **Setup Channels...** had no effect.
+their own. A set with a single channel draws that channel.
 
 (molecular-channels-troubleshooting)=
 ## If it doesn't work

@@ -80,7 +80,7 @@ every membrane doubled across the whole overlap, or doubled in one part only (a 
 colour strip at an edge is not a fault: there, only one section has tissue.
 
 The overlays are at {term}`downsample` 32, where a cell body is a few pixels across. For a closer look, open the pair
-in Pyre, or page through `Grid32.VikingXML` in Viking. From Nornir 1.7.38 a `TEMAlign` stopped after
+in Pyre, or page through `Grid32.VikingXML` in Viking. A `TEMAlign` stopped after
 `RefineSectionAlignment#2` has not written that file yet: write it with the `CreateVikingXML` line in
 [Build a volume](build-a-volume.md), step 4.
 
@@ -132,5 +132,5 @@ after the last fix ([update volume positions](update-volume-positions.md)).
 |---|---|---|
 | `Required Select matched nothing: XPath StosGroup[@Name='Grid3232'] under <volume>/TEM` | `-StosGroup` takes the group name without the downsample (`Grid`, not `Grid32`); `-Downsample` adds the number. | Run it as in step 1. |
 | No `overlay_*.png` in `Grid32` | `TEMAlign` stopped before `AssembleStosOverlays`. | Run `TEMAlign "$VOL" -stop-after RefineSectionAlignment#2` again; see [Run the TEM scripts](run-the-tem-scripts.md). |
-| `$VOL/Registered` is empty or missing | `TEMAlign` has not run to the end, or an older Nornir (1.7.31) built crushed sections. | [Build a volume](build-a-volume.md), step 6. |
-| The report's cells are black and the text cannot be read | Nornir before 1.7.34 writes `bgcolor="None"` on the table cells, which browsers draw nearly black. | Select the text, or use the browser's reader view. From Nornir 1.7.34 the next `TEMAlign` writes the report without it. |
+| `$VOL/Registered` is empty or missing | `TEMAlign` has not run to the end. | [Build a volume](build-a-volume.md), step 6. |
+| The report's cells are black and the text cannot be read | A report written by Nornir older than 1.7.34 has `bgcolor="None"` on the table cells, which browsers draw nearly black. | Run `TEMAlign` again to rewrite the report, or select the text. |

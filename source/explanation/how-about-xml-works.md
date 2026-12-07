@@ -19,8 +19,7 @@ is lost at the next `TEMBuild` or `TEMAlign` (four things are kept:
 [What CreateVikingXML writes](what-createvikingxml-writes-and-when-it-rewrites.md)).
 `About.xml` is the place for the rest. It is a small XML file with a `Volume` root that `CreateVikingXML` merges
 into every VikingXML it writes for the volume: `Mosaic`, `Grid32`, `SliceToVolume` and any trial file. Viking and
-Identity never read `About.xml`; they see only the merged result. This page describes Nornir 1.7.36 and says where
-1.7.35 and earlier differ.
+Identity never read `About.xml`; they see only the merged result.
 
 ## What to put where
 
@@ -62,22 +61,20 @@ is not well-formed XML stops the run (troubleshooting below).
 1. **The root must match.** An `About.xml` merges only when every attribute its `Volume` has, that the VikingXML's
    `Volume` also has, has the same value. One differing attribute, for example a `Name` that no longer matches a
    renamed volume, and nothing from that file is merged: no elements, no attributes. Only its `host` still sets
-   `path` (rule 5). From Nornir 1.7.36 this is logged as a warning: `<About.xml>: Name="<value>" (export has
+   `path` (rule 5). This is logged as a warning: `<About.xml>: Name="<value>" (export has
    "<value>") does not match the export; skipped its other attributes and child elements (only the host was
-   applied)`. In 1.7.35 and earlier nothing is logged.
+   applied)`.
 2. **Attributes are added, never changed.** An attribute the VikingXML element lacks is copied in; one it already
    has keeps its value.
 3. **An element is added when its tag is new.** It is copied, with everything inside it, to the top of `Volume`
-   (several new elements end up in reverse order; XML comments are copied too). From Nornir 1.7.36, when the
+   (several new elements end up in reverse order; XML comments are copied too). When the
    VikingXML element already has a **direct child** with that tag, the `About.xml` element is merged into each such
-   child whose shared attributes match (rules 1 and 2 again), and is dropped otherwise; Nornir 1.7.35 and earlier
-   match an element with that tag **anywhere inside**. So:
+   child whose shared attributes match (rules 1 and 2 again), and is dropped otherwise. So:
    - Two `About.xml` elements with the same tag: the first is added, the second is dropped.
-   - From 1.7.36, a section is reached through the VikingXML's `Sections` element:
+   - A section is reached through the VikingXML's `Sections` element:
      `<Sections><Section Number="696" Comment="knife mark" /></Sections>` adds `Comment` to section 696 and to no
      other section; a section number the volume lacks is ignored. A bare `<Section .../>` under the root is added as
-     a new element at the top of `Volume`, outside `Sections`, and the section's own entry is unchanged. 1.7.35 and earlier merge the bare form into section
-     696.
+     a new element at the top of `Volume`, outside `Sections`, and the section's own entry is unchanged.
    - `<Scale UnitsPerPixel="2.0" />` changes nothing: Nornir already wrote a `Scale` with its own value.
 4. **Higher folders win for attributes and elements.** The top file is merged first, so its attributes and elements
    are in place before a lower file is read, and rules 1 to 3 keep them. A volume-folder `About.xml` whose `host`
@@ -87,9 +84,9 @@ is not well-formed XML stops the run (troubleshooting below).
    `path="https://<image server>/MyVolume"`; the same `host` in the volume folder gives `path` the host itself, with
    a trailing `/`. The web server must therefore serve the volumes in the same folder layout as the build host.
 6. **`-Host` wins over all of them.** It sets `path` after the merge; the `host` attribute an `About.xml` added stays
-   in the file. From Nornir 1.7.36, an `About.xml` with a `path` on its root and no `host` sets `path` to that value
-   as given. With neither `-Host` nor an `About.xml` `host` (or, from 1.7.36, `path`), the `path` of the file being
-   replaced is kept (from Nornir 1.7.34).
+   in the file. An `About.xml` with a `path` on its root and no `host` sets `path` to that value
+   as given. With neither `-Host` nor an `About.xml` `host` or `path`, the `path` of the file being
+   replaced is kept.
 
 ```{mermaid}
 flowchart TB
@@ -108,8 +105,7 @@ The parts kept in `About.xml` are what connect the images to the annotations: wi
 opens the volume as images only, and without its `DefaultWebAnnotationUserSettings` every annotator's hotkeys fall
 back to a shared default that may record a different structure type for the same key. A rebuild that drops them
 does not move a single annotation, but annotators lose access to them, or label new ones differently, until someone
-notices. The merge reports nothing when it drops an element (and, before Nornir 1.7.36, when it skips a whole
-file), so check the written file after changing an `About.xml`:
+notices. The merge reports nothing when it drops an element, so check the written file after changing an `About.xml`:
 
 ```bash
 grep -E '<Volume |<VolumeToEndpoint|<DefaultWebAnnotationUserSettings' "$VOL/SliceToVolume.VikingXML"
@@ -125,7 +121,7 @@ grep -E '<Volume |<VolumeToEndpoint|<DefaultWebAnnotationUserSettings' "$VOL/Sli
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | `xml.parsers.expat.ExpatError: not well-formed (invalid token): line <n>, column <m>`, and `TEMBuild`, `TEMAlign` or `CreateVikingXML` stops at `CreateVikingXML` | An `About.xml` is not well-formed. The VikingXML is left written without any `About.xml` content and without `path`. | Fix the file (the log's `MergeAboutXML <vikingxml> <about.xml>` line just before names it), then run the step again. |
-| `<About.xml>: <attribute>="<value>" (export has "<value>") does not match the export; skipped its other attributes and child elements (only the host was applied)` (Nornir 1.7.36 and later) | The root has an attribute that differs from the VikingXML (rule 1). | Leave only `host` on the root. |
-| An element or attribute from `About.xml` is missing; nothing in the log | Before Nornir 1.7.36: the root has an attribute that differs from the VikingXML (rule 1). Any version: a parent `About.xml` has a different `host` (rule 4), the tag was already there (rule 3), or (from 1.7.36) the element is not under the parent the VikingXML has it under, such as `Section` outside `Sections`. | Leave only `host` on the root; keep one `host`; put elements in one file, nested as in the VikingXML. |
+| `<About.xml>: <attribute>="<value>" (export has "<value>") does not match the export; skipped its other attributes and child elements (only the host was applied)` | The root has an attribute that differs from the VikingXML (rule 1). | Leave only `host` on the root. |
+| An element or attribute from `About.xml` is missing; nothing in the log | A parent `About.xml` has a different `host` (rule 4), the tag was already there (rule 3), or the element is not under the parent the VikingXML has it under, such as `Section` outside `Sections`. | Leave only `host` on the root; keep one `host`; put elements in one file, nested as in the VikingXML. |
 | `path` names the parent's address plus an unexpected folder | A `host` in a parent folder (rule 5). | Put the `host` in the volume folder's `About.xml`, or run with `-Host`. |
-| `<file> has no volume path: pass -Host <volume URL> or put an About.xml with a host in the volume folder or a parent` although the file has a `path` | Nornir 1.7.35 or earlier, and the `About.xml` gives `path` directly, not `host`. It is copied (rule 2), but Nornir does not count it, and an old file's `path` replaces it. From 1.7.36 such a `path` counts. | Use `host`, or Nornir 1.7.36. |
+| `<file> has no volume path: pass -Host <volume URL> or put an About.xml with a host in the volume folder or a parent` although the file has a `path` | Nornir older than 1.7.36, and the `About.xml` gives `path` directly, not `host`. | Use `host`, or Nornir 1.7.36 or later. |

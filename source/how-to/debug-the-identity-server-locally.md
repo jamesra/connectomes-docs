@@ -56,7 +56,6 @@ from a client you run both.
 - Ports 4001, 5001 and 6001 free. The apps load the committed `Servers/IdentityServer/.env.Development` and your
   `.env` at start. A variable already set in your shell is never replaced by a `.env` file, so you can move a port
   by setting it in the shell. A machine that runs the Identity container itself already uses these ports.
-  Before Viking `dev` 8831937f the files replaced shell variables, so the shell could not move them.
 
 ## 1. Start a throwaway SQL Server
 
@@ -74,8 +73,7 @@ groups, volumes, grants) and `IdentityPersistedGrants` (tokens and signing keys)
 ## 2. Make a certificate for localhost
 
 All three apps serve HTTPS with the certificate in their `SSL` settings. Without one, each falls back to the .NET
-development certificate, and fails at start if the machine has none; none of them answers plain HTTP. (Before Viking
-`dev` 8831937f the WebApi and the management site answered plain HTTP instead.) Create and trust the .NET development
+development certificate, and fails at start if the machine has none; none of them answers plain HTTP. Create and trust the .NET development
 certificate:
 
 % check: skip needs a Windows shell with the .NET SDK
@@ -180,8 +178,7 @@ volumes and grants from the menus as on [manage users and permissions](manage-us
 
 In Visual Studio or Rider, **Attach to Process** and pick the `IdentityServerStandalone`,
 `Viking.Identity.Server.WebApi` or `IdentityManagementWebsite` process. You can also start from the committed launch
-profiles; the management site's `IdentityServer` profile no longer sets a `workingDirectory` (before Viking `dev`
-8831937f it named a folder that does not exist on most machines).
+profiles.
 
 Logs go to the console and, beside each project, to a daily JSON file (`IdentityServerApiLogs*.json`,
 `IdentityManagerLogs*.json`, `IdentityServerManagement*.json`).

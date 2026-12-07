@@ -28,11 +28,11 @@ each other, and 697 on its own.
 
 | | [Mark sections damaged](handle-damaged-and-missing-sections.md) | [`-NumAdjacentSections 2`](register-across-a-damaged-section-with-numadjacentsections-2.md) | [Edit the StosMap](edit-a-stosmap.md) |
 |---|---|---|---|
-| Who chooses the pairs | You, by section | Nornir, by a correlation score over the tissue (by the darkest difference image in 1.7.36 and earlier) | You, by pair |
+| Who chooses the pairs | You, by section | Nornir, by a correlation score over the tissue | You, by pair |
 | Two or more damaged sections in a row | **Skipped.** 691 registered to 694, over 692 and 693. | **Not skipped.** 691's two candidates were both damaged; 693 won. | Possible, one pair at a time, with `StosBrutePair` for each new pair. |
 | Can a damaged section be a control | No | Yes | Yes |
 | New brute-force pairs on the test | 3 | 6 | One per edit |
-| Sections listed under two controls afterwards | None | None from Nornir 1.7.37; 4 of 8 in 1.7.36 and earlier (fix by hand) | None, if you remove the old row |
+| Sections listed under two controls afterwards | None | None | None, if you remove the old row |
 | Lasts through later `TEMAlign` runs | Yes | No: a plain `TEMAlign` goes back to one neighbour | Only some edits ([Which runs keep an edit](edit-a-stosmap.md#which-runs-keep-an-edit)) |
 
 **Use marking as the default** when you know which sections are bad, and always for two or more bad sections in a
@@ -41,7 +41,7 @@ what you find. Edit the map only for a one-off pair the other two cannot express
 
 Marking and `2` can be combined: with damaged sections marked, the two candidates of each section are the next two
 *undamaged* sections toward the center (on the test, 698 chose between 696 and 695, over 697). Check the map as in
-step 3; on Nornir 1.7.36 and earlier the combination inherits the two-control rows of `2`.
+step 3.
 
 A pair over one or two missing sections spans two or three section thicknesses: cells change more between its two
 images, so look at every new pair before tracing through it ([Find bad section pairs](find-bad-section-pairs.md)).
@@ -90,49 +90,22 @@ nornir-build ListDamagedSections "$VOL" | tr ',' '\n' | while read s; do grep -E
 Both checks print nothing when the chain is right:
 
 - The `awk` line lists each section registered to two controls, as `698: 696 697`. Marking alone left none on the
-  test, and from Nornir 1.7.37 `-NumAdjacentSections 2` leaves none either (it removes the losing rows itself). In
-  1.7.36 and earlier `2` left four, because `SelectBestRegistrationChain` added the winner but kept the old row;
+  test, and `-NumAdjacentSections 2` leaves none either (it removes the losing rows itself). After a hand edit,
   remove the row that did not win, as in
   [step 3 of that page](register-across-a-damaged-section-with-numadjacentsections-2.md).
 - The last line lists damaged sections used as a control (only possible with `2` or a hand edit). Mark them, or
   change the row by hand ([Edit a StosMap](edit-a-stosmap.md)).
 
-## 4. Move aside the volume transforms of sections now registered to the center (only before Nornir 1.7.36)
-
-From Nornir 1.7.36, skip this step: step 5 rewrites these files itself (tested: 690, 691, 692 and 698 were placed
-again without moving anything).
-
-In 1.7.35 and earlier, a section whose new pair goes straight to the center keeps its old
-{term}`slice-to-volume transform`: the log says `Outdated transform 691-694_...`, but the file is not rewritten, and
-the sections placed through it keep their old placement too. On the test, 690, 691 and 692 stayed where they were,
-and a second `TEMAlign` did not change that.
-
-List the sections registered to the center now that were not before (the center is the first number of its row):
-
-```bash
-C=$(nornir-build ListStosMap "$VOL" -Block TEM -Name FinalStosMap 2>/dev/null | awk '/^Center Section:/{print $3}')
-direct() { awk -v c="$C" '$1==c {for(i=2;i<=NF;i++){m=$i; sub(",","",m); print m}}' "$1" | sort; }
-comm -13 <(direct chain-before.txt) <(direct chain-after.txt)
-```
-
-Move each listed section's file aside, outside the volume (here 691 and 692, center 694):
-
-```bash
-mkdir -p "$VOL/../set-aside"
-for s in 691 692; do mv "$VOL/TEM/SliceToVolume16/${s}-${C}_ctrl-TEM_Leveled_map-TEM_Leveled.stos" "$VOL/../set-aside/"; done
-```
-
-## 5. Build the volume and see which sections moved
+## 4. Build the volume and see which sections moved
 
 ```bash
 TEMAlign "$VOL" -start-at SliceToVolume 2>&1 | tee stv-damaged.txt
 md5sum -c s2v-before.md5 | grep -v ': OK$'
 ```
 
-The second command lists the sections whose placement changed. On the test (1.7.36, or 1.7.35 after step 4): 690,
-691, 692 and 698 (the log says `Copy mapped to volume center stos transform` for 691 and 692). Every section whose
-chain changed in step 3, and every section placed through one, should be in the list. On 1.7.35, one missing means
-step 4 missed it.
+The second command lists the sections whose placement changed. On the test: 690, 691, 692 and 698 (the log says
+`Copy mapped to volume center stos transform` for 691 and 692). Every section whose chain changed in step 3, and
+every section placed through one, should be in the list.
 
 On a volume with annotations, then refresh what depends on the volume transforms, once:
 [Rebuild SliceToVolume1 on an annotated volume](rebuild-slicetovolume1-on-an-annotated-volume.md), steps 3 to 5,
@@ -142,9 +115,8 @@ and [the annotators' caches](check-annotators-viking-caches-after-a-registration
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| `Outdated transform <n>-<center>_...` in the log, but `md5sum -c` shows the section unchanged | A pair straight to the center on Nornir 1.7.35 or earlier. | Step 4, then step 5 again. |
-| A section is listed under two controls | A hand edit added a pair and kept the old row, or `-NumAdjacentSections 2` on Nornir 1.7.36 or earlier. | Remove the row that did not win (step 3). |
-| A damaged section is a control in `FinalStosMap` | `-NumAdjacentSections 2` chose it: both candidates were damaged. | Mark the damaged sections, then steps 2 to 5. |
+| A section is listed under two controls | A hand edit added a pair and kept the old row. | Remove the row that did not win (step 3). |
+| A damaged section is a control in `FinalStosMap` | `-NumAdjacentSections 2` chose it: both candidates were damaged. | Mark the damaged sections, then steps 2 to 4. |
 | `Requested center section 693 was invalid.  Using 694` | The center was marked damaged. | Nothing, or [choose another center](choose-or-change-the-center-section.md). |
 | `StosBrute <pair>: ambiguous pose (weight 1.75 < 3.0) ...` for pairs with a damaged section | Expected: the damage leaves no clear best pose. | Nothing, once the section is marked and the pair is no longer in the chain. |
 | A pair over the damage looks wrong | Too much tissue change across two or three section thicknesses. | [Correct a registration in Pyre](correct-a-registration-in-pyre.md). |

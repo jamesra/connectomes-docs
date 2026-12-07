@@ -266,8 +266,7 @@ cells: 1
      ([Pick a cell to trace and hand it on](pick-a-cell-and-hand-it-on.md)).
 3. **Child Structures** tab, on each part: every synapse, gap junction and other child must lie on that cell's
    membrane. Step through the rows the script listed first. Move one on the wrong part with right double-click,
-   **Change Parent...**, then click the right cell (Viking 1.2.157, [not yet released](install-viking.md#viking-versions);
-   before, delete it and place it again).
+   **Change Parent...**, then click the right cell.
 4. Go to the cut. Each part has an orange number there: an end with no mark. Your cell's process goes on past the
    cut into the right profile; trace it from there, or mark the end
    ([Mark the ends of a cell](mark-the-ends-of-a-cell.md)).

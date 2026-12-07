@@ -37,7 +37,7 @@ cell or a synapse out of every analysis that reads the links.
 | --- | --- | --- |
 | A location sits a little off the process, or its circle is the wrong size | Yes: move or resize it. | The cell is tagged `In Progress` by someone else. |
 | A location link that skips into a neighbouring cell | Delete the link if you are sure. | The wrong part has many locations: it needs a split, which needs Review rights. |
-| A synapse or gap junction half on the wrong cell | From Viking 1.2.157: **Change Parent...**, if you are sure which cell it belongs to. | Before 1.2.157 the fix needs a delete (as for a wrong type). |
+| A synapse or gap junction half on the wrong cell | **Change Parent...**, if you are sure which cell it belongs to. | You are not sure which cell it belongs to. |
 | A child structure of the wrong type | Only if you last edited it, or you have Review rights: the fix is a new structure, then a delete of the old one ({ref}`change-a-structures-type`). | Otherwise: someone else last edited it. |
 | A structure link the wrong way round, or one-way where it should be two-way | Yes: **Flip Direction** or **Bidirectional**. | You are not sure which side is presynaptic. |
 | A whole structure that should not exist (a duplicate, a mistaken cell) | Only if you are its **Last Editor**, or you have Review rights. | Otherwise. |
@@ -92,13 +92,12 @@ Anyone with Annotate rights can do this, on any location.
    ([Draw outlines](draw-outlines-pen-and-segmentation.md)).
 2. If you changed someone else's location on a cell they are tracing, add a note saying what you changed.
 
-**Ctrl+Z** undoes your edits and moves of an outline, and from Viking 1.2.157
-([not yet released](install-viking.md#viking-versions)) moving or resizing a circle too. Before 1.2.157, note where a
-circle was before you move it ([Undo an edit or get back a deleted annotation](undo-an-edit-or-get-back-a-deleted-annotation.md)).
+**Ctrl+Z** undoes your edits and moves of an outline, and moving or resizing a circle
+([Undo an edit or get back a deleted annotation](undo-an-edit-or-get-back-a-deleted-annotation.md)).
 
 To move a whole child structure (a synapse half) to another cell, see
 [Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md):
-**Change Parent...** from Viking 1.2.157; before it, a new half and a delete, which falls under step 5.
+**Change Parent...**.
 
 ## 4. Delete a location or a link
 
@@ -111,10 +110,10 @@ not ask first: the delete is saved at once, and Viking does not keep them.
 | A location link | Right double-click the line, or the arrow inside a location, **Delete Link**. | Nothing. |
 | A structure link | Right double-click the link, **Delete**. | Nothing; both halves stay. |
 
-Deleting a structure's last location deletes the structure too. From Viking 1.2.157, Viking runs the same check as in
+Deleting a structure's last location deletes the structure too. Viking runs the same check as in
 step 5 first: if you are not the structure's **Last Editor** and have no Review rights, it refuses with
 `This is the last location of {type} #{number}; deleting it would delete the structure. {type} #{number} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.`
-Leave a note and ask instead (step 2). Before 1.2.157 Viking deleted it without the check. The annotation server
+Leave a note and ask instead (step 2). The annotation server
 checks only Annotate (write) rights on this delete, so an older Viking or another program can still do it: don't use
 it to get around step 5.
 
@@ -153,7 +152,7 @@ Who has which rights: [Manage users and permissions](manage-users-and-permission
 | --- | --- | --- |
 | `{type} #{number} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.` | Someone else saved the structure last. | Ask that user or a reviewer (step 2). |
 | `{type} #{number} has no recorded user. Deleting a structure that is not yours needs Review access to this volume.` | The structure has no **Last Editor** (old data). | Ask a reviewer. |
-| `This is the last location of {type} #{number}; deleting it would delete the structure. ...` | From 1.2.157: you deleted a structure's only location, and you may not delete the structure (step 4). | Ask its **Last Editor** or a reviewer (step 2). |
+| `This is the last location of {type} #{number}; deleting it would delete the structure. ...` | You deleted a structure's only location, and you may not delete the structure (step 4). | Ask its **Last Editor** or a reviewer (step 2). |
 | Your move or reshape is back as it was | The other annotator saved the same location from an older copy. | Check **Last Editor** on the **Locations** tab, talk to them, then fix it again. |
 | A whole structure disappeared after you deleted one location | It was the structure's last location. | It can't be restored in Viking; see [Undo an edit or get back a deleted annotation](undo-an-edit-or-get-back-a-deleted-annotation.md). |
 | No **Review Changes** tab, Split and Merge refused | Your session has no Review rights on this volume. | Ask the volume's administrator. |

@@ -28,7 +28,7 @@ Why it matters: the parent says which cell sends or receives the signal, and the
 the contact. A half on the wrong cell moves a connection to another cell in every export; a ribbon synapse typed as a
 conventional one changes the cell's output.
 
-## Move a half to another cell (Viking 1.2.157 and later)
+## Move a half to another cell
 
 1. Right double-click any line of the half, on any section, and choose **Change Parent...**.
 2. A line labelled "Select New Parent" follows the mouse. Move onto the right cell's circle or outline (on this
@@ -44,18 +44,6 @@ for both cells. Moving a half often fixes a `both on one cell` line there.
 **Change Parent...** is on the menu only for a structure that has a parent, or whose type needs one; a cell has none.
 The parent must be of the type the half's type sits under (for synapse halves, a Cell), so another synapse half is
 refused ([Structure types and links](../reference/structure-types-and-links.md)).
-
-## Move a half to another cell (before Viking 1.2.157)
-
-Older Viking cannot change a parent. Delete the half and draw it again:
-
-1. Note the half's sections and partners: run the script in
-   [Trace a synapse that spans several sections](trace-a-synapse-that-spans-several-sections.md), "Check the sections
-   of a synapse", with `synapse` set to its number. Note its tags and notes (right double-click a line,
-   **Properties**).
-2. Draw the half again on the right cell, on the same sections, and link it to the same partners (below, "Replace a
-   half of the wrong type", steps 2 to 5, with the same type).
-3. Delete the old half (below, "Delete the old half").
 
 ## Replace a half of the wrong type
 
@@ -102,7 +90,7 @@ cell **Needs Work**, write in its notes which half to delete and why, and ask a 
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| No **Change Parent...** on the menu | Viking older than 1.2.157, or you right double-clicked a cell's circle, which has no parent. | Update Viking, or delete and redraw (above). Right double-click the half's line, not the cell. |
+| No **Change Parent...** on the menu | You right double-clicked a cell's circle, which has no parent. | Right double-click the half's line, not the cell. |
 | `Cannot be the parent: {reason}` on the red line, then **Parent refused**: `That structure cannot be the parent: {reason}.` | The structure under the mouse is not of a type the half may sit under, for example another synapse half. | Move onto the cell's circle or outline. |
 | The line does not snap to anything | The pointer is over a line of the half itself, or over no annotation. | Move onto the cell, on this section or the next. |
 | **Parent not changed**: `The server did not confirm the new parent of structure {number}, so it was probably not changed (it was #{old}).` | The connection failed, or you have no write rights on the volume. | Check your connection and sign-in, then try again. |
@@ -110,5 +98,5 @@ cell **Needs Work**, write in its notes which half to delete and why, and ask a 
 | The new half has no partners in a network export | Its links were not drawn again (step 4). | Run the check script and link each partner. |
 
 <!-- media wanted: RC1 Change Parent... on a half placed on the wrong cell, the "Select New Parent" line, a red refusal
-over another synapse half, then the click on the right cell; needs runner op menu and Viking 1.2.157 (record mode saves
+over another synapse half, then the click on the right cell; needs runner op menu (record mode saves
 nothing). -->

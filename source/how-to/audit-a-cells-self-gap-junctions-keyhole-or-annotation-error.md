@@ -147,7 +147,7 @@ For each line:
 3. **Both branches are this cell's, but one half belongs on a neighbouring cell** (the contact is with a third
    profile beside the branch): move that half
    ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)).
-   With **Change Parent...** (Viking 1.2.157) the link stays.
+   With **Change Parent...** the link stays.
 4. **The link joins halves at two places** (a large gap in step 1): right double-click the link line and choose
    **Delete**; that removes the link only. Then link each half to its real partner.
 5. **You can't decide** (a damaged section, or a branch that leaves the volume): keep the link, press **Shift+Q** over

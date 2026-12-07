@@ -43,8 +43,7 @@ Switching ends a command you are in the middle of, as **Esc** would, because its
 registration. Finish or cancel a polygon before you switch.
 
 Viking starts with the volume's default transform each time it opens a volume; your choice is not saved. The default is
-usually the first transform listed; from Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) the
-volume can name another ([Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md#which-transform-viewing)).
+usually the first transform listed; the volume can name another ([Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md#which-transform-viewing)).
 
 ## Which one to use
 

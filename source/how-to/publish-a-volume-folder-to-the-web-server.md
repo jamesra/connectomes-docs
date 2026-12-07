@@ -17,7 +17,7 @@ what the server now hands to Viking.
 
 Viking never reads the build disk. It downloads the {term}`VikingXML`, each {term}`StosGroup` zip, every section's
 `.mosaic` files and the image tiles from the web server, and keeps copies on the annotator's computer. It decides
-whether its copy of a `.mosaic` (and, from Viking 1.2.153, of a tile) is current from the server's `Last-Modified`,
+whether its copy of a `.mosaic` or a tile is current from the server's `Last-Modified`,
 which is the file's time on the server's disk. So the copy must keep file times:
 
 - A copy that stamps every file with the time of the copy makes every annotator's Viking download every transform
@@ -64,7 +64,7 @@ folders) and `Registered/` are for people, not Viking; copy them if you want the
 
 ## 1. Copy the images and transforms
 
-In the build appliance (it has `rsync` from Nornir 1.7.34) or on any Linux host:
+In the build appliance (it has `rsync`) or on any Linux host:
 
 ```bash
 rsync -rt --prune-empty-dirs \
@@ -251,4 +251,4 @@ shows.
 | The check prints `images from` an old address | The VikingXML `path` names another server. | Write it again with `-Host` ([Move a volume to new web hosting](move-a-volume-to-new-web-hosting.md), step 2), then step 2 here. |
 | The two hashes in step 4 differ | The server serves an older zip, or step 1 ran before `CreateVikingXML` finished. | Run steps 1 and 2 again, then step 4. |
 | `HTTP Error 404` on the VikingXML itself | Step 2 was skipped, or the URL names the wrong folder. | Step 2; open the folder URL in a browser to see what the server lists. |
-| Viking still shows the old registration or tiles after a correct publish | Viking was open during the publish, or (Viking before 1.2.157) the annotator's cache holds newer copies. | [Check that annotators' Viking caches match the server](check-annotators-viking-caches-after-a-registration-change.md); [Clear Viking's image cache](clear-vikings-image-cache.md). |
+| Viking still shows the old registration or tiles after a correct publish | Viking was open during the publish, or the annotator's cache holds newer copies (Viking 1.2.156 and earlier). | [Check that annotators' Viking caches match the server](check-annotators-viking-caches-after-a-registration-change.md); [Clear Viking's image cache](clear-vikings-image-cache.md). |

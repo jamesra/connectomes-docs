@@ -68,16 +68,14 @@ the process there.
 4. In Pen Mode, draw a closed loop round the cell's profile, ending across its own start, and draw it through the
    arrow: start the stroke on the arrow, or let the loop run over it. A loop that only encloses the arrow offers
    nothing. Click **Linked location**: the outline is saved as a new location linked to the arrow's location.
-   From Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) this works over the arrow of a circle as well as of an outline. Before 1.2.157 **Linked
-   location** is offered only when the location on the other section is an outline, so use **Enter** or the drag
-   for circles.
+   This works over the arrow of a circle as well as of an outline.
 
 Repeat on every section. At a branch, continue each branch from the same location ([Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)).
 
 Why it matters: each link says "the same cell continues here". A missed link splits the cell's skeleton in two, so
 its length, branching and the synapses past the gap are no longer counted as one cell.
 
-The pen route over a circle's arrow, then **Linked location** (12 s, captioned, no sound; Viking 1.2.157):
+The pen route over a circle's arrow, then **Linked location** (12 s, captioned, no sound):
 
 ```{raw} html
 <video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Linked location movie: a pen stroke from the arrow of cell 143's circle traces its membrane on RC1 section 43, then Linked location is chosen. Text version below." poster="../_static/figures/viking-clips/continue-pen-linked-location-still.png">
@@ -105,12 +103,10 @@ When a cell was traced from two sides, or a link was missed, join two of its loc
 2. Drag from the location's link ring (between the centre and the edge of the circle) to the arrow of the other
    location, on the section above or below, and release. Over a valid target the line snaps and turns green.
 3. In Pen Mode instead: start a stroke on the location, cross the other location's arrow, release, and click
-   **Link {A} and {B}**, where A and B are the two location IDs (before Viking 1.2.157 the button reads
-   **Link locations**).
+   **Link {A} and {B}**, where A and B are the two location IDs.
 
 The pen offers the link only for two locations of the same structure on different sections that are not linked
-yet. From Viking 1.2.157 each link is offered once; before, a stroke could show the same link as several identical
-**Link locations** buttons, and any of them makes it.
+yet, and offers each link once.
 
 <!-- clip wanted: Link locations between two unlinked locations of one cell; needs an unlinked pair checked by an annotator (cell 180's location 5785 is linked on both sides, so Viking offers nothing there), or runner op drag. -->
 
@@ -129,11 +125,9 @@ to the postsynaptic side.
 5. With Pen Mode off, drag from the presynaptic line (off its control points) to the postsynaptic line and release.
    The link runs from the structure you dragged from to the one you released on.
 6. In Pen Mode instead: start on the presynaptic structure and scribble across to the postsynaptic one and back,
-   crossing into it three times, then click **Link #{presynaptic} to #{postsynaptic}** (the two structure IDs;
-   before Viking 1.2.157 the button reads **Link structures**). From 1.2.157 the pen offers only a link that dragging
-   would accept: nothing for a pair already linked either way, and nothing to the structure itself, its parent, or a
-   structure above that. Before 1.2.157 it can offer **Link structures** for a pair that is already linked the other
-   way, or both ways, so check the preview before you click.
+   crossing into it three times, then click **Link #{presynaptic} to #{postsynaptic}** (the two structure IDs).
+   The pen offers only a link that dragging would accept: nothing for a pair already linked either way, and nothing
+   to the structure itself, its parent, or a structure above that.
 
 Check the direction before you go on: a link made the wrong way round is reversed by right double-clicking it and
 choosing **Flip Direction**. A middle double-click opens the same menu (on a pen, a side button set to **Middle
@@ -154,8 +148,7 @@ A gap junction is two Gap Junction structures, one on each cell, joined by a two
 3. With Pen Mode off, drag from one gap junction line to the other. Two structures of the same type get a two-way
    link.
 4. In Pen Mode instead: scribble between them crossing into the other one four times (four passes make a two-way
-   link, three a one-way link), then click **Link #{A} and #{B}** ("and" for a two-way link, "to" for one-way;
-   before Viking 1.2.157 both read **Link structures**).
+   link, three a one-way link), then click **Link #{A} and #{B}** ("and" for a two-way link, "to" for one-way).
 
 If the link shows one-way, right double-click it and choose **Bidirectional**.
 
@@ -192,16 +185,15 @@ changes the cell's output in every export.
 | Reverse a synapse link | Right double-click the link, **Flip Direction**. |
 | Make a link two-way | Right double-click the link, **Bidirectional**. |
 | Split a cell traced into a neighbour | Right double-click the location link where the wrong part starts, **Split structure**. In **Split Structures**, check the numbers in **Keep ID:** (keeps the cell's number) and **Split ID:** (becomes a new structure); swap them if the wrong side is in **Keep ID:**, then **Split**. Needs Review rights; without them, ask a reviewer. |
-| Merge two structures that are one cell | **Annotation > Merge Structures**. Enter **Keep Structure ID:** and **Merge Structure ID:**, then **Merge**. The merge ID is lost. Before 1.2.157 the window says "Administrators Only"; Review rights are enough. Details and undo: [Split or merge a cell](split-or-merge-a-cell.md). |
-| Move a child to the right cell | From Viking 1.2.157: right double-click its location, **Change Parent...**, click the cell. Before 1.2.157: delete it and place it again on the right cell. |
+| Merge two structures that are one cell | **Annotation > Merge Structures**. Enter **Keep Structure ID:** and **Merge Structure ID:**, then **Merge**. The merge ID is lost. Review rights are enough. Details and undo: [Split or merge a cell](split-or-merge-a-cell.md). |
+| Move a child to the right cell | Right double-click its location, **Change Parent...**, click the cell. |
 | Undo | **Ctrl+Z**, while no other command runs. |
 
 <!-- clip wanted: delete a location link and split; needs runner op menu -->
 <!-- clip wanted: Ctrl+Z after a shape edit; needs runner op undo -->
 
 **Ctrl+Z** undoes the last 50 edits of an existing location: shape changes (pen, control points), moves, shape
-conversions, **Terminal** and **Off Edge** (before Viking 1.2.157, not a Terminal set with **Shift+X**),
-**Give overlap to**, and, from Viking 1.2.157, moving or resizing a circle. It cannot undo creating or deleting a location,
+conversions, **Terminal** and **Off Edge**, **Give overlap to**, and moving or resizing a circle. It cannot undo creating or deleting a location,
 a link or a structure, a merge or a split; those are saved at once. Undo history is lost when Viking closes.
 
 Why it matters: a wrong merge joins two cells into one, so each inherits the other's synapses; a wrong split leaves
@@ -214,10 +206,9 @@ part of a cell, and its synapses, out of the cell's network.
 | `Cannot be the parent: {reason}` on the red "Select Parent Structure" line | The structure under the mouse cannot be the parent of this type, for example `a Glial Adjacency goes under a Cell, not a Conventional`. | Click the cell, not another child structure. |
 | `Cannot link: these structures are already linked` beside a red line | The two structures are linked, in either direction. | Right double-click the existing link to flip it or make it two-way. |
 | `Cannot link: these annotations are already linked` | The two locations are linked. | Nothing to do. |
-| **Link refused**: `No link was made: {reason}.` (Viking 1.2.157 and later) | You released over a refused target. | Read the reason; see [Refusals](../reference/structure-types-and-links.md#refusals). |
-| The pen offers no **Linked location** | The stroke does not cross the arrow (a loop that only encloses it offers nothing), the loop is not closed, or, before Viking 1.2.157, the location on the other section is a circle. | Start the stroke on the arrow or run the loop over it, and end the stroke across its start. Before 1.2.157, for a circle use **Enter** or drag from the arrow. |
-| The pen offers no structure link (**Link #{A} to #{B}** or **Link #{A} and #{B}**; before Viking 1.2.157 **Link structures**) | Fewer than three passes, or the pair is already linked. From 1.2.157 also when it is linked the other way, or when dragging the link would be refused ([Refusals](../reference/structure-types-and-links.md#refusals)). | Scribble across again: three passes for one-way, four for two-way. For a linked pair, right double-click the link to flip it or make it two-way. |
-| Several identical **Link locations** or **Link structures** buttons | Before Viking 1.2.157 a stroke offered the same link once for each annotation it crossed. | Click any one; they make the same link. From 1.2.157 each link is offered once, named by its IDs. |
+| **Link refused**: `No link was made: {reason}.` | You released over a refused target. | Read the reason; see [Refusals](../reference/structure-types-and-links.md#refusals). |
+| The pen offers no **Linked location** | The stroke does not cross the arrow (a loop that only encloses it offers nothing), or the loop is not closed. | Start the stroke on the arrow or run the loop over it, and end the stroke across its start. |
+| The pen offers no structure link (**Link #{A} to #{B}** or **Link #{A} and #{B}**) | Fewer than three passes, the pair is already linked (either way), or dragging the link would be refused ([Refusals](../reference/structure-types-and-links.md#refusals)). | Scribble across again: three passes for one-way, four for two-way. For a linked pair, right double-click the link to flip it or make it two-way. |
 | **Merge error**: `Merged structures must have the same type. Merged {B} is not a {A}` | Merge joins only structures of one type. | Check the two IDs. |
 | `Location IDs must be from the same structure. Structure {A} not equal to {B}` in **Split Structures** | The two locations belong to different structures. | Right double-click a link of the structure you want to split. |
 | **Delete structure**: `Deleting a structure that is not yours needs Review access to this volume.` | Someone else last edited the structure. | Ask a reviewer. |

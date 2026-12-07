@@ -40,12 +40,11 @@ Nothing on this page changes a server, a container or a cache. The fixes it poin
 |---|---|---|
 | Viking and VikingAU | The `<StosGroup zip="...">` zip named in the {term}`VikingXML`, fetched again at every open, from `<Volume path>/<zip>` | The cached member in `%LOCALAPPDATA%\Viking\Cache\<volume>\StosZip\<StosGroup>\` has the same contents as the zip's member ([Viking's local files](../reference/vikings-local-files.md)). Builds before 2026-12-06 (Viking before 1.2.157): the cached member is the same age as, or newer than, the zip's member |
 | Section-correction service | The same zip, through the VikingXML address set as the {term}`annotation context`'s endpoint in Identity | Same rule as the Viking code it was built from, in its cache folder (`/cache/<volume>/StosZip/<StosGroup>/` in the container) |
-| Nornir (`CreateVikingXML`) | Writes the zip from the group's `.stos` files | From Nornir 1.7.36: keeps the existing zip only when every member has the same size and contents (CRC32) as the group's `.stos` file. 1.7.35 and earlier: when no `.stos` file is newer than it and the member list is the same |
+| Nornir (`CreateVikingXML`) | Writes the zip from the group's `.stos` files | Keeps the existing zip only when every member has the same size and contents (CRC32) as the group's `.stos` file |
 
 So the zip is what counts. A restore that brings back the `.stos` files but not the zip (`<block>/<StosGroup>.zip`,
 for example `TEM/SliceToVolume1.zip`) leaves the rebuilt registration in the zip until `CreateVikingXML` runs again.
-From Nornir 1.7.36 that run sees that the files differ from the zip's members and writes the zip again.
-Nornir 1.7.35 and earlier keep the zip, because the restored files are older than it.
+That run sees that the files differ from the zip's members and writes the zip again.
 
 ## Before you start
 
@@ -167,7 +166,7 @@ served file's `Last-Modified` on a Pacific-time workstation. Compare dates, not 
 | Without `BACKUP`: the newest member time is the rebuild's date | The zip still holds rebuilt files. | Compare with the backup (set `BACKUP`), then as above. |
 | `MISMATCH: ...` | The VikingXML and its zip disagree on which pairs exist (one was restored, the other not). | Restore both from the same backup, or run `TEMAlign` so `CreateVikingXML` writes both again. |
 | `Last-Modified` of the VikingXML is older than the restore and the zip times are wrong | The restore went to another copy of the volume, not the folder the web server publishes. | Check the folder the VikingXML's `path` points to on the volume server. |
-| `HTTP Error 404` on the zip | The VikingXML names a zip the server does not have. | Restore the zip. Without it, Viking asks for each `.stos` at `<Volume path>/<stos name>`, which a Nornir volume does not serve. From Viking 1.2.157 (Net4.8 dc8a36dbd) it then tries the group's folder beside the zip (`TEM/<group>/<stos name>`), so the group still loads, one file at a time; older Viking does not load the group. |
+| `HTTP Error 404` on the zip | The VikingXML names a zip the server does not have. | Restore the zip. Without it, Viking asks for each `.stos` at `<Volume path>/<stos name>`, which a Nornir volume does not serve. Viking 1.2.157 and later then try the group's folder beside the zip (`TEM/<group>/<stos name>`), so the group still loads, one file at a time; an older Viking does not load the group. |
 
 `DefaultStosGroup` matters too: it chooses which group Viking places sections with
 ([Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md)). It should read as it

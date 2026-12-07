@@ -16,8 +16,7 @@ Viking's **Structure Types** tab. Use it to see the tissue under dense annotatio
 circles or gap junctions while you follow a cell's outline.
 
 Hiding changes only what your Viking draws, for this session. Nothing is saved to the server, other annotators see
-no change, and every type shows again when Viking restarts. The eye came in Viking 1.2.118, so every current version
-has it ([Viking versions](install-viking.md#viking-versions)).
+no change, and every type shows again when Viking restarts.
 
 ## Hide a type
 
@@ -67,8 +66,8 @@ The same works the other way: with all types shown, click the eye of each child 
 
 ## The eye in the tab, and the eyes in the view
 
-Viking has two other eyes, in the view itself, from Viking Test 1.2.156. They act on single annotations hidden for a
-short time, not on types; **Del** and **Insert** work in every current version:
+Viking has two other eyes, in the view itself. They act on single annotations hidden for a short time, not on types;
+**Del** and **Insert** do the same from the keyboard:
 
 | Where | What it hides | How it comes back |
 | --- | --- | --- |

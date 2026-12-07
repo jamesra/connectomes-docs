@@ -76,9 +76,8 @@ Sections are 70 nm thick on RC1 (`https://websvc.codepharm.net/RC1/OData/Scale()
 
 **On RC1 today** (checked 2026-12-06) these spatial fields are not filled: JSON prints `0.0` areas and
 `±1.7976931348623157E+308` section ranges on edges and no spatial fields on nodes, and GraphML and TLP leave them out.
-Take areas and section ranges from OData `StructureSpatialCaches` until the fixed server is deployed. What changes
-then is in "Areas, volumes and section ranges in Network exports" in [Export annotations](../how-to/export-annotations.md).
-When filled, a value the cache doesn't have is `null` in JSON, absent in GraphML, and 0 in TLP.
+Take areas and section ranges from OData `StructureSpatialCaches` there ("Areas, volumes and section ranges in
+Network exports" in [Export annotations](../how-to/export-annotations.md)). When filled, a value the cache doesn't have is `null` in JSON, absent in GraphML, and 0 in TLP.
 
 ## JSON
 

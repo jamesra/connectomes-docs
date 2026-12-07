@@ -127,7 +127,7 @@ For RC1, where Gap Junction is type 28:
 
 1. **The second half is on a neighbouring cell, but both branches are this cell's:** move the half to this cell
    ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)).
-   With **Change Parent...** (Viking 1.2.157) the link stays; if you delete and place the half again, link it again.
+   With **Change Parent...** the link stays.
 2. **Both halves are on this cell, but one branch belongs to a neighbour:** split the cell (step 2, item 4); the half
    goes with the piece it sits on, and the link becomes one between two cells.
 3. **A location that must go:** right double-click it and choose **Delete**. Delete removes the location's links and
@@ -143,7 +143,7 @@ it. **Enter** after **Shift+Plus** makes one link across all ten sections; step 
 
 | What you see | Cause | What to do |
 | --- | --- | --- |
-| `Cannot link: these structures are already linked` (Viking 1.2.157, [not yet released](install-viking.md#viking-versions); before, the line stays white) | The two halves are linked already | Nothing: one link covers every section. |
+| `Cannot link: these structures are already linked` | The two halves are linked already | Nothing: one link covers every section. |
 | A coupling map shows a cell coupled to its own class more than expected | Same-cell links counted as links between cells | Leave them out (step 6). |
 | A cell has a gap junction to itself with nothing noted | Sister branches, a keyhole, or a cell traced into its neighbour | Check both branches (step 2) and look inside the loop (step 1). |
 | The link's menu shows **Flip Direction** | The link is one-way | Click **Bidirectional**. |

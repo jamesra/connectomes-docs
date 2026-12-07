@@ -49,8 +49,8 @@ dotnet build Clients/VikingAU -f net9.0 -c Release
 The program is `Clients\VikingAU\bin\Release\net9.0\VikingAU.exe`. The project also builds for `net48`; the options
 are the same.
 
-The `Net4.8` branch has an older VikingAU. Use it only for a volume whose annotation server is WCF (such as RC1), and
-only a build from commit 0080cf71f or later; that use has not been tested yet:
+The `Net4.8` branch has an older VikingAU. Use it only for a volume whose annotation server is WCF (such as RC1); that
+use has not been tested yet:
 
 | | `dev` | `Net4.8` |
 |---|---|---|
@@ -58,9 +58,9 @@ only a build from commit 0080cf71f or later; that use has not been tested yet:
 | Annotation server | gRPC only | WCF only |
 | Sign-in | Identity server, Review rights required | `-u` and the password ({ref}`vikingau-password`) sent to the annotation server |
 | `--identity-server-url` | Yes | No |
-| Loads the sections and `.stos` files | Yes (from commit 1092c08f4) | From commit 0080cf71f. Older builds find no section, so `update-positions` changes nothing and prints no `Section` line |
+| Loads the sections and `.stos` files | Yes | Yes |
 | `--help` | Prints the help once, exit code 0 | Prints the help twice after `ERROR: Unable to parse command line arguments.` and `CommandLine.HelpRequestedError`, exit code 1 |
-| Exit code after a run | See {ref}`vikingau-exit-codes` | The same codes for `update-positions` from commit 0080cf71f; before it, always 0 unless the program crashes |
+| Exit code after a run | See {ref}`vikingau-exit-codes` | The same codes for `update-positions` |
 
 ## Options every verb takes
 
@@ -79,7 +79,7 @@ The Identity permissions address is read from the VikingXML's `VolumeToEndpoint`
 
 ### The password
 
-VikingAU takes the password from the first of these that applies (`dev` commit df8513153, `Net4.8` commit 6aa350c2f):
+VikingAU takes the password from the first of these that applies:
 
 1. `-p` / `--password`.
 2. The `VIKING_PASSWORD` environment variable, when it is set and not empty.
@@ -90,8 +90,6 @@ A named user with none of these, on a console whose input is redirected (a sched
 stops before signing in. It prints one line to standard error and exits with code 1:
 `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be asked for it.`
 The `dev` build stops before `Loading volume metadata...`; the `Net4.8` build after the `Endpoint:` line.
-Builds before `dev` commit 3fd7c3de1 and `Net4.8` commit 2e026ca1d crash there instead: the same text after
-`ArgumentException:`, with a stack trace.
 
 Set the variable for one PowerShell session without the password entering the history, and remove it afterwards:
 
@@ -101,14 +99,9 @@ $env:VIKING_PASSWORD = Read-Host 'Password' -MaskInput
 Remove-Item Env:VIKING_PASSWORD
 ```
 
-Builds before those commits take the password only from `-p`. Without `-p` they send the anonymous account's
-password, so a named user's sign-in fails.
-
 VikingAU downloads the volume's `.stos` files into `%LOCALAPPDATA%\Viking\Cache\<volume>`, the same cache Viking
 uses ([Viking's local files](vikings-local-files.md)). A cached file is replaced whenever the server's copy has
-different contents. VikingAU built before 2026-12-06 (commit 5ff48469f) replaces it only when the server's copy is
-newer; with such a build, clear the cache after a registration is restored from a backup
-([Roll back a SliceToVolume1 rebuild](../how-to/roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md), step 3).
+different contents.
 
 (vikingau-update-positions)=
 
@@ -124,13 +117,10 @@ pixel. What the stored position is for: [Annotation data model](../explanation/a
 | `-t`, `--threads` | Processor cores + 1 | How many sections run at once. Lower it if the server times out. |
 | `-m`, `--translate` | None | **Moves annotations on the tissue.** See below. |
 
-**`-s` reads every comma-separated chunk** (`dev` commit 6ced64741, `Net4.8` commit 0080cf71f). Older builds used
-only the first range of a list such as `1-100,250` and ignored the rest without a warning. A chunk that is neither a
-number nor a range stops the run before any section is processed, with
-`ArgumentException: -s: "<chunk>" is not a section number or range (example: -s 1-100,250)` and a nonzero exit code
-(`dev` commit 158f4eb3c, `Net4.8` commit bb073a727). Empty chunks (`1,,2`) are skipped. Builds before those commits
-skipped an unreadable chunk without a message, and when no chunk was readable they processed every section, as if
-`-s` were left out. Numbers the volume has no section for are skipped without a message. Leave `-s` out to process
+**`-s` reads every comma-separated chunk.** A chunk that is neither a number nor a range stops the run before any
+section is processed, with
+`ArgumentException: -s: "<chunk>" is not a section number or range (example: -s 1-100,250)` and a nonzero exit code.
+Empty chunks (`1,,2`) are skipped. Numbers the volume has no section for are skipped without a message. Leave `-s` out to process
 every section.
 
 **`-m` / `--translate` is dangerous.** It reads a JSON file of per-section X and Y offsets. On each listed section,
@@ -138,9 +128,6 @@ every location last modified before a cutoff date (per section, else the file's 
 modification time) is moved by that offset in volume space, and its new mosaic shape is saved. The annotations
 change place on the tissue, and VikingAU has no undo. Never add it to a refresh. The file is a JSON object:
 `{"DefaultTranslateBefore": <date, optional>, "Sections": {"<section>": {"X": <x>, "Y": <y>, "TranslateBefore": <date, optional>}}}`.
-Builds before `dev` commit 648480642 (`Net4.8` e5ee3bda0) described it wrongly in the help ("json each array entry
-is ...") and also listed `-c` and `-o` interpolation options that nothing read; newer builds reject `-c` and `-o`
-as unknown options.
 
 ### Lines it prints
 
@@ -152,7 +139,7 @@ In order:
 | `Authenticating with identity server (Review rights required)...` | Signing in. |
 | `<percent>% <message>` | Progress while the volume, sections and `.stos` files load (rewritten in place). |
 | `Loading sections and transforms...` then `Loaded <n> sections.` | The sections and their transforms are loaded. |
-| `Endpoint: <address>` then `Begin preload all structures` | The annotation server, then the structures load. Builds before commit 648480642 (`Net4.8` e5ee3bda0) print both on one line. |
+| `Endpoint: <address>` then `Begin preload all structures` | The annotation server, then the structures load. |
 | `Finished loading all structures` | Sections start. |
 | `Section <n> : <k> of <m> locations needed updates.` | One per section, in the order they finish. `<k>` were saved. |
 | `... Translated <x>,<y> before <date>` | Added to the section line when `-m` listed the section. |
@@ -164,7 +151,7 @@ In order:
 | `Unable to repair type for Location <id>` | Type and shape disagree and there is no rule for it. |
 | `Location <id>: the repaired shape could not be saved: <message>` | A type repair failed; the location is unchanged. |
 | `Location <id> was not translated: <reason>` | With `-m`: the location lies partly outside the area the transform maps. |
-| `<n> location or section updates failed; exit code 2.` | Last line when any `could not be updated` or `Failed to apply updates` line was printed, and (from `dev` commit 158f4eb3c, `Net4.8` commit bb073a727) any `Could not map location ID` or `Location <id> invalid` line. |
+| `<n> location or section updates failed; exit code 2.` | Last line when any `could not be updated` or `Failed to apply updates` line was printed, and any `Could not map location ID` or `Location <id> invalid` line. |
 
 What to do about each: {ref}`Refresh volume positions headless with VikingAU, "Read the log" <vikingau-read-the-log>`.
 
@@ -216,7 +203,7 @@ clipped, `Wrote <dropped log>`. How to read the report:
 | Message | Cause | Exit code |
 |---|---|---|
 | `ERROR: Unable to parse command line arguments.` with `Option '<x>' is unknown.` or `Required option 'v, VolumeURL' is missing.` | A misspelt option or a missing required one. | 1 |
-| `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be asked for it.` | A named user with no `-p`, no `VIKING_PASSWORD`, and no console to prompt on ({ref}`vikingau-password`). Older builds print it after `ArgumentException:` and crash. | 1 |
+| `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be asked for it.` | A named user with no `-p`, no `VIKING_PASSWORD`, and no console to prompt on ({ref}`vikingau-password`). | 1 |
 | `Error: Invalid Identity Server URL: <value>` | `--identity-server-url` is not an absolute address. | 1 |
 | `Authentication failed: Review rights are required on the volume. User has: ...` | The account can read the volume but not review it. | 1 |
 | `Authentication failed: User does not have permissions in volume` | The account has no rights on the volume. | 1 |
@@ -224,7 +211,7 @@ clipped, `Wrote <dropped log>`. How to read the report:
 | `Volume element not found in XML`, `Volume name not found in XML` | The address does not serve a VikingXML. | Crash |
 | `No mapping found for section <n>` | The default group has no transform for that section, or its `.stos` failed to load. Sections already saved stay saved. | Crash |
 | `Translation file not found <path>` | `-m` names a missing file. | Crash |
-| `ArgumentException: -s: "<chunk>" is not a section number or range (example: -s 1-100,250)` | A `-s` chunk is neither a number nor a range (`dev` commit 158f4eb3c, `Net4.8` commit bb073a727). It appears after sign-in and the structure preload, before any section is processed. | Crash |
+| `ArgumentException: -s: "<chunk>" is not a section number or range (example: -s 1-100,250)` | A `-s` chunk is neither a number nor a range. It appears after sign-in and the structure preload, before any section is processed. | Crash |
 
 "Crash" is an unhandled .NET exception: a stack trace and a nonzero exit code other than 1.
 
@@ -236,7 +223,7 @@ clipped, `Wrote <dropped log>`. How to read the report:
 |---|---|---|---|
 | 0 | The run finished with no failed update. | The file was written. | Saved (or dry run done), and every delete worked. |
 | 1 | Bad options, no password, or sign-in failed. | Bad options, no password, or sign-in failed. | Bad options, no password, sign-in failed, a bad input file, the save failed (`SAVE FAILED` in the report), or a delete failed. |
-| 2 | The run finished, but a section's save failed (`Failed to apply updates`) or a location was not saved (`could not be updated`, `Could not map location ID`, `Location <id> invalid`). From `dev` commit 6ced64741 and `Net4.8` commit 0080cf71f; older builds exit 0. `Could not map` and `invalid` count from `dev` commit 158f4eb3c and `Net4.8` commit bb073a727; before them those lines left the code at 0. | | |
+| 2 | The run finished, but a section's save failed (`Failed to apply updates`) or a location was not saved (`could not be updated`, `Could not map location ID`, `Location <id> invalid`). | | |
 | Other | Crash (see above). | Crash. | Crash. |
 
 `--help`, `help <verb>` and `--version` exit with 0.

@@ -45,14 +45,12 @@ that the publisher is unknown. Use it when a Viking developer asks you to try a 
 (viking-versions)=
 ## Viking versions
 
-Pages on this site say "from Viking 1.2.157" for changes in a version that may not have reached you yet. The version
-you run is in the Viking window title.
+The version you run is in the Viking window title.
 
 | Channel | Version | Date |
 |---|---|---|
 | Viking (signed release) | 1.2.152 | 2026-11-19 |
 | Viking Test (unsigned) | 1.2.156 | 2026-12-04 |
-| Next version (not yet released) | 1.2.157 | |
 
 A version's changes reach Viking Test first and the signed Viking at a later release. What each version changed is in
 the [Viking change log](../reference/viking/client/changelog.md).

@@ -41,8 +41,8 @@ Pick from one of these, in the order your project gives:
 1. Go to the cell and read the tags under its number. `In Progress: <user name>` means someone has claimed it.
 2. Open the cell's **Properties** (right double-click any of its locations, **Properties**) and read the **Notes**
    tab. The last annotator may say what is left, or that they are still on it.
-3. Open the **Locations** tab and click **Modified (UTC)** (before Viking 1.2.157: **Modified**, which sorts as text) to sort (click again to reverse), so the newest change is at the top. **Last Editor**
-   on that row is the last person to change the tracing, and the time says when.
+3. Open the **Locations** tab and click **Modified (UTC)** to sort (click again to reverse), so the newest change is at
+   the top. **Last Editor** on that row is the last person to change the tracing, and the time says when.
 4. If someone else has it `In Progress`, or changed it in the last few days, ask them before you start.
 
 No status tag does not mean nobody is on the cell. In RC1 most cells were traced before these tags were used and

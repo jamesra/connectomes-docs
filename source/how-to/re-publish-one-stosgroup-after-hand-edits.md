@@ -21,12 +21,11 @@ edited in the group folder, saved over in Pyre or copied in from elsewhere does 
 files are written again. `CreateVikingXML` alone does that in seconds; it registers nothing.
 
 What it does not do: derive anything from your edit. A `Grid32` edit does not change `Grid16` or `SliceToVolume1`,
-and a `SliceToVolume1` edit does not change `SliceToVolumeLinear1`. From Nornir 1.7.36, `TEMAlign "$VOL" -start-at
-SliceToVolume` does: it notices a `.stos` edited in place and rebuilds what is made from it, `SliceToVolume1` from an
+and a `SliceToVolume1` edit does not change `SliceToVolumeLinear1`. `TEMAlign "$VOL" -start-at SliceToVolume`
+does: it notices a `.stos` edited in place and rebuilds what is made from it, `SliceToVolume1` from an
 edited `Grid16` pair and `SliceToVolumeLinear1` from an edited `SliceToVolume1` pair, keeping your edit and any
 locked output. It logs `LinearBlendStosGroup: input .stos changed since it was written, outputs built from it will be
-rebuilt: <path>`, and writes the VikingXML and zips at its end. Nornir 1.7.35 and earlier rebuild nothing from such an
-edit. To carry a pair fix through the volume from the start, use the group's `Manual` folder and re-run the steps
+rebuilt: <path>`, and writes the VikingXML and zips at its end. To carry a pair fix through the volume from the start, use the group's `Manual` folder and re-run the steps
 after it
 ([Correct a registration in Pyre](correct-a-registration-in-pyre.md),
 [Protect a slice-to-slice pair](protect-a-slice-to-slice-pair.md)). On an annotated volume, a changed
@@ -35,8 +34,7 @@ after it
 
 ## Before you start
 
-- You are in the build appliance shell ([Run the build appliance](run-the-build-appliance.md)), Nornir 1.7.35 or
-  1.7.36 (`cat /etc/nornir-image-info` prints `release=`). Where they differ, the steps say so.
+- You are in the build appliance shell ([Run the build appliance](run-the-build-appliance.md)).
 - `VOL` is the volume folder, and you know which group you edited:
 
   ```bash
@@ -70,25 +68,7 @@ grep -o '<StosGroup Name="[^"]*"' "$VOL"/*.VikingXML
 A trial group's StosMap is the one you exported it with
 ([Try registration settings side by side](try-registration-settings-side-by-side.md)).
 
-## 2. Make sure the edited files are newer than the zip
-
-From Nornir 1.7.36, skip this step: `CreateVikingXML` compares each file's size and contents with the zip's copy and
-writes the zip again whenever one differs, whatever its time.
-
-In 1.7.35, `CreateVikingXML` writes the zip again only when a `.stos` file is more than 2 seconds newer than it. A
-file copied with its time kept (`cp -p`, a restore, a download) can be older. List the files it will pick up:
-
-```bash
-find "$VOL/TEM/$GROUP" -maxdepth 1 -name '*.stos' -newer "$VOL/TEM/$GROUP.zip"
-```
-
-If a file you edited is not listed, give it the current time:
-
-```bash
-touch "$VOL/TEM/$GROUP/<pair>.stos"
-```
-
-## 3. Write the file again
+## 2. Write the file again
 
 Run the command from step 1, for example:
 
@@ -102,11 +82,12 @@ Look for the zip line in the output:
 Writing VikingXML zip (stale or membership changed): TEM/Grid32.zip
 ```
 
-Groups you did not edit say `VikingXML zip up to date: TEM/<group>.zip`; that is expected. Without `-Host` the file
+`CreateVikingXML` compares each file's size and contents with the zip's copy and writes the zip again whenever one
+differs, whatever its time. Groups you did not edit say `VikingXML zip up to date: TEM/<group>.zip`; that is expected. Without `-Host` the file
 keeps its web address (`path`), its names and its `DefaultStosGroup`, and `About.xml` is merged again
 ([How About.xml works](../explanation/how-about-xml-works.md)).
 
-## 4. Check the zip and the VikingXML
+## 3. Check the zip and the VikingXML
 
 1. Each edited file is in the zip with the same bytes. No output from `cmp` means they match:
 
@@ -128,19 +109,17 @@ keeps its web address (`path`), its names and its `DefaultStosGroup`, and `About
 
 Annotators get the edit the next time they open the volume: Viking downloads the VikingXML and each zip at every
 open and replaces a cached `.stos` whose contents differ from the zip's
-([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)). Viking before 1.2.157
-replaces it only with a newer one, so an edit made from an older file reaches those builds only after their cache is
+([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)). Viking 1.2.156 and
+earlier replace it only with a newer one; there, an edit made from an older file arrives only after the cache is
 cleared.
 
 ## Troubleshooting
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| `VikingXML zip up to date: TEM/<group>.zip` for the group you edited, and `cmp` reports `differ` | Nornir 1.7.35: the edited file is not newer than the zip (copied with its time kept, or saved less than 2 seconds after the zip was written). | Step 2: `touch` it, then step 3 again. |
-| `<file> had StosGroup(s) <groups>, which this export leaves out (only the -StosGroup names given are exported: ...)` (1.7.36), or the VikingXML lists fewer groups than before | A `-StosGroup` was left out. | Run step 3 again with every group, in the old order (step 1). |
-| `CreateVikingXML: StosMap '<map>' is not in the volume; existing StosMaps: ...`, exit 1, nothing written (1.7.36) | `-StosMap` names a map the volume does not have. | Run again with the map from step 1, one of those listed. |
-| No `<StosGroup>` in the file, `grep -c` prints `0`, no error, exit code 0 (1.7.35) | The same: in 1.7.35 the map is skipped without a message. Viking then shows every section unregistered. | Run again with the map from step 1 (`nornir-build ListBlockStosMaps "$VOL"` lists them). |
-| `CreateVikingXML: StosGroup '<name>' is not in the volume; existing StosGroups: ...`, exit 1 (1.7.36), or `StosGroup <name> not found.  No slice-to-slice transforms are being included` (1.7.35) | The group name is wrong (`Grid32`, not `Grid`). | Use a name from the list, as `ListStosGroups` shows it ([nornir-build utility commands](../reference/nornir-build-utility-commands.md)). |
+| `<file> had StosGroup(s) <groups>, which this export leaves out (only the -StosGroup names given are exported: ...)`, or the VikingXML lists fewer groups than before | A `-StosGroup` was left out. | Run step 2 again with every group, in the old order (step 1). |
+| `CreateVikingXML: StosMap '<map>' is not in the volume; existing StosMaps: ...`, exit 1, nothing written | `-StosMap` names a map the volume does not have. | Run again with the map from step 1, one of those listed. |
+| `CreateVikingXML: StosGroup '<name>' is not in the volume; existing StosGroups: ...`, exit 1 | The group name is wrong (`Grid32`, not `Grid`). | Use a name from the list, as `ListStosGroups` shows it ([nornir-build utility commands](../reference/nornir-build-utility-commands.md)). |
 | `No Section Mapping found in <group> for <mapped> -> <control>`, then `CreateVikingXML wrote <file> without <n> slice-to-volume transform(s) named by StosMap '<map>'` | The StosMap names a pair the group has no `.stos` for, for example after you removed one. | Put the pair back, or [edit the StosMap](edit-a-stosmap.md). The file is written anyway; Viking shows those sections unregistered. |
-| `StosGroup <group>: .stos for <mapped> -> <control> is missing at <path>; left out of the VikingXML and the group zip` (1.7.36), or `Skipping missing .stos for VikingXML zip: <path>` (1.7.35: the VikingXML still lists it, the zip does not) | A pair's `.stos` file is missing on disk. | Restore the file and run step 3 again. |
-| Viking still shows the old registration | Viking had the volume open before step 3, or the server serves a copy that was not updated (step 4.3). | Close the volume and open it again; if it is still old, [check the annotator's cache](check-annotators-viking-caches-after-a-registration-change.md). |
+| `StosGroup <group>: .stos for <mapped> -> <control> is missing at <path>; left out of the VikingXML and the group zip` | A pair's `.stos` file is missing on disk. | Restore the file and run step 2 again. |
+| Viking still shows the old registration | Viking had the volume open before step 2, or the server serves a copy that was not updated (step 3.3). | Close the volume and open it again; if it is still old, [check the annotator's cache](check-annotators-viking-caches-after-a-registration-change.md). |

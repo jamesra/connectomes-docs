@@ -84,7 +84,7 @@ FixedCenterOfRotationAffineTransform_double_2_2 vp 8 -0.0998... -0.995... 0.995.
 ```
 
 A rotation with a scale other than 1 becomes `CenteredSimilarity2D`, and a flipped section becomes an affine
-transform. Which reader accepts which name (checked 2026-12-07; Viking columns as of Viking 1.2.157, see below):
+transform. Which reader accepts which name (checked 2026-12-07):
 
 | Type name | Nornir writes it for | Viking `.mosaic` | Viking `.stos` | SAM2 trainer `.stos` |
 |---|---|---|---|---|
@@ -96,25 +96,22 @@ transform. Which reader accepts which name (checked 2026-12-07; Viking columns a
 | `LegendrePolynomialTransform_double_2_2_1` | Only a compatibility copy for the old SCI ir-tools | Yes | No (logged, see below) | No |
 | `TranslationTransform_double_2_2` | Never (old mosaics only; Nornir cannot read it) | Yes | No | No |
 
-Viking reads `CenteredSimilarity2D` and `FixedCenterOfRotationAffine` from Viking 1.2.157 (not yet released; `Net4.8`
-commit eb4591bf9, `dev` commit 798638bae, so VikingAU and the corrections builder from that `dev` commit). Its tests
-(`StosRigidFamilyParseTests`) match Nornir's own mapping of both types to within 1e-6 pixel. Before that, a
-`CenteredSimilarity2D` section was left unaligned without a message, and a `FixedCenterOfRotationAffine` `.stos`
-stopped the volume loading. In practice these types appear in brute-force output, which no VikingXML exports;
+Reading `CenteredSimilarity2D` and `FixedCenterOfRotationAffine` needs Viking 1.2.157 or later (VikingAU and the
+corrections builder from Viking `dev` commit 798638bae or later). Its tests (`StosRigidFamilyParseTests`) match
+Nornir's own mapping of both types to within 1e-6 pixel. In practice these types appear in brute-force output, which no VikingXML exports;
 no exported group of RC1 or RC2 held one when Nornir searched every `.stos` and `.mosaic` (2026-12-07).
 
-For a type it does not read, Viking returns no transform, so that tile or section is missing from the view. From
-1.2.157 it also logs an error naming the type. For a `.stos` it names both sections:
+For a type it does not read, Viking returns no transform, so that tile or section is missing from the view. It also logs an
+error naming the type. For a `.stos` it names both sections:
 `Viking cannot read the transform type <type> in the registration <sections>; that section is not aligned. Viking reads Grid, Mesh, Rigid2D, CenteredSimilarity2D and FixedCenterOfRotationAffine transforms.`
 For a `.mosaic` tile it names the tile: `Viking cannot read the transform type <type> of tile <file name>; that tile is not placed.`
-(before, it only stopped at a `Debug.Assert` in a Debug build). Legendre `.stos` files are refused this way on purpose:
+Legendre `.stos` files are refused this way on purpose:
 the old reader was single precision, moved the centre and had no test. The SAM2 trainer reads only grid transforms,
 and only stos groups in which every section maps straight to one reference section; for a chained group it reports
 the volume and keeps the centroid placement.
 
 So the transforms Viking opens (a section's mosaic with `UseForVolume`, and the volume's default StosGroup) must be
-grid, mesh, Rigid2D, CenteredSimilarity2D or FixedCenterOfRotationAffine (grid, mesh or Rigid2D for Viking before
-1.2.157). The other types are fine in intermediate files that only Nornir
+grid, mesh, Rigid2D, CenteredSimilarity2D or FixedCenterOfRotationAffine. The other types are fine in intermediate files that only Nornir
 reads, such as brute-force `.stos` results.
 
 ```{caution}

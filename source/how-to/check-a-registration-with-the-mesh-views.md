@@ -95,7 +95,7 @@ What it tells you:
 | The image extends past the edge of the mesh | That part is placed by a smooth fit, not by measured points ([Alignment theory](../explanation/alignment-theory.md), "Composing the volume"), and is less certain. |
 
 Mesh lines are drawn over the image and annotations. Turn **Show Mesh** and **Show Tile Mesh** off before
-**Capture Screen**, **Copy the view as an image** (**Ctrl+Shift+C**, from Viking 1.2.157) or **Export Frames**: captures include them
+**Capture Screen**, **Copy the view as an image** (**Ctrl+Shift+C**) or **Export Frames**: captures include them
 ([Make figures from a volume](capture-images-and-frames.md)).
 
 <!-- media wanted: two RC1 screenshots at the same spot, one with Show Tile Mesh + Colorize Tiles over a tile corner, one zoomed out with Show Mesh on SliceToVolume1; crop out the yellow tile-name labels if they show a storage URL. -->

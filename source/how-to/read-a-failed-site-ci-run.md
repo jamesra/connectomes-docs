@@ -133,8 +133,7 @@ the `[umbrella]` line, then follow the page in the step table.
 (site-ci-cancelled-runs)=
 ## 5. Cancelled runs
 
-All runs share one concurrency group, `site`. Since 2026-12-07 (commit 03f0133) a running build is never stopped: it
-finishes, and GitHub keeps at most **one** waiting run. A newer push replaces the waiting run, which then shows as
+All runs share one concurrency group, `site`. A running build is never stopped: it finishes, and GitHub keeps at most **one** waiting run. A newer push replaces the waiting run, which then shows as
 `cancelled`. So after several quick pushes, most runs are cancelled and only the newest one publishes, after the
 running build. That is normal; nothing needs doing.
 
@@ -142,8 +141,8 @@ running build. That is normal; nothing needs doing.
 
 | What `gh run view` shows | Meaning |
 |---|---|
-| `JOBS` with nothing under it | The run was waiting and was replaced by a newer push (the normal case now). |
-| `X build in ...` and the annotation `Canceling since a higher priority waiting request for site exists` | A run cancelled while building. Before 2026-12-07 the workflow did this to every running build when a new push came in. |
+| `JOBS` with nothing under it | The run was waiting and was replaced by a newer push (the normal case). |
+| `X build in ...` and the annotation `Canceling since a higher priority waiting request for site exists` | A run cancelled while building. |
 | `X build in ...` and `The operation was canceled.` only | Someone cancelled it by hand (`gh run cancel` or the web page). |
 
 Your change is published by the newest run that succeeds after your push, because each run builds the tip of `main`.

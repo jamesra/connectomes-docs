@@ -45,8 +45,8 @@ their work ([Keeping annotations safe while rebuilding](../explanation/keeping-a
 | 12 | A copy of the metadata is kept | A backup taken after the last check. | [Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md) |
 
 Fix a fault where its page says, then run the checks again from the check that found it: a fix ends with a
-`TEMBuild` or `TEMAlign` run, which writes the reports and the VikingXML again. From Nornir 1.7.38 one `TEMAlign`
-writes final `Grid32.VikingXML` and `SliceToVolume.VikingXML` files; `Mosaic.VikingXML` changes once more at the
+`TEMBuild` or `TEMAlign` run, which writes the reports and the VikingXML again. One `TEMAlign` writes
+final `Grid32.VikingXML` and `SliceToVolume.VikingXML` files; `Mosaic.VikingXML` changes once more at the
 next `TEMBuild` (it then lists each section's `ChannelToVolume` transforms), so publish after that run if you
 publish `Mosaic.VikingXML` too.
 

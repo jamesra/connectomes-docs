@@ -42,8 +42,7 @@ and the [review checklist](review-a-finished-cell.md).
 | A structure has the wrong type | A ribbon annotated as a conventional synapse, or the reverse ([Recognise structures](../explanation/recognise-structures.md)). | {ref}`Trace a cell and its connections, "Change a structure's type" <change-a-structures-type>`. |
 
 A right double-click opens the menu of the annotation under the pointer; a middle double-click does the same
-([Set up a pen tablet](set-up-a-pen-tablet.md)). **Change Parent...** is new in Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)).
-Before it, delete the half on the wrong cell and place it again on the right one.
+([Set up a pen tablet](set-up-a-pen-tablet.md)).
 
 ## Check a cell's links with a script
 
@@ -118,9 +117,8 @@ cell 516 to cell 9260, the opposite of the synapse in the tissue. The fix: press
 double-click the link line between the two halves, and choose **Flip Direction**.
 
 A common cause is a pen scribble: it always links from the structure where the stroke starts to the other one, so
-a scribble started on the postsynaptic half links backwards. From Viking 1.2.157 the pen's choice button shows the
-direction ("Link #S to #T", or "and" for a two-way link); before 1.2.157 start the scribble on the presynaptic
-half.
+a scribble started on the postsynaptic half links backwards. The pen's choice button shows the direction
+("Link #S to #T", or "and" for a two-way link).
 
 **Both halves on one cell.** For cell 173 ("CBa", an OFF cone bipolar cell) the script prints:
 

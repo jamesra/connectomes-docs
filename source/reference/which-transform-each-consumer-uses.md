@@ -36,8 +36,8 @@ consumers name one: most take "the default", and the rule for the default differ
 
 | Consumer | Transform | How it is chosen |
 |---|---|---|
-| Viking 1.2.157 and later ([not yet released](../how-to/install-viking.md#viking-versions)) | The default transform. On a volume built by Nornir: `SliceToVolume1`. | `DefaultStosGroup` on `<Volume>` in the VikingXML if that group loads; otherwise the first `<StosGroup>` in the file. A volume whose `.stos` are listed as bare `<stos>` elements (no `<StosGroup>`, as on RPC3) still takes whichever group's first `.stos` loads first; the fix for that (Viking `dev` `b9a6d652`) is not yet in Viking-Net4.8. An annotator can switch under **Volume → Transform**; the choice lasts until Viking closes ([Choose the volume transform](../how-to/choose-the-volume-transform.md)). |
-| Viking before 1.2.157; the gRPC Viking client, Jotunn and the correction builder (Viking `dev` before `73fe4a7d`) | Usually the first group listed. | The group whose first `.stos` finished loading first. `DefaultStosGroup` is read but not used. Builds from Viking `dev` `73fe4a7d` on follow the 1.2.157 rule above; from `b9a6d652` bare `<stos>` elements count too, each group placed by its first `<StosGroup>` or bare `<stos>` in the file (its `GroupName`, else `<type> <pixelSpacing>`), so RPC3 always defaults to `SliceToVolumeLinear1`, its first group. |
+| Viking | The default transform. On a volume built by Nornir: `SliceToVolume1`. | `DefaultStosGroup` on `<Volume>` in the VikingXML if that group loads; otherwise the first `<StosGroup>` in the file. A volume whose `.stos` are listed as bare `<stos>` elements (no `<StosGroup>`, as on RPC3) takes whichever group's first `.stos` loads first. An annotator can switch under **Volume → Transform**; the choice lasts until Viking closes ([Choose the volume transform](../how-to/choose-the-volume-transform.md)). |
+| The gRPC Viking client, Jotunn and the correction builder (Viking `dev`) | The default transform. | As for Viking, except that bare `<stos>` elements count too: each group is placed by its first `<StosGroup>` or bare `<stos>` in the file (its `GroupName`, else `<type> <pixelSpacing>`), so RPC3 always defaults to `SliceToVolumeLinear1`, its first group. |
 | Viking's correction shift | The {term}`correction set` of the transform ticked under **Volume → Transform**. | No set for that group, or **None**: no shift ([Section corrections for annotators](../explanation/section-corrections-for-annotators.md)). |
 
 The **Registration** field of an {term}`annotation context` in Identity does not choose Viking's transform. Viking
@@ -65,7 +65,7 @@ uses it only to match the context to the volume; the correction service reads it
 | Consumer | Transform | How it is chosen |
 |---|---|---|
 | OData `Locations` (`VolumeX`, `VolumeY`) and the CSV and SWC scripts that read it | The stored volume positions. | See above. |
-| Morphology export (`/Export/Morphology/tlp` or `json`) | Positions: the stored ones. Correction (once the export is redeployed): one correction set. | `Corrections:StosGroup` in the export's settings. Empty (the default): from Viking `5d493dad` (after the next Export redeploy) no correction, with a warning in the log; earlier builds pick the volume's first set by name ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)). |
+| Morphology export (`/Export/Morphology/tlp` or `json`) | Positions: the stored ones. Correction: one correction set. | `Corrections:StosGroup` in the export's settings. Empty (the default): no correction, with a warning in the log ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)). |
 | Network exports (TLP, JSON, GraphML) | None | No positions. |
 | Sam2Trainer neighbour outlines (`adjacent_poly_seed` training prompts) | The StosGroup of the volume's correction set, or the one configured. | Used only when the volume has exactly one set or a group is configured, and only if every section maps straight to one reference section; a chained group is refused and outlines keep the centroid placement. |
 
@@ -79,11 +79,10 @@ uses it only to match the context to the volume; the correction service reads it
   the volume report stay on `SliceToVolume1`. Positions saved before stay in the old frame until you refresh them,
   so OData mixes two frames in between.
 - **Pin the correction set** by entering the StosGroup in the context's **Registration** in Identity. Left empty,
-  the service follows the Viking `dev` rule. `dev` reads `DefaultStosGroup` from `73fe4a7d`, but the deployed correction
-  service (1.8.0) was built before it and still uses the old rule.
-- **The Morphology export's correction** should name the volume's default in `Corrections:StosGroup`. From Viking
-  `5d493dad` (after the next Export redeploy) an empty setting exports uncorrected positions; before it, on a volume
-  with sets for `grid16` and `SliceToVolume1`, it picked `grid16`, another group's correction.
+  the deployed correction service (1.8.0) does not read `DefaultStosGroup`: it takes the group whose first `.stos`
+  finished loading first.
+- **The Morphology export's correction** should name the volume's default in `Corrections:StosGroup`. An empty
+  setting exports uncorrected positions.
 
 ## Check it on a volume
 

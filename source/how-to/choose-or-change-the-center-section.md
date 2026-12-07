@@ -45,13 +45,11 @@ The line `Center Section: 696` names it.
 - **An undamaged section with whole tissue.** Its outline, rotation and scale become the volume's, and every pair
   touching it anchors half the volume. A section marked damaged is refused: `AlignSections` logs
   `Requested center section 695 was invalid.  Using 696` and uses the nearest undamaged section.
-- **A section number that exists.** From Nornir 1.7.37 `AlignSections` refuses any other number before it changes
-  anything: `Center section 700 does not exist in block TEM. Nearest sections: 698 below, none above. Pass -Center
-  with an existing section number.` (exit 1). In 1.7.36 and earlier it was accepted and the volume was built toward
-  the nearest section (Troubleshooting).
+- **A section number that exists.** `AlignSections` refuses any other number before it changes anything:
+  `Center section 700 does not exist in block TEM. Nearest sections: 698 below, none above. Pass -Center with an
+  existing section number.` (exit 1).
 
-For a new volume, give the choice on the first registration (steps 2 to 4 below on a volume that has no
-`PotentialRegistrationChain` yet need no removal in step 3).
+For a new volume, give the choice on the first registration (steps 2 and 3 below).
 
 ## What changes when you move it
 
@@ -62,8 +60,8 @@ Measured on the test volume, center moved from 696 to 695:
 | Section mosaics (`Stage`, `Prune`, `Translated`, `Grid`) | No. Annotations stay on their tissue. |
 | Brute-force and grid pairs (`StosBrute64`, `Grid32`, `Grid16`) | Only the pairs between the old and the new center, which now point the other way (one new pair, `696-695`, on the test). The rest are reused. |
 | `FinalStosMap`, `SliceToVolume` map | Rebuilt toward the new center. |
-| Slice-to-volume transforms (`SliceToVolume16`, `SliceToVolume1`, `SliceToVolumeLinear1`) | **All**, written under new names (`694-695_...` instead of `694-696_...`); the old center now has one. From Nornir 1.7.37 the same run deletes the old files (`--- Cleaning .../SliceToVolume1/690-694_...` in the log; 24 on the nine-section test, center 694 to 696), so only the backup holds the old frame. In 1.7.36 and earlier they stay in the folders ([Clean up stale SliceToVolume files](clean-up-stale-slicetovolume-files-after-a-center-change.md)). |
-| `ChannelToVolume` mosaics and the `Registered` images | All, the new center's too: from Nornir 1.7.38 its `ChannelToVolume` mosaics become copies of its own mosaic. In 1.7.37 and earlier the new center keeps the mosaic from the old frame; one plain `TEMAlign` on 1.7.38 puts it right ({ref}`details <center-channeltovolume-stays-in-the-other-frame>`). |
+| Slice-to-volume transforms (`SliceToVolume16`, `SliceToVolume1`, `SliceToVolumeLinear1`) | **All**, written under new names (`694-695_...` instead of `694-696_...`); the old center now has one. The same run deletes the old files (`--- Cleaning .../SliceToVolume1/690-694_...` in the log; 24 on the nine-section test, center 694 to 696), so only the backup holds the old frame. |
+| `ChannelToVolume` mosaics and the `Registered` images | All, the new center's too: its `ChannelToVolume` mosaics become copies of its own mosaic ({ref}`details <center-channeltovolume-stays-in-the-other-frame>`). |
 | `SliceToVolume.VikingXML`, `Grid32.VikingXML` | Rewritten. |
 
 The run from `AssembleStosOverlays` on took 52 s on the test volume; on a real volume most of the time is the
@@ -76,7 +74,7 @@ refines of the reversed pairs and the slice-to-volume stage for every section.
 - **On a volume with annotations:** the volume owner's agreement. Read
   [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md), back up
   ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md)), lock the mosaics of annotated
-  sections, and [tell the annotators](tell-users-about-a-change.md). Everything after step 5 is the same as
+  sections, and [tell the annotators](tell-users-about-a-change.md). Everything after step 4 is the same as
   [Rebuild SliceToVolume1 on an annotated volume](rebuild-slicetovolume1-on-an-annotated-volume.md), for every
   section.
 
@@ -100,23 +98,7 @@ grep -E 'Requested center section|pair\(s\) to register' align-center.txt
 Expect `Requested center section 695 has changed from current value of 696.  Replacing existing mappings.` and the
 reversed pairs registered (`StosBruteAll: 1 pair(s) to register`).
 
-## 3. Remove the new center's old row (only before Nornir 1.7.36)
-
-From Nornir 1.7.36, skip this step: `SelectBestRegistrationChain` removes the row itself and logs
-`Removed 1 FinalStosMap row(s) whose mapped section is no longer mapped in PotentialRegistrationChain: 696 -> 695`
-(tested, center moved from 694 to 696).
-
-In 1.7.35 and earlier, `SelectBestRegistrationChain` keeps the `FinalStosMap` row that registered the new center to
-its old control, and stops with a cycle error. Find that row in `center-before.txt` (the new center on the right)
-and remove it:
-
-```bash
-nornir-build RemoveFromStosMap "$VOL" -Block TEM -Name FinalStosMap -ControlSection 696 -MappedSection 695
-```
-
-Here 695 is the new center and 696 the section it was registered to.
-
-## 4. Build the volume in the new frame
+## 3. Build the volume in the new frame
 
 ```bash
 TEMAlign "$VOL" -start-at AssembleStosOverlays#1 2>&1 | tee rest-center.txt
@@ -126,21 +108,17 @@ nornir-build ListStosMap "$VOL" -Block TEM -Name SliceToVolume
 The `SliceToVolume` map shows `Center Section: 695` and one row, `695` with every other section. Check the reversed
 pairs as for any build ([Find bad section pairs](find-bad-section-pairs.md)).
 
-## 5. Check that every section was placed again
+## 4. Check that every section was placed again
 
 ```bash
 grep -o '<stos [^>]*>' "$VOL/SliceToVolume.VikingXML" | grep -vc 'controlSection="695"'
 ```
 
 `0` means every slice-to-volume entry in the VikingXML is relative to the new center. Later plain `TEMAlign` runs
-reuse the saved center (tested on 1.7.35 to 1.7.37: `0 pair(s) to register` and no `.stos` file changed). In
-1.7.36 and earlier each such run also logs `--- Cleaning` for the `diff_`, `overlay_` and `warped_` images of one
-reversed pair; that does not change the registration.
+reuse the saved center (tested: `0 pair(s) to register` and no `.stos` file changed). Step 3 has already deleted the
+old center's slice-to-volume files.
 
-From Nornir 1.7.37 step 4 has already deleted the old center's slice-to-volume files. On 1.7.36 and earlier they stay
-in the folders: [Clean up stale SliceToVolume files after a center change](clean-up-stale-slicetovolume-files-after-a-center-change.md).
-
-## 6. Bring the annotations' derived data into the new frame
+## 5. Bring the annotations' derived data into the new frame
 
 Only on a volume with annotations; every section is affected, not only the reversed pairs:
 
@@ -154,16 +132,14 @@ Only on a volume with annotations; every section is affected, not only the rever
    before the change are in the old frame and don't line up with new ones.
 
 To undo, restore the backup ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md)), or run steps 2
-to 6 again with the old center.
+to 5 again with the old center.
 
 ## Troubleshooting
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| `Stos map FinalStosMap has a cycle (695 <- 696 <- 695, each section registered onto the one before it), so those sections cannot reach the center.` | Step 3 was skipped (Nornir 1.7.35 and earlier). | Step 3, then `TEMAlign "$VOL" -start-at SelectBestRegistrationChain`. |
-| `Center section 700 does not exist in block TEM. Nearest sections: 698 below, none above. ...`, exit 1 (1.7.37 and later) | No section 700. Nothing was changed. | Run step 2 again with a section that exists. |
-| `StosMap PotentialRegistrationChain's saved center 700 does not exist in block TEM. ...` from a plain `TEMAlign`, or `StosMap FinalStosMap's center 700 ...` from `SliceToVolume` (1.7.37 and later) | An older Nornir saved a center that is not a section. | Step 2 with a section that exists, then step 4. |
-| After `-Center 700`: `Stos map FinalStosMap has a cycle (697 <- 698 <- 697, ...)` (1.7.35), or a `SliceToVolume` map centered on another section (1.7.36) | Nornir 1.7.36 and earlier accepted a number that is not a section. | Run step 2 again with a section that exists. |
+| `Center section 700 does not exist in block TEM. Nearest sections: 698 below, none above. ...`, exit 1 | No section 700. Nothing was changed. | Run step 2 again with a section that exists. |
+| `StosMap PotentialRegistrationChain's saved center 700 does not exist in block TEM. ...` from a plain `TEMAlign`, or `StosMap FinalStosMap's center 700 ...` from `SliceToVolume` | A Nornir older than 1.7.37 saved a center that is not a section. | Step 2 with a section that exists, then step 3. |
 | `Requested center section 695 was invalid.  Using 696` | 695 is marked damaged or has no `Blob` images. | Choose another section, or [mark it undamaged](handle-damaged-and-missing-sections.md). |
 | `Buildscript: error: argument command: invalid choice: '<volume>'` | `-Center` was given to `TEMAlign`. | Step 2. |
-| Annotations sit on the right tissue but measurements across sections are wrong | Volume positions and the correction set are still in the old frame. | Step 6. |
+| Annotations sit on the right tissue but measurements across sections are wrong | Volume positions and the correction set are still in the old frame. | Step 5. |

@@ -137,7 +137,7 @@ From the dev box:
 
 Watch progress at `http://127.0.0.1:8087` after `stack.ps1 tunnel -Target compute`
 ([Watch builds on the dashboard](watch-builds-on-the-dashboard.md); ports:
-[Build dashboard port](../reference/ports-and-remote-access.md#dashboard-port)). Session logs persist in `Logs/nornir-build` on the host (pool-worker lines only before Nornir 1.7.36; from 1.7.36 the main process's lines too); each volume's own log is in its `logs/` folder
+[Build dashboard port](../reference/ports-and-remote-access.md#dashboard-port)). Session logs persist in `Logs/nornir-build` on the host; each volume's own log is in its `logs/` folder
 ([Read a Nornir build log](read-a-nornir-build-log.md)).
 Scripts and records that must outlive the container go in `/projects/<topic>`; `/workspace` is scratch.
 

@@ -175,7 +175,7 @@ store. No script in the repository installs either one in the store.
 | Message | Cause | Fix |
 |---|---|---|
 | `schannel: SEC_E_UNTRUSTED_ROOT (0x80090325) - The certificate chain was issued by an authority that is not trusted.` (curl) | `--cacert` is missing or names the other server's file | Use `viking-identity-test-stack.pem` for port 5020 and `annotation-test-stack-stack.pem` for 5019 |
-| `{"error":"invalid_client"}` from `/connect/token`, or "Authentication configuration error. Please contact support." in Viking or VikingAU | The `identity-devtest` container was built before Viking `dev` 61984542 and has no `Viking` client | Run `Start-AnnotationTestStack.ps1` again from an updated checkout |
+| `{"error":"invalid_client"}` from `/connect/token`, or "Authentication configuration error. Please contact support." in Viking or VikingAU | The `identity-devtest` container was built from an old checkout and has no `Viking` client | Run `Start-AnnotationTestStack.ps1` again from an updated checkout |
 | HTTP 401 or 404 from `https://host.docker.internal:5020/webapi/Permissions/AccessibleVolumes` | The same old container (no Permissions routes), or the request has no token (401 is correct without one) | Run the start script again from an updated checkout |
 | Viking or VikingAU says the certificate is not trusted | The two `.pem` files are not in `CurrentUser\Root`, or the annotation certificate is from an earlier run | Step 2, Trust the two certificates |
 | VikingAU signs in to the real Identity server | `--identity-server-url` is missing | Add it (step 2) |

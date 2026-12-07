@@ -45,9 +45,8 @@ python3 "$VOL/../rank_diff_image_means.py" "$VOL" | tee diff-ranking.txt
 
 The first list is every pair, highest mean first. `mean` is the mean of the `diff_` image as a fraction of white;
 `x median` is that mean divided by the median of all pairs in the volume, so 1.3 means 30% brighter than a typical
-pair. Nornir 1.7.37 does not use this number to choose controls (next section). In 1.7.36 and earlier
-`SelectBestRegistrationChain` compared ImageMagick's `%[mean]` of the first image recorded for the transform, often
-this difference image, which is brightness, not registration quality.
+pair. Nornir does not use this number to choose controls (next section): it measures brightness, not registration
+quality.
 
 On the test volume, sections 692, 693 and 697 damaged (center 694):
 
@@ -110,17 +109,14 @@ neighbours; look at its overlay before tracing through it.
 
 ## Why mark, rather than let Nornir choose
 
-When a section has more than one candidate control (`-NumAdjacentSections 2`), Nornir 1.7.37's
+When a section has more than one candidate control (`-NumAdjacentSections 2`),
 `SelectBestRegistrationChain` keeps the candidate with the highest contrast-normalised correlation over the tissue
 masks, and logs every score, for example
 `691: contrasted NCC by control 692=-0.029 (overlap 0.89), 693=0.247 (overlap 0.99); chose 693`. A section's
 candidates lie only toward the center, so when both are damaged one of them still wins: on the test volume 691 chose
-the damaged 693 over the damaged 692, as 1.7.36 did by the mean
+the damaged 693 over the damaged 692
 ([Choose a registration layout](choose-a-registration-layout-for-a-series-with-many-damaged-sections.md)). Only a
 section marked damaged is never chosen as a control.
-
-In 1.7.36 and earlier the candidate with the lowest difference-image mean won, so a dark damaged section could win
-whatever the registration.
 
 ## Cross-check with ZNCC
 

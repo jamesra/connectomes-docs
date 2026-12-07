@@ -43,8 +43,7 @@ one; your collaborator must open the same volume ([Connect to a volume](connect-
    ```
 
    X and Y are in {term}`volume space`, Z is the {term}`section` number, and DS is the zoom ({term}`downsample`).
-   From Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) the numbers always use a decimal point; before that they follow your Windows region settings,
-   so they may use a decimal comma.
+   The numbers always use a decimal point.
 3. Paste the text into your message, with the volume name.
 
 To open a position someone sent you:
@@ -107,9 +106,8 @@ Open bookmarks someone sent you (Viking 1.2.64 or later):
 To copy someone's bookmarks into your own list instead, right-click one of your folders and choose **Import into
 folder...**.
 
-**Export → HTML...** writes a web page listing each bookmark's name, position and comment. From Viking 1.2.157 each
-name is a `viking://` link (below) that opens the spot. Before 1.2.157 the links point at an old installer address
-and do not open Viking; copy the position under each name instead.
+**Export → HTML...** writes a web page listing each bookmark's name, position and comment. Each
+name is a `viking://` link (below) that opens the spot.
 
 ## Send a link that opens Viking
 
@@ -142,7 +140,7 @@ What happens:
 
 The Identity website (where you manage your account) has an **Open in Viking** button on each volume's page. It signs
 you in through the website and opens Viking on that volume without the login window. A volume with several copies
-under one name, such as RC1, opens in the Viking that has that exact copy open (Viking 1.2.147 or later).
+under one name, such as RC1, opens in the Viking that has that exact copy open.
 
 The same route can carry a spot. Add this path to the Identity website's address:
 
@@ -163,4 +161,4 @@ first.
 | **Go** stays disabled in the **Enter Location ID** box | The number is not in the open volume. | Check the volume and the number. |
 | Clicking or running a `viking://` link does nothing, or Windows asks which app to use | Viking is not installed for this Windows account, or has not started since it was installed. | Install Viking ([Install Viking](install-viking.md)) and start it once. |
 | A link opens Viking but the view stays at the volume's default place | The coordinates are not three numbers (for example a decimal comma split them), or the link uses the Ctrl+C text. | Write `location=X,Y,Z` with whole numbers, or use a location number. |
-| A bookmark HTML page's links do not open Viking | The page was exported before Viking 1.2.157, which wrote an old installer address. | Export it again from 1.2.157 or later, or use the positions in the page with Ctrl+G, or send the XML export. |
+| A bookmark HTML page's links do not open Viking | The page was exported by an older Viking, which wrote an old installer address. | Export it again, or use the positions in the page with Ctrl+G, or send the XML export. |

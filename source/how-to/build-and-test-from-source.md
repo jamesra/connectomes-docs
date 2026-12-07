@@ -103,8 +103,8 @@ Needs Windows, the .NET 10 SDK (`global.json` asks for 10.0.100) and the .NET Fr
    dotnet test Viking-Net4.8/GeometryTests/GeometryTests.csproj
    ```
 
-   To run every test project at once, `dotnet test Viking-Net4.8/Everything.sln` (from commit 812428578 it holds all
-   but `LocalBookmarksTests`; the list per branch is in
+   To run every test project at once, `dotnet test Viking-Net4.8/Everything.sln` (it holds all but
+   `LocalBookmarksTests`; the list per branch is in
    [Viking client test projects on each branch](../reference/viking-client-test-projects-on-each-branch.md)).
    Tests that call live services carry `[TestCategory("IntegrationTest")]` and are skipped by default; run them with
    `--filter TestCategory=IntegrationTest`.

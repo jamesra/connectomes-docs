@@ -62,9 +62,7 @@ shape tinted blue, and a caption: location number, section, structure type and n
 
 The list then holds changes to locations of structure 180 itself, and of structures whose label contains `180`. A
 number matches the structure number exactly, for changes arriving live and for the older changes loaded on **Apply**
-alike: `180` does not show cell 1180 or 1802. Labels still match by part, numbers included, and case is ignored. Up to
-Viking 1.2.156, live changes also matched any structure number that contained the typed digits; from Viking 1.2.157
-they match exactly.
+alike: `180` does not show cell 1180 or 1802. Labels still match by part, numbers included, and case is ignored.
 
 The list does not include the cell's synapses and gap junctions: they are child structures with numbers of their own.
 To follow one of those, type its number.

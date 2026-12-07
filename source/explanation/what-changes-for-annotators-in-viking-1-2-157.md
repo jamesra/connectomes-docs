@@ -14,8 +14,7 @@ sources:
 
 # What changes for annotators in Viking 1.2.157
 
-What you will see and what to do differently when Viking 1.2.157 reaches you. **1.2.157 is not released yet**: these
-changes are in the code but in no installer. The [Viking change log](../reference/viking/client/changelog.md) is the
+What you will see and what to do differently when Viking 1.2.157 reaches you. The [Viking change log](../reference/viking/client/changelog.md) is the
 full list; this page picks the parts that change how you trace, view and share, and links the page that shows each.
 
 ## Which version you run
@@ -23,8 +22,7 @@ full list; this page picks the parts that change how you trace, view and share, 
 - The Viking window title ends in the version: `<volume> — Viking 1.2.152.0`. **Help → Version Info** shows it too.
 - **Help → Change Log** lists what each version changed. Viking also shows it once, as "What's new in Viking
   *version*", the first time a new version starts.
-- [Viking versions](../how-to/install-viking.md#viking-versions) lists the signed release, the Viking Test build and
-  the next version.
+- [Viking versions](../how-to/install-viking.md#viking-versions) lists the signed release and the Viking Test build.
 
 Changes reach [Viking Test](../how-to/install-viking.md) first and the signed Viking at a later release.
 If you run the signed Viking, the next release also brings the Viking Test changes listed at the

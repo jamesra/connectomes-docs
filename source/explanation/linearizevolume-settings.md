@@ -84,17 +84,16 @@ thin process.
 - **Settings on RC1.** No setting other than `TEMAlign`'s has been built or viewed on an annotated volume.
 - **A chain with damaged sections.** Untested.
 
-## Options that changed in 1.7.35
+## Options to know
 
-| Option | From Nornir 1.7.35 | In 1.7.34 and earlier |
-|---|---|---|
-| `-no_rotation` | Removed: `error: unrecognized arguments: -no_rotation`. | Stops with `ValueError: Ignore rotation is no longer supported for control points`. |
-| `-min_blend 1` | Writes each section's rigid fit, placed at the input's control points, so the output keeps the input's grid. | Stops with `AttributeError: 'CenteredSimilarity2DTransform' object has no attribute 'TargetPoints'`; use 0.99 for an almost rigid result. |
-| `-linear_factor` | A deprecated name for `-min_blend`. | The same. |
+| Option | What it does |
+|---|---|
+| `-no_rotation` | Removed: `error: unrecognized arguments: -no_rotation`. |
+| `-min_blend 1` | Writes each section's rigid fit, placed at the input's control points, so the output keeps the input's grid. |
+| `-linear_factor` | A deprecated name for `-min_blend`. |
 
-From 1.7.35, the command list (`nornir-build -h`) describes `LinearizeVolume` again (1.7.34 lists it with no
-text), and `nornir-build help LinearizeVolume` gives the unit of `-reblend_tolerance`: pixels of the input group's
-downsample. From 1.7.36 `nornir-build help LinearizeVolume` also opens with that description.
+`nornir-build help LinearizeVolume` describes the command and gives the unit of `-reblend_tolerance`: pixels of the
+input group's downsample.
 
 ## Trying a setting
 
