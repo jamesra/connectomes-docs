@@ -401,6 +401,13 @@ gap junction
 
   Also called: electrical synapse.
 
+island
+  One {term}`location` of a cell, or a few linked to each other, that no {term}`location link` joins to the rest of
+  the cell: a missed link, a doubled circle or a stray click. The cell's skeleton leaves it out. See
+  [Find unlinked location islands inside a cell](../how-to/find-unlinked-location-islands-inside-a-cell.md).
+
+  Also called: disconnected component; orphan node (skeleton tracing).
+
 label
   A structure's free-text name for its class, such as `CBb6` or the broad `AC`; analyses group cells by it. Viking
   checks neither the names nor how doubt is written; each volume has its own convention (in RC1 a trailing `?`, as
@@ -612,6 +619,13 @@ tileset
   filter's `Tileset` folder.
 
   Also called: tile pyramid; precomputed chunks (Neuroglancer); tile source (CATMAID).
+
+Unknown structure
+  A child structure for a contact between two cells that its tracer could not type (key **U**): a half on each cell,
+  linked. It stays out of every synapse count until someone retypes it. See
+  [Settle a volume's Unknown structures](../how-to/settle-a-volumes-unknown-structures.md).
+
+  Also called: unclassified contact; uncertain synapse.
 
 VikingXML
   The file Viking opens to load a volume (`Volume.VikingXML` by default). It lists each section's channels, pyramid

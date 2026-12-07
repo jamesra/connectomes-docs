@@ -194,6 +194,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   synapse annotated twice, found by a script.
 - [Unknown, Questionable or a note](../how-to/use-unknown-structure-the-questionable-tag-or-a-note.md): record a doubt
   so reviewers find it.
+- [Settle a volume's Unknown structures](../how-to/settle-a-volumes-unknown-structures.md): list every Unknown
+  contact with its partner and sections, decide each from the tissue, then retype, delete or confirm it.
+- [Find unlinked location islands inside a cell](../how-to/find-unlinked-location-islands-inside-a-cell.md): a
+  read-only script that finds locations no link joins to the rest of their cell, and whether to link or delete each.
 - [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md):
   every half with no partner link on all your cells, and what to do with each.
 
