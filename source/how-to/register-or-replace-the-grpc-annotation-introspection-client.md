@@ -27,8 +27,10 @@ This page follows the code and the dev box's working setup as read on 2026-12-06
 
 ## What the pair is, and why it matters
 
-Viking's sign-in clients issue **reference tokens**: short random strings that carry no claims. The gRPC annotation
-service cannot read them itself, so for each call it sends the token to Identity's introspection endpoint
+Viking itself signs in with the `Viking` client and gets a signed JWT, which the service checks against Identity's
+keys. The `api` client and the service and web clients (segmentation, correction, galleries, review site) get
+**reference tokens**: short random strings that carry no claims. The gRPC annotation service cannot read those
+itself, so for each such call it sends the token to Identity's introspection endpoint
 (`/connect/introspect`) and signs that request with its own id and secret. If the pair is wrong, Identity refuses
 the check, and every call with a reference token is refused: VikingAU stops before it reads an annotation. Tokens
 that are JWTs are checked locally and do not need the pair.

@@ -3,13 +3,15 @@ page-kind: how-to
 sources:
   - nornir:nornir-docker/compose.cursor-dev.yaml (cursor-dev binds the checkout at /workspace; cursor-dev-clone uses the cursor-dev-work volume; NORNIR_TESTOUTPUT_HOST bound at /tmp/nornir-test-output; optional env_file)
   - nornir:nornir-docker/run-cursor-dev.ps1 (compose run --rm; -Clone picks cursor-dev-clone)
-  - nornir:nornir-docker/cursor-dev-entry.sh (ensure_clone_strategy: fetch, checkout, pull --ff-only, NORNIR_CLONE_REFRESH wipes /workspace)
-  - nornir:nornir-docker/submodule-sync.sh (GITHUB_TOKEN rewrites github.com URLs only when set; full submodule update in clone mode)
+  - nornir:nornir-docker/cursor-dev-entry.sh (nornir-docker 3c656c8; ensure_clone_strategy: fetch, checkout, pull --ff-only, on failure report_unpushed_commits and the NORNIR_CLONE_REFRESH warning; NORNIR_CLONE_REFRESH wipes /workspace; match_windows_checkout_line_endings sets core.autocrlf=true only on a 9p drvfs /workspace)
+  - nornir:nornir-docker/submodule-sync.sh (nornir-docker 3c656c8; GITHUB_TOKEN/GH_TOKEN passed per fetching git command via GIT_CONFIG_* env vars, never written to a config file; removes old x-access-token URL rewrites)
   - nornir:nornir-docker/dev/example.cursor-dev.run.env (no GITHUB_TOKEN)
-  - nornir:nornir-docker/dev/Dockerfile (git installed; CMD bash; no git identity, no core.autocrlf)
+  - nornir:nornir-docker/dev/Dockerfile (git installed, no git-lfs; CMD bash; no git identity)
+  - nornir:.gitattributes (docs/_static/downloads/*.exe are LFS)
   - nornir:.cursor/skills/nornir-commit-push/SKILL.md (the dev container has no GitHub credentials; push from the host)
-  - nornir:.cursor/skills/nornir-docker-devcontainer/SKILL.md (cursor-dev and cursor-dev-clone; volumes)
+  - nornir:.cursor/skills/nornir-docker-devcontainer/SKILL.md (umbrella a461a90; "Git commit and push", "Rescue unpushed commits from the clone volume")
   - "Checked 2026-12-07 on the dev box, in a throwaway nornir:dev-cursor-base container on a scratch clone: push error text, the CRLF status, commits visible on the host, bundle create from a read-only mount, fetch and fast-forward on the host"
+  - "Checked 2026-12-07 on a scratch volume with nornir:dev-cursor-base: the one-line rescue command from PowerShell 7 writes a bundle per repository; a commit on a submodule's detached HEAD is bundled as HEAD only and is fetched by the HEAD refspec, not by refs/heads/*; empty bundle message"
 ---
 
 # Get commits out of a Nornir dev container
@@ -17,8 +19,10 @@ sources:
 Move commits you made in the Nornir programmer shell to GitHub: the container has no GitHub credentials, so the push
 runs on the host.
 
-The [programmer shell](nornir-programmer-shell.md) does not get a GitHub token unless one is added to its settings
-file, and the shipped example has none. A push from inside fails; run by an agent (no terminal) it says:
+The [programmer shell](nornir-programmer-shell.md) has no push credentials. A `GITHUB_TOKEN` in its settings file
+(the shipped example has none) is only for fetching private repositories: the start scripts hand it to each clone,
+fetch, pull and submodule update they run, and never write it to a git config file. Use a read-only token. A push
+from inside fails; run by an agent (no terminal) it says:
 
 ```text
 fatal: could not read Username for 'https://github.com': No such device or address
@@ -43,16 +47,23 @@ session) started: ask its owner to get their commits out.
 1. **Commit on Windows if you can.** Edit and test in the container, then commit from a Windows shell; Git for
    Windows converts line endings the way the repositories expect.
 
-2. **If you commit inside the container, set line endings and your name first.** The host's `core.autocrlf=true`
-   comes from Git for Windows' system config, which the container does not have. Without it, Linux git sees every
-   CRLF file in a package without a `.gitattributes` as changed, and `git add` would commit whole-file rewrites. In
-   the shell, once per start (`--rm` discards the settings on exit):
+2. **If you commit inside the container, set your name first.** Line endings are already handled: when `/workspace`
+   is a Windows checkout mounted by Docker Desktop, the start script sets `core.autocrlf=true` in the container, as
+   Git for Windows does on the host, so CRLF files don't show as changed. In the shell, once per start (`--rm`
+   discards the settings on exit):
 
    ```bash
-   git config --global core.autocrlf true
+   git config --get core.autocrlf
    git config --global user.name "<your name>"
    git config --global user.email "<your GitHub email>"
    ```
+
+   The first line should print `true`. If it prints nothing, your Nornir checkout's `nornir-docker` is older than
+   this change: `git config --global core.autocrlf true`, or pull `nornir-docker` and start the shell again.
+
+   Files stored with Git LFS (`docs/_static/downloads/*.exe`, such as `Pyre-1.7.7-Setup.exe`) still show as
+   modified: the image has no `git-lfs`, so git in the container compares the installer with its LFS pointer. Leave
+   them out of your commits.
 
    Then commit inside each package as on Windows, by path, e.g.
    `git -C /workspace/nornir-imageregistration commit -m "<what and why>" -- <paths you changed>`.
@@ -76,50 +87,64 @@ session) started: ask its owner to get their commits out.
 The `cursor-dev-work` volume outlives the container, but the next `-Clone` start is not a safe way back to it: the
 start script checks out `NORNIR_CLONE_BRANCH` and pulls, then checks out the commits the umbrella records in every
 package, which leaves commits on a package's detached `HEAD` unreferenced. `NORNIR_CLONE_REFRESH=1` deletes the
-volume's contents. Copy your commits out first, as git bundles.
+volume's contents, and every commit that is on no remote with it. Copy your commits out first, as git bundles.
 
-1. **Write a bundle per repository** into `/tmp/nornir-test-output`, which is `D:\nornir-test-output` on Windows
-   (`NORNIR_TESTOUTPUT_HOST`). In the shell, for each package with commits and for the umbrella:
+When a `-Clone` start cannot fast-forward, the start script stops and says how much is at stake (here on `dev`):
 
-   ```bash
-   git -C /workspace/nornir-imageregistration log --oneline origin/dev..HEAD
-   git -C /workspace/nornir-imageregistration bundle create /tmp/nornir-test-output/nornir-imageregistration.bundle origin/dev..HEAD
+```text
+cursor-dev-entry: git pull --ff-only origin dev failed (local and remote branches differ).
+cursor-dev-entry: unpushed commits in this clone: umbrella 1, submodules 2.
+cursor-dev-entry: NORNIR_CLONE_REFRESH=1 re-clones by deleting /workspace, including every commit that exists only in this clone.
+cursor-dev-entry: get those commits out first: nornir-docker-devcontainer skill, 'Rescue unpushed commits from the clone volume' (git bundle, then push from the host).
+```
+
+The steps below are that procedure from the Nornir `nornir-docker-devcontainer` skill
+([`.cursor/skills/nornir-docker-devcontainer/SKILL.md`](https://github.com/jamesra/nornir/blob/dev/.cursor/skills/nornir-docker-devcontainer/SKILL.md)),
+written for PowerShell on Windows.
+
+1. **Write a bundle per repository** into `D:\nornir-test-output` from a throwaway container. It mounts the volume
+   read-only and changes nothing, so it works whether or not your shell is still running; don't start another
+   `-Clone` shell for this. In PowerShell 7:
+
+   ```powershell
+   docker run --rm --entrypoint bash -v nornir-docker_cursor-dev-work:/workspace:ro -v D:/nornir-test-output:/out nornir:dev-cursor-base -c 'git config --global safe.directory "*"; cd /workspace && git bundle create /out/umbrella.bundle HEAD --branches --not --remotes; git submodule foreach --quiet --recursive "git bundle create /out/\$(echo \$sm_path | tr / _).bundle HEAD --branches --not --remotes || true"'
    ```
 
-   Use each package's branch from `.gitmodules` in place of `dev`
-   (table "Branches and CI per repository" in
+   Each bundle holds the commits of one repository that are on no remote: `umbrella.bundle` for the umbrella, and
+   one per package named after its folder (`nornir-imageregistration.bundle`). `fatal: Refusing to create empty
+   bundle.` means that repository has nothing unpushed. The volume is named after the compose project;
+   `docker volume ls` lists it.
+
+2. **Bring the commits into your Windows checkout.** For each bundle, from the Nornir checkout (the umbrella is
+   `.`):
+
+   ```powershell
+   git -C nornir-imageregistration fetch D:\nornir-test-output\nornir-imageregistration.bundle "refs/heads/*:refs/remotes/clone/*" "HEAD:refs/remotes/clone/HEAD"
+   git -C nornir-imageregistration switch dev
+   git -C nornir-imageregistration merge --ff-only clone/HEAD
+   ```
+
+   `clone/HEAD` is what was checked out in the volume; packages there sit on a detached `HEAD`, so their commits
+   arrive only as `clone/HEAD`. Commits you made on a branch also arrive as `clone/<branch>`. Use each package's
+   branch from `.gitmodules` in place of `dev` (table "Branches and CI per repository" in
    [Ship a Nornir change across submodules](ship-a-nornir-change-across-submodules.md)).
 
-   If the shell has already exited, read the volume from a throwaway container instead of starting another `-Clone`
-   shell. It mounts the volume read-only and changes nothing (PowerShell):
-
-   ```powershell
-   docker run --rm --entrypoint git -v nornir-docker_cursor-dev-work:/workspace:ro -v D:/nornir-test-output:/out nornir:dev-cursor-base -C /workspace/nornir-imageregistration bundle create /out/nornir-imageregistration.bundle origin/dev..HEAD
-   ```
-
-   The volume is named after the compose project; `docker volume ls` lists it.
-
-2. **Bring the commits into your Windows checkout**, on the package's branch, as a fast-forward:
-
-   ```powershell
-   git -C nornir-imageregistration switch dev
-   git -C nornir-imageregistration fetch D:\nornir-test-output\nornir-imageregistration.bundle HEAD
-   git -C nornir-imageregistration merge --ff-only FETCH_HEAD
-   ```
-
    `fatal: Not possible to fast-forward, aborting.` means the Windows branch has commits the bundle lacks: compare
-   `git -C <package> log --oneline HEAD...FETCH_HEAD` and rebase or merge as for any diverged branch.
+   `git -C <package> log --oneline HEAD...clone/HEAD`, then rebase or cherry-pick as for any diverged branch.
 
 3. **Check and push** as in steps 3 and 4 of [Mounted checkout](#mounted-checkout).
 
-4. **Delete the bundles** you made in `D:\nornir-test-output`, by name.
+4. **Clean up.** Delete the bundles you made in `D:\nornir-test-output`, by name, and the `clone/*` refs in each
+   repository, e.g. `git -C nornir-imageregistration update-ref -d refs/remotes/clone/HEAD`. Only now is
+   `NORNIR_CLONE_REFRESH=1` safe.
 
 ## Troubleshooting
 
 | Message | Cause | Fix |
 |---|---|---|
 | `fatal: could not read Username for 'https://github.com': No such device or address`, or a `Username for 'https://github.com':` prompt | A push from the container, which has no credentials. | Push from Windows (this page). |
-| Every file shows ` M` in `git status` inside the container; `git diff --ignore-cr-at-eol --stat` shows nothing | No `core.autocrlf` in the container. | Mounted checkout, step 2. |
+| Every file shows ` M` in `git status` inside the container; `git diff --ignore-cr-at-eol --stat` shows nothing | No `core.autocrlf` in the container: your `nornir-docker` predates the start script that sets it. | Mounted checkout, step 2. |
+| `docs/_static/downloads/Pyre-1.7.7-Setup.exe` shows ` M` inside the container only | An LFS file; the image has no `git-lfs`. | Ignore it; don't commit it from the container. |
 | `Author identity unknown` | No `user.name` or `user.email` in the container. | Mounted checkout, step 2. |
 | `fatal: cannot change to '/workspace/<package>': No such file or directory` or `fatal: Need a repository to create a bundle.` | The path after `-C` is not a repository folder in `/workspace`. | `ls /workspace` and use the package's folder. |
-| `cursor-dev-entry: git pull --ff-only failed; set NORNIR_CLONE_REFRESH=1 to re-clone.` | A `-Clone` start found local commits that diverge from the remote branch. | Don't set `NORNIR_CLONE_REFRESH=1` until the commits are out: make bundles with the throwaway container (step 1). |
+| `cursor-dev-entry: git pull --ff-only origin <branch> failed (local and remote branches differ).`, then `unpushed commits in this clone: ...` | A `-Clone` start found local commits that diverge from the remote branch. | Don't set `NORNIR_CLONE_REFRESH=1` until the commits are out: [Clone in a volume](#clone-in-a-volume), from step 1. |

@@ -99,6 +99,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   who loses what, and the order to check the services that depend on it.
 - [Get and renew a certificate for an nginx volume server](../how-to/get-and-renew-a-certificate-for-an-nginx-volume-server.md):
   viking-certs on a proxy host or on its own.
+- [Troubleshoot Identity sign-in failures by log line](../how-to/troubleshoot-identity-sign-in-failures-by-log-line.md):
+  from a login message or a refused token to the log line and the fix.
+- [Find and read Identity's log files](../how-to/find-and-read-identitys-log-files.md): where the issuer, WebApi and
+  management site log, how long the logs are kept, read-only.
 
 ## Segmentation and section correction
 

@@ -148,8 +148,8 @@ container.
 | Log | Kept | Lost when |
 |---|---|---|
 | Container console, hosts set up with `bootstrap-ubuntu.sh` | 5 files of 50 MB per container (`/etc/docker/daemon.json`) | The container is recreated (see the note at the top) |
-| Container console, Docker Desktop on the dev box | No limit (Docker's default) | The container is recreated |
-| Identity management files | The last 31 days (Serilog's default; the code sets no limit) | Not by a recreate: they are on the host |
+| Container console, Docker Desktop on the dev box | About 100 MB (the `local` driver: 5 files of 20 MB); containers created before 2026-10-08 use `json-file` with no limit ([Rotate Docker console logs on the dev box](rotate-docker-console-logs-on-the-dev-box.md)) | The container is recreated |
+| Identity log files | The newest 31 files per log name (Serilog's default), not 31 days ([Find and read Identity's log files](find-and-read-identitys-log-files.md)) | Not by a recreate: they are on the host |
 | IIS logs | Until someone deletes them | [Check the IIS host's health](check-the-iis-host.md), step 6 |
 
 A host set up before the log limits, or whose containers were created before Docker restarted with them, has

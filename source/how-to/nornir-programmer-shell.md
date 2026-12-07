@@ -91,7 +91,8 @@ pytest -m "not graphical and not slow and not gpu and not needs_data"
 
 - **A fresh clone instead of your checkout:** `.\nornir-docker\run-cursor-dev.ps1 -Clone` (service
   `cursor-dev-clone`, a Docker volume; `NORNIR_CLONE_BRANCH` picks the branch). Dev Containers:
-  `.devcontainer/cursor-dev-clone/devcontainer.json`.
+  `.devcontainer/cursor-dev-clone/devcontainer.json`. Commits made there exist only in the volume, and
+  `NORNIR_CLONE_REFRESH=1` deletes them: [Get commits out of a Nornir dev container](get-commits-out-of-a-nornir-dev-container.md).
 - **Pull and reset submodules on start:** `NORNIR_SYNC_REMOTE=1` pulls the branch; `NORNIR_SUBMODULE_UPDATE=1` checks
   out the submodule commits the parent records (after a pointer bump).
 - **NAS shares in the shell:** copy `nornir-docker/dev/example.compose.net-mounts.override.yaml` to

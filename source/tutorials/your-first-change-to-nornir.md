@@ -7,7 +7,7 @@ sources:
   - nornir:.cursor/rules/Monorepo-submodule-changes.mdc
   - nornir:nornir-docker/run-cursor-dev.ps1
   - nornir:nornir-docker/compose.cursor-dev.yaml
-  - nornir:nornir-docker/cursor-dev-entry.sh
+  - nornir:nornir-docker/cursor-dev-entry.sh (nornir-docker 3c656c8: core.autocrlf=true on a drvfs-mounted Windows checkout)
   - nornir:nornir-docker/dev-stacks.psd1
   - nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (AdjustAssembledContrast)
   - nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (Stage implementation not found)
@@ -144,10 +144,13 @@ pointer to record.
 
 ### Why git runs on Windows
 
-Your clone has Windows line endings on disk, and git on Windows (`core.autocrlf=true`) knows that. Git inside the
-Linux shell does not: there, `git status` lists hundreds of files as modified although nothing changed, and
-`git add` would commit Windows line endings. Run git from Windows. If you must use git in the shell,
-`git diff --ignore-cr-at-eol` shows the real change; the full rule is Nornir's
+Your clone has Windows line endings on disk, and git on Windows (`core.autocrlf=true`) knows that. The shell's start
+script sets the same `core.autocrlf=true` when it mounts a Windows checkout, but an older `nornir-docker` does not:
+then `git status` in the shell lists hundreds of files as modified although nothing changed, and `git add` would
+commit Windows line endings. Git LFS files (the Pyre installer under `docs/_static/downloads/`) show as modified in
+the shell either way, because the image has no `git-lfs`. Run git from Windows. If you must use git in the shell,
+[Get commits out of a Nornir dev container](../how-to/get-commits-out-of-a-nornir-dev-container.md) says how; the
+full rule is Nornir's
 [Line endings and encoding](https://github.com/jamesra/nornir/blob/dev/.cursor/rules/Line-endings-and-encoding.mdc).
 
 If `git diff --stat` on Windows shows hundreds of changed lines in `Pipelines.xml`, your editor changed its line
