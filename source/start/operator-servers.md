@@ -158,3 +158,7 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   Desktop images and build cache, and why pruning doesn't shrink the disk.
 - [Update Docker Desktop on the dev box safely](../how-to/update-docker-desktop-on-the-dev-box-safely.md):
   what stops, the window, and the checks afterwards.
+- [Operate the dev box's gRPC annotation services for RC1 and RC2](../how-to/operate-the-dev-boxs-grpc-annotation-services.md):
+  check, restart and redeploy the containers VikingAU uses.
+- [Add, change or remove a name on the dev box's reverse proxy safely](../how-to/add-change-or-remove-a-name-on-the-dev-boxs-reverse-proxy.md):
+  `stream.conf` edits, `nginx -t`, roll back.
