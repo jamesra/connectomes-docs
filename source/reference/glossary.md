@@ -187,6 +187,11 @@ lock
 
   Also called: frozen or pinned alignment.
 
+macvlan
+  A Docker network that gives a container its own MAC and IP address on the host's LAN or VLAN, so it is reached
+  directly rather than through the host. The host itself cannot reach that address. See
+  [Give the proxy and Identity their own address on the public VLAN](../how-to/give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md).
+
 Manual folder
   The `Manual` subfolder of a {term}`StosGroup` (for example `Grid32/Manual`). A `.stos` file there is that pair's
   result in the group on every run, copied over the group's own file and never registered again; Pyre saves hand
@@ -747,6 +752,42 @@ shared strata
 stratification profile
   The share of a cell's IPL {term}`cable length` in each {term}`IPL depth` bin. A class profile is the mean of its
   cells' profiles. See [Measure a cell's stratification profile](../how-to/measure-a-cells-stratification-profile.md).
+```
+
+## Cells and tissue
+
+General anatomy of the central nervous system, as the tracing pages use it.
+
+```{glossary}
+glycogen
+  A store of sugar in the cytoplasm, seen in TEM as dark granules a little larger than ribosomes, lying free. Common
+  in astrocytes and Müller cells, rare in neurons. See
+  [Tell glial from neuronal profiles](../how-to/tell-glial-from-neuronal-profiles-by-their-contents.md).
+
+internode
+  The stretch of a myelinated axon covered by one {term}`myelin` sheath, between two {term}`node of Ranvier`s.
+
+microglia
+  The resident immune cells of the central nervous system: small cells with a dark nucleus and thin, branching
+  processes. See [Recognise microglia](../how-to/recognise-microglia-and-trace-their-processes.md).
+
+myelin
+  Glial membrane wrapped many times round an axon and pressed together; a ring of tightly packed dark lines in TEM.
+  Made by oligodendrocytes in the central nervous system. See
+  [Trace a myelinated axon](../how-to/trace-a-myelinated-axon-and-its-nodes.md).
+
+node of Ranvier
+  A short gap, about 1 µm long, between two {term}`myelin` sheaths, where the axon's membrane is bare.
+
+  Also called: node.
+
+paranode
+  Each end of a {term}`myelin` sheath, next to a {term}`node of Ranvier`, where the sheath opens into small
+  cytoplasm-filled loops that sit on the axon.
+
+pericyte
+  A contractile cell on a capillary, inside the vessel's basal lamina, whose thin processes wrap the endothelium. See
+  [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
 ```
 
 ## Measuring cells

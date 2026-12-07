@@ -55,6 +55,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   glycogen, filaments, vesicles, shape and the adjacent sections, and which structure a glial profile gets.
 - [Trace a myelinated axon and its nodes](../how-to/trace-a-myelinated-axon-and-its-nodes.md): the axon inside the
   sheath, recognising a node, and where synapses can be (general guidance; RC1 has few).
+- [Trace blood vessels and the cells beside them](../how-to/trace-blood-vessels-and-the-cells-beside-them.md):
+  the vessel, its endothelium and pericytes, glial endfeet, and contacts with the vessel.
+- [Recognise microglia and trace their processes](../how-to/recognise-microglia-and-trace-their-processes.md):
+  the cues that set microglia apart, tracing the soma and fine processes, and what they touch.
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows

@@ -136,7 +136,8 @@ ports.
 macvlan traffic bypasses ufw and `DOCKER-USER`, and the host cannot reach its own container's IP: test from the web
 host with `openssl s_client -connect <IP>:443 -servername segmentation.<domain>`. `viking-proxy` and
 `viking-identity` have macvlan overlays too (`stacks/viking-proxy/compose.macvlan.yaml`,
-`stacks/viking-identity/compose.macvlan.yaml` in connectomes-deploy).
+`stacks/viking-identity/compose.macvlan.yaml` in connectomes-deploy;
+[Give the proxy and Identity their own address on the public VLAN](../how-to/give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md)).
 
 (dashboard-port)=
 

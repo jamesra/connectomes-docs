@@ -749,7 +749,7 @@ def compare_record(where: str, b: Block, path: str, rep: Report):
     text = "\n".join(b.body)
     page_rec = json.loads(text)
     try:
-        s, body = http(urllib.parse.quote(f"{RC1}/OData/{path}", safe=":/?&=$(),%"))
+        s, body = http(urllib.parse.quote(f"{RC1}/OData/{path}", safe=":/?&=$(),%"), limit=8 * 2**20)  # whole record
     except OSError as e:
         s, body = str(e), b""
     if s != 200:

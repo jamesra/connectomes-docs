@@ -22,6 +22,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 ## Update the services
 
 - [Stack commands](../reference/stack-commands.md): every `stack.ps1` option.
+- [Read stack.ps1 doctor output line by line](../how-to/read-stack-doctor-output-line-by-line.md): every
+  [OK]/[WARN]/[FAIL] line in order, which warnings are normal, and the fix.
 - [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md): record the
   exact image each host runs.
 - [Roll back an image](../how-to/roll-back-an-image.md): when an update goes wrong.
@@ -45,6 +47,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Run the web host's proxy behind a TLS-terminating load balancer](../how-to/run-the-web-hosts-proxy-behind-a-tls-terminating-load-balancer.md):
   PROXY_HTTP_REDIRECT=off, what port 80 answers, the balancer's health checks.
 
+- [Give the proxy and Identity their own address on the public VLAN](../how-to/give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md):
+  the macvlan overlays, IT prerequisites, checks from outside the host, roll back.
 ## IIS host
 
 - [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md): the order to bring up a new IIS host.
