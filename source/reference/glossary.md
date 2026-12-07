@@ -225,6 +225,10 @@ pipeline
 
   Also called: workflow, task.
 
+profile
+  The cut through one process or soma on one section. One location marks one profile; two cells traced through one
+  profile is a tracing error.
+
 prune
   Drop tiles with too little texture to align from a mosaic transform before tile registration. The images are kept;
   only the transform leaves them out. The `Prune` pipeline does this.

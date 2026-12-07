@@ -105,6 +105,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   what moves, what to check, what to fix, whom to tell.
 - [Recover edits made while a section's mosaic was being replaced](../how-to/recover-edits-made-while-a-sections-mosaic-was-being-replaced.md):
   find locations saved against the old mosaic, and who fixes them.
+- [What to do when many traces jump between two sections](../how-to/what-to-do-when-many-traces-jump-between-two-sections.md):
+  tell stale volume positions from a registration error, and what to report.
 
 ## Finish a cell
 
@@ -141,6 +143,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   that finds where locations of two cells cover the same area of a section, on your cells or the whole volume.
 - [Find where a trace left its cell](../how-to/find-where-a-trace-left-its-cell.md): a script that lists links
   whose locations jump sideways farther than the cell's own radius, and the cell they land in.
+- [Find circles larger than their membrane](../how-to/find-circles-larger-than-their-membrane.md): a read-only
+  script that lists circles reaching into a neighbour, and how to fix each.
 ## Work with others
 
 - [Pick a cell to trace and hand it on](../how-to/pick-a-cell-and-hand-it-on.md): check it is free, claim it, leave

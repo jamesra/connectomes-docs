@@ -192,8 +192,8 @@ The list is of places to look at, not of mistakes. The two examples show the two
   where one number's locations end and the other's begin. That is the pattern of one process traced under two
   numbers, or of a trace that crossed into another cell for a stretch.
 - Cell 7279's location lies almost wholly inside cell 5550's, which is more than six times larger, on 14 sections:
-  a small cell or process inside a large circle. Either the large circle is drawn beyond its membrane, or the small
-  one was placed in the wrong cell.
+  a small cell or process inside a large location. Either the large circle or outline is drawn beyond its membrane, or
+  the small one was placed in the wrong cell.
 
 ## Decide and fix each one
 
@@ -206,7 +206,7 @@ The list is of places to look at, not of mistakes. The two examples show the two
    | Both numbers follow one process on these sections, and it is one cell | One cell under two numbers: merge them, then link the pieces ([Split or merge a cell](split-or-merge-a-cell.md), [Link the pieces a merge left apart](link-the-pieces-a-merge-left-apart.md)). Merging needs Review rights. The second page reports the stretch traced twice and says which locations to delete. |
    | One cell's trace leaves its own process and continues in the other's | The trace ran into its neighbour: delete the wrong locations, or split the cell at the first wrong link ([Find where a trace left its cell](find-where-a-trace-left-its-cell.md), [Split or merge a cell](split-or-merge-a-cell.md)). |
    | Two processes lie side by side, and a circle spreads over the other's membrane | Resize the circle to fit inside its own membrane: with Pen Mode off, drag its edge ([Trace a varicosity and a rapidly narrowing process](trace-a-varicosity-and-a-rapidly-narrowing-process.md)). |
-   | A small location inside a large circle, and the small one is a separate process | Make the large circle fit its cell, or replace it with an outline ([Draw outlines](draw-outlines-pen-and-segmentation.md)). |
+   | A small location inside a large circle or outline, and the small one is a separate process | Make the large location fit its cell: resize the circle or replace it with an outline, or redraw the outline ([Draw outlines](draw-outlines-pen-and-segmentation.md), [Find circles larger than their membrane](find-circles-larger-than-their-membrane.md)). An outline drawn round a whole region (such as a glial cell around the processes it wraps) is for whoever traces that cell; note it there. |
    | Two outlines overlap at their edges | Right double-click the checkerboard, **Give overlap to**, and choose the cell the area belongs to ([Review a finished cell](review-a-finished-cell.md), checklist item 7). |
    | You can't tell | Tag the location `Questionable`, or write the location numbers and your doubt in the cell's notes ([Unknown, Questionable or a note](use-unknown-structure-the-questionable-tag-or-a-note.md)). |
 
