@@ -9,6 +9,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py at release 1.7.37 (4e582f2: SliceToVolume cleans a mapped section's transforms to an earlier center; da3f4f5 and ed633d5: ScaleStosGroup and LinearBlendStosGroup outputs)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.37 (sha256:e1e6cdb1b14a), 2026-12-07, CPU, the same nine-section volume: center 694 to 696 cleaned 24 old files in the same run (none left in the three folders or their VolumeData.xml), step 2 listed nothing, two plain TEMAlign runs logged no --- Cleaning line, Cleanup exit 0 removed nothing and the next TEMAlign changed no .stos; and a center moved with prod-1.7.36 (23 old files and entries), then a plain TEMAlign on 1.7.37: the 23 deleted, 0 pairs, no current file changed; Cleanup exit 0, nothing removed"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.36 (sha256:50bc0b94f54a), 2026-12-07, CPU, the same nine-section volume and center change: the same 23 old files and entries; steps 2 to 5 (no current file changed, 16 VikingXML entries, 8 old entries left in SliceToVolumeLinear1); Cleanup without -Sections stopped with RecursionError, exit 1, nothing cleaned"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU, a four-section volume from the Nornir tutorial capture: center 695 moved to 694 and back with TEMAlign -start-at AssembleStosOverlays#1 (exit 0 each); a center moved with prod-1.7.37 then a plain TEMAlign on 1.7.38 (0 pairs, the center's ChannelToVolume rebuilt)"
 ---
 
 # Clean up stale SliceToVolume files after a center change
@@ -17,9 +18,9 @@ Move the old frame's {term}`slice-to-volume transform` files out of a volume aft
 [the center section was moved](choose-or-change-the-center-section.md) with Nornir 1.7.36 or earlier, without
 touching the ones the volume uses.
 
-From Nornir 1.7.37 you don't need this page for a center moved with 1.7.37: the run that writes the new transforms
-deletes the old ones (24 on the test volume below), and step 2 lists nothing. Run steps 1 and 2 to check.
-A center moved with 1.7.36 or earlier needs no steps either once the volume is on 1.7.37: the next plain `TEMAlign`
+From Nornir 1.7.37 you don't need this page for a center moved with 1.7.37 or later: the run that writes the new
+transforms deletes the old ones (24 on the test volume below), and step 2 lists nothing. Run steps 1 and 2 to check.
+A center moved with 1.7.36 or earlier needs no steps either once the volume is on 1.7.37 or later: the next plain `TEMAlign`
 deletes the old files (tested: 23 deleted, `0 pair(s) to register`, no current file changed). Use the steps below
 only to keep a copy of the old frame's files, before that run, or on an older image.
 

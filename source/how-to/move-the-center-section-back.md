@@ -6,7 +6,8 @@ sources:
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (AlignSections without -Center)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.36 (sha256:50bc0b94f54a), 2026-12-07, CPU, a nine-section volume made from the Nornir tutorial capture (690 to 698, center 694; 692, 693 and 697 with a dark band): center moved 694 to 696 as in 'Choose or change the center section', then back to 694 (a) at once, (b) after the steps of 'Clean up stale SliceToVolume files after a center change'; md5 of every .stos, mosaic and Registered image before, between and after; the VikingXML compared; a plain TEMAlign afterwards; ChannelToVolume_Untranslated of each center compared with its own Grid mosaic before, after the first move, after the move back, after the cleanup steps and a plain TEMAlign, and after deleting it and running from MosaicToVolume"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.37 (sha256:e1e6cdb1b14a), 2026-12-07, CPU, the same volume and moves (694 to 696 and back to 694): each move's run cleaned the other center's slice-to-volume files (none left in the three folders or their VolumeData.xml); 0 pairs to register on the move back, 91 s; every .stos and section mosaic equal to before the first move; only 694's ChannelToVolume and ChannelToVolume_Untranslated and its four Registered images differed; 696's ChannelToVolume_Untranslated unchanged by the first move; the cleanup page's step 2 listed nothing; a plain TEMAlign afterwards"
-  - "nornir:nornir-buildmanager 5c10f22, due in release 1.7.38 (an empty SectionMappings element left for the new center made BuildChannelMosaicToVolumeTransform return without building; not tested here)"
+  - "nornir:nornir-buildmanager 5c10f22, release 1.7.38 (BuildChannelMosaicToVolumeTransform copies the center's own mosaic; _prepare_stos_to_mosaic_output rebuilds an output that records a stos input)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU, a four-section volume from the Nornir tutorial capture (694 to 697, center 695): center moved to 694 and back to 695 with AlignSections -Center and TEMAlign -start-at AssembleStosOverlays#1: after the move 694's ChannelToVolume_Untranslated.mosaic was a copy of its Grid mosaic, after the move back every section's was as before the first move; and a copy moved to 694 with prod-1.7.37 (694 kept the old-frame mosaic), then one plain TEMAlign on 1.7.38: 0 pairs, 694's mosaic a copy of its Grid mosaic"
 ---
 
 # Move the center section back
@@ -31,28 +32,27 @@ Measured on a nine-section test volume, center moved from 694 to 696 and back to
 | `FinalStosMap` | The same rows as before the first move. The row that registered 694 to 695 is removed by itself (`Removed 1 FinalStosMap row(s) ...: 694 -> 695`). |
 | Slice-to-volume transforms of the 694 frame (`<section>-694_...` in `SliceToVolume16`, `SliceToVolume1`, `SliceToVolumeLinear1`) | **Rewritten, identical**: from Nornir 1.7.37 the first move deleted them. In 1.7.36 and earlier they are reused if still in the folders. Either way the same bytes as before the first move. |
 | Slice-to-volume transforms of the 696 frame (`<section>-696_...`) | **Deleted** by the same run from Nornir 1.7.37. In 1.7.36 and earlier: stale, one per section in each of the three folders. |
-| `Registered` images, `ChannelToVolume` mosaics | Rebuilt as before the first move, **except the center's** (below). |
+| `Registered` images, `ChannelToVolume` mosaics | Rebuilt as before the first move: from Nornir 1.7.38 every section's `ChannelToVolume` mosaic came back byte for byte (four-section test). In 1.7.37 and earlier, **except the center's** (below). |
 | `SliceToVolume.VikingXML` | Rewritten for 694. |
 
 (center-channeltovolume-stays-in-the-other-frame)=
 
-### The center's own volume images stay in the other frame (still in Nornir 1.7.37; fixed in 1.7.38)
+### The center's own volume images (Nornir 1.7.37 and earlier)
 
-After any center change, the section that is now the center keeps the `ChannelToVolume` mosaic it had in the other
-frame, and so do its image in `Registered/` and its column in the volume report. On the test (1.7.36), 694's
-`ChannelToVolume_Untranslated.mosaic` was not a copy of its own mosaic as before the first move, and its registered
-image differed from the old one by 5.75 grey levels on average. The same happened to 696 on the first move. A
-plain `TEMAlign` and the steps of
-[Clean up stale SliceToVolume files](clean-up-stale-slicetovolume-files-after-a-center-change.md) did not change it.
-Nornir 1.7.37 does the same: 696's `ChannelToVolume_Untranslated.mosaic` was not changed by the first move, and after
-the move back 694's two `ChannelToVolume` mosaics and its four `Registered` images were the only files that differed
-from before the first move. Nornir 1.7.38 rebuilds the new center's `ChannelToVolume` mosaic.
+From Nornir 1.7.38 the run that moves the center also rebuilds the new center's `ChannelToVolume` mosaics as copies
+of its own mosaic, so its image in `Registered/` and its column in the volume report are in the new frame like every
+other section's (tested: center 695 moved to 694, and moved back).
 
-Viking should not be affected: the VikingXML has no transform for the center, so Viking places the center by its
-own mosaic (read from the VikingXML, not tested in Viking). Don't
-use the center's `Registered` image or its `ChannelToVolume` mosaic for anything measured in volume coordinates.
-Don't delete those mosaics to force a rebuild: the next `MosaicToVolume` then stops with
+In 1.7.37 and earlier the section that becomes the center keeps the `ChannelToVolume` mosaic it had in the other
+frame, and so do its `Registered` image and its report column (on the 1.7.36 test its registered image differed
+from the right one by 5.75 grey levels on average). A plain `TEMAlign` and the cleanup steps did not change that.
+A volume whose center was moved with 1.7.37 or earlier is put right by one plain `TEMAlign "$VOL"` on 1.7.38 or
+later (tested: the center's `ChannelToVolume_Untranslated.mosaic` became a copy of its own `Grid` mosaic,
+`0 pair(s) to register`). Don't delete those mosaics to force a rebuild: the next `MosaicToVolume` then stops with
 `ValueError: Expected valid mosaic file path: .../ChannelToVolume_Untranslated.mosaic`.
+
+Viking was not affected either way: the VikingXML has no transform for the center, so Viking places the center by its
+own mosaic.
 
 ## Before you start
 
@@ -147,5 +147,5 @@ including `694-696_...`; moving them and a plain `TEMAlign` changed no current f
 | `Center section <n> does not exist in block TEM. Nearest sections: ...` (1.7.37), or the `SliceToVolume` map's center is not the one you gave (1.7.36 and earlier) | The number is not a section of the volume. | Step 2 again with the right number. |
 | `Requested center section 694 was invalid.  Using 693` | The old center was marked damaged in between. | [Mark it undamaged](handle-damaged-and-missing-sections.md), or keep the current center. |
 | `Buildscript: error: argument command: invalid choice: '<volume>'` | `-Center` was given to `TEMAlign`. | Step 2. |
-| The center's image in `Registered/` or the volume report is turned or shifted against its neighbours | Its `ChannelToVolume` mosaic is still in the other frame (still in Nornir 1.7.37; fixed in 1.7.38). | {ref}`The center's own volume images <center-channeltovolume-stays-in-the-other-frame>`. |
+| The center's image in `Registered/` or the volume report is turned or shifted against its neighbours | Nornir 1.7.37 or earlier moved the center: its `ChannelToVolume` mosaic is still in the other frame. | Run `TEMAlign "$VOL"` on 1.7.38 or later ({ref}`The center's own volume images <center-channeltovolume-stays-in-the-other-frame>`). |
 | `ValueError: Expected valid mosaic file path: .../ChannelToVolume_Untranslated.mosaic` | A `ChannelToVolume` mosaic was deleted by hand. | Restore it from the backup. |

@@ -12,6 +12,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (_stos_group_zip_relpath)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5): step lists printed by each script, run on copies of the Nornir tutorial volume"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358): TEMBuild step list (5=AssembleTiles, 6=MosaicReport), 2026-12-06"
+  - "nornir:nornir-buildmanager 54349fd, release 1.7.38 (TEMAlign.sh: both CreateVikingXML steps after AdjustAssembledContrast); image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), TEMAlign -start-at list, 2026-12-07"
 ---
 
 # TEMImport, TEMBuild and TEMAlign step names
@@ -47,7 +48,7 @@ Buildscript: error: -start-at list: no pipeline named "list" in the chain (1=Cre
 ```
 
 A step that has nothing to do (its outputs are newer than its inputs) finishes quickly, so `-start-at` saves time
-mainly on the steps before it. Skipped steps are logged as `Skipping 1/17 CreateBlobFilter (start-at 9)`.
+mainly on the steps before it. Skipped steps are logged as `Skipping 1/17 CreateBlobFilter (start-at 8)` (`-start-at SliceToVolume` from Nornir 1.7.38).
 
 In the tables, `<sec>` is a section folder such as `TEM/0695`, and image levels are {term}`downsample` levels.
 
@@ -105,23 +106,28 @@ downsample (`Grid32`).
 | 4 | `SelectBestRegistrationChain` | the `StosBrute64` overlays | the StosMap `FinalStosMap`: one neighbour per section |
 | 5 | `RefineSectionAlignment#1` | `StosBrute64` pairs, `Leveled` at level 32 | `Grid32` pairs |
 | 6 | `AssembleStosOverlays#2` | `Grid32` pairs | overlay images in `Grid32` |
-| 7 | `CreateVikingXML#1` | `Grid32`, `FinalStosMap` | `Grid32.VikingXML`, `TEM/Grid32.zip` |
-| 8 | `RefineSectionAlignment#2` | `Grid32` pairs, `Leveled` at level 16 | `Grid16` pairs |
-| 9 | `SliceToVolume` | `Grid16`, `FinalStosMap` | `SliceToVolume16`, the StosMap `SliceToVolume` ({term}`slice-to-volume transform`) |
-| 10 | `ScaleVolumeTransforms` | `SliceToVolume16` | `SliceToVolume1`, the same transforms at full resolution |
-| 11 | `LinearizeVolume` | `SliceToVolume1` | `SliceToVolumeLinear1` |
-| 12 | `CreateVikingXML#2` | `SliceToVolume1`, `SliceToVolumeLinear1` | `SliceToVolume.VikingXML` and a `.zip` per group |
-| 13 | `MosaicToVolume` | each section's `Grid` mosaic, `SliceToVolume1` | `<sec>/TEM/ChannelToVolume.mosaic` |
-| 14 | `Assemble` | `Leveled` or `Quantized` tiles, `ChannelToVolume` | `<sec>/Registered_TEM` assembled images at level 32 |
-| 15 | `AdjustAssembledContrast` | `Registered_TEM` `Quantized` images | `Registered_TEM` `Leveled` images at level 32 |
+| 7 | `RefineSectionAlignment#2` | `Grid32` pairs, `Leveled` at level 16 | `Grid16` pairs |
+| 8 | `SliceToVolume` | `Grid16`, `FinalStosMap` | `SliceToVolume16`, the StosMap `SliceToVolume` ({term}`slice-to-volume transform`) |
+| 9 | `ScaleVolumeTransforms` | `SliceToVolume16` | `SliceToVolume1`, the same transforms at full resolution |
+| 10 | `LinearizeVolume` | `SliceToVolume1` | `SliceToVolumeLinear1` |
+| 11 | `MosaicToVolume` | each section's `Grid` mosaic, `SliceToVolume1` | `<sec>/TEM/ChannelToVolume.mosaic` |
+| 12 | `Assemble` | `Leveled` or `Quantized` tiles, `ChannelToVolume` | `<sec>/Registered_TEM` assembled images at level 32 |
+| 13 | `AdjustAssembledContrast` | `Registered_TEM` `Quantized` images | `Registered_TEM` `Leveled` images at level 32 |
+| 14 | `CreateVikingXML#1` | `Grid32`, `FinalStosMap` | `Grid32.VikingXML`, `TEM/Grid32.zip` |
+| 15 | `CreateVikingXML#2` | `SliceToVolume1`, `SliceToVolumeLinear1` | `SliceToVolume.VikingXML` and a `.zip` per group |
 | 16 | `MosaicReport` | the section and registered images | `VolumeReport.html` and `VolumeReport/` |
 | 17 | `ExportImages` | `Registered_TEM` `Leveled` at level 32 | `Registered/<sec>_Registered_TEM_Leveled.png` in the volume folder |
+
+From Nornir 1.7.38 both `CreateVikingXML` steps run after `Assemble`, because each VikingXML lists every section's
+`ChannelToVolume` transforms and tile pyramid levels, which `MosaicToVolume` and `Assemble` write. In 1.7.37 and
+earlier, `CreateVikingXML#1` was step 7 (after `AssembleStosOverlays#2`) and `CreateVikingXML#2` step 12 (after
+`LinearizeVolume`), so `-stop-after CreateVikingXML#1` stopped before the volume steps; on 1.7.38 it runs them all.
 
 Common ranges:
 
 | To | Run |
 |---|---|
-| Register pairs only, stop before the volume | `TEMAlign "$VOL" -stop-after CreateVikingXML#1` |
+| Register pairs only, stop before the volume | `TEMAlign "$VOL" -stop-after RefineSectionAlignment#2` (writes no `Grid32.VikingXML`) |
 | Rebuild the volume after a pair changed in `Grid16` | `TEMAlign "$VOL" -start-at SliceToVolume` |
 | Redo only the registered images and report | `TEMAlign "$VOL" -start-at MosaicToVolume` |
 

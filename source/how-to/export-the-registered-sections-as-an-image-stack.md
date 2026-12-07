@@ -6,6 +6,8 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (RequireAssembleTiles; AssembleTransformScipy: 'Cropping assembled image to volume boundary')"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/reporting.py (CopyImage: relative -Output from the folder above the volume, RemoveOutdatedFile, 'Unable to find or generate image to be copied')"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.36 (sha256:50bc0b94f54a), 2026-12-07, CPU, a nine-section volume made from the Nornir tutorial capture (crushed sections): the three commands at downsample 16 (54 s), ExportImages at a level not assembled, a relative -Output, and a plain TEMAlign afterwards with an md5 of the downsample-32 Registered images before and after"
+  - "nornir:nornir-buildmanager 4e671ec, release 1.7.38 (reporting.py CopyImage and _assembled_image_levels: a filter assembled at other levels fails with NornirUserException; a filter never assembled is skipped with the warning)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU, a four-section crushed volume from the Nornir tutorial capture: ExportImages -Filters Leveled -Downsample 16 before step 1 (exit 1, the message quoted), after step 1 only (exit 1, assembled downsamples 32, 64), after steps 1 and 2 (exit 0, four PNGs); -Downsample 64 exported from the level-32 image (exit 0)"
 ---
 
 # Export the registered sections as an image stack
@@ -86,7 +88,8 @@ change, run steps 1 to 3 again: the stack shows the registration it was made wit
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| `WARNING ... CopyImage - Unable to find or generate image to be copied: <volume>/TEM/<section>/Registered_TEM/Leveled`, and the command still ends without an error | Steps 1 and 2 have not run at that downsample. | Run steps 1 and 2 with the same `DS`. |
+| `NornirUserException: ExportImages: section <n>, channel Registered_TEM, filter Leveled has no downsample <DS> image and it cannot be made from a finer one (assembled downsamples: 32). Assemble that level first or export an assembled one. <path>`, exit 1 | Steps 1 and 2 have not run at that downsample (Nornir 1.7.38 and later). After step 1 alone, the list has no `<DS>` either: step 2 makes the `Leveled` image. | Run steps 1 and 2 with the same `DS`. |
+| `WARNING ... CopyImage - Unable to find or generate image to be copied: <path>`, and the command ends without an error | Nornir 1.7.37 or earlier: the same cause as the line above, which those versions only warn about and export nothing. From 1.7.38 this warning is only for a filter that was never assembled at any level (such as `Raw8`); those are skipped. | Run steps 1 and 2 with the same `DS`. |
 | `Assemble: section <n> channel TEM: filter(s) Leveled have no tiles to assemble; this channel's tiles are in Quantized. ...` | `-Filters` names only `Leveled` on a crushed section. | Use `-Filters '^(Leveled|Quantized)$'` as in step 1. |
 | The export folder is empty or missing, and no warning | `-Output` was relative, so it went to the folder above the volume. | Look there, or give a full path. |
 | Images in `$VOL/Registered` are larger than before | The export went to `$VOL/Registered`. | Delete the PNG files in `$VOL/Registered`, then `TEMAlign "$VOL" -start-at ExportImages` copies the downsample-32 images back. |

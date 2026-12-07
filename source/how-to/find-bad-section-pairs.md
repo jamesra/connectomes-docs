@@ -11,6 +11,7 @@ sources:
   - "connectomes-docs:media/scripts/nornir_volume_report_figures.py"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.32 (sha256:244b2f01060e), run on a copy of the Nornir tutorial volume"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5), the Nornir tutorial volume (figures)"
+  - "nornir:nornir-buildmanager 54349fd, release 1.7.38 (TEMAlign writes Grid32.VikingXML after Assemble); tested on prod-1.7.38, 2026-12-07"
 ---
 
 # Find bad section pairs
@@ -79,7 +80,9 @@ every membrane doubled across the whole overlap, or doubled in one part only (a 
 colour strip at an edge is not a fault: there, only one section has tissue.
 
 The overlays are at {term}`downsample` 32, where a cell body is a few pixels across. For a closer look, open the pair
-in Pyre, or page through `Grid32.VikingXML` in Viking.
+in Pyre, or page through `Grid32.VikingXML` in Viking. From Nornir 1.7.38 a `TEMAlign` stopped after
+`RefineSectionAlignment#2` has not written that file yet: write it with the `CreateVikingXML` line in
+[Build a volume](build-a-volume.md), step 4.
 
 ## 3. Flip through the registered sections
 

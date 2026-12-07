@@ -6,6 +6,8 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py (ParseMetadataFromFilename: section number then an optional version letter; the highest version is imported)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/xfileelementwrapper.py (Checksum of a Data node: md5 of the file)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/templates.py (TileCoordFormat %03d)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/__init__.py (LoadOrCreateHistogramCutoffs: an empty ContrastOverrides.txt is created when the file has no section; EROFS logged as a warning)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU: TEMImport of a four-section copy of the Nornir tutorial capture with no ContrastOverrides.txt wrote one at the top of the capture, 22 bytes, '#Section Min Max Gamma'"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.37 (sha256:e1e6cdb1b14a), 2026-12-07, CPU: a five-section capture (copies of the Nornir tutorial sections 695 and 696, each .idoc trimmed to its four tiles) imported, built and aligned; the capture's md5 list before and after TEMImport compared; the script below run on it (0 problems), the archive check run on a clean copy and on one with a changed byte and a deleted file"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.37, 2026-12-07: a fault capture imported (one tile deleted, one cut to half its size, a section in two folders 702 and 702B), then a folder added and an .idoc edited after the import; the script's output below"
 ---
@@ -41,9 +43,9 @@ names and counts instead, and the archived copy is checked by hash against the o
 | `*.idoc` | Copied as is; its md5 is the `Checksum` of `<Data Name="IDoc">` in the section's `VolumeData.xml`. |
 | Each tile the `.idoc` names (`10000.tif`, ...) | `Quantized/TilePyramid/001/<n>.png`, where `<n>` is the tile's place in the `.idoc` from `000`. With `-NoCrush` the filter is `Raw8`. A tile that is missing or unreadable is skipped and has no file. The numbers are the capture's frame order, by design. |
 | `*.log`, `*_Notes.txt` | Copied; the notes also go into `VolumeData.xml`. |
-| `ContrastOverrides.txt`, `FlipList.txt` at the top | Read, not copied. Keep them with the capture. |
+| `ContrastOverrides.txt`, `FlipList.txt` at the top | Read, not copied. Keep them with the capture. When the capture has no `ContrastOverrides.txt` (or one with no section in it), import writes one at the top holding only the header line `#Section Min Max Gamma`; on a read-only capture it logs `Warning: Unable to create default histogram cutoff file on read-only filesystem` and goes on. |
 
-Import also writes into the capture folder: a `.pickle` beside each `.idoc` and `.log`, `Histogram.gains.json`,
+Import also writes into the capture folder: that `ContrastOverrides.txt`, a `.pickle` beside each `.idoc` and `.log`, `Histogram.gains.json`,
 `Histogram.noise.json` and, for a damaged tile, `UndecodableTiles.json`. They are caches that a later import reads
 again. They do no harm in the archive.
 

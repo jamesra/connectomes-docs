@@ -10,6 +10,7 @@ sources:
   - "image:ghcr.io/jamesra/nornir:prod-1.7.36 (sha256:50bc0b94f54a), 2026-12-07, CPU, a nine-section volume made the same way (690 to 698, center 694): AlignSections -Center 696 and TEMAlign -start-at AssembleStosOverlays#1 without RemoveFromStosMap (row removed by SelectBestRegistrationChain); a plain TEMAlign afterwards; -Center 700 built toward 698 with exit 0. Same plain-run image cleaning seen on 1.7.35 with the nine-section volume."
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/stosmap.py (require_existing_center_section: '<source> <n> does not exist in block <block>. Nearest sections: ...'); block.py (SliceToVolume cleans a mapped section's transforms to an earlier center, 4e582f2; ScaleStosGroup and LinearBlendStosGroup outputs, da3f4f5 and ed633d5; BuildChannelMosaicToVolumeTransform)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.37 (sha256:e1e6cdb1b14a), 2026-12-07, CPU, the same nine-section volume: center 694 to 696 (24 old slice-to-volume files cleaned by the same run, none left; VikingXML 0 entries to another center); two plain TEMAlign runs (0 pairs, no .stos changed, no --- Cleaning lines); Cleanup exit 0, nothing removed; -Center 700 and saved centers 700 in PotentialRegistrationChain and FinalStosMap refused, exit 1, no .stos changed; -Center 695 with 695 marked damaged used 694; ChannelToVolume_Untranslated of the new center 696 unchanged from the old frame"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU, a four-section volume from the Nornir tutorial capture (694 to 697, center 695): AlignSections -Center 694 and TEMAlign -start-at AssembleStosOverlays#1; 694's ChannelToVolume_Untranslated.mosaic a copy of its Grid mosaic; moved back to 695, every ChannelToVolume_Untranslated as before"
 ---
 
 # Choose or change the center section
@@ -62,7 +63,7 @@ Measured on the test volume, center moved from 696 to 695:
 | Brute-force and grid pairs (`StosBrute64`, `Grid32`, `Grid16`) | Only the pairs between the old and the new center, which now point the other way (one new pair, `696-695`, on the test). The rest are reused. |
 | `FinalStosMap`, `SliceToVolume` map | Rebuilt toward the new center. |
 | Slice-to-volume transforms (`SliceToVolume16`, `SliceToVolume1`, `SliceToVolumeLinear1`) | **All**, written under new names (`694-695_...` instead of `694-696_...`); the old center now has one. From Nornir 1.7.37 the same run deletes the old files (`--- Cleaning .../SliceToVolume1/690-694_...` in the log; 24 on the nine-section test, center 694 to 696), so only the backup holds the old frame. In 1.7.36 and earlier they stay in the folders ([Clean up stale SliceToVolume files](clean-up-stale-slicetovolume-files-after-a-center-change.md)). |
-| `ChannelToVolume` mosaics and the `Registered` images | All except the new center's: it keeps the mosaic from the old frame; still in 1.7.37, fixed in 1.7.38 ({ref}`known problem <center-channeltovolume-stays-in-the-other-frame>`). |
+| `ChannelToVolume` mosaics and the `Registered` images | All, the new center's too: from Nornir 1.7.38 its `ChannelToVolume` mosaics become copies of its own mosaic. In 1.7.37 and earlier the new center keeps the mosaic from the old frame; one plain `TEMAlign` on 1.7.38 puts it right ({ref}`details <center-channeltovolume-stays-in-the-other-frame>`). |
 | `SliceToVolume.VikingXML`, `Grid32.VikingXML` | Rewritten. |
 
 The run from `AssembleStosOverlays` on took 52 s on the test volume; on a real volume most of the time is the
@@ -160,8 +161,8 @@ to 6 again with the old center.
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | `Stos map FinalStosMap has a cycle (695 <- 696 <- 695, each section registered onto the one before it), so those sections cannot reach the center.` | Step 3 was skipped (Nornir 1.7.35 and earlier). | Step 3, then `TEMAlign "$VOL" -start-at SelectBestRegistrationChain`. |
-| `Center section 700 does not exist in block TEM. Nearest sections: 698 below, none above. ...`, exit 1 (1.7.37) | No section 700. Nothing was changed. | Run step 2 again with a section that exists. |
-| `StosMap PotentialRegistrationChain's saved center 700 does not exist in block TEM. ...` from a plain `TEMAlign`, or `StosMap FinalStosMap's center 700 ...` from `SliceToVolume` (1.7.37) | An older Nornir saved a center that is not a section. | Step 2 with a section that exists, then step 4. |
+| `Center section 700 does not exist in block TEM. Nearest sections: 698 below, none above. ...`, exit 1 (1.7.37 and later) | No section 700. Nothing was changed. | Run step 2 again with a section that exists. |
+| `StosMap PotentialRegistrationChain's saved center 700 does not exist in block TEM. ...` from a plain `TEMAlign`, or `StosMap FinalStosMap's center 700 ...` from `SliceToVolume` (1.7.37 and later) | An older Nornir saved a center that is not a section. | Step 2 with a section that exists, then step 4. |
 | After `-Center 700`: `Stos map FinalStosMap has a cycle (697 <- 698 <- 697, ...)` (1.7.35), or a `SliceToVolume` map centered on another section (1.7.36) | Nornir 1.7.36 and earlier accepted a number that is not a section. | Run step 2 again with a section that exists. |
 | `Requested center section 695 was invalid.  Using 696` | 695 is marked damaged or has no `Blob` images. | Choose another section, or [mark it undamaged](handle-damaged-and-missing-sections.md). |
 | `Buildscript: error: argument command: invalid choice: '<volume>'` | `-Center` was given to `TEMAlign`. | Step 2. |

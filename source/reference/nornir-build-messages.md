@@ -10,6 +10,9 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/stosmapnode.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/xresourceelementwrapper.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/reporting.py (CopyImage, ImgTagFromImageSetNode)"
+  - "nornir:nornir-imageregistration/nornir_imageregistration/assemble_tiles.py and exceptions.py (AssembleTileError)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07: the Assemble, BuildTilePyramids and ExportImages messages above provoked on a four-section copy of the Nornir tutorial capture; the MosaicReport placeholder line is from the code (a report with deleted Registered images ended with exit 0)"
 ---
 
 # Nornir build log messages
@@ -38,6 +41,8 @@ grep -nE 'ERROR|WARNING|Traceback' <log file>
 |---|---|---|
 | `<mosaic> has a negative origin (MinX <x>, MinY <y>); Assemble draws from (0, 0) and keeps only <p>% of the mosaic. ...` | Part of the section lies at negative coordinates and is cut off the assembled image. | Translate the mosaic to a zero origin before assembling (the message names the function). |
 | `Replacing <image>: assembled from a crushed filter without crush metadata` (also `... from tiles of another quantization`, `... with other tile gains`) | An assembled image is out of date with its tiles and is rebuilt. | Nothing. |
+| `Unable to read tile <path>: <reason>`, then `AssembleTileError: Assemble failed: <n> tile(s) could not be read or warped` listing each tile (Nornir 1.7.38 and later) | Assemble could not read those tiles. It finishes the other tiles, then stops the run without saving or recording the image, so nothing is assembled with a hole. `<reason>` is the OS or decoder error, e.g. `image file is truncated`, `[Errno 13] Permission denied`, `[Errno 12] Cannot allocate memory`. Before 1.7.38 the line was `Tile does not exist <path>`, the tile was left out and the run exited 0. | Replace or rebuild the tile, or run fewer jobs at once for `Cannot allocate memory`, then run the script again; it assembles the image again. |
+| `RuntimeError: BuildTilePyramids: <n> tile(s) of level <level> under <path> could not be built:` with one `<source> -> <tile>: <reason>` line each (1.7.38 and later) | Tiles of a shrunk level could not be made, so the section stops instead of keeping a level with holes. A source proven damaged is deleted (`Suspected bad input file to pyramid, deleting the source image`); a source that could not be read is kept (`<source>: kept, could not be read to check it: <reason>`). | Fix the cause and run the script again ([Which error lines are expected](../how-to/read-the-errors-file-which-error-lines-are-expected.md), troubleshooting). |
 | `Tileset level <d> is missing <n> of its tiles; rebuilding it: <path>` | A run was stopped while writing that level. | Nothing; it is rebuilt. |
 | `Could not delete resource with locked flag set: <path>` | A stage wanted to replace a locked mosaic or filter and left it alone. | Expected for a hand-fixed or installed mosaic. To rebuild it, unlock it first (`SetMosaicLock -Locked 0` or `SetFilterLock -Locked 0`). |
 | `Skipping compression of locked transform: <path>` (Nornir 1.7.34 and later) | `Prune` or `Mosaic` left a locked mosaic byte for byte as it was. Before 1.7.34 they rewrote it ([Adopt an old Viking volume](../how-to/adopt-an-old-viking-volume.md)). | Nothing. |
@@ -63,6 +68,9 @@ grep -nE 'ERROR|WARNING|Traceback' <log file>
 | `<m> -> <c> mapping does not have a .stos transform at <group>` | A pair in the chain has no registration, so that section and every section placed through it are missing from the volume. | Register the pair, then run `SliceToVolume` again. |
 | `<section>: Could not find <c> -> <center> .stos transform (an earlier hop failed)` | Follows the message above for every section beyond the missing link. | Fix the first one. |
 | `... ORIENTATION_SIGN_FLIP` | Blending a section's transform toward a rigid fit flipped its orientation. | Look at that section in the volume. |
+| `NornirUserException: ExportImages: section <n>, channel <channel>, filter <filter> has no downsample <d> image and it cannot be made from a finer one (assembled downsamples: <list>). Assemble that level first or export an assembled one. <path>` (Nornir 1.7.38 and later) | `ExportImages` was asked for a level that filter was never assembled at. Exit 1. Before 1.7.38 it only warned (`Unable to find or generate image to be copied`) and exported nothing. | Assemble that level first ([Export the registered sections as an image stack](../how-to/export-the-registered-sections-as-an-image-stack.md)), or export a listed downsample. |
+| `Unable to find or generate image to be copied: <path>` (1.7.38 and later) | A filter matched by `-Filters` was never assembled (for example `Raw8`); it is skipped. | Nothing, or narrow `-Filters`. |
+| `MosaicReport: image missing, showing a placeholder: <path>` (1.7.38 and later) | An assembled image the report shows was deleted. The report is written without it. Before 1.7.38 the report stopped with `AttributeError: 'NoneType' object has no attribute 'FullPath'`. | Run `TEMAlign` (registered images) or `TEMBuild` (section images) to make it again. |
 
 ## GPU
 
