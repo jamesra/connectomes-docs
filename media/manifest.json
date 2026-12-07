@@ -6290,6 +6290,32 @@
       "alt": "RC1 sections 195 to 197 at a process of cell 410 that narrows quickly along the section, from about 0.8 um wide to about 0.2 um in about 3 um. On every section one outline covers the whole profile, wide end and thin end together, and each outline is linked to the one on the next section. Captions in WebVTT.",
       "output_sha256": "7ca8ab22257e09444a3c5dc9a254cb451a562150e99d163d7bbb1e20adcb4a1d",
       "release_tag": "media-2026-12-09g"
+    },
+    "aii-input-coupling-depths/rc1_aii_input_coupling_depths.png": {
+      "script": "media/scripts/aii_input_coupling_depths.py",
+      "inputs": [
+        {
+          "path": "rc1_aii_input_coupling_contacts.csv (media/scripts/aii_input_coupling_depths.py, RC1 OData)",
+          "sha256": "8eb46dd8b701a8bc4c5f299e610d3bdc97dabe81e8600595168c73fb29c7c23f"
+        }
+      ],
+      "data": "RC1 public OData, every cell labelled GAC Aii: child Structures, NetworkLinks(IDs=[...],Hops=0), partner Structures and their Locations; INL-IPL and IPL-GCL Boundary markers; 2026-12-07 (python aii_input_coupling_depths.py --out . --figure)",
+      "alt": "A strip plot. IPL depth runs down the page from 0 (INL border, dashed line) at the top to 1 (GCL border, dashed line) at the bottom; a dotted line at 0.5 is marked OFF / ON. Five columns, one point per AII cell and a black bar at each column's median. Green triangles for ribbon input: OFF cone bipolar input, median about 0.32, points 0.17 to 0.47; ON cone bipolar input, few points, median about 0.83, points 0.5 to 0.94; rod bipolar input, median about 0.85, most points 0.8 to 0.93 with a few between 0.4 and 0.7. Blue circles: ON cone bipolar gap junctions, median about 0.69, points 0.58 to 0.82 with one at 0.43 and one at 0.9. Orange squares: gap junctions with other AII cells, median about 0.88, points 0.7 to 0.98 with one at 0.29.",
+      "output_sha256": "96c91c6553a2f0e282c6859e5e4a02db55a1ac7b2023684891e29813f2b8fa85",
+      "release_tag": "media-2026-12-09h"
+    },
+    "aii-partner-tradeoff/rc1_aii_partner_tradeoff.png": {
+      "script": "media/scripts/aii_partner_tradeoff.py",
+      "inputs": [
+        {
+          "path": "rc1_aii_partner_counts.csv (media/scripts/aii_partner_tradeoff.py, RC1 OData)",
+          "sha256": "905306455cd605c024be618ae4acb33642db3a20d820c2a231fc141322ce4e89"
+        }
+      ],
+      "data": "RC1 public OData, every cell labelled GAC Aii with 300 locations or more: Locations counts, child Structures, NetworkLinks(IDs=[...],Hops=0), partner Structures; cells labelled CBb6 and CBb3n; 2026-12-07 (python aii_partner_tradeoff.py --pair CBb6 CBb3n --out . --figure)",
+      "alt": "Two panels, one above the other. Top: a scatter of linked gap junctions per AII cell (0 to 27) against locations on the cell (log scale, 300 to 5000); blue circles for CBb6 and orange squares for CBb3n both rise with locations, the squares mostly above the circles. Bottom: a scatter of one grey point per AII cell, the CBb6 residual (-2 to 1) across and the CBb3n residual (-1.5 to 1) up, with grey lines at 0; the points form a round cloud with no clear slope. Its title: rho -0.15 (95 % CI -0.46 to 0.22), p 0.36.",
+      "output_sha256": "b23f8324618ecbe325a20b45f291ece610efb9e1d2012c2fb8d1ad916da08ab6",
+      "release_tag": "media-2026-12-09h"
     }
   }
 }

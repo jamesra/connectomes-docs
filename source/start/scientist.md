@@ -118,6 +118,8 @@ not need to program.
   3D distance from each contact to its parent cell; contacts off the cell or on unlinked pieces, before any analysis.
 - [Compare a class's synapse depths with its arbor](../how-to/compare-synapse-depths-with-the-arbor.md): where a
   class makes and receives synapses beside where its cable runs.
+- [Compare where AII cells get bipolar input with where they couple](../how-to/compare-where-aii-cells-get-bipolar-input-with-where-they-couple.md):
+  depth of rod and cone bipolar ribbon input against gap-junction depth, within each AII cell.
 - [Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md): contacts per µm,
   with controls for incomplete tracing.
 - [Measure distance along the cable](../how-to/measure-distance-along-the-cable.md): path distance from the soma and
@@ -155,6 +157,8 @@ not need to program.
   gap junctions and AII coupling per µm for CBb5 and CBb6, self gap junctions left out, matched on tracing extent.
 - [Plot AII coupling density against tracing extent, per cell](../how-to/plot-aii-coupling-density-against-tracing-extent-per-cell.md):
   one point per AII cell with a fitted trend and its 95 % band; compare cells by their distance from the trend, not by raw density.
+- [Test whether AII cells trade one coupling partner for another](../how-to/test-whether-aii-cells-trade-one-coupling-partner-for-another.md):
+  partial correlation of two partner classes' gap junctions at equal tracing extent, and what a null result can't show.
 - [Check the gap-junction coupling matrix with doubtful cells counted](../how-to/check-the-gap-junction-coupling-matrix-with-doubtful-cells-counted.md):
   both runs from one snapshot; robust at the default 5-link rule, not when the rule is lowered.
 - [Find cells whose partners differ from their class](../how-to/find-cells-whose-partners-differ-from-their-class.md):
