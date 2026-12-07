@@ -3258,6 +3258,57 @@
       "data": "RC1 public OData, all Structures and StructureLinks, StructureSpatialCaches and Locations of the GAC Aii cells, 2026-12-06 (python gap_junction_network.py --label \"GAC Aii\" --partner-prefix CBb --figure)",
       "alt": "A horizontal bar chart with one bar per RC1 AII amacrine cell, the most traced cell at the top and the least traced at the bottom. Each bar is the cell's gap junctions, split into links to other AII cells (solid blue), links to ON cone bipolar cells labelled CBb (orange, hatched), links to cells with other labels (green, dotted) and unlinked gap junctions (white). The top twenty or so cells have about 20 to 175 gap junctions each, with blue and orange segments of similar size and short white ends. Further down the bars get shorter; the bottom twenty cells have one to five gap junctions each, many all blue or all orange.",
       "release_tag": "media-2026-12-07f"
+    },
+    "morphometrics/rc1_GAC_Aii_morphometrics.png": {
+      "script": "media/scripts/morphometrics.py",
+      "inputs": [
+        {
+          "path": "rc1_GAC_Aii_morphometrics.csv (media/scripts/morphometrics.py --label \"GAC Aii\", RC1 OData)",
+          "sha256": "b0b82bdde435871380e083277209421ba3bda9944d0191df0159e1b717753f66"
+        },
+        {
+          "path": "rc1_GAC_Aii_sholl.csv (media/scripts/morphometrics.py --label \"GAC Aii\", RC1 OData)",
+          "sha256": "689129b37f174234206842f62199ccdf8e9a8017bdea5a7e0dbd82d907292b4b"
+        }
+      ],
+      "output_sha256": "2b7898a00ed2ff042a27660d5c9096f636e266bcaba7016cd177ecd10a92e1a3",
+      "data": "RC1 public OData, every cell labelled GAC Aii: Locations, LocationLinks, StructureSpatialCaches, 2026-12-06 (python morphometrics.py --label \"GAC Aii\" --figure)",
+      "alt": "Two plots side by side. Left, Sholl crossings against distance from the root, 0 to about 125 micrometres, one thin blue line per AII cell with at least 100 micrometres of cable (41 cells), and a thick black median line. Most lines rise to a peak between 10 and 20 micrometres, some as high as 30 to 39 crossings, and fall to zero by about 40 to 55 micrometres; the median peaks at about 12 crossings at 15 micrometres. One line continues at one crossing out to 120 micrometres. Right, field diameter against traced cable, one point per cell: hollow grey circles for the 33 cells with under 100 micrometres of cable, crowded near the origin below 16 micrometres; filled orange squares for the 41 cells with more, rising from about 12 micrometres of field at 120 micrometres of cable to 50 to 68 micrometres of field at 700 to 1300 micrometres of cable.",
+      "release_tag": "media-2026-12-07g"
+    },
+    "class-stats/rc1_CBb5_vs_CBb6_stats.png": {
+      "script": "media/scripts/class_stats.py",
+      "inputs": [
+        {
+          "path": "rc1_CBb5_morphometrics.csv (media/scripts/morphometrics.py --label CBb5 --depth-range 0 1.2, RC1 OData)",
+          "sha256": "8b318dbc84e9d49c81c8892097c991e486d1617010983ebd1489a93e639f9d3b"
+        },
+        {
+          "path": "rc1_CBb6_morphometrics.csv (media/scripts/morphometrics.py --label CBb6 --depth-range 0 1.2, RC1 OData)",
+          "sha256": "f4efcd748a9bf9968f0415d32f7d834266fdd22e050daf8754937db0d1fe8ca6"
+        }
+      ],
+      "output_sha256": "65e28e751177bfe97df6bb0ecf6eaccc8e420a3a658347dceced03bdf6a3f122",
+      "data": "RC1 public OData, every cell labelled CBb5 and CBb6, IPL depth 0 to 1.2, 2026-12-06 (python class_stats.py rc1_CBb5_morphometrics.csv rc1_CBb6_morphometrics.csv --measure FieldDiameter_um --measure Cable_um --measure BranchPoints --measure Tips --min-cable 100 --figure)",
+      "alt": "A dot plot with two columns, CBb5 (24 cells, blue circles) and CBb6 (15 cells, orange squares), of axon terminal field diameter in micrometres on a vertical axis from 0 to about 55. CBb5 values spread from about 15 to 54 with a black median bar near 37; CBb6 values spread from about 22 to 41 with a median bar near 34. The two clouds overlap over most of their range. The title reads: Cliff's delta 0.32 (-0.04 to 0.64), p = 0.25.",
+      "release_tag": "media-2026-12-07g"
+    },
+    "field-coverage/rc1_CBb5_coverage.png": {
+      "script": "media/scripts/field_coverage.py",
+      "inputs": [
+        {
+          "path": "rc1_CBb5_morphometrics.csv (media/scripts/morphometrics.py --label CBb5 --depth-range 0 1.2, RC1 OData)",
+          "sha256": "8b318dbc84e9d49c81c8892097c991e486d1617010983ebd1489a93e639f9d3b"
+        },
+        {
+          "path": "rc1_CBb5_hulls.csv (media/scripts/morphometrics.py --label CBb5 --depth-range 0 1.2, RC1 OData)",
+          "sha256": "65ada3aad2f8dbf1c3a697c7b3be5c15c65ef7cc41f125f81c08036f55e71dc0"
+        }
+      ],
+      "output_sha256": "d250712ffaa473830e26b7b5d90734d2e93cbb33a0057b8b213cdfe0d706500a",
+      "data": "RC1 public OData, every cell labelled CBb5, IPL depth 0 to 1.2, 2026-12-06 (python field_coverage.py --label CBb5 --min-cable 100 --figure)",
+      "alt": "Two maps of the same area, about 10 to 245 micrometres in x and 15 to 215 in y. Left, titled CBb5: 24 fields, each cell's axon terminal field drawn as a coloured convex outline with light fill, and each cell's root as a black dot. The outlines abut like irregular tiles, most touching their neighbours along an edge, with a few clear gaps between them and a few overlapping pairs; one pair near x 60, y 110 overlaps by about half. A dashed line joins the outermost roots (the sampled region) and a dotted line inside it marks the inner region. Right, titled fields covering each point, the same area shaded by how many fields cover each point: white for none, light blue for one over most of the area, darker blue for two in small slivers where outlines overlap, and one larger patch of two near x 60, y 110; the same dashed and dotted lines are drawn on top, with a colour bar from 0 to 4.",
+      "release_tag": "media-2026-12-07g"
     }
   }
 }

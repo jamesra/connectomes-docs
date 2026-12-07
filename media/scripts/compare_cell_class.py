@@ -82,8 +82,8 @@ def tracing_extent(ids: list[int]) -> pd.DataFrame:
     table = pd.DataFrame(spans).set_index("ID")
     table["Locations"] = pd.DataFrame(counts).set_index("ParentID")["Locations"]
     ends = pd.DataFrame(ends, columns=["ParentID", "Terminal", "OffEdge", "N"])
-    table["Terminal"] = ends[ends.Terminal].groupby("ParentID")["N"].sum()
-    table["OffEdge"] = ends[ends.OffEdge].groupby("ParentID")["N"].sum()
+    table["Terminal"] = ends[ends.Terminal.astype(bool)].groupby("ParentID")["N"].sum()
+    table["OffEdge"] = ends[ends.OffEdge.astype(bool)].groupby("ParentID")["N"].sum()
     return table.fillna(0).astype(int)
 # [/extent]
 

@@ -78,6 +78,12 @@ not need to program.
   branch order of each synapse.
 - [Map a gap-junction coupling network](../how-to/map-a-gap-junction-coupling-network.md): AII amacrine cells and
   their coupled ON cone bipolar cells, with how much is linked.
+- [Measure morphometrics across a class](../how-to/measure-morphometrics-across-a-class.md): cable, branch points,
+  Sholl and field size per cell, with root and spur checks.
+- [Compare two cell classes statistically](../how-to/compare-two-cell-classes-statistically.md): permutation tests
+  and effect sizes with cells as samples.
+- [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md): overlap and
+  coverage factor for one class.
 
 ## Publish
 
