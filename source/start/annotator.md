@@ -224,6 +224,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   find a cell's ends with no mark, read the evidence for each, and trace on, mark Terminal or Off Edge, or flag it.
 - [Find Off Edge marks placed away from the volume's edge](../how-to/find-off-edge-marks-placed-away-from-the-volumes-edge.md):
   a read-only script that measures each mark against its section's imaged area and lists the ones far inside, and how to settle each.
+- [Settle Off Edge marks on locations linked above and below](../how-to/settle-off-edge-marks-on-locations-linked-above-and-below.md):
+  a read-only list of marks on locations that go on both ways, which to clear and which mark a process running along the edge.
 - [Redraw a circle-traced cell with outlines](../tutorials/redraw-a-circle-traced-cell-with-outlines.md):
   a worked lesson on one RC1 cell: list its circle sections, accept proposals, pen loops where they fail, check overlaps and ends.
 - [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md):
