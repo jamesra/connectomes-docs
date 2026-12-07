@@ -149,6 +149,10 @@ not need to program.
   tested with cells as samples, and the false discovery rate kept at 5 % (Benjamini-Hochberg).
 - [Test the gap-junction coupling matrix](../how-to/test-the-gap-junction-coupling-matrix.md): every class pair's
   coupling read from both classes, cells as samples, false discovery rate controlled.
+- [Compute gap-junction coupling density per µm of cable](../how-to/compute-gap-junction-coupling-density-per-um-of-cable-matched-on-extent.md):
+  gap junctions and AII coupling per µm for CBb5 and CBb6, self gap junctions left out, matched on tracing extent.
+- [Check the gap-junction coupling matrix with doubtful cells counted](../how-to/check-the-gap-junction-coupling-matrix-with-doubtful-cells-counted.md):
+  both runs from one snapshot; robust at the default 5-link rule, not when the rule is lowered.
 - [Find cells whose partners differ from their class](../how-to/find-cells-whose-partners-differ-from-their-class.md):
   one cell's partner classes against its class's spread; outliers as tracing or classification checks.
 - [Match an unlabelled cell to a class](../how-to/match-an-unlabelled-cell-to-a-class.md): stratification, field and

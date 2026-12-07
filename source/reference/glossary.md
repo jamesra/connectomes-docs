@@ -553,6 +553,10 @@ stratified permutation test
 
   Also called: restricted or blocked permutation test.
 
+coupling density
+  Linked {term}`gap junction`s per µm of a cell's traced cable, with the cell as the sample. See
+  [Compute gap-junction coupling density per µm of cable](../how-to/compute-gap-junction-coupling-density-per-um-of-cable-matched-on-extent.md).
+
 sensitivity check
   Running one analysis again with one choice changed, such as counting the cells with a doubtful label in their
   stated class, to see whether the result depends on that choice. A result is robust when its direction, size and

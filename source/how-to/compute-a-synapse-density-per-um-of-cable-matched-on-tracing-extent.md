@@ -190,5 +190,4 @@ Locations don't depend on positions, which is one reason to match on them as wel
 | `FileNotFoundError: [Errno 2] No such file or directory: 'rc1_CBb5_density.csv'` | Step 1 ran in another folder, or not yet. | Run it in the folder you started `python` in. |
 | `KeyError: '[268, 353] not found in axis'` | The cells are not in your table: they were relabelled, or annotators have since traced them differently. | Find the cells to leave out in your own data (step 2) and drop those. |
 | `ZeroDivisionError: division by zero` | No band has cells of both classes. | Use `strata=2`, or report that the classes can't be compared at equal extent. |
-| `NameError: name 'stratified_test' is not defined` | The function from the matching page was not pasted. | Paste it from step 3 of [Match cells on tracing extent](match-cells-on-tracing-extent-before-comparing-rates-between-classes.md). |
 | `error: no cell is labelled 'CBB5'; labels must match exactly, including case and spaces` | Labels must match exactly. | Use the class's exact spelling. |

@@ -94,9 +94,9 @@ Whether small doubtful cells are fragments of other cells is on
 Both runs must read the same rows, or edits made between them mix with the effect you measure. Save one
 [snapshot](make-an-analysis-reproducible.md) and build both runs from it.
 
-1. In the terminal (about 3 minutes; it reads every structure and link in RC1):
+1. In the terminal (about a minute; it reads every structure and link in RC1):
 
-   % check: skip takes about 3 minutes to read all of RC1; run by hand on 2026-12-07
+   % check: skip reads all of RC1 (about a minute); run by hand on 2026-12-07
    ```console
    python odata_snapshot.py save --out rc1-snapshot
    ```
