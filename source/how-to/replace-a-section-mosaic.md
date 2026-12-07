@@ -71,6 +71,10 @@ flowchart TB
 left where it is (safe, but it then needs a person); a location created then is not moved and not in any list of
 the report.
 
+Make sure nobody has the volume open in Viking, or take it offline, until step 7 is done. Viking can't tell a
+window left open across the move from one opened after it: edits from a window opened before the move can land at the old
+positions.
+
 ## 2. Export the annotations as tile positions
 
 Reads the server; changes nothing.

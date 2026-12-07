@@ -202,6 +202,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   list a volume's one-way gap junction, adherens and Unknown links and same-type links of directed halves, then fix each.
 - [Find structures with no locations or with locations on a missing section](../how-to/find-structures-with-no-locations-or-with-locations-on-a-missing-section.md):
   structures Viking can't show, grouped by what they still hold, and what to do with each.
+- [Find child structures whose type doesn't fit their parent](../how-to/find-child-structures-whose-type-doesnt-fit-their-parent.md):
+  a read-only check of every structure against the volume's type tree, then Change Parent, replace or merge.
+- [Check that linked halves sit on sections near each other](../how-to/check-that-linked-halves-sit-on-sections-near-each-other.md):
+  linked halves that share no section and lie several sections apart; continue the halves, or report a wrong link.
 - [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md):
   every half with no partner link on all your cells, and what to do with each.
 

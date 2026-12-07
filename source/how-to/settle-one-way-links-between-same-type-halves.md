@@ -242,7 +242,8 @@ Every line, with these columns and an empty `outcome` column, is in `same-type-l
 
 1. Press **F12**, type the location number and press **Enter**. Viking centres on the source half.
 2. Find the link line between the two halves on this section. A one-way line is animated in one direction, a two-way
-   line in both. If the halves share no section, step with **+** and **-** to the partner's section.
+   line in both. Viking draws a link line only between locations on the section shown: if the halves share no
+   section there is no line to click; see [Check that linked halves sit on sections near each other](check-that-linked-halves-sit-on-sections-near-each-other.md).
 3. Look at the tissue on this section and the ones above and below before you change anything: is it the contact the
    type says ([Recognise structures in the tissue](../explanation/recognise-structures.md))?
 4. Right double-click the link line (a middle double-click does the same) and fix it:
