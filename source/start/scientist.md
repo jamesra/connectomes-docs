@@ -206,6 +206,10 @@ not need to program.
   fragment, ribbon and linking cuts in one robustness table for rod bipolar to AII divergence; which rule moves it, and what to put in a paper.
 - [Build a robustness table for convergence onto AII cells](../how-to/build-a-robustness-table-for-convergence-onto-aii-cells.md):
   every combination of the fragment, linking and partner ribbon cuts per AII cell; why the divergence defaults leave 3 cells, and why partners are better counted by span.
+- [Compare a case series with published values cell by cell](../how-to/compare-a-case-series-with-published-values-cell-by-cell.md):
+  each cell's fewest-to-most range beside cited published values; agreement judged cell by cell, without a test.
+- [Use the rod bipolar share of AII inputs as the linking rule](../how-to/use-the-rod-bipolar-share-of-aii-inputs-as-the-linking-rule-for-convergence.md):
+  only possible rod bipolar inputs count toward the linking cut; compared with the all-input share at each cut.
 - [Compare a median count between two classes with tracing extent as a covariate](../how-to/compare-a-median-count-between-two-classes-with-tracing-extent-as-a-covariate.md):
   quantile regression instead of extent bands, AII against AI cells; when it is better or worse, and the test of equal slopes.
 - [Compute a synapse density per µm of cable, matched on tracing extent](../how-to/compute-a-synapse-density-per-um-of-cable-matched-on-tracing-extent.md):
