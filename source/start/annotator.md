@@ -106,6 +106,11 @@ For people who trace cells, synapses and gap junctions in Viking.
   list a cell's same-cell links, decide keyhole, sister branches or error, and fix each.
 - [Tell a coated vesicle or endosome from a synaptic vesicle near the membrane](../how-to/tell-a-coated-vesicle-or-endosome-from-a-synaptic-vesicle-near-the-membrane.md):
   the coat, the size, a density across the membrane and the adjacent sections, and what to mark.
+- [Confirm a soma: nucleus, size and the sections it spans](../how-to/confirm-a-soma-nucleus-size-and-the-sections-it-spans.md):
+  the four checks, the soma tag, and what to record when the soma is outside the volume.
+- [Tell an annular gap junction from a gap junction at the membrane](../how-to/tell-an-annular-gap-junction-from-a-gap-junction-at-the-membrane.md):
+  a ring of junction membrane inside one cell versus a junction between two cells, and how to record each.
+
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows

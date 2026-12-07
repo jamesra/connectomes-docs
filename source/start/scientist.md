@@ -176,6 +176,10 @@ not need to program.
   the self gap junction rate per class against what the papers expect; classes that should have none point to cells to audit.
 - [Report a pooled share or a median of cells](../how-to/choose-a-pooled-share-or-a-median-of-cells.md):
   which to report for which question, and a check of how far unequal tracing per cell moves the pooled share.
+- [Screen a class for same-cell chemical synapses](../how-to/screen-a-class-for-same-cell-chemical-synapses.md): per-class
+  rate of synapses linked to the same cell, and the cells and fragments to audit before a partner analysis.
+- [Summarise a share when most cells have none](../how-to/summarise-a-share-when-most-cells-have-none.md): share of
+  cells with any, median among those, or a bootstrap mean, instead of a median of 0.
 - [Which partner classes share a ribbon (dyad composition)](../how-to/which-partner-classes-share-a-ribbon-dyad-composition-per-bipolar-class.md):
   amacrine + ganglion against amacrine + amacrine per cell and class, and how unlabelled partners limit it.
 - [Test whether a class tiles the retina](../how-to/test-whether-a-class-tiles-the-retina.md): nearest-neighbour and

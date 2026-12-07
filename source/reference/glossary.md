@@ -507,6 +507,14 @@ pooled share
 
   Also called: pooled rate, pooled proportion.
 
+zero-inflated share
+  A per-cell share that is zero for most cells of a class, such as self gap junctions or same-cell synapses. Its
+  median is 0 % whatever the other cells do, so it is summarised as the share of cells with any plus the median among
+  those with any, or as a mean with an interval from resampling cells. See
+  [Summarise a share when most cells have none](../how-to/summarise-a-share-when-most-cells-have-none.md).
+
+  Also called: excess zeros; hurdle or two-part data.
+
 linking completeness
   The share of a cell's synapse or gap junction halves that are joined by a {term}`structure link` to a partner
   half on another cell. Partner counts rise with it, so it is measured before any partner analysis. See
@@ -852,6 +860,13 @@ amacrine cell
   {term}`GCL`) and processes in the {term}`IPL`. Most have no axon: the same processes receive and release, mostly
   GABA or glycine. See [Recognise and trace an amacrine cell](../how-to/recognise-and-trace-an-amacrine-cell.md).
 
+annular gap junction
+  A ring of gap junction membrane inside one cell: a junction plaque the cell has pulled in, with a piece of the
+  other cell's membrane, as a closed double-membrane vesicle. It joins no cells and is not linked. See
+  [Tell an annular gap junction from a gap junction at the membrane](../how-to/tell-an-annular-gap-junction-from-a-gap-junction-at-the-membrane.md).
+
+  Also called: internalised gap junction, connexosome.
+
 autapse
   A chemical synapse from a cell onto itself. In Viking it shows as a link whose presynaptic and postsynaptic halves
   have the same parent cell; such a link can also be an annotation error, so each is checked before it is counted. See
@@ -1065,6 +1080,13 @@ sister branches
   Two branches of the same cell. A contact between them (a {term}`self gap junction`, for example) has both halves on
   that cell and is left out of counts between cells. See
   [Link a gap junction between sister branches of one cell](../how-to/link-a-gap-junction-between-sister-branches-of-one-cell.md).
+
+soma
+  The cell body: the part of a cell that holds the nucleus, from which its processes leave. A cell whose soma lies
+  outside the volume is traced only as a fragment. See
+  [Confirm a soma: nucleus, size and the sections it spans](../how-to/confirm-a-soma-nucleus-size-and-the-sections-it-spans.md).
+
+  Also called: cell body, perikaryon.
 
 spherule
   The small, round synaptic terminal of a rod photoreceptor, with one invagination holding its ribbon and partner

@@ -6295,6 +6295,31 @@
       "alt": "Two scatter plots side by side with a shared vertical axis, the reciprocal share of each RC1 cone bipolar cell's linked release sites from 0 to 100 per cent. The left plot's horizontal axis is the share of the cell's inputs that are linked, the right plot's the share of its ribbon halves that are linked, both 0 to 100 per cent. OFF cells (CBa labels) are orange squares and ON cells (CBb labels) blue circles; cells with 10 or more linked sites are filled and outlined in black, cells with fewer are small and hollow. The hollow points lie mostly on the rows at 0, 33, 50 and 100 per cent. The 15 filled orange squares sit between 7 and 42 per cent of inputs linked and rise from about 0 to 60 per cent reciprocal as more inputs are linked. The filled blue circles form two groups on the left plot, one between 0 and 35 per cent of inputs linked with reciprocal shares from 0 to 50 per cent, and one between 55 and 100 per cent with shares mostly from 10 to 40 per cent.",
       "output_sha256": "7aca0cdf0901a4bb2548fa20434f519ca156c875e42fd1ec733eaae242cdeec6",
       "release_tag": "media-2026-12-08z"
+    },
+    "same-cell-contacts/rc1_same_cell_contacts.png": {
+      "script": "media/scripts/same_cell_contacts.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\same_cell_contacts.py",
+          "sha256": "fe67b6b4142c5ee5bd1aa89eefbeac4f763e18a8db8f27de60351d1200a8b3da"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\connectivity_matrix.py",
+          "sha256": "43e9a2f31aca89e4c5e46370f2683666ba3d33c0769de430817c45e9e65cba12"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
+          "sha256": "cd6e7d7e6167fdd0e0bb5d0112a50fa0608e88ecd35401461af4d85bd2ccaab4"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, Structures and StructureLinks of the whole volume (classes with at least 15 cells; CBb4w, CBb4, CBb5, CBb3n, CBb3, GAC Aii and CBb6 plotted), 2026-12-07 (python same_cell_contacts.py --out . --figure; cells with at least 10 halves of the kind; jitter seed 1)",
+      "alt": "Two dot plots, one above the other, one marker per RC1 cell with at least 10 halves of that kind, one column per label, each label with its own colour and marker: CBb4w blue circles, CBb4 orange squares, CBb5 green triangles, CBb3n pink diamonds, CBb3 sky-blue downward triangles, GAC Aii vermilion plus signs, CBb6 black crosses. The number of cells is under each label. A solid black bar marks the median of the cells, a dashed bar the pooled share. Top, chemical synapse halves linked to the same cell, 0 to 6 per cent: every cell sits at 0 except one CBb4 cell at 5.5 per cent, three GAC Aii cells between 0.5 and 1 per cent and one CBb6 cell at 0.5 per cent; every median is 0. Bottom, gap junction halves linked to the same cell, 0 to 35 per cent: CBb4w cells mostly between 3 and 27 per cent, with 3 of 15 at 0 with median 15; CBb4 and CBb5 medians near 6 and 7 with cells up to 34 per cent; CBb3n, CBb3, GAC Aii and CBb6 medians 0, with a minority of cells between 1 and 13 per cent.",
+      "output_sha256": "3f987496e1b1f11e5ee2b6d6962c4a74799f7adf3943d9762c9cd278e561cf3e",
+      "release_tag": "media-2026-12-09a"
     }
   }
 }
