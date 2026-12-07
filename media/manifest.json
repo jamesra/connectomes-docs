@@ -6414,6 +6414,40 @@
       "alt": "Three panels, one above the other, sharing an x axis, the fragment cut from 0 to 300 sections, with a dotted vertical line at 100. Top, histograms of sections spanned per cell: rod bipolar cells (blue outline) and AII cells (orange hatched) form a small group under 100 sections and a large group from about 230 to 380, with only three AII cells and one rod bipolar cell between 100 and 230. Middle, median per cell against the cut: AII cells reached by one rod bipolar cell (blue circles) stays at 3 at every cut, quartiles 3 to 4; rod bipolar cells onto one AII cell (orange squares) rises from 1 at no cut to 2 at 20 and 4 from 60 to 230, then 5 from 245 and 7 at 300, with a wide shaded quartile band of about 1 to 8; the grey dotted line for whole partners only follows it except at 55 sections, where it is 2, and from 290, where it stays at 5 and then 4. Bottom, whole cells kept: rod bipolar cells with their terminal drawn stay at 36 until 270 and fall to 26 at 300; AII cells fall from 56 at no cut to 39 at 60, 35 at 100, 33 at 200 and 17 at 300.",
       "output_sha256": "a563f1327956df9a4c3b3d28768c03212235adef418401422399f16bf5871392",
       "release_tag": "media-2026-12-09k"
+    },
+    "inclusion-grid/rc1_inclusion_grid_RodBC_GACAii_grid.png": {
+      "script": "media/scripts/inclusion_grid.py",
+      "inputs": [
+        {
+          "path": "rc1_inclusion_grid_RodBC_GACAii.csv (media/scripts/inclusion_grid.py, RC1 OData)",
+          "sha256": "485114ad7b31e682063115b3c8d38a9adb28ec8eec0100bbfac49ba3efbb6918"
+        },
+        {
+          "path": "rc1_inclusion_grid_RodBC_GACAii_one_at_a_time.csv (media/scripts/inclusion_grid.py, RC1 OData)",
+          "sha256": "75af8798ab3c35b0bc84c53dbde8b1677b58b156ec034831049f964812e13449"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink, StructureSpatialCaches and Locations of the RodBC and GAC Aii cells; 2026-12-07; doubtful labels (with '?') counted as unlabelled (python inclusion_grid.py --pre RodBC --post \"GAC Aii\" --out . --figure)",
+      "alt": "Four heat-map panels in two rows of two, one per linking cut (0, 50, 70 and 90 %). In each, rows are the fragment cut (0, 50, 100, 200 sections) and columns the ribbon cut (0, 10, 20, 30 ribbons); each square shows the median AII cells reached by one rod bipolar cell and, below it, the cells kept. The ribbon cut 0 column is dark, median 2, in every panel, with 98 cells at no cut down to 26. Every other square is median 3 in a mid shade, except ribbon cut 30 at linking cut 70, which is 3.5 in the lightest shade, with 20 cells. Within a panel the four rows are the same apart from the cell counts in the ribbon cut 0 column. The default square (fragment 100, ribbon 20, linking 70 %, median 3, 22 cells) is outlined in orange.",
+      "output_sha256": "cb4c0ef1305c3cdf855855f76045815201a70a7ba966cd97f2cc743b82c2d04d",
+      "release_tag": "media-2026-12-09l"
+    },
+    "quantile-regression/rc1_quantile_regression_GACAii_yACAi_RodBC_post.png": {
+      "script": "media/scripts/quantile_regression_compare.py",
+      "inputs": [
+        {
+          "path": "rc1_quantile_regression_GACAii_yACAi_RodBC_post_cells.csv (media/scripts/quantile_regression_compare.py, RC1 OData)",
+          "sha256": "69cf6960e37129541c054ee13afbd891d6ce5abbbd2523c41ea637fac255ce50"
+        },
+        {
+          "path": "rc1_quantile_regression_GACAii_yACAi_RodBC_post.csv (media/scripts/quantile_regression_compare.py, RC1 OData)",
+          "sha256": "121ece928595c4852dd4bafb5c7bfc76f2d53d651bc167bb8779c595fd28ec63"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink, StructureSpatialCaches and Locations of the RodBC, GAC Aii and yAC Ai cells; 2026-12-07; doubtful labels (with '?') counted as unlabelled (python quantile_regression_compare.py --a \"GAC Aii\" --b \"yAC Ai\" --partner RodBC --out . --figure)",
+      "alt": "Two scatter plots, one above the other, sharing a log x axis of locations drawn on the cell (200 to 5000); y is rod bipolar cells onto one cell (0 to 17). Blue circles are AII cells, orange squares AI cells; the AI squares lie between 207 and 2138 locations, the AII circles from 222 to 4837. Top, one extent slope for both classes: the blue solid and orange dashed fitted median lines lie on top of each other, rising from about -1.5 at 200 locations to about 8 at 5000. Bottom, a slope per class: the orange dashed AI line rises gently from 0 at 207 locations to about 4.5 at 2138, then continues dotted to about 6 at 5000; the blue solid AII line is steeper, from about -4 at 222 locations to about 11 at 4837, crossing the AI line near 900 locations. Both panels have a grey line at 0.",
+      "output_sha256": "8f454fd9817af2d6d6151ccc011c3d8759abc732d7ac70a630753b7d0d897b16",
+      "release_tag": "media-2026-12-09l"
     }
   }
 }
