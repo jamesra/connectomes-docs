@@ -68,7 +68,12 @@ The printed table has one row per class:
 | `Cells with contacts` | Cells of the class with at least one synapse, postsynaptic site or gap junction. |
 | `Outputs Contacts`, `Outputs Linked %` | Ribbon, conventional and BC conventional synapses on the class's cells, and the share linked to a postsynaptic site on another cell. |
 | `Inputs Contacts`, `Inputs Linked %` | Postsynaptic sites, and the share linked to a synapse on another cell. |
-| `Gap junctions Contacts`, `Gap junctions Linked %` | Gap junctions, and the share linked to one on another cell. |
+| `Gap junctions Contacts`, `Gap junctions Linked %` | Gap junctions, and the share linked to one on another cell; self gap junctions left out. |
+| `Self gap junctions` | Gap junctions linked to another gap junction on the same cell ({term}`self gap junction`, e.g. a {term}`keyhole`): not coupling, and not unlinked either. |
+
+A self gap junction would make a class's gap junctions look less linked than they are, so the table counts them
+apart, the same way as [Map a gap-junction coupling network](../how-to/map-a-gap-junction-coupling-network.md). In
+RC1 they sit mostly on the ON cone bipolar classes (`CBb…`), where keyholes form.
 
 Look for the classes whose outputs are mostly unlinked. Their rows in the matrix describe the partners someone chose
 to trace, not all their partners. In RC1 look at the cone bipolar classes (`CBa…`, `CBb…`): they have many

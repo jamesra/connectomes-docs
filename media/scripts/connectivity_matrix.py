@@ -105,16 +105,23 @@ def matrices(links: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 # [coverage]
 def coverage(children: pd.DataFrame) -> pd.DataFrame:
-    """Per class: cells, and for outputs, inputs and gap junctions how many contacts there are and the share counted."""
+    """Per class: cells, and for outputs, inputs and gap junctions how many contacts there are and the share counted.
+
+    Self gap junctions (linked to a gap junction on the same cell, e.g. a keyhole) are counted in
+    ``Self gap junctions`` and left out of ``Gap junctions Contacts`` and ``Gap junctions Linked %``: they are neither
+    coupling nor an unlinked contact (as in ``gap_junction_network.py``).
+    """
     kind = children["Type"].map(lambda t: "Outputs" if t in PRE else ("Inputs" if t == POST else "Gap junctions"))
-    grouped = children.assign(Kind=kind).groupby(["Class", "Kind"])["Counted"]
+    own = children[~children["SelfLinked"]]
+    grouped = own.assign(Kind=kind).groupby(["Class", "Kind"])["Counted"]
     table = pd.DataFrame({"Contacts": grouped.size(), "Linked %": (100 * grouped.mean()).round()}).unstack()
     table.columns = [f"{kind} {what}" for what, kind in table.columns]
     table.insert(0, "Cells with contacts", children.groupby("Class")["Cell"].nunique())
     columns = [f"{k} {w}" for k in ("Outputs", "Inputs", "Gap junctions") for w in ("Contacts", "Linked %")]
-    table = table.reindex(index=class_order(set(table.index)), columns=["Cells with contacts"] + columns)
-    for kind in ("Outputs", "Inputs", "Gap junctions"):
-        table[f"{kind} Contacts"] = table[f"{kind} Contacts"].fillna(0).astype(int)
+    table = table.reindex(index=class_order(set(children["Class"])), columns=["Cells with contacts"] + columns)
+    table["Self gap junctions"] = children.groupby("Class")["SelfLinked"].sum().reindex(table.index).fillna(0)
+    for column in ("Outputs Contacts", "Inputs Contacts", "Gap junctions Contacts", "Self gap junctions"):
+        table[column] = table[column].fillna(0).astype(int)
     return table
 # [/coverage]
 

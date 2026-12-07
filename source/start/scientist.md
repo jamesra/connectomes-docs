@@ -170,6 +170,8 @@ not need to program.
   counts, convergence and composition.
 - [Compare ON and OFF bipolar classes on the reciprocal share](../how-to/compare-on-and-off-bipolar-classes-on-the-reciprocal-share.md):
   cells as samples, the 1 µm rule, and why RC1 has too few linked OFF cells for a firm answer.
+- [Plot reciprocal share against linking for every bipolar cell](../how-to/plot-reciprocal-share-against-linking-for-every-bipolar-cell.md):
+  one point per cone bipolar cell, ON against OFF, to see whether linking sets a cell's share.
 - [Which partner classes share a ribbon (dyad composition)](../how-to/which-partner-classes-share-a-ribbon-dyad-composition-per-bipolar-class.md):
   amacrine + ganglion against amacrine + amacrine per cell and class, and how unlabelled partners limit it.
 - [Test whether a class tiles the retina](../how-to/test-whether-a-class-tiles-the-retina.md): nearest-neighbour and

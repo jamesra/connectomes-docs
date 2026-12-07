@@ -2,6 +2,7 @@
 page-kind: how-to
 sources:
   - connectomes-docs:media/scripts/reciprocal_ribbons.py (reciprocal_partners, per_cell, NEAR_UM)
+  - "connectomes-docs:media/scripts/reciprocal_linking_scatter.py (the figure: every cell's Reciprocal % against linking)"
   - "connectomes-docs:media/scripts/ribbon_partners.py (release_sites: halves linked to the same postsynaptic half merged)"
   - "connectomes-docs:media/scripts/connectivity_matrix.py (matrix_links: Counted; cell-to-itself links left out)"
   - "connectomes-docs:media/scripts/compare_cell_class.py (tracing_extent: Locations per cell)"
@@ -201,8 +202,14 @@ ON cells linked no more than the most linked OFF cell (38 % of ribbons):
 Reciprocal %        57         15       15.0        28.6      -26.9 to 6.7          -0.35  -0.70 to 0.02           0.0179
 ```
 
-<!-- media wanted: one dot per cell, Reciprocal % against InputsLinked %, ON as blue circles and OFF as orange
-squares (Okabe-Ito), showing the OFF cells' share rising with their linked inputs. -->
+```{figure} ../_static/figures/reciprocal-ribbons/rc1_reciprocal_linking.png
+:alt: Two scatter plots side by side with a shared vertical axis, the reciprocal share of each RC1 cone bipolar cell's linked release sites from 0 to 100 per cent. The left plot's horizontal axis is the share of the cell's inputs that are linked, the right plot's the share of its ribbon halves that are linked, both 0 to 100 per cent. OFF cells (CBa labels) are orange squares and ON cells (CBb labels) blue circles; cells with 10 or more linked sites are filled and outlined in black, cells with fewer are small and hollow. The hollow points lie mostly on the rows at 0, 33, 50 and 100 per cent. The 15 filled orange squares sit between 7 and 42 per cent of inputs linked and rise from about 0 to 60 per cent reciprocal as more inputs are linked. The filled blue circles form two groups on the left plot, one between 0 and 35 per cent of inputs linked with reciprocal shares from 0 to 50 per cent, and one between 55 and 100 per cent with shares mostly from 10 to 40 per cent.
+:width: 100%
+
+Every cell's `Reciprocal %` against its inputs linked (left) and ribbon halves linked (right); filled points are
+the cells with 10 or more linked sites compared here. To draw it, see
+[Plot reciprocal share against linking for every bipolar cell](plot-reciprocal-share-against-linking-for-every-bipolar-cell.md).
+```
 
 How to read it:
 

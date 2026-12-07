@@ -55,8 +55,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Route a name through the web host's proxy](../how-to/route-a-name-through-the-web-hosts-proxy.md): VIKING_UPSTREAM_*
   keys, models.d files, the default upstream the load balancer's health checks reach; nginx -t and curl checks first;
   reload or restart: which change needs which.
-- [Read the proxy's logs for one name](../how-to/read-the-proxys-logs-for-one-name.md): what the proxy logs per name,
-  finding a passed-through name's lines by its upstream, and what an SNI routing failure looks like.
+- [Read the proxy's logs for one name](../how-to/read-the-proxys-logs-for-one-name.md): grep one name in the proxy's
+  per-connection log, read its fields, and tell a refused, unresolved or misrouted upstream from a down service.
 - [Run the web host's proxy behind a TLS-terminating load balancer](../how-to/run-the-web-hosts-proxy-behind-a-tls-terminating-load-balancer.md):
   PROXY_HTTP_REDIRECT=off, what port 80 answers, the balancer's health checks.
 
@@ -167,6 +167,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   training run around segmentation, Nornir registration and evaluation.
 - [Operate the training container and the galleries](../how-to/operate-the-training-container-and-the-galleries.md):
   start, stop and check the trainer and the TEM and SEM galleries, and what each outage stops.
+- [Read the gallery-router's and the galleries' logs](../how-to/read-the-gallery-routers-and-the-galleries-logs.md):
+  follow a reviewer's sign-in through the router, gallery and Identity; not found, review required, missing grants.
 - [Watch a training run's health](../how-to/watch-a-training-runs-health.md): log markers, dashboard and TensorBoard,
   and when to tell the run's owner.
 - [Evaluate a model and decide whether to serve it](../how-to/evaluate-a-model-and-decide-whether-to-serve-it.md):
