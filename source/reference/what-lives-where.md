@@ -201,6 +201,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Legacy workstation deploys to stack.ps1 stacks | [Move a workstation service to its stack](../how-to/move-a-workstation-service-to-its-stack.md) | new; untested |
 | Annotation SQL log backups, point-in-time restore | [Back up the annotation transaction log](../how-to/back-up-the-annotation-transaction-log.md) | new; untested |
 | Create a volume annotation database (scales, logins, registration) | [Create and register a volume database](../how-to/create-and-register-a-volume-database.md) | new; production steps untested |
+| Path distance and branch order | [Measure distance along the cable](../how-to/measure-distance-along-the-cable.md) | new; script `media/scripts/cable_distance.py` |
+| Statistics across cells, tracing bias | [Statistics across cells and tracing bias](../explanation/statistics-across-cells-and-tracing-bias.md) | new; script `media/scripts/tracing_bias.py` |
+| Gap-junction coupling networks | [Map a gap-junction coupling network](../how-to/map-a-gap-junction-coupling-network.md) | new; script `media/scripts/gap_junction_network.py` |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |

@@ -32,6 +32,8 @@ not need to program.
 - [Recognise structures in the tissue](../explanation/recognise-structures.md): what synapses, gap junctions and the
   common structure types look like in the image.
 - [Which labels to trust](../explanation/which-labels-to-trust.md): label history, review tags and tracing extent.
+- [Statistics across cells and tracing bias](../explanation/statistics-across-cells-and-tracing-bias.md): one value
+  per cell, choosing cells, and how unfinished tracing biases counts.
 
 ## Look at cells in Viking
 
@@ -70,6 +72,10 @@ not need to program.
   with controls for incomplete tracing.
 - [Find reciprocal and serial motifs](../how-to/find-reciprocal-and-serial-motifs.md): loops such as rod bipolar →
   AI amacrine → rod bipolar, and how far apart their synapses are.
+- [Measure distance along the cable](../how-to/measure-distance-along-the-cable.md): path distance from the soma and
+  branch order of each synapse.
+- [Map a gap-junction coupling network](../how-to/map-a-gap-junction-coupling-network.md): AII amacrine cells and
+  their coupled ON cone bipolar cells, with how much is linked.
 
 ## Publish
 

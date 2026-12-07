@@ -3215,6 +3215,49 @@
       "data": "RC1 public OData, all Structures and StructureLinks and the Locations of the contacts in the motif, 2026-12-06 (python motifs.py --motif RodBC \"yAC Ai\" RodBC --figure)",
       "alt": "Two histograms stacked one above the other, sharing a logarithmic horizontal axis of distance in micrometres from 0.05 to about 300, with a dashed vertical line at 2 micrometres. Each counts RodBC to yAC Ai synapses. The top histogram, distance to the nearest yAC Ai synapse back onto the same rod bipolar cell, has one peak below 1 micrometre, almost all of it left of the dashed line, median 0.79 micrometres. The bottom histogram, distance to the nearest yAC Ai synapse onto another rod bipolar cell, lies almost entirely right of the line, spread from about 4 to 100 micrometres, median about 26 micrometres.",
       "release_tag": "media-2026-12-07e"
+    },
+    "cable-distance/rc1_cell410_cable_distance.png": {
+      "script": "media/scripts/cable_distance.py",
+      "inputs": [
+        {
+          "path": "rc1_cell410_cable_nodes.csv (media/scripts/cable_distance.py, RC1 OData)",
+          "sha256": "46de3069e8d5cc28795b99c45b080e16645b10fb272c35e6b3be18b9356de828"
+        },
+        {
+          "path": "rc1_cell410_cable_distance.csv (media/scripts/cable_distance.py, RC1 OData)",
+          "sha256": "df12d0ba9b4285304bbf47b022c67b2a29c52ca3f9871cc22be917ec976e7123"
+        }
+      ],
+      "output_sha256": "a6784181926a34f4a1617f61a384e0b8f2baee97de20191ec1212e1c04b7f895",
+      "data": "RC1 public OData, cell 410 (GAC Aii): Locations, LocationLinks, child Structures and their Locations, NetworkLinks, 2026-12-06 (python cable_distance.py --cell 410 --figure)",
+      "alt": "Two bar charts sharing a horizontal axis of path distance from the soma, 0 to 100 micrometres, in 5 micrometre bins. Top, grey bars of traced cable per bin: under 35 micrometres of cable per bin up to 35 micrometres from the soma, rising to about 160 micrometres per bin between 55 and 75 micrometres, then falling to the last bin at 95. Bottom, three bars per bin counting contacts: postsynaptic sites (solid blue), gap junctions (orange, hatched) and conventional synapses (green, dotted). Postsynaptic sites peak between 55 and 75 micrometres. Gap junctions start at about 40 micrometres and follow the same peak. Conventional synapses are spread more evenly from about 10 micrometres outward, with a group between 35 and 40.",
+      "release_tag": "media-2026-12-07f"
+    },
+    "tracing-bias/rc1_RodBC_tracing_bias.png": {
+      "script": "media/scripts/tracing_bias.py",
+      "inputs": [
+        {
+          "path": "rc1_RodBC_density.csv (media/scripts/synapse_density.py --label RodBC --depth-range 0.6 1.2, RC1 OData)",
+          "sha256": "85898eb93365f4bab250bca4b2a38bf5169ef4113a98033728a0dcec3e873b5b"
+        }
+      ],
+      "output_sha256": "73a31ba3e265ad894df74d1f5eaa4a5602aef5f3486bbada829cd7d2d4cb78e8",
+      "data": "RC1 public OData, every cell labelled RodBC, 2026-12-06 (python synapse_density.py --label RodBC --depth-range 0.6 1.2; python tracing_bias.py --density rc1_RodBC_density.csv --figure)",
+      "alt": "Two plots, one above the other. Top, a histogram of ribbon synapses per micrometre of terminal cable, one value per RC1 rod bipolar cell with at least 40 micrometres of cable. Most cells are piled up between 0 and 0.1; a second, flatter group spreads from about 0.1 to 0.4, with one cell near 0.47. Three vertical lines mark class estimates, each named with its value in the legend: a solid black line for the pooled density of all these cells (0.11), a dashed blue line for the median per cell of the same cells (0.07), and a dotted orange line for the median per cell of the cells with 10 or more postsynaptic sites marked (0.22). Bottom, a scatter plot of each cell's ribbon synapses against its postsynaptic sites on the same cable. Hollow grey circles, cells with fewer than 10 postsynaptic sites marked, crowd near the origin with mostly under 10 ribbons, a few higher. Filled orange squares, cells with 10 or more, spread upward to about 40 ribbons and 85 postsynaptic sites.",
+      "release_tag": "media-2026-12-07f"
+    },
+    "gap-junction-network/rc1_GAC_Aii_gj_cells.png": {
+      "script": "media/scripts/gap_junction_network.py",
+      "inputs": [
+        {
+          "path": "rc1_GAC_Aii_gj_cells.csv (media/scripts/gap_junction_network.py, RC1 OData)",
+          "sha256": "3c50414addabb3e83b75dc25c490b1303abb179240f61c2e792c803ba044e45a"
+        }
+      ],
+      "output_sha256": "16628032051771b77e69972f9d176c2025e47638d5ae86bdd05f24cc9611895a",
+      "data": "RC1 public OData, all Structures and StructureLinks, StructureSpatialCaches and Locations of the GAC Aii cells, 2026-12-06 (python gap_junction_network.py --label \"GAC Aii\" --partner-prefix CBb --figure)",
+      "alt": "A horizontal bar chart with one bar per RC1 AII amacrine cell, the most traced cell at the top and the least traced at the bottom. Each bar is the cell's gap junctions, split into links to other AII cells (solid blue), links to ON cone bipolar cells labelled CBb (orange, hatched), links to cells with other labels (green, dotted) and unlinked gap junctions (white). The top twenty or so cells have about 20 to 175 gap junctions each, with blue and orange segments of similar size and short white ends. Further down the bars get shorter; the bottom twenty cells have one to five gap junctions each, many all blue or all orange.",
+      "release_tag": "media-2026-12-07f"
     }
   }
 }

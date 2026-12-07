@@ -32,7 +32,7 @@ from __future__ import annotations
 
 import argparse
 import heapq
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -67,6 +67,7 @@ class CellSkeleton:
     unmarked_tips: int
     pieces: np.ndarray  # centres (k, 3, µm) of the locations on unlinked pieces
     pieces_radius: np.ndarray  # their radii, µm
+    edges: list[tuple[int, int]] = field(default_factory=list)  # (child, parent) location IDs, one per segment
 
     @property
     def length(self) -> np.ndarray:
@@ -128,7 +129,7 @@ def load_skeleton(cell: int, scale: tuple[float, float], trim_um: float) -> Cell
         locations=len(locations), left_out=len(left_out), tips=len(tips), unmarked_tips=len(unmarked),
         pieces=np.array([[locations[i]["VolumeX"] * xy_nm, locations[i]["VolumeY"] * xy_nm, locations[i]["Z"] * z_nm]
                          for i in left_out]).reshape(-1, 3) / 1000,
-        pieces_radius=np.array([radius_px[i] * xy_nm / 1000 for i in left_out]))
+        pieces_radius=np.array([radius_px[i] * xy_nm / 1000 for i in left_out]), edges=edges)
 # [/skeleton]
 
 
