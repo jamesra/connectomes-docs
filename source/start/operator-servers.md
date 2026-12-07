@@ -187,6 +187,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   what `model -Remove` leaves behind and the order to clean it up.
 - [Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md): Viking, Identity, DNS,
   the proxy's name map and the model container, and what fails at each hop.
+- [Check which model answered an outline](../how-to/check-which-model-answered-an-outline.md): GetServerStatus
+  through the proxy, the Serving line, Viking's diagnostic log, the result store, and what the model_id check covers.
+- [Move a segmentation model between networks without a gap](../how-to/move-a-segmentation-model-between-networks-without-a-gap.md):
+  a second row on the new network, swap host names, nginx reload, retire the old row.
 ## Back up and restore data
 
 - [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.

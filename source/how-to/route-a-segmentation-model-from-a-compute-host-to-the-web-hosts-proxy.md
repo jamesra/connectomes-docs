@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (proxy-models.map, cert-names.names, SEGMENTATION_PROXY_MAP_DIR, SEGMENTATION_CERT_NAMES_DIR, SEGMENTATION_UPSTREAM_HOST, row network backend/published/macvlan, the localhost warning)
+  - Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (proxy-models.map, cert-names.names, SEGMENTATION_PROXY_MAP_DIR, SEGMENTATION_CERT_NAMES_DIR, SEGMENTATION_UPSTREAM_HOST, row network backend/published/macvlan, the localhost warning; 5d44ec8: ports above lastPort, the -Force check only with SEGMENTATION_CERT_NAMES_DIR set)
   - Sam2Trainer:deploy/examples/example.viking-segmentation.run.env
   - Viking:Servers/proxy/docker-compose.yml (models.d mount)
   - Viking:Servers/proxy/templates/stream.conf.template (include /etc/nginx/models.d/*.map)
@@ -41,7 +41,8 @@ back in step 4 catches it.
 2. **Certificate.** The proxy passes TLS through, so the model server presents the certificate itself. The name has
    two labels, so it needs `*.segmentation.<domain>` (or the name itself) on the certificate;
    `*.<domain>` does not cover it.
-3. **Firewall.** The compute host accepts the model's port (from 40445 up, one per model) from the web host only.
+3. **Firewall.** The compute host accepts the model's port (from 40445 up, one per model; a removed row's port is
+   never given out again) from the web host only.
 
 ## On the compute host
 
@@ -116,6 +117,12 @@ back in step 4 catches it.
    ```
 
    With `TLS_MODE=manual` the certificate comes from you and must already cover the name.
+
+   The compute host's script cannot warn you here: with `SEGMENTATION_CERT_NAMES_DIR` unset it never compares names.
+   A name that no `*.segmentation.<domain>` in `TLS_HOSTNAMES` covers makes this restart issue a certificate with a
+   new key, which may sign users out; do it in a [maintenance window](plan-a-maintenance-window.md). When the names
+   folder is on the same host as the script, the script itself stops and asks for `-Force`
+   ([When the certificate names change](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md#models-json-certificate)).
 
 4. Test the configuration in the running proxy. This reads the files only; the proxy keeps serving the old map:
 

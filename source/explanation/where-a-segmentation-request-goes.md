@@ -5,11 +5,12 @@ sources:
   - "Viking-Net4.8:Clients/Viking.UI.WPF/ViewModels/SegmentationServiceSelectionViewModel.cs (Permissions/AccessibleSegmentationServices; status messages; an unreachable listed server cannot be selected; a URL not in the list becomes the manual entry)"
   - "Viking-Net4.8:Clients/Viking.UI.WPF/Services/SegmentationServerStatusProbe.cs (GetServerStatus over TLS, 2 s deadline)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/SegmentationServiceSession.cs, Clients/Viking/Viking/Program.cs (last-used and recent URLs saved in Viking's settings)"
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationRpcErrors.cs (which statuses get a sentence; the rest show the status as it is)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationRpcErrors.cs (which statuses get a sentence; the rest show the status as it is; from 90c399c15 Unavailable gets UnavailableMessage naming the service)"
+  - "Viking-Net4.8:Clients/Viking.UI.WPF/ViewModels/SegmentationServiceSelectionViewModel.cs (90c399c15: UnlistedEndpointMessage, UnlistedSavedEndpoint not preselected, SavedEndpointNeedsPicker); Viking dev c40e8b43c is the same change"
   - "Viking-Net4.8:Clients/Viking/NGVV/VikingCore.csproj (Grpc.Core 2.38.0)"
   - "Viking:Servers/proxy/templates/stream.conf.template (6e3f42e38: ssl_preread SNI map, models.d/*.map, default VIKING_UPSTREAM_DEFAULT, resolver valid=30s)"
   - "Viking:Servers/proxy/docker-compose.yml (VIKING_UPSTREAM_DEFAULT and VIKING_UPSTREAM_WEBSVC default to the IIS host; VIKING_UPSTREAM_SEGMENTATION to the compute host's 40443)"
-  - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (9c65f60: map line per row network: segmentation-<prefix>:443, <upstream host>:<port>, <ip>:443)"
+  - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (5d44ec8: map line per row network: segmentation-<prefix>:443, <upstream host>:<port>, <ip>:443; a removed row's port never reused)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/identity_client.py (assigned annotation contexts from Identity)"
   - "Rehearsal 2026-12-07 on the dev box, throwaway only: a self-signed CA; two stand-in TLS gRPC servers answering GetServerStatus (one with a *.segmentation.example.org certificate, one with a websvc.example.org/*.example.org certificate as the default upstream); an nginx:stable-alpine container on a throwaway network with a stream block shaped like the proxy's template and a map with a working line, a line to a closed port and a backend container name that does not exist; a .NET client on Grpc.Core 2.38.0 (the library the released Viking uses) calling GetServerStatus for each name, plus a name with no DNS record; curl through the proxy. The containers, network and stand-ins were removed afterwards. No live host was touched."
 ---
@@ -87,6 +88,14 @@ released Viking) receives; for these statuses Viking adds no sentence of its own
 
 The status may be followed by a long `DebugException` text; its `description` fields repeat the same words.
 
+```{note}
+Fixed in the next Viking build (Net4.8 90c399c15, dev c40e8b43c; not yet released or checked in a running Viking):
+every `Unavailable` status, the DNS row included, reads
+`Segment failed: the segmentation service v7.segmentation.<domain> didn't answer; ask the operator to check the proxy route for v7.segmentation.<domain>`
+(the port is added when it is not 443). The raw status stays in Viking's segmentation log. With that build the
+status line no longer tells DNS apart from the later hops; the checks below still do.
+```
+
 The lesson of the table: apart from DNS, every failure between Viking and the model server reaches the annotator as
 the same `failed to connect to all addresses`. Ask which name they use (Viking shows it in **Annotation > Select
 Segmentation Service…**), then look at the hop from the server side. The checks, in path order, all read-only:
@@ -116,6 +125,14 @@ Until the annotator picks another service, every segment request goes to the ret
 while the DNS record exists, and to a DNS failure once it is gone. Retiring a model therefore includes telling its
 users: [Retire or rename a segmentation model row safely](../how-to/retire-or-rename-a-segmentation-model-row-safely.md).
 
+```{note}
+Fixed in the next Viking build (Net4.8 90c399c15, dev c40e8b43c; not yet released or checked in a running Viking):
+when Identity lists segmentation services but not the saved address, the picker says
+`Your last service, <address>, is not listed by Identity (retired?). Pick another, or type it under "Advanced" to use it anyway.`
+and does not preselect it, and a link or launch code opens the picker instead of using it. When there is no list to
+compare with (not signed in, or the list failed to load), the saved address is still used as today.
+```
+
 (request-path-wrong-model)=
 
 ## When the request reaches the wrong model
@@ -123,14 +140,15 @@ users: [Retire or rename a segmentation model row safely](../how-to/retire-or-re
 A request that reaches a model server always gets an answer, so routing mistakes that land on a working server do
 not fail. Two ways this happens:
 
-- **A tool that names a host port instead of a host name.** Ports are given out from 40445 in order and reused when a
-  row is removed, so after a retirement a setting such as the gallery converter's `GALLERY_SEGMENTATION_TARGET` can
-  reach a newer model.
 - **A map line copied from another host's table**, pointing a name at another row's port.
+- **A setting that names the wrong row's port or address**, such as the gallery converter's
+  `GALLERY_SEGMENTATION_TARGET`. Since Sam2Trainer 5d44ec8 a removed row's port is never given to a new row, so a
+  stale setting fails instead of reaching newer weights; a port typed wrong still reaches whichever row has it.
 
 The server tells you which model answered: `GetServerStatus` returns the model's name and version, which Viking shows
 in the service picker, and the server's start-up line `Serving <model>` names it too
-([Operate the segmentation server](../how-to/operate-the-segmentation-server.md), Check the servers). Viking also
-sends the model id it expects with each segment request, and a server serving another model refuses with
-`This server serves model '<id>' (<version>); the request was built for '<other>'.`; a tool that sends no model id
-gets no such check.
+([Operate the segmentation server](../how-to/operate-the-segmentation-server.md), Check the servers). When Viking
+uploads the tiles itself it also sends the model id it expects, and a server serving another model refuses with
+`This server serves model '<id>' (<version>); the request was built for '<other>'.`; a request by location (the
+server reads the volume itself) and a tool that sends no model id get no such check. How to find out which model
+answered: [Check which model answered an outline](../how-to/check-which-model-answered-an-outline.md).

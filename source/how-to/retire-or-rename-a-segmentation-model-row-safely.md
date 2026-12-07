@@ -1,7 +1,8 @@
 ---
 page-kind: how-to
 sources:
-  - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (9c65f60: -Remove deletes the row only; map, names and compose.generated.yaml rewritten from the remaining rows; segmentation-init mkdir list; next free port from 40445; restartStacks viking-certs when segmentation.names changed and TLS_MODE is not manual; \"'<prefix>' is not in <path>.\")"
+  - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (5d44ec8: -Remove deletes the row only; map, names and compose.generated.yaml rewritten from the remaining rows; segmentation-init mkdir list; new ports above lastPort, never reused; a certificate re-issue refused without -Force, restartStacks viking-certs with it; \"'<prefix>' is not in <path>.\")"
+  - "connectomes-deploy:stack.ps1 (fab1e2f: stack.ps1's own -Force switch keeps a trailing -Force from the model script)"
   - "connectomes-deploy:stack.ps1 (fab1e2f: Invoke-ModelAction: up -d --remove-orphans without --force-recreate after -Remove; restarts the stacks the script names when they run on this host)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/result_store.py (results keyed by model_version and server_version, not by prefix)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/model_manifest.py (model_version from <stem>.model.json, else the weights file's stem)"
@@ -11,7 +12,8 @@ sources:
   - "Viking:Servers/certbot/renew-loop.sh (names under a listed wildcard left out; certonly --keep-until-expiring --expand; start line mode= cert= names=)"
   - "Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/SegmentationServices/Edit.cshtml (Endpoint is editable)"
   - "Viking:Servers/IdentityServer/Viking.Identity.Server.WebApi/Controllers/PermissionsController.cs (AssignedAnnotationContexts: NotFound for an unknown service name)"
-  - "Viking-Net4.8:Clients/Viking/Viking/Program.cs, Clients/Viking.UI.WPF/LoginWindow.xaml.cs, Clients/Viking.UI.WPF/ViewModels/SegmentationServiceSelectionViewModel.cs (last-used URL kept in settings; a URL not in Identity's list becomes the manual entry; a launch link uses it without the picker)"
+  - "Viking-Net4.8:Clients/Viking/Viking/Program.cs, Clients/Viking.UI.WPF/LoginWindow.xaml.cs, Clients/Viking.UI.WPF/ViewModels/SegmentationServiceSelectionViewModel.cs (last-used URL kept in settings; a URL not in Identity's list becomes the manual entry; a launch link uses it without the picker; changed in 90c399c15, not yet released: UnlistedEndpointMessage, not preselected, launch shows the picker)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationRpcErrors.cs (90c399c15: UnavailableMessage)"
   - "Rehearsal 2026-12-07 on the dev box, scratch folders only: rebuild-and-start.ps1 at Sam2Trainer 9c65f60 run with STACK_RUN_DIR and STACK_DATA_DIR on a scratch layout, SEGMENTATION_PROXY_MAP_DIR and SEGMENTATION_CERT_NAMES_DIR on scratch folders and TLS_MODE=letsencrypt; rows v7 and v8 added, v7 removed (files and STACK_ACTION_RESULT read back), removed again, v9 added (took v7's port), v8 renamed to v8b. No container, proxy, certificate or Identity record was touched."
 ---
 
@@ -25,13 +27,13 @@ annotators' saved addresses.
 
 ```{note}
 The command output below comes from a rehearsal on scratch folders on 2026-12-07 (see `sources:`). Nothing on a
-live host was changed while writing this page.
+live host was changed while writing this page. The port and certificate behaviour was checked again at Sam2Trainer
+5d44ec8.
 ```
 
 A model row decides which weights draw the outlines an annotator accepts in Pen Mode. Retiring one carelessly does
-not lose annotations, but it can do two quieter things: send a new model's outlines to a client or gallery that still
-names the old port, and sign every user out when the certificate is issued again without the old name. The steps
-below avoid both. What a row is and how it becomes a container and a proxy line:
+not lose annotations, but it can sign every user out when the certificate is issued again without the old name, and
+it breaks anything that still names the old port or address. The steps below avoid both. What a row is and how it becomes a container and a proxy line:
 [How models.json becomes compose.generated.yaml and the segmentation servers](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md).
 Where a request for the old name goes once it is gone:
 [Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md).
@@ -52,31 +54,44 @@ recreating the other models; compose removes the old container as an orphan.
 | The row in `models.json` | Gone. A second `-Remove` stops with `'<prefix>' is not in <path>/models.json.` | Nothing to do. |
 | The container `segmentation-<prefix>` (and `segmentation-net-<prefix>` for a `macvlan` row) | Removed. The other models keep running. | Nothing to do. |
 | `proxy-models.map` | Written without the name. With `SEGMENTATION_PROXY_MAP_DIR` set it is already in the proxy's `models.d` folder. | You: copy it to the proxy's host if the proxy runs elsewhere, then restart the proxy ([step 4](#retire-model-steps)). |
-| `cert-names.names` | Written without the name. With `SEGMENTATION_CERT_NAMES_DIR` set and `TLS_MODE` not `manual`, `stack.ps1` **restarts `viking-certs` at once**. | You: plan for it ([Before you start](#retire-model-before)). |
+| `cert-names.names` | Written without the name. With `SEGMENTATION_CERT_NAMES_DIR` set, `TLS_MODE` not `manual` and the name not under a wildcard, `model -Remove` **stops before writing anything** and asks for `-Force`; with `-Force`, `stack.ps1` restarts `viking-certs` at once, which re-issues the certificate. | You: plan for it ([Before you start](#retire-model-before)). |
 | The name in DNS | Still there. The proxy now sends it to its default upstream (the IIS host), which presents a certificate for another name. | Your DNS owner, on request. |
 | The Segmentation Service in Identity | Still listed, with its assigned annotation contexts and grants. | You, in the management site. |
-| Annotators' saved address | Viking keeps the last-used service address. At the next sign-in an address Identity no longer lists becomes the manual entry, and opening Viking from a link or launch code uses it without asking. | Each annotator, once you tell them. |
+| Annotators' saved address | Viking keeps the last-used service address. At the next sign-in an address Identity no longer lists becomes the manual entry, and opening Viking from a link or launch code uses it without asking. Fixed in the next Viking build (Net4.8 90c399c15): the picker flags it `not listed by Identity (retired?)`, does not preselect it, and links open the picker. | Each annotator, once you tell them. |
 | The weights `<file>.pt` and `<stem>.model.json` | Still in `Data/viking-segmentation/models`. | Keep them while anyone may need to reproduce outlines made with that model. |
 | The cache folders `segmentation-<prefix>-inductor` and `-embeddings` | Still on disk. `segmentation-init` stops creating them, nothing uses them. | You, [step 6](#retire-model-steps). |
 | Outlines in `segmentation-results` | Still in the shared per-volume store, keyed by model version. | Nobody: they are evicted under the store's caps. Never delete the store: it holds the gallery's manual traces. |
-| The row's host port (published rows) | Free. The next new row takes the lowest free port from 40445, so it gets this one. | You: anything that names the port, [Before you start](#retire-model-before), step 3. |
+| The row's host port (published rows) | Free, and never given to another row: new rows get a port above `lastPort` in `models.json`. Anything that still names it fails to connect. | You: anything that names the port, [Before you start](#retire-model-before), step 3. |
 | A `macvlan` row's MAC and IP | The DHCP reservation stays with your network team. | Your network team, if you ask. |
 
-The rehearsal, after rows `v7` (port 40445) and `v8` (port 40446):
+The rehearsal, after rows `v7` (port 40445) and `v8` (port 40446), with `TLS_MODE=letsencrypt` and no
+`*.segmentation.<domain>` wildcard in `TLS_HOSTNAMES`. Without `-Force` it stopped and wrote nothing:
+
+% check: skip sample output from a rehearsal, not a command
+```text
+Changing the certificate names (v7.segmentation.example.org) restarts viking-certs, which re-issues the
+certificate with a new key now: Identity reloads it and the servers that use it restart, so clients reconnect
+and may have to sign in again. Run again with -Force to go ahead, or list *.segmentation.example.org in
+TLS_HOSTNAMES so model names need no new certificate.
+```
+
+With `-Force`:
 
 % check: skip sample output from a rehearsal, not a command
 ```text
 Wrote the proxy map to <root>/Data/viking-proxy/models.d. Restart viking-proxy to load it.
-Wrote the certificate names to <root>/Data/viking-certs/names.d. viking-certs will be restarted to request the new name now.
+Wrote the certificate names to <root>/Data/viking-certs/names.d. viking-certs will be restarted to re-issue the certificate without the removed name now.
 
 Segmentation servers (models.json):
-    v8.segmentation.example.org                          v8/v8.1.pt                         published
+    v8.segmentation.example.org                          v7/v7.3.pt                         published
   removed: segmentation-v7
   (* started by this run. A new host name needs a DNS record; viking-proxy routes it by SNI.)
 ```
 
-The line about `viking-certs` says "the new name" even when a name was only taken away. A following
-`model v9 v9/v9.0.pt` was given port 40445, the retired row's port.
+With the wildcard listed the second line reads `The changed names are under a wildcard in TLS_HOSTNAMES, so the
+certificate stays as it is.`, and with `TLS_MODE=manual` it reads `TLS_MODE is manual: the certificate may keep the
+removed name until you next replace it.` A following `model v9 ...` was given a port above every earlier one, never
+40445.
 
 (retire-model-before)=
 
@@ -95,13 +110,14 @@ The line about `viking-certs` says "the new name" even when a name was only take
    names under it are left out of the request, so removing one changes nothing on the certificate. If it lists the
    model's own name and `TLS_MODE` is not `manual`, removing the name issues a new certificate with a new key, which
    signs everyone out ([Add a name to the shared certificate](add-a-name-to-the-shared-certificate.md), Remove a
-   name). Then run the steps below in a [maintenance window](plan-a-maintenance-window.md) and
+   name). `model -Remove` then stops and asks for `-Force` (step 2 below). Run the steps in a
+   [maintenance window](plan-a-maintenance-window.md) and
    [tell users first](tell-users-before-an-identity-certificate-renewal.md).
 3. **What names the port.** For a `published` row, look for the row's port (from `models.json`) in anything that
    reaches a model by host port instead of by name, for example the gallery converter's
    `GALLERY_SEGMENTATION_TARGET` (`host:port`; the dev box's `docker/compose.cursor-dev.yaml` in Sam2Trainer defaults
-   it to `host.docker.internal:40448`). Point it at another model first: once the port is freed, the next new row
-   takes it and that setting silently reaches different weights.
+   it to `host.docker.internal:40448`). Point it at another model first: once the row is gone that setting fails to
+   connect. The port is never given to a later row, so it cannot reach different weights.
 4. **Tell annotators** which service to pick instead, under **Annotation > Select Segmentation Service…**
    ([Tell users about a change](tell-users-about-a-change.md)).
 
@@ -124,6 +140,16 @@ The line about `viking-certs` says "the new name" even when a name was only take
 
    The list it prints no longer has the name and ends with `removed: segmentation-v7`. Compose prints `Removed`
    (orphan) for the container and `Running` for the others: no other model restarts.
+
+   If it stops with `Changing the certificate names (v7.segmentation.<domain>) restarts viking-certs, ...`, it has
+   written nothing. Inside the window from [Before you start](#retire-model-before), step 2, run it with `-Force`.
+   `stack.ps1` keeps a trailing `-Force` for itself, so pass it after `--` from PowerShell
+   ([When the certificate names change](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md#models-json-certificate)):
+
+   % check: skip the -- -Force form is a PowerShell argument-passing detail, rehearsed on a scratch layout
+   ```bash
+   pwsh -NoProfile -Command 'stack.ps1 viking-segmentation model -Remove v7 -- -Force'
+   ```
 3. Check the name is out of both files:
 
    ```bash
@@ -171,7 +197,8 @@ If you only want different weights under the same name, don't rename: run `model
 1. Make sure the new name has a DNS record and is on the certificate
    ([Route a segmentation model from a compute host to the web host's proxy](route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md),
    Before you start). Adding a name that no wildcard covers issues a new certificate, with the same sign-out as in
-   [Before you start](#retire-model-before), step 2.
+   [Before you start](#retire-model-before), step 2: the next step then stops and asks for `-Force`, as in step 2 of
+   [Retire a row](#retire-model-steps).
 2. Add the new row with the same weights:
 
    ```bash
@@ -216,8 +243,10 @@ If you only want different weights under the same name, don't rename: run `model
 | What you see | Cause | Fix |
 |---|---|---|
 | `'v7' is not in /srv/docker/Run/viking-segmentation/models.json.` | The row was already removed, or the prefix is misspelled (prefixes are lower case). | `cat models.json`. |
-| An annotator gets `Segment failed: Status(StatusCode="Unavailable", Detail="failed to connect to all addresses"...)` after the retirement | Their Viking still uses the retired address (saved last-used address, or a link or launch code). | They pick another service under **Annotation > Select Segmentation Service…** ([Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md#request-path-failures)). |
-| The gallery or another tool proposes outlines from a different model | It names the retired row's host port, which a newer row now has. | Point it at the model's name or the new row's port ([Before you start](#retire-model-before), step 3). |
-| Everyone was signed out right after `model -Remove` | `SEGMENTATION_CERT_NAMES_DIR` is set, the name was on the certificate by itself, and `stack.ps1` restarted `viking-certs`. | Nothing to undo; push the certificate to the other hosts and [tell users](tell-users-about-a-change.md). Next time, step 2 of [Before you start](#retire-model-before). |
+| An annotator gets `Segment failed: Status(StatusCode="Unavailable", Detail="failed to connect to all addresses"...)` after the retirement. Fixed in the next Viking build (Net4.8 90c399c15), which reads `Segment failed: the segmentation service v7.segmentation.<domain> didn't answer; ask the operator to check the proxy route for v7.segmentation.<domain>` | Their Viking still uses the retired address (saved last-used address, or a link or launch code). | They pick another service under **Annotation > Select Segmentation Service…** ([Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md#request-path-failures)). In the next build the picker shows the old address as `not listed by Identity (retired?)`. |
+| The gallery or another tool stops getting outlines after the retirement | It names the retired row's host port, which nothing listens on now. | Point it at another model's name or port ([Before you start](#retire-model-before), step 3). |
+| `model -Remove` stops with `Changing the certificate names (<name>) restarts viking-certs, ... Run again with -Force to go ahead, ...` | The name is on the certificate by itself (no wildcard in `TLS_HOSTNAMES`) and `TLS_MODE` is not `manual`. Nothing was written. | In a window: step 2 with `-- -Force`. Or list `*.segmentation.<domain>` in `TLS_HOSTNAMES` first. |
+| `-Force` was given but it still stops with the same message | `-Force` came after the `model` arguments, so `stack.ps1` kept it. | Pass it after `--` from PowerShell (step 2). |
+| Everyone was signed out right after `model -Remove ... -- -Force` | The expected effect: `stack.ps1` restarted `viking-certs`, which issued a certificate with a new key. | Push the certificate to the other hosts and [tell users](tell-users-about-a-change.md). |
 | `model -Remove` stops with `Row '<prefix>' is published, but neither SEGMENTATION_UPSTREAM_HOST nor VIKING_COMPUTE_HOST ...` | The script checks every remaining row, not only the one you remove. | Fix that row first ([How models.json becomes ...](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md#models-json-checks)). |
 | The removed model's container is still running | `model -Remove` ran with a `-Service` filter or failed before `up`. | `stack.ps1 viking-segmentation up`: `--remove-orphans` removes it. |

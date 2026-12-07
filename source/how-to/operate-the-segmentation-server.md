@@ -68,6 +68,9 @@ All of them run the same image and share the GPU. Weights and their `<stem>.mode
    stack.ps1 viking-segmentation exec -Service segmentation-server -Target compute -- python3 -m segmentation_server.healthcheck
    ```
 
+To see which model a host name reaches through the proxy, and which model proposed a given outline:
+[Check which model answered an outline](check-which-model-answered-an-outline.md).
+
 ## Check the GPU
 
 1. On the host, `stack.ps1 doctor -Target compute` prints `[OK  ] GPU: <name>, <driver>` and
@@ -101,6 +104,14 @@ You need the exported weights `<name>.pt` and their `<name>.model.json`
    The script checks the weights file, writes `models.json` and `compose.generated.yaml`, starts the container,
    and lists every server with `*` beside the ones it started. It warns, without stopping, when the certificate
    does not cover the new name.
+
+   With `SEGMENTATION_CERT_NAMES_DIR` set, `TLS_MODE` `letsencrypt` or `acme-eab`, and no `*.segmentation.<domain>`
+   in `TLS_HOSTNAMES`, it instead **stops before writing anything**:
+   `Changing the certificate names (v7.segmentation.<domain>) restarts viking-certs, which re-issues the certificate with a new key now: ... Run again with -Force to go ahead, or list *.segmentation.<domain> in TLS_HOSTNAMES so model names need no new certificate.`
+   The re-issue may sign users out. List the wildcard, or go ahead with `-Force` in a
+   [maintenance window](plan-a-maintenance-window.md), passed after `--` because `stack.ps1` keeps a trailing
+   `-Force` for itself
+   ([When the certificate names change](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md#models-json-certificate)).
 3. A new name needs a DNS record (`*.segmentation.<domain>` covers every prefix) and a certificate that covers it.
    When the proxy runs on another host, copy the proxy map it reports there as described in
    [Segmentation deployment](../reference/viking/server/deployment/segmentation.rst), then:
@@ -166,6 +177,8 @@ network share: the results store is SQLite.
 | The server refuses to start, naming an encoding | The manifest names a prompt encoding this image does not implement. | Update the image ([Deploy and update stacks](deploy-and-update-stacks.md)), or serve another model. |
 | `Model file not found: <path>` (from `model`) | Wrong path, or the file is not in the models folder. | Paths are relative to the models folder: `v7/v7.3.pt`. |
 | `'<prefix>' is not in .../models.json. Give a weights file: model <prefix> <file.pt>` (from `model`) | A new prefix without weights. | Add the file name. |
-| `Rows '<a>' and '<b>' both use port <n>.` (from `model`) | Two rows share a port. | Edit `models.json` or drop `port` from one row. |
+| `Rows '<a>' and '<b>' both use port <n>.` (from `model`) | Two rows share a port. | Edit `models.json`: give one row a port above `lastPort`. |
+| `Row '<prefix>' is published but has no port. ...` (from `model`) | A `published` row written by hand without `port`. | Give it a port above `lastPort` in `models.json`. |
+| `Changing the certificate names (<name>) restarts viking-certs, ... Run again with -Force to go ahead, ...` (from `model`) | The new or removed name is not under a wildcard and the certificate would be issued again. Nothing was written. | Step 2 of [Add a model](#add-a-model). |
 | `<prefix>.segmentation.<domain>` fails, the default model works | Proxy map or certificate. | [Troubleshoot the server hosts](troubleshoot-server-hosts.md), **Proxied names**. |
 | Viking does not list the new model | No Segmentation Service in Identity, no assigned context, or no **User** grant. | Step 5 of [Add a model](#add-a-model). |

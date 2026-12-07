@@ -1,7 +1,8 @@
 ---
 page-kind: explanation
 sources:
-  - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (9c65f60: the row fields, validation messages, port from 40445, network default backend/published, the four files it writes, the certificate check, STACK_ACTION_RESULT services/removed/restartStacks, -DryRun)"
+  - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (5d44ec8: the row fields, validation messages, a new row's port above lastPort from 40445, a published row without a port refused, network default backend/published, the four files it writes, the certificate check, a certificate re-issue refused without -Force, STACK_ACTION_RESULT services/removed/restartStacks, -DryRun)"
+  - "connectomes-deploy:stack.ps1 (fab1e2f: model -DryRun creates nothing, the backend network included; stack.ps1's own -Force switch, so a -Force after `model` arguments never reaches the model script)"
   - "Sam2Trainer:SegmentationServer/docker-compose.yml (segmentation-init, segmentation-server published on 40443 and 127.0.0.1:40444, the segmentation-model template with profiles [template])"
   - "Sam2Trainer:deploy/stacks.psd1 (viking-segmentation: ComposeFiles, ModelScript, ModelsExample, Profiles @())"
   - "Sam2Trainer:deploy/examples/example.viking-segmentation.run.env (SEGMENTATION_UPSTREAM_HOST, SEGMENTATION_PROXY_MAP_DIR, SEGMENTATION_CERT_NAMES_DIR)"
@@ -9,6 +10,7 @@ sources:
   - "connectomes-deploy:lib/StackLib.ps1 (Get-StackComposeBaseArgs: compose.generated.yaml merged after the overlays; Get-StackEnvironment: STACK_RUN_DIR, STACK_DATA_DIR)"
   - "Viking:Servers/proxy/docker-compose.yml, Servers/proxy/templates/stream.conf.template (6e3f42e38: models.d/*.map included in the SNI map; VIKING_UPSTREAM_SEGMENTATION default)"
   - "Rehearsal 2026-12-07 on the dev box, read-only for every live stack: a scratch layout (-Root) naming the real Viking and Sam2Trainer registries and a throwaway network. `stack.ps1 viking-segmentation model v7 v7/v7.3.pt -DryRun -Root` (it still created the network); rebuild-and-start.ps1 run with STACK_RUN_DIR and STACK_DATA_DIR on the scratch folders (models.json, compose.generated.yaml, the map and names files read back); a hand-added published row without a port; `config` and the merged `docker compose config` of viking-segmentation and viking-proxy. No container was started from the real stacks; the throwaway network was removed."
+  - "Rehearsal 2026-12-07 (later) at Sam2Trainer 5d44ec8: rebuild-and-start.ps1 on scratch folders with SEGMENTATION_CERT_NAMES_DIR set, TLS_MODE letsencrypt and manual, TLS_HOSTNAMES with and without *.segmentation.example.org: add and -Remove with and without -Force, -DryRun; every message above read back; lastPort 40448 after rows were added and removed. stack.ps1's parameter binding tested with a stub of its param block (a trailing -Force binds to stack.ps1; `-- -Force` from pwsh -Command reaches the script). No container was started."
 ---
 
 # How models.json becomes compose.generated.yaml and the segmentation servers
@@ -136,10 +138,11 @@ Two things follow:
 - **A row without `network` follows `host.env`.** Adding or removing `VIKING_BACKEND_NETWORK` changes every such row
   from `backend` to `published` or back at the next `model`, and with it every line of the map. The containers and
   the map change together only when you run `model` for every row and then restart the proxy.
-- **`port` is kept for every row.** `model` gives a new row the next free port from 40445 even when it is a
-  `backend` row; it is used only when the row is `published`. A row you add to `models.json` by hand gets no port:
-  as `published` it is written as `"0:443"` and `<host>:0;` (a random host port and a map line that never answers).
-  Add rows with `model`, or give a hand-written row a `port`.
+- **`port` is kept for every row, and never reused.** `model` gives a new row a port one above the highest any row
+  has had, from 40445, even when it is a `backend` row; it is used only when the row is `published`. The highest is
+  kept as `lastPort` in `models.json`, so a removed row's port is never handed to other weights: anything that still
+  names it fails instead of reaching another model. A `published` row you add by hand without a `port` is refused
+  ([below](#models-json-checks)); give it one above `lastPort`.
 
 (models-json-run)=
 
@@ -153,16 +156,40 @@ The script returns the services to start; `stack.ps1` then runs `docker compose 
 | `model <prefix>` | That row | Recreates it with the stored weights. |
 | `model` | Every row | Recreates every model container: each model stops for its restart. |
 | `model -Remove <prefix>` | None | Runs `up` for the whole stack without `--force-recreate`; `--remove-orphans` removes the deleted row's container, and the others say `Running`. |
-| `model ... -DryRun` | None | Prints the generated file; writes and starts nothing. It still creates the backend network if it is missing. |
+| `model ... -DryRun` | None | Prints the generated file and any certificate warning; writes, creates and starts nothing. |
 
 The default server and `segmentation-init` come along with every `up`; compose leaves them `Running` when nothing
 in them changed. Other actions (`up`, `restart`, `config`, `logs`) read the generated file as it is: a row you add
 to `models.json` by hand runs only after `model`.
 
 After `up`, `stack.ps1` warns when other model containers still run an older build of the image
-(`<stack>: <services> still run an older build of their image. ...`). When the script changed the certificate names
-in a `names.d` folder on this host and `TLS_MODE` is not `manual`, it also restarts `viking-certs`, so the new name
-is requested at once; with `TLS_MODE=manual` the certificate must already cover the name.
+(`<stack>: <services> still run an older build of their image. ...`).
+
+(models-json-certificate)=
+
+### When the certificate names change
+
+With `SEGMENTATION_CERT_NAMES_DIR` set, the script compares the names it is about to write with the ones in
+`names.d`. What happens depends on `TLS_MODE` and `TLS_HOSTNAMES`:
+
+| Case | What the script does | It prints |
+|---|---|---|
+| Every added or removed name is under a `*.<parent>` wildcard in `TLS_HOSTNAMES` | Writes the names; the certificate stays as it is. | `... The changed names are under a wildcard in TLS_HOSTNAMES, so the certificate stays as it is.` |
+| `TLS_MODE` is `letsencrypt` or `acme-eab` and a name is not under a wildcard | **Stops before writing anything**, because the re-issue uses a new key and may sign users out. With `-Force` it writes the names and `stack.ps1` restarts `viking-certs`. | Without `-Force`: `Changing the certificate names (<name>) restarts viking-certs, which re-issues the certificate with a new key now: ... Run again with -Force to go ahead, or list *.segmentation.<domain> in TLS_HOSTNAMES so model names need no new certificate.` With `-Force`: `viking-certs will be restarted to re-issue the certificate with the new name now.` (after `-Remove`: `without the removed name now.`) |
+| `TLS_MODE=manual` | Writes the names; restarts nothing. | Adding: `TLS_MODE is manual, so the certificate comes from you: it must cover the new name.` Removing: `TLS_MODE is manual: the certificate may keep the removed name until you next replace it.` |
+| `-DryRun` | Writes nothing; the re-issue case is only a warning. | `WARNING: Changing the certificate names (<name>) restarts viking-certs, ...` |
+
+`-Force` belongs to the model script, but `stack.ps1` has a `-Force` switch of its own and keeps it:
+`stack.ps1 viking-segmentation model v8 v8/v8.0.pt -Force` still stops with the message above. Pass it after `--`
+from PowerShell, where `stack.ps1` hands everything after `--` to the script:
+
+% check: skip the -- -Force form is a PowerShell argument-passing detail, rehearsed on a scratch layout
+```bash
+pwsh -NoProfile -Command 'stack.ps1 viking-segmentation model v8 v8/v8.0.pt -- -Force'
+```
+
+Listing `*.segmentation.<domain>` in `TLS_HOSTNAMES` avoids the question for every later model
+([Add a name to the shared certificate](../how-to/add-a-name-to-the-shared-certificate.md)).
 
 (models-json-checks)=
 
@@ -180,6 +207,8 @@ The script checks every row, not only the one you name, before it writes anythin
 | `Row '<prefix>': network backend needs VIKING_BACKEND_NETWORK in host.env (the Docker network viking-proxy shares).` | A row says `backend` on a host without the network. |
 | `Row '<prefix>' is published, but neither SEGMENTATION_UPSTREAM_HOST nor VIKING_COMPUTE_HOST says where viking-proxy reaches this host. ...` | A `published` row with nowhere to point the proxy. Before Sam2Trainer 9c65f60 the line said `localhost` instead. |
 | `Row '<prefix>': network macvlan needs 'mac' (the DHCP reservation).` (also `'ip'`, or `SEGMENTATION_LAN_PARENT` and the others in the run env) | A `macvlan` row without its address. |
+| `Row '<prefix>' is published but has no port. Give it a free host port in models.json (each row its own).` | A `published` row written by hand without `port`. |
+| `Changing the certificate names (<name>) restarts viking-certs, which re-issues the certificate with a new key now: ...` | A name not under a wildcard would change the certificate ([When the certificate names change](#models-json-certificate)). |
 
 A certificate that doesn't cover a selected row's name is only a warning
 (`The certificate in <folder> does not cover <name>. ...`): the server waits for valid files and Viking's requests to

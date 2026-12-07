@@ -26,6 +26,8 @@ is on [Run the servers](operator-servers.md).
 - [Nornir build messages](../reference/nornir-build-messages.md): what each log message means.
 - [Add newly captured sections to a volume](../how-to/add-newly-captured-sections-to-a-volume.md): import, build
   and register them, and find which sections moved.
+- [Export the registered sections as an image stack](../how-to/export-the-registered-sections-as-an-image-stack.md):
+  aligned images finer than downsample 32, for Fiji and figures.
 
 ## When a section is bad
 
@@ -61,6 +63,8 @@ is on [Run the servers](operator-servers.md).
 
 ## Find the bad pair
 
+- [Read the volume report for registration faults](../how-to/read-the-volume-report-for-registration-faults.md): the
+  registered column across the series, what each fault looks like, and which page fixes it.
 - [Find bad section pairs](../how-to/find-bad-section-pairs.md): scores, overlays and the volume report.
 - [Score every pair with ScoreStosGroupQuality](../how-to/score-every-pair-with-scorestosgroupquality.md): rank the pairs
   of a group by ZNCC, and read the scores.
