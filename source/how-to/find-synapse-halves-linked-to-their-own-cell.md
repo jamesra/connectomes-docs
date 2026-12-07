@@ -29,7 +29,7 @@ The script follows each half's parent, the parent's parent and so on to the top,
 | Shape | Example | Can Viking make it? |
 | --- | --- | --- |
 | `same parent` | A presynaptic half and a postsynaptic half, both children of one cell | Yes: Viking always lets two children of one parent link. |
-| `parents in one chain` | A half on the cell, linked to a half that sits under another of the cell's child structures | No: Viking refuses a link to anything in a half's own parent chain. |
+| `parents in one chain` | A half on the cell, linked to a half that sits under another of the cell's child structures | No: Viking refuses a link to anything in a half's own {term}`parent chain`. |
 | `linked to its own parent` | A half linked to the cell it sits under, or to the structure it sits under | No, for the same reason. |
 
 The last two still reach the database: **Change Parent...** checks the new parent's type, not the half's links, and

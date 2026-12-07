@@ -36,7 +36,7 @@ transforms.
 Everything is written into the volume folder and listed in {term}`VolumeData.xml` files at each level (volume,
 {term}`block`, section, {term}`channel`, {term}`filter`):
 
-- **Tiles** in filters: `Quantized` (crushed imports) or `Raw8` (legacy imports), and `Leveled` (contrast set).
+- **Tiles** in filters: `Quantized` ({term}`crushed` imports) or `Raw8` (legacy imports), and `Leveled` (contrast set).
 - **Mosaic transforms** (`.mosaic`), one per stage of placement: `Stage` (where the microscope put each tile),
   `Prune` (featureless tiles removed), then the translated and grid-refined layouts.
 - **Assembled images** of each section at several {term}`downsample` levels, with masks of where tissue is.

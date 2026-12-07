@@ -109,7 +109,7 @@ If the service is gone everywhere:
 3. **DNS.** In `letsencrypt` mode, every name on the certificate must still point at the proxy at each renewal, or
    the renewal fails for all names. Ask IT to delete the record only after step 2 took the name off and a renewal
    succeeded ([Read viking-certs' renew log](read-viking-certs-renew-log.md)).
-4. **Identity.** Remove the stack's shared client secret (`VIKING_<CLIENT>_CLIENT_SECRET`) from this host's
+4. **Identity.** Remove the stack's {term}`shared client secret` (`VIKING_<CLIENT>_CLIENT_SECRET`) from this host's
    `Run/_host/secrets/secrets.env` in an editor. The client or API resource in Identity stays until whoever runs
    Identity removes it there.
 

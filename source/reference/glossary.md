@@ -143,6 +143,13 @@ mapped section
 
   Also called: fixed and moving image (general image registration, ITK, elastix); target and source.
 
+crushed
+Quantized
+  How Nornir's import stores tiles deeper than 8 bits: each pixel becomes an 8-bit code, its count divided by a
+  step of a few times the section's measured detector noise, kept in the `Quantized` {term}`filter`. A step is small
+  next to the contrast of a membrane or a vesicle, so tracing loses nothing visible. See
+  [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md).
+
 damaged section
   A section listed in its {term}`block`'s `NonStosSectionNumbers`: it is still registered to a neighbour, but no
   other section is registered to it, so the registration chain steps over it. See
@@ -472,6 +479,25 @@ OData
 
   Also called: REST API, query endpoint.
 
+parent chain
+  A structure's parent, that parent's parent, and so on up to the cell. Viking refuses a {term}`structure link`
+  between two structures in one parent chain, such as a synapse half and its own cell. See
+  [Find synapse halves linked to their own cell](../how-to/find-synapse-halves-linked-to-their-own-cell.md).
+
+  Also called: ancestors.
+
+parent type
+type tree
+  The {term}`structure type` that a type's structures belong under, set per type in Viking's Structure Type
+  Management window (**F7**). A child may go under a structure of its parent type or of any type above it; a type
+  with no parent type is not a child. The parent types together form the volume's type tree. See
+  [Child structures](../explanation/annotation-conventions.md#child-structures).
+
+pen loop
+  A closed stroke drawn round a profile in Viking's Pen Mode, ending across its own start; it becomes an outline of
+  the type you then pick. See
+  [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md).
+
 Questionable
   A {term}`tag` on one {term}`location` (**Shift+Q**) that says its tracer placed it as a best guess: a doubtful link,
   a possible merge with a neighbour. It changes no export or count; the guess counts as a fact until someone settles
@@ -553,6 +579,41 @@ stratified permutation test
 
   Also called: restricted or blocked permutation test.
 
+permutation test
+  A test that shuffles the group labels (or one variable) over the cells many times and asks how often the shuffled
+  data give a difference at least as large as the real one; that share is the p value. It assumes no distribution.
+  See [Compare ON and OFF bipolar classes on the reciprocal share](../how-to/compare-on-and-off-bipolar-classes-on-the-reciprocal-share.md).
+
+  Also called: randomization test.
+
+bootstrap interval
+percentile bootstrap
+  A confidence interval made by resampling: draw as many cells as the sample holds, with replacement, compute the
+  value, repeat thousands of times, and take the 2.5th to 97.5th percentile of the results. Whole cells are drawn,
+  never single synapses. See
+  [Put a confidence interval on a per-band median](../how-to/put-a-confidence-interval-on-a-per-band-median.md).
+
+  Also called: bootstrap confidence interval.
+
+sign test
+  A paired test that counts only on which side each cell's difference falls (for example, how many cells have one
+  group deeper than the other) and asks whether that split could come from a fair coin. See
+  [Compare where AII cells get bipolar input with where they couple](../how-to/compare-where-aii-cells-get-bipolar-input-with-where-they-couple.md).
+
+statistical power
+  The share of studies of a given size that would find a true difference of a given size at p < 0.05. With low power
+  a "no significant difference" says little. See
+  [Estimate how many cells you need to compare two classes](../how-to/estimate-how-many-cells-you-need-to-compare-two-classes.md).
+
+  Also called: power.
+
+inclusion rule
+  The rule that decides which cells enter an analysis, such as "at least 50 % of the halves linked". Choose it before
+  looking at the result, from evidence other than the quantity measured, and report how many cells it kept. See
+  [Measure linking completeness per class](../how-to/measure-linking-completeness-per-class-before-a-partner-analysis.md).
+
+  Also called: inclusion criterion, cut.
+
 coupling density
   Linked {term}`gap junction`s per µm of a cell's traced cable, with the cell as the sample. See
   [Compute gap-junction coupling density per µm of cable](../how-to/compute-gap-junction-coupling-density-per-um-of-cable-matched-on-extent.md).
@@ -632,6 +693,11 @@ Unknown structure
 
   Also called: unclassified contact; uncertain synapse.
 
+untraced section
+  A section whose images are good but where nobody has traced yet, so every cell passing through skips it. Unlike a
+  {term}`damaged section`, skipping it is a gap in the data: a branch, synapse or gap junction there is never seen.
+  See [List a volume's untraced sections](../how-to/list-a-volumes-untraced-sections.md).
+
 VikingXML
   The file Viking opens to load a volume (`Volume.VikingXML` by default). It lists each section's channels, pyramid
   levels, tilesets and transforms, and the slice-to-slice transforms. `CreateVikingXML` writes it. See
@@ -644,6 +710,13 @@ VikingXML
 ## Segmentation (SAM2)
 
 ```{glossary}
+AutoPoly
+Auto Polygonize
+  Viking's switch (status bar **AutoPoly**, or **Annotation > Auto Polygonize Circles**) that sends each cell circle
+  in view to the {term}`segmentation service` and shows the outline it returns as a {term}`proposal`. Circles of
+  child structures, and circles smaller than **Auto Polygonize Min Size**, get none. See
+  [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md).
+
 core recall
   The share of a cell's interior (10 pixels or more inside the traced edge) that SAM2's proposal covers. The goal is
   97.5 % or more. See {ref}`What accuracy to expect <what-accuracy-to-expect>`.
@@ -670,6 +743,13 @@ prompt
   What you give {term}`SAM2` to say which object you mean: clicks inside or outside it, a box, or a rough mask. In
   Viking a circle, painted strokes or a polygon becomes the prompt. See
   [How automatic segmentation works](../explanation/automatic-segmentation.md).
+
+proposal
+  An outline {term}`SAM2` returns for a {term}`prompt`, drawn over the circle in the cell's colour. Nothing is saved
+  until you accept it; then it is saved as the cell's outline on that section. See
+  [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md).
+
+  Also called: suggested outline, predicted mask.
 
 segmentation service
   One segmentation server running one {term}`SAM2` model, which Viking sends circles and paint to for proposed
@@ -717,6 +797,16 @@ compose profile
   same as a cell {term}`profile`. See
   [Turn a compose profile on or off safely](../how-to/turn-a-compose-profile-on-or-off-safely.md).
 
+compose project
+  Docker Compose's name (`-p`) for the containers and networks one compose command starts and later stops together.
+  `stack.ps1` uses the {term}`stack` key as the name, unless the stack registry sets another; `docker compose ls`
+  lists them. See
+  [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
+
+compute host
+  The Linux GPU server that runs `nornir-build`, the build dashboard and the segmentation servers. See
+  [Ports and remote access](ports-and-remote-access.md).
+
 correction set
 section-correction map
   For one volume and one {term}`StosGroup`, how far points still sit from the consensus of the neighbouring sections
@@ -763,6 +853,17 @@ Export Portal
   and calls that volume's own Export service (`/<volume>/Export`). It holds no data or settings. See
   [Deploy and check the Export Portal](../how-to/deploy-and-check-the-export-portal.md).
 
+grants database
+  The database where Identity (Duende IdentityServer) keeps its stored grants, such as refresh tokens, and its
+  automatically created signing keys, protected with the {term}`key ring`. It is useless without that key ring, so
+  back up both from the same time. See
+  [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md).
+
+host secrets file
+  `Run/_host/secrets/secrets.env` under the {term}`layout root`: the secrets every {term}`stack` on that host reads,
+  such as each {term}`shared client secret`. It is read after `host.env` and before each stack's {term}`run env`, so
+  a key in a run env, even an empty one, hides it. See [Host layout](host-layout.md).
+
 IIS services
   The services that still run on Windows IIS rather than Docker: OData, Export and the WCF annotation server. All
   volumes run one shared copy of each. See
@@ -770,11 +871,34 @@ IIS services
 
   Also called: legacy services, `viking-iis`.
 
+introspection
+  How a service checks a reference access token, which it cannot read itself: it sends the token to Identity's
+  introspection endpoint (`/connect/introspect`), signing the request with its own id and secret, and Identity says
+  whether it is valid and for whom. See
+  [Register or replace the gRPC annotation service's introspection client](../how-to/register-or-replace-the-grpc-annotation-introspection-client.md).
+
+issuer
+  The Identity sign-in server that issues the tokens. Every token names its issuer's address, and each service
+  accepts only tokens from the issuer it is set to (`VIKING_IDENTITY_URL` for the gRPC annotation services). See
+  [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md).
+
+  Also called: authority, token issuer (OpenID Connect).
+
+keep period
+  How long a retired {term}`stack`'s image and files stay on the host as the quick way back: 14 days after it
+  stopped, or until its replacement has run that long without a roll-back. See
+  [Retire a stack from a host](../how-to/retire-a-stack-from-a-host.md).
+
 key ring
   The folder of ASP.NET Core data-protection keys that Identity's sign-in server and management site share. It
   protects sign-in cookies, email links and Identity's stored signing keys and grants, and is itself encrypted with
   Identity's TLS certificate. See
   [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md).
+
+layout root
+  The one folder on each server host that holds every stack's settings, secrets, data, certificates and logs
+  (`Run/`, `Data/`, `Certs/`, `Logs/`, ...): `/srv/docker` on Ubuntu, `D:\Docker` on Windows, set by
+  `NORNIR_DOCKER_USER_ROOT`. See [Host layout](host-layout.md).
 
 image tag
 SHA tag
@@ -809,6 +933,17 @@ recovery model
   which allows point-in-time restore. See
   [Back up the annotation transaction log and set a schedule](../how-to/back-up-the-annotation-transaction-log.md).
 
+restart policy
+  Docker's per-container rule for starting a container again after it stops or the host reboots: `no`,
+  `on-failure`, `unless-stopped` or `always`. A container with `unless-stopped` or `always` comes back after every
+  reboot, even one no {term}`stack` manages. See
+  [Find containers a host runs outside its stacks](../how-to/find-containers-a-host-runs-outside-its-stacks.md).
+
+run env
+  A stack's own settings file, `Run/<stack>/<stack>.run.env` under the {term}`layout root`. It is read after the
+  host's `host.env` and {term}`host secrets file`, so a key here wins over theirs. See
+  [Host layout](host-layout.md).
+
 scratch layout
   A private throwaway folder with a copy of a host's `Run/` settings, given to `stack.ps1` with `-Root`, so a
   settings change can be checked with `config` and `doctor` before the live stack reads it. See
@@ -820,6 +955,17 @@ service account
   The domain account the IIS {term}`application pool`s run as (their {term}`application pool identity`) where a
   volume's database is on another machine. If it is locked or expired, every pool on it stops at its next restart.
   See [A service account is locked or expired](../how-to/recover-a-locked-or-expired-service-account.md).
+
+shared client secret
+  A `VIKING_<CLIENT>_CLIENT_SECRET` value that Identity and one client service (such as section correction,
+  segmentation or a gallery) must both hold, with the same value, often on different hosts. It lives in each host's
+  {term}`host secrets file`; `stack.ps1 secrets copy` moves it between hosts. See
+  [Rotate a secret or client secret](../how-to/rotate-a-secret.md).
+
+stack
+  One unit that `stack.ps1` starts, stops and updates: a {term}`compose project` or a launcher script, named by its
+  stack key (such as `viking-identity` or `nornir-build`), with its own `Run/<stack>/` folder. See
+  [stack.ps1 commands](stack-commands.md).
 
 submodule pointer
   The commit of a submodule's repository that the parent repository records. After you commit inside a submodule,
@@ -843,12 +989,24 @@ TLS passthrough
 
   Also called: SNI passthrough, SSL passthrough.
 
+upstream
+  A server the web host's proxy forwards connections to, chosen by the host name in each connection; set by the
+  `VIKING_UPSTREAM_*` keys and the segmentation models' map lines. A name in no map line goes to the
+  {term}`default upstream`. See
+  [Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md).
+
+  Also called: backend, upstream server (nginx).
+
 VikingAU
   Viking's command-line tool for bulk annotation maintenance, such as recomputing the stored volume positions
   (`update-positions`) after a registration improves, or moving a section's annotations to a rebuilt mosaic
   (`remap-to-tiles`, `remap-from-tiles`). Every verb and option:
   [VikingAU commands and options](vikingau-commands-and-options.md). Why the stored positions need refreshing:
   [Annotation data model](../explanation/annotation-data-model.md).
+
+web host
+  The Linux server that runs `viking-proxy`, the one public entry on port 443, and the Viking services behind it,
+  such as Identity. See [Ports and remote access](ports-and-remote-access.md).
 ```
 
 ## The retina
@@ -913,6 +1071,14 @@ stratification profile
 General anatomy of the central nervous system, as the tracing pages use it.
 
 ```{glossary}
+AII amacrine cell
+  A narrow-field, glycinergic {term}`amacrine cell` of the rod pathway: it receives the {term}`rod bipolar cell`s'
+  ribbons and passes their signal on, by gap junctions with ON {term}`cone bipolar cell`s and by synapses from its
+  {term}`lobular appendage`s onto OFF ones. See [Webvision](https://www.webvision.pitt.edu/) and
+  [Count rod bipolar to AII convergence and divergence](../how-to/count-rod-bipolar-to-aii-convergence-and-divergence-per-aii-cell-matched-on-extent.md).
+
+  Also called: AII, A2 amacrine cell; `GAC Aii` (an RC1 label).
+
 amacrine cell
   An interneuron of the inner retina, with its soma at the inner edge of the {term}`INL` (or displaced to the
   {term}`GCL`) and processes in the {term}`IPL`. Most have no axon: the same processes receive and release, mostly
@@ -924,6 +1090,11 @@ annular gap junction
   [Tell an annular gap junction from a gap junction at the membrane](../how-to/tell-an-annular-gap-junction-from-a-gap-junction-at-the-membrane.md).
 
   Also called: internalised gap junction, connexosome.
+
+arboreal dendrite
+  The fine, branching processes of an {term}`AII amacrine cell` in the inner (ON) part of the {term}`IPL`, where it
+  receives rod bipolar ribbons and makes gap junctions with ON cone bipolar cells. See
+  [Compare where AII cells get bipolar input with where they couple](../how-to/compare-where-aii-cells-get-bipolar-input-with-where-they-couple.md).
 
 autapse
   A chemical synapse from a cell onto itself. In Viking it shows as a link whose presynaptic and postsynaptic halves
@@ -974,6 +1145,16 @@ coated vesicle
   A round vesicle, larger than a {term}`synaptic vesicle`, with a fuzzy grey coat on the outside of its membrane; it
   forms from a coated pit when a cell takes membrane back in. An organelle, never a release site. See
   [Tell a coated vesicle or endosome from a synaptic vesicle near the membrane](../how-to/tell-a-coated-vesicle-or-endosome-from-a-synaptic-vesicle-near-the-membrane.md).
+
+cone bipolar cell
+ON cone bipolar cell
+OFF cone bipolar cell
+  A {term}`bipolar cell` that collects from cones. ON cells are excited by light and end in the inner part of the
+  {term}`IPL` (sublamina b); OFF cells are excited by dark and end in the outer part (sublamina a). See
+  [Webvision](https://www.webvision.pitt.edu/) and
+  [Recognise and trace a bipolar cell to its axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md).
+
+  Also called: CBC. In RC1, for example, ON labels begin `CBb` and OFF labels `CBa`.
 
 dense-core vesicle
   A vesicle with a dark, solid core, larger than the clear synaptic vesicles, that carries peptides or other
@@ -1052,6 +1233,13 @@ lateral element
 
   Also called: lateral process.
 
+lobular appendage
+  A large swelling on an {term}`AII amacrine cell`'s processes in the outer (OFF) part of the {term}`IPL`, where it
+  makes glycinergic synapses onto OFF cone bipolar cell terminals and receives some of their ribbons. See
+  [Tell an amacrine varicosity from a bipolar cell terminal in the IPL](../how-to/tell-an-amacrine-varicosity-from-a-bipolar-cell-terminal-in-the-ipl.md).
+
+  Also called: lobule.
+
 microglia
   The resident immune cells of the central nervous system: small cells with a dark nucleus and thin, branching
   processes. See [Recognise microglia](../how-to/recognise-microglia-and-trace-their-processes.md).
@@ -1129,6 +1317,14 @@ reciprocal synapse
 release site
   One ribbon's active zone. It may be drawn as more than one presynaptic half; each analysis page says how it merges
   them ([Count ribbon synapse partners](../how-to/count-ribbon-synapse-partners-dyads-and-triads-per-class.md)).
+
+rod bipolar cell
+  The ON {term}`bipolar cell` that collects from rods. Its {term}`axon terminal` lies deepest in the {term}`IPL`,
+  near the {term}`GCL`, and its ribbons contact amacrine cells, mainly {term}`AII amacrine cell`s, not ganglion
+  cells. See [Webvision](https://www.webvision.pitt.edu/) and
+  [Count rod bipolar to AII convergence and divergence](../how-to/count-rod-bipolar-to-aii-convergence-and-divergence-per-aii-cell-matched-on-extent.md).
+
+  Also called: RBC; `RodBC` in RC1 labels.
 
 self gap junction
   A gap junction between two branches of the same cell. Both halves have the same parent; a coupling analysis counts

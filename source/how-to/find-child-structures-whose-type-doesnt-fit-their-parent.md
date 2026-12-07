@@ -15,7 +15,7 @@ sources:
 
 # Find child structures whose type doesn't fit their parent
 
-A read-only script that checks every {term}`structure` of a volume against the volume's own type tree, and lists
+A read-only script that checks every {term}`structure` of a volume against the volume's own {term}`type tree`, and lists
 those whose parent doesn't fit their type; then how to fix each one in Viking.
 
 Each {term}`structure type` on a volume has a parent type (or none), and that tree says what a structure of the type

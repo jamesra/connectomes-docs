@@ -16,7 +16,8 @@ For each RC1 AII amacrine cell (label `GAC Aii`), measure the {term}`IPL depth` 
 input from rod and cone {term}`bipolar cell`s beside the depth of its {term}`gap junction`s, and compare the two
 within each cell. No account and no Viking.
 
-The AII cell takes the rod signal from rod bipolar cells and passes it on to ON cone bipolar cells through gap
+The {term}`AII cell <AII amacrine cell>` takes the rod signal from {term}`rod bipolar cells <rod bipolar cell>` and
+passes it on to {term}`ON cone bipolar cells <ON cone bipolar cell>` through gap
 junctions. This page asks whether the signal enters and leaves the cell at the same depth.
 [Find where along the IPL depth AII–cone bipolar gap junctions sit](find-where-along-the-ipl-depth-aii-cone-bipolar-gap-junctions-sit.md)
 splits the gap junctions by bipolar class; read it for the depth of a contact and the per-cell medians, which this
@@ -100,8 +101,9 @@ And, within each AII cell that has both groups (difference: second minus first):
 | rod bipolar input | AII gap junction | 33 | 25 | 0.02 | 0.00 to 0.05 | 0.005 |
 
 1. **OFF cone bipolar input and ON cone bipolar coupling are in different halves.** In all 26 cells with both, the
-   OFF cone bipolar ribbons sit about a third of the IPL above the ON cone bipolar gap junctions: on the lobular
-   appendages in the OFF half and the arboreal dendrites in the ON half, as Marc et al. (2014) describe for RC1
+   OFF cone bipolar ribbons sit about a third of the IPL above the ON cone bipolar gap junctions: on the
+   {term}`lobular appendages <lobular appendage>` in the OFF half and the
+   {term}`arboreal dendrites <arboreal dendrite>` in the ON half, as Marc et al. (2014) describe for RC1
    (*Frontiers in Neural Circuits* 8: 104, [PMID 25237297](https://pubmed.ncbi.nlm.nih.gov/25237297/);
    [Webvision](https://www.webvision.pitt.edu/) explains the layers).
 2. **Rod bipolar input lies deeper than ON cone bipolar coupling.** In 28 of 34 cells the rod bipolar ribbons sit

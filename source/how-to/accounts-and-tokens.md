@@ -117,9 +117,9 @@ On the web host:
    ```
 
 2. Generate the optional clients you use. An empty secret means Identity does not serve that client, and a plain
-   `secrets new` generates none of them, so name each one you need. They go in the host secrets file
+   `secrets new` generates none of them, so name each one you need. They go in the {term}`host secrets file`
    `Run/_host/secrets/secrets.env`, where Identity and the stack that uses the client read the same name. Don't
-   also put them in a run env: it is read after the host secrets file, so a line there, even an empty one, hides
+   also put them in a {term}`run env`: it is read after the host secrets file, so a line there, even an empty one, hides
    the value.
 
    ```bash

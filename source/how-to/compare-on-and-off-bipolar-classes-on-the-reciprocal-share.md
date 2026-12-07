@@ -148,7 +148,8 @@ ON (CBb)             174                96              57                26
 ## 3. Compare, with cells as samples
 
 The test is the one in [Compare two cell classes statistically](compare-two-cell-classes-statistically.md): a
-permutation test on the difference in medians, bootstrap intervals and Cliff's delta. Paste:
+{term}`permutation test` on the difference in medians, {term}`bootstrap intervals <bootstrap interval>` and
+Cliff's delta. Paste:
 
 % check: run
 ```python

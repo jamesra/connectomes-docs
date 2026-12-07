@@ -318,7 +318,7 @@ near its new end may now match.
 - **Discs across sections.** Across sections every location is a disc of its radius, so an outline that is long and
   thin matches more than it covers. **one profile** uses the real outlines.
 - **Lines have no area.** Locations drawn as lines are left out of **one profile**.
-- **Gaps longer than `reach`.** A fragment separated from its cell by more untraced sections than `reach` is not
+- **Gaps longer than `reach`.** A fragment separated from its cell by more {term}`untraced sections <untraced section>` than `reach` is not
   found. Raise `reach` for a volume with runs of damaged sections; the list gets longer and slower.
 - **Only cells.** Child structures (synapse halves) on the wrong cell are a different problem:
   [Find child structures on the wrong cell](find-child-structures-on-the-wrong-cell.md).
