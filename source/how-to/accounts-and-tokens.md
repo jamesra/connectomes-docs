@@ -30,7 +30,7 @@ Do this once per installation, before the first `stack <stack> up`. Ports and fi
 ```{note}
 The working Identity is not set up this way ([Which Identity](update-the-identity-server-safely.md#which-identity));
 the `viking-identity` rows on this page set up the web host's placeholder stack. A client secret that another stack
-shares with Identity must hold the same value on the workstation.
+shares with Identity must hold the same value on the [dev box](../reference/host-layout.md#dev-box).
 ```
 
 ## Where secrets go

@@ -68,10 +68,9 @@ address count as copies of one image set.
 
 ### If the volume has an About.xml
 
-`CreateVikingXML` reads an `About.xml` in the volume folder and in each folder above it. A `host` attribute on its
-`Volume` element sets `path` to that host plus the folder below it, on every run that has no `-Host`: `TEMBuild` and
-`TEMAlign` runs too. So when an `About.xml` names the old host, change its `host` to the new one before step 2.
-That also adds a `host` attribute to the VikingXML, so Identity sees new content; step 4 handles it.
+A `host` in an `About.xml` in the volume folder or above sets `path` on every run without `-Host`, so change it to the
+new address before step 2 ([How About.xml works](../explanation/how-about-xml-works.md)); the changed `host` also
+shows in the VikingXML, which step 4 handles.
 
 ### After a later TEMAlign
 

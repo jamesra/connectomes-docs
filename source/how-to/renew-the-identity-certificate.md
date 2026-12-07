@@ -17,7 +17,7 @@ needed, and get the automatic renewal working again when it fails.
 If the certificate expires, Viking, the segmentation galleries and every service refuse to talk to Identity, so
 nobody can sign in or open a volume. It renews by itself; this page is for when it doesn't.
 
-This page is about the Identity on the workstation. The certificate of the `stack.ps1` hosts is renewed by
+This page is about the Identity on the [dev box](../reference/host-layout.md#dev-box). The certificate of the `stack.ps1` hosts is renewed by
 `viking-certs` instead ([Troubleshoot the server hosts](troubleshoot-server-hosts.md), "Certificates and DNS").
 
 ## How it renews
@@ -28,7 +28,7 @@ The container `identity-certbot-renewer` runs next to Identity in the same compo
 1. at start, and then every `CERTBOT_RENEW_INTERVAL_HOURS` (12 by default), runs `certbot renew`. Certbot renews
    only when fewer than 30 days are left;
 2. proves to Let's Encrypt that it controls the name with a DNS-01 challenge: it writes a TXT record in the
-   Cloudflare zone, using the Cloudflare API token in a `cloudflare.ini` file on the workstation. No port has to be
+   Cloudflare zone, using the Cloudflare API token in a `cloudflare.ini` file on the dev box. No port has to be
    open for this;
 3. after a renewal, runs `reload-identity.sh`: it copies the newest certificate to
    `/etc/letsencrypt/live/identity.codepharm.net/` (the path Identity loads) and restarts the Identity container,
@@ -44,12 +44,12 @@ Never rebuild `identity-certbot-renewer` from the current Viking checkout. Its i
 [Recreate the renewer](#recreate-the-renewer).
 ```
 
-Every command below runs on the workstation that hosts Identity, in PowerShell 7. The Cloudflare token is a secret:
+Every command below runs on the dev box, in PowerShell 7. The Cloudflare token is a secret:
 never print the `cloudflare.ini` file, paste it into chat or put it in a log.
 
 ## 1. Check the certificate
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 
 ```powershell
 docker exec identity-certbot-renewer certbot certificates
@@ -60,7 +60,7 @@ check tries to renew.
 
 Then check that Identity serves the same certificate:
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 
 ```powershell
 $tcp = [Net.Sockets.TcpClient]::new('identity.codepharm.net', 5001)
@@ -75,7 +75,7 @@ Troubleshooting).
 
 ## 2. Read the renewer's log
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 
 ```powershell
 docker logs --tail 100 identity-certbot-renewer
@@ -92,7 +92,7 @@ Troubleshooting table). Certbot's full log is inside the container at `/var/log/
 
 Restart the renewer. At start it copies the Cloudflare file again, repeats the start checks and runs `certbot renew`:
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 
 ```powershell
 docker restart identity-certbot-renewer
@@ -104,7 +104,7 @@ printed. This renews only if the certificate is due.
 
 To test the Cloudflare path without renewing, ask Let's Encrypt's staging server (nothing is replaced, no restart):
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 
 ```powershell
 docker exec identity-certbot-renewer certbot renew --dry-run --cert-name <name>
@@ -117,7 +117,7 @@ Expect `Congratulations, all simulated renewals succeeded`.
 Only when the current certificate must go now (its key leaked, or it was revoked). Let's Encrypt allows a handful of
 certificates for the same name per week, so don't repeat this in a loop.
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 
 ```powershell
 docker exec identity-certbot-renewer certbot renew --cert-name <name> --force-renewal
@@ -133,7 +133,7 @@ API token with the **Edit zone DNS** permission (`Zone:DNS:Edit`) on the zone th
 
 1. Find the file the renewer reads; the token goes there, not into the container:
 
-   % check: skip runs on the workstation that hosts Identity
+   % check: skip runs on the dev box
 
    ```powershell
    docker inspect identity-certbot-renewer --format '{{range .Mounts}}{{if eq .Destination "/run/secrets/cloudflare.ini"}}{{.Source}}{{end}}{{end}}'
@@ -154,7 +154,7 @@ If the container is gone (`docker ps -a` doesn't list it) but its image is there
 compose file and env files as Identity's deploy
 ([Update the Identity server safely, step 4](update-the-identity-server-safely.md)), naming only the renewer:
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 
 ```powershell
 $d = 'D:\Docker\Builds\IdentityServer'
@@ -167,7 +167,7 @@ Its certificates live in the Docker volume `identityserver_identity-letsencrypt`
 If the image `identity-certbot-renewer:latest` is gone too (`docker image ls identity-certbot-renewer`), build it
 from the old source, outside the checkout:
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 
 ```powershell
 $src = "$env:TEMP\identity-certbot-src"

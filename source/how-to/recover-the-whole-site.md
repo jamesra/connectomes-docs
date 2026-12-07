@@ -12,13 +12,13 @@ sources:
   - Viking:Servers/GrpcSectionCorrectionService/CorrectionRebuildHostedService.cs
   - Viking:Servers/GrpcSectionCorrectionService/docker-compose.yml
   - Sam2Trainer:deploy/stacks.psd1
-  - "Workstation:D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml (mounts and volumes, 2026-12-06)"
+  - "Dev box:D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml (mounts and volumes, 2026-12-06)"
 ---
 
 # Recover the whole site after losing several hosts
 
 Bring the services back, in the right order, when more than one machine was lost at once (a fire, a flood, a
-failed storage array, a stolen workstation).
+failed storage array, a stolen dev box).
 
 ```{important}
 Nobody has rehearsed a whole-site recovery. Each step links the page that does it for one host or service; the
@@ -39,7 +39,7 @@ work. So the order is: get the annotations safe and served first, then sign-in, 
 
 | Role | Does |
 |---|---|
-| **Operator** (you) | Coordinates; rebuilds the workstation, web, IIS and compute hosts; tells annotators what was lost. |
+| **Operator** (you) | Coordinates; rebuilds the dev box, web, IIS and compute hosts; tells annotators what was lost. |
 | **Database owner** (runs SQL Server) | Restores the annotation and Identity databases. Only this person changes the SQL Server. |
 | **James** | Deploys missing `DBVersion` steps to an annotation database, if a restored one is behind. |
 | **Pitt IT** | New machines, network addresses, DNS records, firewall rules, the load balancer. |
@@ -50,14 +50,14 @@ work. So the order is: get the annotations safe and served first, then sign-in, 
 ```{mermaid}
 flowchart TB
     A["1. Take stock"] --> B["2. SQL Server<br/>and NAS"]
-    B --> C["3. Workstation:<br/>dev box, Identity"]
+    B --> C["3. Dev box<br/>and Identity"]
     C --> D["4. Web host"]
     D --> E["5. IIS host"]
     E --> F["6. Compute host"]
     F --> G["7. Check and<br/>tell people"]
 ```
 
-Each step needs the one before: every service reads SQL Server; the workstation is the dev box that deploys every
+Each step needs the one before: every service reads SQL Server; the [dev box](../reference/host-layout.md#dev-box) deploys every
 other host and runs the Identity annotators sign in to; the web host issues the certificate the IIS and compute hosts
 use; segmentation and corrections read annotations and tiles through the IIS services.
 
@@ -106,10 +106,10 @@ Nornir can rebuild a volume from its raw tiles, but that takes days per volume
 Check from any host before going on: SQL Server answers on its port and every NAS share on 445
 ([Recover a host after a reboot, step 2](recover-a-host-after-a-reboot.md)).
 
-(the-workstation)=
-## 3. The workstation: dev box and Identity
+(the-dev-box)=
+## 3. The dev box and Identity
 
-The Windows workstation is both the dev box that runs `stack.ps1` against every other host and the machine that
+The dev box is both the Windows machine that runs `stack.ps1` against every other host and the machine that
 runs the Identity annotators sign in to ([Update the Identity server safely, Which Identity](update-the-identity-server-safely.md)).
 
 1. Install Windows, Docker Desktop, PowerShell 7 and Git, and clone the checkouts under `D:\src\git`
@@ -123,7 +123,7 @@ runs the Identity annotators sign in to ([Update the Identity server safely, Whi
    then deletes its signing keys and makes new ones, so everyone signs in again (accounts and grants are kept).
    **Untested:**
 
-   % check: skip runs on the workstation that hosts Identity
+   % check: skip runs on the dev box
    ```powershell
    docker volume create identityserver_identity-letsencrypt
    docker run --rm --entrypoint tar -v identityserver_identity-letsencrypt:/le -v "<backup folder>:/in:ro" identity-certbot-renewer:latest -xzf /in/identity-letsencrypt-<stamp>.tgz -C /le
@@ -135,9 +135,9 @@ runs the Identity annotators sign in to ([Update the Identity server safely, Whi
    check.
 4. Build and start Identity ([Update the Identity server safely, step 4](update-the-identity-server-safely.md)) and
    check it (step 5 there). The log must not show `Deleting IdentityServer signing key`.
-5. Services the workstation still serves from legacy deploys (gRPC annotation, section correction, galleries; see
+5. Services the dev box still serves from legacy deploys (gRPC annotation, section correction, galleries; see
    [Containers](../explanation/architecture/containers.md)): bring each back the way it was deployed, or move it to
-   its stack instead ([Move a workstation service to its stack](move-a-workstation-service-to-its-stack.md)).
+   its stack instead ([Move a dev box service to its stack](move-a-dev-box-service-to-its-stack.md)).
 
 Without the Identity archive: Identity starts on the restored databases, everyone signs in again, and the
 management site cannot send mail or sign in until `secrets.json` is rebuilt from

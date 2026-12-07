@@ -29,7 +29,7 @@ fetch from the same GitHub repository, so a `Net4.8` commit hash is readable fro
 
 ## Steps
 
-Run every command in the `dev` checkout (`D:\src\git\Viking` on the workstation).
+Run every command in the `dev` checkout (`D:\src\git\Viking` on the [dev box](../reference/host-layout.md#dev-box)).
 
 1. Fetch the other branch and look at the commit:
 

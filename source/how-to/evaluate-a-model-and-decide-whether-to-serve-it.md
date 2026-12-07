@@ -26,7 +26,7 @@ Running an evaluation needs the GPU and pauses training; that is the run owner's
 {ref}`what-accuracy-to-expect`.
 
 ```{note}
-Everything here only reads files. The commands were tried on existing results on the GPU workstation
+Everything here only reads files. The commands were tried on existing results on the dev box
 (2026-12-06); no evaluation was started for this page. **Hand the model over** follows the linked pages and was not
 run. Put the run name (for example `sam2_em_v7`) in place of `<run>`; model `v7.3` is run 7 after epoch 3
 (epochs count from 0).
@@ -36,7 +36,7 @@ run. Put the run name (for example `sam2_em_v7`) in place of `<run>`; model `v7.
 
 `sam2-em-eval` writes into the folder given with `--out`. Without `--out` it writes `/outputs/eval` (or
 `/outputs/eval_zero_shot` for the untrained baseline). `/outputs` in the training container is
-`D:\Docker\mounted-configs\sam2-trainer` on the workstation (`...\sam2-trainer-sem` for SEM).
+`D:\Docker\mounted-configs\sam2-trainer` on the [dev box](../reference/host-layout.md#dev-box) (`...\sam2-trainer-sem` for SEM).
 
 | File | Written by | Holds |
 |---|---|---|

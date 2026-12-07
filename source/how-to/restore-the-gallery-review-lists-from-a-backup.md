@@ -14,14 +14,14 @@ sources:
 Put one volume's approve and reject lists back from a review backup (`review-backup-<date>.tgz`) after they were
 lost or damaged, without touching the masks other training sets share.
 
-Reviewers' decisions in the [segmentation gallery](review-masks-in-the-segmentation-gallery.md) live only on the GPU
-workstation's WSL disk, beside the training set; the NAS has no copy. They decide which traced masks the model
+Reviewers' decisions in the [segmentation gallery](review-masks-in-the-segmentation-gallery.md) live only on the
+[dev box](../reference/host-layout.md#dev-box)'s WSL disk, beside the training set; the NAS has no copy. They decide which traced masks the model
 trains on, so losing them puts rejected (wrong) masks back into training. The backup is the `tar` file made before
 each mirror ([Mirror and select a training set on the WSL disk](mirror-and-select-a-training-set-on-the-wsl-disk.md),
 step 3).
 
 ```{warning}
-**Untested.** Only the read-only checks in steps 1 and 2 were run for this page (on the workstation, 2026-12-06).
+**Untested.** Only the read-only checks in steps 1 and 2 were run for this page (on the dev box, 2026-12-06).
 The restore steps follow the gallery code and were never run on the live system. A restore replaces reviewers' work
 done since the backup: agree it with the run owner and the reviewers first, and try it on a copy of the set if you
 can.

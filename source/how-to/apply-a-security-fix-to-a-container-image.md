@@ -24,7 +24,7 @@ A container keeps running the image it was created from. Pulling a newer image u
 container, does not by itself change what runs, and a new image ID can still hold the same packages. So this task
 starts and ends with the version inside the container.
 
-Commands run on the dev box in PowerShell 7 unless a step says "on the host". `<c>` is the container name that
+Commands run on the [dev box](../reference/host-layout.md#dev-box) in PowerShell 7 unless a step says "on the host". `<c>` is the container name that
 `stack.ps1 <stack> ps -Target <host>` prints, for example `viking-proxy-viking-proxy-1`.
 
 ## 1. Read the advisory
@@ -56,7 +56,7 @@ Which way depends on how the stack gets its image:
 | Upstream image on a floating tag (`nginx:stable`) | `viking-proxy`, `viking-docs` | `stack.ps1 viking-proxy pull -Target web` (and `viking-docs`) |
 | Built on the host from a Dockerfile | `viking-certs`, and the Viking stacks a host builds (the default, `-Images build`) | `stack.ps1 <stack> rebuild -Target <host>`: it builds with `--pull`, so the base image is fetched again, and recreates the container (skip step 4) |
 | Published on GHCR | Hosts started with `-Images ghcr`, or a run env naming `ghcr.io/...` | A maintainer builds and publishes a new image ([Publish and pin a release image set](publish-and-pin-a-release-image-set.md)), then the host pulls it in step 4 |
-| The working Identity on its workstation | `identityserver-identity-all-services-1` | Deploy as in [Update the Identity server safely](update-the-identity-server-safely.md): its build runs with `--pull`, so the base image is fetched again (check the new image's `org.opencontainers.image.revision` label to see which Viking commit it holds) |
+| The working Identity on the dev box | `identityserver-identity-all-services-1` | Deploy as in [Update the Identity server safely](update-the-identity-server-safely.md): its build runs with `--pull`, so the base image is fetched again (check the new image's `org.opencontainers.image.revision` label to see which Viking commit it holds) |
 
 Before switching, check that the new image holds the fix. On the host, for a pulled tag:
 

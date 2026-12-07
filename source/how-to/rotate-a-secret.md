@@ -24,7 +24,7 @@ A client secret is shared: Identity holds one copy and the service that signs in
 a segmentation server, a gallery) holds another. Both must change together, so the service cannot sign in between
 the two steps. Plan a few minutes when that service refuses work.
 
-Commands run on the dev box in PowerShell 7 unless a step says "on the host". Where each secret lives:
+Commands run on the [dev box](../reference/host-layout.md#dev-box) in PowerShell 7 unless a step says "on the host". Where each secret lives:
 [Accounts and tokens](accounts-and-tokens.md).
 
 ## Never show the value
@@ -43,7 +43,7 @@ Commands run on the dev box in PowerShell 7 unless a step says "on the host". Wh
 | `VIKING_CORRECTIONS_CLIENT_SECRET` | Identity | `viking-corrections` | Identity, `viking-corrections` |
 | `VIKING_SEGMENTATION_CLIENT_SECRET` | Identity | `viking-segmentation` (compute host) | Identity, `viking-segmentation` |
 | `VIKING_GALLERY_TEM_CLIENT_SECRET`, `VIKING_GALLERY_SEM_CLIENT_SECRET` | Identity | The SAM2 galleries (Sam2Trainer `docker/.env`, same name) | Identity, the gallery |
-| Cloudflare API token (DNS check for the Identity certificate) | Cloudflare | The workstation `identity-certbot-renewer` | See [replace the Cloudflare token](renew-the-identity-certificate.md) (step 5) |
+| Cloudflare API token (DNS check for the Identity certificate) | Cloudflare | The dev box's `identity-certbot-renewer` | See [replace the Cloudflare token](renew-the-identity-certificate.md) (step 5) |
 | `VIKING_SBFSEM_TOOLS_CLIENT_SECRET` | Identity | SBFSEM-tools users | Identity; send the new value to them |
 | `VIKING_REVIEW_CLIENT_SECRET`, `VIKING_REVIEW_AGENT_WORKSTATION_CLIENT_SECRET`, `VIKING_REVIEW_AGENT_BUILD2_CLIENT_SECRET` | Identity | The review site and its agents | Identity, the review site |
 | `VIKING_ANNOTATION_CLIENT_SECRET` | Registered in the Identity management site | `viking-annotation` | `viking-annotation` |
@@ -54,19 +54,19 @@ Commands run on the dev box in PowerShell 7 unless a step says "on the host". Wh
 
 ## 1. Find the Identity that issues it
 
-The working Identity runs on a workstation ([Which Identity](update-the-identity-server-safely.md#which-identity));
+The working Identity runs on the dev box ([Which Identity](update-the-identity-server-safely.md#which-identity));
 its client secrets are in `D:\Docker\Builds\IdentityServer\.env.All.Docker`. A host that runs the `viking-identity` stack (the web host)
 keeps them in `Run/_host/secrets/secrets.env`; that one is a placeholder for network tests.
 
 Each consumer signs in to the Identity named by `VIKING_IDENTITY_URL` in its host's `Run/_host/host.env` (default
 `https://<identity host>/` from `VIKING_DOMAIN`). Rotate the secret in that Identity.
 
-## 2a. Rotate a client secret in the workstation Identity
+## 2a. Rotate a client secret in the dev box's Identity
 
-On the workstation, in PowerShell 7. This writes one new random value into the Identity env file and into this
+On the dev box, in PowerShell 7. This writes one new random value into the Identity env file and into this
 machine's host secrets file, without printing it. Set `$k` to the secret's name:
 
-% check: skip writes a new secret on the workstation that hosts Identity
+% check: skip writes a new secret on the dev box
 ```powershell
 $k = 'VIKING_SEGMENTATION_CLIENT_SECRET'
 $b = [byte[]]::new(32); [Security.Cryptography.RandomNumberGenerator]::Fill($b)
@@ -85,7 +85,7 @@ Remove-Variable b, v
 Then load it into Identity. This recreates the Identity container with the new value; it does not rebuild the
 image. Users can't sign in for about 30 seconds:
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 ```powershell
 $d = 'D:\Docker\Builds\IdentityServer'
 $env:DUENDE_KEY_PATH = 'D:\Docker\mounted-configs\IdentityServer\Duende_License.key'
@@ -143,11 +143,11 @@ hand (an editor, not the terminal), or send it to their users through an encrypt
   print it.
 - **A stack's own token or password** (`NORNIR_DASHBOARD_TOKEN`, `SEGMENTATION_DEMO_TOKEN`, Identity's
   `IDENTITY_SERVER_API_SECRET`, `_MVC_SECRET`, `_RO_VIKING_SECRET`): empty it where it is, then
-  `stack secrets new <stack> <KEY>` and `stack <stack> restart` on that host. For the workstation Identity, use
+  `stack secrets new <stack> <KEY>` and `stack <stack> restart` on that host. For the dev box's Identity, use
   step 2a with that name.
 - **SQL Server passwords** (`SQL_SERVER_PASSWORD`, `ConnectionStrings__AnnotationConnection`): the SQL Server
   administrator changes the login's password. Then edit each file that holds it by hand (the `viking-identity` and
-  `viking-annotation` run envs, the workstation's `.env.All`, the IIS application settings) and restart each
+  `viking-annotation` run envs, the dev box's `.env.All`, the IIS application settings) and restart each
   service. `secrets new` never makes these.
 - **The GitHub token** (`GITHUB_TOKEN`): create a new token
   ([Accounts and tokens, step 2](accounts-and-tokens.md)), replace the line in `Run/_host/secrets/secrets.env`, run
@@ -169,4 +169,4 @@ first.
 | `<KEY> is not set on local (run stack.ps1 secrets new viking-identity there first).` | This machine's `Run/_host/secrets/secrets.env` has no value. | Run step 2a, which writes it there too. |
 | The service is refused by Identity after the restart | Identity and the consumer hold different values, or Identity was not restarted. | Copy again (step 3), then restart both. |
 | Identity does not serve a client although its secret is set | A run env also has a line for that key, perhaps empty; the run env is read later and wins. | Delete the line from the run env and restart Identity ([Accounts and tokens, step 4](accounts-and-tokens.md)). |
-| The workstation Identity throws at start on an unresolved `${VIKING_...}` name | A name used in `appsettings*.json` has no line in `.env.All.Docker`. | Add the line (an empty value is fine), then step 2a's `up -d` again. |
+| The dev box Identity throws at start on an unresolved `${VIKING_...}` name | A name used in `appsettings*.json` has no line in `.env.All.Docker`. | Add the line (an empty value is fine), then step 2a's `up -d` again. |

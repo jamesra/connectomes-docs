@@ -28,7 +28,7 @@ sources:
 
 # Check the services each day
 
-A five-minute check, from the dev box, that every server host and the working Identity are up, every service
+A five-minute check, from the [dev box](../reference/host-layout.md#dev-box), that every server host and the working Identity are up, every service
 answers, no certificate is about to expire and no log is filling with errors.
 
 Annotators notice a dead service only when Viking fails in front of them. This check finds it first. Every command
@@ -88,9 +88,9 @@ Step 4 checks that.
 ### The working Identity
 
 The working Identity is not a `stack.ps1` stack
-([Which Identity](update-the-identity-server-safely.md#which-identity)). On its workstation:
+([Which Identity](update-the-identity-server-safely.md#which-identity)). On the dev box:
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 ```powershell
 docker ps --filter name=identity --format '{{.Names}} {{.Status}}'
 Invoke-WebRequest https://identity.codepharm.net:5001/.well-known/openid-configuration -UseBasicParsing | Select-Object StatusCode
@@ -116,7 +116,7 @@ Where each service writes:
 |---|---|---|
 | `viking-proxy` | nginx access and error lines | none |
 | `viking-certs` | `[viking-certs] ...` lines: each renewal cycle | `<root>/Logs/viking-certs/letsencrypt.log` (certbot's own log) |
-| Working Identity (workstation) | `docker logs --tail 500 identityserver-identity-all-services-1` | `D:\src\git\Viking\Servers\IdentityServer\logs\identity-server\`: the management site's `IdentityManagerLogs<date>.json` and `IdentityServerManagement<date>.json`, plain text despite the name. Until Identity is redeployed from Viking `492fe434`, the token issuer's file stays inside the container and is lost when it is recreated; from then on it is in `identity-standalone\`. |
+| Working Identity (dev box) | `docker logs --tail 500 identityserver-identity-all-services-1` | `D:\src\git\Viking\Servers\IdentityServer\logs\identity-server\`: the management site's `IdentityManagerLogs<date>.json` and `IdentityServerManagement<date>.json`, plain text despite the name. Until Identity is redeployed from Viking `492fe434`, the token issuer's file stays inside the container and is lost when it is recreated; from then on it is in `identity-standalone\`. |
 | Its certificate renewer | `docker logs --tail 50 identity-certbot-renewer` | inside the container: `/var/log/letsencrypt/letsencrypt.log` |
 | `viking-identity` (placeholder) | `wait-for-sql.sh`, then the three processes | `<root>/Logs/viking-identity/identity-server/`: the same two management-site files per day |
 | `viking-annotation` | ASP.NET Core log | none |
@@ -154,7 +154,7 @@ expire on their own:
 
 - the IIS host's copy in its certificate store, which nothing renews by itself
   ([Install and renew the IIS certificate](install-and-renew-the-iis-certificate.md));
-- the galleries' certificate, which their own renewer on the workstation keeps;
+- the galleries' certificate, which their own renewer on the dev box keeps;
 - a renewed file that a running container never loaded.
 
 When one of them expires, Viking can't save or load annotations (IIS), segmentation stops, or reviewers can't sign
@@ -186,13 +186,13 @@ Normal: every line 30 days or more. The check is **untested** on the segmentatio
 | Name under 30 days | Where it renews | First check |
 |---|---|---|
 | `websvc.<domain>` | Web host's `viking-certs`, pushed to IIS by hand | Step 1's `cert` line: if the file is newer, push it ([Install and renew the IIS certificate](install-and-renew-the-iis-certificate.md)). |
-| `identity...` | `identity-certbot-renewer` on the workstation | Its `certbot certificates` line ("The working Identity", step 2). |
+| `identity...` | `identity-certbot-renewer` on the dev box | Its `certbot certificates` line ("The working Identity", step 2). |
 | `segmentation...` | Web host's `viking-certs`, pushed to the compute host | `stack.ps1 doctor -Target compute`: if the file is newer, the container did not reload it ([Operate the segmentation server](operate-the-segmentation-server.md)). |
-| `gallery...` | `annotation-gallery-certbot-renewer` on the workstation that runs the galleries | Below. |
+| `gallery...` | `annotation-gallery-certbot-renewer` on the dev box | Below. |
 
-On the workstation that runs the galleries (read-only):
+On the dev box (read-only):
 
-% check: skip runs on the workstation that hosts the galleries
+% check: skip runs on the dev box
 ```powershell
 docker exec annotation-gallery-certbot-renewer certbot certificates
 docker logs --tail 50 annotation-gallery-certbot-renewer

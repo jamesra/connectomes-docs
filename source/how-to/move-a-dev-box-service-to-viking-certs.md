@@ -14,9 +14,9 @@ sources:
   - connectomes-deploy:stack.ps1
 ---
 
-# Move a workstation service from its own certificate renewer to viking-certs
+# Move a dev box service from its own certificate renewer to viking-certs
 
-Replace one of the workstation's four per-service certificate renewers with the single `viking-certs` renewer, one
+Replace one of the [dev box](../reference/host-layout.md#dev-box)'s four per-service certificate renewers with the single `viking-certs` renewer, one
 service at a time, without a gap in HTTPS.
 
 ```{important}
@@ -24,10 +24,10 @@ Untested as a whole: no service has been moved this way yet. Each step follows t
 legacy compose files and scripts under `D:\Docker\Builds` are not in git, so read yours before editing them.
 ```
 
-The workstation still serves Identity, section correction, the segmentation models and the galleries from legacy
+The dev box still serves Identity, section correction, the segmentation models and the galleries from legacy
 deploys, and each has its own renewer with its own certificate. Four renewers mean four places to check, four
 copies of the Cloudflare token and four ways to fail. The `stack.ps1` hosts already use one renewer, `viking-certs`
-([TLS](../reference/viking/server/deployment/tls.rst)); this page brings the workstation's services to it.
+([TLS](../reference/viking/server/deployment/tls.rst)); this page brings the dev box's services to it.
 
 | Old renewer | Deploy | Certificate path the service reads now | Change in step 3 |
 |---|---|---|---|
@@ -41,14 +41,14 @@ holds a certificate with that service's live names. Changing the config alone ta
 the gallery's HTTPS was down for ten hours that way (Sam2Trainer `docs/status.md`).
 
 Move them in that order: the gallery first (least used), Identity last (everyone signs in through
-it). Every command runs on the workstation in PowerShell 7. The Cloudflare token is a secret: never print
+it). Every command runs on the dev box in PowerShell 7. The Cloudflare token is a secret: never print
 `cloudflare.ini`.
 
 ## 1. Collect every name the old renewers cover
 
 The one new certificate must cover every name the four old ones do:
 
-% check: skip runs on the workstation
+% check: skip runs on the dev box
 ```powershell
 foreach ($r in 'annotation-gallery','segmentation','section-correction','identity') {
   docker exec "$r-certbot-renewer" certbot certificates 2>$null | Select-String 'Certificate Name|Domains|Expiry'
@@ -57,11 +57,11 @@ foreach ($r in 'annotation-gallery','segmentation','section-correction','identit
 
 Write down every name on the `Domains:` lines. The gallery's are not the `viking-certs` defaults (it uses
 `tem.gallery.<domain>`, not `gallery-tem.<domain>`). The stack defaults are one level deep on purpose, so one
-`*.<domain>` wildcard covers them; the workstation's two-level names are not covered. Either set
-`VIKING_HOSTNAME_TEM_GALLERY` and `VIKING_HOSTNAME_SEM_GALLERY` to the workstation's names (DNS-01 issues them
+`*.<domain>` wildcard covers them; the dev box's two-level names are not covered. Either set
+`VIKING_HOSTNAME_TEM_GALLERY` and `VIKING_HOSTNAME_SEM_GALLERY` to the dev box's names (DNS-01 issues them
 explicitly), or rename the sites.
 
-## 2. Start viking-certs on the workstation (once)
+## 2. Start viking-certs on the dev box (once)
 
 1. In `D:\Docker\Run\_host\host.env` set (keep any line already there):
 
@@ -73,14 +73,14 @@ explicitly), or rename the sites.
    TLS_HOSTNAMES=<every name from step 1, comma-separated>
    ```
 
-   `dns-cloudflare` is the DNS-01 mode the old renewers use: no port has to be open, which suits the workstation,
+   `dns-cloudflare` is the DNS-01 mode the old renewers use: no port has to be open, which suits the dev box,
    whose ports 80 and 443 belong to its reverse proxy. `renew-loop.sh` keeps this mode but Viking's TLS page does
    not list it, so the `Unsupported TLS_MODE` message names only the other three. Leave `TLS_KEY_GID` unset on Docker
    Desktop: the files are then readable by every container user (Identity runs as uid 1654).
 
 2. Copy the Cloudflare token file to where `viking-certs` reads it, `/run/secrets/viking-certs/cloudflare.ini`:
 
-   % check: skip runs on the workstation
+   % check: skip runs on the dev box
    ```powershell
    New-Item -ItemType Directory -Force D:\Docker\Run\viking-certs\secrets | Out-Null
    Copy-Item D:\Docker\Builds\cloudflare.ini D:\Docker\Run\viking-certs\secrets\cloudflare.ini
@@ -162,7 +162,7 @@ a browser for the gallery and Identity's discovery document). Check from off cam
 
 Only when step 4 passes:
 
-% check: skip runs on the workstation
+% check: skip runs on the dev box
 ```powershell
 docker stop <x>-certbot-renewer
 docker container rm <x>-certbot-renewer

@@ -1,23 +1,23 @@
 ---
 page-kind: how-to
 sources:
-  - "docker system df, docker buildx du, docker image ls, docker volume ls -f dangling=true, docker ps -a (read-only, on the GPU workstation, 2026-12-06)"
+  - "docker system df, docker buildx du, docker image ls, docker volume ls -f dangling=true, docker ps -a (read-only, on the dev box, 2026-12-06)"
   - "Docker Desktop: docker_data.vhdx under %LOCALAPPDATA%\\Docker\\wsl\\disk (file size and drive free space measured 2026-12-06)"
   - "nornir:nornir-docker/docker-build.ps1 and docker-pull.ps1 (each Nornir release tags nornir:cupy-<VERSION>, nornir:prod-<VERSION> and the ghcr.io/jamesra/nornir copies)"
   - "Sam2Trainer:docker/compose.cursor-dev.yaml (the training container is stopped between runs and has no restart policy)"
-  - "D:/Docker/Builds/*/docker-compose*.yml on the workstation (not in git: certificate volumes such as identity-letsencrypt, segmentation-letsencrypt, section-correction-letsencrypt)"
+  - "D:/Docker/Builds/*/docker-compose*.yml on the dev box (not in git: certificate volumes such as identity-letsencrypt, segmentation-letsencrypt, section-correction-letsencrypt)"
 ---
 
-# Free disk space on the Windows workstation
+# Free disk space on the dev box
 
-Find what fills the drives of the GPU workstation, decide what Docker Desktop can give up, and know why the drive
+Find what fills the drives of the [dev box](../reference/host-layout.md#dev-box), decide what Docker Desktop can give up, and know why the drive
 does not get the space back until the virtual disk is compacted.
 
-This page is for the Windows workstation that runs Docker Desktop (Identity, segmentation, the galleries, training).
+This page is for the dev box that runs Docker Desktop (Identity, segmentation, the galleries, training).
 Linux server hosts: [Free disk space on a host](free-disk-space-on-a-host.md).
 
 ```{note}
-Only the measurements in steps 1 and 2 were run for this page (on the workstation, 2026-12-06). Nothing was removed.
+Only the measurements in steps 1 and 2 were run for this page (on the dev box, 2026-12-06). Nothing was removed.
 The removals in step 3 are the same Docker commands as on the Linux hosts; read the lists before you remove anything.
 ```
 
@@ -27,7 +27,7 @@ Docker Desktop keeps every image, container, volume and build cache inside one v
 `docker_data.vhdx`, in `%LOCALAPPDATA%\Docker\wsl\disk\` on the system drive (C:). The training mirrors and the
 correction service's files are inside a second one, the Ubuntu distribution's `ext4.vhdx`, on another drive.
 
-A virtual disk file grows when Linux writes into it. On this workstation Docker's file is **not sparse**: it stays
+A virtual disk file grows when Linux writes into it. On the dev box Docker's file is **not sparse**: it stays
 at the largest size it ever reached. Removing images or build cache frees space *inside* the file, so Docker can
 grow again without growing it, but C: gets nothing back. Only compaction, in a maintenance window with every
 container stopped, returns the space to Windows:
@@ -37,9 +37,9 @@ So when C: is nearly full, removing images stops the growth; it does not raise C
 
 ## 1. Measure the drives
 
-In PowerShell on the workstation:
+In PowerShell on the dev box:
 
-% check: skip runs on the GPU workstation
+% check: skip runs on the dev box
 ```powershell
 Get-PSDrive -PSProvider FileSystem | Where-Object Used | Select-Object Name, @{n='UsedGB';e={[math]::Round($_.Used/1GB)}}, @{n='FreeGB';e={[math]::Round($_.Free/1GB)}}
 Get-ChildItem "$env:LOCALAPPDATA\Docker\wsl" -Recurse -Filter *.vhdx | Select-Object FullName, @{n='GB';e={[math]::Round($_.Length/1GB)}}
@@ -55,7 +55,7 @@ On 2026-12-06: C: had 100 GB free with a 970 GB `docker_data.vhdx`; the Ubuntu d
 
 ## 2. Measure what Docker holds
 
-% check: skip runs on the GPU workstation
+% check: skip runs on the dev box
 ```powershell
 docker system df
 docker buildx du | Select-Object -Last 4
@@ -67,7 +67,7 @@ reclaimable) and 140 GB of build cache.
 
 List the images no container uses, newest first. Paste it into PowerShell 7; the `Size` column counts layers shared with other images, so the sizes overlap and do not add up:
 
-% check: skip runs on the GPU workstation
+% check: skip runs on the dev box
 ```powershell
 $used = docker ps -a --format '{{.Image}}' | ForEach-Object { docker image inspect $_ --format '{{.Id}}' 2>$null } | Sort-Object -Unique
 docker image ls --no-trunc --format '{{.ID}}|{{.Repository}}:{{.Tag}}|{{.Size}}|{{.CreatedSince}}' |

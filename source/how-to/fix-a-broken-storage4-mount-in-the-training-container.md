@@ -15,7 +15,7 @@ sources:
   - "Sam2Trainer:sam2_segmentation_trainer/config/em_finetune.yaml (save_every_n_steps 200, data.registration_root /storage4)"
   - "Sam2Trainer:README.md (Run / Dev Container: SAM2_CHECKPOINT_ROOT; Verify: findmnt /storage4)"
   - "Sam2Trainer:.cursor/skills/sam2trainer-startup/SKILL.md (Touching a run: ask before pausing or restarting)"
-  - "D:/Docker/Run/nornir-dev/net-mounts/nas-mounts.tsv on the workstation (the /storage4 row; read 2026-12-06, no addresses copied)"
+  - "D:/Docker/Run/nornir-dev/net-mounts/nas-mounts.tsv on the dev box (the /storage4 row; read 2026-12-06, no addresses copied)"
   - "Linux kernel CIFS client (fs/smb/client): soft mounts return errors while the server is unreachable and reconnect by themselves"
 ---
 
@@ -38,7 +38,7 @@ The container is described in [Operate the training container and the galleries]
 The separate, read-only `/mnt/y` mount in WSL is on [Mount the NAS in WSL for the training mirror](mount-the-nas-in-wsl-for-the-training-mirror.md).
 
 ```{warning}
-**Untested.** Only read-only checks were run for this page (on the workstation, 2026-12-06): the container's
+**Untested.** Only read-only checks were run for this page (on the dev box, 2026-12-06): the container's
 settings, the `/storage4` row of the share list, and the kernel log. The training container was stopped at the
 time, so the in-container checks were run in the Nornir container that mounts `/storage4` with the same script.
 The repair steps (3 and 4) follow the scripts and were never run. A run belongs to whoever started it: ask them
@@ -57,7 +57,7 @@ before you remount, pause or recreate anything.
 
 ## 1. Check, read-only
 
-All commands run in PowerShell on the GPU workstation. Put the run's name in place of `<run>` (`docker exec
+All commands run in PowerShell on the [dev box](../reference/host-layout.md#dev-box). Put the run's name in place of `<run>` (`docker exec
 sam2-trainer-cursor-dev-1 pgrep -af '[b]in/sam2-em-train'` shows it in `training.run_name`).
 
 1. Is the container up, and was it started with the share list?

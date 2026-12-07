@@ -8,20 +8,20 @@ sources:
   - "docker desktop --help (start, stop, status)"
   - "Microsoft Learn: How to manage WSL disk space (locate the vhdx, df, read-only fallback, ERROR_SHARING_VIOLATION)"
   - "Microsoft Learn: Optimize-VHD (the disk must not be attached)"
-  - "Read-only measurements on the GPU workstation, 2026-12-06 (registry, file sizes, fsutil sparse queryflag, df, findmnt, docker system df)"
+  - "Read-only measurements on the dev box, 2026-12-06 (registry, file sizes, fsutil sparse queryflag, df, findmnt, docker system df)"
 ---
 
 # Check and compact the WSL virtual disk when the drive under it fills
 
-Measure the two virtual disks behind WSL and Docker Desktop on the GPU workstation, free space inside them, and,
+Measure the two virtual disks behind WSL and Docker Desktop on the [dev box](../reference/host-layout.md#dev-box), free space inside them, and,
 only in an agreed window, compact them so the Windows drive gets the space back.
 
-Linux files on the workstation live in virtual disk files (`.vhdx`) on Windows drives:
+Linux files on the dev box live in virtual disk files (`.vhdx`) on Windows drives:
 
 | Disk | Holds | Default place |
 |---|---|---|
 | The Ubuntu distribution's `ext4.vhdx` | The training-set mirrors and the gallery review lists ([Mirror and select a training set on the WSL disk](mirror-and-select-a-training-set-on-the-wsl-disk.md)), the correction service's published sets, everything in the WSL home folders | The distribution's folder (step 1) |
-| Docker Desktop's `docker_data.vhdx` | Every image, container and named volume of every container on the workstation | `%LOCALAPPDATA%\Docker\wsl\disk\` (Docker Desktop's disk image location setting can move it) |
+| Docker Desktop's `docker_data.vhdx` | Every image, container and named volume of every container on the dev box | `%LOCALAPPDATA%\Docker\wsl\disk\` (Docker Desktop's disk image location setting can move it) |
 
 A virtual disk grows as files are written. It shrinks only when the freed space is handed back to Windows: by
 itself when the disk is sparse and Linux discards freed blocks, otherwise only by compaction. When the Windows drive
@@ -29,17 +29,17 @@ under the Ubuntu disk reaches 0 bytes free, ext4 switches to read-only, the gall
 mirrors can no longer be written, and the disk may later refuse to attach. That is the reason to act early.
 
 ```{warning}
-Only the read-only checks in steps 1 and 2 were run for this page (on the GPU workstation, 2026-12-06). Compaction
+Only the read-only checks in steps 1 and 2 were run for this page (on the dev box, 2026-12-06). Compaction
 (step 4) was **not run**. It needs WSL stopped, and Docker Desktop keeps the WSL disks attached even when a
-distribution is stopped, so Docker Desktop must stop too: **every container on the workstation stops**, including
+distribution is stopped, so Docker Desktop must stop too: **every container on the dev box stops**, including
 the working Identity (sign-in for everyone), the segmentation servers, the galleries and any training run. Compaction
-needs the workstation owner's approval and a maintenance window. Never compact to get out of a full disk in a
+needs the dev box owner's approval and a maintenance window. Never compact to get out of a full disk in a
 hurry; free space inside first (step 3).
 ```
 
 ## 1. Find the disks and the drives under them
 
-In PowerShell on the workstation:
+In PowerShell on the dev box:
 
 ```powershell
 Get-ChildItem HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss | ForEach-Object { $p = Get-ItemProperty $_.PSPath; "{0}`t{1}" -f $p.DistributionName, $p.BasePath }
@@ -98,7 +98,7 @@ If that is enough, stop here.
 
 ## 4. Compact in a window (owner's approval; not run)
 
-1. Agree the window with the workstation owner ([Plan a maintenance window](plan-a-maintenance-window.md)) and tell
+1. Agree the window with the dev box owner ([Plan a maintenance window](plan-a-maintenance-window.md)) and tell
    users ([Tell users about a change](tell-users-about-a-change.md)): sign-in, segmentation and the galleries are
    down for the whole window.
 2. Pause any training run and wait for its save

@@ -49,7 +49,7 @@ run's. Everything in it is rebuilt from the volume's metadata, except four thing
 | Volume and section names | Always, once a name is in the file | [Rename sections and volumes in the VikingXML](../how-to/rename-sections-and-volumes-in-the-vikingxml.md) |
 | The web address (`path`) | When the run has no `-Host` and no `About.xml` gives a host | [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md) |
 | `DefaultStosGroup` | When that group is still in the new file; it is then listed first | [SliceToVolume1 and SliceToVolumeLinear1](slicetovolume1-and-slicetovolumelinear1.md) |
-| Elements and attributes from `About.xml` files | Merged in at every run, from the volume folder and each folder above it | [Add a volume to the services](../how-to/add-a-volume-to-the-services.md) |
+| Elements and attributes from `About.xml` files | Merged in at every run, from the volume folder and each folder above it | [How About.xml works](how-about-xml-works.md) |
 
 Any other hand edit is lost at the next run. The file is written in place, not swapped in, so a Viking that opens
 the volume during those seconds can read half a file; opening again fixes it.

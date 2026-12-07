@@ -9,7 +9,7 @@ sources:
 
 # Mount the NAS in WSL for the training mirror
 
-Mount the lab NAS read-only at `/mnt/y` in the GPU workstation's WSL (Ubuntu), so the mirror scripts can copy
+Mount the lab NAS read-only at `/mnt/y` in the [dev box](../reference/host-layout.md#dev-box)'s WSL (Ubuntu), so the mirror scripts can copy
 training sets from it, and keep the mount working after restarts.
 
 The mirror ([Mirror and select a training set on the WSL disk](mirror-and-select-a-training-set-on-the-wsl-disk.md))
@@ -19,7 +19,7 @@ for the mirror; the training container mounts its own shares when it starts
 ([Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md)).
 
 ```{warning}
-Only the checks in step 1 were run for this page (read-only, on the workstation, 2026-12-06). The mount steps follow
+Only the checks in step 1 were run for this page (read-only, on the dev box, 2026-12-06). The mount steps follow
 the Sam2Trainer [WSL README](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/scripts/WSL/wsl-training.README)
 and were not run. Unmounting `/mnt/y` stops a mirror that is copying: check none runs first.
 ```

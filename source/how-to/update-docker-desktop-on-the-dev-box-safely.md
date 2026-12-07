@@ -1,38 +1,38 @@
 ---
 page-kind: how-to
 sources:
-  - "docker desktop --help, docker desktop update --help (options --check-only and --quiet), docker desktop version, docker desktop status (read-only, on the GPU workstation, 2026-12-06)"
+  - "docker desktop --help, docker desktop update --help (options --check-only and --quiet), docker desktop version, docker desktop status (read-only, on the dev box, 2026-12-06)"
   - "Docker Desktop settings-store.json (AutoStart, WslEngineEnabled, EnableIntegrationWithDefaultWslDistro)"
   - "docker ps -a and docker inspect (restart policy and com.docker.compose.project.config_files of every container), read-only, 2026-12-06"
-  - "D:/Docker/Builds/ReverseProxy/docker-compose.yml on the workstation (not in git: Nginx Proxy Manager, unless-stopped)"
+  - "D:/Docker/Builds/ReverseProxy/docker-compose.yml on the dev box (not in git: Nginx Proxy Manager, unless-stopped)"
   - "D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml (not in git: start_period 960 s)"
   - "D:/Docker/Builds/SegmentationServer/docker-compose.legacy.yml (not in git: start_period 600 s)"
   - "Sam2Trainer:docker/compose.cursor-dev.yaml (the training container has no restart policy)"
   - "Sam2Trainer:docker/run-cursor-dev.ps1"
 ---
 
-# Update Docker Desktop on the GPU workstation safely
+# Update Docker Desktop on the dev box safely
 
-Install a Docker Desktop update on the GPU workstation in a planned window, so that sign-in, segmentation and the
+Install a Docker Desktop update on the [dev box](../reference/host-layout.md#dev-box) in a planned window, so that sign-in, segmentation and the
 public names it routes come back, and nobody loses tracing or a training run.
 
 ```{important}
 Untested as a whole: no update was installed for this page. The checks before and after were run read-only on the
-workstation (2026-12-06). How long the update itself takes was not measured; plan with the limits below.
+dev box (2026-12-06). How long the update itself takes was not measured; plan with the limits below.
 ```
 
-The GPU workstation runs its services in Docker Desktop from legacy deploys, not `stack.ps1` stacks
-([Recover the GPU workstation after a Docker Desktop or WSL restart](recover-the-gpu-workstation-after-a-docker-desktop-or-wsl-restart.md)
+The dev box runs its services in Docker Desktop from legacy deploys, not `stack.ps1` stacks
+([Recover the dev box after a Docker Desktop or WSL restart](recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md)
 lists them). The Linux hosts update Docker with apt instead: [Patch the OS, Docker or NVIDIA driver](patch-a-host.md).
 
 ## What the update stops
 
-Installing an update restarts Docker Desktop, and with it the engine in WSL: **every container on the workstation
+Installing an update restarts Docker Desktop, and with it the engine in WSL: **every container on the dev box
 stops**, as at any Docker Desktop restart.
 
 | Stops | Who notices | Comes back |
 |---|---|---|
-| The reverse proxy (`reverseproxy-app-1`) | Everyone: every public name it routes is unreachable, including `websvc.<domain>`, so Viking loads no tiles or annotations for any volume. The names: [Which public names the GPU workstation serves](../explanation/which-public-names-the-gpu-workstation-serves.md). | By itself (`unless-stopped`). |
+| The reverse proxy (`reverseproxy-app-1`) | Everyone: every public name it routes is unreachable, including `websvc.<domain>`, so Viking loads no tiles or annotations for any volume. The names: [Which public names the dev box serves](../explanation/which-public-names-the-dev-box-serves.md). | By itself (`unless-stopped`). |
 | Identity | Nobody can sign in. | By itself; healthy within 16 minutes. |
 | Segmentation models | Viking's segment requests fail. | By itself; up to 10 minutes to load each model. |
 | Section correction, galleries, build dashboard | Annotators (corrected positions), gallery reviewers, build watchers. | By itself. |
@@ -46,9 +46,9 @@ segmentation and the galleries.
 
 ## 1. See what is installed and what is new
 
-In PowerShell on the workstation:
+In PowerShell on the dev box:
 
-% check: skip runs on the GPU workstation
+% check: skip runs on the dev box
 ```powershell
 docker desktop version
 docker version --format '{{.Server.Version}}'
@@ -68,7 +68,7 @@ updates by itself.
 1. Save the state to compare afterwards (run in the folder where you keep notes; the files hold container names
    only):
 
-   % check: skip runs on the GPU workstation
+   % check: skip runs on the dev box
    ```powershell
    docker ps -a --format '{{.Names}}\t{{.Status}}' | Sort-Object > before-update-containers.txt
    docker ps -aq | ForEach-Object { docker inspect $_ --format '{{.Name}} {{.Image}}' } | Sort-Object > before-update-images.txt
@@ -81,10 +81,10 @@ updates by itself.
    since the last save are trained again.
 3. Ask whoever works in a Nornir dev container to stop at a safe point.
 4. Check C: has room: the installer writes there and Docker's virtual disk lives there
-   ([Free disk space on the Windows workstation](free-disk-space-on-the-windows-workstation.md), step 1). Do not
+   ([Free disk space on the dev box](free-disk-space-on-the-dev-box.md), step 1). Do not
    prune or compact in the same window.
 5. Check the certificates are not about to expire
-   ([Recover the GPU workstation after a Docker Desktop or WSL restart](recover-the-gpu-workstation-after-a-docker-desktop-or-wsl-restart.md),
+   ([Recover the dev box after a Docker Desktop or WSL restart](recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md),
    step 6): a renewal due in the window is simply retried later, but it is one less thing to wonder about afterwards.
 
 ## 3. Install the update
@@ -101,11 +101,11 @@ the last two delete every volume, including the certificates.
 
 ## 4. Check afterwards
 
-1. Work through [Recover the GPU workstation after a Docker Desktop or WSL restart](recover-the-gpu-workstation-after-a-docker-desktop-or-wsl-restart.md),
+1. Work through [Recover the dev box after a Docker Desktop or WSL restart](recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md),
    steps 1 to 6.
 2. Compare with step 2's files. An update of Docker Desktop must not change any container's image:
 
-   % check: skip runs on the GPU workstation
+   % check: skip runs on the dev box
    ```powershell
    docker ps -aq | ForEach-Object { docker inspect $_ --format '{{.Name}} {{.Image}}' } | Sort-Object > after-update-images.txt
    Compare-Object (Get-Content before-update-images.txt) (Get-Content after-update-images.txt)
@@ -116,7 +116,7 @@ the last two delete every volume, including the certificates.
 3. Check the GPU from a segmentation container, since the update replaces the engine that hands the GPU to
    containers:
 
-   % check: skip runs on the GPU workstation
+   % check: skip runs on the dev box
    ```powershell
    docker exec viking-segmentation-<model>-1 nvidia-smi --query-gpu=name,memory.used --format=csv
    ```
@@ -134,7 +134,7 @@ Delete the before and after files when done.
 
 Docker Desktop has no command to go back to the previous version. If the new version breaks the services, install
 the previous version from its release-notes entry over it (untested here); the containers, images and volumes stay
-in Docker's virtual disk. Report the problem to the people who run the workstation before trying.
+in Docker's virtual disk. Report the problem to the people who run the dev box before trying.
 
 ## Troubleshooting
 

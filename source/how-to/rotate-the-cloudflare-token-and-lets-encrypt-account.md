@@ -10,7 +10,7 @@ sources:
 
 # Rotate the Cloudflare token and the Let's Encrypt account
 
-Replace the Cloudflare API token that the workstation's certificate renewers share, and change or replace their
+Replace the Cloudflare API token that the [dev box](../reference/host-layout.md#dev-box)'s certificate renewers share, and change or replace their
 Let's Encrypt accounts, without a gap in certificate renewal and without showing either secret.
 
 If a renewer can't renew, its service's certificate expires and Viking, the galleries or the corrections service
@@ -18,12 +18,12 @@ refuse the connection. Renewal of one renewer is described in
 [Renew the Identity certificate](renew-the-identity-certificate.md); this page is about the two things the renewers
 hold in common.
 
-Every command runs on the workstation that hosts Identity, in PowerShell 7. The `stack.ps1` hosts use `viking-certs`
+Every command runs on the dev box, in PowerShell 7. The `stack.ps1` hosts use `viking-certs`
 instead; see the last section.
 
 ## The renewers
 
-Four containers on the workstation each renew one certificate, with certbot and a DNS-01 check through Cloudflare:
+Four containers on the dev box each renew one certificate, with certbot and a DNS-01 check through Cloudflare:
 
 | Container | Compose file | Env files |
 |---|---|---|
@@ -34,7 +34,7 @@ Four containers on the workstation each renew one certificate, with certbot and 
 
 List them, and the name each certificate is for:
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 
 ```powershell
 $renewers = docker ps -a --filter name=certbot-renewer --format '{{.Names}}'
@@ -64,7 +64,7 @@ Do this when the token leaked, is about to expire, or a renewer's log shows a Cl
    (`Zone:DNS:Edit`), limited to the zone that holds the renewers' names. Nothing else.
 2. Check that every renewer reads the same file:
 
-   % check: skip runs on the workstation that hosts Identity
+   % check: skip runs on the dev box
 
    ```powershell
    foreach ($c in $renewers) { "$c " + (docker inspect $c --format '{{range .Mounts}}{{if eq .Destination "/run/secrets/cloudflare.ini"}}{{.Source}}{{end}}{{end}}') }
@@ -78,7 +78,7 @@ Do this when the token leaked, is about to expire, or a renewer's log shows a Cl
 4. Restart the renewers. Each copies the file again at start and runs a renewal check; it renews only a certificate
    that is due:
 
-   % check: skip runs on the workstation that hosts Identity
+   % check: skip runs on the dev box
 
    ```powershell
    foreach ($c in $renewers) { docker restart $c }
@@ -86,7 +86,7 @@ Do this when the token leaked, is about to expire, or a renewer's log shows a Cl
 
 5. Test the new token on each renewer against Let's Encrypt's staging server (nothing is replaced, nothing restarts):
 
-   % check: skip runs on the workstation that hosts Identity
+   % check: skip runs on the dev box
 
    ```powershell
    foreach ($c in $renewers) {
@@ -104,7 +104,7 @@ Do this when the token leaked, is about to expire, or a renewer's log shows a Cl
    mailbox, not a person's.
 2. Update the accounts that already exist:
 
-   % check: skip runs on the workstation that hosts Identity
+   % check: skip runs on the dev box
 
    ```powershell
    $mail = '<new address>'
@@ -127,7 +127,7 @@ Do one renewer at a time. Set `$c` to its name, then:
 1. Write down the current account and register a new one. Certbot refuses to register while an account exists, so
    the old one is moved aside for a moment:
 
-   % check: skip runs on the workstation that hosts Identity
+   % check: skip runs on the dev box
 
    ```powershell
    $c = '<renewer>'
@@ -145,7 +145,7 @@ Do one renewer at a time. Set `$c` to its name, then:
 2. Deactivate the old account at Let's Encrypt. With two accounts present certbot asks which one, so the new one is
    held aside while the old one is deactivated:
 
-   % check: skip runs on the workstation that hosts Identity
+   % check: skip runs on the dev box
 
    ```powershell
    docker exec $c sh -c '

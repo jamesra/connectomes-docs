@@ -19,7 +19,7 @@ sources:
 Start, stop and check the SAM2 training container and the TEM and SEM mask galleries, switch the trainer between TEM
 and SEM, and know what each outage stops.
 
-Both run on the GPU workstation from the Sam2Trainer checkout (`docker\compose.cursor-dev.yaml`); neither is a
+Both run on the [dev box](../reference/host-layout.md#dev-box) from the Sam2Trainer checkout (`docker\compose.cursor-dev.yaml`); neither is a
 `stack.ps1` stack. How to train: [Train a segmentation model](train-a-segmentation-model.md). How to pause a run
 safely: [Run training and serving on one GPU safely](run-training-and-serving-on-one-gpu.md). How reviewers use the
 galleries: [Review masks in the segmentation gallery](review-masks-in-the-segmentation-gallery.md).
@@ -27,7 +27,7 @@ galleries: [Review masks in the segmentation gallery](review-masks-in-the-segmen
 ```{warning}
 Most steps here follow the scripts and the Compose file; they were not run while this page was written, because
 starting or stopping these containers interrupts a run or a reviewer. The health checks in **Check them** were run
-read-only on the workstation (2026-12-06). A training run belongs to whoever started it: ask them before you stop
+read-only on the dev box (2026-12-06). A training run belongs to whoever started it: ask them before you stop
 the training container.
 ```
 
@@ -65,7 +65,7 @@ container does not. A gallery whose WSL data folder is not ready at that moment 
 
 ## Check them
 
-On the workstation:
+On the dev box:
 
 ```powershell
 docker ps -a --filter label=com.docker.compose.project=sam2-trainer --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'
@@ -157,7 +157,7 @@ This leaves the training container alone and does not change where `gallery.<dom
   `docker exec gallery-router nginx -s reload`.
 - After a change to the shared `.env` (Identity URLs, client secrets, permissions): run the `up -d` line again;
   Compose recreates the containers whose settings changed.
-- Certificate moves: [Move a workstation service to viking-certs](move-a-workstation-service-to-viking-certs.md).
+- Certificate moves: [Move a dev box service to viking-certs](move-a-dev-box-service-to-viking-certs.md).
 
 ## Stop them
 
@@ -183,6 +183,6 @@ Stopping a gallery changes no training data, review list or annotation.
 | Gallery log: `annotation-gallery: no volumes in GALLERY_VOLUME_DIR=/data-local; the data bind is missing or empty, exiting`, and the gallery keeps restarting | Docker started it before the WSL mirror was reachable. | Usually clears on the next restart. If not, check that the WSL distribution runs and the mirror path in the shared `.env` exists. |
 | `set GALLERY_SESSION_SECRET ...`, `set VIKING_IDENTITY_URL ...` or `copy VIKING_GALLERY_TEM_CLIENT_SECRET from the Identity host secrets.env ...` when Compose starts | A required setting is missing from the shared `.env` or `host.env`. | Add it ([Accounts and tokens](accounts-and-tokens.md)); never commit it. |
 | A gallery name answers `502 Bad Gateway` | That gallery container is down or restarting. | **Check them**; start it. |
-| All gallery names fail; 8081 and 8082 answer | `gallery-router` is down, or it cannot load its certificate. | `docker logs --tail 50 gallery-router`; certificate errors: [Move a workstation service to viking-certs](move-a-workstation-service-to-viking-certs.md), **Troubleshooting**. |
+| All gallery names fail; 8081 and 8082 answer | `gallery-router` is down, or it cannot load its certificate. | `docker logs --tail 50 gallery-router`; certificate errors: [Move a dev box service to viking-certs](move-a-dev-box-service-to-viking-certs.md), **Troubleshooting**. |
 | `http://127.0.0.1:8060` does not answer | The training container is stopped, or it was started by `run-cursor-dev.ps1` before Sam2Trainer c274bda. | Start it with `docker-build.ps1`, or `run-cursor-dev.ps1` from an updated checkout. |
 | `gallery.<domain>` opens the wrong modality | The redirect follows the modality the trainer was last started with. | Use `tem.gallery.<domain>` or `sem.gallery.<domain>` directly. |

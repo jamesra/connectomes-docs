@@ -54,8 +54,7 @@ The {term}`VikingXML` `Volume` element may hold one element:
   fixed fallback, `http://rogue1.codepharm.net/RABBIT/WebAnnotationUserSettings.xml` (`UserSettingsUri`).
   On 2026-12-06 RC1's `SliceToVolume.VikingXML` had no such element, and the fallback file differed from the
   repository copy, so the shortcuts page and RC1 clients disagree ({ref}`RC1's keys <rc1-keys>`).
-- `CreateVikingXML` does not write the element. To keep it across rebuilds put it in the volume's `About.xml`, as
-  for `VolumeToEndpoint` ([Add a volume to the services](../how-to/add-a-volume-to-the-services.md), step 1).
+- `CreateVikingXML` does not write the element: keep it in the volume's `About.xml` ([How About.xml works](how-about-xml-works.md)).
 
 ## When Viking downloads it
 

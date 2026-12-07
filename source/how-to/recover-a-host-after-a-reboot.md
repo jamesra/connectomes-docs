@@ -21,7 +21,7 @@ sources:
 Bring a server host back to normal after it restarted: check the NAS shares and SQL Server, start what does not
 start by itself, and check that every stack came back.
 
-Commands run on the dev box in PowerShell 7 unless a step says "on the host". Each option is in
+Commands run on the [dev box](../reference/host-layout.md#dev-box) in PowerShell 7 unless a step says "on the host". Each option is in
 [stack.ps1 commands](../reference/stack-commands.md).
 
 ## What comes back by itself
@@ -137,12 +137,12 @@ means: [Check the services each day, step 2](check-the-services-each-day.md).
 
 ## The working Identity server
 
-The working Identity runs on a workstation, not on the web host
+The working Identity runs on the dev box, not on the web host
 ([Which Identity](update-the-identity-server-safely.md#which-identity)). After that machine restarts,
 Docker Desktop must be running for it to come back; its container also waits up to 15 minutes for SQL Server.
 Check it with:
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 ```powershell
 docker ps --filter name=identityserver-identity-all-services-1
 Invoke-WebRequest https://identity.codepharm.net:4001/ -UseBasicParsing
@@ -150,5 +150,5 @@ Invoke-WebRequest https://identity.codepharm.net:4001/ -UseBasicParsing
 
 The second command answers `200` once it is up.
 
-For the Windows GPU workstation (Docker Desktop starts only when its account signs in), see
-[Recover the GPU workstation after a Docker Desktop or WSL restart](recover-the-gpu-workstation-after-a-docker-desktop-or-wsl-restart.md).
+For the dev box (Docker Desktop starts only when its account signs in), see
+[Recover the dev box after a Docker Desktop or WSL restart](recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md).

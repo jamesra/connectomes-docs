@@ -10,23 +10,23 @@ sources:
   - Viking:Servers/GrpcSectionCorrectionService/docker-compose.yml
 ---
 
-# Move a workstation service from its legacy deploy to its stack
+# Move a dev box service from its legacy deploy to its stack
 
-Replace a service the workstation runs from a hand-kept deploy folder under `D:\Docker\Builds` with the same service
+Replace a service the [dev box](../reference/host-layout.md#dev-box) runs from a hand-kept deploy folder under `D:\Docker\Builds` with the same service
 run by `stack.ps1`, keeping the old containers stopped (not removed) so you can switch back in a minute.
 
 ```{important}
-Untested as a whole: no workstation service has been moved this way yet. Each step follows the code named in
-`sources:` and the workstation's legacy files as read on 2026-12-06. The legacy files under `D:\Docker\Builds` are
+Untested as a whole: no dev box service has been moved this way yet. Each step follows the code named in
+`sources:` and the dev box's legacy files as read on 2026-12-06. The legacy files under `D:\Docker\Builds` are
 not in git; read yours before you start.
 ```
 
-The workstation still runs Identity, section correction, the segmentation models and the gRPC annotation services
+The dev box still runs Identity, section correction, the segmentation models and the gRPC annotation services
 from legacy deploys: a compose file and a `rebuild-and-start` script per service, each with its own env file, data
 folder and certificate renewer. The servers in the lab (compute and web hosts) run the same services as
 `stack.ps1` stacks, which read one layout ([Host layout](../reference/host-layout.md)), check their settings before
 starting, and update the same way everywhere ([Deploy and update stacks](deploy-and-update-stacks.md)). Moving a
-service makes the workstation one more host of that kind.
+service makes the dev box one more host of that kind.
 
 The worked example is **section correction**: the legacy compose project `viking` (service
 `section-correction-service`, from `D:\Docker\Builds\SectionCorrectionService\`) becomes the stack
@@ -42,17 +42,17 @@ change, and the service only reads annotations, so a mistake cannot change any t
 | Ports | 41443 (TLS), 41080 (plain) | 41443 (TLS) only |
 | Environment | `Development` | `Production` (Debug logging only when the run env sets `ASPNETCORE_ENVIRONMENT=Development`) |
 
-Every command runs on the workstation in PowerShell 7. The env files hold SQL logins and a client secret: never
+Every command runs on the dev box in PowerShell 7. The env files hold SQL logins and a client secret: never
 print them; copy lines between files in an editor.
 
 ## Before you start
 
-1. `viking-certs` runs on the workstation and its certificate covers the service's name: steps 1 and 2 of
-   [Move a workstation service to viking-certs](move-a-workstation-service-to-viking-certs.md). The stack reads
+1. `viking-certs` runs on the dev box and its certificate covers the service's name: steps 1 and 2 of
+   [Move a dev box service to viking-certs](move-a-dev-box-service-to-viking-certs.md). The stack reads
    only that certificate.
 2. Write down what the legacy container mounts and publishes; you need it to compare and to roll back:
 
-   % check: skip runs on the workstation
+   % check: skip runs on the dev box
    ```powershell
    $c = docker inspect viking-section-correction-service-1 | ConvertFrom-Json
    $c.Mounts | Select-Object Source, Destination
@@ -62,7 +62,7 @@ print them; copy lines between files in an editor.
 
 ## 1. Tell stack.ps1 about the Viking checkout
 
-The workstation's `D:\Docker\Run\_host\host.env` predates the Viking stacks. Without `VIKING_REPO_ROOT_HOST`,
+The dev box's `D:\Docker\Run\_host\host.env` predates the Viking stacks. Without `VIKING_REPO_ROOT_HOST`,
 `stack.ps1 list` shows no `viking-*` stack. Add, keeping every line already there:
 
 ```text
@@ -72,7 +72,7 @@ VIKING_DOMAIN=<domain>
 
 Also add the keys from step 2 of the viking-certs page if they are not there yet (`TLS_CERT_NAME`, `TLS_MODE`, ...).
 `VIKING_DOMAIN` gives the service its name, `corrections.<domain>`; set `VIKING_HOSTNAME_CORRECTIONS` instead when
-the workstation serves another name. Leave `NORNIR_DOCKER_HOST_STACKS` alone for now (step 7).
+the dev box serves another name. Leave `NORNIR_DOCKER_HOST_STACKS` alone for now (step 7).
 
 ## 2. Create the stack's folders and run env
 
@@ -91,7 +91,7 @@ Open the legacy `.env.Docker` and the new run env side by side.
 
 1. Copy into the run env, unchanged: `CorrectionService__Name`, every `AnnotationConnections__<volume>` line,
    `AnnotationConnectionTemplate` if set, the `Rebuild__*` lines, and `VIKING_IDENTITY_URL` and
-   `VIKING_IDENTITY_API_URL` (the workstation's Identity is not at the `identity.<domain>` default).
+   `VIKING_IDENTITY_API_URL` (the dev box's Identity is not at the `identity.<domain>` default).
 2. Put `VIKING_CORRECTIONS_CLIENT_SECRET` in `D:\Docker\Run\_host\secrets\secrets.env`, with the value from
    `.env.Docker`, and not in the run env: the run env is read after `secrets.env`, so even an empty line there hides
    the value. It must equal the value Identity holds for the `correction` client.
@@ -112,7 +112,7 @@ Open the legacy `.env.Docker` and the new run env side by side.
 The stack reads its maps from `D:\Docker\Data\viking-corrections`. Copying keeps the legacy folder untouched for a
 rollback. The maps are tens of gigabytes; copying from the WSL share takes a while:
 
-% check: skip runs on the workstation
+% check: skip runs on the dev box
 ```powershell
 robocopy \\wsl.localhost\Ubuntu\srv\viking\section-correction\corrections D:\Docker\Data\viking-corrections\corrections /E /COPY:DAT /R:1 /W:1 /NP /LOG:D:\Docker\Logs\viking-corrections\copy-corrections.log
 robocopy \\wsl.localhost\Ubuntu\srv\viking\section-correction\cache D:\Docker\Data\viking-corrections\cache /E /COPY:DAT /R:1 /W:1 /NP /LOG:D:\Docker\Logs\viking-corrections\copy-cache.log
@@ -127,7 +127,7 @@ Viking shows no corrections for a volume until its rebuild finishes.
 
 Stop the legacy service and its renewer; `stop` keeps the containers for the rollback:
 
-% check: skip runs on the workstation
+% check: skip runs on the dev box
 ```powershell
 docker stop viking-section-correction-service-1 section-correction-certbot-renewer
 ```
@@ -149,7 +149,7 @@ stopped.
 
 1. `stack.ps1 viking-corrections status` shows the container `running` and the health code in green.
 2. The certificate it serves is the shared one: compare fingerprints as in step 4 of
-   [Move a workstation service to viking-certs](move-a-workstation-service-to-viking-certs.md), with port 41443.
+   [Move a dev box service to viking-certs](move-a-dev-box-service-to-viking-certs.md), with port 41443.
 3. The maps are there and rebuilds run: steps 1 and 2 of
    [Operate the section-correction service](operate-the-section-correction-service.md), without `-Target web`.
    Every volume the legacy service listed is listed again, with the same Built times (or newer, once the start-up
@@ -173,7 +173,7 @@ When the checks pass:
 
 At any point before step 7.3:
 
-% check: skip runs on the workstation
+% check: skip runs on the dev box
 ```powershell
 stack.ps1 viking-corrections down
 docker start viking-section-correction-service-1 section-correction-certbot-renewer
@@ -189,7 +189,7 @@ The same steps move the other legacy deploys, with their own care points:
 | Service | Legacy folder | Stack | Watch out for |
 |---|---|---|---|
 | Section correction | `Builds\SectionCorrectionService` | `viking-corrections` | The worked example above. |
-| gRPC annotation | `Builds\GrpcAnnotationService` (one compose project per volume, `RC1.env`, `RC2.env`) | `viking-annotation` | The stack runs one annotation database per host; the workstation runs one per volume. Not a one-for-one move yet. |
+| gRPC annotation | `Builds\GrpcAnnotationService` (one compose project per volume, `RC1.env`, `RC2.env`) | `viking-annotation` | The stack runs one annotation database per host; the dev box runs one per volume. Not a one-for-one move yet. |
 | Segmentation | `Builds\SegmentationServer` | `viking-segmentation` | One row of `models.json` per model ([Operate the segmentation server](operate-the-segmentation-server.md)); ports must match what the reverse proxy routes to. |
 | Identity | `Builds\IdentityServer` | `viking-identity` | Last. Its data-protection keys must move with it, or everyone is signed out ([Update the Identity server safely](update-the-identity-server-safely.md)). |
 

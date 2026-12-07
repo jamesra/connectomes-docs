@@ -48,6 +48,8 @@ is on [Run the servers](operator-servers.md).
   measured.
 - [What CreateVikingXML writes and when it rewrites](../explanation/what-createvikingxml-writes-and-when-it-rewrites.md):
   why a changed registration may not reach Viking.
+- [How About.xml works](../explanation/how-about-xml-works.md): keep VolumeToEndpoint, hotkeys and the web address
+  through rebuilds.
 
 ## Find the bad pair
 
@@ -90,6 +92,8 @@ is on [Run the servers](operator-servers.md).
   such as RC1's grid16.
 - [Check that annotators' Viking caches match the server](../how-to/check-annotators-viking-caches-after-a-registration-change.md):
   what each annotator does after a registration change.
+- [Re-publish one StosGroup after hand edits](../how-to/re-publish-one-stosgroup-after-hand-edits.md):
+  CreateVikingXML alone, then check the zip.
 
 ## Rebuild an annotated volume safely
 

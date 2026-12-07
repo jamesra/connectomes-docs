@@ -32,13 +32,13 @@ but have not been tried; report what happens to the Docs session so the page can
 ```
 
 You need: a scratch Ubuntu server set up as in [Set up the server hosts, step 2](set-up-server-hosts.md) that users
-cannot reach, the newest web-host archive (`viking-web-<date>.tgz`), the newest Identity archive from the workstation
+cannot reach, the newest web-host archive (`viking-web-<date>.tgz`), the newest Identity archive from the [dev box](../reference/host-layout.md#dev-box)
 that runs Identity (`identity-<stamp>.zip`, made in
 [Update the Identity server safely](update-the-identity-server-safely.md), step 2) and the `.bak` files from the same
 night.
 
 The test starts Identity from the web host's `viking-identity` stack on the scratch host. It runs the same image as
-the working Identity on the workstation, so it shows whether the restored databases and keys belong together.
+the working Identity on the dev box, so it shows whether the restored databases and keys belong together.
 
 ## 1. Check the archives
 
@@ -106,7 +106,7 @@ the backup is old or incomplete.
    sudo tar -xzf viking-web-<date>.tgz -C /srv/docker
    ```
 
-3. Put the workstation's data-protection keys where the `viking-identity` stack reads them:
+3. Put the dev box's data-protection keys where the `viking-identity` stack reads them:
 
    ```bash
    sudo unzip -o identity-<stamp>.zip 'DataProtectionKeys/*' -d /srv/docker/Data/viking-identity
@@ -116,7 +116,7 @@ the backup is old or incomplete.
    production server and its login, so a stack started now would write to production.
    - `Run/viking-identity/viking-identity.run.env`: `SQL_SERVER_HOST`, `SQL_SERVER_PORT`, `SQL_SERVER_USER`,
      `SQL_SERVER_PASSWORD`, and `SQL_SERVER_IDENTITY_DB`, `SQL_SERVER_GRANTS_DB` set to the names you restored (the
-     workstation's databases, not the placeholder's).
+     dev box Identity's databases, not the placeholder's).
    - `Run/viking-annotation/viking-annotation.run.env`: `ConnectionStrings__AnnotationConnection`.
    - `Run/viking-corrections/viking-corrections.run.env`: every `AnnotationConnections__<database>` and
      `AnnotationConnectionTemplate`.

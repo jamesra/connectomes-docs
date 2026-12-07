@@ -17,7 +17,7 @@ sources:
   - Viking:Servers/GrpcAnnotationService/Startup.cs
   - Viking:Servers/GrpcAnnotationService/appsettings.json
   - Viking:Servers/certbot/renew-loop.sh
-  - "Workstation: Identity management log files, 2026-09-18 to 2026-12-07 (error lines only)"
+  - "Dev box: Identity management log files, 2026-09-18 to 2026-12-07 (error lines only)"
 ---
 
 # Find the log line behind a reported failure
@@ -26,7 +26,7 @@ Go from "Viking showed an error at about 10:40" to the server log line that expl
 the log away.
 
 [Check the services each day](check-the-services-each-day.md), step 3, lists where each stack logs and the normal
-lines to expect. This page is for one failure someone reported. Commands run on the dev box in PowerShell 7 unless
+lines to expect. This page is for one failure someone reported. Commands run on the [dev box](../reference/host-layout.md#dev-box) in PowerShell 7 unless
 a step says "on the host"; options are in [stack.ps1 commands](../reference/stack-commands.md).
 
 ```{important}
@@ -138,7 +138,7 @@ container.
 | Line | Meaning |
 |---|---|
 | `HTTP <method> <path> responded 500 in <ms> ms` | That request failed; the `[ERR]` lines just above it say why. |
-| `An exception occurred while processing the key element '<key id="..." version="1" />'.` then `Unable to retrieve the decryption key.` | A key-ring key was wrapped with a certificate Identity no longer has; after a renewal this is expected and everyone signs in again ([What a new certificate does at start-up](../explanation/moving-identity-off-the-workstation.md)). |
+| `An exception occurred while processing the key element '<key id="..." version="1" />'.` then `Unable to retrieve the decryption key.` | A key-ring key was wrapped with a certificate Identity no longer has; after a renewal this is expected and everyone signs in again ([What a new certificate does at start-up](../explanation/moving-identity-off-the-dev-box.md)). |
 | `An exception occurred in the database while saving changes for context type 'Viking.Identity.Data.ApplicationDbContext'` | SQL Server refused a change made on the management site, for example deleting a volume that grants still name. The next lines carry SQL Server's message. |
 | `Rejected non-local login ReturnUrl (not issuer authorize).` | `[WRN]`: a login link pointed somewhere other than the issuer. Harmless unless a user cannot sign in from a link. |
 
@@ -147,7 +147,7 @@ container.
 | Log | Kept | Lost when |
 |---|---|---|
 | Container console, hosts set up with `bootstrap-ubuntu.sh` | 5 files of 50 MB per container (`/etc/docker/daemon.json`) | The container is recreated (see the note at the top) |
-| Container console, Docker Desktop on a workstation | No limit (Docker's default) | The container is recreated |
+| Container console, Docker Desktop on the dev box | No limit (Docker's default) | The container is recreated |
 | Identity management files | The last 31 days (Serilog's default; the code sets no limit) | Not by a recreate: they are on the host |
 | IIS logs | Until someone deletes them | [Check the IIS host's health](check-the-iis-host.md), step 6 |
 

@@ -44,6 +44,14 @@ computational molecular phenotyping
 
   Also called: small-molecule immunocytochemistry; multiplexed molecular profiling.
 
+fold
+  A crease where a section folded over on itself while it was cut or picked up: a band darker than any membrane, on one
+  section only. See [Tell a conventional synapse from an oblique membrane cut or a fold](../how-to/tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md).
+
+oblique cut
+  A membrane that runs at a slant through the section's thickness, so it shows as a grey smudge without a sharp edge
+  instead of a thin dark line.
+
 section
 slice
   One thin physical cut from the {term}`block`, about 70 nm thick on RC1, and one Z level in the volume. Sections are
@@ -80,6 +88,11 @@ tile
 ## Building a volume (Nornir)
 
 ```{glossary}
+About.xml
+  An optional XML file in a volume's folder or a folder above it. `CreateVikingXML` merges its elements and `host`
+  into every VikingXML it writes, so settings put there survive a rebuild. See
+  [How About.xml works](../explanation/how-about-xml-works.md).
+
 assemble
   Render one image from a {term}`mosaic`'s tiles and {term}`transform`, at one {term}`downsample`. The `Assemble`
   pipeline does this.
@@ -579,6 +592,15 @@ DBVersion step
   database owner applies each step; operators do not.
   See [Back up the server data](../how-to/back-up-the-server-data.md).
 
+dev box
+  The Windows machine operators deploy from: it holds `Run/_host/targets.psd1` and runs `stack.ps1` against the other
+  hosts. Until they move to the Pitt hosts it also serves the working Identity, the gRPC annotation services,
+  section correction, segmentation, the galleries and SAM2 training from legacy Docker Desktop deploys. See
+  [Host layout](host-layout.md#dev-box) and
+  [Recover the dev box after a Docker Desktop or WSL restart](../how-to/recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md).
+
+  Also called: the workstation, the GPU workstation (older pages).
+
 DevTest Identity
   A small Identity server for tests (`Servers/IdentityServer/DevTest`, container `identity-devtest`) with one test
   user and the test clients, all in memory. The {term}`test stack`'s annotation server accepts only its tokens. See
@@ -607,7 +629,7 @@ key ring
   The folder of ASP.NET Core data-protection keys that Identity's sign-in server and management site share. It
   protects sign-in cookies, email links and Identity's stored signing keys and grants, and is itself encrypted with
   Identity's TLS certificate. See
-  [Moving the working Identity off the workstation](../explanation/moving-identity-off-the-workstation.md).
+  [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md).
 
 image tag
 SHA tag

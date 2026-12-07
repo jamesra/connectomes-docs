@@ -38,7 +38,7 @@ this page was written. A training run belongs to whoever started it: tell them b
 | Training run (`sam2-em-train` in `sam2-trainer-cursor-dev-1`) | Steps slow from about 0.3 s to 20 s or more; it can stop with CUDA out of memory. |
 | Nornir registration (`StosBrute` on CuPy) | It picks its worker count once, from the free memory when it starts. Memory taken later makes pairs fail. |
 | Evaluation (`sam2-em-eval`) | Needs the GPU for itself; run it with training paused. |
-| Viking on the same workstation | Uses GPU memory for drawing; at the default batch size a Viking window was enough to slow training. |
+| Viking on the [dev box](../reference/host-layout.md#dev-box) | Uses GPU memory for drawing; at the default batch size a Viking window was enough to slow training. |
 
 The slow-down figures (training step 0.3 s to 20 s, tile embedding 0.5 s to about 30 s) were seen on the 23 GB card
 the site trains on (Sam2Trainer startup skill).

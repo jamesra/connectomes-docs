@@ -15,14 +15,14 @@ sources:
   - "Duende IdentityServer 7.3.2 (package version in the Identity projects)"
 ---
 
-# Moving the working Identity off the workstation
+# Moving the working Identity off the dev box
 
-What moving the Identity that annotators sign in to, from the workstation's legacy deploy to the `viking-identity`
+What moving the Identity that annotators sign in to, from the [dev box](../reference/host-layout.md#dev-box)'s legacy deploy to the `viking-identity`
 stack on the web host, would do to its certificate-wrapped key ring and signing keys, and the ways it could be done.
 
 ```{important}
 Under review with James (#174). No decision has been made and nothing has moved: the working Identity is still
-the workstation's ([Update the Identity server safely](../how-to/update-the-identity-server-safely.md), "Which
+the dev box's ([Update the Identity server safely](../how-to/update-the-identity-server-safely.md), "Which
 Identity"). This page explains the consequences so the decision can be made; it is not a procedure. Statements
 about what happens at start-up follow from the code in `sources:` and have not been tried live.
 ```
@@ -33,13 +33,13 @@ The accounts, groups, volumes and grants do not move: both installations read th
 databases (`SQL_SERVER_IDENTITY_DB` and `SQL_SERVER_GRANTS_DB`), and the stack would be pointed at the working ones.
 What changes is everything around them:
 
-| | Workstation (now) | `viking-identity` stack on the web host |
+| | Dev box (now) | `viking-identity` stack on the web host |
 |---|---|---|
 | Public address | `https://identity.codepharm.net:5001/` (sign-in), `:6001` (WebApi), `:4001` (management) | `https://<identity host>/`, `/webapi/` and `/manage/` on port 443, through `viking-proxy` |
-| TLS certificate | Its own renewer and certificate volume | The shared `viking-certs` certificate ([Move a workstation service to viking-certs](../how-to/move-a-workstation-service-to-viking-certs.md)) |
+| TLS certificate | Its own renewer and certificate volume | The shared `viking-certs` certificate ([Move a dev box service to viking-certs](../how-to/move-a-dev-box-service-to-viking-certs.md)) |
 | Key ring folder | The checkout's `Servers/IdentityServer/DataProtectionKeys` | `Data/viking-identity/DataProtectionKeys` |
 | Settings and secrets | Env files and `D:\Docker\mounted-configs\IdentityServer` | `Run/viking-identity/viking-identity.run.env`, the host `secrets.env`, `secrets.json` and `Duende_License.key` in the stack's secrets folder |
-| How it is updated | Built from the workstation's live checkout | `stack.ps1 viking-identity rebuild` or a published image ([Deploy and update stacks](../how-to/deploy-and-update-stacks.md)) |
+| How it is updated | Built from the dev box's live checkout | `stack.ps1 viking-identity rebuild` or a published image ([Deploy and update stacks](../how-to/deploy-and-update-stacks.md)) |
 
 The settings and secrets are a copy; the address, the certificate and the key ring are what make the move more
 than a redeploy.
@@ -73,7 +73,7 @@ When Identity starts with a key ring it cannot unwrap:
 3. Stored grants protected with the old ring, and emailed confirmation or password-reset links, no longer work.
 
 Nobody's account, group or grant is lost; everyone signs in again, and links sent before the move must be sent
-again. The same happens on the workstation if its key ring folder is lost, and it already happens at each
+again. The same happens on the dev box if its key ring folder is lost, and it already happens at each
 certificate renewal that makes a new private key: `viking-certs` (`renew-loop.sh`) does not pass `--reuse-key`, so
 certbot makes a new private key at every renewal, about every 60 days.
 
@@ -96,12 +96,12 @@ host, and the VikingXML files updated, in addition to the key-ring effects above
 
 | Option | What it takes | Effect on users |
 |---|---|---|
-| 1. Stay on the workstation | Nothing. | None; Identity keeps depending on one desktop machine and its legacy deploy. |
+| 1. Stay on the dev box | Nothing. | None; Identity keeps depending on one desktop machine and its legacy deploy. |
 | 2. Move and start a fresh key ring | Copy settings and secrets to the stack, point it at the same databases, start it at a quiet time. | Everyone signs in again once; emailed links from before the move stop working. Then again at each `viking-certs` renewal. |
-| 3. Move and carry the key ring | Copy `DataProtectionKeys` and start the stack once with the workstation's current certificate and key, then switch to `viking-certs`. | Postpones the sign-out to the first certificate change; the switch to `viking-certs`, or its next renewal, signs everyone out anyway. More steps for little gain. |
+| 3. Move and carry the key ring | Copy `DataProtectionKeys` and start the stack once with the dev box's current certificate and key, then switch to `viking-certs`. | Postpones the sign-out to the first certificate change; the switch to `viking-certs`, or its next renewal, signs everyone out anyway. More steps for little gain. |
 | 4. Unwrap with a key that outlives the TLS certificate (code change) | A Viking change so the key ring is wrapped by a dedicated long-lived certificate kept as a stack secret (or so older certificates are accepted for unwrapping), then option 2 or 3. | One sign-out at the move, none at later renewals. Needs the Viking Server owner and James's decision. |
 
 Whichever is chosen, the backups taken before an Identity update apply unchanged
-([Update the Identity server safely, step 2](../how-to/update-the-identity-server-safely.md)), and the workstation's
+([Update the Identity server safely, step 2](../how-to/update-the-identity-server-safely.md)), and the dev box's
 deploy stays stopped, not removed, until the stack has run through a renewal
-([Move a workstation service to its stack](../how-to/move-a-workstation-service-to-its-stack.md)).
+([Move a dev box service to its stack](../how-to/move-a-dev-box-service-to-its-stack.md)).

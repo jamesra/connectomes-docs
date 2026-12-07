@@ -188,7 +188,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Volume → Transform choices | [Choose the volume transform](../how-to/choose-the-volume-transform.md) | new |
 | Duende licence key | [Set up and check the Duende licence key](../how-to/set-up-and-check-the-duende-licence-key.md) | new |
 | Change-data-capture job and transaction log | [Watch the CDC job and transaction log](../how-to/watch-the-change-data-capture-job-and-transaction-log.md) | new; untested |
-| Workstation certificates to viking-certs | [Move a workstation service to viking-certs](../how-to/move-a-workstation-service-to-viking-certs.md) | new; untested |
+| Dev box certificates to viking-certs | [Move a dev box service to viking-certs](../how-to/move-a-dev-box-service-to-viking-certs.md) | new; untested |
 | Registered vs corrected positions in exports | [Corrected positions in exports](../explanation/corrected-positions-in-exports.md) | new |
 | Viking image cache | [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md) | new |
 | Per-section mosaic, channels, references and contrast | [Make one section look different](../how-to/make-one-section-look-different.md) | new |
@@ -198,7 +198,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Lock and unlock a mosaic or section | [Lock and unlock a mosaic or section by hand](../how-to/lock-and-unlock-a-mosaic-or-section.md) | new |
 | Score a hand registration fix | [Score a hand fix against the automatic pair](../how-to/score-a-hand-fix-against-the-automatic-pair.md) | new |
 | Move a volume's image hosting, mirrors, About.xml | [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md) | new |
-| Legacy workstation deploys to stack.ps1 stacks | [Move a workstation service to its stack](../how-to/move-a-workstation-service-to-its-stack.md) | new; untested |
+| Legacy dev box deploys to stack.ps1 stacks | [Move a dev box service to its stack](../how-to/move-a-dev-box-service-to-its-stack.md) | new; untested |
 | Annotation SQL log backups, point-in-time restore | [Back up the annotation transaction log](../how-to/back-up-the-annotation-transaction-log.md) | new; untested |
 | Create a volume annotation database (scales, logins, registration) | [Create and register a volume database](../how-to/create-and-register-a-volume-database.md) | new; production steps untested |
 | Path distance and branch order | [Measure distance along the cable](../how-to/measure-distance-along-the-cable.md) | new; script `media/scripts/cable_distance.py` |
@@ -212,7 +212,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Whole-site disaster recovery order | [Recover the whole site](../how-to/recover-the-whole-site.md) | new; untested |
 | Retire a volume | [Retire a volume](../how-to/retire-a-volume.md) | new; changing steps untested |
 | IIS per-volume configuration backup and restore | [Back up and restore the IIS host's per-volume configuration](../how-to/back-up-and-restore-the-iis-volume-configuration.md) | new; restore untested |
-| Moving Identity off the workstation (key ring) | [Moving the working Identity off the workstation](../explanation/moving-identity-off-the-workstation.md) | new; under review |
+| Moving Identity off the dev box (key ring) | [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md) | new; under review |
 | Bring a retired volume back read-only | [Bring a retired volume back read-only](../how-to/bring-a-retired-volume-back-read-only.md) | new |
 | Edit a StosMap (AddToStosMap, RemoveFromStosMap, SelectBestRegistrationChain) | [Edit a StosMap](../how-to/edit-a-stosmap.md) | new |
 | Trial StosGroups, AddStos, CopyStosGroup | [Try registration settings side by side](../how-to/try-registration-settings-side-by-side.md) | new |
@@ -257,12 +257,14 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
-| Update Docker Desktop on the workstation | [Update Docker Desktop on the workstation safely](../how-to/update-docker-desktop-on-the-workstation-safely.md) | new |
-| Public names the GPU workstation serves | [Which public names the GPU workstation serves](../explanation/which-public-names-the-gpu-workstation-serves.md) | new |
+| How About.xml works | [How About.xml works](../explanation/how-about-xml-works.md) | new |
+| Re-publish one StosGroup | [Re-publish one StosGroup after hand edits](../how-to/re-publish-one-stosgroup-after-hand-edits.md) | new |
+| Update Docker Desktop on the dev box | [Update Docker Desktop on the dev box safely](../how-to/update-docker-desktop-on-the-dev-box-safely.md) | new |
+| Public names the dev box serves | [Which public names the dev box serves](../explanation/which-public-names-the-dev-box-serves.md) | new |
 | What CreateVikingXML writes | [What CreateVikingXML writes and when it rewrites](../explanation/what-createvikingxml-writes-and-when-it-rewrites.md) | new |
 | Annotators' caches after a registration change | [Check that annotators' Viking caches match the server](../how-to/check-annotators-viking-caches-after-a-registration-change.md) | new |
-| Recover the GPU workstation after a restart | [Recover the GPU workstation after a Docker Desktop or WSL restart](../how-to/recover-the-gpu-workstation-after-a-docker-desktop-or-wsl-restart.md) | new |
-| Free disk space on the Windows workstation | [Free disk space on the Windows workstation](../how-to/free-disk-space-on-the-windows-workstation.md) | new |
+| Recover the dev box after a restart | [Recover the dev box after a Docker Desktop or WSL restart](../how-to/recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md) | new |
+| Free disk space on the dev box | [Free disk space on the dev box](../how-to/free-disk-space-on-the-dev-box.md) | new |
 | Fix the training container's /storage4 mount | [Fix a broken /storage4 mount in the training container](../how-to/fix-a-broken-storage4-mount-in-the-training-container.md) | new; from Sam2Trainer docker/ |
 | Check and compact the WSL virtual disk | [Check and compact the WSL virtual disk](../how-to/check-and-compact-the-wsl-virtual-disk.md) | new |
 | Mount the NAS in WSL | [Mount the NAS in WSL for the training mirror](../how-to/mount-the-nas-in-wsl-for-the-training-mirror.md) | new; from Sam2Trainer scripts/WSL/wsl-training.README |

@@ -24,8 +24,8 @@ Outputs (JPEG, at most 300 KB each, ``structure_gallery.save_jpeg``):
   brighter.
 - ``adjacent-sections.jpg``: sections 236 to 241 at the same place, three by two, the centre marked by four ticks.
 
-Sections above about 280 are not complete on the public tile server; a missing tile stops the script. Annotations are
-only read.
+Tile names come from each section's Tileset (FilePrefix differs between RC1 sections); a missing tile stops the script.
+Annotations are only read.
 
 Usage (Nornir venv ``venv\\pyre314``: Pillow, numpy, scipy, matplotlib)::
 
@@ -113,8 +113,9 @@ class Fit:
 def fit_section(z: int, vx: float, vy: float) -> Fit:
     """Fit the section's volume-to-mosaic map from the circles near (vx, vy)."""
     r = FIT_RADIUS
-    flt = (f"TypeCode eq 1 and Z eq {z} and VolumeX gt {vx - r} and VolumeX lt {vx + r} "
-           f"and VolumeY gt {vy - r} and VolumeY lt {vy + r}")
+    # OData answers 400 to long decimals, so the bounds are whole pixels.
+    flt = (f"TypeCode eq 1 and Z eq {z} and VolumeX gt {vx - r:.0f} and VolumeX lt {vx + r:.0f} "
+           f"and VolumeY gt {vy - r:.0f} and VolumeY lt {vy + r:.0f}")
     rows = odata("$filter=" + urllib.parse.quote(flt) + "&$select=ID,X,Y,VolumeX,VolumeY&$top=500")
     if len(rows) < 4:
         raise SystemExit(f"section {z}: only {len(rows)} circles near the view; cannot fit its map")

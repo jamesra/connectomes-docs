@@ -153,7 +153,10 @@ nothing.
        return requests.get(f"{odata}/{path}", timeout=120).json()["value"]
 
    def tag_names(xml):
-       return {a.get("Name") for a in ElementTree.fromstring(xml).iter("Attrib")} if xml else set()
+       try:
+           return {a.get("Name") for a in ElementTree.fromstring(xml).iter("Attrib")} if xml else set()
+       except ElementTree.ParseError:  # a few old locations hold a bare ";" instead of XML
+           return set()
 
    locations = {loc["ID"]: loc for loc in get(f"Structures({cell})/Locations?$select=ID,Z,Tags")}
    links = [(l["A"], l["B"]) for l in get(f"Structures({cell})/LocationLinks")

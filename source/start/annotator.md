@@ -40,6 +40,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   mitochondria, cilia and varicosity markers.
 - [Judge a small structure](../how-to/judge-a-small-structure-zoom-contrast-and-adjacent-sections.md): zoom,
   contrast and adjacent sections before you mark a small profile.
+- [Tell a conventional synapse from an oblique membrane cut or a fold](../how-to/tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md):
+  four signs and the adjacent sections.
 
 ## Understand the tool
 
@@ -104,6 +106,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   Change Parent, or replace and relink.
 - [Find and clean up duplicate synapse halves](../how-to/find-and-clean-up-duplicate-synapse-halves.md): one
   synapse annotated twice, found by a script.
+- [Unknown, Questionable or a note](../how-to/use-unknown-structure-the-questionable-tag-or-a-note.md): record a doubt
+  so reviewers find it.
 
 ## Work with others
 

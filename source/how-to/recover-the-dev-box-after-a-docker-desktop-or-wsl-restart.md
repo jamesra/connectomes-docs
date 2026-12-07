@@ -6,20 +6,22 @@ sources:
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/healthcheck.py"
   - "nornir:nornir-docker/compose.dashboard.yaml (mosquitto and nornir-dashboard restart: unless-stopped)"
   - "nornir:nornir-docker/compose.cursor-dev.yaml (Nornir dev containers: no restart key)"
-  - "D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml on the workstation (not in git: identity-all-services and identity-certbot-renewer unless-stopped; health check start_period 960 s)"
+  - "D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml on the dev box (not in git: identity-all-services and identity-certbot-renewer unless-stopped; health check start_period 960 s)"
   - "D:/Docker/Builds/SegmentationServer/docker-compose.legacy.yml and docker-compose.models.yml (not in git: every model service and segmentation-certbot-renewer unless-stopped; TLS wait 120 s; health check python3 -m segmentation_server.healthcheck, start_period 600 s)"
   - "D:/Docker/Builds/SectionCorrectionService/docker-compose.legacy.yml (not in git: unless-stopped; corrections and cache bound from \\\\wsl.localhost\\Ubuntu\\srv\\viking\\section-correction; no health check)"
   - "D:/Docker/Builds/ReverseProxy/docker-compose.yml (not in git: unless-stopped)"
+  - "Viking:Servers/GrpcAnnotationService/docker-compose.yml, docker-compose.test-identity.yml and D:/Docker/Builds/GrpcAnnotationService/rc1.https-only.override.yml (compose projects viking-annotation-rc1, -rc2 and viking-annotation; docker inspect 2026-12-06: all unless-stopped, health check only on viking-annotation-sql, start_period 20 s)"
   - "Docker Desktop settings-store.json (AutoStart) and docker desktop --help (status, start)"
-  - "Read-only checks on the GPU workstation, 2026-12-06: docker ps -a, docker inspect restart policies, docker desktop status, wsl -l -v, the health and certificate commands on this page"
+  - "Read-only checks on the dev box, 2026-12-06: docker ps -a, docker inspect restart policies, docker desktop status, wsl -l -v, the health and certificate commands on this page"
 ---
 
-# Recover the GPU workstation after a Docker Desktop or WSL restart
+# Recover the dev box after a Docker Desktop or WSL restart
 
-Check, in order, that the services on the GPU workstation came back after Windows, Docker Desktop or WSL restarted,
+Check, in order, that the services on the [dev box](../reference/host-layout.md#dev-box) came back after Windows, Docker Desktop or WSL restarted,
 and find the ones that do not come back by themselves.
 
-The workstation runs the working Identity (sign-in for everyone), segmentation models, a section-correction
+The dev box runs the working Identity (sign-in for everyone), the gRPC annotation services for RC1 and RC2, the
+test stack, segmentation models, a section-correction
 service, the TEM and SEM mask galleries, the SAM2 training container and the Nornir dashboard, all in Docker Desktop.
 They are legacy deploys, not `stack.ps1` stacks; the Linux hosts have their own page:
 [Recover a host after a reboot or power cut](recover-a-host-after-a-reboot.md).
@@ -27,21 +29,23 @@ They are legacy deploys, not `stack.ps1` stacks; the Linux hosts have their own 
 Every step below only reads. Where a step finds a fault, it links to the page that fixes it.
 
 ```{note}
-The checks were run on the workstation while everything was up (2026-12-06). No restart was made for this page, so
+The checks were run on the dev box while everything was up (2026-12-06). No restart was made for this page, so
 the start-up times are the health-check limits from the compose files, not measured times.
 ```
 
 ## What comes back by itself
 
 Docker Desktop's engine runs in WSL. A Windows restart, a Docker Desktop restart, an update of either, and
-`wsl --shutdown` all stop every container on the workstation. When the engine starts again, Docker restarts each
+`wsl --shutdown` all stop every container on the dev box. When the engine starts again, Docker restarts each
 container whose restart policy is `unless-stopped`, unless someone had stopped it by hand before.
 
 | Container | Restart policy | After the restart |
 |---|---|---|
-| `reverseproxy-app-1` (the reverse proxy for the workstation's public names) | `unless-stopped` | Starts by itself. |
+| `reverseproxy-app-1` (the reverse proxy for the dev box's public names) | `unless-stopped` | Starts by itself. |
 | `identityserver-identity-all-services-1`, `identity-certbot-renewer` | `unless-stopped` | Starts by itself, then waits for SQL Server; healthy within 16 minutes (`start_period` 960 s). |
 | `viking-segmentation-<model>-1`, `segmentation-certbot-renewer` | `unless-stopped` | Starts by itself; waits up to 120 s for its certificate and up to 10 minutes to load the model. |
+| `viking-annotation-rc1-grpc-annotation-service-1`, `viking-annotation-rc2-grpc-annotation-service-1` (gRPC annotation for RC1 on port 5011 and RC2 on 5013) | `unless-stopped` | Start by themselves. They have no health check, so `Up` does not show that they reach SQL Server. |
+| `viking-annotation-sql`, `viking-annotation-grpc-annotation-service-1` (the {term}`test stack`'s SQL Server and annotation server, port 5019) | `unless-stopped` | Start by themselves; the SQL Server is healthy within seconds (`start_period` 20 s). |
 | `viking-section-correction-service-1`, `section-correction-certbot-renewer` | `unless-stopped` | Starts by itself; needs the Ubuntu distribution (its data is under `\\wsl.localhost\Ubuntu\srv\viking\section-correction`). |
 | `sam2-trainer-annotation-gallery-tem-1`, `-sem-1`, `gallery-router`, `annotation-gallery-certbot-renewer` | `unless-stopped` | Start by themselves. A gallery whose WSL mirror is not reachable yet exits and is started again. |
 | `nornir-dashboard-nornir-dashboard-1`, `nornir-dashboard-mosquitto-1` | `unless-stopped` | Start by themselves. |
@@ -56,9 +60,9 @@ trained again after the resume.
 
 ## 1. Docker Desktop and WSL
 
-In PowerShell on the workstation:
+In PowerShell on the dev box:
 
-% check: skip runs on the GPU workstation
+% check: skip runs on the dev box
 ```powershell
 docker desktop status
 wsl -l -v
@@ -75,7 +79,7 @@ and the correction service's files; `docker-desktop` is the engine.
 
 ## 2. What is running and what is not
 
-% check: skip runs on the GPU workstation
+% check: skip runs on the dev box
 ```powershell
 docker ps -a --format '{{.Names}}\t{{.Status}}' | Sort-Object
 ```
@@ -91,7 +95,7 @@ before starting it again.
 
 Check Identity first: every other service's users sign in through it.
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 ```powershell
 docker ps --filter name=identity --format '{{.Names}} {{.Status}}'
 Invoke-WebRequest https://identity.codepharm.net:5001/.well-known/openid-configuration -UseBasicParsing | Select-Object StatusCode
@@ -105,7 +109,7 @@ Normal: `identityserver-identity-all-services-1` is `Up ... (healthy)` and the d
 
 ## 4. Galleries
 
-% check: skip runs on the workstation that hosts the galleries
+% check: skip runs on the dev box
 ```powershell
 curl.exe -s http://127.0.0.1:8081/health
 curl.exe -s http://127.0.0.1:8082/health
@@ -121,7 +125,7 @@ them** and **Troubleshooting**.
 
 1. Segmentation. Each model container reports its own health, which is the server's own check:
 
-   % check: skip runs on the GPU workstation
+   % check: skip runs on the dev box
    ```powershell
    docker ps -a --filter name=viking-segmentation --format '{{.Names}}\t{{.Status}}'
    docker exec viking-segmentation-<model>-1 python3 -m segmentation_server.healthcheck
@@ -134,7 +138,7 @@ them** and **Troubleshooting**.
 
 2. Section correction. The container has no health check; its log shows whether it started:
 
-   % check: skip runs on the GPU workstation
+   % check: skip runs on the dev box
    ```powershell
    docker logs viking-section-correction-service-1 2>&1 | Select-String 'Now listening|Application started' | Select-Object -Last 3
    ```
@@ -144,9 +148,9 @@ them** and **Troubleshooting**.
 
 ## 6. Certificates
 
-The four renewers on the workstation restart with everything else. Check that each still holds a valid certificate:
+The four renewers on the dev box restart with everything else. Check that each still holds a valid certificate:
 
-% check: skip runs on the GPU workstation
+% check: skip runs on the dev box
 ```powershell
 foreach ($r in 'identity', 'segmentation', 'section-correction', 'annotation-gallery') {
   docker exec "$r-certbot-renewer" certbot certificates 2>&1 | Select-String 'Certificate Name|Expiry'
@@ -161,7 +165,7 @@ checks what each public name actually serves.
 
 1. Check whether a run was going (its owner knows; the dashboard row stopped updating at the restart):
 
-   % check: skip runs on the GPU workstation
+   % check: skip runs on the dev box
    ```powershell
    docker ps -a --filter name=sam2-trainer-cursor-dev --format '{{.Names}}\t{{.Status}}'
    ```
@@ -184,4 +188,4 @@ checks what each public name actually serves.
 | A gallery or the correction service `Restarting`, log mentions `/data-local` or `/corrections` | Ubuntu was not running yet when Docker started it. | Step 1; it recovers on the next retry. |
 | `(health: starting)` on Identity after 16 minutes, then `(unhealthy)` | SQL Server did not answer for 15 minutes. | [Recover a host after a reboot or power cut](recover-a-host-after-a-reboot.md), step 5. |
 | A segmentation model `(unhealthy)`; `nvidia-smi` fails in the container | The NVIDIA driver on Windows did not load or was updated. | [Operate the segmentation server](operate-the-segmentation-server.md), **Check the GPU**. |
-| WSL commands fail with `ERROR_SHARING_VIOLATION` or the Ubuntu disk is read-only | The drive under the WSL disk is full. | [Check and compact the WSL virtual disk](check-and-compact-the-wsl-virtual-disk.md) and [Free disk space on the Windows workstation](free-disk-space-on-the-windows-workstation.md). |
+| WSL commands fail with `ERROR_SHARING_VIOLATION` or the Ubuntu disk is read-only | The drive under the WSL disk is full. | [Check and compact the WSL virtual disk](check-and-compact-the-wsl-virtual-disk.md) and [Free disk space on the dev box](free-disk-space-on-the-dev-box.md). |

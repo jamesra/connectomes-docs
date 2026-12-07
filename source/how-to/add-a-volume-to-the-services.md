@@ -56,9 +56,7 @@ Viking and Identity find the annotation services through one `VolumeToEndpoint` 
 
 A VikingXML without `VolumeToEndpoint` is an image-only volume: Viking shows the images and no annotations.
 
-To keep the element when the volume is rebuilt, put it in an `About.xml` next to the volume (root element `Volume`):
-`CreateVikingXML` merges `About.xml` elements into the file it writes. Otherwise edit the written `.VikingXML` after
-each export.
+A rebuild drops a hand-added element: put it in the volume folder's `About.xml` ([How About.xml works](../explanation/how-about-xml-works.md)).
 
 ## 2. Get the annotation database
 

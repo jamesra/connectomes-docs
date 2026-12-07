@@ -35,7 +35,7 @@ against a live run. Put the run name (for example `sam2_em_v7`) in place of
 
 ## 1. Is it running
 
-On the workstation:
+On the [dev box](../reference/host-layout.md#dev-box):
 
 ```powershell
 docker ps -a --filter name=sam2-trainer-cursor-dev --format '{{.Names}}\t{{.Status}}'
@@ -49,7 +49,7 @@ docker exec sam2-trainer-cursor-dev-1 pgrep -af '[b]in/sam2-em-train'
 ## 2. Read the log
 
 The run's output is in `train.log` in its output folder: `D:\Docker\mounted-configs\sam2-trainer\<run>\train.log`
-on the workstation (`...\sam2-trainer-sem\...` for SEM), `/outputs/<run>/train.log` in the container.
+on the dev box (`...\sam2-trainer-sem\...` for SEM), `/outputs/<run>/train.log` in the container.
 
 ```powershell
 $log = "D:\Docker\mounted-configs\sam2-trainer\<run>\train.log"
@@ -72,9 +72,9 @@ The log also holds a progress bar, so a line can be long; the `-Tail` lines show
 
 ## 3. Look at the dashboard
 
-When the workstation's build dashboard is running, every run is one row named after the run, with the pipeline
+When the dev box's build dashboard is running, every run is one row named after the run, with the pipeline
 `sam2-em-train`: an epochs bar, a steps bar with loss and learning rate, and the log lines above. Open the
-dashboard's page on the workstation (`docker ps` shows its port). Reading a row and the stale marker:
+dashboard's page on the dev box (`docker ps` shows its port). Reading a row and the stale marker:
 [Watch builds on the dashboard](watch-builds-on-the-dashboard.md), step 3.
 
 The row's status is `running`, `stopped` (paused), `failed` (crashed; the error is the last log line) or
@@ -83,7 +83,7 @@ The row's status is `running`, `stopped` (paused), `failed` (crashed; the error 
 ## 4. Read the scores in TensorBoard
 
 TensorBoard runs inside the training container and reads every run under `$SAM2_CHECKPOINT_ROOT/runs`. Open
-`http://127.0.0.1:8060` on the workstation and pick `<run>/tb`. It reloads every 30 seconds.
+`http://127.0.0.1:8060` on the dev box and pick `<run>/tb`. It reloads every 30 seconds.
 
 | Tags | When | Read |
 |---|---|---|

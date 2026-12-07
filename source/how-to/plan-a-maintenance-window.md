@@ -37,9 +37,9 @@ saved, and the annotator may not notice. Every step below exists to make sure no
 | IIS host | No tiles and no annotations, for every volume. | OData and exports, for scientists and other labs' tools; segmentation and corrections for volumes they read through OData. |
 | One volume's IIS pool | Only that volume, as above. Other volumes may share the pool: [Check the IIS host's health](check-the-iis-host.md), step 1, lists them. | That volume's OData and export. |
 | Web host | Every name the proxy routes, including the IIS services behind `websvc` ([Containers](../explanation/architecture/containers.md), "Public entry"). | Identity, gRPC annotation and corrections when they run there. |
-| The workstation that runs the working Identity | Sign-in fails (`Error: {text}` under the login page). | The services it still serves ([Containers](../explanation/architecture/containers.md), "Hosts"). |
+| The [dev box](../reference/host-layout.md#dev-box) | Sign-in fails (`Error: {text}` under the login page). | The services it still serves ([Containers](../explanation/architecture/containers.md), "Hosts"). |
 | Compute host | Segmentation fails (`Segment failed: {reason}`, or the service list does not load). Tracing by hand works. | Running Nornir builds stop ([Patch a host](patch-a-host.md), step 2). |
-| A certificate change on Identity | Everyone must sign in again ([What a new certificate does at start-up](../explanation/moving-identity-off-the-workstation.md)). | Nothing else. |
+| A certificate change on Identity | Everyone must sign in again ([What a new certificate does at start-up](../explanation/moving-identity-off-the-dev-box.md)). | Nothing else. |
 
 Not maintenance: after each certificate renewal, `viking-certs` restarts every container labelled
 `viking.tls-reload` (the proxy and the TLS services) by itself. That gap is seconds long and needs no notice.
@@ -133,7 +133,7 @@ then the web host, the IIS host and the compute host. Each needs the one before.
 
 1. `stack.ps1 <stack> up -Target <host>` for each stack you stopped.
 2. If SQL Server was down more than 15 minutes and Identity started meanwhile, it has exited: `stack.ps1
-   viking-identity up -Target web` (or start the working Identity on its workstation).
+   viking-identity up -Target web` (or start the working Identity on the dev box).
 3. Run `stack.ps1 doctor -Target all` and the checks of [Check the services each day](check-the-services-each-day.md),
    steps 1, 2 and 4.
 4. If SQL Server or the IIS host was down, rebuild the correction maps that failed

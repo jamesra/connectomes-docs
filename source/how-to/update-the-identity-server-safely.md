@@ -8,7 +8,7 @@ sources:
   - Viking:Servers/IdentityServer/Identity.Configuration/SigningKeyRecovery.cs
   - Viking:Servers/IdentityServer/Identity.Configuration/SharedIdentityDataProtection.cs
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Program.cs
-  - "Workstation:D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml (mounts, checked with docker inspect 2026-12-06)"
+  - "Dev box:D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml (mounts, checked with docker inspect 2026-12-06)"
   - Viking:Servers/IdentityServer/scripts/wait-for-sql.sh
   - Viking:Servers/Identity.DataContext/Startup.cs
   - Viking:Servers/Identity.DataContext/Migrations/20261116221121_RemoveConnectomes.cs
@@ -29,8 +29,8 @@ databases does. So every Identity update starts with a backup.
 (which-identity)=
 ## Which Identity
 
-The Identity that annotators sign in to is `identity.codepharm.net`. It runs in Docker Desktop on a Windows
-workstation, built from that machine's Viking checkout (`D:\src\git\Viking`, branch `dev`) with the compose file and
+The Identity that annotators sign in to is `identity.codepharm.net`. It runs in Docker Desktop on the
+[dev box](../reference/host-layout.md#dev-box), built from that machine's Viking checkout (`D:\src\git\Viking`, branch `dev`) with the compose file and
 env files in `D:\Docker\Builds\IdentityServer`:
 
 | File or folder | Holds |
@@ -46,7 +46,7 @@ The container is `identityserver-identity-all-services-1`, the image `identity-a
 The `viking-identity` stack on the web host (`identity.connectomes.pitt.edu`) is a placeholder for network tests;
 see the last section of this page.
 
-Every command below runs on the workstation, in PowerShell 7, unless it says "in SQL".
+Every command below runs on the dev box, in PowerShell 7, unless it says "in SQL".
 
 ## What changes the databases
 
@@ -104,7 +104,7 @@ Take all of these from the same moment, right before the update:
 
 1. Copy-only backups of the Identity and grants databases
    ([Back up the server data, databases](back-up-the-server-data.md)).
-2. The files the container mounts from the workstation. They hold secrets: write both archives to encrypted
+2. The files the container mounts from the dev box. They hold secrets: write both archives to encrypted
    storage, not a shared folder, and never print the files to check them.
 
    | What | Where | Why it matters |
@@ -115,7 +115,7 @@ Take all of these from the same moment, right before the update:
    | `Duende_License.key` | `D:\Docker\mounted-configs\IdentityServer\Duende_License.key` | The IdentityServer licence. Without it sign-in runs in trial mode ([Set up and check the Duende licence key](set-up-and-check-the-duende-licence-key.md)). |
    | Env files | `D:\Docker\Builds\IdentityServer\.env.All`, `.env.All.Production`, `.env.All.Docker` | SQL login, ports and client secrets. |
 
-   % check: skip runs on the workstation that hosts Identity
+   % check: skip runs on the dev box
    ```powershell
    $stamp = Get-Date -Format yyyyMMdd-HHmm
    $out = '<encrypted folder>'
@@ -139,7 +139,7 @@ Every `${...}` name in `Servers/IdentityServer/IdentityServerStandalone/appsetti
 `D:\Docker\Builds\IdentityServer\.env.All.Docker` or `.env.All` (an empty value is fine); otherwise Identity throws at start on the
 unresolved name. Compare the names only, never the values:
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 ```powershell
 $used = Select-String -Path D:\src\git\Viking\Servers\IdentityServer\IdentityServerStandalone\appsettings*.json -Pattern '\$\{(\w+)\}' -AllMatches | ForEach-Object { $_.Matches.Groups | Where-Object Name -eq 1 } | ForEach-Object Value | Sort-Object -Unique
 $have = Select-String -Path D:\Docker\Builds\IdentityServer\.env.All, D:\Docker\Builds\IdentityServer\.env.All.Docker -Pattern '^(\w+)=' | ForEach-Object { $_.Matches[0].Groups[1].Value }
@@ -155,7 +155,7 @@ Every name it prints needs a line. A new client secret gets its value as in
 images), but stays attached and blocks the shell, so run the steps detached. The same steps are in the
 `deploy-identity-server` skill:
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 ```powershell
 $d = 'D:\Docker\Builds\IdentityServer'
 $env:DUENDE_KEY_PATH = 'D:\Docker\mounted-configs\IdentityServer\Duende_License.key'
@@ -182,7 +182,7 @@ starts. Users cannot sign in until it is up.
 1. For about 30 seconds HTTPS fails (`The SSL connection could not be established`) and the health is `starting`;
    that is normal. Then:
 
-   % check: skip runs on the workstation that hosts Identity
+   % check: skip runs on the dev box
    ```powershell
    Invoke-WebRequest https://identity.codepharm.net:4001/ -UseBasicParsing
    docker logs --tail 50 identityserver-identity-all-services-1
@@ -201,7 +201,7 @@ Choose by what step 5.3 showed. In both cases set `$d`, `$a` and the two `$env:`
 
 **No new migration applied** (the `__EFMigrationsHistory` lists are unchanged): go back to the old image.
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 ```powershell
 docker tag identity-all-services:before-<stamp> identity-all-services:latest
 docker-compose @a up -d --force-recreate --no-build
@@ -223,9 +223,9 @@ instead and deploy again (step 4).
    `D:\src\git\Viking\Servers\IdentityServer\DataProtectionKeys` with the archive's `DataProtectionKeys` folder.
    Identity unwraps the keys only with the certificate it is running with now; it does not try the older ones in the
    volume's `archive` folder. If the certificate changed since the keys were written, users are signed out
-   ([Moving the working Identity off the workstation](../explanation/moving-identity-off-the-workstation.md)).
+   ([Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md)).
    Restore it from the step 2 `.tgz` only if the volume was lost
-   ([Recover the whole site, the workstation](recover-the-whole-site.md#the-workstation)).
+   ([Recover the whole site, the dev box](recover-the-whole-site.md#the-dev-box)).
 4. Revert the commit in Viking, push, and deploy (step 4), or go back to the old image as in the first case.
 5. Check as in step 5. Accounts or grants made between the backup and the rollback are lost; ask their owners to
    redo them.
@@ -236,7 +236,7 @@ When the update is good, remove the extra image name: `docker rmi identity-all-s
 
 | Message | Cause | Fix |
 |---|---|---|
-| `ERROR: Timed out after <n>s waiting for SQL Server at <host>:<port>` | SQL Server is down or unreachable from the workstation. | Fix SQL Server or the network, then `docker restart identityserver-identity-all-services-1`. |
+| `ERROR: Timed out after <n>s waiting for SQL Server at <host>:<port>` | SQL Server is down or unreachable from the dev box. | Fix SQL Server or the network, then `docker restart identityserver-identity-all-services-1`. |
 | `Deleting IdentityServer signing key <kid> because its data-protection key is not in the key ring.` | `DataProtectionKeys` and the grants database are from different times, or the keys folder was lost. | Restore both from the same backup (step 6), or accept that users sign in again. |
 | `Invalid column name '<column>'` in the log after a rollback | Old code on a migrated schema. | Restore the databases (step 6, second case). |
 | Identity throws at start on an unresolved `${VIKING_...}` name | A name in `appsettings*.json` has no line in `.env.All.Docker`. | Step 3, then `docker-compose @a up -d`. |

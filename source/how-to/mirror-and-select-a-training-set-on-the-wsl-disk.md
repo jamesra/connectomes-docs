@@ -16,7 +16,7 @@ sources:
 
 # Mirror and select a training set on the WSL disk
 
-Check there is room, copy a training set from the NAS to the GPU workstation's WSL disk, and point `current` at it
+Check there is room, copy a training set from the NAS to the [dev box](../reference/host-layout.md#dev-box)'s WSL disk, and point `current` at it
 without pulling the data out from under a run or a reviewer.
 
 The trainer and both mask galleries read training sets from a local copy on the WSL disk, because reading
@@ -26,7 +26,7 @@ started without its own `data.root`, read. Exporting a set: [Export a training s
 The containers: [Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md).
 
 ```{warning}
-Only the checks in steps 1 and 2 were run for this page (read-only, on the workstation, 2026-12-06). The mirror and
+Only the checks in steps 1 and 2 were run for this page (read-only, on the dev box, 2026-12-06). The mirror and
 select steps follow the scripts and the Sam2Trainer README and were **not run** for this page. Moving `current`
 changes what reviewers see and what a default run trains on: ask the run owner first.
 ```

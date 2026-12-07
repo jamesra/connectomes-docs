@@ -42,7 +42,7 @@ Where each deploy expects the file on the host:
 | Deploy | Host file | Overridden by |
 |---|---|---|
 | `viking-identity` stack (`stack.ps1`) | `<root>/Run/viking-identity/secrets/Duende_License.key` | `DUENDE_KEY_PATH` in `viking-identity.run.env` |
-| Working Identity on the workstation (legacy compose) | `D:\Docker\mounted-configs\IdentityServer\Duende_License.key` | `DUENDE_KEY_PATH` in the shell that runs `docker-compose` ([Update the Identity server safely](update-the-identity-server-safely.md), step 4) |
+| Working Identity on the [dev box](../reference/host-layout.md#dev-box) (legacy compose) | `D:\Docker\mounted-configs\IdentityServer\Duende_License.key` | `DUENDE_KEY_PATH` in the shell that runs `docker-compose` ([Update the Identity server safely](update-the-identity-server-safely.md), step 4) |
 | Run outside Docker (debugging) | The file `DUENDE_KEY_PATH` names | |
 
 Only the sign-in process uses the key; the WebApi and the management site in the same container don't.
@@ -54,7 +54,7 @@ it straight to the host file in the table above, not to a checkout or your Downl
 
 ## 2. Check the file is in place and stays out of git
 
-On the host, in PowerShell 7 (stack host shown; use the workstation path for the working Identity):
+On the host, in PowerShell 7 (stack host shown; use the dev box path for the working Identity):
 
 % check: skip needs the Identity host's secrets folder
 ```powershell
@@ -77,7 +77,7 @@ Normal: no output.
 The stack: `stack.ps1` refuses to start `viking-identity` when the file is missing (`missing secret file
 .../Run/viking-identity/secrets/Duende_License.key`). On the working Identity:
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 ```powershell
 docker exec identityserver-identity-all-services-1 sh -c 'test -s /app/Duende_License.key && echo present || echo missing-or-empty'
 ```
@@ -96,7 +96,7 @@ predates `82c4f38b`, rebuild first:
 
 To see which commit an image was built from:
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 ```powershell
 docker inspect identityserver-identity-all-services-1 --format '{{index .Config.Labels "org.opencontainers.image.revision"}}'
 ```
@@ -107,7 +107,7 @@ An empty answer means the image was built without `SOURCE_REVISION`; use the log
 
 Read the start-up lines of the sign-in process (prefix `[IS]`):
 
-% check: skip runs on the workstation that hosts Identity
+% check: skip runs on the dev box
 ```powershell
 docker logs identityserver-identity-all-services-1 2>&1 | Select-String 'Duende license|license key|trial'
 ```

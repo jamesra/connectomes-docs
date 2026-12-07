@@ -36,7 +36,7 @@ touching anyone's accounts or grants.
 |---|---|---|
 | **DevTest Identity** (`Servers/IdentityServer/DevTest`) | A small sign-in server with one test user and the test clients, all in memory. It has no management site and no WebApi. | Tests of the annotation server and client code: [run the servers locally](run-the-servers-locally.md). |
 | **Local Identity from source** (this page) | The real three apps with their own SQL databases on your machine. | Changing Identity, the management site or permissions. |
-| **Live Identity**, `identity.codepharm.net` | The working Identity, deployed from the lab workstation with the `deploy-identity-server` skill in the Viking repository (`.cursor/skills/deploy-identity-server/SKILL.md`). | Never for debugging. Deploy to it only after the change works here ([update the Identity server safely](update-the-identity-server-safely.md)). |
+| **Live Identity**, `identity.codepharm.net` | The working Identity, deployed from the [dev box](../reference/host-layout.md#dev-box) with the `deploy-identity-server` skill in the Viking repository (`.cursor/skills/deploy-identity-server/SKILL.md`). | Never for debugging. Deploy to it only after the change works here ([update the Identity server safely](update-the-identity-server-safely.md)). |
 
 The three apps are in Viking `dev`, `Servers/IdentityServer`:
 

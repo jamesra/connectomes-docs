@@ -28,7 +28,7 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Apply a security fix to a container image](../how-to/apply-a-security-fix-to-a-container-image.md): when an
   advisory names software in a server container.
 - [Patch the OS, Docker or NVIDIA driver](../how-to/patch-a-host.md): update the host under the containers.
-- [Move a workstation service to its stack](../how-to/move-a-workstation-service-to-its-stack.md): replace a legacy
+- [Move a dev box service to its stack](../how-to/move-a-dev-box-service-to-its-stack.md): replace a legacy
   deploy with its `stack.ps1` stack.
 - [Plan a maintenance window](../how-to/plan-a-maintenance-window.md): what users lose, when to do it, stop and
   start order, what to tell people.
@@ -80,12 +80,12 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   replace the credentials certificate renewal uses.
 - [Set up and check the Duende licence key](../how-to/set-up-and-check-the-duende-licence-key.md): license sign-in
   and confirm it loaded.
-- [Move a workstation service to viking-certs](../how-to/move-a-workstation-service-to-viking-certs.md): retire the
+- [Move a dev box service to viking-certs](../how-to/move-a-dev-box-service-to-viking-certs.md): retire the
   per-service certificate renewers.
 - [Rotate a secret](../how-to/rotate-a-secret.md): replace any other secret or token.
-- [Moving the working Identity off the workstation](../explanation/moving-identity-off-the-workstation.md): what
+- [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md): what
   the move does to the key ring (under review).
-- [Which public names the GPU workstation serves](../explanation/which-public-names-the-gpu-workstation-serves.md):
+- [Which public names the dev box serves](../explanation/which-public-names-the-dev-box-serves.md):
   the proxy, and each name's container, deploy and certificate.
 
 ## Segmentation and section correction
@@ -152,9 +152,9 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   training together.
 - [Check and compact the WSL virtual disk](../how-to/check-and-compact-the-wsl-virtual-disk.md): when the drive under
   WSL or Docker Desktop fills; compaction needs a window.
-- [Recover the GPU workstation after a Docker Desktop or WSL restart](../how-to/recover-the-gpu-workstation-after-a-docker-desktop-or-wsl-restart.md):
+- [Recover the dev box after a Docker Desktop or WSL restart](../how-to/recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md):
   what comes back by itself, what doesn't, and the order to check.
-- [Free disk space on the Windows workstation](../how-to/free-disk-space-on-the-windows-workstation.md): Docker
+- [Free disk space on the dev box](../how-to/free-disk-space-on-the-dev-box.md): Docker
   Desktop images and build cache, and why pruning doesn't shrink the disk.
-- [Update Docker Desktop on the workstation safely](../how-to/update-docker-desktop-on-the-workstation-safely.md):
+- [Update Docker Desktop on the dev box safely](../how-to/update-docker-desktop-on-the-dev-box-safely.md):
   what stops, the window, and the checks afterwards.
