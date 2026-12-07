@@ -62,6 +62,11 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 
 - [Give the proxy and Identity their own address on the public VLAN](../how-to/give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md):
   the macvlan overlays, IT prerequisites, checks from outside the host, roll back.
+- [Move a gRPC service stack to another host](../how-to/move-a-grpc-service-stack-to-another-host.md):
+  viking-annotation or viking-corrections, keeping the public name; settings, secrets, maps, certificate, proxy switch, roll back.
+- [Retire a stack from a host](../how-to/retire-a-stack-from-a-host.md):
+  down, host lists, its name on the proxy and certificate, then images and Data/ after a 14-day keep period.
+
 ## IIS host
 
 - [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md): the order to bring up a new IIS host.

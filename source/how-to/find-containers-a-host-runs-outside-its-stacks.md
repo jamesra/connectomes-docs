@@ -107,7 +107,7 @@ Only after its owner agrees, or after asking in the operators' channel and waiti
 
    For a container with no project: `docker stop <container>`. A stopped container stays stopped after a reboot.
 
-2. A week later, if nobody missed it, remove the containers: `docker compose -p <project> down` (or
+2. 14 days later (the `prune -Days` default), if nobody missed it, remove the containers: `docker compose -p <project> down` (or
    `docker container rm <container>`). For a project that is a `stack.ps1` stack, use `stack.ps1 <stack> down`.
    Images and `Data/` folders stay; [Free disk space on a host](free-disk-space-on-a-host.md) covers those.
 
