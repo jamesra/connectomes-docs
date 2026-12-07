@@ -170,6 +170,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   the viking-identity stack with the same certificate, key ring, databases and client secrets; proxy switch, sign-in checks, consumer restart order, roll back.
 - [Read viking-certs' renew log](../how-to/read-viking-certs-renew-log.md): what each 12-hour check prints when it
   renews, finds nothing due or fails, the restart lines, and the cause of a failure.
+- [Keep one calendar of every expiring token, licence and certificate](../how-to/keep-one-calendar-of-every-expiring-token-licence-and-certificate.md):
+  every end date, the read-only command for it, who renews it, and the page.
 
 ## Segmentation and section correction
 
@@ -333,3 +335,6 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   stacks against the host list, settings and secrets by name, certificates, backups, open ports and logins; what to fix first.
 - [Hand a host over to another operator](../how-to/hand-a-host-over-to-another-operator.md): the handover note, moving
   tokens off your accounts, removing your keys and local copies.
+- [Recover from a lost or stolen operator machine](../how-to/recover-from-a-lost-or-stolen-operator-machine.md): remove its
+  SSH key from every host first, revoke its GitHub sign-ins, rotate what was on it, check the hosts.
+
