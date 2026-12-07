@@ -72,7 +72,7 @@ Change them only for sections that look wrong in `MosaicReport.html` or in Vikin
    nornir-build ListPruneCutoff "$VOL" -Sections 695,696 -Filters Quantized
    ```
 
-   The last column is the cutoff, for example `695 TEM Quantized 400.0`.
+   The last column is the cutoff, for example `<volume> TEM 695 TEM Quantized 400.0`.
 
 3. Record the new cutoff for the sections:
 

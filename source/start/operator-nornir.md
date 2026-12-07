@@ -62,6 +62,10 @@ is on [Run the servers](operator-servers.md).
 - [Find damaged sections from the difference-image means](../how-to/find-damaged-sections-from-the-difference-image-means.md):
   rank every pair before marking.
 - [Change the contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md): for a few sections.
+- [Choose -DefaultThreshold from the prune scores of crushed tiles](../how-to/choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.md):
+  measure one section's scores and set the cutoff before the first build.
+- [Read and tune Grid refine results](../how-to/read-and-tune-grid-refine-results.md):
+  read the refine log line, check seams, try settings in a trial mosaic.
 - [Compute code histograms for older crushed volumes](../how-to/compute-code-histograms-for-older-crushed-volumes.md):
   add the histogram and display range to volumes imported before Nornir kept them.
 - [Replace a section's mosaic](../how-to/replace-a-section-mosaic.md): move annotations with a new mosaic.
