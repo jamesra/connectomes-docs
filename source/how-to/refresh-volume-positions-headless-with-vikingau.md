@@ -1,0 +1,168 @@
+---
+page-kind: how-to
+sources:
+  - "Viking:Clients/VikingAU/Program.cs (update-positions verb and options, ConnectAsync, UpdateSectionPositions, UpdateVolumeShape, TryRepairLocationType, console messages)"
+  - "Viking:Clients/VikingAU/MosaicRemap.cs (VolumeOptions: -v, -u, -p, --identity-server-url)"
+  - "Viking:Clients/VikingAU/State.cs (cache folder %LOCALAPPDATA%\\Viking\\Cache)"
+  - "Viking:Clients/Viking.Tokens/BearerTokenUtils.cs (Review rights check and its message)"
+  - "Viking:Clients/VolumeModel/Volume.cs (DefaultVolumeTransform from DefaultStosGroup)"
+  - "Viking:SqlGeometryAnnotationExtensions/VolumeCache.cs (the value a save writes)"
+  - "Viking commit 1092c08f4 (VikingAU loads sections and .stos before update-positions)"
+  - "Viking-Net4.8:Clients/VikingAU/Program.cs (no verbs, WCF, never calls Volume.Initialize)"
+  - "VikingAU.exe --help and update-positions --help, Viking dev build of 2026-12-06"
+  - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (VolumeToEndpoint Endpoint is the WCF .svc address, checked 2026-12-06)"
+  - "media/scripts/volume_frame_check.py (the acceptance test)"
+---
+
+# Refresh volume positions headless with VikingAU
+
+Recompute the stored volume positions (`VolumeX`, `VolumeY`, `VolumeShape`) of a volume's annotations from the
+command line, without opening Viking, and prove the result with the frame check. Needs Review rights.
+
+This does the same as Viking's **Annotation > Update Volume Positions…** ([Update volume positions](update-volume-positions.md)):
+each location's mosaic shape is mapped through the volume's default {term}`StosGroup` and the result is saved as its
+volume copy. Annotations do not move on their tissue. Why the copy goes stale and who reads it:
+[Mosaic space and volume space](../explanation/annotation-data-model.md#mosaic-space-and-volume-space).
+Use VikingAU when the run must happen on a machine without a desktop session, or as one step of a script.
+
+```{warning}
+Steps 4 and 5 write to the annotation database. They follow the code but were not run while this page was written.
+Try them on one section first and run the frame check before the whole volume.
+```
+
+## Before you start
+
+- **A Windows machine** with the [.NET SDK](https://dotnet.microsoft.com/download) and a checkout of the Viking
+  repository on its `dev` branch ([Build and test from source](build-and-test-from-source.md)).
+- **An account with Review rights** on the volume.
+- **The volume's VikingXML address**, the one Viking opens.
+- **Python 3.10 or later** for the frame check.
+- **The volume's annotation server speaks gRPC.** VikingAU on `dev` talks only to the gRPC annotation server. Step 2
+  checks this. RC1 does not qualify today: its VikingXML points at the WCF annotation service, so for RC1 use the
+  menu in Viking.
+
+The `VikingAU` on the `Net4.8` branch is not an alternative: it never loads the volume's sections, so it finds no
+section to process and changes nothing.
+
+## 1. Build VikingAU
+
+From the Viking checkout:
+
+```powershell
+dotnet build Clients/VikingAU -f net9.0 -c Release
+```
+
+Keep the program's path in `$au` (later steps use it) and check that it runs:
+
+```powershell
+$au = (Resolve-Path Clients\VikingAU\bin\Release\net9.0\VikingAU.exe).Path
+& $au update-positions --help
+```
+
+It lists `-v, --VolumeURL`, `-u`, `-p`, `-s, --sections`, `-t, --threads` and `-m, --translate`.
+
+## 2. Check that the volume has a gRPC annotation server
+
+Open the VikingXML address in a browser and find the `VolumeToEndpoint` element. If its `Endpoint` ends in
+`Annotation.AnnotateService.svc`, the volume is served by the WCF service: stop, and use
+[Update volume positions](update-volume-positions.md) in Viking. A gRPC server for the volume's database is added as
+in [Add a volume to the services](add-a-volume-to-the-services.md).
+
+## 3. Find the stale sections
+
+Run the frame check on the whole volume and keep the result as the "before" record
+([Check that an annotated volume's positions are all in one frame](check-that-an-annotated-volumes-positions-are-in-one-frame.md),
+which also shows how to install it):
+
+% check: skip placeholders; the frame-check page runs the script on RC1
+```console
+python volume_frame_check.py --volume <volume> --vikingxml <VikingXML address> --out before.csv
+```
+
+Note the sections whose locations are not all under the expected group. Those are the ones to refresh. Note also
+the group the script expects: VikingAU writes through the same one (`DefaultStosGroup` in the VikingXML, else the
+first group).
+
+## 4. Refresh one section first (writes)
+
+Pick one stale section, for example 120:
+
+```powershell
+& $au update-positions -v <VikingXML address> -u <user> -p <password> -s 120 *>&1 | Tee-Object update-positions-120.log
+```
+
+VikingAU signs in, loads the sections and their `.stos` files (`Loaded <n> sections.`), loads every structure, then
+prints one line per section:
+
+```text
+Section 120 : <k> of <m> locations needed updates.
+```
+
+A location counts as needing an update when any point of its new volume shape is more than half a pixel from the
+stored one. Only those are saved.
+
+Then check that section (step 6) before you go on.
+
+## 5. Refresh the rest (writes)
+
+`-s` takes **one section or one range** per run (`-s 120` or `-s 100-180`). A list such as `1-100,250` is read as
+its first range only, and the rest is ignored without a warning. Run once per range:
+
+```powershell
+& $au update-positions -v <VikingXML address> -u <user> -p <password> -s 100-180 *>&1 | Tee-Object update-positions-100-180.log
+```
+
+Leave out `-s` to refresh every section of the volume. Section numbers the volume does not have are skipped.
+Sections run in parallel, by default one more than the machine has cores; lower it with `-t 4` if the server
+times out.
+
+Never pass `-m` (`--translate`) here. It moves the locations of the listed sections by an offset and saves new
+mosaic shapes: the annotations change place on the tissue.
+
+The password is given on the command line, so it lands in the shell history. Clear it afterwards
+(`Clear-History`, and delete the line from `(Get-PSReadLineOption).HistorySavePath`).
+
+### Read the log
+
+The exit code is 0 even when a section's save failed, so search the log:
+
+```powershell
+Select-String -Path update-positions-*.log -Pattern 'Failed to apply|could not be updated|Could not map|invalid|Unable to repair|Repaired Type|faulted'
+```
+
+| Line | Means | What to do |
+|---|---|---|
+| `Section <n> : <k> of <m> locations needed updates.` | Done for that section. | Nothing. |
+| `Section <n> : Failed to apply updates` | The server refused the section's save. Its locations keep the old copy. | Run the section again; if it fails again, read the annotation server's log. |
+| `Could not map location ID : <id>` | The default group cannot map this location's shape. It keeps the old copy. | Look at it in Viking; usually it lies off the section's registered area. |
+| `Location <id> invalid : <reason>` | The mapped shape is not a valid geometry. It keeps the old copy. | Fix the outline in Viking, then run the section again. |
+| `Location <id> could not be updated.  <exception>` | Any other mapping error for this location. | As above. |
+| `Repaired Type for Location <id>` | The location's type did not match its shape (for example a circle type on a line shape) and VikingAU changed the type. A line saved as a polygon, or a polygon saved as a line, also gets a new mosaic shape and width. | Look at the location in Viking. This is the only case where the run changes more than the volume copy. |
+| `Unable to repair type for Location <id>` | The type does not match the shape and VikingAU has no rule for it. | Fix it in Viking. |
+
+## 6. Check the result
+
+This is the acceptance test. Run the frame check again on the sections you refreshed:
+
+% check: skip placeholders; the frame-check page runs the script on RC1
+```console
+python volume_frame_check.py --volume <volume> --vikingxml <VikingXML address> --sections 100-180 --out after.csv
+```
+
+Every section should show all its locations under the expected group and a median of `0.0`; `after.csv` should list
+only the locations the log named. A section still under `none` or another group was not refreshed: check that its
+number was in a range you ran and that its log line is there.
+
+## Troubleshooting
+
+| Message | Cause | Fix |
+|---|---|---|
+| `Authentication failed: Review rights are required on the volume. User has: ...` | The account can read but not review this volume. | Ask the volume's administrator ([Manage users and permissions](manage-users-and-permissions.md)). |
+| `Authentication failed: User does not have permissions in volume` | The account has no rights on this volume. | As above. |
+| `Could not determine Identity API URL from volume XML or --identity-server-url` | The VikingXML names no Identity server. | Pass `--identity-server-url <Identity address>`. |
+| `Error: Invalid Identity Server URL: ...` | `--identity-server-url` is not an absolute address. | Give it with `https://`. |
+| `No mapping found for section <n>` and the run stops | The default group has no transform for that section, or its `.stos` did not load. | Leave that section out of `-s`; check the section in Viking and the `.stos` beside the VikingXML. |
+| No `Loaded <n> sections.` line and no `Section` lines | The `Net4.8` VikingAU was used. | Build from `dev` (step 1). |
+| `Loaded <n> sections.` but no `Section` lines | `-s` named sections the volume does not have. | Check the numbers. |
+| `ERROR: Unable to parse command line arguments.` | A misspelt option, or `-v` missing. | `update-positions --help`. |
+| A section's locations still show under `none` after a clean run | Viking or VikingAU used an old cached `.stos` after a rollback. | [Roll back a SliceToVolume1 rebuild](roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md), step 3. |
