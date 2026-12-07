@@ -552,6 +552,11 @@ merge rate
   The share of cells whose proposal covers 5 % or more of one neighbour's interior. Lower is better. See
   {ref}`What accuracy to expect <what-accuracy-to-expect>`.
 
+model row
+  One entry of a segmentation host's `models.json`: a prefix (the host name `<prefix>.segmentation.<domain>` and the
+  container `segmentation-<prefix>`) and the weights file it serves. See
+  [Retire or rename a segmentation model row safely](../how-to/retire-or-rename-a-segmentation-model-row-safely.md).
+
 model version
   The name of a trained model, `v<VERSION>.<EPOCH>`, for example `v5.7`: training run 5 after its pass 7 (counted
   from 0). It is not the number of the {term}`training set`. See
@@ -622,6 +627,11 @@ DBVersion step
   One numbered schema upgrade of an annotation database, written in Viking's `CreateUpdateDatabase.sql`. The
   database owner applies each step; operators do not. The highest `DBVersionID` is the schema version: see
   [Check a volume's annotation schema version](../how-to/check-a-volumes-annotation-schema-version-before-publishing-it.md).
+
+default upstream
+  Where the web host's proxy (`viking-proxy`) sends a connection whose host name is in none of its map lines:
+  `VIKING_UPSTREAM_DEFAULT`, the IIS host unless set. A retired or mistyped model name lands there and fails with a
+  certificate error. See [Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md).
 
 dev box
   The Windows machine operators deploy from: it holds `Run/_host/targets.psd1` and runs `stack.ps1` against the other
@@ -802,6 +812,11 @@ basal lamina
   A thin, even layer of extracellular matrix, with no membrane, round blood vessels and some other tissues; grey in
   TEM. See [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
 
+displaced amacrine cell
+  An {term}`amacrine cell` whose soma lies in the {term}`GCL` among the ganglion cells instead of in the {term}`INL`.
+  It has no axon into the {term}`NFL`, and its processes in the {term}`IPL` both receive and release. See
+  [Tell a displaced amacrine cell from a ganglion cell in the GCL](../how-to/tell-a-displaced-amacrine-cell-from-a-ganglion-cell-in-the-gcl.md).
+
 endfoot
   The widened end of a glial process where it meets a blood vessel or the edge of the tissue; in the retina, mostly
   Müller cell and astrocyte endfeet. See [Trace blood vessels](../how-to/trace-blood-vessels-and-the-cells-beside-them.md).
@@ -901,6 +916,12 @@ spherule
   processes. See [Trace a photoreceptor terminal](../how-to/trace-a-photoreceptor-terminal.md).
 
   Also called: rod spherule.
+
+wide-field cell
+  A neuron whose processes spread far from its soma, hundreds of micrometres or more, usually at one or two depths of
+  the {term}`IPL`; in a volume most of its processes leave through the edge. A narrow-field cell's processes stay
+  close to the soma. Used most of amacrine cells. See
+  [Trace a wide-field process across many sections efficiently](../how-to/trace-a-wide-field-process-across-many-sections-efficiently.md).
 ```
 
 ## Measuring cells

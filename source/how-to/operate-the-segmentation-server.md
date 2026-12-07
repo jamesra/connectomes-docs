@@ -126,7 +126,7 @@ You need the exported weights `<name>.pt` and their `<name>.model.json`
 | Reload a row after replacing its file in place | `stack.ps1 viking-segmentation model v7 -Target compute` (weights load only at start; from connectomes-deploy 44d06f2 `model` recreates the selected rows; before it, use `restart`) |
 | Recreate every row | `stack.ps1 viking-segmentation model -Target compute` |
 | Change the default model | Set `SAM2_CHECKPOINT=/models/<file>.pt` in the run env, then `stack.ps1 viking-segmentation restart -Target compute` |
-| Retire a model | `stack.ps1 viking-segmentation model -Remove v7 -Target compute`, then delete its Segmentation Service in Identity |
+| Retire a model | [Retire or rename a segmentation model row safely](retire-or-rename-a-segmentation-model-row-safely.md): `model -Remove`, then Identity, DNS, certificate names and caches, in that order |
 | See what a change would write, without writing it | `stack.ps1 viking-segmentation model v7 v7/v7.4.pt -DryRun -Target compute` |
 
 Results are cached per model version, so new weights never reuse the old model's outlines.

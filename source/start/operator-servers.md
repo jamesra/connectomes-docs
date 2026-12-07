@@ -183,6 +183,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 
 - [Run the proxy and segmentation on one host over the backend network](../how-to/run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.md):
   `VIKING_BACKEND_NETWORK`, `compose.backend.yaml`, model rows by container name, roll back.
+- [Retire or rename a segmentation model row safely](../how-to/retire-or-rename-a-segmentation-model-row-safely.md):
+  what `model -Remove` leaves behind and the order to clean it up.
+- [Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md): Viking, Identity, DNS,
+  the proxy's name map and the model container, and what fails at each hop.
 ## Back up and restore data
 
 - [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.

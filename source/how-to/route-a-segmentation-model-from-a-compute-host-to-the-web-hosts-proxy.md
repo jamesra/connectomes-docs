@@ -164,6 +164,10 @@ All read-only, on the web host. They run inside the proxy, so they work on the m
 
 ## Retire a model
 
+The routing part is below. Before you start, read
+[Retire or rename a segmentation model row safely](retire-or-rename-a-segmentation-model-row-safely.md): removing a
+row can re-issue the certificate, frees its port for the next row, and leaves saved addresses in annotators' Viking.
+
 1. On the compute host: `stack.ps1 viking-segmentation model -Remove v7`. The map is written again without it.
 2. On the web host: copy the map in again (step 2), `nginx -t`, restart the proxy. The name then falls to the
    proxy's default upstream.

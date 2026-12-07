@@ -72,6 +72,10 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Trace a ganglion cell axon to the edge of the volume](../how-to/trace-a-ganglion-cell-axon-to-the-edge-of-the-volume.md):
   find the axon at the soma, follow it into the nerve fibre layer, and mark where it leaves the volume.
 
+- [Tell a displaced amacrine cell from a ganglion cell in the GCL](../how-to/tell-a-displaced-amacrine-cell-from-a-ganglion-cell-in-the-gcl.md):
+  the axon, output synapses, the molecular signal and soma size, and how to record an undecided cell.
+- [Trace a wide-field process across many sections efficiently](../how-to/trace-a-wide-field-process-across-many-sections-efficiently.md):
+  look ahead without editing, one section at a time, jumps and what they clear, waypoints and a note others can follow.
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
