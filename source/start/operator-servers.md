@@ -85,6 +85,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Rotate a secret](../how-to/rotate-a-secret.md): replace any other secret or token.
 - [Moving the working Identity off the workstation](../explanation/moving-identity-off-the-workstation.md): what
   the move does to the key ring (under review).
+- [Which public names the GPU workstation serves](../explanation/which-public-names-the-gpu-workstation-serves.md):
+  the proxy, and each name's container, deploy and certificate.
 
 ## Segmentation and section correction
 
@@ -154,3 +156,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   what comes back by itself, what doesn't, and the order to check.
 - [Free disk space on the Windows workstation](../how-to/free-disk-space-on-the-windows-workstation.md): Docker
   Desktop images and build cache, and why pruning doesn't shrink the disk.
+- [Update Docker Desktop on the workstation safely](../how-to/update-docker-desktop-on-the-workstation-safely.md):
+  what stops, the window, and the checks afterwards.

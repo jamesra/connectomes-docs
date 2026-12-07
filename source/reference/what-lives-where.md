@@ -257,6 +257,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Update Docker Desktop on the workstation | [Update Docker Desktop on the workstation safely](../how-to/update-docker-desktop-on-the-workstation-safely.md) | new |
+| Public names the GPU workstation serves | [Which public names the GPU workstation serves](../explanation/which-public-names-the-gpu-workstation-serves.md) | new |
 | What CreateVikingXML writes | [What CreateVikingXML writes and when it rewrites](../explanation/what-createvikingxml-writes-and-when-it-rewrites.md) | new |
 | Annotators' caches after a registration change | [Check that annotators' Viking caches match the server](../how-to/check-annotators-viking-caches-after-a-registration-change.md) | new |
 | Recover the GPU workstation after a restart | [Recover the GPU workstation after a Docker Desktop or WSL restart](../how-to/recover-the-gpu-workstation-after-a-docker-desktop-or-wsl-restart.md) | new |
