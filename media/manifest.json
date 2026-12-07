@@ -6448,6 +6448,23 @@
       "alt": "Two scatter plots, one above the other, sharing a log x axis of locations drawn on the cell (200 to 5000); y is rod bipolar cells onto one cell (0 to 17). Blue circles are AII cells, orange squares AI cells; the AI squares lie between 207 and 2138 locations, the AII circles from 222 to 4837. Top, one extent slope for both classes: the blue solid and orange dashed fitted median lines lie on top of each other, rising from about -1.5 at 200 locations to about 8 at 5000. Bottom, a slope per class: the orange dashed AI line rises gently from 0 at 207 locations to about 4.5 at 2138, then continues dotted to about 6 at 5000; the blue solid AII line is steeper, from about -4 at 222 locations to about 11 at 4837, crossing the AI line near 900 locations. Both panels have a grey line at 0.",
       "output_sha256": "8f454fd9817af2d6d6151ccc011c3d8759abc732d7ac70a630753b7d0d897b16",
       "release_tag": "media-2026-12-09l"
+    },
+    "convergence-grid/rc1_convergence_grid_RodBC_GACAii_grid.png": {
+      "script": "media/scripts/convergence_grid.py",
+      "inputs": [
+        {
+          "path": "rc1_convergence_grid_RodBC_GACAii.csv (media/scripts/convergence_grid.py, RC1 OData)",
+          "sha256": "d2cee40aab9eba18b25419b7d3e199bab832441d09ab8cac6fe7eb73acdea789"
+        },
+        {
+          "path": "rc1_convergence_grid_RodBC_GACAii_one_at_a_time.csv (media/scripts/convergence_grid.py, RC1 OData)",
+          "sha256": "9663e9abc63dcaee2a9528c63927f7cf1211100a710864fac898c53ca07615e5"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink, StructureSpatialCaches and Locations of the RodBC and GAC Aii cells; 2026-12-07; doubtful labels (with '?') counted as unlabelled (python convergence_grid.py --pre RodBC --post \"GAC Aii\" --out . --figure)",
+      "alt": "Four heat-map panels in two rows of two, one per AII linking cut (0, 50, 70 and 90 %). In each, rows are the AII fragment cut (0, 50, 100, 200 sections) and columns the partner ribbon cut (0, 10, 20, 30 ribbons); each square shows the median rod bipolar cells onto one AII cell and, below it, the AII cells kept. At linking cut 0 % the squares are dark, medians 0 to 4 with 33 to 56 cells; within a row the median falls from left to right as the ribbon cut rises (4, 3, 2, 1 at fragment cut 100). At 50 % the medians are 2 to 7.5 with 6 to 10 cells. At 70 and 90 % the squares are light, medians 9 to 14, with 3 or 5 cells. Squares with under 10 cells are hatched: every square at 70 and 90 %, and all but the top row at 50 %. The default square (fragment 100, ribbon 20, linking 70 %, median 11, 3 cells) is outlined in orange.",
+      "output_sha256": "a3e06f584beb7a2edad9208d33273dcdac6f39d3251018ca100e1af930e0df46",
+      "release_tag": "media-2026-12-09m"
     }
   }
 }

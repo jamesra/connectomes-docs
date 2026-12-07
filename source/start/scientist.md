@@ -204,6 +204,8 @@ not need to program.
   sweep the minimum-sections rule for a whole cell; report a cut chosen from the spans and the range over which the result is flat.
 - [Report a result under every combination of inclusion rules](../how-to/report-a-result-under-every-combination-of-inclusion-rules.md):
   fragment, ribbon and linking cuts in one robustness table for rod bipolar to AII divergence; which rule moves it, and what to put in a paper.
+- [Build a robustness table for convergence onto AII cells](../how-to/build-a-robustness-table-for-convergence-onto-aii-cells.md):
+  every combination of the fragment, linking and partner ribbon cuts per AII cell; why the divergence defaults leave 3 cells, and why partners are better counted by span.
 - [Compare a median count between two classes with tracing extent as a covariate](../how-to/compare-a-median-count-between-two-classes-with-tracing-extent-as-a-covariate.md):
   quantile regression instead of extent bands, AII against AI cells; when it is better or worse, and the test of equal slopes.
 - [Compute a synapse density per µm of cable, matched on tracing extent](../how-to/compute-a-synapse-density-per-um-of-cable-matched-on-tracing-extent.md):
@@ -238,6 +240,8 @@ not need to program.
 
 - [Make an analysis reproducible](../how-to/make-an-analysis-reproducible.md): save the rows, dates and versions;
   export to NetworkX or R; compare two dates.
+- [Write the methods paragraph and supplementary table for a Viking-derived count](../how-to/write-the-methods-paragraph-and-supplementary-table-for-a-viking-derived-count.md):
+  a template, a filled-in RC1 example, a per-cell table with why each cell was left out, script versions by git blob ID, and what reviewers ask for.
 - [Re-run an analysis after the volume positions are refreshed](../how-to/re-run-an-analysis-after-the-volume-positions-are-refreshed.md):
   snapshot before and after; which numbers a refresh moves and which it can't.
 - [Preview what a volume-position refresh will change](../how-to/preview-what-a-volume-position-refresh-will-change-before-it-runs.md):
