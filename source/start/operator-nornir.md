@@ -48,6 +48,10 @@ is on [Run the servers](operator-servers.md).
   which registration the volume keeps.
 - [Protect a slice-to-slice pair](../how-to/protect-a-slice-to-slice-pair.md): keep a good pair through later
   TEMAlign runs.
+- [Edit a StosMap](../how-to/edit-a-stosmap.md): change which neighbour a section registers to, and which runs keep
+  the edit.
+- [Try registration settings side by side](../how-to/try-registration-settings-side-by-side.md): refine into a trial
+  group, score, adopt.
 - [Update volume positions](../how-to/update-volume-positions.md): after registration work.
 
 ## Rebuild an annotated volume safely
@@ -65,6 +69,8 @@ is on [Run the servers](operator-servers.md).
   mosaic, pair or group.
 - [Rename sections and volumes in the VikingXML](../how-to/rename-sections-and-volumes-in-the-vikingxml.md): the
   names Viking shows, kept by later exports.
+- [Repair a volume's VolumeData.xml](../how-to/repair-a-volumes-volumedata-xml.md): RepairXML, RecoverLinks, Cleanup,
+  RenameFilter.
 - [Re-run a build after a change](../how-to/re-run-a-build-after-a-change.md): change one input and let Nornir rebuild what depends on it.
 - [Lock and no-delete pipelines](../reference/nornir-locks-and-no-delete.md): protect outputs from a re-run.
 - [Adopt an old Viking-layout volume](../how-to/adopt-an-old-viking-volume.md): bring a volume made before Nornir's

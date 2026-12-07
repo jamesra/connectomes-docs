@@ -214,6 +214,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | IIS per-volume configuration backup and restore | [Back up and restore the IIS host's per-volume configuration](../how-to/back-up-and-restore-the-iis-volume-configuration.md) | new; restore untested |
 | Moving Identity off the workstation (key ring) | [Moving the working Identity off the workstation](../explanation/moving-identity-off-the-workstation.md) | new; under review |
 | Bring a retired volume back read-only | [Bring a retired volume back read-only](../how-to/bring-a-retired-volume-back-read-only.md) | new |
+| Edit a StosMap (AddToStosMap, RemoveFromStosMap, SelectBestRegistrationChain) | [Edit a StosMap](../how-to/edit-a-stosmap.md) | new |
+| Trial StosGroups, AddStos, CopyStosGroup | [Try registration settings side by side](../how-to/try-registration-settings-side-by-side.md) | new |
+| RepairXML, RecoverLinks, Cleanup, RenameFilter, SetFilterMaskName | [Repair a volume's VolumeData.xml](../how-to/repair-a-volumes-volumedata-xml.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |
