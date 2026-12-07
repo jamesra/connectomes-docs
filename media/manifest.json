@@ -6316,6 +6316,36 @@
       "alt": "Two panels, one above the other. Top: a scatter of linked gap junctions per AII cell (0 to 27) against locations on the cell (log scale, 300 to 5000); blue circles for CBb6 and orange squares for CBb3n both rise with locations, the squares mostly above the circles. Bottom: a scatter of one grey point per AII cell, the CBb6 residual (-2 to 1) across and the CBb3n residual (-1.5 to 1) up, with grey lines at 0; the points form a round cloud with no clear slope. Its title: rho -0.15 (95 % CI -0.46 to 0.22), p 0.36.",
       "output_sha256": "b23f8324618ecbe325a20b45f291ece610efb9e1d2012c2fb8d1ad916da08ab6",
       "release_tag": "media-2026-12-09h"
+    },
+    "correlation-sample-size/rc1_aii_correlation_CBb6_CBb3n_power.png": {
+      "script": "media/scripts/correlation_sample_size.py",
+      "inputs": [
+        {
+          "path": "rc1_aii_correlation_CBb6_CBb3n_power.csv (media/scripts/correlation_sample_size.py, RC1 OData)",
+          "sha256": "a13b58a3ac3083a8817df792d72ba0849a45369a4a088d83a0975f3811e52528"
+        }
+      ],
+      "data": "RC1 public OData, every cell labelled GAC Aii with 300 locations or more: Locations counts, child Structures, NetworkLinks(IDs=[...],Hops=0), partner Structures; cells labelled CBb6 and CBb3n; 2026-12-07 (python correlation_sample_size.py --pair CBb6 CBb3n --out . --figure; 2,000 simulated studies per point, seed 1)",
+      "alt": "Two panels, one above the other, both against AII cells in the study on a log axis from 10 to 200. Top, power from 0 to 1 with a dashed line at 0.8 and a dotted vertical line at 38 cells marked RC1 now. Four rising curves for true correlations -0.2, -0.3, -0.4 and -0.5, each with its own colour, marker and line style. The -0.5 curve crosses 0.8 near 40 cells, -0.4 near 60, -0.3 near 100, and -0.2 reaches only 0.75 at 200. Bottom, false positives with no true correlation: the given-extent line stays at the dashed 0.05 line at every size; the raw-counts line starts at 0.55 with 10 cells and reaches 1 by 50.",
+      "output_sha256": "e3258007d6100677c11c15c3f3037449dc4686d8276600fbe498fda77adced26",
+      "release_tag": "media-2026-12-09i"
+    },
+    "convergence-by-extent/rc1_convergence_by_extent_RodBC_GACAii_bands.png": {
+      "script": "media/scripts/convergence_by_extent.py",
+      "inputs": [
+        {
+          "path": "rc1_convergence_by_extent_RodBC_GACAii_post.csv (media/scripts/convergence_by_extent.py, RC1 OData)",
+          "sha256": "779c7d83f1135c2caa32b91acb3d1372de16b93ee081d37d673e1ac13e2d6126"
+        },
+        {
+          "path": "rc1_convergence_by_extent_RodBC_GACAii_pre.csv (media/scripts/convergence_by_extent.py, RC1 OData)",
+          "sha256": "1885acc7cecf35e87be5d27bb9036d08375659dd38bcf9adb5fad04041a4ea2c"
+        }
+      ],
+      "data": "RC1 public OData: all Structures (ID, ParentID, TypeID, Label), all StructureLinks, StructureTypes, StructureSpatialCaches and Locations of the RodBC and GAC Aii cells; 2026-12-07 (python convergence_by_extent.py --pre RodBC --post \"GAC Aii\" --out . --figure)",
+      "alt": "Two scatter plots, one above the other, one point per cell, with dotted vertical lines at the band edges and a black bar at each band's median. Hollow grey circles are fragments or cells with a location off the edge; blue circles are whole cells with under 70 percent of their contacts linked; orange squares are whole cells with 70 percent or more linked. Top, rod bipolar cells onto one AII cell against locations on the AII cell, log scale from 3 to about 5000: fragments below 300 locations have 0 to 2 partners; band medians rise from 1 (about 200 to 1000 locations) to 4 (1000 to 1900) to 8.5 (2000 to 4800); the three orange squares, all above 3900 locations, have 10, 14 and 17. Bottom, AII cells reached by one rod bipolar cell against ribbon synapses drawn on it, log scale from 1 to 43: band medians 1, 2 and 3; most orange squares with 25 or more ribbons reach 3 to 6 AII cells.",
+      "output_sha256": "41cd75513cbedb8060e44e4f270e61dd78b980506955dff7708992e373ae99da",
+      "release_tag": "media-2026-12-09i"
     }
   }
 }

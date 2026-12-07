@@ -95,6 +95,8 @@ not need to program.
   depth of each AII cell's gap junctions with each ON cone bipolar class and with other AII cells, compared within each AII cell.
 - [Measure convergence and divergence of a pathway](../how-to/measure-convergence-and-divergence-of-a-pathway.md):
   how many cells of one class feed one cell of another, and the reverse, with linking-bias controls.
+- [Count rod bipolar to AII convergence and divergence, per AII cell, matched on extent](../how-to/count-rod-bipolar-to-aii-convergence-and-divergence-per-aii-cell-matched-on-extent.md):
+  per-cell counts in bands of locations and ribbons drawn, and what incomplete tracing on either side does to both.
 - [Measure linking completeness per class before a partner analysis](../how-to/measure-linking-completeness-per-class-before-a-partner-analysis.md):
   the share of each cell's synapse halves linked to a partner; use it as an inclusion rule or a bias control.
 - [Check for edge effects](../how-to/check-for-edge-effects-by-distance-from-the-volume-edge.md): partner counts by
@@ -149,6 +151,8 @@ not need to program.
   model with cell and annotator as random effects, and what it does to the confidence interval.
 - [Estimate how many cells you need to compare two classes](../how-to/estimate-how-many-cells-you-need-to-compare-two-classes.md):
   power by simulation from RC1's cell and annotator variance, and what mixing annotators buys.
+- [Estimate how many cells you need to detect a correlation](../how-to/estimate-how-many-cells-you-need-to-detect-a-correlation.md):
+  power by simulation from RC1's AII cells at equal tracing extent, against the textbook formula, and what it assumes.
 - [Test many class pairs at once](../how-to/test-many-class-pairs-at-once.md): every square of the synapse matrix
   tested with cells as samples, and the false discovery rate kept at 5 % (Benjamini-Hochberg).
 - [Test the gap-junction coupling matrix](../how-to/test-the-gap-junction-coupling-matrix.md): every class pair's
