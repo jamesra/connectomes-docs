@@ -27,10 +27,10 @@ flowchart TB
     accDescr: Annotators, volume builders and operators, scientists, and developers all use the Connectomes system (Nornir, Viking, SAM2) to trace, export, build and deploy.
     subgraph ppl["People"]
         direction TB
-        pAnn["Annotators"] ~~~ pBld["Volume builders,<br/>operators"]
+        pAnn["Annotators"] ~~~ pBld["Volume<br/>builders,<br/>operators"]
         pSci["Scientists"] ~~~ pDev["Developers"]
     end
-    ppl -->|"trace, export,<br/>build, deploy"| pS["Connectomes system<br/>Nornir, Viking, SAM2"]
+    ppl -->|"trace, export,<br/>build, deploy"| pS["Connectomes<br/>system: Nornir,<br/>Viking, SAM2"]
 ```
 
 Summary: four groups of people use the system: annotators, scientists, volume builders and operators, and developers.

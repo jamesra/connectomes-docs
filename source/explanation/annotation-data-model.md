@@ -38,15 +38,26 @@ on one section), {term}`location link`s (the same structure continued on another
 {term}`structure link`s (a connection between two structures). The examples are real RC1 records: cell 180 (a CBb6
 bipolar cell) and its ribbon synapse 844.
 
+Cell 180 is a structure with a circle location on each section, joined by location links. Ribbon synapse 844 is
+its child structure:
+
 ```{mermaid}
 flowchart TB
-    accTitle: The four kinds of annotation record, cell 180 as the example
-    accDescr: Cell 180 is a structure with a circle location on each of sections 1 to 3, joined by location links. It is the parent of ribbon synapse 844, which has line locations on sections 184 and 185, and a structure link runs from the synapse to postsynapse 95383 on cell 95382.
+    accTitle: A cell, its locations and its child structure
+    accDescr: Cell 180 is a structure with a circle location on each of sections 1 to 3, joined by location links. It is the parent of ribbon synapse 844, a child structure.
     C["Cell 180<br/>structure"] --> L1["Circle<br/>section 1"]
     L1 ---|"location link"| L2["Circle<br/>section 2"]
     L2 ---|"location link"| L3["Circle<br/>section 3"]
     C -->|"parent of"| R["Ribbon Synapse 844<br/>child structure"]
-    R --> R1["Line<br/>section 184"]
+```
+
+The synapse has locations of its own, and a structure link from it to the postsynapse on the partner cell:
+
+```{mermaid}
+flowchart TB
+    accTitle: A synapse's locations and its structure link
+    accDescr: Ribbon synapse 844 has line locations on sections 184 and 185, joined by a location link, and a structure link runs from the synapse to postsynapse 95383 on cell 95382.
+    R["Ribbon Synapse 844<br/>child of cell 180"] --> R1["Line<br/>section 184"]
     R1 ---|"location link"| R2["Line<br/>section 185"]
     R ==>|"structure link<br/>source to target"| P["Postsynapse 95383<br/>child of cell 95382"]
 ```

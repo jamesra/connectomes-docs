@@ -244,7 +244,7 @@ from. **Backspace**, which goes back to the location you edited last, keeps it.
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| `cells: 0` | `me` is not your user name as stored, or every location of yours was saved since by someone else (a reviewer, or an operator's position refresh, which makes the operator the **Last Editor**). | Copy the name from **Last Editor**, or set `cells` by hand. |
+| `cells: 0` | `me` is not your user name as stored, or every location of yours was saved since by someone else (a reviewer, or an operator's remap, which makes the operator the **Last Editor**; a position refresh keeps it). | Copy the name from **Last Editor**, or set `cells` by hand. |
 | `ModuleNotFoundError: No module named 'shapely'` | Step 1 was skipped, or ran in another Python. | Run step 1 with the same `python` you start in step 2. |
 | The script stops with `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name or cell number, or a user name with a `'` in it. | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error; write a `'` in `me` as `''`. |
 | `0 circles` on a traced cell | The cell is drawn with outlines only. | Nothing to check here; outlines are checked in [Find two cells traced through one profile](find-two-cells-traced-through-one-profile.md). |

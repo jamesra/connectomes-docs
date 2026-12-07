@@ -94,11 +94,11 @@ docs. Test these names through public DNS only: a `--resolve` to the proxy gives
 flowchart TB
     accTitle: Who calls whom
     accDescr: The Viking client calls the IIS services for WCF and tiles and the segmentation and corrections services over gRPC. Galleries and the segmentation and corrections services read from the IIS services over OData, the gRPC client and VikingAU call the gRPC annotation service, and the IIS services, corrections and gRPC annotation all store their data in SQL Server.
-    cVW["Viking client<br/>(WCF)"] -->|"WCF, tiles"| cIis["IIS services"]
+    cVW["Viking client<br/>(WCF)"] -->|"WCF,<br/>tiles"| cIis["IIS<br/>services"]
     cVW -->|"gRPC"| cSC["Segmentation,<br/>corrections"]
     cGal["Galleries"] -->|"OData"| cIis
-    cSC -->|"OData, files"| cIis
-    cSC ~~~ cVG["gRPC client,<br/>VikingAU"]
+    cSC -->|"OData,<br/>files"| cIis
+    cSC ~~~ cVG["gRPC<br/>client,<br/>VikingAU"]
     cVG -->|"gRPC"| cAn["gRPC<br/>annotation"]
     cIis --> cSQL["SQL Server"]
     cSC -->|"corrections"| cSQL

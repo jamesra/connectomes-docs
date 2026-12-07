@@ -10,7 +10,9 @@ not need to program.
 ## First steps
 
 1. [From tissue to circuit](../explanation/tissue-to-circuit.md): how tissue becomes a traced circuit.
-2. [Example volumes](../reference/example-volumes.md): the volumes the documentation uses.
+2. [Example volumes](../reference/example-volumes.md): the volumes the documentation uses. RC1's volume positions are
+   currently stale ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); check a cell with
+   [Check a cell's volume positions are current before an analysis](../how-to/check-a-cells-volume-positions-are-current-before-an-analysis.md).
 3. [Install Viking](../how-to/install-viking.md): download and install the Viking client.
 4. [Your first Viking session](../tutorials/first-viking-session.md): open RC1 without an account and follow one
    cell to its synapses.

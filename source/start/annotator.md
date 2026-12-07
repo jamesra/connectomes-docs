@@ -48,6 +48,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   when a slanted cut hides the difference, and what to mark.
 - [Place boundary markers for a layer](../how-to/place-boundary-markers-for-a-layer.md): mark both borders of a
   layer, densely enough for depth analyses.
+- [Trace a cell wrapped by glia](../how-to/trace-a-cell-wrapped-by-glia.md): keep the neuron's shapes inside its own
+  membrane, draw the glia as outlines with holes, and what a region outline does to the overlap checks.
 
 ## Understand the tool
 
@@ -145,6 +147,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   whose locations jump sideways farther than the cell's own radius, and the cell they land in.
 - [Find circles larger than their membrane](../how-to/find-circles-larger-than-their-membrane.md): a read-only
   script that lists circles reaching into a neighbour, and how to fix each.
+- [Check a cell's volume positions are current before an analysis](../how-to/check-a-cells-volume-positions-are-current-before-an-analysis.md):
+  compare each section's saves with its registration file and the last refresh, and what to ask a reviewer.
 ## Work with others
 
 - [Pick a cell to trace and hand it on](../how-to/pick-a-cell-and-hand-it-on.md): check it is free, claim it, leave

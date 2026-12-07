@@ -134,8 +134,8 @@ deleted locations, and new overlaps between different cells. For each entry on a
 | Deleted | Its neighbours are linked across the gap. Redraw it on the new tissue if the process is there, and link it. |
 | Overlap | Two cells' outlines now overlap. Redraw the outline that crosses the membrane ([Draw outlines](draw-outlines-pen-and-segmentation.md)); if a cell runs into its neighbour, see [Find and fix common tracing mistakes](find-and-fix-common-tracing-mistakes.md). |
 
-After a jump to a location (**F12**, **Backspace**, **Ctrl+G**), **Enter** places nothing: the jump clears the
-location Viking links from. Start with a drag from the location's arrow circle, then continue with **Enter**
+After a jump to a location (**F12**, **Ctrl+G**), **Enter** places nothing: the jump clears the location Viking
+links from. **Backspace** keeps it when you edited something earlier in the session. Start with a drag from the location's arrow circle, then continue with **Enter**
 ([Resume your own cell after weeks away](resume-your-own-cell-after-weeks-away.md), step 5).
 
 ## 5. Expect two later steps

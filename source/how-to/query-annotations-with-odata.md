@@ -106,7 +106,7 @@ For all of a cell's links at once:
 - **Size and section range of a structure.** [`StructureSpatialCaches(180)?$select=ID,Area,Volume,MinZ,MaxZ`](https://websvc.codepharm.net/RC1/OData/StructureSpatialCaches(180)?$select=ID,Area,Volume,MinZ,MaxZ)
 - **The same for several synapses.** [`StructureSpatialCaches?$filter=ID in (844,847)&$select=ID,Area,MinZ,MaxZ`](https://websvc.codepharm.net/RC1/OData/StructureSpatialCaches?$filter=ID%20in%20(844,847)&$select=ID,Area,MinZ,MaxZ)
 
-Use `VolumeX`, `VolumeY` to compare positions across sections; `X`, `Y` are in each section's own mosaic space.
+Use `VolumeX`, `VolumeY` to compare positions across sections; `X`, `Y` are in each section's own mosaic space. On RC1 the volume positions are {ref}`stale against the 2026-12-03 registration <rc1-volume-positions-stale>` until they are refreshed.
 `Radius` is in mosaic pixels. Why, and how to turn positions into distances in nm, is in
 [How annotations are stored](../explanation/annotation-data-model.md#mosaic-space-and-volume-space). Before you use
 `Volume`, read the unit note in [Structure sizes](../reference/annotation-records.md#structure-cache).

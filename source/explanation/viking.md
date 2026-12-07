@@ -75,8 +75,8 @@ volume coordinates; see
 flowchart TB
     accTitle: Who does what in Viking
     accDescr: Identity signs the annotator in, lists volumes and gives the Viking client a token. The client reads VikingXML and tiles from the volume images, reads and writes annotations through the annotation service, and sends tiles and prompts to SAM2 segmentation. The annotation database behind the service is exported read-only over OData to Python, R or Excel.
-    I["Identity:<br/>sign-in, volume list"] -->|"token"| V["Viking client<br/>(annotator's PC)"]
-    V -->|"VikingXML,<br/>tiles"| T["Volume<br/>images"]
+    I["Identity:<br/>sign-in,<br/>volume list"] -->|"token"| V["Viking client<br/>(annotator's PC)"]
+    T["Volume<br/>images"] -->|"VikingXML,<br/>tiles"| V
     V -->|"read, write"| A["Annotation<br/>service"]
     V -->|"tiles, prompt"| S["Segmentation<br/>(SAM2)"]
     A --> D[("Annotation<br/>database")]

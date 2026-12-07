@@ -42,12 +42,10 @@ error. What the transforms do to the images: [Alignment theory](alignment-theory
 ```{mermaid}
 flowchart TB
     accTitle: Three transform files, five readers
-    accDescr: nornir-build and Pyre, in Python, write the .mosaic, .stos and VikingXML files. Four readers use them: the Viking client and VikingAU (C#), the corrections server (C#), the segmentation server, and the SAM2 trainer.
-    nb["nornir-build, Pyre<br/>(Python, writes)"] --> f[".mosaic, .stos,<br/>VikingXML"]
-    f --> vc["Viking client,<br/>VikingAU (C#)"]
-    f --> cs["Corrections<br/>server (C#)"]
-    f --> ss["Segmentation<br/>server"]
-    f --> tr["SAM2 trainer"]
+    accDescr: nornir-build and Pyre, in Python, write the .mosaic, .stos and VikingXML files. Five readers use them: in C#, the Viking client, VikingAU and the corrections server; in Python, the segmentation server and the SAM2 trainer.
+    nb["Writers (Python):<br/>nornir-build,<br/>Pyre"] --> f[".mosaic, .stos,<br/>VikingXML"]
+    f --> cs["Readers (C#):<br/>Viking client,<br/>VikingAU,<br/>corrections<br/>server"]
+    f --> py["Readers<br/>(Python):<br/>segmentation<br/>server,<br/>SAM2 trainer"]
 ```
 
 | File | Holds | Written by | Read by |
