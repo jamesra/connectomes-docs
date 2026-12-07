@@ -75,8 +75,11 @@ To find cells by status, list the **Cell** type and sort by **Attributes**
 A structure records only its last editor, not who created it. Tagging someone else's cell (even with **F4**) makes
 you its **Last Editor**.
 
-**Annotation > Open Last Modified Location** goes to the location you changed last. If someone changed that
-location after you, it goes to your previous one.
+**Annotation > Open Last Modified Location** goes to the location still under your name with the newest
+**Modified** time. That is usually the one you changed last, but a server-side position refresh also updates
+**Modified**, so after one it can be any of your locations
+([Resume your own cell after weeks away](resume-your-own-cell-after-weeks-away.md)). If someone changed a location
+after you, it is no longer under your name.
 
 ## See other people's changes
 

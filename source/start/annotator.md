@@ -131,6 +131,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   a handover note with every open end, and what the next person checks on the server first.
 - [Read a cell's history](../how-to/read-a-cells-history-who-changed-what-and-when.md): who changed what and when,
   and why Last Editor is only the last person to touch each annotation.
+- [Resume your own cell after weeks away](../how-to/resume-your-own-cell-after-weeks-away.md): find where you
+  stopped, tell your edits from a position refresh, find open ends and others' changes.
+- [Split one cell's tracing between two annotators by branch](../how-to/split-one-cells-tracing-between-two-annotators-by-branch.md):
+  agree the branches in the notes, avoid tracing a branch twice, check the cell is one piece.
 - [Start a partner cell from an unlinked synapse half](../how-to/start-a-partner-cell-from-an-unlinked-synapse-half.md):
   finish a synapse by starting and linking the cell across it.
 - [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md):

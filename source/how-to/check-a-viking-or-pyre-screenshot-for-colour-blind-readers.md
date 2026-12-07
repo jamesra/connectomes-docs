@@ -10,7 +10,8 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationCommand.cs (ForegroundPromptColor, background points Color.Red)
   - Viking-Net4.8:Clients/WebAnnotationModel/Objects/StructureObj.cs (ColorForId, RandomColor)
   - nornir:nornir-pyre/pyre/views/composite_display.py (COMPOSITE_SOURCE_CHANNEL_MIX, COMPOSITE_TARGET_CHANNEL_MIX, legend colours)
-  - nornir:nornir-pyre/pyre/gl_engine/draw_helpers.py (yellow control points)
+  - nornir:nornir-pyre/pyre/gl_engine/draw_helpers.py (mesh line colour); Point.png texture (yellow control-point ring)
+  - "nornir-pyre 621a494 (Colour-blind display setting, user changelog 1.8.17)"
   - "Checked 2026-12-07: script run on the three screenshots above, sheets inspected; colours simulated with daltonlens 0.1.5"
 ---
 
@@ -88,7 +89,9 @@ These results show what a pass and a near-fail look like; repeat the check after
 - **Pyre, Composite window** (`pyre-correction/01-wrong-pair.jpg`). Source in magenta and target in green turn
   blue and yellow with deuteranopia and protanopia, and red and cyan with tritanopia: the doubled membranes of a
   misregistered pair stay visible to every reader. The yellow control-point circles are the weak spot: over the
-  target-only area they sit yellow on yellow with deuteranopia and protanopia and are hard to find.
+  target-only area they sit yellow on yellow with deuteranopia and protanopia and are hard to find. From Pyre
+  1.8.17, **Registration → Transform Settings → Point / Mesh → Colour-blind display** (off by default) draws them
+  as white rings with a black outline, which stand apart from both overlays for all three kinds.
 
 ## 4. Report a failing tool
 

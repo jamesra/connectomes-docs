@@ -53,7 +53,8 @@ is much darker or lighter than its neighbours, so a neurite looks the same as yo
    **+** and **-**.
 3. Read the colour over the cell. To judge one molecule on its own, show that channel alone as in
    "Look at one channel on its own" in [View the molecular channels](view-molecular-channels.md).
-4. Press **Backspace** to return to the location you edited last, and carry on tracing.
+4. Press **Backspace** to return to the location you edited last. To carry on tracing, drag a new location from
+   its arrow: after a jump, **Enter** has no location to continue from.
 
 Write what you saw in the cell's notes or tags, so the next annotator doesn't repeat the check
 ([Label, tag and add notes](label-tag-and-note-a-structure.md)).

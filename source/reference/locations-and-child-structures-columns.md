@@ -80,6 +80,6 @@ Double-click a row to go to that child: Viking goes to its location nearest the 
 | `Loading locations... {n} so far` stays for a long time | A large cell on a slow connection; rows already listed can be used. | Wait, or work with the rows shown. |
 | `Could not load the locations: {reason}.` or `Loaded {n} locations, then the rest failed: {reason}.` with **Retry** (the same with `child structures`) | The connection to the server failed or timed out. | Click **Retry**. |
 | `This annotation server has no OData service to list locations from.` | The volume's annotation server has no OData endpoint. | Tell the volume's administrator. |
-| Sorting by **Modified** gives a jumbled order | Before Viking 1.2.157, **Modified** sorts as text. | Read the dates; to go to your own latest change use **Annotation → Open Last Modified Location**. |
+| Sorting by **Modified** gives a jumbled order | Before Viking 1.2.157, **Modified** sorts as text. | Read the dates; **Annotation → Open Last Modified Location** goes to your location with the newest **Modified**, which a position refresh can change. |
 | **X**, **Y** pasted into **Go To Location** lands in the wrong place | **X**, **Y** are mosaic coordinates. | Use **VolumeX**, **VolumeY** and **Section**, or the location **ID** with **F12**. |
 | Double-click on a row does nothing | The location was deleted after the list loaded, or the server did not answer. | Close and reopen the tab to reload the list. |
