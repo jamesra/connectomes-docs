@@ -161,7 +161,7 @@ served file's `Last-Modified` on a Pacific-time workstation. Compare dates, not 
 | Without `BACKUP`: the newest member time is the rebuild's date | The zip still holds rebuilt files. | Compare with the backup (set `BACKUP`), then as above. |
 | `MISMATCH: ...` | The VikingXML and its zip disagree on which pairs exist (one was restored, the other not). | Restore both from the same backup, or run `TEMAlign` so `CreateVikingXML` writes both again. |
 | `Last-Modified` of the VikingXML is older than the restore and the zip times are wrong | The restore went to another copy of the volume, not the folder the web server publishes. | Check the folder the VikingXML's `path` points to on the volume server. |
-| `HTTP Error 404` on the zip | The VikingXML names a zip the server does not have. | Restore the zip. Viking's fallback asks for `<Volume path>/<stos name>`, which does not exist for a Nornir volume, so the group does not load. |
+| `HTTP Error 404` on the zip | The VikingXML names a zip the server does not have. | Restore the zip. Without it, Viking asks for each `.stos` at `<Volume path>/<stos name>`, which a Nornir volume does not serve. From Viking 1.2.157 (Net4.8 dc8a36dbd) it then tries the group's folder beside the zip (`TEM/<group>/<stos name>`), so the group still loads, one file at a time; older Viking does not load the group. |
 
 `DefaultStosGroup` matters too: it chooses which group Viking places sections with
 ([Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md)). It should read as it

@@ -150,3 +150,7 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   training together.
 - [Check and compact the WSL virtual disk](../how-to/check-and-compact-the-wsl-virtual-disk.md): when the drive under
   WSL or Docker Desktop fills; compaction needs a window.
+- [Recover the GPU workstation after a Docker Desktop or WSL restart](../how-to/recover-the-gpu-workstation-after-a-docker-desktop-or-wsl-restart.md):
+  what comes back by itself, what doesn't, and the order to check.
+- [Free disk space on the Windows workstation](../how-to/free-disk-space-on-the-windows-workstation.md): Docker
+  Desktop images and build cache, and why pruning doesn't shrink the disk.

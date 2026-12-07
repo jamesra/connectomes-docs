@@ -149,3 +149,6 @@ Invoke-WebRequest https://identity.codepharm.net:4001/ -UseBasicParsing
 ```
 
 The second command answers `200` once it is up.
+
+For the Windows GPU workstation (Docker Desktop starts only when its account signs in), see
+[Recover the GPU workstation after a Docker Desktop or WSL restart](recover-the-gpu-workstation-after-a-docker-desktop-or-wsl-restart.md).

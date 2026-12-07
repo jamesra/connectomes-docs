@@ -7,7 +7,8 @@ sources:
   - "Sam2Trainer:docker/example.compose.net-mounts.override.yaml (CAP_SYS_ADMIN, DAC_READ_SEARCH, apparmor unconfined, NORNIR_NET_MOUNTS=1, manifest and creds binds)"
   - "Sam2Trainer:docker/compose.cursor-dev.yaml (SAM2_CHECKPOINT_ROOT has no default; the override is a separate file)"
   - "Sam2Trainer:docker/run-cursor-dev.ps1 (stops with 'Missing compose.net-mounts.override.yaml' when the override is absent)"
-  - "Sam2Trainer:docker/docker-build.ps1 (adds the override only when the file exists, without a message)"
+  - "Sam2Trainer:docker/docker-build.ps1 (refuses when the override is missing, 86c3308)"
+  - "Sam2Trainer:sam2_segmentation_trainer (atomic_torch_save retries after OSError at 10, 30, 90 s, 86c3308)"
   - "Sam2Trainer:docker/Dockerfile (no USER: the entry runs as root)"
   - "Sam2Trainer:sam2_segmentation_trainer/checkpoint.py (atomic_torch_save: .tmp, .bak, replace; load_latest_checkpoint falls back to .bak, never .tmp)"
   - "Sam2Trainer:sam2_segmentation_trainer/train.py (save_now every training.save_every_n_steps, no error handling around the save; SummaryWriter under run_dir/tb)"
@@ -28,8 +29,10 @@ its run folder (`/storage4/Sam2Trainer/runs/<run>`, `/storage4/Sam2Trainer/SEM/r
 `best_model.pt` and the TensorBoard events, and the volumes' registration files the trainer reads to place outlines
 carried from adjacent sections (`data.registration_root`). The trainer saves `last.pt` every 200 optimizer steps
 (`training.save_every_n_steps`) and when it is paused, and writes `best_model.pt` after a better epoch. A save into a
-broken share raises an error the trainer does not catch: the run ends, and the work since the previous good save is
-trained again after the resume.
+broken share is retried after 10, 30 and 90 seconds, each failure logged as `CHECKPOINT SAVE FAILED ...` (from
+Sam2Trainer 86c3308; before it, the first failure ended the run). A short outage is survived. If the share is still
+broken after the last retry, the run ends with the previous good file kept, and the work since that save is trained
+again after the resume.
 
 The container is described in [Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md).
 The separate, read-only `/mnt/y` mount in WSL is on [Mount the NAS in WSL for the training mirror](mount-the-nas-in-wsl-for-the-training-mirror.md).
@@ -164,9 +167,9 @@ When the container never had the share, or step 3 fails. Recreating it stops the
 200 optimizer steps are trained again after the resume.
 
 1. Ask the run's owner, and record the trainer's command line (`pgrep`, step 1) so you can resume it.
-2. Check that the share list exists: `D:\Docker\Run\sam2-dev\compose.net-mounts.override.yaml`. `docker-build.ps1`
-   leaves it out without a word when the file is missing; `run-cursor-dev.ps1` stops with
-   `Missing compose.net-mounts.override.yaml under ...`.
+2. Check that the share list exists: `D:\Docker\Run\sam2-dev\compose.net-mounts.override.yaml`. Both `docker-build.ps1`
+   (from Sam2Trainer 86c3308; older copies left it out without a word) and `run-cursor-dev.ps1` stop with
+   `Missing compose.net-mounts.override.yaml under ...` when it is missing.
 3. Stop and start the container as on
    [Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md), **Stop
    them** and **Start the training container**. A plain `docker restart` keeps the container's settings, so it does
