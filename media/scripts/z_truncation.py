@@ -10,7 +10,8 @@ For every cell of the class, one row:
 * ``MinZ``, ``MaxZ``, ``Sections``: the first and last section it was traced on, and how many it spans;
 * ``ToFirst_um``, ``ToLast_um``: how far (along Z, µm) its first and last locations lie from the volume's ends;
   ``ReachesFirst``, ``ReachesLast``: under one section;
-* ``SomaZ``, ``Soma_um``: the section and radius of its largest location (its soma, for a cell traced to it), and
+* ``SomaZ``, ``Soma_um``: the section and radius of its widest circle or outline (its soma, for a cell traced to
+  it; lines and points are not counted, as their ``Radius`` is not a cross-section), and
   ``SomaToEnd_um``, how far that location lies from the nearer end. ``SomaCut``: the end is nearer than the soma's
   radius, so part of the soma lies beyond it. ``SomaOnEnd``: the widest circle is on an end section itself, so the
   soma's true widest section may lie beyond the volume and the radius is a lower bound;
@@ -51,8 +52,11 @@ VIKINGXML = "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.Vikin
 REACH_SECTIONS = 1
 #: Share of a class's cells whose tracing must end on one inner section for it to be reported as a stop.
 STOP_SHARE = 0.1
-#: Smallest radius (µm) of a cell's largest location for it to count as a soma.
+#: Smallest radius (µm) of a cell's widest circle or outline for it to count as a soma.
 MIN_SOMA_UM = 2.0
+#: Location shapes that have an area: circle (1), polygon (4) and smoothed outline (6). Only these can be a soma's
+#: cross-section; for a line or ring (3, 5, 7) the stored Radius is half the line's length.
+AREA_TYPECODES = (1, 4, 6)
 
 
 # [ends]
@@ -92,16 +96,21 @@ def z_table(label: str) -> pd.DataFrame:
     rows = []
     for chunk in chunks(ids):
         rows += get_all("Locations", {"$filter": f"ParentID in ({chunk})",
-                                      "$select": "ParentID,VolumeX,VolumeY,Z,Radius"})
-    rows = pd.DataFrame(rows, columns=["ParentID", "VolumeX", "VolumeY", "Z", "Radius"])
-    soma = rows.sort_values("Radius").drop_duplicates("ParentID", keep="last").set_index("ParentID")
+                                      "$select": "ParentID,VolumeX,VolumeY,Z,Radius,TypeCode"})
+    rows = pd.DataFrame(rows, columns=["ParentID", "VolumeX", "VolumeY", "Z", "Radius", "TypeCode"])
+    # The soma is the widest shape with an area (circle or outline). A line's or ring's Radius is half its length
+    # (Location.sql), not a cross-section. A cell with no such shape is placed at its widest location of any kind.
+    widest = rows.sort_values("Radius").drop_duplicates("ParentID", keep="last").set_index("ParentID")
+    areas = rows[rows["TypeCode"].isin(AREA_TYPECODES)]
+    soma = areas.sort_values("Radius").drop_duplicates("ParentID", keep="last").set_index("ParentID")
+    soma = soma.reindex(widest.index).fillna({"Radius": 0}).combine_first(widest)
     table["SomaZ"] = soma["Z"]
     table["Soma_um"] = (soma["Radius"] * um).round(2)
     table["SomaToEnd_um"] = (np.minimum(soma["Z"] - first, last - soma["Z"]) * dz).round(2)
     table["SomaCut"] = (table["Soma_um"] >= MIN_SOMA_UM) & (table["SomaToEnd_um"] < table["Soma_um"])
     table["SomaOnEnd"] = (table["Soma_um"] >= MIN_SOMA_UM) & (table["SomaToEnd_um"] < dz)
 
-    # IPL depth of the volume's first and last sections under each cell's largest location.
+    # IPL depth of the volume's first and last sections under each cell's soma (or widest location, with no soma).
     ipl = load_ipl()
     under = pd.DataFrame({"VolumeX": soma["VolumeX"], "VolumeY": soma["VolumeY"]})
     table["FirstIPLDepth"] = ipl.depth(under.assign(Z=first))["IPLDepth"].round(2)
@@ -207,7 +216,7 @@ def main() -> None:
     stem = args.out / f"rc1_{args.label.replace(' ', '_')}_z"
     table.to_csv(f"{stem}.csv")
     with pd.option_context("display.width", 200, "display.max_columns", 20):
-        fragments = int((table["Soma_um"] < MIN_SOMA_UM).sum())
+        fragments = int((~(table["Soma_um"] >= MIN_SOMA_UM)).sum())
         print(f"{args.label}: {len(table)} cells, {fragments} of them traced without a soma (left out below); "
               "medians by group:")
         print(summary.to_string())

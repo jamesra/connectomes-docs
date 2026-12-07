@@ -13,6 +13,7 @@ sources:
   - "Viking commit 6ced64741 and Viking-Net4.8 commit 0080cf71f (-s reads every comma-separated chunk; exit code 2 on failed updates)"
   - "Viking commit 648480642 and Viking-Net4.8 commit e5ee3bda0 (-c/-o removed, -m help, Endpoint line break)"
   - "Viking commit 158f4eb3c and Viking-Net4.8 commit bb073a727 (an unreadable -s chunk stops the run; Could not map and invalid count toward exit code 2)"
+  - "Viking:Clients/VikingAU/PasswordSource.cs and Viking-Net4.8:Clients/VikingAU/PasswordSource.cs (where the password comes from; dev commit df8513153, Net4.8 commit 6aa350c2f; MissingPasswordException and exit code 1 from dev commit 3fd7c3de1, Net4.8 commit 2e026ca1d)"
   - "VikingAU.exe --help, <verb> --help and --version: Viking dev build 26b60e80f (2026-12-06) and Viking-Net4.8 build 5c8fd9c5f, run 2026-12-06"
 ---
 
@@ -32,7 +33,7 @@ one volume. The tasks are on their own pages:
 | `version` | Nothing | Prints the version and the source commit |
 
 ```{warning}
-`update-positions` is the **default verb**: `VikingAU -v <VikingXML address> -u <user> -p <password>` with no verb
+`update-positions` is the **default verb**: `VikingAU -v <VikingXML address> -u <user>` with no verb
 writes to the annotation database for every section of the volume.
 ```
 
@@ -55,7 +56,7 @@ only a build from commit 0080cf71f or later; that use has not been tested yet:
 |---|---|---|
 | Verbs | `update-positions`, `remap-to-tiles`, `remap-from-tiles` | None: the options of `update-positions` only |
 | Annotation server | gRPC only | WCF only |
-| Sign-in | Identity server, Review rights required | `-u`/`-p` sent to the annotation server |
+| Sign-in | Identity server, Review rights required | `-u` and the password ({ref}`vikingau-password`) sent to the annotation server |
 | `--identity-server-url` | Yes | No |
 | Loads the sections and `.stos` files | Yes (from commit 1092c08f4) | From commit 0080cf71f. Older builds find no section, so `update-positions` changes nothing and prints no `Section` line |
 | `--help` | Prints the help once, exit code 0 | Prints the help twice after `ERROR: Unable to parse command line arguments.` and `CommandLine.HelpRequestedError`, exit code 1 |
@@ -67,12 +68,41 @@ only a build from commit 0080cf71f or later; that use has not been tested yet:
 |---|---|---|---|
 | `-v`, `--VolumeURL` | Yes | | The volume's VikingXML address, the one Viking opens. Also a local path. |
 | `-u`, `--username` | No | `Anonymous` | Account to sign in with. Every verb needs Review rights on the volume, so give your own account. |
-| `-p`, `--password` | No | The anonymous account's password | The account's password. It lands in the shell history: clear it afterwards. |
+| `-p`, `--password` | No | `VIKING_PASSWORD`, else a hidden prompt ({ref}`vikingau-password`) | The account's password. Prefer `VIKING_PASSWORD` or the prompt: `-p` lands in the shell history and the process list. |
 | `--identity-server-url` | No | `https://identity.codepharm.net:5001/` | The Identity server that issues the sign-in token. Give it for a test stack ([Run client code against the local test stack](../how-to/run-client-code-against-the-local-test-stack.md)). It must be an absolute `https://` address. |
 
 The Identity permissions address is read from the VikingXML's `VolumeToEndpoint` element (`IdentityApi`, else
 `Authentication`), else derived from `--identity-server-url`. The annotation server is the `VolumeToEndpoint`
 `Endpoint`; it must be a gRPC server.
+
+(vikingau-password)=
+
+### The password
+
+VikingAU takes the password from the first of these that applies (`dev` commit df8513153, `Net4.8` commit 6aa350c2f):
+
+1. `-p` / `--password`.
+2. The `VIKING_PASSWORD` environment variable, when it is set and not empty.
+3. Nothing, for `-u Anonymous` (or no `-u`): the anonymous account needs no password.
+4. A prompt, `Password for <user>: `, when VikingAU runs in a console. What you type is not shown.
+
+A named user with none of these, on a console whose input is redirected (a scheduled task, a script fed from a file),
+stops before signing in. It prints one line to standard error and exits with code 1:
+`No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be asked for it.`
+The `dev` build stops before `Loading volume metadata...`; the `Net4.8` build after the `Endpoint:` line.
+Builds before `dev` commit 3fd7c3de1 and `Net4.8` commit 2e026ca1d crash there instead: the same text after
+`ArgumentException:`, with a stack trace.
+
+Set the variable for one PowerShell session without the password entering the history, and remove it afterwards:
+
+```powershell
+$env:VIKING_PASSWORD = Read-Host 'Password' -MaskInput
+# ... run VikingAU ...
+Remove-Item Env:VIKING_PASSWORD
+```
+
+Builds before those commits take the password only from `-p`. Without `-p` they send the anonymous account's
+password, so a named user's sign-in fails.
 
 VikingAU downloads the volume's `.stos` files into `%LOCALAPPDATA%\Viking\Cache\<volume>`, the same cache Viking
 uses ([Viking's local files](vikings-local-files.md)). A cached file is replaced whenever the server's copy has
@@ -186,6 +216,7 @@ clipped, `Wrote <dropped log>`. How to read the report:
 | Message | Cause | Exit code |
 |---|---|---|
 | `ERROR: Unable to parse command line arguments.` with `Option '<x>' is unknown.` or `Required option 'v, VolumeURL' is missing.` | A misspelt option or a missing required one. | 1 |
+| `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be asked for it.` | A named user with no `-p`, no `VIKING_PASSWORD`, and no console to prompt on ({ref}`vikingau-password`). Older builds print it after `ArgumentException:` and crash. | 1 |
 | `Error: Invalid Identity Server URL: <value>` | `--identity-server-url` is not an absolute address. | 1 |
 | `Authentication failed: Review rights are required on the volume. User has: ...` | The account can read the volume but not review it. | 1 |
 | `Authentication failed: User does not have permissions in volume` | The account has no rights on the volume. | 1 |
@@ -204,7 +235,7 @@ clipped, `Wrote <dropped log>`. How to read the report:
 | Code | `update-positions` | `remap-to-tiles` | `remap-from-tiles` |
 |---|---|---|---|
 | 0 | The run finished with no failed update. | The file was written. | Saved (or dry run done), and every delete worked. |
-| 1 | Bad options, or sign-in failed. | Bad options, or sign-in failed. | Bad options, sign-in failed, a bad input file, the save failed (`SAVE FAILED` in the report), or a delete failed. |
+| 1 | Bad options, no password, or sign-in failed. | Bad options, no password, or sign-in failed. | Bad options, no password, sign-in failed, a bad input file, the save failed (`SAVE FAILED` in the report), or a delete failed. |
 | 2 | The run finished, but a section's save failed (`Failed to apply updates`) or a location was not saved (`could not be updated`, `Could not map location ID`, `Location <id> invalid`). From `dev` commit 6ced64741 and `Net4.8` commit 0080cf71f; older builds exit 0. `Could not map` and `invalid` count from `dev` commit 158f4eb3c and `Net4.8` commit bb073a727; before them those lines left the code at 0. | | |
 | Other | Crash (see above). | Crash. | Crash. |
 

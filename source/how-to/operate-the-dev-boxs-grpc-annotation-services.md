@@ -55,9 +55,11 @@ The container is the project name followed by `-grpc-annotation-service-1`, for 
   [Point VikingAU at a dev box gRPC annotation service](point-vikingau-at-a-dev-box-grpc-annotation-service.md).
 
 Two other annotation containers run on the dev box and are **not** RC1 or RC2. They belong to the {term}`test stack`
-(compose project `viking-annotation`, started by `Start-AnnotationTestStack.ps1`):
+(compose project `annotation-test-stack`, started by `Start-AnnotationTestStack.ps1`):
 
-- `viking-annotation-grpc-annotation-service-1` on `https://localhost:5019`, against `AnnotationTest` only.
+- `annotation-test-stack-grpc-annotation-service-1` on `https://localhost:5019`, against `AnnotationTest` only.
+  Until 2026-12-07 the test stack ran as project `viking-annotation`; a dev box keeps the old name,
+  `viking-annotation-grpc-annotation-service-1`, until the script runs again and moves it.
 - `viking-annotation-sql` on port 1433: a throwaway SQL Server with the test databases. It never holds RC1 or RC2.
   Tests and experiments go there, never to 5011 or 5013: [Run the servers locally](run-the-servers-locally.md).
 
@@ -87,7 +89,9 @@ Every step in this section only reads.
 
    `ready` means an HTTPS `GET /` answered with the service's own text within 2 s. `not answering` means the
    container runs but the service does not (still starting, or failing: read the log, step 3). `stopped` means the
-   container is not running. The test stack's project is not listed: `-Status` lists only `viking-annotation-*`.
+   container is not running. `-Status` lists every project named `viking-annotation-*`. Until the test stack moves to
+   `annotation-test-stack` (Viking b39912e1, on the next `Start-AnnotationTestStack.ps1` run) its old project
+   `viking-annotation` is listed too; that one is not a volume.
 
 2. Ask one service yourself:
 

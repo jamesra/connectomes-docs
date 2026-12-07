@@ -1,7 +1,8 @@
 ---
 page-kind: how-to
 sources:
-  - Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationLink_ContextMenuView.cs (Split structure: SplitID = link's lower location ID, KeepID = higher)
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationLink_ContextMenuView.cs (Split structure: SplitID = link's lower location ID, KeepID = higher; from fa5be4d5c / 1.2.157 swapped when the lower end's side has more locations, unless the boxes were edited)
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/SplitSides.cs (fa5be4d5c: side with more locations kept; tie, loop or missing end keeps the higher ID)
   - Viking-Net4.8:AnnotationInterfaces/Keys/LocationLinkKey.cs (A is the lower ID)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/SplitStructuresForm.cs, SplitStructuresForm.Designer.cs, SplitStructuresForm.resx
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/MergeStructuresForm.cs, MergeStructuresForm.Designer.cs, MergeStructuresForm.resx
@@ -60,9 +61,17 @@ A right double-click opens the menu of the annotation under the pointer; a middl
    **Delete Link** first. Don't delete the link you split at: the split needs it.
 2. Right double-click the link between the last right location and the first wrong one (its line, or the arrow inside
    the location), and choose **Split structure**. The **Split Structures** window opens.
-3. **Keep ID:** and **Split ID:** hold the two location numbers, the higher one in **Keep ID:**. The location in
-   **Keep ID:** keeps the cell's number; the side of **Split ID:** becomes a new structure. If **Keep ID:** holds the
-   wrong location, click the square picture button between the boxes (**Flip**) to swap them.
+3. **Keep ID:** and **Split ID:** hold the two location numbers. The location in **Keep ID:** keeps the cell's
+   number; the side of **Split ID:** becomes a new structure. Which one Viking puts in **Keep ID:**:
+   - From Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)): the end of the link with more
+     locations once the link is cut, so splitting a small wrong branch off a big cell usually needs no change. Viking
+     counts the locations just after the window opens and may swap the boxes then, unless you have already changed them (typed or clicked **Flip**). On a
+     tie, when the two ends stay connected another way (step 1), or when the count fails, the higher number is in
+     **Keep ID:**.
+   - Before 1.2.157: always the higher location number.
+
+   If **Keep ID:** holds the wrong location, click the square picture button between the boxes (**Flip**) to swap
+   them.
 4. Click **Split**.
 
 What the split does:

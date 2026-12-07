@@ -15,8 +15,10 @@ For people who trace cells, synapses and gap junctions in Viking.
 4. [Recognise structures in the tissue](../explanation/recognise-structures.md): what each structure type looks like
    and what you mark.
 5. [Connect to a volume](../how-to/connect-to-a-volume.md): sign in with your account and open a volume.
-6. [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
-7. [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): follow a cell through the
+6. [Read a volume's structure types before you start](../how-to/read-a-volumes-structure-types-before-you-start.md):
+   each type's meaning, parent, link rules and key on your volume.
+7. [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
+8. [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): follow a cell through the
    sections, mark its synapses and gap junctions, link them, and fix mistakes.
 
 ## Trace harder cases
@@ -31,9 +33,9 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Mark contacts that carry no signal](../how-to/mark-contacts-that-carry-no-signal.md): glia beside a synapse,
   neuron–glia adherens.
 - [Choose the type of a synapse without a ribbon](../how-to/choose-the-type-of-a-synapse-without-a-ribbon.md):
-  Conventional, BC conventional, cistern and plaque-like contacts.
-- [Mark ribbon clusters and loops](../how-to/mark-ribbon-clusters-and-loops.md): ribbon material away from a release
-  site, its parent, and the unused Loop type.
+  recognise a chemical contact with no ribbon, find your volume's type, place and link the halves.
+- [Mark ribbon material that is not a synapse](../how-to/mark-ribbon-clusters-and-loops.md): ribbon material away
+  from a release site, its parent, no link.
 - [Place a structure type that has no key](../how-to/place-a-structure-type-that-has-no-key.md): the Structure Types
   tab, favourites (F6), the parent, then the shape.
 - [Mark organelles and markers](../how-to/mark-organelles-and-markers.md): multivesicular bodies, Golgi,
@@ -44,18 +46,17 @@ For people who trace cells, synapses and gap junctions in Viking.
   four signs and the adjacent sections.
 - [Tell an oblique gap junction from an adherens junction](../how-to/tell-an-oblique-gap-junction-from-an-adherens-junction.md):
   when a slanted cut hides the difference, and what to mark.
-- [Choose Peri GJ Adherens or Adherens](../how-to/choose-peri-gj-adherens-or-adherens.md): which adherens type
-  beside a gap junction, while RC1's rule is open.
-- [Annotate annular gap junctions and GJ Endo](../how-to/annotate-annular-gap-junctions-and-gj-endo.md): a gap
-  junction a cell is taking in, and which child type to mark.
-- [When to use Touch](../how-to/when-to-use-touch.md): two neurons that meet with no junction or synapse.
+- [Place boundary markers for a layer](../how-to/place-boundary-markers-for-a-layer.md): mark both borders of a
+  layer, densely enough for depth analyses.
 
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
   each action.
-- [Annotation conventions](../explanation/annotation-conventions.md): where to place annotations and how to link
-  them.
+- [Annotation conventions](../explanation/annotation-conventions.md): structure types belong to the volume, child
+  structures and their parents, and how links work.
+- [Boundary markers](../explanation/boundary-markers.md): the points that mark a layer border, and how depth is read
+  from them.
 - [How automatic segmentation works](../explanation/automatic-segmentation.md): what the proposals are and how far
   to trust them.
 - [Glossary](../reference/glossary.md): terms used in Viking.

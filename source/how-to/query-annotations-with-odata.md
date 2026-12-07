@@ -48,13 +48,15 @@ them encoded as `%20` and quotes as `%27`, which is the same query.
 - **A family of labels** (every label starting with `CBb`). [`Structures?$filter=TypeID eq 1 and startswith(Label,'CBb')&$select=ID,Label&$orderby=Label&$count=true`](https://websvc.codepharm.net/RC1/OData/Structures?$filter=TypeID%20eq%201%20and%20startswith(Label,%27CBb%27)&$select=ID,Label&$orderby=Label&$count=true)
 - **Every cell label and how many cells carry it.** [`Structures?$apply=filter(TypeID eq 1)/groupby((Label),aggregate($count as Cells))`](https://websvc.codepharm.net/RC1/OData/Structures?$apply=filter(TypeID%20eq%201)/groupby((Label),aggregate($count%20as%20Cells)))
   A `null` or empty label is a cell nobody has classified.
-
-The server compares text without regard to case or trailing spaces. `Label eq 'CBa2'` also returns the cell labelled
-`Cba2`, `startswith(Label,'cba')` returns the `CBa` cells, and the label counts add the two spellings together (on
-2026-12-06, 23 for `CBa2`: 22 `CBa2` and 1 `Cba2`). To keep one spelling, compare the `Label` column yourself after
-the query, as the Python, R and MATLAB examples below do.
 - **Several cells by ID.** [`Structures?$filter=ID in (180,410)&$select=ID,Label`](https://websvc.codepharm.net/RC1/OData/Structures?$filter=ID%20in%20(180,410)&$select=ID,Label)
 - **Cells whose notes mention a word.** [`Structures?$filter=contains(Notes,'Aii')&$select=ID,Label`](https://websvc.codepharm.net/RC1/OData/Structures?$filter=contains(Notes,%27Aii%27)&$select=ID,Label)
+
+The server compares text without regard to case or trailing spaces. `Label eq 'CBa2'` also returns the cell labelled
+`Cba2`, `startswith(Label,'cba')` returns the `CBa` cells, and the label list above hides the other spellings: each
+group shows one of them and counts them all (on 2026-12-06, 23 for `CBa2`: 22 `CBa2` and 1 `Cba2`; 47 for `CBb3n`,
+one of them `CBb3n` with trailing spaces). To see every spelling, fetch the labels with
+`Structures?$filter=TypeID eq 1&$select=Label` and count them yourself (in pandas, `value_counts()`). To keep one
+spelling, compare the `Label` column after the query, as the Python, R and MATLAB examples below do.
 
 `TypeID eq 1` keeps cells: type 1 is Cell. Labels are the classes annotators assigned; check a surprising one in
 Viking before you rely on it.

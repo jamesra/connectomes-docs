@@ -97,6 +97,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   the proxy, and each name's container, deploy and certificate.
 - [Plan a window for recreating the dev box's Identity](../how-to/plan-a-window-for-recreating-the-dev-boxs-identity.md):
   who loses what, and the order to check the services that depend on it.
+- [Get and renew a certificate for an nginx volume server](../how-to/get-and-renew-a-certificate-for-an-nginx-volume-server.md):
+  viking-certs on a proxy host or on its own.
 
 ## Segmentation and section correction
 
@@ -130,6 +132,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   a volume's approve and reject lists back.
 - [Fix a broken /storage4 mount in the training container](../how-to/fix-a-broken-storage4-mount-in-the-training-container.md):
   before a run's save fails.
+- [How the segmentation model containers share one image tag but run different builds](../explanation/how-the-segmentation-model-containers-share-one-image-tag-but-run-different-builds.md):
+  why models on one host run different server code, and when that matters.
 
 ## Back up and restore data
 
@@ -182,3 +186,17 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   ports, images, env files, who uses each.
 - [What pruning removes from the dev box's image store](../explanation/what-pruning-removes-from-the-dev-boxs-image-store.md):
   why "No such image" ends a rollback.
+- [Read a container's logs and find why it restarted](../how-to/read-a-containers-logs-and-find-why-it-restarted.md):
+  restart count, exit code, out-of-memory, the log before each restart; read-only.
+- [Read health-check output and fix an unhealthy container](../how-to/read-health-check-output-and-fix-an-unhealthy-container.md):
+  why a container shows (unhealthy), read-only.
+- [Memory on the GPU host](../explanation/memory-on-the-gpu-host.md): no container limits, what the kernel kills first,
+  training next to serving.
+- [Size the dev box's WSL VM memory and swap](../how-to/size-the-dev-boxs-wsl-vm-memory-and-swap.md): read-only checks;
+  a change needs a window.
+- [Swap and memory headroom on a Linux compute host](../explanation/swap-and-memory-headroom-on-a-linux-compute-host.md):
+  what bootstrap sets today, and a proposal.
+- [Find and read out-of-memory kills after an incident](../how-to/find-and-read-out-of-memory-kills-after-an-incident.md):
+  the kernel log, each container's oom_kill counter and OOMKilled; read them before anything restarts.
+- [Check or change the test SQL Server's memory cap](../how-to/check-or-change-the-test-sql-servers-memory-cap.md):
+  confirm the 4 GB cap is applied, recreate to apply it, raise it when tests run short of memory.

@@ -4,12 +4,18 @@ sources:
   - "connectomes-docs:source/reference/viking/client/VikingUsage_MarshakLab2014.pdf (pages 7, 9, 11, 13-18; read 2026-12-06)"
   - "connectomes-docs:source/reference/viking/client/useage.rst (who organized the guide)"
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (default create actions, shapes, tags and keys)
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/ParentStructureRule.cs (a child may go under its type's parent type or a type above it)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/LinkAnnotationsCommand.cs (a link between two structures of one type is two-way; otherwise from the structure dragged from)"
+  - "Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/StructureTypeManagementForm.xaml (F7: each type's Parent Type and Notes)"
+  - "Viking:Servers/AnnotationDatabase/dbo/Tables/StructureType.sql (Name, Code, ParentID, Notes per volume database)"
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureTypes 85, 229, 253, 260, 263: Notes, ParentID; parents of their structures; links between Touch halves; 2026-12-06)"
+  - "James Anderson, review answers 2026-12-07 (placing and linking child structures is the general concept; each project's structure definitions are examples only)"
 ---
 
 # Annotation conventions
 
-The rules annotators have followed when tracing in Viking, as written in the lab's annotation guide, and the defaults
-Viking applies today.
+The general concepts behind tracing in Viking (structure types, child structures, links and boundary markers), the
+rules annotators have followed, as written in the lab's annotation guide, and the defaults Viking applies today.
 
 Conventions matter because the analyses read the annotations as data. A cell's shape and size are measured from
 where its locations sit, its branches from how they are linked, and its synapses from which cells the synapse halves
@@ -60,7 +66,53 @@ an "Approved Label List later in this document", which is not in the copy on thi
 **Fixing errors.** "If you make an error you can delete one or more discs individually." Links "may be broken and
 require remapping". (p. 11.)
 
-## Synapses, gap junctions and other child structures
+(structure-types-belong-to-the-volume)=
+## Structure types belong to the volume
+
+Every {term}`structure` has a {term}`structure type`: Cell, Ribbon Synapse, Gap Junction, Mitochondria, and so on.
+The list of types is not part of Viking. Each volume's annotation database holds its own list, and the lab or project
+that annotates the volume decides which types it has, what each one means, and when to use it. Two volumes may give
+the same name to different things, or the same thing different names and IDs.
+
+So the definition of a type comes from the volume, not from this site. To read it:
+
+- In Viking, press **F7** (Structure Type Management) and click the type: its **Parent Type** and **Notes** are the
+  volume's own description. Many types have no notes; then ask whoever leads the annotation of that volume.
+- From the volume's OData service, without Viking: `<volume>/OData/StructureTypes?$select=ID,Name,Code,ParentID,Notes`
+  ([Query annotations with OData](../how-to/query-annotations-with-odata.md)).
+
+The pages on this site use RC1's types as examples. When your volume's notes or your project's rules say otherwise,
+follow them.
+
+Example: RC1 has two types for an adherens junction between two neurons, **Adherens** and **Peri GJ Adherens**
+(added in 2018, used for adherens beside a gap junction). Annotators have used both for the same kind of contact, so
+an analysis of adherens junctions in RC1 reads both types. Whenever a volume has two types for one kind of thing,
+query all of them.
+
+(child-structures)=
+## Child structures
+
+A child structure is a structure that belongs to another structure, its parent: a synapse half belongs to the cell it
+sits on, an organelle to the cell it lies in. The parent is stored on the child (its `ParentID`), and a cell has none.
+The parent decides whose the child is: it is listed in that cell's **Child Structures** tab and counted for that cell
+in every export.
+
+Which parent:
+
+- **The cell the child is part of.** A synapse half goes on the cell whose membrane carries it, an organelle or a pit
+  on the cell whose cytoplasm or membrane holds it. Each side of a contact is a separate child, one on each cell.
+- **The type list decides what may be a parent.** A type's parent type (in F7) says what its structures belong to.
+  From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)) a child may go under a structure of its type's parent type or of any type above it; for
+  example a type whose parent type is Ribbon Synapse may go under a ribbon synapse or under the cell. Before 1.2.157
+  Viking accepts any parent, so check before you click.
+- **Where the type list allows a choice, the project chooses.** Example: RC1's Annular Gap Junction and GJ Endo have
+  Gap Junction as their parent type, but RC1's annotators always put them under the cell, so they show in the
+  cell's **Child Structures** tab and in per-cell counts.
+
+A type with no parent type is not a child: Viking saves it as soon as it is placed. Boundary markers are the main
+example ([below](#boundary-markers)).
+
+How to choose the parent in Viking, and change it: [Place a structure type that has no key](../how-to/place-a-structure-type-that-has-no-key.md#choose-the-parent).
 
 The guide's summary (p. 15):
 
@@ -75,15 +127,52 @@ completion. If there is only one cell, you can only create half of the synapse."
 its own cell: for a conventional synapse, the presynaptic half on the presynaptic cell and the postsynaptic density
 on the postsynaptic cell (p. 14).
 
-**Direction.** "For synapses, adherens, gap junctions, cisterns, etc., you must specify the direction of the
-communication." Link from the presynaptic half to the postsynaptic half (p. 15). The guide lists (p. 15):
+(links)=
+## Links
 
-- Directional: conventional, bipolar conventional, ribbon, cistern.
-- Bidirectional: gap junction, adherens. "Some bipartite structures like gap junctions and desmosomes (adherens
-  junctions) have no implicit directionality." (p. 14.)
+Viking has two kinds of link, and they say different things:
 
-Which types may be linked to which, as stored for RC1: [Structure types and links](../reference/structure-types-and-links.md).
-What each looks like in the tissue: [Recognise structures](recognise-structures.md).
+- A **{term}`location link`** joins two locations of the *same* structure on different sections: the process
+  continues across the cut. Location links make a cell's skeleton.
+- A **{term}`structure link`** joins two *different* structures, normally the two halves of a contact, each a child
+  of its own cell. The two halves are *partners*, and their parents are the two cells the contact connects.
+  Structure links make the circuit: an analysis follows each half to its parent to get cell-to-cell connections.
+
+A structure link is directed or undirected:
+
+- **Directed** (one way, source to target) where the signal has a direction: from the presynaptic half to the
+  postsynaptic half of a chemical synapse. Viking makes a link between two different types one-way, from the
+  structure you drag from.
+- **Undirected** (both ways) where it has none: a gap junction, an adherens junction. Viking makes a link between two
+  structures of the same type two-way by itself.
+
+The guide (p. 15): "For synapses, adherens, gap junctions, cisterns, etc., you must specify the direction of the
+communication." It lists conventional, bipolar conventional, ribbon and cistern contacts as directional, and gap
+junctions and adherens as bidirectional: "Some bipartite structures like gap junctions and desmosomes (adherens
+junctions) have no implicit directionality." (p. 14.)
+
+Not every child is linked. A child that marks something inside one cell (an organelle, a pit, ribbon material away
+from a release site) has no partner and gets no structure link; linked, it would show up as a connection in the
+network export.
+
+Not every link is a connection either. A volume may have types whose linked pairs record that two cells meet without
+connecting, or that glia lies beside a synapse; analyses leave those types out. Example: RC1's **Touch** pairs
+(linked two-way) mark places where two neurons meet with no junction or synapse, and RC1's **Glial Adjacency** marks
+glial membrane beside a synapse ([Mark contacts that carry no signal](../how-to/mark-contacts-that-carry-no-signal.md)).
+Which types count as connections is the analysis's choice, and it depends on the volume's type list
+([Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md)).
+
+How to make, flip and check links: [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md).
+Which type pairs annotators have linked in RC1, and why Viking refuses a link:
+[Structure types and links](../reference/structure-types-and-links.md). What each contact looks like in the tissue:
+[Recognise structures](recognise-structures.md).
+
+(boundary-markers)=
+## Boundary markers
+
+A boundary marker is neither a child nor linked: it is a point on the border between two tissue layers, and the
+analyses read all markers of one border together as a surface, to give every other annotation a depth between two
+layers. For now the analyses know them only by their structure type ID. See [Boundary markers](boundary-markers.md).
 
 ## Defaults in Viking today
 

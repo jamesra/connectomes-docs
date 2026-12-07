@@ -61,7 +61,8 @@ The cache for each volume is in a folder named after the volume, for RC1:
 ```
 
 **Volume → Clear Image Cache** empties only the `Textures` folder in it: the image tiles of the open volume. Other
-volumes' tiles, your bookmarks, your per-section settings and your contrast settings stay. What else the folder holds,
+volumes' tiles, your bookmarks, your per-section settings and your contrast settings stay (from Viking 1.2.157 those
+are kept outside the cache altogether: [Your own files](../reference/vikings-local-files.md#your-own-files)). What else the folder holds,
 which files are safe to delete, how to free disk space and how Viking trims the cache by itself:
 [Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume).
 

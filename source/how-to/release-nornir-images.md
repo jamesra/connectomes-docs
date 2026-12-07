@@ -3,7 +3,8 @@ page-kind: how-to
 sources:
   - nornir:VERSION
   - nornir:release/README.md, release/verify_package_versions.py, release/package-versions.yaml
-  - nornir:.github/workflows/unit-tests.yml, docs.yml, pyre-windows-release.yml (triggers; none builds a Docker image)
+  - nornir:.github/workflows/unit-tests.yml (Verify package versions step, daf47e7), docs.yml, pyre-windows-release.yml (triggers; none builds a Docker image)
+  - nornir:docs/development/release.rst (checklist: no git tag, fast-forward master in the umbrella and submodules), .cursor/skills/nornir-commit-push/SKILL.md (Release mode, 744ab4e)
   - nornir:nornir-docker/docker-build.ps1, NornirDockerBuild.ps1 (catalogue order, <name>-<VERSION> tags, revision label, up-to-date skip)
   - nornir:nornir-docker/docker-push.ps1 (default set, immutable versioned tags, CheckFresh only on prod and cupy)
   - nornir:nornir-docker/docker-pull.ps1 (-PreferVersioned)
@@ -33,12 +34,12 @@ No CI workflow builds or pushes a Docker image. You build and push them by hand.
 | `:dev`, `:dev-cursor-base`, `:cursor-worker` (and `-<VERSION>` tags) | The same scripts | You, only when the developer image changes (below) |
 | Pyre Windows installer, GitHub Release `pyre-<version>` | `pyre-windows-release.yml` | Pushing a `pyre-*` **or `v*`** git tag, or running the workflow by hand |
 | nornir.github.io | `docs.yml` | A push to `master` that touches `docs/`, `VERSION` or a package |
-| Nothing (checks only) | `unit-tests.yml` | Every push to `dev` or `master` |
+| Nothing (checks only: package versions against `release/package-versions.yaml`, then the tests) | `unit-tests.yml` | Every push to `dev` or `master` |
 
 Two version ids exist: the root `VERSION` file names the release and the image tags; each package's `pyproject.toml`
-holds that package's own version (Pyre's installer uses Pyre's). Releases are not tagged in git at present (the
-newest `v*` tag is `v1.7.6`); the `Release <VERSION>` commit and the image tags record them. **Don't push a
-`v<VERSION>` tag** unless you also want a Pyre installer release: the tag starts `pyre-windows-release.yml`.
+holds that package's own version (Pyre's installer uses Pyre's). A Nornir release gets no git tag (the newest `v*`
+tag, `v1.7.6`, is from before that rule); the `Release <VERSION>` commit and the image tags record it. **Don't push a
+`v<VERSION>` tag:** a `v*` or `pyre-*` tag starts `pyre-windows-release.yml`, the separate Pyre installer release.
 
 ## Cut a release
 
@@ -57,7 +58,9 @@ newest `v*` tag is `v1.7.6`); the `Release <VERSION>` commit and the image tags 
    ```
 
    Commit only `VERSION` as `Release <VERSION>` on `dev` and push. If a package's `pyproject.toml` changed, update
-   `release/package-versions.yaml` to match in the same commit; the check above fails until they agree.
+   `release/package-versions.yaml` to match in the same commit
+   ([Bump a Nornir package's version](bump-a-nornir-packages-version.md)); the check above fails until they agree,
+   and so does the `Unit tests` run the push starts.
 
 3. **Clone clean.** The `prod` image copies whole package folders, so a stray file in a working checkout (another
    session's edit, a `build/` folder) would be published. In a new scratch folder:
@@ -97,12 +100,16 @@ newest `v*` tag is `v1.7.6`); the `Release <VERSION>` commit and the image tags 
    step 6 (Nornir build appliance), then check a host with [Run the build appliance](run-the-build-appliance.md).
    A running container keeps its old image until it is recreated.
 
-8. **Optional: publish the Nornir site.** `master` is moved up to the release commit, which starts `docs.yml`. When
-   `master` has no commits of its own, fast-forward it:
+8. **Fast-forward `master`** to the release commit, never by force. In the umbrella this also starts `docs.yml`,
+   which publishes the Nornir site:
 
    ```bash
    git push origin <release-commit>:refs/heads/master
    ```
+
+   Do the same in each package that has a `master` branch, pushing the commit the release records for it
+   (`git -C $d submodule status` lists them): `git -C <package> push origin <commit>:refs/heads/master`. A push
+   rejected as `non-fast-forward` means that `master` has commits of its own: stop and ask.
 
 ## Refresh the developer image (dev-cursor-base)
 
@@ -146,6 +153,6 @@ docker image inspect nornir:dev-cursor-base --format '{{json .Config.Labels}}'
 | `Not pushing anything: these images were not built from this checkout (failed or partial build?)` | `prod` or `cupy` is left over from an older build, or you pushed from another checkout than you built in. | Build again in the clone (step 4) and push from the same clone. |
 | `[nornir:<name>] up to date (sources, Dockerfile and build-args unchanged); skipping build.` | Nothing recorded has changed since the last build in this folder. | Expected. `-Force` builds anyway. |
 | `Unknown image 'prod,cupy'` | `pwsh -File` passed the list as one string. | Run from a PowerShell prompt, or `pwsh -Command "& .\nornir-docker\docker-build.ps1 -Images prod,cupy"`. |
-| `verify_package_versions.py` exits 1 | A package's `pyproject.toml` and `release/package-versions.yaml` disagree. | Make the YAML match the package. |
+| `verify_package_versions.py` exits 1, or the `Unit tests` run fails at `Verify package versions` | A package's `pyproject.toml` and `release/package-versions.yaml` disagree. | Make the YAML match the package. |
 | A Pyre installer release appeared that nobody asked for | A `v*` tag was pushed. | Push only `pyre-*` tags for Pyre; don't tag image releases. |
 | Hosts still run the old code | Not pulled with `docker-pull.ps1` (which retags), or the container was not recreated. | [Publish and pin a release image set](publish-and-pin-a-release-image-set.md), step 6. |

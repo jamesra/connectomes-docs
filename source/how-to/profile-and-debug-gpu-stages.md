@@ -14,6 +14,7 @@ sources:
   - nornir:nornir-imageregistration/tests/test_batched_refine_parity.py, test_one_way_rbf_gpu_host_parity.py, test_generate_optimized_tiles_gpu_oom.py
   - nornir:nornir-buildmanager/tests/operations/test_stos_brute_all.py (cupy_backend fixture, gpu marker, OOM tests), test_gpu_worker_recovery.py, test_assembly_gpu_oom_fallback.py
   - nornir:docs/performance/gpu.rst, docs/performance/profiling.rst
+  - nornir:docs/deployment/configuration_reference.rst (Runtime tuning environment variables; NORNIR_LOG_GPU_MEM, NORNIR_ASSEMBLE_SERIAL_GPU, NORNIR_COMPUTATIONAL_LIBRARY_REQUESTED added in 8f37eba)
   - "Checked 2026-12-06: the OOM-path tests and the no-GPU collection error run in a throwaway nornir:dev-cursor-base container without a GPU. Nothing on this page was run on a GPU: the segmentation servers held it."
 ---
 
@@ -26,7 +27,9 @@ Nornir runs a stage on CuPy (GPU) when it can, and on NumPy (CPU) otherwise; the
 the two paths, and why some stages are slower on the GPU, is on the Nornir site:
 [CPU and GPU](https://nornir.github.io/performance/gpu.html). The log messages and what an operator does about them
 are in [Nornir build log messages](../reference/nornir-build-messages.md), section GPU. General Python debugging
-(pdb, py-spy) is in [Debug and profile Nornir Python](debug-and-profile-nornir-python.md).
+(pdb, py-spy) is in [Debug and profile Nornir Python](debug-and-profile-nornir-python.md). Every `NORNIR_*` variable
+on this page, with its default and accepted values, is in the Nornir
+[configuration reference](https://nornir.github.io/deployment/configuration_reference.html#runtime-tuning-environment-variables).
 
 ## Before you start: is the GPU free?
 
@@ -83,7 +86,7 @@ Only two places catch them:
 | Where | What happens |
 |---|---|
 | Tile assembly (`AssembleTiles` pipeline) | The strip is retried after waits of 5, 30 and 120 s, each time after returning this process's cached GPU memory and dropping prefetched tiles. If it still fails, the section's remaining tiles are assembled on NumPy. The CuPy pool is capped from the device's free memory when the section starts (`CuPy pool for tile assembly capped at <n> GiB`). |
-| StosBrute pairs (`AlignSections`, `StosBruteAll`) | The pair is retried after the same waits. A pair that needs more than the worker's pool cap is not retried (waiting cannot help). GPU workers then hand the pair back to the executor, which queues it again and, as a last resort, runs it alone or on NumPy. A worker whose CUDA context fails stops taking pairs and is replaced. |
+| StosBrute pairs (`AlignSections`, `StosBruteAll`) | The pair is retried after the same waits. A pair that needs more than the worker's pool cap is not retried (waiting cannot help). GPU workers then hand an out-of-memory pair back to the executor, which queues it again up to 6 times and then runs it on NumPy; only a pair over the pool cap is held and run alone ([Run brute-force registration on GPU workers](run-brute-force-registration-on-gpu-workers.md)). A worker whose CUDA context fails stops taking pairs and is replaced. |
 
 Anywhere else an out-of-memory error stops the stage with the CuPy traceback. To see why:
 
@@ -182,4 +185,4 @@ you change what counts as out of memory or what happens after it.
   tell a threading fault from a GPU fault.
 - `NORNIR_GPU_CONTRAST_BATCH_MB`, `NORNIR_GPU_CONTRAST_LOAD_BUDGET_MB` and `NORNIR_GPU_PYRAMID_BATCH_MB` size the
   host memory feeding the GPU in contrast and pyramid stages
-  ([Nornir configuration reference](https://nornir.github.io/deployment/configuration_reference.html)).
+  ([Nornir configuration reference](https://nornir.github.io/deployment/configuration_reference.html#runtime-tuning-environment-variables)).

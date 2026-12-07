@@ -8,12 +8,13 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/ReviewFeed/ReviewChangeFeedBackfill.cs (Run, seed status messages)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/ReviewFeed/ReviewChangeFeedIngress.cs (PushUpsertsFromPoll, PushUpserts)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/ReviewFeed/ReviewChangeFeedFilter.cs (Allows, AllowsUser, Apply, SaveToSettings)
-  - Viking-Net4.8:Clients/Viking/WebAnnotation/ReviewFeed/ReviewChangeODataQuery.cs (BuildRecentLocationsUri)
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/ReviewFeed/ReviewChangeODataQuery.cs (BuildRecentLocationsUri, BuildStructureFilter)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/ReviewFeed/ReviewChangeEntry.cs (Caption, TimeLabel, DeletedRowText)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/ReviewFeed/ReviewChangeMaskComposer.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/Properties/Settings.ReviewFeed.cs (ReviewFeed* defaults)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/SectionRangeParser.cs (messages)
-  - Viking-Net4.8:Clients/Common/StructureOrLabelMatch.cs
+  - Viking-Net4.8:Clients/Common/StructureOrLabelMatch.cs (exact number match, 3b8d0dbb4)
+  - Viking-Net4.8:VikingChangelog.md (1.2.157)
 ---
 
 # Watch others' edits with the review feed
@@ -59,9 +60,14 @@ shape tinted blue, and a caption: location number, section, structure type and n
 1. In **Structure ID or label**, type the cell number, for example `180`.
 2. Click **Apply**.
 
-The list then holds changes to locations of structure 180 itself, and of structures whose label contains `180`. It
-does not include the cell's synapses and gap junctions: they are child structures with numbers of their own. To
-follow one of those, type its number.
+The list then holds changes to locations of structure 180 itself, and of structures whose label contains `180`. A
+number matches the structure number exactly, for changes arriving live and for the older changes loaded on **Apply**
+alike: `180` does not show cell 1180 or 1802. Labels still match by part, numbers included, and case is ignored. Up to
+Viking 1.2.156, live changes also matched any structure number that contained the typed digits; from Viking 1.2.157
+they match exactly.
+
+The list does not include the cell's synapses and gap junctions: they are child structures with numbers of their own.
+To follow one of those, type its number.
 
 ## Follow a stretch of sections
 

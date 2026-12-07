@@ -29,7 +29,7 @@ This page measures somata. For the overlap of the dendritic fields, see
 
 | Measure | Means | Edge correction |
 |---|---|---|
-| **Soma** | The cell's largest location (the widest circle drawn on it). Cells whose widest circle has a radius under `--min-soma-um` (default 2 µm) were traced without their soma and are left out. | None needed |
+| **Soma** | The widest circle or outline drawn on the cell. Lines and points do not count: a line's stored radius is half its length. Cells whose widest circle or outline has a radius under `--min-soma-um` (default 2 µm) were traced without their soma and are left out. | None needed |
 | **Region** | The volume's lateral edge: the convex hull of every location marked Off Edge, from [Check for edge effects](check-for-edge-effects-by-distance-from-the-volume-edge.md) | It is the correction |
 | **Density** | Somata per mm² of the region | Assumes the class was searched for over the whole region; see the empty-area check below |
 | **Regularity index** | Mean nearest-neighbour distance divided by its standard deviation (Wässle and Riemann 1978) | A soma nearer the edge than its nearest neighbour may have a nearer neighbour beyond the edge, so it is not used as a reference (it still counts as a neighbour) |

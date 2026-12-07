@@ -12,6 +12,10 @@ sources:
   - Viking:Servers/IdentityServer/scripts/wait-for-sql.sh
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Program.cs
   - Viking:Servers/GrpcAnnotationService/Startup.cs
+  - "Viking:Servers/GrpcAnnotationService/docker-compose.yml (annotation-sql, profile local-sql, healthcheck sqlcmd SELECT 1, 5s/5s/30, start 20s)"
+  - "connectomes-deploy:stacks.psd1 (nornir-dashboard HealthUrl http://{NORNIR_DASHBOARD_BIND_HOST}:{NORNIR_DASHBOARD_HOST_PORT}/)"
+  - "nornir:nornir-builddashboard/Dockerfile and nornir_dashboard/main.py (HEALTHCHECK GET /api/health, 30s/5s/3; returns ok and clients)"
+  - "Read-only checks on the dev box, 2026-12-06: docker inspect .Config.Healthcheck and .State.Health of nornir-dashboard-nornir-dashboard-1 and viking-annotation-sql (both healthy); GET /api/health answered 200 {\"ok\":true,\"clients\":0}"
   - Viking:Servers/GrpcSectionCorrectionService/Startup.cs
   - Viking:Servers/GrpcSectionCorrectionService/CorrectionRebuildHostedService.cs
   - Viking:Servers/GrpcSectionCorrectionService/CorrectionRebuildRunner.cs
@@ -76,10 +80,11 @@ What each health check asks:
 |---|---|---|---|
 | `viking-proxy` | `http://127.0.0.1/healthz` on the web host | `200`, body `ok` | Same URL |
 | `viking-identity` | `https://<identity host>/.well-known/openid-configuration` | `200`, JSON | A script in the image. This stack is a placeholder for network tests; the working Identity is checked below. |
-| `viking-annotation` | `https://<annotation host>/` | `200`, `Communication with gRPC endpoints must be made through a gRPC client. ...` | none |
+| `viking-annotation` | `https://<annotation host>/` | `200`, `Communication with gRPC endpoints must be made through a gRPC client. ...` | none on the annotation server. With profile `local-sql`, its `annotation-sql` container (`viking-annotation-sql`): `sqlcmd ... -Q "SELECT 1"` every 5 s |
 | `viking-corrections` | `https://<corrections host>/` | `200`, the same sentence | none |
 | `viking-iis` | `https://websvc.<domain>/` | below 500 | IIS |
 | `viking-segmentation` | none (gRPC only) | | `GetServerStatus` over TLS, every 30 s |
+| `nornir-dashboard` | `http://<bind host>:<host port>/` (`127.0.0.1:80` by default) | below 500, the dashboard page | `GET /api/health` inside the container, answer `{"ok":true,"clients":<n>}` |
 | `viking-certs`, `viking-docs` | none | | `viking-docs`: its own page in the container |
 
 `status` runs on the host itself, so a green line does not prove the service is reachable from outside.

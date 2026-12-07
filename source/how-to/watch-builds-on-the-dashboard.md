@@ -39,9 +39,10 @@ The page and the broker listen on the host's loopback address only. From the dev
    stack.ps1 tunnel -Target compute
    ```
 
-2. Browse to <http://127.0.0.1:8087>.
+2. Browse to <http://127.0.0.1:8087>, the tunnel's local port.
 
-On the host itself the page is at `http://127.0.0.1/` (port 80, `NORNIR_DASHBOARD_HOST_PORT`).
+On the host itself the page is at `http://127.0.0.1:<NORNIR_DASHBOARD_HOST_PORT>/` (default 80). Which port is which:
+[Build dashboard port](../reference/ports-and-remote-access.md#dashboard-port).
 
 ## 3. Read a run
 

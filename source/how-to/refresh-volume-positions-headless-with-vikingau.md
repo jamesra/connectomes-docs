@@ -3,6 +3,7 @@ page-kind: how-to
 sources:
   - "Viking:Clients/VikingAU/Program.cs (update-positions verb and options, ConnectAsync, UpdateSectionPositions, UpdateVolumeShape, TryRepairLocationType, console messages)"
   - "Viking:Clients/VikingAU/MosaicRemap.cs (VolumeOptions: -v, -u, -p, --identity-server-url)"
+  - "Viking:Clients/VikingAU/PasswordSource.cs (-p, else VIKING_PASSWORD, else a hidden prompt; dev commit df8513153, Net4.8 commit 6aa350c2f)"
   - "Viking:Clients/VikingAU/State.cs (cache folder %LOCALAPPDATA%\\Viking\\Cache)"
   - "Viking:Clients/Viking.Tokens/BearerTokenUtils.cs (Review rights check and its message)"
   - "Viking:Clients/VolumeModel/Volume.cs (DefaultVolumeTransform from DefaultStosGroup)"
@@ -46,7 +47,7 @@ Try them on one section first and run the frame check before the whole volume.
 **A WCF volume such as RC1:** the `VikingAU` on the `Net4.8` branch talks to the WCF annotation service, and from
 commit 0080cf71f it loads the volume's sections, so it can refresh such a volume headless. Build `Clients/VikingAU`
 from a `Net4.8` checkout at or after that commit; older builds find no section and change nothing. It has no verbs
-(run it without `update-positions`) and signs in with `-u`/`-p` at the annotation server
+(run it without `update-positions`) and signs in with `-u` and the password at the annotation server
 ([VikingAU commands and options](../reference/vikingau-commands-and-options.md), "Which build"). This has not been tested yet: start with one
 section (step 4) and the frame check.
 
@@ -92,10 +93,19 @@ first group).
 
 ## 4. Refresh one section first (writes)
 
+Put your password in the `VIKING_PASSWORD` environment variable for this PowerShell session. `Read-Host` keeps it
+out of the shell history, which a `-p <password>` on the command line would not. VikingAU would otherwise ask for it,
+but with its output piped to `Tee-Object` the prompt may not show
+({ref}`where the password comes from <vikingau-password>`).
+
+```powershell
+$env:VIKING_PASSWORD = Read-Host 'Password' -MaskInput
+```
+
 Pick one stale section, for example 120:
 
 ```powershell
-& $au update-positions -v <VikingXML address> -u <user> -p <password> -s 120 *>&1 | Tee-Object update-positions-120.log
+& $au update-positions -v <VikingXML address> -u <user> -s 120 *>&1 | Tee-Object update-positions-120.log
 ```
 
 VikingAU signs in, loads the sections and their `.stos` files (`Loaded <n> sections.`), loads every structure, then
@@ -119,7 +129,7 @@ builds skipped it, and processed every section when no chunk was readable, so ch
 one of those ({ref}`details <vikingau-update-positions>`). For example:
 
 ```powershell
-& $au update-positions -v <VikingXML address> -u <user> -p <password> -s 100-180 *>&1 | Tee-Object update-positions-100-180.log
+& $au update-positions -v <VikingXML address> -u <user> -s 100-180 *>&1 | Tee-Object update-positions-100-180.log
 ```
 
 Leave out `-s` to refresh every section of the volume. Section numbers the volume does not have are skipped.
@@ -129,8 +139,9 @@ times out.
 Never pass `-m` (`--translate`) here. It moves the locations of the listed sections by an offset and saves new
 mosaic shapes: the annotations change place on the tissue.
 
-The password is given on the command line, so it lands in the shell history. Clear it afterwards
-(`Clear-History`, and delete the line from `(Get-PSReadLineOption).HistorySavePath`).
+When the runs are done, remove the password from the session: `Remove-Item Env:VIKING_PASSWORD`. VikingAU built
+before `dev` commit df8513153 (`Net4.8` 6aa350c2f) reads only `-p`; with such a build, rebuild (step 1) rather than
+put the password on the command line.
 
 (vikingau-read-the-log)=
 
@@ -174,6 +185,7 @@ number was in a range you ran and that its log line is there.
 | `Authentication failed: Review rights are required on the volume. User has: ...` | The account can read but not review this volume. | Ask the volume's administrator ([Manage users and permissions](manage-users-and-permissions.md)). |
 | `Authentication failed: User does not have permissions in volume` | The account has no rights on this volume. | As above. |
 | `Could not determine Identity API URL from volume XML or --identity-server-url` | The VikingXML names no Identity server. | Pass `--identity-server-url <Identity address>`. |
+| `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be asked for it.` and exit code 1 (older builds: the same text after `ArgumentException:`, with a stack trace) | `VIKING_PASSWORD` is not set in this session and VikingAU has no console to ask on (a scheduled task, redirected input). | Set `VIKING_PASSWORD` (step 4) in the same session or task, then run again. |
 | `Error: Invalid Identity Server URL: ...` | `--identity-server-url` is not an absolute address. | Give it with `https://`. |
 | `No mapping found for section <n>` and the run stops | The default group has no transform for that section, or its `.stos` did not load. | Leave that section out of `-s`; check the section in Viking and the `.stos` beside the VikingXML. |
 | No `Loaded <n> sections.` line and no `Section` lines | A `Net4.8` VikingAU from before commit 0080cf71f was used. | Build from `dev` (step 1), or from `Net4.8` at or after that commit for a WCF volume. |

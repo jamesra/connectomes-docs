@@ -117,8 +117,9 @@ those sections for a ribbon you have not drawn.
 
 ## What is not a partner
 
-- **Glia.** Glial membrane next to the ribbon is marked with a Glial Adjacency on the glial cell, not with a
-  postsynaptic half ([Mark contacts that carry no signal](mark-contacts-that-carry-no-signal.md)). RC1 ribbon 1639
+- **Glia.** Glial membrane next to the ribbon is not a postsynaptic half; mark it on the glial cell with the type
+  your volume uses for glia beside a synapse, if it has one (RC1: Glial Adjacency;
+  [Mark contacts that carry no signal](mark-contacts-that-carry-no-signal.md)). RC1 ribbon 1639
   (cell 1637, `CBb3`) has one neuronal partner and three Glial Adjacency links to Müller cell 9025; it is not a
   tetrad.
 - **A second ribbon.** Two ribbons of one terminal close together are two synapses. Give each its own presynaptic half

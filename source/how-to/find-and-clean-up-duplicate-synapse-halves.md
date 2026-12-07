@@ -66,6 +66,7 @@ It needs no account and changes nothing.
 
    nm_per_px = requests.get(f"{odata}/Scale()", timeout=60).json()["X"]["Value"]
    types = {t["ID"]: t["Name"].strip() for t in get("StructureTypes", **{"$select": "ID,Name"})}
+   # RC1's synapse-half type names; list your volume's own
    presynaptic = {"Ribbon Synapse", "Conventional", "BC Conventional Synapse", "Cistern Pre", "Plaque-like Pre"}
    postsynaptic = {"Postsynapse", "Cistern Post", "Plaque-like Post"}
    locations = "Locations($select=ID,Z,VolumeX,VolumeY)"

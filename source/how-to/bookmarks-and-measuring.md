@@ -14,7 +14,8 @@ sources:
   - Viking-Net4.8:Clients/Viking/LocalBookmarks/UIObjTemplate.cs (Properties..., Delete, SetParent)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/ObjectTreeView.cs (drag to a folder)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Command/DefaultCommand.cs (right double-click menu)
-  - Viking-Net4.8:Clients/Viking/NGVV/UI/State.cs (VolumeCachePath)
+  - Viking-Net4.8:Clients/Viking/NGVV/UI/State.cs (VolumeCachePath; VolumeUserDataPath from dd98fbd22)
+  - Viking-Net4.8:Clients/Common/UserDataPaths.cs (BookmarksFolder, from 1.2.157)
   - Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasurementMenu.cs
   - Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasureCommand.cs
   - Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasureAxisLock.cs
@@ -80,14 +81,14 @@ Use a folder per task, for example one for the spots you want a reviewer to look
 
 ### Where they are kept
 
-Your bookmarks for a volume are in one file on your PC:
-
-```text
-%LOCALAPPDATA%\Viking\Cache\<volume name>\Bookmarks\Bookmarks.xml
-```
+Your bookmarks for a volume are in one file on your PC, `Bookmarks.xml`, in a `Bookmarks` folder for that volume.
+The folder moved in Viking 1.2.157, out of the image cache; where it is for your version:
+[Your own files](../reference/vikings-local-files.md#your-own-files).
 
 The previous version, which **Undo Bookmark Change** uses, is `BookmarksUndo01.xml` beside it. They are not on the
-server: a new PC starts with none. To keep a copy, right-click the top folder and choose **Export → XML...**.
+server: a new PC starts with none. To keep a copy, right-click the top folder and choose **Export → XML...**. To take
+them to another PC with your other settings:
+[Move your Viking bookmarks and settings to a new computer](move-viking-to-a-new-computer.md).
 
 A bookmark remembers its spot in the section's own mosaic. When the volume's registration changes, the star moves with
 the tissue, as annotations do ([How Viking is used to trace circuits](../explanation/viking.md)).

@@ -97,6 +97,8 @@ not need to program.
   depth per cell, class profiles, and the depths two classes share.
 - [Measure synapse size and position across a class](../how-to/measure-synapse-size-and-position.md): contact areas
   and depth per contact type.
+- [Measure how consistently annotators size synapses](../how-to/measure-how-consistently-annotators-size-synapses.md):
+  contact line length by anonymous annotator, handovers, and what the annotator mix does to a class.
 - [Compare a class's synapse depths with its arbor](../how-to/compare-synapse-depths-with-the-arbor.md): where a
   class makes and receives synapses beside where its cable runs.
 - [Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md): contacts per µm,
@@ -113,6 +115,10 @@ not need to program.
   which cells the first and last sections cut, and what that does to per-cell measures.
 - [Measure soma size per class](../how-to/measure-soma-size-per-class.md): en-face soma diameter, area and height,
   leaving out somata the volume cuts.
+- [Measure soma volume and how much circles inflate it](../how-to/measure-soma-volume-and-how-much-circles-inflate-it.md):
+  Cavalieri volume from the drawn sections, against the sphere shortcut and circle-versus-outline error.
+- [Measure how consistently annotators draw soma circles](../how-to/measure-how-consistently-annotators-draw-soma-circles.md):
+  each annotator's circles against the others', handovers, and circles against outlines on one cell.
 
 ## Compare and classify
 

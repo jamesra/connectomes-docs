@@ -50,7 +50,7 @@ Host ports are the defaults; the variable in brackets changes it.
 | compute host | 40444/tcp | `viking-segmentation` demo page (`SEGMENTATION_DEMO_PORT`) | 127.0.0.1 | Web host only, when the demo page is on |
 | compute host | 40445/tcp and up | `viking-segmentation`, one per `models.json` row with `"network": "published"` (`port` field) | all | Web host only |
 | compute host | row port + 100 | plain-HTTP demo page of each model row | 127.0.0.1 | Tunnel only |
-| compute host | 80/tcp | `nornir-dashboard` UI (`NORNIR_DASHBOARD_HOST_PORT`) | 127.0.0.1 (`NORNIR_DASHBOARD_BIND_HOST`) | Tunnel only |
+| compute host | 80/tcp | `nornir-dashboard` UI (`NORNIR_DASHBOARD_HOST_PORT`, see [Build dashboard port](#dashboard-port)) | 127.0.0.1 (`NORNIR_DASHBOARD_BIND_HOST`) | Tunnel only |
 | compute host | 1883/tcp | `nornir-dashboard` Mosquitto broker, no authentication | 127.0.0.1 (`NORNIR_MQTT_BIND_HOST`) | Tunnel only |
 | compute host | 5678/tcp | `nornir-build` debugpy (`NORNIR_DEBUGPY=1`, `NORNIR_DEBUGPY_PORT`) | 127.0.0.1 | Tunnel only |
 | compute host | 445/tcp outbound | `nornir-build` CIFS mounts | | To the NAS |
@@ -137,6 +137,23 @@ macvlan traffic bypasses ufw and `DOCKER-USER`, and the host cannot reach its ow
 host with `openssl s_client -connect <IP>:443 -servername segmentation.<domain>`. `viking-proxy` and
 `viking-identity` have macvlan overlays too (`stacks/viking-proxy/compose.macvlan.yaml`,
 `stacks/viking-identity/compose.macvlan.yaml` in connectomes-deploy).
+
+(dashboard-port)=
+
+## Build dashboard port
+
+The dashboard listens on port 80 inside its container. Two settings in its run env choose where the host publishes it:
+
+| Setting | Default | Sets |
+|---|---|---|
+| `NORNIR_DASHBOARD_HOST_PORT` | `80` | The host port |
+| `NORNIR_DASHBOARD_BIND_HOST` | `127.0.0.1` | The host address it is bound to |
+
+`stack.ps1 nornir-dashboard status` checks `http://<NORNIR_DASHBOARD_BIND_HOST>:<NORNIR_DASHBOARD_HOST_PORT>/`.
+The example tunnel (below) forwards local port 8087 to the host's port 80; if you change
+`NORNIR_DASHBOARD_HOST_PORT`, change the right-hand port of that forward to match. For example, the dev box sets
+`NORNIR_DASHBOARD_HOST_PORT=8087` because its proxy already holds port 80, so there the page is at
+`http://127.0.0.1:8087/`.
 
 ## Tunnels
 

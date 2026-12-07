@@ -18,6 +18,7 @@ sources:
   - Viking:Clients/Viking/Viking/Program.cs
   - "Viking:Clients/VikingAU/Program.cs (InitializeAnnotationStores: net48 CreateWinHttpHandler accepts loopback hosts; net9.0 calls GrpcHttpHandlers.CreateSocketsHttpHandler with no callback, checked on dev 7a4b2bd19, 2026-12-06)"
   - "Viking:Clients/Common/GrpcHttpHandlers.cs (CreateSocketsHttpHandler: a null callback uses the platform's validation)"
+  - "Viking:Clients/VikingAU/PasswordSource.cs (hidden prompt or VIKING_PASSWORD; commit df8513153)"
   - Viking:Clients/WebAnnotationModel.gRPC.Tests/AnnotationStoresTestHost.cs
   - Viking:Clients/WebAnnotationModel.gRPC.Tests/AnnotationStoresSmokeTests.cs
   - Viking:Clients/WebAnnotationModel.gRPC.Tests/TestServerTls.cs
@@ -41,7 +42,7 @@ files in `%TEMP%`:
 
 | File | Certificate of | Names it is valid for |
 |---|---|---|
-| `viking-annotation-test-stack.pem` | The gRPC annotation server, `https://localhost:5019` | `localhost`, `127.0.0.1` |
+| `annotation-test-stack-stack.pem` | The gRPC annotation server, `https://localhost:5019` | `localhost`, `127.0.0.1` |
 | `viking-identity-test-stack.pem` | DevTest Identity, `https://host.docker.internal:5020` | `host.docker.internal`, `localhost`, `identity-devtest`, `127.0.0.1` |
 
 The annotation certificate changes every time the script recreates the annotation container. The Identity
@@ -53,7 +54,7 @@ Check that both servers answer. `--cacert` trusts a certificate for that one com
 
 ```powershell
 curl.exe --cacert "$env:TEMP\viking-identity-test-stack.pem" https://host.docker.internal:5020/.well-known/openid-configuration
-curl.exe --cacert "$env:TEMP\viking-annotation-test-stack.pem" https://localhost:5019/test-stack
+curl.exe --cacert "$env:TEMP\annotation-test-stack-stack.pem" https://localhost:5019/test-stack
 ```
 
 The first prints the Identity discovery document. The second must print
@@ -70,7 +71,7 @@ trusted roots (Windows asks you to confirm each one):
 
 ```powershell
 Import-Certificate -FilePath $env:TEMP\viking-identity-test-stack.pem -CertStoreLocation Cert:\CurrentUser\Root
-Import-Certificate -FilePath $env:TEMP\viking-annotation-test-stack.pem -CertStoreLocation Cert:\CurrentUser\Root
+Import-Certificate -FilePath $env:TEMP\annotation-test-stack-stack.pem -CertStoreLocation Cert:\CurrentUser\Root
 ```
 
 Import the annotation certificate again after every run of `Start-AnnotationTestStack.ps1`. Remove both when you are
@@ -92,8 +93,12 @@ printed in the start script's help. It grants that user Read, Annotate and Revie
 % check: skip needs the local test stack
 
 ```powershell
-VikingAU -v <path of AnnotationTest.VikingXML> -u testuser -p <the test password> --identity-server-url https://host.docker.internal:5020/
+VikingAU -v <path of AnnotationTest.VikingXML> -u testuser --identity-server-url https://host.docker.internal:5020/
 ```
+
+VikingAU asks `Password for testuser: ` and does not show what you type; type the test password. It takes the
+`VIKING_PASSWORD` environment variable instead when that is set, which a script needs
+({ref}`where the password comes from <vikingau-password>`).
 
 Without `--identity-server-url`, VikingAU signs in to the real Identity server. With no verb VikingAU runs
 `update-positions`, which writes to the database: here that is the throwaway `AnnotationTest` database.
@@ -169,7 +174,7 @@ store. No script in the repository installs either one in the store.
 
 | Message | Cause | Fix |
 |---|---|---|
-| `schannel: SEC_E_UNTRUSTED_ROOT (0x80090325) - The certificate chain was issued by an authority that is not trusted.` (curl) | `--cacert` is missing or names the other server's file | Use `viking-identity-test-stack.pem` for port 5020 and `viking-annotation-test-stack.pem` for 5019 |
+| `schannel: SEC_E_UNTRUSTED_ROOT (0x80090325) - The certificate chain was issued by an authority that is not trusted.` (curl) | `--cacert` is missing or names the other server's file | Use `viking-identity-test-stack.pem` for port 5020 and `annotation-test-stack-stack.pem` for 5019 |
 | `{"error":"invalid_client"}` from `/connect/token`, or "Authentication configuration error. Please contact support." in Viking or VikingAU | The `identity-devtest` container was built before Viking `dev` 61984542 and has no `Viking` client | Run `Start-AnnotationTestStack.ps1` again from an updated checkout |
 | HTTP 401 or 404 from `https://host.docker.internal:5020/webapi/Permissions/AccessibleVolumes` | The same old container (no Permissions routes), or the request has no token (401 is correct without one) | Run the start script again from an updated checkout |
 | Viking or VikingAU says the certificate is not trusted | The two `.pem` files are not in `CurrentUser\Root`, or the annotation certificate is from an earlier run | Step 2, Trust the two certificates |

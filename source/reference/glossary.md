@@ -347,6 +347,12 @@ annotation server
   {term}`annotation context` that uses its database. See
   [Manage users and permissions](../how-to/manage-users-and-permissions.md).
 
+boundary marker
+  A special kind of annotation: a point on the border between two tissue layers, with no parent and no links.
+  Analyses join the markers of one border into a surface and read each annotation's depth between two such
+  surfaces. For now known only by its {term}`structure type` ID (in RC1, `INL-IPL Boundary` and `IPL-GCL Boundary`).
+  See [Boundary markers](../explanation/boundary-markers.md).
+
 branch point
   A {term}`location` linked to three or more others, where a process forks. See
   [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md).
@@ -357,7 +363,7 @@ child structure
 parent structure
   A {term}`structure` that belongs to another: a synapse half or gap junction half is a child of the cell it sits on,
   its parent (the structure's `ParentID`). A cell has no parent. See
-  [Annotation data model](../explanation/annotation-data-model.md).
+  [Child structures](../explanation/annotation-conventions.md#child-structures).
 
 entity set
   One table of the {term}`OData` service, such as `Structures`, `Locations` or `StructureLinks`. A query names an
@@ -463,7 +469,8 @@ structure link
 structure type
   The kind of a structure, such as Cell, Ribbon Synapse, Conventional, Post-synapse or Gap Junction. A type sets the
   name, colour, hotkey and allowed shapes, and the schema lists which types may be linked to which (permitted
-  links).
+  links). Each volume has its own list, and the lab that annotates it defines what each type means. See
+  [Structure types belong to the volume](../explanation/annotation-conventions.md#structure-types-belong-to-the-volume).
 
   Also called: class, label or ontology term.
 

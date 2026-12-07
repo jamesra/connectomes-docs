@@ -3,8 +3,8 @@ page-kind: explanation
 sources:
   - Viking:Servers/GrpcAnnotationService/docker-compose.yml
   - "Viking:Servers/GrpcAnnotationService/scripts/Deploy-AnnotationGrpc.ps1 (project viking-annotation-<db>, ports from 5011 skipping 5019 and 5020, GRPC_ANNOTATION_ENV_FILE, DOCKER_CERTS_DIR and STACK_RUN_DIR it sets)"
-  - "Viking:Servers/GrpcAnnotationService/scripts/Start-AnnotationTestStack.ps1 (project viking-annotation, port 5019, image viking-annotation:test-stack)"
-  - "Viking:Servers/IdentityServer/DevTest/docker-compose.yml (name: viking-annotation)"
+  - "Viking:Servers/GrpcAnnotationService/scripts/Start-AnnotationTestStack.ps1 (project annotation-test-stack since 64614538b, viking-annotation before; port 5019, image viking-annotation:test-stack)"
+  - "Viking:Servers/IdentityServer/DevTest/docker-compose.yml (name: annotation-test-stack)"
   - "Viking:deploy/stacks.psd1 (viking-annotation: Required keys, HealthUrl, Ports 5011)"
   - Viking:deploy/examples/example.viking-annotation.run.env
   - "Viking:Servers/proxy/docker-compose.yml and templates/stream.conf.template (VIKING_UPSTREAM_ANNOTATION, default host.docker.internal:5011)"
@@ -59,11 +59,12 @@ image that no longer carried the tag, while RC2's (2026-11-19) ran the current `
 different builds against their databases until each is recreated. Check before comparing behaviour:
 `docker inspect <container> --format '{{.Created}} {{.Image}}'`.
 
-**The test stack is also called `viking-annotation`.** On the dev box, `Start-AnnotationTestStack.ps1` runs the
-{term}`test stack` as compose project `viking-annotation` (image `viking-annotation:test-stack`, port 5019,
-database `AnnotationTest`). That is the name `stack.ps1` gives the web host's stack. A `stack.ps1 viking-annotation`
-command on the dev box would act on the test stack's containers, and its default port 5011 is RC1's. Don't run
-the stack on the dev box.
+**The test stack was also called `viking-annotation`.** Until 2026-12-07, `Start-AnnotationTestStack.ps1` ran the
+{term}`test stack` (image `viking-annotation:test-stack`, port 5019, database `AnnotationTest`) as compose project
+`viking-annotation`, the name `stack.ps1` gives the web host's stack. It now uses `annotation-test-stack`, but a
+dev box keeps the old project until the script next runs and moves it. Until then a `stack.ps1 viking-annotation`
+command on the dev box would act on the test stack's containers. Its default port 5011 is RC1's in any case: don't
+run the stack on the dev box.
 
 **No schema step travels with a deploy.** Neither deploy changes the database. A build that needs a newer schema
 fails on the first call that needs it: [Check a volume's annotation schema version before publishing

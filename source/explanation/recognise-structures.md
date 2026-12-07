@@ -11,7 +11,9 @@ sources:
 # Recognise structures in the tissue
 
 What each common {term}`structure type` in RC1 looks like in the electron micrograph, and what an annotator marks
-in Viking. Each example shows the same view twice: **Tissue**, with every overlay off, and **Annotated**, as Viking
+in Viking. The type names are RC1's; another volume may name or split these structures differently
+([Structure types belong to the volume](annotation-conventions.md#structure-types-belong-to-the-volume)). Each
+example shows the same view twice: **Tissue**, with every overlay off, and **Annotated**, as Viking
 draws it. On a phone the two images are stacked; select an image to open it at full size.
 
 All examples are on or next to cell 180, the ON cone bipolar cell of
@@ -107,9 +109,9 @@ this is inhibitory input onto cell 180's axon terminal
 
 BC conventional synapse 95352 on cell 180, section 292 (location 1063995), onto PSD 95353 on cell 95349. It looks
 like a conventional synapse, vesicles at a dark membrane with no ribbon, but the presynaptic cell is a bipolar cell.
-Marking it as its own type keeps a second kind of bipolar cell output apart from the ribbon synapses
+RC1 marks it with a type of its own, which keeps a second kind of bipolar cell output apart from the ribbon synapses
 ([Lauritzen et al. 2013](https://doi.org/10.1002/cne.23244)). Check the sections above and below for a ribbon before
-choosing this type.
+choosing such a type.
 
 ## Ribbon cluster
 

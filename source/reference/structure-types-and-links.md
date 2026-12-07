@@ -25,7 +25,8 @@ sources:
 # Structure types and links
 
 Which {term}`structure type`s can be linked to which in Viking, what parent, child and link mean, and why Viking
-refuses a link.
+refuses a link. The concepts behind them are explained in
+[Annotation conventions](../explanation/annotation-conventions.md).
 
 To see what the common types look like in the tissue, with and without their annotations, see
 [Recognise structures in the tissue](../explanation/recognise-structures.md).
@@ -84,6 +85,11 @@ The type list, the stored rules and the type pairs used so far are generated fro
 [OData service](https://websvc.codepharm.net/RC1/OData/) (see {doc}`viking/server/export/odata`).
 To look them up for another volume, open `<volume>/OData/StructureTypes?$expand=SourceOfLinks` on that volume's
 server; the `PermittedStructureLinks` entity set itself answers "No HTTP resource was found".
+
+The parent type in the list is not always where annotators put a structure: RC1 places Annular Gap Junction (253)
+and GJ Endo (263) under the Cell, not under a Gap Junction. The RC1 tables below are one volume's example: each
+volume sets its own types and their meaning
+([Annotation conventions](../explanation/annotation-conventions.md#structure-types-belong-to-the-volume)).
 
 <!-- structure_types_table.py: begin (generated, do not edit by hand) -->
 

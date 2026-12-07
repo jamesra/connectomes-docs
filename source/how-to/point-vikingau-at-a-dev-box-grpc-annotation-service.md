@@ -3,6 +3,7 @@ page-kind: how-to
 sources:
   - "Viking:Clients/VikingAU/Program.cs (ConnectAsync, LoadAndParseVolumeXmlAsync, InitializeAnnotationStores, CreateWinHttpHandler)"
   - "Viking:Clients/VikingAU/MosaicRemap.cs (remap-to-tiles, remap-from-tiles --dry-run)"
+  - "Viking:Clients/VikingAU/PasswordSource.cs (-p, else VIKING_PASSWORD, else a hidden prompt; commit df8513153)"
   - "Viking:Clients/VikingAU/VikingAU.csproj (net48 and net9.0)"
   - "Viking:Clients/VolumeModel/Volume.cs (LoadXDocumentAsync: local path or https; EndpointInformation; the Volume path attribute sets where sections and .stos files are read)"
   - "Viking:Clients/Common/GrpcHttpHandlers.cs (CreateSocketsHttpHandler: no callback means the Windows certificate store decides)"
@@ -146,8 +147,13 @@ Export one section's annotations as tile positions. This reads the server and wr
 on your disk. It proves the whole path: the certificate, the sign-in, the Review-rights check, and the service
 reading the database.
 
+First put your password in `VIKING_PASSWORD` for this PowerShell session; `Read-Host` keeps it out of the shell
+history, which `-p <password>` would not. With the output piped to `Tee-Object`, VikingAU's own password prompt may
+not show ({ref}`where the password comes from <vikingau-password>`).
+
 ```powershell
-& $au remap-to-tiles -v $xml -u <user> -p <password> -s 120 --mosaic <old .mosaic> -o tiles-120.json *>&1 | Tee-Object read-only-120.log
+$env:VIKING_PASSWORD = Read-Host 'Password' -MaskInput
+& $au remap-to-tiles -v $xml -u <user> -s 120 --mosaic <old .mosaic> -o tiles-120.json *>&1 | Tee-Object read-only-120.log
 ```
 
 It ends with `Section 120: <n> locations, <k> expressed in tiles, <j> skipped.` and `Wrote tiles-120.json`. The
@@ -164,7 +170,7 @@ and writes every section of the volume
 `remap-from-tiles` has `--dry-run`: it maps everything and writes the report, but saves and deletes nothing.
 
 ```powershell
-& $au remap-from-tiles -v $xml -u <user> -p <password> -s 120 --mosaic <new .mosaic> -i tiles-120.json --dry-run
+& $au remap-from-tiles -v $xml -u <user> -s 120 --mosaic <new .mosaic> -i tiles-120.json --dry-run
 ```
 
 The report starts `VikingAU remap-from-tiles (DRY RUN: nothing saved)`. How to read it:
@@ -186,10 +192,11 @@ record; it reads OData only.
    ({ref}`Read the log <vikingau-read-the-log>`, {ref}`exit codes <vikingau-exit-codes>`) and check that section in
    Viking before you run the rest.
 
-The password is on the command line, so it lands in the shell history. Clear it afterwards: `Clear-History`, and
-delete the lines from `(Get-PSReadLineOption).HistorySavePath`.
+Run it in the same PowerShell session, so `VIKING_PASSWORD` is still set; don't add `-p`.
 
 ## 8. Clean up
+
+Remove the password from the session: `Remove-Item Env:VIKING_PASSWORD`.
 
 Delete `RC1.devbox.VikingXML` when the task is done, or keep it only in the dated folder with the outputs. Never
 publish it, and never point Viking at it: annotators would write through a service that has no public name.
@@ -202,6 +209,8 @@ publish it, and never point Viking at it: annotators would write through a servi
 | `Invalid URI: The format of the URI could not be determined.` | `-v` is a relative path. | Pass the full path (step 3, `$xml`). |
 | A TLS or certificate error before any `Begin preload all structures` | The `net9.0` build, which checks the certificate against the Windows store. | Use the `net48` build (step 1). |
 | A connection error to `localhost:5011` or `5013` | The service is stopped, or you are not on the dev box. | `Deploy-AnnotationGrpc.ps1 -Status` on the dev box. |
+| `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be asked for it.` and exit code 1 (builds before `dev` commit 3fd7c3de1: the same text after `ArgumentException:`, with a stack trace) | `VIKING_PASSWORD` is not set in this PowerShell session and VikingAU has no console to ask on. | Set it (step 5) in the same session. |
+| `Authentication failed` right after sign-in, with a VikingAU built before `dev` commit df8513153 | Older builds read the password only from `-p` and ignore `VIKING_PASSWORD`. | Rebuild from the current `dev` (step 1). |
 | `Authentication failed: Review rights are required on the volume. User has: ...` | The account lacks Review rights. | [Manage users and permissions](manage-users-and-permissions.md). |
 | `JWT authentication failed for gRPC request` in the service log, or VikingAU fails with status `Unauthenticated` | The token is from another issuer, or the service cannot check the token with Identity. | Check `VIKING_IDENTITY_URL` and the introspection client: [Register or replace the gRPC annotation introspection client](register-or-replace-the-grpc-annotation-introspection-client.md). |
 | Many `NoTile` skips in step 5 | The `--mosaic` given is not the one the annotations were drawn on. | [Replace a section's mosaic](replace-a-section-mosaic.md), "Before you start". |

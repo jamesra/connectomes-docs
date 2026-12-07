@@ -71,7 +71,9 @@ Do this on the section where the synapse is clearest.
 1. **Place the partner cell.** Put the mouse on the middle of the partner profile and press **C**. Size the circle to
    the largest that fits inside the membrane (move the mouse), then click. Viking gives the new cell a number. Or use
    **Tab** or a Pen Mode loop ([Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md)).
-2. **Place the partner half.** Choose the key by the half you started from:
+2. **Place the partner half.** Choose the key by the half you started from. The types and keys below are RC1's, as
+   an example; your volume's type list decides which partner type goes with which
+   ([Structure types belong to the volume](../explanation/annotation-conventions.md#structure-types-belong-to-the-volume)).
 
    | The unlinked half is | Partner half | Key on the partner |
    | --- | --- | --- |

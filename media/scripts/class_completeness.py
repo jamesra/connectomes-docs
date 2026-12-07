@@ -6,8 +6,9 @@ region, each whole in the part you measure. This script runs the checks the othe
 
 1. **Spellings.** Labels that contain the class's name but are not it: other case or spacing (``Cba`` for
    ``CBa``), a doubt (``GAC Aii?``) or a longer name (``CBa2`` under ``CBa``). Only the exact label is checked below.
-2. **Cells with no soma.** Cells whose widest location is under ``--min-soma-um`` radius; among them, those further
-   than the median nearest-neighbour distance from every soma, inside the volume, may mark a soma nobody traced.
+2. **Cells with no soma.** Cells whose widest circle or outline is under ``--min-soma-um`` radius; among them,
+   those further than the median nearest-neighbour distance from every soma, inside the volume, may mark a soma
+   nobody traced.
 3. **Mosaic gaps.** The share of the volume further than the median nearest-neighbour distance from every soma
    (``mosaic_regularity.py``): large when part of the volume was not searched.
 4. **Inner tracing stops.** Sections inside the volume where the tracing of many cells of the class ends (in RC1,
@@ -41,7 +42,7 @@ import pandas as pd
 from compare_cell_class import chunks, get_all
 from edge_effects import TOUCH_UM, distance_inside, nm_per_px, volume_edge
 from mosaic_regularity import empty_share, nearest
-from z_truncation import MIN_SOMA_UM, stops, z_table
+from z_truncation import AREA_TYPECODES, MIN_SOMA_UM, stops, z_table
 
 
 # [spellings]
@@ -73,11 +74,16 @@ def completeness(label: str, min_soma_um: float = MIN_SOMA_UM) -> tuple[pd.DataF
     rows = []
     for chunk in chunks(ids):
         rows += get_all("Locations", {"$filter": f"ParentID in ({chunk})",
-                                      "$select": "ParentID,VolumeX,VolumeY,Radius"})
-    rows = pd.DataFrame(rows, columns=["ParentID", "VolumeX", "VolumeY", "Radius"])
+                                      "$select": "ParentID,VolumeX,VolumeY,Radius,TypeCode"})
+    rows = pd.DataFrame(rows, columns=["ParentID", "VolumeX", "VolumeY", "Radius", "TypeCode"])
     edge = volume_edge() * um
     rows["Edge_um"] = distance_inside(rows[["VolumeX", "VolumeY"]].to_numpy(float) * um, edge)
-    widest = rows.sort_values("Radius").drop_duplicates("ParentID", keep="last").set_index("ParentID")
+    # Place each cell at its soma, the widest circle or outline (as z_table measures it); a cell with none at its
+    # widest location of any kind. A line's Radius is half its length, not a cross-section.
+    anywhere = rows.sort_values("Radius").drop_duplicates("ParentID", keep="last").set_index("ParentID")
+    areas = rows[rows["TypeCode"].isin(AREA_TYPECODES)]
+    widest = areas.sort_values("Radius").drop_duplicates("ParentID", keep="last").set_index("ParentID")
+    widest = widest.reindex(anywhere.index).combine_first(anywhere)
     table["X_um"] = (widest["VolumeX"] * um).round(1)
     table["Y_um"] = (widest["VolumeY"] * um).round(1)
     table["SomaEdge_um"] = widest["Edge_um"].round(1)

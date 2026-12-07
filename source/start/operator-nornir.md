@@ -64,6 +64,12 @@ is on [Run the servers](operator-servers.md).
   and how to find a crash.
 - [Find and fix a gap in the registration chain](../how-to/find-and-fix-a-gap-in-the-registration-chain.md): two roots
   in the SliceToVolume map, and the repair.
+- [Find the sections a failed brute-force registration skipped](../how-to/find-the-sections-a-failed-brute-force-registration-skipped.md):
+  read the log, list them, re-register or mark damaged.
+- [Fix sections with the wrong pixel size](../how-to/fix-sections-with-the-wrong-pixel-size.md): when the capture
+  recorded the wrong size and brute force cannot find the scale.
+- [Run brute-force registration on GPU workers](../how-to/run-brute-force-registration-on-gpu-workers.md): set
+  -GpuWorkers, and read the out-of-memory retry lines.
 
 ## Fix a pair
 
@@ -130,6 +136,8 @@ is on [Run the servers](operator-servers.md).
   kept, then check what is served.
 - [Serve a volume over HTTPS with the headers Viking and the segmentation server need](../how-to/serve-a-volume-over-https-for-viking-and-the-segmentation-server.md):
   the nginx configuration, tested.
+- [Get and renew a certificate for an nginx volume server](../how-to/get-and-renew-a-certificate-for-an-nginx-volume-server.md):
+  viking-certs on a proxy host or on its own.
 
 ## Look it up
 

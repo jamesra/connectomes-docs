@@ -54,7 +54,7 @@ sections, and each is marked as its own pair.
 | You decided | What to do |
 |---|---|
 | Gap junction (one straight-cut section shows the pinched single band) | **G** on both cells, on every section where the contact shows, and one two-way link ([Trace a gap-junction partner](trace-a-gap-junction-partner-from-start-to-finish.md)) |
-| Adherens junction (a straight-cut section shows the gap) | **A** (or **Ctrl+A**, Peri GJ Adherens, if your project uses it) on both cells, linked ([Trace a gap-junction partner](trace-a-gap-junction-partner-from-start-to-finish.md), step 6) |
+| Adherens junction (a straight-cut section shows the gap) | **A**, or the adherens type your volume uses, on both cells, linked ([Trace a gap-junction partner](trace-a-gap-junction-partner-from-start-to-finish.md), step 6) |
 | Can't tell: slanted on every section | Follow your project's rule, and write in the notes of both halves that the contact is oblique on every section, with the sections. In the RC1 study of ON cone bipolar cells, such densities between bipolar cells and AII amacrine cells were marked as gap junctions and treated as candidates until a tilted re-imaging settled them ([Sigulinsky et al. 2020](https://pubmed.ncbi.nlm.nih.gov/32332119/)). If your project has no rule, mark your best guess and tag it Questionable (**Shift+Q**), or mark it Unknown (**U**) ([When to use Unknown Structure, the Questionable tag or a note](use-unknown-structure-the-questionable-tag-or-a-note.md)), and ask your lab lead |
 
 Only a re-imaging of the section at higher magnification with the specimen tilted, so the contact is seen edge-on,

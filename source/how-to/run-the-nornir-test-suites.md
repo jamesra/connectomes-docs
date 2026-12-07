@@ -5,7 +5,8 @@ sources:
   - nornir:conftest.py (collect_ignore for the Pyre Qt scripts)
   - nornir:.github/workflows/unit-tests.yml (A-class and B-class lists, empty TESTINPUTPATH, ci-testdata-v1)
   - nornir:TEST_DATA_SETUP.md (nornir-testdata layout)
-  - nornir:nornir-imageregistration/conftest.py (NORNIR_HEADLESS default, leaked-worker check, NORNIR_ALLOW_LEAKED_WORKERS)
+  - nornir:nornir-imageregistration/conftest.py (NORNIR_HEADLESS default, leaked-worker check; NORNIR_ALLOW_LEAKED_WORKERS other than blank or 0 returns before the check)
+  - nornir:docs/deployment/configuration_reference.rst (Test harness variables table, 8f37eba)
   - nornir:nornir-imageregistration/tests/setup_imagetest.py (TestBase: TESTINPUTPATH, TESTOUTPUTPATH, INPUT_NORNIR_DATA, output folder per test)
   - nornir:nornir-imageregistration/tests/grid_seam_metrics.py (NORNIR_REQUIRE_GRID_REFINE_INPUT_SECTION)
   - nornir:nornir-pools/tests/conftest.py (180 s per-test timeout)
@@ -76,7 +77,9 @@ stays there for you to look at.
 ## 3. Run the list CI runs
 
 The workflow `.github/workflows/unit-tests.yml` runs on every push to `dev`, on Python 3.13 (the programmer shell has
-3.14), with `NORNIR_HEADLESS=1` and an **empty** `TESTINPUTPATH`. It runs two fixed lists of test files:
+3.14), with `NORNIR_HEADLESS=1` and an **empty** `TESTINPUTPATH`. It first checks package versions against
+`release/package-versions.yaml` ([Bump a Nornir package's version](bump-a-nornir-packages-version.md), step 3), then
+runs two fixed lists of test files:
 
 - **A-class:** files that pass with no test data. Run this list before you push a change to `nornir-shared`,
   `nornir-pools`, `nornir-imageregistration` or `nornir-buildmanager`.
@@ -133,9 +136,15 @@ To stop at the first failure and look at the variables there, add `-x --pdb`
 
 ## Less common
 
-- **Only report leaked workers:** `NORNIR_ALLOW_LEAKED_WORKERS=1` makes the leak check a printed warning.
+- **Skip the leaked-worker check:** `NORNIR_ALLOW_LEAKED_WORKERS=1` (any value but blank or `0`) turns the check off
+  entirely: leftover pool workers are neither reported nor killed. The `conftest.py` docstring still calls it a
+  printed warning; the code skips the check.
 - **The grid-refine fixture:** tests that need RC2 section 0690 under `PlatformRaw/IDOC/` skip when it is missing;
   `NORNIR_REQUIRE_GRID_REFINE_INPUT_SECTION=1` makes them fail instead.
+- **Every test-harness variable** (these two and `NORNIR_VOLUME_METADATA_TIMINGS_VOLUME_PATH`), with its default:
+  the Nornir
+  [configuration reference](https://nornir.github.io/deployment/configuration_reference.html#runtime-tuning-environment-variables),
+  table "Test harness variables".
 - **GPU tests:** before you run them, check that the GPU is free; see
   [Profile and debug GPU stages](profile-and-debug-gpu-stages.md).
 - **A throwaway copy:** to run tests without writing into a shared checkout (the editable install writes

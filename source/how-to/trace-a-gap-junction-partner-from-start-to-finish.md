@@ -105,9 +105,10 @@ Adherens junctions often sit right next to a gap junction, sometimes on the same
 ([Sigulinsky et al. 2020](https://pubmed.ncbi.nlm.nih.gov/32332119/), Fig. 2H). They hold the membranes together and
 carry no current, so they are marked as their own pair, not as part of the gap junction.
 
-Viking has two types for them; which one your project uses is a project convention, so ask your lab lead:
+Use the adherens type your volume defines ([Structure types belong to the volume](../explanation/annotation-conventions.md#structure-types-belong-to-the-volume)).
+For example, RC1 has two, and annotators have used both beside gap junctions:
 
-| Type | Key | RC1 example (checked 2026-12-06) |
+| RC1 type | Key | RC1 example (checked 2026-12-06) |
 | --- | --- | --- |
 | Adherens | **A** (**Annotate Adherens**) | 95288 (cell 180) and 95289 (cell 6169), sections 297 to 301, beside gap junction 59671 / 59670 |
 | Peri GJ Adherens | **Ctrl+A** (**Annotate Peri GJ Adherens**) | 160652 (cell 5501, `CBb3`) and 160653 (cell 108856), sections 236 to 240, around gap junction 160650 / 160651 on sections 237 and 238 |

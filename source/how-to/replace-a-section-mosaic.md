@@ -4,6 +4,7 @@ sources:
   - "Viking:Clients/VikingAU/MosaicRemap.cs (remap-to-tiles, remap-from-tiles, report)"
   - "Viking:Clients/VikingAU/Program.cs (sign-in with review rights, update-positions)"
   - "Viking:Clients/VikingAU/TileClip.cs"
+  - "Viking:Clients/VikingAU/PasswordSource.cs (-p, else VIKING_PASSWORD, else a hidden prompt; commit df8513153)"
   - "Viking:Geometry/Transforms/TileRemap.cs"
   - "Viking:.cursor/skills/mosaic-annotation-remap/SKILL.md"
   - "nornir:.cursor/skills/rescue-damaged-section/SKILL.md (Annotations first, Install in production, After install)"
@@ -49,6 +50,17 @@ flowchart TB
 - **An account with Review rights** on the volume, and the volume's VikingXML URL. VikingAU talks only to a gRPC
   annotation server; a volume served only by the older annotation service needs a gRPC server on its database
   first ([Add a volume to the services](add-a-volume-to-the-services.md)).
+- **Your password in `VIKING_PASSWORD`**, set in the shell you run VikingAU from, so it never appears on a command
+  line (where it would land in the shell history). The commands below take it from there:
+
+  ```bash
+  read -rs -p 'Password: ' VIKING_PASSWORD; echo; export VIKING_PASSWORD
+  ```
+
+  Remove it when you are done (`unset VIKING_PASSWORD`). Without it, VikingAU asks for the password (hidden) when it
+  runs in a console, and stops with `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be
+  asked for it.` when it doesn't ({ref}`details <vikingau-password>`). VikingAU built before `dev` commit df8513153
+  reads only `-p`: build a current one.
 - A dated folder that keeps both mosaics and every file below together, for the record and for undo.
 
 ## 1. Stop edits on the section
@@ -61,7 +73,7 @@ left where it is (safe, but it then needs a person).
 Reads the server; changes nothing.
 
 ```bash
-VikingAU remap-to-tiles -v <VikingXML URL> -u <user> -p <password> -s 512 --mosaic old/Grid.mosaic -o tiles.json
+VikingAU remap-to-tiles -v <VikingXML URL> -u <user> -s 512 --mosaic old/Grid.mosaic -o tiles.json
 ```
 
 The console says how many locations were expressed in tiles and lists each one skipped with its reason
@@ -72,7 +84,7 @@ Check the export: run step 3 with the **old** mosaic. Every shift in its report 
 ## 3. Dry run through the new mosaic
 
 ```bash
-VikingAU remap-from-tiles -v <VikingXML URL> -u <user> -p <password> -s 512 --mosaic new/Grid.mosaic -i tiles.json --dry-run
+VikingAU remap-from-tiles -v <VikingXML URL> -u <user> -s 512 --mosaic new/Grid.mosaic -i tiles.json --dry-run
 ```
 
 Read the whole report (`tiles.json.report.txt`; it starts `VikingAU remap-from-tiles (DRY RUN: nothing saved)`):
@@ -134,7 +146,7 @@ registration is final (step 6), a reviewer runs **Annotation → Update Volume P
 ([Viking usage](../reference/viking/client/useage.rst)), or:
 
 ```bash
-VikingAU update-positions -v <VikingXML URL> -u <user> -p <password>
+VikingAU update-positions -v <VikingXML URL> -u <user>
 ```
 
 Run it for the whole volume, not only this section: rebuilding the volume moves every section placed through this
@@ -152,6 +164,7 @@ hand.
 | Message | Cause | Fix |
 |---|---|---|
 | `Authentication failed: ...` | Wrong user or password, or no Review rights on the volume. | Ask the volume's administrator for Review rights. |
+| `No password for <user>: set VIKING_PASSWORD, or run VikingAU in a console to be asked for it.` and exit code 1 (older builds: the same text after `ArgumentException:`, with a stack trace) | `VIKING_PASSWORD` is not set in this shell (a new shell for step 5 or 7?) and VikingAU cannot prompt. | Set it again ("Before you start"). |
 | `tiles.json is for section 511, not 512` | `-s` differs from the export. | Use the section the file was exported for. |
 | `... holds no tile coordinates` | The export found no location it could express in tiles. | Check the old mosaic is the one the annotations were drawn on. |
 | Skipped: `... not repaired: old mosaic <path> not found` or `... changed since step 1` | The old mosaic named in `tiles.json` was moved or edited. | Put the unchanged old file back at that path. |

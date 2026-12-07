@@ -13,141 +13,144 @@ sources:
 
 # Choose the type of a synapse without a ribbon
 
-How to choose between Conventional, BC Conventional Synapse, the Cistern pair and the Plaque-like pair for a chemical
-contact with no ribbon, and which key draws each half.
+How to recognise a chemical contact that has no ribbon, find the type your volume uses for it, and place and link its
+two halves.
 
 Why it matters: a network export makes a separate edge for each presynaptic type
-([Network export fields](../reference/network-export-fields.md)), and analyses choose which types count. The
-analyses on this site count Ribbon Synapse, Conventional and BC Conventional Synapse as outputs and leave the Cistern
-and Plaque-like types out ([Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md)). A bipolar cell
-contact typed Conventional reads as an amacrine-style output; a cistern contact typed Conventional enters every
-synapse count.
+([Network export fields](../reference/network-export-fields.md)), and each analysis chooses which types count as
+connections ([Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md)). A contact given a type the
+analysis counts adds a connection; one given a type it leaves out drops one. Which types exist, and what each means,
+is the volume's choice, not Viking's
+([Structure types belong to the volume](../explanation/annotation-conventions.md#structure-types-belong-to-the-volume)).
 
-What a ribbon synapse, a conventional synapse and a BC conventional synapse look like is in
-[Recognise structures in the tissue](../explanation/recognise-structures.md). Placing and linking the halves is in
-[Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Annotate a synapse".
+What these contacts look like, with pictures: [Recognise structures in the tissue](../explanation/recognise-structures.md).
 
-## Choose the type
+## Recognise the contact
 
 Look at the sections above and below before you decide: a ribbon or a vesicle cluster may show on only some of them.
+Small or slanted profiles: [Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)
+and [Tell a conventional synapse from an oblique membrane cut or a fold](tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md).
 
-1. **A ribbon on this section or a neighbouring one?** It is a Ribbon Synapse (**R**), not a type on this page.
-2. **Small vesicles gathered at a dark stretch of membrane, no ribbon.** Who is presynaptic?
-   - A bipolar cell: **BC Conventional Synapse**.
-   - An amacrine cell or any other cell: **Conventional**.
-3. **No vesicle cluster; one flattened cistern of smooth endoplasmic reticulum just under the membrane, and a
-   postsynaptic-like density on the other cell:** the **Cistern** pair.
-4. **None of these**, or a density you can't place: ask your lab lead. RC1 also has a **Plaque-like** pair (below)
-   and an **Unknown** type (**U**, **Annotate Unknown Structure**); a note on the half says what you saw.
+| What you see | What it is |
+| --- | --- |
+| A ribbon at the membrane on this section or a neighbouring one | A ribbon synapse, not a contact on this page ([Trace a dyad or triad](trace-a-dyad-or-triad.md)). |
+| Small vesicles gathered at a dark stretch of membrane, a cleft, and a density on the other cell; no ribbon on any section | A conventional chemical synapse. Some volumes split it into several types by the class of the presynaptic cell. |
+| No vesicle cluster; a flattened cistern of smooth endoplasmic reticulum just under the membrane, a cleft like a synaptic cleft, and a postsynaptic-like density on the other cell | A cistern contact ([Marc et al. 2013](https://doi.org/10.1016/j.preteyeres.2013.08.002)). |
+| A density you can't place | Record the doubt: [Unknown, Questionable or a note](use-unknown-structure-the-questionable-tag-or-a-note.md). |
 
-| Type (RC1 ID) | Key | Partner half and key | Link |
-| --- | --- | --- | --- |
-| Conventional (34) | **S** | Postsynapse, tagged `Conventional`: **Ctrl+S** | from the Conventional |
-| BC Conventional Synapse (189) | **B** | Postsynapse, tagged `Bipolar`, `Conventional`, `Glutamate`: **Ctrl+B** | from the BC Conventional Synapse |
-| Cistern Pre (181) | **H** | Cistern Post (182): **W** | from the Cistern Pre |
-| Plaque-like Pre (240) | **K** | Plaque-like Post (241): **L** | from the Plaque-like Pre |
+## Find your volume's type
 
-Drag the link from the presynaptic half. Two halves of different types get a one-way link from the half you drag
-from ([Structure types and links](../reference/structure-types-and-links.md)); the 2014 annotation guide lists
-conventional, bipolar conventional and cistern contacts as directional.
+1. Press **F7** (Structure Type Management) and read the **Notes** of the candidate types; or list them from the
+   volume's OData service: `<volume>/OData/StructureTypes?$select=ID,Name,Code,ParentID,Notes`
+   ([Query annotations with OData](query-annotations-with-odata.md)).
+2. If the volume splits conventional synapses by cell class, the class of the presynaptic cell decides: look at its
+   **Label** ([Label, tag and add notes](label-tag-and-note-a-structure.md)). An unlabelled cell: ask your lab lead,
+   or note the doubt.
+3. If no type fits, or the notes don't say, ask whoever leads the annotation of the volume before you use a type
+   nobody uses.
 
-## Conventional and BC conventional synapses
+Each presynaptic type usually has a partner type or a partner key that places the postsynaptic half, sometimes with
+preset tags that say what kind of synapse it is ([Keyboard shortcuts](../reference/viking/client/shortcuts.md)).
 
-Both are vesicles at a membrane density with no ribbon; the presynaptic cell decides the type.
+## Place and link the halves
 
-- **Conventional (S)** is the output of amacrine cells, which make no ribbons. Example: conventional synapse 96012 of
-  amacrine cell 96011 onto cell 180, in [Recognise structures](../explanation/recognise-structures.md), "Conventional synapse".
-- **BC Conventional Synapse (B)** is a ribbon-free output of a bipolar cell.
-  [Marc et al. (2013)](https://doi.org/10.1016/j.preteyeres.2013.08.002) describe these in RC1
-  as large synapses with no ribbon, vesicles docked at the membrane, and an unusually large postsynaptic density
-  (over 300 nm across, where ribbon partners' densities are usually under 200 nm); they found them on cone bipolar
-  cells, more often on wide-field ones, and report that CBa1w cells make almost only these. Example: 95352 of cell 180
-  in [Recognise structures](../explanation/recognise-structures.md), "BC conventional synapse".
+1. On the presynaptic cell, put the mouse on the membrane at the release site and press the type's key (or pick the
+   type: [Place a structure type that has no key](place-a-structure-type-that-has-no-key.md)). Draw along the
+   membrane; click the presynaptic cell as parent.
+2. On the other cell, place the postsynaptic half along its density, with the partner key or type; click that cell
+   as parent.
+3. With Pen Mode off, drag from the presynaptic half to the postsynaptic half. A chemical contact carries the signal
+   one way, so the link must run from the presynaptic half. Viking makes a link between two different types one-way
+   from the half you drag from, and a link between two halves of the same type two-way
+   ([Links](../explanation/annotation-conventions.md#links)).
+4. Continue both halves on each section where the contact shows
+   ([Trace a synapse that spans several sections](trace-a-synapse-that-spans-several-sections.md)).
 
-RC1's notes for BC Conventional Synapse add a tag: `large vesicles` with value `1.0` for one with larger vesicles
-(50 to 60 nm), first seen in rod bipolar cells. Add it on the half's **Properties**, **General** tab
-([Label, tag and add notes](label-tag-and-note-a-structure.md)). RC1 rod bipolar cell 519 (`RodBC`) has BC
-Conventional Synapse 9292 on sections 197 to 199 (location 199933); on 2026-12-06 no RC1 half carried the tag.
+Placing and linking in general: [Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Annotate a
+synapse".
+
+## Check for a type that doesn't fit the cell
+
+When a volume splits a contact by cell class, a type on a cell of the other class is either a wrong type or a wrong
+cell label. List the halves of one type whose parent's label starts with a given class name (this changes nothing):
+
+```text
+<volume>/OData/Structures?$filter=TypeID eq <type ID> and startswith(Parent/Label,'<class>')&$select=ID,ParentID&$expand=Parent($select=Label)&$count=true
+```
+
+Look at each one in Viking. If the type is wrong, replace the half
+([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md),
+"Replace a half of the wrong type"), and change the partner's preset tags as that page says. If the label is wrong,
+fix the label.
+
+## Example: RC1's types for contacts without a ribbon
+
+These are RC1's types and keys, with what RC1's notes and the Marc lab papers say about them. Other volumes may have
+other types for the same contacts. The analyses on this site count RC1's Ribbon Synapse, Conventional and BC
+Conventional Synapse as outputs and leave the Cistern and Plaque-like types out.
+
+| Type (RC1 ID) | Used for | Key | Partner half and key | Link |
+| --- | --- | --- | --- | --- |
+| Conventional (34) | Output of an amacrine cell or any non-bipolar cell | **S** | Postsynapse, tagged `Conventional`: **Ctrl+S** | from the Conventional |
+| BC Conventional Synapse (189) | Ribbon-free output of a bipolar cell | **B** | Postsynapse, tagged `Bipolar`, `Conventional`, `Glutamate`: **Ctrl+B** | from the BC Conventional Synapse |
+| Cistern Pre (181) | Cistern side of a cistern contact | **H** | Cistern Post (182): **W** | from the Cistern Pre |
+| Plaque-like Pre (240) | No notes; ask the lab lead | **K** | Plaque-like Post (241): **L** | from the Plaque-like Pre |
+
+**Conventional and BC Conventional Synapse.** Example Conventional: 96012 of amacrine cell 96011 onto cell 180;
+example BC Conventional Synapse: 95352 of cell 180 (both in [Recognise structures](../explanation/recognise-structures.md)).
+Marc et al. (2013) describe RC1's BC conventional synapses as large, with no ribbon, vesicles docked at the membrane,
+and an unusually large postsynaptic density (over 300 nm across, where ribbon partners' densities are usually under
+200 nm), found on cone bipolar cells, more often wide-field ones. RC1's notes add a tag for one with larger vesicles
+(50 to 60 nm): `large vesicles`, value `1.0`. Rod bipolar cell 519 (`RodBC`) has BC Conventional Synapse 9292 on
+sections 197 to 199 (location 199933).
 
 % check: odata Locations(199933)
 ```json
 {"ID": 199933, "ParentID": 9292, "Z": 198}
 ```
 
-### Check a cell class for the wrong one
+RC1's class check uses label prefixes `CB` and `RodBC` for bipolar cells:
+[Conventional halves on bipolar cells](https://websvc.codepharm.net/RC1/OData/Structures?$filter=TypeID%20eq%2034%20and%20(startswith(Parent/Label,%27CB%27)%20or%20startswith(Parent/Label,%27RodBC%27))&$select=ID,ParentID&$expand=Parent($select=Label)&$count=true),
+[BC Conventional Synapse halves on cells not labelled `CB...`](https://websvc.codepharm.net/RC1/OData/Structures?$filter=TypeID%20eq%20189%20and%20not%20startswith(Parent/Label,%27CB%27)&$select=ID,ParentID&$expand=Parent($select=Label)&$count=true)
+(rod bipolar cells and unlabelled cells show here too).
 
-Each address lists halves to look at in Viking; it changes nothing.
-
-- **Conventional halves on cells labelled as bipolar cells** (candidates for BC Conventional Synapse):
-  [`Structures?$filter=TypeID eq 34 and (startswith(Parent/Label,'CB') or startswith(Parent/Label,'RodBC'))&$select=ID,ParentID&$expand=Parent($select=Label)&$count=true`](https://websvc.codepharm.net/RC1/OData/Structures?$filter=TypeID%20eq%2034%20and%20(startswith(Parent/Label,%27CB%27)%20or%20startswith(Parent/Label,%27RodBC%27))&$select=ID,ParentID&$expand=Parent($select=Label)&$count=true).
-- **BC Conventional Synapse halves on cells not labelled `CB...`**:
-  [`Structures?$filter=TypeID eq 189 and not startswith(Parent/Label,'CB')&$select=ID,ParentID&$expand=Parent($select=Label)&$count=true`](https://websvc.codepharm.net/RC1/OData/Structures?$filter=TypeID%20eq%20189%20and%20not%20startswith(Parent/Label,%27CB%27)&$select=ID,ParentID&$expand=Parent($select=Label)&$count=true).
-  Rod bipolar cells (`RodBC`) and unlabelled cells show here too.
-
-Either may be a wrong type or a wrong cell label. If the type is wrong, replace the half
-([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md),
-"Replace a half of the wrong type"), and change the partner's preset tags as that page says.
-
-## Cistern contacts
-
-Marc et al. (2013) describe a cistern contact as a single loop of smooth endoplasmic reticulum in the presynaptic
-process, a cleft of about 20 nm like a synaptic cleft, and a post-cisternal density on the other cell that looks like
-a classical postsynaptic density. There are no vesicle clusters. Müller glia that sheath bipolar cell axons are pulled
-back at the contact. They found most from ON cone bipolar cells onto amacrine cells, often near axonal ribbons. The direction
-is not proven; the post-cisternal density suggests the cistern side is the source, so Viking marks it as the
-presynaptic half.
-
-1. On the cistern side, put the mouse on the membrane and press **H** (**Annotate Cistern Pre**). Draw along the
-   membrane over the cistern; click the cell as parent.
-2. On the other cell, press **W** (**Annotate Cistern Post**) and draw along its density; click that cell as parent.
-3. With Pen Mode off, drag from the Cistern Pre line to the Cistern Post line.
-4. Continue both halves on each section where the contact shows
-   ([Trace a synapse that spans several sections](trace-a-synapse-that-spans-several-sections.md)).
-
-Examples in RC1, checked 2026-12-06: amacrine cell 20537 (`yAC`) receives cistern contacts from cell 176 (`CBb3n`,
-Cistern Pre 5836 onto Cistern Post 23509, sections 122 to 125, location 84228) and from wide-field cone bipolar cell
-5283 (`CBbwf`, Cistern Pre 24053 onto Cistern Post 24134, sections 68 to 71), the cells shown in
-[Lauritzen et al. (2013)](https://doi.org/10.1002/cne.23244).
+**Cistern contacts.** Marc et al. (2013) found most from ON cone bipolar cells onto amacrine cells, with Müller glia
+pulled back at the contact. The direction is not proven; the post-cisternal density suggests the cistern side is the
+source, so RC1 marks it as the presynaptic half. Amacrine cell 20537 (`yAC`) receives cistern contacts from cell 176
+(`CBb3n`, Cistern Pre 5836 onto Cistern Post 23509, sections 122 to 125, location 84228) and from cell 5283
+(`CBbwf`, Cistern Pre 24053 onto Cistern Post 24134), the cells in
+[Lauritzen et al. (2013)](https://doi.org/10.1002/cne.23244). Which cells carry Cistern Pre halves:
+[`Structures?$apply=filter(TypeID eq 181)/groupby((Parent/Label),aggregate($count as N))`](https://websvc.codepharm.net/RC1/OData/Structures?$apply=filter(TypeID%20eq%20181)/groupby((Parent/Label),aggregate($count%20as%20N))).
 
 % check: odata Locations(84228)
 ```json
 {"ID": 84228, "ParentID": 5836, "Z": 123}
 ```
 
-Marc et al. (2013) also describe RER contacts: two or three flattened cisterns capped by a loop of rough endoplasmic
-reticulum, opposite a postsynaptic-like density. RC1 has no type for them; a few RC1 Cistern Pre halves carry a note
-that the density was associated with rough ER (for example 45499). Ask your lab lead how your project marks them.
+Marc et al. (2013) also describe RER contacts (two or three flattened cisterns capped by rough endoplasmic reticulum,
+opposite a postsynaptic-like density). RC1 has no type for them; a few Cistern Pre halves carry a note that the
+density was associated with rough ER (for example 45499).
 
-To see which cells carry Cistern Pre halves in the volume today:
-[`Structures?$apply=filter(TypeID eq 181)/groupby((Parent/Label),aggregate($count as N))`](https://websvc.codepharm.net/RC1/OData/Structures?$apply=filter(TypeID%20eq%20181)/groupby((Parent/Label),aggregate($count%20as%20N)))
-
-## Plaque-like contacts
-
-RC1's Plaque-like Pre (240) and Plaque-like Post (241) have no type notes, and the lab papers used for this site do
-not describe them. They are rare in RC1, most of them on AII amacrine cells, and few are linked. Example, checked
-2026-12-06: Plaque-like Pre 159931 on AII amacrine cell 3679 (`GAC Aii`), linked to Plaque-like Post 159932 on cell
-591 (`yAC Ai`), sections 61 and 62 (location 1378896). Ask your lab lead before you use these types.
+**Plaque-like.** RC1's Plaque-like types have no notes and the lab papers used for this site don't describe them.
+They are rare, most on AII amacrine cells: Plaque-like Pre 159931 on cell 3679 (`GAC Aii`), linked to Plaque-like Post
+159932 on cell 591 (`yAC Ai`), sections 61 and 62 (location 1378896). Two RC1 types with similar names are not contact
+pairs: **Plaque** (236, key **Q**, note "Calcium hot spot", one unlinked half) and **Multi Plaque-like** (219, child
+of a multivesicular body).
 
 % check: odata Locations(1378896)
 ```json
 {"ID": 1378896, "ParentID": 159931, "Z": 61}
 ```
 
-Two types with similar names are not contact pairs:
-
-- **Plaque** (236, key **Q**): RC1's note reads "Calcium hot spot". It is a single half on one cell, mostly ganglion
-  cells, and is not linked.
-- **Multi Plaque-like** (219, no key): its parent is a multivesicular body, not a cell.
-
 ## Troubleshooting
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| The link's menu shows **Bidirectional** checked on a Cistern or Plaque-like link | Made two-way by hand, or in older tracing. | Click **Bidirectional** to make it one-way, then **Flip Direction** if it points to the presynaptic half. |
-| The link runs from the Cistern Post (or Plaque-like Post) to the Pre | The drag started on the postsynaptic half. | Right double-click the link, **Flip Direction**. |
+| The link's menu shows **Bidirectional** checked on a link between a presynaptic and a postsynaptic half | Made two-way by hand, or in older tracing. | Click **Bidirectional** to make it one-way, then **Flip Direction** if it points to the presynaptic half. |
+| The link runs from the postsynaptic half to the presynaptic one | The drag started on the postsynaptic half. | Right double-click the link, **Flip Direction**. |
 | `Cannot be the parent: {reason}` on the red "Select Parent Structure" line | The pointer is over another synapse half, not the cell. | Click the cell's circle or outline. |
-| The partner's Postsynapse is tagged `Ribbon` or `Conventional` against the type of its presynaptic half | The partner key did not match (**Ctrl+R**, **Ctrl+S**, **Ctrl+B**). | With the mouse on the partner's line, **Shift+R**, **Shift+S**, **Shift+B**, **Shift+E** toggle `Ribbon`, `Conventional`, `Bipolar`, `Glutamate`. |
-| **H**, **W**, **K** or **L** draws nothing, or another type | Your keys were changed, or the volume's hotkey file differs. | Check [Keyboard shortcuts](../reference/viking/client/shortcuts.md). |
+| The partner's preset tags contradict the type of its presynaptic half (RC1: a Postsynapse tagged `Ribbon` opposite a Conventional) | The wrong partner key was used. | With the mouse on the partner's line, toggle the tags (default keys **Shift+R**, **Shift+S**, **Shift+B**, **Shift+E** for `Ribbon`, `Conventional`, `Bipolar`, `Glutamate`). |
+| A type's key draws nothing, or another type | Your keys were changed, or the volume's settings file differs. | Check [Keyboard shortcuts](../reference/viking/client/shortcuts.md). |
 
 <!-- media wanted: RC1 section 123 at location 84228: Cistern Pre 5836 of cell 176 and Cistern Post 23509 on AC 20537,
 annotated and plain, structure-gallery style, to add a Cistern pair to Recognise structures in the tissue. -->

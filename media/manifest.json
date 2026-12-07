@@ -5346,229 +5346,6 @@
       "alt": "Two panels, one above the other. Top, a scatter of soma radius, about 2 to 4 micrometres, against the distance of the soma's widest circle from the nearer end of the volume, with a dashed diagonal where distance equals radius. Almost every point is an orange square between 0 and 1.6 micrometres from the end, left of the diagonal; three green circles lie beyond 4 micrometres. Bottom, one horizontal line per rod bipolar cell from its first to its last section, along a depth axis of 0 to 26 micrometres. Almost every line is orange and starts at the first section on the left, with a black dot for the soma at or near the start; most run to about 20 to 26 micrometres, and a group stops at the dotted purple line for section 305. A few short green lines near the right are fragments.",
       "release_tag": "media-2026-12-07y"
     },
-    "gap-junction-children/annular-gap-junction.jpg": {
-      "script": "media/scripts/gap_junction_children_figures.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\gap_junction_children_figures.py",
-          "sha256": "2bdb2b8238cc31c1bd089ebb057ff1710b56cf373928c12c22aa70b2c2166407"
-        },
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
-          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
-        },
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
-          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
-        },
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
-          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
-          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0181/TEM/Quantized/Tileset/001/Raw8_X210_Y114.png",
-          "sha256": "bdb94d21d15f2928f399d8e567e3378c951a5d1c4e422f464abaf20ef601b017"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0181/TEM/Quantized/Tileset/001/Raw8_X210_Y115.png",
-          "sha256": "165ad81f6e1dc8e7873561fdcfe3be8fc8ef426d15af8622b04e5b91a4aee9bf"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0248/TEM/Quantized/Tileset/001/Raw8_X173_Y061.png",
-          "sha256": "7bdbab47197015dfb771a6c2b7b10bbf7074e124029726737e39e18bfb35cdc0"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0248/TEM/Quantized/Tileset/001/Raw8_X174_Y061.png",
-          "sha256": "810cb4e3f2cd328fd0c239d9c325ef6112a84d60f223dfc2c58ce6c8b22891ea"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0248/TEM/Quantized/Tileset/001/Raw8_X173_Y062.png",
-          "sha256": "7cb2a1a8d9d8b0b963f42b7a0a0898764b637d429c745bbb299e02789df516aa"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0248/TEM/Quantized/Tileset/001/Raw8_X174_Y062.png",
-          "sha256": "0b9c1e31a7b827c35b403ceaa05fafe25f4e69ae26329f0c813d98d80ce464de"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0249/TEM/Quantized/Tileset/001/Raw8_X179_Y068.png",
-          "sha256": "e922b1f6e0a519bf83b15eaa7b6fa6b574a8bcccdb29b8bd2659fa94a11a561f"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0249/TEM/Quantized/Tileset/001/Raw8_X179_Y069.png",
-          "sha256": "accfed10728c8972a7ec96d09947187430c8f980ba80610a7fe3b2e357dfd36c"
-        }
-      ],
-      "output_sha256": "6d0fc042fdcc65440c132d60b55938a1ed6adcb6275f66d2afbc794bdee204b6",
-      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; structure 123707 (type 253, cell 5464) annotated on sections 181, notes 'TEM recapture Feb2016. Goniometric tilt series at 40K mag. Annular gap junction id confirmed (file name: 123707; plus 20 deg tilt). CLS', centred on location 1260736 (volume X 109474.8 Y 48352.8); structure 123699 (type 253, cell 5623) annotated on sections 247, 248, 249, 250, notes 'TEM recapture March2016. Goniometric tilt series at 40K mag. consistent with Annular Gap junction that is enclosed in endosome or other structure for degradatio', centred on location 1260611 (volume X 46533.8 Y 22988.1); view downsample 0.6; 123707 section 181 map from 12 circles, residual median 1.9 px max 7.8 px; 123699 section 248 map from 7 circles, residual median 0.7 px max 1.1 px; 123699 section 249 map from 10 circles, residual median 0.4 px max 0.8 px",
-      "alt": "Three electron micrographs from RC1, yellow ticks pointing at the centre of each. Left, section 181: a small round profile inside a process, about a tenth of a micrometre across, with a thick dark wall and a pale centre. Middle and right, sections 248 and 249 at another place: a similar dark-walled ring, its wall doubled, sitting inside a larger pale vacuole among synaptic vesicles.",
-      "release_tag": "media-2026-12-08a"
-    },
-    "gap-junction-children/gj-endo-bud.jpg": {
-      "script": "media/scripts/gap_junction_children_figures.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\gap_junction_children_figures.py",
-          "sha256": "2bdb2b8238cc31c1bd089ebb057ff1710b56cf373928c12c22aa70b2c2166407"
-        },
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
-          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
-        },
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
-          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
-        },
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
-          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
-          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0295/TEM/Quantized/Tileset/001/Quantized_X047_Y152.png",
-          "sha256": "2344e55257e5106ef8d651a921b61dbaa897c23a32c5349a2dfe0f4ca55be42a"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0295/TEM/Quantized/Tileset/001/Quantized_X048_Y152.png",
-          "sha256": "d5f64472e29f992f34439060de9a8c2deb2d572b289c968f90eb157393fc7f16"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0296/TEM/Quantized/Tileset/001/Quantized_X040_Y136.png",
-          "sha256": "fa6379d9280c1870f0e7efe7d015e64f0f866a24ee18d2504113d58824394705"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0296/TEM/Quantized/Tileset/001/Quantized_X040_Y137.png",
-          "sha256": "71044d33b06e111904cd5af43ebae51a897a627c28fadb938674c625ccea59b1"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0297/TEM/Quantized/Tileset/001/Quantized_X038_Y094.png",
-          "sha256": "b2a0e5fc61ac31909405028a17d328fab594d7afb9692ae8c3c4e29383b6b4d0"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0297/TEM/Quantized/Tileset/001/Quantized_X039_Y094.png",
-          "sha256": "55e8b5d0ae21e27f0419a377f0351d9d354ddb7a7921c22e6b2055b517bc5265"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0297/TEM/Quantized/Tileset/001/Quantized_X038_Y095.png",
-          "sha256": "d71b15c1737298bcc8d6614ed49d98eac7d08b8433c2f68e1e78b8e2da98a444"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0297/TEM/Quantized/Tileset/001/Quantized_X039_Y095.png",
-          "sha256": "d5d5376dc060860921cde54c1a7eb6516bd765c0b765e3bd873793b150362197"
-        }
-      ],
-      "output_sha256": "c20d788219044f6494856dae756523db9f617ebfeb6d1f59a10d7fe46af4b8dd",
-      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; structure 164651 (type 263, cell 6153) annotated on sections 296, 297, notes '', centred on location 1413126 (volume X 22974.5 Y 69905.3); view downsample 0.6; 164651 section 295 map from 9 circles, residual median 6.5 px max 45.5 px; 164651 section 296 map from 8 circles, residual median 17.9 px max 42.0 px; 164651 section 297 map from 7 circles, residual median 26.5 px max 50.9 px",
-      "alt": "Three electron micrographs of the same place on RC1 sections 295 to 297, yellow ticks pointing at the centre. On 295 a membrane between two processes runs across the view. On 296, labelled GJe, that dark membrane bulges up into the upper process as a round pocket whose neck is still joined to the cell surface. On 297, also labelled GJe, the membrane is flat again at the centre, with a dark-walled ring above and to the right.",
-      "release_tag": "media-2026-12-08a"
-    },
-    "gap-junction-children/touch.jpg": {
-      "script": "media/scripts/gap_junction_children_figures.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\gap_junction_children_figures.py",
-          "sha256": "2bdb2b8238cc31c1bd089ebb057ff1710b56cf373928c12c22aa70b2c2166407"
-        },
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
-          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
-        },
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
-          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
-        },
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
-          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
-          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0218/TEM/Quantized/Tileset/001/Raw8_X063_Y091.png",
-          "sha256": "514098145785cce3cbf1202690601d00de109255f0f601734b61b99e7998032c"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0218/TEM/Quantized/Tileset/001/Raw8_X063_Y092.png",
-          "sha256": "d1039af62af1a3a147b2538d534399712c90d5042d9dd766c90496b47208383a"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0219/TEM/Quantized/Tileset/001/Raw8_X069_Y080.png",
-          "sha256": "5d33c470067fe141b320c4ed67bdf052969dd4a40302b929bb97a20033c9177e"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0219/TEM/Quantized/Tileset/001/Raw8_X069_Y081.png",
-          "sha256": "d2dc5d62023581a2cd95c42f3b1ad54f9c2928f057387c2905bae1f2550c010a"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0220/TEM/Quantized/Tileset/001/Raw8_X088_Y062.png",
-          "sha256": "485725314fb19e6a869ab83237bcfbea2f96960fc27c6c2dd7112b94820d0e78"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0220/TEM/Quantized/Tileset/001/Raw8_X089_Y062.png",
-          "sha256": "e965219fb6e2bb9985e53290d8650b3db9a1196b17529c04dc5760499750e09a"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0188/TEM/Quantized/Tileset/001/Raw8_X027_Y089.png",
-          "sha256": "f5a1d32d1f3b84364f60e8ee5b5c96be8c6804043ae25e822bed2b87f6f512bd"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0188/TEM/Quantized/Tileset/001/Raw8_X028_Y089.png",
-          "sha256": "b0c0f499e0fac7fbe90ef722e692e88db9eb092b15e550bfde15411723702f95"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0188/TEM/Quantized/Tileset/001/Raw8_X027_Y090.png",
-          "sha256": "55c67b3b9fdce1f0fc4349855ff88ee2884ec048236ab11f8e6d61e771e319a5"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0188/TEM/Quantized/Tileset/001/Raw8_X028_Y090.png",
-          "sha256": "0e2b6880ad226e119bfbf39bbd221e4d6071f46d0a21dbbf0d7bd126ce4504bb"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0189/TEM/Quantized/Tileset/001/Raw8_X038_Y069.png",
-          "sha256": "0dc815b104c8995cb46a822fbf2779847eceac1e2b99833b29f77b0a2e433219"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0189/TEM/Quantized/Tileset/001/Raw8_X039_Y069.png",
-          "sha256": "52246871ae2d8b7881cd73070d01b33a9fefbf56b537db71e4912df559de143a"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0189/TEM/Quantized/Tileset/001/Raw8_X038_Y070.png",
-          "sha256": "d8b98e903b005ceadcbf125ccf28dbc9c77e68d3a9a5603e0400e1e1e2975a7c"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0189/TEM/Quantized/Tileset/001/Raw8_X039_Y070.png",
-          "sha256": "fe1c6cdddb57c0458b0a5ab813e8877d96b4a46399aa263c7bc46b48ef9e99bf"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0190/TEM/Quantized/Tileset/001/Raw8_X025_Y125.png",
-          "sha256": "77db1573634a565788e13519a8746d63c6f5c11d0ec8f3797b13b7f893af2b9b"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0190/TEM/Quantized/Tileset/001/Raw8_X026_Y125.png",
-          "sha256": "20bbec1eda7d26ea844821f85d3e29d3e6724fb65bdd5f4b6075d96ce62e80e4"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0190/TEM/Quantized/Tileset/001/Raw8_X025_Y126.png",
-          "sha256": "6652f7a4b7a1aabc8520a722228758de17701cf1b7b8ef1054c78dafc60c394e"
-        },
-        {
-          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0190/TEM/Quantized/Tileset/001/Raw8_X026_Y126.png",
-          "sha256": "aec6651547b9085be26d20994489315a61d9d85b35e17e04609240921e840240"
-        }
-      ],
-      "output_sha256": "ddeee2b6af6e78616d562f702480c403e98de3f72a5be465aa4642d3d56463d4",
-      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; structure 121216 (type 229, cell 485) annotated on sections 219, notes 'TEM recapture Aug2016. Goniometric tilt series at 40K mag. Touch confirmed, no GJ, and no obvious density nor structure for adherens (file name: 121216, best @ ', centred on location 1229322 (volume X 31957.0 Y 51173.9); structure 124062 (type 229, cell 57353) annotated on sections 189, notes 'TEM recapture Aug2016. Goniometric tilt series at 40K mag. Touch confirmed - no gap junction (file name: 124062, 0 to minus 35 deg tilt). CLS', centred on location 1262481 (volume X 109300.7 Y 48339.6); view downsample 0.6; 121216 section 218 map from 10 circles, residual median 2.4 px max 7.6 px; 121216 section 219 map from 10 circles, residual median 2.1 px max 4.5 px; 121216 section 220 map from 11 circles, residual median 1.9 px max 6.0 px; 124062 section 188 map from 14 circles, residual median 2.8 px max 7.8 px; 124062 section 189 map from 16 circles, residual median 3.3 px max 10.5 px; 124062 section 190 map from 12 circles, residual median 4.4 px max 8.3 px",
-      "alt": "Six electron micrographs from RC1 in two rows of three, yellow ticks pointing at the centre. Top row, sections 218 to 220: where three vesicle-filled processes meet, the membranes at the centre run close together and, on 219, labelled Y, look a little darker, like a junction seen at a slant. Bottom row, sections 188 to 190: two processes run side by side and their membranes stay close along a long stretch, labelled Y on 189, as thin lines without a dark plaque.",
-      "release_tag": "media-2026-12-08a"
-    },
     "class-completeness/rc1_GAC_Aii_completeness.png": {
       "script": "media/scripts/class_completeness.py",
       "inputs": [
@@ -5666,6 +5443,211 @@
       "data": "RC1 public OData, Scale(), every Location with OffEdge true, Structures and circle or outline Locations (TypeCode 1, 4, 6) of every cell labelled exactly GAC Aii, yAC Ai and GAC; RC1 SliceToVolume.VikingXML; 2026-12-06 (python soma_size.py --label \"GAC Aii\" --label \"yAC Ai\" --label GAC --figure)",
       "alt": "A dot plot of soma diameter, 4.5 to 12 micrometres, one row per class. GAC, top: 43 filled green circles for kept cells and 73 hollow orange squares for cut ones, mixed together between about 6 and 10.5 micrometres; a black bar marks the kept median, 8.1 micrometres. yAC Ai, middle: 7 kept cells and 9 cut ones, mostly between 9 and 11 micrometres; kept median 10.3. GAC Aii, bottom: 26 kept cells between 7 and 11.3 micrometres, kept median 9.1; the 13 cut ones lie mostly to the right, between 9.5 and 12, with one at 4.7.",
       "release_tag": "media-2026-12-08b"
+    },
+    "pits-and-borders/ipl-border-markers.jpg": {
+      "script": "media/scripts/membrane_pits_and_ipl_borders_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\membrane_pits_and_ipl_borders_figures.py",
+          "sha256": "df59cd70d9e2dd628c5f4261165bf6e14e91bdc28f39059d8185083e121c1b1c"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
+          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0110/TEM/Quantized/Tileset/128/Raw8_X000_Y000.png",
+          "sha256": "65f7bdde4fad382694b1fb1171d1bcfdf23d4f6f774abf3bbf50817888abafea"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0110/TEM/Quantized/Tileset/128/Raw8_X001_Y000.png",
+          "sha256": "fbde8da2619093715f6a8bcd64f97f8d7bce196c394aeb3b80097b816c5666db"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0110/TEM/Quantized/Tileset/128/Raw8_X000_Y001.png",
+          "sha256": "5a45e6650f955907f78602cc1e78dd25eff35f9e7aa6e6b9834732a6e9ad8fdf"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0110/TEM/Quantized/Tileset/128/Raw8_X001_Y001.png",
+          "sha256": "bd9de7632f75a6cc229bb9d0db120559479f528828cf08154a39160600e9b327"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0339/TEM/Quantized/Tileset/128/Quantized_X000_Y000.png",
+          "sha256": "082d588075327fc5ccd01e58f467ba6851feefa16dcfea5ee7275d84a3a5e240"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0339/TEM/Quantized/Tileset/128/Quantized_X001_Y000.png",
+          "sha256": "695559c6fb14a60cb0635346ad3eb065cd8cd50a6491138936f19369a13cc3b6"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0339/TEM/Quantized/Tileset/128/Quantized_X000_Y001.png",
+          "sha256": "fe17231e17b90a0044d5d002a2c42413890faedc6b17b0dd1ca442362136e05b"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0339/TEM/Quantized/Tileset/128/Quantized_X001_Y001.png",
+          "sha256": "d28968bcb3346542774c4821ddf5f9897455c3ee46207596eafcd4a23d0e7cb1"
+        }
+      ],
+      "output_sha256": "7e78a1ce785e02364a786477125ac6abef8d7c3b761c8099c95a3ee39cebddcb",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; view downsample 160; INL-IPL Boundary (type 224) section 110: 52 marker locations of structures 13690, view centre volume X 63555 Y 51376; whole-section map from 500 circles, residual median 346 px max 2298 px; IPL-GCL Boundary (type 235) section 339: 78 marker locations of structures 57530, view centre volume X 62337 Y 49162; whole-section map from 351 circles, residual median 610 px max 4995 px",
+      "alt": "Two low-magnification electron micrographs of whole RC1 sections, each about 200 micrometres across, with small yellow rings. Left, section 110: a band of fine-textured neuropil, the inner plexiform layer, runs across the middle, with rows of large round cell bodies of the inner nuclear layer above and below; the rings, INL-IPL Boundary markers, sit along both edges of the band, near where the cell bodies begin. Right, section 339: mostly smooth tissue with scattered large cell bodies, the ganglion cell layer, with patches of neuropil at the top right and bottom; the rings, IPL-GCL Boundary markers, sit along the edges of those patches.",
+      "release_tag": "media-2026-12-08c"
+    },
+    "soma-volume/rc1_soma_volume.png": {
+      "script": "media/scripts/soma_volume.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\soma_volume.py",
+          "sha256": "5c0f190626991f332c48a808de1cef1d59d13abd93d7d8dd34c22b4a98f46084"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\soma_circle_agreement.py",
+          "sha256": "a4921c6e940ad8679848b2e1af65d9878346ee30a20935cb153b413a9a411733"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\soma_size.py",
+          "sha256": "c0463b72db3f24ad722e8d61c70c5822a677e4f06cf0ea9c32408e5aad695f49"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\z_truncation.py",
+          "sha256": "3bfb9ec6c7d296e295d7969a5ebe8c68cd016ad9d3b3f99ea95c2f77ba431efe"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\edge_effects.py",
+          "sha256": "27ea021f7dbc44fc1cce510eb997e8b87a79e2f5f463730acd3f2970bc486afc"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+        },
+        {
+          "path": "rc1_GAC_Aii_soma_volume.csv (media/scripts/soma_volume.py, RC1 OData)",
+          "sha256": "4ae90c684eefd287fb89a8fc8c791b0a8fad74e11de97b4165aa5a331c5dfad3"
+        },
+        {
+          "path": "rc1_outline_inflation.csv (media/scripts/soma_volume.py, RC1 OData)",
+          "sha256": "a2cf0a64e22f2ed072b661c9f56ed19ae8f750041facff36631c71a18a133026"
+        },
+        {
+          "path": "rc1_outlined_soma_volumes.csv (media/scripts/soma_volume.py, RC1 OData)",
+          "sha256": "7aecfac17dc2646f84eafc3c9f33019a52daea8f835a4df1029b537446245552"
+        }
+      ],
+      "output_sha256": "9af6b66b9414b0c7155968faea0bd976b477c6b68e960c4647434a408da828ae",
+      "data": "RC1 public OData, Scale(), Structures and Locations of every cell labelled exactly GAC Aii, every Location with TypeCode 4 or 6 and a radius of 2 um or more with its MosaicShape and parent Structure, every Location with OffEdge true; RC1 SliceToVolume.VikingXML; glia labels MC, uG, uG? (soma_circle_agreement.GLIA) left out of the neuron histogram; 2026-12-06 (python soma_volume.py --label \"GAC Aii\" --figure)",
+      "alt": "Two panels, one above the other. Top, a scatter of 25 AII amacrine somata, the sphere volume from the widest diameter (about 190 to 760 cubic micrometres) against the Cavalieri volume (about 130 to 490), with a dashed line where they are equal; most points lie above the line, a few below. Bottom, histograms of circle area over outline area for 73 outlines on RC1 neurons. The fitted-circle histogram (green) has a tall peak just above 1, a smaller group from 1.15 to 1.3 and a thin tail to 3; the covering-circle histogram (orange) spreads from 1.2 to 2.9 with its largest group piled at 3 and above.",
+      "release_tag": "media-2026-12-08g"
+    },
+    "soma-agreement/rc1_soma_circle_agreement.png": {
+      "script": "media/scripts/soma_circle_agreement.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\soma_circle_agreement.py",
+          "sha256": "a4921c6e940ad8679848b2e1af65d9878346ee30a20935cb153b413a9a411733"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\soma_size.py",
+          "sha256": "c0463b72db3f24ad722e8d61c70c5822a677e4f06cf0ea9c32408e5aad695f49"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\z_truncation.py",
+          "sha256": "3bfb9ec6c7d296e295d7969a5ebe8c68cd016ad9d3b3f99ea95c2f77ba431efe"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\edge_effects.py",
+          "sha256": "27ea021f7dbc44fc1cce510eb997e8b87a79e2f5f463730acd3f2970bc486afc"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+        },
+        {
+          "path": "rc1_soma_annotator_offsets.csv (media/scripts/soma_circle_agreement.py, RC1 OData)",
+          "sha256": "fac2f1dfc8ed24ceb25d360103cc7e23ae8b9557daa0d6ec531a1232aab8428c"
+        },
+        {
+          "path": "rc1_soma_steps.csv (media/scripts/soma_circle_agreement.py, RC1 OData)",
+          "sha256": "63faf266c7add606256f8d52ad74c944a40e84b9973714115b36957e7a4afac8"
+        },
+        {
+          "path": "rc1_soma_circle_vs_outline.csv (media/scripts/soma_circle_agreement.py, RC1 OData)",
+          "sha256": "839998584443096abdff2a6c023431f982e75e555ee824eec4cf302a7840c9c9"
+        },
+        {
+          "path": "rc1_soma_class_offsets.csv (media/scripts/soma_circle_agreement.py, RC1 OData)",
+          "sha256": "30a09660a8fec0553357397785813303b49aa00a26dc4655517046b20966f88d"
+        }
+      ],
+      "output_sha256": "3aa35534548f1a54c49e5d44e64bed0f0049bcf462901bbf6f6e4fd0b6664b4f",
+      "data": "RC1 public OData, Scale(), every Location with TypeCode 1, 4 or 6 and a radius of 2 um or more with its Username (replaced by anonymous ids; names not kept), the Structures they belong to; 2026-12-06 (python soma_circle_agreement.py --out . --figure)",
+      "alt": "Three panels, one above the other. Top, a dot plot of 13 anonymous annotators, each dot the median area of their soma circles against other annotators' shapes nearby, with a 95 percent interval; the dots run from about minus 3 percent (A05) to plus 5 percent (A16), and the dashed line for all annotators is at 0. Middle, two histograms of the area change between consecutive sections drawn as circles; the same-annotator histogram (green, median 5.9 percent) is taller near 0 than the handover histogram (orange, median 7.8 percent), and both have long tails. Bottom, one row per cell drawn partly with circles and partly with outlines, each dot a circle's area over the nearby outline's: 11 neurons (green) lie mostly between 0.5 and 0.9, one at 1.1; glia (orange) lie between 0.36 and 0.6 except one M\u00fcller cell at about 1.2.",
+      "release_tag": "media-2026-12-08f"
+    },
+    "synapse-agreement/rc1_synapse_length_agreement.png": {
+      "script": "media/scripts/synapse_length_agreement.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\synapse_length_agreement.py",
+          "sha256": "17a9556416bacd83c30e78fdd79e7178653d924e46472ceaa2b12fe5eb51601d"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+        },
+        {
+          "path": "rc1_synapse_annotator_offsets.csv (media/scripts/synapse_length_agreement.py, RC1 OData)",
+          "sha256": "b3722334f190e82eb9f215131b8b45ec2f074a35b92062de91342ccbba68565f"
+        },
+        {
+          "path": "rc1_synapse_steps.csv (media/scripts/synapse_length_agreement.py, RC1 OData)",
+          "sha256": "78f5dc505ddbb77545fde33774405d4a9f01896ab607cd072a4b5f1a58b72e2d"
+        },
+        {
+          "path": "rc1_synapse_types.csv (media/scripts/synapse_length_agreement.py, RC1 OData)",
+          "sha256": "9346eb8da54fccca3f93b319883221a4e1fa0d11f34d9f4f15b60bdd182838d2"
+        },
+        {
+          "path": "rc1_synapse_class_offsets.csv (media/scripts/synapse_length_agreement.py, RC1 OData)",
+          "sha256": "043f462e24e32c18a70b8913ea9585cb54117a243af1c66f5bb939b3cf1ccdd5"
+        }
+      ],
+      "output_sha256": "5061da5ac58d9a62361dc4ebee1db40da76ccba0a9e0c698ef9c1b646b1d8da9",
+      "data": "RC1 public OData, Scale(), StructureTypes, every Structure of types Ribbon Synapse, Conventional, BC Conventional Synapse, Postsynapse and Gap Junction with its cell, every cell's Label, every Location with TypeCode 3 or 5 with Radius and Username (annotators anonymised, no names kept); 2026-12-06 (python synapse_length_agreement.py --figure)",
+      "alt": "Two panels, one above the other. Top, a dot plot of 17 anonymous annotators, each dot the median length of their contact lines against other annotators' lines on the same contact nearby, with a 95 percent interval; 14 dots lie between about minus 6 and plus 1 percent, three lie higher at about plus 7 (A09), plus 12 (A13) and plus 15 percent (A23); the dashed line for all annotators is at 0. Bottom, two histograms of the length change between consecutive sections of a contact; the same-annotator histogram (green, median 24 percent) and the handover histogram (orange, median 25 percent) almost coincide, both falling from a peak at 0 with a long tail piled at 150 percent.",
+      "release_tag": "media-2026-12-08g"
+    },
+    "boundary-markers/marker-coverage.png": {
+      "script": "media/scripts/boundary_marker_coverage.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\boundary_marker_coverage.py",
+          "sha256": "b0622edf1fd3bcce1b96d78188a91c1e0a0ce0d5a8aed53e2e18117fcc9e210a"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\ipl_depth.py",
+          "sha256": "4d98b83c6b3bdcc62b8cecf1a1c11ca9d260ddec0af4ab24f618bd09af19ee8d"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+        }
+      ],
+      "output_sha256": "0ac3f738b3ab026460f84aa55fc74dc50e856cb573d1b7c1d194d9ba6a5fc693",
+      "data": "RC1 public OData, Scale(), StructureTypes, every Location of INL-IPL Boundary and IPL-GCL Boundary structures, read 2026-12-06 (python boundary_marker_coverage.py); INL-IPL Boundary: 354 markers used, 2 left out, on sections 19 to 185 (43 sections); IPL-GCL Boundary: 516 markers used, 1 left out, on sections 18 to 371 (20 sections)",
+      "alt": "Two maps of RC1 seen from above, volume X and Y in micrometres, one per border, each showing a round area about 250 micrometres across. Left, INL-IPL Boundary: dots, coloured by section, purple to blue-green (sections about 20 to 185), are spread evenly over the whole round area, a few to about 15 micrometres apart. Right, IPL-GCL Boundary: dots, green to yellow (sections about 240 to 370), cover the same round area, denser and partly in rows. In both, grey shading marks ground more than 20 micrometres from every marker: only the corners outside the round area. Black crosses mark markers the depth fit leaves out: two on the left lie outside the area, one on the right lies among the others but on a far-off section.",
+      "release_tag": "media-2026-12-08h"
     }
   }
 }

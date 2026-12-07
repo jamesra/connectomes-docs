@@ -61,6 +61,10 @@ in the programmer shell, reverted.
   pointer bump, push order, which CI runs where.
 - [Add a file to the Nornir test corpus](../how-to/add-a-file-to-the-nornir-test-corpus.md): where test inputs live,
   keeping them small, updating every copy and the CI pack.
+- [Bump a Nornir package's version](../how-to/bump-a-nornir-packages-version.md): pyproject, package-versions.yaml, the
+  verify script.
+- [Update a Nornir checkout to the latest submodule tips](../how-to/update-a-nornir-checkout-to-the-latest-submodule-tips.md):
+  update-submodules.ps1 without merging local work.
 
 ## Change Viking and the servers
 

@@ -17,6 +17,8 @@ marked as a postsynaptic half would make the glial cell a partner of the neuron.
 contact in the data, on the right cell, with a type the analyses can leave out
 ([Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md) leaves out Glial Adjacency links).
 
+The types, keys and notes below are RC1's, as an example; your volume's type list may name or define these contacts
+differently ([Annotation conventions](../explanation/annotation-conventions.md#structure-types-belong-to-the-volume)).
 In RC1 the glial cells are Müller cells, labelled `MC`.
 
 ## Glial Adjacency: glia beside a synapse
@@ -70,7 +72,7 @@ project convention: ask your lab lead. Adherens junctions between two neurons us
 
 | Type | Key | What to do |
 | --- | --- | --- |
-| Touch (229) | **T** (**Annotate Touch**) | RC1's type has no notes; halves of the same type link both ways. When to use it: [When to use Touch](when-to-use-touch.md). |
+| Touch (229) | **T** (**Annotate Touch**) | Two neurons that meet with no junction or synapse: a half on each cell, linked both ways. RC1's type has no notes, and analyses leave it out of connection counts ([Links](../explanation/annotation-conventions.md#links)). |
 | Flat Contact (258) | None by default; add it to your favourite structure types (**F6**), and its button shows after a Pen Mode loop | Not a contact without signal: RC1's type notes cite the cone pedicle paper (Haverkamp et al., *Neuron* 27:85-95, 2000), where flat contacts are the basal synapses of bipolar cell dendrites at cone terminals. RC1 has none. Ask your lab lead before using it. |
 
 ## Troubleshooting

@@ -106,7 +106,7 @@ control.
    darkest and brightest 0.1% of pixels clipped).
 5. Click **Close**.
 
-The setting is kept for that section and channel, on this computer only (`%LOCALAPPDATA%\Viking\CrushContrast.xml`).
+The setting is kept for that section and channel, on this computer only, in `CrushContrast.xml` ([Your own files](../reference/vikings-local-files.md#your-own-files)).
 While the window is open it follows you to the next section. **Ctrl+Shift+Plus** and **Ctrl+Shift+Minus** brighten
 and darken in steps; **Ctrl+Shift+0** undoes those steps.
 

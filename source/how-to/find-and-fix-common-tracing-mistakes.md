@@ -74,6 +74,7 @@ jumps and unlinked halves.
        return requests.get(f"{odata}/{path}", params=params, timeout=120).json()["value"]
 
    types = {t["ID"]: t["Name"].strip() for t in get("StructureTypes", **{"$select": "ID,Name"})}
+   # RC1's type names; list your volume's own
    presynaptic = {"Ribbon Synapse", "Conventional", "BC Conventional Synapse", "Cistern Pre", "Plaque-like Pre"}
    postsynaptic = {"Postsynapse", "Cistern Post", "Plaque-like Post"}
    two_way = {"Gap Junction", "Adherens"}

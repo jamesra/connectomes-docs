@@ -100,7 +100,7 @@ network export. For each such row of a synapse or gap junction type:
    ([Start a partner cell from an unlinked synapse half](start-a-partner-cell-from-an-unlinked-synapse-half.md)).
 
 A ribbon cluster never has a link; one that does is a ribbon synapse typed as a cluster or a link made by mistake
-([Mark ribbon clusters and loops](mark-ribbon-clusters-and-loops.md)).
+([Mark ribbon material that is not a synapse](mark-ribbon-clusters-and-loops.md)).
 
 Many child types never link (organelles, boundaries, markers). Which types may link to which:
 [Structure types and links](../reference/structure-types-and-links.md), section "Which types may link".

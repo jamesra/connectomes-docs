@@ -1,7 +1,7 @@
 ---
 page-kind: explanation
 sources:
-  - "Viking-Net4.8:VikingChangelog.md (1.2.153 to 1.2.157 sections, at 3ff86f30f, 2026-12-06)"
+  - "Viking-Net4.8:VikingChangelog.md (1.2.153 to 1.2.157 sections, at 3ff86f30f, 2026-12-06; Review Changes bullet from 3b8d0dbb4; scaled and mirrored registrations bullet from eb4591bf9)"
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/VikingMain.cs (window title with the version)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/VikingMain.Designer.cs (Help menu: Version Info, Change Log)
   - Viking-Net4.8:Clients/Viking/Viking/Viking.csproj (ApplicationVersion 1.2.157.0)
@@ -9,6 +9,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs (Export > Motifs > To Tulip Format)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs (Setup Channels..., Capture Screen, Export Frames)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/ScreenshotForm.Designer.cs (Scale bar as a separate transparent file)
+  - "Viking-Net4.8 dd98fbd22 (user data to %APPDATA%\\Viking, File > Export/Import settings), fa5be4d5c (Split keeps the end with more locations), f7807d5d7 (Shortcut warning); VikingChangelog.md 1.2.157 bullets"
 ---
 
 # What changes for annotators in Viking 1.2.157
@@ -46,6 +47,13 @@ If you run the signed Viking, the next release also brings the Viking Test chang
 - **Merge Structures** names the shared partners when both structures link to the same one, and says to delete the
   merged structure's link to each: [Find and clean up duplicate synapse
   halves](../how-to/find-and-clean-up-duplicate-synapse-halves.md).
+- **Split from a link keeps the bigger part.** The **Split Structures** window fills **Keep ID:** with the end of the
+  link that has more locations, so splitting a small wrong branch off a cell usually needs no **Flip**. Check the
+  numbers before you click **Split**: [Fix a cell traced into its neighbour](../how-to/split-or-merge-a-cell.md).
+- **Shortcuts that cannot work say so.** A key whose action names a misspelt annotation type, or one a shortcut
+  cannot place, shows a **Shortcut** warning instead of placing a circle or nothing. Tell whoever looks after the
+  volume's shortcuts file: [How a volume's shortcuts file is served and
+  updated](how-a-volumes-usersettings-xml-is-served-and-updated.md).
 - **Ctrl+Z undoes Shift+X** (Terminal on or off): [Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md).
 - **Pen Mode buttons name what they act on**: "Link 345950 and 345970", "Convert <ID> to line", each link offered
   once, and **Linked location** over a circle's arrow from the adjacent section: [Draw
@@ -69,6 +77,10 @@ If you run the signed Viking, the next release also brings the Viking Test chang
   [Check annotators' Viking caches after a registration
   change](../how-to/check-annotators-viking-caches-after-a-registration-change.md).
 - **Windows set to a decimal comma** (German, French, ...) now reads registrations and the volume's scale correctly.
+- **Scaled and mirrored registrations open.** A section Nornir registered with a rigid fit that also scales or is
+  mirrored used to be left unaligned, or stopped the volume loading; Viking now places it exactly as Nornir does.
+  Legendre registrations are still not read, and the log names the section left unaligned:
+  [Transform files across the repositories](transform-files-across-the-repositories.md).
 - **The volume opens in the same transform every time**: the declared default, else the first group listed:
   [Choose the volume transform](../how-to/choose-the-volume-transform.md).
 
@@ -88,6 +100,10 @@ If you run the signed Viking, the next release also brings the Viking Test chang
   Preferences](../reference/viewer-and-annotation-preferences.md).
 - **The image cache trims only images**; before, it could delete bookmarks and section settings:
   [Viking's local files](../reference/vikings-local-files.md).
+- **Review Changes: a cell number shows that cell only.** Typing `12` in **Structure ID or label** used to show live
+  edits of cells 1234, 3120 and so on, but older edits of cell 12 only. A number now matches the cell number exactly
+  for both; labels still match by part: [Watch others' edits with the review
+  feed](../how-to/watch-others-edits-with-the-review-feed.md).
 
 ## Figures, positions and bookmarks
 
@@ -101,6 +117,12 @@ If you run the signed Viking, the next release also brings the Viking Test chang
   **Measurement → Set Scale**: [Bookmarks and measuring](../how-to/bookmarks-and-measuring.md).
 - **Export → Motifs → To Tulip Format** downloads the file again: [Export
   annotations](../how-to/export-annotations.md).
+- **Bookmarks, section settings and contrast survive an uninstall.** They move out of the install folder and image
+  cache, by themselves, the first time 1.2.157 starts. Nothing to do; where they are now: [Viking's local
+  files](../reference/vikings-local-files.md#your-own-files).
+- **File → Export settings... and Import settings...** take your preferences, bookmarks, section settings and
+  contrast to another computer in one `.zip`. Import asks first, then restarts Viking: [Move your Viking bookmarks and
+  settings to a new computer](../how-to/move-viking-to-a-new-computer.md).
 
 ## When something goes wrong
 

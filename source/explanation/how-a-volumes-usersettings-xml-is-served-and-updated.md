@@ -6,6 +6,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/NGVV/UI/State.cs (VolumeCachePath)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (hotkey lookup in Global.UserSettings, first match in file order; OverlayKeyTable claims F6, F7 and Ctrl+Z before it)
   - "http://rogue1.codepharm.net/RABBIT/WebAnnotationUserSettings.xml (RC1's fallback file, fetched 2026-12-06, Last-Modified 2026-09-24)"
+  - "Viking-Net4.8 f7807d5d7 (1.2.157): Clients/Viking/WebAnnotation/Extensions.cs (TryGetLocationType), Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (HotkeyPlaceableTypes, Shortcut warning, SetValueToUsername)"
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml
   - Viking-Net4.8:Clients/Viking/WebAnnotation/WebAnnotationUserSettings.xsd
   - Viking-Net4.8:Clients/Viking/WebAnnotationTests/GlobalEndpointFromXmlTests.cs
@@ -104,6 +105,8 @@ Before 1.2.157 a volume without a `Uri` skips the date check (last bullet below)
 | Add `<DefaultWebAnnotationUserSettings Uri=...>` to a volume that had none | Before 1.2.157 every client downloads the named file at the next open: it is newer than nothing. From 1.2.157 the cached fallback copy is compared with the named file's date, so a client downloads it only if it is newer than that copy. Touch the named file when you add the element. |
 | Edit the fallback file | Before 1.2.157: reaches only clients that never opened a volume without a `Uri` before. From 1.2.157: each client downloads it the next time it opens such a volume, as for a named file. The fallback serves every volume without a `Uri`; to change one volume, name a `Uri` instead. |
 | Commit to the repository copy only | Nothing on any client. The shortcuts page changes after the next site build. |
+| Give an action an `AnnotationType` Viking does not know (a misspelling such as `Circel`), or give a create action `Polygon`, `Polyline`, `Point` or `Ellipse` | From Viking 1.2.157 ([not yet released](../how-to/install-viking.md#viking-versions)) the key shows a **Shortcut** warning naming the action and does nothing else; a create action can place only `Circle`, `OpenCurve`, `ClosedCurve` or `CurvePolygon`. Before 1.2.157 a misspelt type placed a circle, and those four types placed nothing, without a message. |
+| Write `SetValueToUsername="1"` on a `ToggleStructureTagCommandAction` | From Viking 1.2.157 the tag gets the annotator's user name, as `Value="@Username"` does. Before 1.2.157 the attribute was ignored. |
 | Serve a file that cannot be parsed (broken XML, wrong root element or namespace) | Each client that downloads it overwrites its good cached copy, fails to read it, downloads it again and fails again. Before 1.2.157 it then opens the volume without annotations (`Failed to initialize` in the log); from 1.2.157 with annotations but no hotkeys. Validate first (below). |
 
 Before publishing an edited file, validate it against the schema the client uses: the

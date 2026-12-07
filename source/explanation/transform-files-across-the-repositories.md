@@ -11,7 +11,10 @@ sources:
   - nornir:nornir-imageregistration/tests/test_mosaicfile_flip_flop.py
   - nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py
   - Viking:Geometry/Transforms/TransformFactory.cs
+  - "Viking:Geometry/Transforms/CenteredAffineTransform.cs (CenteredSimilarity2D and FixedCenterOfRotationAffine, dev commit 798638bae, Net4.8 commit eb4591bf9)"
   - Viking:GeometryTests/TransformFactoryTest.cs
+  - Viking:GeometryTests/StosRigidFamilyParseTests.cs
+  - "Viking-Net4.8:VikingChangelog.md (1.2.157, not yet released)"
   - Viking:Clients/VolumeModel/Volume.cs
   - Viking:Clients/VolumeModel/CreateStosGridTransformThreadingObj.cs
   - Viking:Clients/VikingAU/VikingAU.csproj
@@ -81,27 +84,45 @@ FixedCenterOfRotationAffineTransform_double_2_2 vp 8 -0.0998... -0.995... 0.995.
 ```
 
 A rotation with a scale other than 1 becomes `CenteredSimilarity2D`, and a flipped section becomes an affine
-transform. Which reader accepts which name (checked 2026-12-06):
+transform. Which reader accepts which name (checked 2026-12-07; Viking columns as of Viking 1.2.157, see below):
 
 | Type name | Nornir writes it for | Viking `.mosaic` | Viking `.stos` | SAM2 trainer `.stos` |
 |---|---|---|---|---|
 | `GridTransform_double_2_2` | Refined mosaics and registrations | Yes | Yes | Yes (the only one) |
 | `MeshTransform_double_2_2` | Control-point (mesh) transforms | Yes | Yes | No |
 | `Rigid2DTransform_double_2_2` | Translation or rotation, scale 1 (imported tile positions) | Yes | Yes | No |
-| `CenteredSimilarity2DTransform_double_2_2` | Rotation with scale | No | No | No |
-| `FixedCenterOfRotationAffineTransform_double_2_2` | Flipped rigid transforms, affine matrices | No | No (`NotImplementedException`) | No |
-| `LegendrePolynomialTransform_double_2_2_1` | Only a compatibility copy for the old SCI ir-tools | Yes | No (see below) | No |
+| `CenteredSimilarity2DTransform_double_2_2` | Rotation with scale | Yes, from 1.2.157 | Yes, from 1.2.157 | No |
+| `FixedCenterOfRotationAffineTransform_double_2_2` | Flipped (mirrored) rigid transforms, affine matrices | Yes, from 1.2.157 | Yes, from 1.2.157 | No |
+| `LegendrePolynomialTransform_double_2_2_1` | Only a compatibility copy for the old SCI ir-tools | Yes | No (logged, see below) | No |
 | `TranslationTransform_double_2_2` | Never (old mosaics only; Nornir cannot read it) | Yes | No | No |
 
-Viking returns no transform for a type it does not know (a `Debug.Assert` in a Debug build), so that tile or section
-is missing from the view rather than reported. The `.stos` reader lower-cases the name before comparing, and its
-Legendre case is written in mixed case, so that case never matches. The SAM2 trainer reads only grid transforms, and only stos groups in
-which every section maps straight to one reference section; for a chained group it reports the volume and keeps the
-centroid placement.
+Viking reads `CenteredSimilarity2D` and `FixedCenterOfRotationAffine` from Viking 1.2.157 (not yet released; `Net4.8`
+commit eb4591bf9, `dev` commit 798638bae, so VikingAU and the corrections builder from that `dev` commit). Its tests
+(`StosRigidFamilyParseTests`) match Nornir's own mapping of both types to within 1e-6 pixel. Before that, a
+`CenteredSimilarity2D` section was left unaligned without a message, and a `FixedCenterOfRotationAffine` `.stos`
+stopped the volume loading.
+
+For a type it does not read, Viking returns no transform, so that tile or section is missing from the view. From
+1.2.157 it also logs an error naming the type. For a `.stos` it names both sections:
+`Viking cannot read the transform type <type> in the registration <sections>; that section is not aligned. Viking reads Grid, Mesh, Rigid2D, CenteredSimilarity2D and FixedCenterOfRotationAffine transforms.`
+For a `.mosaic` tile it names the tile: `Viking cannot read the transform type <type> of tile <file name>; that tile is not placed.`
+(before, it only stopped at a `Debug.Assert` in a Debug build). Legendre `.stos` files are refused this way on purpose:
+the old reader was single precision, moved the centre and had no test. The SAM2 trainer reads only grid transforms,
+and only stos groups in which every section maps straight to one reference section; for a chained group it reports
+the volume and keeps the centroid placement.
 
 So the transforms Viking opens (a section's mosaic with `UseForVolume`, and the volume's default StosGroup) must be
-grid, mesh or Rigid2D. The other types are fine in intermediate files that only Nornir reads, such as brute-force
-`.stos` results.
+grid, mesh, Rigid2D, CenteredSimilarity2D or FixedCenterOfRotationAffine (grid, mesh or Rigid2D for Viking before
+1.2.157). The other types are fine in intermediate files that only Nornir
+reads, such as brute-force `.stos` results.
+
+```{caution}
+**Matrix order of `FixedCenterOfRotationAffine`.** Viking reads its four matrix values the way Nornir does:
+`X' = v2·dX + v0·dY`, `Y' = v3·dX + v1·dY`, where `dX, dY` is the point minus the fixed centre (`fp`). ITK documents
+the row-major order, `X' = v0·dX + v1·dY`, `Y' = v2·dX + v3·dY`. A file of this type written by ITK, elastix or another
+tool rather than Nornir can therefore come out mirrored or rotated in Viking without any error. Convert such files
+through Nornir, or check one section against its images, before Viking opens them.
+```
 
 ## What a change must keep
 
@@ -111,7 +132,7 @@ grid, mesh or Rigid2D. The other types are fine in intermediate files that only 
   culture (`TransformFactoryTest.TransformParametersParseIsCultureInvariant`). Viking `Net4.8` still parses with the
   computer's own culture, so on a computer set to a comma-decimal language its numbers can be misread.
 - **Axis order and flips** follow Nornir's
-  [flip and flop contract](https://github.com/jamesra/nornir/blob/dev/nornir-imageregistration/docs/flip_flop_mosaic_coordinates.md);
+  [flip and flop contract](https://github.com/jamesra/nornir-imageregistration/blob/dev/docs/flip_flop_mosaic_coordinates.md);
   a change there moves every tile in Viking.
 - **Annotations are stored in mosaic space**, so a change to how a `.mosaic` places tiles moves the tissue under
   existing annotations. Plan it as a mosaic replacement
@@ -129,7 +150,7 @@ NORNIR_HEADLESS=1 python -m pytest nornir-imageregistration/tests/test_stosfile_
 Viking `Geometry` (the same project in each branch):
 
 ```powershell
-dotnet test Viking/GeometryTests/GeometryTests.csproj --filter "FullyQualifiedName~TransformFactoryTest"
+dotnet test Viking/GeometryTests/GeometryTests.csproj --filter "FullyQualifiedName~TransformFactoryTest|FullyQualifiedName~StosRigidFamilyParseTests"
 ```
 
 SAM2 trainer projection (in the Sam2Trainer checkout, with its environment):

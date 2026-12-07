@@ -13,7 +13,7 @@ sources:
 # Export a class's skeletons to navis or NEURON
 
 Write the skeleton of every cell of one RC1 class as SWC files in micrometres, check where each one is rooted, and
-load them in [navis](https://navis-org.github.io/navis/) or [NEURON](https://www.neuron.yale.edu/neuron/). No
+load them in [navis](https://navis-org.github.io/navis/) or [NEURON](https://www.neuronsimulator.org/). No
 account and no Viking.
 
 [Get a cell's skeleton](get-a-cell-skeleton.md) explains one cell's SWC file: one row per {term}`location`, joined by

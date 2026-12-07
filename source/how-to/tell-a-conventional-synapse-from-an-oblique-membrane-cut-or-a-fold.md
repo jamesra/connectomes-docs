@@ -101,7 +101,7 @@ the whole tissue.
 
 | You decided | What to do |
 |---|---|
-| A conventional synapse | Mark both halves on every section where it shows: **S** on an amacrine (or other non-bipolar) cell, **B** on a bipolar cell ([Choose the type of a synapse without a ribbon](choose-the-type-of-a-synapse-without-a-ribbon.md)), and the partner half ([Trace a synapse that spans several sections](trace-a-synapse-that-spans-several-sections.md)) |
+| A conventional synapse | Mark both halves on every section where it shows, with the type your volume uses for it (RC1: **S** on an amacrine or other non-bipolar cell, **B** on a bipolar cell; [Choose the type of a synapse without a ribbon](choose-the-type-of-a-synapse-without-a-ribbon.md)), and the partner half ([Trace a synapse that spans several sections](trace-a-synapse-that-spans-several-sections.md)) |
 | An oblique membrane cut | Mark nothing. Trace the cells as usual; judge the membrane from the sections where it is sharp |
 | A fold | Mark nothing on it. If it covers a process you are tracing, trace across it from the next good section ([Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md)) |
 | A contact you still can't place | Mark it as Unknown, or mark your best guess and tag it Questionable, with a note ([When to use Unknown Structure, the Questionable tag or a note](use-unknown-structure-the-questionable-tag-or-a-note.md)) |

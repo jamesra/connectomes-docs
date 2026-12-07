@@ -46,10 +46,10 @@ Example: multivesicular body 15559 in cell 4567 (`CBa1w`), circles on sections 7
 
 1. Put the mouse on the middle of the organelle and press its key, if it has one (table below). Without a key, use
    the **Structure Types** tab or your favourites ([Place a structure type that has no key](place-a-structure-type-that-has-no-key.md)).
-2. Draw the shape the key starts. If it is not a circle, finish it anyway.
+2. Draw the shape the key starts, and finish it.
 3. When "Select Parent Structure" follows the mouse, click the cell.
-4. If the shape is not a circle, put the mouse on it and press **1** (**Convert Annotation To Circle**), size the
-   circle and click.
+4. If your volume draws organelles as circles (RC1 does) and the shape is not one, put the mouse on it and press **1**
+   (**Convert Annotation To Circle**), size the circle and click.
 5. On each further section where the organelle shows, continue it (**Enter**, or drag from its arrow circle;
    [Trace a synapse that spans several sections](trace-a-synapse-that-spans-several-sections.md)). Look one section
    past the last one.
@@ -61,7 +61,8 @@ mitochondrion at a ribbon), write it in the cell's or the synapse's notes ([Labe
 
 The default keys and shapes come from Viking's `UserSettings.xml`; a volume can ship its own
 ([Keyboard shortcuts](../reference/viking/client/shortcuts.md)). RC1's type notes are quoted where it has one; most
-of these types have none.
+of these types have none. The table is RC1's type list, as an example: your volume's list and its notes decide
+([Structure types belong to the volume](../explanation/annotation-conventions.md#structure-types-belong-to-the-volume)).
 
 | Type (ID) | Key, shape it starts | Parent | In RC1 |
 | --- | --- | --- | --- |
@@ -83,7 +84,8 @@ of these types have none.
 | Bubbles/Swirls (259) | **O**, circle | Cell | A few. |
 | StartVaricosity (265), EndVaricosity (266) | none | Cell | None (below). |
 
-Ask your lab lead before you use a type that RC1 has almost none of: no convention for it exists yet.
+Ask your lab lead before you use a type that your volume has almost none of (in RC1, those marked "None" or "Almost
+none"): no convention for it exists yet.
 
 ### Mitochondria
 
@@ -103,10 +105,10 @@ If your study wants start and end markers along a process, ask your lab lead how
 ### Markers that are not organelles
 
 - **Marker (234)**: RC1 note "Non-biological locations". No parent; Viking saves it at once.
-- **Depth (233)**: RC1 note "Marker used to measure depth. Place the first marker at one point of interest. Place
-  second at second point of interest." No parent.
-- **INL-IPL Boundary (224)** and **IPL-GCL Boundary (235)**: the layer borders, **Ctrl+I** and **Ctrl+Shift+I** (on RC1: no key for IPL-GCL); see
-  [Place cells by depth in the retina](place-cells-by-depth-in-the-retina.md).
+- **Depth (233)**: an older RC1 type that no current analysis reads. No parent.
+- **INL-IPL Boundary (224)** and **IPL-GCL Boundary (235)**: RC1's layer borders, **Ctrl+I** and **Ctrl+Shift+I**
+  (on RC1: no key for IPL-GCL). These are boundary markers, a special kind of annotation:
+  [Boundary markers](../explanation/boundary-markers.md).
 - **Study Specific Marker**: a tag on a location, not a structure (**Ctrl+Shift+M**, **Toggle Marker Tag**; on RC1: no key). What it
   marks is up to each study: ask your lab lead.
 

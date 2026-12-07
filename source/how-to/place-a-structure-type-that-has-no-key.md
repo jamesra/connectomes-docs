@@ -26,7 +26,7 @@ shape.
 Most of the types an annotator uses daily have a key (**C** cell, **R** ribbon, **G** gap junction, ...: see
 [Keyboard shortcuts](../reference/viking/client/shortcuts.md)). Many others in the type list have none, for example
 StartVaricosity, EndVaricosity, Golgi Plaque, Lysosome, Basal Body and Coated Pits. A key letter in a type's
-**Code** (Loop is `L`) is only a label: **L** places a Plaque-like Post.
+**Code** is only a label, not a key (in RC1 the Loop type's code is `L`, but **L** places a Plaque-like Post).
 
 You need an account with annotation rights on the volume ([Accounts and tokens](accounts-and-tokens.md)). Which type
 to use, and where: [Mark organelles and markers](mark-organelles-and-markers.md),
@@ -73,8 +73,9 @@ your Viking preferences; the first one has Cell, Gap Junction, Conventional, Pos
 (choose-the-parent)=
 ## Choose the parent
 
-A type with a parent type in the type list asks for a parent structure; a type without one (Marker, Depth, the layer
-boundaries) is saved at once.
+A type with a parent type in the type list asks for a parent structure; a type without one (in RC1: Marker, Depth, the
+[boundary markers](../explanation/boundary-markers.md)) is saved at once. What a child structure is and which parent
+it takes: [Child structures](../explanation/annotation-conventions.md#child-structures).
 
 - Click the cell the structure is part of. Organelles and markers go under the cell they lie in.
 - From Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)) only a structure of the type's parent

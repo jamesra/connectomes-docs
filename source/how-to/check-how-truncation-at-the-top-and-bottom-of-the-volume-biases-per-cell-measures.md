@@ -4,6 +4,7 @@ sources:
   - connectomes-docs:media/scripts/z_truncation.py
   - connectomes-docs:media/scripts/compare_cell_class.py (class_cells, tracing_extent, contact_counts, CONTACTS)
   - connectomes-docs:media/scripts/ipl_depth.py (load_ipl, IPL.depth)
+  - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (Radius: half the length of a line, sqrt(area / pi) of a shape with an area)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (sections and their tilesets; 2026-12-06)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); Locations per section; INL-IPL and IPL-GCL boundary markers; Structures, Locations, StructureSpatialCaches and child Structures of every cell labelled RodBC, GC and GAC Aii; 2026-12-06)"
 ---
@@ -35,7 +36,7 @@ For every cell of the class, one row:
 |---|---|---|
 | `MinZ`, `MaxZ`, `Sections` | First and last section the cell was traced on | A cell spanning few sections is a fragment |
 | `ReachesFirst`, `ReachesLast` | Its tracing reaches section 1 or 371 | Part of the cell may lie beyond |
-| `Soma_um`, `SomaZ` | Radius and section of its largest location (its soma, if traced to it) | The soma measures under test |
+| `Soma_um`, `SomaZ` | Radius and section of its widest circle or outline (its soma, if traced to it). Lines and points do not count: a line's stored radius is half its length | The soma measures under test |
 | `SomaToEnd_um` | How far that location lies from the nearer end, along Z | |
 | `SomaCut` | The end is nearer than the soma's radius: part of the soma is beyond it | Soma volume and surface are lower bounds |
 | `SomaOnEnd` | The widest circle is on the end section itself | The true widest section may be beyond the volume: the radius is a lower bound too |
@@ -94,7 +95,7 @@ What the RC1 example showed (2026-12-06):
   can, and `TracedToIPLDepth` (median 1.0) shows the cells were traced to the GCL side of the IPL.
 - **Ganglion cells are cut at the bottom** (`--label GC`): 18 of the 22 cells labelled `GC` and traced to a soma
   reach section 371, and 19 have part of the soma below it. Their axons, which leave through the GCL, are outside.
-  102 of the 124 cells labelled `GC` were traced without a soma.
+  103 of the 124 cells labelled `GC` have no soma (one of them, cell 163212, has no locations at all).
 - **AII amacrine cells mostly sit inside** (`--label "GAC Aii"`): their somata lie at the INL side of the IPL. 25
   of 39 have soma and span inside; 12 have part of the soma above section 1, where the INL side of the IPL comes
   close to the top of the volume. Their widest circles are not smaller (median radius 5.1 µm against 4.5 µm), so
@@ -142,7 +143,7 @@ print(len(whole), "rod bipolar cells with the whole soma inside the volume")
 
 ## Limits
 
-- **The soma is the widest circle.** For a cell traced without its soma, the largest location is a process, and its
+- **The soma is the widest circle or outline.** For a cell traced without its soma, that shape is a process, and its
   `SomaCut` means nothing. The summary leaves out cells whose widest circle is under 2 µm, but a thick process can
   pass that.
 - **Z is the section number times 70 nm.** Sections compress and vary in thickness, so distances along Z are good to

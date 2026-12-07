@@ -1,8 +1,8 @@
 """Measure the mosaic of one RC1 cell class: soma density, nearest-neighbour regularity and density recovery profile.
 
-Reads Viking's public, read-only OData service for RC1; no account is needed. A cell's soma is its largest location
-(the widest circle drawn on it); cells whose largest location is narrower than ``--min-soma-um`` (radius) were traced
-without their soma and are left out. Positions are the somata's ``VolumeX`` and ``VolumeY`` in µm, seen en face
+Reads Viking's public, read-only OData service for RC1; no account is needed. A cell's soma is the widest circle or
+outline drawn on it (lines and points are not counted: their ``Radius`` is not a cross-section); cells whose widest
+circle or outline is narrower than ``--min-soma-um`` (radius) were traced without their soma and are left out. Positions are the somata's ``VolumeX`` and ``VolumeY`` in µm, seen en face
 (RC1's sections run parallel to the retinal layers).
 
 The region is the volume's lateral edge from ``edge_effects.py``: the convex hull of every location marked Off Edge.
@@ -45,8 +45,10 @@ from compare_cell_class import chunks, class_cells, get_all
 from edge_effects import distance_inside, nm_per_px, volume_edge
 from morphometrics import polygon_area
 
-#: Smallest radius (µm) of a cell's largest location for it to count as a soma.
+#: Smallest radius (µm) of a cell's widest circle or outline for it to count as a soma.
 MIN_SOMA_UM = 2.0
+#: Location shapes that have an area: circle (1), polygon (4) and smoothed outline (6).
+AREA_TYPECODES = (1, 4, 6)
 #: Width of the density recovery profile's rings (µm), and how far out they go.
 BIN_UM = 5.0
 MAX_UM = 60.0
@@ -66,9 +68,14 @@ def somata(label: str, min_soma_um: float = MIN_SOMA_UM) -> tuple[pd.DataFrame, 
     rows = []
     for chunk in chunks(cells.index):
         rows += get_all("Locations", {"$filter": f"ParentID in ({chunk})",
-                                      "$select": "ParentID,VolumeX,VolumeY,Z,Radius"})
-    rows = pd.DataFrame(rows, columns=["ParentID", "VolumeX", "VolumeY", "Z", "Radius"])
-    largest = rows.sort_values("Radius").drop_duplicates("ParentID", keep="last").set_index("ParentID")
+                                      "$select": "ParentID,VolumeX,VolumeY,Z,Radius,TypeCode"})
+    rows = pd.DataFrame(rows, columns=["ParentID", "VolumeX", "VolumeY", "Z", "Radius", "TypeCode"])
+    # The soma is the widest circle or outline; a line's Radius is half its length (Location.sql), not a
+    # cross-section. A cell with no such shape keeps its widest location of any kind, with radius 0, as a spot.
+    widest = rows.sort_values("Radius").drop_duplicates("ParentID", keep="last").set_index("ParentID")
+    areas = rows[rows["TypeCode"].isin(AREA_TYPECODES)]
+    largest = areas.sort_values("Radius").drop_duplicates("ParentID", keep="last").set_index("ParentID")
+    largest = largest.reindex(widest.index).fillna({"Radius": 0}).combine_first(widest)
     um = nm_per_px() / 1000
     table = pd.DataFrame({"X_um": largest["VolumeX"] * um, "Y_um": largest["VolumeY"] * um,
                           "Z": largest["Z"], "Radius_um": largest["Radius"] * um}).round(2)

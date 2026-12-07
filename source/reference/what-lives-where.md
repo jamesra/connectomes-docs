@@ -257,14 +257,31 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Soma volume (Cavalieri) | [Measure soma volume and how much circles inflate it](../how-to/measure-soma-volume-and-how-much-circles-inflate-it.md) | new |
+| Annotator agreement on soma circles | [Measure how consistently annotators draw soma circles](../how-to/measure-how-consistently-annotators-draw-soma-circles.md) | new |
+| Sections a failed brute-force registration skipped | [Find the sections a failed brute-force registration skipped](../how-to/find-the-sections-a-failed-brute-force-registration-skipped.md) | new |
+| Certificate for an nginx volume server | [Get and renew a certificate for an nginx volume server](../how-to/get-and-renew-a-certificate-for-an-nginx-volume-server.md) | new |
+| Read health-check output | [Read health-check output and fix an unhealthy container](../how-to/read-health-check-output-and-fix-an-unhealthy-container.md) | new |
+| WSL VM memory and swap on the dev box | [Size the dev box's WSL VM memory and swap](../how-to/size-the-dev-boxs-wsl-vm-memory-and-swap.md) | new |
+| Swap and memory headroom on a compute host | [Swap and memory headroom on a Linux compute host](../explanation/swap-and-memory-headroom-on-a-linux-compute-host.md) | new |
+| Memory on the GPU host | [Memory on the GPU host](../explanation/memory-on-the-gpu-host.md) | new |
+| Out-of-memory kills after an incident | [Find and read out-of-memory kills after an incident](../how-to/find-and-read-out-of-memory-kills-after-an-incident.md) | new |
+| Test SQL Server memory cap | [Check or change the test SQL Server's memory cap](../how-to/check-or-change-the-test-sql-servers-memory-cap.md) | new |
+| Sections with the wrong pixel size | [Fix sections with the wrong pixel size](../how-to/fix-sections-with-the-wrong-pixel-size.md) | new |
+| Brute force on GPU workers | [Run brute-force registration on GPU workers](../how-to/run-brute-force-registration-on-gpu-workers.md) | new; untested on GPU |
+| Placing boundary markers (layer borders) | [Place boundary markers for a layer](../how-to/place-boundary-markers-for-a-layer.md) | new |
+| Reading a volume's structure types, notes and keys | [Read a volume's structure types before you start](../how-to/read-a-volumes-structure-types-before-you-start.md) | new |
+| Why a container restarted | [Read a container's logs and find why it restarted](../how-to/read-a-containers-logs-and-find-why-it-restarted.md) | new |
+| Segmentation containers: one tag, different builds | [How the segmentation model containers share one image tag but run different builds](../explanation/how-the-segmentation-model-containers-share-one-image-tag-but-run-different-builds.md) | new |
+| Bump a Nornir package's version | [Bump a Nornir package's version](../how-to/bump-a-nornir-packages-version.md) | new |
+| Update a Nornir checkout to the latest submodule tips | [Update a Nornir checkout to the latest submodule tips](../how-to/update-a-nornir-checkout-to-the-latest-submodule-tips.md) | new |
 | Check that a class is complete | [Check that a class is complete before population statistics](../how-to/check-that-a-class-is-complete-before-population-statistics.md) | new |
 | Soma size per class | [Measure soma size per class](../how-to/measure-soma-size-per-class.md) | new |
 | Ship a Nornir change across submodules | [Ship a Nornir change across submodules](../how-to/ship-a-nornir-change-across-submodules.md) | new |
 | Add a file to the Nornir test corpus | [Add a file to the Nornir test corpus](../how-to/add-a-file-to-the-nornir-test-corpus.md) | new |
 | Update a stack after a floating-tag pull | [Update a stack after a floating-tag pull](../how-to/update-a-stack-after-a-floating-tag-pull.md) | new |
 | What pruning removes from the image store | [What pruning removes from the dev box's image store](../explanation/what-pruning-removes-from-the-dev-boxs-image-store.md) | new |
-| Annular gap junctions and GJ Endo | [Annotate annular gap junctions and GJ Endo](../how-to/annotate-annular-gap-junctions-and-gj-endo.md) | new |
-| When to use Touch | [When to use Touch](../how-to/when-to-use-touch.md) | new |
+| Boundary markers (layer borders, depth) | [Boundary markers](../explanation/boundary-markers.md) | new |
 | Write a Nornir test | [Write a Nornir test](../how-to/write-a-nornir-test.md) | new |
 | Release Nornir images | [Release Nornir images](../how-to/release-nornir-images.md) | new |
 | What changes for annotators in the next Viking | [What changes in Viking 1.2.157](../explanation/what-changes-for-annotators-in-viking-1-2-157.md) | new |
@@ -272,7 +289,6 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | How a schema step reaches each volume | [How one schema step travels from a commit to each volume](../explanation/how-one-schema-step-travels-from-a-commit-to-each-volume.md) | new |
 | Run the Nornir test suites | [Run the Nornir test suites](../how-to/run-the-nornir-test-suites.md) | new |
 | Profile and debug GPU stages | [Profile and debug GPU (CuPy) stages](../how-to/profile-and-debug-gpu-stages.md) | new |
-| Peri GJ Adherens or Adherens | [Choose Peri GJ Adherens or Adherens](../how-to/choose-peri-gj-adherens-or-adherens.md) | new |
 | Mosaic regularity and density of a class | [Measure a class's mosaic](../how-to/measure-a-class-mosaic-regularity-and-density.md) | new |
 | Truncation at the top and bottom of the volume | [Check truncation at the top and bottom of the volume](../how-to/check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md) | new |
 | A gap in the registration chain | [Find and fix a gap in the registration chain](../how-to/find-and-fix-a-gap-in-the-registration-chain.md) | new |
@@ -322,7 +338,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Write a Viking client unit test | [Write a Viking client unit test](../how-to/write-a-viking-client-unit-test.md) | new |
 | Size a new compute host | [Size a new compute host](../how-to/size-a-new-compute-host.md) | new; some figures not measured |
 | Segmentation server error messages | [Segmentation server error messages](../reference/segmentation-server-error-messages.md) | new |
-| Ribbon clusters and loops | [Mark ribbon clusters and loops](../how-to/mark-ribbon-clusters-and-loops.md) | new; parent rule and Loop wait on the lab lead |
+| Ribbon material that is not a synapse | [Mark ribbon material that is not a synapse](../how-to/mark-ribbon-clusters-and-loops.md) | new |
 | Empty the correction service's cache | [Empty the section-correction service's transform cache](../how-to/empty-the-section-correction-services-transform-cache.md) | new; untested |
 | Tell users about a change | [Tell users about a change](../how-to/tell-users-about-a-change.md) | new |
 | Capacity of the services | [Capacity of the services](../reference/capacity-of-the-services.md) | new; database size on disk not measured |
@@ -334,14 +350,14 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Refresh positions headless | [Refresh volume positions headless with VikingAU](../how-to/refresh-volume-positions-headless-with-vikingau.md) | new; writing steps untested; RC1 (WCF) not supported yet |
 | Roll back a SliceToVolume1 rebuild | [Roll back a SliceToVolume1 rebuild after positions were refreshed](../how-to/roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md) | new; server steps untested |
 | Duplicate synapse halves | [Find and clean up duplicate synapse halves](../how-to/find-and-clean-up-duplicate-synapse-halves.md) | new |
-| Synapses without a ribbon | [Choose the type of a synapse without a ribbon](../how-to/choose-the-type-of-a-synapse-without-a-ribbon.md) | new; Plaque-like waits on the lab lead |
+| Synapses without a ribbon | [Choose the type of a synapse without a ribbon](../how-to/choose-the-type-of-a-synapse-without-a-ribbon.md) | new |
 | Find the log line behind a failure | [Find the log line behind a reported failure](../how-to/find-the-log-line-behind-a-failure.md) | new |
 | Plan a maintenance window | [Plan a maintenance window](../how-to/plan-a-maintenance-window.md) | new; quiet-hours count tested on a sample log only |
 | Port a Net4.8 client fix to dev | [Port a Net4.8 client fix to dev](../how-to/port-a-net48-client-fix-to-dev.md) | new |
 | Viking repository checks in the client tests | [Viking repository checks in the client tests](../reference/viking-repository-checks-in-the-client-tests.md) | new |
 | Trace a dyad or triad | [Trace a dyad or triad](../how-to/trace-a-dyad-or-triad.md) | new |
 | Fix a synapse half on the wrong cell or type | [Fix a synapse half on the wrong cell or of the wrong type](../how-to/fix-a-synapse-half-on-the-wrong-cell-or-type.md) | new |
-| Mark contacts that carry no signal | [Mark contacts that carry no signal](../how-to/mark-contacts-that-carry-no-signal.md) | new; Touch and Flat Contact wait on lab convention |
+| Mark contacts that carry no signal | [Mark contacts that carry no signal](../how-to/mark-contacts-that-carry-no-signal.md) | new |
 | Viking's architecture tests | [Viking's architecture tests](../reference/vikings-architecture-tests.md) | new |
 | The Viking user changelog | [The Viking user changelog](../reference/the-viking-user-changelog.md) | new |
 | Check positions are in one frame | [Check that an annotated volume's positions are all in one frame](../how-to/check-that-an-annotated-volumes-positions-are-in-one-frame.md) | new; script media/scripts/volume_frame_check.py |

@@ -59,7 +59,7 @@ Work down the list. Each line of the printout is one check; the last column says
 | # | Check | Columns in the CSV | Fails when | Read more |
 |---|---|---|---|---|
 | 1 | **Spellings.** Labels that contain the name: other case or spacing (`Cba` for `CBa`), a doubt (`GAC Aii?`), or a longer name (`CBa2` under `CBa`) | `rc1_<label>_spellings.csv` | Cells of the class sit under another spelling. Only the exact label is checked below; a trailing space counts as exact | [Which labels to trust](../explanation/which-labels-to-trust.md) |
-| 2 | **Cells with no soma.** The widest location is under 2 µm radius | `HasSoma`, `NearestSoma_um`, `PossibleMissedSoma` | Cells with no soma lie inside the volume, further than the class's median nearest-neighbour distance from every soma: a soma there may be untraced | [Measure a class's mosaic](measure-a-class-mosaic-regularity-and-density.md), "Check that the class was found everywhere" |
+| 2 | **Cells with no soma.** The widest circle or outline is under 2 µm radius (lines and points do not count) | `HasSoma`, `NearestSoma_um`, `PossibleMissedSoma` | Cells with no soma lie inside the volume, further than the class's median nearest-neighbour distance from every soma: a soma there may be untraced | [Measure a class's mosaic](measure-a-class-mosaic-regularity-and-density.md), "Check that the class was found everywhere" |
 | 3 | **Mosaic gaps.** Share of the volume further than the median nearest-neighbour distance from every soma | printout only | Tens of per cent: part of the volume was not searched | [Measure a class's mosaic](measure-a-class-mosaic-regularity-and-density.md) |
 | 4 | **Inner tracing stop.** Sections where the tracing of at least a tenth of the class ends (in RC1, section 305) | `StopsInside`, `TracedToIPLDepth` | The cells that stop there continue in the tissue, and your measure needs that part | [Check truncation at the top and bottom](check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md), "Check the inner stops" |
 | 5 | **Top and bottom.** The first or last section cuts the soma, or the tracing reaches either end | `SomaCut`, `SomaOnEnd`, `ReachesFirst`, `ReachesLast`, `IPL in volume %` | Somata cut: size is a lower bound. Processes reach an end: counts are lower bounds | [Check truncation at the top and bottom](check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md) |
@@ -141,7 +141,7 @@ every label containing the name, with its kind and cell count.
 
 ## Limits
 
-- **The soma is the widest location.** A cell traced with a thick process but no soma can pass check 2; a soma
+- **The soma is the widest circle or outline.** A cell traced with a thick process but no soma can pass check 2; a soma
   drawn with a small circle can fail it. Lower `--min-soma-um` only after looking at the cells in Viking.
 - **A missed soma looks like nothing.** Checks 2 and 3 find gaps in the mosaic and fragments far from a soma; a
   soma that nobody traced at all, with no fragment nearby, shows only as a gap.

@@ -75,6 +75,7 @@ REPOS = {
     "nornir-docker": ("jamesra/nornir-docker", "main"),
     "viking": ("jamesra/Viking", "dev"),
     "sam2": ("jamesra/Sam2SegmentationTrainer", "master"),
+    "pyre": ("jamesra/nornir-pyre", "dev"),
 }
 STACK_REGISTRIES = [("deploy", "stacks.psd1"), ("viking", "deploy/stacks.psd1"),
                     ("nornir-docker", "dev-stacks.psd1"), ("sam2", "deploy/stacks.psd1")]
@@ -86,10 +87,11 @@ SCRIPT_ALIASES = {
     "build-nornir-images.ps1": ("nornir-docker", "docker-build.ps1"),
 }
 #: Repos searched for a *.ps1 / *.sh named on a page.
-SCRIPT_REPOS = ["deploy", "nornir-docker", "buildmanager", "viking", "sam2"]
+SCRIPT_REPOS = ["deploy", "nornir-docker", "buildmanager", "viking", "sam2", "nornir", "pyre"]
 #: Prefix of a page's ``sources:`` entry -> repo key; a script name found in several repos prefers the page's repos.
 SOURCE_PREFIX_REPOS = {"Viking": "viking", "Sam2Trainer": "sam2", "nornir-docker": "nornir-docker",
-                       "connectomes-deploy": "deploy", "nornir-buildmanager": "buildmanager"}
+                       "connectomes-deploy": "deploy", "nornir-buildmanager": "buildmanager",
+                       "nornir": "nornir", "nornir-pyre": "pyre"}
 #: Repos named by the ``sources:`` of the page being checked (set by check_exists).
 PAGE_REPOS: list[str] = []
 RUN_LANGS = {"python", "console", "pycon"}
