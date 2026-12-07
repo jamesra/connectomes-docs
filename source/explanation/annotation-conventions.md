@@ -41,7 +41,12 @@ important to place discs with as much accuracy as possible" (p. 16).
 
 **One disc per section.** "In general, a single contour should contain only one linked disc on a slice but there are
 exceptions: very large tangential processes, rapidly narrowing tangential processes and branches are the prime
-instances." (p. 11.)
+instances." (p. 11.) With outlines these exceptions are no longer needed: each continuous region of a cell on a
+section gets one outline round the whole profile, however long, wide or tapering it is, and a branch point is the
+outline whose profile forks on the next section ([Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md),
+[Trace a varicosity and a rapidly narrowing process](../how-to/trace-a-varicosity-and-a-rapidly-narrowing-process.md)).
+Several discs on one section in older circle-traced cells will disappear as cells are migrated to polygon
+annotations.
 
 **Which sections.** "Viking! prefers that discs for a given cell be placed on alternating slices." (p. 9.) The guide
 names two approaches (p. 9):

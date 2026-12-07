@@ -14,99 +14,45 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/View/AnnotationViewFactory.cs (CreateAdjacent: outlines on the adjacent section drawn as a marker circle)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (Toggle VaricosityCap Tag, Shift+V)
   - "connectomes-docs:source/reference/viking/client/VikingUsage_MarshakLab2014.pdf (pages 9, 11)"
-  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(4890) Label, Locations and LocationLinks; locations 832650-832679; Scale(); 2026-12-06)"
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(17527) Label, Locations and LocationLinks; locations 1427397-1427378 Radius against MosaicShape area; Scale(); 2026-12-07)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(410)/Locations and /LocationLinks; Locations(200596, 200597, 200598) MosaicShape; 2026-12-07)"
 ---
 
 # Trace a varicosity and a rapidly narrowing process
 
-How to size a cell's annotations where its process swells into a varicosity, and how to outline it where it narrows
-quickly while running along the section, so the annotations measure the process instead of averaging it away.
+How to outline a cell's process where it swells into a varicosity, and where it narrows quickly while running along
+the section, so the annotations measure the process instead of averaging it away.
 
-The rules are in [Annotation conventions](../explanation/annotation-conventions.md) ("One disc per section" and the
-"Stack of Coins"); the keys for continuing a cell are in [Trace a cell and its connections](trace-a-cell-and-its-connections.md),
-and a process that runs along the section in [Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md).
-This page covers sizing the circles of a varicosity and outlining a narrowing process, section by section and step
-by step.
+The rules are in [Annotation conventions](../explanation/annotation-conventions.md) ("One disc per section");
+the keys for continuing a cell are in [Trace a cell and its connections](trace-a-cell-and-its-connections.md), the pen
+in [Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md), and a process that runs along the section
+in [Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md).
+This page covers both shapes, section by section and step by step.
 
-Why it matters: each circle's radius is the calibre of the process at that point. Skeleton exports carry it as the
-radius of each node ([Get a cell skeleton](get-a-cell-skeleton.md)), and 3D views draw tubes of that radius
-([Render a cell in 3D](render-a-cell-in-3d.md)). A varicosity traced with circles of one size loses the swelling,
+Why it matters: each location's size is the calibre of the process at that point. Skeleton exports carry it as the
+radius of each node ([Get a cell skeleton](get-a-cell-skeleton.md)), and 3D views are built from it
+([Render a cell in 3D](render-a-cell-in-3d.md)). A varicosity traced with annotations of one size loses the swelling,
 which is often where the synapses are. A narrowing process traced with one large circle reaches across the membrane
-into the neighbouring cells; an outline follows the taper.
+into the neighbouring cells. An outline follows the membrane, so it records both.
 
-## Size a circle while you place it
-
-Every way of continuing a cell (**Enter** or **F3**, a left click on empty tissue, or a drag from the arrow) starts
-the new circle at the size of the location it continues. Before you click to place it:
-
-| To | Do this |
-| --- | --- |
-| Make it bigger or smaller | Roll the mouse wheel. |
-| Change the size in small steps | **Shift** + mouse wheel. |
-| Go back to the size it started with | Middle click. |
-| Place it | Left click. |
-
-To resize a circle after it is placed (Pen Mode off): put the mouse on its outer edge, the outer eighth of the radius,
-and drag. Further in, a drag makes a link, and in the middle it moves the circle
-([Keyboard shortcuts](../reference/viking/client/shortcuts.md)). The new size is saved when you release;
-**Ctrl+Z** undoes a resize.
-
-Size each circle as the largest that fits inside the membrane, centred on the profile, on the section you are on.
-
-## Trace a varicosity: a stack of coins
+## Trace a varicosity
 
 A varicosity runs through the sections, so it shows as a profile that grows over a few sections and then shrinks.
-The annotation guide's way to trace it is the "Stack of Coins": one circle per section, one above the other, each
-sized to the profile on its own section.
+Trace it like any other process: one outline round the whole profile on each section, linked section to section.
+Each outline follows the swollen membrane on its own section, so the swelling is measured where it is. In older
+circle-traced cells the same thing shows as a "Stack of Coins": one circle per section, each sized to the profile.
 
-Example, RC1 cell 4890 (`yAC SAC`, a starburst amacrine cell): a dendrite swells over sections 230 to 221. The
-centres move less than 0.2 µm between most sections while the radius rises and falls (radii from the stored
-`Radius`, 2.176 nm per pixel):
-
-| Location | Section | Radius (µm) |
-| --- | --- | --- |
-| 832650 | 231 | 0.33 |
-| 832667 | 230 | 0.38 |
-| 832668 | 229 | 0.48 |
-| 832669 | 228 | 0.47 |
-| 832672 | 227 | 0.51 |
-| 832674 | 225 | 0.54 |
-| 832676 | 224 | 0.68 |
-| 832677 | 223 | 0.61 |
-| 832678 | 221 | 0.34 |
-| 832679 | 220 | 0.31 |
-
-The tracing skips sections 226 and 222: the links there join locations two sections apart. The widest location's
-record in the volume's OData service:
-
-% check: odata Locations(832676)
-```json
-{"ID": 832676, "ParentID": 4890, "Z": 224}
-```
-
-The stack, one location at a time (9 s, captioned, no sound):
-
-```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Varicosity movie: the circles of RC1 cell 4890 from section 230 to 220 grow to their widest on section 224 and shrink again. Text version below." poster="../_static/figures/viking-clips/varicosity-stack-of-coins-still.png">
-  <source src="../_static/figures/viking-clips/varicosity-stack-of-coins.webm" type="video/webm">
-  <source src="../_static/figures/viking-clips/varicosity-stack-of-coins.mp4" type="video/mp4">
-  <track kind="captions" src="../_static/figures/viking-clips/varicosity-stack-of-coins.vtt" srclang="en" label="English" default>
-  Your browser cannot play this movie. It is described below.
-</video>
-```
-
-Text version: RC1 cell 4890 from section 230 down to 220, centred on each of the locations in the table in turn.
-The circle stays on almost the same spot and grows to its widest on section 224, where a postsynaptic density of the
-cell (PSD 64867) sits beside it, then shrinks again.
+<!-- media wanted: an RC1 varicosity traced with one outline per section (a profile that grows over a few sections
+and shrinks again), shown section by section at one position. None found in the RC1 public OData on 2026-12-07:
+no labelled, polygon-traced neuron has such a swelling yet. -->
 
 1. Trace the process up to the section where the swelling starts.
-2. Press **+** (or **-**) to the next section.
-3. Put the mouse on the middle of the swollen profile and press **Enter**. Roll the wheel until the circle fills the
-   profile without crossing its membrane, then click.
-4. Repeat on each section until the profile is back to the width of the process. A section without a circle is a
+2. Press **+** (or **-**) to the next section. In Pen Mode (`*`), draw one loop along the swollen profile's
+   membrane, all the way round, through the arrow of the cell's location on the section before, and end past the
+   start. Click **Linked location**.
+3. Repeat on each section until the profile is back to the width of the process. A section without an outline is a
    section whose width is not measured, and it may be the widest one.
-5. If the process ends in the varicosity, mark the last location with the `Varicosity Cap` tag: mouse on it,
+4. If the process ends in the varicosity, mark the last location with the `Varicosity Cap` tag: mouse on it,
    **Shift+V** ([Mark the ends of a cell](mark-the-ends-of-a-cell.md)).
 
 ## Trace a rapidly narrowing process
@@ -167,12 +113,31 @@ region. It is no longer needed: an outline follows the taper, and the current re
 Don't trace new cells this way. These zigzags will disappear as cells are migrated to polygon annotations.
 ```
 
+## Resize a circle in a circle-traced cell
+
+Cells traced before outlines are made of circles. When you correct one, size each circle as the largest that fits
+inside the membrane, centred on the profile; or replace it with an outline.
+
+Every way of continuing a cell (**Enter** or **F3**, a left click on empty tissue, or a drag from the arrow) starts
+the new circle at the size of the location it continues. Before you click to place it:
+
+| To | Do this |
+| --- | --- |
+| Make it bigger or smaller | Roll the mouse wheel. |
+| Change the size in small steps | **Shift** + mouse wheel. |
+| Go back to the size it started with | Middle click. |
+| Place it | Left click. |
+
+To resize a circle after it is placed (Pen Mode off): put the mouse on its outer edge, the outer eighth of the radius,
+and drag. Further in, a drag makes a link, and in the middle it moves the circle
+([Keyboard shortcuts](../reference/viking/client/shortcuts.md)). The new size is saved when you release;
+**Ctrl+Z** undoes a resize.
+
 ## Check your work
 
 The script prints the sections, radii and steps along an unbranched stretch of a cell, starting at one location and
 going away from a neighbour of it. A varicosity should show the radius rising and falling with no skipped section in
-the middle. It reads the volume's public OData
-service, needs no account, and changes nothing.
+the middle. It reads the volume's public OData service, needs no account, and changes nothing.
 
 1. Install the one package it needs:
 
@@ -182,7 +147,9 @@ service, needs no account, and changes nothing.
    ```
 
 2. Start `python` and paste the script. Set `start` to the first location and `away_from` to its neighbour on the
-   side you do not want; for another volume, change `RC1` in `odata`.
+   side you do not want; for another volume, change `RC1` in `odata`. The values given walk up an outlined process
+   of RC1 cell 17527 (labelled GAC Aii) from section 234, where its radius rises from 0.45 µm to 0.68 µm and falls
+   again.
 
    % check: run
    ```python
@@ -190,7 +157,7 @@ service, needs no account, and changes nothing.
    import requests
 
    odata = "https://websvc.codepharm.net/RC1/OData"
-   start, away_from, steps = 832667, 832650, 9
+   start, away_from, steps = 1427397, 1427398, 9
 
    def get(path):
        return requests.get(f"{odata}/{path}", timeout=120).json()
@@ -217,13 +184,14 @@ service, needs no account, and changes nothing.
        prev, here = here, onward[0]
    ```
 
-The radius is the stored `Radius` (in the section's mosaic pixels) times the volume's pixel size; the volume-space
-radius differs slightly ([Get a cell skeleton](get-a-cell-skeleton.md), "Radius").
+The radius is the stored `Radius` (in the section's mosaic pixels) times the volume's pixel size. For an outline the
+stored `Radius` is the radius of a circle with the outline's area. The volume-space radius differs slightly ([Get a cell skeleton](get-a-cell-skeleton.md), "Radius").
 
 ## Troubleshooting
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
+| No **Linked location** button after the loop | The stroke did not cross the arrow, or did not cross itself. | Start the stroke on the arrow, and end it past where it joined the membrane ([Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)). |
 | The new circle is the size of the varicosity on a thin section | The circle starts at the size of the location it continues. | Roll the wheel before you click, or drag the edge afterwards. |
 | A drag on a circle moves it, or starts a link, instead of resizing | The drag began inside the outer eighth of the radius. | Start the drag right on the edge; zoom in if the circle is small. |
 | **Enter** does nothing | The location you placed last is on this section. | Press **+** or **-** first: each **Enter** must go to the other section. |

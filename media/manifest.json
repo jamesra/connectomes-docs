@@ -3437,150 +3437,6 @@
       "alt": "Four panels side by side, one per RC1 ON cone bipolar class: CBb3, CBb4, CBb5 and CBb6. In each, IPL depth runs down the page from 0 (INL border, top) to 1 (GCL border, bottom), and the horizontal axis is the share of the class's IPL cable, 0 to about 0.35. A thick line gives the class mean and a pale band the middle half of the cells. All four have a thin tail near zero in the outer IPL and one peak. CBb3 peaks at about 0.6 to 0.65 and is the broadest; CBb4 peaks at about 0.6 to 0.65 and is narrower; CBb5 peaks at about 0.75 to 0.8; CBb6 peaks deepest, at about 0.8 to 0.85, and ends sharply before 0.95.",
       "release_tag": "media-2026-12-07j"
     },
-    "viking-clips/varicosity-stack-of-coins.webm": {
-      "script": "media/scripts/viking_clips/runner.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\varicosity-stack-of-coins.yaml",
-          "sha256": "85a43047c9425f4e0cfd5abe09ad55bcda45dbbdc2739a5823a0ef133450e2ba"
-        },
-        {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "b674aa0a"
-        }
-      ],
-      "output_sha256": "dc6443f9d687c3438dbafefd872b89a38dd1018b6aa53254dbc7f7ad97623829",
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: RC1 cell 4890, a dendrite running through the sections from 230 down to 220: one circle per section, almost on the same spot, growing to the widest on section 224 and shrinking again. (VP9 WebM)",
-      "release_tag": "media-2026-12-07n"
-    },
-    "viking-clips/varicosity-stack-of-coins.mp4": {
-      "script": "media/scripts/viking_clips/runner.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\varicosity-stack-of-coins.yaml",
-          "sha256": "85a43047c9425f4e0cfd5abe09ad55bcda45dbbdc2739a5823a0ef133450e2ba"
-        },
-        {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "b674aa0a"
-        }
-      ],
-      "output_sha256": "e131206b7b7d3e1f1dc70a698da192939ceb310bcf869756339bf7d63e344d19",
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: RC1 cell 4890, a dendrite running through the sections from 230 down to 220: one circle per section, almost on the same spot, growing to the widest on section 224 and shrinking again. (H.264 MP4)",
-      "release_tag": "media-2026-12-07n"
-    },
-    "viking-clips/varicosity-stack-of-coins-still.png": {
-      "script": "media/scripts/viking_clips/runner.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\varicosity-stack-of-coins.yaml",
-          "sha256": "85a43047c9425f4e0cfd5abe09ad55bcda45dbbdc2739a5823a0ef133450e2ba"
-        },
-        {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "b674aa0a"
-        }
-      ],
-      "output_sha256": "46c512416aafefa1ea4a8d6455c96b5806427c58d450218fdbcf26b33b2cc6c0",
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 cell 4890, a dendrite running through the sections from 230 down to 220: one circle per section, almost on the same spot, growing to the widest on section 224 and shrinking again. Last frame of the clip.",
-      "release_tag": "media-2026-12-07n"
-    },
-    "viking-clips/varicosity-stack-of-coins.vtt": {
-      "script": "media/scripts/viking_clips/runner.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\varicosity-stack-of-coins.yaml",
-          "sha256": "85a43047c9425f4e0cfd5abe09ad55bcda45dbbdc2739a5823a0ef133450e2ba"
-        },
-        {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "b674aa0a"
-        }
-      ],
-      "output_sha256": "fd8eb5ca40ff2a585eaabd53e8418d8aa7aebd857ca6922208b31ea8add211b6",
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 cell 4890, a dendrite running through the sections from 230 down to 220: one circle per section, almost on the same spot, growing to the widest on section 224 and shrinking again. Captions in WebVTT.",
-      "release_tag": "media-2026-12-07n"
-    },
-    "viking-clips/narrowing-process-zigzag.webm": {
-      "script": "media/scripts/viking_clips/runner.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\narrowing-process-zigzag.yaml",
-          "sha256": "36d5817dab8b4103837d75305db0f477b4def7687f309e1208c39d43da055180"
-        },
-        {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "b674aa0a"
-        }
-      ],
-      "output_sha256": "0b9f01b2997a4f0693dc15f13ae4842cbb71e3c82e451455e082cd4e5d203e6e",
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: RC1 cell 4890 on sections 271 and 272, where a dendrite runs along the section and narrows: the view steps from circle to circle, alternating between the two sections, and each circle is smaller than the one before. (VP9 WebM)",
-      "release_tag": "media-2026-12-07n"
-    },
-    "viking-clips/narrowing-process-zigzag.mp4": {
-      "script": "media/scripts/viking_clips/runner.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\narrowing-process-zigzag.yaml",
-          "sha256": "36d5817dab8b4103837d75305db0f477b4def7687f309e1208c39d43da055180"
-        },
-        {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "b674aa0a"
-        }
-      ],
-      "output_sha256": "d5b18fd54b40eaf1a573b1837bf46b2301acd770b29f7056f1e329e2e9098619",
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: RC1 cell 4890 on sections 271 and 272, where a dendrite runs along the section and narrows: the view steps from circle to circle, alternating between the two sections, and each circle is smaller than the one before. (H.264 MP4)",
-      "release_tag": "media-2026-12-07n"
-    },
-    "viking-clips/narrowing-process-zigzag-still.png": {
-      "script": "media/scripts/viking_clips/runner.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\narrowing-process-zigzag.yaml",
-          "sha256": "36d5817dab8b4103837d75305db0f477b4def7687f309e1208c39d43da055180"
-        },
-        {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "b674aa0a"
-        }
-      ],
-      "output_sha256": "f67ae2bf4b26591dd0bebba5a713200d80c1dbb167254fbc8b323643f9cd240c",
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 cell 4890 on sections 271 and 272, where a dendrite runs along the section and narrows: the view steps from circle to circle, alternating between the two sections, and each circle is smaller than the one before. Last frame of the clip.",
-      "release_tag": "media-2026-12-07n"
-    },
-    "viking-clips/narrowing-process-zigzag.vtt": {
-      "script": "media/scripts/viking_clips/runner.py",
-      "inputs": [
-        {
-          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\narrowing-process-zigzag.yaml",
-          "sha256": "36d5817dab8b4103837d75305db0f477b4def7687f309e1208c39d43da055180"
-        },
-        {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\b674aa0a\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "b674aa0a"
-        }
-      ],
-      "output_sha256": "6feaffb391b88ed606419f12e9c099bc4816fdeb9258afd19087028f24c13c6f",
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 cell 4890 on sections 271 and 272, where a dendrite runs along the section and narrows: the view steps from circle to circle, alternating between the two sections, and each circle is smaller than the one before. Captions in WebVTT.",
-      "release_tag": "media-2026-12-07n"
-    },
     "synapse-strata/rc1_CBb6_GAC_Aii_synapse_strata.png": {
       "script": "media/scripts/synapse_strata.py",
       "inputs": [
@@ -6362,6 +6218,78 @@
       "alt": "A strip plot. IPL depth runs down the page from 0.3 at the top to 1.0 (the GCL border, dashed line) at the bottom; a dotted line at 0.5 is marked OFF / ON. There are five columns of points, one point per AII cell, with a black bar at each column's median. Blue circles: CBb3n, median about 0.64, points from about 0.55 to 0.73 with one at 0.43; CBb4w, median about 0.63, points 0.52 to 0.72; CBb5, median about 0.76, points 0.70 to 0.83; CBb6, median about 0.83, points 0.74 to 0.93 with two near 0.6. Orange squares, other AII cells: median about 0.90, points 0.77 to 1.0. The medians step deeper from left to right except that CBb3n and CBb4w are at the same depth.",
       "output_sha256": "aa568ea294c13292de8bcd9f75b914b57d229008c395aa5044da620c90eee34c",
       "release_tag": "media-2026-12-09f"
+    },
+    "viking-clips/narrowing-process.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\narrowing-process.yaml",
+          "sha256": "abe18891f7b52b2c8d84aab1f3bc04fd07e0eadaedbc82e6860c32f3e864eff0"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e52c6cce\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "e52c6cce"
+        }
+      ],
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 sections 195 to 197 at a process of cell 410 that narrows quickly along the section, from about 0.8 um wide to about 0.2 um in about 3 um. On every section one outline covers the whole profile, wide end and thin end together, and each outline is linked to the one on the next section. (VP9 WebM)",
+      "output_sha256": "7eed8b8e26e1a45040e0756bf34fc93cab9823cbeec4c8995cfc2ec349ccb9c0",
+      "release_tag": "media-2026-12-09g"
+    },
+    "viking-clips/narrowing-process.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\narrowing-process.yaml",
+          "sha256": "abe18891f7b52b2c8d84aab1f3bc04fd07e0eadaedbc82e6860c32f3e864eff0"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e52c6cce\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "e52c6cce"
+        }
+      ],
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 sections 195 to 197 at a process of cell 410 that narrows quickly along the section, from about 0.8 um wide to about 0.2 um in about 3 um. On every section one outline covers the whole profile, wide end and thin end together, and each outline is linked to the one on the next section. (H.264 MP4)",
+      "output_sha256": "a58fc5e9d43dd46b9667ab42438ad732b49370c9a26016b600fd98be45f25b6e",
+      "release_tag": "media-2026-12-09g"
+    },
+    "viking-clips/narrowing-process-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\narrowing-process.yaml",
+          "sha256": "abe18891f7b52b2c8d84aab1f3bc04fd07e0eadaedbc82e6860c32f3e864eff0"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e52c6cce\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "e52c6cce"
+        }
+      ],
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 sections 195 to 197 at a process of cell 410 that narrows quickly along the section, from about 0.8 um wide to about 0.2 um in about 3 um. On every section one outline covers the whole profile, wide end and thin end together, and each outline is linked to the one on the next section. Last frame of the clip.",
+      "output_sha256": "ea3ec82545039a3ba025183c28e964364f2199f88e03eec6648586c27ff9b860",
+      "release_tag": "media-2026-12-09g"
+    },
+    "viking-clips/narrowing-process.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\narrowing-process.yaml",
+          "sha256": "abe18891f7b52b2c8d84aab1f3bc04fd07e0eadaedbc82e6860c32f3e864eff0"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e52c6cce\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "e52c6cce"
+        }
+      ],
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 sections 195 to 197 at a process of cell 410 that narrows quickly along the section, from about 0.8 um wide to about 0.2 um in about 3 um. On every section one outline covers the whole profile, wide end and thin end together, and each outline is linked to the one on the next section. Captions in WebVTT.",
+      "output_sha256": "7ca8ab22257e09444a3c5dc9a254cb451a562150e99d163d7bbb1e20adcb4a1d",
+      "release_tag": "media-2026-12-09g"
     }
   }
 }

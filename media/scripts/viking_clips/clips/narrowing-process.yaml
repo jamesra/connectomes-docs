@@ -1,0 +1,26 @@
+# Rapidly narrowing process of cell 410 (labelled GAC Aii) in RC1, traced with outlines only: on each of sections 195,
+# 196 and 197 the process is one profile about 3 um long that narrows from about 0.8 um wide to about 0.2 to 0.3 um,
+# and has exactly one outline round all of it: 200598 (195), 200597 (196), 200596 (197), linked in that order. No
+# other location of the cell is within 5.8 um on these sections (public OData 2026-12-07). Chosen because the taper is
+# strong on every section and every annotation of the cell here is an outline. Only upward steps (no revisit).
+name: narrowing-process
+title: A rapidly narrowing process traced with one outline per section
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+poster_frame: 100
+width: 1280
+height: 720
+alt: >-
+  RC1 sections 195 to 197 at a process of cell 410 that narrows quickly along the section, from about 0.8 um wide to
+  about 0.2 um in about 3 um. On every section one outline covers the whole profile, wide end and thin end together,
+  and each outline is linked to the one on the next section.
+steps:
+  - {op: open, location_id: 200598, ds: 2.5}
+  - {op: caption, text: "Cell 410, section 195: the process narrows quickly along the section. One outline covers all of it"}
+  - {op: hold, frames: 60}
+  - {op: caption, text: "Section 196: again one outline, wide end to thin end, linked to the one on 195"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 48}
+  - {op: caption, text: "Section 197: one outline per section, each linked to the one before"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 60}
