@@ -257,6 +257,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Mount the NAS in WSL | [Mount the NAS in WSL for the training mirror](../how-to/mount-the-nas-in-wsl-for-the-training-mirror.md) | new; from Sam2Trainer scripts/WSL/wsl-training.README |
+| Restore gallery review lists | [Restore the gallery review lists from a backup](../how-to/restore-the-gallery-review-lists-from-a-backup.md) | new |
 | CMP intensity per cell | [Export molecular (CMP) channel intensities per cell](../how-to/export-cmp-channel-intensities-per-cell.md) | new |
 | Convergence and divergence | [Measure convergence and divergence of a pathway](../how-to/measure-convergence-and-divergence-of-a-pathway.md) | new |
 | Evaluate a model before serving | [Evaluate a model and decide whether to serve it](../how-to/evaluate-a-model-and-decide-whether-to-serve-it.md) | new |

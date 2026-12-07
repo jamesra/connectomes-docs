@@ -177,7 +177,8 @@ Remove it by its exact path in WSL (`rm -r ~/sam2-training/<set>`), never `curre
 
 | Message | Cause | Fix |
 |---|---|---|
-| `missing source /mnt/y/SAM2TrainingData/TEM/<set>` | The NAS share is not mounted (NAS off or the network was not up when WSL started), or the set is not on the NAS. | `sudo mount /mnt/y`, then `ls /mnt/y/SAM2TrainingData/TEM`. |
+| `missing source /mnt/y/SAM2TrainingData/<set>` (no `/TEM`) | The NAS share is not mounted (NAS off or the network was not up when WSL started). | [Mount the NAS](mount-the-nas-in-wsl-for-the-training-mirror.md): `sudo mount /mnt/y`, then `ls /mnt/y/SAM2TrainingData/TEM`. |
+| `missing source /mnt/y/SAM2TrainingData/TEM/<set>` | The share is mounted, but the set is not on the NAS. | Check the set name with `ls /mnt/y/SAM2TrainingData/TEM`. |
 | `clone: .../<set> already exists; -clone-from builds a new version` | The set is already mirrored. | Refresh it without `-clone-from`. |
 | `missing seed version .../<set>` | The set named in `-clone-from` or `-seed-from` is not on this disk. | Name a set `du -sh ~/sam2-training/v*` lists. |
 | `layout mismatch for <volume>: source is flat, destination is nested` and `refusing to mirror` | One side still has the old `<volume>/AnnotationCrops/` layout. | Flatten the NAS set; `-force-layout` only if you mean to replace the local layout. |

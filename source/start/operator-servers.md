@@ -112,6 +112,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   which numbers decide, and the hand-off to the segmentation server.
 - [Mirror and select a training set on the WSL disk](../how-to/mirror-and-select-a-training-set-on-the-wsl-disk.md):
   check space, copy a set, move `current` safely.
+- [Mount the NAS in WSL for the training mirror](../how-to/mount-the-nas-in-wsl-for-the-training-mirror.md): the
+  read-only `/mnt/y` share the mirror copies from.
+- [Restore the gallery review lists from a backup](../how-to/restore-the-gallery-review-lists-from-a-backup.md): put
+  a volume's approve and reject lists back.
 
 ## Back up and restore data
 
