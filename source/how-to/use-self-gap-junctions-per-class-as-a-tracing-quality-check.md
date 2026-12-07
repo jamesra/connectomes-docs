@@ -3,6 +3,7 @@ page-kind: how-to
 sources:
   - "connectomes-docs:media/scripts/connectivity_matrix.py (matrix_links: SelfLinked, a gap junction linked to a gap junction on its own cell; coverage: Self gap junctions column, left out of Gap junctions Contacts)"
   - "connectomes-docs:media/scripts/gap_junction_network.py (cell_table: SelfGJ per cell)"
+  - "connectomes-docs:media/scripts/same_cell_contacts.py (draw: the figure, bottom panel per-cell GapSame %)"
   - "connectomes-docs:source/how-to/audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md (linked, not repeated)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (all Structures ID/ParentID/TypeID/Label, all StructureLinks; Structures(171) Label RodBC, Notes mark a keyhole at section 286, self gap junction 94458/94459 at section 293; Structures(172) Label CBa2, Notes doubt its lowest branch, self gap junction 84543/173752 at section 179; checked 2026-12-07)"
   - "Papers:24016532.pdf (Marc et al. 2013, Prog Retin Eye Res 37:141-162, section 3.11.4 and Fig. 18D: keyholes are formed by certain cone bipolar cells, e.g. a CBb4w terminal; AII amacrine cells never form them)"
@@ -151,7 +152,15 @@ Write down what you find in the cell's notes there, so the next check sees it.
 The labels are RC1's ([Which labels to trust](../explanation/which-labels-to-trust.md)). These were the data on
 2026-12-07; someone may have changed them since.
 
-<!-- media wanted: a dot plot of the per-cell self gap junction rate, one column per class, with the classes the papers expect to have none marked; from the step 1 table. -->
+```{figure} ../_static/figures/same-cell-contacts/rc1_same_cell_contacts.png
+:alt: Two dot plots, one above the other, one marker per RC1 cell with at least 10 halves of that kind, one column per label, each label with its own colour and marker: CBb4w blue circles, CBb4 orange squares, CBb5 green triangles, CBb3n pink diamonds, CBb3 sky-blue downward triangles, GAC Aii vermilion plus signs, CBb6 black crosses. The number of cells is under each label. A solid black bar marks the median of the cells, a dashed bar the pooled share. Top, chemical synapse halves linked to the same cell, 0 to 6 per cent: every cell sits at 0 except one CBb4 cell at 5.5 per cent, three GAC Aii cells between 0.5 and 1 per cent and one CBb6 cell at 0.5 per cent; every median is 0. Bottom, gap junction halves linked to the same cell, 0 to 35 per cent: CBb4w cells mostly between 3 and 27 per cent, with 3 of 15 at 0 with median 15; CBb4 and CBb5 medians near 6 and 7 with cells up to 34 per cent; CBb3n, CBb3, GAC Aii and CBb6 medians 0, with a minority of cells between 1 and 13 per cent.
+
+Per-cell self gap junction rate by class in RC1: the bottom panel (2026-12-07; cells with 10 or more gap junction
+halves). The keyhole-forming classes `CBb4w` and `CBb4` are high, `CBb5` about as high as `CBb4`, and `GAC Aii`
+and `CBb6` mostly at 0 with a few cells above. The top panel is the same screen for chemical synapses
+([Screen a class for same-cell chemical synapses](screen-a-class-for-same-cell-chemical-synapses.md)). Made by
+`same_cell_contacts.py --figure`.
+```
 
 ## Troubleshooting
 

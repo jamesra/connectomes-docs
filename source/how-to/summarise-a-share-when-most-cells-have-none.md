@@ -125,7 +125,8 @@ The per-cell values are drawn in the figure on
 
 To test whether two classes differ, use cells as samples: a permutation test on the mean
 ([Compare two cell classes statistically](compare-two-cell-classes-statistically.md)), and for the share with any,
-the same permutation on the 0/1 "has any" value of each cell.
+the same permutation on the 0/1 "has any" value of each cell; worked through on
+[Compare a share between two classes when most cells have none](compare-a-share-between-two-classes-when-most-cells-have-none.md).
 
 ## Other zero-inflated shares
 

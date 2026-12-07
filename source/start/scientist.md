@@ -174,6 +174,10 @@ not need to program.
   one point per cone bipolar cell, ON against OFF, to see whether linking sets a cell's share.
 - [Use self gap junctions per class as a tracing-quality check](../how-to/use-self-gap-junctions-per-class-as-a-tracing-quality-check.md):
   the self gap junction rate per class against what the papers expect; classes that should have none point to cells to audit.
+- [Compare a share between two classes when most cells have none](../how-to/compare-a-share-between-two-classes-when-most-cells-have-none.md):
+  a permutation test on "has any" plus the share among cells with any, e.g. self gap junctions in CBb4w against CBb5.
+- [Match cells on tracing extent before comparing rates between classes](../how-to/match-cells-on-tracing-extent-before-comparing-rates-between-classes.md):
+  compare classes within bands of halves, locations or cable; matching can hide or reveal a difference.
 - [Report a pooled share or a median of cells](../how-to/choose-a-pooled-share-or-a-median-of-cells.md):
   which to report for which question, and a check of how far unequal tracing per cell moves the pooled share.
 - [Screen a class for same-cell chemical synapses](../how-to/screen-a-class-for-same-cell-chemical-synapses.md): per-class

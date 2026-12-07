@@ -400,6 +400,14 @@ gap junction
 
   Also called: electrical synapse.
 
+label
+  A structure's free-text name for its class, such as `CBb6` or the broad `AC`; analyses group cells by it. Viking
+  checks neither the names nor how doubt is written; each volume has its own convention (in RC1 a trailing `?`, as
+  in `GC?`). See
+  [Record a cell's class when the class is uncertain](../how-to/record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md).
+
+  Also called: class, cell type; annotation (CATMAID).
+
 Last Editor
   A column in Viking's structure lists: the user who last saved any change to that structure or location; not who created it, and earlier
   editors are not kept. With the
@@ -515,6 +523,21 @@ zero-inflated share
 
   Also called: excess zeros; hurdle or two-part data.
 
+tracing extent
+  How much of a cell has been traced: its sites of one kind (such as gap junction halves), the locations drawn on it,
+  its cable or the sections it spans. A cell traced further has more chances to show a rare event, so classes are
+  compared at similar extent; see
+  [Match cells on tracing extent before comparing rates between classes](../how-to/match-cells-on-tracing-extent-before-comparing-rates-between-classes.md).
+
+  Also called: reconstruction completeness, tracing completeness.
+
+stratified permutation test
+  A permutation test that shuffles the group labels only within strata (bands) of another variable, such as tracing
+  extent, so every shuffled data set keeps the same balance on that variable as the real one. See
+  [Match cells on tracing extent before comparing rates between classes](../how-to/match-cells-on-tracing-extent-before-comparing-rates-between-classes.md).
+
+  Also called: restricted or blocked permutation test.
+
 linking completeness
   The share of a cell's synapse or gap junction halves that are joined by a {term}`structure link` to a partner
   half on another cell. Partner counts rise with it, so it is measured before any partner analysis. See
@@ -537,7 +560,7 @@ SWC
 
 tag
   A name and an optional value attached to a {term}`structure` or a {term}`location`, drawn as `Name: Value` (for
-  example `CLS: DONE`). Annotators use tags to say what is done or doubtful. See
+  example `Soma: 1.0`). Annotators use tags to say what is done or doubtful. See
   [Label, tag and add notes to a cell](../how-to/label-tag-and-note-a-structure.md).
 
   Also called: label or annotation (CATMAID text label); property.

@@ -142,9 +142,10 @@ at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 2. **Add one line to the cell's notes** with the cue that decided it, for example "amacrine: output synapse at
    location <number>" or "ganglion cell: axon into the NFL at location <number>". The next reader can check the
    evidence instead of trusting the label.
-3. **Not decided:** leave the class out of the label, or use your volume's label for an undecided cell, tag
-   `Questionable`, and write in the notes which cues you checked and what each showed
-   ([Unknown, Questionable or a note](use-unknown-structure-the-questionable-tag-or-a-note.md)). Never label a
+3. **Not decided:** leave the class out of the label, or use your volume's label for an undecided cell, and write
+   in the cell's notes which cues you checked and what each showed
+   ([Record a cell's class when it is uncertain](record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md)).
+   `Questionable` (Shift+Q) is a location tag: put it only on the one location that carries the doubt. Never label a
    ganglion cell on the soma alone.
 4. Trace on. The class can be settled later from the whole cell, its partners and its molecular signal
    ([Match an unlabelled cell to a class](match-an-unlabelled-cell-to-a-class.md)).

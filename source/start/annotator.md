@@ -209,6 +209,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   list chemical synapses from a cell onto itself, tell an autapse from a half on the wrong cell, a trace into a neighbour or a wrong link, and fix each.
 - [Find cells merged from two cells](../how-to/find-cells-merged-from-two-cells.md): two somata, links from a cell to
   itself, a lasting change of calibre or depth; a read-only check, then split the two.
+- [Find fragments that carry both halves of one synapse](../how-to/find-fragments-that-carry-both-halves-of-one-synapse.md):
+  small pieces holding both halves of one synapse, found by a read-only script, and Change Parent for the wrong half.
+- [Record a cell's class when the soma is outside the volume or the class is uncertain](../how-to/record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md):
+  a label that says only what you know, the doubt mark, the evidence in the notes, and how analyses treat `?` labels.
 - [Find circles larger than their membrane](../how-to/find-circles-larger-than-their-membrane.md): a read-only
   script that lists circles reaching into a neighbour, and how to fix each.
 - [Check a cell's volume positions are current before an analysis](../how-to/check-a-cells-volume-positions-are-current-before-an-analysis.md):
