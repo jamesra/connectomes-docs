@@ -158,7 +158,7 @@ returns to the location you edited last in this session and keeps it.
 | --- | --- | --- |
 | Two ribbon synapses on one spherule, a few hundred nanometres apart on one section | One curved ribbon cut twice | Follow both bars through the sections; if they join, keep one ribbon synapse and move its partners' links to it (step 3). |
 | The overlap check reports the terminal and a bipolar or horizontal cell in one profile | The terminal is drawn as a circle or outline that covers the invaginating processes | Redraw it as an outline with the processes as holes (step 2). |
-| A partner's half has the tag `Bipolar` but the presynaptic cell is a photoreceptor | **Ctrl+R** preset it | Change the tags to your volume's convention (step 3). |
+| A partner's half at a photoreceptor ribbon carries the tags `Bipolar`, `Ribbon`, `Glutamate` | **Ctrl+R** presets them on every ribbon partner | Change the tags to your volume's convention (step 3). |
 | A contact at a pedicle's base has a ribbon synapse but no ribbon on any section | A flat contact marked as a ribbon synapse | Replace it with the volume's flat-contact type, or ask (step 4). |
 | A horizontal cell process in the pocket was traced as a bipolar dendrite, or the other way round | Lateral and central processes look alike in the pocket | Follow the process out: horizontal cell processes run sideways, bipolar dendrites down (step 5). |
 | **Enter** after **F12** adds nothing | The jump cleared the location Viking continues from | Place or drag a location first, or press **Backspace**. |

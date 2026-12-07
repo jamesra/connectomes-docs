@@ -744,6 +744,11 @@ stratification
 
   Also called: stratification depth, IPL percentage (0 to 100 %).
 
+OPL
+outer plexiform layer
+  The synaptic layer between the outer nuclear layer (photoreceptor somata) and the {term}`INL`, where photoreceptors
+  contact bipolar and horizontal cells. See [Trace a photoreceptor terminal](../how-to/trace-a-photoreceptor-terminal.md).
+
 shared strata
   The {term}`IPL depth` bins where two cell classes both put at least 10 % of their IPL cable: where their processes
   run side by side and could contact each other. Not evidence of a connection. See
@@ -782,17 +787,40 @@ heterochromatin
   Tightly packed DNA in the nucleus, seen in TEM as dark clumps, often just inside the nuclear envelope. Glial nuclei
   usually have more than neuronal ones. See [Recognise a soma's nucleus and organelles](../how-to/recognise-a-somas-nucleus-and-organelles.md).
 
+horizontal cell
+  An interneuron of the outer retina, with its soma at the outer edge of the {term}`INL` and processes running
+  sideways in the {term}`OPL`. Its tips are the {term}`lateral element`s in photoreceptor terminals; in many mammals
+  one type also has a thin axon ending in an axon terminal that contacts rods. See
+  [Recognise and trace a horizontal cell](../how-to/recognise-and-trace-a-horizontal-cell.md).
+
 internode
   The stretch of a myelinated axon covered by one {term}`myelin` sheath, between two {term}`node of Ranvier`s.
+
+lateral element
+  One of the two processes either side of the ribbon in a photoreceptor terminal's invagination, usually a
+  {term}`horizontal cell` tip; the bipolar cell dendrites deeper in the pocket are the central elements. See
+  [Trace a photoreceptor terminal](../how-to/trace-a-photoreceptor-terminal.md).
+
+  Also called: lateral process.
 
 microglia
   The resident immune cells of the central nervous system: small cells with a dark nucleus and thin, branching
   processes. See [Recognise microglia](../how-to/recognise-microglia-and-trace-their-processes.md).
 
+microtubule
+  A hollow tube of protein about 25 nm across that runs along a process; in TEM a small ring across the process, or
+  a pair of thin lines along it. Many and loosely spaced in dendrites. See
+  [Tell an axon from a dendrite on a section](../how-to/tell-an-axon-from-a-dendrite-on-a-section.md).
+
 myelin
   Glial membrane wrapped many times round an axon and pressed together; a ring of tightly packed dark lines in TEM.
   Made by oligodendrocytes in the central nervous system. See
   [Trace a myelinated axon](../how-to/trace-a-myelinated-axon-and-its-nodes.md).
+
+neurofilament
+  The intermediate filament of neurons, about 10 nm across, thinner than a {term}`microtubule`; common in larger
+  axons, between their microtubules. See
+  [Tell an axon from a dendrite on a section](../how-to/tell-an-axon-from-a-dendrite-on-a-section.md).
 
 node of Ranvier
   A short gap, about 1 µm long, between two {term}`myelin` sheaths, where the axon's membrane is bare.

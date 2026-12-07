@@ -63,6 +63,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   nucleolus, chromatin, ER, Golgi and mitochondria; outline the soma and decide what to mark inside.
 - [Trace a photoreceptor terminal](../how-to/trace-a-photoreceptor-terminal.md): rod spherules and cone pedicles,
   their ribbons, and the horizontal and bipolar cell processes that enter them.
+- [Recognise and trace a horizontal cell](../how-to/recognise-and-trace-a-horizontal-cell.md): dendrites, the thin
+  axon and its axon terminal, and the lateral elements they form at photoreceptor terminals.
+- [Tell an axon from a dendrite on a section](../how-to/tell-an-axon-from-a-dendrite-on-a-section.md): microtubules,
+  ribosomes, vesicles, which side of each synapse, and width; where the rule breaks in the retina.
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows
