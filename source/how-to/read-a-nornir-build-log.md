@@ -93,8 +93,8 @@ If `NORNIR_LOG_ROOT` is not set, worker lines go to the console only, and the lo
    ```
 
    A pipeline of the chain missing from this list did not finish. A log without `-debug` has no such lines; look
-   for the pipeline's newest entry in `<volume>/StageTimings.json` instead (a pipeline that crashed or matched
-   nothing has none).
+   for the pipeline's newest entry in `<volume>/StageTimings.json` instead (a pipeline that ran no stage has none;
+   one that crashed after starting a stage still writes one, so an entry is no proof that it finished).
 
 Exit code 0 does not mean every section was built. A stage that matched nothing logs a warning and the run goes on:
 
@@ -139,8 +139,8 @@ A crash has three parts, in this order:
 2. The traceback, ending in the exception. It is on the console and logged, at `ERROR`, in the main log, the errors
    file and (with `NORNIR_LOG_ROOT`) the session log, after the line
    `ERROR - nornir_buildmanager.build - nornir-build stopped on an uncaught exception`.
-3. In the volume: the pipeline that crashed has no entry in `StageTimings.json`. `Timing.txt` still gets a line
-   for it, so it is no proof that a pipeline finished.
+3. In the volume: `StageTimings.json` and `Timing.txt` still get an entry for a pipeline that crashed after
+   starting a stage, so neither is proof that a pipeline finished.
 
 For example, an `Assemble` on a section whose `.mosaic` file was damaged (made on purpose in a scratch copy) logged
 only this:

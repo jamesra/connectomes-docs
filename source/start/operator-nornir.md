@@ -39,6 +39,11 @@ is on [Run the servers](operator-servers.md).
   the memory TEMAlign's refine needs for your largest sections.
 - [Keep import caches off an archived capture](../how-to/keep-import-caches-off-an-archived-capture.md):
   NORNIR_IMPORT_CACHE_PATH, one cache folder per capture.
+- [Re-run one stage for one section](../how-to/re-run-one-stage-for-one-section.md):
+  rebuild one section's mosaic and images with -Sections, without the whole TEMBuild.
+- [Find the slow stage of a build from its timing logs](../how-to/find-the-slow-stage-of-a-build-from-its-timing-logs.md):
+  Timing.txt and StageTimings.json, per stage and per section or pair.
+
 ## When a section is bad
 
 - [Read the mosaic report](../how-to/read-the-mosaic-report.md): decide what to fix.
