@@ -42,7 +42,7 @@ import numpy as np
 import pandas as pd
 
 from cable_distance import run as walk_cell
-from compare_cell_class import class_cells, tracing_extent
+from compare_cell_class import class_cells, label_stem, tracing_extent
 from ipl_depth import IPL, load_ipl
 from label_neurites import INPUTS, OUTPUTS, neurites, write_labelled
 
@@ -143,7 +143,7 @@ def main() -> None:
     table = table.join(tracing_extent(table.index.tolist())[["OffEdge"]]).join(cells[["Done"]])
     table = rank(table)
     args.out.mkdir(parents=True, exist_ok=True)
-    name = f"rc1_{args.label.replace(' ', '_')}_model_candidates.csv"
+    name = f"rc1_{label_stem(args.label)}_model_candidates.csv"
     table.to_csv(args.out / name)
     with pd.option_context("display.width", 240, "display.max_columns", 30, "display.max_rows", 400):
         print(f"\nCandidates (limits: cable {MIN_CABLE_SHARE:g} x the class median, LeftOut {MAX_LEFT_OUT:g} %, "

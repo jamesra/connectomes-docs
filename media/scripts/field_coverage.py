@@ -30,6 +30,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from compare_cell_class import label_stem
 from morphometrics import convex_hull, polygon_area
 
 #: Cells with less traced cable than this (µm, in the measured part) are fragments, left out.
@@ -133,7 +134,7 @@ def coverage(cells: pd.DataFrame, hulls: dict[int, np.ndarray]) -> tuple[pd.Data
 
 def load(label: str, folder: Path, min_cable: float) -> tuple[pd.DataFrame, dict[int, np.ndarray], int]:
     """The cells kept, their field outlines, and how many cells were left out as fragments."""
-    stem = folder / f"rc1_{label.replace(' ', '_')}"
+    stem = folder / f"rc1_{label_stem(label)}"
     cells = pd.read_csv(f"{stem}_morphometrics.csv", index_col="Cell")
     outlines = pd.read_csv(f"{stem}_hulls.csv")
     kept = cells[cells["Cable_um"] >= min_cable]
@@ -197,7 +198,7 @@ def main() -> None:
     if len(cells) < 3:
         parser.error(f"{len(cells)} cells with at least {args.min_cable:g} um of cable; need 3 or more")
     table, pairs, drawing = coverage(cells, hulls)
-    stem = f"rc1_{args.label.replace(' ', '_')}"
+    stem = f"rc1_{label_stem(args.label)}"
     pairs.to_csv(args.out / f"{stem}_overlap.csv", index=False)
     print(f"{len(cells)} cells kept, {left_out} left out (under {args.min_cable:g} um of cable or no field)")
     print(f"median field diameter {cells['FieldDiameter_um'].median():.1f} um; "

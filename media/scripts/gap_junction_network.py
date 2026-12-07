@@ -26,7 +26,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from compare_cell_class import tracing_extent
+from compare_cell_class import label_stem, tracing_extent
 from connectivity_matrix import GAP, matrix_links
 
 
@@ -168,7 +168,7 @@ def main() -> None:
     partners = partner_classes(edges, children, label)
     groups = components(edges, label)
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = args.out / f"rc1_{label.replace(' ', '_')}"
+    stem = args.out / f"rc1_{label_stem(label)}"
     cells.to_csv(f"{stem}_gj_cells.csv")
     edges.to_csv(f"{stem}_gj_edges.csv", index=False)
     partners.to_csv(f"{stem}_gj_partner_classes.csv")

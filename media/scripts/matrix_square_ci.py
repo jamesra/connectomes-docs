@@ -33,6 +33,7 @@ import numpy as np
 import pandas as pd
 
 from class_pair_tests import MIN_LINKS, output_shares
+from compare_cell_class import label_stem
 from connectivity_matrix import NO_LABEL, OTHER, matrix_links
 
 #: Bootstrap draws; more draws make the interval's ends more repeatable, not narrower.
@@ -187,7 +188,7 @@ def main() -> None:
         print(f"\nThe whole {args.pre} row:")
         print(table.to_string())
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = f"rc1_{args.pre.replace(' ', '_')}_row_ci"
+    stem = f"rc1_{label_stem(args.pre)}_row_ci"
     table.to_csv(args.out / f"{stem}.csv")
     print(f"wrote {args.out / f'{stem}.csv'}")
     if args.figure:

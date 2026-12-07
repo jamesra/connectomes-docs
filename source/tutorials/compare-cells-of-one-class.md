@@ -187,7 +187,8 @@ table.to_csv(f"rc1_{label}_compare.csv")
 
 ## Try another class
 
-Run the whole comparison for any label from a terminal; it writes `rc1_<label>_compare.csv`:
+Run the whole comparison for any label from a terminal; it writes `rc1_<label>_compare.csv`, with spaces in the label
+written as `_` (here `rc1_GAC_Aii_compare.csv`):
 
 % check: run
 ```console

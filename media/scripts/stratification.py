@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import class_cells, get_all
+from compare_cell_class import class_cells, get_all, label_stem
 from ipl_depth import IPL, load_ipl
 from synapse_density import TRIM_UM, CellSkeleton, load_skeleton
 
@@ -194,7 +194,7 @@ def main() -> None:
         groups[f"cell {cell}"] = [cell]
     profiles, cells = run(groups)
     classes = class_profiles(profiles, cells, MIN_IPL_CABLE_UM)
-    name = "rc1_" + "_".join([label.replace(" ", "_") for label in args.label] + [f"cell{c}" for c in args.cell])
+    name = "rc1_" + "_".join([label_stem(label) for label in args.label] + [f"cell{c}" for c in args.cell])
     args.out.mkdir(parents=True, exist_ok=True)
     profiles.to_csv(args.out / f"{name}_strata.csv", index=False)
     cells.to_csv(args.out / f"{name}_strata_cells.csv")

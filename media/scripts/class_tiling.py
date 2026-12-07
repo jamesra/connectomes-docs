@@ -34,6 +34,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from compare_cell_class import label_stem
 from edge_effects import distance_inside, nm_per_px, volume_edge
 from morphometrics import polygon_area
 from mosaic_regularity import MIN_SOMA_UM, random_inside, regularity, somata
@@ -220,8 +221,7 @@ def main() -> None:
         print("\n".join(lines))
         tables.append(table)
         indices.append(index)
-    stem = f"rc1_{args.a}" + (f"_vs_{args.b}" if args.b else "")
-    stem = stem.replace(" ", "_")
+    stem = f"rc1_{label_stem(args.a)}" + (f"_vs_{label_stem(args.b)}" if args.b else "")
     if args.b:
         a, b = (t[["X_um", "Y_um"]].to_numpy(float) for t in tables)
         union = regularity(np.vstack([a, b]), edge)[0]

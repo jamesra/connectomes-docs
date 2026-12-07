@@ -36,6 +36,7 @@ import numpy as np
 import pandas as pd
 
 from class_pair_tests import ALPHA, benjamini_hochberg
+from compare_cell_class import label_stem
 from connectivity_matrix import matrix_links
 from partner_outliers import MIN_LINKS, partner_profiles
 
@@ -194,7 +195,7 @@ def main() -> None:
         print(f"\nPartners, largest difference first (A = {a}, B = {b}):")
         print(partners.head(12).to_string())
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = f"rc1_{a}_vs_{b}".replace(" ", "_")
+    stem = f"rc1_{label_stem(a)}_vs_{label_stem(b)}"
     cells.to_csv(args.out / f"{stem}_cells.csv", index=False)
     partners.to_csv(args.out / f"{stem}_partners.csv")
     print(f"wrote {args.out / f'{stem}_cells.csv'} and {args.out / f'{stem}_partners.csv'}")

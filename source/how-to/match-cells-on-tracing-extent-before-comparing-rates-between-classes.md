@@ -3,8 +3,8 @@ page-kind: how-to
 sources:
   - "connectomes-docs:media/scripts/same_cell_contacts.py (GapHalves, GapSame, GapSame % per cell)"
   - "connectomes-docs:media/scripts/compare_cell_class.py (tracing_extent: Locations, MinZ, MaxZ per cell)"
-  - "connectomes-docs:media/scripts/class_stats.py (compare: medians, Cliff's delta and permutation p with cells as samples)"
-  - "connectomes-docs:media/scripts/morphometrics.py (Cable_um per cell, from volume positions; output rc1_<label>_morphometrics.csv with spaces as underscores)"
+  - "connectomes-docs:media/scripts/class_stats.py (compare: medians, Cliff's delta and permutation p with cells as samples; stratified_test: permutation within bands of extent)"
+  - "connectomes-docs:media/scripts/morphometrics.py (Cable_um per cell, from volume positions; output rc1_<label>_morphometrics.csv, the label written by label_stem: spaces as underscores)"
   - "connectomes-docs:source/explanation/statistics-across-cells-and-tracing-bias.md (why extent biases counts; linked, not repeated)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (all Structures and StructureLinks; Locations per cell and StructureSpatialCaches for GAC Aii and CBb3n cells with 10 or more gap junction halves; 2026-12-07)"
 ---
@@ -90,40 +90,31 @@ The AII cells were traced further. If the two classes' extents overlap this litt
 
 ## 3. Compare within bands of extent
 
-In the same session, paste. `stratified_test` cuts the cells into bands with equal numbers of cells (three by
-default), takes the difference between the classes in each band, averages the differences weighted by band size, and
-gets a p-value by shuffling the class labels only within each band, so every shuffled data set has the same extent
-in each class. With `strata=1` it is the ordinary, unmatched permutation test:
+`stratified_test` in `class_stats.py` cuts the cells into bands with equal numbers of cells (three by default), takes
+the difference between the classes in each band, averages the differences weighted by band size, and gets a p-value
+by shuffling the class labels only within each band, so every shuffled data set has the same extent in each class.
+With `strata=1` it is the ordinary, unmatched permutation test:
+
+% check: skip shown for reading; the same code runs from the downloaded script
+```{literalinclude} ../../media/scripts/class_stats.py
+:language: python
+:start-after: "# [stratified]"
+:end-before: "# [/stratified]"
+```
+
+In the same session, paste:
 
 % check: run
 ```python
+from class_stats import stratified_test
+
 rng = np.random.default_rng(1)
-
-def stratified_test(c, measure, extent, strata=3, n=10_000):
-    """Difference in the mean of `measure` (class A minus class B) within strata of `extent`, weighted by stratum
-    size, and a two-sided p-value from permuting the class labels within each stratum (cells as samples)."""
-    stratum = pd.qcut(c[extent], strata, labels=False, duplicates="drop").to_numpy()
-    is_a, v = (c["Class"] == a_name).to_numpy(), c[measure].to_numpy(float)
-    groups = [np.flatnonzero(stratum == s) for s in np.unique(stratum)]
-
-    def difference(labels):
-        both = [g for g in groups if labels[g].any() and (~labels[g]).any()]  # strata with both classes
-        return sum(len(g) * (v[g][labels[g]].mean() - v[g][~labels[g]].mean()) for g in both) / sum(map(len, both))
-
-    observed, hits = difference(is_a), 0
-    for _ in range(n):
-        labels = is_a.copy()
-        for g in groups:
-            labels[g] = rng.permutation(labels[g])
-        hits += abs(difference(labels)) >= abs(observed) - 1e-12
-    return observed, (hits + 1) / (n + 1)
-
 rows = []
 for measure, scale, name in (("Any", 100, "Has any"), ("GapSame %", 1, "Mean self %")):
     row = {"Measure (A - B, points)": name}
     for label, extent, strata in (("Unmatched", "GapHalves", 1), ("Matched on GapHalves", "GapHalves", 3),
                                   ("Matched on Locations", "Locations", 3)):
-        d, p = stratified_test(c, measure, extent, strata)
+        d, p = stratified_test(c, measure, extent, a_name, strata, rng)
         row[label] = f"{scale * d:.1f} (p = {p:.3f})"
     rows.append(row)
 print(pd.DataFrame(rows).set_index("Measure (A - B, points)").to_string())
@@ -190,10 +181,12 @@ and in the `python` session:
 
 % check: skip needs the morphometrics tables from the block above
 ```python
-cable = pd.concat([pd.read_csv(f"rc1_{name.replace(' ', '_')}_morphometrics.csv") for name in (a_name, b_name)])
+from compare_cell_class import label_stem
+
+cable = pd.concat([pd.read_csv(f"rc1_{label_stem(name)}_morphometrics.csv") for name in (a_name, b_name)])
 c = c.merge(cable[["Cell", "Cable_um"]], on="Cell")
 for measure, scale in (("Any", 100), ("GapSame %", 1)):
-    d, p = stratified_test(c, measure, "Cable_um")
+    d, p = stratified_test(c, measure, "Cable_um", a_name, rng=rng)
     print(f"{measure}: {scale * d:.1f} points matched on cable (p = {p:.3f}), {len(c)} cells")
 ```
 

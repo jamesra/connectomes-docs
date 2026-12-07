@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import CONTACTS, chunks, class_cells, get_all
+from compare_cell_class import CONTACTS, chunks, class_cells, get_all, label_stem
 from ipl_depth import IPL, load_ipl
 
 #: Location shapes drawn as lines (Viking's LocationType POLYLINE = 3, OPENCURVE = 5). The area of a structure drawn
@@ -136,7 +136,7 @@ def main() -> None:
     with pd.option_context("display.width", 200, "display.max_columns", 20):
         print(summary(table))
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = f"rc1_{args.label.replace(' ', '_')}"
+    stem = f"rc1_{label_stem(args.label)}"
     table.to_csv(args.out / f"{stem}_contacts.csv")
     print(f"wrote {args.out / f'{stem}_contacts.csv'}")
     if args.figure:

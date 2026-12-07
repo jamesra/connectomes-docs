@@ -37,6 +37,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from compare_cell_class import label_stem
 from field_coverage import GRID_UM, MIN_CABLE_UM, inside, intersection, load, shrink
 from morphometrics import convex_hull, polygon_area
 
@@ -207,7 +208,7 @@ def main() -> None:
         print(f"\n{len(pairs)} touching {args.a}-{args.b} pairs; median share of the smaller field "
               f"{pairs['Share of smaller %'].median() if len(pairs) else 0:.1f} %. Largest overlaps:")
         print(pairs.sort_values("Share of smaller %", ascending=False).head(10).to_string(index=False))
-    stem = f"rc1_{args.a}_x_{args.b}".replace(" ", "_")
+    stem = f"rc1_{label_stem(args.a)}_x_{label_stem(args.b)}"
     pairs.to_csv(args.out / f"{stem}_fields.csv", index=False)
     print(f"wrote {stem}_fields.csv in {args.out}")
     if args.figure:

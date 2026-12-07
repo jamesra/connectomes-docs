@@ -36,7 +36,7 @@ import pandas as pd
 import statsmodels.formula.api as smf
 from statsmodels.tools.sm_exceptions import ConvergenceWarning
 
-from compare_cell_class import percent
+from compare_cell_class import label_stem, percent
 from synapse_length_agreement import contact_lines
 
 
@@ -167,7 +167,7 @@ def main() -> None:
 
     models, crossed = class_models(contacts)
     annotators = annotator_effects(crossed, contacts)
-    stem = f"rc1_{args.a}_vs_{args.b}_{args.type.replace(' ', '_')}".replace("/", "-")
+    stem = f"rc1_{label_stem(args.a)}_vs_{label_stem(args.b)}_{label_stem(args.type)}"
     models.to_csv(args.out / f"{stem}_models.csv")
     annotators.to_csv(args.out / f"{stem}_annotators.csv")
     with pd.option_context("display.width", 200):

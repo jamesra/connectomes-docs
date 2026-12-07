@@ -35,7 +35,7 @@ import numpy as np
 import pandas as pd
 
 from cell_skeleton import volume_radius_px
-from compare_cell_class import CONTACTS, chunks, class_cells, get_all
+from compare_cell_class import CONTACTS, chunks, class_cells, get_all, label_stem
 from synapse_density import MAX_GAP_UM, CellSkeleton, load_skeleton
 
 STATUSES = ["on the cable", "on an unlinked piece", "off the cell"]
@@ -159,7 +159,7 @@ def main() -> None:
     if not args.cell and not args.label:
         parser.error("give --cell or --label")
     cells = class_cells(args.label).index.tolist() if args.label else args.cell
-    name = args.label.replace(" ", "_") if args.label else "cell" + "_".join(map(str, args.cell))
+    name = label_stem(args.label) if args.label else "cell" + "_".join(map(str, args.cell))
     table = run(cells, args.max_gap)
     with pd.option_context("display.width", 200, "display.max_rows", 200):
         print("\nContacts per cell by status:")

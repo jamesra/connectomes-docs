@@ -32,6 +32,7 @@ import numpy as np
 import pandas as pd
 
 from class_split_test import split_profiles
+from compare_cell_class import label_stem
 from connectivity_matrix import matrix_links
 from partner_outliers import MIN_LINKS, partner_profiles
 
@@ -192,7 +193,7 @@ def main() -> None:
     print(f"\nSpread of the cells around their own class's mean: {a} {spread_a:.3f}, {b} {spread_b:.3f} "
           f"(difference p = {spread_p:.4f})")
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = f"rc1_{a}_vs_{b}".replace(" ", "_")
+    stem = f"rc1_{label_stem(a)}_vs_{label_stem(b)}"
     table.to_csv(args.out / f"{stem}_profile_test.csv")
     partners.to_csv(args.out / f"{stem}_profile_partners.csv")
     print(f"wrote {args.out / f'{stem}_profile_test.csv'} and {args.out / f'{stem}_profile_partners.csv'}")

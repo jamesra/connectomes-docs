@@ -73,6 +73,32 @@ def holm(p: list[float]) -> list[float]:
     return adjusted.tolist()
 
 
+# [stratified]
+def stratified_test(cells: pd.DataFrame, measure: str, extent: str, a_name: str, strata: int = 3,
+                    rng: np.random.Generator | None = None, n: int = PERMUTATIONS) -> tuple[float, float]:
+    """Difference in the mean of ``measure`` (class ``a_name`` minus the other class in ``cells["Class"]``) within
+    bands of ``extent`` with equal numbers of cells, weighted by band size, and a two-sided p-value from permuting
+    the class labels within each band (cells as samples). ``strata=1`` is the ordinary, unmatched permutation test.
+    A band holding cells of one class only is skipped."""
+    rng = np.random.default_rng(SEED) if rng is None else rng
+    stratum = pd.qcut(cells[extent], strata, labels=False, duplicates="drop").to_numpy()
+    is_a, v = (cells["Class"] == a_name).to_numpy(), cells[measure].to_numpy(float)
+    groups = [np.flatnonzero(stratum == s) for s in np.unique(stratum)]
+
+    def difference(labels: np.ndarray) -> float:
+        both = [g for g in groups if labels[g].any() and (~labels[g]).any()]  # bands with both classes
+        return sum(len(g) * (v[g][labels[g]].mean() - v[g][~labels[g]].mean()) for g in both) / sum(map(len, both))
+
+    observed, hits = difference(is_a), 0
+    for _ in range(n):
+        labels = is_a.copy()
+        for g in groups:
+            labels[g] = rng.permutation(labels[g])
+        hits += abs(difference(labels)) >= abs(observed) - 1e-12
+    return float(observed), float((hits + 1) / (n + 1))
+# [/stratified]
+
+
 # [compare]
 def compare(a: pd.DataFrame, b: pd.DataFrame, measures: list[str], names: tuple[str, str]) -> pd.DataFrame:
     """One row per measure: cells, medians and IQRs, difference in medians and Cliff's delta with 95 % intervals,
@@ -149,7 +175,9 @@ def main() -> None:
         print(f"kept cells with at least {args.min_cable:g} um of cable: {names[0]} {len(a)} of {before[0]}, "
               f"{names[1]} {len(b)} of {before[1]}")
     table = compare(a, b, args.measure, names)
-    stem = f"rc1_{names[0]}_vs_{names[1]}_stats".replace(" ", "_")
+    from compare_cell_class import label_stem  # here, so importing compare() needs no compare_cell_class
+
+    stem = f"rc1_{label_stem(names[0])}_vs_{label_stem(names[1])}_stats"
     args.out.mkdir(parents=True, exist_ok=True)
     table.to_csv(args.out / f"{stem}.csv")
     with pd.option_context("display.width", 200, "display.max_columns", 20):

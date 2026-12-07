@@ -38,7 +38,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import class_cells, get_all
+from compare_cell_class import class_cells, get_all, label_stem
 from ipl_depth import load_ipl
 from synapse_density import MAX_GAP_UM, TRIM_UM, CellSkeleton, load_skeleton, on_skeleton, place_contacts
 
@@ -238,9 +238,10 @@ def main() -> None:
     for label in args.label:
         table, groups = run(label, tuple(args.depth_range))
         tables.append(table)
-        table.to_csv(args.out / f"rc1_{label}_ribbons.csv", index=False)
-        groups.to_csv(args.out / f"rc1_{label}_ribbon_groups.csv", index=False)
-        print(f"wrote rc1_{label}_ribbons.csv and rc1_{label}_ribbon_groups.csv", flush=True)
+        stem = f"rc1_{label_stem(label)}"
+        table.to_csv(args.out / f"{stem}_ribbons.csv", index=False)
+        groups.to_csv(args.out / f"{stem}_ribbon_groups.csv", index=False)
+        print(f"wrote {stem}_ribbons.csv and {stem}_ribbon_groups.csv", flush=True)
     if args.figure:
         draw(tables, args.out / "rc1_ribbons_per_terminal.png")
         print("wrote rc1_ribbons_per_terminal.png")

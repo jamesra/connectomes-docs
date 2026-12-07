@@ -36,7 +36,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import get_all
+from compare_cell_class import get_all, label_stem
 from connectivity_matrix import matrix_links
 
 #: Kind of half for each structure type name in RC1.
@@ -174,7 +174,7 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     tables = run(args.label)
     for label, cells in zip(args.label, tables):
-        cells.to_csv(args.out / f"rc1_{label}_linking.csv", index=False)
+        cells.to_csv(args.out / f"rc1_{label_stem(label)}_linking.csv", index=False)
     summary = per_class(pd.concat(tables))
     summary.to_csv(args.out / "rc1_linking_by_class.csv", index=False)
     with pd.option_context("display.width", 200, "display.max_columns", 20):

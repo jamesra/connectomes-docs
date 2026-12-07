@@ -41,7 +41,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import chunks, get_all
+from compare_cell_class import chunks, get_all, label_stem
 from connectivity_matrix import matrix_links
 from ribbon_partners import RIBBON, release_sites
 
@@ -278,8 +278,8 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     slots, cells, table = run(args.label, args.near)
     for label in args.label:
-        slots[label].to_csv(args.out / f"rc1_{label}_reciprocal_partners.csv", index=False)
-        cells[label].to_csv(args.out / f"rc1_{label}_reciprocal_cells.csv", index=False)
+        slots[label].to_csv(args.out / f"rc1_{label_stem(label)}_reciprocal_partners.csv", index=False)
+        cells[label].to_csv(args.out / f"rc1_{label_stem(label)}_reciprocal_cells.csv", index=False)
     table.to_csv(args.out / "rc1_reciprocal_by_class.csv", index=False)
     with pd.option_context("display.width", 200, "display.max_columns", 20):
         print(table.to_string(index=False))

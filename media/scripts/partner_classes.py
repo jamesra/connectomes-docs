@@ -20,7 +20,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from compare_cell_class import NETWORK_CHARS, chunks, class_cells, get_all
+from compare_cell_class import NETWORK_CHARS, chunks, class_cells, get_all, label_stem
 
 
 def structure_types(fetch=get_all) -> dict[int, str]:
@@ -115,9 +115,10 @@ def main() -> None:
         print(f"\nMost-linked partner labels (top {args.top} per contact and direction):")
         print(table.groupby(level=["Contact", "Direction"], group_keys=False).head(args.top))
     args.out.mkdir(parents=True, exist_ok=True)
-    links.to_csv(args.out / f"rc1_{args.label}_partner_links.csv", index=False)
-    table.to_csv(args.out / f"rc1_{args.label}_partner_classes.csv")
-    print(f"wrote rc1_{args.label}_partner_links.csv and rc1_{args.label}_partner_classes.csv in {args.out}")
+    stem = f"rc1_{label_stem(args.label)}"
+    links.to_csv(args.out / f"{stem}_partner_links.csv", index=False)
+    table.to_csv(args.out / f"{stem}_partner_classes.csv")
+    print(f"wrote {stem}_partner_links.csv and {stem}_partner_classes.csv in {args.out}")
 
 
 if __name__ == "__main__":

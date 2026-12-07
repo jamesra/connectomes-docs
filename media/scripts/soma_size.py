@@ -41,7 +41,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import chunks, class_cells, get_all
+from compare_cell_class import chunks, class_cells, get_all, label_stem
 from edge_effects import distance_inside, nm_per_px, volume_edge
 from z_truncation import MIN_SOMA_UM, volume_ends
 
@@ -193,7 +193,7 @@ def main() -> None:
         except ValueError as error:
             parser.error(str(error))
         tables.append(table)
-        stem = f"rc1_{label.replace(' ', '_')}_soma"
+        stem = f"rc1_{label_stem(label)}_soma"
         table.to_csv(args.out / f"{stem}.csv")
         table[table["Keep"]].to_csv(args.out / f"{stem}_kept.csv")
         print(f"{label}: {len(table)} cells; " + ", ".join(
@@ -202,7 +202,7 @@ def main() -> None:
             print(summary(table).to_string())
         print(f"wrote {stem}.csv and {stem}_kept.csv in {args.out}")
     if args.figure:
-        name = "_".join(label.replace(" ", "_") for label in args.label)
+        name = "_".join(label_stem(label) for label in args.label)
         path = args.out / f"rc1_{name}_soma.png"
         draw(tables, path)
         print(f"wrote {path.name}")

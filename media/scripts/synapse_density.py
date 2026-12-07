@@ -39,7 +39,7 @@ import numpy as np
 import pandas as pd
 
 from cell_skeleton import build_tree, end_mark, volume_radius_px
-from compare_cell_class import CONTACTS, ODATA, chunks, class_cells, get_all
+from compare_cell_class import CONTACTS, ODATA, chunks, class_cells, get_all, label_stem
 
 #: Contacts further than this outside the process surface (µm) are reported as off the skeleton, not counted.
 MAX_GAP_UM = 1.0
@@ -311,7 +311,7 @@ def main() -> None:
     cells = args.cell or class_cells(args.label).index.tolist()
     if not cells:
         parser.error(f"no cell is labelled {args.label!r}; labels must match exactly, including case and spaces")
-    name = f"rc1_{args.label}" if args.label else f"rc1_cell{'_'.join(map(str, args.cell))}"
+    name = f"rc1_{label_stem(args.label)}" if args.label else f"rc1_cell{'_'.join(map(str, args.cell))}"
     print(f"{len(cells)} cells from {ODATA}")
     density, contacts, depth = run(cells, args.trim, args.max_gap, args.depth, args.depth_range)
     args.out.mkdir(parents=True, exist_ok=True)

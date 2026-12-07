@@ -34,7 +34,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import CONTACTS, chunks, class_cells, get_all
+from compare_cell_class import CONTACTS, chunks, class_cells, get_all, label_stem
 from ipl_depth import IPL, load_ipl
 from partner_classes import partner_links
 from stratification import STRATUM_BIN, _bins, _weighted_quantile, overlap
@@ -190,7 +190,7 @@ def main() -> None:
         parser.error(f"no linked contact between {args.label!r} and {args.partner!r} cells")
     profiles = depth_profiles(pair, background)
     summary = group_summary(pair, profiles)
-    name = f"rc1_{args.label}_{args.partner}".replace(" ", "_")
+    name = f"rc1_{label_stem(args.label)}_{label_stem(args.partner)}"
     args.out.mkdir(parents=True, exist_ok=True)
     pair.to_csv(args.out / f"{name}_contacts.csv", index=False)
     profiles.to_csv(args.out / f"{name}_contact_depths.csv", index=False)

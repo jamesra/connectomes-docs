@@ -38,6 +38,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from compare_cell_class import label_stem
 from edge_effects import distance_inside, nm_per_px, volume_edge
 from morphometrics import polygon_area
 from mosaic_regularity import BIN_UM, MAX_UM, MIN_SOMA_UM, RING_SAMPLES_PER_UM, somata
@@ -235,7 +236,7 @@ def main() -> None:
           f"{', '.join(f'{r.From_um:g}-{r.To_um:g} um' for r in outside.itertuples()) or 'none'} "
           f"of {len(profile)} (about 1 in 20 is expected by chance)")
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = f"rc1_{args.a}_x_{args.b}".replace(" ", "_")
+    stem = f"rc1_{label_stem(args.a)}_x_{label_stem(args.b)}"
     profile.to_csv(args.out / f"{stem}_cross.csv", index=False)
     print(f"wrote {args.out / f'{stem}_cross.csv'}")
     if args.figure:

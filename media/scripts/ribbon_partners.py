@@ -38,7 +38,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import get_all
+from compare_cell_class import get_all, label_stem
 from connectivity_matrix import matrix_links
 
 RIBBON = "Ribbon Synapse"
@@ -157,9 +157,10 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     results = run(args.label)
     for label, (cells, sites) in results.items():
-        cells.to_csv(args.out / f"rc1_{label}_ribbon_partners.csv", index=False)
-        sites.to_csv(args.out / f"rc1_{label}_ribbon_sites.csv", index=False)
-        print(f"wrote rc1_{label}_ribbon_partners.csv and rc1_{label}_ribbon_sites.csv", flush=True)
+        stem = f"rc1_{label_stem(label)}"
+        cells.to_csv(args.out / f"{stem}_ribbon_partners.csv", index=False)
+        sites.to_csv(args.out / f"{stem}_ribbon_sites.csv", index=False)
+        print(f"wrote {stem}_ribbon_partners.csv and {stem}_ribbon_sites.csv", flush=True)
     if args.figure:
         draw([cells for cells, _ in results.values()], args.out / "rc1_ribbon_partners.png")
         print("wrote rc1_ribbon_partners.png")

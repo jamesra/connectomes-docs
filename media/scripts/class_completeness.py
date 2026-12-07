@@ -39,7 +39,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import chunks, get_all
+from compare_cell_class import chunks, get_all, label_stem
 from edge_effects import TOUCH_UM, distance_inside, nm_per_px, volume_edge
 from mosaic_regularity import empty_share, nearest
 from z_truncation import AREA_TYPECODES, MIN_SOMA_UM, stops, z_table
@@ -188,7 +188,7 @@ def main() -> None:
         parser.error(str(error))
     names = spellings(args.label)
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = args.out / f"rc1_{args.label.replace(' ', '_')}"
+    stem = args.out / f"rc1_{label_stem(args.label)}"
     table.to_csv(f"{stem}_completeness.csv")
     names.to_csv(f"{stem}_spellings.csv")
     print(checklist(args.label, table, numbers, names))

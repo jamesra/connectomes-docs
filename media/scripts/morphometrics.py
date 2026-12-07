@@ -38,7 +38,7 @@ import numpy as np
 import pandas as pd
 
 from cable_distance import MIN_BRANCH_UM, walk_from_soma
-from compare_cell_class import class_cells, get_all, tracing_extent
+from compare_cell_class import class_cells, get_all, label_stem, tracing_extent
 from synapse_density import TRIM_UM, CellSkeleton, load_skeleton
 
 #: Spacing of the Sholl spheres (µm).
@@ -240,7 +240,7 @@ def main() -> None:
     if not cells:
         parser.error(f"no cell is labelled {args.label!r}; labels must match exactly, including case and spaces")
     roots = {int(c): int(loc) for c, loc in (item.split(":") for item in args.root)}
-    name = f"rc1_{args.label.replace(' ', '_')}" if args.label else f"rc1_cell{'_'.join(map(str, args.cell))}"
+    name = f"rc1_{label_stem(args.label)}" if args.label else f"rc1_cell{'_'.join(map(str, args.cell))}"
     print(f"{len(cells)} cells, branch threshold {args.min_branch:g} um"
           + (f", IPL depth {args.depth_range[0]:g} to {args.depth_range[1]:g}" if args.depth_range else ""))
     table, sholls, hulls = run(cells, args.min_branch, args.depth_range, roots)

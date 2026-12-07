@@ -44,6 +44,7 @@ import pandas as pd
 from scipy import stats
 
 from annotator_mixed_model import class_models, contact_sizes
+from compare_cell_class import label_stem
 from synapse_length_agreement import contact_lines
 
 #: True differences between the classes, in per cent of length.
@@ -182,7 +183,7 @@ def main() -> None:
           "variances of log length: " + ", ".join(f"{k} {v:.4f}" for k, v in variances.items()))
     power = simulate(variances, templates)
     needed = cells_needed(power)
-    stem = f"rc1_{args.a}_vs_{args.b}_{args.type.replace(' ', '_')}".replace("/", "-")
+    stem = f"rc1_{label_stem(args.a)}_vs_{label_stem(args.b)}_{label_stem(args.type)}"
     power.to_csv(args.out / f"{stem}_power.csv", index=False)
     needed.to_csv(args.out / f"{stem}_cells_needed.csv")
     print(f"cells per class for {TARGET:.0%} power, by true difference (%):")

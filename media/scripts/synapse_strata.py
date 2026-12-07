@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import class_cells, get_all
+from compare_cell_class import class_cells, get_all, label_stem
 from ipl_depth import IPL, load_ipl
 from stratification import MIN_IPL_CABLE_UM, STRATUM_BIN, _bins, _weighted_quantile, cell_profile, overlap
 from synapse_density import MAX_GAP_UM, TRIM_UM, load_skeleton, on_skeleton, place_contacts
@@ -196,7 +196,7 @@ def main() -> None:
     ipl = load_ipl()
     cable, cells, bins, summary = run(groups, ipl)
     classes = class_profiles(cable, cells, bins, summary)
-    name = "rc1_" + "_".join(label.replace(" ", "_") for label in args.label) + "_synapse_strata"
+    name = "rc1_" + "_".join(label_stem(label) for label in args.label) + "_synapse_strata"
     args.out.mkdir(parents=True, exist_ok=True)
     bins.to_csv(args.out / f"{name}.csv", index=False)
     summary.to_csv(args.out / f"{name}_cells.csv", index=False)

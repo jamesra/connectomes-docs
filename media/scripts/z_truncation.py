@@ -43,7 +43,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from compare_cell_class import CONTACTS, chunks, class_cells, contact_counts, get_all, tracing_extent
+from compare_cell_class import CONTACTS, chunks, class_cells, contact_counts, get_all, label_stem, tracing_extent
 from ipl_depth import load_ipl
 
 #: RC1's volume description: its sections and what was imaged on each.
@@ -213,7 +213,7 @@ def main() -> None:
         parser.error(str(error))
     summary = groups(table)
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = args.out / f"rc1_{args.label.replace(' ', '_')}_z"
+    stem = args.out / f"rc1_{label_stem(args.label)}_z"
     table.to_csv(f"{stem}.csv")
     with pd.option_context("display.width", 200, "display.max_columns", 20):
         fragments = int((~(table["Soma_um"] >= MIN_SOMA_UM)).sum())

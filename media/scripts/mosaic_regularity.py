@@ -41,7 +41,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import chunks, class_cells, get_all
+from compare_cell_class import chunks, class_cells, get_all, label_stem
 from edge_effects import distance_inside, nm_per_px, volume_edge
 from morphometrics import polygon_area
 
@@ -315,7 +315,7 @@ def main() -> None:
         parser.error(str(error))
     print(report(result))
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = args.out / f"rc1_{args.label.replace(' ', '_')}"
+    stem = args.out / f"rc1_{label_stem(args.label)}"
     result["table"].to_csv(f"{stem}_mosaic.csv")
     result["drp"].to_csv(f"{stem}_drp.csv", index=False)
     result["left_out"].sort_values("NearestSoma_um", ascending=False).to_csv(f"{stem}_no_soma.csv")

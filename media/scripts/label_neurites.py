@@ -40,7 +40,7 @@ import pandas as pd
 
 from cable_distance import run as walk_cell
 from cell_skeleton import SWC_SOMA, SWC_UNDEFINED, cell_skeleton
-from compare_cell_class import class_cells
+from compare_cell_class import class_cells, label_stem
 from ipl_depth import IPL, load_ipl
 
 #: SWC types written (the SWC specification's numbers).
@@ -162,7 +162,7 @@ def main() -> None:
             continue
         write_labelled(cell, owner, table, args.out)
         tables.append(table)
-    name = f"rc1_{args.label.replace(' ', '_')}" if args.label else f"rc1_cell{'_'.join(map(str, args.cell))}"
+    name = f"rc1_{label_stem(args.label)}" if args.label else f"rc1_cell{'_'.join(map(str, args.cell))}"
     result = pd.concat(tables, ignore_index=True) if tables else pd.DataFrame()
     result.to_csv(args.out / f"{name}_neurites.csv", index=False)
     with pd.option_context("display.width", 220, "display.max_columns", 20, "display.max_rows", 400,

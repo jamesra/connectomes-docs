@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import class_cells
+from compare_cell_class import class_cells, label_stem
 from stratification import MIN_IPL_CABLE_UM, STRATUM_BIN, run
 
 #: Random relabellings; the smallest possible p-value is 1 / (PERMUTATIONS + 1).
@@ -162,7 +162,7 @@ def main() -> None:
         print(bins.sort_values("Part", ascending=False).head(6).to_string())
     print(f"\nSpread of the cells around their own class's mean: {a} {spread_a:.3f}, {b} {spread_b:.3f}")
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = f"rc1_{a}_vs_{b}".replace(" ", "_")
+    stem = f"rc1_{label_stem(a)}_vs_{label_stem(b)}"
     table.to_csv(args.out / f"{stem}_strata_test.csv")
     bins.to_csv(args.out / f"{stem}_strata_bins.csv")
     columns = ["Class", "IPLCable_um", "Centroid", "P10", "P90", "Peak", "FarFromMarkers %"]
