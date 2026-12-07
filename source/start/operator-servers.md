@@ -103,6 +103,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   from a login message or a refused token to the log line and the fix.
 - [Find and read Identity's log files](../how-to/find-and-read-identitys-log-files.md): where the issuer, WebApi and
   management site log, how long the logs are kept, read-only.
+- [Add or change a web application's redirect URIs in Identity](../how-to/add-or-change-a-web-applications-redirect-uris-in-identity.md):
+  let a gallery, the review site or SBFSEM-tools send people back to a new address.
+- [Rotate Identity's data-protection keys](../how-to/rotate-identitys-data-protection-keys.md): check the key ring,
+  what rotates by itself, replace it after a leak, and what people see.
 
 ## Segmentation and section correction
 

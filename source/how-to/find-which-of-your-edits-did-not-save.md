@@ -72,7 +72,9 @@ Viking keeps no annotations on disk, so the server's record is the truth. Open i
 `RC1` for another volume and the number for yours):
 
 - A location: <https://websvc.codepharm.net/RC1/OData/Locations(5540)>. Read `Tags`, `Terminal`, `OffEdge`, and
-  `LastModified` (UTC). A deleted location answers with an empty page and the status 404.
+  `LastModified` (UTC). `LastModified` also changes when the server refreshes a location's volume position, so a
+  recent time does not prove an annotator edited it then. A deleted location answers with an empty page and the
+  status 404.
 - A structure's label, tags and notes:
   <https://websvc.codepharm.net/RC1/OData/Structures(180)?$select=ID,Label,Tags,Notes>.
 

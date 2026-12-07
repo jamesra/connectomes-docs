@@ -52,7 +52,8 @@ When in doubt, ask. A note costs nothing; an annotation deleted by mistake can't
 1. Look at the tags under the cell's number. `In Progress: <user name>` means that person is tracing it now
    ([Work alongside other annotators](work-alongside-other-annotators.md)).
 2. Right (or middle) double-click a location of the structure, **Properties**:
-   - **Locations** tab, **Last Editor** and **Modified (UTC)**: who last changed each location, and when.
+   - **Locations** tab, **Last Editor** and **Modified (UTC)**: who last changed each location, and when. A server-side
+     position refresh also changes **Modified (UTC)** without changing **Last Editor**.
    - For a child structure: the cell's **Child Structures** tab, **Last Editor** column.
 3. Read the cell's **Notes** tab: the person may already have written why it looks this way.
 

@@ -47,7 +47,7 @@ Examples are RC1 records: cell 180 (a CBb6 bipolar cell) and its ribbon synapse 
 | `Notes` | Free text from annotators. |
 | `Tags` | Named attributes as XML, for example cell 180's `<Attrib Name="CLS" Value="DONE" />`. |
 | `Confidence`, `Verified` | Annotator's certainty and review flag; the defaults are 0.5 and false. |
-| `Created`, `LastModified`, `Username` | When it was made and last changed, and who changed it last. `Username` is the last editor only, not the creator. |
+| `Created`, `LastModified`, `Username` | When it was made and last changed, and who changed it last. `Username` is the last editor only, not the creator. `LastModified` is the last change of any kind, including a server-side refresh of the volume position (on RC1, most locations show 2026-11-17 or 18 from one), so it is not the last annotator edit. |
 
 (records-locations)=
 ## Locations
