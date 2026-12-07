@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "connectomes-deploy:lib/StackLib.ps1 (Get-StackComposeBaseArgs: registry Profiles, STACK_PROFILES replaces them, `none` turns them off, -Profile adds; lines 572-577 at 782a29f)"
+  - "connectomes-deploy:lib/StackLib.ps1 (Get-StackComposeBaseArgs: registry Profiles, STACK_PROFILES replaces them, `none` turns them off, -Profile adds; names given both ways are merged once, 424cc9e)"
   - "connectomes-deploy:stack.ps1 (-Profile; Invoke-ComposeStack: up -d --remove-orphans, restart = up -d --force-recreate --remove-orphans, down; console logs saved before restart, rebuild and down; -Root and -Target refused together since 782a29f)"
   - "connectomes-deploy:docs/conventions.md (STACK_PROFILES is opt-in)"
   - "Viking:deploy/stacks.psd1 (viking-annotation: Profiles = @(), the local-sql comment)"
@@ -26,7 +26,7 @@ layout root (`/srv/docker` on the web and compute hosts, `D:\Docker` on the dev 
 
 (profile-rules)=
 
-## Three rules to know first
+## Two rules to know first
 
 1. **Turning a profile off doesn't stop its containers.** With the profile off, `up`, `restart` and `down` all leave
    them running. Only `stack.ps1 <stack> down -Profile <profile>` removes them. `ps` still lists them, so a forgotten
@@ -34,9 +34,6 @@ layout root (`/srv/docker` on the web and compute hosts, `D:\Docker` on the dev 
 2. **On `viking-identity`, `viking-annotation` and `viking-corrections`, a `STACK_PROFILES` line is part of the
    service's environment.** Adding, changing or removing it makes the next `up` recreate the main service container
    too: a short break for Viking users of that service.
-3. **Don't combine a one-name `STACK_PROFILES` with `-Profile`.** `STACK_PROFILES=local-sql` plus
-   `-Profile local-sql` produces `--profile local-sqllocal-sql`: the names run together, and compose acts on no
-   profile at all (a bug in connectomes-deploy at 782a29f). With `STACK_PROFILES=none`, or no line, `-Profile` works.
 
 (profile-on)=
 
@@ -102,8 +99,7 @@ For `local-sql` the profile only adds a SQL Server. The annotation service still
    stack.ps1 <stack> down -Profile <profile> -Target <target>
    ```
 
-   The printed command ends in `--profile <profile> down`. If it reads `--profile <name><name>`, the run env still
-   names the profile (rule 3): go back to step 2.
+   The printed command ends in `--profile <profile> down`.
 4. Start the rest again:
 
    ```powershell
@@ -122,7 +118,6 @@ back the next time the profile is turned on.
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | A profile's container still runs after you turned the profile off | `up`, `restart` and `down` act only on services whose profile is on. | [Turn a profile off](#profile-off), step 3. |
-| The printed command has `--profile <name><name>` (or two names run together), and the profile's containers don't start or stop | `STACK_PROFILES` names one profile and `-Profile` was given as well (rule 3). | Drop `-Profile`, or set `STACK_PROFILES=none` and pass only `-Profile`. |
 | `up` recreated the main service container when you only changed `STACK_PROFILES` | The run env is that container's environment on `env_file:` stacks (rule 2). | Expected. Turn profiles on and off in a quiet time. |
 | A profile container stays on the old image after `pull` and `restart` | The profile was turned on once with `-Profile` and is off in the files, so `restart` skips it. | Put the profile in `STACK_PROFILES`, then `restart`; or remove it with `down -Profile <profile>`. |
 | `Bind for 0.0.0.0:1433 failed: port is already allocated` on `up` with `local-sql` | Another SQL Server, or another stack's `annotation-sql`, holds port 1433 on the host. | Set `ANNOTATION_SQL_HOST_PORT` in the run env to a free port. |
