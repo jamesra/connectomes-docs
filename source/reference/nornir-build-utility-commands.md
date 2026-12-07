@@ -34,7 +34,7 @@ with no other pipeline running on the volume. `nornir-build help <Command>` prin
 | [`ListMissingTilesets`](#listmissingtilesets) | Nothing | Find filters Viking cannot show (no {term}`tileset`). |
 | [`ExportMetadata`](#exportmetadata) | Writes one file | Snapshot all the metadata in one file. |
 | [`StosReport`](#stosreport) | Writes a web page | Page through a StosGroup's pairs in a browser. |
-| [`CalculateStosGroupWarpMetrics`](#calculatestosgroupwarpmetrics) | Writes images; adds them to the group | See how much each pair bends its section. |
+| [`CalculateStosGroupWarpMetrics`](#calculatestosgroupwarpmetrics) | Writes images; adds them to the group. In 1.7.34 a re-run without `-no-delete` deletes the group's `.stos` files. | See where each pair changes the section's shape. |
 | [`RecoverNotes`](#recovernotes) | Notes files and their entries | Bring changed capture notes into the volume. |
 | [`CleanupStos`](#cleanupstos) | Entries in `StosBrute64` | Drop brute-force pair entries whose files are gone. |
 | [`RepairStosAngles`](#repairstosangles) | `.stos` files made before 28 November 2023 | Fix the rotation sign in old rigid pairs, once. |
@@ -131,13 +131,18 @@ the volume folder. [Find bad section pairs](../how-to/find-bad-section-pairs.md)
 ## CalculateStosGroupWarpMetrics
 
 ```bash
-nornir-build CalculateStosGroupWarpMetrics "$VOL" -StosGroup Grid -Downsample 32 -StosMap FinalStosMap
+nornir-build -no-delete CalculateStosGroupWarpMetrics "$VOL" -StosGroup Grid -Downsample 32 -StosMap FinalStosMap
+```
+
+```{warning}
+In 1.7.34, running it again on a group without `-no-delete` deletes that group's `.stos` pair files. Always pass
+`-no-delete`. If pairs were lost, run `TEMAlign` again to refine them.
 ```
 
 For each pair in the map, writes two images into the group folder: `warp_<pair>.png`, a heat map of how much the
-{term}`slice-to-slice transform` turns each part of the section, and `warpHistogram_<pair>.png`. A part turned much
+{term}`slice-to-slice transform` changes the shape of each part of the section (moving or turning scores zero), and `warpHistogram_<pair>.png`. A part turned much
 more than the rest shows up as a hot spot: look there for a fold or a bad pair. `-MaxAngle 20` (degrees) uses the
-same colour scale for every pair, so pairs can be compared.
+same colour scale for every pair, so pairs can be compared. How to read the maps: [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md).
 
 ## RecoverNotes
 

@@ -3466,6 +3466,27 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "RC1 sections 291 and 292 at a process of cell 180 that runs along the section plane; its locations alternate between the two sections, linked in a zigzag. Captions in WebVTT.",
       "release_tag": "media-2026-12-07l"
+    },
+    "warp-metrics/warp-grid32-grid16.png": {
+      "script": "media/scripts/nornir_warp_metric_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1734\\volume\\TEM\\0696\\TEM\\Leveled\\Images\\016\\0696_TEM_Leveled.png",
+          "sha256": "0349282831f23dc6b07889b8a86bc8d0854e05afbe6288098a1a827083133e29"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1734\\volume\\TEM\\Grid32\\696-695_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "a886301931ca3001453dad3ec7e3ddbf43cdbc768e0344f6919b0f04951c6892"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\nornir-tutorial-1734\\volume\\TEM\\Grid16\\696-695_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "162c96235f36f0e200402a763a2fe1e7aeab963c7341aca6a1c5ffeba6ddb935"
+        }
+      ],
+      "output_sha256": "a567999a6173d448b3223473aef190f3f2b4d67332766491d0246d59bfb21faf",
+      "data": "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.34)",
+      "alt": "Two panels of the same image of section 696, a gray field of cell membranes and organelles, with a colour wash over it and the control points of the section-pair transform as small white dots. Left, labelled Grid32: a three by three grid of points and a uniformly dark purple wash, near zero degrees everywhere. Right, labelled Grid16: a four by four grid of points and a green wash over most of the section, brightest yellow-green left of centre in the lower half, at about 1.6 degrees, and bluer at the upper left edge and the right-hand corners. One colour bar for both panels runs from 0 to 2 degrees.",
+      "release_tag": "media-2026-12-07k"
     }
   }
 }

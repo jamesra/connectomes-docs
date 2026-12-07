@@ -54,6 +54,8 @@ is on [Run the servers](operator-servers.md).
   group, score, adopt.
 - [Build a trial slice-to-volume and compare it in Viking](../how-to/build-a-trial-slice-to-volume-and-compare-it-in-viking.md):
   see a trial registration through the whole stack before adopting it.
+- [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md): see where a pair bends
+  the tissue.
 - [Update volume positions](../how-to/update-volume-positions.md): after registration work.
 
 ## Rebuild an annotated volume safely
@@ -83,3 +85,5 @@ is on [Run the servers](operator-servers.md).
 - [Nornir reference](https://nornir.github.io/): pipelines, packages and settings.
 - [nornir-build utility commands](../reference/nornir-build-utility-commands.md): small list, report and repair
   commands, and what each changes.
+- [TEMImport, TEMBuild and TEMAlign step names](../reference/tem-script-step-names.md): every `-start-at` and
+  `-stop-after` name, and what each step reads and writes.

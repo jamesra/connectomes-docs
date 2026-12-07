@@ -73,7 +73,7 @@ A step is named by:
 - its 1-based number, the `k` in `Name (k/N)` on the dashboard and in the run header.
 
 Every step is still checked before anything runs, so a typo in a skipped step fails at once. Skipped steps are logged
-(`Skipping 1/16 CreateBlobFilter (start-at 2)`) and shown on the dashboard as skipped.
+(`Skipping 1/17 CreateBlobFilter (start-at 2)`) and shown on the dashboard as skipped.
 
 ## 3. Run it again after a fix
 
