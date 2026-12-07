@@ -21,6 +21,9 @@ sources:
   - Sam2Trainer:SegmentationServer/docker-compose.yml
   - Sam2Trainer:SegmentationServer/Dockerfile
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/server.py
+  - Sam2Trainer:README.md (Gallery hostnames, certificate and access)
+  - Sam2Trainer:docker/compose.cursor-dev.yaml
+  - Viking:deploy/Install-IisCertificate.ps1
 ---
 
 # Check the services each day
@@ -145,7 +148,61 @@ campus network (a phone on mobile data works):
 Then open one volume in Viking and move a few sections ([Connect to a volume](connect-to-a-volume.md)): this is
 the only check that exercises the annotation, tile and segmentation paths together.
 
-## 5. Check disk space
+## 5. Check the certificate each name serves
+
+The doctor in step 1 reads the certificate **files** on each Linux host. It does not see three copies that can
+expire on their own:
+
+- the IIS host's copy in its certificate store, which nothing renews by itself
+  ([Install and renew the IIS certificate](install-and-renew-the-iis-certificate.md));
+- the galleries' certificate, which their own renewer on the workstation keeps;
+- a renewed file that a running container never loaded.
+
+When one of them expires, Viking can't save or load annotations (IIS), segmentation stops, or reviewers can't sign
+in to the gallery. This check asks each public name for the certificate it actually presents and changes nothing.
+Run it from the dev box, or better from off the campus network. Add one line per extra segmentation model
+(`<prefix>.segmentation.<domain>:443`):
+
+% check: skip needs the live service names
+```powershell
+$names = 'websvc.<domain>:443', 'identity.codepharm.net:5001', 'identity.codepharm.net:4001',
+         'segmentation.<domain>:443', 'gallery.<domain>:443', 'tem.gallery.<domain>:443', 'sem.gallery.<domain>:443'
+foreach ($n in $names) {
+  $hostName, $port = $n -split ':'
+  try {
+    $tcp = [Net.Sockets.TcpClient]::new($hostName, [int]$port)
+    $ssl = [Net.Security.SslStream]::new($tcp.GetStream(), $false, { $true })
+    $ssl.AuthenticateAsClient($hostName)
+    $cert = [Security.Cryptography.X509Certificates.X509Certificate2]::new($ssl.RemoteCertificate)
+    '{0,-40} expires {1:yyyy-MM-dd} ({2} days)' -f $n, $cert.NotAfter, [int]($cert.NotAfter - (Get-Date)).TotalDays
+    $ssl.Dispose(); $tcp.Dispose()
+  } catch { '{0,-40} no TLS answer: {1}' -f $n, $_.Exception.Message }
+}
+```
+
+Normal: every line 30 days or more. The check is **untested** on the segmentation names (gRPC); if they print
+`no TLS answer` while Viking segments normally, check them instead with
+`openssl s_client -connect segmentation.<domain>:443 -servername segmentation.<domain> -alpn h2 </dev/null | openssl x509 -noout -enddate`.
+
+| Name under 30 days | Where it renews | First check |
+|---|---|---|
+| `websvc.<domain>` | Web host's `viking-certs`, pushed to IIS by hand | Step 1's `cert` line: if the file is newer, push it ([Install and renew the IIS certificate](install-and-renew-the-iis-certificate.md)). |
+| `identity...` | `identity-certbot-renewer` on the workstation | Its `certbot certificates` line ("The working Identity", step 2). |
+| `segmentation...` | Web host's `viking-certs`, pushed to the compute host | `stack.ps1 doctor -Target compute`: if the file is newer, the container did not reload it ([Operate the segmentation server](operate-the-segmentation-server.md)). |
+| `gallery...` | `annotation-gallery-certbot-renewer` on the workstation that runs the galleries | Below. |
+
+On the workstation that runs the galleries (read-only):
+
+% check: skip runs on the workstation that hosts the galleries
+```powershell
+docker exec annotation-gallery-certbot-renewer certbot certificates
+docker logs --tail 50 annotation-gallery-certbot-renewer
+```
+
+Normal: the `gallery...` lineage reads `VALID: <n> days` with 30 days or more. The renewer restarts `gallery-router`
+after a renewal; a newer file here than the served date above means the router did not reload.
+
+## 6. Check disk space
 
 The caches and logs grow. On each Linux host:
 
@@ -157,7 +214,7 @@ Act at about 85 % full. The segmentation caches are the largest; see
 [Operate the segmentation server](operate-the-segmentation-server.md) for what can go. `stack.ps1 prune -Target
 compute` lists old build workspaces, and `-Force` removes them.
 
-## 6. Once a week: the annotation databases' capture job
+## 7. Once a week: the annotation databases' capture job
 
 Each volume's database keeps the history of every edit with change data capture. If its SQL Server Agent job stops,
 the transaction log grows until annotators can no longer save. The database owner runs the read-only checks in

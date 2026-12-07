@@ -32,6 +32,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   deploy with its `stack.ps1` stack.
 - [Run Deploy-VikingIis.ps1 -Action ConfigureIIS safely](../how-to/run-configure-iis-safely.md): what it resets, and
   the backup first.
+- [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md): new OData, Export or
+  annotation binaries, and how to put the backup back.
 
 ## Identity, users and certificates
 

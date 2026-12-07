@@ -102,7 +102,7 @@ volume. Commit first, then deploy.
 ## Backups and rollback
 
 Before copying, the deploy copies each target folder whole to `C:\Services\_<service>-<config>-backup-<yyyyMMdd-HHmmss>`.
-To roll back, copy that folder back over the target. That restores the binaries and the server-owned files as they
+To roll back, copy that folder back over the target ([Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md)). That restores the binaries and the server-owned files as they
 were at that moment.
 
 Copying into `bin` restarts the application, so the first requests after a deploy or a rollback can fail while it

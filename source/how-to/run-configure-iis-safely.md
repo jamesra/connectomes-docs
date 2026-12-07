@@ -46,7 +46,7 @@ none of those.
 | You want to | Use instead |
 |---|---|
 | Publish a new volume | [Add a volume to the services](add-a-volume-to-the-services.md) |
-| Deploy new OData, export or annotation binaries | The `deploy-iis-services` skill in the Viking repository; background in [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md) |
+| Deploy new OData, export or annotation binaries | [Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md); background in [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md) |
 | (Re)create a volume's `Export` application | `Deploy-VikingIis.ps1 -Action Export` ([Add a volume to the services](add-a-volume-to-the-services.md), step 3) |
 | Install a renewed certificate | [Install and renew the IIS certificate](install-and-renew-the-iis-certificate.md) |
 | Put back a lost volume's pools and applications | [Back up and restore the IIS host's per-volume configuration](back-up-and-restore-the-iis-volume-configuration.md), step 4 |
