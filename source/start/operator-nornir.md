@@ -33,6 +33,10 @@ is on [Run the servers](operator-servers.md).
 
 - [Verify the raw capture against the imported tiles before archiving it](../how-to/verify-the-raw-capture-against-the-imported-tiles-before-archiving-it.md):
   tile counts per section, then an md5-checked archive copy.
+- [Verify an MRC capture against its imported tiles before archiving it](../how-to/verify-an-mrc-capture-against-its-imported-tiles-before-archiving-it.md):
+  frames, pixel size and crop from each stack's header, then an md5-checked archive copy.
+- [Choose -CrushK and -CropTo for a new microscope](../how-to/choose-crushk-and-cropto-for-a-new-microscope.md):
+  measure the noise and frame border on one stack before the first import.
 - [Size a build host's memory and concurrency](../how-to/size-a-build-hosts-memory-and-concurrency.md): peak
   memory per worker of Assemble, AssembleTiles, brute force and refine, and MAX_PYTHON_THREADS.
 - [Measure refine memory on one full-size section pair](../how-to/measure-refine-memory-on-one-full-size-section-pair.md):
