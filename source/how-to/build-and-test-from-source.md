@@ -79,6 +79,7 @@ Needs Windows and the .NET SDK named in `global.json` (10.0).
    The script builds the `AnnotationTest` database from the deploy script, refuses any other database, and saves
    the test certificates the tests pin. It never touches a real annotation database.
 
+(viking-client-net48)=
 ## Viking client (`Net4.8`)
 
 Needs Windows, the .NET SDK (9 or later) and the .NET Framework 4.8 targeting pack.

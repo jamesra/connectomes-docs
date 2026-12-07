@@ -20,6 +20,8 @@ For people who change Nornir, Viking or the servers, and for agents working in t
 7. [From a commit to a running service](../explanation/from-a-commit-to-a-running-service.md): what carries each kind
    of change to users, and what CI does.
 8. [Add or change a page on this site](../how-to/contribute-to-this-site.md): document what you changed.
+9. [Write a decision record](../how-to/write-a-decision-record.md): record why a choice was made, in the repository it
+   is about.
 
 ## Understand the systems
 
@@ -52,6 +54,10 @@ For people who change Nornir, Viking or the servers, and for agents working in t
 - [Run the WCF annotation server locally](../how-to/run-the-wcf-annotation-server-locally.md): a Debug build in
   IIS Express on the local test database.
 - [Debug the IIS services](../how-to/debug-the-iis-services.md): run and debug the export and OData services.
+- [Release a Viking client build](../how-to/release-a-viking-client-build.md): Viking Test first, then the signed
+  release.
+- [Shared C# libraries across dev and Net4.8](../explanation/shared-csharp-libraries-across-dev-and-net48.md): why
+  Geometry and VolumeModel exist twice and how fixes are ported.
 
 ## Change the Identity server
 

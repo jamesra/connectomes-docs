@@ -67,6 +67,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Train a segmentation model](../how-to/train-a-segmentation-model.md): fine-tune on a training set.
 - [Review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md): check a model's
   output.
+- [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md): pin the
+  annotation context's Registration and the export's correction group.
 
 ## Back up and restore data
 

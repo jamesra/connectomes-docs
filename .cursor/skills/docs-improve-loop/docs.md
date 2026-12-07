@@ -17,7 +17,8 @@ and synapses (scientific goal: accuracy first, then understandable and exportabl
 
 `source/reference/what-lives-where.md` is the source of truth. Umbrella folders: `source/tutorials/`,
 `source/how-to/`, `source/explanation/` (with `explanation/architecture/` for C4), `source/reference/` (site-wide
-reference only: glossary, example volumes, what-lives-where, ports), `source/decisions/`. Each folder has an
+reference only: glossary, example volumes, what-lives-where, ports). Decision records stay in each code repo's
+`decisions/` folder. Each folder has an
 `index.md` with a glob toctree.
 
 ## Sources for explanation pages

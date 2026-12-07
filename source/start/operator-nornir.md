@@ -87,6 +87,8 @@ is on [Run the servers](operator-servers.md).
 - [Lock and no-delete pipelines](../reference/nornir-locks-and-no-delete.md): protect outputs from a re-run.
 - [Adopt an old Viking-layout volume](../how-to/adopt-an-old-viking-volume.md): bring a volume made before Nornir's
   VolumeData.xml under Nornir.
+- [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md): VikingXML,
+  Identity Registration, correction set, volume positions and export, in order.
 
 ## Look it up
 

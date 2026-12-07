@@ -107,6 +107,7 @@ Real annotation databases are created and upgraded only by `Servers/SQL/Database
 If the change shows in OData, update the OData consumers in the table above and the
 [annotation records](../reference/annotation-records.md) page.
 
+(change-viking-client-code)=
 ## Change Viking client code
 
 1. Make the fix in Viking `Net4.8` (the client people run) and build and test there.
