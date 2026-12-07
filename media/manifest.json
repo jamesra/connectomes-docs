@@ -3487,6 +3487,27 @@
       "data": "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.34)",
       "alt": "Two panels of the same image of section 696, a gray field of cell membranes and organelles, with a colour wash over it and the control points of the section-pair transform as small white dots. Left, labelled Grid32: a three by three grid of points and a uniformly dark purple wash, near zero degrees everywhere. Right, labelled Grid16: a four by four grid of points and a green wash over most of the section, brightest yellow-green left of centre in the lower half, at about 1.6 degrees, and bluer at the upper left edge and the right-hand corners. One colour bar for both panels runs from 0 to 2 degrees.",
       "release_tag": "media-2026-12-07k"
+    },
+    "stratification/rc1_CBb3_CBb4_CBb5_CBb6_strata.png": {
+      "script": "media/scripts/stratification.py",
+      "inputs": [
+        {
+          "path": "rc1_CBb3_CBb4_CBb5_CBb6_strata.csv (media/scripts/stratification.py --label CBb3 --label CBb4 --label CBb5 --label CBb6, RC1 OData)",
+          "sha256": "ccde48d13c9603c49615547961cb8aa5d241c5d23403cc2a9488c867b7ae510e"
+        },
+        {
+          "path": "rc1_CBb3_CBb4_CBb5_CBb6_strata_cells.csv (same run)",
+          "sha256": "a3edfe49418ef7a1392d4c40fcde1d3b50b865fc4fb4e04c183e8549eaf99d50"
+        },
+        {
+          "path": "rc1_CBb3_CBb4_CBb5_CBb6_strata_classes.csv (same run)",
+          "sha256": "dcc04ce815f616379ce222354f52acb53b4e2917c7714bb4cc4ae72976faec2d"
+        }
+      ],
+      "output_sha256": "036d06275d70dc924e489b1f5fe14726e675451b30f161de786d907cb5359d95",
+      "data": "RC1 public OData, every cell labelled CBb3, CBb4, CBb5 and CBb6: Locations, LocationLinks; INL-IPL and IPL-GCL Boundary markers; 2026-12-06 (python stratification.py --label CBb3 --label CBb4 --label CBb5 --label CBb6 --figure)",
+      "alt": "Four panels side by side, one per RC1 ON cone bipolar class: CBb3, CBb4, CBb5 and CBb6. In each, IPL depth runs down the page from 0 (INL border, top) to 1 (GCL border, bottom), and the horizontal axis is the share of the class's IPL cable, 0 to about 0.35. A thick line gives the class mean and a pale band the middle half of the cells. All four have a thin tail near zero in the outer IPL and one peak. CBb3 peaks at about 0.6 to 0.65 and is the broadest; CBb4 peaks at about 0.6 to 0.65 and is narrower; CBb5 peaks at about 0.75 to 0.8; CBb6 peaks deepest, at about 0.8 to 0.85, and ends sharply before 0.95.",
+      "release_tag": "media-2026-12-07j"
     }
   }
 }

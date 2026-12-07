@@ -40,14 +40,15 @@ def structures(ids: set[int], select: str) -> pd.DataFrame:
 
 
 # [links]
-def partner_links(label: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+def partner_links(label: str | None = None, cells: list[int] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Every link from a child structure of the class's cells to a child of another cell, one row per link.
 
-    Returns ``(links, children)``: ``children`` is every child structure of the class's cells, with ``Linked`` true
-    when at least one link touches it.
+    Give a class ``label``, or the cell IDs themselves in ``cells``. Returns ``(links, children)``: ``children`` is
+    every child structure of the cells, with ``Linked`` true when at least one link touches it.
     """
     types = structure_types()
-    cells = class_cells(label).index.tolist()
+    if cells is None:
+        cells = class_cells(label).index.tolist()
     children = []
     for chunk in chunks(cells):
         children += get_all("Structures", {"$filter": f"ParentID in ({chunk})", "$select": "ID,ParentID,TypeID"})
@@ -66,7 +67,7 @@ def partner_links(label: str) -> tuple[pd.DataFrame, pd.DataFrame]:
                 rows.append({"Cell": children.at[ours, "ParentID"], "Child": ours,
                              "Contact": types[children.at[ours, "TypeID"]], "Direction": direction,
                              "PartnerChild": theirs})
-    links = pd.DataFrame(rows)
+    links = pd.DataFrame(rows, columns=["Cell", "Child", "Contact", "Direction", "PartnerChild"])
     partner_children = structures(set(links["PartnerChild"]), "ID,ParentID,TypeID").set_index("ID")
     links["PartnerContact"] = links["PartnerChild"].map(partner_children["TypeID"]).map(types)
     links["PartnerCell"] = links["PartnerChild"].map(partner_children["ParentID"])

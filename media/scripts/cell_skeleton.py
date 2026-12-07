@@ -169,6 +169,31 @@ def build_tree(locations: dict[int, dict[str, Any]], links: list[tuple[int, int]
 # [/tree]
 
 
+def fill_point_radii(tree: Skeleton, radius: dict[int, float]) -> int:
+    """Give each location with no drawn size (a point, radius 0) the mean radius of its nearest sized neighbours.
+
+    SWC tools (NEURON, navis) need a positive radius on every row. Works outward along the tree's links, so a run of
+    points takes the size of the process on either side. Changes ``radius`` in place; returns how many were filled.
+    """
+    neighbours: dict[int, list[int]] = {loc_id: [] for loc_id in tree.order}
+    for child, up in tree.parent.items():
+        if up is not None:
+            neighbours[child].append(up)
+            neighbours[up].append(child)
+    empty = {loc_id for loc_id in tree.order if radius[loc_id] <= 0}
+    filled = 0
+    while empty:
+        found = {loc_id: [radius[n] for n in neighbours[loc_id] if n not in empty] for loc_id in empty}
+        found = {loc_id: sizes for loc_id, sizes in found.items() if sizes}
+        if not found:
+            break  # no location of the tree has a size; check_swc reports it
+        for loc_id, sizes in found.items():
+            radius[loc_id] = sum(sizes) / len(sizes)
+        empty -= found.keys()
+        filled += len(found)
+    return filled
+
+
 def check_swc(rows: list[tuple[int, int, float, float, float, float, int]]) -> None:
     """Raise ValueError unless the rows are one valid SWC tree: rows 1..N, one root, parents earlier, radii > 0."""
     if [r[0] for r in rows] != list(range(1, len(rows) + 1)):
@@ -198,6 +223,7 @@ def cell_skeleton(cell: int, out_dir: Path, volume: str = "RC1") -> Path:
 
     radius_px = {loc_id: volume_radius_px(loc) for loc_id, loc in locations.items()}
     tree = build_tree(locations, links, radius_px)
+    sized_from_neighbours = fill_point_radii(tree, radius_px)
 
     row_of = {loc_id: n for n, loc_id in enumerate(tree.order, start=1)}
     rows = []
@@ -216,6 +242,7 @@ def cell_skeleton(cell: int, out_dir: Path, volume: str = "RC1") -> Path:
         f"Positions are VolumeX, VolumeY (volume space) x {xy_nm} nm and section number Z x {z_nm} nm (Scale()).",
         "Units: nanometres. Divide x, y, z and R by 1000 for micrometres (NEURON expects micrometres).",
         "One row per Viking location; parents are linked by location links; R is the volume-space radius.",
+        f"Points with no drawn size: {sized_from_neighbours}; each takes the mean R of its nearest sized neighbours.",
         f"Type {SWC_SOMA} marks the root, the widest location; type {SWC_UNDEFINED} is every other row "
         "(Viking does not record axon or dendrite).",
         f"Left out: {len(tree.fragments)} unlinked pieces with {left_out} locations, "

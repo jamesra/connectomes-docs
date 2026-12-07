@@ -2,7 +2,6 @@
 page-kind: how-to
 sources:
   - Viking:Documentation/source/deployment/iis_legacy_services.rst
-  - Viking:Scripts/ConfigureIIS.ps1
   - Viking:Scripts/Deploy-ExportApplication.ps1
   - Viking:deploy/Deploy-VikingIis.ps1
   - Viking:deploy/examples/example.viking-iis.run.env
@@ -133,8 +132,8 @@ The snapshot is written to `%windir%\system32\inetsrv\backup\viking-<stamp>`; co
 IIS also keeps its own history of the last 10 configuration changes in `%SystemDrive%\inetpub\history`
 (`CFGHISTORY_...`), checked every two minutes; `appcmd list backups` shows both.
 
-Take steps 2 and 3 before any IIS change: adding or retiring a volume, `Deploy-VikingIis.ps1 -Action ConfigureIIS`
-(which recreates its pools and applications), and Windows or IIS upgrades.
+Take steps 2 and 3 before any IIS change: adding or retiring a volume, deploying new binaries, and Windows or IIS
+upgrades.
 
 ## 4. Restore one volume (untested)
 
@@ -196,4 +195,4 @@ available, set the pool account's password again in IIS Manager.
 | HTTP 500 with `Could not load file or assembly` after a restore | The binding redirects in a shared `Web.config` under `C:\Services` differ from the build. | Not a per-volume setting: redeploy, as in [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md). |
 | `XScaleValue not configured in AppSettings or environment variables` (or another scale key) | The volume `web.config` lost its scale settings. | Step 4.2 from the export; see [Create and register a volume database, step 8](create-and-register-a-volume-database.md) for the values. |
 | `Connection string <name> has a null ConnectionStringSettings value` | The connection string the volume names is missing from its `web.config`. | Step 4.2. |
-| A pool starts, then stops; the System event log shows a logon failure for the pool identity | The pool's password did not survive the move to a new host. | Set the identity's password in IIS Manager (**Application Pools >** pool **> Advanced Settings > Identity**). |
+| A pool starts, then stops; the System event log shows a logon failure for the pool identity | The pool's password did not survive the move to a new host. | [Change an IIS pool account's password](change-an-iis-pool-accounts-password.md), step 5.1 (the same password; no domain change). |

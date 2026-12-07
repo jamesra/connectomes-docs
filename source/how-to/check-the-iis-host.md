@@ -170,7 +170,7 @@ No output from the first command is normal. The System (WAS) events that need ac
 | Event ID | Meaning | First step |
 |---|---|---|
 | 5002 | IIS disabled a pool after repeated crashes | The Application log events just before it say why; then start the pool. |
-| 5021, 5057 | The pool's account is not valid (password changed or expired) | Set the account's password in IIS Manager (**Application Pools >** pool **> Advanced Settings > Identity**). |
+| 5021, 5057 | The pool's account is not valid (password changed or expired) | [Change an IIS pool account's password](change-an-iis-pool-accounts-password.md), step 5.1. |
 | 5009, 5011 | A worker process ended unexpectedly | Read the Application log at the same minute. |
 | 5010 | A worker process did not answer IIS's ping | Usually a hung request; once is noise, many is a problem in the service. |
 

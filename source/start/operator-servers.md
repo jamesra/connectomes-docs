@@ -30,8 +30,6 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Patch the OS, Docker or NVIDIA driver](../how-to/patch-a-host.md): update the host under the containers.
 - [Move a workstation service to its stack](../how-to/move-a-workstation-service-to-its-stack.md): replace a legacy
   deploy with its `stack.ps1` stack.
-- [Run Deploy-VikingIis.ps1 -Action ConfigureIIS safely](../how-to/run-configure-iis-safely.md): what it resets, and
-  the backup first.
 - [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md): new OData, Export or
   annotation binaries, and how to put the backup back.
 - [Add or remove a volume's test IIS applications](../how-to/add-or-remove-a-volumes-test-iis-applications.md): run
@@ -53,6 +51,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   the move does to the key ring (under review).
 - [Install and renew the IIS certificate](../how-to/install-and-renew-the-iis-certificate.md): put each renewed
   certificate on the IIS host.
+- [Change an IIS pool account's password](../how-to/change-an-iis-pool-accounts-password.md): every pool, folder,
+  service and task on that account in one window.
 
 ## Segmentation and section correction
 
@@ -94,3 +94,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Recover the whole site after losing several hosts](../how-to/recover-the-whole-site.md): the order to bring
   everything back.
 - [Check the IIS host's health](../how-to/check-the-iis-host.md): pools, 500s, event log and disk on the IIS host.
+- [Who calls a volume's OData](../reference/who-calls-a-volumes-odata.md): find the scripts and services behind OData
+  load or 500s.

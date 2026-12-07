@@ -61,6 +61,8 @@ not need to program.
   its units, and a parser.
 - [Render a cell in 3D](../how-to/render-a-cell-in-3d.md): a true-scale figure or an interactive view of a traced
   cell.
+- [Export a class's skeletons to navis or NEURON](../how-to/export-a-class-of-skeletons-to-navis-or-neuron.md):
+  SWC in µm for every cell of a class, with root checks.
 
 ## Analyse a cell class
 
@@ -88,6 +90,10 @@ not need to program.
   and effect sizes with cells as samples.
 - [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md): overlap and
   coverage factor for one class.
+- [Measure a cell's stratification profile](../how-to/measure-a-cells-stratification-profile.md): cable by IPL
+  depth per cell, class profiles, and the depths two classes share.
+- [Match an unlabelled cell to a class](../how-to/match-an-unlabelled-cell-to-a-class.md): stratification, field and
+  partners against candidate classes; the result is a hypothesis.
 
 ## Publish
 

@@ -4,7 +4,6 @@ sources:
   - Viking:deploy/Deploy-VikingIis.ps1
   - Viking:deploy/examples/example.viking-iis.run.env
   - Viking:Scripts/Deploy-ExportApplication.ps1
-  - Viking:Scripts/ConfigureIIS.ps1
   - Viking:Documentation/source/deployment/iis_legacy_services.rst
   - "Microsoft Learn: AppCmd.exe (list app, delete app, list apppool, stop apppool, delete apppool, add backup)"
   - "Microsoft Learn: IIS log file format (W3C #Fields header, u_ex<yymmdd>.log, times in UTC)"

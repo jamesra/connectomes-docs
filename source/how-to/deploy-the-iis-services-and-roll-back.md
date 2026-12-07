@@ -258,7 +258,7 @@ Before running it:
 
 Problems with the IIS application paths the script uses were reported to its owner. After a real run, check that
 `/<volume>/Export` points at `<volume>\Export` with the pool `net9-<volume>`
-([Run ConfigureIIS safely](run-configure-iis-safely.md), step 1, lists the applications), and that the site-root
+([Check the IIS host's health](check-the-iis-host.md), step 1, lists the applications), and that the site-root
 `/Export` application (the Export Portal, pool `net9-ExportPortal`, folder `C:\inetpub\wwwroot\Export` with
 `index.html`, css and js) still serves the portal: the script's path bug acts on that application, not the volume's.
 

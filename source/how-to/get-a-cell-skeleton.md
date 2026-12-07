@@ -78,6 +78,10 @@ A circle is the largest circle that fits inside the process on that section, so 
 half-thickness, not its cross-section. The stored `Radius` field is in mosaic pixels; the volume-space radius differs
 from it by the registration's local stretch, usually a few per cent.
 
+A point annotation has no size (radius 0). The script gives each one the mean radius of its nearest neighbours that
+have a size, and the SWC header says how many radii were filled this way. Leave those rows out of any calibre
+measurement.
+
 ### Root and tree
 
 % check: skip shown for reading; the same code runs from the downloaded script

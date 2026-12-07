@@ -11,7 +11,6 @@ sources:
   - Viking:Servers/GrpcSectionCorrectionService/CorrectionRebuildRunner.cs
   - Viking:Servers/GrpcSectionCorrectionService/docker-compose.yml
   - Viking:deploy/Deploy-VikingIis.ps1
-  - Viking:Scripts/ConfigureIIS.ps1
   - Viking:Documentation/source/deployment/iis_legacy_services.rst
 ---
 
