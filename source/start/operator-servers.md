@@ -162,6 +162,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   what users see, the order, when the fix signs everyone out; with a Pebble practice run.
 - [Install the shared certificate by hand when renewal fails](../how-to/install-the-shared-certificate-by-hand-when-renewal-fails.md):
   switch viking-certs to manual first, certs manual, push, and go back to automatic renewal.
+- [Move Identity to another host](../how-to/move-identity-to-another-host.md):
+  the viking-identity stack with the same certificate, key ring, databases and client secrets; proxy switch, sign-in checks, consumer restart order, roll back.
 - [Read viking-certs' renew log](../how-to/read-viking-certs-renew-log.md): what each 12-hour check prints when it
   renews, finds nothing due or fails, the restart lines, and the cause of a failure.
 
