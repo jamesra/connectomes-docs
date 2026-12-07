@@ -104,7 +104,6 @@ Kind                        Name                                                
 ----                        ----                                                       -----
 IIS processModel            applicationPools=RC1
 IIS processModel            applicationPools=RC1Annotation
-IIS virtualDirectory        site=Default Web Site > application=/RC1/Tiles > virtualDirectory=/
 IIS anonymousAuthentication location=Default Web Site/RC1
 Scheduled task              \Viking\Nightly report                                     Ready
 ```
@@ -112,7 +111,7 @@ Scheduled task              \Viking\Nightly report                              
 | Kind | What it is | Where to set the password (step 5) |
 |---|---|---|
 | `IIS processModel` | An application pool's identity | 5.1 |
-| `IIS virtualDirectory` | A folder IIS opens as that account (**Basic Settings > Connect as**), for example tiles on a file share | 5.2 |
+| `IIS virtualDirectory` | A folder IIS opens as that account (**Basic Settings > Connect as**), for example a folder on a file share | 5.2 |
 | `IIS anonymousAuthentication` | The account anonymous visitors run as on that path | 5.2 |
 | `Service` | A Windows service that logs on as the account | 5.3 |
 | `Scheduled task` | A task set to run whether the user is logged on or not | 5.4 |

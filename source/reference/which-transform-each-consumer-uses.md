@@ -36,7 +36,7 @@ consumers name one: most take "the default", and the rule for the default differ
 | Consumer | Transform | How it is chosen |
 |---|---|---|
 | Viking 1.2.157 and later (the released client) | The default transform. On a volume built by Nornir: `SliceToVolume1`. | `DefaultStosGroup` on `<Volume>` in the VikingXML if that group loads; otherwise the first `<StosGroup>` in the file. An annotator can switch under **Volume → Transform**; the choice lasts until Viking closes ([Choose the volume transform](../how-to/choose-the-volume-transform.md)). |
-| Viking before 1.2.157; the gRPC Viking client, Jotunn and the correction builder (Viking `dev`) | Usually the first group listed. | The group whose first `.stos` finished loading first. `DefaultStosGroup` is read but not used. |
+| Viking before 1.2.157; the gRPC Viking client, Jotunn and the correction builder (Viking `dev` before `73fe4a7d`) | Usually the first group listed. | The group whose first `.stos` finished loading first. `DefaultStosGroup` is read but not used. From Viking `dev` `73fe4a7d` these follow the 1.2.157 rule above. |
 | Viking's correction shift | The {term}`correction set` of the transform ticked under **Volume → Transform**. | No set for that group, or **None**: no shift ([Section corrections for annotators](../explanation/section-corrections-for-annotators.md)). |
 
 The **Registration** field of an {term}`annotation context` in Identity does not choose Viking's transform. Viking
@@ -79,7 +79,7 @@ uses it only to match the context to the volume; the correction service reads it
   the volume report stay on `SliceToVolume1`. Positions saved before stay in the old frame until you refresh them,
   so OData mixes two frames in between.
 - **Pin the correction set** by entering the StosGroup in the context's **Registration** in Identity. Left empty,
-  the service follows the Viking `dev` rule, which does not read `DefaultStosGroup`.
+  the service follows the Viking `dev` rule, which reads `DefaultStosGroup` from `73fe4a7d`.
 - **The Morphology export's correction** should name the volume's default in `Corrections:StosGroup`. On a volume
   with sets for `grid16` and `SliceToVolume1`, an empty setting picks `grid16`.
 
