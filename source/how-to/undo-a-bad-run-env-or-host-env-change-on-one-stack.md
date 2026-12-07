@@ -72,38 +72,11 @@ Now you know which keys changed. Look at a non-secret value in the old copy with
 
 ## 2. Rehearse on a throwaway layout
 
-Check the repaired files before the live stack reads them. This touches no container: `config` only merges and
-checks.
-
-1. Copy the host's settings and the stack's folder into a scratch layout on the same host. It holds secrets: keep it
-   private and delete it at the end.
-
-   ```bash
-   mkdir -m 700 $HOME/rehearse && mkdir -p $HOME/rehearse/Run
-   cp -a /srv/docker/Run/_host /srv/docker/Run/<stack> $HOME/rehearse/Run/
-   ```
-
-2. Make the repair in `$HOME/rehearse/Run/...` (step 3 below says what).
-3. Check it against the scratch layout:
-
-   ```bash
-   stack.ps1 <stack> config -Root $HOME/rehearse
-   ```
-
-   It prints the `docker compose` line it would run, then nothing more and exit 0 when the settings merge. A
-   refusal looks like this (rehearsal of `viking-proxy` with `compose.backend.yaml` and no network key):
-
-   % check: skip sample output from a rehearsal, not a command
-   ```text
-   error while interpolating networks.backend.name: required variable VIKING_BACKEND_NETWORK is missing a value: VIKING_BACKEND_NETWORK (the shared Docker network) must be set for this overlay
-   ```
-
-   Fix it in the scratch copy and run `config` again. Run this on the host itself: `stack.ps1` refuses `-Root` together with `-Target`.
-4. Delete the scratch layout:
-
-   ```bash
-   rm -r -- "$HOME/rehearse"
-   ```
+Check the repaired files before the live stack reads them: copy the host's `Run/_host` and the stack's `Run/<stack>`
+into a private scratch layout, make the repair there (step 3 below says what), and run
+`stack.ps1 <stack> config -Root <scratch>` until it exits 0 with no warning. The procedure:
+[Rehearse a stack change on a scratch layout](rehearse-a-stack-change-on-a-scratch-layout.md#rehearse-config). It
+touches no container, and it runs on the host itself: `stack.ps1` refuses `-Root` together with `-Target`.
 
 (undo-env-put-back)=
 

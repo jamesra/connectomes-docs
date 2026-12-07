@@ -28,6 +28,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   find what changed with values hidden, rehearse with `config -Root`, put it back, `up`, check.
 - [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md):
   env file order, overlays, `compose.generated.yaml`, profiles and `STACK_PROFILES=none`.
+- [How models.json becomes compose.generated.yaml and the segmentation servers](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md):
+  the model script's files, what one row becomes, and how each row's network sets the proxy route.
 - [Turn a compose profile on or off safely](../how-to/turn-a-compose-profile-on-or-off-safely.md): `STACK_PROFILES`
   or `-Profile`, and `down -Profile` to remove a profile's containers (for example `local-sql`).
 - [Rehearse a stack change on a scratch layout](../how-to/rehearse-a-stack-change-on-a-scratch-layout.md): `config`
@@ -179,6 +181,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Route a segmentation model from a compute host to the web host's proxy](../how-to/route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md):
   the map line, copying it to the proxy, and checking it read-only.
 
+- [Run the proxy and segmentation on one host over the backend network](../how-to/run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.md):
+  `VIKING_BACKEND_NETWORK`, `compose.backend.yaml`, model rows by container name, roll back.
 ## Back up and restore data
 
 - [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.

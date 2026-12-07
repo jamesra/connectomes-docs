@@ -594,6 +594,20 @@ change data capture
   transaction log by a SQL Server Agent job. Each volume's annotation database keeps its edit history this way. See
   [Recover annotation history from change data capture](../how-to/recover-annotation-history-from-change-data-capture.md).
 
+compose overlay
+  An extra Docker Compose file merged after a stack's own compose files to vary the stack on one host, such as
+  `compose.macvlan.yaml` (an own address on the LAN) or `compose.backend.yaml` (the proxy on the network it shares
+  with the segmentation servers). `STACK_COMPOSE_OVERLAYS` in the stack's run env turns it on. See
+  [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
+
+  Also called: override file, `-f` file (Docker Compose).
+
+compose profile
+  A named group of optional services in a compose file, started only when the profile is turned on (`STACK_PROFILES`
+  or `-Profile`), such as `local-sql` in `viking-annotation`. Turning it off does not stop its containers. Not the
+  same as a cell {term}`profile`. See
+  [Turn a compose profile on or off safely](../how-to/turn-a-compose-profile-on-or-off-safely.md).
+
 correction set
 section-correction map
   For one volume and one {term}`StosGroup`, how far points still sit from the consensus of the neighbouring sections
@@ -680,6 +694,13 @@ recovery model
   creates every volume database) it is reused at once and log backups fail; in `FULL` it is kept until a log backup,
   which allows point-in-time restore. See
   [Back up the annotation transaction log and set a schedule](../how-to/back-up-the-annotation-transaction-log.md).
+
+scratch layout
+  A private throwaway folder with a copy of a host's `Run/` settings, given to `stack.ps1` with `-Root`, so a
+  settings change can be checked with `config` and `doctor` before the live stack reads it. See
+  [Rehearse a stack change on a scratch layout](../how-to/rehearse-a-stack-change-on-a-scratch-layout.md).
+
+  Also called: staging copy, dry-run configuration.
 
 service account
   The domain account the IIS {term}`application pool`s run as (their {term}`application pool identity`) where a

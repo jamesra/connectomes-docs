@@ -60,7 +60,7 @@ Measured on the test volume, center moved from 696 to 695:
 | Brute-force and grid pairs (`StosBrute64`, `Grid32`, `Grid16`) | Only the pairs between the old and the new center, which now point the other way (one new pair, `696-695`, on the test). The rest are reused. |
 | `FinalStosMap`, `SliceToVolume` map | Rebuilt toward the new center. |
 | Slice-to-volume transforms (`SliceToVolume1`, `SliceToVolumeLinear1`) | **All**, written under new names (`694-695_...` instead of `694-696_...`); the old center now has one. The old files stay in the folder but are no longer in the VikingXML. |
-| `ChannelToVolume` mosaics and the `Registered` images | All. |
+| `ChannelToVolume` mosaics and the `Registered` images | All except the new center's: in 1.7.36 it keeps the mosaic from the old frame ({ref}`known problem <center-channeltovolume-stays-in-the-other-frame>`). |
 | `SliceToVolume.VikingXML`, `Grid32.VikingXML` | Rewritten. |
 
 The run from `AssembleStosOverlays` on took 52 s on the test volume; on a real volume most of the time is the

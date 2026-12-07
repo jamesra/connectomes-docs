@@ -32,6 +32,8 @@ is on [Run the servers](operator-servers.md).
 - [Read the mosaic report](../how-to/read-the-mosaic-report.md): decide what to fix.
 - [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md): keep bad sections out of
   the chain.
+- [Find damaged sections from the difference-image means](../how-to/find-damaged-sections-from-the-difference-image-means.md):
+  rank every pair before marking.
 - [Change the contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md): for a few sections.
 - [Compute code histograms for older crushed volumes](../how-to/compute-code-histograms-for-older-crushed-volumes.md):
   add the histogram and display range to volumes imported before Nornir kept them.
@@ -87,6 +89,8 @@ is on [Run the servers](operator-servers.md).
   the edit.
 - [Choose or change the center section](../how-to/choose-or-change-the-center-section.md): what moving it does to
   every transform, and to an annotated volume.
+- [Move the center section back](../how-to/move-the-center-section-back.md): what is reused, what goes stale, and
+  the center's own volume images.
 - [Register across a damaged section with -NumAdjacentSections 2](../how-to/register-across-a-damaged-section-with-numadjacentsections-2.md):
   let Nornir pick the neighbour or the section beyond it.
 - [Try registration settings side by side](../how-to/try-registration-settings-side-by-side.md): refine into a trial
