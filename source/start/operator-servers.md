@@ -232,6 +232,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   unlock in the right order, bring the pools back.
 - [Find the log line behind a reported failure](../how-to/find-the-log-line-behind-a-failure.md): from a user's
   error to the server log line.
+- [Read the gRPC annotation service's log for one user report](../how-to/read-the-grpc-annotation-services-log-for-one-user-report.md):
+  match a VikingAU or gRPC client failure to its status line; refused edit, rejected token or server fault.
+- [Read the IIS W3C log for one OData or Export request](../how-to/read-the-iis-w3c-log-for-one-odata-or-export-request.md):
+  find one request by UTC time and path, read status.substatus, win32 status and time-taken.
 - [Capacity of the services](../reference/capacity-of-the-services.md): GPU memory per model, database growth, log
   growth.
 - [Size a new compute host](../how-to/size-a-new-compute-host.md): GPU, memory and disk for models, Nornir and

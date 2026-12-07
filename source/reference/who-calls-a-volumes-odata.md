@@ -41,7 +41,7 @@ requests are the lines whose `cs-uri-stem` starts `/<volume>/OData`.
 | `sc-status`, `sc-substatus` | HTTP status | `200` answered, `500` the query failed. |
 | `time-taken` | Milliseconds to answer | Which callers load the server. |
 
-These are IIS's default fields. `cs-bytes` and `sc-bytes` are logged only if someone turned them on.
+These are IIS's default fields. `cs-bytes` and `sc-bytes` are on by default from the February 2026 Windows update (Windows 11, Windows Server 2019 and later); on an older host they are logged only if someone turned them on.
 
 ## Why `c-ip` rarely names the caller
 
