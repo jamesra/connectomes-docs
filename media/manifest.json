@@ -6320,6 +6320,48 @@
       "alt": "RC1 sections 188 to 191 at a process of cell 410 that runs along the section plane, so each section shows it as a long, narrow profile. On every section one purple outline covers the whole profile, and each outline is linked to the one on the next section. Captions in WebVTT.",
       "output_sha256": "86fec87de0ed7069204d15e7f16f3eb58c5fbaa257ee1216b602434ab14b1792",
       "release_tag": "media-2026-12-09e"
+    },
+    "aii-coupling-extent/rc1_aii_coupling_extent.png": {
+      "script": "media/scripts/aii_coupling_extent_figure.py",
+      "inputs": [
+        {
+          "path": "rc1_GAC_Aii_gj_density.csv (media/scripts/gap_junction_density.py, RC1 OData)",
+          "sha256": "24dc9c5c99fc27ba6f7d898eaf296a65a07439263bf1ee6b87dba9cc6d4ea3df"
+        }
+      ],
+      "data": "RC1 public OData, every cell labelled GAC Aii: Locations, LocationLinks, child structures and their Locations; all Structures and StructureLinks; 2026-12-07; cells with 100 um of cable or more, self gap junctions left out (python gap_junction_density.py --label \"GAC Aii\" --partner \"GAC Aii\"; python aii_coupling_extent_figure.py --table rc1_GAC_Aii_gj_density.csv --figure)",
+      "alt": "A scatter plot. The horizontal axis is the number of locations on each AII cell, on a log scale from about 100 to 5000; the vertical axis is gap junctions per 100 \u00b5m of cable, 0 to 14. Each cell appears twice: a blue circle for every gap junction and an orange square for gap junctions linked to another AII cell. A solid blue line with a pale blue band rises from about 0 at 120 locations to about 11 at 5000. A dashed orange line with a pale orange band rises from 0 at about 300 locations to about 5 at 5000. Many orange squares sit at 0 below 1000 locations; the points scatter widely around both lines.",
+      "output_sha256": "7534d0561ac02d0a5fbf91ba940fec106f0fd079c54b9f15caa71f13fee2ad33",
+      "release_tag": "media-2026-12-09f"
+    },
+    "aii-gj-depths/rc1_aii_gj_depths.png": {
+      "script": "media/scripts/aii_gap_junction_depths.py",
+      "inputs": [
+        {
+          "path": "rc1_GAC_Aii_CBb3n_contacts.csv (media/scripts/class_contacts.py, RC1 OData)",
+          "sha256": "8eaaf1675adbf47159ce32fc3730ce91bed6331c3a6523a5b42fc0fd28cc50ac"
+        },
+        {
+          "path": "rc1_GAC_Aii_CBb4w_contacts.csv (media/scripts/class_contacts.py, RC1 OData)",
+          "sha256": "9700337ba0c1ec950f4a6f9fdbd6c51bc3a1d7f61ae9cdbf8514a3836e66e42c"
+        },
+        {
+          "path": "rc1_GAC_Aii_CBb5_contacts.csv (media/scripts/class_contacts.py, RC1 OData)",
+          "sha256": "1e861835044798c33d80c105dc3506a21f29e8cce2c22b5f33b0d9de1aadba16"
+        },
+        {
+          "path": "rc1_GAC_Aii_CBb6_contacts.csv (media/scripts/class_contacts.py, RC1 OData)",
+          "sha256": "b7e6c7baf5b54073e1b819997483a1a4eadf2d2a945991e5b6bd7007e5d89d3a"
+        },
+        {
+          "path": "rc1_GAC_Aii_GAC_Aii_contacts.csv (media/scripts/class_contacts.py, RC1 OData)",
+          "sha256": "67340dd241faf441f917367fd79d7485878e930fb7d87b8258e8b5bdb914be9b"
+        }
+      ],
+      "data": "RC1 public OData, Scale(), INL-IPL and IPL-GCL Boundary markers, every cell labelled GAC Aii, CBb3n, CBb4w, CBb5 and CBb6 with child Structures, Locations and NetworkLinks, 2026-12-07 (python aii_gap_junction_depths.py --partner CBb3n --partner CBb4w --partner CBb5 --partner CBb6 --partner \"GAC Aii\" --pair CBb3n CBb6 --figure)",
+      "alt": "A strip plot. IPL depth runs down the page from 0.3 at the top to 1.0 (the GCL border, dashed line) at the bottom; a dotted line at 0.5 is marked OFF / ON. There are five columns of points, one point per AII cell, with a black bar at each column's median. Blue circles: CBb3n, median about 0.64, points from about 0.55 to 0.73 with one at 0.43; CBb4w, median about 0.63, points 0.52 to 0.72; CBb5, median about 0.76, points 0.70 to 0.83; CBb6, median about 0.83, points 0.74 to 0.93 with two near 0.6. Orange squares, other AII cells: median about 0.90, points 0.77 to 1.0. The medians step deeper from left to right except that CBb3n and CBb4w are at the same depth.",
+      "output_sha256": "aa568ea294c13292de8bcd9f75b914b57d229008c395aa5044da620c90eee34c",
+      "release_tag": "media-2026-12-09f"
     }
   }
 }

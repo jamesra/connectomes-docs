@@ -91,6 +91,8 @@ not need to program.
   their coupled ON cone bipolar cells, with how much is linked.
 - [Find where two classes contact each other in the IPL](../how-to/find-where-two-classes-contact-each-other-in-the-ipl.md):
   depth of the linked synapses and gap junctions between two classes, by direction.
+- [Find where along the IPL depth AII–cone bipolar gap junctions sit](../how-to/find-where-along-the-ipl-depth-aii-cone-bipolar-gap-junctions-sit.md):
+  depth of each AII cell's gap junctions with each ON cone bipolar class and with other AII cells, compared within each AII cell.
 - [Measure convergence and divergence of a pathway](../how-to/measure-convergence-and-divergence-of-a-pathway.md):
   how many cells of one class feed one cell of another, and the reverse, with linking-bias controls.
 - [Measure linking completeness per class before a partner analysis](../how-to/measure-linking-completeness-per-class-before-a-partner-analysis.md):
@@ -151,6 +153,8 @@ not need to program.
   coupling read from both classes, cells as samples, false discovery rate controlled.
 - [Compute gap-junction coupling density per µm of cable](../how-to/compute-gap-junction-coupling-density-per-um-of-cable-matched-on-extent.md):
   gap junctions and AII coupling per µm for CBb5 and CBb6, self gap junctions left out, matched on tracing extent.
+- [Plot AII coupling density against tracing extent, per cell](../how-to/plot-aii-coupling-density-against-tracing-extent-per-cell.md):
+  one point per AII cell with a fitted trend and its 95 % band; compare cells by their distance from the trend, not by raw density.
 - [Check the gap-junction coupling matrix with doubtful cells counted](../how-to/check-the-gap-junction-coupling-matrix-with-doubtful-cells-counted.md):
   both runs from one snapshot; robust at the default 5-link rule, not when the rule is lowered.
 - [Find cells whose partners differ from their class](../how-to/find-cells-whose-partners-differ-from-their-class.md):
