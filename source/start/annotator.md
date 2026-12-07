@@ -94,6 +94,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   the vesicle cluster, the smooth-ER sac under the membrane and the sections on either side, and what to record when your volume has no type.
 - [Recognise a ganglion cell dendrite among amacrine processes](../how-to/recognise-a-ganglion-cell-dendrite-among-amacrine-processes.md):
   postsynaptic only, no vesicle clouds, width, and following it to the soma, before you link it to a cell.
+- [Recognise a keyhole and trace the process through it](../how-to/recognise-a-keyhole-and-trace-the-process-through-it.md):
+  a bipolar terminal's loop closed by a gap junction with itself round a thin amacrine process; link the self-contact and carry the process through.
+- [Tell a bipolar cell's ribbonless synapse from a ribbon synapse whose ribbon was missed](../how-to/tell-a-bipolar-cells-ribbonless-synapse-from-a-ribbon-synapse-whose-ribbon-was-missed.md):
+  a ribbon on adjacent sections, the size of the postsynaptic density across sections, and what to record.
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows

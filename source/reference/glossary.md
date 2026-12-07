@@ -492,6 +492,13 @@ structure link
 
   Also called: connector link (CATMAID: presynaptic_to, postsynaptic_to); synaptic edge or connection.
 
+fragment
+  A piece of a cell traced as its own Cell structure and not yet joined to the rest: often the process across from
+  a synapse, drawn just far enough to hold its postsynaptic half. Counted as a cell by every partner analysis until
+  it is merged. See [Check whether unlabelled partners are fragments](../how-to/check-whether-unlabelled-partners-are-fragments.md).
+
+  Also called: orphan, stub, partial reconstruction.
+
 linking completeness
   The share of a cell's synapse or gap junction halves that are joined by a {term}`structure link` to a partner
   half on another cell. Partner counts rise with it, so it is measured before any partner analysis. See
@@ -855,6 +862,13 @@ bipolar cell
   bipolar cells are ON or OFF by the depth of their terminal. See
   [Recognise and trace a bipolar cell to its axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md).
 
+bipolar cell conventional synapse
+  A chemical synapse from a {term}`bipolar cell` with vesicles docked at the membrane but no {term}`synaptic ribbon`,
+  facing a large {term}`postsynaptic density`; reported from cone bipolar cells. See
+  [Tell a bipolar cell's ribbonless synapse from a ribbon synapse whose ribbon was missed](../how-to/tell-a-bipolar-cells-ribbonless-synapse-from-a-ribbon-synapse-whose-ribbon-was-missed.md).
+
+  Also called: BC conventional synapse; BCC; ribbonless bipolar cell synapse.
+
 central element
   A process deep in a photoreceptor terminal's invagination, below the ribbon and between the two
   {term}`lateral element`s; usually a rod or ON cone bipolar cell dendrite. See
@@ -919,6 +933,11 @@ horizontal cell
 
 internode
   The stretch of a myelinated axon covered by one {term}`myelin` sheath, between two {term}`node of Ranvier`s.
+
+keyhole
+  A loop of a cone {term}`bipolar cell` terminal closed by a gap junction with itself, round a fine
+  {term}`amacrine cell` process that runs through it. See
+  [Recognise a keyhole and trace the process through it](../how-to/recognise-a-keyhole-and-trace-the-process-through-it.md).
 
 lateral element
   One of the two processes either side of the ribbon in a photoreceptor terminal's invagination, usually a
@@ -996,6 +1015,10 @@ reciprocal synapse
 release site
   One ribbon's active zone. It may be drawn as more than one presynaptic half; each analysis page says how it merges
   them ([Count ribbon synapse partners](../how-to/count-ribbon-synapse-partners-dyads-and-triads-per-class.md)).
+
+self gap junction
+  A gap junction between two branches of the same cell. Both halves have the same parent; a coupling analysis counts
+  them apart from links between cells. See [Recognise a keyhole and trace the process through it](../how-to/recognise-a-keyhole-and-trace-the-process-through-it.md).
 
 spherule
   The small, round synaptic terminal of a rod photoreceptor, with one invagination holding its ribbon and partner

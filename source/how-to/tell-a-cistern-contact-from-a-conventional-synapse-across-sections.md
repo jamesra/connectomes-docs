@@ -55,7 +55,7 @@ Three look-alikes:
   ([Fisher and Goldman 1975](https://doi.org/10.1007/BF00219939) called them {term}`subsurface cistern`s). It is a contact
   only where the other cell shows a density opposite it, across an even cleft.
 - **Several stacked sacs capped by rough ER** (with ribosomes) opposite a density: what Marc et al. (2013) call an
-  RER contact. Not every volume has a type for it; see step 3.
+  RER contact. Follow your volume's type notes; RC1 used Cistern Pre for RER contacts. See step 3.
 - **A conventional synapse cut at the edge of its active zone.** On the first or last section of the synapse the
   cleft and the density show but the vesicle cluster is thin or missing, and a sac of ER nearby can pass for a
   cistern. The neighbouring sections show the cluster.
@@ -92,8 +92,9 @@ Three look-alikes:
 
 1. **Find your volume's types.** Press **F7** and read the type notes, or ask whoever leads the annotation of the
    volume. A volume may have one type for a cistern contact, a pair of types (a sending half and a receiving half), or
-   none. If it has none, or none for an RER contact, record the contact as Unknown (**U** in many volumes) with a
-   note that names what you saw, rather than giving it a synapse type
+   none. For an RER contact, follow your volume's type notes; RC1 used Cistern Pre for RER contacts. If the volume
+   has no type for the contact, record it as Unknown (**U** in many volumes) with a note that names what you saw,
+   rather than giving it a synapse type
    ([Unknown, Questionable or a note](use-unknown-structure-the-questionable-tag-or-a-note.md)).
 2. **Place the halves on every section** where the contact shows, the sending half along the membrane over the sac,
    the receiving half along the density ([Trace a synapse that spans several sections](trace-a-synapse-that-spans-several-sections.md)).

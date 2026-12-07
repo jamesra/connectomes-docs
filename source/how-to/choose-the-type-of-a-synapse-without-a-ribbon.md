@@ -128,8 +128,8 @@ source, so RC1 marks it as the presynaptic half. Amacrine cell 20537 (`yAC`) rec
 ```
 
 Marc et al. (2013) also describe RER contacts (two or three flattened cisterns capped by rough endoplasmic reticulum,
-opposite a postsynaptic-like density). RC1 has no type for them; a few Cistern Pre halves carry a note that the
-density was associated with rough ER (for example 45499).
+opposite a postsynaptic-like density). For these, follow your volume's type notes; RC1 used Cistern Pre for RER
+contacts (for example 45499, whose note says the density was associated with rough ER).
 
 **Plaque-like.** RC1's Plaque-like types have no notes and the lab papers used for this site don't describe them.
 They are rare, most on AII amacrine cells: Plaque-like Pre 159931 on cell 3679 (`GAC Aii`), linked to Plaque-like Post

@@ -84,6 +84,9 @@ not need to program.
   resample cells, not synapses; mean against pooled share.
 - [Find reciprocal and serial motifs](../how-to/find-reciprocal-and-serial-motifs.md): loops such as rod bipolar →
   AI amacrine → rod bipolar, and how far apart their synapses are.
+- [Find reciprocal synapses at a ribbon](../how-to/find-reciprocal-synapses-at-a-ribbon.md): partners that synapse back
+  onto the same bipolar terminal within 1 µm of the ribbon, against chance on the same cell; per cell and class, and
+  what stale positions do to a distance rule.
 - [Map a gap-junction coupling network](../how-to/map-a-gap-junction-coupling-network.md): AII amacrine cells and
   their coupled ON cone bipolar cells, with how much is linked.
 - [Find where two classes contact each other in the IPL](../how-to/find-where-two-classes-contact-each-other-in-the-ipl.md):
@@ -162,6 +165,9 @@ not need to program.
   ribbon release sites per axon terminal and per varicosity, cells as samples, beside a trusted pair.
 - [Count ribbon synapse partners (dyads and triads) per class](../how-to/count-ribbon-synapse-partners-dyads-and-triads-per-class.md):
   partner cells per ribbon, cells as samples, and how linking completeness drives the count.
+- [Check whether unlabelled partners are fragments](../how-to/check-whether-unlabelled-partners-are-fragments.md):
+  partner size (shapes, sections, cable) of unlabelled against labelled partners, and what fragments do to partner
+  counts, convergence and composition.
 - [Which partner classes share a ribbon (dyad composition)](../how-to/which-partner-classes-share-a-ribbon-dyad-composition-per-bipolar-class.md):
   amacrine + ganglion against amacrine + amacrine per cell and class, and how unlabelled partners limit it.
 - [Test whether a class tiles the retina](../how-to/test-whether-a-class-tiles-the-retina.md): nearest-neighbour and
