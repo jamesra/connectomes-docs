@@ -1,0 +1,19 @@
+# Branch point of cell 180 (CBb6) in RC1: location 6050 on section 266 is linked to one location below and to two on
+# section 267, 6049 and 784047, about 340 volume pixels apart (public OData 2026-12-06). Only an upward step.
+name: branch-point-fork
+title: A branch point linked to two locations on the next section
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+poster_frame: 80
+width: 1280
+height: 720
+alt: >-
+  RC1 section 266 at location 6050 of cell 180, then section 267, where the cell has two locations, 6049 and 784047,
+  both linked to 6050.
+steps:
+  - {op: open, location_id: 6050, ds: 1.2}
+  - {op: caption, text: "Cell 180, section 266: location 6050 is the branch point"}
+  - {op: hold, frames: 48}
+  - {op: caption, text: "Section 267: two locations, 6049 and 784047, both linked to 6050"}
+  - {op: section, delta: 1}
+  - {op: hold, frames: 71}

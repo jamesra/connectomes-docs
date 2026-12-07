@@ -18,6 +18,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 6. [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
 7. [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): follow a cell through the
    sections, mark its synapses and gap junctions, link them, and fix mistakes.
+8. [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md):
+   the second branch, and processes that run along the section.
 
 ## Understand the tool
 
@@ -74,6 +76,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 
 ## Work with others
 
+- [Pick a cell to trace and hand it on](../how-to/pick-a-cell-and-hand-it-on.md): check it is free, claim it, leave
+  notes and the right tag.
 - [Work alongside other annotators](../how-to/work-alongside-other-annotators.md): status tags, Last Editor and
   Review-only actions.
 - [Review a finished cell](../how-to/review-a-finished-cell.md): a checklist for a cell marked Check or Done.

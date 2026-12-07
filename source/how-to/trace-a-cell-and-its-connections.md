@@ -72,7 +72,7 @@ the process there.
    location** is offered only when the location on the other section is an outline, so use **Enter** or the drag
    for circles.
 
-Repeat on every section. At a branch, continue each branch from the same location.
+Repeat on every section. At a branch, continue each branch from the same location ([Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)).
 
 Why it matters: each link says "the same cell continues here". A missed link splits the cell's skeleton in two, so
 its length, branching and the synapses past the gap are no longer counted as one cell.

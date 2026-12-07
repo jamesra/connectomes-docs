@@ -233,6 +233,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | IIS host health and cleanup | [Check the IIS host's health](../how-to/check-the-iis-host.md) | new; cleanup step untested |
 | A volume's test (Debug) IIS applications | [Add or remove a volume's test IIS applications](../how-to/add-or-remove-a-volumes-test-iis-applications.md) | new; IIS-changing steps untested |
 | Retire a volume's IIS applications and pools | [Retire a volume's IIS applications and pools](../how-to/retire-a-volumes-iis-applications-and-pools.md) | new; IIS-changing steps untested |
+| Claim a cell, hand it on, take one over | [Pick a cell to trace and hand it on](../how-to/pick-a-cell-and-hand-it-on.md) | new |
+| Branch points and tangential processes | [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md) | new; two clips |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |

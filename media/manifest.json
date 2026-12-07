@@ -3322,6 +3322,150 @@
       "data": "RC1 public Morphology export of cell 180 (CBb6), registered positions, 2026-12-06 (python render_cell_3d.py --cell 180 --out .; matplotlib 3.x, Python 3.14)",
       "alt": "RC1 cell 180, a CBb6 bipolar cell, drawn as lines in 3D at true scale. Top, an oblique view: a single process rises from near the bottom of the volume and branches into a wide, flat arbor about 18 to 21 \u00b5m deep, spreading about 50 \u00b5m in x and 30 \u00b5m in y. Bottom, a side view of x against depth showing the same flat arbor near the top and the single process below it. Colour runs from dark purple at the bottom to yellow at the top and repeats the depth axis.",
       "release_tag": "media-2026-12-07i"
+    },
+    "viking-clips/branch-point-fork.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\branch-point-fork.yaml",
+          "sha256": "7336246d4f0530cea4c8afcb96fb7d10c1f772d78a1fe53b9f89efa8dd50d91e"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "94a68c11"
+        }
+      ],
+      "output_sha256": "e62ab6caf4165c8cc250cf9271370cf036735aeb2833317c8ca0466a8a397855",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 266 at location 6050 of cell 180, then section 267, where the cell has two locations, 6049 and 784047, both linked to 6050. (VP9 WebM)",
+      "release_tag": "media-2026-12-07l"
+    },
+    "viking-clips/branch-point-fork.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\branch-point-fork.yaml",
+          "sha256": "7336246d4f0530cea4c8afcb96fb7d10c1f772d78a1fe53b9f89efa8dd50d91e"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "94a68c11"
+        }
+      ],
+      "output_sha256": "9dd9f50f8ee7fcc1d992ea41b38a5dd0e9ab9358eec15ab9553ef7ca61c0dded",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 266 at location 6050 of cell 180, then section 267, where the cell has two locations, 6049 and 784047, both linked to 6050. (H.264 MP4)",
+      "release_tag": "media-2026-12-07l"
+    },
+    "viking-clips/branch-point-fork-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\branch-point-fork.yaml",
+          "sha256": "7336246d4f0530cea4c8afcb96fb7d10c1f772d78a1fe53b9f89efa8dd50d91e"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "94a68c11"
+        }
+      ],
+      "output_sha256": "860a2de0515c6787bd67799b326923c69b891cf9b9af4a2a788ed6ac4141fa54",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 266 at location 6050 of cell 180, then section 267, where the cell has two locations, 6049 and 784047, both linked to 6050. Last frame of the clip.",
+      "release_tag": "media-2026-12-07l"
+    },
+    "viking-clips/branch-point-fork.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\branch-point-fork.yaml",
+          "sha256": "7336246d4f0530cea4c8afcb96fb7d10c1f772d78a1fe53b9f89efa8dd50d91e"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "94a68c11"
+        }
+      ],
+      "output_sha256": "c0e9762e19a7eaf3fc938f800ac81aa6a4549c3e1027121715cca9bbb60bc789",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 266 at location 6050 of cell 180, then section 267, where the cell has two locations, 6049 and 784047, both linked to 6050. Captions in WebVTT.",
+      "release_tag": "media-2026-12-07l"
+    },
+    "viking-clips/tangential-hopscotch.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\tangential-hopscotch.yaml",
+          "sha256": "b55dbacf7d0cc44bcfd81700ad6a28b11953b3e3be895219a7c63af37529d5c8"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "94a68c11"
+        }
+      ],
+      "output_sha256": "7464d4eec346aad2a153c541b7058c52c953aa3cb53f8ce43cbaf06ad62e91d3",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 sections 291 and 292 at a process of cell 180 that runs along the section plane; its locations alternate between the two sections, linked in a zigzag. (VP9 WebM)",
+      "release_tag": "media-2026-12-07l"
+    },
+    "viking-clips/tangential-hopscotch.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\tangential-hopscotch.yaml",
+          "sha256": "b55dbacf7d0cc44bcfd81700ad6a28b11953b3e3be895219a7c63af37529d5c8"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "94a68c11"
+        }
+      ],
+      "output_sha256": "e9d6ecb42332de5ef5b5ec86268cc92ae9c540327c4d8d894b8ce39bbace336b",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 sections 291 and 292 at a process of cell 180 that runs along the section plane; its locations alternate between the two sections, linked in a zigzag. (H.264 MP4)",
+      "release_tag": "media-2026-12-07l"
+    },
+    "viking-clips/tangential-hopscotch-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\tangential-hopscotch.yaml",
+          "sha256": "b55dbacf7d0cc44bcfd81700ad6a28b11953b3e3be895219a7c63af37529d5c8"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "94a68c11"
+        }
+      ],
+      "output_sha256": "219834d735a4db034dda43c8449575504e6d27058c5072eefd42ce4477fc6ce4",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 sections 291 and 292 at a process of cell 180 that runs along the section plane; its locations alternate between the two sections, linked in a zigzag. Last frame of the clip.",
+      "release_tag": "media-2026-12-07l"
+    },
+    "viking-clips/tangential-hopscotch.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\tangential-hopscotch.yaml",
+          "sha256": "b55dbacf7d0cc44bcfd81700ad6a28b11953b3e3be895219a7c63af37529d5c8"
+        },
+        {
+          "path": "D:\\src\\git\\Viking-Net4.8\\Clients\\Viking\\Viking\\bin\\Debug\\net48\\Viking.exe",
+          "version": "1.2.157.0",
+          "commit": "94a68c11"
+        }
+      ],
+      "output_sha256": "4cb00475a6d5e4293a1aee189fd41ca0cb79770311e2ea6a72f08085d805f7a5",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 sections 291 and 292 at a process of cell 180 that runs along the section plane; its locations alternate between the two sections, linked in a zigzag. Captions in WebVTT.",
+      "release_tag": "media-2026-12-07l"
     }
   }
 }
