@@ -30,6 +30,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Patch the OS, Docker or NVIDIA driver](../how-to/patch-a-host.md): update the host under the containers.
 - [Move a workstation service to its stack](../how-to/move-a-workstation-service-to-its-stack.md): replace a legacy
   deploy with its `stack.ps1` stack.
+- [Run Deploy-VikingIis.ps1 -Action ConfigureIIS safely](../how-to/run-configure-iis-safely.md): what it resets, and
+  the backup first.
 
 ## Identity, users and certificates
 
@@ -45,6 +47,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Rotate a secret](../how-to/rotate-a-secret.md): replace any other secret or token.
 - [Moving the working Identity off the workstation](../explanation/moving-identity-off-the-workstation.md): what
   the move does to the key ring (under review).
+- [Install and renew the IIS certificate](../how-to/install-and-renew-the-iis-certificate.md): put each renewed
+  certificate on the IIS host.
 
 ## Segmentation and section correction
 
