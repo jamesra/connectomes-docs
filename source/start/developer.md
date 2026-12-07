@@ -59,6 +59,10 @@ For people who change Nornir, Viking or the servers, and for agents working in t
   how a rule changes.
 - [The Viking user changelog](../reference/the-viking-user-changelog.md): what goes in VikingChangelog.md and what
   ChangelogTests checks.
+- [Port a Net4.8 client fix to dev](../how-to/port-a-net48-client-fix-to-dev.md): copy a fix as a new commit, what
+  stays per branch.
+- [Viking repository checks in the client tests](../reference/viking-repository-checks-in-the-client-tests.md): what
+  HelpCoverageTests, UserSettingsSchemaTests and the preference-default tests enforce.
 
 ## Change the Identity server
 
