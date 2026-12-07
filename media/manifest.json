@@ -4683,6 +4683,23 @@
       "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Fold on section 205 at mosaic X 75900 Y 30700 (volume X 76751.8 Y 32934.6, inverse fit from 21 circles, residual median 7.8 px); sections 204, 205, 207 (no 206 in RC1), view downsample 8.0; section 204 map from 8 circles, residual median 2.7 px max 4.5 px; section 205 map from 8 circles, residual median 5.2 px max 10.8 px; section 207 map from 7 circles, residual median 3.1 px max 5.7 px",
       "alt": "Three electron micrographs of the same place on RC1 sections 204, 205 and 207, side by side, yellow ticks pointing at the centre. On 205, labelled fold, a smooth black band under a micrometre wide runs from top to bottom straight through several neurites, ignoring their membranes, and the tissue on 205 looks paler. On 204 and 207 the same neurites show with no band.",
       "release_tag": "media-2026-12-07u"
+    },
+    "edge-effects/rc1_GAC_Aii_edge.png": {
+      "script": "media/scripts/edge_effects.py",
+      "inputs": [
+        {
+          "path": "rc1_GAC_Aii_edge.csv (media/scripts/edge_effects.py, RC1 OData)",
+          "sha256": "1f22644406c8174c401e18009fe6b0497be1e9f0879825ce423b8518cdc9fddf"
+        },
+        {
+          "path": "rc1_GAC_Aii_edge_bins.csv (media/scripts/edge_effects.py, RC1 OData)",
+          "sha256": "689f1d02ddb51b03d9a9149f322611216353a68d89c99d167b8d8de0a4af4523"
+        }
+      ],
+      "output_sha256": "4be19b4b97188bc02ce8f758f3c96a1b1c4b92fb6f7568f95757edc6fb5cd9a6",
+      "data": "RC1 public OData, every Location with OffEdge true, and Locations, child Structures, NetworkLinks and StructureSpatialCaches of every cell labelled GAC Aii and of their partners, 2026-12-06 (python edge_effects.py --label \"GAC Aii\" --figure)",
+      "alt": "Two scatter plots, one above the other, sharing a horizontal axis of soma distance from the volume's lateral edge, from 0 to about 110 micrometres, with light vertical lines every 20 micrometres. One point per whole AII amacrine cell; filled orange squares have 70 percent or more of their contacts linked, hollow grey circles less. Top, partners per cell on a log axis: cells within 40 micrometres of the edge mostly have 1 to 30 partners, cells further in mostly 15 to 60, and four well-linked cells between 50 and 90 micrometres have about 250 to 350. Bottom, contacts per cell on a log axis, with the same shape: under 100 for most cells near the edge, 50 to 700 further in.",
+      "release_tag": "media-2026-12-07v"
     }
   }
 }

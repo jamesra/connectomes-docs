@@ -86,6 +86,8 @@ not need to program.
   depth of the linked synapses and gap junctions between two classes, by direction.
 - [Measure convergence and divergence of a pathway](../how-to/measure-convergence-and-divergence-of-a-pathway.md):
   how many cells of one class feed one cell of another, and the reverse, with linking-bias controls.
+- [Check for edge effects](../how-to/check-for-edge-effects-by-distance-from-the-volume-edge.md): partner counts by
+  distance from the volume's lateral edge, and whether tracing or the edge explains a drop.
 
 ## Shape and position
 
@@ -118,6 +120,8 @@ not need to program.
   keep the evidence that defines a type apart from the evidence that tests it.
 - [Cluster cells by stratification and test the clusters with their partners](../tutorials/cluster-cells-by-stratification-and-test-with-partners.md):
   candidate types from one kind of evidence, tested on held-out cells with another.
+- [Type an unlabelled cell from CMP, stratification and partners together](../tutorials/type-an-unlabelled-cell-from-cmp-stratification-and-partners.md):
+  three kinds of evidence combined, tested by hiding labels.
 
 ## Publish
 
