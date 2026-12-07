@@ -101,8 +101,12 @@ example BC Conventional Synapse: 95352 of cell 180 (both in [Recognise structure
 Marc et al. (2013) describe RC1's BC conventional synapses as large, with no ribbon, vesicles docked at the membrane,
 and an unusually large postsynaptic density (over 300 nm across, where ribbon partners' densities are usually under
 200 nm), found on cone bipolar cells, more often wide-field ones. RC1's notes add a tag for one with larger vesicles
-(50 to 60 nm): `large vesicles`, value `1.0`. Rod bipolar cell 519 (`RodBC`) has BC Conventional Synapse 9292 on
-sections 197 to 199 (location 199933).
+(50 to 60 nm): `large vesicles`, value `1.0`. Marc et al. (2013) and
+[Lauritzen et al. (2013)](https://doi.org/10.1002/cne.23244) report them from cone bipolar cells only, so one on a cell
+labelled as a rod bipolar cell is worth a second look: a missed ribbon on an adjacent section
+([Tell a bipolar cell's ribbonless synapse from a ribbon synapse whose ribbon was missed](tell-a-bipolar-cells-ribbonless-synapse-from-a-ribbon-synapse-whose-ribbon-was-missed.md)),
+a wrong type, or a wrong label. RC1 example to check: BC Conventional Synapse 9292 on cell 519 (`RodBC`), sections 197
+to 199 (location 199933).
 
 % check: odata Locations(199933)
 ```json

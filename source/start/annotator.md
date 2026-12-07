@@ -98,6 +98,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   a bipolar terminal's loop closed by a gap junction with itself round a thin amacrine process; link the self-contact and carry the process through.
 - [Tell a bipolar cell's ribbonless synapse from a ribbon synapse whose ribbon was missed](../how-to/tell-a-bipolar-cells-ribbonless-synapse-from-a-ribbon-synapse-whose-ribbon-was-missed.md):
   a ribbon on adjacent sections, the size of the postsynaptic density across sections, and what to record.
+- [Tell a dense-core vesicle or multivesicular body from a vesicle cluster at a release site](../how-to/tell-a-dense-core-vesicle-or-multivesicular-body-from-a-vesicle-cluster-at-a-release-site.md):
+  a membrane round the group, dark cores, a density across the cleft, and the sections on either side.
+- [Link a gap junction between sister branches of one cell](../how-to/link-a-gap-junction-between-sister-branches-of-one-cell.md):
+  check both branches are the cell's, place both halves on it, link once, and leave it out of counts between cells.
 ## Understand the tool
 
 - [How Viking is used to trace circuits](../explanation/viking.md): the ideas behind the tool, and which page shows

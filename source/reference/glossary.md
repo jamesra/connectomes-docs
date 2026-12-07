@@ -884,6 +884,14 @@ cistern contact
 
   Also called: axonal cistern.
 
+dense-core vesicle
+  A vesicle with a dark, solid core, larger than the clear synaptic vesicles, that carries peptides or other
+  modulators. Usually alone or a few; an organelle child of its cell, never linked. See
+  [Recognise organelles in the tissue](../explanation/recognise-organelles.md) and
+  [Tell a dense-core vesicle or multivesicular body from a vesicle cluster at a release site](../how-to/tell-a-dense-core-vesicle-or-multivesicular-body-from-a-vesicle-cluster-at-a-release-site.md).
+
+  Also called: DCV.
+
 displaced amacrine cell
   An {term}`amacrine cell` whose soma lies in the {term}`GCL` among the ganglion cells instead of in the {term}`INL`.
   It has no axon into the {term}`NFL`, and its processes in the {term}`IPL` both receive and release. See
@@ -962,6 +970,14 @@ Müller cell
 
   Also called: Müller glia, radial glia (of the retina).
 
+multivesicular body
+  A round body bounded by one membrane and holding many small vesicles, a few hundred nanometres across. An
+  organelle child of its cell, never linked; not a release site, even where it touches the membrane. See
+  [Recognise organelles in the tissue](../explanation/recognise-organelles.md) and
+  [Tell a dense-core vesicle or multivesicular body from a vesicle cluster at a release site](../how-to/tell-a-dense-core-vesicle-or-multivesicular-body-from-a-vesicle-cluster-at-a-release-site.md).
+
+  Also called: MVB.
+
 myelin
   Glial membrane wrapped many times round an axon and pressed together; a ring of tightly packed dark lines in TEM.
   Made by oligodendrocytes in the central nervous system. See
@@ -1019,6 +1035,11 @@ release site
 self gap junction
   A gap junction between two branches of the same cell. Both halves have the same parent; a coupling analysis counts
   them apart from links between cells. See [Recognise a keyhole and trace the process through it](../how-to/recognise-a-keyhole-and-trace-the-process-through-it.md).
+
+sister branches
+  Two branches of the same cell. A contact between them (a {term}`self gap junction`, for example) has both halves on
+  that cell and is left out of counts between cells. See
+  [Link a gap junction between sister branches of one cell](../how-to/link-a-gap-junction-between-sister-branches-of-one-cell.md).
 
 spherule
   The small, round synaptic terminal of a rod photoreceptor, with one invagination holding its ribbon and partner

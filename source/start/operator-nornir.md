@@ -28,6 +28,8 @@ is on [Run the servers](operator-servers.md).
   and register them, and find which sections moved.
 - [Export the registered sections as an image stack](../how-to/export-the-registered-sections-as-an-image-stack.md):
   aligned images finer than downsample 32, for Fiji and figures.
+- [Free disk space inside a volume](../how-to/free-disk-space-inside-a-volume.md): which folders can go, which come back
+  on the next run, and which Viking and re-runs need.
 
 ## When a section is bad
 
@@ -63,6 +65,8 @@ is on [Run the servers](operator-servers.md).
 
 ## Find the bad pair
 
+- [Check a finished volume before publishing it](../how-to/check-a-finished-volume-before-publishing-it.md): the checks,
+  in order, from the last TEMAlign to annotators opening it.
 - [Read the volume report for registration faults](../how-to/read-the-volume-report-for-registration-faults.md): the
   registered column across the series, what each fault looks like, and which page fixes it.
 - [Find bad section pairs](../how-to/find-bad-section-pairs.md): scores, overlays and the volume report.

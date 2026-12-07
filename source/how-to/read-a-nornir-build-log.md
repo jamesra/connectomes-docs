@@ -74,7 +74,7 @@ If `NORNIR_LOG_ROOT` is not set, worker lines go to the console only, and the lo
    grep -n -A3 'Traceback' <tee file>
    ```
 
-2. Check the errors file. A clean run leaves it empty:
+2. Check the errors file. A normal TEMAlign leaves `StosBrute: N ambiguous pose(s)` lines in it; look up any other line:
 
    ```bash
    cat <volume>/logs/log-<session>-Errors.txt
