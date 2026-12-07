@@ -137,7 +137,11 @@ For people who trace cells, synapses and gap junctions in Viking.
   when to fix it yourself, when to ask, and how to leave the request in the cell's notes.
 - [Undo an edit or get back a deleted annotation](../how-to/undo-an-edit-or-get-back-a-deleted-annotation.md):
   what Ctrl+Z puts back, what to redo by hand, and what to report when a structure is deleted.
+- [Find which of your edits did not save](../how-to/find-which-of-your-edits-did-not-save.md): Viking's messages,
+  the ones it doesn't show, and a read-only check of what the server holds.
 - [Review a finished cell](../how-to/review-a-finished-cell.md): a checklist for a cell marked Check or Done.
+- [Answer a reviewer's notes after Needs Work](../how-to/answer-a-reviewers-notes-after-needs-work.md): read the
+  notes from the server, fix or answer each item, and hand the cell back.
 - [Watch others' edits with the review feed](../how-to/watch-others-edits-with-the-review-feed.md): needs Review
   rights.
 - [Answer review questions](../how-to/answer-review-questions.md): the review site's questions.

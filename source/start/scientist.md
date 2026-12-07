@@ -99,6 +99,8 @@ not need to program.
   and depth per contact type.
 - [Measure how consistently annotators size synapses](../how-to/measure-how-consistently-annotators-size-synapses.md):
   contact line length by anonymous annotator, handovers, and what the annotator mix does to a class.
+- [Compare presynaptic and postsynaptic line lengths](../how-to/compare-presynaptic-and-postsynaptic-line-lengths-on-the-same-synapse.md):
+  the two halves of each synapse, one annotator against two, and the copied lines.
 - [Compare a class's synapse depths with its arbor](../how-to/compare-synapse-depths-with-the-arbor.md): where a
   class makes and receives synapses beside where its cable runs.
 - [Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md): contacts per µm,
@@ -126,6 +128,8 @@ not need to program.
   cell was traced.
 - [Compare two cell classes statistically](../how-to/compare-two-cell-classes-statistically.md): permutation tests
   and effect sizes with cells as samples.
+- [Put annotator variance into class comparisons](../how-to/put-annotator-variance-into-class-comparisons.md): a mixed
+  model with cell and annotator as random effects, and what it does to the confidence interval.
 - [Match an unlabelled cell to a class](../how-to/match-an-unlabelled-cell-to-a-class.md): stratification, field and
   partners against candidate classes; the result is a hypothesis.
 - [Clustering cells into types, and why it can be circular](../explanation/clustering-cells-into-types-and-circularity.md):

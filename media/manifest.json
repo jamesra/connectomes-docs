@@ -5256,7 +5256,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\morphometrics.py",
@@ -5293,7 +5293,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\morphometrics.py",
@@ -5326,7 +5326,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\ipl_depth.py",
@@ -5363,7 +5363,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\z_truncation.py",
@@ -5408,7 +5408,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\z_truncation.py",
@@ -5510,11 +5510,11 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\soma_volume.py",
-          "sha256": "5c0f190626991f332c48a808de1cef1d59d13abd93d7d8dd34c22b4a98f46084"
+          "sha256": "ae334e5905c3786596f2061125f005b47ea650d324c2c1dc89fe956de3a3c16e"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\soma_circle_agreement.py",
-          "sha256": "a4921c6e940ad8679848b2e1af65d9878346ee30a20935cb153b413a9a411733"
+          "sha256": "4f5e45cc150c826fd0f99a5ac0c7b7581ca89e5d2103bc852c6d75efe5ee693e"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\soma_size.py",
@@ -5530,7 +5530,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
         },
         {
           "path": "rc1_GAC_Aii_soma_volume.csv (media/scripts/soma_volume.py, RC1 OData)",
@@ -5555,7 +5555,7 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\soma_circle_agreement.py",
-          "sha256": "a4921c6e940ad8679848b2e1af65d9878346ee30a20935cb153b413a9a411733"
+          "sha256": "4f5e45cc150c826fd0f99a5ac0c7b7581ca89e5d2103bc852c6d75efe5ee693e"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\soma_size.py",
@@ -5571,7 +5571,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
         },
         {
           "path": "rc1_soma_annotator_offsets.csv (media/scripts/soma_circle_agreement.py, RC1 OData)",
@@ -5600,11 +5600,11 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\synapse_length_agreement.py",
-          "sha256": "17a9556416bacd83c30e78fdd79e7178653d924e46472ceaa2b12fe5eb51601d"
+          "sha256": "4e33728ded8bf155669db86d88296bd672e1839dc05afae2c54d2383bbceda9b"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
         },
         {
           "path": "rc1_synapse_annotator_offsets.csv (media/scripts/synapse_length_agreement.py, RC1 OData)",
@@ -5641,7 +5641,7 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "88d6ea88ac8677392f3649a213b2c609008fdcb0a18694dc3660af0bfbc06649"
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
         }
       ],
       "output_sha256": "0ac3f738b3ab026460f84aa55fc74dc50e856cb573d1b7c1d194d9ba6a5fc693",
@@ -5661,6 +5661,64 @@
       "data": "RC1 cell 180 partner diagram (cell-network/rc1_cell180_partners.png), simulated with daltonlens 0.1.5, 2026-12-07",
       "alt": "Four copies of the RC1 cell 180 partner diagram. In the original, inputs are orange dashed arrows, gap junctions green dotted lines and outputs blue solid arrows. With deuteranopia and protanopia the orange and green turn olive and grey; with tritanopia they turn pink and teal. In every copy the three kinds remain distinct by line style: dashed, dotted, solid.",
       "release_tag": "media-2026-12-08l"
+    },
+    "annotator-model/rc1_CBb5_vs_CBb6_Ribbon_Synapse_models.png": {
+      "script": "media/scripts/annotator_mixed_model.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\annotator_mixed_model.py",
+          "sha256": "367e23814df1fe76b152c84f2825f33373f106bcb7991134d925232d158c285d"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\synapse_length_agreement.py",
+          "sha256": "4e33728ded8bf155669db86d88296bd672e1839dc05afae2c54d2383bbceda9b"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        },
+        {
+          "path": "rc1_CBb5_vs_CBb6_Ribbon_Synapse_models.csv (media/scripts/annotator_mixed_model.py, RC1 OData)",
+          "sha256": "77ce10363cfe97378e2a35199c95019fb0f771b97d9344e128ee45111a4e4201"
+        },
+        {
+          "path": "rc1_CBb5_vs_CBb6_Ribbon_Synapse_annotators.csv (media/scripts/annotator_mixed_model.py, RC1 OData)",
+          "sha256": "b38c1096c0a6347bf0ede86416a100138a4f1da620990c07c27c44e02da528c0"
+        }
+      ],
+      "output_sha256": "89864ff1cc327486a6bf9229af30d03aeaca6d7c3a9bf6eb8f29714cebab88e1",
+      "data": "RC1 public OData, Scale(), StructureTypes, every Structure of types Ribbon Synapse, Conventional, BC Conventional Synapse, Postsynapse and Gap Junction with its cell, every cell's Label, every Location with TypeCode 3 or 5 with Radius and Username (annotators anonymised, no names kept); 2026-12-07 (python annotator_mixed_model.py --a CBb5 --b CBb6 --type \"Ribbon Synapse\" --figure; statsmodels 0.15.0)",
+      "alt": "Two panels, one above the other. Top, five horizontal intervals of the difference in longest ribbon line of CBb6 against CBb5, in per cent, all left of a dashed zero line. Contacts as independent: minus 16 percent, a narrow interval from minus 18 to minus 14. One mean per cell: minus 22, from minus 33 to minus 9. Cell random: minus 21, from minus 32 to minus 9. Cell plus annotator random: minus 14.5, from minus 22 to minus 6.5. Cell random plus annotator fixed: minus 14, from minus 21 to minus 6. Bottom, a dot per anonymous annotator with 5 or more contacts, labelled with their CBb5 and CBb6 contacts, at their random effect in per cent of length: A01, A03, A04 and A06, who drew most contacts in both classes, sit between minus 23 and minus 17 percent; A02, A05, A07, A09, A12 and A13 sit between plus 22 and plus 36 percent; A02 drew twice, and A07 four and a half times, as many CBb5 as CBb6 contacts.",
+      "release_tag": "media-2026-12-08j"
+    },
+    "pre-post-lengths/rc1_pre_post_lengths.png": {
+      "script": "media/scripts/pre_post_lengths.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\pre_post_lengths.py",
+          "sha256": "cd56a35ece964537403ecb2f77526f37503d653a0c25fb02242eca6a7422cea6"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\synapse_length_agreement.py",
+          "sha256": "4e33728ded8bf155669db86d88296bd672e1839dc05afae2c54d2383bbceda9b"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        },
+        {
+          "path": "rc1_pre_post_pairs.csv (media/scripts/pre_post_lengths.py, RC1 OData)",
+          "sha256": "f999075c87e04895a82f86f56e8ac1f709d9f3e03fd880dc80d4f0a289cd3e84"
+        },
+        {
+          "path": "rc1_pre_post_summary.csv (media/scripts/pre_post_lengths.py, RC1 OData)",
+          "sha256": "9834cf1ebb5f662b97465646a0fd4e58856ff4d6b363e2616d3978a003c5e70b"
+        }
+      ],
+      "output_sha256": "c8d3ac64a9960e2344c0cdc4594bbdcf3d07b2c54c9f3d61631ebe736122c37f",
+      "data": "RC1 public OData, Scale(), StructureTypes, every Structure of types Ribbon Synapse, Conventional, BC Conventional Synapse, Postsynapse and Gap Junction with its cell, every cell's Label, every Location with TypeCode 3 or 5 with Radius and Username (annotators anonymised, no names kept), every StructureLink (SourceID, TargetID); 2026-12-07 (python pre_post_lengths.py --figure)",
+      "alt": "Three histograms, one above the other, of the presynaptic over postsynaptic line length on one section, on a log axis from one quarter to four, each with a solid green line for pairs one annotator drew and a dashed orange line for pairs two annotators drew; copies are left out. Top, Ribbon Synapse, 1 percent copies: both histograms are broad and flat, spread over the whole axis, with piles at both ends; the middle half runs from minus 47 to plus 33 percent for one annotator and minus 38 to plus 44 percent for two. Middle, Conventional, 75 percent copies: both peak sharply at 1; one annotator's peak is about twice as tall and narrow (middle half minus 7 to plus 7 percent) as two annotators' (minus 16 to plus 11 percent). Bottom, BC Conventional Synapse, 30 percent copies: the same pattern, minus 7 to plus 10 percent for one annotator and minus 10 to plus 19 percent for two.",
+      "release_tag": "media-2026-12-08j"
     }
   }
 }
