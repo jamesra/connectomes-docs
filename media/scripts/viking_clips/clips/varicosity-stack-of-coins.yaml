@@ -1,0 +1,35 @@
+# Varicosity of cell 4890 (yAC SAC) in RC1: locations 832667 (230) to 832679 (220), radius 0.38 um rising to 0.68 um
+# on section 224 and falling to 0.31 um (public OData 2026-12-06). Each step opens the next location of the stack.
+name: varicosity-stack-of-coins
+title: A varicosity traced as a stack of coins
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+poster_frame: 150
+width: 1280
+height: 720
+alt: >-
+  RC1 cell 4890, a dendrite running through the sections from 230 down to 220: one circle per section, almost on the
+  same spot, growing to the widest on section 224 and shrinking again.
+steps:
+  - {op: open, location_id: 832667, ds: 1.4}
+  - {op: caption, text: "Cell 4890, section 230: the dendrite, before the swelling"}
+  - {op: hold, frames: 36}
+  - {op: caption, text: "Down a section at a time: one circle per section, sized to the profile"}
+  - {op: open, location_id: 832668, ds: 1.4}
+  - {op: hold, frames: 18}
+  - {op: open, location_id: 832669, ds: 1.4}
+  - {op: hold, frames: 18}
+  - {op: open, location_id: 832672, ds: 1.4}
+  - {op: hold, frames: 18}
+  - {op: open, location_id: 832674, ds: 1.4}
+  - {op: hold, frames: 18}
+  - {op: caption, text: "Section 224: the widest circle of the stack"}
+  - {op: open, location_id: 832676, ds: 1.4}
+  - {op: hold, frames: 36}
+  - {op: caption, text: "Below the swelling the circles shrink again"}
+  - {op: open, location_id: 832677, ds: 1.4}
+  - {op: hold, frames: 18}
+  - {op: open, location_id: 832678, ds: 1.4}
+  - {op: hold, frames: 18}
+  - {op: open, location_id: 832679, ds: 1.4}
+  - {op: hold, frames: 36}

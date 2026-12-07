@@ -20,6 +20,8 @@ For people who trace cells, synapses and gap junctions in Viking.
    sections, mark its synapses and gap junctions, link them, and fix mistakes.
 8. [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md):
    the second branch, and processes that run along the section.
+9. [Trace a varicosity and a rapidly narrowing process](../how-to/trace-a-varicosity-and-a-rapidly-narrowing-process.md):
+   size circles where a process swells or tapers.
 
 ## Understand the tool
 
@@ -78,6 +80,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 
 - [Pick a cell to trace and hand it on](../how-to/pick-a-cell-and-hand-it-on.md): check it is free, claim it, leave
   notes and the right tag.
+- [Start a partner cell from an unlinked synapse half](../how-to/start-a-partner-cell-from-an-unlinked-synapse-half.md):
+  finish a synapse by starting and linking the cell across it.
 - [Work alongside other annotators](../how-to/work-alongside-other-annotators.md): status tags, Last Editor and
   Review-only actions.
 - [Review a finished cell](../how-to/review-a-finished-cell.md): a checklist for a cell marked Check or Done.
