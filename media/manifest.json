@@ -5648,6 +5648,19 @@
       "data": "RC1 public OData, Scale(), StructureTypes, every Location of INL-IPL Boundary and IPL-GCL Boundary structures, read 2026-12-06 (python boundary_marker_coverage.py); INL-IPL Boundary: 354 markers used, 2 left out, on sections 19 to 185 (43 sections); IPL-GCL Boundary: 516 markers used, 1 left out, on sections 18 to 371 (20 sections)",
       "alt": "Two maps of RC1 seen from above, volume X and Y in micrometres, one per border, each showing a round area about 250 micrometres across. Left, INL-IPL Boundary: dots, coloured by section, purple to blue-green (sections about 20 to 185), are spread evenly over the whole round area, a few to about 15 micrometres apart. Right, IPL-GCL Boundary: dots, green to yellow (sections about 240 to 370), cover the same round area, denser and partly in rows. In both, grey shading marks ground more than 20 micrometres from every marker: only the corners outside the round area. Black crosses mark markers the depth fit leaves out: two on the left lie outside the area, one on the right lies among the others but on a far-off section.",
       "release_tag": "media-2026-12-08h"
+    },
+    "colorblind-check/rc1_cell180_partners_cvd.png": {
+      "script": "media/scripts/colorblind_check.py",
+      "inputs": [
+        {
+          "path": "source/_static/figures/cell-network/rc1_cell180_partners.png",
+          "sha256": "d8e3b75bb073b15ec379d5da33e991423ec9315ade751781bfdc11a820560682"
+        }
+      ],
+      "output_sha256": "5c1fa08dcf82de7b4857d531ec397eeb05ef5dd678b0b15257246453de59d758",
+      "data": "RC1 cell 180 partner diagram (cell-network/rc1_cell180_partners.png), simulated with daltonlens 0.1.5, 2026-12-07",
+      "alt": "Four copies of the RC1 cell 180 partner diagram. In the original, inputs are orange dashed arrows, gap junctions green dotted lines and outputs blue solid arrows. With deuteranopia and protanopia the orange and green turn olive and grey; with tritanopia they turn pink and teal. In every copy the three kinds remain distinct by line style: dashed, dotted, solid.",
+      "release_tag": "media-2026-12-08l"
     }
   }
 }

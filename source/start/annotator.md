@@ -129,6 +129,10 @@ For people who trace cells, synapses and gap junctions in Viking.
   both halves on every section, one two-way link, and the adherens beside it.
 - [Work alongside other annotators](../how-to/work-alongside-other-annotators.md): status tags, Last Editor and
   Review-only actions.
+- [Move or delete an annotation another annotator made](../how-to/move-or-delete-an-annotation-another-annotator-made.md):
+  when to fix it yourself, when to ask, and how to leave the request in the cell's notes.
+- [Undo an edit or get back a deleted annotation](../how-to/undo-an-edit-or-get-back-a-deleted-annotation.md):
+  what Ctrl+Z puts back, what to redo by hand, and what to report when a structure is deleted.
 - [Review a finished cell](../how-to/review-a-finished-cell.md): a checklist for a cell marked Check or Done.
 - [Watch others' edits with the review feed](../how-to/watch-others-edits-with-the-review-feed.md): needs Review
   rights.

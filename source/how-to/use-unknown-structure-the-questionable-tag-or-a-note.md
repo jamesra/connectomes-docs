@@ -119,6 +119,11 @@ Viking's **Locations** tab has no tags column, so a reviewer finds tagged locati
   for every tagged location and pick out the Questionable ones:
 
 % check: run
+```console
+python -m pip install requests
+```
+
+% check: run
 ```python
 import requests
 from xml.etree import ElementTree

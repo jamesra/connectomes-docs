@@ -19,6 +19,7 @@ from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 import requests
 
@@ -30,6 +31,29 @@ CHUNK = 100
 NETWORK_CHARS = 200
 #: The contact types compared, by their RC1 structure type names.
 CONTACTS = ["Ribbon Synapse", "Conventional", "BC Conventional Synapse", "Postsynapse", "Gap Junction"]
+#: Labels that name no class (see "Which labels to trust").
+NO_CLASS = ("", "NULL", "Reference Annotation")
+#: A Username that is a network address was written by early clients; it names a computer, not a person.
+ADDRESS = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
+
+
+def percent(log_ratio: float | np.ndarray) -> float | np.ndarray:
+    """A natural-log ratio (of lengths or areas) as a per-cent change."""
+    return (np.exp(log_ratio) - 1) * 100
+
+
+def anonymous_annotators(usernames: pd.Series) -> pd.Series:
+    """Viking user names replaced by anonymous ids: ``A01`` for the name on the most rows, ``A02`` the next.
+
+    A blank name or a network address becomes ``unknown``. The ids are ranks within ``usernames`` on the day of the
+    query; the names themselves are not returned.
+    """
+    name = usernames.fillna("").str.strip()
+    known = (name != "") & ~name.str.match(ADDRESS)
+    ranks = name[known].value_counts()
+    ranks = ranks.rename_axis("name").reset_index().sort_values(["count", "name"], ascending=[False, True])
+    anonymous = {person: f"A{i + 1:02d}" for i, person in enumerate(ranks["name"])}
+    return name.map(anonymous).fillna("unknown")
 
 
 def get_all(path: str, params: dict[str, str] | None = None) -> list[dict[str, Any]]:

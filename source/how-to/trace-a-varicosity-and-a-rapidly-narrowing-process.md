@@ -46,7 +46,8 @@ the new circle at the size of the location it continues. Before you click to pla
 To resize a circle after it is placed (Pen Mode off): put the mouse on its outer edge, the outer eighth of the radius,
 and drag. Further in, a drag makes a link, and in the middle it moves the circle
 ([Keyboard shortcuts](../reference/viking/client/shortcuts.md)). The new size is saved when you release;
-**Ctrl+Z** does not undo a resize, so drag the edge again to correct it.
+**Ctrl+Z** undoes a resize from Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)); before it,
+drag the edge again to correct it.
 
 Size each circle as the largest that fits inside the membrane, centred on the profile, on the section you are on.
 

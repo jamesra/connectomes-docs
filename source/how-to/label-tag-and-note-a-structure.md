@@ -47,7 +47,7 @@ when you click **OK** or **Apply**; **Cancel** drops them.
 2. Click **OK**.
 
 The label is drawn under the structure's number on every location. **ID:** and **Type:** on the same tab cannot be
-changed; to fix a wrong type see [Change a structure's type](trace-a-cell-and-its-connections.md) (section "Change a structure's type").
+changed; to fix a wrong type see {ref}`Change a structure's type <change-a-structures-type>` in Trace a cell and its connections.
 
 ## Add or remove tags
 

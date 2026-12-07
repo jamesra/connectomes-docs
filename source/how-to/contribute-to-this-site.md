@@ -94,7 +94,9 @@ checked.
 
 ## 5. Add a figure or movie
 
-Figures and movies are made by scripts, never by hand, and are not stored in git.
+Figures and movies are made by scripts, never by hand, and are not stored in git. The full procedure, including
+replacing a figure (always in a new release: overwriting an asset breaks older builds), is
+[Add or replace a scripted figure on this site](add-or-replace-a-scripted-figure-on-this-site.md). In short:
 
 1. Write the script in `media/scripts/` and run it on data from an example volume.
 2. Upload the output to a dated release of connectomes-docs:

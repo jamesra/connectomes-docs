@@ -46,9 +46,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import chunks, get_all
+from compare_cell_class import NO_CLASS, chunks, get_all
 from edge_effects import nm_per_px
-from soma_circle_agreement import GLIA, NO_CLASS
+from soma_circle_agreement import GLIA
 from soma_size import HEIGHT_SHARE, cross_sections, height_run, soma_table
 from z_truncation import MIN_SOMA_UM, volume_ends
 

@@ -65,6 +65,7 @@ To see what the common types look like in the tissue, with and without their ann
 With the pen, scribbling back and forth between two structures proposes a structure link: 3 passes for one-way,
 4 for two-way.
 
+(which-types-may-link)=
 ## Which types may link
 
 No rule on structure types is enforced on the volumes in use. Viking, the annotation server and the database accept

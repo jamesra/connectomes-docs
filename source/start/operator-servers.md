@@ -198,5 +198,11 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   what bootstrap sets today, and a proposal.
 - [Find and read out-of-memory kills after an incident](../how-to/find-and-read-out-of-memory-kills-after-an-incident.md):
   the kernel log, each container's oom_kill counter and OOMKilled; read them before anything restarts.
+- [Find why the GPU reset and a segmentation server lost its CUDA context](../how-to/find-why-the-gpu-reset-and-a-segmentation-server-lost-its-cuda-context.md):
+  repeated CUDA context lost, the driver's reset events, sleep, Xid; read-only.
 - [Check or change the test SQL Server's memory cap](../how-to/check-or-change-the-test-sql-servers-memory-cap.md):
   confirm the 4 GB cap is applied, recreate to apply it, raise it when tests run short of memory.
+- [Clock sync on the hosts and what a skewed clock breaks](../explanation/clock-sync-on-the-hosts-and-what-a-skewed-clock-breaks.md):
+  token lifetimes, certificates, log order; read-only checks.
+- [Rotate Docker console logs on the dev box](../how-to/rotate-docker-console-logs-on-the-dev-box.md): which containers
+  rotate, the compose change, who makes it.

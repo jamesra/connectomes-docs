@@ -505,14 +505,16 @@ def check_pytest(where: str, args: list[str], rep: Report):
 
 
 def check_media_python(where: str, args: list[str], rep: Report):
-    script = SITE_ROOT / "media" / "scripts" / args[0]
+    # The page may name the script bare (soma_size.py) or by its repo path (media/scripts/soma_size.py).
+    name = Path(args[0]).name
+    script = SITE_ROOT / "media" / "scripts" / name
     if not script.is_file():
         return
     text = script.read_text(encoding="utf-8")
     for a in args[1:]:
         if a.startswith("--"):
-            (rep.ok(where, f"{args[0]} {a}", "exists") if re.search(rf"add_argument\(\s*\"{a}\"", text)
-             else rep.fail(where, f"{args[0]}: no option {a}"))
+            (rep.ok(where, f"{name} {a}", "exists") if re.search(rf"add_argument\(\s*\"{a}\"", text)
+             else rep.fail(where, f"{name}: no option {a}"))
 
 
 def split_commands(line: str) -> list[str]:

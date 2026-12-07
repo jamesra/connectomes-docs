@@ -96,8 +96,7 @@ for c in found:
 ```
 
 Each linked one is either a ribbon synapse given the wrong type or a link made by mistake: look at it on every
-section, then change its type ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Change a
-structure's type") or delete the link. If you are not sure, write it in the cell's notes and ask your lab lead.
+section, then change its type ({ref}`Trace a cell and its connections, "Change a structure's type" <change-a-structures-type>`) or delete the link. If you are not sure, write it in the cell's notes and ask your lab lead.
 
 ## Example: RC1
 

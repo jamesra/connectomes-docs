@@ -9,7 +9,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs (Export > Motifs > To Tulip Format)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs (Setup Channels..., Capture Screen, Export Frames)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/ScreenshotForm.Designer.cs (Scale bar as a separate transparent file)
-  - "Viking-Net4.8 dd98fbd22 (user data to %APPDATA%\\Viking, File > Export/Import settings), fa5be4d5c (Split keeps the end with more locations), f7807d5d7 (Shortcut warning); VikingChangelog.md 1.2.157 bullets"
+  - "Viking-Net4.8 dd98fbd22 (user data to %APPDATA%\\Viking, File > Export/Import settings), fa5be4d5c (Split keeps the end with more locations), f7807d5d7 (Shortcut warning), 365c359f9 (circle move/resize undo, last-location delete rights); VikingChangelog.md 1.2.157 bullets"
 ---
 
 # What changes for annotators in Viking 1.2.157
@@ -55,6 +55,14 @@ If you run the signed Viking, the next release also brings the Viking Test chang
   volume's shortcuts file: [How a volume's shortcuts file is served and
   updated](how-a-volumes-usersettings-xml-is-served-and-updated.md).
 - **Ctrl+Z undoes Shift+X** (Terminal on or off): [Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md).
+- **Ctrl+Z undoes moving or resizing a circle**, as it already did for moving an outline. Before, a circle had to be
+  dragged back by hand: [Undo an edit or get back a deleted
+  annotation](../how-to/undo-an-edit-or-get-back-a-deleted-annotation.md).
+- **Deleting a structure's last location needs the right to delete the structure.** That delete removes the structure
+  too, so unless you are its **Last Editor** or have Review rights, Viking refuses with "This is the last location of
+  ...; deleting it would delete the structure." Deleting any other location or a link still saves at once, without a
+  question: [Move or delete an annotation another annotator
+  made](../how-to/move-or-delete-an-annotation-another-annotator-made.md).
 - **Pen Mode buttons name what they act on**: "Link 345950 and 345970", "Convert <ID> to line", each link offered
   once, and **Linked location** over a circle's arrow from the adjacent section: [Draw
   outlines](../how-to/draw-outlines-pen-and-segmentation.md).

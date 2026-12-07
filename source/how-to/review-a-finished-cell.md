@@ -103,7 +103,7 @@ A ribbon cluster never has a link; one that does is a ribbon synapse typed as a 
 ([Mark ribbon material that is not a synapse](mark-ribbon-clusters-and-loops.md)).
 
 Many child types never link (organelles, boundaries, markers). Which types may link to which:
-[Structure types and links](../reference/structure-types-and-links.md), section "Which types may link".
+{ref}`Structure types and links, "Which types may link" <which-types-may-link>`.
 
 ### 7. Overlaps with other cells
 

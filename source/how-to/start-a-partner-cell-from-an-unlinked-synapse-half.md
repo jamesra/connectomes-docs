@@ -49,7 +49,7 @@ ribbon's record in the volume's OData service:
 ```
 
 Many child types never link (organelles, boundaries, markers); skip those rows
-([Structure types and links](../reference/structure-types-and-links.md), "Which types may link").
+({ref}`Structure types and links, "Which types may link" <which-types-may-link>`).
 
 ## Is the partner already traced?
 

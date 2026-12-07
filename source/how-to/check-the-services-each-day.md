@@ -28,6 +28,7 @@ sources:
   - Sam2Trainer:README.md (Gallery hostnames, certificate and access)
   - Sam2Trainer:docker/compose.cursor-dev.yaml
   - Viking:deploy/Install-IisCertificate.ps1
+  - "Step 7, tested on the dev box 2026-12-07 (Docker Engine 29.9.3, cgroup v2): both container checks printed the clean line, then listed two throwaway containers (python:3.14-slim-trixie, --memory 64m; one killed in a child process, one in its main process) and were run again after removing them; wsl -- journalctl -k --since yesterday listed the earlier throwaway kills. No running service was changed."
 ---
 
 # Check the services each day
@@ -218,13 +219,84 @@ Act at about 85 % full. The segmentation caches are the largest; see
 [Operate the segmentation server](operate-the-segmentation-server.md) for what can go. `stack.ps1 prune -Target
 compute` lists old build workspaces, and `-Force` removes them.
 
-## 7. Once a week: the annotation databases' capture job
+## 7. Check for out-of-memory kills
+
+No service container has a memory limit, so when a host runs out of memory the kernel kills the largest process: a
+segmentation model, a training run or a Nornir worker. A segmentation server comes back by itself and looks healthy
+in step 2, so nothing else on this page shows the kill. Each check below only reads.
+
+**The kernel log since yesterday.** This is the only record that survives a container restart. On the dev box, in
+PowerShell:
+
+% check: skip runs on the dev box
+```powershell
+wsl -- journalctl -k --no-pager --since yesterday | Select-String -Pattern 'Killed process'
+```
+
+On each Linux host:
+
+```bash
+sudo journalctl -k --no-pager --since yesterday | grep 'Killed process'
+```
+
+Normal: nothing printed.
+
+**Each container's flag and counter.** Docker's `OOMKilled` flag and the container's `oom_kill` counter show a kill
+since the container last started, including one inside a container that kept running (a trainer data-loader worker,
+a Nornir worker). On the dev box, in PowerShell:
+
+% check: skip runs on the dev box
+```powershell
+$hits = docker ps -a --format '{{.Names}}' | Sort-Object | ForEach-Object {
+  $status, $oom = (docker inspect $_ --format '{{.State.Status}} {{.State.OOMKilled}}') -split ' '
+  $kills = 0
+  if ($status -eq 'running') {
+    $line = docker exec $_ cat /sys/fs/cgroup/memory.events 2>$null | Select-String '^oom_kill (\d+)'
+    if ($line) { $kills = [int]$line.Matches[0].Groups[1].Value }
+  }
+  if ($oom -eq 'true' -or $kills -gt 0) { '{0,-45} status={1} OOMKilled={2} oom_kill={3}' -f $_, $status, $oom, $kills }
+}
+if ($hits) { $hits } else { 'No container has an out-of-memory kill since it started.' }
+```
+
+On each Linux host:
+
+```bash
+found=0
+for c in $(docker ps -a --format '{{.Names}}' | sort); do
+  s=$(docker inspect "$c" --format '{{.State.Status}} {{.State.OOMKilled}}'); status=${s% *}; oom=${s#* }
+  kills=0
+  [ "$status" = running ] && kills=$(docker exec "$c" cat /sys/fs/cgroup/memory.events 2>/dev/null | awk '$1=="oom_kill"{print $2}')
+  if [ "$oom" = true ] || [ "${kills:-0}" -gt 0 ]; then
+    printf '%-45s status=%s OOMKilled=%s oom_kill=%s\n' "$c" "$status" "$oom" "${kills:-0}"; found=1
+  fi
+done
+[ "$found" = 0 ] && echo 'No container has an out-of-memory kill since it started.'
+```
+
+Normal: `No container has an out-of-memory kill since it started.` Any other line names a container (on the dev box
+on 2026-12-07, with two throwaway containers killed on purpose):
+
+```text
+docs-oomtest40-child                          status=running OOMKilled=true oom_kill=1
+docs-oomtest40-main                           status=exited OOMKilled=true oom_kill=0
+```
+
+`status=running` with `oom_kill` above 0: a process inside was killed and the container kept running.
+`status=exited`: the main process was killed and the container stopped. The check takes about 15 seconds on the dev
+box. A container without `cat`, or a host on cgroup v1, counts only by its flag; the kernel log still shows its kills.
+
+Any kill in either check: before restarting anything, follow
+[Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md). It
+names the container and the process, says what was lost, and links the fix for the host.
+
+## 8. Once a week: the annotation databases' capture job
 
 Each volume's database keeps the history of every edit with change data capture. If its SQL Server Agent job stops,
 the transaction log grows until annotators can no longer save. The database owner runs the read-only checks in
 [Watch the change-data-capture job and transaction log](watch-the-change-data-capture-job-and-transaction-log.md).
 
-## 8. Once a week: the IIS host
+## 9. Once a week: the IIS host
 
 Step 2's `viking-iis` line asks only `https://websvc.<domain>/`, which answers below 500 even when one volume's
 application pool is stopped and that volume can't save. Once a week, on the IIS host, run the read-only steps 1 to 5
@@ -239,6 +311,7 @@ the disk.
 | A health line red with a code of 500 or more | The same stack's log |
 | Every `health` line on one host fails | `stack.ps1 doctor -Target <host>`: Docker or the certificate |
 | `[FAIL]` on the certificate | [TLS](../reference/viking/server/deployment/tls.rst), then `stack.ps1 certs push -From web` for the other hosts |
+| A `Killed process` line or an out-of-memory kill in step 7 | [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md), before any restart |
 | Works on the host, fails from outside | The proxy's upstream lines in step 1, then [Ports and remote access](../reference/ports-and-remote-access.md) |
 
 Before restarting Identity or a database-backed stack after a crash, make sure a recent backup exists

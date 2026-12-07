@@ -45,6 +45,8 @@ in the programmer shell, reverted.
 
 - [Nornir programmer shell](../how-to/nornir-programmer-shell.md): a Linux container with your checkout, test data and a
   GPU.
+- [Get commits out of a Nornir dev container](../how-to/get-commits-out-of-a-nornir-dev-container.md): push from
+  Windows; bundles from a clone volume.
 - [The Cursor worker](../how-to/run-the-cursor-worker.md): Cursor's self-hosted cloud agent for Nornir.
 - [Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md): add a step to the pipeline.
 - [Debug and profile Nornir Python](../how-to/debug-and-profile-nornir-python.md): pdb, debugpy, py-spy and gdb in
@@ -65,6 +67,8 @@ in the programmer shell, reverted.
   verify script.
 - [Update a Nornir checkout to the latest submodule tips](../how-to/update-a-nornir-checkout-to-the-latest-submodule-tips.md):
   update-submodules.ps1 without merging local work.
+- [Find lost work across Nornir's submodules](../how-to/find-lost-work-across-nornir-submodules.md): unpushed
+  commits, detached HEADs, stashes, worktrees and unrecorded pointers, before you delete a clone.
 
 ## Change Viking and the servers
 
@@ -118,3 +122,5 @@ in the programmer shell, reverted.
 - [Accounts and tokens](../how-to/accounts-and-tokens.md): the service accounts, secrets and tokens.
 - [Nornir code reference](https://nornir.github.io/): pipelines, packages and settings.
 - [Viking reference](../reference/viking/index.md): written in the Viking repository and copied here at each build.
+- [Check a figure for colour-blind readers](../how-to/check-a-figure-for-colour-blind-readers.md): simulate
+  deuteranopia, protanopia and tritanopia.

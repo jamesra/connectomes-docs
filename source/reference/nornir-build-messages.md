@@ -74,8 +74,9 @@ come from the same code; the CPU is slower. `NORNIR_COMPUTATIONAL_LIBRARY` choos
 |---|---|---|
 | `StosBruteAll: -GpuWorkers <n> needs the CuPy backend; the active backend is NumPy, ...` | No GPU in use, so pairs register one at a time. | If the host has a GPU, see [Run the build appliance](../how-to/run-the-build-appliance.md), troubleshooting. |
 | `StosBruteAll: <n> GPU workers exceed the <m> the GPU's free memory fits ...` | Too many workers for the GPU's memory. | Lower `-GpuWorkers`, or leave it at 0 (automatic). |
-| `StosBrute pair <pair>: GPU out of memory (...); returning cached GPU memory and retrying in <s> s` | Another job holds GPU memory. | Nothing; it retries, then falls back to the CPU. |
-| `StosBrute pair <pair>: GPU still out of memory after <n> retries (...); registering it on NumPy` | That pair ran on the CPU. | Nothing; check what else uses the GPU if it happens often. |
+| `StosBrute pair <pair>: GPU out of memory (...); returning cached GPU memory and retrying in <s> s` | Another job holds GPU memory. | Nothing; it retries three times, then (on GPU workers) queues the pair again before falling back to the CPU. |
+| `StosBrute pair <pair>: GPU out of memory; queued again (<k> of 6, then NumPy)` | After the three retries the pair went to the back of the queue on the least busy GPU worker; the other pairs carry on. Nothing is lost. | Nothing, unless many pairs repeat it: find what holds the GPU. See [Run brute-force registration on GPU workers](../how-to/run-brute-force-registration-on-gpu-workers.md), step 4. |
+| `StosBrute pair <pair>: GPU still out of memory after <n> retries (...); registering it on NumPy` | That pair ran on the CPU: on GPU workers, only after it was queued again six times. | Nothing; check what else uses the GPU if it happens often. |
 | `Section <n>: GPU still out of memory after the strip retries (...); assembling the section's remaining tiles on NumPy ...` | As above, for Assemble. | As above. |
 | `STOS group workers capped to 1 with CuPy backend (requested <n>); ...` | One GPU runs one refine worker. | Nothing. |
 

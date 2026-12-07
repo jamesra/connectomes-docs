@@ -122,7 +122,9 @@ on the volume ([Manage users and permissions](manage-users-and-permissions.md)):
 Deleting a structure erases it and all its locations, with no undo. Viking asks first, naming the structure and its
 location count.
 
-Locations are not protected: anyone with Annotate rights can delete any location.
+Locations are not protected: anyone with Annotate rights can delete any location, with no question asked. From
+Viking 1.2.157 the exception is a structure's last location, which takes the structure with it: that needs the same
+rights as deleting the structure.
 
 **Auto Polygonize Circles** starts on for Review and Admin sessions and off for others, until you change it
 ([Draw outlines](draw-outlines-pen-and-segmentation.md)).

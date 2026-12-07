@@ -65,7 +65,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | TEM script stages and flags, import crush format | Nornir | `guides/tem_scripts.rst` |
 | Pyre in-app controls help | Nornir | `nornir-pyre/pyre/README.txt` (Help → Mouse and Keyboard Controls) |
 | Nornir Docker images | Nornir | `docker/` |
-| Nornir development and releases | Nornir | `development/` |
+| Nornir development and release reference (Pyre development, release checklist, publishing) | Nornir | `development/`; the step-by-step how-tos (ship a change, bump a version, release images) are on this site |
 | Nornir package dependencies (component architecture) | Nornir | `architecture.rst` |
 | Nornir agents, contributors and checkout layout | Nornir | `agents.rst` |
 | Nornir developer notes | Nornir | `developer_notes.rst` |
@@ -257,6 +257,17 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Fix or delete another annotator's annotation | [Move or delete an annotation another annotator made](../how-to/move-or-delete-an-annotation-another-annotator-made.md) | new |
+| Undo an edit, recover a deleted annotation | [Undo an edit or get back a deleted annotation](../how-to/undo-an-edit-or-get-back-a-deleted-annotation.md) | new |
+| GPU resets and lost CUDA contexts | [Find why the GPU reset and a segmentation server lost its CUDA context](../how-to/find-why-the-gpu-reset-and-a-segmentation-server-lost-its-cuda-context.md) | new |
+| Find lost work across Nornir submodules | [Find lost work across Nornir's submodules](../how-to/find-lost-work-across-nornir-submodules.md) | new; from nornir-commit-push Audit mode |
+| Add or replace a scripted figure | [Add or replace a scripted figure on this site](../how-to/add-or-replace-a-scripted-figure-on-this-site.md) | new |
+| Narrow the brute-force search | [Narrow the brute-force search with -AngleRange and -NoFlipCheck](../how-to/narrow-the-brute-force-search-with-anglerange-and-noflipcheck.md) | new |
+| Add newly captured sections to a volume | [Add newly captured sections to a volume](../how-to/add-newly-captured-sections-to-a-volume.md) | new |
+| Clock sync and skew | [Clock sync on the hosts and what a skewed clock breaks](../explanation/clock-sync-on-the-hosts-and-what-a-skewed-clock-breaks.md) | new |
+| Dev box console log rotation | [Rotate Docker console logs on the dev box](../how-to/rotate-docker-console-logs-on-the-dev-box.md) | new |
+| Get commits out of a Nornir dev container | [Get commits out of a Nornir dev container](../how-to/get-commits-out-of-a-nornir-dev-container.md) | new |
+| Colour-blind check for figures | [Check a figure for colour-blind readers](../how-to/check-a-figure-for-colour-blind-readers.md) | new |
 | Soma volume (Cavalieri) | [Measure soma volume and how much circles inflate it](../how-to/measure-soma-volume-and-how-much-circles-inflate-it.md) | new |
 | Annotator agreement on soma circles | [Measure how consistently annotators draw soma circles](../how-to/measure-how-consistently-annotators-draw-soma-circles.md) | new |
 | Sections a failed brute-force registration skipped | [Find the sections a failed brute-force registration skipped](../how-to/find-the-sections-a-failed-brute-force-registration-skipped.md) | new |

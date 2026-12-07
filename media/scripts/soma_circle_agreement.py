@@ -36,21 +36,18 @@ outline), ``rc1_soma_class_offsets.csv`` (one row per class) and, with ``--figur
 from __future__ import annotations
 
 import argparse
-import re
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import chunks, get_all
+from compare_cell_class import NO_CLASS, anonymous_annotators, chunks, get_all, percent
 from edge_effects import nm_per_px
 from soma_size import HEIGHT_SHARE, height_run
 from z_truncation import MIN_SOMA_UM
 
 #: Labels of glia in RC1: Müller cells (MC) and microglia (uG, uG?).
 GLIA = ("MC", "uG", "uG?")
-#: Labels that name no class (see "Which labels to trust").
-NO_CLASS = ("", "NULL", "Reference Annotation")
 #: Sections either side of a circle whose shapes it is compared with.
 WINDOW = 2
 #: Fewest other-annotator sections a circle needs within the window to be compared.
@@ -61,13 +58,6 @@ MIN_CIRCLES, MIN_CELLS = 50, 5
 MIN_CLASS_CELLS = 5
 #: Resamples of cells for the 95 % intervals.
 BOOTSTRAP = 2000
-#: A Username that is a network address was written by early clients; it names a computer, not a person.
-ADDRESS = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
-
-
-def percent(log_ratio: float | np.ndarray) -> float | np.ndarray:
-    """A natural-log area ratio as a per-cent change of area."""
-    return (np.exp(log_ratio) - 1) * 100
 
 
 # [shapes]
@@ -85,12 +75,7 @@ def soma_shapes(min_soma_um: float = MIN_SOMA_UM) -> pd.DataFrame:
     shapes["Label"] = shapes["ParentID"].map(labels)
     shapes["Group"] = np.select([shapes["Label"].isin(GLIA), shapes["Label"].isin(NO_CLASS)],
                                 ["glia", "unlabelled"], default="neuron")
-    name = shapes.pop("Username").fillna("").str.strip()
-    known = (name != "") & ~name.str.match(ADDRESS)
-    ranks = name[known].value_counts()
-    ranks = ranks.rename_axis("name").reset_index().sort_values(["count", "name"], ascending=[False, True])
-    anonymous = {person: f"A{i + 1:02d}" for i, person in enumerate(ranks["name"])}
-    shapes["Annotator"] = name.map(anonymous).fillna("unknown")  # the names themselves are not kept
+    shapes["Annotator"] = anonymous_annotators(shapes.pop("Username"))  # the names themselves are not kept
     shapes["Radius_um"] = shapes.pop("Radius") * um
     shapes["Area_um2"] = np.pi * shapes["Radius_um"] ** 2
     shapes = shapes.sort_values("Radius_um").drop_duplicates(["ParentID", "Z"], keep="last")

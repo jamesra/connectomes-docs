@@ -49,7 +49,7 @@ A structure type is a row in the volume's `StructureType` table. No code changes
 1. In Viking, open Structure Type Management ({kbd}`F7`). You need write access to the volume.
 2. Add the type under its parent type (most types sit under Cell). Give it a name, a code and a colour.
 3. If it links to other types, add the pairs on the **Link Rules** tab. What the rules do today is on
-   [Structure types and links](../reference/structure-types-and-links.md), section "Which types may link".
+   {ref}`Structure types and links, "Which types may link" <which-types-may-link>`.
 4. Write in the type's notes what it marks in the tissue and how it is linked. Annotators read them.
 
 The code treats only one type specially: type 1 is Cell (for example in

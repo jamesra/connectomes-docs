@@ -39,7 +39,7 @@ and the [review checklist](review-a-finished-cell.md).
 | A chemical synapse is linked both ways | The script prints `synapse two-way`; the link's menu has **Bidirectional** checked and no **Flip Direction**. | Click **Bidirectional** to make it one-way, then check its direction. |
 | A gap junction or adherens junction is linked one way | The script prints `should be two-way`; the link's menu shows **Flip Direction**. | Click **Bidirectional**. |
 | Both halves of a link are on one cell | The script prints `both on one cell`. | Look first; if a half sits on another cell, right double-click it, **Change Parent...**, click that cell. |
-| A structure has the wrong type | A ribbon annotated as a conventional synapse, or the reverse ([Recognise structures](../explanation/recognise-structures.md)). | [Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Change a structure's type". |
+| A structure has the wrong type | A ribbon annotated as a conventional synapse, or the reverse ([Recognise structures](../explanation/recognise-structures.md)). | {ref}`Trace a cell and its connections, "Change a structure's type" <change-a-structures-type>`. |
 
 A right double-click opens the menu of the annotation under the pointer; a middle double-click does the same
 ([Set up a pen tablet](set-up-a-pen-tablet.md)). **Change Parent...** is new in Viking 1.2.157 ([not yet released](install-viking.md#viking-versions)).

@@ -100,7 +100,8 @@ Viking reads `CenteredSimilarity2D` and `FixedCenterOfRotationAffine` from Vikin
 commit eb4591bf9, `dev` commit 798638bae, so VikingAU and the corrections builder from that `dev` commit). Its tests
 (`StosRigidFamilyParseTests`) match Nornir's own mapping of both types to within 1e-6 pixel. Before that, a
 `CenteredSimilarity2D` section was left unaligned without a message, and a `FixedCenterOfRotationAffine` `.stos`
-stopped the volume loading.
+stopped the volume loading. In practice these types appear in brute-force output, which no VikingXML exports;
+no exported group of RC1 or RC2 held one when Nornir searched every `.stos` and `.mosaic` (2026-12-07).
 
 For a type it does not read, Viking returns no transform, so that tile or section is missing from the view. From
 1.2.157 it also logs an error naming the type. For a `.stos` it names both sections:

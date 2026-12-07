@@ -24,6 +24,8 @@ is on [Run the servers](operator-servers.md).
 - [Disk space and run time for a volume](../reference/volume-disk-space-and-run-time.md): what a build needs.
 - [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): follow progress.
 - [Nornir build messages](../reference/nornir-build-messages.md): what each log message means.
+- [Add newly captured sections to a volume](../how-to/add-newly-captured-sections-to-a-volume.md): import, build
+  and register them, and find which sections moved.
 
 ## When a section is bad
 
@@ -104,6 +106,8 @@ is on [Run the servers](operator-servers.md).
   what each annotator does after a registration change.
 - [Re-publish one StosGroup after hand edits](../how-to/re-publish-one-stosgroup-after-hand-edits.md):
   CreateVikingXML alone, then check the zip.
+- [Narrow the brute-force search with -AngleRange and -NoFlipCheck](../how-to/narrow-the-brute-force-search-with-anglerange-and-noflipcheck.md):
+  when each is safe, and why "" is not "all angles".
 
 ## Rebuild an annotated volume safely
 

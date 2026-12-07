@@ -49,7 +49,8 @@ Look the message up in [Viking error messages](../reference/viking-error-message
 faults.
 
 Then turn the time into UTC. Every log on this page is in UTC: the Identity files (`+00:00`), the IIS logs, nginx's
-`[time_local]` (the nginx image runs in UTC) and `docker logs --timestamps` (`Z`).
+`[time_local]` (the nginx image runs in UTC) and `docker logs --timestamps` (`Z`). The dev box's older reverse
+proxy (not `viking-proxy`) is the exception: it logs in Pacific time.
 
 ```powershell
 [TimeZoneInfo]::ConvertTimeToUtc([datetime]'2026-12-06 10:40')

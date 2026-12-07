@@ -105,8 +105,9 @@ This removes cache older than a week. The next build of a changed image takes lo
 
 ## 6. Container logs
 
-Docker keeps everything a container prints in `/var/lib/docker/containers/<id>/<id>-json.log`. Nothing in the
-deploy tooling limits their size, so a chatty or crash-looping container fills the disk.
+Docker keeps everything a container prints in `/var/lib/docker/containers/<id>/<id>-json.log`. On a host set up
+with `bootstrap-ubuntu.sh`, `daemon.json` caps each container at five 50 MB files, but only for containers created
+after that setting; an older container, or a host set up another way, can still fill the disk.
 
 1. Find the large ones:
 

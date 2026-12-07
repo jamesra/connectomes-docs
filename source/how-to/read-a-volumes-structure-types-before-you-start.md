@@ -20,7 +20,7 @@ Each volume keeps its own type list, and the lab or project annotating it decide
 use it ([Structure types belong to the volume](../explanation/annotation-conventions.md#structure-types-belong-to-the-volume)).
 The pages on this site use RC1's types as examples; on another volume the same name may mean something else, or the
 type may not exist. Ten minutes with the type list saves structures of the wrong type, which Viking cannot retype
-later ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Change a structure's type").
+later ({ref}`Trace a cell and its connections, "Change a structure's type" <change-a-structures-type>`).
 
 You can do this before your account has annotation rights: reading changes nothing.
 
@@ -43,7 +43,7 @@ You can do this before your account has annotation rights: reading changes nothi
 4. Open the **Link Rules** tab for a type you will link: **Input**, **Output** and **Bidirectional** list the types
    this volume records as allowed sources, targets and two-way partners. On the volumes in use these lists are a
    record of intent, not a check, and they may be empty (RC1's are)
-   ([Structure types and links](../reference/structure-types-and-links.md), "Which types may link").
+   ({ref}`Structure types and links, "Which types may link" <which-types-may-link>`).
 5. **Change nothing.** The type list is shared by everyone on the volume, and **Apply** saves to it. If you typed in
    a field by accident, click **Revert** before you close the window. If closing asks to save changes, click **Yes**
    only if you meant them; **No** keeps them pending, and the next **Apply** saves them.

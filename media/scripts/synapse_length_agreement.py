@@ -37,13 +37,12 @@ later.
 from __future__ import annotations
 
 import argparse
-import re
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from compare_cell_class import CONTACTS, get_all
+from compare_cell_class import CONTACTS, NO_CLASS, anonymous_annotators, get_all, percent
 
 #: Line shapes: polyline (3) and open curve (5). Viking's Radius of a line is half its length.
 LINE_SHAPES = (3, 5)
@@ -55,17 +54,8 @@ MIN_REFERENCE = 1
 MIN_SECTIONS, MIN_CONTACTS = 200, 50
 #: Fewest cells with contact lines a class needs for ``class_offsets``.
 MIN_CLASS_CELLS = 5
-#: Labels that name no class (see "Which labels to trust").
-NO_CLASS = ("", "NULL", "Reference Annotation")
 #: Resamples of contacts for the 95 % intervals.
 BOOTSTRAP = 2000
-#: A Username that is a network address was written by early clients; it names a computer, not a person.
-ADDRESS = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
-
-
-def percent(log_ratio: float | np.ndarray) -> float | np.ndarray:
-    """A natural-log length ratio as a per-cent change of length."""
-    return (np.exp(log_ratio) - 1) * 100
 
 
 # [lines]
@@ -84,12 +74,7 @@ def contact_lines(contacts: list[str] = CONTACTS) -> pd.DataFrame:
     lines = pd.DataFrame(rows, columns=["ID", "ParentID", "Z", "Radius", "Username"])
     lines = lines[lines["ParentID"].isin(structures.index) & (lines["Radius"] > 0)].copy()  # contact lines only
     lines["Length_um"] = 2 * lines.pop("Radius") * um
-    name = lines.pop("Username").fillna("").str.strip()
-    known = (name != "") & ~name.str.match(ADDRESS)
-    ranks = name[known].value_counts()
-    ranks = ranks.rename_axis("name").reset_index().sort_values(["count", "name"], ascending=[False, True])
-    anonymous = {person: f"A{i + 1:02d}" for i, person in enumerate(ranks["name"])}
-    lines["Annotator"] = name.map(anonymous).fillna("unknown")  # the names themselves are not kept
+    lines["Annotator"] = anonymous_annotators(lines.pop("Username"))  # the names themselves are not kept
     sections = lines.groupby(["ParentID", "Z"]).agg(
         Length_um=("Length_um", "sum"), Lines=("ID", "size"),
         Annotator=("Annotator", lambda who: who.iloc[0] if who.nunique() == 1 else "unknown")).reset_index()

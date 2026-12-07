@@ -3,7 +3,7 @@ page-kind: explanation
 sources:
   - Viking:Servers/GrpcAnnotationService/docker-compose.yml
   - "Viking:Servers/GrpcAnnotationService/scripts/Deploy-AnnotationGrpc.ps1 (project viking-annotation-<db>, ports from 5011 skipping 5019 and 5020, GRPC_ANNOTATION_ENV_FILE, DOCKER_CERTS_DIR and STACK_RUN_DIR it sets)"
-  - "Viking:Servers/GrpcAnnotationService/scripts/Start-AnnotationTestStack.ps1 (project annotation-test-stack since 64614538b, viking-annotation before; port 5019, image viking-annotation:test-stack)"
+  - "Viking:Servers/GrpcAnnotationService/scripts/Start-AnnotationTestStack.ps1 (project annotation-test-stack since b39912e1 (viking-annotation-test briefly from 64614538b), viking-annotation before; port 5019, image viking-annotation:test-stack)"
   - "Viking:Servers/IdentityServer/DevTest/docker-compose.yml (name: annotation-test-stack)"
   - "Viking:deploy/stacks.psd1 (viking-annotation: Required keys, HealthUrl, Ports 5011)"
   - Viking:deploy/examples/example.viking-annotation.run.env
