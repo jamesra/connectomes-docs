@@ -171,7 +171,7 @@ safely](run-training-and-serving-on-one-gpu.md)).
 
 | What you see | Cause | Fix |
 |---|---|---|
-| `ERROR ... Result cache trace lookup failed` with `sqlite3.OperationalError: duplicate column name: compressed`, right after a start | Several requests opened a volume's result store at once and each tried to update its layout. The request goes on and segments anew. | Nothing for the annotator. Reported to the server's owner. |
+| `ERROR ... Result cache trace lookup failed` with `sqlite3.OperationalError: duplicate column name: compressed`, right after a start | Several requests opened a volume's result store at once and each tried to update its layout. The request goes on and segments anew. | Nothing for the annotator. Fixed in Sam2Trainer 60e9f7b; gone once the next segmentation image is installed. |
 | `VikingXML <url> could not be read (<urlopen error [Errno 111] Connection refused>); clients send its cells for the next 120 s` | The server could not read the volume's VikingXML; Viking sends the tiles instead for two minutes. | Check the IIS host and the proxy route for that URL ([Check the IIS host's health](check-the-iis-host.md)). |
 | `Tile source failed row=<r> col=<c>: <error>` or `Tileset read for row=<r> col=<c> of <volume> failed (<error>)` | The server could not read a tile; it asks Viking for it. | Repeated: the tile path on the compute host ([Operate the segmentation server](operate-the-segmentation-server.md)). |
 | Your `fg0` grep finds nothing, but `req=0` lines exist at that time | The click was in another space or downsample. | Match `space=` and `ds=` from Viking's `SegmentAsync` line; widen the digits in the pattern. |
