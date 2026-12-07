@@ -6,7 +6,7 @@ sources:
   - "Sam2Trainer:SegmentationServer/docker-compose.yml (restart: unless-stopped)"
   - "connectomes-deploy:stack.ps1 (doctor: nvidia-smi --query-gpu=name,driver_version; 'nvidia-smi present but failed', 'nvidia-smi not on PATH'; logs = compose logs --tail <Tail> [<Service>])"
   - "Read-only checks on the dev box (Windows 11, RTX 4500 Ada, driver 616.92, Docker Engine 29.9.3), 2026-12-07: docker logs --since 168h and docker inspect RestartCount/StartedAt of each viking-segmentation container; Get-WinEvent System log, provider nvlddmkm (ids 13 and 153 present, 'Graphics FECS Exception: Logging error 0x2' and 'Error occurred on GPUID: 100'), id 4101 (none), Kernel-Power 42; powercfg /query SCHEME_CURRENT SUB_SLEEP STANDBYIDLE; nvidia-smi --query-gpu and -q -d PERFORMANCE. Nothing was changed. The compute host was not read: its kernel-log step is untested."
-  - "NVIDIA Xid catalogue, https://docs.nvidia.com/deploy/xid-errors/ (the NVRM: Xid kernel line on Linux; nvlddmkm events on Windows)"
+  - "NVIDIA Xid catalogue, https://docs.nvidia.com/deploy/xid-errors/latest/index.html (the NVRM: Xid kernel line on Linux; nvlddmkm events on Windows)"
 ---
 
 # Find why the GPU reset and a segmentation server lost its CUDA context
@@ -103,7 +103,7 @@ sudo journalctl -k --no-pager --since "7 days ago" | grep -E 'NVRM: Xid|fallen o
 ```
 
 Each line reads `NVRM: Xid (PCI:<bus id>): <number>, ...`. Look up the number in
-[NVIDIA's Xid catalogue](https://docs.nvidia.com/deploy/xid-errors/). The ones that end a CUDA context:
+[NVIDIA's Xid catalogue](https://docs.nvidia.com/deploy/xid-errors/latest/index.html). The ones that end a CUDA context:
 
 | Xid | Means |
 |---|---|

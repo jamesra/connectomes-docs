@@ -42,6 +42,14 @@ jobs:
 
       - run: sphinx-build -W --keep-going -b html source _build/html
 
+      # Every command and example on the pages: Python examples run against RC1 (read-only), RC1 URLs and records are
+      # fetched, and host-only commands (stack.ps1, TEM*, setup scripts) are checked against the code on GitHub.
+      # A wrong example fails; RC1 not answering only warns, so an outage never blocks publishing. The 3-hourly
+      # rebuild (Viking's pages) skips the RC1 requests and runs to keep the load on RC1 low.
+      - run: python scripts/check_examples.py ${{ github.event_name == 'schedule' && '--offline' || '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       # WCAG 2 AA check of every built page (pa11y-ci). Errors on umbrella pages fail the build; the legacy pages under
       # reference/viking/ are pulled from the Viking repo, so their errors are only counted in the log.
       - uses: actions/setup-node@v4

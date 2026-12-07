@@ -144,3 +144,7 @@ in the programmer shell, reverted.
   message, what it checked, and the fix.
 - [Find the pages a code change affects](../how-to/find-the-pages-a-code-change-affects.md): match your commit's
   files against every page's `sources:`, and fix stale entries.
+- [Read a failed site CI run](../how-to/read-a-failed-site-ci-run.md): find the failed step of the `site` workflow,
+  read its log, cancelled runs, re-run.
+- [Fix a linkcheck failure](../how-to/fix-a-linkcheck-failure.md): run Sphinx linkcheck, broken vs redirected vs
+  403, when `linkcheck_ignore` is justified.

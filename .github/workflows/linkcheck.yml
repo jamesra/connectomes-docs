@@ -1,0 +1,40 @@
+# Weekly Sphinx linkcheck of the whole site. It never blocks publishing (that is site.yml); broken links go into one
+# GitHub issue labelled "linkcheck", which this job opens, updates, or closes when every link works again.
+# How to read and fix the results: source/how-to/fix-a-linkcheck-failure.md.
+
+name: linkcheck
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: linkcheck
+  cancel-in-progress: true
+
+jobs:
+  linkcheck:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+      - run: python scripts/pull_reference.py
+
+      # Exit status is ignored: the report below decides what happens.
+      - run: sphinx-build -b linkcheck source _build/linkcheck || true
+
+      - name: Open, update or close the linkcheck issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python scripts/linkcheck_issue.py _build/linkcheck/output.json

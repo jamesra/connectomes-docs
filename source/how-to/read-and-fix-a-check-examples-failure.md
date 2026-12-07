@@ -46,7 +46,7 @@ Each failure is one line, then a summary:
 
 ```text
   FAIL how-to/my-page.md:40: stack.ps1: no parameter -Tial
-checked: {'exists': 7, 'run': 2, 'unchecked': 2}; failures: 13
+checked: {'exists': 7, 'run': 2, 'unchecked': 2}; failures: 13; warnings: 0
 ```
 
 | Where part | Points at |
@@ -54,9 +54,10 @@ checked: {'exists': 7, 'run': 2, 'unchecked': 2}; failures: 13
 | `how-to/my-page.md:40` | Line 40 of `source/how-to/my-page.md`: the opening fence of the block (the line with three backticks), not the bad line inside it. Every command in one block reports the same line. |
 | `how-to/my-page.md (inline)` | Inline code in the page's prose or tables, e.g. a backticked `stack.ps1 ...` command. Search the page for the text in the message. |
 | `how-to/my-page.md` (no line) | A URL anywhere on the page, or the page's Python examples run as one session. |
-| `RC1` or `source` | Not a page: RC1 is down, or GitHub could not be read (section 6). |
+| `RC1` or `source` | Not a page: RC1 is down (a `WARN` line), or GitHub could not be read (section 6). |
 
-The script exits 1 on any failure. Pages listed in `HELD` at the top of the script are skipped and print
+The script exits 1 on any failure. A `WARN` line does not fail it: RC1 did not answer (a connection error, a
+time-out or HTTP 5xx), so that URL, record or page's runs were not checked. Pages listed in `HELD` at the top of the script are skipped and print
 `held <page>: <reason>`.
 
 ## 3. Commands against the code (the "exists" check)
@@ -122,10 +123,10 @@ key by key with that RC1 record.
 % check: skip-inline the messages quote marks and code
 | Message | Cause | Fix |
 |---|---|---|
-| `https://websvc.codepharm.net/RC1/OData/NoSuchSet: HTTP 404` | The URL on the page answers with an error. | Fix the URL; try it in a browser. A URL with `<` or `{` in it is not fetched, so write placeholders as `<ID>`. |
+| `https://websvc.codepharm.net/RC1/OData/<set>: HTTP 404` | The URL on the page answers with an error. | Fix the URL; try it in a browser. A URL with `<` or `{` in it is not fetched, so write placeholders as `<ID>`. |
 | `Locations(1457679).Z: page 113, RC1 '112'` | One key of the page's JSON differs from the live record. Numbers are compared to the page's decimal places; a string ending in `...)` is compared as a prefix. | Copy the live value. If annotators changed the record, choose a record that won't change, or drop the key. |
 | `OData Locations(1): HTTP 404` | The record in the mark doesn't exist (deleted or merged). | Pick a live record and update the JSON. |
-| `RC1: https://websvc.codepharm.net/RC1/OData/ is unreachable (...)` | RC1 is down or unreachable from where you ran it. | Not your page. Check with `--offline`; tell the server's operator if CI fails with it. |
+| `WARN RC1: https://websvc.codepharm.net/RC1/OData/ is unreachable (...)` | RC1 is down or unreachable from where you ran it. The RC1 URLs, records and the runs of pages that use RC1 are not checked; the check still passes. | Not your page. Tell the server's operator if it lasts; run the check again once RC1 answers. |
 
 ## 6. Failures that aren't about a page
 

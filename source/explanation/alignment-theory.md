@@ -176,7 +176,7 @@ Two consequences follow:
 - **Points outside the mesh.** A grid transform covers only the area where it measured points. Points outside it are
   placed by a smooth fit through the nearest measured points (a radial basis function), so the edges of a section
   follow its interior instead of snapping back. Figure 2 of the
-  [Viking paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3017751/) shows the composition.
+  [Viking paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3017751/) shows the composition.
 
 Viking applies these transforms to the tiles as it draws them, so it needs no re-rendered copy of the volume.
 

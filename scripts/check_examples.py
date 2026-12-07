@@ -14,7 +14,8 @@ Every page under ``source/`` except ``reference/viking/`` (pulled from the Vikin
     exports are never fetched. Other websvc URLs (the site root, installers) get HEAD. A ``json`` block marked
     ``% check: odata <path>`` (e.g. ``Locations(6735)``) is compared key by key with that RC1 record: numbers to
     the page's precision, strings ending in ``...)`` by prefix. Every ``json`` block must parse. RC1 unreachable
-    fails the check with that message.
+    (connection error, time-out or HTTP 5xx) only warns, so an RC1 outage does not stop the site publishing; then
+    the runs of pages that use RC1 are skipped with a warning too. A 4xx or a wrong value fails.
 (c) **Exists.** Lines in ``bash``/``powershell``/``console`` blocks and inline code spans that start with a known
     command are checked against the code on GitHub (default branches the deploy uses), not run:
     ``stack``/``stack.ps1`` (connectomes-deploy ``stack.ps1``: tool verbs, stack keys from all four registries,
@@ -185,7 +186,9 @@ class Report:
     def __init__(self, verbose: bool):
         self.verbose = verbose
         self.failures: list[str] = []
+        self.warnings: list[str] = []
         self.counts: dict[str, int] = {}
+        self.rc1_down = False
 
     def ok(self, where: str, what: str, cls: str):
         self.counts[cls] = self.counts.get(cls, 0) + 1
@@ -196,6 +199,11 @@ class Report:
         self.failures.append(f"{where}: {what}")
         print(f"  FAIL {where}: {what}")
 
+    def warn(self, where: str, what: str):
+        """RC1 unavailable: reported, but does not fail the check."""
+        self.warnings.append(f"{where}: {what}")
+        print(f"  WARN {where}: {what}")
+
     def note(self, where: str, what: str):
         self.counts["unchecked"] = self.counts.get("unchecked", 0) + 1
         if self.verbose:
@@ -203,6 +211,11 @@ class Report:
 
 
 # --------------------------------------------------------------------------------------------------------- http
+
+def rc1_unavailable(status) -> bool:
+    """True for a connection error or time-out (a message string) or an HTTP 5xx: the server, not the page."""
+    return not isinstance(status, int) or status >= 500
+
 
 def http(url: str, method: str = "GET", limit: int = 65536) -> tuple[int, bytes]:
     headers = dict(UA)
@@ -660,6 +673,14 @@ def clean_url(u: str) -> str:
     return u
 
 
+def safe_http(url: str, method: str = "GET", limit: int = 65536):
+    """The HTTP status, or the error message when no answer came."""
+    try:
+        return http(url, method, limit)[0]
+    except OSError as e:
+        return str(e)
+
+
 def check_rc1(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report):
     print("(b) RC1 OData and Export, read-only")
     try:
@@ -667,8 +688,9 @@ def check_rc1(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report
     except OSError as e:
         s = str(e)
     if s != 200:
-        rep.fail("RC1", f"{RC1}/OData/ is unreachable ({s}); the RC1 examples cannot be checked. Check the server "
-                        "(or run with --offline to skip them)")
+        rep.rc1_down = True
+        rep.warn("RC1", f"{RC1}/OData/ is unreachable ({s}); the RC1 URLs, records and the runs of pages that use "
+                        "RC1 are not checked")
         return False
     urls: dict[str, str] = {}
     for page, text in texts.items():
@@ -686,12 +708,17 @@ def check_rc1(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report
             if re.fullmatch(r"/RC1/OData/\w+", path) and "?" not in u:
                 get = u + "?$top=1"
             fetch = urllib.parse.quote(get, safe=":/?&=$(),%")
-            s, _ = http(fetch)
+            s = safe_http(fetch)
         elif re.search(r"\.(exe|zip|msi|nupkg)$", path):
-            s, _ = http(u, "HEAD")
+            s = safe_http(u, "HEAD")
         else:
-            s, _ = http(u, limit=4096)
-        (rep.ok(page, u, "rc1") if s == 200 else rep.fail(page, f"{u}: HTTP {s}"))
+            s = safe_http(u, limit=4096)
+        if s == 200:
+            rep.ok(page, u, "rc1")
+        elif rc1_unavailable(s):
+            rep.warn(page, f"{u}: {s} (server unavailable, not checked)")
+        else:
+            rep.fail(page, f"{u}: HTTP {s}")
     for page, bl in blocks.items():
         for b in bl:
             if b.lang == "json" and b.mark.startswith("odata "):
@@ -718,9 +745,13 @@ def same_prefix(page: str, live: str) -> bool:
 def compare_record(where: str, b: Block, path: str, rep: Report):
     text = "\n".join(b.body)
     page_rec = json.loads(text)
-    s, body = http(urllib.parse.quote(f"{RC1}/OData/{path}", safe=":/?&=$(),%"))
+    try:
+        s, body = http(urllib.parse.quote(f"{RC1}/OData/{path}", safe=":/?&=$(),%"))
+    except OSError as e:
+        s, body = str(e), b""
     if s != 200:
-        rep.fail(where, f"OData {path}: HTTP {s}")
+        (rep.warn(where, f"OData {path}: {s} (server unavailable, not checked)") if rc1_unavailable(s)
+         else rep.fail(where, f"OData {path}: HTTP {s}"))
         return
     live = json.loads(body)
     for k, v in page_rec.items():
@@ -776,6 +807,9 @@ def check_run(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report
         if offline:
             rep.note(page, "runs skipped (--offline)")
             continue
+        if rep.rc1_down and RC1 in texts[page]:
+            rep.warn(page, "runs skipped: RC1 is unreachable")
+            continue
         run_page(page, run, texts[page], rep)
 
 
@@ -791,6 +825,7 @@ def run_page(page: str, run: list[Block], text: str, rep: Report):
         for f in set(offered):
             shutil.copy2(here / f, work / Path(f).name)
         env = dict(os.environ, MPLBACKEND="Agg", PYTHONIOENCODING="utf-8", PIP_DISABLE_PIP_VERSION_CHECK="1")
+        env.pop("GITHUB_TOKEN", None)  # page examples never need it
         session: list[str] = []
         for b in run:
             where = f"{page}:{b.line}"
@@ -815,6 +850,12 @@ def run_page(page: str, run: list[Block], text: str, rep: Report):
         shutil.rmtree(work, ignore_errors=True)
 
 
+# A run that failed because RC1 did not answer: a time-out, refused connection or HTTP 5xx from websvc.
+RC1_OUTAGE = re.compile(r"(websvc\.codepharm\.net[^\n]*(timed out|Timeout|Connection(Error| refused| reset)|"
+                        r"Max retries|HTTP Error 5\d\d|\b50[0234]\b))|((timed out|Connection(Error| refused| reset)|"
+                        r"Max retries|HTTP Error 5\d\d|\b5\d\d Server Error)[^\n]*websvc\.codepharm\.net)")
+
+
 def proc(where: str, cmd: list[str], cwd: Path, env: dict, label: str, rep: Report):
     try:
         r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=900,
@@ -824,7 +865,10 @@ def proc(where: str, cmd: list[str], cwd: Path, env: dict, label: str, rep: Repo
         return
     if r.returncode != 0:
         tail = "\n".join((r.stderr or r.stdout).strip().splitlines()[-15:])
-        rep.fail(where, f"exit {r.returncode}: {label}\n{tail}")
+        if RC1_OUTAGE.search(tail):
+            rep.warn(where, f"exit {r.returncode}: {label}: RC1 did not answer (not checked)\n{tail}")
+        else:
+            rep.fail(where, f"exit {r.returncode}: {label}\n{tail}")
     else:
         rep.ok(where, label, "run")
 
@@ -855,7 +899,8 @@ def main() -> int:
             check_run(blocks, texts, rep, a.offline)
     except RuntimeError as e:
         rep.fail("source", str(e))
-    print(f"checked: {dict(sorted(rep.counts.items()))}; failures: {len(rep.failures)}")
+    print(f"checked: {dict(sorted(rep.counts.items()))}; failures: {len(rep.failures)}; "
+          f"warnings: {len(rep.warnings)}")
     return 1 if rep.failures else 0
 
 
