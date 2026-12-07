@@ -77,6 +77,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Back up the annotation transaction log](../how-to/back-up-the-annotation-transaction-log.md): scheduled full and
   log backups, restore to a point in time.
 - [Retire a volume](../how-to/retire-a-volume.md): take a volume out of service and archive its database.
+- [Retire a volume's IIS applications and pools](../how-to/retire-a-volumes-iis-applications-and-pools.md): remove its
+  applications and the pools only it used.
 - [Back up and restore the IIS host's per-volume configuration](../how-to/back-up-and-restore-the-iis-volume-configuration.md):
   pools, applications, connection strings and scales.
 - [Bring a retired volume back read-only](../how-to/bring-a-retired-volume-back-read-only.md): a public, view-only

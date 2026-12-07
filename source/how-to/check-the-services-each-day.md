@@ -220,6 +220,13 @@ Each volume's database keeps the history of every edit with change data capture.
 the transaction log grows until annotators can no longer save. The database owner runs the read-only checks in
 [Watch the change-data-capture job and transaction log](watch-the-change-data-capture-job-and-transaction-log.md).
 
+## 8. Once a week: the IIS host
+
+Step 2's `viking-iis` line asks only `https://websvc.<domain>/`, which answers below 500 even when one volume's
+application pool is stopped and that volume can't save. Once a week, on the IIS host, run the read-only steps 1 to 5
+of [Check the IIS host's health](check-the-iis-host.md): pools, each volume's answer, recent 500s, the event log and
+the disk.
+
 ## When something is down
 
 | What you see | First command |

@@ -65,7 +65,7 @@ Note what you find; step 8 checks each item is gone.
    % check: skip runs on the IIS host
    ```powershell
    Import-Module WebAdministration
-   Get-WebApplication -Site 'Default Web Site' | Where-Object Path -like '/<volume>*' | Select-Object Path, applicationPool, PhysicalPath
+   Get-WebApplication -Site 'Default Web Site' | Where-Object { $_.Path -match '^/<volume>(Test)?(/|$)' } | Select-Object Path, applicationPool, PhysicalPath
    $env:VIKING_IIS_VOLUMES
    ```
 
@@ -137,26 +137,11 @@ in the archive; delete that folder when the volume is gone from the status (step
 
 ## 5. Take it out of IIS
 
-On the IIS host, as administrator. **Untested.**
-
-1. Remove `<volume>` from `VIKING_IIS_VOLUMES` in `Run/viking-iis/viking-iis.run.env`, so a later
-   `Deploy-VikingIis.ps1 -Action Export` does not create its Export application again.
-2. Remove the volume's applications and its application pool:
-
-   % check: skip runs on the IIS host
-   ```powershell
-   Import-Module WebAdministration
-   Get-WebApplication -Site 'Default Web Site' | Where-Object Path -like '/<volume>/*' | ForEach-Object { Remove-WebApplication -Site 'Default Web Site' -Name $_.Path.TrimStart('/') }
-   Remove-WebApplication -Site 'Default Web Site' -Name '<volume>'
-   Remove-WebAppPool -Name '<volume pool>'
-   ```
-
-   Take the pool name from step 1.3, and remove it only if no other application uses it.
-3. Move the volume's folder (`C:\inetpub\wwwroot\<volume>`) into the encrypted archive: its `web.config` holds
-   the connection strings and scale settings, which are needed to serve the volume again.
-
-The binaries in the shared Debug and Release folders serve every volume; leave them
-([How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md)).
+On the IIS host, as administrator. **Untested.** Follow
+[Retire a volume's IIS applications and pools](retire-a-volumes-iis-applications-and-pools.md): it backs up the
+volume's IIS settings, takes it out of `VIKING_IIS_VOLUMES`, checks which pools other volumes share, removes the
+volume's and its test set's applications and the pools only it used, and moves its folder (with the connection
+strings and scale settings) into the encrypted archive. The shared Debug and Release binaries stay.
 
 ## 6. The VikingXML and the images
 
