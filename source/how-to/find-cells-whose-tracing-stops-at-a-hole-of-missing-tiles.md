@@ -2,6 +2,7 @@
 page-kind: how-to
 sources:
   - "James Anderson, 2026-12-07 (annotation pages explain general concepts; a project's cells and types appear only as examples)"
+  - "Docs RC, 2026-12-07 (operators' read-only check of every RC1 section: tile gaps come from tiles left out when the mosaic was built; most interior gaps are blank resin, section 125 among them; section 120's gap held tissue)"
   - "Viking-Net4.8:Clients/WebAnnotationModel/Objects/LocationObj.cs (IsUnverifiedTerminal: fewer than two links and no Terminal, Off Edge, Varicosity Cap or Untraceable)"
   - "Viking-Net4.8:Clients/VolumeModel/Section.cs (a section is shown with its transform marked UseForVolume, or its first transform if none is)"
   - "Viking-Net4.8:Clients/Viking/NGVV/ViewModels/VolumeViewModel.cs (ActiveVolumeTransform starts at DefaultVolumeTransform)"
@@ -22,10 +23,23 @@ A read-only list of the open ends of cells that sit at a hole of missing tiles i
 section or on the next section it points to, and what to do with each in Viking.
 
 A section's imaged area is where its {term}`tile`s are. Where tiles are missing inside it, Viking shows a black patch
-with tissue all round it. A process that runs into such a hole is often left where it stops: on the next section
+with tissue or resin all round it. A process that runs into such a hole is often left where it stops: on the next section
 there is nothing to follow, and the annotator moves on. The cell then ends early, and its branches and synapses past
-the hole are never traced. Unlike the outer edge of the volume, a hole is no reason for a process to end: it goes on
-under the hole, and comes out on the sections beyond.
+the hole are never traced. Unlike the outer edge of the volume, a hole is rarely where a process ends: past a tear it
+comes out on the sections beyond, and under missing tissue it goes on. Where it does not come out, the end gets the
+mark that says why (step 2).
+
+## Tell a hole in the tissue from missing tissue
+
+A gap in the tiles is one of two things. Look at the tiles round the black patch in Viking:
+
+| What you see round the black patch | What it is | Report it? |
+| --- | --- | --- |
+| The tissue ends before the black: a band of bright, empty resin or a ragged tissue edge runs round it, inside the tiles | A hole in the section (a tear, or a space with no tissue). The tiles over it held only resin and were left out when the mosaic was built. | No. There was nothing to image. |
+| Tissue runs right up to the black and is cut off along a straight line. **Section → Colorize Tiles** shows the line is a tile's edge. | Tiles of tissue were left out of the mosaic. | Yes, as a tile (mosaic) error ([Report a bad section or registration](report-a-bad-section.md)). |
+
+Most gaps are holes in the tissue. In the RC1 example below, the gap on section 125 is resin, and the gap on
+section 120 is tissue cut off at tile edges.
 
 An open end here is a location of a cell with fewer than two links and no end mark: no **Terminal** or **Off Edge**,
 no **Untraceable** or **Varicosity Cap** tag ([Mark the ends of a cell](mark-the-ends-of-a-cell.md)). Ends at the
@@ -230,7 +244,8 @@ working on it first ([Work alongside other annotators](work-alongside-other-anno
 
 1. Press **F12**, type the `location` number and press **Enter**.
 2. Step towards the hole with **+** or **-** (the way `points` says). Zoom out (**PgDn**) until you see the black
-   patch and the tissue round it.
+   patch and the tissue round it, and decide which kind of gap it is ("Tell a hole in the tissue from missing
+   tissue" above).
 3. Step on past the hole, one section at a time, and look for the process near where it went in.
 4. Decide, and write what you did in the `outcome` column:
 
@@ -243,9 +258,9 @@ working on it first ([Work alongside other annotators](work-alongside-other-anno
    | The process ends in a tip before the hole | Mark **Terminal** (**Shift+X**) ([Mark the ends of a cell](mark-the-ends-of-a-cell.md)). |
    | The black patch is not on the section you see in Viking, or tissue shows where the list says there is none | The mosaic Viking shows and the list disagree. Tell the operators ([Report a bad section or registration](report-a-bad-section.md)). |
 
-5. Report each hole that stops many ends once, with its section and a position (**Ctrl+C**)
-   ([Report a bad section or registration](report-a-bad-section.md)): the operators can check whether the tiles exist
-   in the capture and were left out of the mosaic. Don't wait for them before tracing past the hole.
+5. Report a gap only where tissue is cut off at a straight tile edge, once per gap, with its section and a position
+   (**Ctrl+C**) ([Report a bad section or registration](report-a-bad-section.md)). A hole in the tissue needs no
+   report. Don't wait for an answer before tracing past the gap.
 6. Run the script again with the same `sections`. An end you traced on, marked or tagged drops out; a new end of a
    branch you traced on appears if it is near a hole too.
 

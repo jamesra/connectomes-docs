@@ -6,6 +6,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (_AddTerminalOffEdgeMenus, ContextMenu_OnOffEdge: the menu item turns the mark on and off)"
   - "Viking-Net4.8:Clients/VolumeModel/Section.cs (a section is shown with its transform marked UseForVolume, or its first transform if none is)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/factory.py (ParseGridTransform, ParseMeshTransform: the variable parameters hold each tile point's position in the mosaic)"
+  - "connectomes-docs:media/scripts/imaged_area.py (mosaic_urls, imaged_area, outline_and_holes)"
   - "connectomes-docs:source/reference/viking/server/server/viking_volume_xml.rst (Section, Transform, UseForVolume)"
   - "connectomes-docs:source/reference/annotation-records.md (X, Y in mosaic space; 0 for lines; Radius 0 for a point)"
   - "connectomes-docs:source/how-to/choose-off-edge-or-untraceable.md, recognise-damaged-and-missing-sections-while-tracing.md, find-cells-whose-end-marks-contradict-children-beyond-them.md, estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md (linked, not repeated)"
@@ -57,14 +58,17 @@ set `far_um` above the second figure if most of the volume's marks are further i
 The script reads the volume's public {term}`OData` service, its VikingXML and the mosaic files. It needs no account
 and no Viking, and it changes nothing.
 
-1. Install the two packages it needs:
+1. Install the packages:
 
    % check: run
    ```console
-   python -m pip install requests shapely
+   python -m pip install requests shapely numpy
    ```
 
-2. Start `python` in the folder where you want the list, and paste the script. For another volume, change `RC1` in
+2. Download {download}`imaged_area.py <../../media/scripts/imaged_area.py>` (the imaged area of a section, shared
+   with the other hole and edge checks) into the folder where you want the list.
+
+3. Start `python` in that folder, and paste the script. For another volume, change `RC1` in
    `odata`, and `volume_xml` to the address under **Selected URL:** when you open the volume. Put section numbers in
    `sections` to check only those; leave it empty (`[]`) for every section with an Off Edge mark.
 
@@ -72,19 +76,17 @@ and no Viking, and it changes nothing.
    ```python
    import csv
    import re
-   import xml.etree.ElementTree as ET
    from concurrent.futures import ThreadPoolExecutor
-   from pathlib import Path
 
    import requests
-   from shapely.geometry import LineString, MultiPoint, Point, Polygon
-   from shapely.ops import unary_union
+   from shapely.geometry import LineString, Point
+
+   from imaged_area import imaged_area, mosaic_urls, outline_and_holes
 
    volume_xml = "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML"
    odata = "https://websvc.codepharm.net/RC1/OData"
    sections = [56, 112, 115]  # section numbers to check; [] for every section with an Off Edge mark
    far_um = 25        # a mark whose shape stays more than this inside the imaged area is listed
-   cache = Path("mosaics")  # the mosaic files are kept here, so the next run is quick
    show = 10          # marks to print; every mark goes to the file
 
    def get_all(path, **params):
@@ -100,20 +102,8 @@ and no Viking, and it changes nothing.
        for i in range(0, len(ids), 100):
            yield ",".join(map(str, ids[i:i + 100]))
 
-   def attr(e, name):  # older VikingXML files spell attributes in lower case
-       return e.get(name) or e.get(name[0].lower() + name[1:])
-
-   # 1. The volume's sections, and the mosaic Viking shows each one with, as Viking picks it: the transform with
-   #    UseForVolume="true", or the section's first transform if none has it
-   root = ET.fromstring(requests.get(volume_xml, timeout=120).content)
-   base = attr(root, "Path").rstrip("/")
-   mosaic_url = {}
-   for s in root.iter():
-       if s.tag.lower() == "section":
-           z = int(attr(s, "Number"))
-           for t in s:
-               if t.tag.lower() == "transform" and (z not in mosaic_url or (attr(t, "UseForVolume") or "").lower() == "true"):
-                   mosaic_url[z] = f"{base}/{attr(s, 'Path')}/{attr(t, 'Path')}"
+   # 1. The volume's sections, and the mosaic Viking shows each one with
+   mosaic_url = mosaic_urls(volume_xml)
    first, last = min(mosaic_url), max(mosaic_url)
    um = requests.get(f"{odata}/Scale()", timeout=60).json()["X"]["Value"] / 1000  # µm per mosaic pixel
    type_name = {t["ID"]: t["Name"].strip() for t in get_all("StructureTypes", **{"$select": "ID,Name"})}
@@ -145,30 +135,9 @@ and no Viking, and it changes nothing.
        return Point(m["X"], m["Y"]), m["Radius"]  # a circle, an outline, or a point (Radius 0)
 
    # 3. Each section's imaged area: the union of its tiles' outlines in the mosaic
-   def imaged_area(z):
-       url = mosaic_url[z]
-       file = cache / url.split("/", 3)[3].replace("/", "_")
-       if not file.exists():
-           cache.mkdir(exist_ok=True)
-           r = requests.get(url, timeout=300)
-           r.raise_for_status()
-           file.write_bytes(r.content)
-       tiles = []
-       for line in file.read_text().splitlines():
-           kind, _, rest = line.partition(" ")
-           if kind not in ("GridTransform_double_2_2", "MeshTransform_double_2_2"):
-               continue
-           vp = [float(v) for v in rest.split(" fp ")[0].split()[2:]]
-           # Grid: the mosaic X, Y of each grid point. Mesh: tile X, Y (0 to 1), then mosaic X, Y, for each point
-           xy = list(zip(vp[0::2], vp[1::2])) if kind.startswith("Grid") else list(zip(vp[2::4], vp[3::4]))
-           tiles.append(MultiPoint(xy).convex_hull)
-       if not tiles:
-           raise ValueError(f"{url}: no grid or mesh tile transforms; this script reads only those")
-       return unary_union(tiles)
-
    wanted = sorted({m["Z"] for m in marks if m["Z"] in mosaic_url})
    with ThreadPoolExecutor(8) as pool:
-       area = dict(zip(wanted, pool.map(imaged_area, wanted)))
+       area = dict(zip(wanted, pool.map(lambda z: imaged_area(mosaic_url[z]), wanted)))
 
    # 4. How far inside the imaged area each mark is, and how near a hole of missing tiles
    rows = []
@@ -177,12 +146,10 @@ and no Viking, and it changes nothing.
        if z not in area:
            continue
        shape, r = shape_of(m)
-       parts = getattr(area[z], "geoms", [area[z]])
-       outline = unary_union([Polygon(p.exterior) for p in parts])  # the imaged area with its holes filled
+       outline, holes = outline_and_holes(area[z])  # the imaged area with its holes filled, and the holes
        inside_um = (outline.boundary.distance(shape) - r) * um
        if not outline.covers(shape.centroid):
            inside_um = -inside_um
-       holes = [Polygon(h) for p in parts for h in p.interiors]
        hole_um = min((h.boundary.distance(shape) - r) * um for h in holes) if holes else None
        if z in (first, last):
            where = "end section"
@@ -265,7 +232,7 @@ changes another annotator's cell: check who is working on it first
    | --- | --- |
    | `links` is `above and below`: the process goes on through this location | Not an end. Right double-click the location and click the checked **Off Edge** to clear it. If the mark was set to point at damage on this section, write that in the cell's notes instead ([Label, tag and add notes](label-tag-and-note-a-structure.md)). |
    | The process stops at a missing section (`no_section`) or a damaged one, and goes on beyond it | Clear **Off Edge** and carry the cell across the gap ([Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md), "Carry a cell across a damaged section"). |
-   | The process runs into a hole of missing tiles or a tear, and you can't pick it up on any section beyond | Clear **Off Edge** and tag the location **Untraceable** (**Shift+U**), with a note naming the section and the damage ([Choose Off Edge or Untraceable](choose-off-edge-or-untraceable.md)). Report the missing tiles ([Report a bad section](report-a-bad-section.md)). |
+   | The process runs into a hole of missing tiles or a tear, and you can't pick it up on any section beyond | Clear **Off Edge** and tag the location **Untraceable** (**Shift+U**), with a note naming the section and the damage ([Choose Off Edge or Untraceable](choose-off-edge-or-untraceable.md)). Report a gap of missing tiles only if tissue is cut off at its straight tile edge; most gaps are holes in the tissue ([Find cells whose tracing stops at a hole of missing tiles](find-cells-whose-tracing-stops-at-a-hole-of-missing-tiles.md), "Tell a hole in the tissue from missing tissue"; [Report a bad section](report-a-bad-section.md)). |
    | The process ends in a tip you can see | Clear **Off Edge** and mark **Terminal** (**Shift+X**) ([Mark the ends of a cell](mark-the-ends-of-a-cell.md)). |
    | The tissue is good and the process goes on | Clear **Off Edge** and trace on, with outlines ([Draw outlines](draw-outlines-pen-and-segmentation.md)). Mark the real end where it stops. |
    | The process really does reach the edge here (the imaged area is wider than the tissue on this section) | Leave the mark. Write `edge of tissue` in `outcome`. |
@@ -296,6 +263,7 @@ When you clear an Off Edge mark and the process goes on, check the cell for chil
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
+| `ModuleNotFoundError: No module named 'imaged_area'` | The downloaded file is not in the folder where `python` started. | Download it into that folder (step 2). |
 | `ValueError: <url>: no grid or mesh tile transforms; this script reads only those` | The section is shown with another transform type. | Leave that section out of `sections`, and check its marks in Viking. |
 | `requests.exceptions.HTTPError: 404 Client Error` on a `.mosaic` URL | The mosaic file named in the VikingXML is not on the image server. | Tell an operator the section number and the URL ([Report a bad section](report-a-bad-section.md)). Leave the section out meanwhile. |
 | `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name in `odata`. | Open the `odata` URL with `/Locations?$top=1` in a browser and read the error. |

@@ -8,6 +8,7 @@ sources:
   - "Viking-Net4.8:Clients/VolumeModel/Section.cs (a section is shown with its transform marked UseForVolume)"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (SectionExistsInVolume: + and - step over missing section numbers)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/factory.py (ParseGridTransform: tile grid points in mosaic space)"
+  - "connectomes-docs:media/scripts/imaged_area.py (mosaic_urls, imaged_area, outline_and_holes)"
   - "connectomes-docs:source/how-to/mark-the-ends-of-a-cell.md, choose-off-edge-or-untraceable.md, recognise-damaged-and-missing-sections-while-tracing.md, hand-a-half-traced-cell-to-another-annotator.md, find-off-edge-marks-placed-away-from-the-volumes-edge.md, find-cells-whose-end-marks-contradict-children-beyond-them.md, estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md, draw-outlines-pen-and-segmentation.md (steps and rules; linked, not repeated)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (section numbers; Grid.mosaic per section)"
   - "RC1 mosaics:https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/<section>/TEM/Grid.mosaic (sections 1, 89, 97 and 100; 2026-12-07)"
@@ -62,19 +63,20 @@ section exists, and how close the edge of the imaged tissue is. A short script r
 
    % check: run
    ```console
-   python -m pip install requests shapely
+   python -m pip install requests shapely numpy
    ```
 
-2. Start `python` in an empty folder and paste the script:
+2. Download {download}`imaged_area.py <../../media/scripts/imaged_area.py>` (it reads a section's imaged area from
+   its mosaic) into an empty folder. Start `python` in that folder and paste the script:
 
    % check: run
    ```python
    import xml.etree.ElementTree as ET
-   from pathlib import Path
 
    import requests
-   from shapely.geometry import MultiPoint, Point, Polygon
-   from shapely.ops import unary_union
+   from shapely.geometry import Point
+
+   from imaged_area import imaged_area, mosaic_urls, outline_and_holes
 
    volume_xml = "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML"
    odata = "https://websvc.codepharm.net/RC1/OData"
@@ -95,28 +97,13 @@ section exists, and how close the edge of the imaged tissue is. A short script r
            return set()
 
    # The volume's sections and the mosaic Viking shows each one with
-   root = ET.fromstring(requests.get(volume_xml, timeout=120).content)
-   mosaic_url = {}
-   for s in root.iter("Section"):
-       for t in s.iter("Transform"):
-           if int(s.get("Number")) not in mosaic_url or t.get("UseForVolume") == "true":
-               mosaic_url[int(s.get("Number"))] = f"{root.get('path')}/{s.get('Path')}/{t.get('Path')}"
+   mosaic_url = mosaic_urls(volume_xml)
    present = sorted(mosaic_url)
    um = requests.get(f"{odata}/Scale()", timeout=60).json()["X"]["Value"] / 1000  # µm per pixel
 
    def edge_um(z, x, y, r):
        """Distance from a location's rim to the edge of its section's imaged area (the union of its tiles), in µm."""
-       file = Path("mosaics") / f"{z}.mosaic"
-       if not file.exists():
-           file.parent.mkdir(exist_ok=True)
-           file.write_bytes(requests.get(mosaic_url[z], timeout=300).content)
-       tiles = []
-       for line in file.read_text().splitlines():
-           if line.startswith("GridTransform_double_2_2"):
-               vp = [float(v) for v in line.split(" fp ")[0].split()[3:]]
-               tiles.append(MultiPoint(list(zip(vp[0::2], vp[1::2]))).convex_hull)
-       area = unary_union(tiles)
-       outline = unary_union([Polygon(p.exterior) for p in getattr(area, "geoms", [area])])
+       outline = outline_and_holes(imaged_area(mosaic_url[z]))[0]
        return (outline.boundary.distance(Point(x, y)) - r) * um
 
    # The cell's open ends: one link or none, no Terminal or Off Edge, no Untraceable or Varicosity Cap tag

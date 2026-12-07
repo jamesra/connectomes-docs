@@ -7,6 +7,7 @@ sources:
   - "Viking-Net4.8:Clients/WebAnnotationModel/Objects/LocationObj.cs (IsVerifiedTerminal: Terminal, OffEdge, Varicosity Cap or Untraceable, whatever the number of links)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationCircleView.cs (AdjacentLocationCircleView.IsVisible: no arrow circle on the adjacent sections for a location with an end mark)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/factory.py (ParseGridTransform, ParseMeshTransform: tile points in mosaic space)"
+  - "connectomes-docs:media/scripts/imaged_area.py (mosaic_urls, imaged_area, outline_and_holes)"
   - "connectomes-docs:source/reference/annotation-records.md (X, Y in mosaic space; 0 for lines; Radius 0 for a point; MosaicShape)"
   - "connectomes-docs:source/how-to/find-off-edge-marks-placed-away-from-the-volumes-edge.md (the imaged-area method; marks far from the edge; linked, not repeated)"
   - "connectomes-docs:source/how-to/choose-off-edge-or-untraceable.md, mark-the-ends-of-a-cell.md, estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md, trace-across-a-branch-point-and-a-tangential-process.md (linked, not repeated)"
@@ -47,32 +48,32 @@ the section with, as on [Find Off Edge marks placed away from the volume's edge]
 as inside. A circle is measured from its rim, a point (radius 0) from its centre, and a line or an outline from its
 nearest point.
 
-1. Install the two packages it needs:
+1. Install the packages:
 
    % check: run
    ```console
-   python -m pip install requests shapely
+   python -m pip install requests shapely numpy
    ```
 
-2. Start `python` in the folder where you want the list, and paste the script. For another volume, change `RC1` in
+2. Download {download}`imaged_area.py <../../media/scripts/imaged_area.py>` into the folder where you want the list.
+
+3. Start `python` in that folder, and paste the script. For another volume, change `RC1` in
    `odata`, and `volume_xml` to the address under **Selected URL:** when you open the volume.
 
    % check: run
    ```python
    import csv
    import re
-   import xml.etree.ElementTree as ET
    from concurrent.futures import ThreadPoolExecutor
-   from pathlib import Path
 
    import requests
-   from shapely.geometry import MultiPoint, Point, Polygon
-   from shapely.ops import unary_union
+   from shapely.geometry import MultiPoint, Point
+
+   from imaged_area import imaged_area, mosaic_urls, outline_and_holes
 
    volume_xml = "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML"
    odata = "https://websvc.codepharm.net/RC1/OData"
    near_um = 10       # a shape whose rim comes this close to the edge of the imaged area is "at the edge"
-   cache = Path("mosaics")  # each section's mosaic file is kept here, so the next run is quick
 
    def get_all(path, **params):
        rows, url = [], f"{odata}/{path}"
@@ -88,33 +89,12 @@ nearest point.
            yield ",".join(map(str, ids[i:i + 100]))
 
    # 1. The volume's sections, and the mosaic Viking shows each one with
-   root = ET.fromstring(requests.get(volume_xml, timeout=120).content)
-   mosaic_url = {}
-   for s in root.iter("Section"):
-       for t in s.iter("Transform"):
-           if int(s.get("Number")) not in mosaic_url or t.get("UseForVolume") == "true":
-               mosaic_url[int(s.get("Number"))] = f"{root.get('path')}/{s.get('Path')}/{t.get('Path')}"
+   mosaic_url = mosaic_urls(volume_xml)
    um = requests.get(f"{odata}/Scale()", timeout=60).json()["X"]["Value"] / 1000  # µm per mosaic pixel
 
-   def imaged_area(z):
+   def filled_area(z):
        """The section's imaged area: the union of its tiles' outlines, holes of missing tiles filled."""
-       file = cache / f"{z}.mosaic"
-       if not file.exists():
-           cache.mkdir(exist_ok=True)
-           r = requests.get(mosaic_url[z], timeout=300)
-           r.raise_for_status()
-           file.write_bytes(r.content)
-       tiles = []
-       for line in file.read_text().splitlines():
-           kind, _, rest = line.partition(" ")
-           if kind in ("GridTransform_double_2_2", "MeshTransform_double_2_2"):
-               vp = [float(v) for v in rest.split(" fp ")[0].split()[2:]]
-               xy = list(zip(vp[0::2], vp[1::2])) if kind.startswith("Grid") else list(zip(vp[2::4], vp[3::4]))
-               tiles.append(MultiPoint(xy).convex_hull)
-       if not tiles:
-           raise ValueError(f"{mosaic_url[z]}: no grid or mesh tile transforms; this script reads only those")
-       area = unary_union(tiles)
-       return unary_union([Polygon(p.exterior) for p in getattr(area, "geoms", [area])])
+       return outline_and_holes(imaged_area(mosaic_url[z]))[0]
 
    # 2. Off Edge marks, with the section, place and shape of every location they are linked to
    SHAPE = "ID,Z,X,Y,Radius,TypeCode"
@@ -138,7 +118,7 @@ nearest point.
 
    with ThreadPoolExecutor(8) as pool:
        zs = sorted({int(l["Z"]) for l in locs.values()} & set(mosaic_url))
-       area = dict(zip(zs, pool.map(imaged_area, zs)))
+       area = dict(zip(zs, pool.map(filled_area, zs)))
 
    def edge_um(loc):
        """µm from the location's rim to the edge of its section's imaged area; negative: it reaches past the edge."""
@@ -270,6 +250,7 @@ on its own: keep the marks where the profile reaches past the tiles, and clear t
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
+| `ModuleNotFoundError: No module named 'imaged_area'` | The downloaded file is not in the folder where `python` started. | Download it into that folder (step 2). |
 | `requests.exceptions.HTTPError: 404 Client Error` on a `.mosaic` URL | The mosaic file named in the VikingXML is not on the image server. | Tell an operator the section number and the URL ([Report a bad section](report-a-bad-section.md)). |
 | `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name in `odata`. | Open the `odata` URL with `/Locations?$top=1` in a browser and read the error. |
 | `ValueError: <url>: no grid or mesh tile transforms; this script reads only those` | That section is shown with another transform type. | Check that section's marks in Viking; tell an operator the section number. |
