@@ -177,7 +177,7 @@ Remove it by its exact path in WSL (`rm -r ~/sam2-training/<set>`), never `curre
 
 | Message | Cause | Fix |
 |---|---|---|
-| `missing source /mnt/y/SAM2TrainingData/<set>` (no `/TEM`) | The NAS share is not mounted (NAS off or the network was not up when WSL started). | [Mount the NAS](mount-the-nas-in-wsl-for-the-training-mirror.md): `sudo mount /mnt/y`, then `ls /mnt/y/SAM2TrainingData/TEM`. |
+| `no TEM folder under /mnt/y/SAM2TrainingData (is the NAS share mounted? ls /mnt/y/SAM2TrainingData)` (from Sam2Trainer 5679a3b; older scripts say `missing source /mnt/y/SAM2TrainingData/<set>`) | The NAS share is not mounted (NAS off or the network was not up when WSL started). | [Mount the NAS](mount-the-nas-in-wsl-for-the-training-mirror.md): `sudo mount /mnt/y`, then `ls /mnt/y/SAM2TrainingData/TEM`. |
 | `missing source /mnt/y/SAM2TrainingData/TEM/<set>` | The share is mounted, but the set is not on the NAS. | Check the set name with `ls /mnt/y/SAM2TrainingData/TEM`. |
 | `clone: .../<set> already exists; -clone-from builds a new version` | The set is already mirrored. | Refresh it without `-clone-from`. |
 | `missing seed version .../<set>` | The set named in `-clone-from` or `-seed-from` is not on this disk. | Name a set `du -sh ~/sam2-training/v*` lists. |

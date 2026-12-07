@@ -109,7 +109,7 @@ dd if=/mnt/y/SAM2TrainingData/TEM/<set>/<volume>/annotation_crops.sqlite of=/dev
 
 | Message | Cause | Fix |
 |---|---|---|
-| `mount error(2): No such file or directory` | The NAS did not answer (the README groups it with 113), or the share name in `//<nas>/<share>` is wrong. | Step 2's port check; check the share name with the storage administrator. |
+| `mount error(2): No such file or directory` | The share or path in `//<nas>/<share>` does not exist on the NAS. | Check the share name and path with the storage administrator. |
 | `mount error(113): No route to host` | WSL cannot reach the NAS: NAS off, or the Windows host is off the lab network. | Step 2's port check; then `sudo mount /mnt/y`. |
 | `mount error(13): Permission denied` | Wrong user or password in `/root/.storage4.cred`, or the password changed. | Fix the file (step 3). After a password change: [Change an IIS pool account's password](change-an-iis-pool-accounts-password.md), step 5.5, lists the other `.cred` files with the same login. |
 | `mount error(95): Operation not supported` | The NAS does not support an option asked for (on build hosts this was `seal` with encryption off). | Try `vers=3.0`; for encryption see [Change a NAS address or SMB encryption](change-a-nas-address-or-smb-encryption.md). |
