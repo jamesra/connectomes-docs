@@ -6346,6 +6346,40 @@
       "alt": "Two scatter plots, one above the other, one point per cell, with dotted vertical lines at the band edges and a black bar at each band's median. Hollow grey circles are fragments or cells with a location off the edge; blue circles are whole cells with under 70 percent of their contacts linked; orange squares are whole cells with 70 percent or more linked. Top, rod bipolar cells onto one AII cell against locations on the AII cell, log scale from 3 to about 5000: fragments below 300 locations have 0 to 2 partners; band medians rise from 1 (about 200 to 1000 locations) to 4 (1000 to 1900) to 8.5 (2000 to 4800); the three orange squares, all above 3900 locations, have 10, 14 and 17. Bottom, AII cells reached by one rod bipolar cell against ribbon synapses drawn on it, log scale from 1 to 43: band medians 1, 2 and 3; most orange squares with 25 or more ribbons reach 3 to 6 AII cells.",
       "output_sha256": "41cd75513cbedb8060e44e4f270e61dd78b980506955dff7708992e373ae99da",
       "release_tag": "media-2026-12-09i"
+    },
+    "terminal-completeness/rc1_RodBC_terminals.png": {
+      "script": "media/scripts/terminal_completeness.py",
+      "inputs": [
+        {
+          "path": "rc1_RodBC_terminals.csv (media/scripts/terminal_completeness.py, RC1 OData)",
+          "sha256": "b39589d588dee31c745c9d7f669ebc13d5dc968b1551557b2e9cd240f62f0d46"
+        },
+        {
+          "path": "rc1_RodBC_terminal_sweep.csv (media/scripts/terminal_completeness.py, RC1 OData)",
+          "sha256": "f7b8150a6c337fdfdf8c489b9467046ac8e588fa50787aa9c85784bc26b3c438"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink, StructureSpatialCaches and Locations of the RodBC cells; 2026-12-07; doubtful labels (with '?') counted as unlabelled (python terminal_completeness.py --pre RodBC --post \"GAC Aii\" --out . --figure)",
+      "alt": "Three panels, one above the other. Top, one point per rod bipolar cell, ribbon synapses drawn from 0 to 43 against ribbons linked from 0 to 100 percent, with a dotted vertical line at 20 ribbons and a dotted horizontal line at 70 percent. Light blue triangles, terminal not drawn (67 cells), crowd below 10 ribbons at every linked share, many at 0 or 100 percent; a few lie between 10 and 17. Dark blue circles, terminal not linked (14), lie between 20 and 36 ribbons at 20 to 69 percent linked. Orange squares, complete (22), lie between 21 and 43 ribbons at 70 to 98 percent. Grey hollow circles and crosses for fragments and cells off the edge are few, at low ribbon counts. Middle, AII cells reached by one rod bipolar cell against the fewest ribbons a whole cell needs to be kept: the median is 2 with no cut, 3 from a cut of 6 to 30 ribbons, and jumps between 3 and 6 above 30, where few cells remain; the grey interquartile band is 3 to 4 from a cut of 10 to 30. Bottom, whole cells kept falls from 103 with no cut to 42 at 10 ribbons, 36 at 20 and 27 at 30.",
+      "output_sha256": "4557152e5a3329b76d28b87374ff33a920e7fd3c8c1c0dcc290ee0251849702f",
+      "release_tag": "media-2026-12-09j"
+    },
+    "band-median-ci/rc1_band_median_ci_RodBC_GACAii_post.png": {
+      "script": "media/scripts/band_median_ci.py",
+      "inputs": [
+        {
+          "path": "rc1_band_median_ci_RodBC_GACAii.csv (media/scripts/band_median_ci.py, RC1 OData)",
+          "sha256": "07fb38a8486e6b0366e061f602191725726450f177a9de06187cb76b0e2ba659"
+        },
+        {
+          "path": "rc1_band_median_ci_RodBC_GACAii_coverage.csv (media/scripts/band_median_ci.py, RC1 OData)",
+          "sha256": "1a45fcc799b9052385b44e920cf1491b155505fa97a07530fa08840517ea818b"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink, StructureSpatialCaches and Locations of the RodBC and GAC Aii cells; 3 equal-count bands of whole cells; bootstrap seed 1, 10000 draws over cells; coverage 2000 simulated bands per size; 2026-12-07 (python band_median_ci.py --pre RodBC --post \"GAC Aii\" --out . --coverage --figure)",
+      "alt": "Two panels, one above the other. Top, rod bipolar cells onto one AII cell for three bands of locations drawn, 222 to 983 (12 cells), 985 to 1910 (11 cells) and 1960 to 4837 (12 cells); hollow grey circles for the cells, then an orange dot with error bar for the median and its bootstrap interval, then a blue square with error bar for the order-statistic interval. Band 1, median 1, both intervals 0 to 2. Band 2, median 4, bootstrap 2 to 5, order-statistic 1 to 9. Band 3, median 8.5, bootstrap 6 to 10, order-statistic 5 to 10; its cells spread from 5 to 17. Bottom, share of intervals that hold the true median against cells in the band, 5 to 30, with a dotted line at 0.95: the orange bootstrap line stays between 0.95 and 0.98; the dashed blue order-statistic line starts at 6 cells and stays between 0.98 and 1.",
+      "output_sha256": "c392876e991eff2651ea9431e13d9f9051f671ad86ebea5cf0a1ba3d2ba01c4e",
+      "release_tag": "media-2026-12-09j"
     }
   }
 }

@@ -97,6 +97,10 @@ not need to program.
   how many cells of one class feed one cell of another, and the reverse, with linking-bias controls.
 - [Count rod bipolar to AII convergence and divergence, per AII cell, matched on extent](../how-to/count-rod-bipolar-to-aii-convergence-and-divergence-per-aii-cell-matched-on-extent.md):
   per-cell counts in bands of locations and ribbons drawn, and what incomplete tracing on either side does to both.
+- [Check rod bipolar terminal completeness before a rod pathway analysis](../how-to/check-rod-bipolar-terminal-completeness-before-a-rod-pathway-analysis.md):
+  ribbons drawn and linked per terminal, which cells to leave out, and how the choice moves divergence onto AII cells.
+- [Put a confidence interval on a per-band median](../how-to/put-a-confidence-interval-on-a-per-band-median.md):
+  bootstrap over cells and an order-statistic interval for medians such as the convergence bands; when a band is too small.
 - [Measure linking completeness per class before a partner analysis](../how-to/measure-linking-completeness-per-class-before-a-partner-analysis.md):
   the share of each cell's synapse halves linked to a partner; use it as an inclusion rule or a bias control.
 - [Check for edge effects](../how-to/check-for-edge-effects-by-distance-from-the-volume-edge.md): partner counts by
