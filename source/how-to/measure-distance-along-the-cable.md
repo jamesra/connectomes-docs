@@ -12,7 +12,7 @@ sources:
 
 # Measure distance along the cable
 
-Measure how far each synapse and gap junction of a cell sits from the soma along its processes (path distance), and
+Measure how far each synapse and gap junction of a cell sits from the soma along its processes ({term}`path distance`), and
 at what branch order, from the cell's {term}`skeleton`. The script reads RC1's public OData service; no account and
 no Viking.
 

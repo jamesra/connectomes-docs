@@ -241,6 +241,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Bulk SWC export to navis or NEURON | [Export a class's skeletons to navis or NEURON](../how-to/export-a-class-of-skeletons-to-navis-or-neuron.md) | new; NEURON step untested on Windows |
 | Change an IIS pool account's password | [Change an IIS pool account's password](../how-to/change-an-iis-pool-accounts-password.md) | new; changing steps untested |
 | Who calls a volume's OData (IIS logs) | [Who calls a volume's OData](who-calls-a-volumes-odata.md) | new |
+| Export Portal (static /Export page) | [Deploy and check the Export Portal](../how-to/deploy-and-check-the-export-portal.md) | new; deploy steps untested |
+| Locked or expired service account | [A service account is locked or expired](../how-to/recover-a-locked-or-expired-service-account.md) | new; AD steps untested |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |

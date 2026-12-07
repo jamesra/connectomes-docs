@@ -34,6 +34,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   annotation binaries, and how to put the backup back.
 - [Add or remove a volume's test IIS applications](../how-to/add-or-remove-a-volumes-test-iis-applications.md): run
   the Debug build against one volume.
+- [Deploy and check the Export Portal](../how-to/deploy-and-check-the-export-portal.md): the static /Export page
+  scientists build export URLs on.
 
 ## Identity, users and certificates
 
@@ -96,3 +98,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Check the IIS host's health](../how-to/check-the-iis-host.md): pools, 500s, event log and disk on the IIS host.
 - [Who calls a volume's OData](../reference/who-calls-a-volumes-odata.md): find the scripts and services behind OData
   load or 500s.
+- [A service account is locked or expired](../how-to/recover-a-locked-or-expired-service-account.md): find the cause,
+  unlock in the right order, bring the pools back.

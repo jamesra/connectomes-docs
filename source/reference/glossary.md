@@ -129,6 +129,12 @@ damaged section
 
   Also called: bad section, excluded reference section.
 
+DefaultStosGroup
+  An attribute of the `<Volume>` element in the {term}`VikingXML` that names the {term}`StosGroup` Viking opens with
+  (from Viking 1.2.157). Without it, or if that group does not load, Viking uses the first group in the file;
+  `CreateVikingXML` writes none and lists groups in `-StosGroup` order. See
+  [Choose the volume transform](../how-to/choose-the-volume-transform.md).
+
 downsample
   The integer factor by which an image is reduced from full resolution: 1 is full resolution, 4 is one quarter of
   the width and height. Nornir and Viking name {term}`pyramid level`s by this number, and Viking's status bar shows it
@@ -167,6 +173,18 @@ lock
   [Lock and no-delete pipelines](nornir-locks-and-no-delete.md).
 
   Also called: frozen or pinned alignment.
+
+Manual folder
+  The `Manual` subfolder of a {term}`StosGroup` (for example `Grid32/Manual`). A `.stos` file there is that pair's
+  result in the group on every run, copied over the group's own file and never registered again; Pyre saves hand
+  fixes there. See [Protect a slice-to-slice pair](../how-to/protect-a-slice-to-slice-pair.md).
+
+manual offset
+  An offset between two {term}`tile`s of a section that an operator gives Translate, in the section's
+  `Translated_Prune_ManualOffsets.csv`. Translate weighs it ten times any offset it measures. See
+  [Fix a section's tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md).
+
+  Also called: known offset (in Nornir's code and the {term}`Translate report`).
 
 mask
   A 1-bit image that marks which pixels of an assembled section hold tissue (covered by tiles) and which are empty.
@@ -260,6 +278,12 @@ transform
 
   Also called: registration, warp, deformation field, transformation model.
 
+Translate report
+  The JSON file Translate writes per section (`Translated_Prune_TranslateReport.json`): the overlaps it could not
+  measure, the {term}`manual offset`s it applied or skipped, how well the overlaps match, and why the section was
+  flagged for review. See
+  [Read the mosaic report and decide what to fix](../how-to/read-the-mosaic-report.md).
+
 volume
   The registered stack of all sections of one sample. On disk, Nornir's volume is a folder tree of blocks, sections,
   channels, filters and levels; [How a Nornir volume folder is organised](../explanation/nornir-volume-structure.md)
@@ -271,6 +295,19 @@ VolumeData.xml
   Nornir's build record: one file in each folder of the volume tree, listing what that folder holds and the inputs
   each product was built from. Only Nornir reads it; Viking reads the {term}`VikingXML` file. See
   [How a Nornir volume folder is organised](../explanation/nornir-volume-structure.md).
+
+warp metric
+  For each control point of a {term}`slice-to-slice transform`, the largest change of any corner angle of the
+  triangles meeting there, between the two sections. Shifting, turning or evenly scaling scores zero; only bending
+  scores. See [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md).
+
+ZNCC
+  Zero-normalized cross-correlation: how alike two images are, from -1 to 1. It is Nornir's score for a section
+  pair: `ScoreStosGroupQuality` measures it where the `.stos` places the two sections and writes it to
+  `stos_quality.json`. See
+  [Score every pair with ScoreStosGroupQuality](../how-to/score-every-pair-with-scorestosgroupquality.md).
+
+  Also called: normalized cross-correlation (NCC).
 ```
 
 ## Viewing and annotating (Viking)
@@ -296,6 +333,18 @@ annotation server
   Viking's reads and saves. Read, Annotate and Review rights are granted on it and apply to every
   {term}`annotation context` that uses its database. See
   [Manage users and permissions](../how-to/manage-users-and-permissions.md).
+
+branch point
+  A {term}`location` linked to three or more others, where a process forks. See
+  [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md).
+
+  Also called: branch node (CATMAID, webKnossos).
+
+child structure
+parent structure
+  A {term}`structure` that belongs to another: a synapse half or gap junction half is a child of the cell it sits on,
+  its parent (the structure's `ParentID`). A cell has no parent. See
+  [Annotation data model](../explanation/annotation-data-model.md).
 
 entity set
   One table of the {term}`OData` service, such as `Structures`, `Locations` or `StructureLinks`. A query names an
@@ -330,6 +379,15 @@ location link
   process continued across the cut. Location links make up a cell's skeleton.
 
   Also called: edge (CATMAID, webKnossos skeletons).
+
+merge
+split
+  Two Viking fixes for a wrong trace, both needing Review rights and neither undone by Ctrl+Z. A split cuts a
+  structure at one {term}`location link`, so the part beyond it becomes a new structure; a merge joins two structures
+  of the same type into one. See
+  [Fix a cell traced into its neighbour, or join two pieces of one cell](../how-to/split-or-merge-a-cell.md).
+
+  Also called: split and merge (proofreading in CATMAID, webKnossos, FlyWire). Not the {term}`merge rate` of SAM2.
 
 mosaic space
 volume space
@@ -408,6 +466,12 @@ tag
 
   Also called: label or annotation (CATMAID text label); property.
 
+tangential process
+  A process that runs along the section instead of through it, so it shows as a long profile on one to three
+  sections. It is traced by "hopscotch": locations alternate between two neighbouring sections, each linked to the one
+  before. See
+  [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md).
+
 terminal
 end mark
   A mark on the last {term}`location` of a branch that says why the trace stops: **Terminal** (the tip is
@@ -484,6 +548,22 @@ training set
 ## Servers and source code
 
 ```{glossary}
+application pool
+  An IIS worker-process group that one or more web applications run in. Each volume has its own pools (its .NET 4
+  pool, and `net9-<volume>` for Export). See
+  [Add a volume to the services](../how-to/add-a-volume-to-the-services.md).
+
+application pool identity
+  The Windows account an {term}`application pool` runs as. Where a volume's database is on another machine it is a
+  domain account, because SQL Server signs in the pool by that account; IIS keeps its own copy of the password. See
+  [Change an IIS pool account's password](../how-to/change-an-iis-pool-accounts-password.md).
+
+CDC
+change data capture
+  A SQL Server feature that copies every change to the tracked tables into capture tables, read from the
+  transaction log by a SQL Server Agent job. Each volume's annotation database keeps its edit history this way. See
+  [Recover annotation history from change data capture](../how-to/recover-annotation-history-from-change-data-capture.md).
+
 correction set
 section-correction map
   For one volume and one {term}`StosGroup`, how far points still sit from the consensus of the neighbouring sections
@@ -511,12 +591,23 @@ digest
 
   Also called: image ID (for the local image), content hash.
 
+Export Portal
+  The static page at `/Export/` on the IIS host where you choose a volume, cells and an export type; it builds the URL
+  and calls that volume's own Export service (`/<volume>/Export`). It holds no data or settings. See
+  [Deploy and check the Export Portal](../how-to/deploy-and-check-the-export-portal.md).
+
 IIS services
   The services that still run on Windows IIS rather than Docker: OData, Export and the WCF annotation server. All
   volumes run one shared copy of each. See
   [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md).
 
   Also called: legacy services, `viking-iis`.
+
+key ring
+  The folder of ASP.NET Core data-protection keys that Identity's sign-in server and management site share. It
+  protects sign-in cookies, email links and Identity's stored signing keys and grants, and is itself encrypted with
+  Identity's TLS certificate. See
+  [Moving the working Identity off the workstation](../explanation/moving-identity-off-the-workstation.md).
 
 image tag
 SHA tag
@@ -534,11 +625,27 @@ migration
 
   Also called: schema migration.
 
+mirror
+  One web address that serves a volume's section images, given as the URL of its VikingXML. Identity lists a
+  volume's mirrors (**Image Set and Mirrors**) and sends clients to the enabled one with the lowest Priority. See
+  [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md).
+
 Net4.8
 dev
   The two branches of the Viking repository. `Net4.8` holds the Viking client people install (WCF), VikingAU and the
   WCF annotation server, in .NET Framework 4.8; `dev` holds the gRPC servers, Docker files and the gRPC clients, in
   .NET 9 and 10. See [Build and test from source](../how-to/build-and-test-from-source.md).
+
+recovery model
+  The SQL Server setting that decides how long the transaction log is kept. In `SIMPLE` (how `CreateUpdateDatabase.sql`
+  creates every volume database) it is reused at once and log backups fail; in `FULL` it is kept until a log backup,
+  which allows point-in-time restore. See
+  [Back up the annotation transaction log and set a schedule](../how-to/back-up-the-annotation-transaction-log.md).
+
+service account
+  The domain account the IIS {term}`application pool`s run as (their {term}`application pool identity`) where a
+  volume's database is on another machine. If it is locked or expired, every pool on it stops at its next restart.
+  See [A service account is locked or expired](../how-to/recover-a-locked-or-expired-service-account.md).
 
 submodule pointer
   The commit of a submodule's repository that the parent repository records. After you commit inside a submodule,
@@ -549,6 +656,18 @@ test stack
   The throwaway annotation server, SQL Server (database `AnnotationTest`) and {term}`DevTest Identity` that
   `Start-AnnotationTestStack.ps1` starts in Docker on your machine, rebuilt from the same data each run. Integration
   tests refuse to run against anything else. See [Run the servers locally](../how-to/run-the-servers-locally.md).
+
+test application
+  An IIS application beside a volume's own, named with `Test` appended (`/RC1Test`), whose OData, Annotation and
+  Export run the Debug build against the same volume, so a fault can be reproduced with a stack trace. See
+  [Add or remove a volume's test (Debug) IIS applications](../how-to/add-or-remove-a-volumes-test-iis-applications.md).
+
+TLS passthrough
+  The web host's proxy (`viking-proxy`) forwards an HTTPS connection to the server named in it without decrypting it,
+  so each server holds its own certificate and sees the proxy's address as the caller's. See
+  [Who calls a volume's OData](who-calls-a-volumes-odata.md).
+
+  Also called: SNI passthrough, SSL passthrough.
 
 VikingAU
   Viking's command-line tool for bulk annotation maintenance, such as recomputing the stored volume positions
@@ -583,4 +702,45 @@ stratification
   `IPL-GCL Boundary`. See [Place cells by depth in the retina](../how-to/place-cells-by-depth-in-the-retina.md).
 
   Also called: stratification depth, IPL percentage (0 to 100 %).
+
+shared strata
+  The {term}`IPL depth` bins where two cell classes both put at least 10 % of their IPL cable: where their processes
+  run side by side and could contact each other. Not evidence of a connection. See
+  [Measure a cell's stratification profile](../how-to/measure-a-cells-stratification-profile.md).
+
+stratification profile
+  The share of a cell's IPL {term}`cable length` in each {term}`IPL depth` bin. A class profile is the mean of its
+  cells' profiles. See [Measure a cell's stratification profile](../how-to/measure-a-cells-stratification-profile.md).
+```
+
+## Measuring cells
+
+Measures computed from a cell's {term}`skeleton`. Lengths are in µm in {term}`volume space`.
+
+```{glossary}
+branch order
+  How many {term}`branch point`s lie between the soma and a point on the cell: 0 on a process leaving the soma, 1
+  after the first branch point. See [Measure distance along the cable](../how-to/measure-distance-along-the-cable.md).
+
+cable length
+  The total length of a cell's traced processes: the sum of its {term}`location link` lengths. Hand-placed circles
+  zig-zag a little, so it runs slightly long. See [Get a cell's skeleton in Python](../how-to/get-a-cell-skeleton.md).
+
+  Also called: total neurite length, cable.
+
+coverage factor
+  For one cell class, the mean number of cells' fields (each the convex hull of a cell seen en face) over a point of
+  the region. Near 1 means the class tiles the retina. See
+  [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md).
+
+path distance
+  The distance from the soma to a point measured along the cell's processes, not in a straight line. See
+  [Measure distance along the cable](../how-to/measure-distance-along-the-cable.md).
+
+  Also called: path length, geodesic distance.
+
+Sholl analysis
+  Counting how many times a cell's cable crosses spheres centred on its root, every 5 µm out. The curve shows how far
+  from the soma the cell puts its branches. See
+  [Measure morphometrics across a class](../how-to/measure-morphometrics-across-a-class.md).
 ```
