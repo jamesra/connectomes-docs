@@ -4001,6 +4001,235 @@
       "data": "RC1 public tiles (full-resolution Tileset) and RC1 OData, read 2026-12-06; Coated Pits 174723, location 1478336, section 280, mosaic X 53470.8 Y 42874.4, radius 29.8 px, view downsample 0.4",
       "alt": "The same view with the annotator's circle for coated pit 174723 drawn round the pit.",
       "release_tag": "media-2026-12-07r"
+    },
+    "small-structure/zoom-out.jpg": {
+      "script": "media/scripts/small_structure_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
+          "sha256": "257d84f4c3f6f82d333b939f8b1f4cc37e83c6aca6e82292a6a37ee03d4eb954"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/004/Raw8_X009_Y021.png",
+          "sha256": "e20543bf8c6763de0339b2fa51834f43580e6de18f13bf9dac8a65b7db75df10"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/004/Raw8_X010_Y021.png",
+          "sha256": "57b7d415dbdf3ea35123f1768814b7b939aa1a51e9e04c36e0c75d51e022b166"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/004/Raw8_X011_Y021.png",
+          "sha256": "b471234fa118d965539b8f77623abeb70ca726fcb69480d117da86767f98ecfb"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/004/Raw8_X009_Y022.png",
+          "sha256": "532b60986c349bfa3ed2e27fc5bcad197bcaa4dd7d966a698161d109058608f0"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/004/Raw8_X010_Y022.png",
+          "sha256": "10b2d58700754f459ff958f571dc39680225c7b7df0cc0b988890b91f60ecd94"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/004/Raw8_X011_Y022.png",
+          "sha256": "ae41c58974703b8ece45a9002a9e3ed8b59225a0e1c4725c6927bddd8dc6a501"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/004/Raw8_X009_Y023.png",
+          "sha256": "8075393aa58f2f199c85872d2a7958259e93c4093393f5a86e38495e2ea3353f"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/004/Raw8_X010_Y023.png",
+          "sha256": "4ea08f58c238dfdc8602051abe816a38e4bc89bcad4fff5d26da31f2ddafb94a"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/004/Raw8_X011_Y023.png",
+          "sha256": "60938da07e92fcc905c1f0f4f4b9dd283fe9a2182995d9471d9e662bc8434bf1"
+        }
+      ],
+      "output_sha256": "0171da67309b5c9674cc1ac911e6a3eb4dcf5d2265c0af03ce292ab22b81ff5d",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Dense Core Vesicle 164992 (circled on sections 238, 239, 240), centred on volume X 26129.1 Y 38264.9 (location 1414693); section 238, view downsample 4.0; section 238 map from 12 circles, residual median 3.1 px max 8.7 px",
+      "alt": "Electron micrograph, RC1 section 238, zoomed out: neurites and their membranes over about 6 micrometres; a small yellow square in the middle marks the area of the zoomed-in view; inside it the vesicle is only a dark dot.",
+      "release_tag": "media-2026-12-07t"
+    },
+    "small-structure/zoom-in.jpg": {
+      "script": "media/scripts/small_structure_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
+          "sha256": "257d84f4c3f6f82d333b939f8b1f4cc37e83c6aca6e82292a6a37ee03d4eb954"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X040_Y089.png",
+          "sha256": "a101601eb7f14a4562f310d98d33175b3b25f05db08d5e1e05e902aa51673582"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X041_Y089.png",
+          "sha256": "b0fb04c7abcdecdfc84d7fb3fefba7805accc4cc4b633751c78947008753cc0d"
+        }
+      ],
+      "output_sha256": "9206ee3c006aa7155a6e31d4e6d623789499a2c0e3809174403c7f677c1e58ed",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Dense Core Vesicle 164992 (circled on sections 238, 239, 240), centred on volume X 26129.1 Y 38264.9 (location 1414693); section 238, view downsample 0.4; section 238 map from 12 circles, residual median 3.1 px max 8.7 px",
+      "alt": "The same place zoomed in about ten times: a round vesicle about 130 nanometres across with a dark core sits in the middle, larger than the pale vesicles near it.",
+      "release_tag": "media-2026-12-07t"
+    },
+    "small-structure/contrast-default.jpg": {
+      "script": "media/scripts/small_structure_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
+          "sha256": "257d84f4c3f6f82d333b939f8b1f4cc37e83c6aca6e82292a6a37ee03d4eb954"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X040_Y089.png",
+          "sha256": "a101601eb7f14a4562f310d98d33175b3b25f05db08d5e1e05e902aa51673582"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X041_Y089.png",
+          "sha256": "b0fb04c7abcdecdfc84d7fb3fefba7805accc4cc4b633751c78947008753cc0d"
+        }
+      ],
+      "output_sha256": "da151acadbeb43371d4766fc04d916c4feb38b7c71334cbd3507f02175366095",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Dense Core Vesicle 164992 (circled on sections 238, 239, 240), centred on volume X 26129.1 Y 38264.9 (location 1414693); section 238, view downsample 0.4, Viking's Auto window and gamma; section 238 map from 12 circles, residual median 3.1 px max 8.7 px",
+      "alt": "Zoomed-in electron micrograph at Viking's default contrast: the dense-core vesicle in the middle and the membranes around it.",
+      "release_tag": "media-2026-12-07t"
+    },
+    "small-structure/contrast-brighter.jpg": {
+      "script": "media/scripts/small_structure_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
+          "sha256": "257d84f4c3f6f82d333b939f8b1f4cc37e83c6aca6e82292a6a37ee03d4eb954"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X040_Y089.png",
+          "sha256": "a101601eb7f14a4562f310d98d33175b3b25f05db08d5e1e05e902aa51673582"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X041_Y089.png",
+          "sha256": "b0fb04c7abcdecdfc84d7fb3fefba7805accc4cc4b633751c78947008753cc0d"
+        }
+      ],
+      "output_sha256": "104253d6d24dbb611363902080fb0484e4fea1a5bec56662837d7021e8e045f4",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Dense Core Vesicle 164992 (circled on sections 238, 239, 240), centred on volume X 26129.1 Y 38264.9 (location 1414693); section 238, view downsample 0.4, window narrowed by 1.414 (two presses of Ctrl+Shift+Plus); section 238 map from 12 circles, residual median 3.1 px max 8.7 px",
+      "alt": "The same view two steps brighter: the cytoplasm turns paler, so the membranes and the vesicle's grey rim stand out more; the black core looks the same.",
+      "release_tag": "media-2026-12-07t"
+    },
+    "small-structure/adjacent-sections.jpg": {
+      "script": "media/scripts/small_structure_figures.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\small_structure_figures.py",
+          "sha256": "257d84f4c3f6f82d333b939f8b1f4cc37e83c6aca6e82292a6a37ee03d4eb954"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\organelle_gallery.py",
+          "sha256": "c5d6e12dc211d11bc8b9ffa041bac00f46dea819e15c34b831066357aa34fc20"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\structure_gallery.py",
+          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML",
+          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0236/TEM/Quantized/Tileset/001/Raw8_X157_Y175.png",
+          "sha256": "e166519b77682b561d519f657e97b5539b3225c5e5843708859319fc1e7f0a23"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0236/TEM/Quantized/Tileset/001/Raw8_X158_Y175.png",
+          "sha256": "736991ecb173eecd0a3688ea4dd6964db0d9f53e1aa053deaff07bfdb9f39d9e"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0236/TEM/Quantized/Tileset/001/Raw8_X157_Y176.png",
+          "sha256": "02de56d3dfd7262d2b9b577765bf8a7b5af342a93c8a4372a32debdaa4bc9852"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0236/TEM/Quantized/Tileset/001/Raw8_X158_Y176.png",
+          "sha256": "379047eda006779cd43c7561161b575dea0d247b1be3aefd76b6257bb60257c3"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0237/TEM/Quantized/Tileset/001/Raw8_X035_Y102.png",
+          "sha256": "79c2307344f92bf260dc470f60c6740ffa4cfaf47e088ceef162cf28f62ae7e5"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0237/TEM/Quantized/Tileset/001/Raw8_X036_Y102.png",
+          "sha256": "f2aaec8175e3153b59c3111f365812b202cbc3805351f084d67d295cd7c426c6"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0238/TEM/Quantized/Tileset/001/Raw8_X041_Y089.png",
+          "sha256": "b0fb04c7abcdecdfc84d7fb3fefba7805accc4cc4b633751c78947008753cc0d"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0239/TEM/Quantized/Tileset/001/Raw8_X194_Y147.png",
+          "sha256": "e2e5c5439fff560632400e1d1985cec04361a317d8cc5679229991d5501beefc"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0240/TEM/Quantized/Tileset/001/Raw8_X181_Y162.png",
+          "sha256": "45ed3ae1205f67122577fb7fe149f449a609de579c72e8a6649e6179a2a5f09d"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0240/TEM/Quantized/Tileset/001/Raw8_X181_Y163.png",
+          "sha256": "ca77094c3b8aab09f9f2b8e48b2ca7b226d97dcf009f872e320c7dc47e467706"
+        },
+        {
+          "path": "https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/0241/TEM/Quantized/Tileset/001/Raw8_X044_Y071.png",
+          "sha256": "9e9bb200c97ed2bac1efb99203e2a459dd59b14939eb79d27b65d51a1fed6d74"
+        }
+      ],
+      "output_sha256": "618de9ba64a8b763cf6963f3f16bc94cbddbf0ed6a1f4b01d28616130ab60c07",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Dense Core Vesicle 164992 (circled on sections 238, 239, 240), centred on volume X 26129.1 Y 38264.9 (location 1414693); sections 236-241, view downsample 0.5; section 236 map from 9 circles, residual median 0.7 px max 1.7 px; section 237 map from 10 circles, residual median 1.4 px max 5.2 px; section 238 map from 12 circles, residual median 3.1 px max 8.7 px; section 239 map from 10 circles, residual median 0.5 px max 1.9 px; section 240 map from 10 circles, residual median 1.9 px max 7.6 px; section 241 map from 7 circles, residual median 4.1 px max 6.8 px",
+      "alt": "Six electron micrographs of the same place on RC1 sections 236 to 241, in two rows of three, yellow ticks pointing at the centre. The dark-cored vesicle shows at the centre on sections 238, 239 and 240, labelled circled; on 236, 237 and 241 the centre holds membranes and cytoplasm but no dark-cored vesicle.",
+      "release_tag": "media-2026-12-07t"
     }
   }
 }

@@ -128,7 +128,9 @@ def tileset(volume: ET.Element, host: str, z: int) -> Tileset:
     for section in volume.iter("Section"):
         if int(section.get("Number", "-1")) != z:
             continue
-        ts = section.find("Tileset")
+        # A section can list CMP channel Tilesets before the TEM one (e.g. RC1 section 61).
+        sets = section.findall("Tileset")
+        ts = next((t for t in sets if t.get("path", "").startswith("TEM")), None)
         if ts is None:
             break
         level = next(lv for lv in ts.findall("Level") if lv.get("Downsample") == "1")

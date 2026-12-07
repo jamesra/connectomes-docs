@@ -38,6 +38,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   tab, favourites (F6), the parent, then the shape.
 - [Mark organelles and markers](../how-to/mark-organelles-and-markers.md): multivesicular bodies, Golgi,
   mitochondria, cilia and varicosity markers.
+- [Judge a small structure](../how-to/judge-a-small-structure-zoom-contrast-and-adjacent-sections.md): zoom,
+  contrast and adjacent sections before you mark a small profile.
 
 ## Understand the tool
 
