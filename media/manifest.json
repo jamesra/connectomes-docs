@@ -6047,6 +6047,47 @@
       "alt": "Two panels, one above the other. Top, IPL depth running down the page from 0 to 1, and the share of a cell's IPL cable across, 0 to 0.3. A solid blue line for the mean of 29 CBb3 cells and a dashed orange line for 47 CBb3n cells, each with a pale band for the middle half of the cells. Both are near zero above 0.35 and below 0.8 and peak at 0.60 to 0.65; the blue CBb3 line rises earlier, with more cable at 0.40 to 0.55, and the orange CBb3n line is higher at 0.60 to 0.75. Bottom, a grey histogram of the distance between the mean profiles for 10,000 random relabellings of the same cells, from about 0.02 to 0.2 with its peak near 0.06, and an orange line at 0.13 for CBb3 against CBb3n, in the right tail.",
       "output_sha256": "afb038483be0d54519b05afcca09c561db4056ae53d6ed7fd921530b4edc790d",
       "release_tag": "media-2026-12-08s"
+    },
+    "field-overlap/rc1_CBb3_x_CBb3n_fields.png": {
+      "script": "media/scripts/field_overlap_test.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\field_overlap_test.py",
+          "sha256": "27955eacc1d4744032af95f0b74a36980bf5f62b370467d91b9d82011f4d4d42"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\field_coverage.py",
+          "sha256": "fbebb0715d07bbf50bb61d9dd59afed7e029ddf364fe739f85927916e62b23dd"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\morphometrics.py",
+          "sha256": "49be8a7a8f5f5090d8e16a83af9738071ef6fb22ce13ec2479d358b96d4bfb8b"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\cable_distance.py",
+          "sha256": "06e612d390c9d9e2d5fec0885df7ac6dca0a59a4983e85d456950b662b0ee944"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\synapse_density.py",
+          "sha256": "6108380d0c9aa114559cdd388a776c9e2733d91bdd336785f5a7ab2fb4d0a55d"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\cell_skeleton.py",
+          "sha256": "b7207b329ee7320a988720d1de6ed9778506c9c3d5b5f35bde34ab9de7ac9585"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
+          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+        },
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\ipl_depth.py",
+          "sha256": "4d98b83c6b3bdcc62b8cecf1a1c11ca9d260ddec0af4ab24f618bd09af19ee8d"
+        }
+      ],
+      "data": "RC1 public OData, Scale(), INL-IPL and IPL-GCL Boundary markers, Locations and LocationLinks of every cell labelled exactly CBb3 and CBb3n, 2026-12-07 (python morphometrics.py --label CBb3 --depth-range 0 1.2; the same for CBb3n; python field_overlap_test.py --a CBb3 --b CBb3n --figure; 1000 shifts, seed 1)",
+      "alt": "Two panels, one above the other. Top, a map about 10 to 250 micrometres in x and 10 to 225 in y with 29 CBb3 axon terminal fields drawn as solid blue outlines, each with a blue circle at its root, and 45 CBb3n fields drawn as dashed orange outlines with orange triangles. Each colour on its own forms a patchwork of fields that mostly abut, while blue and orange fields overlap each other freely, many blue fields lying largely over an orange one. A dotted black line encloses the window, the central area where both classes were sampled. Bottom, a grey histogram of the overlap ratio for 1000 random shifts of the CBb3n fields, from about 0.92 to 1.09 with its peak near 1.00, a dashed line at 1 and an orange line at 1.03 for the real fields, inside the histogram.",
+      "output_sha256": "464a9fa1744533e3821db3db08680c682e424c6a6185c6aabbda205e51f29adc",
+      "release_tag": "media-2026-12-08t"
     }
   }
 }

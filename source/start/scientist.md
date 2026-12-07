@@ -162,6 +162,10 @@ not need to program.
   cross nearest-neighbour distance and cross density profile against random shifts; halves of one mosaic as the control.
 - [Compare two labels' stratification profiles](../how-to/compare-two-labels-stratification-profiles.md):
   a permutation test on depth profiles with cells as samples; evidence for a split, not the decision.
+- [Test whether two classes' dendritic fields overlap more than chance](../how-to/test-whether-two-classes-dendritic-fields-overlap-more-than-chance.md):
+  coverage across classes against random shifts; halves of one type avoid each other, two types don't.
+- [Bring the evidence for a class split together](../how-to/bring-the-evidence-for-a-class-split-together.md):
+  partners, tiling, independence, field overlap, stratification and CMP in one table per split, beside a trusted pair.
 - [Type an unlabelled cell from CMP, stratification and partners together](../tutorials/type-an-unlabelled-cell-from-cmp-stratification-and-partners.md):
   three kinds of evidence combined, tested by hiding labels.
 - [Check that a class is complete](../how-to/check-that-a-class-is-complete-before-population-statistics.md): one
