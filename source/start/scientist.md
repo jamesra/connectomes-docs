@@ -34,6 +34,8 @@ not need to program.
 - [Which labels to trust](../explanation/which-labels-to-trust.md): label history, review tags and tracing extent.
 - [Statistics across cells and tracing bias](../explanation/statistics-across-cells-and-tracing-bias.md): one value
   per cell, choosing cells, and how unfinished tracing biases counts.
+- [Clustering cells into types, and why it can be circular](../explanation/clustering-cells-into-types-and-circularity.md):
+  keep the evidence that defines a type apart from the evidence that tests it.
 
 ## Look at cells in Viking
 
@@ -63,6 +65,8 @@ not need to program.
   cell.
 - [Export a class's skeletons to navis or NEURON](../how-to/export-a-class-of-skeletons-to-navis-or-neuron.md):
   SWC in µm for every cell of a class, with root checks.
+- [Label axon and dendrite in an exported skeleton](../how-to/label-axon-and-dendrite-in-a-skeleton.md): SWC types
+  inferred from each process's synapses; an inference, not an annotation.
 
 ## Analyse a cell class
 
@@ -94,6 +98,8 @@ not need to program.
   depth per cell, class profiles, and the depths two classes share.
 - [Match an unlabelled cell to a class](../how-to/match-an-unlabelled-cell-to-a-class.md): stratification, field and
   partners against candidate classes; the result is a hypothesis.
+- [Compare a class's synapse depths with its arbor](../how-to/compare-synapse-depths-with-the-arbor.md): where a
+  class makes and receives synapses beside where its cable runs.
 
 ## Publish
 

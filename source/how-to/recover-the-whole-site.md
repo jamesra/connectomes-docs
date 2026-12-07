@@ -158,20 +158,24 @@ management site cannot send mail or sign in until `secrets.json` is rebuilt from
 
 The IIS host serves the WCF annotation service, OData, export and tiles: what the Viking client opens.
 
-1. Install Windows Server with IIS and OpenSSH ([Ports and remote access](../reference/ports-and-remote-access.md)).
-2. Install the certificate (`stack.ps1 certs push -From web`) and deploy the services:
+Follow [Build or rebuild the IIS host](build-or-rebuild-the-iis-host.md), steps 1 to 9. In short:
 
-   ```powershell
-   stack.ps1 viking-iis deploy -Target iis
-   ```
-
-3. The per-volume folders, application pools, connection strings and scale settings are IIS configuration, not
-   files the deploy writes. Restore them from the export in
+1. Install Windows Server with IIS, OpenSSH, the Windows features and the .NET 9 Hosting Bundle (its step 2;
+   [Ports and remote access](../reference/ports-and-remote-access.md)).
+2. Install the certificate: `stack.ps1 certs push -From web` from the dev box (its step 3).
+3. Copy the shared binaries of all three services, Release and Debug
+   ([Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), steps 1 to 4).
+   `stack.ps1 viking-iis deploy -Target iis` is not enough: it runs only `Deploy-VikingIis.ps1 -Action Annotation`,
+   which copies the WCF annotation server alone.
+4. The per-volume folders, application pools, connection strings and scale settings are IIS configuration, not
+   files any deploy writes. Restore them from the export in
    [Back up and restore the IIS host's per-volume configuration](back-up-and-restore-the-iis-volume-configuration.md);
    without an export, create them again for each volume
    ([Add a volume to the services, step 3](add-a-volume-to-the-services.md)), with each volume's scales from
    [Create and register a volume database, step 8](create-and-register-a-volume-database.md).
-4. Check: `https://websvc.<domain>/<volume>/OData/` answers with the OData service document for every volume.
+5. Each volume's Export, the test sets and the Export Portal: its steps 6 to 8.
+6. Check: `https://websvc.<domain>/<volume>/OData/` answers with the OData service document for every volume, then
+   its step 9.
 
 ## 6. The compute host
 

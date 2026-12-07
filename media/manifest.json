@@ -3652,6 +3652,27 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "RC1 cell 4890 on sections 271 and 272, where a dendrite runs along the section and narrows: the view steps from circle to circle, alternating between the two sections, and each circle is smaller than the one before. Captions in WebVTT.",
       "release_tag": "media-2026-12-07n"
+    },
+    "synapse-strata/rc1_CBb6_GAC_Aii_synapse_strata.png": {
+      "script": "media/scripts/synapse_strata.py",
+      "inputs": [
+        {
+          "path": "rc1_CBb6_GAC_Aii_synapse_strata.csv (media/scripts/synapse_strata.py --label CBb6 --label \"GAC Aii\", RC1 OData)",
+          "sha256": "1528c2bda68492166e076c893532862b884c9d4554041efea3d0555a2eec4ee2"
+        },
+        {
+          "path": "rc1_CBb6_GAC_Aii_synapse_strata_cells.csv (same run)",
+          "sha256": "8266d1a1175ca8649cbd9495f27e40b952e97491c7334c447a17c8ce18d5c921"
+        },
+        {
+          "path": "rc1_CBb6_GAC_Aii_synapse_strata_classes.csv (same run)",
+          "sha256": "4915c5947c754b5c0f3fd4aeeb65261592a8d8275faae6cfd32b24366f84e2d2"
+        }
+      ],
+      "output_sha256": "09ec7f70691c387cdce4d8bbf4d4510266bad354c196df47f30443fa66bf9078",
+      "data": "RC1 public OData, every cell labelled CBb6 and GAC Aii: Locations, LocationLinks, child Structures and their Locations; INL-IPL and IPL-GCL Boundary markers; 2026-12-06 (python synapse_strata.py --label CBb6 --label \"GAC Aii\" --figure)",
+      "alt": "Two panels side by side, CBb6 on the left and GAC Aii on the right. In each, IPL depth runs down the page from 0 (INL border, top) to 1 (GCL border, bottom); the horizontal axis is the share per depth bin. A grey area is the class's cable profile; an orange solid line with circles is outputs, a blue dashed line with squares is inputs, and a green dotted line with triangles is gap junctions. In CBb6 the grey area and all three lines peak together at about 0.8 to 0.85 and are near zero above 0.6. In GAC Aii the grey area spreads through the whole IPL; the output line peaks at about 0.3 and is near zero below 0.5; the input line is low through the middle and peaks at about 0.85 to 0.95; the gap junction line is near zero above 0.5 and high from 0.6 to 0.9. Under each panel a legend gives the number of cells behind each profile.",
+      "release_tag": "media-2026-12-07m"
     }
   }
 }

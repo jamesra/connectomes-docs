@@ -11,6 +11,7 @@ sources:
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/AnnotationServers/Catalog.cshtml
   - Viking:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql
   - Viking:deploy/Deploy-VikingIis.ps1
+  - Viking:Scripts/Deploy-ExportApplication.ps1
   - Viking:Servers/GrpcSectionCorrectionService/docker-compose.yml
   - Viking-Net4.8:Clients/Viking.UI.WPF/Services/VolumeSignIn.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/Global.cs
@@ -75,12 +76,21 @@ On the IIS host, follow **Per volume** in [IIS legacy services](../reference/vik
 a folder and application pool for the volume, the connection strings, and the **Annotation**, **OData** and
 **Export** applications. Every volume shares one copy of the binaries, so nothing is built for a new volume.
 
-The Export application is created by the deploy script once the volume is listed in `VIKING_IIS_VOLUMES` in
-`Run/viking-iis/viking-iis.run.env`. Run it on the IIS host as administrator, in the Viking checkout:
+The Export application is created by the deploy script. Run it on the IIS host in an elevated PowerShell 7, in a
+Viking checkout on `dev`, dry run first:
 
+% check: skip runs on the IIS host
 ```powershell
-.\deploy\Deploy-VikingIis.ps1 -Action Export
+.\deploy\Deploy-VikingIis.ps1 -Action Export -Volume <volume> -DeployRoot C:\Services -UrlBase https://websvc.<domain>/ -WhatIf
 ```
+
+Then the same line without `-WhatIf`. The script reads no run env file itself: `-DeployRoot`, `-UrlBase` and
+`-Volume` are needed unless the `viking-iis` run env (`VIKING_IIS_DEPLOY_ROOT`, `VIKING_IIS_URL_BASE` or
+`VIKING_HOSTNAME_WEBSVC`, `VIKING_IIS_VOLUMES`) is exported into the shell, as `stack.ps1` does. Without them it
+stops with `DeployRoot is not set. ...`, `UrlBase is not set. ...` or `No volumes. Pass -Volume RC1,RC2 or set
+VIKING_IIS_VOLUMES.` Give `-DeployRoot` as the local path `C:\Services`: it becomes the `DataExport.dll` path in the
+volume's `web.config`. What the script does to each volume:
+[Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), "What `-Action Export` deletes".
 
 Check: `https://websvc.<domain>/<volume>/OData/` answers with the OData service document.
 

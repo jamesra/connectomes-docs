@@ -233,34 +233,44 @@ exact names ([Free disk space on a host](free-disk-space-on-a-host.md)).
 ## What `-Action Export` deletes
 
 `Deploy-VikingIis.ps1 -Action Export` is not a binary deploy. It runs `Scripts\Deploy-ExportApplication.ps1` on
-the IIS host, as administrator, once per volume, and rebuilds the volume's Export application. Reading the code,
-for each volume it:
+the IIS host, as administrator, once per volume, and rebuilds the volume's Export application. Reading the code
+(Viking `dev`), for each volume it:
 
-1. **removes** the IIS application named `Export` in the site and stops the pool `net9-<volume>`;
-2. **deletes** the folder `<site root>\<volume>\Export` with everything in it: `logs`, `Output` (finished
-   exports), `Resources`, `Content`, `web.config` and `appsettings.json`;
-3. recreates the folder from `<Release>\Export\web.config` and `appsettings.json`, pointing `web.config` at
+1. **removes** the IIS application `/<volume>/Export` and stops the pool `net9-<volume>`;
+2. **deletes** every file and folder in `<site root>\<volume>\Export` except `logs` and `Output`: `web.config`,
+   `appsettings.json`, `Content`, `Resources` and anything else there. `logs` and `Output` (users' finished exports)
+   are kept;
+3. writes `web.config` and `appsettings.json` again from `<Release>\Export`, pointing `web.config` at
    `<Release>\Export\DataExport.dll` and setting only `VolumeURL` and `ODataURL` in `appsettings.json`. Any other
    per-volume edit in those two files is lost;
 4. copies `Content` and `Resources` from `<Release>\Export`;
-5. creates the pool `net9-<volume>` with `New-WebAppPool -Force` (on an existing pool this may reset its settings),
-   sets it to No Managed Code, creates the application and restarts the pool.
+5. creates the pool `net9-<volume>` (No Managed Code) **only if it is missing**; an existing pool keeps its identity,
+   recycling and limits. Then it creates the application on that pool and restarts the pool.
 
-It does not touch OData, the WCF server, the binaries in `<Release>\Export` or the database.
+It does not touch OData, the WCF server, the site-root `/Export` application (the Export Portal), the binaries in
+`<Release>\Export` or the database.
 
 Before running it:
 
-1. Copy anything in `<volume>\Export\Output` and `logs` you want to keep, and back up the two configuration files.
+1. Back up the volume's `web.config` and `appsettings.json` from `<volume>\Export` if they hold edits of your own.
 2. Take the per-volume export in
    [Back up and restore the IIS host's per-volume configuration](back-up-and-restore-the-iis-volume-configuration.md).
-3. Dry-run it: `.\deploy\Deploy-VikingIis.ps1 -Action Export -Volume <volume> -WhatIf` prints one
-   `What if:` line per volume and changes nothing.
+3. Dry-run it on the IIS host, in a Viking checkout on `dev`:
 
-Problems with the IIS application paths the script uses were reported to its owner. After a real run, check that
-`/<volume>/Export` points at `<volume>\Export` with the pool `net9-<volume>`
-([Check the IIS host's health](check-the-iis-host.md), step 1, lists the applications), and that the site-root
-`/Export` application (the Export Portal, pool `net9-ExportPortal`, folder `C:\inetpub\wwwroot\Export` with
-`index.html`, css and js) still serves the portal: the script's path bug acts on that application, not the volume's.
+   % check: skip runs on the IIS host
+   ```powershell
+   .\deploy\Deploy-VikingIis.ps1 -Action Export -Volume <volume> -DeployRoot C:\Services -UrlBase https://websvc.<domain>/ -WhatIf
+   ```
+
+   It prints one `What if:` line per volume and changes nothing. `-DeployRoot` and `-UrlBase` are needed unless the
+   `viking-iis` run env is exported (`VIKING_IIS_DEPLOY_ROOT`, and `VIKING_IIS_URL_BASE` or
+   `VIKING_HOSTNAME_WEBSVC`). Then the same line without `-WhatIf`.
+
+If the existing `net9-<volume>` pool has a CLR version set, the script warns
+`Pool 'net9-<volume>' has managedRuntimeVersion ...` and leaves it; set it to **No Managed Code** in IIS Manager.
+After a real run, check that `/<volume>/Export` points at `<volume>\Export` with the pool `net9-<volume>`
+([Check the IIS host's health](check-the-iis-host.md), step 1, lists the applications). Repairing one volume's
+Export, step by step: [Diagnose and repair a volume's Export application](diagnose-and-repair-a-volumes-export-application.md).
 
 ## Troubleshooting
 
@@ -273,6 +283,8 @@ Problems with the IIS application paths the script uses were reported to its own
 | `Export/` answers 500.30 or 500.31 | The .NET 9 hosting bundle or runtime is missing, or the app failed to start. | Read `<volume>\Export\logs\stdout_*.log` on the IIS host; [Debug the IIS services](debug-the-iis-services.md). |
 | `Build output not found: <path>` from `Deploy-VikingIis.ps1 -Action Annotation` | The WCF server was not built, or `-AnnotationSourceBin` is wrong. | Use step 4's robocopy lines. |
 | `No volumes. Pass -Volume RC1,RC2 or set VIKING_IIS_VOLUMES.` | `-Action Export` without `-Volume`. | Pass `-Volume <volume>`. |
-| `Parent folder does not exist: <path>` | `-Action Export` with a volume folder that is not under the site root. | Check the name, and `-SiteRoot` / `VIKING_IIS_SITE_ROOT`. |
+| `DeployRoot is not set. Pass -DeployRoot or set VIKING_IIS_DEPLOY_ROOT in the viking-iis run env.` (or `UrlBase is not set. ...`) | `-Action Export` without the run env exported. | Pass `-DeployRoot C:\Services -UrlBase https://websvc.<domain>/`. |
+| `Could not find IIS site containing parent folder: <path>` | No IIS site's physical path is a prefix of `<site root>\<volume>`. Reading the code, the comparison is plain text, so a site stored as `%SystemDrive%\inetpub\wwwroot` does not match `C:\inetpub\wwwroot` (untested). | Compare the two paths the script prints; report it to the Viking session. |
+| `Parent folder does not exist: <path>` | `-Action Export` with a volume folder that is not under the site root. If `<path>` starts with `%SystemDrive%`, the script took the site root from IIS unexpanded (reading the code; untested). | Check the name, and `-SiteRoot` / `VIKING_IIS_SITE_ROOT`. |
 | `This script must be run as Administrator` | `-Action Export` not elevated, or not on the IIS host. | Run it on the IIS host in an elevated PowerShell 7. |
 | Works in a browser, fails in Viking or an analysis script | The client's query differs from the hand-typed one. | Step 6's real-client check; print the inner `DataServiceClientException` message. |

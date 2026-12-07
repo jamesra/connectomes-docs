@@ -8,6 +8,7 @@ sources:
   - connectomes-deploy:host/example.host.env
   - connectomes-deploy:host/example.targets.psd1
   - Viking:deploy/stacks.psd1
+  - Viking:deploy/Deploy-VikingIis.ps1
   - Sam2Trainer:deploy/stacks.psd1
 ---
 
@@ -179,12 +180,16 @@ stack.ps1 viking-segmentation up -Target compute
 
 ## 8. Deploy the IIS host
 
-```powershell
-stack.ps1 viking-iis deploy -Target iis
-```
+There is no single deploy command for the IIS host. `stack.ps1 viking-iis deploy -Target iis` runs only
+`Deploy-VikingIis.ps1 -Action Annotation` (it copies the WCF annotation server's binaries to `Release`); it creates
+no pools or applications and copies neither OData nor Export. Follow
+[Build or rebuild the IIS host](build-or-rebuild-the-iis-host.md) in its order: Windows features and runtimes, the
+certificate, the shared binaries
+([Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), steps 1 to 4), each volume's
+pools and applications, then each volume's Export, test sets and the Export Portal.
 
 `certs push` in step 6 already installed the certificate there; after changing the PFX by hand, run
-`stack.ps1 certs install-iis -Target iis`. What the deploy installs:
+`stack.ps1 certs install-iis -Target iis`. What runs on the host:
 [IIS legacy services](../reference/viking/server/deployment/iis_legacy_services.rst).
 
 ## 9. Final check

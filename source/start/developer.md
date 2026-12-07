@@ -17,7 +17,9 @@ For people who change Nornir, Viking or the servers, and for agents working in t
 5. [Run the servers locally](../how-to/run-the-servers-locally.md): a local stack to test against.
 6. [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md): protos, database schema, OData,
    client mirror.
-7. [Add or change a page on this site](../how-to/contribute-to-this-site.md): document what you changed.
+7. [From a commit to a running service](../explanation/from-a-commit-to-a-running-service.md): what carries each kind
+   of change to users, and what CI does.
+8. [Add or change a page on this site](../how-to/contribute-to-this-site.md): document what you changed.
 
 ## Understand the systems
 
@@ -27,6 +29,8 @@ For people who change Nornir, Viking or the servers, and for agents working in t
 - [Annotation records](../reference/annotation-records.md): the database shape your code reads.
 - [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md): where the IIS services
   run and how they get there.
+- [Transform files across the repositories](../explanation/transform-files-across-the-repositories.md): who writes
+  and who reads .mosaic, .stos and VikingXML.
 
 ## Set up a dev environment
 

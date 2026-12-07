@@ -70,22 +70,19 @@ Get-Help .\Scripts\Diagnose-ExportDeployments.ps1 -Detailed
 Without `-Repair` the script only reads: the IIS configuration, each Export folder's files and log, and one HTTP
 `GET` to each configured `ODataURL`. The header says `Mode: report only`. For every application whose path ends in
 `/Export` (test sets such as `/RC1Test/Export` included) it prints its folder and pool, one `[ OK ]` or `[FAIL]`
-line per check, the `ODataURL`, and the end of its newest `stdout` log. It ends with a summary table.
+line per check, the `ODataURL`, and the end of its newest `stdout` log. It ends with a summary table. From Viking
+`3efcfabb` it skips the site-root `/Export` (the Export Portal, static files), so the portal has no row.
 
 Example summary (made-up state):
 
 % check: skip output, not a command
 ```text
-Application    Pool              ODataOk Faults
------------    ----              ------- ------
-/Export        net9-ExportPortal   False missing-resources,missing-content,missing-appsettings,odata-unreachable
-/RC1/Export    net9-RC1             True none
-/RC2/Export    RC2                  True pool-collision,pool-runtime
-/RPC1/Export   net9-RPC1            True missing-resources
+Application    Pool       ODataOk Faults
+-----------    ----       ------- ------
+/RC1/Export    net9-RC1      True none
+/RC2/Export    RC2           True pool-collision,pool-runtime
+/RPC1/Export   net9-RPC1     True missing-resources
 ```
-
-The `/Export` row is the Export Portal. It always reports these four faults, because it is static files with no
-DataExport settings; ignore it here.
 
 The log lines are DataExport's own output. Read them before you paste them into a ticket or chat.
 
@@ -94,9 +91,9 @@ The log lines are DataExport's own output. Read them before you paste them into 
 | Fault | What it means | What it does to exports | Fix |
 |---|---|---|---|
 | `shared-content-root` | The application points at the binaries folder (`C:\Services\Release\Export`) instead of `<site root>\<volume>\Export`. | Every application that does this reads the same `appsettings.json` and exports **the same volume**, whatever the URL says. | Step 4 or 5 |
-| `wrong-content-root` | The application points at some other folder than `<site root>\<volume>\Export`. | It exports the volume named in that folder's `appsettings.json`. | Step 4 or 5 (but see the `%SystemDrive%` row in Troubleshooting) |
+| `wrong-content-root` | The application points at some other folder than `<site root>\<volume>\Export`. | It exports the volume named in that folder's `appsettings.json`. | Step 4 or 5 |
 | `volume-mismatch` | `ODataURL` is not `<UrlBase><volume>/OData`. | Exports come from another volume, or fail. | Step 4 or 5 |
-| `pool-collision` | The application's pool also runs another application. ASP.NET Core in-process hosting allows one application per pool. | The second one to start answers HTTP 500.35. The script's message says 500.30. | Step 4 or 5 |
+| `pool-collision` | The application's pool also runs another application. ASP.NET Core in-process hosting allows one application per pool. | The second one to start answers HTTP 500.35. | Step 4 or 5 |
 | `pool-runtime` | The pool has a .NET CLR version set. DataExport needs **No Managed Code**. | The application may fail to start. | Step 4.1 |
 | `pool-missing` | The application names a pool that does not exist. | Every request answers 503. | Step 4 or 5 |
 | `missing-resources` | `Resources\ColorMapping` is empty or missing in the application's folder. | Every **Morphology** export fails; Network and Motif still work. | Step 4.2 |
@@ -158,34 +155,33 @@ It prints one `What if:` line per volume. Then the same line without `-WhatIf`. 
 If the existing `net9-<volume>` pool has a CLR version set, the script warns
 `Pool 'net9-<volume>' has managedRuntimeVersion ...` and leaves it: then step 4.1.
 
-For a test set (`/<volume>Test/Export`, on the Debug build), don't use this script: it always takes the Release
-binaries. Follow step 6 of
-[Add or remove a volume's test IIS applications](add-or-remove-a-volumes-test-iis-applications.md) instead.
+For a test set (`/<volume>Test/Export`, on the Debug build), don't use `Deploy-VikingIis.ps1`: its source is
+`<DeployRoot>\Release\Export`. Run `Scripts\Deploy-ExportApplication.ps1` with `-SourceFolder C:\Services\Debug\Export`
+as in step 6 of [Add or remove a volume's test IIS applications](add-or-remove-a-volumes-test-iis-applications.md).
 
 ## 5. Repair every Export application at once (changes IIS; untested)
 
-`-Repair` is for a host where many volumes are wired wrong, for example after a restore. Reading the code, it acts on
-**every** per-volume Export application in the site, including those whose row says `none`, and skips only the
-site-root `/Export`. For each one it:
+`-Repair` is for a host where many volumes are wired wrong, for example after a restore. Run it read-only first
+(step 2) and read every row. Reading the code (from Viking `3efcfabb`), it changes only the per-volume Export
+applications with at least one fault; a row that says `none` is left as it is. For each faulty one it:
 
 1. creates `<site root>\<volume>\Export` with `logs` and `Output` if they are missing;
 2. copies `Content` and `Resources` from `-BinariesFolder`, overwriting what is there;
 3. copies `web.config` and `appsettings.json` from `-BinariesFolder` only if the folder has none;
-4. points `web.config` at `<BinariesFolder>\DataExport.dll` and turns on the `stdout` log;
+4. points a **newly copied** `web.config` at `<BinariesFolder>\DataExport.dll`; an existing one keeps its DLL, so a
+   test set stays on the Debug build. It turns on the `stdout` log in both cases;
 5. sets `VolumeURL` and `ODataURL` to `<UrlBase><volume>` and `<UrlBase><volume>/OData`, keeping the other keys;
 6. creates the pool `net9-<volume>` if it is missing, sets it to No Managed Code, moves the application onto it and
    into the folder from step 1;
-7. restarts that pool.
+7. restarts that pool, then prints `Repointed to '<folder>' in dedicated pool '<pool>'`, or
+   `Repoint failed: ...` with `appcmd`'s message when the IIS change failed.
 
 What to know before you run it:
 
 - It makes no backup. Take the backups at the start of step 4 for every volume.
-- Every volume's Export restarts; an export running at that moment fails.
-- A test set's Export (`/<volume>Test/Export`) is moved onto the binaries in `-BinariesFolder`, the Release build by
-  default, so it stops running the Debug build. Put it back afterwards with step 6 of
-  [Add or remove a volume's test IIS applications](add-or-remove-a-volumes-test-iis-applications.md).
-- It prints `Repointed to '<folder>' in dedicated pool '<pool>'` even when the IIS change failed (it discards
-  `appcmd`'s output). Step 6 is the only proof.
+- It rewrites each repaired `appsettings.json` through `ConvertTo-Json`, which reformats the whole file (the values
+  other than the two URLs stay).
+- It creates a pool `net9-<volume>` for every repaired application whose pool has another name; the old pool stays.
 
 % check: skip runs on the IIS host
 ```powershell
@@ -222,7 +218,7 @@ has the two settings files.
 | `Failed to load WebAdministration module: ...` | Not on the IIS host, or the IIS management scripting feature is missing. | Run it on the IIS host. |
 | `No applications ending in /Export were found under site '<site>'.` | Wrong `-SiteName`, or no Export application exists yet. | `Get-Website` lists the sites; for a new volume, [Add a volume to the services](add-a-volume-to-the-services.md), step 3. |
 | `appsettings.json could not be parsed: ...` | The file was edited by hand and is not valid JSON. | Step 4.3. |
-| Every per-volume row shows `wrong-content-root`, and the expected path starts with `%SystemDrive%` | Reading the code: the script compares the site's root folder as text, and IIS can store it as `%SystemDrive%\inetpub\wwwroot` while the applications use `C:\...`. | Compare the two paths by eye; if they are the same folder, this fault is not real. Report it to the Viking session. |
+| `[FAIL] Repoint failed: pool: ...` or `physicalPath: ...` after `-Repair` | `appcmd` refused the change; the message after the colon is its own. | Fix what it names, then step 4.3 for that volume. |
 | `[FAIL] OData endpoint reachable from this host (...)` with a DNS or connection error in the brackets | The IIS host can't resolve or reach the public name in `ODataURL`. | Fix name resolution on the IIS host (the DNS server or a hosts-file entry); exports need it. |
 | `[FAIL] OData endpoint reachable from this host (HTTP 500)` | The volume's OData is broken, not Export. | [Debug the IIS services](debug-the-iis-services.md). |
 | HTTP 500.30 after a fix | DataExport failed to start. The `stdout` log the script prints says why. | `Test-Path C:\Services\Release\Export\DataExport.dll` (the path in `web.config`'s `arguments`); redeploy Export if it is missing ([Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md)). |

@@ -138,27 +138,25 @@ Leave out the `Annotation` line if you don't need to debug saves; that keeps the
 
 ### 6. Add the Export child (changes IIS; untested)
 
-Do this by hand, not with `Deploy-VikingIis.ps1 -Action Export` or `Scripts\Deploy-ExportApplication.ps1`. Reading
-the code, the script removes and creates the application named `Export` without the volume's path
-(`Remove-WebApplication -Name "Export" -Site $SiteName`), and it always takes the Release binaries unless
-`-SourceFolder` is given. These steps do what it means to do, for the Debug build:
+Run `Scripts\Deploy-ExportApplication.ps1` from a Viking checkout on `dev` (from Viking `9145f9150` it addresses
+`/<volume>Test/Export`, not the site-root `/Export` of the Export Portal). Give it the Debug binaries with
+`-SourceFolder`; without it, it takes `C:\Services\Release\Export`:
 
 % check: skip runs on the IIS host
 ```powershell
-$src = 'C:\Services\Debug\Export'
-$dst = "$root\$test\Export"
-New-Item -ItemType Directory "$dst\logs", "$dst\Output", "$dst\Resources" -Force | Out-Null
-Copy-Item "$src\web.config", "$src\appsettings.json" $dst
-Copy-Item "$src\Content", "$src\Resources" $dst -Recurse -Force -ErrorAction SilentlyContinue
-(Get-Content "$dst\web.config" -Raw) -replace 'arguments="[^"]*"', "arguments=`"$src\DataExport.dll`"" |
-  Set-Content "$dst\web.config"
-$cfg = Get-Content "$dst\appsettings.json" -Raw | ConvertFrom-Json
-$cfg.AppSettings.VolumeURL = "https://websvc.<domain>/$test"
-$cfg.AppSettings.ODataURL  = "https://websvc.<domain>/$test/OData"
-$cfg | ConvertTo-Json -Depth 10 | Set-Content "$dst\appsettings.json"
-& $appcmd add apppool /name:net9-$test /managedRuntimeVersion:
-& $appcmd add app /site.name:$site /path:/$test/Export /physicalPath:$dst /applicationPool:net9-$test
+.\Scripts\Deploy-ExportApplication.ps1 -RelativePath $test -RootFolder $root `
+  -SourceFolder C:\Services\Debug\Export -UrlBase https://websvc.<domain>/
 ```
+
+Reading the code, it creates `$root\$test\Export` with `logs`, `Output` and `Resources`, copies `web.config` and
+`appsettings.json` from the Debug folder, points `web.config` at `C:\Services\Debug\Export\DataExport.dll`, sets
+`VolumeURL` to `https://websvc.<domain>/<volume>Test` and `ODataURL` to that plus `/OData`, copies `Content` and
+`Resources`, creates the pool `net9-<volume>Test` (No Managed Code) if it is missing, and adds the application
+`/<volume>Test/Export` on it. Run it again after a Debug deploy that changes `Content` or `Resources`; it keeps
+`logs` and `Output`.
+
+`Deploy-VikingIis.ps1 -Action Export` is not the tool here: its source folder is `<DeployRoot>\Release\Export`
+unless you pass `-ExportSourceFolder`.
 
 `ODataURL` points at the test OData, so an Export fault and an OData fault show up in the same Debug build. Export
 calls it server to server, so the IIS host must reach `websvc.<domain>` by that name. Without `Resources`, every

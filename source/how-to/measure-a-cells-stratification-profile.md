@@ -84,7 +84,7 @@ bins of 0.05 of the IPL. From `stratification.py --label CBb3 --label CBb4 --lab
 (RC1 OData, 2026-12-06).
 ```
 
-<!-- media wanted: the same four panels with the ribbon-synapse depths of each class (place-cells-by-depth's per-cell table) drawn over the cable profile, to show where the output sits within the terminal -->
+Where each class makes and receives synapses within these strata: [Compare a class's synapse depths with its arbor](compare-synapse-depths-with-the-arbor.md).
 
 The class profile is the mean of the cells' own profiles over the cells with at least 50 µm of cable in the IPL
 (`MIN_IPL_CABLE_UM`). Every cell counts once, whatever its size, so a fully traced cell does not outweigh a

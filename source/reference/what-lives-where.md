@@ -249,6 +249,11 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Diagnose and repair a volume's Export application | [Diagnose and repair a volume's Export application](../how-to/diagnose-and-repair-a-volumes-export-application.md) | new; repairs untested |
 | Which transform each consumer uses | [Which transform each consumer uses](which-transform-each-consumer-uses.md) | new |
 | LinearizeVolume settings, measured | [What LinearizeVolume's settings do](../explanation/linearizevolume-settings.md) | new; drift benefit untested (2-section volume) |
+| How a commit reaches a running service | [From a commit to a running service](../explanation/from-a-commit-to-a-running-service.md) | new |
+| Transform file contract (Nornir, Viking, Sam2Trainer) | [Transform files across the repositories](../explanation/transform-files-across-the-repositories.md) | new; format detail stays in nornir-imageregistration and Viking docs |
+| Synapse depths beside the arbor | [Compare a class's synapse depths with its arbor](../how-to/compare-synapse-depths-with-the-arbor.md) | new; media 07m |
+| Axon and dendrite labels in SWC | [Label axon and dendrite in an exported skeleton](../how-to/label-axon-and-dendrite-in-a-skeleton.md) | new |
+| Clustering cells into types | [Clustering cells into types, and why it can be circular](../explanation/clustering-cells-into-types-and-circularity.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |
