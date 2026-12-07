@@ -120,8 +120,8 @@ Changing `-CrushK` or turning crushing off rebuilds the affected filter and ever
 `ImportIDoc` and `ImportMRC` option, and the crush format, are in the
 [TEM build scripts reference](https://nornir.github.io/guides/tem_scripts.html) (Nornir site).
 
-For a source folder you cannot write to, set `NORNIR_IMPORT_CACHE_PATH` to a writable folder for the histogram and
-noise caches.
+A source folder you cannot write to imports fine: nothing is cached and the log says `Could not cache ... [Errno 30]`.
+To keep the caches elsewhere, see [Keep import caches off an archived capture](keep-import-caches-off-an-archived-capture.md).
 
 ## Settings by environment variable
 

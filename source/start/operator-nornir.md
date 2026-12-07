@@ -33,6 +33,10 @@ is on [Run the servers](operator-servers.md).
 
 - [Verify the raw capture against the imported tiles before archiving it](../how-to/verify-the-raw-capture-against-the-imported-tiles-before-archiving-it.md):
   tile counts per section, then an md5-checked archive copy.
+- [Size a build host's memory and concurrency](../how-to/size-a-build-hosts-memory-and-concurrency.md): peak
+  memory per worker of Assemble, AssembleTiles, brute force and refine, and MAX_PYTHON_THREADS.
+- [Keep import caches off an archived capture](../how-to/keep-import-caches-off-an-archived-capture.md):
+  NORNIR_IMPORT_CACHE_PATH, one cache folder per capture.
 ## When a section is bad
 
 - [Read the mosaic report](../how-to/read-the-mosaic-report.md): decide what to fix.
