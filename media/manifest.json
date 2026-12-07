@@ -6465,6 +6465,19 @@
       "alt": "Four heat-map panels in two rows of two, one per AII linking cut (0, 50, 70 and 90 %). In each, rows are the AII fragment cut (0, 50, 100, 200 sections) and columns the partner ribbon cut (0, 10, 20, 30 ribbons); each square shows the median rod bipolar cells onto one AII cell and, below it, the AII cells kept. At linking cut 0 % the squares are dark, medians 0 to 4 with 33 to 56 cells; within a row the median falls from left to right as the ribbon cut rises (4, 3, 2, 1 at fragment cut 100). At 50 % the medians are 2 to 7.5 with 6 to 10 cells. At 70 and 90 % the squares are light, medians 9 to 14, with 3 or 5 cells. Squares with under 10 cells are hatched: every square at 70 and 90 %, and all but the top row at 50 %. The default square (fragment 100, ribbon 20, linking 70 %, median 11, 3 cells) is outlined in orange.",
       "output_sha256": "a3e06f584beb7a2edad9208d33273dcdac6f39d3251018ca100e1af930e0df46",
       "release_tag": "media-2026-12-09m"
+    },
+    "case-series/rc1_case_series_RodBC_GACAii_cells.png": {
+      "script": "media/scripts/case_series.py",
+      "inputs": [
+        {
+          "path": "rc1_case_series_RodBC_GACAii.csv (media/scripts/case_series.py, RC1 OData)",
+          "sha256": "e52635e561b72b2b3f61bb6dcb9057f460177aacdcddc97dc57661cf5077bef9"
+        }
+      ],
+      "data": "RC1 public OData, StructureTypes, every Structure (ID, ParentID, TypeID, Label), every StructureLink, StructureSpatialCaches and Locations of the RodBC and GAC Aii cells; 2026-12-07 20:15 UTC deposit snapshot; doubtful labels (with '?') counted as unlabelled (python case_series.py --snapshot received/deposit/snapshot --out cs --figure; the live run the same day gave the same table)",
+      "alt": "Dot plot with one row per AII cell, the x axis rod bipolar cells converging on each AII cell from 0 to 25. A blue dot marks each cell's count of linked partners and a grey line runs from the fewest to the most it could be. Cell 514, dot at 17, line 17 to 19. Cell 3679, dot at 14, line 12 to 15. Cell 410, labelled 2 off the edge, dot at 12, line 11 to 24. Cell 2610, dot at 10, no line.",
+      "output_sha256": "f3ec09b7aa422dbeda5fe395488fb0e965b1b4e9583bc97355498c6a3152905f",
+      "release_tag": "media-2026-12-09n"
     }
   }
 }

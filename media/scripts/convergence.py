@@ -68,7 +68,7 @@ def pathway(pre: str, post: str, min_sections: int = MIN_SECTIONS, fetch=get_all
     for table in (post_cells, pre_cells):
         table["Linked %"] = (100 * table["Linked"] / table.iloc[:, 0]).round()
 
-    extent = tracing_extent(sorted(set(post_cells.index) | set(pre_cells.index)))
+    extent = tracing_extent(sorted(set(post_cells.index) | set(pre_cells.index)), fetch=fetch)
     sections = extent["MaxZ"] - extent["MinZ"] + 1
     pairs["PreFragment"] = pairs["PreCell"].map(sections).fillna(0) < min_sections
     pairs["PostFragment"] = pairs["PostCell"].map(sections).fillna(0) < min_sections

@@ -242,6 +242,10 @@ not need to program.
   export to NetworkX or R; compare two dates.
 - [Write the methods paragraph and supplementary table for a Viking-derived count](../how-to/write-the-methods-paragraph-and-supplementary-table-for-a-viking-derived-count.md):
   a template, a filled-in RC1 example, a per-cell table with why each cell was left out, script versions by git blob ID, and what reviewers ask for.
+- [Deposit a snapshot with the methods table for a fully offline rebuild](../how-to/deposit-a-snapshot-with-the-methods-table-for-a-fully-offline-rebuild.md):
+  rows, scripts, versions and results in one folder; a reader rebuilds every file offline and sees it is byte-identical.
+- [Report a case series of a few well-linked cells](../how-to/report-a-case-series-of-a-few-well-linked-cells.md):
+  each cell's value with its fewest-to-most range, when n is too small for any test, and how to show it.
 - [Re-run an analysis after the volume positions are refreshed](../how-to/re-run-an-analysis-after-the-volume-positions-are-refreshed.md):
   snapshot before and after; which numbers a refresh moves and which it can't.
 - [Preview what a volume-position refresh will change](../how-to/preview-what-a-volume-position-refresh-will-change-before-it-runs.md):

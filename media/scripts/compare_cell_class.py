@@ -127,15 +127,19 @@ def class_cells(label: str) -> pd.DataFrame:
 
 
 # [extent]
-def tracing_extent(ids: list[int]) -> pd.DataFrame:
-    """Per cell: first and last section, number of locations, and locations marked as an end or as off the edge."""
+def tracing_extent(ids: list[int], fetch=get_all) -> pd.DataFrame:
+    """Per cell: first and last section, number of locations, and locations marked as an end or as off the edge.
+
+    ``fetch`` reads one OData query (default: the live service); pass a saved snapshot's reader from
+    ``odata_snapshot.py`` to read the same rows offline.
+    """
     spans, counts, ends = [], [], []
     for chunk in chunks(ids):
-        spans += get_all("StructureSpatialCaches", {"$filter": f"ID in ({chunk})", "$select": "ID,MinZ,MaxZ"})
-        counts += get_all("Locations", {"$apply": f"filter(ParentID in ({chunk}))"
-                                                  "/groupby((ParentID),aggregate($count as Locations))"})
-        ends += get_all("Locations", {"$apply": f"filter(ParentID in ({chunk}) and (Terminal or OffEdge))"
-                                                "/groupby((ParentID,Terminal,OffEdge),aggregate($count as N))"})
+        spans += fetch("StructureSpatialCaches", {"$filter": f"ID in ({chunk})", "$select": "ID,MinZ,MaxZ"})
+        counts += fetch("Locations", {"$apply": f"filter(ParentID in ({chunk}))"
+                                                "/groupby((ParentID),aggregate($count as Locations))"})
+        ends += fetch("Locations", {"$apply": f"filter(ParentID in ({chunk}) and (Terminal or OffEdge))"
+                                              "/groupby((ParentID,Terminal,OffEdge),aggregate($count as N))"})
     table = pd.DataFrame(spans).set_index("ID")
     table["Locations"] = pd.DataFrame(counts).set_index("ParentID")["Locations"]
     ends = pd.DataFrame(ends, columns=["ParentID", "Terminal", "OffEdge", "N"])

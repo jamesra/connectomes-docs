@@ -74,7 +74,7 @@ def class_cells(a: str, b: str, partner: str, side: str = "post", min_sections: 
         cells.index = cells.index.astype(int)
         cells.index.name = "Cell"
         if side == "post":
-            cells["Locations"] = tracing_extent(cells.index.tolist())["Locations"].reindex(cells.index)
+            cells["Locations"] = tracing_extent(cells.index.tolist(), fetch=cached_get_all)["Locations"].reindex(cells.index)
         whole = cells[(cells["Sections"] >= min_sections) & (cells["OffEdge"] == 0)]
         frames.append(whole[[measure, extent, "Linked %"]].assign(Class=name))
     return pd.concat(frames)
