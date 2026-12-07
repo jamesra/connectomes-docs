@@ -85,7 +85,8 @@ These results show what a pass and a near-fail look like; repeat the check after
   with deuteranopia and protanopia. Cells stay identifiable because each one has its ID and label drawn on it.
   Overlay colours come from each structure's stored colour, or else from a hash of its ID
   (`StructureObj.ColorForId`), so two neighbours can get similar hues for any reader; the label is the cue to rely
-  on.
+  on. **Edit → Annotation Preferences → Visuals → Colour-blind cell colours (Okabe-Ito)** (off by default) limits
+  the hash colours to seven Okabe-Ito colours.
 - **Pyre, Composite window** (`pyre-correction/01-wrong-pair.jpg`). Source in magenta and target in green turn
   blue and yellow with deuteranopia and protanopia, and red and cyan with tritanopia: the doubled membranes of a
   misregistered pair stay visible to every reader. The yellow control-point circles are the weak spot: over the

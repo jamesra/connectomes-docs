@@ -9,6 +9,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/FrameCapturesForm*.cs
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/TileExportForm*.cs
   - Viking-Net4.8:Clients/Viking/NGVV/Util/FrameExportPlan.cs
+  - Viking-Net4.8:Clients/Viking/NGVV/Util/CaptureFiles.cs (typed name, name_r<row>c<col> pieces, name.txt, SingleImageMaxPixels 16384, .tif/.tiff)
   - Viking-Net4.8:Clients/Viking/NGVV/Properties/Settings.Designer.cs
   - Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasurementMenu.cs
   - Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasureOverlay.cs
@@ -65,22 +66,28 @@ paper that made it public. For any other volume, ask the lab that owns it before
    | **Include overlays:** | Draw annotations and bookmarks into the image | Checked |
    | **Scale bar (bottom-right image)** | One scale bar for the whole image in its lower-right corner ([Add a scale bar](#add-a-scale-bar)) | Checked |
    | **Scale bar as a separate transparent file** | Also save the bar on its own as `<File>_scalebar.png` | Cleared |
+   | **Save as a single image** | Shown only when the image is wider or taller than 16,384 pixels: save it as one file instead of a grid of pieces ([Large images](#large-images)) | Cleared |
 
    Changing the downsample keeps the same area and changes the number of pixels: a smaller downsample gives a larger,
    more detailed image. At downsample 1 each image pixel is one pixel of the microscope image; below 1 Viking only
    enlarges pixels.
 5. For a clean figure, clear **Include overlays:** (see [Leave the annotations off](#leave-the-annotations-off)).
 6. Click **Capture**. Viking writes two files to the folder:
-   - the image, named from **File** with the section, centre, viewer size and downsample appended, for example
-     `ScreenShot_001_Z3_X64047_Y51001_W1600_H900_DS2.png` (`W` and `H` are the size of Viking's viewer window, not of
-     the image);
-   - `ScreenShot_001.txt`, with the file name, the X and Y of the area's lower-left corner, Z, the area's width and
-     height in volume pixels, and the downsample.
+   - the image, with exactly the name in **File**, for example `ScreenShot_001.png`. A name ending in `.tif` or
+     `.tiff` saves a TIFF; any other name saves a PNG;
+   - `ScreenShot_001.txt`, giving the image's file name, the section (Z), the centre and the width and height in
+     volume pixels, the image size, the downsample and the image's pixel size.
 
-   The number in **File** goes up by one after each capture, so the next one does not overwrite this one.
+   The number in **File** goes up by one after each capture, so the next one does not overwrite this one. A file of
+   the same name is drawn again and replaced, as the note in the dialog says.
 
-An image wider or taller than 2048 pixels is saved as a grid of PNGs, each at most 4096 pixels on a side (2048 on
-older graphics cards). Each file name carries that tile's centre; join them in your image software.
+(large-images)=
+### Large images
+
+An image up to 16,384 pixels on each side is saved as one file. A larger one is saved as a grid of pieces named
+`ScreenShot_001_r1c1.png`, `ScreenShot_001_r1c2.png`, ... (row 1 at the top), each at most 4096 pixels on a side
+(2048 on older graphics cards), unless you check **Save as a single image**. For a single very large image, give
+**File** a `.tif` name: Viking writes a tiled TIFF, which Fiji, QuPath and napari open quickly at any size.
 
 ```{figure} ../_static/figures/viking-clips/capture-clean-figure-still.png
 :alt: An electron micrograph of RC1 section 3 at downsample 8 with no annotations, labels or scale bar drawn over it: a cluster of cell bodies with large round nuclei, in grey.
@@ -92,8 +99,7 @@ RC1 section 3 at downsample 8 with overlays off, as a capture without **Include 
 
 ## Know the size of a pixel
 
-An image pixel is the volume's pixel size times the downsample you captured at (in the `.txt`, and in the `DS` part
-of the file name).
+An image pixel is the volume's pixel size times the downsample you captured at. The `.txt` beside the image gives both, and the image's pixel size.
 
 - RC1: 2.176 nm per pixel at downsample 1, so 4.352 nm at downsample 2 and 17.408 nm at downsample 8. Sections are
   70 nm thick.
@@ -107,7 +113,7 @@ independent of the overlays, and remembered for next time:
 
 - **Scale bar (bottom-right image)** (checked at first): draws one bar, sized for the whole image, in its lower-right
   corner: a black bar with its length written in white inside it. When a large capture is saved as a
-  grid of PNGs, only the bottom-right PNG gets the bar.
+  grid of pieces, only the bottom-right piece gets the bar.
 - **Scale bar as a separate transparent file** (cleared at first): saves the same bar alone, black on a transparent
   background, as `<name>_scalebar.png` beside the image (`ScreenShot_001_scalebar.png`, or
   `<File Prefix><frame number>_scalebar.png` for a frame), to place anywhere in your figure. It has the image's
@@ -169,9 +175,9 @@ overlays shows it; then they come back.
 4. Click **Export**. A progress window shows each frame; cancel stops after the frame in progress. Rows on sections
    the volume does not have are skipped. The viewer goes back to your section when the export ends.
 
-Each image is named `<File Prefix><frame number>` plus the same `_Z..._DS...` ending as a capture, for example
-`cell180_1_Z3_X64047_Y51001_W1600_H900_DS1.png` for prefix `cell180_`. The first time, **Path** is your Pictures
-folder; set it to a folder of your own.
+Each image is named `<File Prefix><frame number>.png`, for example `cell180_1.png` for prefix `cell180_`, with
+`cell180_1.txt` beside it as for a capture. Images of the same name in **Path** are drawn again and replaced. The
+first time, **Path** is your Pictures folder; set it to a folder of your own.
 
 ## Export whole sections as tiles
 
@@ -195,9 +201,8 @@ downsample and channels the figure shows.
 
 | What you see | Cause | Fix |
 |---|---|---|
-| Several PNGs instead of one | The image is wider or taller than 2048 pixels. | Join the tiles, or capture at a larger downsample. |
-| Message box **Screen capture**: `Could not save the screenshot: {reason}` | The PNG could not be written: disk full, folder missing, file locked or read-only. | Pick another folder with **...** and capture again. |
-| `Error creating meta-data file for screen capture:` and a reason | The `.txt` beside the image could not be written. | The image may still be saved; check the folder, or pick a writable one. |
+| Several files `_r1c1`, `_r1c2`, ... instead of one | The image is wider or taller than 16,384 pixels and **Save as a single image** was cleared. | Capture again with it checked (a `.tif` name for very large images), or at a larger downsample. |
+| Message box **Screen capture**: `Could not save the screenshot: {reason}` | The image or the `.txt` beside it could not be written: disk full, folder missing, file locked or read-only. The `.txt` is written last, so the image may be saved without it. | Pick another folder with **...** and capture again. |
 | Message box **Export frames**: `Could not export frames: {reason}` | A frame could not be drawn or written. | Check the folder and free space; frames already written are kept. |
 | `Row {n} of the frame list could not be read: X, Y and Z must be filled in, and every cell must be a number.` | A row has an empty X, Y or Z, or a cell with text in it. | **Cancel** to fix the row, or **OK** to skip it and export the others. |
 | Message box **Export Tiles**: `Could not export tiles: {reason}` | A tile could not be drawn or written; the export stopped. The section that failed has no `.xml`. | Fix the cause and run it again; tiles already on disk are not redone. |

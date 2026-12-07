@@ -68,8 +68,8 @@ flowchart TB
 ## 1. Stop edits on the section
 
 [Tell the annotators](tell-users-about-a-change.md) to stop editing the section until step 5 is done. A location edited between steps 2 and 5 is
-left where it is (safe, but it then needs a person); a location created then is not moved and not in any list of
-the report.
+left where it is (safe, but it then needs a person); a location created then is not moved, and the report lists it under
+`Locations added since export`.
 
 Make sure nobody has the volume open in Viking, or take it offline, until step 7 is done. Viking can't tell a
 window left open across the move from one opened after it: edits from a window opened before the move can land at the old
@@ -103,7 +103,7 @@ Read the whole report (`tiles.json.report.txt`; it starts `VikingAU remap-from-t
 | `New overlaps between different cells: ...` | Cells that now overlap. Fix them by hand after step 5. |
 | `of which clipped to the kept tiles ...` | Shapes partly on tiles the new mosaic dropped: the part on kept tiles is moved, the rest removed. |
 | `Skipped locations (look at these by hand):` | Each needs a person: redraw or move it. |
-| `Locations added since export (NOT moved): N` | Locations created after step 2. Each needs a person: move or redraw it onto the new mosaic. |
+| `Locations added since export (not in the tile coordinates, NOT moved): N` | Locations created after step 2. Each needs a person: move or redraw it onto the new mosaic. |
 | Dropped locations (listed in `<report>.dropped.json`) | Locations wholly on dropped tiles. The real run deletes them and links their neighbours to each other in their place; the file has everything needed to recreate them. |
 
 Show the report to whoever approves the change. Go on only with their yes for this section.

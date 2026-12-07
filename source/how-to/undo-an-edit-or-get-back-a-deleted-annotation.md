@@ -70,7 +70,8 @@ to it.
 ## 3. A whole structure was deleted
 
 Deleting a structure erases it and every location of it on every section, with its links. It happens through
-**Delete** on the structure, or by deleting its last location. Viking cannot bring it back. Deleting a location or a
+**Delete** on the structure, or by deleting its last location (a structure with child structures is kept then).
+Viking cannot bring it back. Deleting a location or a
 link is saved at once, without a question. Deleting a structure's last location needs the same
 rights as deleting the structure
 ([Move or delete an annotation another annotator made](move-or-delete-an-annotation-another-annotator-made.md), step 4).

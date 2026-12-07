@@ -14,6 +14,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs (Annotation Preferences menu item)
   - Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/AnnotationPreferencesDialog.xaml
   - Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/AutoPolygonizeShimmerStyle.cs
+  - Viking-Net4.8:Clients/WebAnnotationModel/Objects/StructureObj.cs (ColorForId: stable ID hash; ColorBlindPalette, d6c3f372f, 59d93d644)
   - Viking-Net4.8:Clients/Viking.SectionCorrectionClient/SectionShimSettings.cs
 ---
 
@@ -133,6 +134,12 @@ Location links (the lines between {term}`location`s on different sections, see {
 | **Draw links under location markers** | Off | On, off | Also draws each link as a round end under its two locations. |
 | **Link visibility (%)** | 60 | 10 to 100 | How strongly links are drawn when the mouse is not over them. The middle of a link fades out; point at it to see all of it. |
 | **Label link ends with the linked location ID** | On | On, off | While the mouse is over a link, shows the location number at the other end, with an up or down arrow for its section. |
+
+Cell colours:
+
+| Setting | Default | Range | What it changes |
+|---|---|---|---|
+| **Colour-blind cell colours (Okabe-Ito)** | Off | On, off | Colours each cell with one of seven colours that stay easy to tell apart with red-green colour blindness, instead of a colour from the whole range. With seven colours, two neighbouring cells can share one. Either way a cell keeps its colour from session to session. |
 
 Auto-segmentation:
 

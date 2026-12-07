@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "Viking:Clients/VikingAU/MosaicRemap.cs (remap-to-tiles exports the section's locations with their LastModified; remap-from-tiles moves only exported locations, skips one whose LastModified changed, never sees a location created after the export)"
+  - "Viking:Clients/VikingAU/MosaicRemap.cs (remap-to-tiles exports the section's locations with their LastModified; remap-from-tiles moves only exported locations, skips one whose LastModified changed, does not move a location created after the export but lists it under 'Locations added since export', 03b3dee1b)"
   - "Viking:Servers/GrpcAnnotationService/Services/LocationService.cs (Username set to the user who saves a location; LastModified set on every save)"
   - "Viking:.cursor/skills/mosaic-annotation-remap/SKILL.md (freeze edits; edited locations are skipped and need a person; moving twice moves twice)"
   - "Viking-Net4.8:Clients/VolumeModel/TilesToSectionMapping.cs and Clients/Common/ConditionalGet.cs (mosaic transforms revalidated when a volume is opened)"
@@ -36,7 +36,7 @@ when it opens the volume, so a Viking left open across the install keeps drawing
 |---|---|---|
 | Before the operators' export | Moved it with its tile | Right |
 | After the export, before the move, on a location that already existed | Skipped it: listed under **Skipped** in the operators' report | Where you left it. Right only if your Viking already showed the new tiles; otherwise offset |
-| After the export, before the move, a new location | Never saw it: it is in no list of the operators' report | Same as the row above |
+| After the export, before the move, a new location | Did not move it: listed under **Locations added since export** in the operators' report | Same as the row above |
 | After the move, in a Viking opened after the install | Nothing to do | Right |
 | After the move, in a Viking open since before the install | Nothing: it came after the move | Offset: saved against the old tiles |
 

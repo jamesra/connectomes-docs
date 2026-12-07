@@ -179,7 +179,7 @@ changes the cell's output in every export.
 
 | To | Do this |
 | --- | --- |
-| Delete a location | Right double-click it, **Delete**. Deleting a structure's last location deletes the structure. |
+| Delete a location | Right double-click it, **Delete**. Deleting a structure's last location deletes the structure, unless it has child structures. |
 | Delete a location link | Right double-click the link's line, or the arrow inside a location, **Delete Link**. |
 | Delete a structure link | Right double-click the link, **Delete**. |
 | Reverse a synapse link | Right double-click the link, **Flip Direction**. |

@@ -76,6 +76,8 @@ Viking has two other eyes, in the view itself. They act on single annotations hi
 | Open eye at the top left of the view | Nothing: it shows while single annotations are hidden | Click it to bring back all single annotations; hidden types stay hidden. |
 
 Settings for the single-annotation eyes are in [Viewer and Annotation Preferences](../reference/viewer-and-annotation-preferences.md).
+To turn the eye icons on annotations off, choose **Edit → Annotation Preferences → Visuals** and clear **Show hide
+(closed eye) buttons on annotations**.
 
 ## See what a type's eye will hide
 

@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationLink_ContextMenuView.cs (Split structure: SplitID = link's lower location ID, KeepID = higher; from fa5be4d5c / 1.2.157 swapped when the lower end's side has more locations, unless the boxes were edited)
-  - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/SplitSides.cs (fa5be4d5c: side with more locations kept; tie, loop or missing end keeps the higher ID)
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/SplitSides.cs (fa5be4d5c: side with more locations kept; tie or missing end keeps the higher ID; from 24cbee7f5 another chain between the ends refuses the split)
   - Viking-Net4.8:AnnotationInterfaces/Keys/LocationLinkKey.cs (A is the lower ID)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/SplitStructuresForm.cs, SplitStructuresForm.Designer.cs, SplitStructuresForm.resx
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/MergeStructuresForm.cs, MergeStructuresForm.Designer.cs, MergeStructuresForm.resx
@@ -12,7 +12,7 @@ sources:
   - Viking-Net4.8:Clients/WebAnnotationModel/Store/StructureStore.cs (Merge, SplitAtLocationLink)
   - Viking-Net4.8:Servers/AnnotationService/AnnotationService/AnnotateService.cs (Merge and SplitAtLocationLink demand Review)
   - Viking-Net4.8:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql (MergeStructures, DBVersion 66; SplitStructure and SplitStructureAtLocationLink, DBVersion 67)
-  - Viking-Net4.8:VikingChangelog.md (1.2.157, not yet released: Change Parent..., Merge Structures names shared links)
+  - Viking-Net4.8:VikingChangelog.md (1.2.157: Change Parent..., Merge Structures names shared links)
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures with Notes containing 'BEGIN MERGE FROM', e.g. 168; 2026-12-06)"
 ---
 
@@ -58,15 +58,15 @@ A right double-click opens the menu of the annotation under the pointer; a middl
 
 1. Check that the wrong part joins the cell only through that one link. If it rejoins the cell anywhere else, for
    example because tracing came back to the right cell later, right double-click the other link and choose
-   **Delete Link** first. Don't delete the link you split at: the split needs it.
+   **Delete Link** first. Don't delete the link you split at: the split needs it. If you miss one, Viking refuses
+   the split and lists the other chain of links (**Split refused**).
 2. Right double-click the link between the last right location and the first wrong one (its line, or the arrow inside
    the location), and choose **Split structure**. The **Split Structures** window opens.
 3. **Keep ID:** and **Split ID:** hold the two location numbers. The location in **Keep ID:** keeps the cell's
    number; the side of **Split ID:** becomes a new structure. Viking puts in **Keep ID:** the end of the link with
    more locations once the link is cut, so splitting a small wrong branch off a big cell usually needs no change.
    Viking counts the locations just after the window opens and may swap the boxes then, unless you have already
-   changed them (typed or clicked **Flip**). On a tie, when the two ends stay connected another way (step 1), or when
-   the count fails, the higher number is in **Keep ID:**.
+   changed them (typed or clicked **Flip**). On a tie, or when the count fails, the higher number is in **Keep ID:**.
 
    If **Keep ID:** holds the wrong location, click the square picture button between the boxes (**Flip**) to swap
    them.
@@ -137,6 +137,7 @@ The **Split error** and **Merge error** dialogs end with `Server's reason: {text
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
+| **Split refused**: `Locations #{keep} and #{split} are also connected by another chain of links: #{ID} - #{ID} - ... Cutting only this link would not divide the structure, ...` | The two ends of the link still join through the locations listed. | Delete a link on that chain (**Delete Link**), then split again. |
 | **Split error**, reason `The split structure is connected to the entire keep cell.  Break a location link to create two subgraphs and try again` | The split part still joins the cell through another link. | Delete that other link (**Delete Link**), then split again. |
 | **Split error**, reason `The Split and Keep Location IDs must be linked` | The two numbers are not the two ends of one link, for example because the link was deleted first. | Link the two locations again, then split at that link. |
 | **Split error** or **Merge error** with any other reason, right after you click | Most often no Review rights on this volume. <!-- not checked: the server's reason text for a missing role --> | Ask a reviewer; see the top of this page. |

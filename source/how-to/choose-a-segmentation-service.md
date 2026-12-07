@@ -107,6 +107,9 @@ When the current service has failed, the dialog opens with a red line at the top
 | `Segmentation service list unavailable. Use manual entry or recent services.` or `Cannot load segmentation services from server. Use manual entry or recent services.` | Identity did not answer the list request. | Pick a recent service, or try again later. |
 | Every row is grey, `offline` | The servers did not answer from your computer. | Check your network; choose **None** and trace without segmentation. |
 | Status bar **Seg Error** | The last request failed. Point at **Seg** for the reason. | Click **Seg** and choose another service, or try again. |
+| `Your last service, <address>, is not listed by Identity (retired?). Pick another, or type it under "Advanced" to use it anyway.` | The service you used last was removed from Identity, usually because it was retired. Viking does not preselect it. | Pick a listed service. |
+| `the segmentation service <name> didn't answer; ask the operator to check the proxy route for <name>` | The service could not be reached. | Pick another service, and tell the operator the name ([Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md)). |
+| `the name <name> doesn't resolve; ask the operator to check its DNS record` | The service's name has no DNS record, often a retired service. | Pick another service, and tell the operator the name. |
 | `the segmentation request timed out; try again` | The server gave up waiting for image tiles. | Try again; pick a less busy service. |
 | `the segmentation server is busy or the request was over a limit; try again in a moment` | The server is at its limit. | Wait, or pick a less busy service. |
 | `the segmentation server is serving a different model than this request was built for; try again` | The server's model changed while you worked. | Try again. |

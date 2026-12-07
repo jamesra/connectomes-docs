@@ -37,7 +37,8 @@ If you don't:
 - **Check the date before you trust it.** Right double-click the location, **Properties**, **Locations** tab: read
   **Modified (UTC)** on its row. If the date is not a day you traced, the jump was made by a position refresh (below),
   not by you.
-- If the menu item does nothing, the server found no location under your name, or did not answer.
+- If it shows `No last edited location found under your name, or the server could not answer.`, no location has you
+  as its **Last Editor**, or the server did not answer.
 
 ### When a position refresh hides your last edit
 
@@ -86,10 +87,20 @@ changes nothing.
    refreshes = [("2026-11-17T07:00:00Z", "2026-11-17T09:30:00Z"),
                 ("2026-11-18T01:00:00Z", "2026-11-18T01:10:00Z")]
 
+   def fetch(url):
+       """One GET. On an error, say so without the URL: the query holds your user name."""
+       try:
+           r = requests.get(url, timeout=300)
+           r.raise_for_status()
+           return r.json()
+       except requests.RequestException as e:
+           why = f"HTTP {e.response.status_code}" if e.response is not None else type(e).__name__
+           raise RuntimeError(f"OData query failed ({why}); check odata and me, or try again later") from None
+
    def get_all(path):
        url, rows = f"{odata}/{path}", []
        while url:
-           page = requests.get(url, timeout=300).json()
+           page = fetch(url)
            rows += page["value"]
            url = page.get("@odata.nextLink")
        return rows
@@ -97,8 +108,7 @@ changes nothing.
    mine = f"trim(Username) eq '{me}' and LastModified ge {since}T00:00:00Z"
    outside = " and ".join(f"not (LastModified ge {a} and LastModified lt {b})" for a, b in refreshes)
 
-   hidden = requests.get(f"{odata}/Locations?$filter={mine} and not ({outside})&$count=true&$top=0",
-                         timeout=300).json()["@odata.count"]
+   hidden = fetch(f"{odata}/Locations?$filter={mine} and not ({outside})&$count=true&$top=0")["@odata.count"]
    edits = get_all(f"Locations?$filter={mine} and {outside}"
                    "&$select=ID,Z,Created,LastModified"
                    "&$expand=Parent($select=ID,ParentID)")
@@ -194,9 +204,9 @@ of your notes ([Split or merge a cell](split-or-merge-a-cell.md)).
    ([Pick a cell to trace and hand it on](pick-a-cell-and-hand-it-on.md), "Claim it").
 2. Add a dated line to the notes: "resumed; continuing the branch at location ...".
 3. Go to the open end. On the next section, start with a **drag from the end's arrow circle** to the process.
-   **Enter** does nothing yet: going to a location (by **Backspace**, **F12**, **Ctrl+G**, **Open Last Modified
-   Location** or **Unmarked process terminals**) clears "the location you placed last", so **Enter** has nothing to
-   link from until you place one ([Trace across a branch point](trace-across-a-branch-point-and-a-tangential-process.md)).
+   **Enter** does nothing yet: going to a location (by **F12**, **Ctrl+G**, **Open Last Modified Location**,
+   **Unmarked process terminals**, or **Backspace** before you have edited anything this session) clears "the
+   location you placed last", so **Enter** has nothing to link from until you place one ([Trace across a branch point](trace-across-a-branch-point-and-a-tangential-process.md)).
 4. After the first new location, continue with **Enter** as usual.
 
 ## Troubleshooting
@@ -204,8 +214,9 @@ of your notes ([Split or merge a cell](split-or-merge-a-cell.md)).
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
 | **Open Last Modified Location** goes to a cell you haven't touched for years | A position refresh wrote that location last, under your old name. | Use the script above, or your notes. |
-| **Open Last Modified Location** does nothing | No location has you as its last editor, or the server didn't answer. | Check your user name under **Last Editor** on a location you know you made; try again later. |
+| `Could not ask the server for your last edited location.` | The request failed; **Details** gives the network error. | Check your connection; try again later. |
+| `No last edited location found under your name, or the server could not answer.` | No location has you as its last editor, or the server didn't answer. | Check your user name under **Last Editor** on a location you know you made; try again later. |
 | **Backspace** goes somewhere you didn't expect | In a new session it uses the server's newest location under your name (refresh included); later, the last location you edited in this session. | Go by cell number (**F11**) or location number (**F12**). |
 | **Enter** places nothing at an open end | You went there by a jump, which clears the location Viking links from. | Drag from the end's arrow circle for the first location. |
 | The script prints `0` changes, but you traced since `since` | `me` doesn't match your user name, or all your changes fall in a refresh window. | Copy the name from **Last Editor**; check the windows. |
-| The script stops with `KeyError: 'value'` or `'@odata.count'` | The OData service answered with an error (a wrong volume name, or a quote in `me`). | Open the `odata` URL with `/Locations?$top=1` in a browser and read the error. |
+| The script stops with `RuntimeError: OData query failed (HTTP <code>)`, `KeyError: 'value'` or `'@odata.count'` | The OData service answered with an error (a wrong volume name, or a quote in `me`). | Open the `odata` URL with `/Locations?$top=1` in a browser and read the error. |

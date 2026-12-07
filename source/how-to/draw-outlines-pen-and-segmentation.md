@@ -209,7 +209,8 @@ that accepting it saves; the other proposals stay. The recording saves nothing.
 
 An accepted outline merges with any polygon of the same structure that it overlaps on that section. A polygon drawn by
 hand leaves the structure's circles on that section alone; a pen loop drawn round a circle takes in the circles it
-touches or holds, and asks before it takes in polygons.
+touches or holds, and asks before it takes in polygons. A location taken in this way passes its links, **Terminal**,
+**Off Edge** and tags to the outline.
 
 ## Resegment a polygon
 
@@ -283,7 +284,7 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 
 On one section, an area should belong to one cell only. Viking clips segmentation proposals against the outlines and
 circles of other cells already saved on that section; existing annotations win. It keeps an overlap only where clipping would cut
-off a foreground point you placed inside the cell (blue). Outlines drawn with
+off a foreground point you placed inside the cell (blue, marked **+**; background points are red, marked **-**). Outlines drawn with
 the pen are not clipped.
 
 Where two cells' outlines overlap, Viking shades the area as a checkerboard of both cells' colours; right

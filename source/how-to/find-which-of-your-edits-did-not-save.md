@@ -16,6 +16,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/View/StructureLink_ContextMenuView.cs (Link deleted, not re-created; Link not changed)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationActions.cs (Could not save outline / annotation / circle)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/GpuExceptionHandling.cs (Viking error window, "Unhandled UI exception:")
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/UnsavedChanges.cs and UI/AnnotationOverlay.cs OnViewerFormClosing (6d3f00401, every annotation save shows Change not saved; close retries once, then asks "Unsaved changes")
   - "connectomes-docs:source/reference/vikings-local-files.md (session logs in %LOCALAPPDATA%\\Viking\\Logs)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Locations, Structures, LocationLinks, StructureLinks filtered by trim(Username) and LastModified or Created; Locations(<id>) answers 404 when the location does not exist; 2026-12-07)"
 ---
@@ -36,7 +37,8 @@ These come up when Viking knows the server did not take a change. Each names wha
 
 | Message | What did not save | What to do |
 | --- | --- | --- |
-| **Change not saved**: `The server did not confirm this change, so it was probably not saved.` (before Viking 1.2.157: **Client <-> Server Error**) | The edit you just made: for example a structure deleted from its menu, or a link. | Check it (step 3) and make it again. |
+| **Change not saved**: `The server did not confirm this change, so it was probably not saved.` | The edit you just made: a shape change, a move or resize, **Terminal** or **Off Edge**, a tag, a new structure or linked location, a link or its delete, or an undo. Viking puts the annotation back as the server has it; a failed undo stays on the undo list. | Check your network, then make the change again (or **Ctrl+Z** again for an undo). |
+| **Unsaved changes**: `{n} changes could not be saved. Close anyway and lose them?` when you close Viking | Changes still not saved; Viking has just tried once more. | **No** keeps Viking open: check the network, then close again. **Yes** loses them. |
 | **Recoverable Error**: `Could not create link between locations.` or `Could not create link between structures.` | The link you just drew. The server's reasons follow. | Read the reasons; draw the link again if the cause is gone. |
 | **Parent not changed**: `The server did not confirm the new parent of structure {ID}, so it was probably not changed (it was #{old ID}).` | **Change Parent**. | Check you may edit the structure, then try again. |
 | **Link deleted, not re-created** or **Link not changed** | **Flip Direction** or **Bidirectional** on a structure link. | See [Viking error messages](../reference/viking-error-messages.md), "Annotation and linking". |
@@ -48,17 +50,11 @@ The full list, with the messages for other areas: [Viking error messages](../ref
 
 ## 2. Failures Viking does not show
 
-In the current Viking code most saves of annotations that already exist report a failure only in the session log,
-with no dialog. This covers moving, resizing and reshaping a location, deleting a location, tag and end-mark keys,
-and the label, tags and notes saved from **Properties**. A new cell or other structure that the server refuses also
-fails without a message: it does not appear.
+Viking shows **Change not saved** for annotation edits the server does not confirm (step 1). A save can still go
+wrong without a message when the server stores something other than what you meant: two people editing the same
+location at once: the later save replaces the whole location
+([Work alongside other annotators](work-alongside-other-annotators.md)).
 
-When that happens:
-
-- **The edit stays on your screen**, as if it had saved.
-- **Viking keeps it and sends it again** with your next save of the same kind (a location edit with the next location
-  edit, a structure edit with the next structure edit). If that save works, the old edit is stored too.
-- **Viking does not send it when it closes.** Edits still waiting when you close Viking are lost.
 - **A deleted location vanishes at once.** If the delete failed, it comes back when the section is loaded again.
 
 So after a network problem, a warning about the server, or a long session where something looked odd, check the
@@ -110,8 +106,18 @@ what you did: an edit you remember that is not in the list did not save, or some
    since = (datetime.now(timezone.utc) - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
    mine = f"trim(Username) eq '{me}'"
 
+   def fetch(url):
+       """One GET. On an error, say so without the URL: the query holds your user name."""
+       try:
+           r = requests.get(url, timeout=120)
+           r.raise_for_status()
+           return r.json()
+       except requests.RequestException as e:
+           why = f"HTTP {e.response.status_code}" if e.response is not None else type(e).__name__
+           raise RuntimeError(f"OData query failed ({why}); check odata and me, or try again later") from None
+
    def get(path):
-       return requests.get(f"{odata}/{path}", timeout=120).json()["value"]
+       return fetch(f"{odata}/{path}")["value"]
 
    def local(stamp):
        return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone().strftime("%a %H:%M")
@@ -180,6 +186,6 @@ edits it carried.
 | --- | --- | --- |
 | The script prints nothing for an hour you know you worked | `me` does not match your user name, or `hours` is too short. | Use the name your status tags show, exactly; raise `hours`. |
 | An edit you made appears with another user's name in Viking's **Last Editor** column | Someone, or a bulk job such as **Update Volume Positions**, changed it after you. | Not a failed save. See [Work alongside other annotators](work-alongside-other-annotators.md). |
-| The script stops with `KeyError: 'value'` | The OData service answered with an error (a wrong volume name, or a quote in `me`). | Open the `odata` URL in a browser and read the error. |
+| The script stops with `RuntimeError: OData query failed (HTTP <code>)` | The OData service answered with an error (a wrong volume name, or a quote in `me`). | Open the `odata` URL in a browser and read the error. |
 | Saves fail only on some sections, after a **Transforms Missing** warning at start-up | Viking refuses saves on sections whose transform did not load. | [Connect to a volume](connect-to-a-volume.md), "If it doesn't work". |
 | The edit is back after you reopened the volume, though it had looked lost | Viking sent it again with a later save. | Nothing to do. |

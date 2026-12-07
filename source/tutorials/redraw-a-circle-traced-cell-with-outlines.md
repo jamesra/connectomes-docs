@@ -124,7 +124,7 @@ all needs a pen loop instead.
 What you will see: the circle becomes your outline, in the cell's colour. Its links and its **Terminal** mark stay.
 
 What the loop takes with it: any other circle of this cell on the section that the loop touches or holds is merged
-into the outline, and its links move to the outline. On this cell the two branches lie apart, so draw one loop per
+into the outline, and its links, **Terminal**, **Off Edge** and tags move to the outline. On this cell the two branches lie apart, so draw one loop per
 branch; a loop round both would make one outline across the gap between them. If the loop overlaps an outline this
 cell already has on the section, Viking asks **Merge polygons**: answer **Yes** only if both are the same profile.
 

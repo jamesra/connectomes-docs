@@ -70,7 +70,7 @@ If not, leave the request on the cell itself:
 
 1. Right double-click a location of the cell, **Properties**, tab **Notes**.
 2. Add a line at the end, with the date, your user name, the position and what you think is wrong, for example
-   `2026-12-07 jsmith: X: 64047.3 Y: 51000.9 Z: 3 DS: 2.00 location link jumps into the neighbouring cell; split here?`
+   `<date> <your initials>: X: 64047.3 Y: 51000.9 Z: 3 DS: 2.00 location link jumps into the neighbouring cell; split here?`
    (the position pasted with **Ctrl+V** after **Ctrl+C**, or a location number).
 3. Click **OK**.
 4. Press **F9** for `Needs Work: <your user name>` so the cell shows up in a reviewer's list
@@ -106,11 +106,12 @@ not ask first: the delete is saved at once, and Viking does not keep them.
 
 | To delete | Do this | What else goes |
 | --- | --- | --- |
-| A location | Right double-click it, **Delete**. | Its location links. If it was the structure's last location, the structure too. |
+| A location | Right double-click it, **Delete**. | Its location links. If it was the structure's last location, the structure too, unless the structure has child structures. |
 | A location link | Right double-click the line, or the arrow inside a location, **Delete Link**. | Nothing. |
 | A structure link | Right double-click the link, **Delete**. | Nothing; both halves stay. |
 
-Deleting a structure's last location deletes the structure too. Viking runs the same check as in
+Deleting a structure's last location deletes the structure too; a structure that still has child structures (a
+cell with synapses, for example) is kept, with its children and no locations. Viking runs the same check as in
 step 5 first: if you are not the structure's **Last Editor** and have no Review rights, it refuses with
 `This is the last location of {type} #{number}; deleting it would delete the structure. {type} #{number} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.`
 Leave a note and ask instead (step 2). The annotation server

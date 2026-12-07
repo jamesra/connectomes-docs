@@ -125,7 +125,8 @@ For each cell marked `*` with `In Progress`:
    don't work; set tags under **Properties** ({ref}`RC1's keys <rc1-keys>`).
 
 When you pick the cell up again, the first new location starts with a drag from the arrow circle of an open end:
-going to a cell by **F11**, **F12** or **Backspace** clears the location **Enter** links from
+going to a cell by **F11** or **F12**, or by **Backspace** before you have edited anything this session, clears the
+location **Enter** links from
 ([Resume your own cell after weeks away](resume-your-own-cell-after-weeks-away.md), step 5).
 
 ## Open ends without a tag
