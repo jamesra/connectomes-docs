@@ -135,7 +135,7 @@ Take step 3 of
 
 ## 3. Pick the window
 
-Choose a time when nobody is tracing, and tell the annotators that saves may fail for a few minutes. Have every
+Choose a time when nobody is tracing, and [tell the annotators](tell-users-about-a-change.md) that saves may fail for a few minutes. Have every
 host from step 1 open in its own session before you go on: the steps from 4 to 6 should take minutes, not hours.
 
 Many failed logons with the old password can lock the account, and a locked account stops every pool on it at once.

@@ -88,22 +88,10 @@ Also:
 
 ## 3. Tell people
 
-Annotators and build owners read the lab's Slack; post there. Post when the window is set, so people can plan
-their tracing around it, and again an hour before it starts.
-
-A notice that answers the questions people ask:
-
-% check: skip message text, not a command
-```text
-Maintenance: <what>, <weekday date>, <start>-<end> <time zone>.
-Stops: <from the table in step 1, in users' words: "Viking cannot load or save annotations for any volume">.
-Still works: <for example "tracing by hand; only segmentation is off">.
-Before it starts: finish your edits and close Viking. Anything saved during the window may be lost.
-Builds: <running Nornir builds stop / are not affected>.
-I will post here when it is over.
-```
-
-Name other labs or tools that read the volumes' OData or exports if the IIS or web host is affected.
+Post when the window is set, so people can plan their tracing around it, and again an hour before it starts. The
+channel and the notice are on [Tell users about a change](tell-users-about-a-change.md); fill its **Stops** line
+from the table in step 1, and its **You need to** line with "finish your edits and close Viking". If the IIS or web
+host is affected, also write to the other labs and tools that read the volumes' OData or exports.
 
 ## 4. Before the work
 
@@ -151,7 +139,7 @@ then the web host, the IIS host and the compute host. Each needs the one before.
 4. If SQL Server or the IIS host was down, rebuild the correction maps that failed
    ([Operate the section-correction service](operate-the-section-correction-service.md), step 3).
 5. Open one volume in Viking and load a section with annotations ([Connect to a volume](connect-to-a-volume.md)).
-6. Post the all-clear in the same Slack thread: what works again, and anything still off.
+6. Post the all-clear in the same Slack thread ([Tell users about a change](tell-users-about-a-change.md), step 3).
 
 Docker log limits written by `bootstrap-ubuntu.sh` but not yet active (it printed `containers are running, so the
 daemon was NOT restarted.`) can be applied in a window: `sudo systemctl restart docker` on the host, then each

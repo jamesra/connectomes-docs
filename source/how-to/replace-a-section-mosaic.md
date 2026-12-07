@@ -53,7 +53,7 @@ flowchart TB
 
 ## 1. Stop edits on the section
 
-Tell the annotators to stop editing the section until step 5 is done. A location edited between steps 2 and 5 is
+[Tell the annotators](tell-users-about-a-change.md) to stop editing the section until step 5 is done. A location edited between steps 2 and 5 is
 left where it is (safe, but it then needs a person).
 
 ## 2. Export the annotations as tile positions

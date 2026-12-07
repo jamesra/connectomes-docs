@@ -25,7 +25,7 @@ Which program reads what: [Which transform each consumer uses](../reference/whic
 1. Lock the mosaics of every annotated section, so the run cannot rebuild a mosaic and move tissue under the
    annotations ([Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md)).
 2. Back up the volume's registration ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md)).
-3. Tell the annotators. Locations saved between step 2 and step 4 are written in the new frame while older ones stay
+3. [Tell the annotators](tell-users-about-a-change.md). Locations saved between step 2 and step 4 are written in the new frame while older ones stay
    in the old one; that is expected and step 4 fixes it.
 4. Note the volume's default transform. If it is `SliceToVolumeLinear1`, step 2 rewrites the VikingXML with
    `SliceToVolume1` first and you must make Linear the default again

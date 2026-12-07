@@ -76,7 +76,7 @@ use; segmentation and corrections read annotations and tiles through the IIS ser
 3. Ask Pitt IT for replacement machines and, if their addresses change, the DNS and firewall changes
    ([Accounts and tokens, step 1](accounts-and-tokens.md); [Ports and remote access](../reference/ports-and-remote-access.md)).
    These take the longest, so ask first.
-4. Tell annotators the services are down and to stop tracing. Edits made to a database that is about to be
+4. [Tell annotators](tell-users-about-a-change.md) the services are down and to stop tracing. Edits made to a database that is about to be
    restored are lost.
 
 ## 2. SQL Server and the NAS
@@ -194,7 +194,7 @@ Follow [Build or rebuild the IIS host](build-or-rebuild-the-iis-host.md), steps 
    ([Operate the section-correction service, step 3](operate-the-section-correction-service.md), `A) All volumes`).
 3. Open each volume in Viking and check a recently traced cell is there
    ([Connect to a volume](connect-to-a-volume.md)).
-4. Tell annotators, per volume, the time their work was restored to. Edits after it must be traced again.
+4. [Tell annotators](tell-users-about-a-change.md), per volume, the time their work was restored to. Edits after it must be traced again.
 5. Tell build owners to start their builds again ([Run the TEM scripts](run-the-tem-scripts.md)).
 6. Take fresh backups of everything once the site runs ([Back up the server data](back-up-the-server-data.md)).
 

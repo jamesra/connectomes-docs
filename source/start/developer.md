@@ -63,6 +63,10 @@ For people who change Nornir, Viking or the servers, and for agents working in t
   stays per branch.
 - [Viking repository checks in the client tests](../reference/viking-repository-checks-in-the-client-tests.md): what
   HelpCoverageTests, UserSettingsSchemaTests and the preference-default tests enforce.
+- [Add a key, mouse gesture or help entry to a Viking command](../how-to/add-a-key-or-help-entry-to-a-viking-command.md):
+  one table for the key and its help line.
+- [Viking client test projects on each branch](../reference/viking-client-test-projects-on-each-branch.md): target
+  frameworks, categories and filters.
 
 ## Change the Identity server
 

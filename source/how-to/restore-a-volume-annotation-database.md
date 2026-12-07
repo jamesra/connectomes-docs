@@ -50,7 +50,7 @@ The reporter sends the operator, in one message:
 
 Every edit after the bad one makes the restore harder. The operator:
 
-1. Asks the volume's annotators (Slack) to stop editing and close Viking until told.
+1. Asks the volume's annotators ([Tell users about a change](tell-users-about-a-change.md)) to stop editing and close Viking until told.
 2. If people keep working, takes away **Annotate** and **Review** on the volume's annotation server
    ([Manage users and permissions](manage-users-and-permissions.md)), writing down who had them. The server reads
    rights from the sign-in token, so this takes effect when each person's token is next renewed, not at once.
@@ -157,7 +157,7 @@ The operator:
 3. Rebuilds the volume's correction maps
    ([Operate the section-correction service, step 3](operate-the-section-correction-service.md)); the service
    might not see that rows went back in time.
-4. Tells the annotators which edits were lost: everything after the restore point (swap), or nothing (copy back).
+4. [Tells the annotators](tell-users-about-a-change.md) which edits were lost: everything after the restore point (swap), or nothing (copy back).
 5. When everyone agrees it is right, the database owner drops `<db>_restore` and keeps the step 4 backup for a while.
 
 ## Troubleshooting

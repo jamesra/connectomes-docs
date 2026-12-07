@@ -21,7 +21,7 @@ its annotation database as an archive that can be restored.
 
 Retiring removes the volume from Viking; it does not delete the annotations. The archive keeps every cell, synapse
 and gap junction traced in it, so the volume can come back or be cited later. Retire only when the volume's owner
-(the lab lead, or James) has decided it; tell its annotators first.
+(the lab lead, or James) has decided it; [tell its annotators](tell-users-about-a-change.md) first.
 
 ```{important}
 Untested end to end. The read-only checks (marked **read-only**) change nothing and can be run at any time. The

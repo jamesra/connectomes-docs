@@ -257,6 +257,13 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Tell users about a change | [Tell users about a change](../how-to/tell-users-about-a-change.md) | new |
+| Capacity of the services | [Capacity of the services](../reference/capacity-of-the-services.md) | new; database size on disk not measured |
+| Where two classes contact in the IPL | [Find where two classes contact each other in the IPL](../how-to/find-where-two-classes-contact-each-other-in-the-ipl.md) | new; script media/scripts/class_contacts.py |
+| Choose cells for a compartmental model | [Choose cells for a compartmental model](../how-to/choose-cells-for-a-compartmental-model.md) | new; script media/scripts/model_candidates.py |
+| Cluster cells and test with partners | [Cluster cells by stratification and test the clusters with their partners](../tutorials/cluster-cells-by-stratification-and-test-with-partners.md) | new tutorial |
+| Add a key or help entry to a Viking command | [Add a key, mouse gesture or help entry to a Viking command](../how-to/add-a-key-or-help-entry-to-a-viking-command.md) | new |
+| Viking client test projects | [Viking client test projects on each branch](../reference/viking-client-test-projects-on-each-branch.md) | new |
 | Refresh positions headless | [Refresh volume positions headless with VikingAU](../how-to/refresh-volume-positions-headless-with-vikingau.md) | new; writing steps untested; RC1 (WCF) not supported yet |
 | Roll back a SliceToVolume1 rebuild | [Roll back a SliceToVolume1 rebuild after positions were refreshed](../how-to/roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md) | new; server steps untested |
 | Duplicate synapse halves | [Find and clean up duplicate synapse halves](../how-to/find-and-clean-up-duplicate-synapse-halves.md) | new |

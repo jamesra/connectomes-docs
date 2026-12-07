@@ -67,6 +67,8 @@ not need to program.
   inferred from each process's synapses; an inference, not an annotation.
 - [Update volume positions](../how-to/update-volume-positions.md): refresh stored positions before you export, after
   registration work (needs Review rights).
+- [Choose cells for a compartmental model](../how-to/choose-cells-for-a-compartmental-model.md): soma, one tree,
+  sizes and synapses checked; ranked cells written as labelled SWC in µm.
 
 ## Connectivity
 
@@ -78,6 +80,8 @@ not need to program.
   AI amacrine → rod bipolar, and how far apart their synapses are.
 - [Map a gap-junction coupling network](../how-to/map-a-gap-junction-coupling-network.md): AII amacrine cells and
   their coupled ON cone bipolar cells, with how much is linked.
+- [Find where two classes contact each other in the IPL](../how-to/find-where-two-classes-contact-each-other-in-the-ipl.md):
+  depth of the linked synapses and gap junctions between two classes, by direction.
 
 ## Shape and position
 
@@ -108,6 +112,8 @@ not need to program.
   partners against candidate classes; the result is a hypothesis.
 - [Clustering cells into types, and why it can be circular](../explanation/clustering-cells-into-types-and-circularity.md):
   keep the evidence that defines a type apart from the evidence that tests it.
+- [Cluster cells by stratification and test the clusters with their partners](../tutorials/cluster-cells-by-stratification-and-test-with-partners.md):
+  candidate types from one kind of evidence, tested on held-out cells with another.
 
 ## Publish
 

@@ -50,7 +50,7 @@ Needs Windows and the .NET SDK named in `global.json` (10.0).
    git clone --recurse-submodules -b dev https://github.com/jamesra/Viking.git Viking
    ```
 
-2. Build what you changed. `Everything.sln` holds almost every project (`ArchitectureTests` is only in `gRPC.sln`); `Servers/GrpcAnnotationService.sln` and
+2. Build what you changed. `Everything.sln` holds almost every project; `Servers/GrpcAnnotationService.sln` and
    `Clients/Viking.sln` are smaller:
 
    ```powershell
@@ -82,7 +82,7 @@ Needs Windows and the .NET SDK named in `global.json` (10.0).
 (viking-client-net48)=
 ## Viking client (`Net4.8`)
 
-Needs Windows, the .NET SDK (9 or later) and the .NET Framework 4.8 targeting pack.
+Needs Windows, the .NET 10 SDK (some projects target `net10.0`) and the .NET Framework 4.8 targeting pack.
 
 1. Clone the `Net4.8` branch into its own folder, with its own `gRPC_Protos` checkout:
 
@@ -181,7 +181,7 @@ The trainer and the segmentation server need an NVIDIA GPU for training and serv
 
 | Message | Cause | Fix |
 |---|---|---|
-| `A compatible .NET SDK was not found` | The SDK in `global.json` is not installed (10.0 for `dev`, 9 or later for `Net4.8`). | Install that SDK. |
+| `A compatible .NET SDK was not found` | The SDK in `global.json` is not installed (10.0 for both branches). | Install that SDK. |
 | `CS0518 ... IsExternalInit` | `init` or `record` used in a `net48` or `netstandard2.0` project. | Use ordinary properties and classes in those projects; build every target framework. |
 | File locked during build (`MSB3027`, `MSB3021`) | A running `Viking.exe` holds the Debug output. | Close Viking and build again. |
 | `+` in `git submodule status` | A Nornir or `gRPC_Protos` pointer differs from the recorded commit. | Commit the pointer in the parent repository (step 4 above), or `git submodule update --init` to go back. |

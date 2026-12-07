@@ -79,8 +79,9 @@ All of them run the same image and share the GPU. Weights and their `<stem>.mode
    stack.ps1 viking-segmentation exec -Service segmentation-server -Target compute -- nvidia-smi
    ```
 
-   Every server process holds GPU memory, up to its cap on cached encoded tiles (16 GiB by default). If training or
-   a Nornir build shares the GPU, give the server a smaller cap: `cacheMaxMemoryBytes` in its `models.json` row.
+   Every server process holds about 1 GiB of GPU memory for its model, plus up to 512 MiB of cached embeddings
+   (`--gpu-cache-max-bytes`); older embeddings move to host memory, capped at 8 GiB (`--cache-max-memory-bytes`,
+   `cacheMaxMemoryBytes` in its `models.json` row). See [Capacity of the services](../reference/capacity-of-the-services.md).
 3. The image needs an Ada (sm_89) or newer GPU and host driver 595 or newer. On an older GPU or driver the container
    does not start.
 

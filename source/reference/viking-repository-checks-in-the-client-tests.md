@@ -15,6 +15,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml
   - Viking-Net4.8:Clients/Viking/WebAnnotation/WebAnnotationUserSettings.xsd
   - Viking-Net4.8:.cursor/rules/help-entries.mdc
+  - Viking-Net4.8:Clients/Libs/LinqToXSD/2.0.2/GenerateWebAnnotations.cmd
   - Viking:Clients/Viking/VikingCoreTests/VikingCoreTests.csproj
   - Viking:Clients/Viking/VikingCoreTests/ChangelogTests.cs
   - Viking:Clients/Viking/WebAnnotationTests/UserSettingsHotkeysTests.cs
@@ -116,7 +117,8 @@ does more than call the base handler must name the matching input somewhere in i
 example `new("Zoom", HelpModifiers.None, [HelpInput.Wheel])`. Left and right clicks and drags are not checked by the
 test; the rule still asks for their help entries.
 
-The check is textual: it looks for the name, not for the entry reaching the help bar. A mention in a comment passes it.
+The check is textual: it looks for the name in code (comments are stripped first), not for the entry reaching the
+help bar.
 
 ## When you add or change an annotation hotkey
 
@@ -140,8 +142,25 @@ The server copy a volume uses can differ.
 element name, every attribute on a global element and every enumeration value (for example a new `AnnotationType`)
 must appear as a quoted string in the generated LinqToXsd class `Clients/Viking/WebAnnotation/webannotationusersettings.cs`.
 
-**To satisfy it,** regenerate `webannotationusersettings.cs` from the schema with the LinqToXsd generator and commit
-both files together. Then `UserSettings.xml` must still validate (the test in the table above).
+**To satisfy it,** add the new names to `webannotationusersettings.cs` and commit both files together. Then
+`UserSettings.xml` must still validate (the test in the table above).
+
+### Regenerating the class (untested)
+
+This procedure has not been run for this page; check the output before you commit it.
+
+Both branches carry LinqToXsd 2.0.2 (a .NET Framework tool) in `Clients/Libs/LinqToXSD/2.0.2`, with
+`GenerateWebAnnotations.cmd`, which runs, from that folder:
+
+% check: skip untested; a .cmd line, not checked against the code
+```text
+linqtoxsd ..\..\..\Viking\WebAnnotation\webannotationusersettings.xsd
+```
+
+The committed `webannotationusersettings.cs` started as that output but has been edited by hand since (nullable
+annotations and IDE fixes), so a regenerated file overwrites those edits. Where the tool writes its output is not
+known. Either regenerate into a scratch folder and copy across only the new members, or add them by hand following
+the existing ones; the test above checks only that each name appears.
 
 ## When you add or change a viewer preference
 
@@ -151,13 +170,14 @@ dialog's **Reset to Defaults** takes it from a `Default...` constant on `ViewerP
 
 | Test | Fails when |
 |---|---|
-| `ViewerPreferencesDefaultsTests.ResetValueIsTheInstallDefault` | A `Default...` constant differs from the setting's `DefaultSettingValue`. One `[DataRow("<constant>", "<setting>")]` per pair. |
+| `ViewerPreferencesDefaultsTests.EveryDefaultConstantHasASetting` | A public `Default<X>` constant on the view model has no setting named `<X>` or `SectionNumberOverlay<X>`. |
+| `ViewerPreferencesDefaultsTests.EveryResetValueIsTheInstallDefault` | A `Default<X>` constant differs from its setting's `DefaultSettingValue`. |
 | `ViewerPreferencesDialogViewModelTests.OverlayAndPidDefaults_AgreeAcrossViewModelAppConfigAndSettings` | A section number overlay or PID default differs between the constant, `app.config`, `Properties/Settings.settings` and `Settings.Designer.cs`. |
 | `ViewerPreferencesDialogViewModelTests.OverlayOnOffDefaults_AgreeAcrossViewModelAppConfigAndSettings` | The same for the two overlay on/off settings. |
 
-**To satisfy them,** change the value in all four places in one commit. These tests list their settings by name, so
-**a new viewer preference with a Reset constant needs a new `DataRow`** in `ViewerPreferencesDefaultsTests`;
-otherwise nothing checks it.
+**To satisfy them,** change the value in all four places in one commit. `ViewerPreferencesDefaultsTests` finds every
+public `Default...` constant itself, so name a new constant `Default<setting name>` (or `Default<X>` for a
+`SectionNumberOverlay<X>` setting) and it is checked.
 
 ## When you add or change an annotation preference
 
@@ -168,9 +188,9 @@ pairs itself: every setting with a `DefaultSettingValue` that has a property of 
 `AnnotationPreferencesDialogViewModel` must get that value from **Reset to Defaults**. Name the view model property
 after the setting and it is checked.
 
-Two lists in the test leave settings out: `BuildDependentDefaults` (Debug builds default some overlay options on) and
-`UndecidedDefaults` (defaults that disagree and wait on a decision). `RequiredMatches` names settings that must take
-part, so the test cannot pass by comparing nothing.
+`BuildDependentDefaults` in the test leaves out the settings whose default depends on the build (Debug builds default
+some overlay options on). `RequiredMatches` names settings that must take part, so the test cannot pass by comparing
+nothing.
 
 ## When you make a change users can see
 
@@ -189,7 +209,8 @@ Add a bullet to `VikingChangelog.md`: [The Viking user changelog](the-viking-use
 | `Unreadable KeyName:` | `EveryRepoHotkeyNamesAReadableKey` | Use a `Keys` member name (`D1`, `OemPeriod`, `F8`). |
 | `Only the first of these fires:` | `NoTwoRepoHotkeysShareAChord` | Give one hotkey another chord. |
 | `Handled by AnnotationOverlay before the shortcuts:` | `NoRepoHotkeyIsShadowedByAnOverlayKey` | Choose a chord the overlay does not reserve. |
-| `<constant> vs <setting>` | `ResetValueIsTheInstallDefault` | Make the constant equal the `DefaultSettingValue`. |
+| `No user setting for: <constant>` | `EveryDefaultConstantHasASetting` | Rename the constant `Default<setting name>`, or add the setting. |
+| `<constant> vs <setting>` | `EveryResetValueIsTheInstallDefault` | Make the constant equal the `DefaultSettingValue`. |
 | `app.config <setting>`, `Settings.settings <setting>` or `Settings.Designer.cs <setting>` | `..._AgreeAcrossViewModelAppConfigAndSettings` | Set the same value in the file named. |
 | `Setting not compared: <name>` | `EveryResetValueMatchesTheShippedSettingDefault` | The view model property was renamed or removed; restore the name match. |
 | A setting name (assert message) | `EveryResetValueMatchesTheShippedSettingDefault` | Make `ResetToDefaults` give the setting's `DefaultSettingValue`. |

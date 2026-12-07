@@ -77,6 +77,8 @@ Three checks don't depend on the feature used to draw the groups:
 - **Stability.** A real type stays together when the features, the cells or the clustering method change a little.
   Report how often each cell changes group.
 
+Worked example: [Cluster cells by stratification and test the clusters with their partners](../tutorials/cluster-cells-by-stratification-and-test-with-partners.md).
+
 ## What this means for RC1 data
 
 - **The label is part of the method.** Record, with any class-level result, which classes you used, what evidence

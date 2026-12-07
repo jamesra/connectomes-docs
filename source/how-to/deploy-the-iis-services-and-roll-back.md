@@ -119,7 +119,7 @@ Write down the stamp; step 7 needs it. robocopy exit codes 0 to 7 are success, 8
 
 ## 4. Copy the build (changes every volume; untested)
 
-Tell the annotators first: copying into `bin` restarts the application, and saves made in that minute can fail.
+[Tell the annotators](tell-users-about-a-change.md) first: copying into `bin` restarts the application, and saves made in that minute can fail.
 If step 2 listed redirect differences, edit only the `<runtime>` section of the server's `Web.config` now, by hand,
 without printing the rest of the file.
 

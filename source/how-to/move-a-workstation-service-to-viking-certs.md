@@ -141,7 +141,7 @@ Identity signs its tokens with this certificate's key and wraps its data-protect
 at every renewal, signs everyone out, makes Identity delete its automatic signing keys at start-up
 (`Deleting IdentityServer signing key <kid> ...`), and makes access tokens signed with the old key fail once
 services refresh their key list. This follows from the code; it has not been tested live. Move Identity at a quiet
-time and tell annotators they will have to sign in again.
+time and [tell annotators](tell-users-about-a-change.md) they will have to sign in again.
 ```
 
 ## 4. Check the service serves the new certificate

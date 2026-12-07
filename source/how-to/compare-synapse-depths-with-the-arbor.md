@@ -134,7 +134,7 @@ print(enough.pivot_table(index="Class", columns="Group", values=["Centroid", "Sh
   The bins are 0.05 of the IPL, for the reasons in
   [Measure a cell's stratification profile](measure-a-cells-stratification-profile.md).
 - **Unlinked contacts count.** A profile of linked contacts only, or of contacts with one partner class, starts from
-  [Find the partner classes of a cell class](find-the-partner-classes-of-a-cell-class.md).
+  [Find where two classes contact each other in the IPL](find-where-two-classes-contact-each-other-in-the-ipl.md).
 - **RC1 only.** The IPL borders are marked only in RC1.
 
 ## Troubleshooting

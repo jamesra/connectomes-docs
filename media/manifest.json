@@ -3673,6 +3673,36 @@
       "data": "RC1 public OData, every cell labelled CBb6 and GAC Aii: Locations, LocationLinks, child Structures and their Locations; INL-IPL and IPL-GCL Boundary markers; 2026-12-06 (python synapse_strata.py --label CBb6 --label \"GAC Aii\" --figure)",
       "alt": "Two panels side by side, CBb6 on the left and GAC Aii on the right. In each, IPL depth runs down the page from 0 (INL border, top) to 1 (GCL border, bottom); the horizontal axis is the share per depth bin. A grey area is the class's cable profile; an orange solid line with circles is outputs, a blue dashed line with squares is inputs, and a green dotted line with triangles is gap junctions. In CBb6 the grey area and all three lines peak together at about 0.8 to 0.85 and are near zero above 0.6. In GAC Aii the grey area spreads through the whole IPL; the output line peaks at about 0.3 and is near zero below 0.5; the input line is low through the middle and peaks at about 0.85 to 0.95; the gap junction line is near zero above 0.5 and high from 0.6 to 0.9. Under each panel a legend gives the number of cells behind each profile.",
       "release_tag": "media-2026-12-07m"
+    },
+    "viking-help/measure-help-window.png": {
+      "script": "media/scripts/viking_help_window_preview.ps1",
+      "inputs": [
+        {
+          "path": "Viking-Net4.8:Clients/Viking.UI.WPF (Release build at Net4.8 cbda6697c; entries from MeasureCommand.MeasureHelp and Command.DefaultKeyTable)",
+          "sha256": ""
+        }
+      ],
+      "output_sha256": "48522cfee6b0e8f4ba2410ba8e67e6796c550eb0cec1fee0e1a273713b47a0a8",
+      "data": "No volume data: Viking's WPF help window rendered offscreen (powershell.exe -NoProfile -STA -File viking_help_window_preview.ps1 window; output preview-window.png, renamed)",
+      "alt": "Viking's help window for the Measure command. Under \"Active command: Measure\", four rows: Shift keycap, hold to measure a horizontal line; Ctrl keycap, hold to measure a vertical line; mouse icon \"click\", start measuring from this point; mouse icon \"right click\", finish measuring. Under \"Always active\", the default command keys: plus and Shift plus step up one or ten sections, minus and Shift minus step down, the arrow keys move the view, Esc cancels the command, Home rounds the magnification to the nearest power of 2, PgUp and PgDn change magnification.",
+      "release_tag": "media-2026-12-07p"
+    },
+    "class-contacts/rc1_GAC_Aii_CBa2_contact_depths.png": {
+      "script": "media/scripts/class_contacts.py",
+      "inputs": [
+        {
+          "path": "rc1_GAC_Aii_CBa2_contacts.csv (media/scripts/class_contacts.py --label \"GAC Aii\" --partner CBa2, RC1 OData)",
+          "sha256": "773f764cc3053e8b252be6b598ed17031bd934566903233fd1326d6a4c9142e0"
+        },
+        {
+          "path": "rc1_GAC_Aii_CBa2_contact_depths.csv (same run)",
+          "sha256": "e99b2b4a57fec12423a38d80009df34bf8266547d08f2adecebd14c85fba5b69"
+        }
+      ],
+      "output_sha256": "a645e8bc693ec4a580b2f81fdc9cdc6650323aa8779d241ad9ff3ff92ba7de1d",
+      "data": "RC1 public OData, every cell labelled GAC Aii, their child Structures and Locations, NetworkLinks(IDs=[...],Hops=0); cells labelled CBa2; INL-IPL and IPL-GCL Boundary markers; 2026-12-06 (python class_contacts.py --label \"GAC Aii\" --partner CBa2 --figure)",
+      "alt": "Two panels side by side. In each, IPL depth runs down the page from 0 (INL border, top) to 1 (GCL border, bottom); the horizontal axis is the share of contacts per depth bin. Left panel, CBa2 to GAC Aii, ribbon synapse: a grey area, every AII postsynapse linked or not, is low through the outer and middle IPL and peaks at about 0.85 to 0.95; a blue line with circles, the 18 contacts with CBa2, lies between about 0.15 and 0.55 and is zero below 0.6. Right panel, GAC Aii to CBa2, conventional: the grey area, every AII conventional synapse, peaks at about 0.3 and is near zero below 0.5; the blue line, 37 contacts with CBa2, follows it with a peak at about 0.3. Legends under each panel name the two profiles.",
+      "release_tag": "media-2026-12-07o"
     }
   }
 }

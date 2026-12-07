@@ -52,7 +52,7 @@ not been run end to end as written here.
 - You can edit the published VikingXML (the file the context's VikingXML URL serves), you administer the
   organizational unit that owns the volume's annotation contexts in Identity, you can run the correction menu on the
   web host, you have Review rights on the volume, and you can edit files and recycle pools on the IIS host.
-- Pick a time when nobody is tracing, and tell the annotators: every location saved between steps 3 and 6 is written
+- Pick a time when nobody is tracing, and [tell the annotators](tell-users-about-a-change.md): every location saved between steps 3 and 6 is written
   in the new frame while older ones stay in the old one.
 - No VikingAU remap ([Replace a section's mosaic](replace-a-section-mosaic.md)) and no **Update Volume Positions**
   runs on the volume until you are done; both write through the default transform.

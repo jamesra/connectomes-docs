@@ -32,6 +32,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   deploy with its `stack.ps1` stack.
 - [Plan a maintenance window](../how-to/plan-a-maintenance-window.md): what users lose, when to do it, stop and
   start order, what to tell people.
+- [Tell users about a change](../how-to/tell-users-about-a-change.md): the channel and the notice for releases,
+  sign-outs, outages and retired volumes.
 
 ## IIS host
 
@@ -120,3 +122,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   unlock in the right order, bring the pools back.
 - [Find the log line behind a reported failure](../how-to/find-the-log-line-behind-a-failure.md): from a user's
   error to the server log line, before a restart wipes it.
+- [Capacity of the services](../reference/capacity-of-the-services.md): GPU memory per model, database growth, log
+  growth.
