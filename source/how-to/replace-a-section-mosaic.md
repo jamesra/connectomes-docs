@@ -45,7 +45,8 @@ flowchart TB
   the tiles cannot be moved this way.
 - **The annotations have not been moved already.** Moving them twice moves them twice. If a section's locations all
   changed at once after an earlier mosaic change, find out what that was before you start.
-- **VikingAU** (Viking's command-line tool), built from the Viking repository:
+- **VikingAU** (Viking's command-line tool), built from the Viking repository's `dev` branch (the Net4.8 VikingAU has
+  no remap commands):
   `dotnet build Clients/VikingAU -f net9.0 -c Release`.
 - **An account with Review rights** on the volume, and the volume's VikingXML URL. VikingAU talks only to a gRPC
   annotation server; a volume served only by the older annotation service needs a gRPC server on its database
@@ -66,7 +67,8 @@ flowchart TB
 ## 1. Stop edits on the section
 
 [Tell the annotators](tell-users-about-a-change.md) to stop editing the section until step 5 is done. A location edited between steps 2 and 5 is
-left where it is (safe, but it then needs a person).
+left where it is (safe, but it then needs a person); a location created then is not moved and not in any list of
+the report.
 
 ## 2. Export the annotations as tile positions
 
@@ -96,6 +98,7 @@ Read the whole report (`tiles.json.report.txt`; it starts `VikingAU remap-from-t
 | `New overlaps between different cells: ...` | Cells that now overlap. Fix them by hand after step 5. |
 | `of which clipped to the kept tiles ...` | Shapes partly on tiles the new mosaic dropped: the part on kept tiles is moved, the rest removed. |
 | `Skipped locations (look at these by hand):` | Each needs a person: redraw or move it. |
+| `Locations added since export (NOT moved): N` (VikingAU from `dev` commit 03b3dee1b) | Locations created after step 2. Each needs a person: move or redraw it onto the new mosaic. Older builds don't list them. |
 | Dropped locations (listed in `<report>.dropped.json`) | Locations wholly on dropped tiles. The real run deletes them and links their neighbours to each other in their place; the file has everything needed to recreate them. |
 
 Show the report to whoever approves the change. Go on only with their yes for this section.

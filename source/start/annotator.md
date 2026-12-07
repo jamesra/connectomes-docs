@@ -103,6 +103,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   hidden types, zoom, the status-bar reason, server checks.
 - [Check your cells after a section was rebuilt or remapped](../how-to/check-your-cells-after-a-section-was-rebuilt-or-remapped.md):
   what moves, what to check, what to fix, whom to tell.
+- [Recover edits made while a section's mosaic was being replaced](../how-to/recover-edits-made-while-a-sections-mosaic-was-being-replaced.md):
+  find locations saved against the old mosaic, and who fixes them.
 
 ## Finish a cell
 
@@ -124,6 +126,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   synapse annotated twice, found by a script.
 - [Unknown, Questionable or a note](../how-to/use-unknown-structure-the-questionable-tag-or-a-note.md): record a doubt
   so reviewers find it.
+- [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md):
+  every half with no partner link on all your cells, and what to do with each.
 
 ## Work with others
 

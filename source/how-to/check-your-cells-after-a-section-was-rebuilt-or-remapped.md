@@ -43,7 +43,8 @@ Your notes, tags, labels and links are not touched, except the links around a de
 
 The operators announce the section and a time window ([Tell users about a change](tell-users-about-a-change.md)).
 Until they say it is done, don't place, move or delete anything on that section. The move skips a location edited
-during the window and leaves it where it was, on the old tissue position.
+during the window and leaves it where it was, on the old tissue position. A location you create in the window is not
+moved and not in any list of the report.
 
 You can keep tracing on other sections.
 
