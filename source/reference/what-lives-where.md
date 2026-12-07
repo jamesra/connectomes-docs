@@ -204,6 +204,9 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Path distance and branch order | [Measure distance along the cable](../how-to/measure-distance-along-the-cable.md) | new; script `media/scripts/cable_distance.py` |
 | Statistics across cells, tracing bias | [Statistics across cells and tracing bias](../explanation/statistics-across-cells-and-tracing-bias.md) | new; script `media/scripts/tracing_bias.py` |
 | Gap-junction coupling networks | [Map a gap-junction coupling network](../how-to/map-a-gap-junction-coupling-network.md) | new; script `media/scripts/gap_junction_network.py` |
+| Protect a slice-to-slice pair (Manual folder) | [Protect a slice-to-slice pair](../how-to/protect-a-slice-to-slice-pair.md) | new |
+| Section and volume names in the VikingXML | [Rename sections and volumes in the VikingXML](../how-to/rename-sections-and-volumes-in-the-vikingxml.md) | new |
+| RemoveTransform, RemoveStosGroup, ForceUpdateInputTransform | [Remove or re-run a transform or StosGroup](../how-to/remove-or-re-run-a-transform-or-stosgroup.md) | new |
 | Review-site questions | [Answer review questions](../how-to/answer-review-questions.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |

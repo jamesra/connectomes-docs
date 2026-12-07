@@ -46,6 +46,8 @@ is on [Run the servers](operator-servers.md).
   registered wrongly.
 - [Score a hand fix against the automatic pair](../how-to/score-a-hand-fix-against-the-automatic-pair.md): decide
   which registration the volume keeps.
+- [Protect a slice-to-slice pair](../how-to/protect-a-slice-to-slice-pair.md): keep a good pair through later
+  TEMAlign runs.
 - [Update volume positions](../how-to/update-volume-positions.md): after registration work.
 
 ## Rebuild an annotated volume safely
@@ -59,6 +61,10 @@ is on [Run the servers](operator-servers.md).
   Identity's mirrors.
 - [Lock and unlock a mosaic or section by hand](../how-to/lock-and-unlock-a-mosaic-or-section.md): before changing
   settings on an annotated volume.
+- [Remove or re-run one transform or StosGroup](../how-to/remove-or-re-run-a-transform-or-stosgroup.md): rebuild one
+  mosaic, pair or group.
+- [Rename sections and volumes in the VikingXML](../how-to/rename-sections-and-volumes-in-the-vikingxml.md): the
+  names Viking shows, kept by later exports.
 - [Re-run a build after a change](../how-to/re-run-a-build-after-a-change.md): change one input and let Nornir rebuild what depends on it.
 - [Lock and no-delete pipelines](../reference/nornir-locks-and-no-delete.md): protect outputs from a re-run.
 - [Adopt an old Viking-layout volume](../how-to/adopt-an-old-viking-volume.md): bring a volume made before Nornir's
