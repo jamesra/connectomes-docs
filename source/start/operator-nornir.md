@@ -47,6 +47,8 @@ is on [Run the servers](operator-servers.md).
   check nothing runs, find why, leftovers, re-run, check the tile sets.
 - [Build light-microscopy (CMP) channels and register them into a TEM volume](../how-to/build-cmp-channels-and-register-them-into-a-tem-volume.md):
   import, mosaic, hand registration in Pyre, volume transforms, overlay in Viking.
+- [Import from DM4, MRC or a plain image folder](../how-to/import-from-dm4-mrc-or-a-plain-image-folder.md):
+  ImportMRC, ImportDM4 and ImportImages, what each does to the images, and the checks after import.
 
 ## When a section is bad
 
@@ -147,6 +149,8 @@ is on [Run the servers](operator-servers.md).
   CreateVikingXML alone, then check the zip.
 - [Narrow the brute-force search with -AngleRange and -NoFlipCheck](../how-to/narrow-the-brute-force-search-with-anglerange-and-noflipcheck.md):
   when each is safe, and why "" is not "all angles".
+- [Re-register a CMP section after a TEM re-registration](../how-to/re-register-a-cmp-section-after-a-tem-re-registration.md):
+  put light-microscopy sections back into FinalStosMap and check they follow their TEM neighbour.
 
 ## Rebuild an annotated volume safely
 
