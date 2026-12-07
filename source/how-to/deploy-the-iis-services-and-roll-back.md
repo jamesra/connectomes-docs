@@ -44,8 +44,8 @@ share. Below, `$root` is that share, `\\<iis-host>\Services` (`C:\Services` on t
 | WCF annotation server | Viking-Net4.8 `Net4.8`, `Servers\AnnotationService\AnnotationService` | `bin\<Config>\net48` | `<Config>\AnnotationService\bin` |
 | Export | Viking `dev`, `Servers\DataExport` | a `dotnet publish` folder | `<Config>\Export` |
 
-`<Config>` is `Release` (what every volume runs) and `Debug` (the `ODataTest`, `AnnotationTest`, `ExportTest`
-applications, where a volume has them). Deploy both, each to its own folder.
+`<Config>` is `Release` (what every volume runs) and `Debug` (a volume's test set, such as `/RC1Test`, where it has
+one: [Add or remove a volume's test IIS applications](add-or-remove-a-volumes-test-iis-applications.md)). Deploy both, each to its own folder.
 
 ## 1. Check the commit (read-only)
 

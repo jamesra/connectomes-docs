@@ -34,6 +34,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   the backup first.
 - [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md): new OData, Export or
   annotation binaries, and how to put the backup back.
+- [Add or remove a volume's test IIS applications](../how-to/add-or-remove-a-volumes-test-iis-applications.md): run
+  the Debug build against one volume.
 
 ## Identity, users and certificates
 
@@ -89,3 +91,4 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   predates `stack.ps1`.
 - [Recover the whole site after losing several hosts](../how-to/recover-the-whole-site.md): the order to bring
   everything back.
+- [Check the IIS host's health](../how-to/check-the-iis-host.md): pools, 500s, event log and disk on the IIS host.

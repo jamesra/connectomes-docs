@@ -38,7 +38,7 @@ flowchart TB
     build --> rel["Services\Release"]
     build --> dbg["Services\Debug"]
     rel --> live["Volume apps<br/>/RC1/OData, /RC1/Export, ..."]
-    dbg --> test["Test apps<br/>ODataTest, ..."]
+    dbg --> test["Test apps<br/>/RC1Test, ..."]
 ```
 
 The IIS host keeps the built services in one folder tree, `C:\Services`, outside the web site. Each volume (RC1, RC2,
@@ -52,8 +52,9 @@ way to try a build on RC2 before RC1 through the Release folder.
 ## Debug and Release, and the test applications
 
 Every deploy builds and copies both configurations, each to its own folder: `C:\Services\Release\<service>` and
-`C:\Services\Debug\<service>`. A volume can have extra applications named with `Test` appended (`ODataTest`,
-`AnnotationTest`, `ExportTest`) that point at the Debug folders. They run the same code with Debug symbols and
+`C:\Services\Debug\<service>`. A volume can have a test set: a sibling application named with `Test` appended (`/RC1Test`), with its own
+`OData`, `Annotation` and `Export` children that point at the Debug folders
+([Add or remove a volume's test IIS applications](../how-to/add-or-remove-a-volumes-test-iis-applications.md)). They run the same code with Debug symbols and
 checks against the same volume, so a fault can be reproduced with a stack trace without touching what annotators
 use.
 
