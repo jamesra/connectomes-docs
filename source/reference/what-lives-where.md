@@ -257,6 +257,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Synapse half across sections | [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md) | new |
 | Gap-junction partner, adherens beside it | [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md) | new |
 | Off Edge or Untraceable | [Choose Off Edge or Untraceable](../how-to/choose-off-edge-or-untraceable.md) | new |
+| Fix the training container's /storage4 mount | [Fix a broken /storage4 mount in the training container](../how-to/fix-a-broken-storage4-mount-in-the-training-container.md) | new; from Sam2Trainer docker/ |
+| Check and compact the WSL virtual disk | [Check and compact the WSL virtual disk](../how-to/check-and-compact-the-wsl-virtual-disk.md) | new |
 | Mount the NAS in WSL | [Mount the NAS in WSL for the training mirror](../how-to/mount-the-nas-in-wsl-for-the-training-mirror.md) | new; from Sam2Trainer scripts/WSL/wsl-training.README |
 | Restore gallery review lists | [Restore the gallery review lists from a backup](../how-to/restore-the-gallery-review-lists-from-a-backup.md) | new |
 | CMP intensity per cell | [Export molecular (CMP) channel intensities per cell](../how-to/export-cmp-channel-intensities-per-cell.md) | new |

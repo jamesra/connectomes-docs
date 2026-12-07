@@ -116,6 +116,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   read-only `/mnt/y` share the mirror copies from.
 - [Restore the gallery review lists from a backup](../how-to/restore-the-gallery-review-lists-from-a-backup.md): put
   a volume's approve and reject lists back.
+- [Fix a broken /storage4 mount in the training container](../how-to/fix-a-broken-storage4-mount-in-the-training-container.md):
+  before a run's save fails.
 
 ## Back up and restore data
 
@@ -146,3 +148,5 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   growth.
 - [Size a new compute host](../how-to/size-a-new-compute-host.md): GPU, memory and disk for models, Nornir and
   training together.
+- [Check and compact the WSL virtual disk](../how-to/check-and-compact-the-wsl-virtual-disk.md): when the drive under
+  WSL or Docker Desktop fills; compaction needs a window.
