@@ -133,6 +133,10 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md):
   every half with no partner link on all your cells, and what to do with each.
 
+- [Find child structures on the wrong cell](../how-to/find-child-structures-on-the-wrong-cell.md): synapse and gap
+  junction halves that sit away from their cell or on another cell, across all your cells, and how to move them.
+- [Link the pieces a merge left apart](../how-to/link-the-pieces-a-merge-left-apart.md): find each cell's unlinked
+  pieces and the shortest links that join them.
 ## Work with others
 
 - [Pick a cell to trace and hand it on](../how-to/pick-a-cell-and-hand-it-on.md): check it is free, claim it, leave

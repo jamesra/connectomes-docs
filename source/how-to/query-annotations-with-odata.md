@@ -201,6 +201,8 @@ Excel: **Data > Get Data > From Other Sources > From OData Feed**, then paste an
 |---|---|---|
 | `400` with `The query specified in the URI is not valid. Could not find a property named 'CBb6' on type 'ConnectomeODataV4.Structure'.` | Text without single quotes is read as a field name: `Label eq CBb6` | Quote text: `Label eq 'CBb6'` |
 | The same message naming a field you meant | A misspelled field | Check the field names in [Annotation records](../reference/annotation-records.md) |
+| `400` naming `Edm.Double` and `Edm.Decimal` (`Found operand types ...`) | A number with about 20 or more digits is read as a decimal, and coordinates are doubles | Round it (17 digits work as written), or mark it as a double: `12345.678901234567890d`, an exponent (`...e0`), or `cast(...,Edm.Double)` |
+| `400` when `$apply` is combined with `$select` | The two can't be used together (older servers answer `500`) | Drop `$select`; `groupby` already chooses the fields |
 | A long `$filter=ID in (...)` returns `400 Bad Request - Invalid URL` or `404` | IIS limits a query string to about 2048 characters | Send IDs in chunks of about 100 |
 | `VolumeX`, `VolumeY` put annotations in the wrong place on some sections | Those sections were re-registered and the stored volume positions were not refreshed | A reviewer runs [Update Volume Positions](update-volume-positions.md); to look at one annotation, open it by location ID instead |
 | Fewer rows than `@odata.count` | The reply is paged | Follow `@odata.nextLink` (the Python function above) |
