@@ -318,6 +318,7 @@ the disk.
 | `[FAIL]` on the certificate | [TLS](../reference/viking/server/deployment/tls.rst), then `stack.ps1 certs push -From web` for the other hosts |
 | A `Killed process` line or an out-of-memory kill in step 7 | [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md), before any restart |
 | Works on the host, fails from outside | The proxy's upstream lines in step 1, then [Ports and remote access](../reference/ports-and-remote-access.md) |
+| `No targets file at <root>/Run/_host/targets.psd1` from `-Target all` | Copy `host/example.targets.psd1` from connectomes-deploy to `Run/_host/targets.psd1` and fill in the real hosts, or run `Initialize-DockerHost.ps1 -WithTargets`. |
 
 Before restarting Identity or a database-backed stack after a crash, make sure a recent backup exists
 ([Back up the server data](back-up-the-server-data.md)).
