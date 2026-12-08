@@ -11,13 +11,18 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 
 1. [Architecture: context and containers](../explanation/architecture/index.md): what runs where.
 2. [Host layout](../reference/host-layout.md): the folders on a host.
-3. [Set up the server hosts](../how-to/set-up-server-hosts.md): prepare a host from a bare OS.
-4. [Ports and remote access](../reference/ports-and-remote-access.md): open the right ports.
-5. [Accounts and tokens](../how-to/accounts-and-tokens.md): set up the service accounts, secrets and tokens.
-6. [Deploy and update stacks](../how-to/deploy-and-update-stacks.md): start the servers.
-7. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md): publish a volume. Its database comes
+3. [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md): the machine you deploy from, its
+   targets file and your SSH key.
+4. [Check the services each day](../how-to/check-the-services-each-day.md): the daily health check.
+5. [Deploy and update stacks](../how-to/deploy-and-update-stacks.md): roll out a change.
+6. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md): publish a volume. Its database comes
    first: [Create and register a volume database](../how-to/create-and-register-a-volume-database.md).
-8. [Check the services each day](../how-to/check-the-services-each-day.md): the daily health check.
+
+## A new installation
+
+1. [Ports and remote access](../reference/ports-and-remote-access.md): the firewall request.
+2. [Accounts and tokens](../how-to/accounts-and-tokens.md): the requests that take time, and the secrets.
+3. [Set up the server hosts](../how-to/set-up-server-hosts.md): bare OS to running stacks.
 
 ## Update the services
 

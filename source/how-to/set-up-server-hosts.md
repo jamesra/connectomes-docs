@@ -21,7 +21,7 @@ from one Windows dev box.
 
 | Host | Machine | Stacks |
 |---|---|---|
-| compute | Ubuntu server with an NVIDIA GPU | `nornir-build`, `nornir-dashboard`, `viking-segmentation` |
+| compute | Ubuntu server with an NVIDIA GPU | `nornir-build`, `nornir-dashboard`, `viking-certs` (receives the web host's certificate), `viking-segmentation` |
 | web | Ubuntu server | `viking-proxy`, `viking-docs`, `viking-certs`, `viking-identity`, `viking-annotation`, `viking-corrections` |
 | iis | Windows Server with IIS | `viking-iis` |
 | dev box | Windows with Docker Desktop and PowerShell 7 | deploys to all of them with `-Target <name>` |
@@ -76,7 +76,8 @@ On each server, logged in as the account you will deploy as (it must be able to 
    git clone --recurse-submodules https://github.com/jamesra/Sam2SegmentationTrainer.git /srv/src/Sam2Trainer
    ```
 
-   Web host (Viking needs only its `gRPC_Protos` submodule):
+   Both hosts also need Viking (it defines `viking-certs` and the web host's stacks; only its `gRPC_Protos`
+   submodule is needed):
 
    ```bash
    git clone -b dev https://github.com/jamesra/Viking.git /srv/src/Viking
@@ -88,7 +89,7 @@ On each server, logged in as the account you will deploy as (it must be able to 
    Compute host:
 
    ```bash
-   pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -NornirRepoRoot /srv/src/nornir -SetUserEnv
+   pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -NornirRepoRoot /srv/src/nornir -VikingRepoRoot /srv/src/Viking -SetUserEnv
    ```
 
    Web host:
@@ -109,13 +110,18 @@ On each server, logged in as the account you will deploy as (it must be able to 
 
 ## 3. Prepare the dev box
 
-In PowerShell 7, with the checkouts under `D:\src\git`:
+In PowerShell 7, with the connectomes-deploy, Nornir and Viking checkouts cloned under `D:\src\git`. A machine
+that only deploys and runs no stack is set up with
+[Set up a new operator machine](set-up-a-new-operator-machine.md) instead; then go on at step 4.
 
 1. Create the layout and the targets file:
 
    ```powershell
    D:\src\git\connectomes-deploy\Initialize-DockerHost.ps1 -Role dev -NornirRepoRoot D:\src\git\nornir -VikingRepoRoot D:\src\git\Viking -WithTargets -SetUserEnv
    ```
+
+   `-SetUserEnv` adds no `stack` alias on Windows. Add `D:\Docker` to your `PATH` and open a new shell, so
+   `stack.ps1` in the steps below runs the launcher from any folder.
 
 2. Edit `D:\Docker\Run\_host\targets.psd1`: `Ssh`, `Root` and `Repos` for each target. The compute target's
    `Repos` includes the Sam2Trainer checkout (`SAM2TRAINER_REPO_ROOT_HOST`), so `-Sync` updates it too; check its path.
@@ -127,7 +133,8 @@ In PowerShell 7, with the checkouts under `D:\src\git`:
 
 On each host, `Initialize-DockerHost.ps1` copied a template into every file below. Edit them on that host.
 
-- `Run/_host/host.env`: `VIKING_DOMAIN`, `TLS_MODE`, `TLS_EMAIL`. On the web host also `VIKING_COMPUTE_HOST` and
+- `Run/_host/host.env`: `VIKING_DOMAIN`, `TLS_MODE`, `TLS_EMAIL`. On the compute host `TLS_MODE=manual`: its
+  `viking-certs` only receives the web host's certificate. On the web host also `VIKING_COMPUTE_HOST` and
   `VIKING_IIS_HOST` (LAN names or addresses the proxy uses). The checkout paths and `NORNIR_DOCKER_HOST_STACKS` are
   already filled in.
 - `Run/<stack>/<stack>.run.env` for every stack the host runs. Each key is described in the template; Viking
@@ -136,6 +143,10 @@ On each host, `Initialize-DockerHost.ps1` copied a template into every file belo
   ([Restore the documentation site on a new web host](restore-the-documentation-site-on-a-new-web-host.md), step 3).
 - Compute host: the NAS shares ({ref}`appliance-nas-shares`).
 - Accounts and generated secrets: [Accounts and tokens, steps 2 to 4](accounts-and-tokens.md).
+- Web host, two names from the management site of the Identity these stacks use: `IdentityServer__AnnotationServerName`
+  in `viking-annotation.run.env` (the annotation server, for example `RC1`) and `CorrectionService__Name` in
+  `viking-corrections.run.env` (create the Correction Service resource first:
+  [Section correction](../reference/viking/server/deployment/corrections.rst)).
 
 Web host, before the first `viking-identity` start: put the Identity data-protection keys from the machine where
 Identity ran before into `/srv/docker/Data/viking-identity/DataProtectionKeys/`. Without them every user is signed
@@ -186,6 +197,7 @@ Start the dashboard first, so the build container joins its network:
 ```powershell
 stack.ps1 nornir-dashboard up -Target compute
 stack.ps1 nornir-build up -Target compute
+stack.ps1 viking-certs up -Target compute
 stack.ps1 viking-segmentation up -Target compute
 ```
 

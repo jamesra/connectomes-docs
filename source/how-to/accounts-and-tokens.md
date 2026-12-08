@@ -141,8 +141,10 @@ On the web host:
    | `VIKING_GALLERY_TEM_CLIENT_SECRET`, `VIKING_GALLERY_SEM_CLIENT_SECRET` | the SAM2 galleries; copy the value into their env file in the Sam2Trainer repository (`docker/.env`), same name |
    | `VIKING_SBFSEM_TOOLS_CLIENT_SECRET` | the SBFSEM-tools operators |
 
-4. Annotation service: its introspection id and secret are copied from Identity, not generated:
+4. Annotation service: `VIKING_ANNOTATION_CLIENT_SECRET` in `Run/_host/secrets/secrets.env` holds the value of
+   Identity's `IDENTITY_SERVER_API_SECRET` (generated in step 4.1). Copy it by hand, never with `secrets new`:
    [Register or replace the gRPC annotation introspection client](register-or-replace-the-grpc-annotation-introspection-client.md).
+   Until then `doctor` prints `required variable VIKING_ANNOTATION_CLIENT_SECRET is missing a value`.
 
 5. Check every stack on the host:
 
