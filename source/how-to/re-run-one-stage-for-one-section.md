@@ -64,9 +64,13 @@ nornir-build \
   --then Assemble -Channels TEM -Filters Quantized -Downsample 16,32 -NoInterlace -Transform Grid -Sections 696 \
   --then AdjustAssembledContrast -InputFilter Quantized -OutputFilter Leveled -Downsample 16,32 -Channels TEM -Sections 696 \
   --then AssembleTiles -Filters Quantized -Transform Grid -Channels TEM -Shape 512,512 -Sections 696 \
+  --then BuildTilePyramids -Channels TEM -Filters Quantized -Downsample 32 -Sections 696 \
   --then CreateVikingXML -OutputFile Mosaic
 ```
 
+- `Assemble` and `AssembleTiles` write the section's flat images and the tiles Viking pages through, so annotators
+  see the new tile placement; `BuildTilePyramids` makes the coarser tile level (32) from them, as the script does
+  before `CreateVikingXML`. Leave it out and the next `TEMAlign` adds that level and rewrites `Mosaic.VikingXML`.
 - Keep the script's options. With the same options the result is the one the full script would make, and its next
   run reuses it.
 - `CreateVikingXML` and `MosaicReport` take no `-Sections`: they cover the whole volume. `CreateVikingXML` rewrites

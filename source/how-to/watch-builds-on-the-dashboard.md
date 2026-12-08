@@ -71,7 +71,7 @@ the dashboard was down are not replayed.
 | Browser cannot connect to `127.0.0.1:8087` | The tunnel is not open, or the dashboard is down. | Step 2; `stack.ps1 nornir-dashboard status -Target compute`. |
 | A running build is missing | `nornir-build` started before the dashboard, or `NORNIR_MQTT_HOST` is set in its settings. | Leave `NORNIR_MQTT_HOST` unset; `stack.ps1 nornir-build rebuild -Target compute`. |
 | `attempt to write a readonly database` in the logs | The data volume was created by a root container. | `stack.ps1 nornir-dashboard up -Target compute` again; the launcher gives the volume back to the dashboard user. |
-| `status` prints `[WARN] health check skipped: NORNIR_DASHBOARD_BIND_HOST, NORNIR_DASHBOARD_HOST_PORT unset (set in <path>)` | The host has no `Run/nornir-dashboard/nornir-dashboard.run.env` (an older host may still have it as `dashboard.run.env`, which `stack.ps1` does not read). | Rename the file to `nornir-dashboard.run.env`, or run `Initialize-DockerHost.ps1` again to copy the template. |
+| `status` prints `[WARN] health check skipped: NORNIR_DASHBOARD_BIND_HOST, NORNIR_DASHBOARD_HOST_PORT unset (set in <path>)` | The host has no `Run/nornir-dashboard/nornir-dashboard.run.env` (`stack.ps1` reads no other name, such as `dashboard.run.env`). | Rename the file to `nornir-dashboard.run.env`, or run `Initialize-DockerHost.ps1` again to copy the template. |
 | `401` `invalid_or_missing_token` from `/api/...`; the page stays empty | A token is set. | Open `http://127.0.0.1:8087/?token=<token>` once. |
 
 ## Less common
