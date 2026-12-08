@@ -23,11 +23,11 @@ of cell 180.
 
 ## One presynaptic half or several
 
-The 2014 annotation guide asks for both halves of every synapse on every section, linked from the presynaptic side
-([Annotation conventions](../explanation/annotation-conventions.md)), but has no rule for a release site with several
-partners. In RC1 the usual way is **one presynaptic half, linked once to each partner's postsynaptic half**; that is
-what this page shows. A few RC1 ribbons are drawn as two presynaptic halves side by side instead. If your project
-wants something else, ask your lab lead.
+Both halves of a synapse are annotated on every section, and the link runs from the presynaptic side
+([Annotation conventions](../explanation/annotation-conventions.md)). That concept sets no rule for a release site
+with several partners, so it is a project convention. In RC1, as an example, the usual way is **one presynaptic
+half, linked once to each partner's postsynaptic half**; that is what this page shows. A few RC1 ribbons are drawn as
+two presynaptic halves side by side instead. If your project wants something else, ask your lab lead.
 
 Why it matters: a network export counts one connection per structure link
 ([Network export fields](../reference/network-export-fields.md)), and a synapse's size is measured from its own lines

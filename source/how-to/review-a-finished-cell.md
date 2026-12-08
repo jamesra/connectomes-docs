@@ -75,7 +75,7 @@ links from the volume's public OData service and lists:
   Section numbers missing from the volume count here; the script in
   [recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md)
   leaves them out. The
-  annotation guide prefers locations on alternating sections and skips damaged sections
+  circle tracing often placed locations on alternating sections, and links skip damaged sections
   ([Annotation conventions](../explanation/annotation-conventions.md)), so `1` is common. The script prints each
   link that skips two or more sections.
 

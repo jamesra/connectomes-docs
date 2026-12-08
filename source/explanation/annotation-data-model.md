@@ -115,7 +115,7 @@ belong to; in RC1 most types sit under Cell. Fields:
 [Structure types and links](../reference/structure-types-and-links.md).
 
 Tags on structures, locations and structure links are XML attribute lists (`<Attrib Name="..." Value="..." />`).
-They hold whatever the lab chose to record, such as cell 180's `Soma = 1.0` (its soma is traced) or a reviewer's initials with
+They hold whatever the project annotating the volume chose to record, such as cell 180's `Soma = 1.0` (its soma is traced) or a reviewer's initials with
 the value `DONE`.
 
 (mosaic-space-and-volume-space)=

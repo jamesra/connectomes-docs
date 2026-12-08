@@ -173,7 +173,8 @@ Postsynapse 3171 and 3172: both linked to 18380
     no section in common; go to location 41737
 ```
 
-Older RC1 tracing placed a disc on every other section (the 2014 annotation guide calls that Viking's preference), so
+Older RC1 tracing placed a circle on every other section
+([Annotation conventions](../explanation/annotation-conventions.md)), so
 one density may be two structures two sections apart, as 3171 and 3172 may be.
 
 ## Decide what each pair is

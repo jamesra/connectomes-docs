@@ -2,7 +2,6 @@
 page-kind: explanation
 sources:
   - "connectomes-docs:source/reference/viking/client/VikingUsage_MarshakLab2014.pdf (pages 7, 9, 11, 13-18; read 2026-12-06)"
-  - "connectomes-docs:source/reference/viking/client/useage.rst (who organized the guide)"
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (default create actions, shapes, tags and keys)
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/ParentStructureRule.cs (a child may go under its type's parent type or a type above it)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/LinkAnnotationsCommand.cs (a link between two structures of one type is two-way; otherwise from the structure dragged from)"
@@ -14,66 +13,75 @@ sources:
 
 # Annotation conventions
 
-The general concepts behind tracing in Viking (structure types, child structures, links and boundary markers), the
-rules annotators have followed, as written in the lab's annotation guide, and the defaults Viking applies today.
+The general concepts behind tracing in Viking (structure types, child structures, links and boundary markers), why
+each convention exists, and the defaults Viking applies today.
 
 Conventions matter because the analyses read the annotations as data. A cell's shape and size are measured from
 where its locations sit, its branches from how they are linked, and its synapses from which cells the synapse halves
 are attached to. If annotators place and link annotations the same way, cells traced by different people can be
 compared.
 
-## Where the rules come from
+## Written conventions as examples
 
-The rules quoted below are from the Viking usage guide organized by Andrea Bordt (Marshak lab, 2014), based on the
-Marc lab's Connectomics Annotation Fest 2012 material:
-{download}`VikingUsage_MarshakLab2014.pdf <../reference/viking/client/VikingUsage_MarshakLab2014.pdf>`.
-The guide calls a circle annotation a "disc" and a section a "slice".
+Each project that annotates a volume writes down its own conventions. This page quotes one such written guide as an
+example, because it states the general concepts plainly: a 2014 Viking usage guide, based on material from a 2012
+annotation workshop ({download}`Viking usage guide, 2014 (PDF) <../reference/viking/client/VikingUsage_MarshakLab2014.pdf>`).
+It calls a circle annotation a "disc" and a section a "slice".
 
-The guide describes Viking as it was then. The rules still stand; the keys, menus and shapes it names have changed.
-How to do each step in current Viking is in [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md)
+That guide describes Viking as it was then. The concepts still hold; the keys, menus and shapes it names have
+changed. How to do each step in current Viking is in [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md)
 and [Keyboard shortcuts](../reference/viking/client/shortcuts.md).
 
 ## Cells
 
-**Where to place a disc.** "Annotate at the center of mass of a cell without exceeding the bounds of the plasma
-membrane – even for oddly-shaped or uneven cells." (p. 18.) Discs are used to build the cell's 3D shape, so "it is
-important to place discs with as much accuracy as possible" (p. 16).
+**Where to place a circle.** A cell's circles are used to build its 3D shape and to estimate the thickness of its
+processes, so each circle sits at the centre of the profile and stays inside the plasma membrane. The example guide:
+"Annotate at the center of mass of a cell without exceeding the bounds of the plasma membrane – even for
+oddly-shaped or uneven cells." (p. 18.) Because the 3D shape is built from them, "it is important to place discs
+with as much accuracy as possible" (p. 16).
 
-**One disc per section.** "In general, a single contour should contain only one linked disc on a slice but there are
-exceptions: very large tangential processes, rapidly narrowing tangential processes and branches are the prime
-instances." (p. 11.) With outlines these exceptions are no longer needed: each continuous region of a cell on a
-section gets one outline round the whole profile, however long, wide or tapering it is, and a branch point is the
-outline whose profile forks on the next section ([Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md),
+**One annotation per profile.** Each continuous region of a cell on a section is one node of the cell's skeleton, so
+it gets one annotation. Circles cannot follow every profile, and the example guide lists the exceptions: "In general,
+a single contour should contain only one linked disc on a slice but there are exceptions: very large tangential
+processes, rapidly narrowing tangential processes and branches are the prime instances." (p. 11.) With outlines
+these exceptions are no longer needed: each continuous region of a cell on a section gets one outline round the whole
+profile, however long, wide or tapering it is, and a branch point is the outline whose profile forks on the next
+section ([Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md),
 [Trace a varicosity and a rapidly narrowing process](../how-to/trace-a-varicosity-and-a-rapidly-narrowing-process.md)).
-Several discs on one section in older circle-traced cells will disappear as cells are migrated to polygon
+Several circles on one section in older circle-traced cells will disappear as cells are migrated to polygon
 annotations.
 
-**Which sections.** "Viking! prefers that discs for a given cell be placed on alternating slices." (p. 9.) The guide
-names two approaches (p. 9):
+**Which sections.** A cell need not have an annotation on every section: a location link may skip sections, and the
+skeleton still follows the process. Circle tracing often used alternating sections; the example guide says "Viking! prefers that discs for a given cell be placed on alternating slices." (p. 9.) It names two approaches
+(p. 9):
 
-- **"Hopscotch"**, to illustrate longitudinal cells: a process that runs along the section plane is marked by discs
-  that step along it from one section to the next. Annotators placed these discs alternating between two neighbouring
-  sections so that the 3D rendering of the time showed the process, working around one annotation per continuous
-  region. It is no longer needed: trace a tangential process with one outline round the whole profile on each section
+- **"Hopscotch"**, to illustrate longitudinal cells: a process that runs along the section plane is marked by
+  circles that step along it from one section to the next. These circles alternated between two neighbouring sections
+  so that the 3D rendering of the time showed the process, working around one annotation per continuous region. It is
+  no longer needed: trace a tangential process with one outline round the whole profile on each section
   ([Trace a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md)). Hopscotch
   zigzags in older circle-traced cells will disappear as cells are migrated to polygon annotations.
-- **"Stack of Coins"**, to illustrate varicosities and similar swellings: discs one above the other, one per section.
+- **"Stack of Coins"**, to illustrate varicosities and similar swellings: circles one above the other, one per
+  section.
 
-**Damaged sections.** "Some slices may have defects that prevent finding your cell. Skip to the next good slice,
-left click and drag a disc. It will be automatically linked to the previous disc." (p. 11.) For how Viking shows
-damaged sections today, see [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md).
+**Damaged sections.** Where a section is damaged and the cell cannot be found on it, the link skips that section and
+joins the last good section to the next. The example guide: "Some slices may have defects that prevent finding your
+cell. Skip to the next good slice, left click and drag a disc. It will be automatically linked to the previous disc."
+(p. 11.) For how Viking shows damaged sections today, see [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md).
 
-**Branches.** A branch is an exception to the alternating-section preference (p. 16). "The way to decide which disc
-to link a new one to (in this case for a branch point) is to follow the shape of the cell within the volume."
-(p. 16.) The guide's advice: "survey a contour before annotating so that one formulates a plan for annotation and
-avoids surprises" (p. 18).
+**Branches.** A branch is an exception to skipping sections (p. 16): the link must join the profile the process
+really continues from, so the skeleton branches where the cell does. "The way to decide which disc to link a new one
+to (in this case for a branch point) is to follow the shape of the cell within the volume." (p. 16.) The same guide
+advises: "survey a contour before annotating so that one formulates a plan for annotation and avoids surprises"
+(p. 18).
 
-**Label.** After placing a cell's first disc, open its properties "and give it a Label" (p. 11). The guide refers to
-an "Approved Label List later in this document", which is not in the copy on this site. How to set a label:
-[Label, tag and add notes](../how-to/label-tag-and-note-a-structure.md).
+**Label.** A cell's label is its class, the name analyses group cells by, so it is set as soon as the cell exists:
+after placing a cell's first circle, open its properties "and give it a Label" (p. 11). Which labels are allowed is
+each project's list; the example guide refers to an "Approved Label List later in this document", which is not in the
+copy on this site. How to set a label: [Label, tag and add notes](../how-to/label-tag-and-note-a-structure.md).
 
-**Fixing errors.** "If you make an error you can delete one or more discs individually." Links "may be broken and
-require remapping". (p. 11.)
+**Fixing errors.** Each annotation and each link can be removed on its own: "If you make an error you can delete one
+or more discs individually." Links "may be broken and require remapping". (p. 11.)
 
 (structure-types-belong-to-the-volume)=
 ## Structure types belong to the volume
@@ -122,7 +130,7 @@ example ([below](#boundary-markers)).
 
 How to choose the parent in Viking, and change it: [Place a structure type that has no key](../how-to/place-a-structure-type-that-has-no-key.md#choose-the-parent).
 
-The guide's summary (p. 15):
+The example guide sums up the concept (p. 15):
 
 > - Cells are parents.
 > - Synapses, gap junctions, etc. are children belonging to their associated parent.
@@ -154,7 +162,7 @@ A structure link is directed or undirected:
 - **Undirected** (both ways) where it has none: a gap junction, an adherens junction. Viking makes a link between two
   structures of the same type two-way by itself.
 
-The guide (p. 15): "For synapses, adherens, gap junctions, cisterns, etc., you must specify the direction of the
+The example guide (p. 15): "For synapses, adherens, gap junctions, cisterns, etc., you must specify the direction of the
 communication." It lists conventional, bipolar conventional, ribbon and cistern contacts as directional, and gap
 junctions and adherens as bidirectional: "Some bipartite structures like gap junctions and desmosomes (adherens
 junctions) have no implicit directionality." (p. 14.)
@@ -184,7 +192,7 @@ layers. For now the analyses know them only by their structure type ID. See [Bou
 
 ## Defaults in Viking today
 
-These are Viking's built-in defaults (a volume can ship its own). They are not rules from the guide.
+These are Viking's built-in defaults (a volume can ship its own). They are not conventions from the example guide.
 
 | Default | What Viking does |
 | --- | --- |
@@ -195,5 +203,5 @@ These are Viking's built-in defaults (a volume can ship its own). They are not r
 | Location doubt | `Questionable` and `Untraceable` tags carry the user's name; older tags may have none ([Label, tag and add notes](../how-to/label-tag-and-note-a-structure.md)). |
 | Branch ends | **Terminal**, **Off Edge**, `Untraceable` and `Varicosity Cap` mark real ends ([Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md)). |
 
-Some keys the guide names now do other things: **P** no longer places a postsynaptic density (**Ctrl+S** places a
+Some keys the example guide names now do other things: **P** no longer places a postsynaptic density (**Ctrl+S** places a
 conventional one), and **D** places a neuroglial adherens; **A** places an adherens.

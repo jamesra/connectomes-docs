@@ -142,7 +142,7 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Compare two segmentation models on the same cells | [Compare two segmentation models on the same cells](../how-to/compare-two-segmentation-models-on-the-same-cells.md) | new |
 | Retire or rename a segmentation model row safely | [Retire or rename a segmentation model row safely](../how-to/retire-or-rename-a-segmentation-model-row-safely.md) | new |
 | Run and check the gallery's card scorer | [Run and check the gallery's card scorer](../how-to/run-and-check-the-gallerys-card-scorer.md) | new |
-| Annotation conventions (placement, linking) | [Annotation conventions](../explanation/annotation-conventions.md) | new; from the 2014 Marshak-lab guide and code defaults |
+| Annotation conventions (placement, linking) | [Annotation conventions](../explanation/annotation-conventions.md) | new; general concepts, with a 2014 Viking usage guide and RC1 as examples, plus code defaults |
 | Writing a Nornir pipeline stage | [Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md) | new; the nornir skill `nornir-pipelines-xml` stays for agents |
 | Adding a structure type or annotation field | [Add a structure type or an annotation field](../how-to/add-a-structure-type-or-annotation-field.md) | new |
 | Running the servers locally for development | [Run the servers locally](../how-to/run-the-servers-locally.md) | new; detail stays in Viking `deployment/annotation_grpc.rst` |

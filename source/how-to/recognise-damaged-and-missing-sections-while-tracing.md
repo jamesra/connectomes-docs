@@ -145,7 +145,7 @@ while tracing.
 
 To list the long jumps of a cell without stepping through them, run this script. It reads the volume's section list
 and the cell's links, and prints each link that skips two or more sections the volume has. Links that skip one
-section are common, because the annotation guide prefers locations on alternating sections
+section are common, because circle tracing often placed locations on alternating sections
 ([Annotation conventions](../explanation/annotation-conventions.md)). It changes nothing and needs no account.
 
 % check: run

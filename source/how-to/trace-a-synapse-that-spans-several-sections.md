@@ -32,7 +32,7 @@ synapse"; starting the partner cell is in
 [Start a partner cell from an unlinked synapse half](start-a-partner-cell-from-an-unlinked-synapse-half.md). This page
 covers the sections after the first.
 
-Why it matters: the annotation guide asks for child structures on every section where they appear
+Why it matters: a child structure is annotated on every section where it appears
 ([Annotation conventions](../explanation/annotation-conventions.md)). The server measures a synapse's area as the
 length of its line on each section times the section thickness, summed over the sections
 ([Measure synapse size and position](measure-synapse-size-and-position.md)), and 3D views draw it the same way
