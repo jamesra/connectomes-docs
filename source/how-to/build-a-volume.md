@@ -31,7 +31,7 @@ part of a script, legacy sections, import settings) are in [Run the TEM scripts]
   section's `.idoc`, its tiles and the SerialEM `.log`. The folder name sets the section number (`0005` or `5`
   becomes section 5, `0005_EggID4567` too); the `.idoc` file name does not matter (`1.idoc` is common). A letter
   after the number marks a {term}`recapture` (`0005B`); of several folders with one number, the highest letter is
-  imported. For an MRC, DM4 or plain-image capture, use
+  imported ([Rebuild one section after replacing its tiles](rebuild-one-section-after-replacing-its-tiles.md)). For an MRC, DM4 or plain-image capture, use
   [Import from DM4, MRC or a plain image folder](import-from-dm4-mrc-or-a-plain-image-folder.md) instead of step 1;
   it says which build to run next.
 - Build a volume from one host, and with one script at a time: two pipelines writing the same volume collide.

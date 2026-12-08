@@ -79,6 +79,9 @@ run the steps for this section only ([Re-run one stage for one section](re-run-o
 
 ## 4. Measure the tile placement again
 
+Do this after a recapture or a replaced tile file. A re-crush for changed gains only (the tile files are the same)
+needs neither this step nor the check of the offsets file.
+
 First open `$VOL/TEM/0695/TEM/Translated_Prune_ManualOffsets.csv`. Offsets in it were set by hand for the old
 capture's tiles and are applied to the new ones: remove the rows that no longer apply, keep the header line.
 

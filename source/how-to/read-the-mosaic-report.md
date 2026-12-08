@@ -133,7 +133,7 @@ Look at the join in the assembled image. If it is wrong, fix it with a manual of
 | A hole inside the tissue; bars just left of the prune line | Tiles of real tissue scored below the cutoff. | Lower the cutoff for that section: [Change the contrast or prune cutoff](change-contrast-or-prune-cutoff.md). |
 | Blank resin or a fold inside the mosaic; bars far right of the line that are not tissue | Tiles without texture scored above the cutoff. | Raise the cutoff for that section (same page). |
 | The section is much darker, brighter or flatter than its neighbours | Its display range. | Change its contrast (same page). |
-| Blur in part of the section; spikes in the defocus surface | Autofocus missed on those tiles. | Nornir cannot sharpen it. Note it for annotators, or {term}`recapture`. |
+| Blur in part of the section; spikes in the defocus surface | Autofocus missed on those tiles. | Nornir cannot sharpen it. Note it for annotators, or {term}`recapture` ([Rebuild one section after replacing its tiles](rebuild-one-section-after-replacing-its-tiles.md)). |
 | Smearing; a high `Max` drift | Tiles taken while the stage moved. | As for blur. |
 | A torn, folded or mostly missing section | Damage in the section itself. | [Handle damaged and missing sections](handle-damaged-and-missing-sections.md). |
 | In `VolumeReport.html`, a registered section shifted or rotated against its neighbours | A wrong section pair. | [Correct a registration in Pyre](correct-a-registration-in-pyre.md). |
