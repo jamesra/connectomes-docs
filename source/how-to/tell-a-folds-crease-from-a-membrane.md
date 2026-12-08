@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/NGVV/UI/Forms/GoToLocationForm.Designer.cs at 1a5191e21"
   - "James Anderson, 2026-12-07 (annotation pages explain general concepts; a project's cells and types appear only as examples)"
   - "connectomes-docs:media/scripts/crease_or_membrane_figures.py (the figure: RC1 sections 253 and 254, views fitted from OData circles, Viking's Auto contrast)"
   - "connectomes-docs:media/scripts/damaged_section_figures.py (the fold on RC1 section 253: its centre and the thin crease beside it)"
@@ -92,7 +93,7 @@ process. Right: section 254 at the same place. The same processes and mitochondr
 membranes are there.
 
 To see it in Viking, press **F12** and enter `1375592`: a location on a process just above the crease. Or press
-**Ctrl+G**, paste this position and click **Go!**:
+**Ctrl+G**, paste this position and click **Go**:
 
 ```text
 X: 49605.8	Y: 38549.8	Z: 253	DS: 2.00

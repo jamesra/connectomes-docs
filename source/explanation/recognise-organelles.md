@@ -1,6 +1,7 @@
 ---
 page-kind: explanation
 sources:
+  - "viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21"
   - "connectomes-docs:media/scripts/organelle_gallery.py"
   - "connectomes-docs:media/scripts/structure_gallery.py (labels, scale bar, JPEG size)"
   - "Viking-Net4.8:Clients/VolumeModel/CrushInfo.cs (AutoRange, AutoGamma: the default contrast of a crushed section)"
@@ -22,7 +23,7 @@ are enlarged one and a half to three times over full resolution (2.176 nm per pi
 only 70 to 450 nm across. On a phone the two images are stacked; select an image to open it at full size.
 
 The crops come from the section's own image, before registration, so the same place appears rotated when Viking
-opens it in the registered volume. To see it in Viking, press **F12** (**Goto Location**) and enter the location ID
+opens it in the registered volume. To see it in Viking, press **F12** (**Go to Location ID**) and enter the location ID
 given under each example. The contrast is Viking's default for the section.
 
 An organelle is a child of the cell it lies in and carries no signal between cells. Marking it tells others what the

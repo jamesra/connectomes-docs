@@ -24,7 +24,7 @@ sources:
 Get every account, licence and secret the Nornir and Viking server stacks need, and put each one in the file that
 reads it.
 
-Do this once per installation, before the first `stack <stack> up`. Ports and firewall rules are on
+Do this once per installation, before the first `stack <stack> up`. Ports are on
 [Ports and remote access](../reference/ports-and-remote-access.md).
 
 ```{note}
@@ -53,7 +53,7 @@ Ask for these first; each needs someone else.
 
 1. **DNS** (Pitt IT): `*.connectomes.pitt.edu`, or one record per `VIKING_HOSTNAME_*` name, pointing at the web
    host's public address.
-2. **Firewall** (Pitt IT): send the {ref}`firewall table <firewall-request>`.
+2. **Firewall** (Pitt IT): ask the deploy maintainers for the {ref}`firewall request <firewall-request>` for this host.
 3. **Certificate.** Let's Encrypt needs nothing but a contact address (step 4). Only if Let's Encrypt or port 80 is
    not allowed, ask Pitt IT (InCommon) for either {term}`ACME` {term}`EAB` credentials (directory URL, key id, HMAC key) or a
    certificate file with its key and chain.

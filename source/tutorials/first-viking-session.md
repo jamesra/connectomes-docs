@@ -1,6 +1,8 @@
 ---
 page-kind: tutorial
 sources:
+  - "viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21"
+  - "viking-net48:Clients/Viking/Viking.UI.WPF/Forms/FindStructureNumberForm.xaml at 1a5191e21"
   - Viking-Net4.8:Clients/Viking.UI.WPF/Controls/LoginControl.xaml
   - Viking-Net4.8:Clients/Viking.UI.WPF/Controls/VolumeSelectionControl.xaml
   - Viking-Net4.8:Clients/Viking.UI.WPF/Controls/SegmentationServiceSelectionControl.xaml
@@ -118,7 +120,7 @@ Stop on any section below 20.
 ## 5. Go to cell 180
 
 1. Click once on the image. Viking will go to the part of the cell nearest this click.
-2. Press **F11** (or choose **Annotation → Goto Structure**). The **Enter Structure ID** box opens at the top right
+2. Press **F11** (or choose **Annotation → Go to Structure ID**). The **Enter Structure ID** box opens at the top right
    of the view.
 3. Type `180` and press Enter (**Go**). The view jumps and the box stays open.
 
@@ -235,7 +237,7 @@ cell body to a chemical synapse and an electrical synapse, each linked to a part
 
 - [Analyse cell 180's connections in Python](analyze-a-cell-network.md): every synapse and partner of cell 180 at
   once, without Viking.
-- [Find a cell by its number](../how-to/find-a-cell.md): Goto Location (F12) and a cell's details without moving.
+- [Find a cell by its number](../how-to/find-a-cell.md): Go to Location ID (F12) and a cell's details without moving.
 - [Structure types and links](../reference/structure-types-and-links.md): what parent, child and link mean, and how
   links are made.
 - [Recognise structures in the tissue](../explanation/recognise-structures.md): what ribbons, synapses, gap junctions

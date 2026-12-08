@@ -39,14 +39,14 @@ classified by their molecular signature as well as by shape.
 into its neighbour.
 
 **Section registration (Nornir).** Cutting and imaging stretch and fold each section differently. Nornir registers
-each section to its neighbour ({term}`slice-to-slice transform`s, `.stos` files), then maps every section into one
+({term}`registration`) each section to its neighbour ({term}`slice-to-slice transform`s, {term}`.stos` files), then maps every section into one
 {term}`volume`.
 A neurite is followed from section to section, so a registration error here becomes a wrong connection in the
 circuit. That is why registration accuracy comes before speed.
 
 **Tracing (Viking).** Annotators open the volume in Viking and mark each cell's outline section by section, plus the
 synapses and gap junctions between cells. Several annotators work on the same volume at once through shared
-annotation servers. {term}`SAM2` segmentation proposes outlines to speed this up; a person accepts or corrects each
+{term}`annotation servers <annotation server>`. {term}`SAM2` segmentation proposes outlines to speed this up; a person accepts or corrects each
 one.
 
 **Export.** Annotations leave Viking in common formats ({term}`OData` queries, files) for morphology, network and

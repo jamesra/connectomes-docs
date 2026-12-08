@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21"
   - "connectomes-docs:media/scripts/gap_junction_or_adherens_figures.py (the two strips: volume-oriented views fitted from OData circles, Viking's Auto contrast)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (G Annotate Gap Junction, A Annotate Adherens, Ctrl+A Annotate Peri GJ Adherens, U Annotate Unknown Structure, Shift+Q)"
   - "Viking-Net4.8:Clients/Viking/NGVV/Util/SectionStepper.cs (Plus and Minus step to the next section the volume has)"
@@ -81,7 +82,7 @@ second an adherens junction.
 Gap junction 53818 on cell 593 and 53826 on cell 5649, both `CBb5` ON cone bipolar cells, sections 247 to 251.
 The contact is a dark, thickened stretch of membrane with no sharp edges; no section shows the single thin band of a
 straight-cut gap junction. Its notes record that a re-imaging tilted by 40 to 45 degrees confirmed it. Press **F12**
-(**Goto Location**) and enter `732157` to see it on section 248.
+(**Go to Location ID**) and enter `732157` to see it on section 248.
 
 % check: odata Locations(732157)
 ```json

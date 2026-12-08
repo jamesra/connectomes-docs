@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21"
   - "connectomes-docs:media/scripts/small_structure_figures.py (the figures: volume-oriented views fitted from OData circles, Viking's Auto contrast, two Ctrl+Shift+Plus steps)"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (StepNSections; AdjustCrushContrast: x 2^0.25 per press; CrushDisplayWindowFor: white = black + (white - black) / CrushContrast)"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/State.cs (CrushContrast 1, MinCrushContrast 0.25, MaxCrushContrast 16)"
@@ -24,7 +25,7 @@ analysis built on the cell carries it. What each type looks like is in
 one profile.
 
 The example below is dense core vesicle 164992 in AII amacrine cell 2610 on RC1. To open it in Viking, press **F12**
-(**Goto Location**) and enter `1414692`. The images are drawn in the registered volume's orientation, as Viking shows
+(**Go to Location ID**) and enter `1414692`. The images are drawn in the registered volume's orientation, as Viking shows
 them; each has a scale bar.
 
 Every step changes only what your screen shows. Images on the server and annotations stay as they are.

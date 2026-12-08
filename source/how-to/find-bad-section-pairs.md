@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py at 29ceea6 (_raise_if_every_pose_ambiguous, AllBrutePosesAmbiguousError)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (AssembleStosOverlays StosBrute 64 and Grid 32; MosaicReport -Output VolumeReport; ExportImages -Output Registered)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (ScoreStosGroupQuality, AssembleStosOverlays)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (AssembleStosOverlays: overlay_, diff_, warped_; ScoreStosGroupQuality: stos_quality.json, PairZNCC)"
@@ -133,6 +134,7 @@ after the last fix ([update volume positions](update-volume-positions.md)).
 |---|---|---|
 | `Required Select matched nothing: XPath StosGroup[@Name='Grid3232'] under <volume>/TEM` | `-StosGroup` takes the group name without the downsample (`Grid`, not `Grid32`); `-Downsample` adds the number. | Run it as in step 1. |
 | No `overlay_*.png` in `Grid32` | `TEMAlign` stopped before `AssembleStosOverlays`. | Run `TEMAlign "$VOL" -stop-after RefineSectionAlignment#2` again; see [Run the TEM scripts](run-the-tem-scripts.md). |
+| `StosBrute <group>: every one of the <n> pair(s) has an ambiguous pose (weight < 3), so the poses are likely wrong and later stages would refine from them:`, then one line per pair `<pair>: angle <a> deg, weight <w>`, then `The .stos files are written. Place a Manual .stos for these pairs in <group folder>/Manual, or rerun AlignSections with other brute settings (-Method, -AngleRange, -Downsample).`; `AlignSections`/`StosBrute` exits non-zero | Every pair the run chose registered below the weight threshold, so none has a clearly best pose and a refine would start from poses that are probably all wrong. The `.stos` files are written, so you can score them and open their overlays. Pairs without a recorded weight do not count as ambiguous; one pair with a clear pose keeps the per-pair `ambiguous pose` warnings only. | Open the overlays of the listed pairs (step 2). Place a Manual `.stos` for each ([Correct a registration in Pyre](correct-a-registration-in-pyre.md)), or rerun `AlignSections` with another `-Method`, `-AngleRange` or `-Downsample` ([Narrow the brute-force search](narrow-the-brute-force-search-with-anglerange-and-noflipcheck.md)); the same row is in [Build a volume](build-a-volume.md). |
 | `$VOL/Registered` is empty or missing | `TEMAlign` has not run to the end. | [Build a volume](build-a-volume.md), step 6. |
 | The report's cells are black and the text cannot be read | An old report on the volume has `bgcolor="None"` on its table cells, which browsers draw nearly black. | Run `TEMAlign` again to rewrite the report, or select the text. |
 

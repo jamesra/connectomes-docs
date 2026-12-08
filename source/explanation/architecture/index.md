@@ -4,7 +4,7 @@ page-kind: landing
 
 # Architecture
 
-How the parts of the system fit together (C4 context and container level).
+How the parts of the system fit together (C4 diagram levels: who uses the system, then what runs inside it).
 
 Read in this order:
 

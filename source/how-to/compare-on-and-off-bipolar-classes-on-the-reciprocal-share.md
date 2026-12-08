@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21"
   - connectomes-docs:media/scripts/reciprocal_ribbons.py (reciprocal_partners, per_cell, NEAR_UM)
   - "connectomes-docs:media/scripts/reciprocal_linking_scatter.py (the figure: every cell's Reciprocal % against linking)"
   - "connectomes-docs:media/scripts/ribbon_partners.py (release_sites: halves linked to the same postsynaptic half merged)"
@@ -142,7 +143,7 @@ ON (CBb)             174                96              57                26
 - **The strict rule keeps no OFF cell.** The 50 % rule from the linking page keeps 26 ON cells and 0 OFF cells.
   Any OFF number on this page is from cells with low linking.
 - **The 15 OFF cells are not one type.** 6 carry the broad label `CBa`; the other 9 spread over 6 subtype labels,
-  with one or two cells each. Open them in Viking (**Goto Structure**, F11) before you report anything.
+  with one or two cells each. Open them in Viking (**Go to Structure ID**, F11) before you report anything.
 
 (on-off-reciprocal-compare)=
 ## 3. Compare, with cells as samples

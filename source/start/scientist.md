@@ -29,22 +29,22 @@ In this order; the rest of the page is a catalogue to come back to.
 
 - [Example volumes](../reference/example-volumes.md): the volumes the documentation uses. RC1's stored
   {term}`volume space` positions are currently stale ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
-- [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md): each step from raw tiles to
-  an aligned volume.
+- [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md): each step from raw {term}`tiles <tile>` to
+  an aligned {term}`volume`.
 - [Alignment theory](../explanation/alignment-theory.md): how a leftover alignment error looks when you trace.
-- [Recognise structures in the tissue](../explanation/recognise-structures.md): what synapses, gap junctions and
-  common structure types look like.
+- [Recognise structures in the tissue](../explanation/recognise-structures.md): what synapses, {term}`gap junctions <gap junction>` and
+  common {term}`structure types <structure type>` look like.
 
 ### How cells were traced and how far to trust them
 
 - [Viking: how annotators trace circuits](../explanation/viking.md): the ideas behind the tool.
 - [How automatic segmentation works](../explanation/automatic-segmentation.md): what the proposals are and how far to
-  trust them.
-- [How annotations are stored](../explanation/annotation-data-model.md): structures, locations and links, and what
+  trust them. A {term}`proposal` is the outline the model suggests.
+- [How annotations are stored](../explanation/annotation-data-model.md): {term}`structures <structure>`, {term}`locations <location>` and {term}`links <structure link>`, and what
   they mean in the tissue.
 - [Structure types and links](../reference/structure-types-and-links.md): which structure types exist and how they
   connect.
-- [Which labels to trust](../explanation/which-labels-to-trust.md): label history, review tags and tracing extent.
+- [Which labels to trust](../explanation/which-labels-to-trust.md): label history, review {term}`tags <tag>` and tracing extent.
 
 ## Find and view cells
 
@@ -61,15 +61,15 @@ In this order; the rest of the page is a catalogue to come back to.
 
 - [Export a cell's synapses and gap junctions](../how-to/export-annotations.md): one cell's contacts as CSV.
 - [Query annotations with OData](../how-to/query-annotations-with-odata.md): cells, synapses, partners and positions
-  from a browser, Python, R or MATLAB.
+  from a browser, Python, R or MATLAB, using {term}`OData` web queries.
 - [Annotation records](../reference/annotation-records.md): the fields of each record in an export or OData query.
-- [Get a cell's skeleton in Python](../how-to/get-a-cell-skeleton.md): one cell as an SWC file in nm, one row per
+- [Get a cell's skeleton in Python](../how-to/get-a-cell-skeleton.md): one cell's {term}`skeleton` as an SWC file in nm, one row per
   drawn location.
 - [Morphology export fields](../reference/morphology-export-fields.md): every field of a cell's 3D skeleton
   ({term}`TLP`, JSON) and its units.
 - [Network export fields](../reference/network-export-fields.md): every field of the cell-and-connection export, its
   units, and a parser.
-- [Corrected positions in exports, 3D and skeletons](../explanation/corrected-positions-in-exports.md): registered
+- [Corrected positions in exports, 3D and skeletons](../explanation/corrected-positions-in-exports.md): {term}`registered <registration>`
   or corrected positions, and which to use.
 - [Check a cell's volume positions are current before an analysis](../how-to/check-a-cells-volume-positions-are-current-before-an-analysis.md):
   stored positions against freshly mapped ones.
@@ -77,7 +77,7 @@ In this order; the rest of the page is a catalogue to come back to.
   (needs Review rights).
 - [Render a cell in 3D](../how-to/render-a-cell-in-3d.md): a true-scale figure or an interactive view.
 - [Export molecular (CMP) channel intensities per cell](../how-to/export-cmp-channel-intensities-per-cell.md): GABA,
-  glycine, AGB and taurine inside each soma, as type evidence.
+  glycine, AGB and taurine (small molecules) inside each {term}`soma`, as type evidence.
 
 ## Check the tracing before you measure
 
@@ -95,7 +95,7 @@ says which of these to run; each tests one cause of a wrong count.
 - [Rank cells whose tracing stops short of their synapses](../how-to/rank-cells-whose-tracing-stops-short-of-their-synapses.md):
   contacts on sections beyond a cell's own first or last section.
 - [Find cells whose tracing stops at a hole of missing tiles](../how-to/find-cells-whose-tracing-stops-at-a-hole-of-missing-tiles.md):
-  open ends at a gap in a section's mosaic.
+  open ends at a gap in a section's {term}`mosaic`.
 - [Find synapses that sit over a hole of missing tiles](../how-to/find-synapses-that-sit-over-a-hole-of-missing-tiles.md):
   contacts drawn where the section has no image.
 
@@ -106,13 +106,13 @@ says which of these to run; each tests one cause of a wrong count.
 - [Check that both halves of a gap junction agree](../how-to/check-that-both-halves-of-a-gap-junction-agree.md):
   unpartnered, one-way, wrong-type and same-cell links.
 - [Screen a class for same-cell chemical synapses](../how-to/screen-a-class-for-same-cell-chemical-synapses.md): cells
-  and fragments to audit before a partner analysis.
+  and {term}`fragments <fragment>` to audit before a partner analysis.
 - [Audit same-cell chemical synapses: autapse or merged cells](../how-to/audit-same-cell-chemical-synapses-autapse-or-merged-cells.md):
-  decide for each whether the tissue shows an autapse or the annotation is wrong.
+  decide for each whether the tissue shows an {term}`autapse` or the annotation is wrong.
 - [Use self gap junctions per class as a tracing-quality check](../how-to/use-self-gap-junctions-per-class-as-a-tracing-quality-check.md):
   classes that should have none point to cells to audit.
 - [Audit a cell's self gap junctions: keyhole or annotation error](../how-to/audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md):
-  decide for each whether the tissue shows a keyhole or the annotation is wrong.
+  decide for each whether the tissue shows a {term}`keyhole` or the annotation is wrong.
 
 ### Annotators and history
 
@@ -129,29 +129,29 @@ says which of these to run; each tests one cause of a wrong count.
 
 ### Shape and size
 
-- [Measure morphometrics across a class](../how-to/measure-morphometrics-across-a-class.md): cable, branch points,
-  Sholl and field size per cell.
+- [Measure morphometrics across a class](../how-to/measure-morphometrics-across-a-class.md): {term}`cable length`, {term}`branch points <branch point>`,
+  {term}`Sholl analysis` and field size per cell.
 - [Measure process calibre by IPL depth across a class](../how-to/measure-process-calibre-by-ipl-depth-across-a-class.md):
   circle diameter per cell in each fifth of the IPL.
 - [Measure branch angles and taper across a class](../how-to/measure-branch-angles-and-taper-across-a-class.md):
   3D fork angles and calibre from parent to daughters, within what 70 nm sections resolve.
-- [Measure soma size per class](../how-to/measure-soma-size-per-class.md): en-face diameter, area and height of
+- [Measure soma size per class](../how-to/measure-soma-size-per-class.md): {term}`en face` diameter, area and height of
   somata the volume does not cut.
 - [Measure soma volume from outlined cells (Cavalieri) and how much circles inflate it](../how-to/measure-soma-volume-and-how-much-circles-inflate-it.md):
-  Cavalieri volume against the sphere shortcut.
+  Cavalieri volume (outline areas summed over sections) against the sphere shortcut.
 
 ### Depth, fields and mosaics
 
-- [Place cells by depth in the retina](../how-to/place-cells-by-depth-in-the-retina.md): stratification for a whole
+- [Place cells by depth in the retina](../how-to/place-cells-by-depth-in-the-retina.md): {term}`stratification` for a whole
   class.
 - [Measure a cell's stratification profile](../how-to/measure-a-cells-stratification-profile.md): cable by IPL depth
   per cell and per class.
 - [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md): overlap and
   {term}`coverage factor` for one class.
 - [Measure a class's mosaic: soma density and regularity](../how-to/measure-a-class-mosaic-regularity-and-density.md):
-  regularity index and density recovery profile, corrected for the volume edge.
+  regularity index (how evenly cell bodies are spaced) and density recovery profile, corrected for the volume edge.
 - [Test whether a class tiles the retina](../how-to/test-whether-a-class-tiles-the-retina.md): nearest-neighbour and
-  Voronoi regularity against random placement.
+  Voronoi (cell-territory) regularity against random placement.
 - [Test whether two cell classes are placed independently](../how-to/test-whether-two-cell-classes-are-placed-independently.md):
   cross nearest-neighbour distance and density profile against random shifts.
 - [Test whether two classes' dendritic fields overlap more than chance](../how-to/test-whether-two-classes-dendritic-fields-overlap-more-than-chance.md):
@@ -185,18 +185,18 @@ says which of these to run; each tests one cause of a wrong count.
 - [Compare a median count between two classes with tracing extent as a covariate](../how-to/compare-a-median-count-between-two-classes-with-tracing-extent-as-a-covariate.md):
   quantile regression instead of extent bands.
 - [Put a confidence interval on a per-band median](../how-to/put-a-confidence-interval-on-a-per-band-median.md):
-  bootstrap over cells and an order-statistic interval.
+  {term}`bootstrap interval` over cells and an order-statistic interval.
 - [Put annotator variance into class comparisons](../how-to/put-annotator-variance-into-class-comparisons.md): a mixed
   model with cell and annotator as random effects.
 - [Estimate how many cells you need to compare two classes](../how-to/estimate-how-many-cells-you-need-to-compare-two-classes.md):
-  power by simulation from cell and annotator variance.
+  {term}`statistical power` by simulation from cell and annotator variance.
 - [Estimate how many cells you need to detect a correlation](../how-to/estimate-how-many-cells-you-need-to-detect-a-correlation.md):
   power by simulation at equal tracing extent.
 
 ### Report shares and medians
 
 - [Report a pooled share or a median of cells](../how-to/choose-a-pooled-share-or-a-median-of-cells.md): which to
-  report for which question.
+  report for which question: a {term}`pooled share` (all synapses counted together) or a median over cells.
 - [Summarise a share when most cells have none](../how-to/summarise-a-share-when-most-cells-have-none.md): share of
   cells with any, median among those, or a bootstrap mean.
 - [Compare a share between two classes when most cells have none](../how-to/compare-a-share-between-two-classes-when-most-cells-have-none.md):
@@ -232,17 +232,17 @@ says which of these to run; each tests one cause of a wrong count.
 - [Measure linking completeness per class before a partner analysis](../how-to/measure-linking-completeness-per-class-before-a-partner-analysis.md):
   the share of each cell's synapse halves linked to a partner.
 - [Check whether unlabelled partners are fragments](../how-to/check-whether-unlabelled-partners-are-fragments.md):
-  what fragments do to partner counts and composition.
+  what {term}`fragments <fragment>` do to partner counts and composition.
 - [Build a class-by-class connectivity matrix for RC1](../tutorials/build-a-connectivity-matrix.md): RC1's wiring,
   with how much of it is linked.
 - [Put a confidence interval on one connectivity-matrix square](../how-to/put-a-confidence-interval-on-one-connectivity-matrix-square.md):
   resample cells, not synapses; mean against {term}`pooled share`.
-- [Test many class pairs at once](../how-to/test-many-class-pairs-at-once.md): every square tested, false discovery
-  rate kept at 5 %.
+- [Test many class pairs at once](../how-to/test-many-class-pairs-at-once.md): every square tested, with the expected share of false positives (false discovery
+  rate) kept at 5 %.
 - [Compare two cell classes' partner distributions](../how-to/compare-two-cell-classes-partner-distributions.md): one
   permutation test on each cell's whole partner profile.
 - [Check generic labels in a connectivity matrix](../how-to/check-generic-labels-in-a-connectivity-matrix.md): broad
-  labels (AC, yAC, GAC, BC, CB, GC) as rows and as no label.
+  ({term}`generic <generic label>`) labels (AC, yAC, GAC, BC, CB, GC) as rows and as no label.
 - [Check how generic labels (AC, GAC, BC) move a pathway share](../how-to/check-how-generic-labels-move-a-pathway-share.md):
   broad-labelled partners counted as other classes and as unlabelled.
 - [List the generic-labelled partners to check in Viking for cells near a cut](../how-to/list-the-generic-labelled-partners-to-check-in-viking-for-cells-near-a-cut.md):
@@ -253,12 +253,12 @@ says which of these to run; each tests one cause of a wrong count.
 ### Ribbon synapses and motifs
 
 - [Compare ribbon counts per terminal between two classes](../how-to/compare-ribbon-counts-per-terminal-between-two-classes.md):
-  ribbons per axon terminal and per varicosity.
+  {term}`ribbons <synaptic ribbon>` per {term}`axon terminal` and per {term}`varicosity`.
 - [Count ribbon synapse partners (dyads and triads) per class](../how-to/count-ribbon-synapse-partners-dyads-and-triads-per-class.md):
-  partner cells per ribbon, and how linking drives the count.
+  partner cells per ribbon ({term}`dyad`: two partners), and how linking drives the count.
 - [Which partner classes share a ribbon (dyad composition) per bipolar class](../how-to/which-partner-classes-share-a-ribbon-dyad-composition-per-bipolar-class.md):
   amacrine + ganglion against amacrine + amacrine.
-- [Find reciprocal and serial motifs](../how-to/find-reciprocal-and-serial-motifs.md): loops such as rod bipolar → AI
+- [Find reciprocal and serial motifs](../how-to/find-reciprocal-and-serial-motifs.md): loops such as {term}`rod bipolar cell` → AII
   amacrine → rod bipolar.
 - [Find reciprocal synapses at a ribbon](../how-to/find-reciprocal-synapses-at-a-ribbon.md): synapses back onto the
   same terminal within 1 µm of the ribbon, against chance.
@@ -269,8 +269,8 @@ says which of these to run; each tests one cause of a wrong count.
 
 ### Gap-junction coupling
 
-- [Map a gap-junction coupling network](../how-to/map-a-gap-junction-coupling-network.md): AII amacrine cells and their
-  coupled ON cone bipolar cells.
+- [Map a gap-junction coupling network](../how-to/map-a-gap-junction-coupling-network.md): {term}`AII amacrine cells <AII amacrine cell>` and their
+  coupled {term}`ON cone bipolar cells <ON cone bipolar cell>`.
 - [Test the gap-junction coupling matrix](../how-to/test-the-gap-junction-coupling-matrix.md): each class pair read
   from both classes, false discovery rate controlled.
 - [Check how a result moves when doubtful cells are counted: the coupling matrix](../how-to/check-how-a-result-moves-when-doubtful-cells-are-counted.md#doubtful-cells-coupling-matrix):
@@ -289,7 +289,7 @@ says which of these to run; each tests one cause of a wrong count.
 ### Rod pathway convergence and divergence
 
 - [Measure convergence and divergence of a pathway](../how-to/measure-convergence-and-divergence-of-a-pathway.md):
-  how many cells of one class feed one cell of another, and the reverse.
+  {term}`convergence` (how many cells of one class feed one cell of another) and {term}`divergence` (the reverse).
 - [Check rod bipolar terminal completeness before a rod pathway analysis](../how-to/check-rod-bipolar-terminal-completeness-before-a-rod-pathway-analysis.md):
   ribbons drawn and linked per terminal; which cells to leave out.
 - [Count rod bipolar to AII convergence and divergence, per AII cell, matched on extent](../how-to/count-rod-bipolar-to-aii-convergence-and-divergence-per-aii-cell-matched-on-extent.md):
@@ -307,12 +307,12 @@ says which of these to run; each tests one cause of a wrong count.
 
 ## Build models and export skeletons
 
-- [Choose cells for a compartmental model](../how-to/choose-cells-for-a-compartmental-model.md): soma, one tree,
+- [Choose cells for a compartmental model](../how-to/choose-cells-for-a-compartmental-model.md): cells that suit a {term}`compartmental model`: soma, one tree,
   sizes and synapses checked; ranked cells as labelled SWC in µm.
 - [Open a cell's skeleton in a neuron simulator](../how-to/open-a-cells-skeleton-in-a-neuron-simulator.md): one cell
   as a simulator-ready SWC in µm, checked with {term}`NeuroM`.
 - [Export a class's skeletons to navis or NEURON](../how-to/export-a-class-of-skeletons-to-navis-or-neuron.md): SWC
-  in µm for every cell of a class, with root checks.
+  in µm for every cell of a class, for {term}`NEURON` or navis, with root checks.
 - [Label axon and dendrite in an exported skeleton](../how-to/label-axon-and-dendrite-in-a-skeleton.md): SWC types
   inferred from each process's synapses; an inference, not an annotation.
 - [Place a cell's annotated synapses as inputs in a NEURON model](../how-to/place-a-cells-synapses-as-inputs-in-a-neuron-model.md):

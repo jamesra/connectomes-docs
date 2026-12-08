@@ -34,10 +34,8 @@ option: [stack.ps1 commands](../reference/stack-commands.md).
 2. **Size it.** For a GPU host: [Size a new compute host](size-a-new-compute-host.md).
 3. **Send the requests that take days** ([Ports and remote access](../reference/ports-and-remote-access.md)):
    - SSH to the new host from the dev box;
-   - each stack's port on the new host, open to the web host only (5011 `viking-annotation`, 41443
-     `viking-corrections`, 40443 (`SEGMENTATION_HTTPS_PORT`), 40444 (`SEGMENTATION_DEMO_PORT`; both in [Ports and remote access](../reference/ports-and-remote-access.md)) and each model row's port for `viking-segmentation`);
-   - from the new host: HTTPS to Identity, port 1433 to the SQL Server for the annotation stacks, and the NAS shares
-     for `nornir-build`.
+   - the firewall request for this host: ask the deploy maintainers for it (it covers the stacks you chose and what
+     the host must reach; see [Ports and remote access](../reference/ports-and-remote-access.md)).
 
    The public names stay on the web host, so no public DNS change is needed. A segmentation host on its own address
    on the LAN needs more from IT: [New segmentation host on its own MAC and IP](https://github.com/jamesra/connectomes-deploy/blob/main/docs/segmentation-host.md).

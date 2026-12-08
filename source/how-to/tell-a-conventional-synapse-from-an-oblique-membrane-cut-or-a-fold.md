@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21"
   - "connectomes-docs:media/scripts/synapse_or_artifact_figures.py (the three strips: volume-oriented views fitted from OData circles, Viking's Auto contrast)"
   - "connectomes-docs:media/scripts/small_structure_figures.py (fit_section, render)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (S Conventional, B BC Conventional Synapse, U Annotate Unknown Structure, Shift+Q, Shift+U)"
@@ -52,7 +53,7 @@ A synapse needs every sign in its column. One sign alone (a dark stretch, or ves
 ```
 
 Conventional synapse 96012 of amacrine cell 96011 onto cell 180, sections 229 to 234 (it is marked on 228 to 239).
-To open it in Viking, press **F12** (**Goto Location**) and enter `1318029`. On every section the same stretch of
+To open it in Viking, press **F12** (**Go to Location ID**) and enter `1318029`. On every section the same stretch of
 membrane is dark and the vesicles crowd against it. The line slides a little from section to section, as a membrane
 does when it is cut at a steep angle.
 

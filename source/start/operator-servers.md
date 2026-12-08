@@ -14,32 +14,32 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 2. [Host layout](../reference/host-layout.md): the folders on a host.
 3. [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md): the machine you deploy from.
 4. [Set up the server hosts](../how-to/set-up-server-hosts.md): bare OS to running stacks.
-5. [Deploy and update stacks](../how-to/deploy-and-update-stacks.md): roll out a change.
+5. [Deploy and update stacks](../how-to/deploy-and-update-stacks.md): roll out a change; a {term}`stack` is one group of containers started together.
 
 ## Then, day to day
 
 1. [Check the services each day](../how-to/check-the-services-each-day.md): the daily health check.
 2. [Read a container's logs and find why it restarted](../how-to/read-a-containers-logs-and-find-why-it-restarted.md): when a check fails.
 3. [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.
-4. [Update a stack after a floating-tag pull and confirm the container moved](../how-to/update-a-stack-after-a-floating-tag-pull.md): pull, recreate, prove by digest.
+4. [Update a stack after a floating-tag pull and confirm the container moved](../how-to/update-a-stack-after-a-floating-tag-pull.md): pull, recreate, prove by {term}`digest`.
 
 ## Set up hosts
 
 - [Architecture](../explanation/architecture/index.md): what runs where.
 - [Host layout](../reference/host-layout.md): the folders on a host.
-- [Ports and remote access](../reference/ports-and-remote-access.md): the firewall request for a new installation.
+- [Ports and remote access](../reference/ports-and-remote-access.md): the ports each service uses, and where to ask for the firewall request.
 - [Set up accounts and tokens](../how-to/accounts-and-tokens.md): the requests that take time, and the secrets.
 - [Set up the server hosts](../how-to/set-up-server-hosts.md): bare OS to running stacks.
 - [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md): the machine you deploy from with `-Target`; checkouts, {term}`targets file`, your own SSH key.
 - [Set up the operator machine's targets file](../how-to/set-up-the-operator-machines-targets-file.md): one entry per host, each field read from the host.
 - [Rehearse an operator machine's first deploy against one host](../how-to/rehearse-an-operator-machines-first-deploy-against-one-host.md): every read-only check before the first `up`.
-- [Add a new host to the deployment](../how-to/add-a-new-host-to-the-deployment.md): layout, host.env, secrets, targets entry, certificate push, first stack.
+- [Add a new host to the deployment](../how-to/add-a-new-host-to-the-deployment.md): layout, {term}`host.env`, secrets, targets entry, certificate push, first stack.
 - [Size a new compute host](../how-to/size-a-new-compute-host.md): GPU, memory and disk for models, Nornir and training together.
 - [Before creating a Docker network on a shared host](../how-to/before-creating-a-docker-network-on-a-shared-host.md): an explicit private subnet for every new network.
 - [Give the proxy and Identity their own address on the public VLAN](../how-to/give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md): the {term}`macvlan` overlays and IT prerequisites.
 - [Run the web host's proxy behind a TLS-terminating load balancer](../how-to/run-the-web-hosts-proxy-behind-a-tls-terminating-load-balancer.md): PROXY_HTTP_REDIRECT=off and the balancer's health checks.
 - [Run the proxy and segmentation on one host over the backend network](../how-to/run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.md): `VIKING_BACKEND_NETWORK` and `compose.backend.yaml`.
-- [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md): the order to bring up a new IIS host.
+- [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md): the order to bring up a new {term}`IIS host`.
 - [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.
 - [Back up the annotation transaction log and set a schedule](../how-to/back-up-the-annotation-transaction-log.md): full and log backups, restore to a point in time.
 
@@ -65,9 +65,9 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 
 ### IIS host
 
-- [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md): new OData, Export or annotation binaries, and the backup.
+- [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md): new {term}`OData`, Export or annotation binaries, and the backup.
 - [Add or remove a volume's test (Debug) IIS applications](../how-to/add-or-remove-a-volumes-test-iis-applications.md): run the Debug build against one volume.
-- [Deploy and check the Export Portal](../how-to/deploy-and-check-the-export-portal.md): the static /Export page scientists build export URLs on.
+- [Deploy and check the Export Portal](../how-to/deploy-and-check-the-export-portal.md): the static /Export page ({term}`Export Portal`) scientists build export URLs on.
 
 ### Segmentation, section correction and training
 
@@ -79,9 +79,9 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 - [Empty the section-correction service's transform cache and force a rebuild](../how-to/empty-the-section-correction-services-transform-cache.md): when the server's `.stos` files were replaced by older ones.
 - [Operate the training container and the galleries](../how-to/operate-the-training-container-and-the-galleries.md): start, stop and check the trainer and the galleries.
 - [Run training and serving on one GPU safely](../how-to/run-training-and-serving-on-one-gpu.md): pause and resume a run around segmentation and Nornir.
-- [Export a training set for segmentation](../how-to/export-a-training-set.md): image crops and masks from traced outlines.
-- [Export a training set from another lab's volume](../how-to/export-a-training-set-from-another-labs-volume.md): through its VikingXML and OData, without a copy.
-- [Mount the NAS in WSL for the training mirror](../how-to/mount-the-nas-in-wsl-for-the-training-mirror.md): the read-only share the mirror copies from.
+- [Export a training set for segmentation](../how-to/export-a-training-set.md): a {term}`training set` of image crops and masks from traced outlines.
+- [Export a training set from another lab's volume](../how-to/export-a-training-set-from-another-labs-volume.md): through its {term}`VikingXML` and OData, without a copy.
+- [Mount the NAS in WSL for the training mirror](../how-to/mount-the-nas-in-wsl-for-the-training-mirror.md): the read-only {term}`NAS` share, mounted in {term}`WSL`, that the mirror copies from.
 - [Mirror and select a training set on the WSL disk](../how-to/mirror-and-select-a-training-set-on-the-wsl-disk.md): check space, copy a set, move `current`.
 - [Train a segmentation model](../how-to/train-a-segmentation-model.md): fine-tune on a training set.
 - [Evaluate a model and decide whether to serve it](../how-to/evaluate-a-model-and-decide-whether-to-serve-it.md): which numbers decide, and the hand-off.
@@ -91,9 +91,9 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 
 ### Dev box
 
-- [Operate the dev box's gRPC annotation services for RC1 and RC2](../how-to/operate-the-dev-boxs-grpc-annotation-services.md): check, restart and redeploy the containers VikingAU uses.
+- [Operate the dev box's gRPC annotation services for RC1 and RC2](../how-to/operate-the-dev-boxs-grpc-annotation-services.md): check, restart and redeploy the containers {term}`VikingAU` uses over {term}`gRPC`.
 - [Point VikingAU at a dev box gRPC annotation service safely](../how-to/point-vikingau-at-a-dev-box-grpc-annotation-service.md): a local VikingXML, read-only first.
-- [Add, change or remove a name on the dev box's reverse proxy safely](../how-to/add-change-or-remove-a-name-on-the-dev-boxs-reverse-proxy.md): `stream.conf`, `nginx -t`, roll back.
+- [Add, change or remove a name on the dev box's reverse proxy safely](../how-to/add-change-or-remove-a-name-on-the-dev-boxs-reverse-proxy.md): the {term}`reverse proxy`'s `stream.conf`, `nginx -t`, roll back.
 - [Update Docker Desktop on the dev box safely](../how-to/update-docker-desktop-on-the-dev-box-safely.md): what stops, the window, the checks.
 - [Size the dev box's WSL VM memory and swap (.wslconfig)](../how-to/size-the-dev-boxs-wsl-vm-memory-and-swap.md): read-only checks; a change needs a window.
 - [Rotate Docker console logs on the dev box](../how-to/rotate-docker-console-logs-on-the-dev-box.md): which containers rotate, and the compose change.
@@ -103,7 +103,7 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 ## Publish and retire volumes
 
 - [Create and register a new volume database](../how-to/create-and-register-a-volume-database.md): the database a volume needs before it is published.
-- [Check a volume's annotation schema version before publishing it](../how-to/check-a-volumes-annotation-schema-version-before-publishing-it.md): the read-only DBVersion comparison.
+- [Check a volume's annotation schema version before publishing it](../how-to/check-a-volumes-annotation-schema-version-before-publishing-it.md): the read-only {term}`DBVersion step` comparison.
 - [Add a volume to the services](../how-to/add-a-volume-to-the-services.md): publish a volume.
 - [Serve a volume over HTTPS with the headers Viking and the segmentation server need](../how-to/serve-a-volume-over-https-for-viking-and-the-segmentation-server.md): a static web server Viking and the segmentation server can read.
 - [Set up a gRPC annotation service for a new or WCF-only volume](../how-to/set-up-a-grpc-annotation-service-for-a-new-volume.md): env file, port, Identity pair, `-WhatIf` first.
@@ -123,7 +123,7 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 - [Find which build each service container runs](../how-to/find-which-build-each-service-container-runs.md): running image against tag, registry and pinned release.
 - [Find containers a host runs outside its stacks](../how-to/find-containers-a-host-runs-outside-its-stacks.md): compare with NORNIR_DOCKER_HOST_STACKS and find each owner.
 - [Check that every operator machine's targets file agrees with the hosts](../how-to/check-that-every-operator-machines-targets-file-agrees-with-the-hosts.md): Os, Root, Stacks and Repos, read-only.
-- [Watch the change-data-capture job and transaction log](../how-to/watch-the-change-data-capture-job-and-transaction-log.md): keep the edit history from filling the log.
+- [Watch the change-data-capture job and transaction log](../how-to/watch-the-change-data-capture-job-and-transaction-log.md): keep the edit history ({term}`change data capture`) from filling the log.
 - [Watch a training run's health](../how-to/watch-a-training-runs-health.md): log markers, dashboard and TensorBoard; when to tell the owner.
 - [Test a restore](../how-to/test-a-restore.md): prove the backups work.
 - [Keep one calendar of every expiring token, licence and certificate](../how-to/keep-one-calendar-of-every-expiring-token-licence-and-certificate.md): every end date and who renews it.
@@ -185,7 +185,7 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 - [Move a dev box service from its legacy deploy to its stack](../how-to/move-a-dev-box-service-to-its-stack.md): replace a hand-kept deploy with its `stack.ps1` stack.
 - [Move a dev box service from its own certificate renewer to viking-certs](../how-to/move-a-dev-box-service-to-viking-certs.md): one service at a time, without an HTTPS gap.
 - [Move a gRPC service stack to another host](../how-to/move-a-grpc-service-stack-to-another-host.md): keep the public name; settings, secrets, certificate, proxy switch.
-- [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md): what the move does to the key ring (under review).
+- [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md): what the move does to the {term}`key ring` (under review).
 - [Plan a window for recreating the dev box's Identity](../how-to/plan-a-window-for-recreating-the-dev-boxs-identity.md): who loses what, and the order to check.
 - [Move Identity to another host](../how-to/move-identity-to-another-host.md): same certificate, key ring, databases and client secrets; roll back.
 - [Retire a stack from a host](../how-to/retire-a-stack-from-a-host.md): down, host lists, proxy and certificate names, then images and Data/.
@@ -223,7 +223,7 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 - [Recover from an expired certificate on one host](../how-to/recover-from-an-expired-certificate-on-one-host.md): what users see and the order.
 - [Practise recovering from an expired certificate in throwaway containers](../how-to/practise-recovering-from-an-expired-certificate.md): Pebble and two nginx stand-ins.
 - [Install the shared certificate by hand when renewal fails](../how-to/install-the-shared-certificate-by-hand-when-renewal-fails.md): certs manual, push, back to automatic.
-- [Switch the web host between Let's Encrypt and ACME-EAB without a sign-out gap](../how-to/switch-the-web-host-between-lets-encrypt-and-acme-eab.md): rehearse with Pebble first.
+- [Switch the web host between Let's Encrypt and ACME-EAB without a sign-out gap](../how-to/switch-the-web-host-between-lets-encrypt-and-acme-eab.md): rehearse with Pebble (a test certificate authority) first.
 - [Reissue the shared certificate after a key leak](../how-to/reissue-the-shared-certificate-after-a-key-leak.md): `stack.ps1 certs reissue`; signs everyone out.
 - [Rotate the Cloudflare token and the Let's Encrypt account](../how-to/rotate-the-cloudflare-token-and-lets-encrypt-account.md): the credentials renewal uses.
 - [Get and renew a certificate for an nginx volume server](../how-to/get-and-renew-a-certificate-for-an-nginx-volume-server.md): viking-certs on a proxy host or on its own.

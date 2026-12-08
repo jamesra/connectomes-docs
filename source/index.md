@@ -58,7 +58,7 @@ circuit, and the [Glossary](reference/glossary.md) defines every term.
 ```
 [Nornir](explanation/nornir-tem-pipeline.md)
 
-Aligns microscope tiles into a registered volume.
+Aligns microscope {term}`tiles <tile>` into a registered {term}`volume`.
 :::
 
 :::{container} landing-card
@@ -67,7 +67,7 @@ Aligns microscope tiles into a registered volume.
 ```
 [Viking](explanation/viking.md)
 
-Trace cells, synapses and gap junctions.
+Trace cells, {term}`synapses <synapse>` and {term}`gap junctions <gap junction>`.
 :::
 
 :::{container} landing-card
@@ -98,18 +98,18 @@ Code reference: [Nornir code reference](https://nornir.github.io/) ·
 </video>
 ```
 
-RC1 cell 410, an AII amacrine cell, in four steps. Trace one yourself in
+RC1 cell 410, an {term}`AII amacrine cell`, in four steps. Trace one yourself in
 [Your first Viking session](tutorials/first-viking-session.md).
 
-Text version (40 s, captions in the picture, no sound): a whole RC1 section assembled by Nornir, then a zoom onto the
+Text version (40 s, captions in the picture, no sound): a whole RC1 {term}`section` assembled by Nornir, then a zoom onto the
 cell body of cell 410. Its traced outline steps through sections, then its dendrite is shown beside a rod bipolar cell
-it receives synapses from. The segmentation model proposes the outline of the cell body from one brush mark. Last, its
+it receives synapses from. The segmentation model ({term}`SAM2`) proposes the outline of the cell body from one brush mark. Last, its
 partner cells are grouped by class (rod bipolar, AII amacrine, ON and OFF cone bipolar, other amacrine) with their
-synapse and gap junction counts.
+{term}`synapse` and {term}`gap junction` counts.
 
 ## Data and papers
 
-- **RC1**, rabbit retina, {term}`serial-section TEM` with computational molecular phenotyping ({term}`CMP`), is open
+- **{term}`RC1`**, rabbit retina, {term}`serial-section TEM` with computational molecular phenotyping ({term}`CMP`), is open
   to anyone in Viking.
   [Example volumes](reference/example-volumes.md) lists the volumes the documentation uses.
 - Anderson JR et al. (2009) A computational framework for ultrastructural mapping of neural circuitry.

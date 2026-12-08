@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21"
   - "James Anderson, review answer 2026-12-07 (boundary markers: points triangulated into a 3D mesh, depth from the distance between the two meshes; known only by StructureTypeID; one project's types are examples only)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (Annotate IPL-INL Boundary TypeID 224 and Annotate IPL-GCL Boundary TypeID 235, AnnotationType Circle; keys Ctrl+I and Ctrl+Shift+I)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/PlaceStructureCommand.cs (a circle starts at the pointer, ResizeCircleCommand sizes it, LinkStructureToParentCommand is queued only when the type has a parent type)"
@@ -105,7 +106,7 @@ section 18, far from the sections where that border lies.
    prints, for each border, the markers it used and the markers it **left out**, with their structure and location
    IDs, and the **leave-one-out error**: how far, along Z, each marker lies from the surface the others make. On RC1
    that error is under 1 µm, a few per cent of the IPL's thickness.
-3. Open each left-out marker in Viking: **F12** (**Annotation → Goto Location**), its location ID
+3. Open each left-out marker in Viking: **F12** (**Annotation → Go to Location ID**), its location ID
    ([Find a cell](find-a-cell.md)). Move it onto the border, or delete it (right double-click, **Delete**) if it is on
    the wrong section or outside the tissue.
 

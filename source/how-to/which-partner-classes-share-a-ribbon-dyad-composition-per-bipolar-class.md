@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21"
   - connectomes-docs:media/scripts/dyad_composition.py (this page's script)
   - "connectomes-docs:media/scripts/ribbon_partners.py (release_sites: halves linked to the same postsynaptic half merged; per_cell: Linked %)"
   - "connectomes-docs:media/scripts/connectivity_matrix.py (matrix_links: linked contacts, oriented pre to post, cell-to-itself links left out)"
@@ -170,7 +171,7 @@ What to do next, in order:
 
 1. Pick the cells with the most dyads that have an unlabelled partner (`unlabelled partner` in
    `rc1_<label>_dyad_cells.csv`) and open their sites in Viking from `rc1_<label>_dyad_sites.csv`: `Site` and
-   `RibbonIDs` are structure IDs, which **Goto Structure** (F11) accepts like a cell number ([Find a cell](find-a-cell.md)).
+   `RibbonIDs` are structure IDs, which **Go to Structure ID** (F11) accepts like a cell number ([Find a cell](find-a-cell.md)).
 2. Trace and label the unlabelled partners of those sites
    ([Match an unlabelled cell to a class](match-an-unlabelled-cell-to-a-class.md),
    [Start a partner cell from an unlinked synapse half](start-a-partner-cell-from-an-unlinked-synapse-half.md)).

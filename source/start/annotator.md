@@ -4,7 +4,7 @@ page-kind: landing
 
 # Start here: annotator
 
-Start here if you trace cells, synapses and gap junctions in Viking, or are learning to. The sections below follow the
+Start here if you trace cells, {term}`synapses <synapse>` and {term}`gap junctions <gap junction>` in Viking, or are learning to. The sections below follow the
 order you meet the work; an unfamiliar word ({term}`structure`, {term}`location`, {term}`location link`) is in the
 [Glossary](../reference/glossary.md).
 
@@ -12,9 +12,9 @@ order you meet the work; an unfamiliar word ({term}`structure`, {term}`location`
 
 1. [Install Viking](../how-to/install-viking.md)
 2. [Your first Viking session: cell 180 in RC1](../tutorials/first-viking-session.md): no account needed
-3. [Connect to a volume and log in](../how-to/connect-to-a-volume.md)
-4. [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md)
-5. [Check your own cell before you tag it Done](../how-to/check-your-own-cell-before-you-tag-it-done.md)
+3. [Connect to a volume and log in](../how-to/connect-to-a-volume.md): a {term}`volume` is the whole imaged piece of tissue.
+4. [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): outline each {term}`structure` section by section and link its contacts.
+5. [Check your own cell before you tag it Done](../how-to/check-your-own-cell-before-you-tag-it-done.md): the checks before you set the Done {term}`tag`.
 
 ## Get set up
 
@@ -29,18 +29,18 @@ order you meet the work; an unfamiliar word ({term}`structure`, {term}`location`
 
 - [From tissue to circuit](../explanation/tissue-to-circuit.md): what you trace and why
 - [Viking: how annotators trace circuits](../explanation/viking.md): the ideas behind the tool
-- [Read a volume's structure types before you start](../how-to/read-a-volumes-structure-types-before-you-start.md)
+- [Read a volume's structure types before you start](../how-to/read-a-volumes-structure-types-before-you-start.md): each volume defines its own kinds of {term}`structure <structure type>`.
 
 ## Find your way around a volume
 
 - [Find a cell by its number](../how-to/find-a-cell.md)
 - [Share a location in a volume](../how-to/share-a-location.md)
-- [Bookmarks and measuring](../how-to/bookmarks-and-measuring.md)
+- [Bookmarks and measuring](../how-to/bookmarks-and-measuring.md): save a spot as a {term}`bookmark`; measure distances.
 - [Change channels and contrast while tracing](../how-to/change-channels-and-contrast-while-tracing.md)
 - [View the molecular channels of RC1](../how-to/view-molecular-channels.md)
 - [Hide and show structure types](../how-to/hide-and-show-structure-types.md)
 - [Make one section look different](../how-to/make-one-section-look-different.md)
-- [Choose the volume transform](../how-to/choose-the-volume-transform.md)
+- [Choose the volume transform](../how-to/choose-the-volume-transform.md): which alignment ({term}`slice-to-volume transform`) places the sections.
 - [Make figures from a volume](../how-to/capture-images-and-frames.md)
 - [Example volumes](../reference/example-volumes.md)
 
@@ -48,8 +48,8 @@ order you meet the work; an unfamiliar word ({term}`structure`, {term}`location`
 
 ### Draw outlines and markers
 
-- [Draw and correct cell outlines with Pen Mode](../how-to/draw-outlines-pen-and-segmentation.md)
-- [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md)
+- [Draw and correct cell outlines with Pen Mode](../how-to/draw-outlines-pen-and-segmentation.md): {term}`Pen Mode` strokes round a profile.
+- [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md): a {term}`proposal` is the outline the model suggests.
 - [How automatic segmentation works](../explanation/automatic-segmentation.md)
 - [Reshape an outline with the mouse: points, holes and moving it](../how-to/reshape-an-outline-with-the-mouse-points-holes-and-moving-it.md)
 - [Convert a location's shape (circle, outline, line) and what it keeps](../how-to/convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md)
@@ -60,8 +60,8 @@ order you meet the work; an unfamiliar word ({term}`structure`, {term}`location`
 
 ### Follow a process through the sections
 
-- [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md)
-- [Trace a varicosity and a rapidly narrowing process](../how-to/trace-a-varicosity-and-a-rapidly-narrowing-process.md)
+- [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md): {term}`branch point` and {term}`tangential process`.
+- [Trace a varicosity and a rapidly narrowing process](../how-to/trace-a-varicosity-and-a-rapidly-narrowing-process.md): a {term}`varicosity` is a swelling along a process.
 - [Trace a wide-field process across many sections efficiently](../how-to/trace-a-wide-field-process-across-many-sections-efficiently.md)
 - [Trace a process through a bundle of same-size neighbours](../how-to/trace-a-process-through-a-bundle-of-same-size-neighbours.md)
 - [Tell a crossing or touching process from a branch](../how-to/tell-a-crossing-or-touching-process-from-a-branch.md)
@@ -102,7 +102,7 @@ order you meet the work; an unfamiliar word ({term}`structure`, {term}`location`
 
 - [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md)
 - [Reshape a synapse line: points and width](../how-to/reshape-a-synapse-line-points-and-width.md)
-- [Trace a dyad or triad](../how-to/trace-a-dyad-or-triad.md)
+- [Trace a dyad or triad](../how-to/trace-a-dyad-or-triad.md): one ribbon facing two or three partners ({term}`dyad`).
 - [Tell a ribbon synapse from a ribbon cut obliquely across sections](../how-to/tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.md)
 - [Mark ribbon material that is not a synapse](../how-to/mark-ribbon-clusters-and-loops.md)
 - [Choose the type of a synapse without a ribbon](../how-to/choose-the-type-of-a-synapse-without-a-ribbon.md)
@@ -128,11 +128,11 @@ order you meet the work; an unfamiliar word ({term}`structure`, {term}`location`
 
 ### Damaged sections
 
-- [Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md)
+- [Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md): torn sections, {term}`folds <fold>`, {term}`knife marks <knife mark>` and {term}`chatter`.
 - [Trace a cell across a torn section](../how-to/trace-a-cell-across-a-torn-section.md)
 - [Trace a cell across a fold](../how-to/trace-a-cell-across-a-fold.md)
 - [Tell a fold's crease from a membrane](../how-to/tell-a-folds-crease-from-a-membrane.md)
-- [Trace a cell across a tile seam](../how-to/trace-a-cell-across-a-tile-seam.md)
+- [Trace a cell across a tile seam](../how-to/trace-a-cell-across-a-tile-seam.md): where two {term}`tiles <tile>` meet.
 - [Tell a knife mark or chatter from a membrane](../how-to/tell-a-knife-mark-or-chatter-from-a-membrane.md)
 - [Find cells whose tracing stops at a hole of missing tiles](../how-to/find-cells-whose-tracing-stops-at-a-hole-of-missing-tiles.md)
 - [Find synapses that sit over a hole of missing tiles](../how-to/find-synapses-that-sit-over-a-hole-of-missing-tiles.md)
@@ -140,7 +140,7 @@ order you meet the work; an unfamiliar word ({term}`structure`, {term}`location`
 
 ### Misaligned sections, stale tiles and missing annotations
 
-- [Check a registration with the mesh views](../how-to/check-a-registration-with-the-mesh-views.md)
+- [Check a registration with the mesh views](../how-to/check-a-registration-with-the-mesh-views.md): {term}`registration` is how each section is aligned to its neighbour.
 - [Section corrections for annotators](../explanation/section-corrections-for-annotators.md): the **Corrections:** item in the status bar
 - [Report a bad section or registration from Viking](../how-to/report-a-bad-section.md)
 - [Find why annotations load slowly or are missing in Viking](../how-to/find-why-annotations-load-slowly-or-are-missing-in-viking.md)
@@ -152,20 +152,20 @@ order you meet the work; an unfamiliar word ({term}`structure`, {term}`location`
 
 - [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md)
 - [Check your cells after a section was rebuilt or remapped](../how-to/check-your-cells-after-a-section-was-rebuilt-or-remapped.md)
-- [Check a cell's links after its section's mosaic was replaced](../how-to/check-a-cells-links-after-its-sections-mosaic-was-replaced.md)
+- [Check a cell's links after its section's mosaic was replaced](../how-to/check-a-cells-links-after-its-sections-mosaic-was-replaced.md): a {term}`mosaic` is one section's tiles joined into one image.
 - [Recover edits made while a section's mosaic was being replaced](../how-to/recover-edits-made-while-a-sections-mosaic-was-being-replaced.md)
 
 ## Check and finish a cell in Viking
 
 ### Ends, labels and tags
 
-- [Mark the ends of a cell and find unfinished branches](../how-to/mark-the-ends-of-a-cell.md)
-- [Choose Off Edge or Untraceable at the end of a process](../how-to/choose-off-edge-or-untraceable.md)
+- [Mark the ends of a cell and find unfinished branches](../how-to/mark-the-ends-of-a-cell.md): place {term}`end marks <end mark>`.
+- [Choose Off Edge or Untraceable at the end of a process](../how-to/choose-off-edge-or-untraceable.md): {term}`Off Edge` and {term}`Untraceable`.
 - [Settle one cell's unmarked ends: cell 260 in RC1](../tutorials/settle-one-cells-unmarked-ends.md)
 - [Label, tag and add notes to a cell](../how-to/label-tag-and-note-a-structure.md)
 - [When to use Unknown Structure, the Questionable tag or a note, and how reviewers find them](../how-to/use-unknown-structure-the-questionable-tag-or-a-note.md)
 - [Record a cell's class when the soma is outside the volume or the class is uncertain](../how-to/record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md)
-- [List the structures of a type, or a cell's children](../how-to/list-structures-by-type.md)
+- [List the structures of a type, or a cell's children](../how-to/list-structures-by-type.md): a cell's {term}`child structures <child structure>` are its synapses and organelles.
 
 ### Fix mistakes and lost edits
 
@@ -185,7 +185,7 @@ These scripts read the annotation database and change nothing; each page says wh
 - [Review the cells you traced this week](../how-to/review-the-cells-you-traced-this-week.md)
 - [Find where a trace left its cell](../how-to/find-where-a-trace-left-its-cell.md)
 - [Find and fix a link to a location far away](../how-to/find-and-fix-a-link-to-a-location-far-away.md)
-- [Find unlinked location islands inside a cell](../how-to/find-unlinked-location-islands-inside-a-cell.md)
+- [Find unlinked location islands inside a cell](../how-to/find-unlinked-location-islands-inside-a-cell.md): an {term}`island` is a location no link joins to the rest.
 - [Link the pieces a merge left apart](../how-to/link-the-pieces-a-merge-left-apart.md)
 - [Find gaps inside a structure's run of sections](../how-to/find-gaps-inside-a-structures-run-of-sections.md)
 - [Find circles larger than their membrane](../how-to/find-circles-larger-than-their-membrane.md)
@@ -199,7 +199,7 @@ These scripts read the annotation database and change nothing; each page says wh
 - [Find synapse halves whose link points the wrong way](../how-to/find-synapse-halves-whose-link-points-the-wrong-way.md)
 - [Find synapse halves linked to their own cell](../how-to/find-synapse-halves-linked-to-their-own-cell.md)
 - [Find and clean up duplicate synapse halves](../how-to/find-and-clean-up-duplicate-synapse-halves.md)
-- [Find fragments that carry both halves of one synapse](../how-to/find-fragments-that-carry-both-halves-of-one-synapse.md)
+- [Find fragments that carry both halves of one synapse](../how-to/find-fragments-that-carry-both-halves-of-one-synapse.md): a {term}`fragment` is a piece of a cell not yet joined to it.
 - [Find child structures on the wrong cell](../how-to/find-child-structures-on-the-wrong-cell.md)
 - [Find synapse halves that sit outside their cell's sections](../how-to/find-synapse-halves-that-sit-outside-their-cells-sections.md)
 - [Check that a cell's synapses and gap junctions lie on its traced cable](../how-to/check-that-a-cells-synapses-and-gap-junctions-lie-on-its-cable.md)
@@ -243,7 +243,7 @@ These scripts read the annotation database and change nothing; each page says wh
 ### Settle doubtful marks across a volume
 
 - [Settle a volume's Unknown structures](../how-to/settle-a-volumes-unknown-structures.md)
-- [Settle a volume's Questionable locations](../how-to/settle-a-volumes-questionable-locations.md)
+- [Settle a volume's Questionable locations](../how-to/settle-a-volumes-questionable-locations.md): {term}`Questionable` marks a best guess.
 - [Settle a doubtful cell and relabel it](../how-to/settle-a-doubtful-cell-and-relabel-it.md)
 - [Settle one-way links between same-type halves](../how-to/settle-one-way-links-between-same-type-halves.md)
 - [Find cells whose end marks contradict children beyond them](../how-to/find-cells-whose-end-marks-contradict-children-beyond-them.md)

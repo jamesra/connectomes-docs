@@ -43,8 +43,8 @@ back in step 4 catches it.
 2. **Certificate.** The proxy passes TLS through, so the model server presents the certificate itself. The name has
    two labels, so it needs `*.segmentation.<domain>` (or the name itself) on the certificate;
    `*.<domain>` does not cover it.
-3. **Firewall.** The compute host accepts the model's port (from 40445 up, one per model; a removed row's port is
-   never given out again) from the web host only.
+3. **Firewall.** Ask the deploy maintainers for the firewall request for this host
+   ([Ports and remote access](../reference/ports-and-remote-access.md)); it covers the model's port.
 
 ## On the compute host
 

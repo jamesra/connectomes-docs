@@ -19,9 +19,9 @@ Install the Viking client on a Windows PC, so you can view and trace a {term}`vo
 ## What you need
 
 - 64-bit Windows 10 (version 1903 or later) or Windows 11.
-- A graphics card with DirectX 11. Built-in Intel graphics work.
+- A graphics card with DirectX 11 (a standard Windows graphics feature). Built-in Intel graphics work.
 - A network connection that can reach the volume's servers over HTTPS (port 443): Viking reads images and
-  annotations from them. A network that blocks them is a common cause of install and first-start errors.
+  {term}`annotations <annotation>` from them. A network that blocks them is a common cause of install and first-start errors.
 - An internet connection: Viking streams the images from the server as you move.
 
 ## Install
@@ -54,7 +54,7 @@ The version you run is in the Viking window title.
 
 | Channel | Version | Date |
 |---|---|---|
-| Viking (signed release) | 1.2.158 | 2026-12-07 |
+| Viking (signed release, from a verified publisher) | 1.2.158 | 2026-12-07 |
 | Viking Test (unsigned) | 1.2.157 | 2026-12-07 |
 
 A version's changes reach Viking Test first and the signed Viking at a later release. What each version changed is in

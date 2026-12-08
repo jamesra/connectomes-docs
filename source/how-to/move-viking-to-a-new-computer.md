@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/LocalBookmarks/FolderTreeControl.cs at 1a5191e21"
   - "Viking-Net4.8:Clients/Viking/Viking/Services/SettingsManager.cs (settings upgraded and saved at every first start of a version)"
   - "Viking-Net4.8:Clients/Viking/Viking/Properties/Settings.Extensions.cs (UpgradeRequired; segmentation service list)"
   - "Viking-Net4.8:Clients/Viking/NGVV/Properties/Settings.Designer.cs, Clients/Viking/WebAnnotation/Properties/Settings.Designer.cs, Clients/Viking/MeasurementExtension/Properties/Settings.Designer.cs, Clients/Viking.UI.WPF/Properties/Settings.Designer.cs (the settings classes kept in user.config)"
@@ -60,7 +61,7 @@ On the new computer:
 
 Import replaces the new computer's bookmarks of the same volume; it does not merge them. If the new computer has
 bookmarks you want to keep, export them first (**Export → XML...** on the top folder) and bring them back with
-**Import into folder...** afterwards ([Share a location](share-a-location.md)). Files the `.zip` does not hold are kept.
+**Import Bookmark File into This Folder...** afterwards ([Share a location](share-a-location.md)). Files the `.zip` does not hold are kept.
 
 If the file is not a Viking settings export, or a newer Viking made it, Viking shows
 `Viking could not import the settings from <file>: <reason>`. The message says whether anything changed: either

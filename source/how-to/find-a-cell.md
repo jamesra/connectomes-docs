@@ -1,6 +1,8 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21"
+  - "viking-net48:Clients/Viking/Viking.UI.WPF/Forms/FindStructureNumberForm.xaml at 1a5191e21"
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/StructureLocations/StructureGoTo.cs
@@ -20,7 +22,7 @@ volume. Open the right volume first ([Connect to a volume](connect-to-a-volume.m
 1. Click once on the section near where you want to look. Viking goes to the structure's location nearest the last
    place you clicked, counting the distance across sections too. The **Enter Structure ID** box says so: "Goes to the
    structure's location nearest the point you last clicked on this section."
-2. Press **F11**, or choose **Annotation → Goto Structure**. The **Enter Structure ID** box opens at the top right of
+2. Press **F11**, or choose **Annotation → Go to Structure ID**. The **Enter Structure ID** box opens at the top right of
    the viewer.
 3. Type the structure number, for example `180`. **Go** and **OK** become available once Viking finds that number in
    the volume.
@@ -45,7 +47,7 @@ right to its neighbour, cell 179.
 
 ## Go to a location
 
-1. Press **F12**, or choose **Annotation → Goto Location**. The **Enter Location ID** box opens.
+1. Press **F12**, or choose **Annotation → Go to Location ID**. The **Enter Location ID** box opens.
 2. Type the location number and press Enter or click **Go** (the box stays open for the next number). Click **OK** to
    jump and close the box. Viking opens that location's section and centres on it.
 

@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/NGVV/UI/Forms/GoToLocationForm.Designer.cs at 1a5191e21"
   - "James Anderson, 2026-12-07 (annotation pages explain general concepts; a project's cells and types appear only as examples)"
   - "connectomes-docs:media/scripts/knife_mark_figures.py (the figure: RC1 sections 103 to 105 at volume X 96300 Y 52800, views fitted from OData circles, Viking's Auto contrast)"
   - "RC1 public tiles, read 2026-12-07 (whole-section overviews of sections 96 to 125 at downsample 64, mapped to volume space: straight pale marks on sections 103, 104, 107, 110 and 111; no chatter found)"
@@ -104,7 +105,7 @@ This mark is on section 104 only, so it is not a nick that stayed on the knife. 
 111 run the same way, nearly top to bottom in Viking's view, so on these sections that is the direction to expect.
 
 To see it in Viking, press **F12** and enter `1472593`: a location just right of the mark. Or press **Ctrl+G**,
-paste this position and click **Go!**:
+paste this position and click **Go**:
 
 ```text
 X: 96300.0	Y: 52800.0	Z: 104	DS: 8.00

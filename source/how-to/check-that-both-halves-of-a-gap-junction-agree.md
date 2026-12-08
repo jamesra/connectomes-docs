@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21"
   - connectomes-docs:media/scripts/gap_junction_halves.py
   - connectomes-docs:media/scripts/pre_post_lengths.py (COPY_TOLERANCE, iqr)
   - connectomes-docs:media/scripts/synapse_length_agreement.py (contact_lines)
@@ -143,8 +144,8 @@ print(sections[sections["ParentID"].isin([10473, 10445])][["ParentID", "Z", "Len
 ```
 
 Halves 10445 and 10473 are both on cell 476, on sections 265 to 267, with the same lengths: one annotator drew one
-and copied it. Filter `found` by `Cell` or `Label` for the cells you analyse. In Viking, press **F12** (**Goto
-Location**) and enter the `Location` number.
+and copied it. Filter `found` by `Cell` or `Label` for the cells you analyse. In Viking, press **F12** (**Go to
+Location ID**) and enter the `Location` number.
 
 ## Fix what you find
 

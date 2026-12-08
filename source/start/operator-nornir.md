@@ -4,7 +4,7 @@ page-kind: landing
 
 # Start here: build volumes with Nornir
 
-Start here if you turn microscope tiles into an aligned volume with Nornir. Running the servers that publish a volume
+Start here if you turn microscope {term}`tiles <tile>` into an aligned {term}`volume` with Nornir. Running the servers that publish a volume
 is on [Start here: run the servers](operator-servers.md). An unfamiliar word ({term}`mosaic`, {term}`StosMap`,
 {term}`center section`, {term}`VikingXML`) is in the [Glossary](../reference/glossary.md).
 
@@ -12,19 +12,19 @@ is on [Start here: run the servers](operator-servers.md). An unfamiliar word ({t
 
 In this order; the rest of the page is a catalogue to come back to.
 
-1. [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md): the pipeline from tiles
+1. [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md): the {term}`pipeline` from tiles
    to volume, and what each step does to the tissue images.
-2. [Run the build appliance](../how-to/run-the-build-appliance.md): build in the container.
+2. [Run the build appliance](../how-to/run-the-build-appliance.md): build in the {term}`build appliance` container.
 3. [Build a volume](../how-to/build-a-volume.md): run a build from tiles to volume.
 4. [Read a Nornir build log](../how-to/read-a-nornir-build-log.md): where the log files are, what the lines mean,
    and how to find a crash.
 5. [Check a finished volume before publishing it](../how-to/check-a-finished-volume-before-publishing-it.md): the
-   checks, in order, from the last TEMAlign to annotators opening it.
+   checks, in order, from the last {term}`TEMAlign` to annotators opening it.
 
 ## Set up and run a build
 
 - [Nornir](../explanation/nornir.md): what it is and which packages it has.
-- [Run the TEM scripts](../how-to/run-the-tem-scripts.md): {term}`TEMImport`, `TEMBuild` and `TEMAlign`, and what to do
+- [Run the TEM scripts](../how-to/run-the-tem-scripts.md): {term}`TEMImport`, {term}`TEMBuild` and `TEMAlign`, and what to do
   when one stops. The scripts are templates:
   [adapt a copy to your capture platform](../how-to/run-the-tem-scripts.md#tem-scripts-adapt).
 - [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): follow progress.
@@ -32,7 +32,7 @@ In this order; the rest of the page is a catalogue to come back to.
   lands, once you have one to look at.
 - [Disk space and run time for a volume](../reference/volume-disk-space-and-run-time.md): what a build needs.
 
-Checking registrations in Pyre or developing Nornir instead:
+Checking registrations in {term}`Pyre` or developing Nornir instead:
 [Get started with Nornir](../how-to/get-started-with-nornir.md) has the installs for those roles.
 
 ## Follow a build and recover from a stop
@@ -52,24 +52,24 @@ Checking registrations in Pyre or developing Nornir instead:
 ## Add sections and export images
 
 - [Add newly captured sections to a volume](../how-to/add-newly-captured-sections-to-a-volume.md): import, build
-  and register them, and find which sections moved.
+  and {term}`register <registration>` them, and find which sections moved.
 - [Rebuild one section after replacing its tiles](../how-to/rebuild-one-section-after-replacing-its-tiles.md): take
   a recaptured section into a built volume, re-measure its tile placement, and find which sections moved.
 - [Verify the raw capture against the imported tiles before archiving it](../how-to/verify-the-raw-capture-against-the-imported-tiles-before-archiving-it.md):
   tile counts per section, then an md5-checked archive copy.
 - [Build light-microscopy (CMP) channels and register them into a TEM volume](../how-to/build-cmp-channels-and-register-them-into-a-tem-volume.md):
-  import, mosaic, hand {term}`registration` in Pyre, volume transforms, overlay in Viking.
+  import, {term}`mosaic`, hand {term}`registration` in Pyre, volume {term}`transforms <transform>`, overlay in Viking.
 - [Export the registered sections as an image stack](../how-to/export-the-registered-sections-as-an-image-stack.md):
   aligned images finer than {term}`downsample` 32, for Fiji and figures.
 
 ## A new microscope or build host
 
 - [Import from DM4, MRC or a plain image folder](../how-to/import-from-dm4-mrc-or-a-plain-image-folder.md):
-  ImportMRC, ImportDM4 and ImportImages, what each does to the images, and the checks after import.
+  ImportMRC, ImportDM4 and ImportImages ({term}`MRC` stacks, DM4 files or plain images), what each does to the images, and the checks after import.
 - [Choose -CrushK and -CropTo for a new microscope](../how-to/choose-crushk-and-cropto-for-a-new-microscope.md):
-  measure the noise and frame border on one stack before the first import.
+  measure the noise ({term}`crushed` tiles are reduced to 8 bits) and the frame border on one stack before the first import.
 - [Choose -DefaultThreshold from the prune scores of crushed tiles](../how-to/choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.md):
-  measure one section's scores and set the cutoff before the first build.
+  measure one section's {term}`prune` scores and set the cutoff before the first build.
 - [Verify an MRC capture against its imported tiles before archiving it](../how-to/verify-an-mrc-capture-against-its-imported-tiles-before-archiving-it.md):
   frames, pixel size and crop from each stack's header, then an md5-checked archive copy.
 - [Keep import caches off an archived capture](../how-to/keep-import-caches-off-an-archived-capture.md):
@@ -81,16 +81,16 @@ Checking registrations in Pyre or developing Nornir instead:
 
 ## When a section's tiles look wrong
 
-- [Read the mosaic report and decide what to fix](../how-to/read-the-mosaic-report.md): the report that rates how
+- [Read the mosaic report and decide what to fix](../how-to/read-the-mosaic-report.md): the {term}`mosaic report`, which rates how
   well each section's tiles joined.
 - [Compare two builds of one section side by side](../how-to/compare-two-builds-of-one-section-side-by-side.md):
   one frame, how far each tile moved, a diff image of the seams.
 - [Read the Translate report's needs-review split and act on it](../how-to/read-the-translate-reports-needs-review-split-and-act-on-it.md):
-  what each review reason means, misplaced block or not, and the fix.
+  what each review reason in the {term}`Translate report` means, misplaced block or not, and the fix.
 - [Fix a section's tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md): when
   the Translate report shows tiles placed wrongly.
 - [Read and tune Grid refine results](../how-to/read-and-tune-grid-refine-results.md):
-  read the refine log line, check seams, try settings in a trial mosaic.
+  {term}`Grid <grid>` refine corrects local distortion; read its log line, check seams, try settings in a trial mosaic.
 - [Change the contrast or prune cutoff for a few sections](../how-to/change-contrast-or-prune-cutoff.md): redo
   the brightness range or the tile pruning for the sections that need it.
 - [Check tile brightness gains after import](../how-to/check-tile-brightness-gains-after-import.md):
@@ -98,16 +98,16 @@ Checking registrations in Pyre or developing Nornir instead:
 - [Compute code histograms for older crushed volumes](../how-to/compute-code-histograms-for-older-crushed-volumes.md):
   add the histogram and display range to volumes imported before Nornir kept them.
 - [Repair a missing or damaged pyramid tile](../how-to/repair-a-missing-or-damaged-pyramid-tile.md): find a short or
-  unreadable tile pyramid level and rebuild it.
+  unreadable {term}`tile pyramid` level and rebuild it.
 
 ## When a whole section is damaged or missing
 
-- [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md): keep bad sections out of
+- [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md): keep each {term}`damaged section` out of
   the chain.
 - [Find damaged sections from the difference-image means](../how-to/find-damaged-sections-from-the-difference-image-means.md):
   rank every pair before marking.
 - [Choose a registration layout for a series with many damaged sections](../how-to/choose-a-registration-layout-for-a-series-with-many-damaged-sections.md):
-  make leaf sections, -NumAdjacentSections 2 or StosMap edits, and the checks after each.
+  make {term}`leaf sections <leaf section>`, -NumAdjacentSections 2 or StosMap edits, and the checks after each.
 - [Replace a section's mosaic on an annotated volume](../how-to/replace-a-section-mosaic.md): move annotations
   with a new mosaic.
 
@@ -138,16 +138,16 @@ Checking registrations in Pyre or developing Nornir instead:
 - [Find bad section pairs](../how-to/find-bad-section-pairs.md): scores, overlays and the {term}`volume report`.
 - [Score every pair with ScoreStosGroupQuality](../how-to/score-every-pair-with-scorestosgroupquality.md): rank the pairs
   of a group by {term}`ZNCC`, and read the scores.
-- [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md): see where a pair bends
+- [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md): see where a pair's {term}`warp metric` bends
   the tissue.
 - [Find and fix a gap in the registration chain](../how-to/find-and-fix-a-gap-in-the-registration-chain.md): two roots
   in the SliceToVolume map, and the repair.
 - [Check a volume's registration chain for skipped sections](../how-to/check-a-volumes-registration-chain-for-skipped-sections.md):
-  controls, sections registered past a neighbour, missing sections; read-only, works on a published volume.
+  {term}`control sections <control section>`, sections registered past a neighbour, missing sections; read-only, works on a published volume.
 - [Compare two builds of a whole volume](../how-to/compare-two-builds-of-a-whole-volume.md):
   how far each section moved between two builds, before you publish the new one.
 - [Find the sections a failed brute-force registration skipped, and decide: re-register or make a leaf section](../how-to/find-the-sections-a-failed-brute-force-registration-skipped.md):
-  read the log and list them.
+  read the {term}`brute-force registration` log and list them.
 - [Fix sections with the wrong pixel size with -PixelSpacingOverrides](../how-to/fix-sections-with-the-wrong-pixel-size.md): when the capture
   recorded the wrong size and brute force cannot find the scale.
 - [Run brute-force registration on GPU workers](../how-to/run-brute-force-registration-on-gpu-workers.md): set
@@ -161,7 +161,7 @@ Checking registrations in Pyre or developing Nornir instead:
   pairs and note the ones to fix.
 - [Score a hand fix against the automatic pair](../how-to/score-a-hand-fix-against-the-automatic-pair.md): decide
   which registration the volume keeps.
-- [Protect a slice-to-slice pair](../how-to/protect-a-slice-to-slice-pair.md): keep a good pair through later
+- [Protect a slice-to-slice pair](../how-to/protect-a-slice-to-slice-pair.md): keep a good pair's {term}`slice-to-slice transform` through later
   TEMAlign runs.
 - [Edit a StosMap](../how-to/edit-a-stosmap.md): change which neighbour a section registers to, and which runs keep
   the edit.
@@ -193,14 +193,14 @@ Checking registrations in Pyre or developing Nornir instead:
 - [Rebuild SliceToVolume1 on an annotated volume](../how-to/rebuild-slicetovolume1-on-an-annotated-volume.md):
   registration, correction set, positions, check, in that order.
 - [Refresh volume positions headless with VikingAU](../how-to/refresh-volume-positions-headless-with-vikingau.md):
-  the same refresh from the command line, with the frame check as the test.
+  the same refresh from the command line with {term}`VikingAU`, with the frame check as the test.
 - [Roll back a SliceToVolume1 rebuild after positions were refreshed](../how-to/roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md):
   restore, clear cached transforms, refresh, check.
 - [Empty the section-correction service's transform cache and force a rebuild](../how-to/empty-the-section-correction-services-transform-cache.md):
-  after older .stos files were restored.
+  after older {term}`.stos` files were restored.
 - [Check that a restored registration reached the server](../how-to/check-that-a-restored-registration-reached-the-server.md):
   what Viking, VikingAU and the correction service will load.
-- [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md): drop a stale set
+- [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md): drop a stale {term}`correction set`
   such as RC1's grid16.
 - [Check that annotators' Viking caches match the server after a registration change](../how-to/check-annotators-viking-caches-after-a-registration-change.md):
   what each annotator does.
@@ -225,7 +225,7 @@ Checking registrations in Pyre or developing Nornir instead:
   Identity Registration, correction set, volume positions and export, in order.
 - [Rename sections and volumes in the VikingXML](../how-to/rename-sections-and-volumes-in-the-vikingxml.md): the
   names Viking shows, kept by later exports.
-- [Repair a volume's VolumeData.xml](../how-to/repair-a-volumes-volumedata-xml.md): RepairXML, RecoverLinks, Cleanup,
+- [Repair a volume's VolumeData.xml](../how-to/repair-a-volumes-volumedata-xml.md): repair the {term}`VolumeData.xml` file with RepairXML, RecoverLinks, Cleanup,
   RenameFilter.
 - [Adopt an old Viking-layout volume into Nornir](../how-to/adopt-an-old-viking-volume.md): bring a volume made before Nornir's
   VolumeData.xml under Nornir.
@@ -236,7 +236,7 @@ Checking registrations in Pyre or developing Nornir instead:
 - [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md): a new image address, and
   Identity's mirrors.
 - [Change a NAS address or SMB encryption on a build host](../how-to/change-a-nas-address-or-smb-encryption.md): when
-  the network share a build host reads from moves or changes its encryption.
+  the network share ({term}`NAS`) a build host reads from moves or changes its encryption.
 - [Publish a volume folder to the web server](../how-to/publish-a-volume-folder-to-the-web-server.md): copy with times
   kept, then check what is served.
 - [Serve a volume over HTTPS with the headers Viking and the segmentation server need](../how-to/serve-a-volume-over-https-for-viking-and-the-segmentation-server.md):

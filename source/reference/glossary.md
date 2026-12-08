@@ -287,7 +287,7 @@ mask
   `Assemble` writes it into a `Mask` filter beside each assembled image, and every slice-to-slice registration uses
   it so empty borders do not count.
 
-  Also called: tissue mask, foreground mask, valid-data mask.
+  Also called: foreground mask, valid-data mask.
 
 mosaic
   All tiles of one section plus the transform that places each tile, stored as a `.mosaic` file. The assembled image
@@ -524,8 +524,8 @@ gap junction
 
   Also called: electrical synapse.
 
-Goto Location
-  The **Annotation > Goto Location** command (**F12**). A box takes a location's ID number and jumps there; IDs are
+Go to Location ID
+  The **Annotation > Go to Location ID** command (**F12**). A box takes a location's ID number and jumps there; IDs are
   numbered per volume. See [Share a location](../how-to/share-a-location.md).
 
 island
@@ -788,6 +788,17 @@ SWC
   A plain-text file format for neuron skeletons: one row per point with its number, type, x, y, z, radius and parent
   row. NEURON, navis and Vaa3D read it. See [Get a cell's skeleton in Python](../how-to/get-a-cell-skeleton.md) and the
   [SWC specification](https://swc-specification.readthedocs.io/).
+
+GraphML
+  An XML file format for a graph: its nodes (here cells) and edges (here connections between them), each with
+  attributes. The Network export writes it as a `.graphml` file. See
+  [Network export fields](../reference/network-export-fields.md#graphml) and the
+  [GraphML specification](http://graphml.graphdrawing.org/).
+
+NetworkX
+  A Python library for building, reading and analysing graphs. It reads the Network export's {term}`GraphML` file.
+  See [Analyse cell 180's connections in Python](../tutorials/analyze-a-cell-network.md) and the
+  [NetworkX documentation](https://networkx.org/).
 
 tag
   A name and an optional value attached to a {term}`structure` or a {term}`location`, drawn as `Name: Value` (for
@@ -1437,6 +1448,12 @@ OFF cone bipolar cell
   [Recognise and trace a bipolar cell to its axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md).
 
   Also called: CBC. In RC1, for example, ON labels begin `CBb` and OFF labels `CBa`.
+
+CBb6
+  The RC1 label for one class of {term}`ON cone bipolar cell` in rabbit retina (`CBb` marks an ON class). It is a
+  class name used in annotation {term}`labels <label>`, for example on cell 180 in the tutorials. The ON cone bipolar
+  classes of RC1 and their gap-junction coupling are analysed in Sigulinsky et al. (2020) *J Neurosci* 40(23): 4483-4511,
+  [doi:10.1523/JNEUROSCI.1810-19.2020](https://doi.org/10.1523/JNEUROSCI.1810-19.2020) (PMID 32332119).
 
 dense-core vesicle
   A vesicle with a dark, solid core, larger than the clear synaptic vesicles, that carries peptides or other
