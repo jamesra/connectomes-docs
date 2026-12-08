@@ -42,6 +42,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   move, add and remove points, cut or remove a hole, and move the whole outline, without redrawing it.
 - [Convert a location's shape](../how-to/convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md): circle,
   outline or line; what each command keeps (links, tags, position, size) and when to use it.
+- [Reshape a synapse line](../how-to/reshape-a-synapse-line-points-and-width.md): move, add and remove a line's
+  points, move, turn or resize it, change its width, redraw it with the pen, and what Ctrl+Z takes back.
 - [Mark organelles and markers](../how-to/mark-organelles-and-markers.md): multivesicular bodies, Golgi,
   mitochondria, cilia and varicosity markers.
 - [Judge a small structure](../how-to/judge-a-small-structure-zoom-contrast-and-adjacent-sections.md): zoom,

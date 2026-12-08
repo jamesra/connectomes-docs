@@ -102,7 +102,7 @@ Turn Pen Mode off (`*` on the keypad, or **Shift+8**). The control points are th
 | Remove a point | **Ctrl** + click on the point. A line keeps at least two. |
 | Move the whole line | **Shift** + drag one of its points. |
 | Draw it again | In Pen Mode, draw the new line along the membrane so that the stroke crosses or touches the old line, without closing a loop. Release, then click **Replace line**. The stroke replaces the whole line. |
-| Undo | **Ctrl+Z** undoes the last shape change. |
+| Undo | **Ctrl+Z** undoes a pen **Replace line**; a mouse edit of the line's points, width or position has no undo step ([Reshape a synapse line](reshape-a-synapse-line-points-and-width.md)). |
 
 A drag that starts on the line but off a point does not move it: it starts a link
 ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Annotate a synapse").

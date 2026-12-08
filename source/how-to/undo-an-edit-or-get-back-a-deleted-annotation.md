@@ -37,7 +37,7 @@ recorded edit, up to 50, in this Viking session.
 
 | Ctrl+Z reverts | Ctrl+Z does not revert |
 | --- | --- |
-| Pen and control-point edits of an outline or line, and retracing its boundary | Creating or deleting a location |
+| Pen and control-point edits of an outline, retracing its boundary, and redrawing a line with the pen (**Replace line**); mouse edits of a line's points, width or position have no undo step ([Reshape a synapse line](reshape-a-synapse-line-points-and-width.md)) | Creating or deleting a location |
 | Moving an outline | Creating or deleting a location link or structure link |
 | Moving or resizing a circle | **Flip Direction**, **Bidirectional** |
 | Converting a location's shape with a pen loop (**Convert <ID> to polygon**); other shape changes have no undo step ([Convert a location's shape](convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md)) | Creating or deleting a structure |
