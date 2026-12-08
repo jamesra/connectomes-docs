@@ -190,7 +190,7 @@ On RC1 they are stale at the moment ({ref}`RC1 volume positions <rc1-volume-posi
    [Find synapse halves whose link points the wrong way](find-synapse-halves-whose-link-points-the-wrong-way.md).
 
 After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you edited last in this session and keeps
+the location Viking continues from. **Backspace** returns to the location you placed last in this session and keeps
 it.
 
 ## Troubleshooting

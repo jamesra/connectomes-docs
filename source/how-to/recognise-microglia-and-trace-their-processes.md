@@ -158,7 +158,7 @@ If a neuron's trace ran into a microglial process, or a microglial cell's trace 
 
 To continue a process far away, you often jump with **F12** or **Ctrl+G**. After the jump, **Enter** places nothing
 until you place or drag a location: the jump clears the location Viking continues from. **Backspace** goes back to
-the location you edited last in this session and keeps it.
+the location you placed last in this session and keeps it.
 
 Distances along a microglial process, or from it to a synapse on another section, use volume positions; check they
 are current first

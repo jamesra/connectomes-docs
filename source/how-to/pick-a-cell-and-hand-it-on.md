@@ -97,7 +97,7 @@ Do this when you stop for more than a day, when you finish, or when someone else
 3. Right double-click any location, **Unmarked process terminals**: these are the ends they left open.
 4. Claim the cell (above). If their `In Progress` tag is still there, **F4** removes it; press **F4** again for yours.
 
-**Backspace** goes back to the location you last placed or changed in this session; with none, to the last one you
+**Backspace** goes back to the location you last placed in this session; with none, to the last one you
 modified on the server. Use it to find your own place again after looking around.
 
 ## Troubleshooting

@@ -190,7 +190,7 @@ link now joins two cells.
    Until someone traces it, the new cell is a fragment too.
 
 After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump
-clears the location Viking continues from. **Backspace** returns to the location you edited last and keeps it.
+clears the location Viking continues from. **Backspace** returns to the location you placed last and keeps it.
 
 ### The fragment is part of a traced cell
 

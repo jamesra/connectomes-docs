@@ -164,7 +164,7 @@ Keys you need while you fix:
 - **A half hidden under the cell's outline:** point at the outline and press **Del**. It hides for a while; nothing
   is deleted. **Insert** over the spot brings it back early.
 - After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump
-  clears the location Viking continues from. **Backspace** returns to the location you edited last in this session
+  clears the location Viking continues from. **Backspace** returns to the location you placed last in this session
   and keeps it. **Enter** after **Shift+Plus** makes one link across all ten sections.
 
 ## RC1 example

@@ -33,7 +33,7 @@ If you don't:
 
 - **Annotation → Open Last Modified Location** goes to the location with the newest change time among the locations
   whose **Last Editor** is you. **Backspace** does the same when you have placed or changed nothing yet in this
-  Viking session (after that, it goes to the location you edited last in the session).
+  Viking session (after that, it goes to the location you placed last in the session).
 - **Check the date before you trust it.** Right double-click the location, **Properties**, **Locations** tab: read
   **Modified (UTC)** on its row. If the date is not a day you traced, the jump was made by a position refresh (below),
   not by you.

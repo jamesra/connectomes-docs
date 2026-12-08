@@ -258,7 +258,7 @@ Take one cell at a time, so that you read its notes once.
 ## 3. Retype, delete or confirm
 
 After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you edited last.
+the location Viking continues from. **Backspace** returns to the location you placed last.
 
 **Retype.** Viking can't change a saved structure's type, so you place new halves of the right type on the same
 sections, link them, and delete the Unknown halves:

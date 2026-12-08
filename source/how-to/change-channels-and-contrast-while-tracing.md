@@ -49,13 +49,13 @@ the same brightness range, or sets it back to **Auto** when that range no longer
 
 ## Check a cell's molecular channel and come back
 
-1. Place or move a location of the cell you are tracing. **Backspace** returns to the location you edited last.
+1. Place a location of the cell you are tracing. **Backspace** returns to the location you placed last.
 2. Step to the nearest section that carries a channel (the table in
    [View the molecular channels](view-molecular-channels.md), "Which RC1 sections carry colour"), with **Ctrl+G** or
    **+** and **-**.
 3. Read the colour over the cell. To judge one molecule on its own, show that channel alone as in
    "Look at one channel on its own" in [View the molecular channels](view-molecular-channels.md).
-4. Press **Backspace** to return to the location you edited last. It stays the last edited location, so **Enter**
+4. Press **Backspace** to return to the location you placed last. It stays the location Viking continues from, so **Enter**
    carries on tracing from it.
 
 Write what you saw in the cell's notes or tags, so the next annotator doesn't repeat the check
@@ -67,5 +67,5 @@ Write what you saw in the cell's notes or tags, so the next annotator doesn't re
 |---|---|---|
 | **Ctrl+Shift+Plus** changes nothing | The section's image is not quantized, or a CMP channel is on screen | Choose **Section → Channel → TEM.Quantized**; on volumes without quantized images, the keys have no effect |
 | The image is too bright or dark after restarting Viking | A **Section → Contrast...** setting is saved for that section | Open **Section → Contrast...** and click **Auto** |
-| **Backspace** goes somewhere else | It returns to the location you edited last, not the one you looked at | Use **Ctrl+C** before you leave and **Ctrl+G** to come back ([Share a location](share-a-location.md)) |
+| **Backspace** goes somewhere else | It returns to the location you placed last, not the one you looked at | Use **Ctrl+C** before you leave and **Ctrl+G** to come back ([Share a location](share-a-location.md)) |
 | Other contrast problems | | [View the molecular channels](view-molecular-channels.md#molecular-channels-troubleshooting) |

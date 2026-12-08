@@ -138,7 +138,7 @@ If some circles reach the outside of the sheath, or a stretch follows the glial 
 
 A myelinated axon is long, so you often jump to a far location with **F12** or **Ctrl+G** to continue. After the
 jump, **Enter** places nothing until you place or drag a location: the jump clears the location Viking continues
-from. **Backspace** goes back to the location you edited last in this session and keeps it.
+from. **Backspace** goes back to the location you placed last in this session and keeps it.
 
 ## Troubleshooting
 

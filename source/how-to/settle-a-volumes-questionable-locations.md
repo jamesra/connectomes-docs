@@ -219,7 +219,7 @@ The list says where to look. The tissue decides. Take one cell at a time, so tha
 ## 3. Clear the tag or fix the annotation
 
 After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you edited last.
+the location Viking continues from. **Backspace** returns to the location you placed last.
 
 **Clear the tag.** Put the mouse on the location and press **Shift+Q**. The same key sets and clears the tag; the
 label under the structure loses its `Questionable` line. If your volume binds another key, see

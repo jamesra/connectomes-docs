@@ -328,6 +328,13 @@ def generate(root: Path, branch: str = "Net4.8") -> str:
                 if other.always and other.source != USER_SETTINGS and other.takes(b.key, b.modifiers):
                     conflicts.append(f"- {{kbd}}`{md_cell(b.chord())}` ({md_cell(b.description)}) never runs: "
                                      f"{md_cell(other.description)} takes it first.")
+    lines += ["", "## Where Enter and F3 continue from", "",
+              "Enter, F3 and a left click on empty tissue start a new location linked to the last location you placed, but",
+              "only while no command runs (and, for the click, Pen Mode is off) and that location is on another section. Only placing a location (a new",
+              "structure or a linked location) sets it; moving, reshaping, retyping and undoing never do. A jump clears it:",
+              "F11, F12, Ctrl+G and **Open Last Modified Location**. Backspace jumps back to it and keeps it, so Enter",
+              "still continues from it; with none placed in this session, Backspace goes to the last location you modified",
+              "on the server (and then Enter continues from nothing)."]
     lines += ["", "## Free keys", "",
               "Letters, digits and F1 to F12 that nothing binds while no command runs, so a new hotkey can use them.",
               "Keys used only inside a command are counted as free. Alt combinations and F10 are left out: Windows uses",

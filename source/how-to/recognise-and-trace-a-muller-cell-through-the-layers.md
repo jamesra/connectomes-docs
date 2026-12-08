@@ -178,7 +178,7 @@ cell they came from. Read the type's notes before you use it.
    ([Trace a cell wrapped by glia](trace-a-cell-wrapped-by-glia.md), step 4).
 
 After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you edited last in this session and keeps
+the location Viking continues from. **Backspace** returns to the location you placed last in this session and keeps
 it.
 
 ## Troubleshooting

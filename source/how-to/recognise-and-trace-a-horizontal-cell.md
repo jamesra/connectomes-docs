@@ -145,7 +145,7 @@ From the volume's type notes, or from whoever leads its annotation, find out:
 
 Horizontal cells are wide, so you often jump with **F12** or **Ctrl+G** to another part of the cell. After the jump,
 **Enter** places nothing until you place or drag a location: the jump clears the location Viking continues from.
-**Backspace** returns to the location you edited last in this session and keeps it.
+**Backspace** returns to the location you placed last in this session and keeps it.
 
 Dendritic field size and axon length span many sections and use volume positions; check they are current before you
 measure ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).

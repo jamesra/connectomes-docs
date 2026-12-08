@@ -132,7 +132,7 @@ Analyses then leave the cell out of size statistics and use it for the connectio
 - A location that must go: right double-click it and choose **Delete**. Viking does not link the locations on either
   side to each other; link them by hand.
 - After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump
-  clears the location Viking continues from. **Backspace** returns to the location you edited last and keeps it.
+  clears the location Viking continues from. **Backspace** returns to the location you placed last and keeps it.
 
 ## Troubleshooting
 

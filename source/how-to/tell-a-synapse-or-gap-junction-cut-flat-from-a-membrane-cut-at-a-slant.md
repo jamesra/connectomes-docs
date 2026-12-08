@@ -125,7 +125,7 @@ mistake in step 2, item 1. Those types and labels are RC1's, not a rule.
    deleted. **Insert** over the spot brings it back early.
 
 After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you edited last in this session and keeps
+the location Viking continues from. **Backspace** returns to the location you placed last in this session and keeps
 it.
 
 ## Troubleshooting

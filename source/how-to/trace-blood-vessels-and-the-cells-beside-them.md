@@ -145,7 +145,7 @@ If a neuron's trace ran into an endfoot or a pericyte process, or the vessel's t
 
 A vessel runs a long way, so you often jump to a far location with **F12** or **Ctrl+G** to continue. After the
 jump, **Enter** places nothing until you place or drag a location: the jump clears the location Viking continues
-from. **Backspace** goes back to the location you edited last in this session and keeps it.
+from. **Backspace** goes back to the location you placed last in this session and keeps it.
 
 ## Troubleshooting
 

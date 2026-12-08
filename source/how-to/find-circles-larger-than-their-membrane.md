@@ -222,7 +222,7 @@ left at the size of a larger location it continued.
 Resize or move a circle; don't delete it and place a new one. Deleting a location removes its links too, and Viking
 does not link its neighbours to each other, so the cell falls into pieces there. After the jump with **F12** (or
 **Ctrl+G**), **Enter** places nothing until you click a location: the jump clears the location Viking continues
-from. **Backspace**, which goes back to the location you edited last, keeps it.
+from. **Backspace**, which goes back to the location you placed last, keeps it.
 
 ## Limits
 

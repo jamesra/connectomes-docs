@@ -104,7 +104,7 @@ You have lost it when two or more profiles fit and the adjacent sections don't d
    is deleted; **Insert** over the spot brings it back sooner.
 
 After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump
-clears the location Viking continues from. **Backspace** returns to the location you edited last and keeps it, so
+clears the location Viking continues from. **Backspace** returns to the location you placed last and keeps it, so
 **Enter** carries on from there.
 
 ## Troubleshooting

@@ -297,7 +297,7 @@ and `lies on` use positions on one section, which are not affected.
 ## 3. Link or delete
 
 After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you edited last.
+the location Viking continues from. **Backspace** returns to the location you placed last.
 
 **Link it.** With Pen Mode off, drag from the island's link ring (between the centre and the edge of the circle) to
 the arrow of the cell's location on the section above or below, and release; over a valid target the line snaps and

@@ -150,7 +150,7 @@ each partner, and a {term}`structure link` from the ribbon to each. That is the 
 
 Terminals sit side by side, so you often jump with **F12** or **Ctrl+G** to the next one. After the jump, **Enter**
 places nothing until you place or drag a location: the jump clears the location Viking continues from. **Backspace**
-returns to the location you edited last in this session and keeps it.
+returns to the location you placed last in this session and keeps it.
 
 ## Troubleshooting
 

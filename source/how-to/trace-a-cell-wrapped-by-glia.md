@@ -98,7 +98,7 @@ If a few of the neuron's locations sit on the glial rim, or in a glial process b
    [Split or merge a cell](split-or-merge-a-cell.md)).
 
 After you jump to a location with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag one: the
-jump clears the location Viking continues from. **Backspace**, which goes back to the location you edited last,
+jump clears the location Viking continues from. **Backspace**, which goes back to the location you placed last,
 keeps it.
 
 ## Troubleshooting

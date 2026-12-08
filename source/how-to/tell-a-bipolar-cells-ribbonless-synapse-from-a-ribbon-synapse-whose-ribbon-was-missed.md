@@ -154,7 +154,7 @@ the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
    deleted. **Insert** over the spot brings it back early.
 
 After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you edited last in this session and keeps
+the location Viking continues from. **Backspace** returns to the location you placed last in this session and keeps
 it. **Enter** after **Shift+Plus** makes one link across all ten sections; step one section at a time while you place
 halves.
 

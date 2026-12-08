@@ -297,7 +297,7 @@ Open `fragment-pairs.csv` in a spreadsheet and go down the ranks. For each pair:
    checked.
 
 After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you edited last. When you link the two
+the location Viking continues from. **Backspace** returns to the location you placed last. When you link the two
 parts after a merge, don't press **Enter** after **Shift+Plus**: that makes one link across ten sections.
 
 Merging needs Review rights on the volume. Without them, do steps 1 to 5, write the request in the cell's notes,

@@ -101,7 +101,7 @@ sections 308 to 329; press **F12** (**Goto Location**) and enter `785546` to see
 ```
 
 After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you edited last in this session and keeps
+the location Viking continues from. **Backspace** returns to the location you placed last in this session and keeps
 it. A synapse half under the process's outline can be hard to click: **Del** over the outline hides it for a while
 and deletes nothing; **Insert** over the spot brings it back early.
 

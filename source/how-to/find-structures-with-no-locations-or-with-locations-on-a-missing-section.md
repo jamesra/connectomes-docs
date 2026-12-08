@@ -246,7 +246,7 @@ which structure to delete and why, and ask a reviewer
 ([Move or delete an annotation another annotator made](move-or-delete-an-annotation-another-annotator-made.md)).
 
 After the jump with **F12** or **Ctrl+G**, **Enter** places nothing until you click a location: the jump clears the
-location Viking continues from. **Backspace** returns to the location you edited last.
+location Viking continues from. **Backspace** returns to the location you placed last.
 
 ## 3. Check the volume
 

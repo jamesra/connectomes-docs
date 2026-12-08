@@ -131,7 +131,7 @@ early ([Hide and show structure types](hide-and-show-structure-types.md)).
 
 To come back to a soma far away, you may jump with **F12** or **Ctrl+G**. After the jump, **Enter** places nothing
 until you place or drag a location: the jump clears the location Viking continues from. **Backspace** returns to the
-location you edited last in this session and keeps it.
+location you placed last in this session and keeps it.
 
 Soma diameters within one section use that section's own positions and are sound. Heights and volumes across
 sections use volume positions; check they are current first

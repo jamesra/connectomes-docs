@@ -171,7 +171,7 @@ At each contact, decide first which side has the vesicles
 
 A wide-field cell takes many jumps with **F12** or **Ctrl+G**. After a jump, **Enter** places nothing until you place
 or drag a location: the jump clears the location Viking continues from. **Backspace** returns to the location you
-edited last in this session and keeps it.
+placed last in this session and keeps it.
 
 Field size, IPL depth and the distances between synapses use volume positions; check they are current before you
 measure ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).

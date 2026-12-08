@@ -266,7 +266,7 @@ off, and Viking makes it two-way by itself
 ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Annotate a gap junction").
 
 After the jump with **F12** or **Ctrl+G**, **Enter** places nothing until you click a location: the jump clears the
-location Viking continues from. **Backspace** returns to the location you edited last. To see the tissue under a line,
+location Viking continues from. **Backspace** returns to the location you placed last. To see the tissue under a line,
 point at it and press **Del**: that hides the annotation for a while and deletes nothing; **Insert** over the spot
 brings it back.
 
