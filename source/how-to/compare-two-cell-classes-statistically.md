@@ -85,8 +85,9 @@ Read the effect size and its interval first, the p-value last.
   cells give no clear evidence that the two classes' terminal fields differ in size, and the interval says how large
   a difference they cannot rule out.
 - **Cable**: CBb5 terminals carry more traced cable (Cliff's delta about 0.5, interval above 0), and the
-  uncorrected p-value is below 0.05; after the Holm correction for three measures it is not. Before reading biology
-  into it, ask whether one class was simply traced further: cable is the measure most exposed to tracing extent
+  uncorrected p-value is below 0.05; after the Holm correction for three measures it is not (0.053 on 2026-12-08,
+  just above the line, so read it as "unclear", not as "no difference"). Before reading biology into it, ask whether
+  one class was simply traced further: cable is the measure most exposed to tracing extent
   ([Compare the cells of one class](../tutorials/compare-cells-of-one-class.md) shows how to check).
 - **Branch points**: no clear difference.
 
@@ -105,7 +106,14 @@ The permutation test shuffles the class labels over the cells many times and ask
 difference in medians as large as the real one. It assumes only that, if the classes did not differ, any cell
 could have carried either label. It needs no normal distribution, which matters for the skewed, bounded measures
 morphology gives (counts, areas) and for the 10 to 30 cells a class usually has in one volume. The seed is fixed,
-so the same tables give the same numbers.
+so the same tables give the same numbers (the p-value counts the observed split as one of the relabellings, so it
+is never 0: Phipson and Smyth 2010).
+
+The test is of "the two classes have the same distribution", and it uses the difference in medians as the measure
+of how far apart they are. Two classes with the same median but a different spread can still give a small p-value,
+so look at the dot plot, not only at the p-value. The bootstrap intervals resample the cells you have; with fewer than
+about 15 cells per class they are rough. A cell that is not in the table (not traced, not labelled yet) is not in
+either.
 
 Cliff's delta is a rank-based effect size: 0.32 means that, over all pairs of one CBb5 and one CBb6 cell, the CBb5
 cell is the larger in 32 percentage points more pairs than it is the smaller (for example larger in 64 %, smaller
@@ -151,6 +159,11 @@ then compare a column such as `Ribbon Synapse /um`.
   p-values. Measures from one skeleton are correlated, so the correction is on the safe side.
 - **Small classes.** With fewer than about 8 cells per class the intervals are wide and the smallest possible
   p-value is large. Report the per-cell values and the interval, and say that the sample is small.
+- **Cells chosen by how well they were traced.** The rule in step 2 keeps cells with at least 100 µm of cable. If
+  one class was traced further, cable, branch points and field diameter rise with tracing, whatever the biology.
+  What a significant difference would mean for the circuit (a class that spreads wider, or a different number of
+  inputs) is a hypothesis to test with the synapses and partners of those cells, not something the size of a terminal
+  shows. A non-significant one cannot show the classes are the same.
 - **One volume.** Every cell comes from one piece of one retina. A difference between classes in RC1 is a
   difference in that tissue; it says nothing about variation between animals.
 
@@ -162,3 +175,15 @@ then compare a column such as `Ribbon Synapse /um`.
 | `KeyError: 'Cable_um'` with `--min-cable` | The table has no `Cable_um` column | Filter the table yourself and call `compare` (step 5) |
 | `KeyError: '<measure>'` | The column name is wrong | Use a column name exactly as in the CSV header |
 | `ModuleNotFoundError: No module named 'cable_distance'` | A shared script is not in the folder | Download all seven scripts into one folder (step 1) |
+
+## References
+
+- Permutation p-values and why they are never 0: Phipson B, Smyth GK (2010) *Stat Appl Genet Mol Biol* 9: Article 39,
+  PMID 21044043, [doi:10.2202/1544-6115.1585](https://doi.org/10.2202/1544-6115.1585).
+- Cliff's delta: Cliff N (1993) Dominance statistics: ordinal analyses to answer ordinal questions. *Psychol Bull*
+  114: 494-509, [doi:10.1037/0033-2909.114.3.494](https://doi.org/10.1037/0033-2909.114.3.494). Not in PubMed.
+- The bootstrap: Efron B (1979) *Ann Stat* 7: 1-26,
+  [doi:10.1214/aos/1176344552](https://doi.org/10.1214/aos/1176344552). Not in PubMed.
+- Holm's step-down correction, valid whatever the correlation between the measures: Holm S (1979) A simple
+  sequentially rejective multiple test procedure. *Scand J Stat* 6: 65-70 (no DOI;
+  [JSTOR 4615733](https://www.jstor.org/stable/4615733)). Not in PubMed.

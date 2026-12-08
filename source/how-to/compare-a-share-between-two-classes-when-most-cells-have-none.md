@@ -97,7 +97,7 @@ On 2026-12-07 (cells with 10 or more gap junction halves):
 | Cells with any | 12 of 15 (80 %) | 12 of 20 (60 %) | 20 points | 0.29 |
 | Median share among cells with any | 16.8 % | 12.4 % | 4.4 points (-3.6 to 10.2); Cliff's delta 0.19 (-0.30 to 0.65) | 0.27 |
 
-Neither test finds a difference: both classes form self gap junctions in most cells, and at similar rates when they
+Neither test finds a difference, and after the Holm adjustment for the two tests both p-values are 0.54: both classes form self gap junctions in most cells, and at similar rates when they
 do. With 12 cells with any per class, the second test can only find a large difference.
 
 ## 3. Check tracing extent before reading a difference
@@ -135,13 +135,19 @@ were traced. To test with extent held equal, compare cells only within bands of 
 1. **Say both parts.** For example: "80 % of `CBb4w` cells (12 of 15) and 60 % of `CBb5` cells (12 of 20) had a self
    gap junction (permutation p = 0.29); among those, the median share of gap junction halves was 16.8 % and 12.4 %
    (p = 0.27)".
-2. **No difference is not sameness.** With 15 and 20 cells, a 20-point difference in "has any" is within chance.
+2. **What the tests do and do not mean.** Test 1 is a permutation test on a 0/1 value per cell (a randomised
+   version of Fisher's exact test, which gives 0.28 on the same counts, 12 of 15 against 12 of 20); test 2 is the median test of
+   [Compare two cell classes statistically](compare-two-cell-classes-statistically.md), whose
+   [References](compare-two-cell-classes-statistically.md#references) name the permutation, bootstrap, Cliff's
+   delta and Holm methods. For the circuit, "more cells of one class have a self gap junction" is a statement about
+   annotation of that class, not yet about coupling: see point 3.
+3. **No difference is not sameness.** With 15 and 20 cells, a 20-point difference in "has any" is within chance.
    How many cells a given difference needs is on
    [Estimate how many cells you need to compare two classes](estimate-how-many-cells-you-need-to-compare-two-classes.md).
-3. **A self gap junction rate is a tracing check as much as biology.** Before reading a difference between two
+4. **A self gap junction rate is a tracing check as much as biology.** Before reading a difference between two
    classes as biology, audit a few cells of the higher one
    ([Use self gap junctions per class as a tracing-quality check](use-self-gap-junctions-per-class-as-a-tracing-quality-check.md)).
-4. **The labels are RC1's** ([Which labels to trust](../explanation/which-labels-to-trust.md)). These were the data
+5. **The labels are RC1's** ([Which labels to trust](../explanation/which-labels-to-trust.md)). These were the data
    on 2026-12-07; someone may have changed them since. The tests read no positions, so RC1's stale volume positions
    ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect them.
 

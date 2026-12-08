@@ -116,6 +116,11 @@ CBb6: 16 cells; pooled 31 %, mean of cells 28 %, median of cells 12 %; top quart
    volume, report the pooled share, with an interval from resampling cells. Whichever you report, a reader needs
    the gap to the other: give both when they differ by more than the interval.
 
+What this does not show: a linked share measures how thoroughly annotators linked a class's ribbon halves, not how
+many of the real synapses of that class have a partner. A low median means the typical cell is incompletely linked,
+and a high pooled share means the linked cells are the well-worked ones; neither is a connectivity rate of the
+circuit until the linking is complete.
+
 The same check applies to any share. For the self gap junction rate
 ([Use self gap junctions per class as a tracing-quality check](use-self-gap-junctions-per-class-as-a-tracing-quality-check.md)),
 RC1's `CBb4` has a pooled rate of 9.3 % and a median cell of 5.9 % on 2026-12-07: a few cells carry most of the self

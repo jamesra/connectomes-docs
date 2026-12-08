@@ -23,7 +23,7 @@ case its troubleshooting table ends with, a median of 0.
 
 | Your question | Report | With |
 | --- | --- | --- |
-| How common is it among the class's cells? | The share of cells with any | A 95 % interval from resampling cells, and the number of cells |
+| How common is it among the class's cells? | The share of cells with any | A 95 % Wilson interval for a proportion of cells, and the number of cells |
 | When a cell has it, how much? | The median share among the cells with any | Their number and quartiles |
 | One number to compare classes or volumes | The mean of the per-cell shares | A 95 % interval from resampling cells (bootstrap) |
 
@@ -60,7 +60,7 @@ Any table with one row per cell, a hit count and a site count will do. The examp
 ## 2. Compute the summaries
 
 Start `python` in the folder and paste. For each class it prints the median, the share of cells with any and its
-interval, the median among the cells with any, the mean and its interval, and the median number of halves of the
+Wilson interval, the median among the cells with any, the mean and its interval, and the median number of halves of the
 cells with and without any. Change `kind` to `"Chem"` for same-cell chemical synapses, or the class list:
 
 % check: run
@@ -72,6 +72,12 @@ cells = pd.read_csv("rc1_same_cell_contacts.csv")
 kind = "Gap"  # "Gap": self gap junctions; "Chem": same-cell chemical synapses
 rng = np.random.default_rng(1)
 
+def wilson(k, n):  # 95 % Wilson score interval for k cells of n, in percent
+    z, p = 1.96, k / n
+    centre = (p + z**2 / (2 * n)) / (1 + z**2 / n)
+    half = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
+    return f"{100 * (centre - half):.0f} to {100 * (centre + half):.0f}"
+
 def ci(values, digits=1):  # the middle 95 % of the bootstrap values
     return f"{np.percentile(values, 2.5):.{digits}f} to {np.percentile(values, 97.5):.{digits}f}"
 
@@ -82,7 +88,7 @@ for cls in ["CBb4w", "CBb5", "CBb3n", "CBb3", "CBb6", "GAC Aii"]:
     has = share > 0
     boot = rng.choice(share, size=(10_000, len(share)))  # resample cells, not halves
     rows.append({"Class": cls, "Cells": len(c), "Median %": round(np.median(share), 1),
-                 "With any %": round(100 * has.mean()), "With any 95 % CI": ci(100 * (boot > 0).mean(axis=1), 0),
+                 "With any %": round(100 * has.mean()), "With any 95 % CI": wilson(has.sum(), len(has)),
                  "Median of those with any %": round(np.median(share[has]), 1) if has.any() else None,
                  "Mean %": round(share.mean(), 1), "Mean 95 % CI": ci(boot.mean(axis=1)),
                  "Halves, with any": int(c.loc[has, f"{kind}Halves"].median()) if has.any() else None,
@@ -94,12 +100,12 @@ On 2026-12-07 (cells with 10 or more gap junction halves):
 
 | Class | Cells | Median % | With any % (95 % CI) | Median of those with any % | Mean % (95 % CI) | Halves, with any | Halves, none |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `CBb4w` | 15 | 15.4 | 80 (60 to 100) | 16.8 | 12.4 (8.0 to 16.6) | 49 | 26 |
-| `CBb5` | 20 | 6.7 | 60 (40 to 80) | 12.4 | 8.6 (4.7 to 13.0) | 31 | 25 |
-| `CBb3n` | 45 | 0.0 | 33 (20 to 47) | 6.1 | 2.2 (1.2 to 3.3) | 48 | 31 |
-| `CBb3` | 26 | 0.0 | 38 (19 to 58) | 7.4 | 2.8 (1.4 to 4.2) | 32 | 23 |
-| `CBb6` | 13 | 0.0 | 23 (0 to 46) | 8.7 | 2.1 (0.0 to 4.4) | 30 | 14 |
-| `GAC Aii` | 35 | 0.0 | 23 (9 to 37) | 2.9 | 0.7 (0.3 to 1.3) | 92 | 37 |
+| `CBb4w` | 15 | 15.4 | 80 (55 to 93) | 16.8 | 12.4 (8.0 to 16.6) | 49 | 26 |
+| `CBb5` | 20 | 6.7 | 60 (39 to 78) | 12.4 | 8.6 (4.7 to 13.0) | 31 | 25 |
+| `CBb3n` | 45 | 0.0 | 33 (21 to 48) | 6.1 | 2.2 (1.2 to 3.3) | 48 | 31 |
+| `CBb3` | 26 | 0.0 | 38 (22 to 57) | 7.4 | 2.8 (1.4 to 4.2) | 32 | 23 |
+| `CBb6` | 13 | 0.0 | 23 (8 to 50) | 8.7 | 2.1 (0.0 to 4.4) | 30 | 14 |
+| `GAC Aii` | 35 | 0.0 | 23 (12 to 39) | 2.9 | 0.7 (0.3 to 1.3) | 92 | 37 |
 
 The per-cell values are drawn in the figure on
 [Screen a class for same-cell chemical synapses](screen-a-class-for-same-cell-chemical-synapses.md) (bottom panel).
@@ -109,11 +115,12 @@ The per-cell values are drawn in the figure on
 1. **The median hides the difference.** `CBb3n`, `CBb3`, `CBb6` and `GAC Aii` all have a median of 0 %. The two
    parts separate them: about a third of `CBb3n` and `CBb3` cells have a self gap junction, and those that do have
    6 to 7 % of their halves self-linked; a quarter of `GAC Aii` cells have one, and those have about 3 %. A sentence
-   such as "a quarter of AII cells (9 to 37 %) had a self gap junction, a median of 2.9 % of their gap junction
+   such as "a quarter of AII cells (12 to 39 %) had a self gap junction, a median of 2.9 % of their gap junction
    halves" says what the median of 0 % does not.
-2. **Small classes give wide intervals.** `CBb6` has 13 cells: its share with any could be anywhere from 0 to 46 %,
-   and its interval for the mean touches 0. With fewer than about 20 cells, give the counts ("3 of 13 cells")
-   rather than a percentage alone.
+2. **Small classes give wide intervals.** `CBb6` has 13 cells: its share with any could be anywhere from 8 to 50 %.
+   The bootstrap interval for the mean touches 0 because 3 of 13 cells have any: a resample can hold none of them,
+   so that interval is too narrow at the low end for a class this small. With fewer than about 20 cells, give the
+   counts ("3 of 13 cells") rather than a percentage alone.
 3. **Cells with any have more halves.** In every class the cells with a self gap junction have more gap junction
    halves than those without; in `GAC Aii` 92 against 37. A cell traced further has more chances to show one, so
    part of "with any" is tracing extent. Raise the minimum number of halves, or compare classes on cells with
@@ -144,3 +151,13 @@ change the column names in step 2.
 | `ValueError: cannot convert float NaN to integer` | No cell of a class has 10 or more halves, or the class name is misspelt | Check the name against the `Class` column; RC1's labels are case-sensitive. |
 | `Median of those with any %` is `None` | No cell of the class has any | Report "0 of N cells" and the interval for the share with any. |
 | `ModuleNotFoundError: No module named 'connectivity_matrix'` | A helper script is not in the folder | Download all four scripts in step 1 into the folder. |
+
+## References
+
+- The Wilson score interval for a proportion: Wilson EB (1927) *J Am Stat Assoc* 22: 209-212,
+  [doi:10.1080/01621459.1927.10502953](https://doi.org/10.1080/01621459.1927.10502953). Brown LD, Cai TT, DasGupta A
+  (2001) *Stat Sci* 16: 101-133, [doi:10.1214/ss/1009213286](https://doi.org/10.1214/ss/1009213286), shows why it
+  beats the simple interval for small counts. Neither is in PubMed.
+- The bootstrap (resampling cells with replacement): Efron B (1979) *Ann Stat* 7: 1-26,
+  [doi:10.1214/aos/1176344552](https://doi.org/10.1214/aos/1176344552). It is approximate for a mean of 13 cells of
+  which 3 are not zero; read its low end with care.

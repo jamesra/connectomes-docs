@@ -125,13 +125,22 @@ What RC1 showed (2026-12-06):
 
 % check: run
 ```console
-python class_stats.py rc1_GAC_Aii_soma_kept.csv rc1_GAC_soma_kept.csv --measure Diameter_um --measure Height_um
+python class_stats.py rc1_GAC_Aii_soma_kept.csv rc1_GAC_soma_kept.csv --measure Diameter_um
 ```
 
 On 2026-12-06 the AII somata were wider than the somata labelled only `GAC`: median difference 0.99 µm (95 %
 interval 0.37 to 1.57), Cliff's delta 0.47, permutation p 0.002, with 26 and 43 cells. `GAC` is a broad label: it
 holds every glycinergic amacrine cell not yet given a narrower class, and may hold AII cells nobody named. Say that
 when you report it. How to read the table: [Compare two cell classes statistically](compare-two-cell-classes-statistically.md).
+
+Two things limit what this comparison shows. The cut-soma rule drops cells by size: a larger soma is more likely to
+reach an end of the volume, and the cut AII somata are the wider ones (10.20 µm against 9.05 µm). Both kept samples are
+therefore biased toward smaller somata, by different amounts (13 of 39 AII cells cut, 73 of 116 `GAC` cells cut), so
+the true difference in diameter could be larger or smaller than 0.99 µm. And a larger soma says nothing by itself
+about the circuit: it supports the idea that the two labels hold different cells, which you then test with their
+partners and synapses ([Find the partner classes of a cell class](find-the-partner-classes-of-a-cell-class.md)); it
+does not show that they signal differently. The permutation test, Cliff's delta and the intervals are explained, with
+references, on the compare page.
 
 ## Use it in Python
 
