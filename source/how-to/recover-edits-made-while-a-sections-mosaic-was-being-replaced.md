@@ -133,7 +133,7 @@ your last edit"). After one, everything not saved by the move lands in **after t
 | A location on the operators' **Skipped** list that sits right | Nobody | Nothing: it was saved against the new tiles. |
 | Locations the move deleted or clipped | You | See [Check your cells after a section was rebuilt or remapped](check-your-cells-after-a-section-was-rebuilt-or-remapped.md), step 4. |
 
-After a jump to a location (**F12**), **Enter** places nothing: the jump clears the location Viking links from. If
+After a jump to a location (**F12**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. If
 you redraw a missing location, start with a drag from the arrow circle of its neighbour on the next section, then go
 on with **Enter** ([Resume your own cell after weeks away](resume-your-own-cell-after-weeks-away.md), step 5).
 

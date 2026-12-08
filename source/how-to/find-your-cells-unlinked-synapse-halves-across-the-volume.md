@@ -172,7 +172,7 @@ Go to the half and look across the membrane, on its section and the sections abo
 Before you add a partner half or start a partner cell on a cell someone else traces or has claimed, check its tags
 and notes ([Pick a cell to trace and hand it on](pick-a-cell-and-hand-it-on.md)).
 
-After a jump to the half (**F12**), **Enter** places nothing: the jump clears the location Viking links from. Place
+After a jump to the half (**F12**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. Place
 the partner half with its key, or start a cell with a drag from an arrow circle, then go on with **Enter**
 ([Resume your own cell after weeks away](resume-your-own-cell-after-weeks-away.md), step 5).
 

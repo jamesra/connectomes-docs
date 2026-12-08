@@ -35,7 +35,7 @@ other types.
    (ID 235) for the two borders of the IPL.
 2. **Find the key for each type.** Press **F1** in the viewer: the help list shows the keys your volume's settings
    file binds. Viking's default settings place INL-IPL Boundary with **Ctrl+I** and IPL-GCL Boundary with
-   **Ctrl+Shift+I**. On RC1 the second key does not work yet ({ref}`RC1's keys <rc1-keys>`); use the **Structure
+   **Ctrl+Shift+I**. On RC1 the second key does nothing ({ref`RC1's keys <rc1-keys>`); use the **Structure
    Types** tab for it (step 3 below shows how).
 3. **Agree on the area.** Mark the borders over all the ground where cells will be measured, not only around your own
    cell: a depth is only as good as the markers near it. Ask whoever leads the annotation of the volume which part is

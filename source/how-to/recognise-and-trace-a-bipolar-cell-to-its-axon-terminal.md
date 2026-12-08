@@ -189,9 +189,7 @@ On RC1 they are stale at the moment ({ref}`RC1 volume positions <rc1-volume-posi
    [Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md),
    [Find synapse halves whose link points the wrong way](find-synapse-halves-whose-link-points-the-wrong-way.md).
 
-After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you placed last in this session and keeps
-it.
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do.
 
 ## Troubleshooting
 

@@ -103,9 +103,7 @@ You have lost it when two or more profiles fit and the adjacent sections don't d
 4. **A large outline hides the profile you need:** point at it and press **Del**. It hides for a while and nothing
    is deleted; **Insert** over the spot brings it back sooner.
 
-After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump
-clears the location Viking continues from. **Backspace** returns to the location you placed last and keeps it, so
-**Enter** carries on from there.
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do.
 
 ## Troubleshooting
 

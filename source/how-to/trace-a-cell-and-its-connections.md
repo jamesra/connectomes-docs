@@ -70,8 +70,8 @@ process there. A circle records only a centre and a radius.
 3. Or put the mouse on the cell's middle on this section and press **Enter** (or **F3**). A copy of the location you
    placed last (a circle of the same size, or the same outline or line) appears centred on the pointer; click to
    place it there (a left-drag moves it first). Viking links it to that location; moving or reshaping a location
-   doesn't make it the last one. After a jump (**F11**, **F12**, a bookmark) **Enter** does nothing until you place
-   a location; **Backspace** goes back to the last one you placed, and **Enter** works again from there.
+   doesn't make it the last one. After a jump (**F11**, **F12**, a bookmark), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from)
+   says what **Enter**, **F3**, a click on empty tissue and **Backspace** do.
 4. Or, with Pen Mode off, drag from the arrow circle to the cell's middle on this section and release: Viking places
    a circle there, linked to the arrow's location.
 

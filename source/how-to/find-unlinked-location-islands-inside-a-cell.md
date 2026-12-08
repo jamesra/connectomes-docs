@@ -296,8 +296,7 @@ and `lies on` use positions on one section, which are not affected.
 
 ## 3. Link or delete
 
-After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you placed last.
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do.
 
 **Link it.** With Pen Mode off, drag from the island's link ring (between the centre and the edge of the circle) to
 the arrow of the cell's location on the section above or below, and release; over a valid target the line snaps and

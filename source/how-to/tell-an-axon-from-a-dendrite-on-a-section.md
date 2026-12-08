@@ -100,9 +100,7 @@ sections 308 to 329; press **F12** (**Goto Location**) and enter `785546` to see
 {"ID": 59898, "TypeID": 237, "ParentID": 5107}
 ```
 
-After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you placed last in this session and keeps
-it. A synapse half under the process's outline can be hard to click: **Del** over the outline hides it for a while
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. A synapse half under the process's outline can be hard to click: **Del** over the outline hides it for a while
 and deletes nothing; **Insert** over the spot brings it back early.
 
 ## Troubleshooting

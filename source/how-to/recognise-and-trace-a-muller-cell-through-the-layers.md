@@ -177,9 +177,7 @@ cell they came from. Read the type's notes before you use it.
 4. **The Müller outline covers a neuron's outline:** cut the hole, or **Give overlap to** the neuron
    ([Trace a cell wrapped by glia](trace-a-cell-wrapped-by-glia.md), step 4).
 
-After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you placed last in this session and keeps
-it.
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do.
 
 ## Troubleshooting
 

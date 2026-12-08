@@ -296,8 +296,7 @@ Open `fragment-pairs.csv` in a spreadsheet and go down the ranks. For each pair:
    <date>, <your name>`. The script reads no notes and will list the pair again; the note tells the next person it was
    checked.
 
-After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you placed last. When you link the two
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. When you link the two
 parts after a merge, don't press **Enter** after **Shift+Plus**: that makes one link across ten sections.
 
 Merging needs Review rights on the volume. Without them, do steps 1 to 5, write the request in the cell's notes,

@@ -132,9 +132,7 @@ mark. On RC1, find cells cut at the bottom by their last section, not by the mar
    [Split or merge a cell](split-or-merge-a-cell.md).
 4. **Off Edge set on the wrong location:** do the same again on it to turn it off, then set it on the right one.
 
-After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you placed last in this session and keeps
-it.
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do.
 
 Axon length and direction use volume positions; check they are current before you measure
 ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).

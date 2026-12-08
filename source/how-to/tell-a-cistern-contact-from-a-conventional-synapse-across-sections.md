@@ -142,9 +142,7 @@ the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 3. **A half hidden under a cell's outline:** point at the outline and press **Del**. It hides for a while; nothing is
    deleted. **Insert** over the spot brings it back early.
 
-After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you placed last in this session and keeps
-it. **Enter** after **Shift+Plus** makes one link across all ten sections; step one section at a time while you place
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+Plus** makes one link across all ten sections; step one section at a time while you place
 halves.
 
 ## Troubleshooting

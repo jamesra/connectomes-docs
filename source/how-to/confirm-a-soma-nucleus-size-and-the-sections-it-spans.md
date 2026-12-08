@@ -131,8 +131,7 @@ Analyses then leave the cell out of size statistics and use it for the connectio
   deleted, and **Insert** over the spot brings it back early.
 - A location that must go: right double-click it and choose **Delete**. Viking does not link the locations on either
   side to each other; link them by hand.
-- After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump
-  clears the location Viking continues from. **Backspace** returns to the location you placed last and keeps it.
+- After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do.
 
 ## Troubleshooting
 

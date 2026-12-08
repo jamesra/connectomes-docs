@@ -189,8 +189,7 @@ link now joins two cells.
    ([Start a partner cell from an unlinked synapse half](start-a-partner-cell-from-an-unlinked-synapse-half.md)).
    Until someone traces it, the new cell is a fragment too.
 
-After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump
-clears the location Viking continues from. **Backspace** returns to the location you placed last and keeps it.
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do.
 
 ### The fragment is part of a traced cell
 

@@ -257,8 +257,7 @@ Take one cell at a time, so that you read its notes once.
 
 ## 3. Retype, delete or confirm
 
-After a jump with **F12** or **Ctrl+G**, **Enter** places nothing until you place or drag a location: the jump clears
-the location Viking continues from. **Backspace** returns to the location you placed last.
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do.
 
 **Retype.** Viking can't change a saved structure's type, so you place new halves of the right type on the same
 sections, link them, and delete the Unknown halves:
