@@ -42,9 +42,8 @@ chatter
 
 CMP
 computational molecular phenotyping
-  A light-microscope method that labels sections with antibodies against small molecules (for example GABA, glycine,
-  glutamate, taurine) and classifies cells by their molecular signature. CMP sections are registered with the TEM
-  sections, so a traced cell can be matched to its molecular class (Anderson et al. 2009, 2011).
+  A light-microscope method that labels sections for small molecules (GABA, glycine, glutamate, taurine). Registered
+  with the TEM sections, it gives a traced cell its molecular class (Anderson et al. 2009, 2011).
 
   Also called: small-molecule immunocytochemistry; multiplexed molecular profiling.
 
@@ -54,30 +53,27 @@ crease
   [Tell a fold's crease from a membrane](../how-to/tell-a-folds-crease-from-a-membrane.md).
 
 en face
-  Seen face-on. Of a contact (a synapse or gap junction), lying flat in the section, so the section holds a slab of it
-  seen from above: a grey patch instead of a line. Analysis pages also say "en face" for the retina seen from above,
-  the plane of RC1's sections. See
-  [Tell a synapse or gap junction cut flat from a membrane cut at a slant](../how-to/tell-a-synapse-or-gap-junction-cut-flat-from-a-membrane-cut-at-a-slant.md).
+  Seen face-on. A synapse or gap junction cut flat shows as a grey patch instead of a line; analysis pages also use
+  it for the retina seen from above. See [Tell a flat-cut contact from a slanted
+  membrane](../how-to/tell-a-synapse-or-gap-junction-cut-flat-from-a-membrane-cut-at-a-slant.md).
 
   Also called: face-on; cut flat; tangential section (of a contact).
 
 fold
-  A place where a section folded over on itself while it was cut or picked up: a band darker than any membrane, on one
-  section only. See [Tell a conventional synapse from an oblique membrane cut or a fold](../how-to/tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md)
-  and [Tell a fold's crease from a membrane](../how-to/tell-a-folds-crease-from-a-membrane.md).
+  A place where a section folded over on itself while it was cut or picked up: a band darker than any membrane, on
+  one section only. See [Tell a fold's crease from a membrane](../how-to/tell-a-folds-crease-from-a-membrane.md).
 
 knife mark
-  A straight line left in a section by a nick or debris on the knife edge, along the cutting direction. Usually paler
-  than the tissue (the section is thinner there) and may split. A nick marks the same place on a run of sections;
-  debris marks one or a few. See
-  [Tell a knife mark or chatter from a membrane](../how-to/tell-a-knife-mark-or-chatter-from-a-membrane.md).
+  A straight line along the cutting direction, left by a nick or debris on the knife edge; usually paler than the
+  tissue. A nick marks the same place on a run of sections. See [Tell a knife mark or chatter from a
+  membrane](../how-to/tell-a-knife-mark-or-chatter-from-a-membrane.md).
 
   Also called: score; knife score.
 
 MRC
-  A file format for a stack of images, written by SerialEM and IMOD, with a header that holds the pixel size and, in an
-  extended header, the stage position of each tile. Nornir imports one `.mrc` stack per section with `ImportMRC`. See
-  [Import from DM4, MRC or a plain image folder](../how-to/import-from-dm4-mrc-or-a-plain-image-folder.md).
+  A file format for a stack of images, written by SerialEM and IMOD, that holds the pixel size and each tile's stage
+  position. Nornir imports one `.mrc` stack per section. See [Import from DM4, MRC or a plain image
+  folder](../how-to/import-from-dm4-mrc-or-a-plain-image-folder.md).
 
 oblique cut
   A membrane that runs at a slant through the section's thickness, so it shows as a grey smudge without a sharp edge
@@ -160,10 +156,8 @@ blob filter
   Also called: texture or variance map.
 
 brute-force registration
-  The first, coarse step of registering a section to its neighbour: Nornir tries every rotation and shift of one
-  image against the other and keeps the best match, so it needs no starting guess. `AlignSections` does it, on the GPU
-  when one is available. See [Alignment theory](../explanation/alignment-theory.md) and
-  [Run brute-force registration on GPU workers](../how-to/run-brute-force-registration-on-gpu-workers.md).
+  The first, coarse step of registering a section to its neighbour: Nornir tries every rotation and shift and keeps
+  the best match, so it needs no starting guess. See [Alignment theory](../explanation/alignment-theory.md).
 
 build appliance
   `nornir-build`, the container on a {term}`compute host` that runs Nornir: it reads captures and volumes on the NAS
@@ -192,17 +186,14 @@ mapped section
 crushed
 Quantized
 CrushK
-  How Nornir's import stores tiles deeper than 8 bits: each pixel becomes an 8-bit code, its count divided by a
-  step of a few times the section's measured detector noise, kept in the `Quantized` {term}`filter`. `-CrushK` sets
-  the step in noise sigmas (default 2.5). A step is small
-  next to the contrast of a membrane or a vesicle, so tracing loses nothing visible. See
-  [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md).
+  How Nornir's import stores tiles deeper than 8 bits: each pixel becomes an 8-bit code, in steps of a few times the
+  detector noise, kept in the `Quantized` {term}`filter`. Tracing loses nothing visible. See [What the Nornir TEM
+  pipeline does](../explanation/nornir-tem-pipeline.md).
 
 damaged section
   A section that is torn, folded, holed, warped, stained or partly without image. Most stay in the registration
-  chain; one with a large hole or warp may be made a {term}`leaf section`. See
-  [Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md)
-  and [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md).
+  chain; one with a large hole or warp may become a {term}`leaf section`. See [Handle damaged and missing
+  sections](../how-to/handle-damaged-and-missing-sections.md).
 
   Also called: bad section.
 
@@ -212,11 +203,9 @@ dashboard
   [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md).
 
 DefaultStosGroup
-  An attribute of the `<Volume>` element in the {term}`VikingXML` that names the {term}`StosGroup` Viking opens with.
-  Without it, or if that group does not load, Viking uses the first group in the
-  file. `CreateVikingXML` writes none, but keeps a hand-added one and lists that group first; otherwise groups are in
-  `-StosGroup` order. See
-  [Choose the volume transform](../how-to/choose-the-volume-transform.md).
+  An attribute of `<Volume>` in the {term}`VikingXML` that names the {term}`StosGroup` Viking opens with; without it
+  Viking uses the first group in the file. See [Choose the volume
+  transform](../how-to/choose-the-volume-transform.md).
 
 downsample
   The integer factor by which an image is reduced from full resolution: 1 is full resolution, 4 is one quarter of
@@ -240,8 +229,7 @@ FinalStosMap
 
 grid
   Two meanings. (1) In registration, a grid of cells laid over a tile or section; each cell gets its own measured
-  offset, and the result is a grid (mesh) transform that corrects local distortion. (2) In TEM, the small metal grid
-  that holds a section in the microscope.
+  offset, which corrects local distortion. (2) In TEM, the small metal grid that holds a section in the microscope.
 
   Also called: (1) mesh, B-spline or elastic transform, deformation field; (2) EM grid, slot grid.
 
@@ -260,17 +248,16 @@ LinearizeVolume
 
 locked
 lock
-  A mark (`Locked="1"` in {term}`VolumeData.xml`) on a section's {term}`transform` (mosaic) or {term}`filter` that
-  stops Nornir from deleting or rebuilding it when its inputs change. Lock a mosaic that annotations were traced on
-  before rebuilding around it. Set with `SetMosaicLock`, `SetTransformLock` and `SetFilterLock`; see
+  A mark (`Locked="1"` in {term}`VolumeData.xml`) on a section's {term}`transform` or {term}`filter` that stops
+  Nornir deleting or rebuilding it. Lock a mosaic that annotations were traced on before rebuilding around it. See
   [Lock and no-delete pipelines](nornir-locks-and-no-delete.md).
 
   Also called: frozen or pinned alignment.
 
 macvlan
-  A Docker network that gives a container its own MAC and IP address on the host's LAN or VLAN, so it is reached
-  directly rather than through the host. The host itself cannot reach that address. See
-  [Give the proxy and Identity their own address on the public VLAN](../how-to/give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md).
+  A Docker network that gives a container its own MAC and IP address on the LAN or VLAN, so it is reached directly;
+  the host itself cannot reach that address. See [Give the proxy and Identity their own
+  address](../how-to/give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md).
 
 Manual folder
   The `Manual` subfolder of a {term}`StosGroup` (for example `Grid32/Manual`). A `.stos` file there is that pair's
@@ -285,9 +272,8 @@ manual offset
   Also called: known offset (in Nornir's code and the {term}`Translate report`).
 
 mask
-  A 1-bit image that marks which pixels of an assembled section have data (where tiles cover the assembled image) and which are empty.
-  `Assemble` writes it into a `Mask` filter beside each assembled image, and every slice-to-slice registration uses
-  it so empty borders do not count.
+  A 1-bit image that marks which pixels of an assembled section have data and which are empty. `Assemble` writes it
+  into a `Mask` filter, and slice-to-slice registration uses it so empty borders do not count.
 
   Also called: foreground mask, valid-data mask.
 
@@ -302,10 +288,8 @@ mosaic report
   to check before the sections are registered. See [Read the mosaic report](../how-to/read-the-mosaic-report.md).
 
 no-delete
-  A `nornir-build` run that deletes nothing: each output it would clean is logged and kept. Set per run with the
-  global flag `-no-delete`, or always for one pipeline with `NoDelete="True"` in `Pipelines.xml`. It is not a dry run:
-  stages still run and create missing outputs. See
-  [Lock and no-delete pipelines](nornir-locks-and-no-delete.md).
+  A `nornir-build` run that deletes nothing: each output it would clean is logged and kept. It is not a dry run;
+  stages still run and create missing outputs. See [Lock and no-delete pipelines](nornir-locks-and-no-delete.md).
 
 pipeline
   One `nornir-build` command, defined as a `<Pipeline>` element in Nornir's `Pipelines.xml`, such as `Prune`,
@@ -337,10 +321,9 @@ pyramid level
   Also called: zoom level (CATMAID); mag (webKnossos); scale (Neuroglancer); mip level (VAST); mipmap level.
 
 registration
-  Finding the {term}`transform` that places one image on another so that the same structure lies on the same pixels:
-  tiles into a {term}`mosaic`, each section onto its neighbour, then every section into the volume. Accurate
-  registration is what lets a cell's trace continue from one section to the next. See
-  [Alignment theory](../explanation/alignment-theory.md).
+  Finding the {term}`transform` that places one image on another so the same structure lies on the same pixels:
+  tiles into a {term}`mosaic`, each section onto its neighbour, then every section into the volume. It lets a trace
+  continue across sections. See [Alignment theory](../explanation/alignment-theory.md).
 
 slice-to-slice transform
 .stos
@@ -406,16 +389,14 @@ transform
   Also called: registration, warp, deformation field, transformation model.
 
 Translate
-  The first step of the `Mosaic` {term}`pipeline`: it measures the offset of each pair of overlapping tiles by
-  correlating the overlap, then moves all tiles together until the offsets agree as well as possible. It removes the
-  stage's position error but not tile distortion, which {term}`grid refine` handles. See
-  [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md).
+  The first step of the `Mosaic` {term}`pipeline`: it measures the offset of each pair of overlapping tiles and
+  moves all tiles together until the offsets agree. It removes the stage's position error, not tile distortion
+  ({term}`grid refine`). See [What the Nornir TEM pipeline does](../explanation/nornir-tem-pipeline.md).
 
 grid refine
-  The step after {term}`Translate` in `Mosaic`, and the step after brute force for a pair of sections
-  (`RefineSectionAlignment`): a {term}`grid` is laid over each tile or section and each grid point is moved
-  separately, so local distortion is corrected as well as position. See
-  [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md).
+  The step after {term}`Translate` in `Mosaic`, and after brute force for a pair of sections: each point of a
+  {term}`grid` is moved separately, so local distortion is corrected as well as position. See [What the Nornir TEM
+  pipeline does](../explanation/nornir-tem-pipeline.md).
 
   Also called: elastic or non-rigid refinement.
 
@@ -485,9 +466,9 @@ arrow circle
   (**Adjacent Section Radius**).
 
 Bidirectional
-  A {term}`structure link` that points both ways, as a gap junction does. A one-way link has a source and a target, as
-  a synapse does. **Bidirectional** on a structure link's menu switches a link between the two. See
-  [Find synapse halves whose link points the wrong way](../how-to/find-synapse-halves-whose-link-points-the-wrong-way.md).
+  A {term}`structure link` that points both ways, as a gap junction does; a one-way link has a source and a target,
+  as a synapse does. **Bidirectional** on a link's menu switches between them. See [Find synapse halves whose link
+  points the wrong way](../how-to/find-synapse-halves-whose-link-points-the-wrong-way.md).
 
 bookmark
   A named spot in a volume that you place with **Place Bookmark...** in the **Bookmarks** tab. It is kept on your own
@@ -495,9 +476,8 @@ bookmark
 
 boundary marker
   A special kind of annotation: a point on the border between two tissue layers, with no parent and no links.
-  Analyses join the markers of one border into a surface and read each annotation's depth between two such
-  surfaces. For now known only by its {term}`structure type` ID (in RC1, `INL-IPL Boundary` and `IPL-GCL Boundary`).
-  See [Boundary markers](../explanation/boundary-markers.md).
+  Analyses join one border's markers into a surface and read depth between two surfaces. Known only by its
+  {term}`structure type` ID. See [Boundary markers](../explanation/boundary-markers.md).
 
 branch point
   A {term}`location` linked to three or more others, where a process forks. See
@@ -506,9 +486,9 @@ branch point
   Also called: branch node (CATMAID, webKnossos).
 
 Change Parent
-  The **Change Parent...** item on a structure's right double-click menu. It moves the structure to another parent
-  structure, for example a synapse half onto the cell it sits on, and saves at once. See
-  [Fix a synapse half on the wrong cell or of the wrong type](../how-to/fix-a-synapse-half-on-the-wrong-cell-or-type.md).
+  The **Change Parent...** item on a structure's right double-click menu. It moves the structure to another parent,
+  for example a synapse half onto its cell, and saves at once. See [Fix a synapse half on the wrong cell or of the
+  wrong type](../how-to/fix-a-synapse-half-on-the-wrong-cell-or-type.md).
 
 child structure
 parent structure
@@ -517,9 +497,9 @@ parent structure
   [Child structures](../explanation/annotation-conventions.md#child-structures).
 
 Delete Link
-  The item on a {term}`location link`'s menu that removes only that link; the locations stay. It is how you cut the
-  last link joining two parts of a cell before a split. See
-  [Fix a cell traced into its neighbour, or join two pieces of one cell](../how-to/split-or-merge-a-cell.md).
+  The item on a {term}`location link`'s menu that removes only that link; the locations stay. It cuts the last link
+  between two parts of a cell before a split. See [Fix a cell traced into its
+  neighbour](../how-to/split-or-merge-a-cell.md).
 
 entity set
   One table of the {term}`OData` service, such as `Structures`, `Locations` or `StructureLinks`. A query names an
@@ -546,16 +526,16 @@ Go to Location ID
 
 island
   One {term}`location` of a cell, or a few linked to each other, that no {term}`location link` joins to the rest of
-  the cell: a missed link, a doubled circle or a stray click. The cell's skeleton leaves it out. See
-  [Find unlinked location islands inside a cell](../how-to/find-unlinked-location-islands-inside-a-cell.md).
+  the cell, from a missed link or stray click. The cell's skeleton leaves it out. See [Find unlinked location
+  islands](../how-to/find-unlinked-location-islands-inside-a-cell.md).
 
   Also called: disconnected component; orphan node (skeleton tracing).
 
 label
   A structure's free-text name for its class, such as `CBb6` or the broad `AC`; analyses group cells by it. Viking
-  checks neither the names nor how doubt is written; each volume has its own convention (in RC1 a trailing `?`, as
-  in `GC?`). See
-  [Record a cell's class when the class is uncertain](../how-to/record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md).
+  checks neither the names nor how doubt is written; each volume has its own convention. See [Record a cell's class
+  when it is
+  uncertain](../how-to/record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md).
 
   Also called: class, cell type; annotation (CATMAID).
 
@@ -587,18 +567,17 @@ location link
 
 merge
 split
-  Two Viking fixes for a wrong trace, both needing Review rights and neither undone by Ctrl+Z. A split cuts a
-  structure at one {term}`location link`, so the part beyond it becomes a new structure; a merge joins two structures
-  of the same type into one. See
-  [Fix a cell traced into its neighbour, or join two pieces of one cell](../how-to/split-or-merge-a-cell.md).
+  Two Viking fixes for a wrong trace, both needing Review rights. A split cuts a structure at one {term}`location
+  link`, making the part beyond it a new structure; a merge joins two structures of one type. See [Fix a cell traced
+  into its neighbour](../how-to/split-or-merge-a-cell.md).
 
   Also called: split and merge (proofreading in CATMAID, webKnossos, FlyWire). Not the {term}`merge rate` of SAM2.
 
 mosaic space
 volume space
-  Two coordinate systems for points on a section. Mosaic space is the pixels of that section's own assembled
-  mosaic at full resolution. Volume space is the same point after the section's {term}`slice-to-volume transform`, so
-  all sections line up. Viking stores annotations in mosaic space; volume positions are computed from them.
+  Two coordinate systems for points on a section. Mosaic space is the pixels of that section's own assembled mosaic
+  at full resolution; volume space is the same point after the {term}`slice-to-volume transform`, so all sections
+  line up. Viking stores annotations in mosaic space.
 
   Also called: section (local, unaligned) coordinates and global (aligned, world) coordinates.
 
@@ -638,10 +617,9 @@ parent chain
 
 parent type
 type tree
-  The {term}`structure type` that a type's structures belong under, set per type in Viking's Structure Type
-  Manager window (**F7**). A child may go under a structure of its parent type or of any type above it; a type
-  with no parent type is not a child. The parent types together form the volume's type tree. See
-  [Child structures](../explanation/annotation-conventions.md#child-structures).
+  The {term}`structure type` that a type's structures belong under, set per type in Viking's Structure Type Manager
+  (**F7**). Together the parent types form the volume's type tree. See [Child
+  structures](../explanation/annotation-conventions.md#child-structures).
 
 pen loop
   A closed stroke drawn round a profile in Viking's Pen Mode, ending across its own start; it becomes an outline of
@@ -649,22 +627,21 @@ pen loop
   [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md).
 
 Pen Mode
-  Viking's drawing mode for outlines: you stroke round a profile with a pen or the mouse instead of placing a circle.
-  Switch it with `*` on the numeric keypad or **Shift+8**; the status bar reads **Pen On** or **Pen Off**. See
-  [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md).
+  Viking's drawing mode for outlines: you stroke round a profile with a pen or the mouse instead of placing a
+  circle. Switch it with `*` on the numeric keypad; the status bar reads **Pen On** or **Pen Off**. See [Draw and
+  correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md).
 
 Questionable
-  A {term}`tag` on one {term}`location` (**Shift+Q**) that says its tracer placed it as a best guess: a doubtful link,
-  a possible merge with a neighbour. It changes no export or count; the guess counts as a fact until someone settles
-  it. See [Settle a volume's Questionable locations](../how-to/settle-a-volumes-questionable-locations.md).
+  A {term}`tag` on one {term}`location` (**Shift+Q**) that says its tracer placed it as a best guess. It changes no
+  export or count, so the guess counts as a fact until someone settles it. See [Settle a volume's Questionable
+  locations](../how-to/settle-a-volumes-questionable-locations.md).
 
   Also called: uncertain, flagged for review.
 
 SAM2
-  Segment Anything Model 2 (Meta), the image segmentation model behind Viking's segmentation servers. It proposes a
-  cell outline from a circle or painted strokes; an annotator accepts or corrects it
-  ([Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md)). How it works and how accurate it is:
-  [How automatic segmentation works](../explanation/automatic-segmentation.md).
+  Segment Anything Model 2 (Meta), the model behind Viking's segmentation servers. It proposes a cell outline from a
+  circle or strokes; an annotator accepts or corrects it. See [How automatic segmentation
+  works](../explanation/automatic-segmentation.md).
 
   Also called: automatic segmentation, auto-segment.
 
@@ -674,10 +651,9 @@ intersection over union
   to 1. Higher is better. See [How automatic segmentation works](../explanation/automatic-segmentation.md).
 
 connectivity matrix
-  A table of cell classes against cell classes: each entry counts the linked {term}`synapses <synapse>` (or
-  {term}`gap junctions <gap junction>`) between the two. It counts only contacts joined to a partner by a
-  {term}`structure link`, so an empty entry means no linked contacts, not no connection. See
-  [Build a class-by-class connectivity matrix for RC1](../tutorials/build-a-connectivity-matrix.md).
+  A table of cell classes against cell classes: each entry counts the linked {term}`synapses <synapse>` or
+  {term}`gap junctions <gap junction>` between the two. An empty entry means no linked contacts, not no connection.
+  See [Build a class-by-class connectivity matrix](../tutorials/build-a-connectivity-matrix.md).
 
 skeleton
   A cell's {term}`location`s joined by its {term}`location link`s: a tree of points, one or more per section, with no
@@ -708,93 +684,83 @@ structure link
   Also called: connector link (CATMAID: presynaptic_to, postsynaptic_to); synaptic edge or connection.
 
 fragment
-  A piece of a cell traced as its own Cell structure and not yet joined to the rest: often the process across from
-  a synapse, drawn just far enough to hold its postsynaptic half. Counted as a cell by every partner analysis until
-  it is merged. See [Check whether unlabelled partners are fragments](../how-to/check-whether-unlabelled-partners-are-fragments.md).
+  A piece of a cell traced as its own Cell structure and not yet joined to the rest, often the process across from a
+  synapse. Partner analyses count it as a cell until it is merged. See [Check whether unlabelled partners are
+  fragments](../how-to/check-whether-unlabelled-partners-are-fragments.md).
 
   Also called: orphan, stub, partial reconstruction.
 
 pooled share
   A class's share computed over all its cells' sites together: every cell's hits added, divided by every cell's
-  sites. It weights each cell by its number of sites, so the most completely traced cells set it. Compare it with
-  the median of the per-cell shares before reporting it; see
-  [Report a pooled share or a median of cells](../how-to/choose-a-pooled-share-or-a-median-of-cells.md).
+  sites. The most completely traced cells set it. See [Report a pooled share or a median of
+  cells](../how-to/choose-a-pooled-share-or-a-median-of-cells.md).
 
   Also called: pooled rate, pooled proportion.
 
 zero-inflated share
-  A per-cell share that is zero for most cells of a class, such as self gap junctions or same-cell synapses. Its
-  median is 0 % whatever the other cells do, so it is summarised as the share of cells with any plus the median among
-  those with any, or as a mean with an interval from resampling cells. See
-  [Summarise a share when most cells have none](../how-to/summarise-a-share-when-most-cells-have-none.md).
+  A per-cell share that is zero for most cells of a class, such as self gap junctions. Its median is 0 % whatever
+  the other cells do, so summarise it another way. See [Summarise a share when most cells have
+  none](../how-to/summarise-a-share-when-most-cells-have-none.md).
 
   Also called: excess zeros; hurdle or two-part data.
 
 tracing extent
-  How much of a cell has been traced: its sites of one kind (such as gap junction halves), the locations drawn on it,
-  its cable or the sections it spans. A cell traced further has more chances to show a rare event, so classes are
-  compared at similar extent; see
-  [Match cells on tracing extent before comparing rates between classes](../how-to/match-cells-on-tracing-extent-before-comparing-rates-between-classes.md).
+  How much of a cell has been traced: its sites of one kind, locations, cable or sections spanned. A cell traced
+  further has more chances to show a rare event, so classes are compared at similar extent. See [Match cells on
+  tracing extent](../how-to/match-cells-on-tracing-extent-before-comparing-rates-between-classes.md).
 
   Also called: reconstruction completeness, tracing completeness.
 
 stratified permutation test
-  A permutation test that shuffles the group labels only within strata (bands) of another variable, such as tracing
-  extent, so every shuffled data set keeps the same balance on that variable as the real one. See
-  [Match cells on tracing extent before comparing rates between classes](../how-to/match-cells-on-tracing-extent-before-comparing-rates-between-classes.md).
+  A permutation test that shuffles the group labels only within bands of another variable, such as tracing extent,
+  so every shuffle keeps the real balance on that variable. See [Match cells on tracing
+  extent](../how-to/match-cells-on-tracing-extent-before-comparing-rates-between-classes.md).
 
   Also called: restricted or blocked permutation test.
 
 p value
-  The chance of a difference at least as large as the one measured if the groups were the same. A small p value says
-  chance is an unlikely explanation, not that the difference matters. A test run on many pairs at once needs a
-  {term}`false discovery rate` correction. See
-  [Compare two cell classes statistically](../how-to/compare-two-cell-classes-statistically.md).
+  The chance of a difference at least as large as the one measured if the groups were the same. A small value says
+  chance is unlikely, not that the difference matters; many pairs need a {term}`false discovery rate` correction.
+  See [Compare two cell classes statistically](../how-to/compare-two-cell-classes-statistically.md).
 
 false discovery rate
 FDR
 q-value
-  The expected share of false positives among the results you call significant. When many pairs are tested at once,
-  the Benjamini-Hochberg procedure turns each {term}`p value` into a q-value: sort the m p values, multiply the i-th
-  smallest by m / i, and keep each no larger than any after it. A 5% FDR keeps the pairs with q below 0.05
-  (Benjamini and Hochberg 1995). See
-  [Test many class pairs at once](../how-to/test-many-class-pairs-at-once.md).
+  The expected share of false positives among the results you call significant. The Benjamini-Hochberg procedure
+  turns each {term}`p value` into a q-value; a 5% FDR keeps the pairs with q below 0.05 (Benjamini and Hochberg
+  1995). See [Test many class pairs at once](../how-to/test-many-class-pairs-at-once.md).
 
 regularity index
-  How evenly a class's somata are spaced: the mean of each soma's nearest-neighbour distance divided by its standard
-  deviation. Higher is more regular, but the value of random points depends on their number and on the region's
-  shape, so compare with random patterns, not a fixed threshold. Somata near the edge of the region are not used as
-  reference points, because a nearer neighbour may lie beyond the edge (Wässle and Riemann 1978). See
+  How evenly a class's somata are spaced: the mean nearest-neighbour distance divided by its standard deviation
+  (Wässle and Riemann 1978). Higher is more regular; compare with random patterns, not a fixed threshold. See
   [Measure a class mosaic's regularity and density](../how-to/measure-a-class-mosaic-regularity-and-density.md).
 
   Also called: conformity ratio.
 
 Cavalieri
-  Cavalieri's principle: the volume of any shape equals the sum of its cross-section areas times the section
-  thickness. For a soma, take the area of its circle or outline on each section, times the section thickness (70 nm
-  on RC1), and sum. See
-  [Measure soma volume and how much circles inflate it](../how-to/measure-soma-volume-and-how-much-circles-inflate-it.md).
+  Cavalieri's principle: a shape's volume equals the sum of its cross-section areas times the section thickness. For
+  a soma, sum the area of its circle or outline on each section times the thickness. See [Measure soma
+  volume](../how-to/measure-soma-volume-and-how-much-circles-inflate-it.md).
 
 permutation test
-  A test that shuffles the group labels (or one variable) over the cells many times and asks how often the shuffled
-  data give a difference at least as large as the real one; that share is the p value. It assumes no distribution.
-  See [Compare ON and OFF bipolar classes on the reciprocal share](../how-to/compare-on-and-off-bipolar-classes-on-the-reciprocal-share.md).
+  A test that shuffles the group labels over the cells many times and asks how often the shuffled data differ as
+  much as the real data; that share is the p value. It assumes no distribution. See [Compare ON and OFF bipolar
+  classes](../how-to/compare-on-and-off-bipolar-classes-on-the-reciprocal-share.md).
 
   Also called: randomization test.
 
 bootstrap interval
 percentile bootstrap
-  A confidence interval made by resampling: draw as many cells as the sample holds, with replacement, compute the
-  value, repeat thousands of times, and take the 2.5th to 97.5th percentile of the results. Whole cells are drawn,
-  never single synapses. See
-  [Put a confidence interval on a per-band median](../how-to/put-a-confidence-interval-on-a-per-band-median.md).
+  A confidence interval made by resampling whole cells with replacement, thousands of times, and taking the 2.5th to
+  97.5th percentile of the results. See [Put a confidence interval on a per-band
+  median](../how-to/put-a-confidence-interval-on-a-per-band-median.md).
 
   Also called: bootstrap confidence interval.
 
 sign test
-  A paired test that counts only on which side each cell's difference falls (for example, how many cells have one
-  group deeper than the other) and asks whether that split could come from a fair coin. See
-  [Compare where AII cells get bipolar input with where they couple](../how-to/compare-where-aii-cells-get-bipolar-input-with-where-they-couple.md).
+  A paired test that counts only on which side each cell's difference falls and asks whether that split could come
+  from a fair coin. See [Compare where AII cells get bipolar input with where they
+  couple](../how-to/compare-where-aii-cells-get-bipolar-input-with-where-they-couple.md).
 
 statistical power
   The share of studies of a given size that would find a true difference of a given size at p < 0.05. With low power
@@ -804,9 +770,9 @@ statistical power
   Also called: power.
 
 inclusion rule
-  The rule that decides which cells enter an analysis, such as "at least 50 % of the halves linked". Choose it before
-  looking at the result, from evidence other than the quantity measured, and report how many cells it kept. See
-  [Measure linking completeness per class](../how-to/measure-linking-completeness-per-class-before-a-partner-analysis.md).
+  The rule that decides which cells enter an analysis, such as "at least 50 % of the halves linked". Choose it
+  before looking at the result and report how many cells it kept. See [Measure linking completeness per
+  class](../how-to/measure-linking-completeness-per-class-before-a-partner-analysis.md).
 
   Also called: inclusion criterion, cut.
 
@@ -815,10 +781,9 @@ coupling density
   [Compute gap-junction coupling density per µm of cable](../how-to/compute-gap-junction-coupling-density-per-um-of-cable-matched-on-extent.md).
 
 sensitivity check
-  Running one analysis again with one choice changed, such as counting the cells with a doubtful label in their
-  stated class, to see whether the result depends on that choice. A result is robust when its direction, size and
-  decision hold both ways. See
-  [Check how a result moves when doubtful cells are counted](../how-to/check-how-a-result-moves-when-doubtful-cells-are-counted.md).
+  Running one analysis again with one choice changed, such as counting doubtful-label cells in their stated class,
+  to see whether the result depends on that choice. See [Check how a result moves when doubtful cells are
+  counted](../how-to/check-how-a-result-moves-when-doubtful-cells-are-counted.md).
 
   Also called: sensitivity analysis, robustness check.
 
@@ -835,9 +800,8 @@ linking completeness
 
 structure type
   The kind of a structure, such as Cell, Ribbon Synapse, Conventional, Post-synapse or Gap Junction. A type sets the
-  name, colour, hotkey and allowed shapes, and the schema lists which types may be linked to which (permitted
-  links). Each volume has its own list, and the lab that annotates it defines what each type means. See
-  [Structure types belong to the volume](../explanation/annotation-conventions.md#structure-types-belong-to-the-volume).
+  name, colour, hotkey, allowed shapes and permitted links; each volume has its own list. See [Structure types
+  belong to the volume](../explanation/annotation-conventions.md#structure-types-belong-to-the-volume).
 
   Also called: class, label or ontology term.
 
@@ -866,17 +830,14 @@ tag
 
 tangential process
   A process that runs along the section instead of through it, so it shows as a long profile on one to three
-  sections. It is traced with one outline round the whole profile on each section, linked section to section. Older
-  circle-traced cells may show "Hopscotch" (locations alternating between two sections), a workaround for the old 3D
-  rendering that is no longer needed. See
-  [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md).
+  sections. Trace it with one outline round the whole profile on each section. See [Trace across a branch point and
+  a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md).
 
 terminal
 end mark
-  A mark on the last {term}`location` of a branch that says why the trace stops: **Terminal** (the tip is
-  visible), **Off Edge** (the process leaves the imaged volume), and the tags **Untraceable** (it cannot be
-  followed further) and **Varicosity Cap** (it ends in a swelling). See
-  [Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md).
+  A mark on the last {term}`location` of a branch that says why the trace stops: **Terminal** (the tip is visible),
+  **Off Edge** (it leaves the volume), **Untraceable** or **Varicosity Cap**. See [Mark the ends of a
+  cell](../how-to/mark-the-ends-of-a-cell.md).
 
   Also called: ending or end node (CATMAID, webKnossos).
 
@@ -894,10 +855,9 @@ Unmarked process terminals
 synapse
 ribbon synapse
 conventional synapse
-  A chemical synapse. A ribbon synapse has a presynaptic ribbon that holds vesicles (photoreceptors and bipolar cells
-  in the retina); a conventional synapse has none (for example amacrine cell synapses). In Viking each side is its own
-  structure on its cell (types "Ribbon Synapse" or "Conventional" before the cleft, "Post-synapse" after it), joined by
-  a structure link. See Webvision for the anatomy.
+  A chemical synapse. A ribbon synapse has a presynaptic ribbon that holds vesicles; a conventional synapse has
+  none. In Viking each side is its own structure on its cell, joined by a structure link. See Webvision for the
+  anatomy.
 
   Also called: connector (CATMAID); synaptic partner pair; pre- and postsynaptic site.
 
@@ -921,9 +881,9 @@ Unknown structure
   Also called: unclassified contact; uncertain synapse.
 
 untraced section
-  A section whose images are good but where nobody has traced yet, so every cell passing through skips it. Unlike a
-  {term}`damaged section`, skipping it is a gap in the data: a branch, synapse or gap junction there is never seen.
-  See [List a volume's untraced sections](../how-to/list-a-volumes-untraced-sections.md).
+  A section whose images are good but where nobody has traced yet, so cells skip it. Unlike a {term}`damaged
+  section`, it leaves a gap: a branch or synapse there is never seen. See [List a volume's untraced
+  sections](../how-to/list-a-volumes-untraced-sections.md).
 
 Untraceable
   A tag (default key **Shift+U**) on the last {term}`location` of a branch that cannot be followed further because a
@@ -953,10 +913,9 @@ VikingXML
 ```{glossary}
 AutoPoly
 Auto Polygonize
-  Viking's switch (status bar **AutoPoly**, or **Annotation > Auto Polygonize Circles**) that sends each cell circle
-  in view to the {term}`segmentation service` and shows the outline it returns as a {term}`proposal`. Circles of
-  child structures, and circles smaller than **Auto Polygonize Min Size**, get none. See
-  [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md).
+  Viking's switch that sends each cell circle in view to the {term}`segmentation service` and shows the outline it
+  returns as a {term}`proposal`. Child-structure circles and small circles get none. See [Get and accept a
+  segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md).
 
 core recall
   The share of a cell's interior (10 pixels or more inside the traced edge) that SAM2's proposal covers. The goal is
@@ -1019,9 +978,9 @@ application pool
   [Add a volume to the services](../how-to/add-a-volume-to-the-services.md).
 
 application pool identity
-  The Windows account an {term}`application pool` runs as. Where a volume's database is on another machine it is a
-  domain account, because SQL Server signs in the pool by that account; IIS keeps its own copy of the password. See
-  [Change an IIS pool account's password](../how-to/change-an-iis-pool-accounts-password.md).
+  The Windows account an {term}`application pool` runs as; where the database is on another machine it is a domain
+  account, which SQL Server signs in. See [Change an IIS pool account's
+  password](../how-to/change-an-iis-pool-accounts-password.md).
 
 build host
   A machine that runs `nornir-build` and holds the working folders of a build, with the volume itself often on the
@@ -1035,18 +994,16 @@ change data capture
   [Recover annotation history from change data capture](../how-to/recover-annotation-history-from-change-data-capture.md).
 
 compose overlay
-  An extra Docker Compose file merged after a stack's own compose files to vary the stack on one host, such as
-  `compose.macvlan.yaml` (an own address on the LAN) or `compose.backend.yaml` (the proxy on the network it shares
-  with the segmentation servers). `STACK_COMPOSE_OVERLAYS` in the stack's run env turns it on. See
-  [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
+  An extra Docker Compose file merged after a stack's own files to vary the stack on one host, such as
+  `compose.macvlan.yaml`. See [How stack.ps1 builds a stack's compose
+  command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
 
   Also called: override file, `-f` file (Docker Compose).
 
 compose profile
-  A named group of optional services in a compose file, started only when the profile is turned on (`STACK_PROFILES`
-  or `-Profile`), such as `local-sql` in `viking-annotation`. Turning it off does not stop its containers. Not the
-  same as a cell {term}`profile`. See
-  [Turn a compose profile on or off safely](../how-to/turn-a-compose-profile-on-or-off-safely.md).
+  A named group of optional services in a compose file, started only when the profile is turned on, such as
+  `local-sql` in `viking-annotation`. Not the same as a cell {term}`profile`. See [Turn a compose profile on or off
+  safely](../how-to/turn-a-compose-profile-on-or-off-safely.md).
 
 compose project
   Docker Compose's name (`-p`) for the containers and networks one compose command starts and later stops together.
@@ -1060,10 +1017,8 @@ compute host
 
 correction set
 section-correction map
-  For one volume and one {term}`StosGroup`, how far points still sit from the consensus of the neighbouring sections
-  after registration, stored as a sparse grid of offsets in volume nanometres. The section-correction service
-  (`viking-corrections`) builds them from the annotations without changing them, and Viking uses them to straighten
-  cells across sections. See
+  For one volume and {term}`StosGroup`, how far points still sit from the consensus of neighbouring sections after
+  registration, as a sparse grid of offsets in nanometres. Viking uses it to straighten cells across sections. See
   [Operate the section-correction service](../how-to/operate-the-section-correction-service.md).
 
   Also called: residual field, correction map.
@@ -1114,10 +1069,9 @@ GHCR
   [System context](../explanation/architecture/context.md).
 
 grants database
-  The database where Identity (Duende IdentityServer) keeps its stored grants, such as refresh tokens, and its
-  automatically created signing keys, protected with the {term}`key ring`. It is useless without that key ring, so
-  back up both from the same time. See
-  [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md).
+  The database where Identity keeps its stored grants, such as refresh tokens, and its signing keys, protected with
+  the {term}`key ring`. It is useless without that key ring, so back up both from the same time. See [Moving the
+  working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md).
 
 gRPC
   The remote-procedure protocol the current Viking annotation servers and clients use. The older
@@ -1130,15 +1084,12 @@ health check
   [What a Docker health check tells you](../explanation/what-a-docker-health-check-tells-you.md).
 
 host.env
-  `Run/_host/host.env` under the {term}`layout root`: the host settings file. It holds the machine's settings for every
-  {term}`stack` on that host (domain, TLS mode, checkout folders, and `NORNIR_DOCKER_HOST_STACKS`, the stacks the host
-  runs and the order `stack.ps1 all up` starts them), but no secrets. `Initialize-DockerHost.ps1` creates it from the
-  example. See [Host layout](host-layout.md).
+  `Run/_host/host.env` under the {term}`layout root`: the machine's settings for every {term}`stack` on that host
+  (domain, TLS mode, checkout folders, which stacks run), but no secrets. See [Host layout](host-layout.md).
 
 host secrets file
-  `Run/_host/secrets/secrets.env` under the {term}`layout root`: the secrets every {term}`stack` on that host reads,
-  such as each {term}`shared client secret`. It is read after `host.env` and before each stack's {term}`run env`, so
-  a key in a run env, even an empty one, hides it. See [Host layout](host-layout.md).
+  `Run/_host/secrets/secrets.env` under the {term}`layout root`: the secrets every {term}`stack` on that host reads.
+  A key in a stack's {term}`run env` hides it. See [Host layout](host-layout.md).
 
 Identity server
   The login server for Viking and the services. It checks your account, issues the sign-in token the annotation
@@ -1163,10 +1114,9 @@ IIS services
   Also called: legacy services, `viking-iis`.
 
 introspection
-  How a service checks a reference access token, which it cannot read itself: it sends the token to Identity's
-  introspection endpoint (`/connect/introspect`), signing the request with its own id and secret, and Identity says
-  whether it is valid and for whom. See
-  [Register or replace the gRPC annotation service's introspection client](../how-to/register-or-replace-the-grpc-annotation-introspection-client.md).
+  How a service checks a reference access token: it sends the token to Identity's introspection endpoint, signing
+  the request with its own id and secret, and Identity says whether it is valid. See [Register or replace the
+  introspection client](../how-to/register-or-replace-the-grpc-annotation-introspection-client.md).
 
 issuer
   The Identity sign-in server that issues the tokens. Every token names its issuer's address, and each service
@@ -1198,17 +1148,14 @@ layout root
 
 image tag
 SHA tag
-  The name after the `:` in a container image reference, such as `:latest`. A floating tag (`latest`, `cupy`) moves
-  on every push; a versioned tag stays put. Viking and segmentation images get the first 8 characters of their build
-  commit as their versioned tag (the SHA tag). See
-  [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md) and
-  [Roll back an image](../how-to/roll-back-an-image.md).
+  The name after the `:` in a container image reference, such as `:latest`. A floating tag moves on every push; a
+  versioned tag stays put (Viking images use the first 8 characters of the build commit). See [Publish and pin a
+  release image set](../how-to/publish-and-pin-a-release-image-set.md).
 
 migration
-  One Entity Framework schema change to a database, applied in order. Identity applies the ones its databases lack
-  each time its container starts, and some delete rows; a rollback then needs the database backup. See
-  [Update the Identity server safely](../how-to/update-the-identity-server-safely.md). Annotation databases use
-  {term}`DBVersion step`s instead.
+  One Entity Framework schema change to a database, applied in order; Identity applies the ones its databases lack
+  each time it starts, and some delete rows. See [Update the Identity server
+  safely](../how-to/update-the-identity-server-safely.md).
 
   Also called: schema migration.
 
@@ -1223,20 +1170,19 @@ NAS
 
 Net4.8
 dev
-  The two branches of the Viking repository. `Net4.8` holds the Viking client people install (WCF), VikingAU and the
-  WCF annotation server, in .NET Framework 4.8; `dev` holds the gRPC servers, Docker files and the gRPC clients, in
-  .NET 9 and 10. See [Build and test from source](../how-to/build-and-test-from-source.md).
+  The two branches of the Viking repository. `Net4.8` holds the installed Viking client (WCF), VikingAU and the WCF
+  annotation server, in .NET Framework 4.8; `dev` holds the gRPC servers, Docker files and gRPC clients. See [Build
+  and test from source](../how-to/build-and-test-from-source.md).
 
 operator machine
   A Windows or Linux machine that deploys the stacks to the hosts over SSH with `stack.ps1 -Target`, but runs no
-  service and holds no host secrets. It replaces or joins the {term}`dev box` as the place you deploy from. See
-  [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md).
+  service and holds no host secrets. See [Set up a new operator
+  machine](../how-to/set-up-a-new-operator-machine.md).
 
 recovery model
-  The SQL Server setting that decides how long the transaction log is kept. In `SIMPLE` (how `CreateUpdateDatabase.sql`
-  creates every volume database) it is reused at once and log backups fail; in `FULL` it is kept until a log backup,
-  which allows point-in-time restore. See
-  [Back up the annotation transaction log and set a schedule](../how-to/back-up-the-annotation-transaction-log.md).
+  The SQL Server setting that decides how long the transaction log is kept: in `SIMPLE` it is reused at once, in
+  `FULL` it is kept until a log backup, which allows point-in-time restore. See [Back up the annotation transaction
+  log](../how-to/back-up-the-annotation-transaction-log.md).
 
 restart policy
   Docker's per-container rule for starting a container again after it stops or the host reboots: `no`,
@@ -1272,10 +1218,9 @@ service account
   See [A service account is locked or expired](../how-to/recover-a-locked-or-expired-service-account.md).
 
 shared client secret
-  A `VIKING_<CLIENT>_CLIENT_SECRET` value that Identity and one client service (such as section correction,
-  segmentation or a gallery) must both hold, with the same value, often on different hosts. It lives in each host's
-  {term}`host secrets file`; `stack.ps1 secrets copy` moves it between hosts. See
-  [Rotate a secret or client secret](../how-to/rotate-a-secret.md).
+  A `VIKING_<CLIENT>_CLIENT_SECRET` value that Identity and one client service must both hold, with the same value,
+  often on different hosts; it lives in each host's {term}`host secrets file`. See [Rotate a secret or client
+  secret](../how-to/rotate-a-secret.md).
 
 SNI
 server name indication
@@ -1293,9 +1238,9 @@ submodule pointer
   [Build and test from source](../how-to/build-and-test-from-source.md).
 
 target
-  A host that `stack.ps1` acts on from the {term}`operator machine`. The `-Target <name>` switch picks it; the name is
-  the key of its entry in the {term}`targets file` (for example `compute`, `web` or `iis`). `all` with `-Target` acts
-  on that entry's `Stacks`. Without `-Target` the command runs on the machine you type it on.
+  A host that `stack.ps1` acts on from the {term}`operator machine`, chosen with `-Target <name>`: the key of its
+  entry in the {term}`targets file` (for example `compute`, `web` or `iis`). Without `-Target` the command runs on
+  the machine you type it on.
 
 targets file
   `Run/_host/targets.psd1` on an {term}`operator machine`: one entry per host with its SSH login and folders, which
@@ -1328,11 +1273,9 @@ upstream
   Also called: backend, upstream server (nginx).
 
 VikingAU
-  Viking's command-line tool for bulk annotation maintenance, such as recomputing the stored volume positions
-  (`update-positions`) after a registration improves, or moving a section's annotations to a rebuilt mosaic
-  (`remap-to-tiles`, `remap-from-tiles`). Every verb and option:
-  [VikingAU commands and options](vikingau-commands-and-options.md). Why the stored positions need refreshing:
-  [Annotation data model](../explanation/annotation-data-model.md).
+  Viking's command-line tool for bulk annotation maintenance, such as recomputing stored volume positions or moving
+  a section's annotations to a rebuilt mosaic. See [VikingAU commands and
+  options](vikingau-commands-and-options.md).
 
 VLAN
   A virtual LAN: a separate network segment on shared switches. The proxy and Identity can take their own address on a
@@ -1384,10 +1327,10 @@ inner plexiform layer
 
 IPL depth
 stratification
-  Where in the {term}`IPL` a process or synapse lies: 0 at the INL/IPL border, 1 at the IPL/GCL border. Cells of one
-  class branch at a typical depth (they stratify there); OFF cells stratify in the outer 40 % (below 0.4) and ON
-  cells in the inner 60 % ([Lauritzen et al. 2013](https://doi.org/10.1002/cne.23244), PMID 23042441). In RC1 the borders are marked with the structure types `INL-IPL Boundary` and
-  `IPL-GCL Boundary`. See [Place cells by depth in the retina](../how-to/place-cells-by-depth-in-the-retina.md).
+  Where in the {term}`IPL` a process or synapse lies: 0 at the INL/IPL border, 1 at the IPL/GCL border. OFF cells
+  stratify in the outer 40 %, ON cells in the inner 60 % ([Lauritzen et al.
+  2013](https://doi.org/10.1002/cne.23244)). See [Place cells by
+  depth](../how-to/place-cells-by-depth-in-the-retina.md).
 
   Also called: stratification depth, IPL percentage (0 to 100 %).
 
@@ -1421,21 +1364,21 @@ General anatomy of the central nervous system, as the tracing pages use it.
 ```{glossary}
 AII amacrine cell
   A narrow-field, glycinergic {term}`amacrine cell` of the rod pathway: it receives the {term}`rod bipolar cell`s'
-  ribbons and passes their signal on, by gap junctions with ON {term}`cone bipolar cell`s and by synapses from its
-  {term}`lobular appendage`s onto OFF ones. See [Webvision](https://www.webvision.pitt.edu/) and
-  [Count rod bipolar to AII convergence and divergence](../how-to/count-rod-bipolar-to-aii-convergence-and-divergence-per-aii-cell-matched-on-extent.md).
+  ribbons and passes their signal to ON and OFF {term}`cone bipolar cell`s by gap junctions and synapses. See [Count
+  rod bipolar to AII convergence and
+  divergence](../how-to/count-rod-bipolar-to-aii-convergence-and-divergence-per-aii-cell-matched-on-extent.md).
 
   Also called: AII, A2 amacrine cell; `GAC Aii` (an RC1 label).
 
 amacrine cell
   An interneuron of the inner retina, with its soma at the inner edge of the {term}`INL` (or displaced to the
-  {term}`GCL`) and processes in the {term}`IPL`. Most have no axon: the same processes receive and release, mostly
-  GABA or glycine. See [Recognise and trace an amacrine cell](../how-to/recognise-and-trace-an-amacrine-cell.md).
+  {term}`GCL`) and processes in the {term}`IPL`. Most have no axon; the same processes receive and release. See
+  [Recognise and trace an amacrine cell](../how-to/recognise-and-trace-an-amacrine-cell.md).
 
 annular gap junction
-  A ring of gap junction membrane inside one cell: a junction plaque the cell has pulled in, with a piece of the
-  other cell's membrane, as a closed double-membrane vesicle. It joins no cells and is not linked. See
-  [Tell an annular gap junction from a gap junction at the membrane](../how-to/tell-an-annular-gap-junction-from-a-gap-junction-at-the-membrane.md).
+  A ring of gap junction membrane inside one cell, pulled in with a piece of the other cell's membrane as a closed
+  vesicle. It joins no cells and is not linked. See [Tell an annular gap junction from one at the
+  membrane](../how-to/tell-an-annular-gap-junction-from-a-gap-junction-at-the-membrane.md).
 
   Also called: internalised gap junction, connexosome.
 
@@ -1445,15 +1388,14 @@ arboreal dendrite
   [Compare where AII cells get bipolar input with where they couple](../how-to/compare-where-aii-cells-get-bipolar-input-with-where-they-couple.md).
 
 autapse
-  A chemical synapse from a cell onto itself. In Viking it shows as a link whose presynaptic and postsynaptic halves
-  have the same parent cell; such a link can also be an annotation error, so each is checked before it is counted. See
-  [Audit same-cell chemical synapses](../how-to/audit-same-cell-chemical-synapses-autapse-or-merged-cells.md).
+  A chemical synapse from a cell onto itself. In Viking its presynaptic and postsynaptic halves have the same parent
+  cell, but that can also be an annotation error, so check each. See [Audit same-cell chemical
+  synapses](../how-to/audit-same-cell-chemical-synapses-autapse-or-merged-cells.md).
 
 axon terminal
-  The branched end of an axon, where the cell releases onto its partners: in the retina, for example, a bipolar
-  cell's terminal in the {term}`IPL`, with its ribbons. It also receives synapses, so a postsynaptic site does not
-  make it a dendrite. See
-  [Recognise and trace a bipolar cell to its axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md).
+  The branched end of an axon, where the cell releases onto its partners; in the retina, a bipolar cell's terminal
+  in the {term}`IPL`, with its ribbons. It also receives synapses. See [Recognise and trace a bipolar cell to its
+  axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md).
 
   Also called: axon arbor, terminal arbor, bouton (one swelling).
 
@@ -1463,9 +1405,8 @@ basal lamina
 
 bipolar cell
   The neuron that carries signals from the photoreceptors to the inner retina: dendrites in the {term}`OPL`, soma in
-  the {term}`INL`, and one axon down to an {term}`axon terminal` in the {term}`IPL` that releases from ribbons. Cone
-  bipolar cells are ON or OFF by the depth of their terminal. See
-  [Recognise and trace a bipolar cell to its axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md).
+  the {term}`INL`, one axon to an {term}`axon terminal` in the {term}`IPL`. See [Recognise and trace a bipolar cell
+  to its axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md).
 
 bipolar cell conventional synapse
   A chemical synapse from a {term}`bipolar cell` with vesicles docked at the membrane but no {term}`synaptic ribbon`,
@@ -1482,46 +1423,43 @@ central element
   Also called: central process, invaginating dendrite.
 
 cistern contact
-  A contact with no vesicle cluster: one flat sac of smooth endoplasmic reticulum close under the sending cell's
-  membrane, an even cleft, and a density like a {term}`postsynaptic density` on the other cell. Reported mostly on ON
-  cone bipolar cell axons; what it signals is not known. See
-  [Tell a cistern contact from a conventional synapse across sections](../how-to/tell-a-cistern-contact-from-a-conventional-synapse-across-sections.md).
+  A contact with no vesicle cluster: a flat sac of smooth endoplasmic reticulum under the sending cell's membrane
+  and a density like a {term}`postsynaptic density` on the other cell; what it signals is not known. See [Tell a
+  cistern contact from a conventional
+  synapse](../how-to/tell-a-cistern-contact-from-a-conventional-synapse-across-sections.md).
 
   Also called: axonal cistern.
 
 coated vesicle
-  A round vesicle, larger than a {term}`synaptic vesicle`, with a fuzzy grey coat on the outside of its membrane; it
-  forms from a coated pit when a cell takes membrane back in. An organelle, never a release site. See
-  [Tell a coated vesicle or endosome from a synaptic vesicle near the membrane](../how-to/tell-a-coated-vesicle-or-endosome-from-a-synaptic-vesicle-near-the-membrane.md).
+  A round vesicle, larger than a {term}`synaptic vesicle`, with a fuzzy grey coat on its membrane; an organelle,
+  never a release site. See [Tell a coated vesicle or endosome from a synaptic
+  vesicle](../how-to/tell-a-coated-vesicle-or-endosome-from-a-synaptic-vesicle-near-the-membrane.md).
 
 cone bipolar cell
 ON cone bipolar cell
 OFF cone bipolar cell
   A {term}`bipolar cell` that collects from cones. ON cells are excited by light and end in the inner part of the
-  {term}`IPL` (sublamina b); OFF cells are excited by dark and end in the outer part (sublamina a). See
-  [Webvision](https://www.webvision.pitt.edu/) and
-  [Recognise and trace a bipolar cell to its axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md).
+  {term}`IPL`; OFF cells are excited by dark and end in the outer part. See [Recognise and trace a bipolar cell to
+  its axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md).
 
   Also called: CBC. In RC1, for example, ON labels begin `CBb` and OFF labels `CBa`.
 
 CBb6
-  The RC1 label for one class of {term}`ON cone bipolar cell` in rabbit retina (`CBb` marks an ON class). It is a
-  class name used in annotation {term}`labels <label>`, for example on cell 180 in the tutorials. The ON cone bipolar
-  classes of RC1 and their gap-junction coupling are analysed in Sigulinsky et al. (2020) *J Neurosci* 40(23): 4483-4511,
-  [doi:10.1523/JNEUROSCI.1810-19.2020](https://doi.org/10.1523/JNEUROSCI.1810-19.2020) (PMID 32332119).
+  The RC1 label for one class of {term}`ON cone bipolar cell` in rabbit retina, used in annotation {term}`labels
+  <label>`, for example on cell 180 in the tutorials. See Sigulinsky et al. (2020) [*J Neurosci*
+  40(23)](https://doi.org/10.1523/JNEUROSCI.1810-19.2020).
 
 dense-core vesicle
   A vesicle with a dark, solid core, larger than the clear synaptic vesicles, that carries peptides or other
-  modulators. Usually alone or a few; an organelle child of its cell, never linked. See
-  [Recognise organelles in the tissue](../explanation/recognise-organelles.md) and
-  [Tell a dense-core vesicle or multivesicular body from a vesicle cluster at a release site](../how-to/tell-a-dense-core-vesicle-or-multivesicular-body-from-a-vesicle-cluster-at-a-release-site.md).
+  modulators; an organelle child of its cell, never linked. See [Recognise organelles in the
+  tissue](../explanation/recognise-organelles.md).
 
   Also called: DCV.
 
 displaced amacrine cell
-  An {term}`amacrine cell` whose soma lies in the {term}`GCL` among the ganglion cells instead of in the {term}`INL`.
-  It has no axon into the {term}`NFL`, and its processes in the {term}`IPL` both receive and release. See
-  [Tell a displaced amacrine cell from a ganglion cell in the GCL](../how-to/tell-a-displaced-amacrine-cell-from-a-ganglion-cell-in-the-gcl.md).
+  An {term}`amacrine cell` whose soma lies in the {term}`GCL` among the ganglion cells instead of in the
+  {term}`INL`; it has no axon into the {term}`NFL`. See [Tell a displaced amacrine cell from a ganglion
+  cell](../how-to/tell-a-displaced-amacrine-cell-from-a-ganglion-cell-in-the-gcl.md).
 
 dyad
   One ribbon release site facing two postsynaptic processes; a triad faces three. See
@@ -1536,9 +1474,9 @@ endfoot
   Also called: glial endfoot, end foot.
 
 endosome
-  A sac of membrane inside a cell, larger than a vesicle and often flattened or irregular, that holds membrane the
-  cell has taken back in; common near release sites in busy terminals. No density on the cell opposite. See
-  [Tell a coated vesicle or endosome from a synaptic vesicle near the membrane](../how-to/tell-a-coated-vesicle-or-endosome-from-a-synaptic-vesicle-near-the-membrane.md).
+  A sac of membrane inside a cell, larger than a vesicle and often irregular, that holds membrane the cell has taken
+  back in; it has no density on the cell opposite. See [Tell a coated vesicle or endosome from a synaptic
+  vesicle](../how-to/tell-a-coated-vesicle-or-endosome-from-a-synaptic-vesicle-near-the-membrane.md).
 
   Also called: endocytic cistern.
 
@@ -1568,9 +1506,8 @@ heterochromatin
 
 horizontal cell
   An interneuron of the outer retina, with its soma at the outer edge of the {term}`INL` and processes running
-  sideways in the {term}`OPL`. Its tips are the {term}`lateral element`s in photoreceptor terminals; in many mammals
-  one type also has a thin axon ending in an axon terminal that contacts rods. See
-  [Recognise and trace a horizontal cell](../how-to/recognise-and-trace-a-horizontal-cell.md).
+  sideways in the {term}`OPL`; its tips are the {term}`lateral element`s in photoreceptor terminals. See [Recognise
+  and trace a horizontal cell](../how-to/recognise-and-trace-a-horizontal-cell.md).
 
 internode
   The stretch of a myelinated axon covered by one {term}`myelin` sheath, between two {term}`node of Ranvier`s.
@@ -1589,8 +1526,8 @@ lateral element
 
 lobular appendage
   A large swelling on an {term}`AII amacrine cell`'s processes in the outer (OFF) part of the {term}`IPL`, where it
-  makes glycinergic synapses onto OFF cone bipolar cell terminals and receives some of their ribbons. See
-  [Tell an amacrine varicosity from a bipolar cell terminal in the IPL](../how-to/tell-an-amacrine-varicosity-from-a-bipolar-cell-terminal-in-the-ipl.md).
+  makes glycinergic synapses onto OFF cone bipolar cell terminals. See [Tell an amacrine varicosity from a bipolar
+  cell terminal](../how-to/tell-an-amacrine-varicosity-from-a-bipolar-cell-terminal-in-the-ipl.md).
 
   Also called: lobule.
 
@@ -1599,22 +1536,20 @@ microglia
   processes. See [Recognise microglia](../how-to/recognise-microglia-and-trace-their-processes.md).
 
 microtubule
-  A hollow tube of protein about 25 nm across that runs along a process; in TEM a small ring across the process, or
-  a pair of thin lines along it. Many and loosely spaced in dendrites. See
-  [Tell an axon from a dendrite on a section](../how-to/tell-an-axon-from-a-dendrite-on-a-section.md).
+  A hollow protein tube about 25 nm across that runs along a process; in TEM a small ring across it, or two thin
+  lines along it. See [Tell an axon from a dendrite](../how-to/tell-an-axon-from-a-dendrite-on-a-section.md).
 
 Müller cell
-  The radial glial cell of the retina. Its soma lies in the {term}`INL`; its stalk runs across the layers, with thin
-  sheets that wrap the neurons in each layer, and ends in an {term}`endfoot` at the {term}`inner limiting membrane`.
-  See [Recognise and trace a Müller cell through the layers](../how-to/recognise-and-trace-a-muller-cell-through-the-layers.md).
+  The radial glial cell of the retina. Its soma lies in the {term}`INL`; its stalk runs across the layers and ends
+  in an {term}`endfoot` at the {term}`inner limiting membrane`. See [Recognise and trace a Müller
+  cell](../how-to/recognise-and-trace-a-muller-cell-through-the-layers.md).
 
   Also called: Müller glia, radial glia (of the retina).
 
 multivesicular body
-  A round body bounded by one membrane and holding many small vesicles, a few hundred nanometres across. An
-  organelle child of its cell, never linked; not a release site, even where it touches the membrane. See
-  [Recognise organelles in the tissue](../explanation/recognise-organelles.md) and
-  [Tell a dense-core vesicle or multivesicular body from a vesicle cluster at a release site](../how-to/tell-a-dense-core-vesicle-or-multivesicular-body-from-a-vesicle-cluster-at-a-release-site.md).
+  A round body bounded by one membrane and holding many small vesicles; an organelle child of its cell, never
+  linked, and not a release site even where it touches the membrane. See [Recognise organelles in the
+  tissue](../explanation/recognise-organelles.md).
 
   Also called: MVB.
 
@@ -1663,9 +1598,8 @@ postsynaptic density
   Also called: PSD; postsynaptic site.
 
 reciprocal synapse
-  A pair of synapses with opposite directions between the same two processes, close together; in the retina, an
-  {term}`amacrine cell` process that receives a bipolar cell's ribbon and releases back onto the same terminal.
-  Annotated as two synapses, each with its own halves and link. See
+  A pair of synapses with opposite directions between the same two processes; in the retina, an {term}`amacrine
+  cell` process that receives a bipolar cell's ribbon and releases back onto it. Annotated as two synapses. See
   [Recognise and trace an amacrine cell](../how-to/recognise-and-trace-an-amacrine-cell.md).
 
 release site
@@ -1703,15 +1637,14 @@ spherule
   Also called: rod spherule.
 
 subsurface cistern
-  A flat sac of endoplasmic reticulum close under a neuron's membrane, common in retinal neurons. With no density on
-  the cell opposite it is not a contact; with one it may be a {term}`cistern contact`. See
-  [Tell a cistern contact from a conventional synapse across sections](../how-to/tell-a-cistern-contact-from-a-conventional-synapse-across-sections.md).
+  A flat sac of endoplasmic reticulum close under a neuron's membrane. With no density on the cell opposite it is
+  not a contact; with one it may be a {term}`cistern contact`. See [Tell a cistern contact from a conventional
+  synapse](../how-to/tell-a-cistern-contact-from-a-conventional-synapse-across-sections.md).
 
 synaptic ribbon
-  A plate that stands up from the membrane at a ribbon synapse's release site and holds vesicles on its faces; on a
-  section it shows as a dark bar ringed by vesicles. It is often longer than one section is thick, so one ribbon
-  shows on several sections. See
-  [Tell a ribbon synapse from a ribbon cut obliquely across sections](../how-to/tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.md).
+  A plate standing up from the membrane at a ribbon synapse's release site and holding vesicles on its faces; on a
+  section a dark bar ringed by vesicles, often shown on several sections. See [Tell a ribbon synapse from a ribbon
+  cut obliquely](../how-to/tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.md).
 
   Also called: ribbon.
 
@@ -1722,16 +1655,15 @@ synaptic vesicle
 
 varicosity
   A swelling on a thin process, often holding vesicles and synapses; on an {term}`amacrine cell` a string of them
-  runs along the {term}`IPL`, joined by stretches that can be under 100 nm across. See
-  [Tell an amacrine varicosity from a bipolar cell terminal in the IPL](../how-to/tell-an-amacrine-varicosity-from-a-bipolar-cell-terminal-in-the-ipl.md).
+  runs along the {term}`IPL`. See [Tell an amacrine varicosity from a bipolar cell
+  terminal](../how-to/tell-an-amacrine-varicosity-from-a-bipolar-cell-terminal-in-the-ipl.md).
 
   Also called: bouton en passant; swelling.
 
 wide-field cell
-  A neuron whose processes spread far from its soma, hundreds of micrometres or more, usually at one or two depths of
-  the {term}`IPL`; in a volume most of its processes leave through the edge. A narrow-field cell's processes stay
-  close to the soma. Used most of amacrine cells. See
-  [Trace a wide-field process across many sections efficiently](../how-to/trace-a-wide-field-process-across-many-sections-efficiently.md).
+  A neuron whose processes spread hundreds of micrometres or more from its soma, usually at one or two {term}`IPL`
+  depths, so most leave the volume through its edge. See [Trace a wide-field process across many
+  sections](../how-to/trace-a-wide-field-process-across-many-sections-efficiently.md).
 ```
 
 ## Measuring cells
@@ -1779,8 +1711,8 @@ generic label
 
 input resistance
   How much a cell's voltage changes at one point per unit of current injected there, in MΩ. Thin, distant processes
-  have a higher input resistance than the soma, so the same synapse moves the voltage more there. See
-  [Open a cell's skeleton in a neuron simulator](../how-to/open-a-cells-skeleton-in-a-neuron-simulator.md).
+  have a higher value than the soma. See [Open a cell's skeleton in a neuron
+  simulator](../how-to/open-a-cells-skeleton-in-a-neuron-simulator.md).
 
 NeuroM
   A Python library that reads neuron skeletons such as {term}`SWC` files, finds faults that break a simulation (zero
