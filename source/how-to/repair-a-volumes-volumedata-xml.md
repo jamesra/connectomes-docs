@@ -25,14 +25,11 @@ here put the metadata back; none of them changes an image.
 
 ## Read this first
 
-**Repair before you run anything else.** Any pipeline that loads a section whose `VolumeData.xml` is unreadable or
-missing drops the section from the block and saves that. On a copy of the tutorial volume:
-
-- With text after the closing tag of section 696's file, `Cleanup` logged
-  `Parse error loading linked XML file: .../TEM` and saved the block without section 696.
-- With that file missing, `Cleanup` logged `Removing link to .../TEM/0696: its VolumeData.xml is missing` and then
-  removed every pair of section 696 from every StosGroup (`Removed stos file for missing filters: <path>`, six of
-  them). The `.stos` files stayed on disk; only the entries went.
+**Repair before you run anything else.** A pipeline that loads a section whose `VolumeData.xml` is unreadable, or
+missing from a folder that still holds files, logs `Cannot read <folder>/VolumeData.xml (...). Its link is kept and
+the container is skipped` and stops anything that needs that section until the file is repaired. A link whose folder
+is gone or empty is different: Nornir logs `Removing link to <folder>: the folder no longer exists (...)`, drops the
+entry and rebuilds it on the next run.
 
 `ListDamagedSections`, which does not open the sections, changed nothing.
 
@@ -54,8 +51,8 @@ missing drops the section from the block and saves that. On a copy of the tutori
 
 | What you see | Tool |
 |---|---|
-| `Parse error loading linked XML file: <folder>` in a log; a `VolumeData.xml` with text after its last closing tag | 1. `RepairXML` |
-| A section (or filter, or StosGroup) folder on disk that Nornir does not list; `Removing link to <folder>: its VolumeData.xml is missing` | 2. `RecoverLinks` (put the file back first) |
+| `Cannot read <folder>/VolumeData.xml (...)` in a log; a `VolumeData.xml` with text after its last closing tag | 1. `RepairXML` |
+| A section (or filter, or StosGroup) folder on disk that Nornir does not list; `Cannot read <folder>/VolumeData.xml (...)` with a missing-file error | 2. `RecoverLinks` (put the file back first) |
 | Entries for files that are gone; `.stos` files naming images by an old path | 3. `Cleanup` |
 | A filter to be renamed, e.g. a crushed `Raw8` to `Quantized` | 4. `RenameFilter` |
 
@@ -152,8 +149,8 @@ exist are not registered again, so a new mask does not reach them until they are
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| `Parse error loading linked XML file: <folder>` | A `VolumeData.xml` under that folder is malformed. | Step 1. If `RepairXML` does not name the file, restore it from your copy or its `.backup.xml`, then step 2. |
-| `Removing link to <folder>: its VolumeData.xml is missing (...)` | The file was deleted or moved. | Put it back, then step 2. |
+| `Cannot read <folder>/VolumeData.xml (<error>). Its link is kept and the container is skipped; anything that needs it stops until it is repaired: <repair>.` | That `VolumeData.xml` is malformed, or missing from a folder that still holds files. | Step 1, or the repair the message names. If `RepairXML` does not name the file, restore it from your copy or its `.backup.xml`, then step 2. |
+| `Removing link to <folder>: the folder no longer exists (...)` | The folder was deleted or moved. | If it should be there, put it back, then step 2. |
 | `File <path> does not appear to have an endtag` from `RepairXML` | The file is cut short, not padded. | Restore it from your copy or `VolumeData.xml.backup.xml`. |
 | `Recovered links saved (if found).` but no `Found missing` line | Nothing was missing at that depth; usually `-recurse` was left out. | Run with `-recurse -save`. |
 | `Not moving <folder>: destination <folder> already exists and is not empty` | `RenameFilter` onto an existing name. | Restore the metadata copy (Before you start). |

@@ -22,8 +22,10 @@ sources:
 Find out why a container shows `(unhealthy)` from its own probe results, and fix the cause. Every step until
 "Fix" only reads.
 
-A health check is a command Docker runs inside the container on a timer. It does not restart anything, so an
-unhealthy container stays unhealthy until someone acts. A container that restarts or exits is a different task:
+Docker does not restart anything for a failed health check, so an unhealthy container stays unhealthy until someone
+acts. What the check is, what Docker does with it, and how it differs from `stack.ps1`'s health line:
+[What a Docker health check tells you](../explanation/what-a-docker-health-check-tells-you.md).
+A container that restarts or exits is a different task:
 [Read a container's logs and find why it restarted](read-a-containers-logs-and-find-why-it-restarted.md). What each
 stack's check asks, and the daily scan: [Check the services each day](check-the-services-each-day.md), step 2.
 
@@ -31,20 +33,7 @@ On the [dev box](../reference/host-layout.md#dev-box), run the `docker` commands
 compute host, run them in a bash shell there ([Ports and remote access](../reference/ports-and-remote-access.md)).
 `<c>` is a container name from `docker ps`.
 
-## What Docker does and doesn't do
-
-| Docker does | Docker does not |
-|---|---|
-| Runs the check every `interval`, inside the container, as a separate process. | Restart, stop or recreate an unhealthy container. `restart: unless-stopped` acts only when the main process exits. |
-| Ignores failures during `start_period`; the first success ends the start period early. | Take an unhealthy container out of the reverse proxy. `viking-proxy` passes connections by name and never asks Docker about health. |
-| Marks it `unhealthy` after `retries` failures in a row, and `healthy` again after one success. | Keep more than the last five probe results. |
-| Counts a probe that runs longer than `timeout` as a failure. | Keep more than 4096 bytes of each probe's output. |
-| Holds back a service with `depends_on: condition: service_healthy` at `up` until its dependency is healthy. Only `viking-annotation` uses it, on `annotation-sql`. | Re-check `depends_on` later: a dependency that turns unhealthy after `up` leaves the dependent running. |
-
-`stack.ps1 <stack> status` runs a second, separate check: an HTTP request to the stack's `HealthUrl`, `[OK  ]` below
-code 500, or skipped with a `[WARN] health check skipped: ...` line when a variable in the URL is not set
-([Stack commands](../reference/stack-commands.md)). A stack can show `[OK  ]` there and `(unhealthy)` in Docker,
-or the other way round. This page is about Docker's check.
+This page is about Docker's check, not the `[OK  ]`/`[FAIL]` line `stack.ps1 <stack> status` prints; the two can disagree.
 
 ## 1. Find the unhealthy containers
 

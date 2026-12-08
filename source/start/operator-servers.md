@@ -129,6 +129,7 @@ Read the five pages marked **Start here** first. Building the volumes themselves
 - [Find and read a stack's saved before-action console logs](../how-to/find-and-read-a-stacks-saved-before-action-console-logs.md): when they are saved and what to look for.
 - [Read a container's logs and find why it restarted](../how-to/read-a-containers-logs-and-find-why-it-restarted.md): restart count, exit code, out-of-memory; read-only.
 - [Read health-check output and fix an unhealthy container](../how-to/read-health-check-output-and-fix-an-unhealthy-container.md): why a container shows (unhealthy).
+- [What a Docker health check tells you](../explanation/what-a-docker-health-check-tells-you.md): the states, the timers, what each of our checks tests, and how it differs from `stack.ps1`'s health line.
 - [Read the proxy's logs for one name](../how-to/read-the-proxys-logs-for-one-name.md): a refused, unresolved or misrouted upstream, or a down service.
 - [Read the gRPC annotation service's log for one user report](../how-to/read-the-grpc-annotation-services-log-for-one-user-report.md): refused edit, rejected token or server fault.
 - [Find why one Viking save failed on the WCF annotation server](../how-to/find-why-one-viking-save-failed-on-the-wcf-annotation-server.md): the Details text, the IIS line, the event log.
@@ -191,6 +192,7 @@ Read the five pages marked **Start here** first. Building the volumes themselves
 - [Set up and check the Duende licence key](../how-to/set-up-and-check-the-duende-licence-key.md): license sign-in and confirm it loaded.
 - [Add or change a web application's redirect URIs in Identity](../how-to/add-or-change-a-web-applications-redirect-uris-in-identity.md): a gallery, the review site or SBFSEM-tools at a new address.
 - [Register or replace the gRPC annotation service's introspection client in Identity](../how-to/register-or-replace-the-grpc-annotation-introspection-client.md): check the pair without printing it.
+- [How Viking's sign-in tokens are checked](../explanation/how-viking-sign-in-tokens-are-checked.md): JWTs and reference tokens, introspection, and which services ask Identity.
 - [Rotate Identity's data-protection keys](../how-to/rotate-identitys-data-protection-keys.md): what rotates by itself, and replacing it after a leak.
 - [Check Identity's token-signing keys and what IDX10503 means](../how-to/check-identitys-token-signing-keys-and-what-idx10503-means.md): a service that refuses tokens.
 - [Troubleshoot Identity sign-in failures by log line](../how-to/troubleshoot-identity-sign-in-failures-by-log-line.md): from a login message to the log line and the fix.

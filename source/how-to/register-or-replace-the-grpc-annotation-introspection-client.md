@@ -25,18 +25,11 @@ This page follows the code and the dev box's working setup as read on 2026-12-06
 (editing an env file, recreating Identity, redeploying a service) was run while it was written.
 ```
 
-## What the pair is, and why it matters
+## The pair
 
-Viking itself signs in with the `Viking` client and gets a signed JWT, which the service checks against Identity's
-keys. The `api` client and the service and web clients (segmentation, correction, galleries, review site) get
-**reference tokens**: short random strings that carry no claims. The gRPC annotation service cannot read those
-itself, so for each such call it sends the token to Identity's introspection endpoint
-(`/connect/introspect`) and signs that request with its own id and secret. If the pair is wrong, Identity refuses
-the check, and every call with a reference token is refused: VikingAU stops before it reads an annotation. Tokens
-that are JWTs are checked locally and do not need the pair.
-
-The pair is not a client you create. In the code, Identity lets an **API resource** introspect, and authenticates it
-with the secret of Identity's own `api` client:
+The service uses the pair to ask Identity about reference tokens; if it is wrong, VikingAU stops with
+`Unauthenticated` while Viking desktop keeps working. Why, and which tokens need it:
+[How Viking's sign-in tokens are checked](../explanation/how-viking-sign-in-tokens-are-checked.md).
 
 | Setting in the annotation service | Must hold | Where Identity keeps it |
 |---|---|---|
@@ -49,8 +42,8 @@ The management site has no page for this pair. Don't generate the secret with `s
 `stack.ps1` offers that command, but the value it makes is random and Identity does not know it, so introspection
 fails.
 
-The {term}`test stack` is different: its own throwaway Identity has a `grpc-annotation` client with a fixed test
-secret ([Run the servers locally](run-the-servers-locally.md)). Nothing on this page applies to it.
+Nothing on this page applies to the {term}`test stack`: its own Identity has a `grpc-annotation` client with a
+fixed test secret ([Run the servers locally](run-the-servers-locally.md)).
 
 ## Never show the value
 

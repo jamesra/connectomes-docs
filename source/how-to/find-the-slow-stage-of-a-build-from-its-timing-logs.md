@@ -134,6 +134,7 @@ To see where the time goes inside one stage (which function, which line), profil
 
 | Message | Cause | Fix |
 |---|---|---|
-| `Ignoring unreadable StageTimings.json at <path> (...); starting a fresh timing log` in a build log | A run was killed while writing the file. | Nothing. Older records are lost; `Timing.txt` still has its lines. |
+| `StageTimings.json at <path> is unusable (<reason>); kept as <path>.unreadable-<time>, starting a fresh timing log` in a build log | A run was killed while writing the file. | Nothing. The old file is kept beside the new one under that name; `Timing.txt` still has its lines. |
+| `Could not read StageTimings.json at <path> (<error>); this run's timings are not recorded` in a build log | The file exists but the share would not let the run read it. | Nothing is overwritten. Check the share, then run again; this run's record is not added. |
 | The script prints `0 pipeline runs` | No record in the time window: the times are UTC, and a run with no stage writes no record. | Check the window against `Timing.txt`'s first column. |
 | The stage you look for is missing | It was skipped by `-start-at` or `-stop-after`, or matched no section. | Check the run's log ([Read a Nornir build log](read-a-nornir-build-log.md)). |
