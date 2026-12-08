@@ -20,6 +20,8 @@ sources:
   - "connectomes-docs:media/scripts/viking_clips/clips/why-registration-matters.yaml"
   - "connectomes-docs:media/scripts/viking_clips/clips/why-registration-matters-before.yaml"
   - "connectomes-docs:media/scripts/before_after.py"
+  - "connectomes-docs:media/scripts/nornir_stage_clips.py"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.43, 2026-12-08, CPU: TEMImport and TEMBuild on a fresh copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 691, 693-695 for the import, mosaic and assemble clips"
 ---
 
 # What the Nornir TEM pipeline does to the images
@@ -111,6 +113,21 @@ section 695, full resolution.
 
 ## Prune
 
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;max-width:600px;height:auto" aria-label="Import and prune clip: the four tiles of one section at their stage positions, then each tile's prune score against the cutoff. Text version below." poster="../_static/figures/nornir-stage-clips/import-prune-still.png">
+  <source src="../_static/figures/nornir-stage-clips/import-prune.webm" type="video/webm">
+  <source src="../_static/figures/nornir-stage-clips/import-prune.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/nornir-stage-clips/import-prune.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version (10 s, captioned, no sound): the four tiles of RC2 section 693 at the positions the microscope stage
+recorded, numbered 1 to 4; where they overlap, the tissue does not match yet. A dashed box on each tile marks the
+centre that is not scored, and a bar per tile grows to its prune score beside the dashed cutoff at 400. Every tile
+scores between about 540 and 565, so none is removed. Nornir test data, built with the published Nornir image
+(crushed import).
+
 `Prune` scores each tile for texture and removes tiles below a cutoff from the mosaic: blank tiles, tiles of bare
 resin, and tiles of folds. The removed tiles are not deleted; only the mosaic stops using them.
 
@@ -136,6 +153,21 @@ centre is not scored. Nornir test data, RC2 sections 695 and 696, downsample 4.
 
 ## Mosaic: translate, then grid refine
 
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;max-width:600px;height:auto" aria-label="Mosaic clip: where two tiles overlap, at full resolution, placed by the stage, after Translate and after grid refine, each as an overlay and then flipping between the two tiles. Text version below." poster="../_static/figures/nornir-stage-clips/mosaic-seams-still.png">
+  <source src="../_static/figures/nornir-stage-clips/mosaic-seams.webm" type="video/webm">
+  <source src="../_static/figures/nornir-stage-clips/mosaic-seams.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/nornir-stage-clips/mosaic-seams.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version (12 s, captioned, no sound): the strip where two tiles of RC2 section 693 overlap, at full resolution, in
+three states. Each state is shown first as an overlay (one tile magenta, the other green, gray where they agree), then
+the view flips between the two tiles twice a second. Placed by the stage, membranes show twice and the flip jumps.
+After Translate the overlap is mostly gray and the flip barely moves. After grid refine the last fringes are gone.
+Nornir test data, built with the published Nornir image.
+
 `Mosaic` runs two steps. **Translate** measures how far each pair of overlapping tiles is offset, by correlating
 the overlap (masked normalized cross-correlation), then moves all tiles together until the offsets agree as well as possible. This removes
 the stage error. A tile that no measured offset links to the rest stays in the mosaic, placed by its stage offsets to its neighbours.
@@ -154,6 +186,21 @@ section 690, downsample 4.
 ```
 
 ## Assemble
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;max-width:600px;height:auto" aria-label="Assemble clip: one section with its tiles at their stage positions, a close-up where four tiles meet before and after assembly, then the whole assembled section. Text version below." poster="../_static/figures/nornir-stage-clips/assemble-still.png">
+  <source src="../_static/figures/nornir-stage-clips/assemble.webm" type="video/webm">
+  <source src="../_static/figures/nornir-stage-clips/assemble.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/nornir-stage-clips/assemble.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version (13 s, captioned, no sound): RC2 section 693 with its tiles averaged at their stage positions and a box
+where four tiles meet. A full-resolution close-up of the box shows each membrane twice; it fades to the same place
+drawn through the refined mosaic, where each membrane shows once. Last, the whole assembled section, one seamless
+image. The close-up comes from the full-resolution tiles that `AssembleTiles` cuts from the same mosaic, because
+`Assemble` writes the section only at downsample 16 and 32. Nornir test data, built with the published Nornir image.
 
 `Assemble` renders the tiles through the mosaic's {term}`transform` into one image per section, at several
 {term}`downsample` levels (16 and 32 in the lab script for crushed sections, 8, 16 and 32 for legacy ones). For crushed imports, the contrast is set on these
@@ -181,6 +228,22 @@ The assembled mosaic (left) and its {term}`blob filter` (right). Nornir test dat
 ```
 
 ## Slice-to-slice: brute force
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;max-width:600px;height:auto" aria-label="Section registration clip: two neighbouring sections before registration, after brute force and after grid refine, each as an overlay and then flipping between the sections. Text version below." poster="../_static/figures/nornir-stage-clips/section-registration-still.png">
+  <source src="../_static/figures/nornir-stage-clips/section-registration.webm" type="video/webm">
+  <source src="../_static/figures/nornir-stage-clips/section-registration.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/nornir-stage-clips/section-registration.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version (12 s, captioned, no sound): RC2 sections 694 and 693 at downsample 16 in three states: as built, after
+brute force and after grid refine. Each state is shown first as an overlay (694 magenta, 693 green, gray where they
+agree), then the view flips between the two sections twice a second. As built, unrelated tissue overlaps and the flip
+jumps. After brute force and grid refine, the cell profiles and a dark gap between them stay in place when the view
+flips; their fine detail changes, because each section is a different slice of tissue. Each section's gray levels are
+evened out for the overlay. Nornir test data, the `TestIDocBuild` build the figures on this page use.
 
 Each section lies on the grid at its own angle, so neighbouring sections can be rotated by any amount against each
 other. `AlignSections` estimates the rotation of each section against its neighbour from the blob images (a
@@ -240,6 +303,20 @@ and 694, downsample 16.
 ```
 
 ## Slice-to-volume
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;max-width:600px;height:auto" aria-label="Slice-to-volume clip: three sections stepped through as built and then in the volume, with a ring marking one place. Text version below." poster="../_static/figures/nornir-stage-clips/slice-to-volume-still.png">
+  <source src="../_static/figures/nornir-stage-clips/slice-to-volume.webm" type="video/webm">
+  <source src="../_static/figures/nornir-stage-clips/slice-to-volume.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/nornir-stage-clips/slice-to-volume.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version (12 s, captioned, no sound): RC2 sections 693, 694 and 695 shown one after another, forward and back,
+with a ring marking the same place in each. As built, each section has its own coordinates and the tissue under the
+ring changes from section to section. In the volume, after slice-to-volume, the same round cell profile stays under
+the ring in all three sections. Nornir test data, the `TestIDocBuild` build.
 
 The last stage puts every section into one coordinate system. `SliceToVolume` takes the
 {term}`center section` as fixed and maps each other section through the chain of slice-to-slice transforms between

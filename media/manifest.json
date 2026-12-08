@@ -6863,6 +6863,1162 @@
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "RC1 section 250, zoomed in on a ribbon synapse: a dark bar (the ribbon) with the synapse's line drawn along it and its partners' lines below. The view zooms out a little; for this demo a short pen stroke is kept with Replace line, so the line covers only the top half of the ribbon. Then a second stroke follows the whole ribbon, crossing the short line; Replace line is chosen and the line again runs the full length of the ribbon, with the same width. The view zooms back in on it. Nothing is saved. Captions in WebVTT.",
       "release_tag": "media-2026-12-09x"
+    },
+    "nornir-stage-clips/import-prune.webm": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Stage.mosaic",
+          "sha256": "eead86acd95312b6361e64b20d863015eb529452e04dabe3c81c9dd4e961ae99"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\VolumeData.xml",
+          "sha256": "ad4b07d6e4ab530ded84d00fb5ec493e5dc0ed24c27da0296ebc60ca6b256a80"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\VolumeData.xml",
+          "sha256": "542c50efcf1c2260fae7f8321ba1ba91afff02b20fffbc7b956ce5b7ba923020"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\PruneScores_FilQuantized_Lev4.0_Ove0.1_Stage.txt",
+          "sha256": "e30c499604e75166ae2ad5af6124d1665167aa1cc20b2fc240050efcf673c3e3"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\VolumeData.xml",
+          "sha256": "3d7407aa21d944386d74df84dfc3eebe2ce012bee056188738db13ab96d7443f"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\000.png",
+          "sha256": "2ff591338bc1f76795e15fd1488066b5b94abe14ef4f4a386cbba37c6b0cbb24"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\015.png",
+          "sha256": "305f6907de4fcd441a8b823e9358a3b8b21d15bf5eb60ebd00038e182159d339"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "febf84789d3b87939ae9e231b04ba1fe18d7f1b3d91378c39aa4b13d7b768e9b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "6c0b65e1aa15dca841d65ed5be732fc2a7f654cc6183b8bf40f745a91cf7ea20"
+        }
+      ],
+      "output_sha256": "b1594d70eb53865fbda130a7bc580d2ea5d02e84446d45f710f3a71429f67110",
+      "data": "Nornir test data RC2_4Square sections 691 and 693-695, a fresh copy built with the published nornir image (prod-1.7.43, crushed import)",
+      "alt": "Movie, 10 seconds, with captions: the 4 tiles of RC2 section 693 placed where the microscope stage recorded them, outlined and numbered, then a bar per tile growing to its prune score next to a dashed cutoff line at 400; here every tile stays. (VP9 WebM)",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/import-prune.mp4": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Stage.mosaic",
+          "sha256": "eead86acd95312b6361e64b20d863015eb529452e04dabe3c81c9dd4e961ae99"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\VolumeData.xml",
+          "sha256": "ad4b07d6e4ab530ded84d00fb5ec493e5dc0ed24c27da0296ebc60ca6b256a80"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\VolumeData.xml",
+          "sha256": "542c50efcf1c2260fae7f8321ba1ba91afff02b20fffbc7b956ce5b7ba923020"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\PruneScores_FilQuantized_Lev4.0_Ove0.1_Stage.txt",
+          "sha256": "e30c499604e75166ae2ad5af6124d1665167aa1cc20b2fc240050efcf673c3e3"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\VolumeData.xml",
+          "sha256": "3d7407aa21d944386d74df84dfc3eebe2ce012bee056188738db13ab96d7443f"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\000.png",
+          "sha256": "2ff591338bc1f76795e15fd1488066b5b94abe14ef4f4a386cbba37c6b0cbb24"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\015.png",
+          "sha256": "305f6907de4fcd441a8b823e9358a3b8b21d15bf5eb60ebd00038e182159d339"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "febf84789d3b87939ae9e231b04ba1fe18d7f1b3d91378c39aa4b13d7b768e9b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "6c0b65e1aa15dca841d65ed5be732fc2a7f654cc6183b8bf40f745a91cf7ea20"
+        }
+      ],
+      "output_sha256": "e2d6f5094eefb36b067728a4cb96fea415211e888c9d7caa4a8698d8627c9ed6",
+      "data": "Nornir test data RC2_4Square sections 691 and 693-695, a fresh copy built with the published nornir image (prod-1.7.43, crushed import)",
+      "alt": "Movie, 10 seconds, with captions: the 4 tiles of RC2 section 693 placed where the microscope stage recorded them, outlined and numbered, then a bar per tile growing to its prune score next to a dashed cutoff line at 400; here every tile stays. (H.264 MP4)",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/import-prune-still.png": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Stage.mosaic",
+          "sha256": "eead86acd95312b6361e64b20d863015eb529452e04dabe3c81c9dd4e961ae99"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\VolumeData.xml",
+          "sha256": "ad4b07d6e4ab530ded84d00fb5ec493e5dc0ed24c27da0296ebc60ca6b256a80"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\VolumeData.xml",
+          "sha256": "542c50efcf1c2260fae7f8321ba1ba91afff02b20fffbc7b956ce5b7ba923020"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\PruneScores_FilQuantized_Lev4.0_Ove0.1_Stage.txt",
+          "sha256": "e30c499604e75166ae2ad5af6124d1665167aa1cc20b2fc240050efcf673c3e3"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\VolumeData.xml",
+          "sha256": "3d7407aa21d944386d74df84dfc3eebe2ce012bee056188738db13ab96d7443f"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\000.png",
+          "sha256": "2ff591338bc1f76795e15fd1488066b5b94abe14ef4f4a386cbba37c6b0cbb24"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\015.png",
+          "sha256": "305f6907de4fcd441a8b823e9358a3b8b21d15bf5eb60ebd00038e182159d339"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "febf84789d3b87939ae9e231b04ba1fe18d7f1b3d91378c39aa4b13d7b768e9b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "6c0b65e1aa15dca841d65ed5be732fc2a7f654cc6183b8bf40f745a91cf7ea20"
+        }
+      ],
+      "output_sha256": "0f6233ea25f8a5c370b16be60dcab40e470dc7ef59c13317918094cae68412a3",
+      "data": "Nornir test data RC2_4Square sections 691 and 693-695, a fresh copy built with the published nornir image (prod-1.7.43, crushed import)",
+      "alt": "The 4 tiles of RC2 section 693 at their stage positions, each with a dashed box marking the unscored centre, above a bar chart of their prune scores and the cutoff.",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/import-prune.vtt": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Stage.mosaic",
+          "sha256": "eead86acd95312b6361e64b20d863015eb529452e04dabe3c81c9dd4e961ae99"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\VolumeData.xml",
+          "sha256": "ad4b07d6e4ab530ded84d00fb5ec493e5dc0ed24c27da0296ebc60ca6b256a80"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\VolumeData.xml",
+          "sha256": "542c50efcf1c2260fae7f8321ba1ba91afff02b20fffbc7b956ce5b7ba923020"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\PruneScores_FilQuantized_Lev4.0_Ove0.1_Stage.txt",
+          "sha256": "e30c499604e75166ae2ad5af6124d1665167aa1cc20b2fc240050efcf673c3e3"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\VolumeData.xml",
+          "sha256": "3d7407aa21d944386d74df84dfc3eebe2ce012bee056188738db13ab96d7443f"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\000.png",
+          "sha256": "2ff591338bc1f76795e15fd1488066b5b94abe14ef4f4a386cbba37c6b0cbb24"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\015.png",
+          "sha256": "305f6907de4fcd441a8b823e9358a3b8b21d15bf5eb60ebd00038e182159d339"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "febf84789d3b87939ae9e231b04ba1fe18d7f1b3d91378c39aa4b13d7b768e9b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "6c0b65e1aa15dca841d65ed5be732fc2a7f654cc6183b8bf40f745a91cf7ea20"
+        }
+      ],
+      "output_sha256": "8409c0dd3d81675f569f71111dddc1d38c7849c58bcade736efdfd4c9b07c58d",
+      "data": "Nornir test data RC2_4Square sections 691 and 693-695, a fresh copy built with the published nornir image (prod-1.7.43, crushed import)",
+      "alt": "Captions of the import and prune clip in WebVTT.",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/mosaic-seams.webm": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Stage.mosaic",
+          "sha256": "eead86acd95312b6361e64b20d863015eb529452e04dabe3c81c9dd4e961ae99"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Translated_Prune_Max0.5.mosaic",
+          "sha256": "98fdbb01b31e1cd262fbf87a20d6106940d7fd33e9139b55a8503f3af22887d9"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic",
+          "sha256": "8f0ab7079c7405ff6edf75d58efa9104274d30f1a937987c27afad92402c770d"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "febf84789d3b87939ae9e231b04ba1fe18d7f1b3d91378c39aa4b13d7b768e9b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "6c0b65e1aa15dca841d65ed5be732fc2a7f654cc6183b8bf40f745a91cf7ea20"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\397.png",
+          "sha256": "959e912ad723be2a51a82aade25d4703dfc7604dbcd9d68d990ed09acb0825af"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\398.png",
+          "sha256": "1761275d6255451c608a85fcc28b34288b07645dab068ca8d9c71371e5cb147b"
+        }
+      ],
+      "output_sha256": "97846a4980f249dc04819f0867473345fd85a9622041982eeed6d057fd6273c7",
+      "data": "Nornir test data RC2_4Square sections 691 and 693-695, a fresh copy built with the published nornir image (prod-1.7.43, crushed import)",
+      "alt": "Movie, 12 seconds, with captions: where two tiles of RC2 section 693 overlap, at full resolution, placed by the stage, after Translate and after grid refine. Each state is shown as a magenta and green overlay, then flips between the two tiles: placed by the stage the membranes show twice and jump; after Translate and grid refine the overlap is gray and the flip barely moves (VP9 WebM)",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/mosaic-seams.mp4": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Stage.mosaic",
+          "sha256": "eead86acd95312b6361e64b20d863015eb529452e04dabe3c81c9dd4e961ae99"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Translated_Prune_Max0.5.mosaic",
+          "sha256": "98fdbb01b31e1cd262fbf87a20d6106940d7fd33e9139b55a8503f3af22887d9"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic",
+          "sha256": "8f0ab7079c7405ff6edf75d58efa9104274d30f1a937987c27afad92402c770d"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "febf84789d3b87939ae9e231b04ba1fe18d7f1b3d91378c39aa4b13d7b768e9b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "6c0b65e1aa15dca841d65ed5be732fc2a7f654cc6183b8bf40f745a91cf7ea20"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\397.png",
+          "sha256": "959e912ad723be2a51a82aade25d4703dfc7604dbcd9d68d990ed09acb0825af"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\398.png",
+          "sha256": "1761275d6255451c608a85fcc28b34288b07645dab068ca8d9c71371e5cb147b"
+        }
+      ],
+      "output_sha256": "9822c8ae68e198657ae8d65f26eb5ad540a95a1f3cbc263e412e9128a7811b42",
+      "data": "Nornir test data RC2_4Square sections 691 and 693-695, a fresh copy built with the published nornir image (prod-1.7.43, crushed import)",
+      "alt": "Movie, 12 seconds, with captions: where two tiles of RC2 section 693 overlap, at full resolution, placed by the stage, after Translate and after grid refine. Each state is shown as a magenta and green overlay, then flips between the two tiles: placed by the stage the membranes show twice and jump; after Translate and grid refine the overlap is gray and the flip barely moves (H.264 MP4)",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/mosaic-seams-still.png": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Stage.mosaic",
+          "sha256": "eead86acd95312b6361e64b20d863015eb529452e04dabe3c81c9dd4e961ae99"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Translated_Prune_Max0.5.mosaic",
+          "sha256": "98fdbb01b31e1cd262fbf87a20d6106940d7fd33e9139b55a8503f3af22887d9"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic",
+          "sha256": "8f0ab7079c7405ff6edf75d58efa9104274d30f1a937987c27afad92402c770d"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "febf84789d3b87939ae9e231b04ba1fe18d7f1b3d91378c39aa4b13d7b768e9b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "6c0b65e1aa15dca841d65ed5be732fc2a7f654cc6183b8bf40f745a91cf7ea20"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\397.png",
+          "sha256": "959e912ad723be2a51a82aade25d4703dfc7604dbcd9d68d990ed09acb0825af"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\398.png",
+          "sha256": "1761275d6255451c608a85fcc28b34288b07645dab068ca8d9c71371e5cb147b"
+        }
+      ],
+      "output_sha256": "71f30267178e79d5c93ec70eefa1ca40ff24d63b93938f6e4927f01c41baf3ff",
+      "data": "Nornir test data RC2_4Square sections 691 and 693-695, a fresh copy built with the published nornir image (prod-1.7.43, crushed import)",
+      "alt": "The overlap of two tiles of RC2 section 693 after grid refine, one tile in magenta and one in green: the overlap is gray because the tiles agree.",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/mosaic-seams.vtt": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Stage.mosaic",
+          "sha256": "eead86acd95312b6361e64b20d863015eb529452e04dabe3c81c9dd4e961ae99"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Translated_Prune_Max0.5.mosaic",
+          "sha256": "98fdbb01b31e1cd262fbf87a20d6106940d7fd33e9139b55a8503f3af22887d9"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic",
+          "sha256": "8f0ab7079c7405ff6edf75d58efa9104274d30f1a937987c27afad92402c770d"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "febf84789d3b87939ae9e231b04ba1fe18d7f1b3d91378c39aa4b13d7b768e9b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "6c0b65e1aa15dca841d65ed5be732fc2a7f654cc6183b8bf40f745a91cf7ea20"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\397.png",
+          "sha256": "959e912ad723be2a51a82aade25d4703dfc7604dbcd9d68d990ed09acb0825af"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\398.png",
+          "sha256": "1761275d6255451c608a85fcc28b34288b07645dab068ca8d9c71371e5cb147b"
+        }
+      ],
+      "output_sha256": "e71f88a9f5467d7e342bbf46f8ec8bde4a35107dc32a66de71636a2b7a471eb2",
+      "data": "Nornir test data RC2_4Square sections 691 and 693-695, a fresh copy built with the published nornir image (prod-1.7.43, crushed import)",
+      "alt": "Captions of the mosaic seams clip in WebVTT.",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/assemble.webm": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Stage.mosaic",
+          "sha256": "eead86acd95312b6361e64b20d863015eb529452e04dabe3c81c9dd4e961ae99"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic",
+          "sha256": "8f0ab7079c7405ff6edf75d58efa9104274d30f1a937987c27afad92402c770d"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\000.png",
+          "sha256": "55269d58b7bf3a1c1b077538c550e0e6dfedb3b95eacb5068ce6fef46169bc6b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\015.png",
+          "sha256": "47cd11c52232150cfb06426bf73ae3ffae254e354b10eace0ebb20908cac6af4"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\397.png",
+          "sha256": "959e912ad723be2a51a82aade25d4703dfc7604dbcd9d68d990ed09acb0825af"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\398.png",
+          "sha256": "1761275d6255451c608a85fcc28b34288b07645dab068ca8d9c71371e5cb147b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\000.png",
+          "sha256": "2ff591338bc1f76795e15fd1488066b5b94abe14ef4f4a386cbba37c6b0cbb24"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\015.png",
+          "sha256": "305f6907de4fcd441a8b823e9358a3b8b21d15bf5eb60ebd00038e182159d339"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "febf84789d3b87939ae9e231b04ba1fe18d7f1b3d91378c39aa4b13d7b768e9b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "6c0b65e1aa15dca841d65ed5be732fc2a7f654cc6183b8bf40f745a91cf7ea20"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y006.png",
+          "sha256": "ac6f8b52053970ef555a749b43725f9435ecc242dfe8b8f8b2f071467b14cc7f"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y007.png",
+          "sha256": "209e3b100ac74f2555b293cc7926594e18c693109961ab8de73fa0c6a16cdcc7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y008.png",
+          "sha256": "a65e99367cd7697baad5c39712803d3f711c06acdbecc5bc4c4806623ba57905"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y006.png",
+          "sha256": "d6aa87dc29fe3c1ec4c7bc825da67b568891d29aa9e83b40272148b3add83272"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y007.png",
+          "sha256": "c040f29a9708fd51507077d210955cc56251d6255a37db05460a126b16a901e3"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y008.png",
+          "sha256": "9fe4a87977b96709af4635616d4796be66bdbe2ed9395ff397c6e71b5719af38"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y006.png",
+          "sha256": "a4778741df04eecff20ab7e9859bf3a0db2145d9d9261849ee23b423e1e9bd27"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y007.png",
+          "sha256": "049ece4561d23cb31fd20b957525e9be9c3763544944fc5950c726d3cc7cac9c"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y008.png",
+          "sha256": "a8a054554e522b03c17871dd5530830f883999c5d7c909e5ed54dadba21652d2"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y000.png",
+          "sha256": "655a8fbbdf57b107c613fe9829931b6917604a675e624f0ba0c53ce744206ec0"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y001.png",
+          "sha256": "6efcfba5e3e11c67f25678b64d45ed80ca9242aa452edb42ca02f8e2dd3cf47f"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y002.png",
+          "sha256": "3a07f2db08ef69f904fe675254c115c9691b24b68246c53a7d9edcaa720e584e"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y003.png",
+          "sha256": "0cf6e6b5bd4ee34ec900bdf1798551755e843b1f0fd5cc46b7ef222448d5d893"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y000.png",
+          "sha256": "2c4401bfdd92c97ce5f43ceab84db06cf15d9fe1f79f71b800c882c7a2b250e5"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y001.png",
+          "sha256": "318fa11cb2de998c88138e5974d151aa4a4584a1169b26d5be1232bfca3cbefb"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y002.png",
+          "sha256": "9e1476281d5d0b822ebc3b8ec8356a6b24e2eaaa199aa6d9baa86f021f36ad28"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y003.png",
+          "sha256": "52a7b8f82867e3fa2c3f0f0d7b5b91ff1b3f23e4aa1bc7f8237656846f1928d7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y000.png",
+          "sha256": "5685064e7f2e10df450e1e9c3c061edfc6fb62ce8bcac9d6e88ee667400f3993"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y001.png",
+          "sha256": "516db041dde865242f66f6f02fa0bad2df5a0d9f46b2f279c6c15123c523bd72"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y002.png",
+          "sha256": "ac154dd88987e18623d8782c624d2a03d3e459d9ca1d3c4201003bc5da7fb729"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y003.png",
+          "sha256": "f97831e243cb1479ad2a38fe773887cf57a146be728d3dfcccb74c33539107e4"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y000.png",
+          "sha256": "66ea2f4c1ab557554f7b8176f05dfada64865f70cb20bd1b099e9727e35c9d45"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y001.png",
+          "sha256": "2edaaa3ab5ea2240ff1b41cd4cb1eba81d3d6e1a07688ecc91d60accbffab748"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y002.png",
+          "sha256": "5ace77a11f053b82662848363b52ea58b8f3e76bfd353a4904239e8bf40aa3f7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y003.png",
+          "sha256": "94bc340cc2b0fb143352231c0e52eb807e40b98b3f3cd53553e70031e62a7492"
+        }
+      ],
+      "output_sha256": "6f09449f15e4dfd6f2f80e5050e94a3429cd59fbdb74b7e6649c730251706d6c",
+      "data": "Nornir test data RC2_4Square sections 691 and 693-695, a fresh copy built with the published nornir image (prod-1.7.43, crushed import)",
+      "alt": "Movie, 13 seconds, with captions: RC2 section 693, first its tiles averaged at their stage positions with a box where four tiles meet; then a full-resolution close-up of that place, where membranes show twice, fading to the assembled image of the same place, where each membrane shows once; last the whole assembled section, one seamless image (VP9 WebM)",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/assemble.mp4": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Stage.mosaic",
+          "sha256": "eead86acd95312b6361e64b20d863015eb529452e04dabe3c81c9dd4e961ae99"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic",
+          "sha256": "8f0ab7079c7405ff6edf75d58efa9104274d30f1a937987c27afad92402c770d"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\000.png",
+          "sha256": "55269d58b7bf3a1c1b077538c550e0e6dfedb3b95eacb5068ce6fef46169bc6b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\015.png",
+          "sha256": "47cd11c52232150cfb06426bf73ae3ffae254e354b10eace0ebb20908cac6af4"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\397.png",
+          "sha256": "959e912ad723be2a51a82aade25d4703dfc7604dbcd9d68d990ed09acb0825af"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\398.png",
+          "sha256": "1761275d6255451c608a85fcc28b34288b07645dab068ca8d9c71371e5cb147b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\000.png",
+          "sha256": "2ff591338bc1f76795e15fd1488066b5b94abe14ef4f4a386cbba37c6b0cbb24"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\015.png",
+          "sha256": "305f6907de4fcd441a8b823e9358a3b8b21d15bf5eb60ebd00038e182159d339"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "febf84789d3b87939ae9e231b04ba1fe18d7f1b3d91378c39aa4b13d7b768e9b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "6c0b65e1aa15dca841d65ed5be732fc2a7f654cc6183b8bf40f745a91cf7ea20"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y006.png",
+          "sha256": "ac6f8b52053970ef555a749b43725f9435ecc242dfe8b8f8b2f071467b14cc7f"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y007.png",
+          "sha256": "209e3b100ac74f2555b293cc7926594e18c693109961ab8de73fa0c6a16cdcc7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y008.png",
+          "sha256": "a65e99367cd7697baad5c39712803d3f711c06acdbecc5bc4c4806623ba57905"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y006.png",
+          "sha256": "d6aa87dc29fe3c1ec4c7bc825da67b568891d29aa9e83b40272148b3add83272"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y007.png",
+          "sha256": "c040f29a9708fd51507077d210955cc56251d6255a37db05460a126b16a901e3"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y008.png",
+          "sha256": "9fe4a87977b96709af4635616d4796be66bdbe2ed9395ff397c6e71b5719af38"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y006.png",
+          "sha256": "a4778741df04eecff20ab7e9859bf3a0db2145d9d9261849ee23b423e1e9bd27"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y007.png",
+          "sha256": "049ece4561d23cb31fd20b957525e9be9c3763544944fc5950c726d3cc7cac9c"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y008.png",
+          "sha256": "a8a054554e522b03c17871dd5530830f883999c5d7c909e5ed54dadba21652d2"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y000.png",
+          "sha256": "655a8fbbdf57b107c613fe9829931b6917604a675e624f0ba0c53ce744206ec0"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y001.png",
+          "sha256": "6efcfba5e3e11c67f25678b64d45ed80ca9242aa452edb42ca02f8e2dd3cf47f"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y002.png",
+          "sha256": "3a07f2db08ef69f904fe675254c115c9691b24b68246c53a7d9edcaa720e584e"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y003.png",
+          "sha256": "0cf6e6b5bd4ee34ec900bdf1798551755e843b1f0fd5cc46b7ef222448d5d893"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y000.png",
+          "sha256": "2c4401bfdd92c97ce5f43ceab84db06cf15d9fe1f79f71b800c882c7a2b250e5"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y001.png",
+          "sha256": "318fa11cb2de998c88138e5974d151aa4a4584a1169b26d5be1232bfca3cbefb"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y002.png",
+          "sha256": "9e1476281d5d0b822ebc3b8ec8356a6b24e2eaaa199aa6d9baa86f021f36ad28"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y003.png",
+          "sha256": "52a7b8f82867e3fa2c3f0f0d7b5b91ff1b3f23e4aa1bc7f8237656846f1928d7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y000.png",
+          "sha256": "5685064e7f2e10df450e1e9c3c061edfc6fb62ce8bcac9d6e88ee667400f3993"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y001.png",
+          "sha256": "516db041dde865242f66f6f02fa0bad2df5a0d9f46b2f279c6c15123c523bd72"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y002.png",
+          "sha256": "ac154dd88987e18623d8782c624d2a03d3e459d9ca1d3c4201003bc5da7fb729"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y003.png",
+          "sha256": "f97831e243cb1479ad2a38fe773887cf57a146be728d3dfcccb74c33539107e4"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y000.png",
+          "sha256": "66ea2f4c1ab557554f7b8176f05dfada64865f70cb20bd1b099e9727e35c9d45"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y001.png",
+          "sha256": "2edaaa3ab5ea2240ff1b41cd4cb1eba81d3d6e1a07688ecc91d60accbffab748"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y002.png",
+          "sha256": "5ace77a11f053b82662848363b52ea58b8f3e76bfd353a4904239e8bf40aa3f7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y003.png",
+          "sha256": "94bc340cc2b0fb143352231c0e52eb807e40b98b3f3cd53553e70031e62a7492"
+        }
+      ],
+      "output_sha256": "3151ce264efa4d474f2288cbabd0ba18f8e69ab353c35dc2093a6442c74d5b8f",
+      "data": "Nornir test data RC2_4Square sections 691 and 693-695, a fresh copy built with the published nornir image (prod-1.7.43, crushed import)",
+      "alt": "Movie, 13 seconds, with captions: RC2 section 693, first its tiles averaged at their stage positions with a box where four tiles meet; then a full-resolution close-up of that place, where membranes show twice, fading to the assembled image of the same place, where each membrane shows once; last the whole assembled section, one seamless image (H.264 MP4)",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/assemble-still.png": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Stage.mosaic",
+          "sha256": "eead86acd95312b6361e64b20d863015eb529452e04dabe3c81c9dd4e961ae99"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic",
+          "sha256": "8f0ab7079c7405ff6edf75d58efa9104274d30f1a937987c27afad92402c770d"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\000.png",
+          "sha256": "55269d58b7bf3a1c1b077538c550e0e6dfedb3b95eacb5068ce6fef46169bc6b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\015.png",
+          "sha256": "47cd11c52232150cfb06426bf73ae3ffae254e354b10eace0ebb20908cac6af4"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\397.png",
+          "sha256": "959e912ad723be2a51a82aade25d4703dfc7604dbcd9d68d990ed09acb0825af"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\398.png",
+          "sha256": "1761275d6255451c608a85fcc28b34288b07645dab068ca8d9c71371e5cb147b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\000.png",
+          "sha256": "2ff591338bc1f76795e15fd1488066b5b94abe14ef4f4a386cbba37c6b0cbb24"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\015.png",
+          "sha256": "305f6907de4fcd441a8b823e9358a3b8b21d15bf5eb60ebd00038e182159d339"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "febf84789d3b87939ae9e231b04ba1fe18d7f1b3d91378c39aa4b13d7b768e9b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "6c0b65e1aa15dca841d65ed5be732fc2a7f654cc6183b8bf40f745a91cf7ea20"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y006.png",
+          "sha256": "ac6f8b52053970ef555a749b43725f9435ecc242dfe8b8f8b2f071467b14cc7f"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y007.png",
+          "sha256": "209e3b100ac74f2555b293cc7926594e18c693109961ab8de73fa0c6a16cdcc7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y008.png",
+          "sha256": "a65e99367cd7697baad5c39712803d3f711c06acdbecc5bc4c4806623ba57905"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y006.png",
+          "sha256": "d6aa87dc29fe3c1ec4c7bc825da67b568891d29aa9e83b40272148b3add83272"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y007.png",
+          "sha256": "c040f29a9708fd51507077d210955cc56251d6255a37db05460a126b16a901e3"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y008.png",
+          "sha256": "9fe4a87977b96709af4635616d4796be66bdbe2ed9395ff397c6e71b5719af38"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y006.png",
+          "sha256": "a4778741df04eecff20ab7e9859bf3a0db2145d9d9261849ee23b423e1e9bd27"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y007.png",
+          "sha256": "049ece4561d23cb31fd20b957525e9be9c3763544944fc5950c726d3cc7cac9c"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y008.png",
+          "sha256": "a8a054554e522b03c17871dd5530830f883999c5d7c909e5ed54dadba21652d2"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y000.png",
+          "sha256": "655a8fbbdf57b107c613fe9829931b6917604a675e624f0ba0c53ce744206ec0"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y001.png",
+          "sha256": "6efcfba5e3e11c67f25678b64d45ed80ca9242aa452edb42ca02f8e2dd3cf47f"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y002.png",
+          "sha256": "3a07f2db08ef69f904fe675254c115c9691b24b68246c53a7d9edcaa720e584e"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y003.png",
+          "sha256": "0cf6e6b5bd4ee34ec900bdf1798551755e843b1f0fd5cc46b7ef222448d5d893"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y000.png",
+          "sha256": "2c4401bfdd92c97ce5f43ceab84db06cf15d9fe1f79f71b800c882c7a2b250e5"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y001.png",
+          "sha256": "318fa11cb2de998c88138e5974d151aa4a4584a1169b26d5be1232bfca3cbefb"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y002.png",
+          "sha256": "9e1476281d5d0b822ebc3b8ec8356a6b24e2eaaa199aa6d9baa86f021f36ad28"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y003.png",
+          "sha256": "52a7b8f82867e3fa2c3f0f0d7b5b91ff1b3f23e4aa1bc7f8237656846f1928d7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y000.png",
+          "sha256": "5685064e7f2e10df450e1e9c3c061edfc6fb62ce8bcac9d6e88ee667400f3993"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y001.png",
+          "sha256": "516db041dde865242f66f6f02fa0bad2df5a0d9f46b2f279c6c15123c523bd72"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y002.png",
+          "sha256": "ac154dd88987e18623d8782c624d2a03d3e459d9ca1d3c4201003bc5da7fb729"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y003.png",
+          "sha256": "f97831e243cb1479ad2a38fe773887cf57a146be728d3dfcccb74c33539107e4"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y000.png",
+          "sha256": "66ea2f4c1ab557554f7b8176f05dfada64865f70cb20bd1b099e9727e35c9d45"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y001.png",
+          "sha256": "2edaaa3ab5ea2240ff1b41cd4cb1eba81d3d6e1a07688ecc91d60accbffab748"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y002.png",
+          "sha256": "5ace77a11f053b82662848363b52ea58b8f3e76bfd353a4904239e8bf40aa3f7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y003.png",
+          "sha256": "94bc340cc2b0fb143352231c0e52eb807e40b98b3f3cd53553e70031e62a7492"
+        }
+      ],
+      "output_sha256": "84cb6cfb1d5de8787184ad46e31ebf56aaae38a9068753d7b52c3238be38ab46",
+      "data": "Nornir test data RC2_4Square sections 691 and 693-695, a fresh copy built with the published nornir image (prod-1.7.43, crushed import)",
+      "alt": "The assembled image of RC2 section 693: one continuous image of the section with no visible seams, a dashed box where four tiles meet.",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/assemble.vtt": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Stage.mosaic",
+          "sha256": "eead86acd95312b6361e64b20d863015eb529452e04dabe3c81c9dd4e961ae99"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic",
+          "sha256": "8f0ab7079c7405ff6edf75d58efa9104274d30f1a937987c27afad92402c770d"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\000.png",
+          "sha256": "55269d58b7bf3a1c1b077538c550e0e6dfedb3b95eacb5068ce6fef46169bc6b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\015.png",
+          "sha256": "47cd11c52232150cfb06426bf73ae3ffae254e354b10eace0ebb20908cac6af4"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\397.png",
+          "sha256": "959e912ad723be2a51a82aade25d4703dfc7604dbcd9d68d990ed09acb0825af"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\001\\398.png",
+          "sha256": "1761275d6255451c608a85fcc28b34288b07645dab068ca8d9c71371e5cb147b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\000.png",
+          "sha256": "2ff591338bc1f76795e15fd1488066b5b94abe14ef4f4a386cbba37c6b0cbb24"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\015.png",
+          "sha256": "305f6907de4fcd441a8b823e9358a3b8b21d15bf5eb60ebd00038e182159d339"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\397.png",
+          "sha256": "febf84789d3b87939ae9e231b04ba1fe18d7f1b3d91378c39aa4b13d7b768e9b"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\TilePyramid\\004\\398.png",
+          "sha256": "6c0b65e1aa15dca841d65ed5be732fc2a7f654cc6183b8bf40f745a91cf7ea20"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y006.png",
+          "sha256": "ac6f8b52053970ef555a749b43725f9435ecc242dfe8b8f8b2f071467b14cc7f"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y007.png",
+          "sha256": "209e3b100ac74f2555b293cc7926594e18c693109961ab8de73fa0c6a16cdcc7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X006_Y008.png",
+          "sha256": "a65e99367cd7697baad5c39712803d3f711c06acdbecc5bc4c4806623ba57905"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y006.png",
+          "sha256": "d6aa87dc29fe3c1ec4c7bc825da67b568891d29aa9e83b40272148b3add83272"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y007.png",
+          "sha256": "c040f29a9708fd51507077d210955cc56251d6255a37db05460a126b16a901e3"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X007_Y008.png",
+          "sha256": "9fe4a87977b96709af4635616d4796be66bdbe2ed9395ff397c6e71b5719af38"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y006.png",
+          "sha256": "a4778741df04eecff20ab7e9859bf3a0db2145d9d9261849ee23b423e1e9bd27"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y007.png",
+          "sha256": "049ece4561d23cb31fd20b957525e9be9c3763544944fc5950c726d3cc7cac9c"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\001\\Quantized_X008_Y008.png",
+          "sha256": "a8a054554e522b03c17871dd5530830f883999c5d7c909e5ed54dadba21652d2"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y000.png",
+          "sha256": "655a8fbbdf57b107c613fe9829931b6917604a675e624f0ba0c53ce744206ec0"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y001.png",
+          "sha256": "6efcfba5e3e11c67f25678b64d45ed80ca9242aa452edb42ca02f8e2dd3cf47f"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y002.png",
+          "sha256": "3a07f2db08ef69f904fe675254c115c9691b24b68246c53a7d9edcaa720e584e"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X000_Y003.png",
+          "sha256": "0cf6e6b5bd4ee34ec900bdf1798551755e843b1f0fd5cc46b7ef222448d5d893"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y000.png",
+          "sha256": "2c4401bfdd92c97ce5f43ceab84db06cf15d9fe1f79f71b800c882c7a2b250e5"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y001.png",
+          "sha256": "318fa11cb2de998c88138e5974d151aa4a4584a1169b26d5be1232bfca3cbefb"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y002.png",
+          "sha256": "9e1476281d5d0b822ebc3b8ec8356a6b24e2eaaa199aa6d9baa86f021f36ad28"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X001_Y003.png",
+          "sha256": "52a7b8f82867e3fa2c3f0f0d7b5b91ff1b3f23e4aa1bc7f8237656846f1928d7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y000.png",
+          "sha256": "5685064e7f2e10df450e1e9c3c061edfc6fb62ce8bcac9d6e88ee667400f3993"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y001.png",
+          "sha256": "516db041dde865242f66f6f02fa0bad2df5a0d9f46b2f279c6c15123c523bd72"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y002.png",
+          "sha256": "ac154dd88987e18623d8782c624d2a03d3e459d9ca1d3c4201003bc5da7fb729"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X002_Y003.png",
+          "sha256": "f97831e243cb1479ad2a38fe773887cf57a146be728d3dfcccb74c33539107e4"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y000.png",
+          "sha256": "66ea2f4c1ab557554f7b8176f05dfada64865f70cb20bd1b099e9727e35c9d45"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y001.png",
+          "sha256": "2edaaa3ab5ea2240ff1b41cd4cb1eba81d3d6e1a07688ecc91d60accbffab748"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y002.png",
+          "sha256": "5ace77a11f053b82662848363b52ea58b8f3e76bfd353a4904239e8bf40aa3f7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\stageclips\\volume\\TEM\\0693\\TEM\\Quantized\\Tileset\\004\\Quantized_X003_Y003.png",
+          "sha256": "94bc340cc2b0fb143352231c0e52eb807e40b98b3f3cd53553e70031e62a7492"
+        }
+      ],
+      "output_sha256": "4948d0e18ce9bf53c74b2f6499bfd2496069ae5fefda35a322914a60b20698a7",
+      "data": "Nornir test data RC2_4Square sections 691 and 693-695, a fresh copy built with the published nornir image (prod-1.7.43, crushed import)",
+      "alt": "Captions of the assemble clip in WebVTT.",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/section-registration.webm": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+          "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "21500b14e751d6da084e3f58a51da9dcf5b421f99be4c6604f4d112da4d62672"
+        }
+      ],
+      "output_sha256": "bcb0dad64ddf2eafd19f03fd38f14643f7cf78165081cc826b36f66919eb9b02",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "Movie, 12 seconds, with captions: neighbouring RC2 sections 694 and 693 before registration, after brute force and after grid refine, each as a magenta and green overlay and then flipping between the two sections. Before, unrelated tissue overlaps and the view jumps; after brute force and grid refine the cell profiles and a dark gap between them stay in place when the view flips, while their fine detail changes from section to section (VP9 WebM)",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/section-registration.mp4": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+          "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "21500b14e751d6da084e3f58a51da9dcf5b421f99be4c6604f4d112da4d62672"
+        }
+      ],
+      "output_sha256": "6c139046b74402354b4b85d5e6ca525b167c1e2351e1152707d94a0c23f11d05",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "Movie, 12 seconds, with captions: neighbouring RC2 sections 694 and 693 before registration, after brute force and after grid refine, each as a magenta and green overlay and then flipping between the two sections. Before, unrelated tissue overlaps and the view jumps; after brute force and grid refine the cell profiles and a dark gap between them stay in place when the view flips, while their fine detail changes from section to section (H.264 MP4)",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/section-registration-still.png": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+          "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "21500b14e751d6da084e3f58a51da9dcf5b421f99be4c6604f4d112da4d62672"
+        }
+      ],
+      "output_sha256": "804993244ee95d41a23138b14795eb2f48e16bcbbb0a9a7a095f7f4df1d761dc",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "RC2 section 694 (magenta) over section 693 (green) after grid refine: the cell profiles and a dark gap of the two sections on top of each other.",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/section-registration.vtt": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\StosBrute16\\694-693_ctrl-TEM_Blob_map-TEM_Blob.stos",
+          "sha256": "cc7d499b758f93455ba40cae2cb1a780ddb465981a41cc03499b8e757597cdf7"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\Grid16\\694-693_ctrl-TEM_Leveled_map-TEM_Leveled.stos",
+          "sha256": "21500b14e751d6da084e3f58a51da9dcf5b421f99be4c6604f4d112da4d62672"
+        }
+      ],
+      "output_sha256": "729cc2495a733950b4819b6b8a14613e791208ea506b571dc4efa5c42bd5d973",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "Captions of the section registration clip in WebVTT.",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/slice-to-volume.webm": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0695\\TEM\\Leveled\\Images\\016\\0695_TEM_Leveled.png",
+          "sha256": "3cab28fdb9fc2d67d80e90918d7559d36270729a478321f0a2e529868d7b94ed"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "ebd5d9d019a7f013c37826653383686cc954f2e3f6c00b3b5877625ec0530d07"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\Registered_TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "c0769baf5bebdd5cefdb4f3561ab0c4446d3ba771592dc4934c8e496c717ce5e"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0695\\Registered_TEM\\Leveled\\Images\\016\\0695_TEM_Leveled.png",
+          "sha256": "161da705070ae45e569a22c8bbb26d33bc0b9794b1f8329413bd8d4ac9889071"
+        }
+      ],
+      "output_sha256": "73face1672fa428ae473eee3f46999f9629df0bd22c9bb7af8ad03205e3b04f5",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "Movie, 12 seconds, with captions: RC2 sections 693 to 695 stepped through forward and back at the same place, with a ring marking that place. As built, the tissue under the ring jumps from section to section; in the volume, after slice-to-volume, the same cells stay under the ring and change shape gradually (VP9 WebM)",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/slice-to-volume.mp4": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0695\\TEM\\Leveled\\Images\\016\\0695_TEM_Leveled.png",
+          "sha256": "3cab28fdb9fc2d67d80e90918d7559d36270729a478321f0a2e529868d7b94ed"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "ebd5d9d019a7f013c37826653383686cc954f2e3f6c00b3b5877625ec0530d07"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\Registered_TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "c0769baf5bebdd5cefdb4f3561ab0c4446d3ba771592dc4934c8e496c717ce5e"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0695\\Registered_TEM\\Leveled\\Images\\016\\0695_TEM_Leveled.png",
+          "sha256": "161da705070ae45e569a22c8bbb26d33bc0b9794b1f8329413bd8d4ac9889071"
+        }
+      ],
+      "output_sha256": "cb4af0b14f230aac634cf833243b85b73b7ad34f9cfecf6ab896264a2b2a4ada",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "Movie, 12 seconds, with captions: RC2 sections 693 to 695 stepped through forward and back at the same place, with a ring marking that place. As built, the tissue under the ring jumps from section to section; in the volume, after slice-to-volume, the same cells stay under the ring and change shape gradually (H.264 MP4)",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/slice-to-volume-still.png": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0695\\TEM\\Leveled\\Images\\016\\0695_TEM_Leveled.png",
+          "sha256": "3cab28fdb9fc2d67d80e90918d7559d36270729a478321f0a2e529868d7b94ed"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "ebd5d9d019a7f013c37826653383686cc954f2e3f6c00b3b5877625ec0530d07"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\Registered_TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "c0769baf5bebdd5cefdb4f3561ab0c4446d3ba771592dc4934c8e496c717ce5e"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0695\\Registered_TEM\\Leveled\\Images\\016\\0695_TEM_Leveled.png",
+          "sha256": "161da705070ae45e569a22c8bbb26d33bc0b9794b1f8329413bd8d4ac9889071"
+        }
+      ],
+      "output_sha256": "97aa5521c8ae7a00748e8fd67b26f02ea157305980bea5c4721f8a8e1f0beb9c",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "RC2 section 693 in the volume, with a ring marking the place to watch.",
+      "release_tag": "media-2026-12-10b"
+    },
+    "nornir-stage-clips/slice-to-volume.vtt": {
+      "script": "media/scripts/nornir_stage_clips.py",
+      "inputs": [
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "d4969ab0204da3c869b52a367267c9c5dbab52110a302d4a1d6a7a49367759ad"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "2d36aa2ca1f37b466ff1927451962cbf67ca29f949942d80871fb5ee641db785"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0695\\TEM\\Leveled\\Images\\016\\0695_TEM_Leveled.png",
+          "sha256": "3cab28fdb9fc2d67d80e90918d7559d36270729a478321f0a2e529868d7b94ed"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0693\\Registered_TEM\\Leveled\\Images\\016\\0693_TEM_Leveled.png",
+          "sha256": "ebd5d9d019a7f013c37826653383686cc954f2e3f6c00b3b5877625ec0530d07"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0694\\Registered_TEM\\Leveled\\Images\\016\\0694_TEM_Leveled.png",
+          "sha256": "c0769baf5bebdd5cefdb4f3561ab0c4446d3ba771592dc4934c8e496c717ce5e"
+        },
+        {
+          "path": "D:\\nornir-test-output\\TestIDocBuild\\TEM\\0695\\Registered_TEM\\Leveled\\Images\\016\\0695_TEM_Leveled.png",
+          "sha256": "161da705070ae45e569a22c8bbb26d33bc0b9794b1f8329413bd8d4ac9889071"
+        }
+      ],
+      "output_sha256": "4167d19fbb9cd638c2aa82da917bf2d077ceb7745bfbe8fa90225390a1975340",
+      "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
+      "alt": "Captions of the slice-to-volume clip in WebVTT.",
+      "release_tag": "media-2026-12-10b"
     }
   }
 }
