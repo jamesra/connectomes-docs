@@ -104,6 +104,8 @@ is on [Run the servers](operator-servers.md).
 
 - [Check a finished volume before publishing it](../how-to/check-a-finished-volume-before-publishing-it.md): the checks,
   in order, from the last TEMAlign to annotators opening it.
+- [Check a published volume before telling annotators it changed](../how-to/check-a-published-volume-before-telling-annotators-it-changed.md):
+  the checks, in order, after a change to a volume annotators already use.
 - [Read the volume report for registration faults](../how-to/read-the-volume-report-for-registration-faults.md): the
   registered column across the series, what each fault looks like, and which page fixes it.
 - [Find bad section pairs](../how-to/find-bad-section-pairs.md): scores, overlays and the volume report.
@@ -167,6 +169,8 @@ is on [Run the servers](operator-servers.md).
   what each annotator does after a registration change.
 - [Re-publish one StosGroup after hand edits](../how-to/re-publish-one-stosgroup-after-hand-edits.md):
   CreateVikingXML alone, then check the zip.
+- [Check that a published StosGroup zip matches the group's .stos files](../how-to/check-that-a-published-stosgroup-zip-matches-the-groups-stos-files.md):
+  size and CRC32 of every member against the group folder, and missing or extra members.
 - [Narrow the brute-force search with -AngleRange and -NoFlipCheck](../how-to/narrow-the-brute-force-search-with-anglerange-and-noflipcheck.md):
   when each is safe, and why "" is not "all angles".
 - [Re-register a CMP section after a TEM re-registration](../how-to/re-register-a-cmp-section-after-a-tem-re-registration.md):
