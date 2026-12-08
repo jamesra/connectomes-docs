@@ -6,7 +6,8 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (AlignSections -Center help: the first run center is saved in meta-data and re-used)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35, 2026-12-07, CPU, on a volume made from the Nornir tutorial capture with sections 694, 695 and 697 (copies of the two tutorial sections): TEMImport, TEMBuild, TEMAlign -stop-after CreateVikingXML#2; then section 698 added after the end, the same three commands; then section 696 added into the gap, the same three commands. md5 of every SliceToVolume1 .stos and the file times of every mosaic compared after each round."
   - "image:ghcr.io/jamesra/nornir:prod-1.7.41, 2026-12-07, CPU, MQTT off, operator walk on a fresh copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 691, 693-695 (4 tiles each): section 697 added after the end with steps 1-4 as written: '1 pair(s) to register', md5sum -c printed nothing"
-  - "image:ghcr.io/jamesra/nornir:prod-1.7.43, 2026-12-08, the same walk with 697 added after the end: '1 pair(s) to register', md5sum -c printed nothing; the re-import printed 'Select matched nothing ... Registered_TEM' once per built section (Pipelines.xml ImportIDoc TileGains iterate selects Transform[@Name='Stage'] in every channel), exit 0"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.43, 2026-12-08, the same walk with 697 added after the end: '1 pair(s) to register', md5sum -c printed nothing"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml at 847d22b (ImportIDoc TileGains iterate requires a channel Name that does not start with Registered_, so a re-import on an aligned volume skips the Registered_* channels without a warning)"
 ---
 
 # Add newly captured sections to a volume
@@ -112,7 +113,6 @@ The log names the changed ones too: `697 -> 696 -> 695: Outdated transform 697-6
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | `Sections dropped from registration: no channel matching 'TEM' with a filter matching 'Blob': <n>` | `TEMBuild` did not finish for section `<n>`. | Run `TEMBuild "$VOL"` again and read its log ([Run the TEM scripts](run-the-tem-scripts.md)). |
-| {term}`TEMImport` prints a block of `*` lines and `WARNING - PipelineManager - Select matched nothing; skipping the rest of this step. Pipeline ImportIDoc, step Iterate, Select TransformNode XPath Transform[@Name='Stage'], searched <volume>/TEM/<section>/Registered_TEM`, once per existing section | The `Registered_TEM` channels `TEMAlign` made have no `Stage` mosaic; the import's tile-gain check skips them. Exit 0. | Nothing. |
 | `0 pair(s) to register` and the new section is not in the VikingXML | The section was not imported (wrong folder name, or left out by `-Sections`). | `ls "$VOL/TEM"`; import it. |
 | `Requested center section <a> has changed from current value of <b>.  Replacing existing mappings.` | `AlignSections` was run with a `-Center` different from the saved one. Every section's chain is rebuilt, and the whole volume moves. | Run with the saved center, or none. Find it with `nornir-build ListStosMap "$VOL" -Block TEM -Name FinalStosMap` (`Center Section:`). |
 | Sections beyond a gap moved, and you did not want them to | A section was added into the gap (step 4). | Keep them: [Roll back a whole volume](back-up-and-roll-back-a-volume.md), and add the section later, or accept the new chain and update positions (step 5). |
