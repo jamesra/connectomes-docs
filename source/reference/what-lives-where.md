@@ -156,6 +156,7 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Comparing the cells of one class | [Compare cells of one class](../tutorials/compare-cells-of-one-class.md) | new |
 | Release image pins | [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md) | new |
 | Identity updates and migrations | [Update the Identity server safely](../how-to/update-the-identity-server-safely.md) | new |
+| How sign-in tokens are checked (JWT, reference tokens, introspection) | [How Viking's sign-in tokens are checked](../explanation/how-viking-sign-in-tokens-are-checked.md) | new |
 | Add or change a web application's redirect URIs in Identity | [Add or change a web application's redirect URIs in Identity](../how-to/add-or-change-a-web-applications-redirect-uris-in-identity.md) | new |
 | Check Identity's token-signing keys and what IDX10503 means | [Check Identity's token-signing keys and what IDX10503 means](../how-to/check-identitys-token-signing-keys-and-what-idx10503-means.md) | new |
 | Find and read Identity's log files | [Find and read Identity's log files](../how-to/find-and-read-identitys-log-files.md) | new |
@@ -667,6 +668,7 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Host layout | [Host layout](host-layout.md) | Nornir `deployment/host_layout.rst` |
 | `stack.ps1` commands | [stack.ps1 commands](stack-commands.md) | Nornir `deployment/stacks_and_commands.rst` |
 | stack.ps1 health line | [Read a stack's health line in stack.ps1 status and up](../how-to/read-a-stacks-health-line-in-stack-ps1-status.md) | new |
+| Docker health checks | [What a Docker health check tells you](../explanation/what-a-docker-health-check-tells-you.md) | new |
 | stack.ps1 -Target SSH failures | [Read stack.ps1 -Target SSH failures](../how-to/read-stack-ps1-target-ssh-failures.md) | new |
 | How stack.ps1 builds a stack's compose command | [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md) | new |
 | Add or remove an operator's SSH key on every host | [Add or remove an operator's SSH key on every host](../how-to/add-or-remove-an-operators-ssh-key-on-every-host.md) | new |
