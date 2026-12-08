@@ -195,7 +195,7 @@ How SAM2 results become outlines ([How automatic segmentation works](../explanat
 | **Auto polygonize circles in view** | Off | On, off | When the view is idle, sends each circle fully on screen to the segmentation service and shows the result as a proposal. |
 | **Overlay returned masks (debug)** | Off | On, off | Shows SAM2's raw mask under each proposal. Uses more graphics memory. |
 | **Hide segmentation rings** | Off | On, off | Hides the proposal outline while masks are shown. Only with masks on. |
-| **Show foreground and background points (debug)** | Off | On, off | Draws the green (foreground) and red (background) prompt points sent with each request. |
+| **Show foreground and background points (debug)** | Off | On, off | Draws the blue foreground points sent with each automatic segmentation request. |
 
 Auto-Segmentation Buttons (the accept and hide buttons inside each proposal,
 [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md)):

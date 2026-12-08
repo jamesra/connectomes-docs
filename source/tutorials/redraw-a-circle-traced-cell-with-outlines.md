@@ -153,8 +153,9 @@ On each section, turn Pen Mode off when you go back to proposals: a left-drag wi
 
 ## 6. Check for overlaps with the neighbours
 
-On one section an area belongs to one cell only. Proposals are cut back against other cells, but a pen loop is
-not.
+On one section an area belongs to one cell only. Proposals and pen loops are both cut back against the outlines and
+circles other cells already have on the section, so an overlap left now is usually an older outline, or a
+neighbour's outline that itself crosses the membrane (the cut follows that outline, not the tissue).
 
 1. On each section you outlined, look for a checkerboard of two colours along the new outline: there two cells'
    outlines overlap.

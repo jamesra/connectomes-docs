@@ -7,6 +7,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationStatusChips.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AutoPolygonize/*.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/CellOverlap/*.cs
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AutoPolygonize/OutlineOverlapClip.cs (drawn and edited outlines clipped against unrelated structures' outlines and circles; whole-outline move asks; fully covered outline refused)"
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Pen/*.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/*.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationPolygonView.cs
@@ -73,7 +74,7 @@ A loop around a neurite, then the type (10 s, captioned, no sound):
 ```
 
 Text version: a round neurite in RC1 section 181 that has no annotation. A thin orange pen stroke is drawn as a loop
-along its membrane and ends past its start. When the pen lifts, a column of round buttons appears on the right: the
+along its membrane and ends past its start. When the pen lifts, round buttons appear on the right in two columns: the
 favorite structure types (Cell, Gap Junction, Conventional, Postsynapse, Ribbon Synapse, Adherens), **New structure**,
 **Replace boundary** (the loop touches the outline of the Müller cell below) and **Cancel**. The **Cell** button lights
 up and the new outline is previewed, filled. The recording saves nothing.
@@ -268,7 +269,6 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | `*` does not switch Pen Mode. | The `*` key is the one on the numeric keypad, or **Shift+8**. | Use either key, or click **Pen On/Off** on the status bar. |
-| The pen's choice buttons are hard to press over a polygon; another choice is picked. | Your Viking is older than 1.2.155 (**Help → Version Info**): a polygon's preview under a button can take the click. | Update Viking. Meanwhile clear **Annotation > Show Pen Action Buttons** and click the shape preview, or **Esc** and draw again. |
 | Accepting a proposal needs a precise click on its thin outline. | The outline is one line wide. | Use the green check button (click, then **?**), or right double-click the circle and choose **Accept segmentation**. |
 | The check does nothing on the first click. | Each button needs two clicks, so a stray click does not accept. | Click once, wait for **?**, click **?** within 2 seconds. |
 | The proposal's buttons are missing. | Buttons fade out when they would be too small to hit at this zoom. | Zoom in, or right double-click the circle and choose **Accept segmentation**. |
@@ -284,8 +284,16 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 
 On one section, an area should belong to one cell only. Viking clips segmentation proposals against the outlines and
 circles of other cells already saved on that section; existing annotations win. It keeps an overlap only where clipping would cut
-off a foreground point you placed inside the cell (blue, marked **+**; background points are red, marked **-**). Outlines drawn with
-the pen are not clipped.
+off a foreground point you placed inside the cell (blue, marked **+**; background points are red, marked **-**).
+
+Outlines you draw or change yourself are clipped the same way when they are saved: a new pen outline, **Replace
+boundary**, a moved control point, a pen loop that converts a circle, and a moved outline. The structure's own
+locations, its parent and its child structures (its synapses, for example) are not clipped against. If the clip
+splits the outline, the largest part is kept. Moving a whole outline onto a neighbour asks first
+(**Outline overlaps another structure**: `At its new place the outline overlaps {structure}. ... Move it and cut off
+the overlap?`); an outline that would lie entirely inside another structure is not saved
+(`The outline lies entirely inside {structure}, so it was not saved.`). The clip follows the neighbour's saved
+outline, not the membrane: if the neighbour's outline is wrong, fix it first.
 
 Where two cells' outlines overlap, Viking shades the area as a checkerboard of both cells' colours; right
 double-click it and choose **Give overlap to** to cut it out of the other cell. Outlines of the same cell may

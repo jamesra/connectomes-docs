@@ -28,9 +28,9 @@ one; your collaborator must open the same volume ([Connect to a volume](connect-
 
 | Method | Best for | Needs |
 |---|---|---|
-| Copy the position (Ctrl+C, then Ctrl+G) | One spot, sent in chat or email | Any Viking release |
-| Location number (F12) | An annotated spot: a synapse, a gap junction, a point on a cell | Any Viking release |
-| Bookmarks (Export XML) | A list of spots with names and comments | Any release; **Open File...** as a separate list needs 1.2.64 or later |
+| Copy the position (Ctrl+C, then Ctrl+G) | One spot, sent in chat or email | Viking on the receiving PC |
+| Location number (F12) | An annotated spot: a synapse, a gap junction, a point on a cell | Viking on the receiving PC |
+| Bookmarks (Export XML) | A list of spots with names and comments | Viking on the receiving PC |
 | `viking://` link | One click from the chat to the spot | Viking on the receiving PC |
 
 ## Copy the position you are looking at
@@ -161,4 +161,4 @@ first.
 | **Go** stays disabled in the **Enter Location ID** box | The number is not in the open volume. | Check the volume and the number. |
 | Clicking or running a `viking://` link does nothing, or Windows asks which app to use | Viking is not installed for this Windows account, or has not started since it was installed. | Install Viking ([Install Viking](install-viking.md)) and start it once. |
 | A link opens Viking but the view stays at the volume's default place | The coordinates are not three numbers (for example a decimal comma split them), or the link uses the Ctrl+C text. | Write `location=X,Y,Z` with whole numbers, or use a location number. |
-| A bookmark HTML page's links do not open Viking | The page was exported by an older Viking, which wrote an old installer address. | Export it again, or use the positions in the page with Ctrl+G, or send the XML export. |
+| A bookmark HTML page's links point at a web address instead of `viking://open` | The page was exported a while ago, with links to an old installer address. | Export it again, or use the positions in the page with Ctrl+G, or send the XML export. |

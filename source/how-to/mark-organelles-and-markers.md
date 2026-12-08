@@ -174,7 +174,7 @@ if you are not sure, write it in the cell's notes and ask your lab lead.
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| **V** or **I** draws a line, not a circle | Those keys start a line by default. | Finish the line, then press **1** on it. |
+| **V** or **I** draws a line, not a circle | Your volume's keys start a line for them (RC1's do; Viking's default keys start a circle). | Finish the line, then press **1** on it. |
 | `Cannot be the parent: a Mitochondria goes under a Golgi Plaque or Cell, not a ...` | The pointer is over another structure. | Click the cell. |
 | The organelle is missing from the cell's **Child Structures** tab | Its parent is another structure (a synapse, another cell). | **Change Parent...** to the cell. |
 | Pressing **M** with **Ctrl** tags the cell Stressed | **Ctrl+M** is **Toggle Stressed Tag**; **M** alone places Mitochondria. | Press **Ctrl+M** again to remove the tag. |

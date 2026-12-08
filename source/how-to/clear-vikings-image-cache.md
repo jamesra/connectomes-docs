@@ -4,7 +4,8 @@ sources:
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (menuClearTextureCache_Click, TileCacheFullPath)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs (Volume menu: Transform, Clear Image Cache)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/State.cs (CachePath, GetVolumeCachePath, TextureCachePath, ClearTextureCache)
-  - Viking-Net4.8:Clients/Viking/NGVV/Threading/TextureReaderV2.cs (TryLoadingFromDiskOnly: a cached tile is used without asking the server)
+  - Viking-Net4.8:Clients/Viking/NGVV/Threading/TextureReaderV2.cs (LoadTexture: a tile loaded from the disk cache is queued for revalidation)
+  - Viking-Net4.8:Clients/Viking/NGVV/Threading/TileRevalidationQueue.cs (conditional GET with If-Modified-Since; a 200 replaces the cached tile)
   - Viking-Net4.8:Clients/Viking/NGVV/TextureCache.cs (LocalTextureCache, MaxCacheSize)
   - Viking-Net4.8:Clients/VolumeModel/TilesToSectionMapping.cs (mosaic transforms revalidated with Last-Modified)
   - Viking-Net4.8:Clients/VolumeModel/VolumePaths.cs (LocalVolumeDir, StosCacheDir)
@@ -18,12 +19,10 @@ sources:
 How to make Viking download a volume's images again after the operators rebuilt them, and what the cache holds.
 
 Viking saves every image tile it downloads on your computer and draws it from there the next time. That makes
-stepping through sections fast. The signed release (1.2.152) never asks the server whether a cached tile changed, so
-when an operator rebuilds a section's images (new contrast, a replaced mosaic, a restored section), it keeps showing
-the old tiles until you clear the cache. From 1.2.153 ([Viking versions](install-viking.md#viking-versions); Viking
-Test builds so far) Viking checks each cached tile with the server in the background after drawing it, and swaps in
-the new tile when the server's copy is newer. There you rarely need to clear the cache: a tile may show old for a
-moment, then update. Clearing changes nothing on the server and nothing in the annotations.
+stepping through sections fast. After drawing a cached tile, Viking asks the server in the background whether it
+changed, and swaps in the new tile when the server's copy is newer. So when an operator rebuilds a section's images
+(new contrast, a replaced mosaic, a restored section), a tile may show old for a moment, then update; you rarely need
+to clear the cache. Clearing changes nothing on the server and nothing in the annotations.
 
 ## When to clear it
 
@@ -46,11 +45,8 @@ clear cache, it is in the volume: [Report a bad section or registration](report-
 3. Keep working. Tiles on screen download again as they are drawn. When the status bar says **Image cache cleared.**
    it is done.
 
-On the signed release (1.2.152) steps 2 and 3 differ: Viking waits with a busy cursor until the cache is deleted,
-then shows a **Success** box, `Texture cache was cleared at` and the folder. Click **OK**.
-
-From 1.2.153 a large cache takes a while to delete and Viking stays usable meanwhile. Expect the first pass through each section to
-load at network speed again.
+A large cache takes a while to delete, and Viking stays usable meanwhile. Expect the first pass through each section
+to load at network speed again.
 
 ## What it removes and what it keeps
 

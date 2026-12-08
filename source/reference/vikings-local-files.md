@@ -89,7 +89,7 @@ uninstalling Viking do not touch these files. **File → Export settings...** co
 into one `.zip` ([Move your Viking bookmarks and settings to a new computer](../how-to/move-viking-to-a-new-computer.md)).
 
 **Files at the old place.** If these files are in `%LOCALAPPDATA%\Viking\Cache\<volume>\` or
-`%LOCALAPPDATA%\Viking\CrushContrast.xml` (where older versions kept them): at start, before it opens a volume, Viking moves any it finds there to
+`%LOCALAPPDATA%\Viking\CrushContrast.xml`: at start, before it opens a volume, Viking moves any it finds there to
 the new place. For each file:
 
 - Nothing at the new place yet: the file is moved.
@@ -111,7 +111,7 @@ Each step is written to the session log (see Logs, below) in lines containing `U
 | `<name> <transform>_stos.cache` | Each section's transform into the volume | Yes; rebuilt on the next open |
 | `Stos\`, `StosZip\<StosGroup>\` | Downloaded registration (`.stos`) files and Viking's compiled copies | Yes; downloaded again (opening the volume is slower once) |
 | `WebAnnotation\UserSettings.xml` | The volume's list of annotation actions (which structure type each create command makes), downloaded from the volume | Yes. It is downloaded again when you open the volume, whether the volume names its file or uses the fallback file (RC1 today) ([How a volume's UserSettings.xml is served](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md)) |
-| `Bookmarks\`, `section-references.json` | Your bookmarks and section settings, left by an older Viking until Viking moves them ([Your own files](#your-own-files)) | **No** |
+| `Bookmarks\`, `section-references.json` | Your bookmarks and section settings at their old place, until Viking moves them ([Your own files](#your-own-files)) | **No** |
 
 To free space, clear the image cache of volumes you no longer open, or delete their whole `Cache\<volume>\` folder.
 Close Viking first; with Viking closed this is safe, and Viking creates the folder again the next time you open the

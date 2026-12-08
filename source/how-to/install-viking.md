@@ -49,8 +49,8 @@ The version you run is in the Viking window title.
 
 | Channel | Version | Date |
 |---|---|---|
-| Viking (signed release) | 1.2.152 | 2026-11-19 |
-| Viking Test (unsigned) | 1.2.156 | 2026-12-04 |
+| Viking (signed release) | 1.2.158 | 2026-12-07 |
+| Viking Test (unsigned) | 1.2.157 | 2026-12-07 |
 
 A version's changes reach Viking Test first and the signed Viking at a later release. What each version changed is in
 the [Viking change log](../reference/viking/client/changelog.md).
@@ -60,4 +60,4 @@ the [Viking change log](../reference/viking/client/changelog.md).
 | Message | Cause | Fix |
 |---|---|---|
 | **Windows protected your PC** (SmartScreen), when running the Viking Test installer | The Viking Test installer is not signed. | Click **More info**, then **Run anyway**. |
-| **Graphics card not supported** dialog when Viking starts (before Viking 1.2.157: a box `Default graphics adapter does not support XNA`) | The graphics card or its driver lacks DirectX 11. | See [Viking error messages](../reference/viking-error-messages.md). |
+| **Graphics card not supported** dialog when Viking starts | The graphics card or its driver lacks DirectX 11. | See [Viking error messages](../reference/viking-error-messages.md). |

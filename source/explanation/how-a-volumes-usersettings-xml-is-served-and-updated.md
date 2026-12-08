@@ -103,6 +103,7 @@ flowchart TB
 | Commit to the repository copy only | Nothing on any client. The shortcuts page changes after the next site build. |
 | Give an action an `AnnotationType` Viking does not know (a misspelling such as `Circel`), or give a create action `Polygon`, `Polyline`, `Point` or `Ellipse` | The key shows a **Shortcut** warning naming the action and does nothing else; a create action can place only `Circle`, `OpenCurve`, `ClosedCurve` or `CurvePolygon`. |
 | Write `SetValueToUsername="1"` on a `ToggleStructureTagCommandAction` | The tag gets the annotator's user name, as `Value="@Username"` does. |
+| Give two actions the same `Name` | A hotkey naming it runs the first of them; the second is never used. |
 | Serve a file that cannot be parsed (broken XML, wrong root element or namespace) | Each client that downloads it overwrites its good cached copy, fails to read it, downloads it again and fails again. It then opens the volume with annotations but no hotkeys. Validate first (below). |
 
 Before publishing an edited file, validate it against the schema the client uses: the
