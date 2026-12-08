@@ -38,7 +38,7 @@ feature branches and no pull requests. Commit on that branch and push when the w
 |---|---|---|---|
 | [Viking](https://github.com/jamesra/Viking) | `dev` | Servers (gRPC annotation, section correction, OData, export, Identity), Docker files, the gRPC clients (gRPC Viking, Jotunn, VikingAU) | C#, .NET 10 |
 | [Viking](https://github.com/jamesra/Viking), checked out a second time | `Net4.8` | The Viking client people install (WCF), VikingAU, MonogameTestbed, and the WCF annotation server | C#, .NET Framework 4.8 |
-| [viking_gRPC_protos](https://github.com/jamesra/viking_gRPC_protos) | `master` | Every `.proto` file; a submodule (`gRPC_Protos`) of both Viking checkouts and of Sam2Trainer | Protocol Buffers |
+| [viking_gRPC_protos](https://github.com/jamesra/viking_gRPC_protos) | `master` | Every `.proto` file; a submodule (`gRPC_Protos`) of both Viking checkouts and of {term}`Sam2Trainer` | Protocol Buffers |
 | [nornir](https://github.com/jamesra/nornir) | `dev` (umbrella); each package submodule on the branch named in `.gitmodules` | Volume building, Pyre, the Docker stack tooling, training-set export | Python |
 | [Sam2SegmentationTrainer](https://github.com/jamesra/Sam2SegmentationTrainer) (Sam2Trainer) | `master` | SAM2 fine-tuning, the segmentation server, the annotation galleries | Python |
 | [connectomes-deploy](https://github.com/jamesra/connectomes-deploy) | `main` | `stack.ps1`, the host layout (`Initialize-DockerHost.ps1`), image pins; no application code | PowerShell |

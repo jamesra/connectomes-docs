@@ -27,7 +27,7 @@ rebuilt without re-imaging, and Viking can draw the imported tiles through the f
 
 | Images | Import pipeline |
 |---|---|
-| SerialEM tile sets (TEM, `.idoc`) | `ImportIDoc`, run by the `TEMImport` script |
+| SerialEM tile sets (TEM, `.idoc`) | `ImportIDoc`, run by the {term}`TEMImport` script |
 | SerialEM `.mrc` stacks | `ImportMRC` |
 | Light-microscope `.pmg` files | `ImportPMG` |
 | Digital Micrograph `.dm4` tiles | `ImportDM4` |
@@ -47,7 +47,7 @@ Everything is written into the volume folder and listed in {term}`VolumeData.xml
   sections, in {term}`StosGroup` folders such as `StosBrute64`, `Grid32` and `Grid16`.
 - **{term}`Slice-to-volume transforms <slice-to-volume transform>`** that map every section into the volume.
 - **{term}`VikingXML` files** (`Mosaic.VikingXML`, `SliceToVolume.VikingXML`) that Viking opens.
-- **Reports**: a mosaic report web page per build, overlay pictures of each section pair, and per mosaic a Translate
+- **Reports**: a {term}`mosaic report` web page per build, overlay pictures of each section pair, and per mosaic a Translate
   report and a Translate graph (`Translated_<input>_Graph.tsv`, every offset Translate used and how far the final
   layout is from it).
 
@@ -58,7 +58,7 @@ What each stage does to the images, with pictures, is
 ## The tools
 
 - **`nornir-build`** runs named pipelines on a volume. The lab runs it through three scripts, `TEMImport`,
-  `TEMBuild` and `TEMAlign`, inside the build appliance container.
+  `TEMBuild` and `TEMAlign`, inside the {term}`build appliance` container.
 - **{term}`Pyre`** is a Windows program for looking at a section pair's registration and correcting it by hand.
 - **The build dashboard** shows each running build's stages and progress.
 

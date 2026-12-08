@@ -20,7 +20,7 @@ sources:
 Start, stop and check the SAM2 training container and the TEM and SEM mask galleries, switch the trainer between TEM
 and SEM, and know what each outage stops.
 
-Both run on the [dev box](../reference/host-layout.md#dev-box) from the Sam2Trainer checkout (`docker\compose.cursor-dev.yaml`); neither is a
+Both run on the [dev box](../reference/host-layout.md#dev-box) from the {term}`Sam2Trainer` checkout (`docker\compose.cursor-dev.yaml`); neither is a
 `stack.ps1` stack. How to train: [Train a segmentation model](train-a-segmentation-model.md). How to pause a run
 safely: [Run training and serving on one GPU safely](run-training-and-serving-on-one-gpu.md). How reviewers use the
 galleries: [Review masks in the segmentation gallery](review-masks-in-the-segmentation-gallery.md).

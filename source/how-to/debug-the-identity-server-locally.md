@@ -159,7 +159,7 @@ dotnet run
 
 Then the same in `Viking.Identity.Server.WebApi` and in `Viking.Identity.Server.WebManagement`. Start the sign-in
 server first: it applies the database migrations. `Servers/IdentityServer/run_servers.cmd` opens all three windows
-the same way. `dotnet run` uses each project's launch profile (`Properties/launchSettings.json`), which sets
+the same way. `dotnet run` uses each project's {term}`launch profile` (`Properties/launchSettings.json`), which sets
 `ASPNETCORE_ENVIRONMENT=Development`. The port each app listens on comes from its `*_CONTAINER_HTTPS_PORT` variable,
 not from the profile's `applicationUrl`. Expect `Hosting environment: Development`, `Starting IdentityServer` and no
 `Fatal` line in the sign-in server's window, and `Now listening on: https://[::]:<port>` in each.

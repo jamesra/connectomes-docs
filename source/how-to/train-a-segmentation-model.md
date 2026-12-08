@@ -20,7 +20,7 @@ sources:
 Fine-tune SAM2 on a volume's traced annotations, check it against the last model, and hand it to a segmentation
 server.
 
-For operators with the Sam2Trainer checkout, a GPU workstation and access to the training-data share. What the model
+For operators with the {term}`Sam2Trainer` checkout, a GPU workstation and access to the training-data share. What the model
 learns and how its scores are read: [How automatic segmentation works](../explanation/automatic-segmentation.md).
 Every option is in the [Sam2Trainer README](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/README.md);
 this page is the common path.

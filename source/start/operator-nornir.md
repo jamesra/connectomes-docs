@@ -14,7 +14,7 @@ is on [Start here: run the servers](operator-servers.md).
    to volume, and what each step does to the tissue images.
 3. [Run the build appliance](../how-to/run-the-build-appliance.md): build in the container.
 4. [Build a volume](../how-to/build-a-volume.md): run a build from tiles to volume.
-5. [Run the TEM scripts](../how-to/run-the-tem-scripts.md): `TEMImport`, `TEMBuild` and `TEMAlign`, and what to do
+5. [Run the TEM scripts](../how-to/run-the-tem-scripts.md): {term}`TEMImport`, `TEMBuild` and `TEMAlign`, and what to do
    when one stops. The scripts are templates:
    [adapt a copy to your capture platform](../how-to/run-the-tem-scripts.md#tem-scripts-adapt).
 6. [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): follow progress.
@@ -101,7 +101,7 @@ Checking registrations in Pyre or developing Nornir instead:
 
 - [Alignment theory](../explanation/alignment-theory.md): why the order matters.
 - [SliceToVolume1 and SliceToVolumeLinear1](../explanation/slicetovolume1-and-slicetovolumelinear1.md): what
-  LinearizeVolume changes and which one Viking opens with.
+  {term}`LinearizeVolume` changes and which one Viking opens with.
 - [Find which StosMap and StosGroup a published VikingXML was made from](../how-to/find-which-stosmap-and-stosgroup-a-published-vikingxml-was-made-from.md):
   the map, the groups, and whether the published file still matches them.
 - [Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md): what follows from
@@ -113,7 +113,7 @@ Checking registrations in Pyre or developing Nornir instead:
 - [How About.xml works](../explanation/how-about-xml-works.md): keep VolumeToEndpoint, hotkeys and the web address
   through rebuilds.
 - [How StosMaps pick the pairs each VikingXML lists](../explanation/how-stosmaps-pick-the-pairs-each-vikingxml-lists.md):
-  FinalStosMap vs SliceToVolume.
+  {term}`FinalStosMap` vs SliceToVolume.
 
 ## Find the bad pair
 
@@ -121,7 +121,7 @@ Checking registrations in Pyre or developing Nornir instead:
   the checks, in order, after a change to a volume annotators already use.
 - [Read the volume report for registration faults](../how-to/read-the-volume-report-for-registration-faults.md): the
   registered column across the series, what each fault looks like, and which page fixes it.
-- [Find bad section pairs](../how-to/find-bad-section-pairs.md): scores, overlays and the volume report.
+- [Find bad section pairs](../how-to/find-bad-section-pairs.md): scores, overlays and the {term}`volume report`.
 - [Score every pair with ScoreStosGroupQuality](../how-to/score-every-pair-with-scorestosgroupquality.md): rank the pairs
   of a group by {term}`ZNCC`, and read the scores.
 - [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md): see where a pair bends
