@@ -4,6 +4,26 @@
 body pre.mermaid > svg {  /* body: outranks the rule the extension injects at run time */
     height: auto !important;
     width: 100% !important;
+    max-width: min(100%, var(--mm-w, 100%)) !important;  /* never larger than natural size (--mm-w: mermaid-natural-size.js) */
+}
+
+/* Phone: a diagram is never drawn below 0.82 of its natural size (labels stay about 13 px). A wider one scrolls sideways
+   inside its box, with the same edge shadows as the tables below. */
+@media (max-width: 479px) {
+    article pre.mermaid {
+        overflow-x: auto;
+        --cnx-shadow: color-mix(in srgb, var(--color-foreground-primary) 55%, transparent);
+        background:
+            linear-gradient(to right, var(--color-background-primary) 30%, transparent) left / 2.5em 100% no-repeat local,
+            linear-gradient(to left, var(--color-background-primary) 30%, transparent) right / 2.5em 100% no-repeat local,
+            radial-gradient(farthest-side at 0 50%, var(--cnx-shadow), transparent) left / 1.25em 100% no-repeat scroll,
+            radial-gradient(farthest-side at 100% 50%, var(--cnx-shadow), transparent) right / 1.25em 100% no-repeat scroll;
+        background-color: var(--color-background-primary);
+    }
+    body pre.mermaid > svg {
+        width: min(var(--mm-w, 100%), max(100%, calc(var(--mm-w, 100%) * 0.82))) !important;
+        max-width: none !important;
+    }
 }
 
 /* Tables: long inline code (paths, messages, variable names) may break anywhere, so a table fits the text column
