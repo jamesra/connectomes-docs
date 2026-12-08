@@ -185,3 +185,5 @@ signal paths in an exported network.
 opens each location in Viking's record mode, renders the view with overlays off and on, and adds the labels and,
 on the tissue image, a scale bar. To make a figure of your own, see
 [Make figures from a volume](../how-to/capture-images-and-frames.md).
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

@@ -123,3 +123,5 @@ reason to stop the cell; redraw the process with outlines across it.
 | A long straight line that is still there on the adjacent sections | Membranes of processes running side by side in a bundle, not a crease | Trace them as membranes. |
 | A straight line that crosses processes in the same place on many sections in a row | Not a crease, which is on one section only: a knife mark, or sections that don't line up | If the tissue on both sides lines up, it is a knife mark: [Tell a knife mark or chatter from a membrane](tell-a-knife-mark-or-chatter-from-a-membrane.md). If it doesn't, [report a bad section or registration](report-a-bad-section.md) with a position (**Ctrl+C**). |
 | A pale line with ragged edges and nothing in it | A tear, not a crease | [Trace a cell across a torn section](trace-a-cell-across-a-torn-section.md). |
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

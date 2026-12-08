@@ -113,3 +113,5 @@ Don't recolour or retouch the screenshot: that would show readers a tool they wo
 | `colorblind_check: needs daltonlens; run: pip install daltonlens` | The package is not in this Python. | `pip install daltonlens` in the same environment. |
 | `FileNotFoundError: [Errno 2] No such file or directory: 'source/_static/figures/...'` | The media were not fetched, or the path differs from the manifest key. | Step 2.1; copy the key from `media/manifest.json`. |
 | The sheet's panels are small and the buttons are hard to see | The script scales any screenshot wider than 1000 px down to 1000 px per panel. | Crop the screenshot to the area you check first (a copy outside the repository), then run the check on the crop. |
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)) and RC2 ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).

@@ -199,3 +199,5 @@ Then step 6. Delete old backup folders by their exact names once a newer deploy 
 
 `Scripts\Diagnose-ExportDeployments.ps1 -Repair` repairs the per-volume Export applications and skips the site-root
 `/Export`; this page is the only way to change the portal.
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

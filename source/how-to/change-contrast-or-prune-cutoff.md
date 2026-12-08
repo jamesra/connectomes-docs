@@ -193,3 +193,5 @@ nornir-build SetContrast "$VOL" -Sections 690 -Channels TEM -Filters Raw8 -Min 5
 | `Skipping contrast on existing locked filter <path>` | `Leveled` is locked. | Expected after a legacy contrast change; unlock with `SetFilterLock -Locked 0` to return to the defaults. |
 | `Skipping locked transform <path>` after a new cutoff | The section's `Prune` mosaic is locked. | Unlock it only if you mean to rebuild the mosaic and move its annotations. |
 | Annotations sit off the tissue after a new cutoff | The section's mosaic was rebuilt under them. | [Replace a section's mosaic](replace-a-section-mosaic.md) moves annotations with a new mosaic. |
+
+Tissue images on this page: RC2 ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).

@@ -70,3 +70,5 @@ it.
 
 **Annotation → Open Structure** asks for a structure number and opens its properties window without moving the
 view. If the number is not in this volume, Viking shows a **Structure not found** box that says "There is no structure #{number} in this volume" and to check that the right volume is open.
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

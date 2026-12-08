@@ -207,3 +207,5 @@ So the model proposes and the annotator decides:
 ## Citation
 
 Ravi N et al. (2024) SAM 2: Segment Anything in Images and Videos. arXiv:2408.00714.
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

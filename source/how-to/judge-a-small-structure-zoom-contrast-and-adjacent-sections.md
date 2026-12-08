@@ -131,3 +131,5 @@ reads the vesicle's circles and the circles near it on each section from RC1's p
 section's map from volume to section coordinates from them, and samples the section's tiles from RC1's public tile
 server in Viking's default contrast. It only reads annotations. To make a figure of your own in Viking, see
 [Make figures from a volume](capture-images-and-frames.md).
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

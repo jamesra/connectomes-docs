@@ -367,3 +367,5 @@ and tension relaxation, grid refinement with a triangle mesh over each tile, and
 registration on blob-filtered thumbnails. Anderson JR et al. (2009) A computational framework for ultrastructural
 mapping of neural circuitry. *PLoS Biology* 7(3): e1000074
 [doi:10.1371/journal.pbio.1000074](https://doi.org/10.1371/journal.pbio.1000074).
+
+Tissue images on this page: RC2 ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).

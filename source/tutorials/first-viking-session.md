@@ -247,3 +247,5 @@ cell body to a chemical synapse and an electrical synapse, each linked to a part
 - [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): with an account, place
   cells, follow them through the sections, and link their synapses and gap junctions.
 - [Keyboard shortcuts](../reference/viking/client/shortcuts.md): every key Viking binds.
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

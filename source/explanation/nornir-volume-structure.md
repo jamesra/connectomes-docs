@@ -142,3 +142,5 @@ view drawn from only those tiles. The counts above each row are read from the bu
 For what each stage does to the images, see [What the Nornir TEM pipeline does to the images](nornir-tem-pipeline.md);
 for why the transforms are built in this order, [Alignment theory](alignment-theory.md). The words on this page are
 defined in the [Glossary](../reference/glossary.md).
+
+Tissue images on this page: RC2 ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).

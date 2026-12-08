@@ -206,3 +206,5 @@ Next:
 - Check a finished cell: [Check your own cell before you tag it Done](../how-to/check-your-own-cell-before-you-tag-it-done.md).
 - Check that end marks still agree with the cell's synapses:
   [Find cells whose end marks contradict children beyond them](../how-to/find-cells-whose-end-marks-contradict-children-beyond-them.md).
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

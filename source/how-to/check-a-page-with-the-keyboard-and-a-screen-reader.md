@@ -142,3 +142,5 @@ take keyboard focus, so a keyboard reader can't scroll it.
 | A diagram is announced with no name and nothing else | The Mermaid SVG had not been drawn when you reached it, or it has no `accTitle` | Reload and wait for the diagram; add `accTitle` and `accDescr` (step 5). |
 | The diagram's labels are read in a strange order | Mermaid writes edge labels and nodes in its own order | `accDescr` plus a text version under the diagram (step 5). |
 | A `video` is announced but the play button has no name | No `aria-label` on the tag | Step 5. |
+
+Tissue images on this page: RC2 ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).

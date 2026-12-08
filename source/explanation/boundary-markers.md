@@ -92,3 +92,5 @@ it is not a boundary marker in the sense of this page.
 draws each whole section from RC1's public tiles in the registered volume's orientation, with Viking's **Auto**
 contrast, and draws every marker of that section from its volume position. One map is fitted for the whole section,
 so the picture may sit a few pixels off the rings.
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

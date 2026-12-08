@@ -193,3 +193,5 @@ What it keeps and changes:
 | The location number changed after a conversion. | The new outline merged with another location of the structure, and that one was kept. | Nothing: the links moved with it. Use the new number. |
 | A converted outline stops short of the membrane. | It was cut back against a neighbour's saved outline or circle; the status line names it. | Fix the neighbour's outline, then the edge of this one. |
 | A circle from **Change Shape > Circle** sits beside the profile. | The centroid of a curved profile lies outside it. | Move the circle onto the profile. |
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

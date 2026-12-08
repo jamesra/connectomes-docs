@@ -140,3 +140,5 @@ Looking at several examples of a type, on adjacent sections, is the quickest way
 reads each location from RC1's public OData service, fetches the full-resolution tiles around it from RC1's public
 tile server, and cuts the crop in Viking's default contrast for that section. It only reads annotations. To make a
 figure of your own in Viking, see [Make figures from a volume](../how-to/capture-images-and-frames.md).
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

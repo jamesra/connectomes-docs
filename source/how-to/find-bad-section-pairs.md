@@ -135,3 +135,5 @@ after the last fix ([update volume positions](update-volume-positions.md)).
 | No `overlay_*.png` in `Grid32` | `TEMAlign` stopped before `AssembleStosOverlays`. | Run `TEMAlign "$VOL" -stop-after RefineSectionAlignment#2` again; see [Run the TEM scripts](run-the-tem-scripts.md). |
 | `$VOL/Registered` is empty or missing | `TEMAlign` has not run to the end. | [Build a volume](build-a-volume.md), step 6. |
 | The report's cells are black and the text cannot be read | An old report on the volume has `bgcolor="None"` on its table cells, which browsers draw nearly black. | Run `TEMAlign` again to rewrite the report, or select the text. |
+
+Tissue images on this page: RC2 ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).

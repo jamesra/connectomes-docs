@@ -122,3 +122,5 @@ both were recorded as candidates and settled by the re-imaging.
 reads the two pairs and the circles near each view from RC1's public OData service, fits each section's map from
 volume to section coordinates from the circles, and samples the section's tiles from RC1's public tile server in
 Viking's default contrast. It only reads annotations.
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

@@ -154,3 +154,5 @@ An accepted outline merges with any polygon of the same structure that it overla
 hand leaves the structure's circles on that section alone; a pen loop drawn round a circle takes in the circles it
 touches or holds, and asks before it takes in polygons. A location taken in this way passes its links, **Terminal**,
 **Off Edge** and tags to the outline.
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

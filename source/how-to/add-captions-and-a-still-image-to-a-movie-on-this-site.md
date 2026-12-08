@@ -240,3 +240,5 @@ movies on [Find a cell](find-a-cell.md) are short examples.
 | `fetch_media: <name> has no release_tag` | A runner snippet merged with `release_tag` still `null`. | Set it to the release you uploaded the files to. |
 | Browser console: `Unsafe attempt to load URL file:///.../<name>.vtt from frame with URL file:///...` and no captions | The page was opened as a file; the browser won't load a captions track from a `file://` page. | Open it through the local server in step 6.4. |
 | The movie plays but the caption button is missing | No `<track kind="captions">`, or its `src` path is wrong (the movie check reports `file not found`). | Fix the path; it is relative to the page, like `poster`. |
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)) and RC2 ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).

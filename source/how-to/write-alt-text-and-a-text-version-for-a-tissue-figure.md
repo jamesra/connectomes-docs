@@ -121,3 +121,5 @@ Console:
 | The alt text repeats the caption word for word | Both were written from the same draft | Keep what the image shows in the alt text and what it means in the caption. |
 | A listener can't tell two figures apart | Both start "Electron micrograph of RC1" and differ only at the end | Put the difference (section, structure, label) in the first sentence. |
 | The alt text says "red" and "green" only | Colour carries the meaning | Name what each colour means and the non-colour cue; check the figure with [Check a figure for colour-blind readers](check-a-figure-for-colour-blind-readers.md). |
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

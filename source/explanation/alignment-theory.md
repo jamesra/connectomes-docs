@@ -219,3 +219,5 @@ Viking applies these transforms to the tiles as it draws them, so it needs no re
   [PMID 21311605](https://pubmed.ncbi.nlm.nih.gov/21311605/)
 - Padfield D (2012) Masked object registration in the Fourier domain. *IEEE Transactions on Image Processing*
   21(5): 2706-2718. [doi:10.1109/TIP.2011.2181402](https://doi.org/10.1109/TIP.2011.2181402)
+
+Tissue images on this page: RC2 ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).

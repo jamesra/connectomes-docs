@@ -178,3 +178,5 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 | No proposals appear for some circles. | The circle is partly off screen, too near the edge, smaller than **Auto Polygonize Min Size**, or belongs to a child structure. | Centre the circle in the view. Child structures keep their circles. |
 | `Segment skipped: zoom in (max downsample …).` on the status bar | The paintbrush request was made zoomed out past the limit. | Zoom in and paint again. |
 | `No segmentation service is selected.` after **Tab** | No segmentation service is chosen. | Click **Seg Off** on the status bar and choose a service. |
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

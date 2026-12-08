@@ -145,3 +145,5 @@ Where to report:
 
 - Problems with Viking, a volume or a server: ask in the lab's Slack.
 - Mistakes on this page: [open a docs issue](https://github.com/jamesra/connectomes-docs/issues/new).
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

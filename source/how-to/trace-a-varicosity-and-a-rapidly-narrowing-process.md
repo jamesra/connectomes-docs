@@ -197,3 +197,5 @@ stored `Radius` is the radius of a circle with the outline's area. The volume-sp
 | **Enter** does nothing | The location you placed last is on this section. | Press **+** or **-** first: each **Enter** must go to the other section. |
 | `The new linked location must be on a different section.  Location links cannot be linked on the same section.` | You started a linked location on the section of the location it continues, for example a second circle along a narrowing process. | Draw one outline round the whole profile instead, linked to the cell's location on the section before ("Trace a rapidly narrowing process" above; [Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md)). |
 | No arrow circle for the varicosity on the next section | Its last location has an end mark, for example `Varicosity Cap`. | If the process goes on, remove the mark: **Shift+V** again ([Mark the ends of a cell](mark-the-ends-of-a-cell.md)). |
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

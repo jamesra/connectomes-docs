@@ -200,3 +200,5 @@ volume, change `volume_xml` to the address under **Selected URL:** when you open
 reads circles near each view from RC1's public OData service, fits each section's map from volume to section
 coordinates from them, and samples the section's tiles from RC1's public tile server in Viking's default contrast. It
 only reads annotations.
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

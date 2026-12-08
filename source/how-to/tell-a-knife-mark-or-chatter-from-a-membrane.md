@@ -137,3 +137,5 @@ not a reason to stop the cell; redraw the process with outlines across it.
 | A white band with ragged edges that runs in any direction | A tear | [Trace a cell across a torn section](trace-a-cell-across-a-torn-section.md). |
 | A square grid of faint straight steps in brightness, zoomed out | The edges of the image tiles in the mosaic, not the knife: lines in two directions at the tile spacing | Ignore them: the tissue lines up across each step. |
 | An outline or proposal that ends at a straight line across the process | It followed a knife mark | Redraw it along the process's membranes. |
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).
