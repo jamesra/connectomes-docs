@@ -99,8 +99,8 @@ Pitt's load balancer passes TLS through to the proxy, and one wildcard certifica
 `*.connectomes.pitt.edu` name, so TLS and routing work for any name. Each public name needs a DNS record from Pitt
 IT. Public DNS has records for `connectomes.pitt.edu` (the proxy), `identity` (the web host's Identity, not through
 the proxy) and `segmentation` (the compute host directly). The web host's Identity serves an empty database for
-Pitt's security scan; the working Identity is `identity.codepharm.net`. `annotation` and `corrections` have no DNS
-record and no service on the Pitt hosts. Unknown names reach these docs. Test these names through public DNS only: a `--resolve` to the proxy gives errors that real users never see.
+Pitt's security scan; the working Identity is `identity.codepharm.net`. The web host's role preset includes `viking-annotation` and `viking-corrections`, but their names `annotation`
+and `corrections` are not public yet: they have no DNS record. Unknown names reach these docs. Test these names through public DNS only: a `--resolve` to the proxy gives errors that real users never see.
 
 ## Who calls whom
 
