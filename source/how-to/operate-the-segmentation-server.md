@@ -16,6 +16,7 @@ sources:
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/result_store.py
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/model_manifest.py
   - connectomes-deploy:stack.ps1
+  - Sam2Trainer:.cursor/skills/segmentation-server-ops/SKILL.md (5cdc1cc: recreate one model, clear one cache)
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/SegmentationServices/Create.cshtml
 ---
 
@@ -155,28 +156,68 @@ row's prefix.
 | `segmentation-<name>-embeddings` | `tiles/`: uploaded tile images, capped by `SEGMENTATION_TILE_CACHE_MAX_BYTES` (8 GiB). Encoded-tile files only when `SEGMENTATION_EMBEDDING_CACHE_MAX_BYTES` is set; otherwise the server removes old ones at start. | Yes, with that server stopped. Clients upload the tiles again. |
 | `segmentation-results` | One SQLite file per volume, shared by every server: finished outlines, **manual traces from the gallery** and jobs. Capped per volume by `SEGMENTATION_RESULTS_MAX_BYTES` (16 GiB) and optionally by `SEGMENTATION_RESULTS_MAX_AGE_DAYS`. | **No.** Manual traces exist nowhere else. Lower the caps in the run env and restart instead; the server evicts the least recently used outlines, never traces or rows linked to a job. |
 
-To clear one server's inductor or tile cache, on the compute host:
+To clear one server's inductor or tile cache, on the compute host. `<svc>` is `segmentation-server` for the default
+model, else `segmentation-<prefix>`; `<name>` in the folder is `default` or `<prefix>`. `down -Service` stops and
+removes only that container: the row, its port and the certificate names stay, and the other servers keep running.
 
-```bash
-stack viking-segmentation model -Remove v7
-sudo rm -r /srv/docker/Data/viking-segmentation/cache/segmentation-v7-inductor
-stack viking-segmentation model v7 v7/v7.3.pt
-```
+1. Note the server image the container runs:
 
-`stack.ps1` has no action that stops one service, so this removes the row and adds it again, with side effects:
+   % check: skip runs on the GPU compute host
+   ```bash
+   docker ps --format '{{.Names}} {{.Image}}'
+   ```
 
-- The new row holds only `prefix`, `model` and `port`. Note any other fields of the row in `models.json` first
-  (`network`, `hostname`, `mac`, `ip`, `cacheMaxMemoryBytes`, ...); afterwards put them back into the row and run
-  `stack viking-segmentation model v7` again.
-- The row gets a new port (one above `lastPort`). For a `published` row, copy the new proxy map to the proxy and
-  reload it as in [Add a model](#add-a-model), step 3.
-- Both commands change the certificate names. In the case step 2 of [Add a model](#add-a-model) describes, each one
-  stops with the `Changing the certificate names` message.
+2. Stop that one server:
 
-Do it in a quiet moment.
+   % check: skip runs on the GPU compute host
+   ```powershell
+   stack.ps1 viking-segmentation down -Service <svc> -Target compute
+   ```
 
-For the default server use `stack viking-segmentation down` and `up` around the `rm`. Never point a cache at a
-network share: the results store is SQLite.
+3. Empty only that folder with a throwaway container (the files belong to uid 1001, so `sudo` is not needed).
+   Use `-embeddings` instead of `-inductor` for the tile cache:
+
+   % check: skip runs on the GPU compute host
+   ```bash
+   docker run --rm -v <root>/Data/viking-segmentation/cache/segmentation-<name>-inductor:/w <server image> sh -c 'rm -rf /w/*'
+   ```
+
+4. Start it again. The first requests are slow while it compiles again:
+
+   % check: skip runs on the GPU compute host
+   ```powershell
+   stack.ps1 viking-segmentation up -Service <svc> -Target compute
+   ```
+
+Never empty `segmentation-results` for one model: it is shared and holds manual traces. A plain
+`stack.ps1 viking-segmentation restart -Service <svc> -Target compute` recreates the container and keeps both caches;
+use it to pick up a changed bind-mounted file or run env setting. Never point a cache at a network share: the results
+store is SQLite.
+
+## Settings in the run env
+
+Set these in `Run/viking-segmentation/viking-segmentation.run.env` and apply them with
+`stack.ps1 viking-segmentation restart -Target compute`. An empty key keeps the server's default. They apply to every
+server of the stack. The error messages name the key to raise
+([Segmentation server error messages](../reference/segmentation-server-error-messages.md)).
+
+| Key | Default | Limits |
+|---|---|---|
+| `SEGMENTATION_MAX_TILES` | 64 | Tiles in one request |
+| `SEGMENTATION_MAX_MASK_TILES` | 256 | Tiles under the foreground prompt, and mask tiles |
+| `SEGMENTATION_MAX_POINTS` | 512 | Foreground or background points in one request |
+| `SEGMENTATION_MAX_SHAPES` | 512 | Foreground or background shapes in one request |
+| `SEGMENTATION_MAX_ANSWER_TILES` | 4096 | Tiles one `MaskTiles` message lists |
+| `SEGMENTATION_MAX_ISLANDS` | 16 | Separate pieces of one prompt |
+| `SEGMENTATION_MAX_CONCURRENT_STREAMS` | 32 | Tile streams open at once on one server |
+| `SEGMENTATION_MAX_CONCURRENT_RPCS` | 256 | Calls one server works on at once |
+| `SEGMENTATION_TILE_ANSWER_TIMEOUT_SECONDS` | 60 | How long the server waits for the client's tiles before it gives up |
+| `SEGMENTATION_TILE_SHARE_TIMEOUT_SECONDS` | 5 | How long a stream waits for another stream's upload of the same tile (0 turns sharing off) |
+| `SEGMENTATION_EMBEDDING_RAM_ENTRIES` | 4 | Tile embeddings kept in host memory (0 turns it off) |
+| `SEGMENTATION_ODATA_TEMPLATE` | derived from the volume's VikingXML | OData root per volume; `{volume}` is replaced |
+
+The disk caps (`SEGMENTATION_TILE_CACHE_MAX_BYTES`, `SEGMENTATION_EMBEDDING_CACHE_MAX_BYTES`,
+`SEGMENTATION_RESULTS_MAX_BYTES`, `SEGMENTATION_RESULTS_MAX_AGE_DAYS`) are under **Caches** above.
 
 ## Troubleshooting
 
@@ -186,7 +227,7 @@ network share: the results store is SQLite.
 | `Waiting up to 120s for TLS certificate files (cert=/tls/fullchain.pem, key=/tls/privkey.pem)`, then `Cannot start: TLS certificate files not found after 120s ...` | No certificate on the compute host. | `stack.ps1 certs push -From web`. The container retries by itself. |
 | `PermissionError: [Errno 13] Permission denied: '/tls/privkey.pem'` | The key is group-restricted and the server (uid 1001) is not in that group. | Set `TLS_KEY_GID` in `host.env` to the key's group, then `restart`. |
 | `CUDA context lost (...); exiting so Docker can restart the process` | A GPU reset or host sleep. Docker restarts the server. | Nothing, if it happens rarely. Repeated: [Find why the GPU reset](find-why-the-gpu-reset-and-a-segmentation-server-lost-its-cuda-context.md). |
-| `Background image-encoder compile failed; staying on eager` | Compile failed or did not match the eager encoder. Outlines are still correct, only slower. | Delete that server's inductor cache (above) and restart. Report it if it repeats. |
+| `Background image-encoder compile failed; staying on eager` | Compile failed or did not match the eager encoder. Outlines are still correct, only slower. | Clear that server's inductor cache (**Caches** above). Report it if it repeats. |
 | `<file>.pt has no <stem>.model.json or ...; treating it as a tiled model with the legacy flat mask prompt` | The manifest is missing. A model trained on another encoding gives worse outlines without an error. | Copy the `.model.json` next to the weights and reload the row. |
 | The server refuses to start, naming an encoding | The manifest names a prompt encoding this image does not implement. | Update the image ([Deploy and update stacks](deploy-and-update-stacks.md)), or serve another model. |
 | `Model file not found: <path>` (from `model`) | Wrong path, or the file is not in the models folder. | Paths are relative to the models folder: `v7/v7.3.pt`. |

@@ -5,7 +5,7 @@ sources:
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/location_source.py (LocationError)
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/mask_utils.py (NoMatchingMask)
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/image_cache.py (CacheFullError)
-  - "Sam2Trainer:SegmentationServer/docker-compose.yml (x-segmentation-env: the SEGMENTATION_MAX_*, SEGMENTATION_TILE_ANSWER_TIMEOUT_SECONDS and SEGMENTATION_ODATA_TEMPLATE variables are not passed; SEGMENTATION_RESULTS_DIR fixed. Checked 2026-12-08 with docker compose config on dummy values)"
+  - "Sam2Trainer:SegmentationServer/docker-compose.yml (x-segmentation-env passes the SEGMENTATION_MAX_*, SEGMENTATION_TILE_ANSWER_TIMEOUT_SECONDS and SEGMENTATION_ODATA_TEMPLATE variables through from the run env at d5c6a2c; SEGMENTATION_RESULTS_DIR is fixed)"
   - Viking-Net4.8:Clients/Viking/WebAnnotation/SegmentationServiceHealth.cs (IsServiceFailure)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationRpcErrors.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationUserFeedback.cs
@@ -60,15 +60,14 @@ before any restart.
 
 | Detail | Cause | Fix |
 |---|---|---|
-| `No upload or TilesAnswer within <s>s of TilesNeeded.` | The server asked Viking for tiles and got none within `SEGMENTATION_TILE_ANSWER_TIMEOUT_SECONDS` (default 60). Usually a slow or broken tile download on the annotator's side. | Check that the annotator's tiles load. Many users at once: check the tile server. The stack's compose file does not pass this variable to the container, so a `stack.ps1` deployment always uses the default. |
+| `No upload or TilesAnswer within <s>s of TilesNeeded.` | The server asked Viking for tiles and got none within `SEGMENTATION_TILE_ANSWER_TIMEOUT_SECONDS` (default 60). Usually a slow or broken tile download on the annotator's side. | Check that the annotator's tiles load. Many users at once: check the tile server. To allow more time, set `SEGMENTATION_TILE_ANSWER_TIMEOUT_SECONDS` in the run env ([Settings in the run env](../how-to/operate-the-segmentation-server.md#settings-in-the-run-env)). |
 | `Only <k> of <n> announced mask tiles arrived within <s>s.` | An edited mask was sent too slowly. | The same. |
 | `no tile request, tile or result for 5 minutes` or `no progress or result for 5 minutes` | Viking's own idle limit: the server went quiet. | Check the server's health and GPU ([Operate the segmentation server](../how-to/operate-the-segmentation-server.md), **Check the servers**). |
 
 ## Over a limit (`ResourceExhausted`)
 
-The message names the environment variable the server reads the limit from. The stack's compose file does not pass
-these variables to the container, so a `stack.ps1` deployment always uses the defaults below; setting them in the run
-env changes nothing. A refusal is also logged as `Request refused: <what>=<n> is over the limit of <limit>`.
+The message names the environment variable the server reads the limit from. Each can be raised in the run env of the segmentation stack
+([Settings in the run env](../how-to/operate-the-segmentation-server.md#settings-in-the-run-env)); the defaults below apply while a key is empty. A refusal is also logged as `Request refused: <what>=<n> is over the limit of <limit>`.
 
 | Detail | Default | What to do |
 |---|---|---|
@@ -88,7 +87,7 @@ These come from `SegmentLocation` (the gallery and location-based requests), whi
 |---|---|---|
 | `NotFound`: `Annotation context <id> is not assigned to this server.` | The volume's annotation context is not assigned to this Segmentation Service in Identity. The server refreshes the list every 10 minutes, or within a minute when a request names a new context. | Identity management site: the service's **Edit**, **Assigned resources** ([Operate the segmentation server](../how-to/operate-the-segmentation-server.md), **Add a model**, step 5). |
 | `FailedPrecondition`: `The VikingXML of <volume> cannot be read.` | The server cannot fetch the volume's VikingXML. | Open the VikingXML URL from the compute host; check the IIS host and the proxy. |
-| `FailedPrecondition`: `No OData root for <volume>: set SEGMENTATION_ODATA_TEMPLATE.` | The volume's VikingXML names no annotation service to derive the OData address from, and the server has no `SEGMENTATION_ODATA_TEMPLATE`. | Fix the VikingXML's `VolumeToEndpoint`. The stack's compose file does not pass `SEGMENTATION_ODATA_TEMPLATE` to the container, so on a `stack.ps1` deployment the VikingXML is the only fix. |
+| `FailedPrecondition`: `No OData root for <volume>: set SEGMENTATION_ODATA_TEMPLATE.` | The volume's VikingXML names no annotation service to derive the OData address from, and the server has no `SEGMENTATION_ODATA_TEMPLATE`. | Fix the VikingXML's `VolumeToEndpoint`. Or set `SEGMENTATION_ODATA_TEMPLATE` in the run env ([Settings in the run env](../how-to/operate-the-segmentation-server.md#settings-in-the-run-env)). |
 | `Unavailable`: `The annotation service of <volume> did not answer: <error>` | The volume's OData did not answer within 60 s. | [Check the IIS host's health](../how-to/check-the-iis-host.md). |
 | `NotFound`: `<volume> has no location <ids>.` | The location was deleted or the id is wrong. | Nothing on the server. |
 | `FailedPrecondition`: `Section <z> of <volume> has no tileset.` or `... has no tileset '<name>'; it has [...]` | The section has no tiles in the VikingXML, or the client named a tileset the section lacks. | Check the section in the VikingXML ([Repair a volume's VolumeData XML](../how-to/repair-a-volumes-volumedata-xml.md)). |

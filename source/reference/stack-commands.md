@@ -1,7 +1,7 @@
 ---
 page-kind: reference
 sources:
-  - "connectomes-deploy:stack.ps1 at eaf5d8f (Get-LogsOptions: --tail, --timestamps, --since, --until, -f for compose and plain-container stacks; Show-ComposeRendered and Hide-ComposeSecrets: config -Render and env, SecretNamePattern, connection-string passwords; Show-StackSecrets: secrets list; Test-OperatorHost and the operator doctor; certs reissue (440f9f4); Save-StackConsoleLog before restart, rebuild, down and model (81be969); -Service help (eaf5d8f)); at 6e71d9b: Invoke-Doctor DNS loop over Get-CertificateHostnames (lib/StackLib.ps1) and the DOCKER-USER segmentation-port check"
+  - "connectomes-deploy:stack.ps1 at 86a22cc (down -Service; script stacks refuse -Service); earlier: (Get-LogsOptions: --tail, --timestamps, --since, --until, -f for compose and plain-container stacks; Show-ComposeRendered and Hide-ComposeSecrets: config -Render and env, SecretNamePattern, connection-string passwords; Show-StackSecrets: secrets list; Test-OperatorHost and the operator doctor; certs reissue (440f9f4); Save-StackConsoleLog before restart, rebuild, down and model (81be969); -Service help (eaf5d8f)); at 6e71d9b: Invoke-Doctor DNS loop over Get-CertificateHostnames (lib/StackLib.ps1) and the DOCKER-USER segmentation-port check"
   - "Read-only runs on the dev box, 2026-12-07: stack.ps1 nornir-dashboard env, stack.ps1 secrets list nornir-dashboard (names and states only)"
   - connectomes-deploy:lib/StackLib.ps1
   - connectomes-deploy:lib/DockerHostCerts.ps1
@@ -73,7 +73,7 @@ Sam2Trainer repository; the proxy routes those names to port 8442 on the web hos
 | Action | Compose stacks | Script stacks |
 |---|---|---|
 | `up` | `compose up -d --remove-orphans`, then the health check | `nornir-build`: starts a kept, detached container `nornir-build`; starts it if stopped; does nothing if running. Dashboard: `start-dashboard.ps1`. |
-| `down` | `compose down` | `nornir-build`: `docker stop -t 30`, then `docker rm -f`. Dashboard: `start-dashboard.ps1 -Down`. |
+| `down` | `compose down`; with `-Service`: `compose stop <svc>`, then `compose rm -f <svc>` | `nornir-build`: `docker stop -t 30`, then `docker rm -f`. Dashboard: `start-dashboard.ps1 -Down`. |
 | `restart` | `compose up -d --force-recreate --remove-orphans` | `docker restart nornir-build` (`up` when absent) |
 | `rebuild` | `compose build --pull`, then `up -d --force-recreate` | `nornir-build`: remove the container and `up` again (new `Work/` folder, picks up a pulled image). Dashboard: `start-dashboard.ps1 -Rebuild` (Mosquitto keeps running). |
 | `build` | `compose build` (needs no secrets) | through the stack's compose files, when it has them |
@@ -111,7 +111,7 @@ it first ([Redact stack output before you share it](../how-to/find-where-a-stack
 
 - `exec` and `shell` use `-Service`, else the registry's `DefaultService`, else the stack's only service; a stack with
   several services and no `DefaultService` stops and names them. `logs` without `-Service` shows every service.
-- `up`, `restart` and `rebuild` with `-Service` act on that one service only (`--no-deps`; `rebuild` builds only it);
+- `up`, `restart` and `rebuild` with `-Service` act on that one service only (`--no-deps`; `rebuild` builds only it); `down -Service` stops and removes only that service's container (its named volumes stay) and `up -Service` brings it back. Script stacks (`nornir-build`, `nornir-dashboard`) refuse `-Service` on `up`, `down`, `restart` and `rebuild` and run nothing;
   the rest of the stack is untouched. Use it after a bind-mounted file (a sidecar's script, an `appsettings.json`)
   changed on disk: the running container still sees the old file, and a restart or a recreate both load the new
   one; `restart -Service` also saves the console log first and applies any compose change
@@ -151,7 +151,7 @@ it first ([Redact stack output before you share it](../how-to/find-where-a-stack
 | `-Images ghcr` | Before `up`, `restart` or `rebuild`, run `pull` on the target (it must be logged in to {term}`GHCR`). Use `up`, not `rebuild`, since `rebuild` builds again. With `all`, the target's `Stacks` list in `targets.psd1` says what to pull; an empty list warns `-Images ghcr: target '<key>' has no Stacks in targets.psd1, so no images are pulled or sent there.` (the same for `load`). |
 | `-Images load` | `docker save` each image here and `docker load` it on the target, for hosts that cannot reach the registry. Images missing here are skipped with a warning. |
 | `-Profile` | Extra compose profiles. |
-| `-Service` | For `exec`, `shell`, `logs`, `env`; with `up`, `restart`, `rebuild`: that service only. |
+| `-Service` | For `exec`, `shell`, `logs`, `env`; with `up`, `down`, `restart`, `rebuild` on a compose stack: that service only. |
 | `-Follow`, `-Tail` | For `logs` (`-Tail` default 200). |
 | `-Since`, `-Until` | For `logs`: only lines from or before that time, absolute (`2026-12-07T14:15:00Z`) or relative (`30m`, `2h`). Passed on with `-Target`. |
 | `-Render` | For `config`: print the rendered configuration (secrets masked) instead of only checking it. |
