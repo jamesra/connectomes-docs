@@ -38,6 +38,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   from a release site, its parent, no link.
 - [Place a structure type that has no key](../how-to/place-a-structure-type-that-has-no-key.md): the Structure Types
   tab, favourites (F6), the parent, then the shape.
+- [Reshape an outline with the mouse](../how-to/reshape-an-outline-with-the-mouse-points-holes-and-moving-it.md):
+  move, add and remove points, cut or remove a hole, and move the whole outline, without redrawing it.
 - [Mark organelles and markers](../how-to/mark-organelles-and-markers.md): multivesicular bodies, Golgi,
   mitochondria, cilia and varicosity markers.
 - [Judge a small structure](../how-to/judge-a-small-structure-zoom-contrast-and-adjacent-sections.md): zoom,
