@@ -1,0 +1,15 @@
+# Packages the figure and animation scripts in media/scripts/ need (the site build itself needs only ../requirements.txt).
+# Install: python -m pip install -r media/requirements.txt
+# Not listed: PyQt, CuPy and the nornir_* packages, which only the Nornir pipeline and Pyre scripts use; install Nornir for those.
+requests
+numpy
+pandas
+matplotlib
+scipy
+shapely
+statsmodels
+networkx
+Pillow
+PyYAML
+imageio-ffmpeg
+daltonlens

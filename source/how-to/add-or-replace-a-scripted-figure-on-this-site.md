@@ -43,7 +43,9 @@ procedure. You need write access to the repository to create a release.
    python media/scripts/soma_size.py --label "GAC Aii" --out <folder> --figure
    ```
 
-   Put outputs in a folder outside the repository; binaries never go in git.
+   Put outputs in a folder outside the repository; binaries never go in git. Install the packages the scripts need
+   once: `python -m pip install -r media/requirements.txt`. A new script that needs another package adds it there. A script that imports others (`soma_size.py`
+   does) must run from `media/scripts/` or have them beside it.
 
 3. **Hash the output and each input.** The manifest records both, so a later reader can tell whether the figure
    still matches its data:
@@ -96,7 +98,7 @@ procedure. You need write access to the repository to create a release.
    | Field | Holds |
    |---|---|
    | `script` | Path of the script, from the repository root. |
-   | `inputs` | Each input file as `{"path": ..., "sha256": ...}`; empty when the data came over OData. |
+   | `inputs` | Each input file as `{"path": ..., "sha256": ...}`; empty when the data came over OData. `fetch_media.py` does not read it; the path is a note for the next maintainer, so use a path from the repository root for files in git (the older entries hold absolute local paths). |
    | `output_sha256` | SHA-256 of the uploaded file; `fetch_media.py` fails the build on any other file. |
    | `data` | Which volume or test data, and the query or date. |
    | `alt` | What the image shows, the same text as on the page. |
@@ -121,7 +123,8 @@ procedure. You need write access to the repository to create a release.
    `<video>` block from [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md). Keep movies under
    30 seconds, without sound.
 
-8. **Build and check**:
+8. **Build and check.** To try the page before the upload, copy the file to `source/_static/figures/<key>`: with a
+   matching hash `fetch_media.py` skips the download, whatever `release_tag` says.
 
    ```bash
    python scripts/fetch_media.py

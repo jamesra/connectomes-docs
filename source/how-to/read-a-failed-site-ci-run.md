@@ -102,7 +102,7 @@ renamed and the links to its old name were left.
 | Warning | Cause | Fix |
 |---|---|---|
 | `'myst' cross-reference target not found: '<file>.md'` | A link to a page that was renamed or deleted, or a misspelt file name. | Fix the link. After a rename, search the whole `source` folder for the old name. |
-| `local id not found in doc '<page>': '<id>'` | A link `<page>.md#<heading>` to a heading on another page. MyST heading anchors are off on this site, so such links never resolve. | Put an explicit label line `(my-label)=` above the heading and link with ``{ref}`text <my-label>` ``. Labels are site-wide, so make them unique. |
+| `local id not found in doc '<page>': '<id>'` | A link `<page>.md#<heading>` to a heading that does not exist, or is below level 3 (`####`): this site makes anchors for headings down to `###` (`myst_heading_anchors = 3` in `source/conf.py`). | Fix the anchor, or put an explicit label line `(my-label)=` above the heading and link with ``{ref}`text <my-label>` ``. Labels are site-wide, so make them unique. |
 | `undefined label: '<label>'` | A `{ref}` to a label that no page defines, or that was renamed. | Fix the label name, or add the `(<label>)=` line above the heading. |
 | `page-kind missing or not one of ...` | No `page-kind:` front matter. | See the troubleshooting table of [Add or change a page on this site](contribute-to-this-site.md). |
 | `document isn't included in any toctree` | A page outside the globbed folders. | Same table. |

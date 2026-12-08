@@ -37,6 +37,8 @@ python scripts/fetch_media.py
 python -m sphinx -W --keep-going -b html source _build/html
 ```
 
+CI uses Python 3.13. The first full build takes several minutes. Do the later steps from the same folder.
+
 `pull_reference.py` copies Viking's reference pages into `source/reference/viking/` (generated; edit those pages in
 the Viking repository). `fetch_media.py` downloads the figures and movies listed in `media/manifest.json`.
 
@@ -55,7 +57,8 @@ Each page is one kind (see [Diátaxis](https://diataxis.fr/)) and lives in that 
 ## 3. Write the page
 
 Start with front matter: the kind, and the code files the page describes (`<repository>:<path or glob>`). The build
-fails without `page-kind:`; `sources:` lets maintainers find the pages a code change affects.
+fails without `page-kind:` (it must be in the first 20 lines of the file, so put it first); `sources:` lets
+maintainers find the pages a code change affects.
 
 ```yaml
 ---
@@ -75,7 +78,8 @@ Then:
 5. Tissue images only from the volumes on [Example volumes](../reference/example-volumes.md). No passwords, tokens,
    private host names or internal addresses.
 6. Diagrams as `mermaid` blocks drawn top to bottom with short labels.
-7. Add a row for the page to [What lives where](../reference/what-lives-where.md).
+7. Add a row for the page to [What lives where](../reference/what-lives-where.md). No check enforces this: a page
+   without a row builds and publishes, so the row is yours to remember.
 
 ## 4. Mark examples so the build checks them
 
@@ -92,13 +96,20 @@ Then:
 `git clone` branches and pytest markers they name exist in the code on GitHub. Its docstring lists exactly what is
 checked.
 
+`--offline` checks every page's commands and the marks in about ten seconds but runs no `% check: run` block. To run
+your page's blocks too, name it: `python scripts/check_examples.py --page how-to/<page>.md` (repeatable; the path is
+relative to `source/`). Without `--page` and `--offline`, every `run` block of the site runs (about 45 minutes); leave
+that to the daily `examples` workflow. A `python` block with no mark fails the offline check:
+`python example has no '% check: run' or '% check: skip <reason>' line above it`.
+
 ## 5. Add a figure or movie
 
 Figures and movies are made by scripts, never by hand, and are not stored in git. The full procedure, including
 replacing a figure (always in a new release: overwriting an asset breaks older builds), is
 [Add or replace a scripted figure on this site](add-or-replace-a-scripted-figure-on-this-site.md). In short:
 
-1. Write the script in `media/scripts/` and run it on data from an example volume.
+1. Write the script in `media/scripts/` and run it on data from an example volume. Install the packages the scripts need
+   once: `python -m pip install -r media/requirements.txt`.
 2. Create a new dated release of connectomes-docs (a letter after the date if that name is taken; `gh release list`
    shows the newest) and upload the output to it:
 
@@ -110,6 +121,10 @@ replacing a figure (always in a new release: overwriting an asset breaks older b
 3. Add the file to `media/manifest.json`: `script`, `inputs` (each `path` with its `sha256`), `output_sha256`,
    `release_tag`, and `alt` (what the image shows, for screen readers).
 4. Refer to it on the page as `../_static/figures/<name>`; `fetch_media.py` puts it there at build time.
+
+To try the page before you may upload a release, copy the file to `source/_static/figures/<name>` and add the
+manifest entry with any `release_tag`: `fetch_media.py` skips a file whose hash already matches, so the build works.
+Upload it and set the real tag before you push, or CI fails.
 
 ## 6. Check, then push
 
@@ -125,7 +140,9 @@ python scripts/check_a11y.py _build/html
 `check_examples.py` without `--offline` also fetches the RC1 examples and runs the `% check: run` blocks; CI does
 the fetches on every push (`--no-runs`) and runs the examples once a day, keeping one GitHub issue labelled `examples`
 open while any fail ([Read and fix a check_examples.py failure](read-and-fix-a-check-examples-failure.md)).
-`check_a11y.py` needs Node. Look at a new
+`check_a11y.py` needs Node and checks every built page (a long run); to check only your page, copy its HTML and
+`_static/` into a small folder and pass that folder. Set `PA11Y_CHROME` to an installed Chrome or Edge to skip
+Puppeteer's download. Look at a new
 diagram or wide table at desktop and iPad widths, and check a phone width for errors
 ([Check a page at phone and iPad width](check-a-page-at-phone-and-ipad-width.md)). Commit by path on `main` and push; the build
 publishes the site within a few minutes.

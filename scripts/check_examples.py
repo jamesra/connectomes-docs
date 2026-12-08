@@ -132,6 +132,25 @@ def pages() -> list[Path]:
     return out
 
 
+def select_pages(names: list[str]) -> set[str]:
+    """Resolve ``--page`` values (relative to ``source/``, or absolute) to the pages' ``source/``-relative names.
+
+    Raises ``SystemExit`` with a message for a path that is not a checked page.
+    """
+    known = {p.relative_to(SOURCE).as_posix() for p in pages()}
+    chosen: set[str] = set()
+    for name in names:
+        path = Path(name)
+        try:
+            rel = (path if path.is_absolute() else SOURCE / path).resolve().relative_to(SOURCE.resolve()).as_posix()
+        except ValueError:
+            raise SystemExit(f"--page {name}: not under {SOURCE}")
+        if rel not in known:
+            raise SystemExit(f"--page {name}: no such page (or excluded from checking): {rel}")
+        chosen.add(rel)
+    return chosen
+
+
 def parse_blocks(path: Path) -> list[Block]:
     return parse_lines(path.relative_to(SOURCE).as_posix(), path.read_text(encoding="utf-8").splitlines(), 0)
 
@@ -978,12 +997,17 @@ def main() -> int:
     ap.add_argument("--no-runs", action="store_true",
                     help="check commands and RC1 URLs and records, but run no page examples (CI on every push)")
     ap.add_argument("--only", choices=("run", "rc1", "exists"))
+    ap.add_argument("--page", action="append", default=[], metavar="PATH",
+                    help="check only this page (path relative to source/, or absolute); repeatable")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
     rep = Report(a.verbose)
     blocks, texts = {}, {}
+    wanted = select_pages(a.page) if a.page else None
     for p in pages():
         rel = p.relative_to(SOURCE).as_posix()
+        if wanted is not None and rel not in wanted:
+            continue
         if rel in HELD:
             print(f"  held {rel}: {HELD[rel]}")
             continue
