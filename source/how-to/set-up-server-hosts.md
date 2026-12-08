@@ -271,6 +271,6 @@ stack.ps1 doctor -Target all
 stack.ps1 all status -Target all
 ```
 
-Every line should be `[OK]` and every health URL green. From here on, updates are
+Every line should be `[OK]` and every health line starting with `[OK  ]`. From here on, updates are
 [Deploy and update stacks](deploy-and-update-stacks.md); problems are
 [Troubleshoot the server hosts](troubleshoot-server-hosts.md).

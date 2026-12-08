@@ -80,7 +80,7 @@ Sam2Trainer repository; the proxy routes those names to port 8442 on the web hos
 | `pull` | `compose pull --ignore-buildable`, then pulls buildable services whose image names a registry (for example `VIKING_SEGMENTATION_IMAGE=ghcr.io/...`) | `nornir-build`: `docker-pull.ps1` (`nornir:prod`, `nornir:cupy`) |
 | `push` | not supported | `nornir-build`: `docker-push.ps1` (maintainers) |
 | `logs` | `compose logs --tail <Tail> --timestamps [--since <Since>] [--until <Until>] [-f] [<Service>]` | `docker logs` of `nornir-build` with the same options; the dashboard through its compose files |
-| `ps`, `status` | `compose ps`; `status` also probes the health URL (below 500 passes; a `0.0.0.0` or `[::]` host is called on `127.0.0.1`; a URL variable unset in the run env skips the probe with `health check skipped: <VAR> unset (set in <run env>)`) | `docker ps -a` for the container |
+| `ps`, `status` | `compose ps`; `status` also probes the health URL (`[OK  ]` below 500, `[FAIL]` otherwise; a `0.0.0.0` or `[::]` host is called on `127.0.0.1`; a URL variable unset in the run env skips the probe with `[WARN] health check skipped: <VAR> unset (set in <run env>)`) | `docker ps -a` for the container |
 | `exec` | `compose exec <Service> <command after -->` | `docker exec -it nornir-build <command after -->` |
 | `shell` | bash (or sh) in `<Service>` | `nornir-build`: bash in the running container, otherwise a new interactive `--rm` container |
 | `config` | `compose config --quiet` (checks the merged settings and files). `config -Render` prints the rendered compose configuration as JSON instead, with secrets masked (below), and skips the required-key check. | through the stack's compose files, when it has them (`nornir-build` has none) |

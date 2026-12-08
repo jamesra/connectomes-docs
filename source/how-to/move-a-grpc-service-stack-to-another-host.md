@@ -220,7 +220,7 @@ port at all.
    stack.ps1 <stack> logs -Target <new> -Tail 50
    ```
 
-The `health https://<name>/ via <address> -> <code>` line that `up` prints follows DNS: `<address>` is the proxy's,
+The `[OK  ] health https://<name>/ via <address> -> <code>` line that `up` prints follows DNS: `<address>` is the proxy's,
 so until step 9 it describes the old copy. Step 8 checks the new one.
 
 Both copies now run against the same databases. That is safe for a short overlap: the gRPC annotation service

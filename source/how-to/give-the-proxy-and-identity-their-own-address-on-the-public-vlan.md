@@ -134,7 +134,7 @@ stack.ps1 viking-proxy up -Target web
 stack.ps1 viking-proxy status -Target web
 ```
 
-`status` ends with `health http://127.0.0.1/healthz (in <container>) -> 200`.
+`status` ends with `[OK  ] health http://127.0.0.1/healthz (in <container>) -> 200`.
 
 (vlan-check-outside)=
 
@@ -226,7 +226,7 @@ ask IT, in the same window.
 | `[FAIL] [viking-proxy] STACK_COMPOSE_OVERLAYS names a missing file: <path>` | A typo, or the connectomes-deploy checkout on the host is old. | Fix the path; pull the checkout (`-Sync`). |
 | `network viking-proxy_lan declared as external, but could not be found` on `viking-identity up` | The proxy is not on its overlay yet, or its network has another name. | Do steps 1 to 3 first, or set `IDENTITY_LAN_NETWORK`. |
 | `Error response from daemon: invalid pool request: Pool overlaps with other one on this address space` | A second macvlan network with the same subnet, e.g. an older one made by hand. | `docker network ls` on the host; join the existing network instead (Identity does that by default). |
-| `health: no running container for service viking-proxy` from `status` | The proxy container isn't running. | `stack.ps1 viking-proxy logs -Target web`. |
+| `[FAIL] health: no running container for service viking-proxy` from `status` | The proxy container isn't running. | `stack.ps1 viking-proxy logs -Target web`. |
 | `curl` from the web host itself times out on the new address | Normal: a host can't reach its own macvlan addresses. | Test from another machine, or from inside the proxy container. |
 | Works on campus, times out off campus | Public DNS or the balancer still points at the old address, or the inbound rule is missing. | Check public DNS (`dig @8.8.8.8 <name>`), then ask IT. |
 | Connections reach the proxy but hang during the TLS handshake | Replies leave through the bridge, so the balancer drops them. | Don't change the overlays' `gw_priority`; check that `docker inspect` of the container shows both networks. |

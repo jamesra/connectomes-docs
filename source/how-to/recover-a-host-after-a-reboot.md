@@ -118,7 +118,7 @@ not start. After fixing the driver, run `stack.ps1 nornir-build rebuild -Target 
 stack.ps1 all status -Target all
 ```
 
-Normal: every container `Up`, `(healthy)` where it has a health check, and every `health` line green. What each line
+Normal: every container `Up`, `(healthy)` where it has a health check, and every `health` line starting with `[OK  ]`. What each line
 means: [Check the services each day, step 2](check-the-services-each-day.md).
 
 | What you see | Do |

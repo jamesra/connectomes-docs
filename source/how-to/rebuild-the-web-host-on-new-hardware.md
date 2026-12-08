@@ -220,7 +220,7 @@ stack.ps1 viking-proxy up -Target web
 stack.ps1 viking-proxy status -Target web
 ```
 
-`status` ends with a `health ... -> 200` line. With the VLAN overlay, the health check runs inside the container,
+`status` ends with an `[OK  ] health ... -> 200` line. With the VLAN overlay, the health check runs inside the container,
 and tests from the host itself fail by design; check from another machine as in
 [Give the proxy and Identity their own address on the public VLAN](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md),
 step 4. Then do step 4 above.

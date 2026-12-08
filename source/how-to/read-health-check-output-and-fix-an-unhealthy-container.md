@@ -41,9 +41,9 @@ compute host, run them in a bash shell there ([Ports and remote access](../refer
 | Counts a probe that runs longer than `timeout` as a failure. | Keep more than 4096 bytes of each probe's output. |
 | Holds back a service with `depends_on: condition: service_healthy` at `up` until its dependency is healthy. Only `viking-annotation` uses it, on `annotation-sql`. | Re-check `depends_on` later: a dependency that turns unhealthy after `up` leaves the dependent running. |
 
-`stack.ps1 <stack> status` runs a second, separate check: an HTTP request to the stack's `HealthUrl`, green below
-code 500, or skipped with a yellow `health check skipped: ...` line when a variable in the URL is not set
-([Stack commands](../reference/stack-commands.md)). A stack can be green there and `(unhealthy)` in Docker,
+`stack.ps1 <stack> status` runs a second, separate check: an HTTP request to the stack's `HealthUrl`, `[OK  ]` below
+code 500, or skipped with a `[WARN] health check skipped: ...` line when a variable in the URL is not set
+([Stack commands](../reference/stack-commands.md)). A stack can show `[OK  ]` there and `(unhealthy)` in Docker,
 or the other way round. This page is about Docker's check.
 
 ## 1. Find the unhealthy containers
@@ -145,7 +145,7 @@ step 3.
 | Identity: `curl: (22) The requested URL returned error: 500` | The process runs but fails, usually its database. | The Identity log line before it; SQL Server reachable from the container. |
 | `viking-docs`: `curl: (35)` or `(7)` on `8450` | No certificate in `/certs`, or nginx failed to start TLS. | Read the `viking-certs` log for the domain's certificate ([Troubleshoot the server hosts](troubleshoot-server-hosts.md)), then the docs container's log. |
 | `ExitCode` `-1`, output `Health check exceeded timeout (<n>s)` | The probe itself hung: the container is starved for CPU or memory. | `docker stats --no-stream`; on the GPU host, [Memory on the GPU host](../explanation/memory-on-the-gpu-host.md). |
-| Unhealthy, but the stack's `HealthUrl` is green and users work | The probe's own setup is wrong, not the service. | Report it to the stack's owner with the step 2 output. No restart. |
+| Unhealthy, but the stack's `HealthUrl` shows `[OK  ]` and users work | The probe's own setup is wrong, not the service. | Report it to the stack's owner with the step 2 output. No restart. |
 | Unhealthy and users report failures | The service is down while its process runs. | Save the log ([Find the log line behind a reported failure](find-the-log-line-behind-a-failure.md), step 3), then `stack.ps1 <stack> restart -Target <host>`. |
 
 After a fix, the next passing probe sets `(healthy)` within one `interval` (5 to 30 s). Check with step 1.

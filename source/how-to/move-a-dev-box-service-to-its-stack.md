@@ -147,7 +147,7 @@ stopped.
 
 ## 6. Check it
 
-1. `stack.ps1 viking-corrections status` shows the container `running` and the health code in green.
+1. `stack.ps1 viking-corrections status` shows the container `running` and a health line starting with `[OK  ]`.
 2. The certificate it serves is the shared one: compare fingerprints as in step 4 of
    [Move a dev box service to viking-certs](move-a-dev-box-service-to-viking-certs.md), with port 41443.
 3. The maps are there and rebuilds run: steps 1 and 2 of

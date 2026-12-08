@@ -38,7 +38,7 @@ option and action: [stack.ps1 commands](../reference/stack-commands.md). First-t
    stack.ps1 viking-segmentation status -Target compute
    ```
 
-   `status` prints the container list and, for stacks with a health URL, the HTTP code (green below 500).
+   `status` prints the container list and, for stacks with a health URL, the HTTP code (`[OK  ]` below 500).
 5. If anything looks wrong, read the logs:
 
    ```powershell

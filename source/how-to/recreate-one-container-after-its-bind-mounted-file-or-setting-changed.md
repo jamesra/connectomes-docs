@@ -93,7 +93,7 @@ container runs with the old file; go on. The same hash: the container already ha
      stack ([Find and read a stack's saved before-action console logs](find-and-read-a-stacks-saved-before-action-console-logs.md)).
    - The grey `docker compose ... up -d --force-recreate --no-deps <service>` line, then `Recreated` and `Started` for
      that one container.
-   - `health <url> -> <code>` (green when the code is below 500), for stacks with a health URL (`viking-identity`, `viking-annotation`,
+   - `[OK  ] health <url> -> <code>` (`[FAIL]` instead when the code is 500 or more), for stacks with a health URL (`viking-identity`, `viking-annotation`,
      `viking-corrections`, `viking-proxy`). A code below 500 passes.
 
 3. Repeat step 2 on the host: the hashes now match.
@@ -127,6 +127,6 @@ container.
 | `up` prints `Running` and the service still uses the old file | `up` doesn't look at mounted files. | `restart -Service <service>`. |
 | `no such service: <name>` | The service name is wrong; it is not the container name. | `stack.ps1 <stack> ps -Target <host>`: the `SERVICE` column. |
 | The hashes still differ after the restart | The file changed on another host, or the checkout on the host is not at the commit you expect. | Run step 2 on the host the stack runs on; check the checkout with `git -C <checkout> log -1 --oneline` there. |
-| `health <url> -> <code>` with a code of 500 or more (red), or `-> <error message>` instead of a code | The service did not come back in 3 seconds, or the new file is wrong. | `stack.ps1 <stack> status -Target <host>` after a minute; if the line stays like that, read the log ([Read a container's logs and find why it restarted](read-a-containers-logs-and-find-why-it-restarted.md)). To go back, restore the file and restart again. |
+| `[FAIL] health <url> -> <code>` with a code of 500 or more, or `-> <error message>` instead of a code | The service did not come back in 3 seconds, or the new file is wrong. | `stack.ps1 <stack> status -Target <host>` after a minute; if the line stays like that, read the log ([Read a container's logs and find why it restarted](read-a-containers-logs-and-find-why-it-restarted.md)). To go back, restore the file and restart again. |
 | `Stack <stack> is not configured. Fix the items above ...` | `restart` checks the stack's required keys first. | [Read `stack.ps1` config and up refusals](read-stack-ps1-config-and-up-refusals.md). |
 | `docker exec` prints `sha256sum: not found` | The image has no `sha256sum`. | `docker exec <container> cat <path> \| sha256sum` on the host. |
