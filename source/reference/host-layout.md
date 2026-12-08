@@ -12,15 +12,15 @@ sources:
 # Host layout
 
 The folders every server host keeps under one root, which file holds what, and the variables `stack.ps1` gives each
-stack.
+{term}`stack`.
 
 (dev-box)=
 The **dev box** is the Windows machine operators deploy from: it holds `Run/_host/targets.psd1` and runs
 `stack.ps1 -Target <name>` against the other hosts. A machine that only deploys, and runs no stack, is an
 {term}`operator machine`; it holds the same `targets.psd1`.
 
-Every machine that runs a stack (dev box, compute host, web host, IIS host) has the same tree under one root,
-`NORNIR_DOCKER_USER_ROOT`: `D:\Docker` on Windows, `/srv/docker` on Ubuntu. `Initialize-DockerHost.ps1` creates it
+Every machine that runs a {term}`stack` (dev box, compute host, web host, IIS host) has the same tree under one root,
+the {term}`layout root` (`NORNIR_DOCKER_USER_ROOT`): `D:\Docker` on Windows, `/srv/docker` on Ubuntu. `Initialize-DockerHost.ps1` creates it
 and copies the templates in; it never replaces a settings or secrets file or a value already set (it fills empty
 keys in `host.env` and writes its own launchers again), so re-run it after adding a stack to a host. Nothing under
 the root is in git. Set-up steps: [Set up the server hosts](../how-to/set-up-server-hosts.md).
@@ -55,7 +55,7 @@ the root is in git. Set-up steps: [Set up the server hosts](../how-to/set-up-ser
 | Folder | Contents and rules |
 |---|---|
 | `stack.ps1` | A generated launcher that finds the connectomes-deploy checkout (`DEPLOY_REPO_ROOT_HOST`) at run time, so it keeps working after `git pull`. Never copy the real `stack.ps1` here: it loads helper files next to it. |
-| `Run/_host/` | Settings for the whole host: which stacks it runs, the domain, the TLS mode, the checkout paths. |
+| `Run/_host/` | Settings for the whole host ({term}`host.env`): which stacks it runs, the domain, the TLS mode (how the host gets its certificate: Let's Encrypt, a CA's ACME service, or a certificate you install), the checkout paths. |
 | `Run/<stack>/` | One folder per stack key (also the compose project name). `<stack>.run.env` holds settings; `secrets/` holds anything secret. |
 | `Builds/<stack>/` | Build-time overrides for `docker-build.ps1` (`build.env`, `.build.<id>.env`; read from the folder you run it in). `Builds/nornir-build/` also holds forwarding launchers for `start-nornir-build.ps1` and `start-dashboard.ps1`. |
 | `Data/<stack>/` | Data a service must keep across `rebuild`: segmentation models (`Data/viking-segmentation/models`), Identity data-protection keys. Back it up. |

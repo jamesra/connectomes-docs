@@ -29,9 +29,18 @@ from one Windows dev box.
 | iis | Windows Server with IIS | `viking-iis` |
 | dev box | Windows with Docker Desktop and PowerShell 7 | deploys to all of them with `-Target <name>` |
 
-What each stack is: [stack.ps1 commands](../reference/stack-commands.md). The folders this creates:
+A {term}`stack` is one Docker Compose project or launcher script; what each is: [stack.ps1 commands](../reference/stack-commands.md). The folders this creates:
 [Host layout](../reference/host-layout.md). Every public name is `<service>.connectomes.pitt.edu` and resolves to
 the web host, whose proxy passes each TLS connection on unopened.
+
+What you need before step 2: a machine for each host in the table with a login that can `sudo` (or, for the IIS
+host, administrator rights), the dev box or an {term}`operator machine` to deploy from, and the names, certificate and
+accounts of step 1. Nothing here works from the dev box alone: with no host to log in to, read the pages, then
+rehearse on a copy with
+[Rehearse a stack change on a scratch layout](rehearse-a-stack-change-on-a-scratch-layout.md).
+
+In the commands, `stack.ps1` is the launcher in the layout root (on Ubuntu type `stack`; step 2 sets the alias). The
+domain is `VIKING_DOMAIN` in step 4: these pages show `connectomes.pitt.edu`; use your own parent domain.
 
 ## 1. Request what takes time
 
@@ -98,7 +107,7 @@ On each server, logged in as the account you will deploy as (it must be able to 
 
    It prints each file it made (`copied ... (edit it)`), a `Next:` list (the order `all up` uses) and runs `doctor`,
    which ends with `[FAIL]` lines for every empty setting, secret and the missing certificate, and
-   `<n> problem(s).`: expected until steps 4 to 6.
+   `<n> problem(s).`: expected until sections 4 to 6 below.
 
 5. Compute host only: set the {term}`Sam2Trainer` checkout (no option for it) in `/srv/docker/Run/_host/host.env`:
 
@@ -106,7 +115,7 @@ On each server, logged in as the account you will deploy as (it must be able to 
    SAM2TRAINER_REPO_ROOT_HOST=/srv/src/Sam2Trainer
    ```
 
-   Then run step 4 again so it copies the `viking-segmentation` templates.
+   Then run item 4 again so it copies the `viking-segmentation` templates.
 6. Log out and back in. `stack` is now an alias for `pwsh /srv/docker/stack.ps1`.
 
 ## 3. Prepare the dev box
@@ -134,7 +143,8 @@ that only deploys and runs no stack is set up with
 
 On each host, `Initialize-DockerHost.ps1` copied a template into every file below. Edit them on that host.
 
-- `Run/_host/host.env`: `VIKING_DOMAIN`, `TLS_MODE`, `TLS_EMAIL` (checkout paths and `NORNIR_DOCKER_HOST_STACKS`
+- `Run/_host/host.env`: `VIKING_DOMAIN` (your parent domain), `TLS_MODE` (`letsencrypt`, `acme-eab` or `manual`:
+  [how each gets the certificate](../reference/viking/server/deployment/tls.rst)), `TLS_EMAIL` (checkout paths and `NORNIR_DOCKER_HOST_STACKS`
   are filled in). Compute host: keep the `TLS_MODE=manual` that `-Role compute` wrote; its `viking-certs` only
   receives the web host's certificate. Web host: also `VIKING_COMPUTE_HOST` and `VIKING_IIS_HOST`, the LAN names or
   addresses the proxy uses.

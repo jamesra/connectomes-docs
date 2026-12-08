@@ -8,17 +8,20 @@ Set up, deploy, check, fix and move the hosts and services that publish volumes 
 
 Building the volumes themselves is on [Start here: build volumes with Nornir](operator-nornir.md).
 
-## Day one
+## Read these first
 
 1. [Architecture](../explanation/architecture/index.md): what runs where.
 2. [Host layout](../reference/host-layout.md): the folders on a host.
 3. [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md): the machine you deploy from.
 4. [Set up the server hosts](../how-to/set-up-server-hosts.md): bare OS to running stacks.
 5. [Deploy and update stacks](../how-to/deploy-and-update-stacks.md): roll out a change.
-6. [Check the services each day](../how-to/check-the-services-each-day.md): the daily health check.
-7. [Read a container's logs and find why it restarted](../how-to/read-a-containers-logs-and-find-why-it-restarted.md): when a check fails.
-8. [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.
-9. [Update a stack after a floating-tag pull and confirm the container moved](../how-to/update-a-stack-after-a-floating-tag-pull.md): pull, recreate, prove by digest.
+
+## Then, day to day
+
+1. [Check the services each day](../how-to/check-the-services-each-day.md): the daily health check.
+2. [Read a container's logs and find why it restarted](../how-to/read-a-containers-logs-and-find-why-it-restarted.md): when a check fails.
+3. [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.
+4. [Update a stack after a floating-tag pull and confirm the container moved](../how-to/update-a-stack-after-a-floating-tag-pull.md): pull, recreate, prove by digest.
 
 ## Set up hosts
 

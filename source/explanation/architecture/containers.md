@@ -37,7 +37,7 @@ sources:
 Every program and server of the Connectomes system, where it runs and how the parts talk (C4 level 2). The people
 and outside systems are on [System context](context.md).
 
-Servers run as *stacks*: one Docker Compose project or launcher script each (plus one IIS deployment), started with `stack.ps1` from
+Servers run as {term}`stacks <stack>`: one Docker Compose project or launcher script each (plus one IIS deployment), started with `stack.ps1` from
 connectomes-deploy. The exceptions are the SAM2 trainer and the galleries, which run from {term}`Sam2Trainer`'s own compose
 file on the dev box. Developer-only stacks (a Nornir programming shell and agent worker) are left out. Port numbers
 behind the proxy are in

@@ -38,8 +38,13 @@ The Windows commands below use the default root `D:\Docker`; use your own `<root
 
 ## 1. Install the tools
 
-- **Windows:** PowerShell 7, Git for Windows. The OpenSSH client is part of Windows.
-- **Linux:** `pwsh` (PowerShell 7), `git`, `openssh-client`.
+- **Windows:** PowerShell 7 (`winget install Microsoft.PowerShell`), Git for Windows. The OpenSSH client is part of
+  Windows.
+- **Linux:** `pwsh` (PowerShell 7, from Microsoft's package repository for your distribution), `git`,
+  `openssh-client`. Don't run `bootstrap-ubuntu.sh` here: it installs Docker and changes the firewall, which a machine
+  that runs nothing doesn't need.
+
+The pages write the launcher as `stack.ps1`. On Linux type `stack` (step 3 sets the alias).
 
 Docker is not needed. Only `-Images load` (send images that exist on this machine) and building images locally use
 it; with `-Images build` (the default) or `-Images ghcr` each host builds or pulls its own.
@@ -79,7 +84,8 @@ pwsh ~/src/connectomes-deploy/Initialize-DockerHost.ps1 -Role operator -Root ~/d
 
 `-Role operator` writes `NORNIR_DOCKER_HOST_STACKS=none` into `<root>/Run/_host/host.env`, so this machine runs no
 stack, and copies the targets template. It prints `copied ... targets.psd1 (edit it)`, the files it made, and
-`Next:` with the two steps below, then runs `doctor`, which on this machine checks only `ssh`, `scp`, `git`,
+`Next:` with two steps (edit the targets file; run `doctor`, then `doctor -Target all`: steps 4 and 6 below), then runs
+`doctor`, which on this machine checks only `ssh`, `scp`, `git`,
 PowerShell 7 and that the {term}`targets file` has entries (the template's count; step 4 replaces them).
 
 A `stack.ps1 all ...` command that forgets `-Target` runs nothing here. A single-stack command without `-Target`
@@ -96,7 +102,12 @@ Replace the template's entries in `<root>/Run/_host/targets.psd1`:
 
 - **From an operator who already deploys:** copy their `Run/_host/targets.psd1`. It holds names and paths only.
 - **From scratch:** one entry per host, each field read from the host itself:
-  [Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md). It needs step 5 first.
+  [Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md). Do step 5 first: reading
+  a field needs a working SSH login.
+- **No host yet:** leave the template's entries, finish steps 1 to 3 and run `stack.ps1 doctor` (it passes on the
+  template). Steps 5 to 7 need a host: the hosts are built with
+  [Set up the server hosts](set-up-server-hosts.md) by someone who can reach the bare machines. To practise without
+  one, use [Rehearse a stack change on a scratch layout](rehearse-a-stack-change-on-a-scratch-layout.md).
 
 ## 5. Give your key to every host
 

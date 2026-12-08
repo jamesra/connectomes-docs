@@ -15,6 +15,11 @@ Every command here runs in PowerShell 7 on the machine that holds the {term}`tar
 {term}`operator machine`. Each option and action: [stack.ps1 commands](../reference/stack-commands.md). First-time
 set-up: [Set up the server hosts](set-up-server-hosts.md).
 
+`stack.ps1` is the launcher in your {term}`layout root` (on Linux type `stack`); the setup pages above put it on your
+path. `-Target compute` names an entry of the targets file (`compute`, `web` or `iis` in the template; yours may
+differ: `stack.ps1 targets` lists them). The examples use the segmentation stack on the compute host; any stack key
+from `stack.ps1 list` and any target work the same way.
+
 ## Roll out a change
 
 1. Check the {term}`target` host; fix every `[FAIL]` line before going on:
