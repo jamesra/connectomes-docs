@@ -2,10 +2,10 @@
 page-kind: how-to
 sources:
   - connectomes-docs:scripts/check_a11y.py (pa11y-ci, WCAG2AA, errors only, no colour scheme set)
-  - connectomes-docs:source/conf.py (html_theme_options: light_css_variables, dark_css_variables)
+  - connectomes-docs:source/conf.py (html_theme_options sets fonts only, no colours)
   - connectomes-docs:source/_static/site.css (landing hero: gradient, background-clip text backdrop, secondary button)
   - "furo 2025.12.19: _static/styles/furo.css in the build (color-background-primary, color-background-secondary, light then dark)"
-  - "Checked 2026-12-07: pa11y 10.0.0 (npx pa11y) with --include-warnings on index.html, explanation/nornir-tem-pipeline.html and how-to/find-a-cell.html, in light and dark; a scratch page with a dark-mode-only grey; the contrast script below run on conf.py, furo.css and 1280 px screenshots of the landing page in both schemes"
+  - "Checked 2026-12-07: pa11y 10.0.0 (npx pa11y) with --include-warnings on index.html, explanation/nornir-tem-pipeline.html and how-to/find-a-cell.html, in light and dark; a scratch page with a dark-mode-only grey; the contrast script below run on furo.css and 1280 px screenshots of the landing page in both schemes"
 ---
 
 # Check contrast the accessibility check cannot measure
@@ -16,7 +16,7 @@ partly transparent colours, the other colour scheme, and the theme colours thems
 [The site's accessibility check](run-the-sites-accessibility-check-and-read-its-output.md) fails a page when it can
 compute a contrast ratio below WCAG AA: 4.5:1 for normal text, 3:1 for large text. Where it can't compute one, it
 gives a warning, and the script prints errors only. A low-vision reader then meets text nobody measured. Do this
-check when you change `site.css`, the theme colours in `conf.py`, or put text over an image.
+check when you change `site.css`, the theme or its colours, or put text over an image.
 
 ## What the check skips
 
@@ -85,16 +85,19 @@ scheme.
 
 ## 4. Check the theme colours
 
-The link and accent colours are set in `source/conf.py` (`light_css_variables`, `dark_css_variables`) and drawn on
-furo's backgrounds. Save this script outside the repository as `contrast.py`; it is used again in step 5. It needs
+The link and accent colours (`color-brand-primary`, `color-brand-content`) are furo's own defaults: neither
+`source/conf.py` nor `source/_static/site.css` sets them. `site.css` uses them through `var(...)` (buttons, card
+links, focus outlines) and sets fixed colours only on the landing page's hero (step 5). The script's `theme` mode
+reads them from the built `furo.css` and measures them on furo's backgrounds. If `conf.py` or `site.css` ever sets
+one of them, measure that value with `pair`. Save this script outside the repository as `contrast.py`; it is used again in step 5. It needs
 only Python, and Pillow for `box`.
 
-% check: skip reads source/conf.py and a build of this site
+% check: skip reads a build of this site
 ```python
 """WCAG 2 contrast ratios for text the accessibility check cannot measure. Run from the site's checkout.
 
   python contrast.py pair "#ffffff" "#0072b2"         ratio of two colours
-  python contrast.py theme                            conf.py's colours on the furo backgrounds, light and dark
+  python contrast.py theme                            furo's link colours on its backgrounds, light and dark
   python contrast.py hide _build/html/index.html ".landing-lead"
                                                       write index.notext.html beside it, those elements invisible
   python contrast.py box "#ffffff" shot.png 340,255,830,410
@@ -132,13 +135,17 @@ if cmd == "pair":
     r = ratio(rgb(args[0]), rgb(args[1]))
     print(f"{r:.2f}:1 {verdict(r)}")
 elif cmd == "theme":
-    conf = Path("source/conf.py").read_text(encoding="utf-8")
     furo = Path("_build/html/_static/styles/furo.css").read_text(encoding="utf-8")
+
+    def furo_colour(name, n):
+        """furo.css's value of --name: the light value first, then dark."""
+        return re.findall(rf"--{name}:(#[0-9a-fA-F]{{3,6}})", furo)[n]
+
     for n, scheme in enumerate(("light", "dark")):
-        block = re.search(scheme + r"_css_variables.*?}", conf).group(0)
-        for fg, fg_hex in re.findall(r'"(color-[\w-]+)": "(#[0-9A-Fa-f]{3,6})"', block):
+        for fg in ("color-brand-primary", "color-brand-content"):
+            fg_hex = furo_colour(fg, n)
             for bg in ("color-background-primary", "color-background-secondary"):
-                bg_hex = re.findall(rf"--{bg}:(#[0-9a-fA-F]{{3,6}})", furo)[n]  # light value first, then dark
+                bg_hex = furo_colour(bg, n)
                 r = ratio(rgb(fg_hex), rgb(bg_hex))
                 print(f"{scheme:5} {fg} {fg_hex} on {bg} {bg_hex}: {r:.2f}:1 {verdict(r)}")
 elif cmd == "hide":
@@ -165,21 +172,21 @@ From the checkout, with a build in `_build/html`:
 python <folder>/contrast.py theme
 ```
 
-On 2026-12-07 it printed (all pass; the lowest is the light accent on the sidebar's grey):
+With furo 2025.12.19 it prints (all pass; the lowest is the dark accent on the sidebar's grey):
 
 ```text
-light color-brand-primary #0072B2 on color-background-primary #fff: 5.19:1 ok
-light color-brand-primary #0072B2 on color-background-secondary #f8f9fb: 4.92:1 ok
-light color-brand-content #0068A3 on color-background-primary #fff: 5.98:1 ok
-light color-brand-content #0068A3 on color-background-secondary #f8f9fb: 5.68:1 ok
-dark  color-brand-primary #56B4E9 on color-background-primary #131416: 7.99:1 ok
-dark  color-brand-primary #56B4E9 on color-background-secondary #1a1c1e: 7.41:1 ok
-dark  color-brand-content #6CC0EF on color-background-primary #131416: 9.15:1 ok
-dark  color-brand-content #6CC0EF on color-background-secondary #1a1c1e: 8.48:1 ok
+light color-brand-primary #0a4bff on color-background-primary #fff: 6.06:1 ok
+light color-brand-primary #0a4bff on color-background-secondary #f8f9fb: 5.76:1 ok
+light color-brand-content #2757dd on color-background-primary #fff: 6.01:1 ok
+light color-brand-content #2757dd on color-background-secondary #f8f9fb: 5.71:1 ok
+dark  color-brand-primary #3d94ff on color-background-primary #131416: 6.04:1 ok
+dark  color-brand-primary #3d94ff on color-background-secondary #1a1c1e: 5.60:1 ok
+dark  color-brand-content #5ca5ff on color-background-primary #131416: 7.27:1 ok
+dark  color-brand-content #5ca5ff on color-background-secondary #1a1c1e: 6.74:1 ok
 ```
 
-Run it again after any change to those colours. For a single pair, such as a button's text on its fill, use
-`python <folder>/contrast.py pair "#ffffff" "#0072b2"`.
+Run it again after any change to the theme. For a single pair, such as a button's text on its fill, use
+`python <folder>/contrast.py pair "#ffffff" "#0a4bff"`.
 
 ## 5. Measure text over an image or gradient
 
@@ -244,7 +251,7 @@ them) at 1280 px and 768 px:
 
 | What failed | Fix |
 |---|---|
-| A theme colour | Change it in `html_theme_options` in `source/conf.py`; run step 4. |
+| A theme colour | Set it in `light_css_variables` or `dark_css_variables` of `html_theme_options` in `source/conf.py`, then measure it with `contrast.py pair` (step 4). |
 | A colour in `site.css` that fails in one scheme | Use furo's variables (`--color-foreground-primary`, `--color-background-primary`, `--color-brand-content`) instead of a fixed colour. |
 | Text over an image | Darken (or lighten) the gradient behind the text, or move the text off the image. Give the element a `background-color` with `background-clip: text` equal to the real backdrop (as `site.css` does for the hero), so later automatic runs measure it too. |
 | Text in a figure or movie | Change the script that draws it, and replace the file ([Add or replace a scripted figure on this site](add-or-replace-a-scripted-figure-on-this-site.md)). |

@@ -36,7 +36,7 @@ Every page under ``source/`` except ``reference/viking/`` (pulled from the Vikin
     placeholders like ``<name>``. ``% check: skip <reason>`` above a block leaves it out; ``% check: skip-inline
     <reason>`` above a paragraph or table leaves out its inline code (e.g. names of retired scripts).
 
-Usage: python scripts/check_examples.py [--offline] [--only run|rc1|exists] [-v]
+Usage: python scripts/check_examples.py [--offline] [--no-runs] [--only run|rc1|exists] [-v]
 ``--offline`` skips (b) and every page's runs (section c), not only those that need RC1. ``--no-runs`` skips only the runs (CI on every push; a daily job runs them). Set GITHUB_TOKEN to raise GitHub's API rate limit.
 """
 

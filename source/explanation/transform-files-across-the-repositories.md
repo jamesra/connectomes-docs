@@ -14,7 +14,7 @@ sources:
   - "Viking:Geometry/Transforms/CenteredAffineTransform.cs (CenteredSimilarity2D and FixedCenterOfRotationAffine, dev commit 798638bae, Net4.8 commit eb4591bf9)"
   - Viking:GeometryTests/TransformFactoryTest.cs
   - Viking:GeometryTests/StosRigidFamilyParseTests.cs
-  - "Viking-Net4.8:VikingChangelog.md (1.2.157, not yet released)"
+  - Viking-Net4.8:VikingChangelog.md
   - Viking:Clients/VolumeModel/Volume.cs
   - Viking:Clients/VolumeModel/CreateStosGridTransformThreadingObj.cs
   - Viking:Clients/VikingAU/VikingAU.csproj
@@ -91,8 +91,8 @@ transform. Which reader accepts which name (checked 2026-12-07):
 | `GridTransform_double_2_2` | Refined mosaics and registrations | Yes | Yes | Yes (the only one) |
 | `MeshTransform_double_2_2` | Control-point (mesh) transforms | Yes | Yes | No |
 | `Rigid2DTransform_double_2_2` | Translation or rotation, scale 1 (imported tile positions) | Yes | Yes | No |
-| `CenteredSimilarity2DTransform_double_2_2` | Rotation with scale | Yes, from 1.2.157 | Yes, from 1.2.157 | No |
-| `FixedCenterOfRotationAffineTransform_double_2_2` | Flipped (mirrored) rigid transforms, affine matrices | Yes, from 1.2.157 | Yes, from 1.2.157 | No |
+| `CenteredSimilarity2DTransform_double_2_2` | Rotation with scale | Yes | Yes | No |
+| `FixedCenterOfRotationAffineTransform_double_2_2` | Flipped (mirrored) rigid transforms, affine matrices | Yes | Yes | No |
 | `LegendrePolynomialTransform_double_2_2_1` | Only a compatibility copy for the old SCI ir-tools | Yes | No (logged, see below) | No |
 | `TranslationTransform_double_2_2` | Never (old mosaics only; Nornir cannot read it) | Yes | No | No |
 
@@ -104,8 +104,7 @@ For a type it does not read, Viking returns no transform, so that tile or sectio
 error naming the type. For a `.stos` it names both sections:
 `Viking cannot read the transform type <type> in the registration <sections>; that section is not aligned. Viking reads Grid, Mesh, Rigid2D, CenteredSimilarity2D and FixedCenterOfRotationAffine transforms.`
 For a `.mosaic` tile it names the tile: `Viking cannot read the transform type <type> of tile <file name>; that tile is not placed.`
-Legendre `.stos` files are refused this way on purpose:
-the old reader was single precision, moved the centre and had no test. The SAM2 trainer reads only grid transforms,
+Legendre `.stos` files are refused this way on purpose. The SAM2 trainer reads only grid transforms,
 and only stos groups in which every section maps straight to one reference section; for a chained group it reports
 the volume and keeps the centroid placement.
 
@@ -125,9 +124,8 @@ through Nornir, or check one section against its images, before Viking opens the
 
 - **A new transform type, or a new form of an old one**, needs a parser in Viking `Geometry` in both branches, a
   decision for the SAM2 trainer, and a test file both sides read, before Nornir writes it into anything Viking opens.
-- **Numbers are written with a dot.** Python's `str(float)` always does; Viking `dev` parses with the invariant
-  culture (`TransformFactoryTest.TransformParametersParseIsCultureInvariant`). Viking `Net4.8` still parses with the
-  computer's own culture, so on a computer set to a comma-decimal language its numbers can be misread.
+- **Numbers are written with a dot.** Python's `str(float)` always does; Viking parses with the invariant culture
+  in both branches (`TransformFactoryTest.TransformParametersParseIsCultureInvariant`).
 - **Axis order and flips** follow Nornir's
   [flip and flop contract](https://github.com/jamesra/nornir-imageregistration/blob/dev/docs/flip_flop_mosaic_coordinates.md);
   a change there moves every tile in Viking.

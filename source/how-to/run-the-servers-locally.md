@@ -155,8 +155,7 @@ Viking cannot use this server: its segmentation channel trusts only certificates
   certificate that fails validation when the host is `localhost`, `127.0.0.1` or `::1`, and nowhere else.
   `host.docker.internal` is not loopback, so a client signing in to DevTest Identity needs its certificate trusted. Test code
   trusts it by pinning (`TestServerTls`); Viking and VikingAU need both certificates in the Windows
-  store (from Viking `dev` 61984542 they can sign in to DevTest;
-  [run client code against the local test stack](run-client-code-against-the-local-test-stack.md)).
+  store ([run client code against the local test stack](run-client-code-against-the-local-test-stack.md)).
 
 ## Troubleshooting
 
@@ -167,14 +166,11 @@ Viking cannot use this server: its segmentation channel trusts only certificates
 | `Refusing to start: ... must point ConnectionStrings__AnnotationConnection at Server=annotation-sql and Database=AnnotationTest, the local test container.` | Your `-GrpcEnvFile` names another database. | Use the default env file, or name `annotation-sql` and `AnnotationTest`. |
 | `annotation-sql reported unhealthy. Check: docker logs viking-annotation-sql` | SQL Server failed to start, often a password the policy rejects or port 1433 in use. | Read the log; set a password with upper and lower case, a digit and a symbol, or change `ANNOTATION_SQL_HOST_PORT`. |
 | `CreateUpdateDatabase.sql stopped at DBVersion '<n>', not <m>.` | A step in the deploy script failed on `AnnotationTest`. | Read the `Msg` lines printed above it. |
-| `Could not copy the service certificate to ...; the tests will fail the TLS handshake unless a real certificate is mounted.` | The gRPC container had not made its certificate yet, or did not start. | `docker logs annotation-test-stack-grpc-annotation-service-1` (`viking-annotation-grpc-annotation-service-1` on a box whose test stack still has the old project name), then run the script again. |
+| `Could not copy the service certificate to ...; the tests will fail the TLS handshake unless a real certificate is mounted.` | The gRPC container had not made its certificate yet, or did not start. | `docker logs annotation-test-stack-grpc-annotation-service-1`, then run the script again. |
 | `MSSQL_SA_PASSWORD not found in D:\Docker\Builds\AnnotationSql\.env` | The `.env` file has no password line. | Add `MSSQL_SA_PASSWORD=...` or delete the file so the script copies the template. |
 
-The stack runs as compose project `annotation-test-stack`. If a box shows the test containers under project
-`viking-annotation` (the project name `stack.ps1` gives the production stack; gRPC container
-`viking-annotation-grpc-annotation-service-1`), the script's next start moves them: it removes those test containers
-and creates them under the new project. Don't run `docker compose down` on project `viking-annotation`. The move
-leaves the old project's SQL data volume behind; delete it by hand.
+The stack runs as compose project `annotation-test-stack`. Never run `docker compose down` on project
+`viking-annotation`: that is the production stack.
 
 To stop the stack, stop its three containers:
 

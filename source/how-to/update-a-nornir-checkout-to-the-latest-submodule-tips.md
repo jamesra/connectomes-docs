@@ -6,7 +6,6 @@ sources:
   - nornir:.cursor/skills/nornir-commit-push/SKILL.md (update-submodules.ps1 section; -Commit only when every moved pointer is intended)
   - nornir:.cursor/rules/Monorepo-submodule-changes.mdc (pointer bump message "Update nornir-package, why")
   - "Read 2026-12-07 from update-submodules.ps1 at bdad173 (read-only); its commit message records the tests: a clean run on a fresh clone left all 11 detached packages on their branch at the remote tip with no merge commits, and a dirty package and local commits (detached and on a branch) were refused with every pointer and HEAD unchanged, in PowerShell 5.1 and 7"
-  - "Older script (before bdad173), checked 2026-12-06 on a fresh clone: git submodule update --remote --merge left detached packages detached, made a local merge commit in a package with an unpushed commit, and stopped with exit code 128 part way on a dirty file"
 ---
 
 # Update a Nornir checkout to the latest pushed submodule tips
@@ -25,10 +24,6 @@ uncommitted changes to tracked files, or holds commits that are not on GitHub, t
 changes nothing and exits with code 1. Otherwise it puts each package on its branch (the `branch =` line in
 `.gitmodules`, `dev` when there is none) and fast-forwards it to `origin/<branch>`. It never makes a merge commit, so
 local work is never merged by accident.
-
-% check: skip-inline update-submodules.ps1 is in the Nornir umbrella repo, which the checker does not search
-If your `update-submodules.ps1` runs `git submodule update --remote --merge`, it is out of date: it merges into local
-commits, leaves detached packages detached, and can stop part way. Step 1 brings the current one.
 
 ## Steps
 

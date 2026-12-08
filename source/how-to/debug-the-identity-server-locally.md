@@ -13,6 +13,12 @@ sources:
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Properties/launchSettings.json
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/AccountController.cs
   - Viking:Servers/IdentityServer/Identity.Configuration/SharedIdentityDataProtection.cs
+  - Viking:Servers/IdentityServer/Identity.Configuration/EnvFiles.cs
+  - Viking:Servers/IdentityServer/run_servers.cmd
+  - Viking:Servers/IdentityServer/IdentityServerStandalone/Properties/launchSettings.json
+  - Viking:Servers/IdentityServer/Viking.Identity.Server.WebApi/Properties/launchSettings.json
+  - Viking:Servers/IdentityServer/IdentityServerStandalone/IdentityServerStandalone.csproj (AssemblyName)
+  - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/IdentityManagementWebsite.csproj (AssemblyName)
   - Viking:Servers/IdentityServer/Identity.Configuration/SharedIdentityAuthentication.cs
   - Viking:Servers/IdentityServer/Identity.Configuration/SSL/Certs.cs
   - Viking:Servers/IdentityServer/.env.Development
@@ -54,8 +60,10 @@ from a client you run both.
 - The Viking `dev` checkout and the .NET 9 SDK ([build and test from source](build-and-test-from-source.md)).
 - Docker Desktop, for a throwaway SQL Server.
 - Ports 4001, 5001 and 6001 free. The apps load the committed `Servers/IdentityServer/.env.Development` and your
-  `.env` at start. A variable already set in your shell is never replaced by a `.env` file, so you can move a port
-  by setting it in the shell. A machine that runs the Identity container itself already uses these ports.
+  `.env` at start. The ports are `IDENTITY_STANDALONE_CONTAINER_HTTPS_PORT`, `IDENTITY_WEBAPI_CONTAINER_HTTPS_PORT`
+  and `IDENTITY_MANAGEMENT_CONTAINER_HTTPS_PORT` (5001, 6001 and 4001 in `.env.Development`). A variable already set
+  in your shell is never replaced by a `.env` file, so you can move a port by setting it in the shell. A machine that
+  runs the Identity container itself already uses these ports.
 
 ## 1. Start a throwaway SQL Server
 
@@ -122,6 +130,8 @@ OAuth2IntrospectionOptions__Authority=https://localhost:5001/
 WebApiOptions__BaseUrl=https://localhost:6001/
 ```
 
+If you moved a port (Before you start), use the same port in these URLs and in the checks in step 5.
+
 Leave `HOSTING_ENVIRONMENT` unset (it then means `Local`) and run as `Development`. Only that pair lets the apps
 start without the production signing certificate and keep their data-protection keys unencrypted on disk.
 
@@ -137,19 +147,20 @@ data-protection keys. Outside Docker all three keep them in
 
 ## 5. Start the three apps
 
-Open three PowerShell windows. In each, go to the project folder and start it in `Development`:
+Open three PowerShell windows. In each, go to the project folder and start it:
 
 % check: skip needs a Windows shell with the .NET SDK
 
 ```powershell
 Set-Location Viking/Servers/IdentityServer/IdentityServerStandalone
-$env:ASPNETCORE_ENVIRONMENT = 'Development'
-dotnet run --no-launch-profile
+dotnet run
 ```
 
 Then the same in `Viking.Identity.Server.WebApi` and in `Viking.Identity.Server.WebManagement`. Start the sign-in
 server first: it applies the database migrations. `Servers/IdentityServer/run_servers.cmd` opens all three windows
-(it does not set `ASPNETCORE_ENVIRONMENT`, so set it in your shell first). Expect `Starting IdentityServer` and no `Fatal` line.
+the same way. `dotnet run` uses each project's launch profile (`Properties/launchSettings.json`), which sets
+`ASPNETCORE_ENVIRONMENT=Development`. The port each app listens on comes from its `*_CONTAINER_HTTPS_PORT` variable,
+not from the profile's `applicationUrl`. Expect `Starting IdentityServer` and no `Fatal` line.
 
 Check each one answers:
 
@@ -174,12 +185,13 @@ volumes and grants from the menus as on [manage users and permissions](manage-us
 
 ## 7. Debug
 
-In Visual Studio or Rider, **Attach to Process** and pick the `IdentityServerStandalone`,
-`Viking.Identity.Server.WebApi` or `IdentityManagementWebsite` process. You can also start from the committed launch
-profiles.
+In Visual Studio or Rider, **Attach to Process** and pick the `Viking.Identity.Server.Standalone`,
+`Viking.Identity.Server.WebApi` or `Viking.Identity.Server.WebManagement` process. You can also start from the
+committed launch profiles.
 
-Logs go to the console and, beside each project, to a daily JSON file (`IdentityServerApiLogs*.json`,
-`IdentityManagerLogs*.json`, `IdentityServerManagement*.json`).
+Every app logs to the console. The sign-in server also writes a daily JSON file `IdentityServerApiLogs*.json` in its
+project folder, and the management site writes `IdentityManagerLogs*.json` and `IdentityServerManagement*.json` in
+its own. The WebApi logs to the console only.
 
 To stop, press Ctrl+C in each window. To start from empty databases, drop `IdentityViking` and
 `IdentityPersistedGrants` in the SQL container and delete the `*.xml` files in `%LOCALAPPDATA%\Viking\IdentityServer\DataProtectionKeys`.
@@ -192,6 +204,6 @@ To stop, press Ctrl+C in each window. To start from empty databases, drop `Ident
 | `IdentityServer signing certificate is missing or unusable. Refusing to start with developer signing credentials outside local Development.` | `ASPNETCORE_ENVIRONMENT` is not `Development`, or `HOSTING_ENVIRONMENT` is `Docker`. | Set `Development` and leave `HOSTING_ENVIRONMENT` unset. |
 | `Data Protection requires the SSL certificate to encrypt keys at rest outside local Development.` | Same cause, in the management site. | Same fix. |
 | `SSL certificate not found; using the ASP.NET development certificate`, then the app stops at start | No `SSL` settings and no development certificate on the machine. | Step 2. |
-| `Failed to bind to address https://[::]:5001: address already in use.` | Another Identity (often the container) holds the port. | Debug on a machine without it; the ports cannot be moved from the shell. |
+| `Failed to bind to address https://[::]:5001: address already in use.` | Another Identity (often the container) holds the port. | Set `IDENTITY_STANDALONE_CONTAINER_HTTPS_PORT`, `IDENTITY_WEBAPI_CONTAINER_HTTPS_PORT` and `IDENTITY_MANAGEMENT_CONTAINER_HTTPS_PORT` to free ports in your shell, and the URLs in step 3 to match. |
 | `A network-related or instance-specific error occurred while establishing a connection to SQL Server.` | The SQL container is not running, or `SQL_SERVER_HOST`/`SQL_SERVER_PORT` are wrong. | `docker ps`, then step 1. |
-| Logging in at the management site works, but a client's sign-in returns to the login page | The two apps do not share a key ring (an out-of-date checkout keeps one per project folder). | Step 4: update your Viking `dev` checkout, then restart both. |
+| Logging in at the management site works, but a client's sign-in returns to the login page | The two apps do not share a key ring. | Both must use `%LOCALAPPDATA%\Viking\IdentityServer\DataProtectionKeys` (step 4); restart both. |

@@ -82,13 +82,12 @@ RC1 over the network.
 % check: skip needs a Windows shell with the .NET SDK
 
 ```powershell
-dotnet test Viking/Servers/DataExport.Tests/DataExport.Tests.csproj --filter "FullyQualifiedName!~ControllerTest"
+dotnet test Viking/Servers/DataExport.Tests/DataExport.Tests.csproj
 ```
 
-Leave out the `NetworkControllerTest`, `MorphologyControllerTest` and `MotifControllerTest` classes for now: they read
-a retired test volume's URL from the test project's `appsettings.json` and fail with
-`DataServiceQueryException: An error occurred while processing this request.` The other tests use fake OData servers
-and need no network.
+The `NetworkControllerTest`, `MorphologyControllerTest` and `MotifControllerTest` classes read the live RC1 services
+named in the test project's `appsettings.json`, so they need network access to RC1. The other tests use fake OData
+servers and need no network.
 
 ## OData and the WCF annotation server: why they don't run locally
 
@@ -135,7 +134,7 @@ What to do instead:
 
 | Message | Cause | Fix |
 |---|---|---|
-| Export requests hang, then fail | Your checkout is out of date: its `Development` settings name a test volume that no longer answers | Pull `dev`, or set the three variables in step 2 |
+| Export requests hang, then fail | The `Development` settings name RC1, and RC1 does not answer from where you run | Check that RC1 answers from this machine, or set the three variables in step 2 to a volume that does |
 | `AppSettings:ODataURL not configured` | The variable is empty or misspelled (two underscores between the parts) | `$env:AppSettings__ODataURL = 'https://websvc.codepharm.net/RC1/OData'` |
-| `DataServiceQueryException: An error occurred while processing this request.` in `DataExport.Tests` | A controller test read the retired test volume's URL | Run with the filter above |
+| `DataServiceQueryException: An error occurred while processing this request.` in `DataExport.Tests` | A controller test could not reach RC1 | Check that `https://websvc.codepharm.net/RC1/OData` answers from your machine, or leave the controller tests out: `--filter "FullyQualifiedName!~ControllerTest"` |
 | `Failed to bind to address http://127.0.0.1:62418: address already in use` | Another copy of the export service is still running | Stop it (`Get-Process DataExport \| Stop-Process`), then start again |

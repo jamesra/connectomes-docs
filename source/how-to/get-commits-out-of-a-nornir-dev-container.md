@@ -58,8 +58,7 @@ session) started: ask its owner to get their commits out.
    git config --global user.email "<your GitHub email>"
    ```
 
-   The first line should print `true`. If it prints nothing, your Nornir checkout's `nornir-docker` is out of
-   date: `git config --global core.autocrlf true`, or pull `nornir-docker` and start the shell again.
+   The first line should print `true`. If it prints nothing, run `git config --global core.autocrlf true`.
 
    Files stored with Git LFS (`docs/_static/downloads/*.exe`, such as `Pyre-1.7.7-Setup.exe`) still show as
    modified: the image has no `git-lfs`, so git in the container compares the installer with its LFS pointer. Leave
@@ -143,7 +142,7 @@ written for PowerShell on Windows.
 | Message | Cause | Fix |
 |---|---|---|
 | `fatal: could not read Username for 'https://github.com': No such device or address`, or a `Username for 'https://github.com':` prompt | A push from the container, which has no credentials. | Push from Windows (this page). |
-| Every file shows ` M` in `git status` inside the container; `git diff --ignore-cr-at-eol --stat` shows nothing | No `core.autocrlf` in the container: your `nornir-docker` is out of date; its start script does not set it. | Mounted checkout, step 2. |
+| Every file shows ` M` in `git status` inside the container; `git diff --ignore-cr-at-eol --stat` shows nothing | No `core.autocrlf` in the container. | Mounted checkout, step 2. |
 | `docs/_static/downloads/Pyre-1.7.7-Setup.exe` shows ` M` inside the container only | An LFS file; the image has no `git-lfs`. | Ignore it; don't commit it from the container. |
 | `Author identity unknown` | No `user.name` or `user.email` in the container. | Mounted checkout, step 2. |
 | `fatal: cannot change to '/workspace/<package>': No such file or directory` or `fatal: Need a repository to create a bundle.` | The path after `-C` is not a repository folder in `/workspace`. | `ls /workspace` and use the package's folder. |
