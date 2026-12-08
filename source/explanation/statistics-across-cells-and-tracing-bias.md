@@ -64,7 +64,7 @@ synapses on every RC1 cell labelled `RodBC` (rod bipolar cell), on the cable of 
 ({term}`IPL depth` 0.6 to 1.2). The window runs past 1 because depth comes from a surface fitted through the
 annotators' IPL/GCL border marks ({download}`ipl_depth.py <../../media/scripts/ipl_depth.py>`), not from the border
 in each image: on 2026-12-08 that surface was off by about 0.04 of the IPL's thickness (leave-one-out), and 4 % of
-the rod bipolar ribbons and 2 % of their cable lay at depth 1.0 to 1.1. No ribbon lay past 1.1, so an upper limit of 1.1 or 1.2 counts the same ribbons. At the low end, 7.5 % of the rod bipolar ribbons (104 of 1,392) lay at depth below 0.6,
+the rod bipolar ribbons and 2 % of their cable lay at depth 1.0 to 1.1. No ribbon lay past 1.1, so an upper limit of 1.1 or 1.2 counts the same ribbons. At the low end, 7.5 % of the rod bipolar ribbons (104 of 1,392) lay at depth below 0.6 (the 1,392 are the ribbons that sit on a cell's linked skeleton; each takes the depth of the segment it sits on; ribbons off the skeleton or on unlinked pieces are in no count),
 outside the window: the densities below count neither those ribbons nor the cable they lie on, so they describe the
 terminal from depth 0.6 inward, not the whole cell. Cells with
 similar terminal cable, about 50 to 150 µm, fall into two groups: one with about 15 to 40 ribbons, and one with fewer
