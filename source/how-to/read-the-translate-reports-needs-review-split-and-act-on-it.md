@@ -30,8 +30,8 @@ offsets](fix-tile-placement-with-manual-offsets.md).
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
-  `TEMBuild` has run.
+- A shell in the {term}`build appliance` with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
+  {term}`TEMBuild` has run.
 - {download}`tile_overlap_ncc.py <../../media/scripts/tile_overlap_ncc.py>` copied into the appliance.
 - If the volume has annotations, read
   [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md) first.

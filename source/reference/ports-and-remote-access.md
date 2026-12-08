@@ -35,8 +35,8 @@ Host ports are the defaults; the variable in brackets changes it.
 
 | Host | Port | Stack / service | Bound to | Reached from |
 |---|---|---|---|---|
-| web host | 443/tcp | `viking-proxy` (`PROXY_HTTPS_PORT`) | all | Internet: every public name, TLS passed through by SNI |
-| web host | 80/tcp | `viking-proxy` (`PROXY_HTTP_PORT`) | all | Internet: ACME HTTP-01 and redirect to https. Needed only for `TLS_MODE=letsencrypt` |
+| web host | 443/tcp | `viking-proxy` (`PROXY_HTTPS_PORT`) | all | Internet: every public name, TLS passed through by {term}`SNI` |
+| web host | 80/tcp | `viking-proxy` (`PROXY_HTTP_PORT`) | all | Internet: {term}`ACME` HTTP-01 and redirect to https. Needed only for `TLS_MODE=letsencrypt` |
 | web host | 5001/tcp | `viking-identity` issuer (`IDENTITY_STANDALONE_HTTPS_PORT`) | all | Proxy only (`https://<identity host>/`) |
 | web host | 4001/tcp | `viking-identity` management site (`IDENTITY_MANAGEMENT_HTTPS_PORT`) | all | Proxy only (`/manage/`) |
 | web host | 6001/tcp | `viking-identity` WebApi (`IDENTITY_WEBAPI_HTTPS_PORT`) | all | Proxy only (`/webapi/`) |
@@ -44,7 +44,7 @@ Host ports are the defaults; the variable in brackets changes it.
 | web host | 5011/tcp | `viking-annotation` gRPC (`GRPC_ANNOTATION_HTTPS_PORT`) | all | Proxy only |
 | web host | 1433/tcp | `viking-annotation` test SQL (`ANNOTATION_SQL_HOST_PORT`) | all | Local tests only; profile `local-sql` |
 | web host | 41443/tcp | `viking-corrections` gRPC (`SECTION_CORRECTION_HTTPS_PORT`) | all | Proxy only |
-| web host | 8442/tcp | SAM2 gallery router (Sam2Trainer, `GALLERY_ROUTER_HTTPS_PUBLISH`). No stack deploys a gallery to the web host; the galleries run on the dev box | all | Proxy only |
+| web host | 8442/tcp | SAM2 gallery router ({term}`Sam2Trainer`, `GALLERY_ROUTER_HTTPS_PUBLISH`). No stack deploys a gallery to the web host; the galleries run on the dev box | all | Proxy only |
 | web host | none | `viking-docs` (TLS on 8450 inside the proxy's Docker network) | not published | Proxy, when `VIKING_UPSTREAM_LANDING=viking-docs:8450` |
 | compute host | 40443/tcp | `viking-segmentation` default model (`SEGMENTATION_HTTPS_PORT`) | all | Web host only |
 | compute host | 40444/tcp | `viking-segmentation` demo page (`SEGMENTATION_DEMO_PORT`) | 127.0.0.1 | Web host only, when the demo page is on |

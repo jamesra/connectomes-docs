@@ -18,9 +18,9 @@ sources:
 Which folders inside a built Nornir volume you can delete, which come back on the next run, and which must stay
 because a re-run or Viking needs them, with the sizes measured on a test volume.
 
-There is little to gain. On a volume built with today's `TEMBuild`, more than four fifths of the disk is the imported
+There is little to gain. On a volume built with today's {term}`TEMBuild`, more than four fifths of the disk is the imported
 tiles and Viking's tiles, and both must stay. What can go is the build's working images and reports, under a tenth
-of the test volume, and the next `TEMBuild` or `TEMAlign` writes all of it again. Delete it from a volume you have
+of the test volume, and the next `TEMBuild` or {term}`TEMAlign` writes all of it again. Delete it from a volume you have
 finished building; while you are still building, it comes straight back. The large savings are outside the volume
 ({ref}`free-disk-space-large-savings`).
 
@@ -29,7 +29,7 @@ finished building; while you are still building, it comes straight back. The lar
 - The volume is finished and checked ([Check a finished volume before publishing it](check-a-finished-volume-before-publishing-it.md)):
   the checks read the reports this page deletes. You do not plan to run `TEMBuild` or `TEMAlign` on it soon, and no
   pipeline is running on it now ([Watch builds on the dashboard](watch-builds-on-the-dashboard.md)).
-- A shell in the build appliance with the volume folder in `VOL`
+- A shell in the {term}`build appliance` with the volume folder in `VOL`
   ([Run the build appliance](run-the-build-appliance.md)).
 - What a volume needs in all, and per tile, is [Disk space and run time for a volume](../reference/volume-disk-space-and-run-time.md).
 
@@ -48,7 +48,7 @@ du -sh .
 
 ## 2. Decide what can go
 
-Measured on a test volume of five sections of four 4080 x 4080 tiles each (246 MB), built with `TEMImport`,
+Measured on a test volume of five sections of four 4080 x 4080 tiles each (246 MB), built with {term}`TEMImport`,
 `TEMBuild` and `TEMAlign`. Each group was deleted from a copy of the volume, then `TEMBuild` and
 `TEMAlign` were run on it.
 
@@ -62,7 +62,7 @@ Measured on a test volume of five sections of four 4080 x 4080 tiles each (246 M
 | `VolumeData.xml` (every folder), `VolumeData.db`, `*.VikingXML` | 0.6 MB | What Nornir knows about each file; what Viking opens. | **No.** |
 | `MosaicReport/`, `VolumeReport/`, and their `.html` | 16.9 MB (7%) | The reports' thumbnails. | **Yes.** The next `TEMBuild` and `TEMAlign` write them again. |
 | `TEM/<section>/TEM/*/Images` (`Quantized`, `Leveled`, `Blob`, `Mask`) | 3.0 MB (1%) | Each section assembled at downsample 16, 32 and 64: what registration, the blob filter and the reports read. | **Yes.** The next run makes them again; the pairs and volume transforms built from them came out byte for byte the same. |
-| `TEM/<section>/Registered_TEM/*/Images`, `Registered/` | 0.7 MB (0.3%) | The sections in volume space at downsample 32 (the volume report's registered column). | **Yes.** The next `TEMAlign` makes them again. A `TEMBuild` before it ends with exit 0 and the reports leave those images out. |
+| `TEM/<section>/Registered_TEM/*/Images`, `Registered/` | 0.7 MB (0.3%) | The sections in volume space at downsample 32 (the {term}`volume report`'s registered column). | **Yes.** The next `TEMAlign` makes them again. A `TEMBuild` before it ends with exit 0 and the reports leave those images out. |
 | `logs/` | 1.1 MB (0.5%) | One log and one errors file per pipeline run. | **Old ones.** Keep the last runs' logs; they are how you find out what a run did ([Read a Nornir build log](read-a-nornir-build-log.md)). |
 
 The report thumbnails are a fixed size per section, and the `Images` folders hold each section at downsample 16 and

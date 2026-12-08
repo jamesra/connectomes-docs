@@ -41,7 +41,7 @@ transforms; bookmarks, settings and annotations stay.
 
 | Change | Viking on its own | Annotators must |
 |---|---|---|
-| A new or re-run registration: `TEMAlign` again, a pair fixed in Pyre, a new {term}`leaf section` | Loads it at the next open: the zip's files differ from the cached ones | Close Viking and open the volume again |
+| A new or re-run registration: {term}`TEMAlign` again, a pair fixed in Pyre, a new {term}`leaf section` | Loads it at the next open: the zip's files differ from the cached ones | Close Viking and open the volume again |
 | A registration restored from a backup, or `.stos` files copied in with older times | Viking 1.2.157 and later load it at the next open. Older builds keep the cached files, because they are newer than the server's | 1.2.157 and later: close Viking and open the volume again. Older: close Viking, clear the transform cache (step 4), open again |
 | `DefaultStosGroup` changed in the VikingXML | Reads the VikingXML at every open | Close Viking and open the volume again |
 | A section's mosaic replaced | Checks mosaic files against the server at every open | Follow [Replace a section's mosaic](replace-a-section-mosaic.md) and [Clear Viking's image cache](clear-vikings-image-cache.md) |

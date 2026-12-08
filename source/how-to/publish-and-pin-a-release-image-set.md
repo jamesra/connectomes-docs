@@ -14,7 +14,7 @@ sources:
 
 # Publish and pin a release image set
 
-Push the published server images to GitHub's container registry (GHCR), record the exact image of each one in
+Push the published server images to GitHub's container registry ({term}`GHCR`), record the exact image of each one in
 `images.psd1`, and check later that the record still matches the registry.
 
 A tag such as `:latest` or `:cupy` moves each time someone pushes. A digest (`sha256:...`) names one image and never
@@ -40,7 +40,7 @@ ends in `-dirty` (tracked files were modified when it was built).
 | Images | Build command |
 |---|---|
 | Nornir `prod`, `cupy` | `.\nornir-docker\docker-build.ps1 -Images prod,cupy` (in the Nornir checkout) |
-| Segmentation server | `stack.ps1 viking-segmentation build` (built from the Sam2Trainer checkout) |
+| Segmentation server | `stack.ps1 viking-segmentation build` (built from the {term}`Sam2Trainer` checkout) |
 
 The Identity, annotation, corrections and certificate images are built on each host by their stacks, not taken from
 GHCR. `stack.ps1 <stack> build` without `-Target` builds on the dev box and stamps the image with the checkout's commit.
@@ -82,7 +82,7 @@ Name a smaller set when only some images changed, for example `-Images cupy,prod
 
 ## 4. Pin the versioned tags
 
-In the connectomes-deploy checkout on the operator machine:
+In the connectomes-deploy checkout on the {term}`operator machine`:
 
 1. In `release\images.psd1`, set `Tag` of each image you pushed to its versioned tag from step 2 (never a floating
    tag such as `latest`). A new image gets a new entry with `Repository`, `Tag` and `Stacks`; leave the other
@@ -111,7 +111,7 @@ warns about each mismatch and exits 1. Run it before you deploy a release, and a
 
 - **Segmentation stack:** set `VIKING_SEGMENTATION_IMAGE` in its run env to the pinned tag, then pull and recreate:
   [Roll back an image, step 2](roll-back-an-image.md).
-- **Nornir build appliance:** `-Sync` brings the host's Nornir checkout, and its `VERSION`, to what you pushed. Then,
+- **Nornir {term}`build appliance`:** `-Sync` brings the host's Nornir checkout, and its `VERSION`, to what you pushed. Then,
   on the compute host:
 
   ```bash

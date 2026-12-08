@@ -38,7 +38,7 @@ Every program and server of the Connectomes system, where it runs and how the pa
 and outside systems are on [System context](context.md).
 
 Servers run as *stacks*: one Docker Compose project or launcher script each (plus one IIS deployment), started with `stack.ps1` from
-connectomes-deploy. The exceptions are the SAM2 trainer and the galleries, which run from Sam2Trainer's own compose
+connectomes-deploy. The exceptions are the SAM2 trainer and the galleries, which run from {term}`Sam2Trainer`'s own compose
 file on the dev box. Developer-only stacks (a Nornir programming shell and agent worker) are left out. Port numbers
 behind the proxy are in
 [Ports and remote access](../../reference/ports-and-remote-access.md).
@@ -89,7 +89,7 @@ name (these docs on the web host). `identity` and `segmentation` have their own 
 proxy. The proxy is also set up for the IIS host's names (WCF, OData, export and tiles) and the compute host's, but
 those work publicly only once they have a DNS record (dashed).
 
-The proxy passes TLS through unchanged (SNI routing), so each service presents the shared certificate itself. Two
+The proxy passes TLS through unchanged ({term}`SNI` routing), so each service presents the shared certificate itself. Two
 names are the exception: the proxy terminates TLS for Identity (to route `/manage/` and `/webapi/` by path) and for
 its built-in landing page. Port 80 serves only certificate challenges and redirects to HTTPS. The galleries' names
 are routed too (see the table). The proxy logs one line per 443 connection (client, requested name, upstream,
@@ -136,11 +136,11 @@ Protocols: gRPC and HTTPS are both TLS on the service's own port, reached on 443
 
 | Container | Runs on | Technology | Talks to | Component docs |
 |---|---|---|---|---|
-| `nornir-build` (build appliance) | Compute host | Python, Docker (`nornir:cupy` GPU or `nornir:prod`) | NAS (SMB/CIFS), MQTT broker | [Nornir packages](https://github.com/jamesra/nornir/blob/dev/docs/architecture.rst), [Build a volume](../../how-to/build-a-volume.md) |
+| `nornir-build` ({term}`build appliance`) | Compute host | Python, Docker (`nornir:cupy` GPU or `nornir:prod`) | NAS (SMB/CIFS), MQTT broker | [Nornir packages](https://github.com/jamesra/nornir/blob/dev/docs/architecture.rst), [Build a volume](../../how-to/build-a-volume.md) |
 | Build dashboard and MQTT broker (`nornir-dashboard`) | Compute host and dev box, loopback only | Python web UI, Mosquitto (MQTT, 1883) | Receives progress from `nornir-build` and the SAM2 trainer | [Nornir packages](https://github.com/jamesra/nornir/blob/dev/docs/architecture.rst) |
 | Pyre (stos editor) | Workstation | Python desktop app, Windows installer | `.stos` and mosaic files on the NAS | [Correct a registration in Pyre](../../how-to/correct-a-registration-in-pyre.md) |
 | viking-proxy | Web host, ports 80 and 443 | nginx, SNI passthrough | Every server below | [Proxy](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/proxy.rst) |
-| viking-certs | Web host; compute host in manual mode | certbot (Let's Encrypt or ACME with an account key; manual mode watches copied files) | Certificate authority; restarts the TLS services after renewal. The compute host's copy receives the web host's certificate; the IIS host gets `cert.pfx` by hand | [TLS](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/tls.rst) |
+| viking-certs | Web host; compute host in manual mode | certbot (Let's Encrypt or {term}`ACME` with an account key; manual mode watches copied files) | Certificate authority; restarts the TLS services after renewal. The compute host's copy receives the web host's certificate; the IIS host gets `cert.pfx` by hand | [TLS](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/tls.rst) |
 | Identity (issuer, management site, WebApi) | Dev box (`identity.codepharm.net`); the web host runs one with an empty database | ASP.NET Core, Duende IdentityServer, OIDC | SQL Server | [Identity](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/identity.rst) |
 | gRPC annotation server | Dev box (RC1 and RC2) | ASP.NET Core, gRPC | SQL Server, Identity, correction maps | [Annotation (gRPC)](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/annotation_grpc.rst) |
 | Corrections server | Dev box | ASP.NET Core, gRPC | SQL Server (or OData), Identity | [Section correction](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/corrections.rst) |

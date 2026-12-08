@@ -28,8 +28,8 @@ The fix for each bad pair is [Correct a registration in Pyre](correct-a-registra
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
-- `TEMAlign` has run at least through the first grid refine (`Grid32`), which writes an overlay of every pair. Steps 3
+- A shell in the {term}`build appliance` with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
+- {term}`TEMAlign` has run at least through the first grid refine (`Grid32`), which writes an overlay of every pair. Steps 3
   and 4 need the whole of `TEMAlign`.
 - Pair names are `<mapped>-<control>`: in `696-695`, section 696 is mapped onto section 695 (the
   {term}`control section`).

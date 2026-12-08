@@ -205,7 +205,7 @@ pipeline. A real change goes on from step 5:
 2. A change to what a stage does to the images (contrast, geometry, resolution) changes what annotators trace: say so
    in the pipeline's `Help`, and record the reason in `docs/publication_notes.md`
    ([Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md)).
-3. Pushing does not change a running build appliance. A new image does
+3. Pushing does not change a running {term}`build appliance`. A new image does
    ([From a commit to a running service](../explanation/from-a-commit-to-a-running-service.md)).
 
 Next: [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md), to see where `AdjustAssembledContrast`

@@ -36,7 +36,7 @@ names a checkout, not a GitHub repository:
 | `Viking-Net4.8` | The same repository, branch `Net4.8` | The repository root |
 | `nornir` | [jamesra/nornir](https://github.com/jamesra/nornir), `dev` | The umbrella root, so a submodule file starts with its folder: `nornir-buildmanager/...`, `nornir-docker/...` |
 | `nornir-docker` | [jamesra/nornir-docker](https://github.com/jamesra/nornir-docker), `main` (a few pages use it instead of `nornir:nornir-docker/...`; search both) | The repository root |
-| `Sam2Trainer` | [jamesra/Sam2SegmentationTrainer](https://github.com/jamesra/Sam2SegmentationTrainer), `master` | The repository root |
+| {term}`Sam2Trainer` | [jamesra/Sam2SegmentationTrainer](https://github.com/jamesra/Sam2SegmentationTrainer), `master` | The repository root |
 | `connectomes-deploy` | connectomes-deploy, `main` | The repository root |
 | `connectomes-docs` | This site, `main` | The repository root |
 

@@ -13,7 +13,7 @@ sources:
 # Get a cell's skeleton in Python
 
 Write one cell's traced skeleton as an [SWC file](https://swc-specification.readthedocs.io/) in nanometres, for
-NEURON, [navis](https://navis-org.github.io/navis/), Vaa3D or your own analysis. The script reads the volume's public
+{term}`NEURON`, [navis](https://navis-org.github.io/navis/), Vaa3D or your own analysis. The script reads the volume's public
 OData service; it needs no account and no Viking.
 
 A Viking cell is a set of {term}`location`s, one shape per {term}`section`, joined by {term}`location link`s. That

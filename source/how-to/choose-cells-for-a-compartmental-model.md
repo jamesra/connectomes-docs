@@ -18,7 +18,7 @@ sources:
 
 Check which RC1 cells of a class are fit to become a compartmental model (soma present, one connected arbor, a
 size on every location, synapses annotated), rank them, and write the ones that pass as labelled SWC files in
-micrometres for NEURON. No account and no Viking.
+micrometres for {term}`NEURON`. No account and no Viking.
 
 A model built from a cell inherits every gap in its tracing: a missing branch removes membrane and synapses, a
 missing soma removes the place the model is usually driven and recorded from, and a process with no synapses

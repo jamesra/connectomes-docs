@@ -46,7 +46,7 @@ copy that is older or the same age is ignored. So its cache goes stale when:
 Signs of it: after such a change, a rebuild answered with `N` logs `<StosGroup>: unchanged since the last publish`,
 or the status shows a fresh build but cells still jog where the old registration was off.
 
-A newer registration (a normal `TEMAlign` run, a Pyre fix) needs none of this: the service sees the newer files
+A newer registration (a normal {term}`TEMAlign` run, a Pyre fix) needs none of this: the service sees the newer files
 and rebuilds the changed sections at its next check
 ([Operate the section-correction service](operate-the-section-correction-service.md), "When maps are rebuilt").
 

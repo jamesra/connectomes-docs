@@ -16,7 +16,7 @@ sources:
 When a laptop or desktop that deploys to the hosts is lost or stolen: remove its SSH key from every host first, then
 revoke what it was signed in to, rotate any secret that was on it, and check the hosts for anything done since.
 
-An operator machine holds no host secrets when it is set up as
+An {term}`operator machine` holds no host secrets when it is set up as
 [Set up a new operator machine](set-up-a-new-operator-machine.md) describes, so most of the work is cutting off its
 access. Its SSH key is the danger: with it, anyone can run `stack.ps1` on every host, and the deploy account is in
 the `docker` group, which controls every container and so the host. Remove the key the same day, before anything

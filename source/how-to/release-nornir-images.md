@@ -49,7 +49,7 @@ holds that package's own version (Pyre's installer uses Pyre's). A Nornir releas
    gh run list --repo jamesra/nornir --limit 3
    ```
 
-2. **Bump `VERSION`.** Every publish needs a new `VERSION`: `docker-push.ps1` refuses to move a versioned tag GHCR
+2. **Bump `VERSION`.** Every publish needs a new `VERSION`: `docker-push.ps1` refuses to move a versioned tag {term}`GHCR`
    already holds. In the umbrella checkout, raise the last number in `VERSION`, then:
 
    ```bash
@@ -96,7 +96,7 @@ holds that package's own version (Pyre's installer uses Pyre's). A Nornir releas
    `HEAD`.
 
 7. **Run it on the build hosts.** [Publish and pin a release image set](publish-and-pin-a-release-image-set.md),
-   step 6 (Nornir build appliance), then check a host with [Run the build appliance](run-the-build-appliance.md).
+   step 6 (Nornir {term}`build appliance`), then check a host with [Run the build appliance](run-the-build-appliance.md).
    A running container keeps its old image until it is recreated.
 
 8. **Fast-forward `master`** to the release commit, never by force. In the umbrella this also starts `docs.yml`,

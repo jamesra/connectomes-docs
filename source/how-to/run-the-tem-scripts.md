@@ -58,7 +58,7 @@ options: [Build light-microscopy (CMP) channels and register them into a TEM vol
 
 ## 1. Run a script
 
-In the build appliance shell ([Run the build appliance](run-the-build-appliance.md), step 3), inside `tmux`:
+In the {term}`build appliance` shell ([Run the build appliance](run-the-build-appliance.md), step 3), inside `tmux`:
 
 ```bash
 TEMAlign /storage4/Volumes/MyVolume
@@ -193,7 +193,7 @@ a copy, never the scripts in the appliance: those come from the image and are re
    bash /storage4/Scripts/MyScope/TEMBuildLegacy /storage4/Volumes/MyVolume
    ```
 
-4. Check the first sections on the [build dashboard](watch-builds-on-the-dashboard.md) and in the mosaic report
+4. Check the first sections on the [build dashboard](watch-builds-on-the-dashboard.md) and in the {term}`mosaic report`
    ([Read the mosaic report](read-the-mosaic-report.md)) before building the whole volume.
 
 A stage whose filter or transform name matches no section stops with `Select <name> matched nothing in any

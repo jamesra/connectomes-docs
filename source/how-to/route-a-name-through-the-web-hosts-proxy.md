@@ -29,7 +29,7 @@ error messages below come from that rehearsal. Nothing was changed on the web ho
 ```
 
 `viking-proxy` is nginx on the [web host](../reference/host-layout.md). On port 443 it reads the name the client
-asks for (SNI, see the [glossary](../reference/glossary.md)) and passes the still-encrypted connection to that
+asks for ({term}`SNI`, see the [glossary](../reference/glossary.md)) and passes the still-encrypted connection to that
 name's upstream, a `host:port` where the service presents the shared certificate itself. Only the Identity name and
 the built-in landing page are decrypted in the proxy. The full routing, and each name's default upstream:
 [Viking proxy reference](../reference/viking/server/deployment/proxy.rst) and

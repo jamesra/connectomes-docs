@@ -16,7 +16,7 @@ sources:
 
 # Roll back a SliceToVolume1 rebuild after positions were refreshed
 
-Put an annotated volume back on its previous {term}`slice-to-volume transform` when a rebuild of `SliceToVolume1`
+Put an annotated volume back on its previous {term}`slice-to-volume transform` when a rebuild of {term}`SliceToVolume1`
 turned out worse, after the stored volume positions had already been refreshed to the new one.
 
 Annotations are stored in {term}`mosaic space`, so neither the rebuild nor the rollback moves them on their tissue.
@@ -51,7 +51,7 @@ files to apply again later (they land in the orphans folder in the next step).
 ## 2. Restore the registration
 
 Follow [Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md), "Roll back", steps 1 to 4:
-preview, move aside what the rebuild added, restore with the file times, then `TEMBuild` and `TEMAlign`. The backup
+preview, move aside what the rebuild added, restore with the file times, then {term}`TEMBuild` and {term}`TEMAlign`. The backup
 holds the group zips (`TEM/SliceToVolume1.zip`, `TEM/SliceToVolumeLinear1.zip`) and `SliceToVolume.VikingXML`, so
 the files Viking downloads come back with it.
 
@@ -61,7 +61,7 @@ Then check the default group in the restored VikingXML:
 grep -o 'DefaultStosGroup="[^"]*"' "$VOL/SliceToVolume.VikingXML"
 ```
 
-No output means the first group, `SliceToVolume1`. If the volume used `SliceToVolumeLinear1` as its default before
+No output means the first group, `SliceToVolume1`. If the volume used {term}`SliceToVolumeLinear1` as its default before
 the rebuild and this prints nothing, set it again
 ([Switch a published volume's default transform safely](switch-a-volumes-default-transform.md), step 3).
 

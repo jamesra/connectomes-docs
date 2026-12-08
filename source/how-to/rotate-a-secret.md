@@ -43,7 +43,7 @@ Commands run on the [dev box](../reference/host-layout.md#dev-box) in PowerShell
 |---|---|---|---|
 | `VIKING_CORRECTIONS_CLIENT_SECRET` | Identity | `viking-corrections` | Identity, `viking-corrections` |
 | `VIKING_SEGMENTATION_CLIENT_SECRET` | Identity | `viking-segmentation` (compute host) | Identity, `viking-segmentation` |
-| `VIKING_GALLERY_TEM_CLIENT_SECRET`, `VIKING_GALLERY_SEM_CLIENT_SECRET` | Identity | The SAM2 galleries (Sam2Trainer `docker/.env`, same name) | Identity, the gallery |
+| `VIKING_GALLERY_TEM_CLIENT_SECRET`, `VIKING_GALLERY_SEM_CLIENT_SECRET` | Identity | The SAM2 galleries ({term}`Sam2Trainer` `docker/.env`, same name) | Identity, the gallery |
 | Cloudflare API token (DNS check for the Identity certificate) | Cloudflare | The dev box's `identity-certbot-renewer` | See [replace the Cloudflare token](renew-the-identity-certificate.md) (step 5) |
 | `VIKING_SBFSEM_TOOLS_CLIENT_SECRET` | Identity | SBFSEM-tools users | Identity; send the new value to them |
 | `VIKING_REVIEW_CLIENT_SECRET`, `VIKING_REVIEW_AGENT_WORKSTATION_CLIENT_SECRET`, `VIKING_REVIEW_AGENT_BUILD2_CLIENT_SECRET` | Identity | The review site and its agents | Identity, the review site |

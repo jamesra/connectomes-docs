@@ -23,7 +23,7 @@ from then on, so their {term}`slice-to-volume transform`s change.
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL` and the capture folder in `CAPTURE`
+- A shell in the {term}`build appliance` with the volume folder in `VOL` and the capture folder in `CAPTURE`
   ([Run the build appliance](run-the-build-appliance.md), [Build a volume](build-a-volume.md)).
 - The new sections' folders in the capture folder, each named by its section number, like the sections already
   there.
@@ -49,11 +49,11 @@ TEMBuild "$VOL"
 ```
 
 The import adds the sections it does not have and leaves the others alone; to import only some, add
-`-Sections 698` ([Run the TEM scripts](run-the-tem-scripts.md), import options). `TEMBuild` then builds the new
+`-Sections 698` ([Run the TEM scripts](run-the-tem-scripts.md), import options). {term}`TEMBuild` then builds the new
 sections' mosaics, contrast and images. On the test volume, the existing sections' `Stage`, `Prune`, `Translated` and
 `Grid` mosaics kept their file times through both rounds.
 
-Read the new sections' mosaic report before going on ([Read the mosaic report](read-the-mosaic-report.md)): a bad
+Read the new sections' {term}`mosaic report` before going on ([Read the mosaic report](read-the-mosaic-report.md)): a bad
 section registered into the chain misplaces the sections beyond it.
 
 ## 3. Register them
@@ -99,7 +99,7 @@ The log names the changed ones too: `697 -> 696 -> 695: Outdated transform 697-6
 ## 5. Publish, and update the annotations' volume positions
 
 1. Publish the volume folder ([Publish a volume folder to the web server](publish-a-volume-folder-to-the-web-server.md)).
-   The VikingXML that `TEMAlign` wrote lists the new sections.
+   The VikingXML that {term}`TEMAlign` wrote lists the new sections.
 2. If step 4 listed sections, run **Update Volume Positions** for those sections
    ([Update volume positions](update-volume-positions.md)). The annotations stay on their tissue in each section
    (they are stored in the section's mosaic); only their stored volume positions, used by exports and queries, are
@@ -112,7 +112,7 @@ The log names the changed ones too: `697 -> 696 -> 695: Outdated transform 697-6
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | `Sections dropped from registration: no channel matching 'TEM' with a filter matching 'Blob': <n>` | `TEMBuild` did not finish for section `<n>`. | Run `TEMBuild "$VOL"` again and read its log ([Run the TEM scripts](run-the-tem-scripts.md)). |
-| `TEMImport` prints a block of `*` lines and `WARNING - PipelineManager - Select matched nothing; skipping the rest of this step. Pipeline ImportIDoc, step Iterate, Select TransformNode XPath Transform[@Name='Stage'], searched <volume>/TEM/<section>/Registered_TEM`, once per existing section | The `Registered_TEM` channels `TEMAlign` made have no `Stage` mosaic; the import's tile-gain check skips them. Exit 0. | Nothing. |
+| {term}`TEMImport` prints a block of `*` lines and `WARNING - PipelineManager - Select matched nothing; skipping the rest of this step. Pipeline ImportIDoc, step Iterate, Select TransformNode XPath Transform[@Name='Stage'], searched <volume>/TEM/<section>/Registered_TEM`, once per existing section | The `Registered_TEM` channels `TEMAlign` made have no `Stage` mosaic; the import's tile-gain check skips them. Exit 0. | Nothing. |
 | `0 pair(s) to register` and the new section is not in the VikingXML | The section was not imported (wrong folder name, or left out by `-Sections`). | `ls "$VOL/TEM"`; import it. |
 | `Requested center section <a> has changed from current value of <b>.  Replacing existing mappings.` | `AlignSections` was run with a `-Center` different from the saved one. Every section's chain is rebuilt, and the whole volume moves. | Run with the saved center, or none. Find it with `nornir-build ListStosMap "$VOL" -Block TEM -Name FinalStosMap` (`Center Section:`). |
 | Sections beyond a gap moved, and you did not want them to | A section was added into the gap (step 4). | Keep them: [Roll back a whole volume](back-up-and-roll-back-a-volume.md), and add the section later, or accept the new chain and update positions (step 5). |

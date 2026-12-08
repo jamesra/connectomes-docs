@@ -45,7 +45,7 @@ flowchart TB
 
 1. `stack.ps1 viking-segmentation model <prefix> <file>` checks that the stack is configured, creates the backend
    network when `VIKING_BACKEND_NETWORK` names one that is missing, and runs the stack's `ModelScript`,
-   `SegmentationServer/rebuild-and-start.ps1` in the Sam2Trainer checkout, with the stack's merged settings.
+   `SegmentationServer/rebuild-and-start.ps1` in the {term}`Sam2Trainer` checkout, with the stack's merged settings.
 2. The script updates the table and writes three files from **all** of its rows (below).
 3. `stack.ps1` builds the compose command again, now with the generated file, and starts the rows the script
    selected.

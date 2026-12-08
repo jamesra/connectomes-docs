@@ -9,7 +9,7 @@ sources:
 
 # Add or remove an operator's SSH key on every host
 
-Add a new operator's public key to the deploy login of every host in your targets file, or remove one, and check
+Add a new operator's public key to the deploy login of every host in your {term}`targets file`, or remove one, and check
 the result on each host.
 
 `stack.ps1 -Target` logs in with the `Ssh` login of each entry in `targets.psd1`. A key in that login's key file can
@@ -28,7 +28,7 @@ Use [Recover from a lost or stolen operator machine](recover-from-a-lost-or-stol
 starts with this removal and goes on to revoke and rotate. Handing your hosts to someone:
 [Hand a host over to another operator](hand-a-host-over-to-another-operator.md).
 
-Placeholders: `D:\Docker` is the operator machine's layout root (use yours), `<host>` a target key, `<login>` its
+Placeholders: `D:\Docker` is the {term}`operator machine`'s layout root (use yours), `<host>` a target key, `<login>` its
 `Ssh` value.
 
 ## 1. Check the public key

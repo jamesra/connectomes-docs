@@ -12,11 +12,11 @@ sources:
 
 # Place a cell's annotated synapses as inputs in a NEURON model
 
-Put every annotated input synapse and gap junction of one RC1 cell on the matching section and position of its NEURON
+Put every annotated input synapse and gap junction of one RC1 cell on the matching section and position of its {term}`NEURON`
 model, with the partner cell's class attached, then run one demonstration: how much of each input's voltage reaches
 the soma, and what the cell does when all its rod bipolar inputs fire together. No account and no Viking.
 
-A compartmental model from [Open a cell's skeleton in a neuron simulator](open-a-cells-skeleton-in-a-neuron-simulator.md)
+A {term}`compartmental model` from [Open a cell's skeleton in a neuron simulator](open-a-cells-skeleton-in-a-neuron-simulator.md)
 has the cell's shape but no inputs. In RC1 the inputs are annotated: each chemical synapse onto the cell is a
 postsynaptic {term}`child structure` (type "Postsynapse") on the cell's membrane, linked to the presynaptic half on
 the partner cell, and each {term}`gap junction` is a "Gap Junction" child linked to its half on the partner. This
@@ -321,7 +321,7 @@ the cell class and say where they came from. One annotated contact becomes one p
 
 - **Position error is small next to a section, and smaller than a segment.** On cell 514 a placed contact sits
   within 0.2 µm of the drawn membrane (median −0.02 µm) and spans 0.2 to 0.3 µm of it; its section is about 3 to
-  4 µm long. NEURON puts a point process at the centre of its segment: the d_lambda rule gave segments of median
+  4 µm long. NEURON puts a point process at the centre of its segment: the {term}`d_lambda rule` gave segments of median
   3.5 µm at the inputs, so the model's own resolution, not the annotation, limits where an input sits. Raise `nseg`
   if you need inputs resolved more finely. Depth comes in 70 nm steps (one section), and
   [positions are registered, not corrected](../explanation/corrected-positions-in-exports.md).

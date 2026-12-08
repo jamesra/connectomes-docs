@@ -34,7 +34,7 @@ each other, and 697 on its own.
 | Can a badly damaged section be a control | No: it is a leaf section | Yes | Yes |
 | New brute-force pairs on the test | 3 | 6 | One per edit |
 | Sections listed under two controls afterwards | None | None | None, if you remove the old row |
-| Lasts through later `TEMAlign` runs | Yes | No: a plain `TEMAlign` goes back to one neighbour | Only some edits ([Which runs keep an edit](edit-a-stosmap.md#which-runs-keep-an-edit)) |
+| Lasts through later {term}`TEMAlign` runs | Yes | No: a plain `TEMAlign` goes back to one neighbour | Only some edits ([Which runs keep an edit](edit-a-stosmap.md#which-runs-keep-an-edit)) |
 
 **Use leaf sections as the default** when you know which sections match badly, and always for two or more in a
 row. Use `-NumAdjacentSections 2` to let Nornir choose around damage you have not found section by section, then add
@@ -49,9 +49,9 @@ images, so look at every new pair before tracing through it ([Find bad section p
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`
+- A shell in the {term}`build appliance` with the volume folder in `VOL`
   ([Run the build appliance](run-the-build-appliance.md)), and no other pipeline running on the volume.
-- The list of bad sections, from the mosaic report and the pair overlays
+- The list of bad sections, from the {term}`mosaic report` and the pair overlays
   ([Read the mosaic report](read-the-mosaic-report.md), [Find bad section pairs](find-bad-section-pairs.md)).
 - On a volume with annotations: read
   [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md) and back
@@ -118,7 +118,7 @@ and [the annotators' caches](check-annotators-viking-caches-after-a-registration
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | A section is listed under two controls | A hand edit added a pair and kept the old row. | Remove the row that did not win (step 3). |
-| A badly damaged section is a control in `FinalStosMap` | `-NumAdjacentSections 2` chose it: both candidates were damaged. | Make the badly damaged sections leaf sections, then steps 2 to 4. |
+| A badly damaged section is a control in {term}`FinalStosMap` | `-NumAdjacentSections 2` chose it: both candidates were damaged. | Make the badly damaged sections leaf sections, then steps 2 to 4. |
 | `Requested center section 693 was invalid.  Using 694` | The center is a leaf section. | Nothing, or [choose another center](choose-or-change-the-center-section.md). |
 | `StosBrute <pair>: ambiguous pose (weight 1.75 < 3.0) ...` for pairs with a damaged section | Expected: the damage leaves no clear best pose. | Nothing, once the section is a leaf section and the pair is no longer in the chain. |
 | A pair over the damage looks wrong | Too much tissue change across two or three section thicknesses. | [Correct a registration in Pyre](correct-a-registration-in-pyre.md). |

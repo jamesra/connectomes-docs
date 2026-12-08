@@ -103,14 +103,14 @@ downsample (`Grid32`).
 | 1 | `CreateBlobFilter` | `Leveled` assembled images | `Blob` images at levels 16, 32 and 64 ({term}`blob filter`) |
 | 2 | `AlignSections` | `Blob` at level 64, the {term}`leaf sections <leaf section>` | `StosBrute64` rigid pairs, the {term}`StosMap` `PotentialRegistrationChain` |
 | 3 | `AssembleStosOverlays#1` | `StosBrute64` pairs | `overlay_`, `diff_` and `warped_` images in `StosBrute64` |
-| 4 | `SelectBestRegistrationChain` | the `StosBrute64` overlays | the StosMap `FinalStosMap`: one neighbour per section |
+| 4 | `SelectBestRegistrationChain` | the `StosBrute64` overlays | the StosMap {term}`FinalStosMap`: one neighbour per section |
 | 5 | `RefineSectionAlignment#1` | `StosBrute64` pairs, `Leveled` at level 32 | `Grid32` pairs |
 | 6 | `AssembleStosOverlays#2` | `Grid32` pairs | overlay images in `Grid32` |
 | 7 | `CreateVikingXML#1` | `Grid32`, `FinalStosMap` | `Grid32.VikingXML`, `TEM/Grid32.zip` |
 | 8 | `RefineSectionAlignment#2` | `Grid32` pairs, `Leveled` at level 16 | `Grid16` pairs |
 | 9 | `SliceToVolume` | `Grid16`, `FinalStosMap` | `SliceToVolume16`, the StosMap `SliceToVolume` ({term}`slice-to-volume transform`) |
-| 10 | `ScaleVolumeTransforms` | `SliceToVolume16` | `SliceToVolume1`, the same transforms at full resolution |
-| 11 | `LinearizeVolume` | `SliceToVolume1` | `SliceToVolumeLinear1` |
+| 10 | `ScaleVolumeTransforms` | `SliceToVolume16` | {term}`SliceToVolume1`, the same transforms at full resolution |
+| 11 | {term}`LinearizeVolume` | `SliceToVolume1` | {term}`SliceToVolumeLinear1` |
 | 12 | `MosaicToVolume` | each section's `Grid` mosaic, `SliceToVolume1` | `<sec>/TEM/ChannelToVolume.mosaic` |
 | 13 | `Assemble` | `Leveled` or `Quantized` tiles, `ChannelToVolume` | `<sec>/Registered_TEM` assembled images at level 32 |
 | 14 | `AdjustAssembledContrast` | `Registered_TEM` `Quantized` images | `Registered_TEM` `Leveled` images at level 32 |

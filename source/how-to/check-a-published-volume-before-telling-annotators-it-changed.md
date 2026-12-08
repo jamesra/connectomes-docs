@@ -9,7 +9,7 @@ sources:
 # Check a published volume before telling annotators it changed
 
 The checks to run, in order, after you change a volume annotators already use (a re-registered pair, a re-run
-`TEMAlign`, a restored backup, a replaced mosaic) and before you tell them to open it again.
+{term}`TEMAlign`, a restored backup, a replaced mosaic) and before you tell them to open it again.
 
 Annotators trust that the volume they open shows the change you announce, and that everything they traced still
 sits on its tissue. A change that stopped half way (the build host has it, the server does not; the VikingXML has
@@ -21,7 +21,7 @@ For a volume published for the first time, use
 
 ## Before you start
 
-- The change is finished on the build host: the last `TEMBuild` or `TEMAlign` ran to the end, or you re-published
+- The change is finished on the build host: the last {term}`TEMBuild` or `TEMAlign` ran to the end, or you re-published
   the group by hand ([Re-publish one StosGroup after hand edits](re-publish-one-stosgroup-after-hand-edits.md)).
 - You kept a copy of the volume as it was before the change
   ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md)). Check 3 compares against it.
@@ -36,7 +36,7 @@ For a volume published for the first time, use
 | 3 | Only the sections you meant to change moved | Every section with a `moved` value is one you changed, or registered through one you changed. | [Compare two builds of a whole volume](compare-two-builds-of-a-whole-volume.md) |
 | 4 | The server serves the new files | The served-files check prints `0 problem(s)`, the served zips hash the same as the build host's, and the zip check prints `0 problem(s)` on the address. | [Publish a volume folder to the web server](publish-a-volume-folder-to-the-web-server.md), steps 3 and 4 |
 | 5 | Viking on your own computer loads the new registration | Close Viking, open the volume, and page through the sections from check 3: the tissue sits where the new build put it. | [Check that annotators' Viking caches match the server](check-annotators-viking-caches-after-a-registration-change.md), step 3 |
-| 6 | Stored volume positions and the correction set follow a changed `SliceToVolume1` | Every position is in the new frame. Only when `SliceToVolume1` changed on an annotated volume. | [Rebuild SliceToVolume1 on an annotated volume](rebuild-slicetovolume1-on-an-annotated-volume.md), steps 3 to 5 |
+| 6 | Stored volume positions and the correction set follow a changed {term}`SliceToVolume1` | Every position is in the new frame. Only when `SliceToVolume1` changed on an annotated volume. | [Rebuild SliceToVolume1 on an annotated volume](rebuild-slicetovolume1-on-an-annotated-volume.md), steps 3 to 5 |
 | 7 | Annotations on a replaced mosaic moved with it | The real run's report says `(saved)`, and steps 6 and 7 of that page are done. Only when a section's mosaic was replaced. | [Replace a section's mosaic](replace-a-section-mosaic.md) |
 
 Fix a fault where its page says, then run the checks again from the one that found it. A fix on the build host

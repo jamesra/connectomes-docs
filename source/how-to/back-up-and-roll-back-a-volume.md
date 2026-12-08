@@ -28,7 +28,7 @@ also keeps the assembled images.
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
+- A shell in the {term}`build appliance` with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
 - A backup folder **outside** the volume folder, on the same share. A copy inside the volume is read as part of the
   volume ([Re-run a build after a change](re-run-a-build-after-a-change.md), "Do not delete derived data").
 - No pipeline running on the volume, during the backup and during the rollback (`tmux ls`; the
@@ -123,7 +123,7 @@ without moving the annotations back leaves those annotations on the wrong tissue
    while read -r f; do mkdir -p "$O/$(dirname "$f")" && mv "$VOL/$f" "$O/$f"; done < "$O.txt"
    ```
 
-   This matters most for `Manual/`: a `.stos` file there is applied as a correction on the next `TEMAlign` just
+   This matters most for `Manual/`: a `.stos` file there is applied as a correction on the next {term}`TEMAlign` just
    because it exists. A stray `.mosaic` (for example `Prune_Thr620.0.mosaic` after a new cutoff) is easy to mistake
    for new output.
 
@@ -145,7 +145,7 @@ without moving the annotations back leaves those annotations on the wrong tissue
    nornir-build ListStosGroups "$VOL"
    ```
 
-   `TEMBuild` re-makes the assembled images and Viking tiles of each changed section from the restored mosaics.
+   {term}`TEMBuild` re-makes the assembled images and Viking tiles of each changed section from the restored mosaics.
    `TEMAlign` logs `Input Images are Outdated` for the pairs of those sections and registers them again; corrections
    in `Manual/` are applied as before. On the tutorial volume (a prune cutoff of 620 on section 695, then this
    rollback) the mosaics, the assembled images, the Viking tiles and the pairs came back byte-for-byte as they were.

@@ -24,7 +24,7 @@ themselves, at full detail, before a volume is built or published.
 
 - Pyre installed and the volume folder reachable from the PC, as in
   [Correct a registration in Pyre](correct-a-registration-in-pyre.md).
-- `TEMAlign` has run at least through the first grid refine, so the volume has a `TEM\Grid32` folder.
+- {term}`TEMAlign` has run at least through the first grid refine, so the volume has a `TEM\Grid32` folder.
 
 ## 1. Open the group
 

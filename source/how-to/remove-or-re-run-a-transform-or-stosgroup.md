@@ -32,15 +32,15 @@ StosGroups only change the registration; annotations then need **Update Volume P
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL` ([Build a volume](build-a-volume.md)).
+- A shell in the {term}`build appliance` with the volume folder in `VOL` ([Build a volume](build-a-volume.md)).
 - No pipeline running on the volume.
 - A backup of what you remove: [Back up and restore one section](back-up-and-restore-a-section.md) for a mosaic,
   [Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md) for pairs and groups.
 
 | You want to | Use |
 |---|---|
-| Rebuild one mosaic of one section | `RemoveTransform`, then `TEMBuild` |
-| Register one pair again | Move its `.stos` file aside, then `TEMAlign` |
+| Rebuild one mosaic of one section | `RemoveTransform`, then {term}`TEMBuild` |
+| Register one pair again | Move its `.stos` file aside, then {term}`TEMAlign` |
 | Throw away a whole group of pairs and build it again | `RemoveStosGroup`, then `TEMAlign` |
 | Keep a mosaic that would be rebuilt for a checksum change only | `ForceUpdateInputTransform` |
 

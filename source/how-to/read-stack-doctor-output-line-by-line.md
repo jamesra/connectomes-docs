@@ -106,7 +106,7 @@ Each line names its stack in brackets.
 | `[FAIL] [<stack>] STACK_COMPOSE_OVERLAYS names a missing file: <path>` | A host overlay in the run env points at a file that isn't in the connectomes-deploy checkout. | Fix the path, or pull the checkout. |
 | `[FAIL] [<stack>] compose config: <first lines of Docker's error>` | Docker can't merge the compose files with these settings. The text after `compose config:` is Docker's own; it names the key. | E.g. `required variable PROXY_LAN_IP is missing a value`: set that key in the run env. |
 | `[FAIL] [<stack>] launcher missing: <path>` | A script-run stack (`nornir-build`) can't find its start script in the checkout. | Pull the checkout, or correct `NORNIR_REPO_ROOT_HOST`. |
-| `[FAIL] stack '<stack>' in NORNIR_DOCKER_HOST_STACKS is not in any registry` | The registry file that defines it wasn't read. The lines under it say which files were read (`ok`) and which were not (`not read`), and why. | Do what the last lines say: clone the checkout, or set its `*_REPO_ROOT_HOST` in `host.env`. `viking-segmentation` comes from the Sam2Trainer checkout, the other `viking-*` stacks from Viking on `dev`. |
+| `[FAIL] stack '<stack>' in NORNIR_DOCKER_HOST_STACKS is not in any registry` | The registry file that defines it wasn't read. The lines under it say which files were read (`ok`) and which were not (`not read`), and why. | Do what the last lines say: clone the checkout, or set its `*_REPO_ROOT_HOST` in `host.env`. `viking-segmentation` comes from the {term}`Sam2Trainer` checkout, the other `viking-*` stacks from Viking on `dev`. |
 
 A `[FAIL]` for a key also stops `up`: `Stack <stack> is not configured. Fix the items above (stack.ps1 doctor lists
 everything).`

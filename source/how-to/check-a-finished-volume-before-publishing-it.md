@@ -12,7 +12,7 @@ sources:
 (check-a-finished-volume)=
 # Check a finished volume before publishing it
 
-The checks to run, in order, between the last `TEMAlign` and the day annotators open the volume, each with the page
+The checks to run, in order, between the last {term}`TEMAlign` and the day annotators open the volume, each with the page
 that covers it.
 
 Annotators trust that every section is there and that a neurite followed from one section to the next is the same
@@ -24,7 +24,7 @@ their work ([Keeping annotations safe while rebuilding](../explanation/keeping-a
 
 - `TEMAlign` has run to the end on the volume, and no pipeline is running on it now
   ([Watch builds on the dashboard](watch-builds-on-the-dashboard.md)).
-- A shell in the build appliance with the volume folder in `VOL`
+- A shell in the {term}`build appliance` with the volume folder in `VOL`
   ([Run the build appliance](run-the-build-appliance.md)).
 
 ## The checklist
@@ -32,7 +32,7 @@ their work ([Keeping annotations safe while rebuilding](../explanation/keeping-a
 | # | Check | Passes when | Page |
 |---|---|---|---|
 | 1 | The last runs ended cleanly | No `Traceback`; every pipeline of the script finished; each line of the errors files looked up. An `ambiguous pose` line names a pair to open in check 3. | [Read a Nornir build log](read-a-nornir-build-log.md), step 3; [Nornir build messages](../reference/nornir-build-messages.md) |
-| 2 | Every mosaic is whole | No seams, doubled blocks or holes in the mosaic report; no section flagged `NeedsReview="1"`, or each flagged one looked at. | [Read the mosaic report](read-the-mosaic-report.md) |
+| 2 | Every mosaic is whole | No seams, doubled blocks or holes in the {term}`mosaic report`; no section flagged `NeedsReview="1"`, or each flagged one looked at. | [Read the mosaic report](read-the-mosaic-report.md) |
 | 3 | No pair scores far below its neighbours | Each low pair in `Grid16` was opened and is either right or fixed. | [Score every pair with ScoreStosGroupQuality](score-every-pair-with-scorestosgroupquality.md), then [Find bad section pairs](find-bad-section-pairs.md) |
 | 4 | The registered column lines up | Scrolling the whole `VolumeReport.html`, no section or run of sections is turned or shifted against the rest. | [Read the volume report for registration faults](read-the-volume-report-for-registration-faults.md) |
 | 5 | The chain has one root | `One root: <center>`. | [Find and fix a gap in the registration chain](find-and-fix-a-gap-in-the-registration-chain.md) |
@@ -45,7 +45,7 @@ their work ([Keeping annotations safe while rebuilding](../explanation/keeping-a
 | 12 | A copy of the metadata is kept | A backup taken after the last check. | [Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md) |
 
 Fix a fault where its page says, then run the checks again from the check that found it: a fix ends with a
-`TEMBuild` or `TEMAlign` run, which writes the reports and the VikingXML again. One `TEMAlign` writes the
+{term}`TEMBuild` or `TEMAlign` run, which writes the reports and the VikingXML again. One `TEMAlign` writes the
 final `SliceToVolume.VikingXML`. `Grid32.VikingXML` and `Mosaic.VikingXML` change once more, at the next `TEMAlign`
 and the next `TEMBuild` (they then list each section's `ChannelToVolume` transforms), so publish after those runs if
 you publish them too.
@@ -120,9 +120,9 @@ Open the published `SliceToVolume.VikingXML` by its address (**Advanced: Enter V
 2. **A few sections at full zoom**: membranes are sharp and the tissue fills the view at every zoom. Tissue that
    stays blurred or missing at one zoom is a tile level the server did not hand out; check 10 names it.
 3. **Three or four sections in a row, by paging up and down**: the same profiles stay in place from section to
-   section, as in the volume report, now at full resolution.
+   section, as in the {term}`volume report`, now at full resolution.
 
-The volume opens with `SliceToVolume1`; which transform a published volume should use is
+The volume opens with {term}`SliceToVolume1`; which transform a published volume should use is
 [Choose the volume transform](choose-the-volume-transform.md).
 
 ## Troubleshooting

@@ -13,7 +13,7 @@ sources:
 # Open a cell's skeleton in a neuron simulator
 
 Export one RC1 cell as an SWC file, turn it into a file a simulator reads correctly (micrometres, one soma point),
-check it with NeuroM, measure it, and run a passive test in NEURON. No account and
+check it with {term}`NeuroM`, measure it, and run a passive test in {term}`NEURON`. No account and
 no Viking.
 
 [Get a cell's skeleton](get-a-cell-skeleton.md) explains the exported file: one row per {term}`location`, joined by
@@ -185,7 +185,7 @@ print(f"input resistance at the soma: {dv / clamp.amp:.0f} MOhm; time constant {
 ```
 
 It injects −10 pA into the soma for 400 ms and reads the steady voltage change. On 2026-12-07 cell 514 gave 606
-sections, 3558 µm² of membrane (NeuroM's process and soma areas together) and an input resistance of 565 MΩ; the
+sections, 3558 µm² of membrane (NeuroM's process and soma areas together) and an {term}`input resistance` of 565 MΩ; the
 time constant is 20 ms, `Rm × Cm`, as it must be for a passive cell. Loading the micrometre file without merging the
 soma gave 4626 µm² and 434 MΩ: the double-counted soma alone moves the result by a quarter.
 

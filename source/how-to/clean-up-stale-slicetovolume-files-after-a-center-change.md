@@ -18,7 +18,7 @@ Move the old frame's {term}`slice-to-volume transform` files out of a volume tha
 [the center section was moved](choose-or-change-the-center-section.md), without touching the ones the volume uses.
 
 When Nornir moves a center, the run that writes the new transforms deletes the old ones, and step 2 lists nothing.
-If step 2 lists old files, the next plain `TEMAlign` deletes them (tested: 23 deleted, `0 pair(s) to register`, no
+If step 2 lists old files, the next plain {term}`TEMAlign` deletes them (tested: 23 deleted, `0 pair(s) to register`, no
 current file changed). Use the steps below only to keep a copy of the old frame's files before that run.
 
 Such a volume holds the old transform of every section (`690-694_...` for the old
@@ -43,7 +43,7 @@ Measured on a nine-section test volume, center moved from 694 to 696:
 
 - The center change is finished: [Choose or change the center section](choose-or-change-the-center-section.md),
   steps 1 to 4, with `TEMAlign` ending without an error.
-- A shell in the build appliance with the volume folder in `VOL`
+- A shell in the {term}`build appliance` with the volume folder in `VOL`
   ([Run the build appliance](run-the-build-appliance.md)), and no other pipeline running on the volume.
 - A backup of the volume ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md)).
 
@@ -101,7 +101,7 @@ grep -c '<stos ' "$VOL/SliceToVolume.VikingXML"
 ```
 
 On the test the run ended without an error, no current file changed, and the VikingXML still had two entries per
-section (`SliceToVolume1` and `SliceToVolumeLinear1`). The run drops the moved files' entries from
+section ({term}`SliceToVolume1` and {term}`SliceToVolumeLinear1`). The run drops the moved files' entries from
 `SliceToVolume16` and `SliceToVolume1` (`--- Cleaning .../SliceToVolume1/690-694_...` in the log).
 `SliceToVolumeLinear1`'s `VolumeData.xml` keeps its old entries: nothing reads them (tested over two runs and a
 `CreateVikingXML`), so leave them.

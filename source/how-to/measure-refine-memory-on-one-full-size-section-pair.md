@@ -13,7 +13,7 @@ sources:
 (measure-refine-memory)=
 # Measure refine memory on one full-size section pair
 
-Measure how much memory the two refine steps of `TEMAlign` take on one pair of your own full-size sections, and work
+Measure how much memory the two refine steps of {term}`TEMAlign` take on one pair of your own full-size sections, and work
 out from it whether a build host has the memory for your volume.
 
 Refine (`RefineSectionAlignment`) warps one section onto its neighbour in many small cells to follow the tissue's
@@ -115,7 +115,7 @@ sections of the sizing page (0.26 Mpx at downsample 16) the rule gives 350 MiB w
 on the safe side.
 
 Find the largest section's size at downsample 16 from its assembled image (any section of the volume, after
-`TEMBuild`):
+{term}`TEMBuild`):
 
 % check: skip needs a built volume
 ```bash

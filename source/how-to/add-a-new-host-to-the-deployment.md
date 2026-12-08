@@ -51,7 +51,7 @@ host's stacks run from:
 | Stacks | Checkout | `host.env` key |
 |---|---|---|
 | `viking-*` except `viking-segmentation` | Viking, branch `dev`, with its `gRPC_Protos` submodule | `VIKING_REPO_ROOT_HOST` |
-| `viking-segmentation` | Sam2Trainer, with submodules | `SAM2TRAINER_REPO_ROOT_HOST` |
+| `viking-segmentation` | {term}`Sam2Trainer`, with submodules | `SAM2TRAINER_REPO_ROOT_HOST` |
 | `nornir-build`, `nornir-dashboard` | Nornir, with submodules | `NORNIR_REPO_ROOT_HOST` |
 
 ## 2. Create the layout
@@ -93,7 +93,7 @@ certificate push ([How one certificate reaches every host](../explanation/how-on
 
 Every command here writes values without printing them. Don't paste a value into chat, a ticket or a command line.
 
-1. **Image pulls.** If the host pulls private images from GHCR, put `GITHUB_TOKEN` in
+1. **Image pulls.** If the host pulls private images from {term}`GHCR`, put `GITHUB_TOKEN` in
    `/srv/docker/Run/_host/secrets/secrets.env` and log Docker in once, as that file's comment says
    ([Accounts and tokens](accounts-and-tokens.md)).
 2. **Shared client secrets.** A stack that signs in to Identity reads its client secret from the host secrets file

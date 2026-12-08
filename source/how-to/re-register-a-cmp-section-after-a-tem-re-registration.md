@@ -26,8 +26,8 @@ drawn over another, and every cell classified from that section gets the wrong s
 
 ## What a TEM re-registration does to a CMP section
 
-`TEMAlign` finds the section pairs from the TEM channel only. Its `SelectBestRegistrationChain` step rewrites
-`FinalStosMap`, the list of pairs the volume is built from, from the pairs it found, and keeps the rows of sections
+{term}`TEMAlign` finds the section pairs from the TEM channel only. Its `SelectBestRegistrationChain` step rewrites
+{term}`FinalStosMap`, the list of pairs the volume is built from, from the pairs it found, and keeps the rows of sections
 that have no TEM channel, so the CMP pairs stay in it. The CMP registrations themselves stay where the CMP page put
 them: the hand-made file in `TEM/CMP16/Originals`, a scaled copy in `CMP16`, and a copy in `Grid16`, the group the
 volume transforms are built from. `TEMAlign` has no `Grid32` registration for a CMP pair, so `Grid32.VikingXML`
@@ -42,7 +42,7 @@ leaves the CMP section out (it is for checking TEM pairs) and the run goes on.
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`, as on the CMP page.
+- A shell in the {term}`build appliance` with the volume folder in `VOL`, as on the CMP page.
 - The CMP sections were added as on the CMP page, so their registrations are in the `CMP16` group. If yours went into
   another group, use its name wherever this page says `CMP`, and in step 3 copy it yourself, then start the script
   after its copy: `nornir-build CopyStosGroup "$VOL" -Input <group> -Output Grid -Downsample 16`, then
@@ -110,7 +110,7 @@ registration with its TEM neighbour's new slice-to-volume transform, so the CMP 
    done
    ```
 
-   `2` (one line each for `SliceToVolume1` and `SliceToVolumeLinear1`) means registered. `0` means its pair is not in
+   `2` (one line each for {term}`SliceToVolume1` and {term}`SliceToVolumeLinear1`) means registered. `0` means its pair is not in
    `FinalStosMap`: add it with `AddToStosMap` as in step 4 of the CMP page, then run step 3 again.
 2. Publish the volume and look at each CMP section over its TEM neighbour in Viking, as in step 6 of the CMP page.
    Check the whole section, not only the middle: a labelled soma must sit on one TEM soma everywhere.

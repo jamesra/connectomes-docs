@@ -49,7 +49,7 @@ not need to program.
 
 ## Get the data out
 
-- [Get a cell's skeleton](../how-to/get-a-cell-skeleton.md): an SWC file in nm for NEURON or navis.
+- [Get a cell's skeleton](../how-to/get-a-cell-skeleton.md): an SWC file in nm for {term}`NEURON` or navis.
 - [Query annotations with OData](../how-to/query-annotations-with-odata.md): ready-made queries for cells, synapses,
   partners and positions, from a browser, Python, R or MATLAB.
 - [Annotation records](../reference/annotation-records.md): the fields of each record in an export or OData query.
@@ -57,7 +57,7 @@ not need to program.
   connect.
 - [Corrected positions in exports](../explanation/corrected-positions-in-exports.md): registered or corrected
   positions, and which to use.
-- [Morphology export fields](../reference/morphology-export-fields.md): every field of a cell's 3D skeleton (TLP,
+- [Morphology export fields](../reference/morphology-export-fields.md): every field of a cell's 3D skeleton ({term}`TLP`,
   JSON), its units, and how to load it in Python or Tulip.
 - [Network export fields](../reference/network-export-fields.md): every field of the cell-and-connection export,
   its units, and a parser.
@@ -72,7 +72,7 @@ not need to program.
 - [Choose cells for a compartmental model](../how-to/choose-cells-for-a-compartmental-model.md): soma, one tree,
   sizes and synapses checked; ranked cells written as labelled SWC in µm.
 - [Open a cell's skeleton in a neuron simulator](../how-to/open-a-cells-skeleton-in-a-neuron-simulator.md): one cell
-  as a simulator-ready SWC in µm, checked with NeuroM, with a passive NEURON test.
+  as a simulator-ready SWC in µm, checked with {term}`NeuroM`, with a passive NEURON test.
 - [Place a cell's annotated synapses as inputs in a NEURON model](../how-to/place-a-cells-synapses-as-inputs-in-a-neuron-model.md):
   each postsynapse and gap junction on its model section and position, with the partner's class; synapses and
   coupling stubs with placeholder biophysics.

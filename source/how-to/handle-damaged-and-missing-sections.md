@@ -28,7 +28,7 @@ section is registered *to* it: the chain steps over it. Damage, a large hole or 
 
 ## Before you start
 
-- A shell in the build appliance with the volume's share mounted, and the folder in `VOL`, as in
+- A shell in the {term}`build appliance` with the volume's share mounted, and the folder in `VOL`, as in
   [Build a volume](build-a-volume.md):
 
   ```bash
@@ -152,7 +152,7 @@ volume must be rebuilt.
   `-MappedSection`) add or remove one pair. `AlignSections` rewrites `PotentialRegistrationChain` from the section
   list, so prefer making sections leaf sections. `AddToStosMap` with a leaf section as control adds the pair but warns
   `Control section <c> is in block TEM's NonStosSectionNumbers (a leaf section that cannot be a control). ...`:
-  the next `TEMAlign` removes it ([Edit a StosMap](edit-a-stosmap.md)).
+  the next {term}`TEMAlign` removes it ([Edit a StosMap](edit-a-stosmap.md)).
 - **How the repairs are done:** mosaic repair and pair repair have their own procedures in the Nornir repository
   (`.cursor/skills/rescue-damaged-section` and `.cursor/skills/repair-section-registration`), used by the build
   sessions and the [review site](answer-review-questions.md).

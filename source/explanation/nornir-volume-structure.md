@@ -37,7 +37,7 @@ flowchart TB
     F --> I["Images<br/>whole section by level"]
 ```
 
-An example tree, for a volume imported with `TEMImport` and built with `TEMBuild` and `TEMAlign` (folder names are
+An example tree, for a volume imported with {term}`TEMImport` and built with {term}`TEMBuild` and {term}`TEMAlign` (folder names are
 the ones Nornir uses; `MyVolume` is a placeholder):
 
 ```text

@@ -69,7 +69,7 @@ through Pitt's DNS and load balancer; GitHub, a certificate authority and Slack 
 | Light microscopes (CMP) | Image sections probed for small molecules, so cells can be classified by molecular signature. |
 | Lab NAS | Holds the raw tiles and every built volume: mosaics, section registrations (`.stos`) and tile pyramids. Nornir writes there, the tile servers read from there. |
 | Pitt DNS and load balancer | Publish the public names and pass port 443 (and 80) through to the web host's proxy; `identity` and `segmentation` have their own addresses that skip the proxy. |
-| Certificate authority | Let's Encrypt or InCommon (ACME with an account key) issues the one certificate every service presents. |
+| Certificate authority | Let's Encrypt or InCommon ({term}`ACME` with an account key) issues the one certificate every service presents. |
 | GitHub and GHCR | Source code, container images (`ghcr.io/jamesra/...`), the Pyre installer, and the built copy of this site. |
 | Slack | Where people ask the project's agents for test releases and server actions, and where test releases are announced. |
 

@@ -25,7 +25,7 @@ membranes and synapses. Step 4 makes Nornir measure them again.
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL` and the capture folder in `CAPTURE`
+- A shell in the {term}`build appliance` with the volume folder in `VOL` and the capture folder in `CAPTURE`
   ([Run the build appliance](run-the-build-appliance.md), [Build a volume](build-a-volume.md)).
 - No other pipeline running on the volume
   ([Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md),
@@ -94,7 +94,7 @@ was off by up to 11.5 pixels against the one measured on the new tiles.
 
 ## 5. Check the new section
 
-1. Read the section's row in the mosaic report ([Read the mosaic report](read-the-mosaic-report.md)) and its
+1. Read the section's row in the {term}`mosaic report` ([Read the mosaic report](read-the-mosaic-report.md)) and its
    Translate report ([Read the Translate report](read-the-translate-reports-needs-review-split-and-act-on-it.md)).
 2. Compare it with the old build before you register it
    ([Compare two builds of one section side by side](compare-two-builds-of-one-section-side-by-side.md)): the
@@ -109,7 +109,7 @@ grep -E 'pair\(s\) to register|Input Images are Outdated|Outdated transform' ali
 md5sum -c "$VOL/../s2v-before.md5" | grep -v ': OK$'
 ```
 
-`TEMAlign` registers the pairs the section is in again (`Input Images are Outdated`) and reuses the others. The
+{term}`TEMAlign` registers the pairs the section is in again (`Input Images are Outdated`) and reuses the others. The
 `md5sum` lines name every section whose placement in the volume changed: the recaptured one and each section
 placed through it, seen from the {term}`center section`. Check the new pairs
 ([Find bad section pairs](find-bad-section-pairs.md)).

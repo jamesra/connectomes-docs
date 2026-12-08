@@ -26,9 +26,9 @@ This page reads the report. Scoring every pair and reading the overlays is
 
 ## Before you start
 
-- `TEMAlign` has run to the end, so the volume folder holds `VolumeReport.html` and the `VolumeReport/` folder of
+- {term}`TEMAlign` has run to the end, so the volume folder holds `VolumeReport.html` and the `VolumeReport/` folder of
   thumbnails. Open the file from the volume share in a browser.
-- A shell in the build appliance with the volume folder in `VOL`
+- A shell in the {term}`build appliance` with the volume folder in `VOL`
   ([Run the build appliance](run-the-build-appliance.md)), for step 2 and step 4.
 
 ## 1. Open the report
@@ -42,10 +42,10 @@ Each row starts with the section number, then two images:
 
 | Column caption | What it is |
 |---|---|
-| `Registered_TEM.Leveled` | The section placed in the volume through its {term}`slice-to-volume transform` (`SliceToVolume1`), at {term}`downsample` 32. Every section's image has the same size, cropped to the volume's bounds. |
+| `Registered_TEM.Leveled` | The section placed in the volume through its {term}`slice-to-volume transform` ({term}`SliceToVolume1`), at {term}`downsample` 32. Every section's image has the same size, cropped to the volume's bounds. |
 | `TEM.Leveled` | The section's own {term}`mosaic`, in its own frame. |
 
-The other columns (defocus, drift, prune scores) are the mosaic report's.
+The other columns (defocus, drift, prune scores) are the {term}`mosaic report`'s.
 
 <!-- media wanted: three registered-column thumbnails in a row from the test volume, a good run of sections, then the step at a wrong pair (697 and 698 turned), with the TEM.Leveled column beside them; RC2 test data, downsample 32. -->
 

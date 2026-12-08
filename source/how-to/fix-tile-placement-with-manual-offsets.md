@@ -31,8 +31,8 @@ outcomes on real data.
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
-  `TEMBuild` has run.
+- A shell in the {term}`build appliance` with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
+  {term}`TEMBuild` has run.
 - The section to fix: from `NeedsReview="1"`, or a seam in `MosaicReport.html`
   ([Read the mosaic report](read-the-mosaic-report.md), "Find the sections flagged for review").
 - {download}`tile_overlap_ncc.py <../../media/scripts/tile_overlap_ncc.py>` copied into the appliance (it needs only

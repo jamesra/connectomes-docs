@@ -26,7 +26,7 @@ other clones and to the Docker images until the umbrella records the new commit 
 part of the change, not a follow-up.
 
 Cloning and first-time setup are in [Build and test the tools from source](build-and-test-from-source.md); a change
-that also touches Viking, `gRPC_Protos` or Sam2Trainer follows
+that also touches Viking, `gRPC_Protos` or {term}`Sam2Trainer` follows
 [Make a change that spans repositories](make-a-cross-repo-change.md) as well.
 
 ## Branches and CI per repository

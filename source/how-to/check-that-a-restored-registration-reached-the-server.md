@@ -152,7 +152,7 @@ SliceToVolume1: 344 .stos listed, zip TEM/SliceToVolume1.zip
   this computer's Viking cache: 0 cached files differ from the zip (Viking replaces them at the next open); 0 of them are newer than the zip (a Viking older than 1.2.157 keeps those)
 ```
 
-Zip member times carry no time zone. Nornir writes them in the build host's zone (UTC in the build appliance);
+Zip member times carry no time zone. Nornir writes them in the build host's zone (UTC in the {term}`build appliance`);
 Viking, and this script, read them in the reader's zone. That is why the member times above are 8 hours after the
 served file's `Last-Modified` on a Pacific-time workstation. Compare dates, not hours, between the two kinds of time.
 
@@ -161,7 +161,7 @@ served file's `Last-Modified` on a Pacific-time workstation. Compare dates, not 
 | What the script prints | Means | What to do |
 |---|---|---|
 | `backup: <n> members match it, 0 differ or are missing` | The server serves exactly the restored registration. | Go on to step 3. |
-| `backup: ... <n> differ or are missing` | The zip holds files that are not in the backup: the rebuilt ones, or files a later `TEMAlign` made again. | Restore the group zip from the same backup with its time, then run `TEMAlign` again ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md), "Roll back", steps 3 and 4). |
+| `backup: ... <n> differ or are missing` | The zip holds files that are not in the backup: the rebuilt ones, or files a later {term}`TEMAlign` made again. | Restore the group zip from the same backup with its time, then run `TEMAlign` again ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md), "Roll back", steps 3 and 4). |
 | `zip copy DIFFERS FROM the served file` | The `.stos` files beside the zip were restored, the zip was not. Viking reads the zip. | As above: restore the zip too. |
 | Without `BACKUP`: the newest member time is the rebuild's date | The zip still holds rebuilt files. | Compare with the backup (set `BACKUP`), then as above. |
 | `MISMATCH: ...` | The VikingXML and its zip disagree on which pairs exist (one was restored, the other not). | Restore both from the same backup, or run `TEMAlign` so `CreateVikingXML` writes both again. |
@@ -198,7 +198,7 @@ the time of the `.stos` file it used. These commands only read.
 1. Read the status and note the **Built (UTC)** time of the volume's group
    ([Operate the section-correction service](operate-the-section-correction-service.md), step 2). A Built time
    before the restore means the maps still describe the rebuilt registration.
-2. Copy the manifest to this computer. Replace `RC1` with the annotation database's name and `SliceToVolume1` with
+2. Copy the manifest to this computer. Replace `RC1` with the annotation database's name and {term}`SliceToVolume1` with
    the group:
 
    ```powershell

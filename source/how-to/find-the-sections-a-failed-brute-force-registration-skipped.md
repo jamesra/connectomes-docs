@@ -14,14 +14,14 @@ sources:
 After `AlignSections` fails or warns, find every section that has no usable section-to-section registration, and
 decide for each one whether to register it again or make it a {term}`leaf section`.
 
-`AlignSections` (step 2 of `TEMAlign`) finds a rough rotation and shift between each section and its neighbour
+`AlignSections` (step 2 of {term}`TEMAlign`) finds a rough rotation and shift between each section and its neighbour
 toward the center, by brute force on small `Blob` images. Every later step starts from that guess. A section with no
 result, or a wrong one, is placed wrongly in the volume, or not at all, and every section beyond it in the chain
 moves with it: a neurite traced across that section lands on the wrong cell.
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
+- A shell in the {term}`build appliance` with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
 - No other pipeline running on the volume.
 - The console output of the run (the `tee` file) and the volume's `logs` folder
   ([Read a Nornir build log](read-a-nornir-build-log.md)).
@@ -44,7 +44,7 @@ grep -nE -e 'StosBrute (failed|could not|skips)|pair\(s\) skipped|StosBrutePairE
 | `Sections dropped from registration: no channel matching 'TEM' with a filter matching 'Blob': 697` | The section has no `Blob` images, usually because it has no `Leveled` images. It is left out of the candidate pairs without an error, and the run goes on. | The sections listed. |
 | `StosBrute <pair>: ambiguous pose (weight 2.93 < 3.0); ...` | A result was saved, but no pose clearly beat the others. Not a skip: the pair is in the chain and may be wrong. | The pair named. |
 | `ambiguous pose (weight 0.00 < 3.0)` and, earlier, `angle 0.00, offset (0.0x, 0.0y)` | The search found nothing at all: one image is blank or the two share no tissue. The pair is kept, unrotated. | The pair named. |
-| `<n> -> ? No control section candidates found`, `<n> -> ? No SectionMapping data found`, `Winning transform is none, section #<n>` | `SelectBestRegistrationChain` found no result for section `<n>`, and left it out of `FinalStosMap`. | Section `<n>`. |
+| `<n> -> ? No control section candidates found`, `<n> -> ? No SectionMapping data found`, `Winning transform is none, section #<n>` | `SelectBestRegistrationChain` found no result for section `<n>`, and left it out of {term}`FinalStosMap`. | Section `<n>`. |
 | `SliceToVolume stopped before writing: 1 pair(s) of StosMap 'FinalStosMap' have no transform in Grid16 ...` and `697 -> 696: no transform; 1 section(s) depend on it: [697]` | A later step found the hole: the chain needs a pair that was never registered. | The pair named, and the sections that depend on it. |
 
 `log-<session>-Errors.txt` in `$VOL/logs` has the `StosBrute failed` lines but not the `StosBrutePairError` summary;
@@ -92,7 +92,7 @@ On a whole volume both lists are empty. Leaf sections still appear in candidate 
 
 ## 3. Look at each section, then decide
 
-For each section from step 2, and each pair with a weight below 3, open the section in the mosaic report
+For each section from step 2, and each pair with a weight below 3, open the section in the {term}`mosaic report`
 ([Read the mosaic report](read-the-mosaic-report.md)) and the pair's overlay (`overlay_<pair>.png` in
 `$VOL/TEM/StosBrute64`, [Find bad section pairs](find-bad-section-pairs.md)). Then:
 
@@ -165,4 +165,4 @@ step 1: it should print `One root: <center>`. Then run step 2 here again: both l
 | A section is in `FinalStosMap` but the check lists it in no candidate pair | The row's pair has a locked transform: `SelectBestRegistrationChain` removes rows for sections that are no longer candidates (`Removed <n> FinalStosMap row(s) whose mapped section is no longer mapped in PotentialRegistrationChain: ...`), but keeps a locked one with a warning. | Build the section's images (step 4), or remove the row: [Edit a StosMap](edit-a-stosmap.md), step 2. |
 | The check lists every section, and `ListStosMap` says `No stos map found with name PotentialRegistrationChain` | `TEMAlign` has not run on the volume yet. | Nothing to find: run `TEMAlign "$VOL"`. |
 | `StosBrute ...: no Assemble mask` | The section's `Mask` filter at level 64 is missing. | `TEMBuild "$VOL"`; then step 4. |
-| The same pair fails again after a rerun | The file the log names is still unreadable. | Remove it (Nornir makes it again from the section's images), or rebuild the section with `TEMBuild`. |
+| The same pair fails again after a rerun | The file the log names is still unreadable. | Remove it (Nornir makes it again from the section's images), or rebuild the section with {term}`TEMBuild`. |

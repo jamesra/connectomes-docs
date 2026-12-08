@@ -18,7 +18,7 @@ sources:
 (read-the-errors-file)=
 # Read the errors file: which ERROR lines are expected
 
-After `TEMImport`, `TEMBuild` and `TEMAlign`, list every line of the volume's errors files and sort each one:
+After {term}`TEMImport`, {term}`TEMBuild` and {term}`TEMAlign`, list every line of the volume's errors files and sort each one:
 expected, expected only after something you did on purpose, or a fault to fix before anyone traces in the volume.
 
 Where the log files are, and how to read a crash, is in [Read a Nornir build log](read-a-nornir-build-log.md). What
@@ -42,7 +42,7 @@ followed by an empty line, so count lines with `grep`, not `wc -l`.
 ## Before you start
 
 - The runs have ended; no pipeline is running on the volume ([Watch builds on the dashboard](watch-builds-on-the-dashboard.md)).
-- A shell in the build appliance with the volume folder in `VOL` ([Run the build appliance](run-the-build-appliance.md)).
+- A shell in the {term}`build appliance` with the volume folder in `VOL` ([Run the build appliance](run-the-build-appliance.md)).
 
 ## 1. Find the errors files of your runs
 

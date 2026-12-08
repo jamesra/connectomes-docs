@@ -30,7 +30,7 @@ running. Use it rather than a plain `docker restart`: it also saves the console 
 the compose file or settings. It still cuts the recreated service's open connections, so for Identity and the annotation service pick a
 quiet time ([Plan a maintenance window](plan-a-maintenance-window.md)).
 
-Commands run on your operator machine in PowerShell 7 unless a step says "on the host" (a bash shell there).
+Commands run on your {term}`operator machine` in PowerShell 7 unless a step says "on the host" (a bash shell there).
 `<host>` is a target in `Run/_host/targets.psd1`. Options: [Stack commands](../reference/stack-commands.md).
 
 ## 1. Find which service reads the file, and when

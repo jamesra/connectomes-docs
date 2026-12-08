@@ -14,7 +14,7 @@ sources:
 (keep-import-caches-off-a-capture)=
 # Keep import caches off an archived capture
 
-Set `NORNIR_IMPORT_CACHE_PATH` so that `TEMImport` writes its cache files to a folder of your choice and leaves the
+Set `NORNIR_IMPORT_CACHE_PATH` so that {term}`TEMImport` writes its cache files to a folder of your choice and leaves the
 raw capture exactly as the microscope wrote it.
 
 By default an import writes cache files into the capture folder. That is harmless for the images, but it changes the
@@ -58,7 +58,7 @@ empty one there (only the line `#Section Min Max Gamma`); on a read-only capture
 
 ## Before you start
 
-- The capture folder in `CAPTURE` and the volume folder in `VOL`, in the build appliance
+- The capture folder in `CAPTURE` and the volume folder in `VOL`, in the {term}`build appliance`
   ([Run the build appliance](run-the-build-appliance.md)) or a throwaway container.
 - A writable folder for the caches, outside the capture, on a disk that is kept as long as the volume is rebuilt
   from this capture (the caches save time, not data: losing them costs one re-measurement).

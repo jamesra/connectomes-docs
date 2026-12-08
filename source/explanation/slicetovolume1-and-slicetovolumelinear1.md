@@ -15,7 +15,7 @@ sources:
 
 # SliceToVolume1 and SliceToVolumeLinear1
 
-Why `TEMAlign` publishes two whole-volume registrations, how they differ, and which one Viking shows.
+Why {term}`TEMAlign` publishes two whole-volume registrations, how they differ, and which one Viking shows.
 
 ## Two versions of one registration
 
@@ -86,7 +86,7 @@ The default matters beyond the first picture. The volume positions stored with e
 ([Update volume positions](../how-to/update-volume-positions.md)) are written through the default transform, and the
 section correction service builds a {term}`correction set` per group
 ([Section corrections for annotators](section-corrections-for-annotators.md)). The registered images in
-`$VOL/Registered` and the volume report always use `SliceToVolume1`: `MosaicToVolume` maps each section's mosaic
+`$VOL/Registered` and the {term}`volume report` always use `SliceToVolume1`: `MosaicToVolume` maps each section's mosaic
 through it (its `-InputGroup` default).
 
 ## Making the linear version the default

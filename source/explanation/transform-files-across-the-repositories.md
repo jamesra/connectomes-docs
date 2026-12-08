@@ -148,7 +148,7 @@ Viking `Geometry` (the same project in each branch):
 dotnet test Viking/GeometryTests/GeometryTests.csproj --filter "FullyQualifiedName~TransformFactoryTest|FullyQualifiedName~StosRigidFamilyParseTests"
 ```
 
-SAM2 trainer projection (in the Sam2Trainer checkout, with its environment):
+SAM2 trainer projection (in the {term}`Sam2Trainer` checkout, with its environment):
 
 ```bash
 python -m unittest tests.test_projection

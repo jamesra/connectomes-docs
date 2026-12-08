@@ -36,7 +36,7 @@ What each server does is on [Containers](../explanation/architecture/containers.
 |---|---|
 | `gRPC_Protos/` `Annotation/*.proto` | Viking `dev`: `Servers/GrpcAnnotationService`, `Clients/WebAnnotationModel.gRPC` |
 | `gRPC_Protos/` `SectionCorrection/*.proto` | Viking `dev`: `Servers/GrpcSectionCorrectionService`, `Clients/Viking.SectionCorrectionClient`; Viking `Net4.8`: `SectionCorrectionServiceTypes.gRPC` |
-| `gRPC_Protos/` `Segmentation/SAM2/*.proto` | Sam2Trainer: `SegmentationServer/segmentation_grpc` (committed Python stubs) and the copies in `annotation-gallery/seg_proto`; Viking `dev` and `Net4.8`: `SegmentationServiceTypes.gRPC` |
+| `gRPC_Protos/` `Segmentation/SAM2/*.proto` | {term}`Sam2Trainer`: `SegmentationServer/segmentation_grpc` (committed Python stubs) and the copies in `annotation-gallery/seg_proto`; Viking `dev` and `Net4.8`: `SegmentationServiceTypes.gRPC` |
 | `gRPC_Protos/` `Common/geometry.proto` | Everything above |
 | Annotation database schema | Viking `dev`: `Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql` and its copies (below) |
 | OData model (`Servers/ConnectomeODataV4`, built on the EF6 model `Servers/ConnectomeDataModel`) | Nornir `nornir-buildmanager/nornir_buildmanager/operations/segmentationtraining` (training-set export); Sam2Trainer annotation gallery and converter; outside tools that read OData |

@@ -19,7 +19,7 @@ sources:
 Turn a set of SerialEM captures into a registered {term}`volume` that Viking can show, in the order the work is
 done: import, build mosaics, check them, register the sections, fix bad pairs, then build the volume.
 
-Each step is one script run in the build appliance. What each stage does to the images, with pictures, is
+Each step is one script run in the {term}`build appliance`. What each stage does to the images, with pictures, is
 [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md). Script options (running
 part of a script, legacy sections, import settings) are in [Run the TEM scripts](run-the-tem-scripts.md).
 
@@ -30,7 +30,7 @@ part of a script, legacy sections, import settings) are in [Run the TEM scripts]
 - The SerialEM capture folder: one subfolder per {term}`section`, named with the section number, holding that
   section's `.idoc`, its tiles and the SerialEM `.log`. The folder name sets the section number (`0005` or `5`
   becomes section 5, `0005_EggID4567` too); the `.idoc` file name does not matter (`1.idoc` is common). A letter
-  after the number marks a recapture (`0005B`); of several folders with one number, the highest letter is imported.
+  after the number marks a {term}`recapture` (`0005B`); of several folders with one number, the highest letter is imported.
 - Build a volume from one host, and with one script at a time: two pipelines writing the same volume collide.
 
 Set the two folders once in the shell; the commands below use them:
@@ -109,7 +109,7 @@ fix mosaics before registering sections.
 TEMAlign "$VOL" -stop-after RefineSectionAlignment#2
 ```
 
-This runs the section-pair half of `TEMAlign`:
+This runs the section-pair half of {term}`TEMAlign`:
 
 1. `CreateBlobFilter`: turns fine texture into large shapes that survive shrinking (the {term}`blob filter`).
 2. `AlignSections`: tries a range of rotations and shifts of each section against its neighbour at downsample 64
@@ -153,11 +153,11 @@ TEMAlign "$VOL" -start-at SliceToVolume
 
 1. `SliceToVolume`: keeps the {term}`center section` fixed and maps every other section onto it through the chain
    of pairs, one {term}`slice-to-volume transform` per section, at downsample 16.
-2. `ScaleVolumeTransforms` and `LinearizeVolume`: the same mapping at full resolution (`SliceToVolume1`), and a
-   variant blended toward a rigid fit (`SliceToVolumeLinear1`).
+2. `ScaleVolumeTransforms` and {term}`LinearizeVolume`: the same mapping at full resolution ({term}`SliceToVolume1`), and a
+   variant blended toward a rigid fit ({term}`SliceToVolumeLinear1`).
 3. `CreateVikingXML`: `SliceToVolume.VikingXML`, the file Viking opens; it offers both transform groups.
 4. `MosaicToVolume`, `Assemble`, `MosaicReport` and `ExportImages`: registered images of every section at
-   downsample 32 (`Registered_*` channels, exported to `$VOL/Registered`) and a volume report
+   downsample 32 (`Registered_*` channels, exported to `$VOL/Registered`) and a {term}`volume report`
    (`VolumeReport.html`). `Assemble` logs `WARNING ... Cropping assembled image to volume boundary` once per
    section: expected, every registered image is cut to the same size.
 

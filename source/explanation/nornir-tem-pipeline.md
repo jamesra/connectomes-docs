@@ -71,7 +71,7 @@ test data.
 ## Import from SerialEM
 
 {term}`SerialEM` captures each {term}`section` as many overlapping tiles and records where the stage was for each one
-in an `.idoc` file. `ImportIDoc` (the `TEMImport` script) copies the tiles into the volume and starts a
+in an `.idoc` file. `ImportIDoc` (the {term}`TEMImport` script) copies the tiles into the volume and starts a
 {term}`mosaic` that places every tile at its recorded stage position. Tiles deeper than 8 bits are stored as
 "crushed" 8-bit codes, in steps of the detector's own noise, so that little real signal is lost; legacy imports
 stretch the contrast to 8 bits instead. Before a tile is crushed, the import divides it by its brightness gain: one
@@ -208,7 +208,7 @@ brute force (right). Nornir test data, RC2 sections 693 and 694, downsample 16.
 neighbour on the side of the {term}`center section` (`-NumAdjacentSections`), so every chain of registrations leads to
 the center. `SelectBestRegistrationChain` picks the best pair when a section has more than one candidate: the one
 whose two images correlate best over the tissue, after contrast normalisation. The chosen pairs are the build's
-`FinalStosMap`, one control per section; a losing pair stays only when its transform is locked
+{term}`FinalStosMap`, one control per section; a losing pair stays only when its transform is locked
 ([Edit a StosMap](../how-to/edit-a-stosmap.md)).
 
 A section that was never captured is not in the list, so its two neighbours are registered to each other across the

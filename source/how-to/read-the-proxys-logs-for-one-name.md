@@ -27,7 +27,7 @@ proxy](route-a-name-through-the-web-hosts-proxy.md). How a segmentation request 
 
 ## What the proxy writes
 
-The proxy reads the name a client asks for (SNI, the server name sent at the start of a TLS connection) without
+The proxy reads the name a client asks for ({term}`SNI`, the server name sent at the start of a TLS connection) without
 opening the connection, and passes the connection on. It writes one line for every connection on port 443 when that connection closes, with the name in quotes:
 
 | Connection | Lines |

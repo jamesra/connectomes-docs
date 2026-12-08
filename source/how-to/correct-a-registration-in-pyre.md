@@ -20,7 +20,7 @@ sources:
 # Correct a registration in Pyre
 
 Fix a pair of neighbouring sections that Nornir registered wrongly, by hand in {term}`Pyre`, so that the next
-`TEMAlign` run uses your registration.
+{term}`TEMAlign` run uses your registration.
 
 Each pair's registration is a {term}`slice-to-slice transform` (`.stos` file) that maps the mapped section onto its
 neighbour, the control section ({term}`control section`). A wrong pair shows as a section rotated or shifted against
@@ -153,7 +153,7 @@ A file in `Grid32\Manual` replaces that pair's `Grid32` result; the second refin
 
 ## 6. Re-run the refines
 
-In the build appliance shell:
+In the {term}`build appliance` shell:
 
 ```bash
 TEMAlign /storage4/Volumes/MyVolume -start-at RefineSectionAlignment#1 -stop-after RefineSectionAlignment#2

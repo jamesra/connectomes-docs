@@ -187,7 +187,7 @@ must show `[<stack>] configuration complete`.
 
 1. **Re-create the host's port filter.** The old machine's filter was not in the archive. Ask the server owner for
    the rules and put them on the new machine; item 5 checks them.
-2. **Get the images.** `nornir-build` pulls its images; `viking-segmentation` builds from the Sam2Trainer checkout
+2. **Get the images.** `nornir-build` pulls its images; `viking-segmentation` builds from the {term}`Sam2Trainer` checkout
    (or pulls, when its run env names a published image):
 
    ```powershell

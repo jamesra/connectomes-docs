@@ -14,7 +14,7 @@ sources:
 
 Before a hand registration replaces Nornir's, score both on the same images and decide which one the volume keeps.
 
-A hand fix saved in Pyre goes into the pair's `Manual` folder; the next `TEMAlign` run copies it over the automatic
+A hand fix saved in Pyre goes into the pair's `Manual` folder; the next {term}`TEMAlign` run copies it over the automatic
 result, and every section beyond the pair moves with it. A fix that looks right in one corner can be worse over the
 whole overlap, and a neurite traced across a worse pair jumps into another cell. The score is a number for "do the
 two sections' membranes line up", computed for both files the same way.
@@ -25,7 +25,7 @@ re-run.
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL` ([Build a volume](build-a-volume.md)).
+- A shell in the {term}`build appliance` with the volume folder in `VOL` ([Build a volume](build-a-volume.md)).
 - The hand fix is saved as `Grid32/Manual/<pair file>` (Pyre's step 5), and `TEMAlign` has **not** run since. The
   re-run copies the fix over the automatic file, and the automatic one is then gone.
 

@@ -134,6 +134,6 @@ stack.ps1 viking-corrections logs -Target web -Tail 200
 | Message | Cause | Fix |
 |---|---|---|
 | `ERROR: ghcr.io/jamesra/<image>:<tag>: not found` from `imagetools inspect` | The tag was never published. | Pick a tag that exists, or use the built-on-host path. |
-| `denied` on pull | The host is not logged in to GHCR, or its token lacks `read:packages`. | [Accounts and tokens](accounts-and-tokens.md). |
+| `denied` on pull | The host is not logged in to {term}`GHCR`, or its token lacks `read:packages`. | [Accounts and tokens](accounts-and-tokens.md). |
 | `Error response from daemon: No such image: <id>` | The old image was pruned. | Revert the code and `rebuild -Sync`. |
 | The ID after `restart` is unchanged | `up` was used, or the tag still points at the new image. | Re-tag, then `restart`. |

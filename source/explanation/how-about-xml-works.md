@@ -15,7 +15,7 @@ What an `About.xml` file does to the {term}`VikingXML` files Nornir writes, the 
 the parts of a VikingXML that must survive a rebuild.
 
 `CreateVikingXML` rebuilds every VikingXML from the volume's metadata on each run, so a hand edit to a `.VikingXML`
-is lost at the next `TEMBuild` or `TEMAlign` (four things are kept:
+is lost at the next {term}`TEMBuild` or {term}`TEMAlign` (four things are kept:
 [What CreateVikingXML writes](what-createvikingxml-writes-and-when-it-rewrites.md)).
 `About.xml` is the place for the rest. It is a small XML file with a `Volume` root that `CreateVikingXML` merges
 into every VikingXML it writes for the volume: `Mosaic`, `Grid32`, `SliceToVolume` and any trial file. Viking and
@@ -49,7 +49,7 @@ Put nothing else on the root: `host` and the child elements are all it needs (wh
 ## Which files are read
 
 `CreateVikingXML` reads an `About.xml` in the volume folder and in each folder above it, starting at the top. In the
-build appliance that is, for `/storage4/Volumes/MyVolume`: `/storage4/About.xml`, `/storage4/Volumes/About.xml`,
+{term}`build appliance` that is, for `/storage4/Volumes/MyVolume`: `/storage4/About.xml`, `/storage4/Volumes/About.xml`,
 then `/storage4/Volumes/MyVolume/About.xml`. The filesystem root (`/`) is never read, and neither is a folder the
 container does not see: a NAS folder above the mount point is invisible to it.
 

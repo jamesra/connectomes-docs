@@ -69,7 +69,7 @@ time-out or HTTP 5xx), so that URL, record or page's runs were not checked. Page
 
 Commands in `bash`, `powershell` and `console` blocks, and inline code that starts with `stack`, `TEM...` or a
 `.ps1`/`.sh` name, are **not run**. Their names and options are looked up in the code on GitHub, on the branch each
-repository deploys from (connectomes-deploy `main`, nornir and nornir-buildmanager `dev`, Viking `dev`, Sam2Trainer
+repository deploys from (connectomes-deploy `main`, nornir and nornir-buildmanager `dev`, Viking `dev`, {term}`Sam2Trainer`
 `master`). A change you made in a code repository counts only once it is pushed.
 
 % check: skip-inline the messages below start with command names but are not commands

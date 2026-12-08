@@ -47,7 +47,7 @@ and import the section again from the capture.
 ## Before you start
 
 - The runs have ended; no pipeline is running on the volume ([Watch builds on the dashboard](watch-builds-on-the-dashboard.md)).
-- A shell in the build appliance with the volume folder in `VOL` ([Run the build appliance](run-the-build-appliance.md)).
+- A shell in the {term}`build appliance` with the volume folder in `VOL` ([Run the build appliance](run-the-build-appliance.md)).
 - On an annotated volume, a backup of the section first ([Back up and restore one section](back-up-and-restore-a-section.md)):
   step 4 may register the section's pairs again (see there).
 
@@ -135,10 +135,10 @@ TEMBuild "$VOL"
 TEMAlign "$VOL"
 ```
 
-`TEMBuild` makes each missing tile from the level above (the log says `... has 3 of 4 tiles; building it from ...`),
-rebuilds the tiles made from it in every coarser level, and assembles the section again from the whole levels. `TEMAlign` refines the section's pairs again and
+{term}`TEMBuild` makes each missing tile from the level above (the log says `... has 3 of 4 tiles; building it from ...`),
+rebuilds the tiles made from it in every coarser level, and assembles the section again from the whole levels. {term}`TEMAlign` refines the section's pairs again and
 rebuilds what follows from them. In the test, every repaired tile, the section images at levels 16 and 32 and the
-`Grid16` and `SliceToVolume1` transforms came out byte for byte the same as before the damage: a shrunk tile made
+`Grid16` and {term}`SliceToVolume1` transforms came out byte for byte the same as before the damage: a shrunk tile made
 again from the same tile above is the same image, so the registration had nothing new to see. The VikingXML files
 change only as on any re-run ([Read the errors file](read-the-errors-file-which-error-lines-are-expected.md), On a
 re-run).

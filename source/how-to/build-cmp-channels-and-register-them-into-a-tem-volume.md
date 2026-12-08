@@ -41,7 +41,7 @@ cell its neighbour's signature, so check the overlay (step 6) before anyone clas
 
 ## The scripts
 
-The build appliance has the CMP scripts on the `PATH`, without `.sh`, next to the TEM scripts
+The {term}`build appliance` has the CMP scripts on the `PATH`, without `.sh`, next to the TEM scripts
 ([Run the TEM scripts](run-the-tem-scripts.md) covers their arguments, `-start-at` and `-stop-after`):
 
 | Script | Does | This page |
@@ -58,7 +58,7 @@ stages as one `nornir-build` chain. On Windows, each script above also has a `.c
 
 ## Before you start
 
-- A TEM volume that `TEMAlign` has registered ([Build a volume](build-a-volume.md)), and a copy of its folder
+- A TEM volume that {term}`TEMAlign` has registered ([Build a volume](build-a-volume.md)), and a copy of its folder
   ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md)). No other run on the volume.
 - The CMP capture: one folder per section and probe, each with the `.pmg` file the capture software wrote and its
   tiles. Nornir reads the section number and channel name from the `.pmg` file name:
@@ -147,7 +147,7 @@ nornir-build AddToStosMap "$VOL" -Name FinalStosMap -ControlSection 696 -MappedS
 ```
 
 - `AddStos` keeps your file in `TEM/CMP16/Originals` and adds a copy scaled to downsample 16 to the `CMP16` group.
-- `AddToStosMap` adds the pair to `FinalStosMap`, the list of pairs the volume is built from; it prints the map.
+- `AddToStosMap` adds the pair to {term}`FinalStosMap`, the list of pairs the volume is built from; it prints the map.
 - For more CMP sections, run `AddStos` and `AddToStosMap` once per section.
 
 ## 5. Build the volume transforms
@@ -159,8 +159,8 @@ CMPIntoTEMAlign "$VOL" -start-at CopyStosGroup
 ```
 
 It copies the `CMP16` pairs into `Grid16`, the group the volume transforms are built from, then runs `TEMAlign`'s
-steps from `SliceToVolume` on (`SliceToVolume`, `ScaleVolumeTransforms`, `LinearizeVolume`, and `CreateVikingXML` for
-`SliceToVolume1` and `SliceToVolumeLinear1`), so each CMP section is composed with its TEM neighbour's transform as
+steps from `SliceToVolume` on (`SliceToVolume`, `ScaleVolumeTransforms`, {term}`LinearizeVolume`, and `CreateVikingXML` for
+{term}`SliceToVolume1` and {term}`SliceToVolumeLinear1`), so each CMP section is composed with its TEM neighbour's transform as
 the TEM sections are. Check that each CMP section is in the Viking file with a transform:
 
 ```bash
@@ -225,7 +225,7 @@ as in step 1 without the inversion (replace `70` with your pixel size in nm):
 CMPBuild "$VOL" "$CAP" 70
 ```
 
-`CMPBuild` writes one full-resolution image per section to `${VOL}_Mosaic` and the mosaic report to
+`CMPBuild` writes one full-resolution image per section to `${VOL}_Mosaic` and the {term}`mosaic report` to
 `$VOL/ImageReport.html` (step 2). Then register the sections to each other and export registered images. Nornir finds
 these pairs itself, as for TEM, at smaller {term}`downsample` levels than TEM uses:
 

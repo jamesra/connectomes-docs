@@ -36,7 +36,7 @@ How `CreateVikingXML` uses the map and the group is on
     `https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML`. The script then reads the
     volume's files from the address in the VikingXML's `path`.
   - **A volume on a build host:** `$VOL/SliceToVolume.VikingXML` (or `Grid32.VikingXML`, or a trial file), read from a
-    shell in the build appliance ([Build a volume](build-a-volume.md)). The script reads the volume's files from the
+    shell in the {term}`build appliance` ([Build a volume](build-a-volume.md)). The script reads the volume's files from the
     VikingXML's folder. Read it when no pipeline runs on the volume.
 
 ## 1. Read the VikingXML and the volume
@@ -191,9 +191,9 @@ StosGroup SliceToVolumeLinear1: 344 pairs, pixel spacing 1
 | `block group` | The same group in the volume now: its downsample, its number of transforms, published pairs it no longer has, and published pairs whose `.stos` file name changed (step 3). |
 | `<-` | The group each transform was made from, read from each transform's recorded input (`InputTransformChecksum`), back to a group of section pairs. `same transform also in` names groups that hold byte-identical copies of some of those transforms; the group with the most is the source. |
 | `pairs used:` | The StosMap whose pairs are the pairs the slice-to-volume transforms were composed along: the chain the volume was registered with. |
-| Two maps on one line (`'FinalStosMap' and 'PotentialRegistrationChain'`) | Both maps hold the same pairs, as on a volume with no damaged section registered with `-NumAdjacentSections 1`. Either writes the same file; `TEMAlign` uses `FinalStosMap`. |
+| Two maps on one line (`'FinalStosMap' and 'PotentialRegistrationChain'`) | Both maps hold the same pairs, as on a volume with no damaged section registered with `-NumAdjacentSections 1`. Either writes the same file; {term}`TEMAlign` uses {term}`FinalStosMap`. |
 
-So RC1's `SliceToVolume.VikingXML` was written with `-StosMap SliceToVolume`; `SliceToVolume1` was scaled from
+So RC1's `SliceToVolume.VikingXML` was written with `-StosMap SliceToVolume`; {term}`SliceToVolume1` was scaled from
 `SliceToVolume16`, which was composed from `GridM16` along the pairs of the StosMap named `StosMap`. RC1 has no
 `FinalStosMap`: its `SliceToVolume` step reads `StosMap`, a choice made for that volume when its mosaics were
 repaired, not a `TEMAlign` default. On a volume built with `TEMAlign` the walk reads
@@ -246,4 +246,4 @@ Re-publishing an annotated volume's default group changes where annotators' sect
 | `urllib.error.HTTPError: HTTP Error 404: Not Found` on a later read | The VikingXML's `path` is not the volume's folder on the server, or a group folder was removed. | Set `volume` by hand to the folder that holds `TEM/VolumeData.xml`. |
 | `FileNotFoundError: ... VolumeData.xml` | The VikingXML is not in its volume's folder. | Run the script on the VikingXML in the volume folder. |
 | `StosMap recorded in the file: <name>`, then `pairs: no StosMap exactly; closest is '<name>': ... in the map but not published: none` with every pair listed as published but not in the map | The block has no map of that name now: it was removed or renamed after the file was written. | `nornir-build ListBlockStosMaps "$VOL"`, and re-publish with the map you mean. |
-| No `StosGroup` lines | The file lists no groups: `Mosaic.VikingXML` from `TEMBuild`, which registers nothing. | Use `Grid32.VikingXML` or `SliceToVolume.VikingXML`. |
+| No `StosGroup` lines | The file lists no groups: `Mosaic.VikingXML` from {term}`TEMBuild`, which registers nothing. | Use `Grid32.VikingXML` or `SliceToVolume.VikingXML`. |

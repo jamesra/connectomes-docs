@@ -96,7 +96,7 @@ up to the INL:
 
 This writes each cell again in micrometres for a simulator, rooted at the soma location you gave (or the original
 root). When the cell has a soma, the root row has type 1 and the other soma rows (those within the root's radius of
-it) are merged into it, so processes that left them start at the root: NEURON would otherwise add them as cable and
+it) are merged into it, so processes that left them start at the root: {term}`NEURON` would otherwise add them as cable and
 count the soma's membrane twice. The rows are written depth first, every parent before its children, so NEURON makes
 one section of each unbranched run. `soma_merged` in `cell_skeleton.py` does both:
 

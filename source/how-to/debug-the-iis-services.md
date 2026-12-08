@@ -45,7 +45,7 @@ read-only OData. It writes nothing back.
    dotnet build Viking/Servers/DataExport/DataExport.csproj
    ```
 
-2. The launch profile runs in the `Development` environment, whose `appsettings.Development.json` points at RC1.
+2. The {term}`launch profile` runs in the `Development` environment, whose `appsettings.Development.json` points at RC1.
    To use another volume, set `AppSettings__ODataURL`, `AppSettings__VolumeURL` and
    `AppSettings__AnnotationURL` in the shell.
 

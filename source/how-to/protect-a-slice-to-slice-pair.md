@@ -12,7 +12,7 @@ sources:
 
 # Protect a slice-to-slice pair
 
-Keep one section pair's registration through later `TEMAlign` runs by putting a copy of its `.stos` file in the
+Keep one section pair's registration through later {term}`TEMAlign` runs by putting a copy of its `.stos` file in the
 group's `Manual` folder. The lock pipelines do not reach pairs.
 
 A {term}`slice-to-slice transform` (a pair) lines one section up with its neighbour. Tracers follow neurites across
@@ -47,7 +47,7 @@ Use the `Manual` folder. It is the same mechanism a hand fix from Pyre uses
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL` ([Build a volume](build-a-volume.md)).
+- A shell in the {term}`build appliance` with the volume folder in `VOL` ([Build a volume](build-a-volume.md)).
 - The pair is right now. Check it first ([Find bad section pairs](find-bad-section-pairs.md),
   [Score a hand fix against the automatic pair](score-a-hand-fix-against-the-automatic-pair.md)).
 - No pipeline running on the volume.

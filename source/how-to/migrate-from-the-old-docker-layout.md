@@ -110,7 +110,7 @@ The stacks read only the names in the right-hand column; the old names are no lo
 | `SEGMENTATION_IMAGE` | `VIKING_SEGMENTATION_IMAGE` |
 | `SEGMENTATION_DEMO_HOST_BIND`, `SEGMENTATION_MODEL_DEMO_HOST_BIND` | none: the demo pages publish on 127.0.0.1 |
 | `<STACK>_MACVLAN_PARENT`, `<STACK>_MAC_ADDRESS`, `SEGMENTATION_DHCP_HOSTNAME` | `<STACK>_LAN_PARENT`, `<STACK>_LAN_MAC`, `SEGMENTATION_LAN_DHCP_HOSTNAME` |
-| Galleries (Sam2Trainer `docker/.env`): `GALLERY_TEM_OIDC_CLIENT_ID`, `GALLERY_TEM_OIDC_CLIENT_SECRET` and the `SEM` pair | `VIKING_GALLERY_TEM_CLIENT_ID`, `VIKING_GALLERY_TEM_CLIENT_SECRET` and the `SEM` pair; also `VIKING_IDENTITY_URL` and `VIKING_IDENTITY_API_URL`, now required |
+| Galleries ({term}`Sam2Trainer` `docker/.env`): `GALLERY_TEM_OIDC_CLIENT_ID`, `GALLERY_TEM_OIDC_CLIENT_SECRET` and the `SEM` pair | `VIKING_GALLERY_TEM_CLIENT_ID`, `VIKING_GALLERY_TEM_CLIENT_SECRET` and the `SEM` pair; also `VIKING_IDENTITY_URL` and `VIKING_IDENTITY_API_URL`, now required |
 | `viking-certs`: `LETSENCRYPT_*`, `CERTBOT_*`, `ACME_*`, `SSL_CERT_PATH`, `SSL_KEY_PATH` | the `TLS_*` names ([TLS](../reference/viking/server/deployment/tls.rst)) |
 | `viking-certs`: `CERTBOT_RESTART_CONTAINER`, `IDENTITY_CONTAINER_NAME` | none: label each TLS service `viking.tls-reload` |
 | Galleries: `LETSENCRYPT_*`, `CERTBOT_*`, `GALLERY_SSL_*`, `CF_DNS_*` | none: the gallery router takes its certificate from `viking-certs` (`DOCKER_CERTS_DIR`, `TLS_CERT_NAME`, required) |

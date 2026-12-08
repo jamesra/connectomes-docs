@@ -51,7 +51,7 @@ Until then, delete nothing in steps 5 to 7.
 | `viking-identity` | `DataProtectionKeys/`: unlocks Identity's signing keys | Keep a copy with the grants database's backup ([Back up the server data](back-up-the-server-data.md)). Losing it signs everyone out. |
 | `viking-docs` | The synced copy of the documentation site | Nothing: it syncs again from git. |
 | `viking-proxy` | `models.d/` route files | Keep any `*.map` you wrote by hand with the `Run/` archive. |
-| `viking-certs` | `names.d/`, the ACME webroot; certbot's account and lineage sit in named Docker volumes | Don't retire it on a host other stacks get their certificate from. |
+| `viking-certs` | `names.d/`, the {term}`ACME` webroot; certbot's account and lineage sit in named Docker volumes | Don't retire it on a host other stacks get their certificate from. |
 
 ## 1. Stop it (users of this host's copy notice)
 

@@ -11,7 +11,7 @@ sources:
 # Check that every operator machine's targets file agrees with the hosts
 
 Compare the `Os`, `Root`, `Stacks` and `Repos` of each entry in your `targets.psd1` with what each host really has,
-read-only, and make every operator machine's file agree.
+read-only, and make every {term}`operator machine`'s file agree.
 
 Each operator machine keeps its own `<root>/Run/_host/targets.psd1`
 ([Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md)). When a stack is added

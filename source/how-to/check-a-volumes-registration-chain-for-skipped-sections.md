@@ -33,7 +33,7 @@ and [Edit a StosMap](edit-a-stosmap.md); for a chain that splits in two, see
   - **A published volume:** the address Viking shows under **Selected URL:** when you open the volume, then
     `/TEM/VolumeData.xml`. For RC1:
     `https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/VolumeData.xml`.
-  - **A volume on a build host:** `$VOL/TEM/VolumeData.xml`, read from a shell in the build appliance
+  - **A volume on a build host:** `$VOL/TEM/VolumeData.xml`, read from a shell in the {term}`build appliance`
     ([Build a volume](build-a-volume.md)). Reading it while a pipeline runs is safe, but you may see the chain half
     written; read it again when the run ends.
 
@@ -143,7 +143,7 @@ Not in the chain: 0
 
 | Line | What it says |
 |---|---|
-| `StosMap` | The chain the script read, and the center section. A volume built with `TEMAlign` has `FinalStosMap`. RC1 has none: its `SliceToVolume` step reads the map named `StosMap` (a choice made for RC1, not a `TEMAlign` default), so the script takes that one next. With neither, it takes the map that places the same sections as the `SliceToVolume` map, never `PotentialRegistrationChain`. |
+| `StosMap` | The chain the script read, and the center section. A volume built with {term}`TEMAlign` has {term}`FinalStosMap`. RC1 has none: its `SliceToVolume` step reads the map named `StosMap` (a choice made for RC1, not a `TEMAlign` default), so the script takes that one next. With neither, it takes the map that places the same sections as the `SliceToVolume` map, never `PotentialRegistrationChain`. |
 | `Missing` | Section numbers between the first and the last that the block does not have: never captured, or lost. Viking draws them red in the section number column and steps over them. |
 | `Leaf list` | The block's `NonStosSectionNumbers`: the {term}`leaf sections <leaf section>`, which Nornir never uses as a control. Damage, holes or warp are the usual reasons; most damaged sections are not on it. Each is still placed onto a neighbour, so it opens registered in Viking, but no other section's place depends on it. |
 | `Controls` | Sections that other sections are registered onto. Every section of the block should be here except the leaf sections, the missing ones and the ends of the chain. |

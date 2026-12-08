@@ -26,7 +26,7 @@ for annotators, however good it is on the build host.
 
 ## What it writes
 
-`CreateVikingXML` runs at the end of `TEMBuild` and twice in `TEMAlign`
+`CreateVikingXML` runs at the end of {term}`TEMBuild` and twice in {term}`TEMAlign`
 ([step names](../reference/tem-script-step-names.md)). `TEMAlign` writes `Grid32.VikingXML` right after the first
 grid refine, so a run stopped after `RefineSectionAlignment#2` already has it for checking the pairs, and
 `SliceToVolume.VikingXML` at its end, after `MosaicToVolume` and `Assemble`. Every VikingXML lists each section's
@@ -42,7 +42,7 @@ once more, and later runs leave all three byte for byte. Each run writes:
 
 `TEMBuild` writes `Mosaic.VikingXML` with no groups: unregistered sections. `TEMAlign` writes `Grid32.VikingXML`
 (group `Grid32`, for checking pairs) and `SliceToVolume.VikingXML` (groups `SliceToVolume1` and
-`SliceToVolumeLinear1`). The options are listed in
+{term}`SliceToVolumeLinear1`). The options are listed in
 [Rename sections and volumes in the VikingXML](../how-to/rename-sections-and-volumes-in-the-vikingxml.md), "CreateVikingXML options".
 
 A pair the StosMap names but the group has no transform for is left out of both files. `CreateVikingXML` logs
@@ -157,6 +157,6 @@ it: cells only sit in a frame that the stored volume positions and the correctio
   [Check that annotators' Viking caches match the server](../how-to/check-annotators-viking-caches-after-a-registration-change.md).
 
 Zip member times carry no time zone. Nornir stores each `.stos` file's clock time in the build host's zone (UTC in
-the build appliance), and Viking reads it in the annotator's zone. On a Pacific-time computer the RC1 members read
+the {term}`build appliance`), and Viking reads it in the annotator's zone. On a Pacific-time computer the RC1 members read
 8 hours later than the zip's `Last-Modified`. Viking does not compare these times. Compare dates, not hours,
 when you set a member time beside a server time.

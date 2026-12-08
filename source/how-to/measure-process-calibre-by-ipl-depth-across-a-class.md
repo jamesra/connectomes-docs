@@ -180,7 +180,7 @@ Circle diameter per cell, median (quartiles across cells):
 
 ## Use it
 
-- **Compartmental models:** take the per-cell table into the choice of cells
+- **{term}`Compartmental models <compartmental model>`:** take the per-cell table into the choice of cells
   ([Choose cells for a compartmental model](choose-cells-for-a-compartmental-model.md)). A diameter 1.5 times too
   large gives a process less than half its true axial resistance.
 - **Compare two classes:** use the per-cell medians in one band as the samples, as in

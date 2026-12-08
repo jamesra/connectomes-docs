@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "connectomes-docs:media/scripts/synapse_density.py (load_skeleton: the largest linked piece as segments in µm, radius from volume_radius_px; place_contacts: each contact on its nearest segment, Gap_um, OnUnlinkedPiece; MAX_GAP_UM = 1.0)"
+  - "connectomes-docs:media/scripts/synapse_density.py (load_skeleton: the largest linked piece as segments in µm, radius from volume_radius_px, type_code per location; place_contacts: each contact on its nearest segment, Gap_um, OnUnlinkedPiece; MAX_GAP_UM = 1.0)"
   - "connectomes-docs:media/scripts/cell_skeleton.py (volume_radius_px: circle radius from VolumeShape's rim, outline radius sqrt(area / pi); build_tree rooted at the widest location)"
   - "connectomes-docs:media/scripts/ipl_depth.py (load_ipl, IPL.depth, volume_scale)"
   - "connectomes-docs:media/scripts/compare_cell_class.py (class_cells: exact label match; get_all; CONTACTS)"
@@ -20,7 +20,7 @@ whether contacts sit on thicker or thinner stretches than the rest of the same c
 reads RC1's public OData service; no account and no Viking.
 
 Where a contact sits on a process matters for models and for anatomy. A synapse on a thick swelling sees a lower
-local input resistance than one on a thin stalk, and output sites often sit on varicosities or appendages. The AII
+local {term}`input resistance` than one on a thin stalk, and output sites often sit on varicosities or appendages. The AII
 amacrine cell is the clear case: its lobular appendages in the OFF layers make its chemical output onto cone bipolar
 axon endings, and its gap junctions with cone bipolar cells and other AII cells lie in the ON layers
 (Strettoi et al. 1992).
@@ -85,14 +85,13 @@ How often contacts sit on an outline is reported apart.
        skel = load_skeleton(cell, (sx, sz), trim_um=2.0)
        if not skel.edges:
            return pd.DataFrame(), pd.DataFrame()
-       code = {r["ID"]: r["TypeCode"] for r in get_all(f"Structures({cell})/Locations", {"$select": "ID,TypeCode"})}
        child, up = np.array(skel.edges).T
        nodes = pd.DataFrame({"LocationID": child, "Parent": up, "x": skel.a[:, 0], "y": skel.a[:, 1],
                              "z": skel.a[:, 2], "Diameter_um": 2 * skel.radius_a, "Link_um": skel.length})
        below = nodes.groupby("Parent").Link_um.agg(["sum", "size"])
        nodes["Cable_um"] = nodes.Link_um / 2 + nodes.LocationID.map(below["sum"] / 2).fillna(0)
        nodes["Fork"] = nodes.LocationID.map(below["size"]).fillna(0) >= 2
-       nodes["Shape"] = nodes.LocationID.map(code).map(SHAPES)
+       nodes["Shape"] = nodes.LocationID.map(skel.type_code).map(SHAPES)
        root = (set(up) - set(child)).pop()  # the widest location
        i = int(np.flatnonzero(up == root)[0])
        nodes["InSoma"] = (skel.radius_b[i] >= SOMA_UM) & (np.linalg.norm(skel.a - skel.b[i], axis=1) < 1.5 * skel.radius_b[i])
@@ -215,7 +214,7 @@ ribbon output (Strettoi et al. 1990).
 
 ## Use it
 
-- **Compartmental models:** put synapses on the locations the CSV names, not spread evenly along a branch; the
+- **{term}`Compartmental models <compartmental model>`:** put synapses on the locations the CSV names, not spread evenly along a branch; the
   calibre there sets the local input resistance
   ([Choose cells for a compartmental model](choose-cells-for-a-compartmental-model.md)).
 - **Compare two classes:** use each cell's median `RankInBand` as the sample

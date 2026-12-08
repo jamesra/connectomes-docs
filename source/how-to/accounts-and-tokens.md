@@ -55,7 +55,7 @@ Ask for these first; each needs someone else.
    host's public address.
 2. **Firewall** (Pitt IT): send the {ref}`firewall table <firewall-request>`.
 3. **Certificate.** Let's Encrypt needs nothing but a contact address (step 4). Only if Let's Encrypt or port 80 is
-   not allowed, ask Pitt IT (InCommon) for either ACME EAB credentials (directory URL, key id, HMAC key) or a
+   not allowed, ask Pitt IT (InCommon) for either {term}`ACME` {term}`EAB` credentials (directory URL, key id, HMAC key) or a
    certificate file with its key and chain.
 4. **SQL Server logins** (the SQL Server administrator): one login for the Identity databases, one for the
    annotation databases, each with rights on its own databases only.
@@ -138,7 +138,7 @@ On the web host:
    |---|---|
    | `VIKING_CORRECTIONS_CLIENT_SECRET` | `viking-corrections` |
    | `VIKING_SEGMENTATION_CLIENT_SECRET` | `viking-segmentation` (compute host) |
-   | `VIKING_GALLERY_TEM_CLIENT_SECRET`, `VIKING_GALLERY_SEM_CLIENT_SECRET` | the SAM2 galleries; copy the value into their env file in the Sam2Trainer repository (`docker/.env`), same name |
+   | `VIKING_GALLERY_TEM_CLIENT_SECRET`, `VIKING_GALLERY_SEM_CLIENT_SECRET` | the SAM2 galleries; copy the value into their env file in the {term}`Sam2Trainer` repository (`docker/.env`), same name |
    | `VIKING_SBFSEM_TOOLS_CLIENT_SECRET` | the SBFSEM-tools operators |
 
 4. Annotation service: `VIKING_ANNOTATION_CLIENT_SECRET` in `Run/_host/secrets/secrets.env` holds the value of

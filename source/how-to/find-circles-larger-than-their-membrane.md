@@ -27,7 +27,7 @@ measurement, and morphometrics take it as one:
 
 - Skeleton exports carry it as each node's radius ([Get a cell skeleton](get-a-cell-skeleton.md)), and 3D views
   draw tubes of that radius ([Render a cell in 3D](render-a-cell-in-3d.md)).
-- A compartmental model's axial resistance goes with one over the radius squared, and its membrane area with the
+- A {term}`compartmental model`'s axial resistance goes with one over the radius squared, and its membrane area with the
   radius ([Choose cells for a compartmental model](choose-cells-for-a-compartmental-model.md)). A circle twice too
   large gives a process a quarter of its true resistance.
 - Soma size and volume add up circle areas section by section

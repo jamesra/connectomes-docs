@@ -101,7 +101,7 @@ On each server, logged in as the account you will deploy as (it must be able to 
    pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role web -VikingRepoRoot /srv/src/Viking -SetUserEnv
    ```
 
-5. Compute host only: `Initialize-DockerHost.ps1` has no option for the Sam2Trainer checkout. Set it in
+5. Compute host only: `Initialize-DockerHost.ps1` has no option for the {term}`Sam2Trainer` checkout. Set it in
    `/srv/docker/Run/_host/host.env`:
 
    ```text
@@ -117,7 +117,7 @@ In PowerShell 7, with the connectomes-deploy, Nornir and Viking checkouts cloned
 that only deploys and runs no stack is set up with
 [Set up a new operator machine](set-up-a-new-operator-machine.md) instead; then go on at step 4.
 
-1. Create the layout and the targets file:
+1. Create the layout and the {term}`targets file`:
 
    ```powershell
    D:\src\git\connectomes-deploy\Initialize-DockerHost.ps1 -Role dev -NornirRepoRoot D:\src\git\nornir -VikingRepoRoot D:\src\git\Viking -WithTargets -SetUserEnv

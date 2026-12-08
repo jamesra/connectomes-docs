@@ -28,7 +28,7 @@ To move annotations to a new mosaic, use [Replace a section's mosaic](replace-a-
 
 ## Before you start
 
-- A shell in the build appliance ([Build a volume](build-a-volume.md)) that sees both volume folders, here in `A`
+- A shell in the {term}`build appliance` ([Build a volume](build-a-volume.md)) that sees both volume folders, here in `A`
   (the build in use) and `B` (the new build). Both have run `TEMBuild` for the section. Use copies, or a volume no
   pipeline is running on; the script only reads.
 - The section in `S`, and each build's channel folder:
@@ -49,7 +49,7 @@ ls "$TA"/Grid_*.mosaic "$TB"/Grid_*.mosaic
 ls "$TA/Quantized/TilePyramid" "$TB/Quantized/TilePyramid"
 ```
 
-Pick a level both tile pyramids have; `TEMBuild` makes `001`, `004`, `016` and `032`. Level 4 shows membranes and
+Pick a level both tile pyramids have; {term}`TEMBuild` makes `001`, `004`, `016` and `032`. Level 4 shows membranes and
 vesicles. On a large section, start at 16 to find where the builds differ, then look closer at 4. A section imported
 with `-NoCrush` has `Raw8` in place of `Quantized`.
 

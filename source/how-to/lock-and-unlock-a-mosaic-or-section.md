@@ -23,7 +23,7 @@ pipeline, flag and message: [Lock and no-delete pipelines](../reference/nornir-l
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
+- A shell in the {term}`build appliance` with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
 - No pipeline is running on the volume: the lock pipelines save the same {term}`VolumeData.xml` files a build does.
 - For a section you are about to change, a backup: [Back up and restore one section](back-up-and-restore-a-section.md).
 
@@ -99,7 +99,7 @@ nornir-build SetMosaicLock "$VOL" -Locked 0 -Sections 512 -Transforms "Grid|Tran
 nornir-build SetFilterLock "$VOL" -Locked 0 -Sections 512
 ```
 
-The next `TEMBuild` cleans and rebuilds that section's `Translated_Prune`, `Grid` and its tiles if their inputs
+The next {term}`TEMBuild` cleans and rebuilds that section's `Translated_Prune`, `Grid` and its tiles if their inputs
 changed (`Cleaning <path>` in the log). If the section has annotations, they now sit on the old tile positions: move
 them with the new mosaic, as in [Replace a section's mosaic](replace-a-section-mosaic.md), before anyone traces on
 it.

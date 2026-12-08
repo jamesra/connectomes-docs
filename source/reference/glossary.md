@@ -78,6 +78,11 @@ oblique cut
   A membrane that runs at a slant through the section's thickness, so it shows as a grey smudge without a sharp edge
   instead of a thin dark line.
 
+recapture
+  Imaging a section again, for example after a focus failure. The new capture folder takes the section number with a
+  version letter (`0347B`), and Nornir imports the folder with the highest letter. See
+  [Rebuild one section after replacing its tiles](../how-to/rebuild-one-section-after-replacing-its-tiles.md).
+
 section
 slice
   One thin physical cut from the {term}`block`, about 70 nm thick on RC1, and one Z level in the volume. Sections are
@@ -141,6 +146,10 @@ blob filter
   Also called: texture or variance map. Not the same as blob detection (Laplacian of Gaussian) in general image
   analysis.
 
+build appliance
+  `nornir-build`, the container on a {term}`compute host` that runs Nornir: it reads captures and volumes on the NAS
+  and runs the {term}`TEM scripts <TEMAlign>`. See [Run the build appliance](../how-to/run-the-build-appliance.md).
+
 center section
   The section chosen as the origin of the volume. Every other section's slice-to-slice transforms are chained toward
   it.
@@ -201,6 +210,11 @@ filter
   Also called: no direct peer word. Elsewhere "filter" means an image operation (a Gaussian filter), not its result;
   the closest peer words are layer or image version.
 
+FinalStosMap
+  The {term}`StosMap` a build places the volume from: one control section for each section, forming a chain to the
+  {term}`center section`. `TEMAlign` picks it from the candidate pairs; a missing pair splits the chain. See
+  [How StosMaps pick the pairs each VikingXML lists](../explanation/how-stosmaps-pick-the-pairs-each-vikingxml-lists.md).
+
 grid
   Two meanings. (1) In registration, a grid of cells laid over a tile or section; each cell gets its own measured
   offset, and the result is a grid (mesh) transform that corrects local distortion. (2) In TEM, the small metal grid
@@ -214,6 +228,12 @@ image set
   registration read it.
 
   Also called: assembled or stitched image; overview image.
+
+LinearizeVolume
+  The `TEMAlign` step that pulls each section's transform in {term}`SliceToVolume1` part of the way toward its best
+  rigid fit (shift, rotation, one scale), making `SliceToVolumeLinear1` with less of the slow, false bending that
+  adds up over many sections. See
+  [SliceToVolume1 and SliceToVolumeLinear1](../explanation/slicetovolume1-and-slicetovolumelinear1.md).
 
 locked
 lock
@@ -253,6 +273,10 @@ mosaic
   made from it is also called the mosaic.
 
   Also called: montage (SerialEM, IMOD, TrakEM2); stitched image (general image processing).
+
+mosaic report
+  `MosaicReport.html` in the volume folder, written by `TEMBuild`: one row per section with its assembled mosaic,
+  to check before the sections are registered. See [Read the mosaic report](../how-to/read-the-mosaic-report.md).
 
 no-delete
   A `nornir-build` run that deletes nothing: each output it would clean is logged and kept. Set per run with the
@@ -303,6 +327,13 @@ slice-to-volume transform
 
   Also called: global alignment; transform to the aligned stack.
 
+SliceToVolume1
+SliceToVolumeLinear1
+  The two whole-volume registrations `TEMAlign` publishes, as {term}`StosGroup`s. `SliceToVolume1` holds each
+  section's {term}`slice-to-volume transform` at full resolution; `SliceToVolumeLinear1` is the same, pulled toward a
+  rigid fit by {term}`LinearizeVolume`. Viking opens a Nornir volume in `SliceToVolume1`. See
+  [SliceToVolume1 and SliceToVolumeLinear1](../explanation/slicetovolume1-and-slicetovolumelinear1.md).
+
 stage
   One step of a {term}`pipeline`: a `<PythonCall>` element that runs one function from
   `nornir_buildmanager.operations` on each node the pipeline selects. See
@@ -322,6 +353,14 @@ StosMap
   The list of which section is registered to which control section. Nornir only registers the pairs it names.
 
   Also called: alignment pair list, section adjacency.
+
+TEMAlign
+TEMBuild
+TEMImport
+  The three scripts that build a TEM volume in the {term}`build appliance`, run in order: `TEMImport` imports the
+  microscope's tiles, `TEMBuild` builds each section's {term}`mosaic`, and `TEMAlign` registers the sections and builds
+  the volume. See [Run the TEM scripts](../how-to/run-the-tem-scripts.md) and
+  [TEM script step names](tem-script-step-names.md).
 
 tile pyramid
   A {term}`filter`'s microscope {term}`tile`s, each stored at every {term}`pyramid level` (`TilePyramid/001`,
@@ -349,6 +388,11 @@ volume
   walks through it.
 
   Also called: dataset (webKnossos); stack or project (CATMAID); volume (Neuroglancer precomputed).
+
+volume report
+  `VolumeReport.html` in the volume folder, written by `TEMAlign`: the {term}`mosaic report`'s rows with each
+  section's registered image added, to find where the sections stop lining up. See
+  [Read the volume report for registration faults](../how-to/read-the-volume-report-for-registration-faults.md).
 
 VolumeData.xml
   Nornir's build record: one file in each folder of the volume tree, listing what that folder holds and the inputs
@@ -711,6 +755,11 @@ tileset
 
   Also called: tile pyramid; precomputed chunks (Neuroglancer); tile source (CATMAID).
 
+TLP
+  The file format of the [Tulip](https://tulip.labri.fr/) graph viewer. Viking's Network export (cells and their
+  connections) and Morphology export (a cell's 3D skeleton) can be downloaded as TLP. See
+  [Export annotations](../how-to/export-annotations.md).
+
 Unknown structure
   A child structure for a contact between two cells that its tracer could not type (key **U**): a half on each cell,
   linked. It stays out of every synapse count until someone retypes it. See
@@ -792,6 +841,11 @@ training set
 ## Servers and source code
 
 ```{glossary}
+ACME
+  The protocol a certificate authority uses to issue and renew certificates without a person. `viking-certs` on the
+  web host uses it to renew the shared certificate, from Let's Encrypt or, with {term}`EAB`, from another authority.
+  See [How one certificate reaches every host](../explanation/how-one-certificate-reaches-every-host.md).
+
 application pool
   An IIS worker-process group that one or more web applications run in. Each volume has its own pools (its .NET 4
   pool, and `net9-<volume>` for Export). See
@@ -873,10 +927,21 @@ digest
 
   Also called: image ID (for the local image), content hash.
 
+EAB
+external account binding
+  An {term}`ACME` login tied to an account you already hold with a certificate authority that does not serve
+  everyone, such as InCommon through a university IT department; `TLS_MODE=acme-eab` on the web host. See
+  [Switch the web host between Let's Encrypt and ACME-EAB](../how-to/switch-the-web-host-between-lets-encrypt-and-acme-eab.md).
+
 Export Portal
   The static page at `/Export/` on the IIS host where you choose a volume, cells and an export type; it builds the URL
   and calls that volume's own Export service (`/<volume>/Export`). It holds no data or settings. See
   [Deploy and check the Export Portal](../how-to/deploy-and-check-the-export-portal.md).
+
+GHCR
+  GitHub Container Registry (`ghcr.io`), where published container images such as the Nornir images and
+  `viking-segmentation` are stored; hosts pull them from there. See
+  [System context](../explanation/architecture/context.md).
 
 grants database
   The database where Identity (Duende IdentityServer) keeps its stored grants, such as refresh tokens, and its
@@ -920,6 +985,11 @@ key ring
   Identity's TLS certificate. See
   [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md).
 
+launch profile
+  A named way to start a .NET project from Visual Studio or `dotnet run`, kept in the project's
+  `Properties/launchSettings.json`: its address, environment (such as `Development`) and arguments. See
+  [Debug the IIS services](../how-to/debug-the-iis-services.md).
+
 layout root
   The one folder on each server host that holds every stack's settings, secrets, data, certificates and logs
   (`Run/`, `Data/`, `Certs/`, `Logs/`, ...): `/srv/docker` on Ubuntu, `D:\Docker` on Windows, set by
@@ -952,6 +1022,11 @@ dev
   WCF annotation server, in .NET Framework 4.8; `dev` holds the gRPC servers, Docker files and the gRPC clients, in
   .NET 9 and 10. See [Build and test from source](../how-to/build-and-test-from-source.md).
 
+operator machine
+  A Windows or Linux machine that deploys the stacks to the hosts over SSH with `stack.ps1 -Target`, but runs no
+  service and holds no host secrets. It replaces or joins the {term}`dev box` as the place you deploy from. See
+  [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md).
+
 recovery model
   The SQL Server setting that decides how long the transaction log is kept. In `SIMPLE` (how `CreateUpdateDatabase.sql`
   creates every volume database) it is reused at once and log backups fail; in `FULL` it is kept until a log backup,
@@ -968,6 +1043,11 @@ run env
   A stack's own settings file, `Run/<stack>/<stack>.run.env` under the {term}`layout root`. It is read after the
   host's `host.env` and {term}`host secrets file`, so a key here wins over theirs. See
   [Host layout](host-layout.md).
+
+Sam2Trainer
+  The source repository for automatic segmentation: it trains the {term}`SAM2` models and holds the segmentation
+  server. See
+  [How Nornir, Viking and Sam2Trainer fit together](../explanation/how-nornir-viking-and-sam2trainer-fit-together.md).
 
 scratch layout
   A private throwaway folder with a copy of a host's `Run/` settings, given to `stack.ps1` with `-Root`, so a
@@ -987,6 +1067,11 @@ shared client secret
   {term}`host secrets file`; `stack.ps1 secrets copy` moves it between hosts. See
   [Rotate a secret or client secret](../how-to/rotate-a-secret.md).
 
+SNI
+server name indication
+  The host name a client sends at the start of an HTTPS connection, before anything is encrypted. The web host's
+  proxy reads it to choose where to forward the connection ({term}`TLS passthrough`).
+
 stack
   One unit that `stack.ps1` starts, stops and updates: a {term}`compose project` or a launcher script, named by its
   stack key (such as `viking-identity` or `nornir-build`), with its own `Run/<stack>/` folder. See
@@ -996,6 +1081,11 @@ submodule pointer
   The commit of a submodule's repository that the parent repository records. After you commit inside a submodule,
   commit the new pointer in the parent too. `git submodule status` shows `+` where they differ. See
   [Build and test from source](../how-to/build-and-test-from-source.md).
+
+targets file
+  `Run/_host/targets.psd1` on an {term}`operator machine`: one entry per host with its SSH login and folders, which
+  `stack.ps1 -Target <host>` reads to reach that host. See
+  [Set up the operator machine's targets file](../how-to/set-up-the-operator-machines-targets-file.md).
 
 test stack
   The throwaway annotation server, SQL Server (database `AnnotationTest`) and {term}`DevTest Identity` that
@@ -1420,6 +1510,11 @@ cable length
 
   Also called: total neurite length, cable.
 
+compartmental model
+  A simulation of a neuron that cuts its traced tree into short cylinders (compartments), each with its membrane and
+  internal resistance, and computes how voltage spreads between them. It inherits every gap and wrong radius in the
+  tracing. See [Choose cells for a compartmental model](../how-to/choose-cells-for-a-compartmental-model.md).
+
 convergence
   For a pathway from class A to class B, the number of different A cells with a linked synapse onto one B cell.
   {term}`divergence` is the reverse. Both run low where links are missing. See
@@ -1430,6 +1525,11 @@ coverage factor
   the region. Near 1 means the class tiles the retina. See
   [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md).
 
+d_lambda rule
+  A common way to choose how finely {term}`NEURON` divides each section of a model: no piece longer than a tenth of
+  the electrical length constant at 100 Hz, with an odd number of pieces per section. See
+  [Open a cell's skeleton in a neuron simulator](../how-to/open-a-cells-skeleton-in-a-neuron-simulator.md).
+
 divergence
   For a pathway from class A to class B, the number of different B cells one A cell makes a linked synapse onto. The
   reverse of {term}`convergence`.
@@ -1437,6 +1537,23 @@ divergence
 generic label
   A label naming only a broad class (`AC`, `GAC`, `yAC`, `BC`, `CB`, `GC`) that could hide a subclass. Which broad
   labels matter depends on the pathway: an AII cell can hide behind `AC` or `GAC`, not the GABAergic `yAC`.
+
+input resistance
+  How much a cell's voltage changes at one point per unit of current injected there, in MΩ. Thin, distant processes
+  have a higher input resistance than the soma, so the same synapse moves the voltage more there. See
+  [Open a cell's skeleton in a neuron simulator](../how-to/open-a-cells-skeleton-in-a-neuron-simulator.md).
+
+NeuroM
+  A Python library that reads neuron skeletons such as {term}`SWC` files, finds faults that break a simulation (zero
+  radii, zero-length segments, jumps) and measures them. See
+  [Open a cell's skeleton in a neuron simulator](../how-to/open-a-cells-skeleton-in-a-neuron-simulator.md) and the
+  [NeuroM documentation](https://neurom.readthedocs.io/).
+
+NEURON
+  A widely used simulator for {term}`compartmental models <compartmental model>` of neurons
+  ([neuron.yale.edu](https://www.neuron.yale.edu/)), run here from Python; it reads SWC skeletons in micrometres. See
+  [Open a cell's skeleton in a neuron simulator](../how-to/open-a-cells-skeleton-in-a-neuron-simulator.md) and
+  [Place a cell's annotated synapses as inputs in a NEURON model](../how-to/place-a-cells-synapses-as-inputs-in-a-neuron-model.md).
 
 path distance
   The distance from the soma to a point measured along the cell's processes, not in a straight line. See

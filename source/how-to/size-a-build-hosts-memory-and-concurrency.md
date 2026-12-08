@@ -54,7 +54,7 @@ of the host. Use the variables above.
 ## Before you start
 
 - A build host with Docker and the image you will build with, here the published Nornir image `ghcr.io/jamesra/nornir:prod`.
-- A test volume of two to eight sections, copied from your own capture, imported (`TEMImport`) and taken to the
+- A test volume of two to eight sections, copied from your own capture, imported ({term}`TEMImport`) and taken to the
   mosaic (`TEMBuild "$VOL" -stop-after Mosaic`). Use sections with the full tile count of your volume, or the
   numbers will be too low for everything that scales with section size (step 4).
 - The test volume on a local disk of the host (Linux), or on a Docker named volume (Docker Desktop on Windows). Not
@@ -117,9 +117,9 @@ Run each heavy stage at two or three settings, for example `MAX_PYTHON_THREADS` 
 
 | Script | Stage | Run it with |
 |---|---|---|
-| `TEMBuild` | `Assemble` | `-start-at Assemble -stop-after Assemble` |
+| {term}`TEMBuild` | `Assemble` | `-start-at Assemble -stop-after Assemble` |
 | `TEMBuild` | `AssembleTiles` | `-start-at AssembleTiles -stop-after AssembleTiles` |
-| `TEMAlign` | `AlignSections` (brute force) | `-start-at AlignSections -stop-after AlignSections`, after `TEMAlign "$VOL" -stop-after CreateBlobFilter` on the copy you start from |
+| {term}`TEMAlign` | `AlignSections` (brute force) | `-start-at AlignSections -stop-after AlignSections`, after `TEMAlign "$VOL" -stop-after CreateBlobFilter` on the copy you start from |
 | `TEMAlign` | `RefineSectionAlignment#1` (Grid32), `#2` (Grid16) | Run the steps before each one first (`-stop-after SelectBestRegistrationChain`, then `-start-at 'AssembleStosOverlays#2' -stop-after 'AssembleStosOverlays#2'`), then the refine step alone |
 
 Check each log for `Unable to read tile`, `Assemble failed`, `Traceback` and `Cannot allocate memory` before you trust a number: a run

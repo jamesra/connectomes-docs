@@ -75,7 +75,7 @@ check: the service fails later ([Undo a bad run-env or host.env change](undo-a-b
 | `Unexpected arguments for '<stack> <action>': <args>. Nothing was run. ...` | An option `stack.ps1` doesn't have, or a stray word. Only `exec`, `model` and `deploy` take extra arguments. | Drop it; options are `-Name value` ([Stack commands](../reference/stack-commands.md)). |
 | `NORNIR_DOCKER_HOST_STACKS is empty in <path>; list the stacks this host runs (comma separated).` | `all` needs the host's list of stacks. | Set it in `Run/_host/host.env`. |
 | `Unknown target '<name>'. Known: <list>` | Not a key of `Run/_host/targets.psd1` on your machine. | Use one from the list. |
-| `No targets defined. Copy host/example.targets.psd1 to <path>.` | Your machine has no targets file. | Copy it as the message says and fill it in. |
+| `No targets defined. Copy host/example.targets.psd1 to <path>.` | Your machine has no {term}`targets file`. | Copy it as the message says and fill it in. |
 | `viking-iis runs on a Windows IIS host; use -Target iis.` | The IIS stack deploys only on its Windows host. | Add `-Target iis`. |
 
 ## 4. Errors from Docker Compose

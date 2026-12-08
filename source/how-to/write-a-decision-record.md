@@ -41,7 +41,7 @@ You do not need one for a plain bug fix, or for a choice that has only one sensi
 | Viking (`dev`) | `Documentation/source/decisions/` | Yes; also shown on this site under [Viking decision records](../reference/viking/server/decisions/index.md) |
 | Viking (`Net4.8`) | No `decisions/` folder (see below) | Short `D-<Name>` decisions in changelog comments and commit messages |
 | Nornir (`dev`) | `docs/decisions/` | None yet |
-| Sam2Trainer (`master`) | `docs/decisions/`, once it has a Sphinx tree | None yet |
+| {term}`Sam2Trainer` (`master`) | `docs/decisions/`, once it has a Sphinx tree | None yet |
 
 Records stay in their code repository ([What lives where](../reference/what-lives-where.md)). This site pulls
 Viking `dev`'s records at each build.

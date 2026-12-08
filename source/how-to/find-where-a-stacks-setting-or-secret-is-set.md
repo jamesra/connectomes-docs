@@ -34,7 +34,7 @@ prints the other values.
 
 ## Quick check
 
-Often enough, and it runs from your operator machine. Which secret files set a key, without values:
+Often enough, and it runs from your {term}`operator machine`. Which secret files set a key, without values:
 
 ```powershell
 stack.ps1 secrets list <stack> -Target <host>

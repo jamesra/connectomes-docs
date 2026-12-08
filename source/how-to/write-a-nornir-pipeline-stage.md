@@ -203,7 +203,7 @@ nornir-build help AdjustAssembledContrast
 
 ## 5. Run it on test data
 
-A real section catches what a fixture misses: the node names TEMBuild writes, image sizes, and whether a later
+A real section catches what a fixture misses: the node names {term}`TEMBuild` writes, image sizes, and whether a later
 build keeps your output. Work in the [Nornir programmer shell](nornir-programmer-shell.md), where your checkout is
 installed and the test data is mounted read-only. Copy one section each time; never reuse a copy a failed run
 touched.

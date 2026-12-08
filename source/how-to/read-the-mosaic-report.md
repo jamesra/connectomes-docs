@@ -20,12 +20,12 @@ with other settings, or fix it by hand before registering.
 
 A mosaic error becomes a broken membrane or a doubled structure that a tracer can follow into the wrong cell, and a
 pruned tile becomes a hole where a neurite or synapse can no longer be followed. The report is the quickest place to
-catch both, before `TEMAlign` builds on them. Where the report sits in the order of the work is
+catch both, before {term}`TEMAlign` builds on them. Where the report sits in the order of the work is
 [Build a volume](build-a-volume.md), step 3.
 
 ## Open the report
 
-`TEMBuild` writes `MosaicReport.html` in the volume folder, with its thumbnails in `MosaicReport/`. `TEMAlign` writes
+{term}`TEMBuild` writes `MosaicReport.html` in the volume folder, with its thumbnails in `MosaicReport/`. `TEMAlign` writes
 `VolumeReport.html` beside it: the same rows with the registered image of each section added. Open the file from the
 volume share in any browser; the thumbnails and links are relative to the volume folder.
 
@@ -133,7 +133,7 @@ Look at the join in the assembled image. If it is wrong, fix it with a manual of
 | A hole inside the tissue; bars just left of the prune line | Tiles of real tissue scored below the cutoff. | Lower the cutoff for that section: [Change the contrast or prune cutoff](change-contrast-or-prune-cutoff.md). |
 | Blank resin or a fold inside the mosaic; bars far right of the line that are not tissue | Tiles without texture scored above the cutoff. | Raise the cutoff for that section (same page). |
 | The section is much darker, brighter or flatter than its neighbours | Its display range. | Change its contrast (same page). |
-| Blur in part of the section; spikes in the defocus surface | Autofocus missed on those tiles. | Nornir cannot sharpen it. Note it for annotators, or recapture. |
+| Blur in part of the section; spikes in the defocus surface | Autofocus missed on those tiles. | Nornir cannot sharpen it. Note it for annotators, or {term}`recapture`. |
 | Smearing; a high `Max` drift | Tiles taken while the stage moved. | As for blur. |
 | A torn, folded or mostly missing section | Damage in the section itself. | [Handle damaged and missing sections](handle-damaged-and-missing-sections.md). |
 | In `VolumeReport.html`, a registered section shifted or rotated against its neighbours | A wrong section pair. | [Correct a registration in Pyre](correct-a-registration-in-pyre.md). |

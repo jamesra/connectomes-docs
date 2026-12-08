@@ -22,7 +22,7 @@ them means importing again and rebuilding):
   and stores each pixel as a code: its count divided by a step of `-CrushK` times sigma, rounded down. A viewer reads
   back the middle of the step. The rounding adds noise of its own, so the step decides how faint a difference
   between a membrane or a synaptic density and the cytoplasm beside it survives in the stored image. Background:
-  [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md). `TEMImport` takes the same `-CrushK` for
+  [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md). {term}`TEMImport` takes the same `-CrushK` for
   `.idoc` captures; the script below reads only `.mrc` stacks.
 - **`-CropTo`** (MRC stacks only; `TEMImport` has no such option) cuts the same number of pixels off every side of
   each frame. Some cameras write a band at the frame edge that is not tissue. Left in, mosaic registration compares
@@ -33,7 +33,7 @@ A new microscope usually also needs an edited copy of the build scripts ({ref}`t
 ## Before you start
 
 - One `.mrc` stack from the new microscope, of tissue typical of the series, in `CAP`.
-- A shell in the build appliance ([Run the build appliance](run-the-build-appliance.md)) and a scratch folder for a
+- A shell in the {term}`build appliance` ([Run the build appliance](run-the-build-appliance.md)) and a scratch folder for a
   trial volume in `TRIAL`.
 
 ## 1. Measure one stack
@@ -281,7 +281,7 @@ A section whose tiles show no measurable noise (overexposed or blank) is stored 
    ```
 
    To see what the crop gains, import the same stack into a second trial volume without `-CropTo`, build it and
-   compare the scores. Then read the mosaic report ([Read the mosaic report](read-the-mosaic-report.md)).
+   compare the scores. Then read the {term}`mosaic report` ([Read the mosaic report](read-the-mosaic-report.md)).
 
 ## 5. Import the capture
 

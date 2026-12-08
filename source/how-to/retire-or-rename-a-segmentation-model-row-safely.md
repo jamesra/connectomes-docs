@@ -115,7 +115,7 @@ removed name until you next replace it.` A following `model v9 ...` was given a 
    [tell users first](tell-users-before-an-identity-certificate-renewal.md).
 3. **What names the port.** For a `published` row, look for the row's port (from `models.json`) in anything that
    reaches a model by host port instead of by name, for example the gallery converter's
-   `GALLERY_SEGMENTATION_TARGET` (`host:port`; the dev box's `docker/compose.cursor-dev.yaml` in Sam2Trainer defaults
+   `GALLERY_SEGMENTATION_TARGET` (`host:port`; the dev box's `docker/compose.cursor-dev.yaml` in {term}`Sam2Trainer` defaults
    it to `host.docker.internal:40448`). Point it at another model first: once the row is gone that setting fails to
    connect. The port is never given to a later row, so it cannot reach different weights.
 4. **Tell annotators** which service to pick instead, under **Annotation > Select Segmentation Service…**

@@ -137,7 +137,7 @@ From the dev box (`D:\Docker\stack.ps1` by default):
    nvidia-smi                       # nornir:cupy only
    ```
 
-4. Run the lab build: `TEMImport`, `TEMBuild` and `TEMAlign` are on the `PATH`; the order of the work is
+4. Run the lab build: {term}`TEMImport`, {term}`TEMBuild` and {term}`TEMAlign` are on the `PATH`; the order of the work is
    [Build a volume](build-a-volume.md), and the script options are [Run the TEM scripts](run-the-tem-scripts.md).
    The scripts are templates for SerialEM TEM captures; for another capture platform, run an edited copy
    ({ref}`tem-scripts-adapt`).

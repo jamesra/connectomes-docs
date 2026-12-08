@@ -12,7 +12,7 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 1. [Architecture: context and containers](../explanation/architecture/index.md): what runs where.
 2. [Host layout](../reference/host-layout.md): the folders on a host.
 3. [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md): the machine you deploy from, its
-   targets file and your SSH key.
+   {term}`targets file` and your SSH key.
 4. [Check the services each day](../how-to/check-the-services-each-day.md): the daily health check.
 5. [Deploy and update stacks](../how-to/deploy-and-update-stacks.md): roll out a change.
 6. [Add a volume to the services](../how-to/add-a-volume-to-the-services.md): publish a volume. Its database comes

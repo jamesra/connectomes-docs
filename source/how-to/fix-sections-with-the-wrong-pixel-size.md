@@ -16,7 +16,7 @@ sources:
 When the capture recorded the wrong pixel size for some sections, give Nornir's brute-force registration the right
 size in a small file, and register those sections' pairs again.
 
-Brute-force registration (`AlignSections`, step 2 of `TEMAlign`) first resizes one section's image by the ratio of
+Brute-force registration (`AlignSections`, step 2 of {term}`TEMAlign`) first resizes one section's image by the ratio of
 the two sections' pixel sizes, then searches only a narrow band of scales around that ratio (about 0.90 to 1.12).
 A pixel size that is off by more than that puts the true scale outside the search: the pair gets a wrong rotation,
 a flip, or a low weight, and that section and every section placed through it land wrongly in the volume. The
@@ -29,7 +29,7 @@ section of the registration chain. A wrong size there is fixed at import, not wi
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`
+- A shell in the {term}`build appliance` with the volume folder in `VOL`
   ([Run the build appliance](run-the-build-appliance.md), [Build a volume](build-a-volume.md)).
 - The output of the last `TEMAlign` run (its `tee` file), or the volume's `logs` folder
   ([Read a Nornir build log](read-a-nornir-build-log.md)).

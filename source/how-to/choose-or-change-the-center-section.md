@@ -28,7 +28,7 @@ old frame until you rebuild them.
 
 ## What the center is by default
 
-The first `AlignSections` run (step 2 of `TEMAlign`) picks the middle of the sorted list of sections that can be
+The first `AlignSections` run (step 2 of {term}`TEMAlign`) picks the middle of the sorted list of sections that can be
 registered to, the lower one of the two middle sections when the count is even. It saves the choice in the
 {term}`StosMap`, and every later run reuses it; new sections never move it
 ([Add newly captured sections to a volume](add-newly-captured-sections-to-a-volume.md)). See it with:
@@ -59,8 +59,8 @@ Measured on the test volume, center moved from 696 to 695:
 |---|---|
 | Section mosaics (`Stage`, `Prune`, `Translated`, `Grid`) | No. Annotations stay on their tissue. |
 | Brute-force and grid pairs (`StosBrute64`, `Grid32`, `Grid16`) | Only the pairs between the old and the new center, which now point the other way (one new pair, `696-695`, on the test). The rest are reused. |
-| `FinalStosMap`, `SliceToVolume` map | Rebuilt toward the new center. |
-| Slice-to-volume transforms (`SliceToVolume16`, `SliceToVolume1`, `SliceToVolumeLinear1`) | **All**, written under new names (`694-695_...` instead of `694-696_...`); the old center now has one. The same run deletes the old files (`--- Cleaning .../SliceToVolume1/690-694_...` in the log; 24 on the nine-section test, center 694 to 696), so only the backup holds the old frame. |
+| {term}`FinalStosMap`, `SliceToVolume` map | Rebuilt toward the new center. |
+| Slice-to-volume transforms (`SliceToVolume16`, {term}`SliceToVolume1`, {term}`SliceToVolumeLinear1`) | **All**, written under new names (`694-695_...` instead of `694-696_...`); the old center now has one. The same run deletes the old files (`--- Cleaning .../SliceToVolume1/690-694_...` in the log; 24 on the nine-section test, center 694 to 696), so only the backup holds the old frame. |
 | `ChannelToVolume` mosaics and the `Registered` images | All, the new center's too: its `ChannelToVolume` mosaics become copies of its own mosaic ({ref}`details <center-channeltovolume-stays-in-the-other-frame>`). |
 | `SliceToVolume.VikingXML`, `Grid32.VikingXML` | Rewritten. |
 
@@ -69,7 +69,7 @@ refines of the reversed pairs and the slice-to-volume stage for every section.
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`
+- A shell in the {term}`build appliance` with the volume folder in `VOL`
   ([Run the build appliance](run-the-build-appliance.md)), and no other pipeline running on the volume.
 - **On a volume with annotations:** the volume owner's agreement. Read
   [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md), back up

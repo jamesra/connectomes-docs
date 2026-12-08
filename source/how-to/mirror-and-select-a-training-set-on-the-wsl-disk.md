@@ -106,7 +106,7 @@ reviewers can pick the other sets beside it.
 
 ## 3. Mirror a set
 
-In the WSL Ubuntu shell (not in a container), from the Sam2Trainer checkout. The scripts read the NAS sets under
+In the WSL Ubuntu shell (not in a container), from the {term}`Sam2Trainer` checkout. The scripts read the NAS sets under
 `/mnt/y/SAM2TrainingData/<TEM|SEM>/<set>` (the default; `TRAINING_DATA_SRC` overrides it); the Sam2Trainer
 [WSL README](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/scripts/WSL/wsl-training.README) has the
 one-time mount and variables.

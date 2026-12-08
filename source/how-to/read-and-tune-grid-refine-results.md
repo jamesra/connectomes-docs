@@ -32,8 +32,8 @@ Translate's layout and corrects a few pixels, not a misplaced tile.
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
-  `TEMBuild` has run.
+- A shell in the {term}`build appliance` with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
+  {term}`TEMBuild` has run.
 - The section to check in `S` and its folder in `T`:
 
   ```bash

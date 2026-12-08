@@ -23,7 +23,7 @@ Bring images that are not a SerialEM `.idoc` capture into a Nornir {term}`volume
 (`ImportMRC`), Digital Micrograph `.dm4` montage tiles (`ImportDM4`), or one finished image per {term}`section`
 (`ImportImages`), and check each import before you build on it.
 
-`TEMImport` reads only `.idoc` captures ([Run the TEM scripts](run-the-tem-scripts.md)). The importers on this page
+{term}`TEMImport` reads only `.idoc` captures ([Run the TEM scripts](run-the-tem-scripts.md)). The importers on this page
 are run with `nornir-build` directly. Each one decides three things that every later step inherits: the pixel size,
 where each tile starts, and how the grey values are stored. A wrong pixel size makes every length, area and
 synapse-to-synapse distance measured in the volume wrong by the same factor, and a wrong starting place can make the
@@ -32,7 +32,7 @@ new import.
 
 ## Before you start
 
-- A shell in the build appliance ([Run the build appliance](run-the-build-appliance.md), step 3).
+- A shell in the {term}`build appliance` ([Run the build appliance](run-the-build-appliance.md), step 3).
 - The capture on a share the appliance can read, and a folder for the new volume.
 - A backup of the volume if you import into one that already holds sections
   ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md)).
@@ -53,7 +53,7 @@ Each importer reads the section number from the file name. Rename before importi
 
 | Importer | Files | Name | Example |
 |---|---|---|---|
-| `ImportMRC` | One `.mrc` stack per section, anywhere below `$CAPTURE` | Starts with the section number, then an optional version letter | `0005.mrc` or `5.mrc` is section 5; `0347B.mrc` is a recapture of 347 |
+| `ImportMRC` | One `.mrc` stack per section, anywhere below `$CAPTURE` | Starts with the section number, then an optional version letter | `0005.mrc` or `5.mrc` is section 5; `0347B.mrc` is a {term}`recapture` of 347 |
 | `ImportDM4` | One `.dm4` file per tile, anywhere below `$CAPTURE` | `<name>_<tile>_<anything>_<section>.dm4` | `Glumi1_3VBSED_stack_03_slice_0476.dm4` is tile 3 of section 476 |
 | `ImportImages` | One image per section and {term}`channel`, in a subfolder of `$CAPTURE` | `<section>_<channel>[_<filter>[_<downsample>]].png` | `0001_LM.png` is section 1, channel `LM` |
 
@@ -92,7 +92,7 @@ What it does to the images:
   Section 2: rewriting Stage.mosaic because FlipList.txt now lists the section (stage Y not inverted)
   ```
 
-  Everything built on the old stage mosaic is rebuilt by the next `TEMBuild`. Taking the section off the list again
+  Everything built on the old stage mosaic is rebuilt by the next {term}`TEMBuild`. Taking the section off the list again
   gives back its original `Stage.mosaic`, byte for byte. A locked `Stage` is kept, with the warning
   `Could not delete resource with locked flag set: <path>`, but its tiles are still crushed again with the gains of
   the new places unless their filter is locked too; to keep a section as it is, lock both
@@ -239,7 +239,7 @@ To run it again for later sections, keep it as an edited copy of `TEMBuildLegacy
 
 ## 5. Register the sections
 
-MRC volumes register with `TEMAlign` as usual ([Build a volume](build-a-volume.md)). For DM4 and plain-image volumes,
+MRC volumes register with {term}`TEMAlign` as usual ([Build a volume](build-a-volume.md)). For DM4 and plain-image volumes,
 copy `TEMAlign` and change `-Channels` on `CreateBlobFilter` and `AlignSections` (it selects channel `TEM`), and the
 filter names to yours ({ref}`tem-scripts-adapt`); the chain below shows the stages with their options. For plain
 images, first build the smaller {term}`pyramid levels <pyramid level>` the registration needs, then register:

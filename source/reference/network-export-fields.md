@@ -17,7 +17,7 @@ sources:
 
 # Network export fields
 
-Every field of the Network export (cells and the connections between them, as JSON, GraphML, TLP or DOT), its
+Every field of the Network export (cells and the connections between them, as JSON, GraphML, {term}`TLP` or DOT), its
 units, and how to read it with Python's standard library.
 
 The Network export turns each cell into a node and groups the {term}`structure link`s between two cells into edges.

@@ -47,7 +47,7 @@ option and action: [stack.ps1 commands](../reference/stack-commands.md). First-t
 
 ## Use published images instead of building
 
-Only the segmentation server and the Nornir images are published on GHCR. The Identity, annotation, corrections
+Only the segmentation server and the Nornir images are published on {term}`GHCR`. The Identity, annotation, corrections
 and certificate images are not: those stacks are built on the host from its checkout, whatever `-Images` says.
 
 For the segmentation stack, set `VIKING_SEGMENTATION_IMAGE` in its run env to a `ghcr.io/...` tag

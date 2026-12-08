@@ -16,7 +16,7 @@ the chain when it is split.
 
 Nornir places each section by composing the registrations along the chain from it to the center section
 ([How StosMaps pick the pairs](../explanation/how-stosmaps-pick-the-pairs-each-vikingxml-lists.md)). If one pair is
-missing from `FinalStosMap`, the chain splits in two. `SliceToVolume` (and so `TEMAlign`) then stops before writing
+missing from {term}`FinalStosMap`, the chain splits in two. `SliceToVolume` (and so {term}`TEMAlign`) then stops before writing
 anything and names the split (step 4). A volume built with Nornir 1.7.35 or earlier can still hold a split: the far
 part is placed relative to its own first section (a second root), and that section gets no transform at all. Every
 pair still looks registered to its neighbour, but the far part of the volume is out of register with the near part.
@@ -32,7 +32,7 @@ step 1 finds such a volume.
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
+- A shell in the {term}`build appliance` with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
 - No other pipeline running on the volume.
 - On an annotated volume, read [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md)
   first, and back up the block's `VolumeData.xml` ([Edit a StosMap](edit-a-stosmap.md), Before you start).

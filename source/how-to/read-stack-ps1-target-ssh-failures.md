@@ -12,7 +12,7 @@ sources:
 Go from the message a forwarded `stack.ps1 ... -Target <host>` printed to the step that failed, its cause and its
 fix.
 
-A forwarded command runs on your operator machine, logs in to each host with the `Ssh` and `SshOptions` of its entry
+A forwarded command runs on your {term}`operator machine`, logs in to each host with the `Ssh` and `SshOptions` of its entry
 in `targets.psd1`, and runs `<Root>/stack.ps1` there
 ([Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md)). None of the failures
 on this page changed a stack on the host: SSH, `pwsh` or `-Sync` stopped before `stack.ps1` started there. A

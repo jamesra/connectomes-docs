@@ -112,7 +112,7 @@ and `eclipse-mosquitto:2` for the build dashboard's broker): fine until an advis
 
 ## 4. Compare with the pinned release
 
-When a release was pinned, the record is `images.psd1` on the operator machine that pinned it: `Update-ImageLock.ps1`
+When a release was pinned, the record is `images.psd1` on the {term}`operator machine` that pinned it: `Update-ImageLock.ps1`
 writes it next to itself in that machine's connectomes-deploy checkout (`release\images.psd1`); it is not in the
 repository. On that machine, this only reads:
 
@@ -136,7 +136,7 @@ no longer carries any tag.
 | `<none>` in `docker image ls` (web host and compute host) | Same as above, on Docker's classic image store: the old image stays, untagged, while a container uses it. | As above. `docker image prune` leaves it alone until the container is removed. |
 | `No such image` from `docker image inspect <image ID>` (dev box) | The dev box uses the containerd image store, where the untagged image record can be deleted while the container still runs from its files. | The container cannot be recreated from that build: any restart through compose or a deploy script takes the current tag. You can't roll back to it; read its labels from the container (step 2). |
 | `rev=` empty | Built outside `stack.ps1`: `Deploy-AnnotationGrpc.ps1` on the dev box, older compose deploys, the legacy segmentation deploy. On 2026-12-06 no Viking or segmentation image on the dev box had a revision. | You can't name the commit. Use the creation date (step 2), and say so when you report which code ran. |
-| `rev=<commit>-dirty` | Built from a checkout with uncommitted changes. | Nobody can rebuild that exact code. GHCR refuses to publish it. |
+| `rev=<commit>-dirty` | Built from a checkout with uncommitted changes. | Nobody can rebuild that exact code. {term}`GHCR` refuses to publish it. |
 | `rev=unknown` | A Nornir image built without git information (the programmer shell's image). | Not a server image; ignore it for services. |
 | `org.opencontainers.image.version` `24.04` or `22.04` | The Ubuntu base image's version, inherited. The Viking images don't set their own. | Never read it as the service's version. |
 | `RepoDigests` lists the image's own ID | Built on this host, never pulled. | Step 3 does not apply. |

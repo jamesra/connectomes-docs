@@ -8,14 +8,14 @@ sources:
 
 # Rehearse an operator machine's first deploy against one host
 
-Before the first `up` from a new operator machine, run every read-only check against one host, so you know which
+Before the first `up` from a new {term}`operator machine`, run every read-only check against one host, so you know which
 login, folder, settings and images that `up` will use.
 
 `stack.ps1` has no dry run: it refuses `-WhatIf` and `-Confirm` before anything runs. The steps below use the
 commands that only read.
 
 Before you start: the machine is set up ([Set up a new operator machine](set-up-a-new-operator-machine.md)), its
-targets file is filled in ([Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md)),
+{term}`targets file` is filled in ([Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md)),
 and your key is on the host ([Add or remove an operator's SSH key on every host](add-or-remove-an-operators-ssh-key-on-every-host.md)).
 
 Placeholders: `<host>` is the target key (choose a host whose stack can take a short restart, not the IIS host), and

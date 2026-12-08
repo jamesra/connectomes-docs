@@ -28,7 +28,7 @@ Placeholders: `<host>` is a target key in `targets.psd1` (for example `web`), `<
 | A connectomes-deploy checkout | A copy of any host's `Run/_host/secrets/secrets.env` values or `Run/<stack>/secrets/` |
 | `<root>/Run/_host/targets.psd1` (names and paths, no secrets) | The certificate's private key (`<root>/Certs/` stays empty) |
 | Your own SSH private key, with a passphrase | Someone else's key, or a key without a passphrase |
-| Optional: Viking, Nornir and Sam2Trainer checkouts you change code in | Host archives, database backups, Identity's data-protection keys |
+| Optional: Viking, Nornir and {term}`Sam2Trainer` checkouts you change code in | Host archives, database backups, Identity's data-protection keys |
 | Optional: a GitHub token, only if this machine publishes images | A host's GitHub token |
 
 If the machine is lost, delete its key's line from the deploy account's `~/.ssh/authorized_keys` on every Linux host,
@@ -80,7 +80,7 @@ pwsh ~/src/connectomes-deploy/Initialize-DockerHost.ps1 -Role operator -Root ~/d
 `-Role operator` writes `NORNIR_DOCKER_HOST_STACKS=none` into `<root>/Run/_host/host.env`, so this machine runs no
 stack, and copies the targets template. It prints `copied ... targets.psd1 (edit it)`, the files it made, and
 `Next:` with the two steps below, then runs `doctor`, which on this machine checks only `ssh`, `scp`, `git`,
-PowerShell 7 and that the targets file has entries (the template's count; step 4 replaces them).
+PowerShell 7 and that the {term}`targets file` has entries (the template's count; step 4 replaces them).
 
 A `stack.ps1 all ...` command that forgets `-Target` runs nothing here. A single-stack command without `-Target`
 still tries to run on this machine, and fails only because Docker or the stack's checkout is missing; check every

@@ -22,8 +22,8 @@ sources:
 The small `nornir-build` commands that list, report on or repair a volume's metadata, what each one changes, and
 a tested example of each.
 
-They are not part of `TEMBuild` or `TEMAlign`. None of them changes a tile, a mosaic or an assembled image. Run them
-in the build appliance with the volume folder in `VOL`, as in [Build a volume](../how-to/build-a-volume.md), and
+They are not part of {term}`TEMBuild` or {term}`TEMAlign`. None of them changes a tile, a mosaic or an assembled image. Run them
+in the {term}`build appliance` with the volume folder in `VOL`, as in [Build a volume](../how-to/build-a-volume.md), and
 with no other pipeline running on the volume. `nornir-build help <Command>` prints a command's options and what it
 does.
 
@@ -183,7 +183,7 @@ the maps:
 ## RecoverNotes
 
 The `*_Notes.txt` file SerialEM's operator writes next to each capture (knife marks, drift, beam settings) is
-copied into the section at import. It goes into the {term}`VikingXML` and the mosaic report. `RecoverNotes` copies a
+copied into the section at import. It goes into the {term}`VikingXML` and the {term}`mosaic report`. `RecoverNotes` copies a
 note that changed after import:
 
 ```bash

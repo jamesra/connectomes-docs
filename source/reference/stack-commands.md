@@ -34,7 +34,7 @@ stack.ps1 [<stack>|all|<tool>] [<action>] [-Target <name>|all] [-Sync] [-Images 
   argument with `Unexpected arguments for '<stack> <action>': ... Nothing was run.` `-WhatIf` and `-Confirm` are
   refused with "stack.ps1 has no -WhatIf: nothing was run." before `-Sync` or any remote work.
 - `all` means the stacks in this host's `NORNIR_DOCKER_HOST_STACKS`, in that order (`down` runs in reverse). It stops
-  at the first failure, except for `status`. On an operator machine (`NORNIR_DOCKER_HOST_STACKS=none`), `all` without
+  at the first failure, except for `status`. On an {term}`operator machine` (`NORNIR_DOCKER_HOST_STACKS=none`), `all` without
   `-Target` runs nothing.
 - On Ubuntu, after `Initialize-DockerHost.ps1 -SetUserEnv` and a new login, `stack` is an alias for
   `pwsh <root>/stack.ps1`.
@@ -46,16 +46,16 @@ stacks of every loaded registry; the `ThisHost` column marks those in `NORNIR_DO
 
 | Stack | Engine | Usual host | What it is | Registry |
 |---|---|---|---|---|
-| `nornir-build` | script | compute | Build appliance container (`nornir:cupy` or `nornir:prod`) with its own NAS mounts. [Run the build appliance](../how-to/run-the-build-appliance.md) | connectomes-deploy |
+| `nornir-build` | script | compute | {term}`Build appliance <build appliance>` container (`nornir:cupy` or `nornir:prod`) with its own NAS mounts. [Run the build appliance](../how-to/run-the-build-appliance.md) | connectomes-deploy |
 | `nornir-dashboard` | script | compute, dev box | Mosquitto broker and build dashboard. [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md) | connectomes-deploy |
-| `viking-proxy` | compose | web | nginx: TLS passthrough by name on 443; ACME HTTP-01 and https redirect on 80 | Viking |
+| `viking-proxy` | compose | web | nginx: TLS passthrough by name on 443; {term}`ACME` HTTP-01 and https redirect on 80 | Viking |
 | `viking-certs` | compose | web | The one certificate renewer (`letsencrypt`, `acme-eab`; idle in `manual`) | Viking |
 | `viking-identity` | compose | web | Duende IdentityServer: sign-in, WebApi, management site | Viking |
 | `viking-annotation` | compose | web | gRPC annotation service | Viking |
 | `viking-corrections` | compose | web | gRPC section-correction service | Viking |
 | `viking-docs` | compose | web | Documentation site on the bare domain (nginx on 8450, passed through by `viking-proxy`) | Viking |
 | `viking-iis` | iis | iis | Legacy IIS sites behind `websvc.<domain>` | Viking |
-| `viking-segmentation` | compose | compute | SAM2 segmentation servers (GPU): the default model plus one per row of `Run/viking-segmentation/models.json` | Sam2Trainer |
+| `viking-segmentation` | compose | compute | SAM2 segmentation servers (GPU): the default model plus one per row of `Run/viking-segmentation/models.json` | {term}`Sam2Trainer` |
 | `nornir-dev` | script | dev box | Nornir programmer shell. [Start the Nornir programmer shell](../how-to/nornir-programmer-shell.md) | Nornir |
 | `nornir-cursor-worker` | script | dev box | Cursor self-hosted agent worker. [Run the Cursor worker](../how-to/run-the-cursor-worker.md) | Nornir |
 | `review-kit` | compose | dev box | Internal review service (LAN only) | agent-hub |
@@ -126,7 +126,7 @@ it first ([Redact stack output before you share it](../how-to/find-where-a-stack
 |---|---|
 | `list` | Registered stacks, engines, and which ones this host runs. |
 | `targets` | The targets in `Run/_host/targets.psd1`. |
-| `doctor` | Checks the layout folders, `host.env`, Docker and compose v2, each host stack's settings and `compose config`, launchers, the Viking checkout's branch, GPU runtime (GPU stacks), the certificate and its names, DNS for every `VIKING_HOSTNAME_*`, the proxy's upstreams, sshd (Linux). Exit code 1 when any line is `[FAIL]`. On an operator machine (`NORNIR_DOCKER_HOST_STACKS=none`) it checks only `ssh`, `scp`, `git`, PowerShell 7 and the targets file. |
+| `doctor` | Checks the layout folders, `host.env`, Docker and compose v2, each host stack's settings and `compose config`, launchers, the Viking checkout's branch, GPU runtime (GPU stacks), the certificate and its names, DNS for every `VIKING_HOSTNAME_*`, the proxy's upstreams, sshd (Linux). Exit code 1 when any line is `[FAIL]`. On an operator machine (`NORNIR_DOCKER_HOST_STACKS=none`) it checks only `ssh`, `scp`, `git`, PowerShell 7 and the {term}`targets file`. |
 | `secrets new <stack> [KEY ...]` | Gives a random value to the stack's required `*_SECRET`, `*_TOKEN` and `*_PASSWORD` keys that are empty, to keys still holding `REPLACE_WITH_GENERATED...`, and to any key named. Shared client secrets (`VIKING_<CLIENT>_CLIENT_SECRET`) go to `Run/_host/secrets/secrets.env`, the rest to the stack's `secrets/secrets.env` or where the placeholder is. Keeps keys that have a value; never generates SQL passwords or connection strings. Details: [Accounts and tokens](../how-to/accounts-and-tokens.md). |
 | `secrets copy <KEY> -From <target> -To <target>` | Copies one shared client secret (`VIKING_<CLIENT>_CLIENT_SECRET`) from one host's `Run/_host/secrets/secrets.env` to another's over SSH, without printing it; `local` is this machine. Refuses any other key. |
 | `secrets list [<stack>]` | Key names and their state (`set`, `empty`, `placeholder`), never values: the keys in `Run/_host/secrets/secrets.env`, in the stack's `secrets/secrets.env`, and the secret-looking keys of its run env (the same names `config -Render` masks, above). A secret the stack's registry entry requires or generates that no file sets is listed as `missing`, `(required, in no file)`. Without a stack: the host file and every stack in `NORNIR_DOCKER_HOST_STACKS`. |
@@ -148,7 +148,7 @@ it first ([Redact stack output before you share it](../how-to/find-where-a-stack
 | `-Target <name>`, `-Target a,b`, `-Target all` | Run the same arguments on each target over SSH (`pwsh <Root>/stack.ps1 ...`; arguments after `--` reach the remote command unchanged). The target uses its own layout and files; nothing from this machine's `Run/` is sent. `shell`, `exec` and `logs -Follow` get a TTY. `tunnel` and `certs push` run here instead. |
 | `-Sync` | With `-Target`: for each checkout in the target's `Repos`, stop unless the local branch is pushed (HEAD equals its upstream) and warn about uncommitted changes; then `git pull --ff-only` and `git submodule update --recursive` on the target. Submodules not yet initialized there are not added. |
 | `-Images build` | Default: the target builds its images. |
-| `-Images ghcr` | Before `up`, `restart` or `rebuild`, run `pull` on the target (it must be logged in to GHCR). Use `up`, not `rebuild`, since `rebuild` builds again. With `all`, the target's `Stacks` list in `targets.psd1` says what to pull; an empty list warns `-Images ghcr: target '<key>' has no Stacks in targets.psd1, so no images are pulled or sent there.` (the same for `load`). |
+| `-Images ghcr` | Before `up`, `restart` or `rebuild`, run `pull` on the target (it must be logged in to {term}`GHCR`). Use `up`, not `rebuild`, since `rebuild` builds again. With `all`, the target's `Stacks` list in `targets.psd1` says what to pull; an empty list warns `-Images ghcr: target '<key>' has no Stacks in targets.psd1, so no images are pulled or sent there.` (the same for `load`). |
 | `-Images load` | `docker save` each image here and `docker load` it on the target, for hosts that cannot reach the registry. Images missing here are skipped with a warning. |
 | `-Profile` | Extra compose profiles. |
 | `-Service` | For `exec`, `shell`, `logs`, `env`; with `up`, `restart`, `rebuild`: that service only. |

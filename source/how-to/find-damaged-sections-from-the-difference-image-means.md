@@ -15,7 +15,7 @@ sources:
 
 Rank every section pair of a volume by how much its two images differ, to find torn, folded or stained
 {term}`section`s before you decide which to make {term}`leaf sections <leaf section>`. The script only reads the
-images `TEMAlign` already wrote.
+images {term}`TEMAlign` already wrote.
 
 For each pair, `TEMAlign` writes a difference image (`diff_<mapped>-<control>_....png`): the control section minus
 the mapped section as the registration places it, dark where the two agree and bright where they differ. A damaged
@@ -27,7 +27,7 @@ the badly damaged ones early lets you make them leaf sections, so no other secti
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`
+- A shell in the {term}`build appliance` with the volume folder in `VOL`
   ([Run the build appliance](run-the-build-appliance.md)):
 
   ```bash

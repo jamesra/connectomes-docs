@@ -25,9 +25,9 @@ pairs of one build, [Find bad section pairs](find-bad-section-pairs.md).
 
 ## Before you start
 
-- A shell in the build appliance ([Build a volume](build-a-volume.md)) that sees both volume folders, here in `A` (the
+- A shell in the {term}`build appliance` ([Build a volume](build-a-volume.md)) that sees both volume folders, here in `A` (the
   build in use) and `B` (the new build). Use copies, or volumes no pipeline is running on; the script only reads.
-- `TEMAlign` has run to the end in both. It writes each section's mosaic, placed in the volume through its
+- {term}`TEMAlign` has run to the end in both. It writes each section's mosaic, placed in the volume through its
   {term}`slice-to-volume transform`, to `$VOL/Registered` at {term}`downsample` 32, cropped to the volume's bounds.
   At 32 a pixel of RC1 is about 70 nm: the script finds a move of one pixel, so 32 full-resolution pixels.
   For finer moves, export both builds at 16 or 8 first

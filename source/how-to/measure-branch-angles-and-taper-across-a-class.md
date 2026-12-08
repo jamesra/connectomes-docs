@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "connectomes-docs:media/scripts/synapse_density.py (load_skeleton: the largest linked piece as segments in µm, radius from volume_radius_px)"
+  - "connectomes-docs:media/scripts/synapse_density.py (load_skeleton: the largest linked piece as segments in µm, radius from volume_radius_px; z, type_code and off_edge per location)"
   - "connectomes-docs:media/scripts/cable_distance.py (walk_from_soma: root at the widest location, BranchPoint needs two branches of MIN_BRANCH_UM = 2 µm, none inside the root's radius)"
   - "connectomes-docs:media/scripts/cell_skeleton.py (volume_radius_px: circle radius from VolumeShape's rim, outline radius sqrt(area / pi); build_tree rooted at the widest location)"
   - "connectomes-docs:media/scripts/edge_effects.py (volume_edge: convex hull of every OffEdge location; distance_inside)"
@@ -145,7 +145,6 @@ Step 6 measures the limits from the data:
        if not skel.edges:
            return pd.DataFrame(), {}
        nodes = walk_from_soma(skel, MIN_BRANCH_UM)
-       locs = {r["ID"]: r for r in get_all(f"Structures({cell})/Locations", {"$select": "ID,Z,TypeCode,OffEdge"})}
        pos, rad, near = {}, {}, {}
        for (c, p), a, b, ra, rb in zip(skel.edges, skel.a, skel.b, skel.radius_a, skel.radius_b):
            pos[c], pos[p], rad[c], rad[p] = a, b, ra, rb
@@ -181,11 +180,11 @@ Step 6 measures the limits from the data:
            xy_px = np.array([pos[i][:2] for i in used]) * 1000 / sx
            rows.append({"Cell": cell, "Fork": fork, "Daughters": len(daughters), "SomaRoot": soma,
                         "x": pos[fork][0], "y": pos[fork][1], "z": pos[fork][2],
-                        "ForkShape": SHAPES.get(locs[fork]["TypeCode"], "other"),
+                        "ForkShape": SHAPES.get(skel.type_code[fork], "other"),
                         "NearSoma": soma and any(np.linalg.norm(pos[i] - pos[root]) < 1.5 * rad[root] for i in used),
-                        "AtEdge": any(locs[i]["OffEdge"] or min(locs[i]["Z"] - first, last - locs[i]["Z"]) <= 1 for i in used)
+                        "AtEdge": any(skel.off_edge[i] or min(skel.z[i] - first, last - skel.z[i]) <= 1 for i in used)
                                   or distance_inside(xy_px, edge).min() * sx / 1000 < REACH_UM})
-           paths[(cell, fork)] = {name: [(i, at, pos[i], 2 * rad[i], SHAPES.get(locs[i]["TypeCode"], "other"))
+           paths[(cell, fork)] = {name: [(i, at, pos[i], 2 * rad[i], SHAPES.get(skel.type_code[i], "other"))
                                          for i, at in b] for name, b in branches.items()}
        return pd.DataFrame(rows), paths
 
@@ -418,7 +417,7 @@ Most rod bipolar cells in RC1 are traced without their soma, so fewer than half 
 
 ## Use it
 
-- **Compartmental models:** take the per-fork table into the choice of cells
+- **{term}`Compartmental models <compartmental model>`:** take the per-fork table into the choice of cells
   ([Choose cells for a compartmental model](choose-cells-for-a-compartmental-model.md)); if `Rall` sits well above
   1, model the tree as drawn, not as an equivalent cylinder.
 - **Compare two classes:** use each cell's median angle or `Rall` as the sample, as in

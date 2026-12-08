@@ -28,7 +28,7 @@ images, so check it before tracing through it.
 | | `-NumAdjacentSections 2` | [Make the section a {term}`leaf section`](handle-damaged-and-missing-sections.md) |
 |---|---|---|
 | Who decides which pairs skip a section | Nornir, by a correlation score, for every section | You, for the sections you name |
-| Lasts through later runs | **No.** A plain `TEMAlign` goes back to one neighbour (tested: `Removing 698 -> 696: No longer considered a valid control section.`). Run it this way every time. | Yes. |
+| Lasts through later runs | **No.** A plain {term}`TEMAlign` goes back to one neighbour (tested: `Removing 698 -> 696: No longer considered a valid control section.`). Run it this way every time. | Yes. |
 | Brute-force work | About twice the pairs | Only the new pairs |
 | Use when | Damage you have not yet found section by section; or to compare the two choices | You know which sections are bad |
 
@@ -38,7 +38,7 @@ because the test copy of 694 nearly matched 696. On a real volume, check every s
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`
+- A shell in the {term}`build appliance` with the volume folder in `VOL`
   ([Run the build appliance](run-the-build-appliance.md)), and no other pipeline running on the volume.
 - On a volume with annotations: read [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md),
   back up ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md)) and lock the mosaics of

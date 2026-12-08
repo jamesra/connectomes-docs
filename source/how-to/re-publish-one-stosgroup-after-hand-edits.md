@@ -20,8 +20,8 @@ Viking reads a {term}`StosGroup` only from the group's zip and the {term}`Viking
 edited in the group folder, saved over in Pyre or copied in from elsewhere does not reach annotators until those two
 files are written again. `CreateVikingXML` alone does that in seconds; it registers nothing.
 
-What it does not do: derive anything from your edit. A `Grid32` edit does not change `Grid16` or `SliceToVolume1`,
-and a `SliceToVolume1` edit does not change `SliceToVolumeLinear1`. `TEMAlign "$VOL" -start-at SliceToVolume`
+What it does not do: derive anything from your edit. A `Grid32` edit does not change `Grid16` or {term}`SliceToVolume1`,
+and a `SliceToVolume1` edit does not change {term}`SliceToVolumeLinear1`. `TEMAlign "$VOL" -start-at SliceToVolume`
 does: it notices a `.stos` edited in place and rebuilds what is made from it, `SliceToVolume1` from an
 edited `Grid16` pair and `SliceToVolumeLinear1` from an edited `SliceToVolume1` pair, keeping your edit and any
 locked output. It logs `LinearBlendStosGroup: input .stos changed since it was written, outputs built from it will be
@@ -34,7 +34,7 @@ after it
 
 ## Before you start
 
-- You are in the build appliance shell ([Run the build appliance](run-the-build-appliance.md)).
+- You are in the {term}`build appliance` shell ([Run the build appliance](run-the-build-appliance.md)).
 - `VOL` is the volume folder, and you know which group you edited:
 
   ```bash
@@ -52,7 +52,7 @@ after it
 
 Every group must be written with the same `-OutputFile`, all the groups that file lists, in the same order, and the
 same {term}`StosMap`. `CreateVikingXML` writes only the groups you pass: leave one out and it is gone from the
-VikingXML. For the files `TEMAlign` writes:
+VikingXML. For the files {term}`TEMAlign` writes:
 
 | Group | Command |
 |---|---|

@@ -29,7 +29,7 @@ under existing annotations. A copy that keeps the times is reused as it is.
 
 ## Before you start
 
-- No pipeline is running on the volume (`tmux ls` in the build appliance; the
+- No pipeline is running on the volume (`tmux ls` in the {term}`build appliance`; the
   [dashboard](watch-builds-on-the-dashboard.md)). Nornir rewrites {term}`VolumeData.xml` files and `VolumeData.db`
   while it runs; a copy taken then mixes old and new.
 - Room for the whole volume at the destination ([disk space for a
@@ -108,7 +108,7 @@ are not affected. This is one line per volume (the other folders are logged at d
     -StosGroup SliceToVolumeLinear1 -StosMap SliceToVolume -Host https://<new address>/MyVolume
   ```
 
-  A later `TEMAlign` (which runs `CreateVikingXML` without `-Host`) keeps that address.
+  A later {term}`TEMAlign` (which runs `CreateVikingXML` without `-Host`) keeps that address.
 
 - The annotation services name the volume's address too: [Add a volume to the services](add-a-volume-to-the-services.md).
 - The build appliance and any scheduled builds name the volume path: change them to `$DEST`.
@@ -118,7 +118,7 @@ Keep the old copy until the new one has been built once and opens in Viking; the
 ## What happened on the tutorial volume
 
 Copies of the volume the Nornir tutorial builds (RC2 test data: two sections, one pair) were built with
-`TEMBuild` and `TEMAlign`:
+{term}`TEMBuild` and `TEMAlign`:
 
 | Copy | What the next build redid |
 |---|---|

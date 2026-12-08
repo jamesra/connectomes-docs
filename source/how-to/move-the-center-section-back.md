@@ -29,8 +29,8 @@ Measured on a nine-section test volume, center moved from 694 to 696 and back to
 |---|---|
 | Brute-force and grid pairs toward 694 (`StosBrute64`, `Grid32`, `Grid16`) | **Reused**: `0 pair(s) to register`, every file unchanged. |
 | The pairs registered toward 696 (`694-695`, `695-696` in each pair group) | **Stale**: left in the folders, not in the chain. |
-| `FinalStosMap` | The same rows as before the first move. The row that registered 694 to 695 is removed by itself (`Removed 1 FinalStosMap row(s) ...: 694 -> 695`). |
-| Slice-to-volume transforms of the 694 frame (`<section>-694_...` in `SliceToVolume16`, `SliceToVolume1`, `SliceToVolumeLinear1`) | **Rewritten, identical**: the first move deleted them; the same bytes as before the first move. |
+| {term}`FinalStosMap` | The same rows as before the first move. The row that registered 694 to 695 is removed by itself (`Removed 1 FinalStosMap row(s) ...: 694 -> 695`). |
+| Slice-to-volume transforms of the 694 frame (`<section>-694_...` in `SliceToVolume16`, {term}`SliceToVolume1`, {term}`SliceToVolumeLinear1`) | **Rewritten, identical**: the first move deleted them; the same bytes as before the first move. |
 | Slice-to-volume transforms of the 696 frame (`<section>-696_...`) | **Deleted** by the same run. |
 | `Registered` images, `ChannelToVolume` mosaics | Rebuilt as before the first move: every section's `ChannelToVolume` mosaic came back byte for byte (four-section test). |
 | `SliceToVolume.VikingXML` | Rewritten for 694. |
@@ -40,7 +40,7 @@ Measured on a nine-section test volume, center moved from 694 to 696 and back to
 ### The center's own volume images
 
 The run that moves the center also rebuilds the new center's `ChannelToVolume` mosaics as copies of its own mosaic,
-so its image in `Registered/` and its column in the volume report are in the new frame like every other section's
+so its image in `Registered/` and its column in the {term}`volume report` are in the new frame like every other section's
 (tested: center 695 moved to 694, and moved back).
 
 If the center's `ChannelToVolume` mosaic, `Registered` image or report column is still in the other frame, one plain
@@ -53,7 +53,7 @@ own mosaic.
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`
+- A shell in the {term}`build appliance` with the volume folder in `VOL`
   ([Run the build appliance](run-the-build-appliance.md)), and no other pipeline running on the volume.
 - The old center's number. If you didn't note it, it is in the `center-before.txt` you saved in step 1 of
   [Choose or change the center section](choose-or-change-the-center-section.md), or in the backup.
@@ -111,7 +111,7 @@ It prints nothing when every section is placed exactly as before the first move.
 section's chain changed in between (a pair re-registered, a hand fix, a new {term}`leaf section`): treat those sections
 as moved.
 
-A later plain `TEMAlign` registers nothing and changes no `.stos` (tested).
+A later plain {term}`TEMAlign` registers nothing and changes no `.stos` (tested).
 
 ## 5. Bring the annotations' derived data back
 

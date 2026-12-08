@@ -335,7 +335,7 @@ with pandas, counted its synapses per partner from the OData links, and drew its
 
 ## Where next
 
-- [Export annotations](../how-to/export-annotations.md): the other export formats (TLP, DOT) and the OData tables.
+- [Export annotations](../how-to/export-annotations.md): the other export formats ({term}`TLP`, DOT) and the OData tables.
 - [Structure types and links](../reference/structure-types-and-links.md): how synapses and links are stored.
 - [Glossary](../reference/glossary.md): the terms used on this page.
 - [Webvision](https://www.webvision.pitt.edu/): the retina's cell classes and circuits.

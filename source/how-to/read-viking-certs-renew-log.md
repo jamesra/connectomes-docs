@@ -150,7 +150,7 @@ newest run first:
 grep -n ':ERROR:' <root>/Logs/viking-certs/letsencrypt.log
 ```
 
-Copy the error lines into a ticket, not the whole file: it also names the ACME account.
+Copy the error lines into a ticket, not the whole file: it also names the {term}`ACME` account.
 
 | Lines | Cause | Fix |
 |---|---|---|

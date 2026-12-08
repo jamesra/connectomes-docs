@@ -33,7 +33,7 @@ matched to the tissue of the section next to it.
 **`SliceToVolume` is a star.** The `SliceToVolume` step reads `FinalStosMap`, walks each chain to the center, and
 composes the transforms along the way into one {term}`slice-to-volume transform` per section. It then deletes the
 `SliceToVolume` map and writes it again from that walk: every section is listed with the center as its control. The
-groups `SliceToVolume1` and `SliceToVolumeLinear1` hold those transforms, so they have one transform per section
+groups {term}`SliceToVolume1` and {term}`SliceToVolumeLinear1` hold those transforms, so they have one transform per section
 onto the center and nothing else.
 
 Nornir's own code, given the chain of a test build (sections 690 to 697, center 693, section 692 never captured),
@@ -65,11 +65,11 @@ Viking draws it as it is.
 
 ## Which map goes with which group
 
-`TEMAlign` publishes each group with the map of the same shape:
+{term}`TEMAlign` publishes each group with the map of the same shape:
 
 | VikingXML | Groups | StosMap | Each listed pair |
 |---|---|---|---|
-| `Mosaic.VikingXML` (`TEMBuild`) | none | none | none: every section unregistered |
+| `Mosaic.VikingXML` ({term}`TEMBuild`) | none | none | none: every section unregistered |
 | `Grid32.VikingXML` | `Grid32` | `FinalStosMap` | a section and its neighbour |
 | `SliceToVolume.VikingXML` | `SliceToVolume1`, `SliceToVolumeLinear1` | `SliceToVolume` | a section and the center |
 

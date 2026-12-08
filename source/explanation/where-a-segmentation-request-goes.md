@@ -53,7 +53,7 @@ flowchart TB
    the last-used service.
 3. **DNS** turns the endpoint's name into the proxy's public address.
 4. **The proxy routes by name.** `viking-proxy` does not decrypt the connection ({term}`TLS passthrough`). It reads
-   the name the client put in the TLS hello (SNI) and looks it up in its map: the fixed service names, then every
+   the name the client put in the TLS hello ({term}`SNI`) and looks it up in its map: the fixed service names, then every
    line of `models.d/*.map`, then `default`. A model name with no line goes to the default upstream, which is the IIS
    host unless `VIKING_UPSTREAM_DEFAULT` says otherwise.
 5. **The proxy connects to the upstream** the line names: `segmentation-<prefix>:443` on the backend network,

@@ -14,7 +14,7 @@ sources:
 
 # Edit a StosMap
 
-Add or remove a pair of sections in a {term}`StosMap` by hand, and know which later `TEMAlign` runs keep the edit.
+Add or remove a pair of sections in a {term}`StosMap` by hand, and know which later {term}`TEMAlign` runs keep the edit.
 
 Every section is placed in the volume through the chain of pairs between it and the {term}`center section`. The
 StosMap is that chain: each row names a control section and the sections registered to it. Changing a row changes
@@ -28,7 +28,7 @@ it on every run. A hand edit is for a one-off change, and the next full `TEMAlig
 
 ## Before you start
 
-- A shell in the build appliance with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
+- A shell in the {term}`build appliance` with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
 - No other pipeline running on the volume.
 - A copy of the block's `VolumeData.xml` (`$VOL/TEM/VolumeData.xml`) outside the volume folder. It holds the maps;
   putting it back undoes an edit.
@@ -40,7 +40,7 @@ it on every run. A hand edit is for a one-off change, and the next full `TEMAlig
 | Map | Written by | Read by |
 |---|---|---|
 | `PotentialRegistrationChain` | `AlignSections`, from the section list, on every run | `AssembleStosOverlays` and `SelectBestRegistrationChain` for the brute-force pairs |
-| `FinalStosMap` | `SelectBestRegistrationChain`: for each section, the candidate pair with the best contrasted, masked correlation | the refines (`RefineSectionAlignment`), `SliceToVolume`, `ScoreStosGroupQuality`, the `Grid32` VikingXML |
+| {term}`FinalStosMap` | `SelectBestRegistrationChain`: for each section, the candidate pair with the best contrasted, masked correlation | the refines (`RefineSectionAlignment`), `SliceToVolume`, `ScoreStosGroupQuality`, the `Grid32` VikingXML |
 | `SliceToVolume` | `SliceToVolume`, from `FinalStosMap` | `CreateVikingXML` for the volume |
 
 Edit `PotentialRegistrationChain` to offer a new candidate, `FinalStosMap` to change the chain the volume is built

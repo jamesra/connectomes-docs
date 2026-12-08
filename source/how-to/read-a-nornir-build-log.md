@@ -33,7 +33,7 @@ The meaning of each warning and error, with what to do, is in
 ## 1. Keep the console output
 
 A run that crashes logs its Python traceback (step 5). Still, save the terminal output of every long run with `tee`;
-it also holds the progress lines. In the build appliance shell:
+it also holds the progress lines. In the {term}`build appliance` shell:
 
 ```bash
 TEMBuild /storage4/Volumes/MyVolume 2>&1 | tee /var/log/nornir/MyVolume-TEMBuild-$(date +%Y%m%d-%H%M%S).log
@@ -75,7 +75,7 @@ If `NORNIR_LOG_ROOT` is not set, worker lines go to the console only, and the lo
    grep -n -A3 'Traceback' <tee file>
    ```
 
-2. Check the errors file. A normal TEMAlign leaves `StosBrute: N ambiguous pose(s)` lines in it; look up any other line:
+2. Check the errors file. A normal {term}`TEMAlign` leaves `StosBrute: N ambiguous pose(s)` lines in it; look up any other line:
 
    ```bash
    cat <volume>/logs/log-<session>-Errors.txt

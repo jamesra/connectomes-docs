@@ -67,7 +67,7 @@ throwaway containers instead (below).
    `names=` part of the renewer's first log line (`stack.ps1 viking-certs logs`).
 
    **To `acme-eab`:** every name is in the domain your IT department validated for your EAB key. Ask them for the
-   ACME directory URL, the EAB key id and the HMAC key.
+   {term}`ACME` directory URL, the EAB key id and the HMAC key.
 
    **To `letsencrypt`:** no wildcard in the list; each name resolves publicly to the web host and its port 80
    reaches `viking-proxy` ([Get and renew a certificate for an nginx volume server](get-and-renew-a-certificate-for-an-nginx-volume-server.md),

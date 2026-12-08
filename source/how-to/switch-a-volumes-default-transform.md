@@ -25,7 +25,7 @@ sources:
 
 # Switch a published volume's default transform safely
 
-Make another {term}`StosGroup` (for example `SliceToVolumeLinear1`) the default for an annotated volume, so that
+Make another {term}`StosGroup` (for example {term}`SliceToVolumeLinear1`) the default for an annotated volume, so that
 Viking, the stored volume positions, the {term}`correction set` and the Morphology export all use the same one.
 
 Annotations themselves are stored in each section's {term}`mosaic space` and never move. What moves is everything
@@ -42,7 +42,7 @@ not been run end to end as written here.
 ## Before you start
 
 - The new group is in the volume's VikingXML and has a `.stos` for every section the current default has. Check in
-  the build appliance, with `VOL` set to the volume folder ([Build a volume](build-a-volume.md)):
+  the {term}`build appliance`, with `VOL` set to the volume folder ([Build a volume](build-a-volume.md)):
 
   ```bash
   python3 -I -c "import sys,xml.etree.ElementTree as E; r=E.parse(sys.argv[1]).getroot(); print('DefaultStosGroup:', r.get('DefaultStosGroup')); [print(g.get('Name'), len(g.findall('stos'))) for g in r.iter('StosGroup')]" "$VOL/SliceToVolume.VikingXML"
@@ -115,7 +115,7 @@ Do both 2 and 3 below, so that every annotator's Viking, and every save, uses th
 4. Run the check from "Before you start" again. It must print `DefaultStosGroup: SliceToVolumeLinear1` and list
    `SliceToVolumeLinear1` first, with the same `.stos` counts as before.
 
-This lasts: when `TEMAlign` (or `CreateVikingXML`) rewrites the file, it keeps `DefaultStosGroup` and lists that
+This lasts: when {term}`TEMAlign` (or `CreateVikingXML`) rewrites the file, it keeps `DefaultStosGroup` and lists that
 group first. After such a run, repeat item 4 to check.
 
 ## 4. Pin the Registration in Identity (changes servers; untested)
@@ -193,7 +193,7 @@ the run
 ## 8. Check the result
 
 - **OData:** open the same `Locations(<id>)` URL as before. `VolumeX` and `VolumeY` have changed (between
-  `SliceToVolume1` and `SliceToVolumeLinear1` by tens of pixels, more far from the center section). Unchanged means
+  {term}`SliceToVolume1` and `SliceToVolumeLinear1` by tens of pixels, more far from the center section). Unchanged means
   step 6 did not cover that section, or the default is still OLD.
 - **Viking:** on a traced section, **Corrections: On** shows a non-zero offset in the status bar under
   `SliceToVolumeLinear1` ([Section corrections for annotators](../explanation/section-corrections-for-annotators.md)).
@@ -201,9 +201,9 @@ the run
 
 ## What does not change
 
-- The registered images (`Registered_*` channels) and the volume report stay on `SliceToVolume1`: `MosaicToVolume`
+- The registered images (`Registered_*` channels) and the {term}`volume report` stay on `SliceToVolume1`: `MosaicToVolume`
   reads its own `-InputGroup`, not the VikingXML. Figures made from them are in the old frame.
-- Sam2Trainer's neighbour outlines use a volume's correction set only when it has exactly one set or a group is
+- {term}`Sam2Trainer`'s neighbour outlines use a volume's correction set only when it has exactly one set or a group is
   configured; with sets for OLD and NEW, configure the group.
 
 To switch back, run the same steps with the groups swapped.

@@ -32,8 +32,8 @@ Pixels the camera clipped are not divided: their true count is unknown.
 
 ## Before you start
 
-- A volume imported with `TEMImport` or `nornir-build ImportMRC`, crushed (the default, not `-NoCrush`).
-- A shell in the build appliance, the volume folder in `VOL`.
+- A volume imported with {term}`TEMImport` or `nornir-build ImportMRC`, crushed (the default, not `-NoCrush`).
+- A shell in the {term}`build appliance`, the volume folder in `VOL`.
 
 ## 1. Check that the section was gain-corrected
 
@@ -73,7 +73,7 @@ Tile gains section 2: 16 tiles, 24 overlaps (0 rejected, 0 without tissue), resi
 | `without tissue` | Overlaps of blank, clipped or flat strips, skipped. | Normal at the section edge and over resin. |
 | `residual MAD` | How far the overlaps disagree with the solved gains, as a log ratio (0.01 is about 1%). | Several times the other sections': look at that section's tiles. |
 | `gain <lo>-<hi>` | The range of gains. | Far from 1: a beam that dropped or a pass resumed at another level. Look at the tiles at the ends of the range. |
-| `<n> tiles too dim to correct` | Tiles with a gain below 0.05: essentially no beam. Stored as captured, not amplified (that would amplify their noise). | Always: those tiles hold no usable image. Recapture, or treat as missing tissue. |
+| `<n> tiles too dim to correct` | Tiles with a gain below 0.05: essentially no beam. Stored as captured, not amplified (that would amplify their noise). | Always: those tiles hold no usable image. {term}`Recapture <recapture>`, or treat as missing tissue. |
 | `<n> mostly clipped (quantized as captured)` | Tiles with more than half their pixels clipped by the camera. Not divided. | Overexposed film or a hole; check the capture. |
 | `<n> without usable overlaps (gain from capture-order ties)` | Tiles whose overlaps were all skipped took the gain of the tiles captured before and after them. | Normal for resin tiles; tissue tiles here have only an estimated gain. |
 
@@ -169,7 +169,7 @@ What to do:
 1. **You changed the capture or the import settings on purpose:** let it run. The noise is measured again, so the
    crush step may move by a count or two (237 to 238 here). Then run `TEMBuild "$VOL"`. In the rehearsal it remade the
    assembled images and kept the `Translated` and `Grid` mosaics: the gains change brightness, not where the tiles
-   are. Then `TEMAlign "$VOL"`, and check the section in the mosaic report. If tiles were replaced or recaptured,
+   are. Then `TEMAlign "$VOL"`, and check the section in the {term}`mosaic report`. If tiles were replaced or recaptured,
    the kept mosaics were measured on the old tiles: rebuild them as in
    [Rebuild one section after replacing its tiles](rebuild-one-section-after-replacing-its-tiles.md), step 4.
 2. **You did not expect it:** stop before the build. Compare the capture folder with your archive copy
@@ -189,7 +189,7 @@ What to do:
 ## 5. Check after a re-crush
 
 1. `GainsChecksum` is the new value (step 1), and `tile_gains_report.py` shows the gains you expect.
-2. `TEMBuild` and `TEMAlign` have run, and the section looks even in `MosaicReport.html`: no tile brighter or darker
+2. {term}`TEMBuild` and {term}`TEMAlign` have run, and the section looks even in `MosaicReport.html`: no tile brighter or darker
    than its neighbours.
 
 ## Troubleshooting

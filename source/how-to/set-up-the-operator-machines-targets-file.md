@@ -10,7 +10,7 @@ sources:
 
 # Set up the operator machine's targets file
 
-Write one entry per host in the operator machine's `targets.psd1`, read each field from the host itself, and check
+Write one entry per host in the {term}`operator machine`'s `targets.psd1`, read each field from the host itself, and check
 the file before you deploy with it.
 
 `stack.ps1 ... -Target <host>` looks up `<host>` in `<root>/Run/_host/targets.psd1` on the machine you run it on,

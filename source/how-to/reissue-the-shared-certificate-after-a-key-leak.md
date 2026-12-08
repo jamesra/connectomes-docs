@@ -20,7 +20,7 @@ to every host.
 Every `stack.ps1` host sends the same certificate ([How one certificate reaches every host](../explanation/how-one-certificate-reaches-every-host.md)).
 Whoever holds its private key can pose as your Identity, annotation and segmentation services to anyone whose
 traffic they can reach, and read the passwords and tokens sent to them, until the certificate expires or is revoked.
-So when the key may have left your hosts (a lost operator machine with a copy, a backup in the wrong place, a key
+So when the key may have left your hosts (a lost {term}`operator machine` with a copy, a backup in the wrong place, a key
 pasted somewhere), replace the certificate at once; don't wait for the next renewal.
 
 In the commands, `<root>` is the host's `NORNIR_DOCKER_USER_ROOT` ([Host layout](../reference/host-layout.md)),
@@ -99,7 +99,7 @@ What it did, in this order:
 3. Published it in `<root>/Certs/<name>/` with the usual file modes (`TLS_KEY_GID`), and restarted every container
    on the web host labelled `viking.tls-reload=true`, Identity among them. `viking-proxy` reads the new files at its
    next connection.
-4. Revoked the old certificate (reason "superseded"), first as the ACME account, then signed with the old key.
+4. Revoked the old certificate (reason "superseded"), first as the {term}`ACME` account, then signed with the old key.
    Nothing is revoked unless the new certificate was published.
 
 If the line `Reissue: revoking` is missing, see [Troubleshooting](#reissue-troubleshooting).
@@ -167,7 +167,7 @@ needs nothing more). To revoke by hand:
 | `certs reissue needs TLS_MODE letsencrypt, acme-eab or dns-cloudflare in host.env (it is 'manual'). For a manual certificate, get a new key and certificate from the issuer and use certs manual.` | The host's certificate comes as files from an issuer, or you ran it on the compute host. | Run it on the web host; for a manual certificate, see [Which page to use](#reissue-which-page). |
 | `[viking-certs] TLS_REISSUE=1 needs an ACME mode (letsencrypt, acme-eab, dns-cloudflare); in manual mode install the new certificate with stack.ps1 certs manual.` | The same, seen by the renewer (exit 2). | The same. |
 | `The viking-certs image on this host does not support reissue (no TLS_REISSUE in renew-loop.sh). Rebuild it from Viking dev 5982a2f84 or later (stack.ps1 viking-certs rebuild), then retry.` | The host's `viking-certs` image is older than the reissue support. Nothing was changed. | [Before you start](#reissue-before), step 2, then run `certs reissue` again. |
-| `[viking-certs] certbot failed; details in /var/log/letsencrypt/letsencrypt.log (STACK_LOGS_DIR on the host). The published certificate is unchanged and nothing was revoked.` | The authority refused or could not be reached (DNS, port 80, the EAB account, the Cloudflare token). The backup folder is removed again. | Read `<root>/Logs/viking-certs/letsencrypt.log`; the renewer's messages are in [Read the viking-certs renew log](read-viking-certs-renew-log.md). Fix the cause and run it again. |
+| `[viking-certs] certbot failed; details in /var/log/letsencrypt/letsencrypt.log (STACK_LOGS_DIR on the host). The published certificate is unchanged and nothing was revoked.` | The authority refused or could not be reached (DNS, port 80, the {term}`EAB` account, the Cloudflare token). The backup folder is removed again. | Read `<root>/Logs/viking-certs/letsencrypt.log`; the renewer's messages are in [Read the viking-certs renew log](read-viking-certs-renew-log.md). Fix the cause and run it again. |
 | `too many certificates` in a certbot error | Let's Encrypt's weekly limit for this set of names. | Wait for the date in the message. Until then the leaked key stays valid: revoke the old certificate by hand ([above](#reissue-refused)) so it can't be misused. |
 | `[viking-certs] WARNING: the new certificate reuses the old private key (is reuse_key set in renewal/<name>.conf?).` | The renewer's certbot settings keep the key: the new certificate has the leaked key, so the leak is not fixed. | Ask the deployment owner to remove `reuse_key`, then run `certs reissue` again. |
 | `[viking-certs] Reissue: publishing the new certificate failed (rc <n>); the old one was not revoked. Old files: ...` | The new files could not be written into `Certs/<name>/`. | Check the disk and the folder's owner on the web host, then run it again. |

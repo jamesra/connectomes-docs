@@ -29,7 +29,7 @@ by the same factor. Both can only be repaired from the raw stack.
 
 - `ImportMRC` has run on the whole capture and its errors file has been read
   ([Import from DM4, MRC or a plain image folder](import-from-dm4-mrc-or-a-plain-image-folder.md), step 3).
-- A shell in the build appliance with the volume in `VOL`, the capture in `CAPTURE` and the archive folder in `ARCHIVE`
+- A shell in the {term}`build appliance` with the volume in `VOL`, the capture in `CAPTURE` and the archive folder in `ARCHIVE`
   ([Run the build appliance](run-the-build-appliance.md)).
 
 ## What import does with each stack
@@ -274,4 +274,4 @@ and 5 of [Verify the raw capture against the imported tiles before archiving it]
 |---|---|---|
 | Every stack: `section <n> is not in the volume` | `VOL` points at the wrong folder. | Check that `"$VOL/TEM"` holds the section folders (`0001`, ...). |
 | A `struct.error` traceback | A `.mrc` file too short to hold even its header. `ImportMRC` logs `UNHEALTHY <file>: header does not parse (...)` for it and skips it. | Copy it again from the microscope PC, or move it out of the capture. |
-| Every stack: `no finished import in the volume` | The volume was imported by `TEMImport` from `.idoc` files, not by `ImportMRC`. | Use the [`.idoc` page](verify-the-raw-capture-against-the-imported-tiles-before-archiving-it.md). |
+| Every stack: `no finished import in the volume` | The volume was imported by {term}`TEMImport` from `.idoc` files, not by `ImportMRC`. | Use the [`.idoc` page](verify-the-raw-capture-against-the-imported-tiles-before-archiving-it.md). |

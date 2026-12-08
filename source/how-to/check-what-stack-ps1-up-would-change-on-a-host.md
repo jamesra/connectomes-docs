@@ -21,7 +21,7 @@ the annotation service an aborted save. Knowing the list first tells you whether
 
 `stack.ps1` has no dry run (it refuses `-WhatIf`), so the steps below look at each cause on its own. `<host>` is a target in your
 `Run/_host/targets.psd1`, `<ssh>` its `Ssh` value, and `<checkout>` a path from its `Repos`. `stack.ps1` commands run
-on your operator machine in PowerShell 7; "on the host" means a bash shell there.
+on your {term}`operator machine` in PowerShell 7; "on the host" means a bash shell there.
 
 ## 1. See the code that `-Sync` would bring
 
@@ -101,7 +101,7 @@ through a new image: see section 3.
 2. Decide whether the code from section 1 needs a build. `up` builds an image only when it is missing. The Identity,
    annotation, corrections and certificate images are built on each host from its checkout, so a code change in
    their source reaches the containers only with `rebuild`. The segmentation server and Nornir images can come from
-   GHCR instead: with `-Images ghcr`, `up` pulls first, and a tag that moved recreates the container
+   {term}`GHCR` instead: with `-Images ghcr`, `up` pulls first, and a tag that moved recreates the container
    ([Deploy and update stacks](deploy-and-update-stacks.md)).
 
 ## 4. Check for containers `up` would remove

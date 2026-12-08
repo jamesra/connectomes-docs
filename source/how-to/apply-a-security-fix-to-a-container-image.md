@@ -54,7 +54,7 @@ Which way depends on how the stack gets its image:
 |---|---|---|
 | Upstream image on a floating tag (`nginx:stable`) | `viking-proxy`, `viking-docs` | `stack.ps1 viking-proxy pull -Target web` (and `viking-docs`) |
 | Built on the host from a Dockerfile | `viking-identity`, `viking-annotation`, `viking-corrections` and `viking-certs` (built on each host; `-Images ghcr` pulls nothing for them), and any Viking stack on a host using the default `-Images build` | `stack.ps1 <stack> rebuild -Target <host>`: it builds with `--pull`, so the base image is fetched again, and recreates the container (skip step 4) |
-| Published on GHCR | `viking-segmentation` and the Nornir images, on hosts started with `-Images ghcr` or with a run env naming `ghcr.io/...` | A maintainer builds and publishes a new image ([Publish and pin a release image set](publish-and-pin-a-release-image-set.md)), then the host pulls it in step 4 |
+| Published on {term}`GHCR` | `viking-segmentation` and the Nornir images, on hosts started with `-Images ghcr` or with a run env naming `ghcr.io/...` | A maintainer builds and publishes a new image ([Publish and pin a release image set](publish-and-pin-a-release-image-set.md)), then the host pulls it in step 4 |
 | The working Identity on the dev box | `identityserver-identity-all-services-1` | Deploy as in [Update the Identity server safely](update-the-identity-server-safely.md): its build runs with `--pull`, so the base image is fetched again (check the new image's `org.opencontainers.image.revision` label to see which Viking commit it holds) |
 
 Before switching, check that the new image holds the fix. On the host, for a pulled tag:
@@ -105,7 +105,7 @@ docker image prune -f
 `docker image prune` removes the untagged image the container left behind. Remove any image you pulled only to compare
 with `docker rmi <image>`: `docker run` pulls a tag you do not have.
 
-For an upstream image recorded in the operator machine's `release\images.psd1` (the file `Update-ImageLock.ps1`
+For an upstream image recorded in the {term}`operator machine`'s `release\images.psd1` (the file `Update-ImageLock.ps1`
 writes; not in the repository), refresh its pin with `pwsh release/Update-ImageLock.ps1 -Name <entry>`
 ([Publish and pin a release image set](publish-and-pin-a-release-image-set.md), step 4), and note the advisory with
 your change notes.

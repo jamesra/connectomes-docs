@@ -38,7 +38,7 @@ An annotator's Viking, a script or a browser connects to a public name. On the w
 
 1. **The load balancer** in front of the web host, if there is one. Today it passes TLS through without decrypting
    it ([Containers](architecture/containers.md)).
-2. **`viking-proxy`** on port 443. It reads only the name the client asks for (SNI), then opens a new connection of
+2. **`viking-proxy`** on port 443. It reads only the name the client asks for ({term}`SNI`), then opens a new connection of
    its own to that name's service and copies the bytes both ways
    ([Route a name through the web host's proxy](../how-to/route-a-name-through-the-web-hosts-proxy.md)). It does not
    decrypt, so it cannot add a header, and it does not send the PROXY protocol (`proxy_protocol off`), the other way
