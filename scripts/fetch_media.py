@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -44,10 +45,21 @@ def fetch(repo: str) -> int:
         asset = str(entry.get("asset") or Path(name).name)
         url = f"https://github.com/{repo}/releases/download/{tag}/{asset}"
         target.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            with urllib.request.urlopen(url, timeout=60) as response:
-                target.write_bytes(response.read())
-        except (urllib.error.URLError, TimeoutError) as error:
+        error: Exception | None = None
+        for attempt in range(3):  # GitHub's download host answers a 5xx now and then
+            try:
+                with urllib.request.urlopen(url, timeout=60) as response:
+                    target.write_bytes(response.read())
+                error = None
+                break
+            except urllib.error.HTTPError as e:
+                error = e
+                if e.code < 500:
+                    break
+            except (urllib.error.URLError, TimeoutError) as e:
+                error = e
+            time.sleep(5 * (attempt + 1))
+        if error is not None:
             print(f"fetch_media: {name} from {url} failed: {error}", file=sys.stderr)
             failures += 1
             continue
