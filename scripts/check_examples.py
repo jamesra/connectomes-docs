@@ -786,6 +786,8 @@ def check_rc1(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report
     for page, text in texts.items():
         for m in URL.finditer(text):
             u = clean_url(m[0])
+            if text[m.end():m.end() + 1] in ("<", "{"):
+                continue  # a template such as .../Network/<format>?...; the URL pattern stops at the placeholder
             if "<" not in u and "{" not in u:
                 urls.setdefault(u, page)
     for u, page in sorted(urls.items()):
