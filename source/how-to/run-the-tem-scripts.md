@@ -170,7 +170,7 @@ a copy, never the scripts in the appliance: those come from the image and are re
    | `-Channels TEM` | Build scripts: every stage. `TEMAlign.sh` 59-60. | Your import names another channel: DM4 imports into channel `SEM`, plain images into the channel in their file name ([Import from DM4, MRC or a plain image folder](import-from-dm4-mrc-or-a-plain-image-folder.md)). The later `TEMAlign` stages select `'(?!Registered)'` and need no change. |
    | Filter names | `Quantized`; Legacy: `Raw8`, then `Leveled` | Your import writes another filter, e.g. `Raw16` from DM4: change `-InputFilter` and `-Filters`. |
    | Prune threshold | `400` crushed, `10.0` `Raw8` | Your tiles score on another scale: change `Prune -DefaultThreshold` ([Choose DefaultThreshold from the prune scores of crushed tiles](choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.md)). |
-   | Pixel size | `TEMAlign.sh` 47-48 | Some sections have the wrong pixel size: [Fix sections with the wrong pixel size](fix-sections-with-the-wrong-pixel-size.md). Set `NORNIR_PIXEL_SPACING_OVERRIDES`, or write `-PixelSpacingOverrides <file>` on the `AlignSections` line of your copy. |
+   | Pixel size | `TEMAlign.sh` 47-48 | Some sections have the wrong pixel size: [Fix sections with the wrong pixel size](fix-sections-with-the-wrong-pixel-size.md). Set `NORNIR_PIXEL_SPACING_OVERRIDES`, or write `-PixelSpacingOverrides <file>` on the `AlignSections` line of your copy. This corrects only the registration; the volume's scale is the root section's recorded size, fixed at import. |
 
    Import settings belong to the import, not the build: `-CrushK` and `-NoCrush` (`ImportIDoc`, `ImportMRC`), and
    `-CropTo` (`ImportMRC` only) go on the import command
@@ -200,11 +200,11 @@ in your copy against the import.
 |---|---|---|
 | `error: volume folder does not exist: <path>` | Typo, or the share is not mounted. | Check the path; `findmnt -t cifs` ([Run the build appliance](run-the-build-appliance.md)). |
 | `error: import folder does not exist: <path>` | As above, for the capture folder. | As above. |
-| `$'\r': command not found` as soon as the script starts | The script file has Windows (CRLF) line endings. | Strip them from your copy: `sed -i 's/\r$//' <copy>`, and from `_nornir_tem_common.sh` beside it. |
+| `$'\r': command not found` as soon as your copy of a script starts | The copy was edited or saved on Windows, which wrote CRLF line endings. | Strip them from your copy: `sed -i 's/\r$//' <copy>`, and from your copy of `_nornir_tem_common.sh` beside it. Set your editor to LF line endings for these files. |
 | `-start-at RefineSectionAlignment: RefineSectionAlignment occurs 2 times in the chain; use one of RefineSectionAlignment#1 (step 5), RefineSectionAlignment#2 (step 8)` | The name occurs twice. | Use one of the listed choices. |
 | `-start-at <name>: no pipeline named "<name>" in the chain (1=CreateBlobFilter, ...)` | Not a step of this script. | Pick a name or number from the list. |
 | `-stop-after <a> (step n) comes before -start-at <b> (step m)` | The range is backwards. | Swap them. |
-| `-CameraBpp 14 is not allowed with crush imports; it is only valid with -NoCrush. ...` | `-CameraBpp` without `-NoCrush`. | Leave `-CameraBpp` out, or add `-NoCrush`. |
+| `-CameraBpp 14 is not allowed with crush imports; it is only valid with -NoCrush. Crushed codes come from the measured noise and the raw counts, so a camera bit depth is unnecessary when crushing.` | `-CameraBpp` without `-NoCrush`; crushing never uses it. | Leave `-CameraBpp` out, or add `-NoCrush`. |
 | `Read-only file system` | The volume's share was offline when the appliance started. | [Run the build appliance](run-the-build-appliance.md), troubleshooting. |
 | `BlockingIOError` | Two pipelines ran on one volume at once. | Run one script per volume at a time. |
 | `Image: nornir:prod (GPU=False)` and a slow build on a GPU host | The appliance started without the GPU. | [Run the build appliance](run-the-build-appliance.md), troubleshooting. |

@@ -23,9 +23,9 @@ neighbours badly, so the sections next to it tend to be placed across it, and ev
 through the better pair. A pair across a section spans two section thicknesses: cells change more between its two
 images, so check it before tracing through it.
 
-## Choose between this and marking the section damaged
+## Choose between this and making the section a leaf section
 
-| | `-NumAdjacentSections 2` | [Mark the section damaged](handle-damaged-and-missing-sections.md) |
+| | `-NumAdjacentSections 2` | [Make the section a {term}`leaf section`](handle-damaged-and-missing-sections.md) |
 |---|---|---|
 | Who decides which pairs skip a section | Nornir, by a correlation score, for every section | You, for the sections you name |
 | Lasts through later runs | **No.** A plain `TEMAlign` goes back to one neighbour (tested: `Removing 698 -> 696: No longer considered a valid control section.`). Run it this way every time. | Yes. |
@@ -126,8 +126,8 @@ Then, on a volume with annotations, refresh what depends on the volume transform
 
 Run every later registration the same way (steps 1 to 5) for as long as you want the extra pairs. A plain
 `TEMAlign` removes them and goes back to one neighbour per section, which moves the same sections back. A second run
-with `2` registers nothing new and keeps the chain (tested). To make the choice permanent, mark the damaged section
-instead ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)) and go back to plain
+with `2` registers nothing new and keeps the chain (tested). To make the choice permanent, make the damaged section a
+leaf section instead ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)) and go back to plain
 `TEMAlign`.
 
 ## Troubleshooting
@@ -135,6 +135,6 @@ instead ([Handle damaged and missing sections](handle-damaged-and-missing-sectio
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | `Keeping FinalStosMap row <m> -> <c> beside the winner <m> -> <w>: its transform is locked` | The losing pair has a locked transform, so Nornir leaves its row. | Unlock it, or remove the row by hand (step 3). |
-| `Removing 698 -> 696: No longer considered a valid control section.` | `AlignSections` ran with `1` (a plain `TEMAlign`). | Steps 1 to 5 again, or mark the section damaged. |
+| `Removing 698 -> 696: No longer considered a valid control section.` | `AlignSections` ran with `1` (a plain `TEMAlign`). | Steps 1 to 5 again, or make the section a leaf section. |
 | `ambiguous pose (weight ... < 3.0)` for a pair with the damaged section | No clear best pose, as expected for a torn or folded section. | Nothing, if the other candidate won (step 2). |
 | `Buildscript: error: argument command: invalid choice: '<volume>'` | The option was given to `TEMAlign`. | Step 1. |

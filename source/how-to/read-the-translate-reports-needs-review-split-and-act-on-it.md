@@ -6,6 +6,8 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (TranslateTransform: report path, ManualOffsetsChecksum; _SaveTranslateReport: NeedsReview='1', '<mosaic> needs review: <reason>' logged as an error and a warning, NeedsReview removed when the reasons are gone)"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh (Mosaic -RegistrationDownsample 4)"
   - "connectomes-docs:media/scripts/tile_overlap_ncc.py"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml and operations/registration.py at release 1.7.41 (buildmanager 5f3bdb7, q001170: Mosaic -inter_tile_distance default 1 and -first_pass_inter_tile_distance default half of it reach TranslateSettings; read only when the Translate settings file is written; arrange_mosaic does not read first_pass_inter_tile_distance_scale)"
+  - "Rehearsal 2026-12-07, the published Nornir image (prod-1.7.41), CPU, MQTT off, a copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 693-695 after TEMBuild: Translated_Prune_Settings.json 1.0 and 0.5; Mosaic -inter_tile_distance 0.5 -first_pass_inter_tile_distance 0.3 on 693 with the file present: no message, settings and mosaics unchanged (md5); file removed: 'Removing outdated file', settings 0.5 and 0.3, new Translated and Grid mosaics; removed again with -inter_tile_distance 0.5 alone: 0.5 and 0.25, mosaics identical to the 0.3 run"
   - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), CPU, MQTT off, on a copy under a scratch folder: nornir-testdata PlatformRaw/MRC/SmallMouse section 2 (16 frames of 4096 x 4096): ImportMRC -CropTo 4080, TEMBuild (exit 0; one 'needs review' line, NeedsReview='1'); the four join pairs measured with a phase correlation of the level-4 tiles and scored with tile_overlap_ncc.py; one manual offset row added; TEMBuild (exit 0; 'manual offsets changed'; review_reasons and failed_pairs empty, NeedsReview gone). The test data are not tissue from an example volume"
 ---
 
@@ -147,6 +149,38 @@ tiles.
    - `median_ncc` is not lower than before.
    - The join looks continuous in `MosaicReport.html`.
 4. Run `TEMAlign "$VOL"`: the section's pairs are registered again with the new mosaic.
+
+### When many overlaps fail because the stage positions are off
+
+A manual offset fixes one join. When the stage positions are off across the whole section, Translate can compare a
+larger part of each pair of tiles instead. `Mosaic -inter_tile_distance` is a scale from 0 to 1, not a distance: the
+factor applied to the distance between two overlapping tiles' centres before their overlap is cut out. 1 (the
+default) compares only the overlap the stage positions give; a smaller value moves the centres closer, so more of each
+tile is compared, and 0 compares the whole tiles. `-first_pass_inter_tile_distance` (default: half of
+`-inter_tile_distance`) is recorded in the settings file but has no effect: every pass uses `-inter_tile_distance`.
+
+Translate reads these options only when it first writes the section's `Translated_Prune_Settings.json`. Once that
+file exists, a `Mosaic` run with other values changes nothing and says nothing. To try another value on a section that
+was already translated, move its settings file aside and run `Mosaic` for that section:
+
+```bash
+mv "$C/Translated_Prune_Settings.json" "$C/Translated_Prune_Settings.json.before"
+nornir-build Mosaic "$VOL" -Sections $S -Channels TEM -InputFilter Quantized -RegistrationDownsample 4 -InputTransform Prune -OutputTransform Grid -inter_tile_distance 0.5
+grep inter_tile "$C/Translated_Prune_Settings.json"
+```
+
+```text
+Removing outdated file: .../Translated_Prune_Max0.5.mosaic, outdated compared to .../Translated_Prune_Settings.json
+  "first_pass_inter_tile_distance_scale": 0.25,
+  "inter_tile_distance_scale": 0.5,
+```
+
+The section's `Translated` and `Grid` mosaics are made again, so back the section up first
+([Back up and restore a section](back-up-and-restore-a-section.md)). Then read the report again (step 2) and compare
+it with the old one; if the old layout was better, restore the backup. Later `TEMBuild` runs keep the new settings
+file. On an annotated section, read
+[Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md) first: a new
+layout moves the tissue under the annotations.
 
 ## Worked example: a column placed by its stage position
 

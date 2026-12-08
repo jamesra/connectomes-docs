@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/mrc.py (Import: gain_first, CachedImportTileGains / SolveGains, CleanCrushedFilterIfGainsChanged before ResolveCrushMode; SetFilterCrushAttributes with the gains checksum; Stage.mosaic RemoveOutdatedFile against the .mrc)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/mrc.py (Import: gain_first, CachedImportTileGains / SolveGains, CleanCrushedFilterIfGainsChanged before ResolveCrushMode; SetFilterCrushAttributes with the gains checksum; Stage.mosaic RemoveOutdatedFile against the .mrc; at release 1.7.41, 5443562: a FlipList.txt change rewrites Stage.mosaic in the same import, rehearsed on a SmallMouse copy with prod-1.7.41)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/idoc.py (the same gain-first path for TEMImport)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py (SetFilterCrushAttributes: CrushGainFirst, GainsChecksum; GainFirstAllowed; CleanCrushedFilterIfGainsChanged: 'Tile gains changed (<old> -> <new>): the section is crushed again', 'Locked filter keeps tiles made with other gains'; ImportTileGains.applied: MIN_CORRECTABLE_GAIN, SATURATED_TILE_FRACTION 0.5; SolveImportTileGains log line and Histogram-<n>.gains.json cache, IMPORT_GAIN_DOWNSAMPLE 8)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/noise_crush.py (GAIN_FIRST_ATTRIB CrushGainFirst; MIN_CORRECTABLE_GAIN 0.05; crush: counts divided by the gain before quantizing, clipped pixels not divided; crush_chunk_text: import_gain, import_gain_corrected)"
@@ -155,7 +155,9 @@ The gains change only when what the solve reads changes:
 
 - tiles were added, replaced or recaptured in the capture folder;
 - `-CropTo` changed ([Choose -CrushK and -CropTo for a new microscope](choose-crushk-and-cropto-for-a-new-microscope.md)),
-  or the section's entry in `FlipList.txt`;
+  or the section's entry in `FlipList.txt` (the same import also writes its `Stage.mosaic` again, so the gains and
+  the tile places match: [Import from DM4, MRC or a plain image folder](import-from-dm4-mrc-or-a-plain-image-folder.md),
+  step 2);
 - a Nornir release changed how gains are solved.
 
 Copying the capture, or touching its files, solves the gains again but gives the same checksum, and nothing is

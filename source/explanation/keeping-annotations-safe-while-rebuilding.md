@@ -35,7 +35,7 @@ So a rebuild is safe or not depending on which of the two it changes:
 | What the rebuild changes | Examples | What happens to the annotations |
 |---|---|---|
 | Pixel values only | Contrast, blob filter, assembled overview images, Viking tiles rebuilt from the same mosaic | Nothing. Every outline stays on its tissue. |
-| Section-to-section registration | `TEMAlign`, a pair corrected in Pyre, a section marked damaged | The mosaic shapes stay as drawn and stay on their tissue in each section. Only the volume cache is out of date until **Update Volume Positions** is run. |
+| Section-to-section registration | `TEMAlign`, a pair corrected in Pyre, a new {term}`leaf section` | The mosaic shapes stay as drawn and stay on their tissue in each section. Only the volume cache is out of date until **Update Volume Positions** is run. |
 | Where the tiles sit in the section (the mosaic) | A new prune cutoff, a manual offset, re-run translate or grid refinement, a repaired mosaic | The tissue moves under the annotations. Every outline, synapse and link on that section now marks the wrong place until the annotations are moved with their tiles. |
 
 The third row is the one to guard against. A cell traced across that section would jump onto a neighbour, and the

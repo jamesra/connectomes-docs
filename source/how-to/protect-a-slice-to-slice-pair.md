@@ -119,7 +119,7 @@ be wrong:
 2. Look at each in Pyre. If membranes no longer continue, take the file out (below) and register the pair again, or
    fix it by hand ([Correct a registration in Pyre](correct-a-registration-in-pyre.md)).
 
-The same applies when a section is marked damaged: a hand fix for a pair the chain no longer uses is dropped, with
+The same applies when a section becomes a {term}`leaf section`: a hand fix for a pair the chain no longer uses is dropped, with
 an error (see Troubleshooting).
 
 ## Take the protection off
@@ -140,7 +140,7 @@ replaced by the automatic result, so look at the pair again afterwards.
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | `Manual override <path> is ignored: StosGroup <group> uses Manual/<file name> for section pair <pair>` | The file in `Manual` is for this pair but has another name, so it is not used. | Rename it to the name in the message. |
-| `Manual override <file> for <mapped> -> <control> was NOT used: input group <group> has no <mapped> -> <control> transform ...` | The pair is no longer in the chain (a section marked damaged, or a pair missing in the group before). | If the pair is still wanted, register it again ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)); otherwise move the file aside. |
+| `Manual override <file> for <mapped> -> <control> was NOT used: input group <group> has no <mapped> -> <control> transform ...` | The pair is no longer in the chain (a new leaf section, or a pair missing in the group before). | If the pair is still wanted, register it again ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)); otherwise move the file aside. |
 | No `Copy manual override` line, and the pair changed | The file is in another group's `Manual` folder, or its name differs. | Step 1 and step 2 on the group you chose. |
 | A protected pair looks wrong after a rebuild | One of its sections' images changed. | {ref}`protect-pair-images-change`. |
 | A file appears in `Manual` that you did not put there | A hand fix from Pyre or the review site. | It is a protection like yours; keep it unless you mean to remove it. |

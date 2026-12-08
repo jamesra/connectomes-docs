@@ -14,14 +14,16 @@ sources:
 # Find damaged sections from the difference-image means
 
 Rank every section pair of a volume by how much its two images differ, to find torn, folded or stained
-{term}`section`s before you mark them damaged. The script only reads the images `TEMAlign` already wrote.
+{term}`section`s before you decide which to make {term}`leaf sections <leaf section>`. The script only reads the
+images `TEMAlign` already wrote.
 
 For each pair, `TEMAlign` writes a difference image (`diff_<mapped>-<control>_....png`): the control section minus
 the mapped section as the registration places it, dark where the two agree and bright where they differ. A damaged
 section differs from both of its neighbours, so both pairs it is in are bright. A section registered to a damaged
 one inherits a wrong placement, and so does every section beyond it toward the end of the series: a neurite traced
-across that pair lands in another cell. Finding the damaged sections early keeps them out of the
-{ref}`registration chain <nornir-registration-chain>`.
+across that pair lands in another cell. Damage comes in degrees: most damaged sections still register well. Finding
+the badly damaged ones early lets you make them leaf sections, so no other section in the
+{ref}`registration chain <nornir-registration-chain>` is registered onto them.
 
 ## Before you start
 
@@ -84,15 +86,17 @@ Sections in order, with each pair they are in (x median); 'all above' = every pa
 
 | Pattern | What it is | What to do |
 |---|---|---|
-| A section high on both sides (697) | The section differs from both neighbours: damaged. | Open both pairs' `overlay_` images to confirm ([Find bad section pairs](find-bad-section-pairs.md), step 2), then mark it. |
-| A run of high pairs with one low pair inside (691-692 high, 692-693 low, 693-694 high) | Two damaged sections in a row that resemble each other, here 692 and 693 with the same fold. | Look at both; mark both. |
+| A section high on both sides (697) | The section differs from both neighbours: damaged. | Open both pairs' `overlay_` images to confirm ([Find bad section pairs](find-bad-section-pairs.md), step 2), then make it a leaf section. |
+| A run of high pairs with one low pair inside (691-692 high, 692-693 low, 693-694 high) | Two damaged sections in a row that resemble each other, here 692 and 693 with the same fold. | Look at both; make both leaf sections. |
 | One high pair between two low ones | One wrong registration, not a damaged section. | [Correct a registration in Pyre](correct-a-registration-in-pyre.md). |
 | A high pair at the end of the series (698) | Only one pair: the script cannot tell which of the two is damaged. | Look at the overlay. |
 
 The ratios only rank the pairs of one volume: a series with no damage still has half its pairs above the median.
 Look at the overlays of the pairs at the top, and stop when they look like ordinary neighbours.
 
-## 3. Mark what you confirmed
+## 3. Make what you confirmed leaf sections
+
+The command is named after damage, but it adds the sections to the leaf list (`NonStosSectionNumbers`):
 
 ```bash
 nornir-build MarkSectionsDamaged "$VOL" -Sections 692-693,697
@@ -102,12 +106,12 @@ Then register around them: [Handle damaged and missing sections](handle-damaged-
 and 4, or, for several in a row,
 [Choose a registration layout for a series with many damaged sections](choose-a-registration-layout-for-a-series-with-many-damaged-sections.md).
 Run the script again afterwards to look at the new pairs across the damage (`691-694` and `698-696` on the test).
-Marked sections are labelled `marked damaged`. The images of the pairs the chain no longer uses stay in the folder
+The script labels leaf sections `marked damaged`. The images of the pairs the chain no longer uses stay in the folder
 and stay in the list (on the test, `691-692` and `698-697`), so compare only the new pairs with their neighbours. A
-pair across a damaged section spans two section thicknesses, so on real tissue it is often brighter than pairs of
+pair across a leaf section spans two section thicknesses, so on real tissue it is often brighter than pairs of
 neighbours; look at its overlay before tracing through it.
 
-## Why mark, rather than let Nornir choose
+## Why choose leaf sections, rather than let Nornir choose
 
 When a section has more than one candidate control (`-NumAdjacentSections 2`),
 `SelectBestRegistrationChain` keeps the candidate with the highest contrast-normalised correlation over the tissue
@@ -116,7 +120,7 @@ masks, and logs every score, for example
 candidates lie only toward the center, so when both are damaged one of them still wins: on the test volume 691 chose
 the damaged 693 over the damaged 692
 ([Choose a registration layout](choose-a-registration-layout-for-a-series-with-many-damaged-sections.md)). Only a
-section marked damaged is never chosen as a control.
+leaf section is never chosen as a control.
 
 ## Cross-check with ZNCC
 

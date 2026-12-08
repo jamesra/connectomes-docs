@@ -74,8 +74,8 @@ Volume (the volume folder)
 
 {term}`Block` (`TEM` for TEM imports)
 : Holds the sections cut from one sample; {term}`StosGroup` folders of `.stos` files; {term}`StosMap`s (which
-  section registers to which, and the {term}`center section`); and the list of damaged sections that are never
-  control sections. Slice-to-slice registration is between sections, so its results belong to the block that holds
+  section registers to which, and the {term}`center section`); and the list of {term}`leaf sections <leaf section>`
+  that are never control sections. Slice-to-slice registration is between sections, so its results belong to the block that holds
   both.
 
 {term}`Section` (the section number in four digits, `0690`)

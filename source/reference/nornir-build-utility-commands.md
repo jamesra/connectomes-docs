@@ -33,7 +33,7 @@ does.
 |---|---|---|
 | [`ListStosGroups`](#liststosgroups) | Nothing | See the {term}`StosGroups <StosGroup>` in the block. |
 | `ListBlockStosMaps`, `ListStosMap` | Nothing | See the {term}`StosMaps <StosMap>`: [Edit a StosMap](../how-to/edit-a-stosmap.md). |
-| `ListDamagedSections` | Nothing | See damaged sections: [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md). |
+| `ListDamagedSections` | Nothing | See the {term}`leaf sections <leaf section>` (`NonStosSectionNumbers`): [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md). |
 | [`ListFilterContrast`](#listfiltercontrast) | Nothing | See every filter's contrast cutoffs at once. |
 | `PrintContrast` | Nothing | One filter's contrast: [Change the contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md). |
 | [`ListMissingTilesets`](#listmissingtilesets) | Nothing | Find filters Viking cannot show (no {term}`tileset`). |

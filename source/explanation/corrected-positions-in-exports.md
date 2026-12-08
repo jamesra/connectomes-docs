@@ -55,7 +55,7 @@ section and adds up along a process.
 | The SWC script in [Get a cell's skeleton](../how-to/get-a-cell-skeleton.md) | Registered (it reads OData) |
 | Network exports (TLP, JSON, GraphML) | No positions to correct: cells and their connections only |
 | Morphology export (`/Export/Morphology/tlp` or `json`, a 3D skeleton) | Registered: the deployed export writes the stored positions even when a correction service is set up. **RC1: registered** (checked on cell 180, 2026-12-06). |
-| `CorrectStructures` with `CORRECTION_MODE_NEIGHBOR` (the default) | Corrected: the map, then a fit on damaged sections (below) |
+| `CorrectStructures` with `CORRECTION_MODE_NEIGHBOR` (the default) | Corrected: the map, then a fit on leaf sections (below) |
 | `CorrectStructures` with `CORRECTION_MODE_NONE` | Registered, mapped by the correction service itself |
 | What you see in Viking | Viking shifts the picture by the map and leaves the annotations where they are stored; see [Section corrections for annotators](section-corrections-for-annotators.md) |
 
@@ -66,15 +66,16 @@ registered position, all in volume nanometres. The calls, fields and error codes
 [AnnotateSectionCorrections](../reference/viking/server/developerdocs/grpc/annotate-section-corrections.rst). Ask the
 volume's administrator for the service address.
 
-## Damaged sections
+## Leaf sections
 
-The map is smooth, so it cannot follow a tear or a fold. In the default mode `CorrectStructures` therefore does one
-more step: each location on a {term}`damaged section` is moved to a fit along its process through the locations on
-the good sections either side, up to seven of them each way, so a run of damaged sections is bridged. Locations on
-good sections get the map alone. On 48 cells this raised the mean overlap of links that touch a damaged section from
+The map is smooth, so it cannot follow a tear, a fold or warp. In the default mode `CorrectStructures` therefore does
+one more step: each location on a {term}`leaf section` (the volume's `NonStosSectionNumbers`, which the service's
+messages call damaged sections) is moved to a fit along its process through the locations on the other sections
+either side, up to seven of them each way, so a run of leaf sections is bridged. Locations on other sections get the
+map alone, damaged or not. On 48 cells this raised the mean overlap of links that touch a leaf section from
 0.649 to 0.728 (Viking `docs/publication_notes.md`, service 1.7.0).
 
-Only `CorrectStructures` does this step. Viking applies the map alone, so near a damaged section its corrected
+Only `CorrectStructures` does this step. Viking applies the map alone, so near a leaf section its corrected
 positions differ from `CorrectStructures`' answer.
 
 ## Which to use

@@ -158,9 +158,9 @@ Then:
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| The check prints `One root` but some sections are in no row | They are damaged or missing, so left out on purpose, or `SliceToVolume` has not run since `FinalStosMap` changed. | Compare with the damaged list ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)); run step 4. |
+| The check prints `One root` but some sections are in no row | They are missing, so left out on purpose, or `SliceToVolume` has not run since `FinalStosMap` changed. | Compare with the leaf list ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)); run step 4. |
 | `SliceToVolume stopped before writing: ... no transform in Grid16` | The pair you added has no registration. | Register it ([Edit a StosMap](edit-a-stosmap.md), step 3), then step 4. |
 | `SliceToVolume stopped before writing: StosMap 'FinalStosMap' has no section pairs, so no section can be registered to the volume. ...`, exit 1 | `FinalStosMap` has no rows at all; nothing is written. Seen on a two-section volume after its only pair was removed. | Put the pair back (step 3) and run step 4. |
 | `SliceToVolume stopped before writing: StosMap '<map>' splits into <n> unconnected chains ...` | A pair is missing from the chain. | Steps 2 to 4 for each section it lists. |
 | `... would make a cycle in stos map ...`, exit 1 | The pair you added points back along the chain. | Remove the opposite mapping first ([Edit a StosMap](edit-a-stosmap.md), step 2). |
-| The gap is back after a full `TEMAlign` run | A full run rebuilds `FinalStosMap` from the candidates; a section with no brute-force result is skipped again. | Register the pair so `SelectBestRegistrationChain` has a candidate, or mark the section damaged. |
+| The gap is back after a full `TEMAlign` run | A full run rebuilds `FinalStosMap` from the candidates; a section with no brute-force result is skipped again. | Register the pair so `SelectBestRegistrationChain` has a candidate, or make the section a {term}`leaf section`. |

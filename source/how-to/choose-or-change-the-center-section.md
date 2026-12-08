@@ -43,8 +43,8 @@ The line `Center Section: 696` names it.
 
 - **Near the middle of the series**, so the longest chain is as short as possible.
 - **An undamaged section with whole tissue.** Its outline, rotation and scale become the volume's, and every pair
-  touching it anchors half the volume. A section marked damaged is refused: `AlignSections` logs
-  `Requested center section 695 was invalid.  Using 696` and uses the nearest undamaged section.
+  touching it anchors half the volume. A {term}`leaf section` is refused: `AlignSections` logs
+  `Requested center section 695 was invalid.  Using 696` and uses the nearest section not on the leaf list.
 - **A section number that exists.** `AlignSections` refuses any other number before it changes anything:
   `Center section 700 does not exist in block TEM. Nearest sections: 698 below, none above. Pass -Center with an
   existing section number.` (exit 1).
@@ -140,6 +140,6 @@ to 5 again with the old center.
 |---|---|---|
 | `Center section 700 does not exist in block TEM. Nearest sections: 698 below, none above. ...`, exit 1 | No section 700. Nothing was changed. | Run step 2 again with a section that exists. |
 | `StosMap PotentialRegistrationChain's saved center 700 does not exist in block TEM. ...` from a plain `TEMAlign`, or `StosMap FinalStosMap's center 700 ...` from `SliceToVolume` | The StosMap holds a saved center that is not a section. | Step 2 with a section that exists, then step 3. |
-| `Requested center section 695 was invalid.  Using 696` | 695 is marked damaged or has no `Blob` images. | Choose another section, or [mark it undamaged](handle-damaged-and-missing-sections.md). |
+| `Requested center section 695 was invalid.  Using 696` | 695 is a leaf section or has no `Blob` images. | Choose another section, or [take it off the leaf list](handle-damaged-and-missing-sections.md). |
 | `Buildscript: error: argument command: invalid choice: '<volume>'` | `-Center` was given to `TEMAlign`. | Step 2. |
 | Annotations sit on the right tissue but measurements across sections are wrong | Volume positions and the correction set are still in the old frame. | Step 5. |

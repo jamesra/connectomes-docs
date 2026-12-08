@@ -88,7 +88,7 @@ cell's notes which sections you skipped.
 ## What happens next
 
 The operator decides what to do ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)):
-mark the section damaged, rebuild its mosaic, or correct the registration
+make the section a {term}`leaf section`, rebuild its mosaic, or correct the registration
 ([Correct a registration in Pyre](correct-a-registration-in-pyre.md)). When the automatic repair can't decide, a
 question goes to the review site, and annotators may be asked to answer it
 ([Answer volume review questions](answer-review-questions.md)). A rebuilt mosaic or registration carries the
@@ -98,7 +98,7 @@ annotations with the tissue; you don't move them yourself.
 
 | What you see | Cause | What to do |
 |---|---|---|
-| The pasted position uses a decimal comma | Viking 1.2.156 and earlier follow your Windows region settings | Send it as it is and say so, or update Viking |
+| The pasted position uses a decimal comma | Your Viking is out of date: Ctrl+C always writes a decimal point | Send it as it is and say so, and update Viking |
 | **Corrections: None** | The annotation context has no correction service | Nothing; report what you see |
 | The problem goes away when you turn **Corrections** off | The correction service shifts that section | Report both views; the correction may be the cause |
 | **Volume → Transform** lists only **None** | The volume is a plain image stack with no registration | Report damaged sections and tile errors only |

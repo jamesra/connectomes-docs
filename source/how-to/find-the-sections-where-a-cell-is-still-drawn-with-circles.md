@@ -178,7 +178,7 @@ work list: circle-sections.csv
 ```
 
 The labels are RC1's; your volume prints its own. A gap such as `4, 7` means the cell has no location on 5 and 6,
-here two damaged sections every RC1 cell skips. The listed numbers are cells, structures with no parent:
+two sections every RC1 cell skips. The listed numbers are cells, structures with no parent:
 
 % check: odata Structures(8894)?$select=ID,ParentID,TypeID
 ```json

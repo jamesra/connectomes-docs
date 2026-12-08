@@ -4,8 +4,10 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/pixel_spacing_overrides.py (file format, last matching line wins, error messages)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (_CalculateFilterToFilterBruteRegistrationScaleFactor: mapped/control pixel size pre-scales the mapped image; _IsotropicWarpedImageScaleFactor: 'StosBrute pixel spacing override: ...'; StosBruteAll: 'pixel spacing override(s) from ...; they apply to pairs registered in this run, not to existing StosBrute files'; brute_stos_needs_replacement: a Manual .stos is copied as it is; StosGridRefine keeps the input transform checksum)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/stos_brute.py (scale search band 0.90-1.12 around the metadata ratio; the logged scale is the metadata ratio times the scale found)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (DetermineVolumeScale: the volume's Scale is the smallest section pixel size; AddChannelScale: each section's own value)"
-  - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (NORNIR_PIXEL_SPACING_OVERRIDES adds -PixelSpacingOverrides to AlignSections)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at release 1.7.41 (buildmanager f2cdb3b: DetermineVolumeScale, the volume's Scale is the StosMap CenterSection's Scale on the registration channel; _warn_scale_outliers names sections more than 1% off; no StosMap: smallest Scale with a warning; AddChannelScale: each section's own value)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/idoc.py (CreateScaleNode: the channel Scale is the .idoc PixelSpacing / 10, set again at every import); volumemanager/channelnode.py (SetScale replaces the Scale node)"
+  - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (NORNIR_PIXEL_SPACING_OVERRIDES adds -PixelSpacingOverrides to AlignSections; no import script reads it)"
+  - "Rehearsal 2026-12-07, the published Nornir image (prod-1.7.41), CPU, MQTT off, on copies under a scratch folder: nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 693-695, TEMImport, TEMBuild, TEMAlign (root 694, volume Scale 2.176, Mosaic.VikingXML's 'no StosMap given' warning); on a copy CreateVikingXML -StosMap SliceToVolume: 695 set to 2.6 nm (the warning above, volume 2.176, section 695's own Scale 2.6), root 694 set to 2.0 (volume 2.0, warning naming 693 and 695); TEMImport -Sections 694 restored 2.176 from the .idoc; the .idoc's PixelSpacing edited to 20.0 and imported again: Scale 2.0, the .idoc cache renewed, Stage.mosaic byte-identical"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), 2026-12-07, CPU, on a four-section copy of the Nornir tutorial capture (694 = 696, 697 = 695) with section 697's PixelSpacing in the .idoc changed from 21.76 to 26.0 Å: TEMImport, TEMBuild, TEMAlign to SelectBestRegistrationChain; then on copies: the override with the pair kept, with the pair deleted, the factor form, and three bad files"
 ---
 
@@ -21,6 +23,10 @@ a flip, or a low weight, and that section and every section placed through it la
 override changes only the sizes this search uses. Nothing else in the volume changes (see
 [What the override does not change](#what-the-override-does-not-change)).
 
+The volume's scale, which every measurement in Viking uses, is the pixel size of one section only: the root (center)
+section of the registration chain. A wrong size there is fixed at import, not with the override:
+[The root section's pixel size](#the-root-sections-pixel-size).
+
 ## Before you start
 
 - A shell in the build appliance with the volume folder in `VOL`
@@ -28,6 +34,7 @@ override changes only the sizes this search uses. Nothing else in the volume cha
 - The output of the last `TEMAlign` run (its `tee` file), or the volume's `logs` folder
   ([Read a Nornir build log](read-a-nornir-build-log.md)).
 - No other pipeline running on the volume.
+- For the root section's size only: the capture folder in `CAP`.
 
 ## 1. Find the sections
 
@@ -156,9 +163,56 @@ Then delete `StosBrute64-before-override`.
 | Thing | Changed? |
 |---|---|
 | The section's pixel size in `VolumeData.xml` | No. The wrong value stays. |
-| The VikingXML: the volume's `Scale` (the smallest section pixel size in the volume) and each section's own `Scale` | No. Viking measures with the volume's `Scale` only: if the wrong value is the smallest in the volume, measurements and the scale bar are wrong; tell the volume's owner. The section's own `Scale` (on its Pyramid or Tileset) only picks which image level Viking fetches, so a wrong one makes that section look blurrier or load more tiles; positions, annotations and measurements don't change. |
+| The VikingXML: the volume's `Scale` and each section's own `Scale` | No. Viking measures with the volume's `Scale` only, and that is the root section's pixel size ([The root section's pixel size](#the-root-sections-pixel-size)): a wrong size on any other section leaves measurements and the scale bar right. The section's own `Scale` (on its Pyramid or Tileset) only picks which image level Viking fetches, so a wrong one makes that section look blurrier or load more tiles; positions, annotations and measurements don't change. |
 | Mosaics, assembled images, grid refinement settings | No. |
 | `.stos` files that already exist | No (step 3). |
+
+(the-root-sections-pixel-size)=
+
+## The root section's pixel size
+
+Every section is registered into the pixels of the root (center) section of the `SliceToVolume` StosMap, so the
+volume's scale in the VikingXML is the root's recorded pixel size, and Viking measures every length, area and
+distance with it. A wrong size on any other section leaves the scale right: `CreateVikingXML` names such sections in
+one warning (this is the test volume, root 694, with 695 recorded at 2.6 nm):
+
+```text
+CreateVikingXML: volume Scale is root section 694's 2.176 nm/pixel (TEM); 1 section(s) record a TEM Scale more than 1% different, left as they are: 695: 2.6 nm
+```
+
+When the warning lists nearly every section, the root's own size is the wrong one. On the test volume, with the
+root recorded at 2.0 nm, the volume's scale became 2.0 and the warning named the other sections:
+`volume Scale is root section 694's 2 nm/pixel (TEM); 2 section(s) record a TEM Scale more than 1% different, ...: 693: 2.176 nm, 695: 2.6 nm`.
+
+The override above does not change the scale. Fix the root's size at import:
+
+1. Find the root and the scale the volume has now:
+
+   ```bash
+   grep -o '<StosMap Name="SliceToVolume"[^>]*>' "$VOL/TEM/VolumeData.xml" | grep -o 'CenterSection="[0-9]*"'
+   grep -m1 '<Scale' "$VOL/SliceToVolume.VikingXML"
+   ```
+
+   ```text
+   CenterSection="694"
+     <Scale UnitsOfMeasure="nm" UnitsPerPixel="2.176" />
+   ```
+
+2. Correct the size in the root's capture metadata. In an `.idoc` it is `PixelSpacing`, in ångströms (21.76 for
+   2.176 nm), on the header line and on every tile's lines; keep a copy of the file first. An `.mrc` or `.dm4`
+   import reads the size from the file's header, and Nornir has no option to override it there.
+3. Import the root section again, then write the VikingXML again:
+
+   ```bash
+   TEMImport "$CAP" "$VOL" -Sections 694
+   TEMAlign "$VOL" -start-at CreateVikingXML#2
+   ```
+
+   The section's `Scale` in `VolumeData.xml` is the new size. On the test volume the import crushed nothing again and
+   kept `Stage.mosaic` byte for byte, so nothing else needed rebuilding, and step 1's `<Scale>` line showed the new
+   value.
+4. Tell the volume's annotators that measurements changed: every length, area and distance taken in Viking before the
+   fix is off by the ratio of the old size to the new one.
 
 ## Troubleshooting
 

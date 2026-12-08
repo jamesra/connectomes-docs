@@ -4,13 +4,13 @@ sources:
   - "James Anderson, 2026-12-07 (annotation pages explain general concepts; a project's data appear only as examples)"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (StepNSections, SectionExistsInVolume: Viking steps over section numbers the volume does not have)"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/VolumeControls/SectionList.cs (the Sections tab lists the sections the volume has)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (ListDamagedSections, MarkSectionsDamaged: the damaged list is kept in the volume's build, NonStosSectionNumbers)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (ListDamagedSections, MarkSectionsDamaged: the leaf list is kept in the volume's build, NonStosSectionNumbers)"
   - "connectomes-docs:source/how-to/recognise-damaged-and-missing-sections-while-tracing.md (what folds, tears and missing image look like; linked, not repeated)"
   - "connectomes-docs:source/how-to/find-gaps-inside-a-structures-run-of-sections.md (gaps per structure; linked)"
-  - "connectomes-docs:source/how-to/handle-damaged-and-missing-sections.md (operators mark damaged sections; linked)"
-  - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (Section Number list; Tileset GridDimX and GridDimY: section 72's image is smaller than 71's and 73's; no damaged-section list in the published file)"
+  - "connectomes-docs:source/how-to/handle-damaged-and-missing-sections.md (operators choose leaf sections; linked)"
+  - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (Section Number list; Tileset GridDimX and GridDimY: section 72's image is smaller than 71's and 73's; no leaf-section list in the published file)"
   - "RC1 tiles:https://storage2.connectomes.pitt.edu/RC1_Crush/ (downsample-128 overviews of sections 4 to 7, 71 to 73, 107 to 109, 123 to 125, 221 to 227, 252 to 254)"
-  - "RC1 volume owner via Docs RC, 2026-12-07 (5, 6 and 226 are damaged sections; 124 has good images and registration and few traces; the damaged list is not in the published VikingXML)"
+  - "RC1 volume owner via Docs RC, 2026-12-07 (124 has good images and registration and few traces; the leaf list, NonStosSectionNumbers, is not in the published VikingXML)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Locations grouped by Z with count; Locations filtered on one Z and grouped by ParentID; script run 2026-12-07)"
 ---
 
@@ -23,7 +23,7 @@ Every cell is traced on each section it passes through
 ([Trace a cell and its connections](trace-a-cell-and-its-connections.md)). A section with no or few
 {term}`location`s is one of two things, and they need opposite answers:
 
-- **Unusable** (a {term}`damaged section`, or a section imaged only in part): skipping it is right. Cells are
+- **Unusable** (a badly {term}`damaged section`, or a section imaged only in part): skipping it is right. Cells are
   carried across it, and every cell skips it.
 - **Untraced**: the images are good, but nobody traced on it yet. Every cell that passes through misses a piece
   there: a branch, a synapse or a gap junction on that section is never seen, and lengths and 3D views are wrong
@@ -32,10 +32,10 @@ Every cell is traced on each section it passes through
 The annotations alone can't tell the two apart, because both look like a section everyone stepped over. The images
 can. This page gives the list; you decide each section by looking at it once.
 
-The operators keep a list of damaged sections in the volume's build
-([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)). Viking does not show that list,
-and the volume file Viking opens does not contain it, so you can't read it from the volume. Ask the volume's
-operator for it, or judge from the images as in step 2.
+Damage comes in degrees, and no list says which sections are unusable. The operators' list of
+{term}`leaf sections <leaf section>` ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md))
+is about registration, not tracing: a leaf section can be easy to trace, and a section off the list can be hard.
+Judge from the images as in step 2.
 
 [Find gaps inside a structure's run of sections](find-gaps-inside-a-structures-run-of-sections.md) lists the gaps
 of each structure. This page looks at whole sections.
@@ -184,24 +184,21 @@ For each listed section:
 The signs of each kind of damage, with RC1 examples, are in
 [Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md).
 When you judge a section unusable, tell the volume's operator
-([Report a bad section or registration](report-a-bad-section.md)), so they can mark it damaged if it is not on their
-list ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)).
+([Report a bad section or registration](report-a-bad-section.md)), so they can decide whether it should be a leaf
+section ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)).
 
 ### The RC1 example
 
-- **5, 6 and 226: unusable.** Sections 5 and 6 are torn diagonally across the whole section; 226 is crossed by
-  heavy folds. No locations there is expected.
 - **124: untraced.** Its images and registration are good; it just has few traces. Every cell that passes through
   it misses a piece there.
-- **72, 108, 222 and 253: partly unusable.** The image of 72 covers a smaller area than its neighbours'; 108 and
-  253 have a fold across part of the section; 222 has a large hole. The structures that skip them should be checked
-  one by one with the gaps page.
+- **222: partly unusable.** It has a large hole, so the registration chain steps over it (223 is registered onto
+  219). The structures that skip it should be checked one by one with the gaps page.
 - **Above 305**: fewer cells were traced that far. The drop lasts for every section after it, so it comes from
   less tracing, not from one bad section.
 
-<!-- media wanted: downsample-128 overviews of RC1 sections 225, 226 and 227 side by side (heavy folds on 226), next
-to 123, 124 and 125 (124 looks like its neighbours), so a reviewer sees an unusable and an untraced section in the
-same list. -->
+<!-- media wanted: downsample-128 overviews of RC1 sections 221, 222 and 223 side by side (the hole in 222), next
+to 123, 124 and 125 (124 looks like its neighbours), so a reviewer sees a partly unusable and an untraced section in
+the same list. -->
 
 ## Troubleshooting
 

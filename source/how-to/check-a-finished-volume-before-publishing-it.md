@@ -37,7 +37,7 @@ their work ([Keeping annotations safe while rebuilding](../explanation/keeping-a
 | 4 | The registered column lines up | Scrolling the whole `VolumeReport.html`, no section or run of sections is turned or shifted against the rest. | [Read the volume report for registration faults](read-the-volume-report-for-registration-faults.md) |
 | 5 | The chain has one root | `One root: <center>`. | [Find and fix a gap in the registration chain](find-and-fix-a-gap-in-the-registration-chain.md) |
 | 6 | Every section is in the volume | The check below prints `0 problem(s)`. | This page, below |
-| 7 | Damaged sections are the ones you meant | `ListDamagedSections` names only sections you marked. | [Handle damaged and missing sections](handle-damaged-and-missing-sections.md), step 2 |
+| 7 | {term}`Leaf sections <leaf section>` are the ones you meant | `ListDamagedSections` names only the sections you chose as leaf sections. | [Handle damaged and missing sections](handle-damaged-and-missing-sections.md), step 2 |
 | 8 | The VikingXML names the right address | `path=` is the address you will publish at. | [Publish a volume folder to the web server](publish-a-volume-folder-to-the-web-server.md), Before you start |
 | 9 | The annotation database is ready | Its schema step matches what the servers expect. Only for a volume that gets annotations. | [Check a volume's annotation schema version before publishing it](check-a-volumes-annotation-schema-version-before-publishing-it.md) |
 | 10 | Every file Viking needs is served | The check script prints `0 problem(s)`. | [Publish a volume folder to the web server](publish-a-volume-folder-to-the-web-server.md), steps 1 to 3 |

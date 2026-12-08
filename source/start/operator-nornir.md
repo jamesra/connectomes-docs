@@ -75,7 +75,7 @@ is on [Run the servers](operator-servers.md).
 - [Fix a section's tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md): when
   the Translate report shows tiles placed wrongly.
 - [Choose a registration layout for a series with many damaged sections](../how-to/choose-a-registration-layout-for-a-series-with-many-damaged-sections.md):
-  mark damaged, -NumAdjacentSections 2 or StosMap edits, and the checks after each.
+  make leaf sections, -NumAdjacentSections 2 or StosMap edits, and the checks after each.
 - [Repair a missing or damaged pyramid tile](../how-to/repair-a-missing-or-damaged-pyramid-tile.md): find a short or
   unreadable tile pyramid level and rebuild it.
 - [Read the Translate report's needs-review split and act on it](../how-to/read-the-translate-reports-needs-review-split-and-act-on-it.md):
@@ -125,7 +125,7 @@ is on [Run the servers](operator-servers.md).
 - [Compare two builds of a whole volume](../how-to/compare-two-builds-of-a-whole-volume.md):
   how far each section moved between two builds, before you publish the new one.
 - [Find the sections a failed brute-force registration skipped](../how-to/find-the-sections-a-failed-brute-force-registration-skipped.md):
-  read the log, list them, re-register or mark damaged.
+  read the log, list them, re-register or make a leaf section.
 - [Fix sections with the wrong pixel size](../how-to/fix-sections-with-the-wrong-pixel-size.md): when the capture
   recorded the wrong size and brute force cannot find the scale.
 - [Run brute-force registration on GPU workers](../how-to/run-brute-force-registration-on-gpu-workers.md): set

@@ -28,6 +28,8 @@ them means importing again and rebuilding):
   each frame. Some cameras write a band at the frame edge that is not tissue. Left in, mosaic registration compares
   that band with the neighbouring tile as if it were tissue.
 
+A new microscope usually also needs an edited copy of the build scripts ({ref}`tem-scripts-adapt`).
+
 ## Before you start
 
 - One `.mrc` stack from the new microscope, of tissue typical of the series, in `CAP`.
@@ -311,5 +313,5 @@ crop moves every tile of the section.
 | `-CropTo needs a square frame, not (<w>, <h>)` | The camera writes frames that are not square. | Leave `-CropTo` out and report the frame size to the Nornir maintainers. |
 | `-CropTo must not be negative: <n>` | A negative value. | Give the target size in pixels. |
 | `<n> of <m> sampled tiles have no measurable noise (overexposed, clipped or blank); ...` | Some sampled frames are blank or saturated. | Nothing, when the others are tissue. When all are, the section is stored at step 1; check the capture. |
-| `MRC mode <n> is not a camera frame mode this script reads` | The stack holds floating-point or complex values, not camera counts. | Measure a stack straight from the camera. |
-| `-CameraBpp 14 is not allowed with crush imports; ...` | `-CameraBpp` without `-NoCrush`. | Leave `-CameraBpp` out. |
+| `MRC mode <n> is not a camera frame mode this script reads` | The stack holds floating-point or complex values, not camera counts. | Measure a stack straight from the camera. A floating-point stack crushes to few grey levels: import it with `-NoCrush` instead, and choose no `-CrushK`. |
+| `-CameraBpp 14 is not allowed with crush imports; it is only valid with -NoCrush. Crushed codes come from the measured noise and the raw counts, so a camera bit depth is unnecessary when crushing.` | `-CameraBpp` without `-NoCrush`. Crushing never uses it. | Leave `-CameraBpp` out. |

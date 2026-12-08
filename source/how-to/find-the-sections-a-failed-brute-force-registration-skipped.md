@@ -9,10 +9,10 @@ sources:
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), 2026-12-06, on copies only: the Nornir tutorial capture copied to four sections (694 = 696, 697 = 695; TEMImport, TEMBuild, TEMAlign), then on fresh copies with pair 697 -> 696 removed: section 697's 64 mask replaced by a folder (StosBrute failed, exit 1; put back, the next TEMAlign registered it); 697's Leveled and Blob folders removed (Sections dropped, SliceToVolume stopped, exit 1; TEMBuild then TEMAlign repaired it); 697's Blob image made black (weight 0.000 at angle 0, kept in the chain, exit 0); 696's Blob image made black, then 696 marked damaged. A corrupt (unreadable) Blob image and a black mask were rebuilt or ignored without a message. The check script also ran on a copy of nornir-tutorial-1735/volume"
 ---
 
-# Find the sections a failed brute-force registration skipped, and decide: re-register or mark damaged
+# Find the sections a failed brute-force registration skipped, and decide: re-register or make a leaf section
 
 After `AlignSections` fails or warns, find every section that has no usable section-to-section registration, and
-decide for each one whether to register it again or mark it damaged.
+decide for each one whether to register it again or make it a {term}`leaf section`.
 
 `AlignSections` (step 2 of `TEMAlign`) finds a rough rotation and shift between each section and its neighbour
 toward the center, by brute force on small `Blob` images. Every later step starts from that guess. A section with no
@@ -86,7 +86,7 @@ Sections in no candidate pair:
   697
 ```
 
-On a whole volume both lists are empty. Damaged sections still appear in candidate pairs, as mapped sections.
+On a whole volume both lists are empty. Leaf sections still appear in candidate pairs, as mapped sections.
 
 ## 3. Look at each section, then decide
 
@@ -99,10 +99,10 @@ For each section from step 2, and each pair with a weight below 3, open the sect
 | The log names a file that cannot be read (`Unable to load image`, `no Assemble mask`), or the run was interrupted (out of memory, a killed container) | **Register again** (step 4, first row). Nothing is wrong with the tissue. |
 | `Sections dropped ...`: the section has no `Leveled` images | **Build its images, then register** (step 4, second row). |
 | The section's images are fine, but the overlay with this neighbour is wrong and the weight is low | **Register to another neighbour**, or fix the pair by hand: [Edit a StosMap](edit-a-stosmap.md), step 3, or [Correct a registration in Pyre](correct-a-registration-in-pyre.md). |
-| The section is torn, folded, stained, or mostly without tissue (weight near 0) | **Mark it damaged** (step 5), then fix its own pair in Pyre if its overlay is wrong. Tell annotators: [Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md). |
-| The section is blank (no tissue at all) | Mark it damaged (step 5). It still gets a pair, at no rotation; annotators step over it. |
+| The section is torn, folded, stained, or mostly without tissue (weight near 0) | **Make it a leaf section** (step 5), then fix its own pair in Pyre if its overlay is wrong. Tell annotators: [Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md). |
+| The section is blank (no tissue at all) | Make it a leaf section (step 5). It still gets a pair, at no rotation; annotators step over it. |
 
-Marking a section damaged does not remove it from the volume: it is still registered to its neighbour, but no other
+Making a section a leaf section does not remove it from the volume: it is still registered to its neighbour, but no other
 section is registered *to* it, so a bad section no longer bends the chain beyond it
 ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)).
 
@@ -127,7 +127,9 @@ To register one pair without a full run: `nornir-build StosBrutePair "$VOL" -Con
 ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md#re-register-after-mosaic)), then
 `TEMAlign "$VOL" -start-at AssembleStosOverlays#1`.
 
-## 5. Mark a section damaged
+## 5. Make a section a leaf section
+
+The command is named after damage, but it adds the section to the leaf list (`NonStosSectionNumbers`):
 
 ```bash
 nornir-build MarkSectionsDamaged "$VOL" -Sections 696
@@ -136,14 +138,14 @@ nornir-build ListStosMap "$VOL" -Block TEM -Name FinalStosMap
 ```
 
 On the test volume, with 696's `Blob` image made black, the first run had left `696 -> 695` and `697 -> 696` at
-weight `0.00`. After marking 696 damaged, the run registered `697-695` (weight 14.06) and `FinalStosMap` became:
+weight `0.00`. With 696 a leaf section, the run registered `697-695` (weight 14.06) and `FinalStosMap` became:
 
 ```text
 Control # Mapped #'s
 695       694, 696, 697
 ```
 
-The section after the damaged one is now registered across it, to the next good section; the damaged section keeps
+The section after the leaf section is now registered across it, to the next section off the list; the leaf section keeps
 its own pair (here still weight `0.00`, so fix it in [Pyre](correct-a-registration-in-pyre.md)). Check that new pair's
 overlay, then build the volume: [Handle damaged and missing sections](handle-damaged-and-missing-sections.md),
 step 4.

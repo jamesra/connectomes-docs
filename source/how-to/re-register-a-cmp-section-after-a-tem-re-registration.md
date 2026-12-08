@@ -36,7 +36,7 @@ from.
 | `TEMAlign` started after `SelectBestRegistrationChain`, e.g. `-start-at RefineSectionAlignment#2` after a hand fix | Its row stays, and its slice-to-volume transform is rebuilt from the new TEM one and written to `SliceToVolume.VikingXML`. | 5 |
 | `Grid16` removed and built again ([Remove or re-run one transform or StosGroup](remove-or-re-run-a-transform-or-stosgroup.md)) | As a full `TEMAlign`, and the `Grid16` copy of the CMP pair is gone too. | 1 to 5 |
 | The TEM neighbour's {term}`mosaic` rebuilt (a new prune cutoff, manual offsets, a rescued section) | Its registration was drawn on the neighbour's old image. Nornir does not check it against the new image. | {ref}`cmp-neighbour-images-changed` |
-| The TEM neighbour marked damaged, or left out of the chain | Its registration points at a section the volume no longer builds. | {ref}`cmp-neighbour-images-changed`, onto another TEM neighbour |
+| The TEM neighbour made a {term}`leaf section`, or left out of the chain | Its registration points at a section the volume no longer builds. | {ref}`cmp-neighbour-images-changed`, onto another TEM neighbour |
 
 ## Before you start
 

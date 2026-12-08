@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (ImportMRC: -ext, -Min, -Max, -CameraBpp, -NoCrush, -CrushK, -CropTo, no -Sections; ImportDM4: -ext, -Sections, -overlap; ImportImages: -Scale required, -ext; BuildImagePyramids)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/mrc.py (block and channel TEM; one MRC per section, SelectOneFilePerSection; folders with spaces renamed (GetPathsWithoutSpaces); HealthProblem 'UNHEALTHY ... section skipped'; pixel size from the header; tile places from the extended header's stage positions; every tile flipped top to bottom (flip_ud_for_section); FlipList.txt sections keep stage Y as is (invert_y_for_section, 3f25721), applied when Stage.mosaic is written (missing, or older than the .mrc); crushed tiles in Quantized; -NoCrush and 8-bit stacks in Raw8, 8-bit, through _ConvertSingleImageToFile with the section's Min/Max/Gamma from the histogram or ContrastOverrides.txt and the gain divided first (3bf419a); float stacks without -CameraBpp take the histogram over the sampled tiles' range (f459bec); a Raw16 filter is left alone; -CropTo crops square frames symmetrically; a changed crop border cleans and re-exports the filter and Stage (_clean_if_crop_border_changed, f8be529), a locked filter keeps its tiles; BuildScriptSummary lines)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/mrc.py (block and channel TEM; one MRC per section, SelectOneFilePerSection; folders with spaces renamed (GetPathsWithoutSpaces); HealthProblem 'UNHEALTHY ... section skipped'; pixel size from the header; tile places from the extended header's stage positions; every tile flipped top to bottom (flip_ud_for_section); FlipList.txt sections keep stage Y as is (invert_y_for_section, 3f25721), recorded as InvertY='0' on the Stage node; a FlipList.txt change after import cleans and rewrites Stage (_clean_stage_if_invert_y_changed, 5443562, release 1.7.41), KeepPreviousStageMosaic restores the old bytes, a locked Stage is kept; crushed tiles in Quantized; -NoCrush and 8-bit stacks in Raw8, 8-bit, through _ConvertSingleImageToFile with the section's Min/Max/Gamma from the histogram or ContrastOverrides.txt and the gain divided first (3bf419a); float stacks without -CameraBpp take the histogram over the sampled tiles' range (f459bec); a Raw16 filter is left alone; -CropTo crops square frames symmetrically; a changed crop border cleans and re-exports the filter and Stage (_clean_if_crop_border_changed, f8be529), a locked filter keeps its tiles; BuildScriptSummary lines)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/xcontainerelementwrapper.py ('Removing link to <path>: the folder no longer exists')"
   - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py, config/Pipelines.xml (Prune's FilterNode Select Required='Any': _RaiseIfAnyRequiredSelectNeverMatched)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py (ParseMetadataFromFilename: section number, optional version letter; CameraBppForImport message; CropBorderForFrame messages; CRUSHED_FILTER_NAME Quantized)"
@@ -11,7 +11,9 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/serialem_utils.py (TryAddLogs: 'NO LOG FILE FOUND FOR CAPTURE')"
   - "nornir:nornir-buildmanager/scripts/TEMBuild.sh, TEMBuildQuantized.sh, TEMBuildLegacy.sh (TEMBuild builds Quantized, TEMBuildLegacy builds Raw8; both -Channels TEM)"
   - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.38, CPU, MQTT off, on copies under a scratch folder. MRC: nornir-testdata PlatformRaw/MRC/SmallMouse (sections 1 and 2, 16 frames of 4096 x 4096 each): ImportMRC then TEMBuild (exit 0; Errors file holds one Translate review line for section 2); -CropTo 4080 gave 4080 x 4080 tiles; -CameraBpp 14 without -NoCrush stopped with the message below. DM4: nornir-testdata PlatformRaw/DM4/Neitz (sections 476 and 477, four tiles each): ImportDM4 then the SEM chain on this page (exit 0, empty Errors file). Plain images: two 8-bit greyscale PNGs from nornir-testdata PlatformRaw/PNG/6872 renamed 0001_LM.png and 0003_LM.png, ImportImages -Scale 280 (a stand-in), then BuildImagePyramids and the registration chain on this page (exit 0). The test data are not tissue from an example volume and the pixel size of the PNGs is not known"
-  - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.40, CPU, MQTT off, copies of SmallMouse: ImportMRC -NoCrush gave 8-bit (mode L) tiles in Raw8 and 'Tiles in Raw8: build with TEMBuildLegacy.', then TEMBuildLegacy exit 0 (with --shm-size 8g); a Raw16 volume imported -NoCrush by prod-1.7.39, imported again -NoCrush by 1.7.40: Raw8 added beside Raw16; the Raw16 folders deleted and imported again: 'Removing link to ... Raw16: the folder no longer exists', no Raw16 in VolumeData.xml; section 2 crushed, imported again with -CropTo 4080 ('re-exporting ... from 0 to 8', 4080 x 4080 tiles), with the filter locked and another -CropTo (warning and errors-file line above, tiles kept); FlipList.txt listing section 2 added after import: the next import re-crushed ('Tile gains changed') and kept Stage.mosaic; after touch of the .mrc the next import rewrote Stage.mosaic"
+  - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.40, CPU, MQTT off, copies of SmallMouse: ImportMRC -NoCrush gave 8-bit (mode L) tiles in Raw8 and 'Tiles in Raw8: build with TEMBuildLegacy.', then TEMBuildLegacy exit 0 (with --shm-size 8g); a Raw16 volume imported -NoCrush by prod-1.7.39, imported again -NoCrush by 1.7.40: Raw8 added beside Raw16; the Raw16 folders deleted and imported again: 'Removing link to ... Raw16: the folder no longer exists', no Raw16 in VolumeData.xml; section 2 crushed, imported again with -CropTo 4080 ('re-exporting ... from 0 to 8', 4080 x 4080 tiles), with the filter locked and another -CropTo (warning and errors-file line above, tiles kept)"
+  - "Rehearsal 2026-12-07, the published Nornir image (prod-1.7.41), CPU, MQTT off, a copy of SmallMouse section 2: ImportMRC; FlipList.txt listing 2 added, ImportMRC again ('Tile gains changed', 'rewriting Stage.mosaic because FlipList.txt now lists the section', InvertY='0', new Stage.mosaic); again unchanged (Stage.mosaic bytes kept); FlipList.txt removed ('now does not list', Stage.mosaic byte-identical with the first import, no InvertY); listed again with Stage locked (SetMosaicLock): 'Could not delete resource with locked flag set', Stage kept, tiles crushed again ('Tile gains changed')"
+  - "James, q001223 (2026-12-07, via the Docs RC): crushing never uses -CameraBpp; -CameraBpp belongs to -NoCrush only; floating-point stacks are not a supported crush workflow"
   - "Not rehearsed: a DM4 file deeper or shallower than 16 bits, an anisotropic DM4 pixel, an MRC with a truncated file, Viking opening the results"
 ---
 
@@ -78,29 +80,44 @@ What it does to the images:
   the orientation of the rest of Nornir.
 - **`FlipList.txt`** at the top of `$CAP` (one section number per line) mirrors a listed section's tile places top to
   bottom, as for an `.idoc` capture: its tiles keep the flip above, and its `Stage.mosaic` takes the stage's Y axis
-  as it is. The list is read when `Stage.mosaic` is written. For a section already imported, the change takes effect
-  only when its `Stage.mosaic` is written again: `touch` its `.mrc` and run the import again. The section then gets a
-  new stage mosaic, and everything built on it is rebuilt by the next `TEMBuild`. Without the `touch`, a crushed
-  import solves the tile gains again for the mirrored places (`Tile gains changed (...): the section is crushed
-  again`) but keeps the old `Stage.mosaic`. The log names each listed section:
-  `Section 2 is in FlipList.txt: Stage Y is not inverted`.
+  as it is. The log names each listed section: `Section 2 is in FlipList.txt: Stage Y is not inverted`.
+  To change the list for a section already imported, edit `FlipList.txt` and run the import again. The import
+  writes the section's `Stage.mosaic` again to match and solves its tile gains again for the new places:
+
+  ```text
+  --- Tile gains changed (263a7472c0c9fdf30fdb77b7b37a574e -> 06027ae9a1e76940791816e795bbc113): the section is crushed again
+  Section 2: rewriting Stage.mosaic because FlipList.txt now lists the section (stage Y not inverted)
+  ```
+
+  Everything built on the old stage mosaic is rebuilt by the next `TEMBuild`. Taking the section off the list again
+  gives back its original `Stage.mosaic`, byte for byte. A locked `Stage` is kept, with the warning
+  `Could not delete resource with locked flag set: <path>`, but its tiles are still crushed again with the gains of
+  the new places unless their filter is locked too; to keep a section as it is, lock both
+  ([Lock and unlock a mosaic or section by hand](lock-and-unlock-a-mosaic-or-section.md)).
 - **Grey values** of 16-bit stacks are stored as crushed codes in the `Quantized` filter, as for `TEMImport`
   ([How Nornir builds a volume](../explanation/nornir-tem-pipeline.md)): steps of the camera's own noise, so
   nothing a tracer can see is lost. 8-bit stacks are not crushed: their contrast is stretched to the section's
-  display range and stored as 8-bit tiles in `Raw8`.
+  display range and stored as 8-bit tiles in `Raw8`. Floating-point stacks crush to few grey levels: import them with
+  `-NoCrush`.
 - **The cache files** (`Histogram-<n>.gains.json`, `Histogram-<n>.noise.json`) are written beside each `.mrc`
   unless you set `NORNIR_IMPORT_CACHE_PATH`
   ([Keep import caches off an archived capture](keep-import-caches-off-an-archived-capture.md)).
 
-The options that matter:
+The import takes one of two paths. They share no settings except `-CropTo`, `-Min` and `-Max`:
 
-| Option | Default | Use |
-|---|---|---|
-| `-CropTo 4080` | 0 (no crop) | Cuts every frame to this many pixels square, the same border off each side, for cameras that write an artefact border. Frames already that size are left alone, so one setting suits a volume that mixes frame sizes. Tile places move with the crop. Importing again with another value exports the section's tiles and `Stage.mosaic` again (below). |
-| `-CrushK` | 2.5 | Crush step in noise sigmas, as for `TEMImport`. |
-| `-NoCrush` | off | Stores contrast-stretched 8-bit tiles in `Raw8` instead of crushed codes, with the stretch `TEMImport -NoCrush` uses: each tile is divided by its brightness gain, then the section's display range (from its histogram, or its `ContrastOverrides.txt` line: min, max, gamma) is stretched over 0 to 255. Built with `TEMBuildLegacy`. A 32-bit float stack goes to `Raw8` too; without `-CameraBpp` or a `ContrastOverrides.txt` line, its histogram spans the pixel values of a sample of its tiles. |
-| `-CameraBpp 14` | none | The camera's real bit depth; only with `-NoCrush`. |
-| `-Min`, `-Max` | 0.0001, 0.9999 | The share of darkest and brightest pixels left out of the display range. |
+- **Crushed (the default):** noise-step codes in `Quantized`, built with `TEMBuild`. The camera's bit depth plays no
+  part: the codes come from the measured noise and the raw counts.
+- **`-NoCrush`:** each tile is divided by its brightness gain, then the section's display range (from its histogram,
+  or its `ContrastOverrides.txt` line: min, max, gamma) is stretched over 0 to 255, the stretch `TEMImport -NoCrush`
+  uses. Stored as 8-bit tiles in `Raw8`, built with `TEMBuildLegacy`.
+
+| Option | Path | Default | Use |
+|---|---|---|---|
+| `-CropTo 4080` | Both | 0 (no crop) | Cuts every frame to this many pixels square, the same border off each side, for cameras that write an artefact border. Frames already that size are left alone, so one setting suits a volume that mixes frame sizes. Tile places move with the crop. Importing again with another value exports the section's tiles and `Stage.mosaic` again (below). |
+| `-Min`, `-Max` | Both | 0.0001, 0.9999 | The share of darkest and brightest pixels left out of the display range. |
+| `-CrushK` | Crushed | 2.5 | Crush step in noise sigmas, as for `TEMImport`. |
+| `-NoCrush` | `-NoCrush` | off | Chooses the `-NoCrush` path. A floating-point stack's histogram spans the pixel values of a sample of its tiles, unless `-CameraBpp` or a `ContrastOverrides.txt` line is given. |
+| `-CameraBpp 14` | `-NoCrush` only | none | The camera's real bit depth, which bounds the stretch. Given without `-NoCrush`, the import stops (troubleshooting). |
 
 `ImportMRC` has no `-Sections` option: it imports every `.mrc` below `$CAP`. To import a few sections, point it at a
 folder that holds only those stacks.
@@ -215,11 +232,13 @@ nornir-build \
 This is `TEMBuildLegacy`'s chain with the channel and filter changed. `AdjustContrast` sets each section's display
 range from its histogram and writes the 8-bit `Leveled` tiles that the mosaic and registration read; the `Raw16`
 tiles keep the full camera range. Then read `MosaicReport.html` ([Read the mosaic report](read-the-mosaic-report.md)).
+To run it again for later sections, keep it as an edited copy of `TEMBuildLegacy` ({ref}`tem-scripts-adapt`).
 
 ## 5. Register the sections
 
-MRC volumes register with `TEMAlign` as usual ([Build a volume](build-a-volume.md)). For DM4 and plain-image volumes
-`TEMAlign` does not fit as it is (it selects channel `TEM`); run the stages with your channel and filter. For plain
+MRC volumes register with `TEMAlign` as usual ([Build a volume](build-a-volume.md)). For DM4 and plain-image volumes,
+copy `TEMAlign` and change `-Channels` on `CreateBlobFilter` and `AlignSections` (it selects channel `TEM`), and the
+filter names to yours ({ref}`tem-scripts-adapt`); the chain below shows the stages with their options. For plain
 images, first build the smaller {term}`pyramid levels <pyramid level>` the registration needs, then register:
 
 ```bash
@@ -243,7 +262,7 @@ hundred pixels across at that level. Then check the pairs as for TEM
 | Message | Cause | Fix |
 |---|---|---|
 | `Buildscript ImportImages: error: the following arguments are required: -Scale` | A PNG carries no pixel size. | Add `-Scale <nm per pixel>`. |
-| `-CameraBpp 14 is not allowed with crush imports; it is only valid with -NoCrush. ...` | `-CameraBpp` without `-NoCrush`. | Leave `-CameraBpp` out. |
+| `-CameraBpp 14 is not allowed with crush imports; it is only valid with -NoCrush. Crushed codes come from the measured noise and the raw counts, so a camera bit depth is unnecessary when crushing.` | `-CameraBpp` without `-NoCrush`. | Leave `-CameraBpp` out, or add `-NoCrush` if you want 8-bit `Raw8` tiles. |
 | `UNHEALTHY <file>: truncated: <n> bytes, header implies <m>; section skipped` | The `.mrc` is shorter than its header says: an unfinished copy or a failed write. | Copy the stack again from the microscope or archive and re-run; finished sections are skipped. |
 | `-CropTo 4080 cannot be reached symmetrically from a 4095 pixel frame` | The frame and the crop differ by an odd number of pixels. | Choose a size that differs by an even number. |
 | `Cannot read the section number from the last '_' part (...) of DM4 file '<file>'` | A DM4 name that does not end in the section number. | Rename it, or move it out of `$CAP`. |

@@ -25,7 +25,7 @@ is about the two that `CreateVikingXML` reads.
 ## Two shapes: a chain and a star
 
 **`FinalStosMap` is a chain.** Each section is registered to its neighbour on the side of the
-{term}`center section`, skipping missing and damaged sections
+{term}`center section`, skipping missing sections and {term}`leaf sections <leaf section>`
 ([Which section registers to which](nornir-tem-pipeline.md#nornir-registration-chain)). The grid refine registers
 exactly these pairs, so the `Grid32` and `Grid16` groups hold one transform per neighbour pair: a section's tissue
 matched to the tissue of the section next to it.

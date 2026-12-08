@@ -206,9 +206,10 @@ whose two images correlate best over the tissue, after contrast normalisation. T
 ([Edit a StosMap](../how-to/edit-a-stosmap.md)).
 
 A section that was never captured is not in the list, so its two neighbours are registered to each other across the
-gap. A section marked damaged is still registered to a neighbour, but no other section is registered to it. Every
-section farther from the center is placed through the links before it, and a tracer must not follow a process through a
-section that isn't there, so the chain steps over a missing or damaged section instead of through it.
+gap. A {term}`leaf section` (listed in the block's `NonStosSectionNumbers`) is still registered to a neighbour, but no
+other section is registered to it; damage, a large hole or warp are the usual reasons. Every section farther from the
+center is placed through the links before it, and a tracer must not follow a process through a section that isn't
+there, so the chain steps over a missing or leaf section instead of through it.
 
 ```{figure} ../_static/figures/nornir-pipeline/registration-chain.png
 :alt: A column of section numbers, 690 at the top to 697 at the bottom. Section 692 is a dashed gray box marked missing, and section 693 is a bold box marked as the center. Curved arrows point from each section to the section it is registered to; every arrow leads toward the center, and the arrow from 691 skips over the missing section to 693. Below, a checkerboard of sections 691 and 693 after grid refinement, with cell outlines continuing across the square borders.

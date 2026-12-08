@@ -108,7 +108,7 @@ md5sum -c s2v-before.md5 | grep -v ': OK$'
 ```
 
 It prints nothing when every section is placed exactly as before the first move. A listed file means that
-section's chain changed in between (a pair re-registered, a hand fix, a section marked damaged): treat those sections
+section's chain changed in between (a pair re-registered, a hand fix, a new {term}`leaf section`): treat those sections
 as moved.
 
 A later plain `TEMAlign` registers nothing and changes no `.stos` (tested).
@@ -137,7 +137,7 @@ step 2 lists nothing (tested). Leave the stale pairs (`694-695`, `695-696`) in `
 | `StosBruteAll: <n> pair(s) to register` with n > 0 in step 2 | Some pairs toward the old center were removed or their sections changed since. | Let it run; check those pairs ([Find bad section pairs](find-bad-section-pairs.md)) and expect step 4 to list their sections. |
 | `md5sum -c` lists sections in step 4 | Their chain changed while the center was moved. | Expected for those sections; refresh positions (step 5). |
 | `Center section <n> does not exist in block TEM. Nearest sections: ...` | The number is not a section of the volume. | Step 2 again with the right number. |
-| `Requested center section 694 was invalid.  Using 693` | The old center was marked damaged in between. | [Mark it undamaged](handle-damaged-and-missing-sections.md), or keep the current center. |
+| `Requested center section 694 was invalid.  Using 693` | The old center became a leaf section in between. | [Take it off the leaf list](handle-damaged-and-missing-sections.md), or keep the current center. |
 | `Buildscript: error: argument command: invalid choice: '<volume>'` | `-Center` was given to `TEMAlign`. | Step 2. |
 | The center's image in `Registered/` or the volume report is turned or shifted against its neighbours | Its `ChannelToVolume` mosaic is still in the other frame. | Run `TEMAlign "$VOL"` ({ref}`The center's own volume images <center-channeltovolume-stays-in-the-other-frame>`). |
 | `ValueError: Expected valid mosaic file path: .../ChannelToVolume_Untranslated.mosaic` | A `ChannelToVolume` mosaic was deleted by hand. | Restore it from the backup. |

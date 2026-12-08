@@ -13,34 +13,35 @@ sources:
 
 # Choose a registration layout for a series with many damaged sections
 
-Decide, for a series with several torn or folded sections, between marking them damaged, `-NumAdjacentSections 2`
-and hand edits of the {term}`StosMap`, and check the result.
+Decide, for a series with several badly torn or folded sections, between making them {term}`leaf sections <leaf
+section>`, `-NumAdjacentSections 2` and hand edits of the {term}`StosMap`, and check the result.
 
 Every section is placed in the volume through its chain of pairs to the {term}`center section`. A pair with a
-damaged section matches badly, and every section beyond it inherits the error, so a neurite traced across that pair
-lands in the wrong cell. All three layouts route the chain around damaged sections; they differ in who decides,
-whether it lasts, and what they cannot do.
+badly damaged section can match badly, and every section beyond it inherits the error, so a neurite traced across
+that pair lands in the wrong cell. Damage comes in degrees: a section damaged over a small part still matches its
+neighbours and needs none of this. All three layouts route the chain around the sections that do match badly; they
+differ in who decides, whether it lasts, and what they cannot do.
 
 ## Compare the layouts
 
 Measured on a nine-section test volume (690 to 698, center 694) with three damaged sections: 692 and 693 next to
 each other, and 697 on its own.
 
-| | [Mark sections damaged](handle-damaged-and-missing-sections.md) | [`-NumAdjacentSections 2`](register-across-a-damaged-section-with-numadjacentsections-2.md) | [Edit the StosMap](edit-a-stosmap.md) |
+| | [Make leaf sections](handle-damaged-and-missing-sections.md) | [`-NumAdjacentSections 2`](register-across-a-damaged-section-with-numadjacentsections-2.md) | [Edit the StosMap](edit-a-stosmap.md) |
 |---|---|---|---|
 | Who chooses the pairs | You, by section | Nornir, by a correlation score over the tissue | You, by pair |
 | Two or more damaged sections in a row | **Skipped.** 691 registered to 694, over 692 and 693. | **Not skipped.** 691's two candidates were both damaged; 693 won. | Possible, one pair at a time, with `StosBrutePair` for each new pair. |
-| Can a damaged section be a control | No | Yes | Yes |
+| Can a badly damaged section be a control | No: it is a leaf section | Yes | Yes |
 | New brute-force pairs on the test | 3 | 6 | One per edit |
 | Sections listed under two controls afterwards | None | None | None, if you remove the old row |
 | Lasts through later `TEMAlign` runs | Yes | No: a plain `TEMAlign` goes back to one neighbour | Only some edits ([Which runs keep an edit](edit-a-stosmap.md#which-runs-keep-an-edit)) |
 
-**Use marking as the default** when you know which sections are bad, and always for two or more bad sections in a
-row. Use `-NumAdjacentSections 2` to let Nornir choose around damage you have not found section by section, then mark
-what you find. Edit the map only for a one-off pair the other two cannot express.
+**Use leaf sections as the default** when you know which sections match badly, and always for two or more in a
+row. Use `-NumAdjacentSections 2` to let Nornir choose around damage you have not found section by section, then add
+what you find to the leaf list. Edit the map only for a one-off pair the other two cannot express.
 
-Marking and `2` can be combined: with damaged sections marked, the two candidates of each section are the next two
-*undamaged* sections toward the center (on the test, 698 chose between 696 and 695, over 697). Check the map as in
+Leaf sections and `2` can be combined: with leaf sections listed, the two candidates of each section are the next two
+sections *not on the list* toward the center (on the test, 698 chose between 696 and 695, over 697). Check the map as in
 step 3.
 
 A pair over one or two missing sections spans two or three section thicknesses: cells change more between its two
@@ -63,7 +64,7 @@ nornir-build ListStosMap "$VOL" -Block TEM -Name FinalStosMap 2>/dev/null | sed 
 md5sum "$VOL"/TEM/SliceToVolume1/*.stos > s2v-before.md5
 ```
 
-## 2. Mark the damaged sections and register the new pairs
+## 2. Make the badly damaged sections leaf sections and register the new pairs
 
 ```bash
 nornir-build MarkSectionsDamaged "$VOL" -Sections 692-693,697
@@ -73,7 +74,7 @@ grep -E 'pair\(s\) to register|Created mapping' align-damaged.txt
 ```
 
 On the test: `StosBruteAll: 3 pair(s) to register` and `Created mapping 691 -> 694`, `692 -> 694`, `698 -> 696`.
-Each damaged section is still registered to the nearest undamaged section toward the center (692 and 693 to 694), so
+Each leaf section is still registered to the nearest section off the list toward the center (692 and 693 to 694), so
 it keeps its place in the volume and can be traced on.
 
 To use `-NumAdjacentSections 2` as well, run its steps 1 to 4 instead of the `TEMAlign` line
@@ -89,11 +90,12 @@ nornir-build ListDamagedSections "$VOL" | tr ',' '\n' | while read s; do grep -E
 
 Both checks print nothing when the chain is right:
 
-- The `awk` line lists each section registered to two controls, as `698: 696 697`. Marking alone left none on the
+- The `awk` line lists each section registered to two controls, as `698: 696 697`. Leaf sections alone left none on the
   test, and `-NumAdjacentSections 2` leaves none either (it removes the losing rows itself). After a hand edit,
   remove the row that did not win, as in
   [step 3 of that page](register-across-a-damaged-section-with-numadjacentsections-2.md).
-- The last line lists damaged sections used as a control (only possible with `2` or a hand edit). Mark them, or
+- The last line lists leaf sections used as a control (after a hand edit, or when sections were added to the list
+  after the chain was chosen). Run step 2 again, or
   change the row by hand ([Edit a StosMap](edit-a-stosmap.md)).
 
 ## 4. Build the volume and see which sections moved
@@ -116,7 +118,7 @@ and [the annotators' caches](check-annotators-viking-caches-after-a-registration
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | A section is listed under two controls | A hand edit added a pair and kept the old row. | Remove the row that did not win (step 3). |
-| A damaged section is a control in `FinalStosMap` | `-NumAdjacentSections 2` chose it: both candidates were damaged. | Mark the damaged sections, then steps 2 to 4. |
-| `Requested center section 693 was invalid.  Using 694` | The center was marked damaged. | Nothing, or [choose another center](choose-or-change-the-center-section.md). |
-| `StosBrute <pair>: ambiguous pose (weight 1.75 < 3.0) ...` for pairs with a damaged section | Expected: the damage leaves no clear best pose. | Nothing, once the section is marked and the pair is no longer in the chain. |
+| A badly damaged section is a control in `FinalStosMap` | `-NumAdjacentSections 2` chose it: both candidates were damaged. | Make the badly damaged sections leaf sections, then steps 2 to 4. |
+| `Requested center section 693 was invalid.  Using 694` | The center is a leaf section. | Nothing, or [choose another center](choose-or-change-the-center-section.md). |
+| `StosBrute <pair>: ambiguous pose (weight 1.75 < 3.0) ...` for pairs with a damaged section | Expected: the damage leaves no clear best pose. | Nothing, once the section is a leaf section and the pair is no longer in the chain. |
 | A pair over the damage looks wrong | Too much tissue change across two or three section thicknesses. | [Correct a registration in Pyre](correct-a-registration-in-pyre.md). |

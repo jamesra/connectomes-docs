@@ -85,9 +85,9 @@ Look for where that stops, and match it to a row of this table:
 | What the registered column shows | What it is | What to do |
 |---|---|---|
 | From one section outward, every section is turned or shifted the same way against the sections nearer the center. | The pair between the first moved section and its control (from step 2) is wrong; the sections beyond it follow it. | Confirm with step 4, then [Correct a registration in Pyre](correct-a-registration-in-pyre.md). |
-| One section is turned or shifted, and both its neighbours line up with each other. | Nothing is registered to this section: it is at the end of an arm, or it is marked damaged. Its own pair is wrong. | As above, for that section's pair. |
+| One section is turned or shifted, and both its neighbours line up with each other. | Nothing is registered to this section: it is at the end of an arm, or it is a {term}`leaf section`. Its own pair is wrong. | As above, for that section's pair. |
 | One section shows a fold, a dark band, a tear or a hole, in the `TEM.Leveled` column too. | A damaged section. | [Handle damaged and missing sections](handle-damaged-and-missing-sections.md); to rank several, [Find damaged sections from the difference-image means](find-damaged-sections-from-the-difference-image-means.md). |
-| A run of damaged sections, and the sections past them misplaced. | Damaged sections in the chain. | [Choose a registration layout for a series with many damaged sections](choose-a-registration-layout-for-a-series-with-many-damaged-sections.md). |
+| A run of damaged sections, and the sections past them misplaced. | Badly damaged sections used as controls in the chain. | [Choose a registration layout for a series with many damaged sections](choose-a-registration-layout-for-a-series-with-many-damaged-sections.md). |
 | A seam, a doubled block or a hole inside a section, in both columns. | The section's mosaic, not the registration. | [Read the mosaic report](read-the-mosaic-report.md). |
 | The outline lines up, but part of the tissue is stretched or bent against its neighbours. | The grid refine bent the pair locally. | [Read the stos warp-metric heat maps](read-the-stos-warp-metric-heat-maps.md), then Pyre. |
 | The center section is turned or shifted against both its neighbours, after the center was moved. | The new center's volume image is still in the old frame. One plain `TEMAlign` rebuilds it. | {ref}`The center's own volume images <center-channeltovolume-stays-in-the-other-frame>`. |
@@ -134,4 +134,4 @@ first fix, and [update the volume positions](update-volume-positions.md) once, a
 | No registered column | `TEMAlign` stopped before `Assemble`, or an older Nornir built crushed sections. | [Find bad section pairs](find-bad-section-pairs.md), Troubleshooting. |
 | The report's cells are black | An old report on the volume. | [Read the mosaic report](read-the-mosaic-report.md), Troubleshooting. |
 | The last page's **Next** link opens a missing file, and **Next** names the current page's sections | An old report on the volume. | Use the numbered page links, or run `TEMAlign "$VOL"` again to rewrite the report. |
-| A section was marked damaged, but the chain still runs through it | `TEMAlign` has not run since. | Run `TEMAlign "$VOL"`; `ListStosMap` then shows its neighbours registered past it. |
+| A section was made a leaf section, but the chain still runs through it | `TEMAlign` has not run since. | Run `TEMAlign "$VOL"`; `ListStosMap` then shows its neighbours registered past it. |
