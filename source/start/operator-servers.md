@@ -36,6 +36,12 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   and `doctor` with `-Root` on a copy, or up/down on a throwaway stack; on the host itself, never with `-Target`.
 - [Check what stack.ps1 up would change on a host](../how-to/check-what-stack-ps1-up-would-change-on-a-host.md):
   the code -Sync brings, settings changed since the container started, moved tags, orphans; up, rebuild or nothing. Read-only.
+- [Recreate one container after its bind-mounted script or setting changed](../how-to/recreate-one-container-after-its-bind-mounted-file-or-setting-changed.md):
+  which service reads which mounted file only at start; `restart -Service` with `--no-deps`; check by hash.
+- [Find and read a stack's saved before-action console logs](../how-to/find-and-read-a-stacks-saved-before-action-console-logs.md):
+  when they are saved, how to read them, what to look for.
+- [Read stack.ps1 config and up refusals](../how-to/read-stack-ps1-config-and-up-refusals.md):
+  every "not configured" line, stop and warning (including the env-file `$` warning) with its cause and fix.
 - [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md): record the
   exact image each host runs.
 - [Roll back an image](../how-to/roll-back-an-image.md): when an update goes wrong.
