@@ -1,6 +1,8 @@
 ---
 page-kind: explanation
 sources:
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (AssembleTransform) and nornir-imageregistration assemble_tiles.py: the Mask filter marks where tiles cover the assembled image"
+  - "nornir:nornir-buildmanager 5f91827 volumemanager/tilepyramidnode.py: a level with no TilesValidated is counted and opened once (VerifyTiles), then recorded"
   - "nornir:docs/concepts.rst (moved here)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/*.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/templates.py"
@@ -65,7 +67,7 @@ MyVolume/                      volume
         Leveled/               filter: contrast set
           Images/
             016/ 032/            the assembled section at downsample 16 and 32
-        Mask/                  filter: where the section has tissue
+        Mask/                  filter: where the assembled image has pixels
       Registered_TEM/          channel: the section assembled in volume space
 ```
 
@@ -134,7 +136,7 @@ view drawn from only those tiles. The counts above each row are read from the bu
   makes them again; products whose inputs did not change are kept. The one exception is level 1 of an imported
   filter (`Quantized`, `Raw8`): nothing can make the imported tiles again, so when that level looks invalid Nornir
   keeps the files and logs `Not cleaning level 1 of imported filter: section <n>, channel <c>, filter <f>: <reason>`
-  in the errors file. Coarser levels, and level 1 of `Leveled`, are still cleaned and rebuilt.
+  in the errors file. Coarser levels, and level 1 of `Leveled`, are still cleaned and rebuilt. A level with no `TilesValidated` record is counted and opened once, then the count is recorded; only a level that is really short is cleaned.
 - **Viking reads one file.** `CreateVikingXML` writes a {term}`VikingXML` file that names, per section, the channels,
   the tile pyramids and tilesets, the mosaic transforms, and the chosen StosGroups. Viking never reads
   `VolumeData.xml`.

@@ -1,6 +1,7 @@
 ---
 page-kind: explanation
 sources:
+  - "nornir:nornir-buildmanager 29ceea6 operations/block.py (_raise_if_every_pose_ambiguous)"
   - "nornir:docs/overview_alignment_theory.rst (moved here)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/arrange_mosaic.py"
   - "nornir:nornir-imageregistration cd1613a (release 1.7.42) arrange_mosaic.py _unlinked_tile_layouts: a tile no offset links gets a one-tile layout, placed by MergeDisconnectedLayoutsWithOffsets from its stage offsets"
@@ -156,7 +157,8 @@ shows cell outlines continuing from square to square. For this pair the default 
 fell back to scoring angles, and found the same pose.
 
 Brute force is the step most likely to go wrong, for example on a torn or folded section. A wrong pair is corrected
-by hand in {term}`Pyre` before the grid refinements are trusted.
+by hand in {term}`Pyre` before the grid refinements are trusted. If every chosen pair of a group is ambiguous (weight below 3), `AlignSections` writes all the pairs and then stops with a non-zero exit; the
+[troubleshooting row](../how-to/build-a-volume.md) names the pairs to check.
 
 Grid refinement then lays a {term}`grid` of points over the pair and measures a local offset at each point, first at
 downsample 32 and then at 16 in the lab script. Each pass builds a new mesh transform from the offsets it trusts and

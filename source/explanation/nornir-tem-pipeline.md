@@ -12,6 +12,8 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py"
   - "nornir:nornir-imageregistration cd1613a (release 1.7.42) arrange_mosaic.py _unlinked_tile_layouts (unlinked tiles kept, placed by stage offsets)"
   - "connectomes-docs:media/scripts/nornir_pipeline_figures.py"
+  - "nornir:nornir-imageregistration/nornir_imageregistration/arrange_mosaic.py (_FindTileOffsets, MATCH_NCC_RATIO, __tile_offset_remote), masked_correlation.py: Translate drops flat overlaps and pairs below 0.5 x the section median NCC"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py (UpdateFilterCodeHistogram, CrushDisplayRange), operations/tile.py (AutolevelAssembledImage): one display range per section"
   - "connectomes-docs:media/scripts/nornir_contrast_figures.py"
   - "connectomes-docs:media/scripts/nornir_prune_pyramid_figures.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/pruneobj.py"
@@ -94,7 +96,7 @@ yellow). Nornir test data, RC2 section 690.
 
 A 16-bit camera records many more intensity levels than its noise lets anyone tell apart. The import measures the
 detector noise of each section and stores every pixel as a code: its count divided by one step of 2.5 times the noise
-(the `-CrushK` default), in the `Quantized` filter. It counts how many pixels of the section have each code and picks a display
+(the `-CrushK` default), in the `Quantized` filter. It counts how many pixels of the section's tiles have each code (one histogram per section, kept on its filter as `CrushDisplayMin` and `CrushDisplayMax`) and picks a display
 range from that histogram: the codes that cut off the darkest and brightest 0.01% of pixels (the `-Min` and `-Max` defaults).
 After Assemble, `AdjustAssembledContrast` maps that range to 8 bits, black to white, which gives the `Leveled` images
 that {term}`registration` reads.
@@ -143,8 +145,9 @@ counted in noise steps (one stored code at full resolution), so a cutoff means t
 or a blurred fold varies only by camera noise inside each square and scores low; membranes and organelles score high.
 The TEM build script uses a cutoff of 400 (`-DefaultThreshold`); `SetPruneCutoff` changes it for single sections.
 
-Pruning matters because Translate places each tile by correlating the strips where it overlaps its neighbours. A blank
-strip matches equally well at any offset, so the best match is chosen by noise; that tile then pulls itself and its
+Pruning matters because Translate places each tile by correlating the strips where it overlaps its neighbours. A strip with no texture has no real
+correlation peak. Translate drops a pair whose overlap is a single value or whose masked correlation is below half the
+section's median, and the tile then keeps its other neighbours or its stage offset. A noisy blank strip that passes can still pull the tile and its
 neighbours out of place, and the seams cut membranes or show them twice. A cutoff that is too high fails the other
 way: it drops tiles of real tissue, which leaves a hole where a neurite or synapse can no longer be followed.
 
