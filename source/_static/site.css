@@ -133,7 +133,7 @@ img.landing-footer-strip { display: block; width: 100%; height: auto; margin-top
 
 /* Prose column: every block of a section except the wide kinds below keeps the reading measure. */
 article[role=main]:not(:has(.landing-hero-image)) section > :not(section, figure, video, img, iframe, table, pre,
-        .table-wrapper, [class*="highlight-"], .structure-pair, .cnx) { max-width: var(--prose); }
+        .table-wrapper, [class*="highlight-"], .literal-block-wrapper, .structure-pair, .cnx) { max-width: var(--prose); }
 /* Furo centres admonitions and topics (margin: auto); with the measure above they would sit right of the prose edge. */
 article[role=main] :is(.admonition, .topic) { margin-inline: 0; }
 /* Diagrams are drawn for the text column: centred in the prose measure. */
@@ -142,8 +142,15 @@ body pre.mermaid > svg { display: block; margin-inline: auto; }
 /* Landing page: its cards and movie span the column; its paragraphs and lists keep the measure, left-aligned. */
 article[role=main]:has(.landing-hero-image) section > :is(p, ul, ol):not(.landing-lead, .landing-actions) { max-width: var(--prose); }
 /* Code blocks: as wide as their longest line, at least the prose width, at most the column. */
-article[role=main] section > div[class*="highlight-"] { width: fit-content; min-width: min(100%, var(--prose));
-    max-width: 100%; }
+article[role=main] section > :is(div[class*="highlight-"], .literal-block-wrapper) { width: fit-content;
+    min-width: min(100%, var(--prose)); max-width: 100%; }
+/* Code in a list item: the list keeps the measure, but its code may run on to the column's right edge (the room
+   right of the list is the column, 100cqw, less the measure and furo's 1.2rem list indent). */
+@media (min-width: 67.0001em) {
+    .content { container-type: inline-size; }
+    article[role=main] section > :is(ol, ul) li > :is(div[class*="highlight-"], .literal-block-wrapper) {
+        width: fit-content; min-width: 100%; max-width: calc(100% + max(0px, 100cqw - var(--prose) - 1.2rem)); }
+}
 /* Figures and tables start on the prose edge; captions keep the prose measure. Page movies are 800-1280 px
    masters: up to 52em wide so they stay sharp. */
 article figure.align-default { text-align: left; margin-left: 0; }
