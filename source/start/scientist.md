@@ -76,6 +76,9 @@ not need to program.
 - [Place a cell's annotated synapses as inputs in a NEURON model](../how-to/place-a-cells-synapses-as-inputs-in-a-neuron-model.md):
   each postsynapse and gap junction on its model section and position, with the partner's class; synapses and
   coupling stubs with placeholder biophysics.
+- [Couple two AII cells through their annotated gap junctions in NEURON](../how-to/couple-two-aii-cells-through-their-annotated-gap-junctions-in-neuron.md):
+  each linked AII–AII junction placed on both cell models and coupled with LinearMechanism; soma-to-soma coupling
+  coefficient against placeholder junction conductance.
 - [Export molecular (CMP) channel intensities per cell](../how-to/export-cmp-channel-intensities-per-cell.md):
   GABA, glycine, AGB and taurine inside each soma, as type evidence.
 
