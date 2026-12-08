@@ -124,8 +124,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Glossary](../reference/glossary.md): terms used in Viking.
 - [Recognise organelles in the tissue](../explanation/recognise-organelles.md): multivesicular bodies, dense-core
   vesicles, cilia, caveolae and coated pits.
-- [What changes in Viking 1.2.157](../explanation/what-changes-for-annotators-in-viking-1-2-157.md): what the next
-  version changes for tracing, and how to tell which version you run.
+- [Viking change log](../reference/viking/client/changelog.md): what each Viking release changes for tracing,
+  viewing and sharing (also under **Help → Change Log** in Viking).
 
 ## Set up your workstation
 
@@ -177,6 +177,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   synapse and gap junction locations drawn where a section has no tiles, which gaps are holes in the tissue, and what to fix.
 - [Trace a cell across a torn section](../how-to/trace-a-cell-across-a-torn-section.md):
   the shifted tissue beside a tear, following a process across it, a tear versus a cell boundary, and when to tag Questionable.
+- [Trace a cell across a tile seam](../how-to/trace-a-cell-across-a-tile-seam.md): tell a straight tile edge from a
+  membrane, draw across the jump so the outline fits after a rebuild, and report it.
 - [Trace a cell across a fold](../how-to/trace-a-cell-across-a-fold.md):
   which layer belongs to which side, never outline or link inside the band, the shift beside it, and when to tag Questionable.
 - [Tell a fold's crease from a membrane](../how-to/tell-a-folds-crease-from-a-membrane.md):
@@ -306,6 +308,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   when to fix it yourself, when to ask, and how to leave the request in the cell's notes.
 - [Reply to a link check another annotator sent you](../how-to/reply-to-a-link-check-another-annotator-sent-you.md):
   find the spot by number, decide, fix your side or answer, and clear only your own Questionable tag.
+- [Answer a link check on a cell you no longer trace](../how-to/answer-a-link-check-on-a-cell-you-no-longer-trace.md):
+  find who traces the cell now, pass the question on with what you remember, or answer it.
 - [Undo an edit or get back a deleted annotation](../how-to/undo-an-edit-or-get-back-a-deleted-annotation.md):
   what Ctrl+Z puts back, what to redo by hand, and what to report when a structure is deleted.
 - [Find which of your edits did not save](../how-to/find-which-of-your-edits-did-not-save.md): Viking's messages,
