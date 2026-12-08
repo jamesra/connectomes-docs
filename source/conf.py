@@ -29,6 +29,8 @@ mermaid_init_config = {"startOnLoad": False, "deterministicIds": True}
 
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 myst_enable_extensions = ["colon_fence", "deflist", "fieldlist"]
+# Anchors for headings down to ###, so links like page.md#a-heading resolve (and the build checks them).
+myst_heading_anchors = 3
 exclude_patterns = ["_build"]
 
 html_theme = "furo"

@@ -1,9 +1,9 @@
 ---
 page-kind: how-to
 sources:
-  - connectomes-docs:media/scripts/cell_skeleton.py (cell_skeleton, volume_radius_px, build_tree root rule, rows breadth first)
+  - connectomes-docs:media/scripts/cell_skeleton.py (cell_skeleton, volume_radius_px, build_tree root rule and depth-first rows, soma_merged)
   - connectomes-docs:media/scripts/cable_distance.py (walk_from_soma: the soma is the locations within the root's radius of the root)
-  - connectomes-docs:media/scripts/model_candidates.py (write_um keeps the other soma rows as type 0)
+  - connectomes-docs:media/scripts/model_candidates.py (write_um merges the soma rows the same way)
   - "Viking:AnnotationInterfaces/LocationType.cs (Point has no size)"
   - "NeuroM 4.0.6 and MorphIO 3.5.1 (load_morphology, check.morphology_checks, back_tracking_segments, features total_length, total_area, soma_surface_area); wheels for Windows, Linux and macOS"
   - "NEURON 9.0.2 (Import3d_SWC_read, Import3d_GUI.instantiate, lambda_f, IClamp); PyPI wheels for Linux and macOS only; run on Linux, Python 3.13, 2026-12-07"
@@ -12,12 +12,12 @@ sources:
 
 # Open a cell's skeleton in a neuron simulator
 
-Export one RC1 cell as an SWC file, turn it into a file a simulator reads correctly (micrometres, one soma point,
-one section per unbranched run), check it with NeuroM, measure it, and run a passive test in NEURON. No account and
+Export one RC1 cell as an SWC file, turn it into a file a simulator reads correctly (micrometres, one soma point),
+check it with NeuroM, measure it, and run a passive test in NEURON. No account and
 no Viking.
 
 [Get a cell's skeleton](get-a-cell-skeleton.md) explains the exported file: one row per {term}`location`, joined by
-{term}`location link`s, in nanometres. Simulators need three changes to it, which this page makes and explains. For
+{term}`location link`s, in nanometres. Simulators need two changes to it, which this page makes and explains. For
 every cell of a class, use [Export a class's skeletons to navis or NEURON](export-a-class-of-skeletons-to-navis-or-neuron.md);
 to decide which cells are worth modelling, [Choose cells for a compartmental model](choose-cells-for-a-compartmental-model.md).
 
@@ -47,56 +47,41 @@ to decide which cells are worth modelling, [Choose cells for a compartmental mod
 
 ## Make the simulator file
 
-The exported file is in nanometres, marks only its root as soma, and lists its rows breadth first. For a simulator
-that does three things wrong:
+The exported file is in nanometres and marks only its root as soma. For a simulator that does two things wrong:
 
 | Exported file | What a simulator does with it | This step |
 |---|---|---|
 | Units are nm | NEURON and NeuroM read µm: the cell is 1000 times too big | Divides `x`, `y`, `z` and `R` by 1000 |
 | The soma is the root row (type 1) plus one row per section it spans (type 0) | Makes a sphere from the root and a column of thin cable sections from the other soma rows: the soma's membrane counts twice, and the column's area is inflated by the scatter of the circles' centres | Merges the soma rows into the root; processes that left them start at the root |
-| Rows are breadth first | NEURON starts a new section wherever a row's parent is not the row before it, so nearly every row becomes its own section | Writes the rows depth first, parents still before children |
 
-The soma is every row within the root's radius of the root, the rule [Measure distance along the
-cable](measure-distance-along-the-cable.md) uses. Start `python` in the folder and paste:
+The rows are already depth first (parents before children, each unbranched run in order), so NEURON makes one
+section of each run; `soma_merged` keeps them so. The soma is every row within the root's radius of the root, reached
+from it through such rows: the rule [Measure distance along the cable](measure-distance-along-the-cable.md) uses.
+Start `python` in the folder and paste:
 
 % check: run
 ```python
+import math
 import re
-import numpy as np
-import pandas as pd
+from cell_skeleton import soma_merged
 
 cell = 514
-columns = ["n", "T", "x", "y", "z", "R", "P"]
-swc = pd.read_csv(f"rc1_cell{cell}.swc", sep=" ", comment="#", names=columns, index_col="n")
-section_um = float(re.search(r"Z x ([\d.]+) nm", open(f"rc1_cell{cell}.swc").read()).group(1)) / 1000
-swc[["x", "y", "z", "R"]] /= 1000  # nm to µm
+text = open(f"rc1_cell{cell}.swc").read()
+section_um = float(re.search(r"Z x ([\d.]+) nm", text).group(1)) / 1000
+rows = [(int(n), int(t), *(float(v) / 1000 for v in (x, y, z, r)), int(p))  # nm to µm
+        for n, t, x, y, z, r, p in (line.split() for line in text.splitlines() if not line.startswith("#"))]
 
-# The soma: rows within the root's radius of the root (row 1, the widest location).
-xyz = swc[["x", "y", "z"]].to_numpy()
-soma = pd.Series(np.linalg.norm(xyz - xyz[0], axis=1) <= swc["R"].iloc[0], index=swc.index)
-print(f"soma: {soma.sum()} rows, sections {swc.z[soma].min() / section_um:.0f} to {swc.z[soma].max() / section_um:.0f}")
-print(f"  sphere of the widest circle: {4 * np.pi * swc.R.iloc[0] ** 2:.0f} um2; "
-      f"traced side (circumference x section thickness): {(2 * np.pi * swc.R[soma] * section_um).sum():.0f} um2")
+sim, merged, area = soma_merged(rows)  # the soma merged into row 1, rows depth first
+soma = [rows[0]] + [rows[n - 1] for n in merged]  # the root is row 1
+print(f"soma: {len(soma)} rows, sections {min(r[4] for r in soma) / section_um:.0f} to "
+      f"{max(r[4] for r in soma) / section_um:.0f}")
+print(f"  sphere of the widest circle: {area:.0f} um2; "
+      f"traced side (circumference x section thickness): {sum(2 * math.pi * r[5] * section_um for r in soma):.0f} um2")
 
-# Merge the soma into row 1: a process that leaves a soma row starts at row 1.
-parent = swc["P"].where(~swc["P"].isin(swc.index[soma]), 1)
-keep = ~soma | (swc["P"] == -1)
-children = {}
-for n, p in parent[keep].items():
-    children.setdefault(p, []).append(n)
-
-# Depth first, so each unbranched run of rows is consecutive (NEURON makes one section of it).
-order, stack = [], [1]
-while stack:
-    n = stack.pop()
-    order.append(n)
-    stack.extend(sorted(children.get(n, []), reverse=True))
-
-number = {n: i for i, n in enumerate(order, start=1)}
-out = swc.loc[order].assign(P=[number.get(parent[n], -1) for n in order])
-out.index = range(1, len(out) + 1)
-out.reset_index().to_csv(f"rc1_cell{cell}_sim_um.swc", sep=" ", header=False, index=False, float_format="%.4f")
-print(f"wrote rc1_cell{cell}_sim_um.swc: {len(out)} rows in um, soma = row 1")
+with open(f"rc1_cell{cell}_sim_um.swc", "w", newline="\n") as f:
+    f.write(f"# Cell {cell}, micrometres; {len(merged)} soma rows merged into row 1; soma area used {area:.0f} um2\n")
+    f.writelines(f"{n} {t} {x:.4f} {y:.4f} {z:.4f} {r:.4f} {p}\n" for n, t, x, y, z, r, p in sim)
+print(f"wrote rc1_cell{cell}_sim_um.swc: {len(sim)} rows in um, soma = row 1")
 ```
 
 On 2026-12-07 cell 514's soma had 93 rows, sections 1 to 104. The simulator now sees it as one sphere of the
@@ -234,5 +219,4 @@ The membrane values are placeholders, not measurements: electron microscopy give
 | `FileNotFoundError: [Errno 2] No such file or directory: 'rc1_cell514.swc'` | Step 3 did not run in this folder | Run `cell_skeleton.py` in the folder you started `python` in |
 | `ERROR: Could not find a version that satisfies the requirement neuron` | pip has no NEURON build for this system (Windows) | Use NEURON's installer for Windows, or WSL |
 | NEURON shows a cell 1000 times too big | It read the nanometre file | Load `rc1_cell<ID>_sim_um.swc` |
-| NEURON makes thousands of sections, one per row | It read a breadth-first file (the export, or another page's `_um.swc`) | Load the file this page writes |
 | Input resistance far below the value above for a similar cell | The soma rows were not merged, or the root is not in the soma | Check the root (step 4) and load the file this page writes |

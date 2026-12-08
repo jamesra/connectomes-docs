@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - connectomes-docs:media/scripts/cell_skeleton.py (cell_skeleton, build_tree root rule, fill_point_radii, check_swc)
+  - connectomes-docs:media/scripts/cell_skeleton.py (cell_skeleton, build_tree root rule and depth-first rows, fill_point_radii, check_swc, soma_merged)
   - connectomes-docs:media/scripts/compare_cell_class.py (class_cells)
   - connectomes-docs:media/scripts/ipl_depth.py (load_ipl, IPL.depth, IPL.scale)
   - "Viking:AnnotationInterfaces/LocationType.cs (Point has no size)"
@@ -94,44 +94,34 @@ up to the INL:
 
 ## Write micrometre files
 
-This writes each cell again in micrometres, rooted at the soma location you gave (or the original root), with rows
-numbered so that every parent comes before its children, as NEURON and the SWC specification expect. Only the root
-row has type 1 (soma), and only when the cell has a soma:
+This writes each cell again in micrometres for a simulator, rooted at the soma location you gave (or the original
+root). When the cell has a soma, the root row has type 1 and the other soma rows (those within the root's radius of
+it) are merged into it, so processes that left them start at the root: NEURON would otherwise add them as cable and
+count the soma's membrane twice. The rows are written depth first, every parent before its children, so NEURON makes
+one section of each unbranched run. `soma_merged` in `cell_skeleton.py` does both:
 
 % check: run
 ```python
-from collections import deque
+from cell_skeleton import soma_merged
 
 soma_location = {}  # cell: a location ID in its soma, for a cell whose root is not in the soma
 no_soma = []        # cells whose soma is not in the volume
 
 def write_um(cell, out):
-    """Write one cell's SWC in µm, rooted at its soma location, parents before children."""
-    swc = pd.read_csv(folder / f"rc1_cell{cell}.swc", sep=" ", comment="#", names=columns).set_index("n")
+    """Write one cell's SWC in µm, rooted at its soma location, soma rows merged, rows depth first."""
+    swc = pd.read_csv(folder / f"rc1_cell{cell}.swc", sep=" ", comment="#", names=columns)
     nodes = pd.read_csv(folder / f"rc1_cell{cell}_nodes.csv", index_col="LocationID")
     root = int(nodes.loc[soma_location[cell], "n"]) if cell in soma_location else 1
-    neighbours = {n: [] for n in swc.index}
-    for n, p in swc["P"].items():
-        if p != -1:
-            neighbours[n].append(p)
-            neighbours[p].append(n)
-    number, parent, queue = {root: 1}, {root: -1}, deque([root])
-    while queue:
-        n = queue.popleft()
-        for m in sorted(neighbours[n]):
-            if m not in number:
-                number[m], parent[m] = len(number) + 1, number[n]
-                queue.append(m)
-    rows = swc.loc[list(number)]
-    table = pd.DataFrame({"n": list(number.values()),
-                          "T": [int(n == root and cell not in no_soma) for n in number],
-                          "x": rows["x"] / 1000, "y": rows["y"] / 1000, "z": rows["z"] / 1000,
-                          "R": rows["R"] / 1000, "P": [parent[n] for n in number]})
+    rows = [(int(n), int(t), x / 1000, y / 1000, z / 1000, r / 1000, int(p))
+            for n, t, x, y, z, r, p in swc.itertuples(index=False)]
+    rows, merged, area = soma_merged(rows, root, soma=cell not in no_soma)
     header = [line for line in open(folder / f"rc1_cell{cell}.swc") if line.startswith("#")][:2]
     with open(out / f"rc1_cell{cell}_um.swc", "w", newline="\n") as f:
         f.writelines(header)
-        f.write(f"# Micrometres. Root: SWC row {root} of the nm file; soma: {cell not in no_soma}.\n")
-        table.to_csv(f, sep=" ", header=False, index=False, float_format="%.4f")
+        f.write(f"# Micrometres. Root: SWC row {root} of the nm file; soma: {cell not in no_soma}"
+                + (f", {len(merged)} soma rows merged into it, soma area used {area:.0f} um2.\n" if cell not in no_soma
+                   else ".\n"))
+        f.writelines(f"{n} {t} {x:.4f} {y:.4f} {z:.4f} {r:.4f} {p}\n" for n, t, x, y, z, r, p in rows)
 
 out = Path(f"rc1_{label}_um")
 out.mkdir(exist_ok=True)
@@ -140,8 +130,9 @@ for cell in written:
 print(len(list(out.glob("*.swc"))), "files in", out)
 ```
 
-The values are only divided by 1000: nothing is smoothed or resampled, and the root row keeps its own radius. Keep
-the nanometre folder; its `_nodes.csv` files map every row back to a Viking location.
+The values are only divided by 1000: nothing is smoothed or resampled, and the root row keeps its own radius. Apart
+from the merged soma rows, every row is still one Viking location, but the row numbers differ from the nanometre
+file. Keep the nanometre folder; its `_nodes.csv` files map every nanometre row back to a Viking location.
 
 ## Load them in navis
 
@@ -159,7 +150,8 @@ the rest.
 
 ## Load one in NEURON
 
-NEURON reads SWC through its `Import3d` tool, which builds the soma from rows of type 1. Every other row has type 0
+NEURON reads SWC through its `Import3d` tool, which builds a soma sphere from the one row of type 1 (the header
+records its area). Every other row has type 0
 (undefined), because Viking does not record which processes are axon or dendrite: set the types yourself (2 axon,
 3 dendrite) if your model needs them.
 

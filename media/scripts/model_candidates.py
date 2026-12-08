@@ -21,7 +21,8 @@ and contacts as ``cable_distance.py``:
 A cell **passes** when it has a soma, is not short, and every share is within its limit below; passing cells come
 first, ordered by synapses per 10 µm (the best-annotated first). For each passing cell the script labels axon and dendrite with
 ``label_neurites.py`` (an inference from the synapses, written into the file) and writes
-``rc1_cell<ID>_model_um.swc``: the labelled SWC in micrometres, rooted in the soma, parents before children.
+``rc1_cell<ID>_model_um.swc``: the labelled SWC in micrometres, rooted in the soma, the other soma rows merged into the
+root (the header records the soma area that gives), rows depth first with parents before children.
 
 Usage::
 
@@ -42,6 +43,7 @@ import numpy as np
 import pandas as pd
 
 from cable_distance import run as walk_cell
+from cell_skeleton import soma_merged
 from compare_cell_class import class_cells, label_stem, tracing_extent
 from ipl_depth import IPL, load_ipl
 from label_neurites import INPUTS, OUTPUTS, neurites, write_labelled
@@ -108,17 +110,22 @@ def rank(rows: pd.DataFrame) -> pd.DataFrame:
 
 
 def write_um(cell: int, labelled: Path, out: Path) -> Path:
-    """Copy a labelled nanometre SWC to micrometres: x, y, z and R divided by 1000; types, rows and parents kept."""
+    """Copy a labelled nanometre SWC to micrometres for a simulator: x, y, z and R divided by 1000, the soma rows
+    merged into the root and the rows renumbered depth first (``cell_skeleton.soma_merged``); types kept."""
     lines = labelled.read_text().splitlines()
     header = [line for line in lines if line.startswith("#")]
-    rows = [line.split(" ") for line in lines if line and not line.startswith("#")]
+    rows = [(int(n), int(t), *(float(v) / 1000 for v in (x, y, z, r)), int(p))
+            for n, t, x, y, z, r, p in (line.split(" ") for line in lines if line and not line.startswith("#"))]
+    rows, merged, area = soma_merged(rows)
     path = out / f"rc1_cell{cell}_model_um.swc"
     with path.open("w", newline="\n") as f:
         f.writelines(line + "\n" for line in header[:-1] if not line.startswith("# Units:"))
-        f.write("# Units: MICROMETRES, converted from the nanometre file by model_candidates.py; nothing else changed.\n")
+        f.write("# Units: MICROMETRES, converted from the nanometre file by model_candidates.py.\n")
+        f.write(f"# Soma: the root (row 1) and {len(merged)} rows within its radius of it, merged into row 1; rows "
+                f"renumbered depth first. Soma area used: {area:.0f} um2, a sphere of the root's radius {rows[0][5]:.4f} um.\n")
         f.write(header[-1] + "\n")
         for n, t, x, y, z, r, p in rows:
-            f.write(" ".join([n, t, *(f"{float(v) / 1000:.4f}" for v in (x, y, z, r)), p]) + "\n")
+            f.write(" ".join([str(n), str(t), *(f"{v:.4f}" for v in (x, y, z, r)), str(p)]) + "\n")
     return path
 
 

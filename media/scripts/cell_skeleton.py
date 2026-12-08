@@ -126,8 +126,10 @@ class Skeleton:
 def build_tree(locations: dict[int, dict[str, Any]], links: list[tuple[int, int]], radius: dict[int, float]) -> Skeleton:
     """A tree over the largest connected group of locations, rooted at its widest location (usually the soma).
 
-    Breadth-first from the root, so every parent comes before its children. Links that would close a loop are
-    reported, not written; other connected groups (pieces of the cell not linked to the main one) are reported too.
+    Each location's parent is its neighbour on the fewest links to the root (breadth first). Rows are listed depth
+    first, so every parent comes before its children and each unbranched run of rows is consecutive (NEURON makes one
+    section of such a run). Links that would close a loop are reported, not written; other connected groups (pieces
+    of the cell not linked to the main one) are reported too.
     """
     neighbours: dict[int, set[int]] = {loc_id: set() for loc_id in locations}
     foreign = []
@@ -155,14 +157,19 @@ def build_tree(locations: dict[int, dict[str, Any]], links: list[tuple[int, int]
     main, fragments = groups[0], groups[1:]
 
     root = max(main, key=lambda loc_id: (radius[loc_id], -loc_id))
-    order, parent, queue = [root], {root: None}, deque([root])
+    parent, children, queue = {root: None}, {root: []}, deque([root])
     while queue:
         node = queue.popleft()
         for nxt in sorted(neighbours[node]):
             if nxt not in parent:
-                parent[nxt] = node
-                order.append(nxt)
+                parent[nxt], children[nxt] = node, []
+                children[node].append(nxt)
                 queue.append(nxt)
+    order, stack = [], [root]
+    while stack:
+        node = stack.pop()
+        order.append(node)
+        stack.extend(reversed(children[node]))
     tree_edges = {frozenset((child, up)) for child, up in parent.items() if up is not None}
     cycles = sorted({tuple(sorted((a, b))) for a in main for b in neighbours[a]} - {tuple(sorted(e)) for e in tree_edges})
     return Skeleton(order, parent, fragments, cycles, foreign)
@@ -206,6 +213,49 @@ def check_swc(rows: list[tuple[int, int, float, float, float, float, int]]) -> N
             raise ValueError(f"row {n}: parent {p} is not an earlier row")
         if not all(math.isfinite(v) for v in (x, y, z, radius)) or radius <= 0:
             raise ValueError(f"row {n}: position or radius is not a positive finite number")
+
+
+# [simulator]
+def soma_merged(rows: list[tuple], root: int = 1, soma: bool = True) -> tuple[list[tuple], list[int], float]:
+    """SWC rows for a simulator: rooted at row ``root``, the soma merged into it, rows depth first.
+
+    The soma is the rows within the root's radius of the root, reached from it through such rows (the rule of
+    ``cable_distance.py``). NEURON's Import3d makes a sphere of the root's radius from a lone type-1 root and cable from
+    every other row, so soma rows left in would count the soma's membrane twice. Merged, a process that left a soma
+    row starts at the root. Depth first, each unbranched run of rows is consecutive, which NEURON makes one section.
+    With ``soma=False`` (the soma is not in the volume) nothing is merged and the root is type 0.
+
+    Returns (rows, the numbers of the input rows merged, the root sphere's area 4 pi R^2 in the rows' units squared).
+    Other rows keep their position, radius and type; a type-1 row that is not the new root becomes type 0.
+    """
+    by_n = {row[0]: row for row in rows}
+    neighbours: dict[int, list[int]] = {n: [] for n in by_n}
+    for n, *_, p in rows:
+        if p != -1:
+            neighbours[n].append(p)
+            neighbours[p].append(n)
+    centre, radius = by_n[root][2:5], by_n[root][5]
+    merged, stack = set(), [root]
+    while soma and stack:
+        for m in neighbours[stack.pop()]:
+            if m != root and m not in merged and math.dist(by_n[m][2:5], centre) <= radius:
+                merged.add(m)
+                stack.append(m)
+    soma_rows = [root, *merged]
+
+    out: list[tuple] = []
+    number: dict[int, int] = {}
+    stack = [(root, -1)]
+    while stack:
+        n, up = stack.pop()
+        number[n] = len(out) + 1
+        _, t, x, y, z, r, _ = by_n[n]
+        t = (SWC_SOMA if soma else SWC_UNDEFINED) if n == root else (SWC_UNDEFINED if t == SWC_SOMA else t)
+        out.append((number[n], t, x, y, z, r, up))
+        nxt = sorted({m for g in (soma_rows if n == root else [n]) for m in neighbours[g]} - merged - number.keys())
+        stack.extend((m, number[n]) for m in reversed(nxt))
+    return out, sorted(merged), 4 * math.pi * radius ** 2
+# [/simulator]
 
 
 # [skeleton]

@@ -5,7 +5,7 @@ sources:
   - connectomes-docs:media/scripts/cable_distance.py (run: skeleton, root, contacts counted on the skeleton)
   - connectomes-docs:media/scripts/synapse_density.py (load_skeleton: left_out, tips, unmarked_tips; on_skeleton)
   - connectomes-docs:media/scripts/label_neurites.py (neurites, write_labelled, the soma rule)
-  - connectomes-docs:media/scripts/cell_skeleton.py (build_tree root rule, fill_point_radii, SWC rows parents first)
+  - connectomes-docs:media/scripts/cell_skeleton.py (build_tree root rule and depth-first rows, fill_point_radii, soma_merged)
   - connectomes-docs:media/scripts/compare_cell_class.py (class_cells, tracing_extent: OffEdge)
   - connectomes-docs:media/scripts/ipl_depth.py
   - "Viking:AnnotationInterfaces/LocationType.cs (Point has no size)"
@@ -72,7 +72,7 @@ far fewer synapses per µm than its neighbours was probably annotated less thoro
 
    | File | Holds |
    |---|---|
-   | `rc1_cell<ID>_model_um.swc` | The model file: micrometres, rooted in the soma, parents before children, with inferred SWC types. |
+   | `rc1_cell<ID>_model_um.swc` | The model file: micrometres, the soma merged into the root row, rows depth first (parents before children), with inferred SWC types. |
    | `rc1_cell<ID>_labelled.swc` | The same rows in nanometres. |
    | `rc1_cell<ID>.swc`, `rc1_cell<ID>_nodes.csv` | The unlabelled skeleton and the map from each row to its Viking location ([Get a cell's skeleton](get-a-cell-skeleton.md)). |
    | `rc1_cell<ID>_neurites.csv` | One row per process leaving the soma, with its synapses, inferred type and the reason. |
@@ -115,7 +115,8 @@ leave it out of a model, and say in your methods which cells you left out and wh
 
 ## Load the chosen cell
 
-In navis, check the file: one tree, a soma, and the length the table reported:
+In navis, check the file: one tree, a soma, and about the length the table reported (a little less: the cable
+inside the soma is merged into the soma row, about 11 µm for cell 3679 on 2026-12-08):
 
 % check: run
 ```python
@@ -148,8 +149,11 @@ print(sum(1 for _ in h.allsec()), "sections")
   ([Label axon and dendrite in an exported skeleton](label-axon-and-dendrite-in-a-skeleton.md)). An AII cell's main
   process both receives and makes synapses, so it stays type 0: that is the biology of an amacrine cell, not a gap.
   Set types by hand where your model needs them, and say so.
-- **The soma is one row.** Only the root (the widest location) has type 1; the other soma locations are type 0
-  rows near it. NEURON's `Import3d` makes a soma section from that row's position and radius.
+- **The soma is one row.** The root (the widest location) has type 1. The other soma locations, those within the
+  root's radius of it, are merged into it, so processes that left them start at the root; otherwise NEURON would add
+  them as cable and count the soma's membrane twice. NEURON's `Import3d` makes a soma sphere from the root's position
+  and radius; the file's header records its area. On 2026-12-08 AII cell 514 had 92 soma rows merged and a soma of
+  285 µm². The rows are depth first, so NEURON makes one section of each unbranched run (606 sections for cell 514).
 - **Radii are as drawn**: the largest circle that fits on each section, or a circle of the same area as an
   outline, so a diameter of `2R` is a lower estimate where a process is oval. Fine processes below the drawing's
   precision come out too thick or too thin; check the thinnest radii against the image before you trust axial

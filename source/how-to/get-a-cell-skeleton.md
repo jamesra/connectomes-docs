@@ -49,7 +49,7 @@ Python.
 
 | Column | Holds |
 |---|---|
-| `n` | Row number, 1 to N, parents before children. |
+| `n` | Row number, 1 to N, parents before children, depth first (each unbranched run of rows is consecutive). |
 | `T` | `1` on the root, `0` (undefined) on every other row. Viking does not record which processes are axon or dendrite; set the types yourself if your tool needs them. |
 | `x`, `y` | `VolumeX`, `VolumeY` × the volume's pixel size from `Scale()` (2.176 nm on RC1). |
 | `z` | Section number `Z` × the section thickness from `Scale()` (70 nm on RC1). |
@@ -57,7 +57,10 @@ Python.
 | `P` | Parent row, `-1` for the root. |
 
 Units are nanometres throughout. NEURON and most SWC tools expect micrometres: divide `x`, `y`, `z` and `R` by
-1000. The `#` header lines record the source, the date, the scale and everything left out.
+1000. The `#` header lines record the source, the date, the scale and everything left out. The soma spans many rows
+(one per section): only the root has type 1. For a simulator, merge the other soma rows into the root, or NEURON
+counts the soma's membrane twice; [Open a cell's skeleton in a neuron
+simulator](open-a-cells-skeleton-in-a-neuron-simulator.md) does this.
 
 `rc1_cell180_nodes.csv` maps each row back to Viking: the location ID (type it into Viking to go there), the section,
 the shape type, the number of child rows, and any end mark (`Terminal`, `OffEdge`, `Untraceable`,
