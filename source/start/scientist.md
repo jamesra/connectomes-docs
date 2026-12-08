@@ -4,40 +4,51 @@ page-kind: landing
 
 # Start here: scientist
 
-Find traced cells in the volumes, get their shape and connections out, measure them with cells as samples, and report
-results others can reproduce.
+Start here if you want traced cells, their shapes or their connections from the volumes, to answer a question about
+neural circuits. Viewing cells in Viking needs no programming and no account for RC1; the analysis pages give short
+Python scripts to copy and run. An unfamiliar word ({term}`IPL`, {term}`CMP`, {term}`SWC`, {term}`tracing extent`) is
+in the [Glossary](../reference/glossary.md).
 
-For biologists and analysts who use the volumes and traced cells to answer questions about neural circuits. The Viking
-pages need no programming; the analysis pages give short Python scripts to copy and run. The five pages marked
-**Start** are the ones to read first, in that order.
+## Read these first
+
+In this order; the rest of the page is a catalogue to come back to.
+
+1. [From tissue to circuit](../explanation/tissue-to-circuit.md): how tissue becomes a traced circuit.
+2. [Your first Viking session: cell 180 in RC1](../tutorials/first-viking-session.md): open RC1 without an account and
+   follow one cell to its synapses.
+3. [Analyse cell 180's connections in Python](../tutorials/analyze-a-cell-network.md): from one cell to its partners
+   and a network you can analyse.
+4. [Statistics across cells and tracing bias](../explanation/statistics-across-cells-and-tracing-bias.md): one value
+   per cell, choosing cells, and how unfinished tracing biases counts.
+5. [Check that a class is complete before population statistics](../how-to/check-that-a-class-is-complete-before-population-statistics.md):
+   one checklist before any number that pools a class.
 
 ## Understand the data
 
-- **Start 1.** [From tissue to circuit](../explanation/tissue-to-circuit.md): how tissue becomes a traced circuit.
-- [Example volumes](../reference/example-volumes.md): the volumes the documentation uses; RC1's volume positions are
-  currently stale ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
-- [Glossary](../reference/glossary.md): terms used on every page.
+### How the volume was made
+
+- [Example volumes](../reference/example-volumes.md): the volumes the documentation uses. RC1's stored
+  {term}`volume space` positions are currently stale ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 - [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md): each step from raw tiles to
   an aligned volume.
 - [Alignment theory](../explanation/alignment-theory.md): how a leftover alignment error looks when you trace.
+- [Recognise structures in the tissue](../explanation/recognise-structures.md): what synapses, gap junctions and
+  common structure types look like.
+
+### How cells were traced and how far to trust them
+
 - [Viking: how annotators trace circuits](../explanation/viking.md): the ideas behind the tool.
 - [How automatic segmentation works](../explanation/automatic-segmentation.md): what the proposals are and how far to
   trust them.
-- [Recognise structures in the tissue](../explanation/recognise-structures.md): what synapses, gap junctions and
-  common structure types look like.
 - [How annotations are stored](../explanation/annotation-data-model.md): structures, locations and links, and what
   they mean in the tissue.
 - [Structure types and links](../reference/structure-types-and-links.md): which structure types exist and how they
   connect.
 - [Which labels to trust](../explanation/which-labels-to-trust.md): label history, review tags and tracing extent.
-- **Start 4.** [Statistics across cells and tracing bias](../explanation/statistics-across-cells-and-tracing-bias.md):
-  one value per cell, choosing cells, and how unfinished tracing biases counts.
 
 ## Find and view cells
 
 - [Install Viking](../how-to/install-viking.md): download and install the Viking client.
-- **Start 2.** [Your first Viking session: cell 180 in RC1](../tutorials/first-viking-session.md): open RC1 without
-  an account and follow one cell to its synapses.
 - [Connect to a volume and log in](../how-to/connect-to-a-volume.md): sign in and open the volume you need.
 - [Find a cell by its number](../how-to/find-a-cell.md): go straight to a cell.
 - [List the structures of a type, or a cell's children](../how-to/list-structures-by-type.md): every cell of a class,
@@ -67,6 +78,52 @@ pages need no programming; the analysis pages give short Python scripts to copy 
 - [Render a cell in 3D](../how-to/render-a-cell-in-3d.md): a true-scale figure or an interactive view.
 - [Export molecular (CMP) channel intensities per cell](../how-to/export-cmp-channel-intensities-per-cell.md): GABA,
   glycine, AGB and taurine inside each soma, as type evidence.
+
+## Check the tracing before you measure
+
+[Check that a class is complete before population statistics](../how-to/check-that-a-class-is-complete-before-population-statistics.md)
+says which of these to run; each tests one cause of a wrong count.
+
+### Where the volume or the images cut a cell
+
+- [Estimate how much of a cell lies outside the volume before measuring it](../how-to/estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md):
+  where the volume cuts a cell, and how much is missing.
+- [Check how truncation at the top and bottom of the volume biases per-cell measures](../how-to/check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md):
+  cells the first and last sections cut.
+- [Check for edge effects: partner counts by distance from the volume's lateral edge](../how-to/check-for-edge-effects-by-distance-from-the-volume-edge.md):
+  whether tracing or the edge explains a drop.
+- [Rank cells whose tracing stops short of their synapses](../how-to/rank-cells-whose-tracing-stops-short-of-their-synapses.md):
+  contacts on sections beyond a cell's own first or last section.
+- [Find cells whose tracing stops at a hole of missing tiles](../how-to/find-cells-whose-tracing-stops-at-a-hole-of-missing-tiles.md):
+  open ends at a gap in a section's mosaic.
+- [Find synapses that sit over a hole of missing tiles](../how-to/find-synapses-that-sit-over-a-hole-of-missing-tiles.md):
+  contacts drawn where the section has no image.
+
+### Annotation errors in synapses and gap junctions
+
+- [Check that a cell's synapses and gap junctions lie on its traced cable](../how-to/check-that-a-cells-synapses-and-gap-junctions-lie-on-its-cable.md):
+  contacts off the cell or on unlinked pieces.
+- [Check that both halves of a gap junction agree](../how-to/check-that-both-halves-of-a-gap-junction-agree.md):
+  unpartnered, one-way, wrong-type and same-cell links.
+- [Screen a class for same-cell chemical synapses](../how-to/screen-a-class-for-same-cell-chemical-synapses.md): cells
+  and fragments to audit before a partner analysis.
+- [Audit same-cell chemical synapses: autapse or merged cells](../how-to/audit-same-cell-chemical-synapses-autapse-or-merged-cells.md):
+  decide for each whether the tissue shows an autapse or the annotation is wrong.
+- [Use self gap junctions per class as a tracing-quality check](../how-to/use-self-gap-junctions-per-class-as-a-tracing-quality-check.md):
+  classes that should have none point to cells to audit.
+- [Audit a cell's self gap junctions: keyhole or annotation error](../how-to/audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md):
+  decide for each whether the tissue shows a keyhole or the annotation is wrong.
+
+### Annotators and history
+
+- [Measure how consistently annotators size synapses](../how-to/measure-how-consistently-annotators-size-synapses.md):
+  contact line length by anonymous annotator.
+- [Compare presynaptic and postsynaptic line lengths on the same synapse](../how-to/compare-presynaptic-and-postsynaptic-line-lengths-on-the-same-synapse.md):
+  the two halves of each synapse, one annotator against two.
+- [Measure how consistently annotators draw soma circles](../how-to/measure-how-consistently-annotators-draw-soma-circles.md):
+  each annotator's circles against the others' and against outlines.
+- [Read a cell's history: who changed what and when](../how-to/read-a-cells-history-who-changed-what-and-when.md):
+  whose tracing a cell is and when it last changed, before you measure it.
 
 ## Measure cells and classes
 
@@ -115,44 +172,7 @@ pages need no programming; the analysis pages give short Python scripts to copy 
 - [Find where synapses sit along a process: thick or thin stretches](../how-to/find-where-synapses-sit-along-a-process-thick-or-thin-stretches.md):
   calibre at each contact against the same cell's cable at the same depth.
 
-### Check the tracing before you measure
-
-- **Start 5.** [Check that a class is complete before population statistics](../how-to/check-that-a-class-is-complete-before-population-statistics.md):
-  one checklist before any number that pools a class.
-- [Estimate how much of a cell lies outside the volume before measuring it](../how-to/estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md):
-  where the volume cuts a cell, and how much is missing.
-- [Check how truncation at the top and bottom of the volume biases per-cell measures](../how-to/check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md):
-  cells the first and last sections cut.
-- [Check for edge effects: partner counts by distance from the volume's lateral edge](../how-to/check-for-edge-effects-by-distance-from-the-volume-edge.md):
-  whether tracing or the edge explains a drop.
-- [Rank cells whose tracing stops short of their synapses](../how-to/rank-cells-whose-tracing-stops-short-of-their-synapses.md):
-  contacts on sections beyond a cell's own first or last section.
-- [Find cells whose tracing stops at a hole of missing tiles](../how-to/find-cells-whose-tracing-stops-at-a-hole-of-missing-tiles.md):
-  open ends at a gap in a section's mosaic.
-- [Find synapses that sit over a hole of missing tiles](../how-to/find-synapses-that-sit-over-a-hole-of-missing-tiles.md):
-  contacts drawn where the section has no image.
-- [Check that a cell's synapses and gap junctions lie on its traced cable](../how-to/check-that-a-cells-synapses-and-gap-junctions-lie-on-its-cable.md):
-  contacts off the cell or on unlinked pieces.
-- [Check that both halves of a gap junction agree](../how-to/check-that-both-halves-of-a-gap-junction-agree.md):
-  unpartnered, one-way, wrong-type and same-cell links.
-- [Screen a class for same-cell chemical synapses](../how-to/screen-a-class-for-same-cell-chemical-synapses.md): cells
-  and fragments to audit before a partner analysis.
-- [Audit same-cell chemical synapses: autapse or merged cells](../how-to/audit-same-cell-chemical-synapses-autapse-or-merged-cells.md):
-  decide for each whether the tissue shows an autapse or the annotation is wrong.
-- [Use self gap junctions per class as a tracing-quality check](../how-to/use-self-gap-junctions-per-class-as-a-tracing-quality-check.md):
-  classes that should have none point to cells to audit.
-- [Audit a cell's self gap junctions: keyhole or annotation error](../how-to/audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md):
-  decide for each whether the tissue shows a keyhole or the annotation is wrong.
-- [Measure how consistently annotators size synapses](../how-to/measure-how-consistently-annotators-size-synapses.md):
-  contact line length by anonymous annotator.
-- [Compare presynaptic and postsynaptic line lengths on the same synapse](../how-to/compare-presynaptic-and-postsynaptic-line-lengths-on-the-same-synapse.md):
-  the two halves of each synapse, one annotator against two.
-- [Measure how consistently annotators draw soma circles](../how-to/measure-how-consistently-annotators-draw-soma-circles.md):
-  each annotator's circles against the others' and against outlines.
-- [Read a cell's history: who changed what and when](../how-to/read-a-cells-history-who-changed-what-and-when.md):
-  whose tracing a cell is and when it last changed, before you measure it.
-
-### Compare with cells as samples
+### Compare classes with cells as samples
 
 - [Compare the cells of one class](../tutorials/compare-cells-of-one-class.md): synapse counts, and how far each cell
   was traced.
@@ -172,6 +192,9 @@ pages need no programming; the analysis pages give short Python scripts to copy 
   power by simulation from cell and annotator variance.
 - [Estimate how many cells you need to detect a correlation](../how-to/estimate-how-many-cells-you-need-to-detect-a-correlation.md):
   power by simulation at equal tracing extent.
+
+### Report shares and medians
+
 - [Report a pooled share or a median of cells](../how-to/choose-a-pooled-share-or-a-median-of-cells.md): which to
   report for which question.
 - [Summarise a share when most cells have none](../how-to/summarise-a-share-when-most-cells-have-none.md): share of
@@ -204,8 +227,6 @@ pages need no programming; the analysis pages give short Python scripts to copy 
 
 ### Partners and the connectivity matrix
 
-- **Start 3.** [Analyse cell 180's connections in Python](../tutorials/analyze-a-cell-network.md): from one cell to
-  its partners and a network you can analyse.
 - [Find the partner classes of a cell class](../how-to/find-the-partner-classes-of-a-cell-class.md): which classes a
   class connects to.
 - [Measure linking completeness per class before a partner analysis](../how-to/measure-linking-completeness-per-class-before-a-partner-analysis.md):

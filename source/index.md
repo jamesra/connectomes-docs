@@ -9,9 +9,44 @@ page-kind: landing
 <p class="landing-lead">Map neural circuits in serial-section electron microscopy volumes of retina and other nervous tissue.</p>
 <p class="landing-actions">
   <a class="download-button" href="https://websvc.codepharm.net/Software/Viking/Viking-win-Setup.exe">Download Viking for Windows</a>
-  <a class="landing-secondary-button" href="tutorials/first-viking-session.html">Start the tutorial</a>
+  <a class="landing-secondary-button" href="tutorials/first-viking-session.html">Your first Viking session</a>
 </p>
 ```
+
+## Start here
+
+::::{container} landing-roles
+
+:::{container} landing-role
+[Scientist](start/scientist.md)
+
+Start here if you want traced cells, their shapes or their connections for an analysis.
+:::
+
+:::{container} landing-role
+[Annotator](start/annotator.md)
+
+Start here if you trace cells, synapses and gap junctions in Viking.
+:::
+
+:::{container} landing-role
+[Operator](start/operator.md)
+
+Start here if you build volumes with Nornir or run the servers that publish them.
+:::
+
+:::{container} landing-role
+[Developer](start/developer.md)
+
+Start here if you change the code of Nornir, Viking or this site.
+:::
+
+::::
+
+::::{container} landing-more
+New to the field: [From tissue to circuit](explanation/tissue-to-circuit.md) explains how tissue becomes a traced
+circuit, and the [Glossary](reference/glossary.md) defines every term.
+::::
 
 ## What the tools do
 
@@ -30,7 +65,7 @@ Aligns microscope tiles into a registered volume.
 ```{image} _static/figures/viking-clips/find-a-cell-still.png
 :alt: Viking showing two traced cells in RC1, cells 180 and 179, filled in purple and blue and labelled with their numbers over the electron micrograph.
 ```
-[Viking](start/annotator.md)
+[Viking](explanation/viking.md)
 
 Trace cells, synapses and gap junctions.
 :::
@@ -39,48 +74,17 @@ Trace cells, synapses and gap junctions.
 ```{image} _static/figures/landing/network.jpg
 :alt: A network graph exported from Viking on black, thousands of cyan, yellow and red edges branching from a dense centre.
 ```
-[Results](start/scientist.md)
+[Results](tutorials/analyze-a-cell-network.md)
 
 Export and analyse circuits.
 :::
 
 ::::
 
-## Start here
-
-::::{container} landing-roles
-
-:::{container} landing-role
-[Scientist](start/scientist.md)
-
-Use volumes and traced cells to answer questions.
-:::
-
-:::{container} landing-role
-[Annotator](start/annotator.md)
-
-Trace cells and their connections.
-:::
-
-:::{container} landing-role
-[Operator](start/operator.md)
-
-Build volumes and run the servers.
-:::
-
-:::{container} landing-role
-[Developer](start/developer.md)
-
-Change the tools.
-:::
-
-::::
-
 ::::{container} landing-more
-More: [From tissue to circuit](explanation/tissue-to-circuit.md) ·
-[Nornir documentation](https://nornir.github.io/) ·
-[Viking documentation](reference/viking/index.md) ·
-[What lives where](reference/what-lives-where.md)
+Code reference: [Nornir code reference](https://nornir.github.io/) ·
+[Viking reference](reference/viking/index.md) ·
+[What lives where](reference/what-lives-where.md) (which site has a topic)
 ::::
 
 ## Follow one cell from volume to analysis
@@ -105,7 +109,8 @@ synapse and gap junction counts.
 
 ## Data and papers
 
-- **RC1**, rabbit retina, serial-section TEM with computational molecular phenotyping, is open to anyone in Viking.
+- **RC1**, rabbit retina, {term}`serial-section TEM` with computational molecular phenotyping ({term}`CMP`), is open
+  to anyone in Viking.
   [Example volumes](reference/example-volumes.md) lists the volumes the documentation uses.
 - Anderson JR et al. (2009) A computational framework for ultrastructural mapping of neural circuitry.
   *PLoS Biology* 7(3): e1000074. [doi:10.1371/journal.pbio.1000074](https://doi.org/10.1371/journal.pbio.1000074)

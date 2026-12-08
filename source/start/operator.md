@@ -4,17 +4,18 @@ page-kind: landing
 
 # Start here: operator
 
-For people who build volumes with Nornir and run the servers. Pick the job you do:
+Operators do one or both of two jobs. Pick yours:
 
-- [Build volumes with Nornir](operator-nornir.md): turn microscope tiles into an aligned volume, and repair
-  sections and registrations.
-- [Run the servers](operator-servers.md): set up the hosts, deploy and update the services, back up the data and
-  recover from failures.
+- [Build volumes with Nornir](operator-nornir.md): start here if you turn microscope tiles into an aligned volume, or
+  repair sections and registrations.
+- [Run the servers](operator-servers.md): start here if you set up the hosts, deploy and update the services that
+  publish volumes to Viking, back up the data or recover from failures.
 
 Both jobs use:
 
-- [Glossary](../reference/glossary.md): terms used on every page.
-- [What lives where](../reference/what-lives-where.md): find a topic's page.
+- [Glossary](../reference/glossary.md): every term the operator pages use, such as {term}`mosaic`,
+  {term}`registration` and {term}`stack`.
+- [What lives where](../reference/what-lives-where.md): which site, this one or a repository's, has a topic's page.
 
 ```{toctree}
 :hidden:
