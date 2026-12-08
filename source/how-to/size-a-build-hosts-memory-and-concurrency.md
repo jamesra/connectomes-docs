@@ -53,7 +53,7 @@ of the host. Use the variables above.
 
 ## Before you start
 
-- A build host with Docker and the image you will build with, here `ghcr.io/jamesra/nornir:prod-1.7.38`.
+- A build host with Docker and the image you will build with, here the published Nornir image `ghcr.io/jamesra/nornir:prod`.
 - A test volume of two to eight sections, copied from your own capture, imported (`TEMImport`) and taken to the
   mosaic (`TEMBuild "$VOL" -stop-after Mosaic`). Use sections with the full tile count of your volume, or the
   numbers will be too low for everything that scales with section size (step 4).
@@ -102,8 +102,8 @@ then run the stage alone with `-start-at` and `-stop-after`
 
 % check: skip uses measure-peak.sh, the script saved in step 1
 ```bash
-docker run --rm -v /srv/scratch/sizing:/w ghcr.io/jamesra/nornir:prod-1.7.38 cp -a /w/test /w/t4
-docker run --rm --shm-size 16g -e MAX_PYTHON_THREADS=4 -v /srv/scratch/sizing:/w ghcr.io/jamesra/nornir:prod-1.7.38 \
+docker run --rm -v /srv/scratch/sizing:/w ghcr.io/jamesra/nornir:prod cp -a /w/test /w/t4
+docker run --rm --shm-size 16g -e MAX_PYTHON_THREADS=4 -v /srv/scratch/sizing:/w ghcr.io/jamesra/nornir:prod \
   bash /w/measure-peak.sh /w/assemble-t4.log TEMBuild /w/t4 -start-at Assemble -stop-after Assemble
 ```
 

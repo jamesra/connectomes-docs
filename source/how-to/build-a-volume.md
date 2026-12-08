@@ -69,7 +69,8 @@ For every crushed section this runs, in order:
 5. `AssembleTiles`: cuts each section's `Grid` mosaic into full-resolution 512 x 512
    tiles of the crushed codes, so Viking can load any region quickly.
 6. `MosaicReport`: a report page of the mosaics.
-7. `CreateVikingXML`: `Mosaic.VikingXML`, which shows each section's mosaic in Viking.
+7. `BuildTilePyramids`: makes tile level 32 from the finer levels, so `Mosaic.VikingXML` lists it from the first run.
+8. `CreateVikingXML`: `Mosaic.VikingXML`, which shows each section's mosaic in Viking.
 
 Sections imported with `-NoCrush` (and volumes imported before crushing) are skipped: build them with
 `TEMBuildLegacy "$VOL"` ({ref}`tem-legacy-sections`).

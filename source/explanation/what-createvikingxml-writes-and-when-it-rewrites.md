@@ -2,15 +2,15 @@
 page-kind: explanation
 sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at release 1.7.35 (d9b1d7c; CreateVikingXML, KeepExistingNames, ExistingVolumePath, KeepExistingDefaultStosGroup, RecursiveMergeAboutXML, _stos_group_zip_is_fresh, _write_stos_group_zip, _pending_stos_members, _parse_stos_for_group)"
-  - "nornir:nornir-shared/nornir_shared/files.py at release 1.7.35 (is_significantly_newer, DEFAULT_MTIME_SKEW_TOLERANCE_SEC 2.0, NORNIR_MTIME_SKEW_TOLERANCE_SEC)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at release 1.7.39 (a109566, buildmanager 4b4273e; 4052350: _stos_group_zip_is_fresh compares names and sizes, then each source's st_mtime_ns with the member comment mtime_ns=, CRC32 only where they differ; _refresh_stat_manifest; _write_zip_member)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml at release 1.7.35 (CreateVikingXML arguments)"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh and TEMAlign.sh at release 1.7.35 (CreateVikingXML -OutputFile Mosaic, Grid32, SliceToVolume)"
   - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (LoadHTTPAsync: the VikingXML at every open; QueueStosGroupAsync and FetchStosZip: each group zip at every open; UpdateCachedStosEntry from 24ed20409, 2026-12-06: a cached member is replaced when its bytes differ and stamped with the current time; before it, only by a newer one)"
   - "Viking-Net4.8:VikingChangelog.md (1.2.157, not yet released: restored registrations reach every viewer; stos-derived caches rebuilt once)"
-  - "_stos_group_zip_is_fresh from release 1.7.35, run on a scratch zip on James's workstation, 2026-12-06: unchanged True; member replaced by an older file with other bytes True; by a file 1.5 s newer True; 3 s newer False; member list changed False"
   - "RC1 https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML and TEM/SliceToVolume1.zip, read 2026-12-06 (member times 8 hours behind the served Last-Modified when read in Pacific time)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at release 1.7.36 (umbrella b2575db, buildmanager 33c84a1): _require_stos_map_and_groups (f9b134b), WarnDroppedStosGroups (b302721), KeepExistingDefaultStosGroup warning (ccf86b0), _drop_missing_stos (7ed43b5), .VikingXML.tmp and os.replace (1d4e00a), _stos_group_zip_is_fresh names, sizes and CRC32 (6ecb35c, 29ec7fe), About.xml mismatch warning (a8be930), UpdateVolumePath About.xml path (1373514)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.36, CreateVikingXML on a copy of the Nornir tutorial volume, 2026-12-07: unknown -StosMap and -StosGroup exit 1 with the messages quoted; leaving out SliceToVolumeLinear1 logged the dropped-group warning; a .stos replaced by other bytes one day older rewrote the zip; a missing .stos logged the error and its group was left out"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.39, CreateVikingXML -StosGroup SliceToVolume1 on a copy of a small test volume, 2026-12-07: first run wrote the zip with mtime_ns= member comments; second run 'VikingXML zip up to date'; a .stos touched (same bytes) kept the zip and updated its recorded time; a .stos given other bytes and a 2020 time rewrote the zip"
   - "nornir:nornir-buildmanager 4e9becf (TEMAlign.sh: Grid32's CreateVikingXML right after AssembleStosOverlays -StosGroup Grid, SliceToVolume's at the end; TEMBuildQuantized.sh: BuildTilePyramids -Downsample 32 before CreateVikingXML; its test tests/pipeline/test_temalign_vikingxml_rerun.py: a second TEMBuild + TEMAlign changes the three VikingXML files only by ChannelToVolume transform entries)"
 ---
 
@@ -36,7 +36,7 @@ once more, and later runs leave all three byte for byte. Each run writes:
 
 | File | Where | Holds |
 |---|---|---|
-| `<OutputFile>.VikingXML` | The volume folder | The volume's name, scale and web address (`path`); per section its channels, mosaic transforms, tile pyramids and tilesets with their contrast data; and one `<StosGroup>` per `-StosGroup`, listing each pair of the {term}`StosMap` by file name |
+| `<OutputFile>.VikingXML` | The volume folder | The volume's name, scale and web address (`path`); per section its channels, mosaic transforms, tile pyramids and tilesets with their contrast data; and one `<StosGroup>` per `-StosGroup`, naming its map (`StosMap="<map>"`) and listing each pair of the {term}`StosMap` by file name |
 | `<Block>/<StosGroup>.zip` | The block folder, for example `TEM/SliceToVolume1.zip` | Every `.stos` file the group lists, at the root of the zip. One zip per group |
 
 `TEMBuild` writes `Mosaic.VikingXML` with no groups: unregistered sections. `TEMAlign` writes `Grid32.VikingXML`
@@ -75,22 +75,25 @@ volume during a run reads the old file or the new one.
 ## When a group zip is rewritten
 
 Rewriting a zip of several hundred `.stos` files on every run would be slow, so `CreateVikingXML` keeps the existing
-zip unless it sees a reason to write it again. It compares contents as well as times: the zip is kept only when it
-holds exactly the group's files, each with the same size and CRC32 checksum as the file on disk, and no file is newer
-than the zip:
+zip unless it sees a reason to write it again. Each member of the zip records the modified time of the `.stos` it was
+made from. The zip is kept only when it holds exactly the group's files, each the same size as the file on disk. For
+each file whose modified time is not the recorded one, in either direction, `CreateVikingXML` reads the file and
+compares its CRC32 checksum with the member's: any difference rewrites the zip. When all checksums match, the zip is
+kept and only its recorded times are updated:
 
 | Since the zip was written | Zip rewritten? |
 |---|---|
 | Nothing changed | No: `VikingXML zip up to date: <zip>` |
-| A `.stos` was written again by Nornir or Pyre (it is now newer than the zip) | Yes: `Writing VikingXML zip (stale or membership changed): <zip>` |
+| A `.stos` was written again by Nornir or Pyre with other contents | Yes: `Writing VikingXML zip (stale or membership changed): <zip>` |
+| A `.stos` was written again with the same contents (only its time changed) | No: the zip's recorded time for it is updated |
 | A pair was added to or removed from the StosMap or the group | Yes |
 | The zip is missing or not a readable zip | Yes |
 | A `.stos` was replaced by an **older** file with other contents, for example restored from a backup or copied with its time kept | Yes |
-| A `.stos` was replaced by other contents less than 2 seconds after the zip was written | Yes |
 
-The 2 seconds allow for network shares that stamp a file a little after it is written; the environment variable
-`NORNIR_MTIME_SKEW_TOLERANCE_SEC` changes it. The check reads every `.stos` of the group once per run. A new zip is
-written to `<zip>.tmp` first and then put in place, so a reader always sees a whole zip. A zip whose group is no longer exported stays on disk; nothing reads it.
+An unchanged group costs one file-status check per `.stos` and no reads, so a re-run on a volume of hundreds of
+sections stays quick; only files whose time changed are read. A new zip, or one whose recorded times are updated, is
+written to `<zip>.tmp` first and then put in place, so a reader always sees a whole zip. A zip whose group is no
+longer exported stays on disk; nothing reads it.
 
 A `.stos` the group lists but that is missing on disk is left out of both the VikingXML and the
 zip, with one error per pair: `StosGroup <group>: .stos for <mapped> -> <control> is missing at <path>; left out of

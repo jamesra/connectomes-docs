@@ -26,7 +26,7 @@ registration until it is run again on a host with more memory.
 ## Before you start
 
 % check: skip-inline measure-peak.sh is a script the reader saves from the sizing page
-- The build host, with Docker and the image you build with, here `ghcr.io/jamesra/nornir:prod-1.7.38`.
+- The build host, with Docker and the image you build with, here the published Nornir image `ghcr.io/jamesra/nornir:prod`.
 - `measure-peak.sh` from [Size a build host's memory and concurrency](size-a-build-hosts-memory-and-concurrency.md),
   step 1, saved in the scratch folder below.
 - Two neighbouring sections of your own capture, each with the full tile count of the volume. Pick a pair from the
@@ -43,7 +43,7 @@ With the capture in `/srv/capture` and a scratch folder `/srv/scratch/refine` (h
 ```bash
 mkdir -p /srv/scratch/refine/cap
 cp -a /srv/capture/18 /srv/capture/19 /srv/scratch/refine/cap/
-docker run --rm --shm-size 16g -v /srv/scratch/refine:/w ghcr.io/jamesra/nornir:prod-1.7.38 bash -c \
+docker run --rm --shm-size 16g -v /srv/scratch/refine:/w ghcr.io/jamesra/nornir:prod bash -c \
   'TEMImport /w/cap /w/base && TEMBuild /w/base && TEMAlign /w/base -stop-after SelectBestRegistrationChain'
 ```
 
@@ -57,7 +57,7 @@ is measured first; the overlays step after it is run but not measured, then refi
 
 % check: skip uses measure-peak.sh from the sizing page
 ```bash
-IMG=ghcr.io/jamesra/nornir:prod-1.7.38
+IMG=ghcr.io/jamesra/nornir:prod
 for W in 1 4 all; do
   E=""; [ "$W" != all ] && E="-e MAX_PYTHON_THREADS=$W"
   docker run --rm -v /srv/scratch/refine:/w $IMG cp -a /w/base /w/t$W

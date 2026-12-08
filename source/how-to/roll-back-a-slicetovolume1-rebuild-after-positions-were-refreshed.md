@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (one zip per StosGroup, {Block}/{StosGroup}.zip; rewritten only when a member is newer than the zip)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (one zip per StosGroup, {Block}/{StosGroup}.zip; at release 1.7.39 rewritten when the member list or a size differs, or a .stos whose time is not the one recorded in its member's comment has another CRC32)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (SliceToVolume, ScaleVolumeTransforms, LinearizeVolume, CreateVikingXML#2, MosaicToVolume)"
   - "Viking:Clients/VolumeModel/Volume.cs (FetchStosZip: since 5ff48469f, 2026-12-06, replaces a cached member whose bytes differ; before it, kept a cached member unless the zip's copy was newer; LoadStos reads the cached member)"
   - "Viking:Clients/VolumeModel/SectionToVolumeMapping.cs (compiled transform cache kept while not older than its sources)"

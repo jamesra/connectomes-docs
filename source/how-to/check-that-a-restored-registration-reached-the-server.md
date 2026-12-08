@@ -1,8 +1,8 @@
 ---
 page-kind: how-to
 sources:
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (one zip per StosGroup at {Block}/{StosGroup}.zip, members at the archive root; a zip is rewritten only when a member .stos is newer than it or the member list changed; stos path is the basename)"
-  - "nornir:nornir-buildmanager 6ecb35c and 29ec7fe, release 1.7.36 (umbrella b2575db): _stos_group_zip_is_fresh also compares each member's size and CRC32 with the current .stos, so restored older files rebuild the zip"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (one zip per StosGroup at {Block}/{StosGroup}.zip, members at the archive root; stos path is the basename)"
+  - "nornir:nornir-buildmanager 4052350, release 1.7.39 (umbrella a109566): _stos_group_zip_is_fresh compares member names and sizes, then each .stos file's mtime_ns with the time recorded in its member's comment, and the CRC32 only where those differ, so restored older files rebuild the zip"
   - "Viking:Clients/VolumeModel/Volume.cs (QueueStosGroupAsync fetches {path}/{zip} at every open; FetchStosZip/UpdateCachedStosEntry since 5ff48469f, 2026-12-06 (Net4.8 24ed20409, Viking 1.2.157): a member is extracted when the cached copy is missing or its bytes differ, stamped with the current UTC time; before that, only when the cached copy was missing or older than the zip entry; LoadStos reads the cached member, else {path}/{stos path})"
   - "Viking:Clients/VolumeModel/VolumePaths.cs (<cache>/<volume>/StosZip/<StosGroup>)"
   - "Viking:Geometry/Transforms/TransformFactory.cs (ParseStos: a .stos file's time is its last-write time)"
@@ -40,7 +40,7 @@ Nothing on this page changes a server, a container or a cache. The fixes it poin
 |---|---|---|
 | Viking and VikingAU | The `<StosGroup zip="...">` zip named in the {term}`VikingXML`, fetched again at every open, from `<Volume path>/<zip>` | The cached member in `%LOCALAPPDATA%\Viking\Cache\<volume>\StosZip\<StosGroup>\` has the same contents as the zip's member ([Viking's local files](../reference/vikings-local-files.md)). Builds before 2026-12-06 (Viking before 1.2.157): the cached member is the same age as, or newer than, the zip's member |
 | Section-correction service | The same zip, through the VikingXML address set as the {term}`annotation context`'s endpoint in Identity | Same rule as the Viking code it was built from, in its cache folder (`/cache/<volume>/StosZip/<StosGroup>/` in the container) |
-| Nornir (`CreateVikingXML`) | Writes the zip from the group's `.stos` files | Keeps the existing zip only when every member has the same size and contents (CRC32) as the group's `.stos` file |
+| Nornir (`CreateVikingXML`) | Writes the zip from the group's `.stos` files | Keeps the existing zip only when every member has the same size as the group's `.stos` file and either the modified time the zip recorded for it or, when that time differs (as after a restore), the same contents (CRC32) |
 
 So the zip is what counts. A restore that brings back the `.stos` files but not the zip (`<block>/<StosGroup>.zip`,
 for example `TEM/SliceToVolume1.zip`) leaves the rebuilt registration in the zip until `CreateVikingXML` runs again.

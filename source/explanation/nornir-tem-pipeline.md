@@ -200,8 +200,9 @@ brute force (right). Nornir test data, RC2 sections 693 and 694, downsample 16.
 
 `AlignSections` lists the pairs to register from the sections that exist: each section is paired with its nearest
 neighbour on the side of the {term}`center section` (`-NumAdjacentSections`), so every chain of registrations leads to
-the center. `SelectBestRegistrationChain` picks the best pair when a section has more than one candidate. The chosen
-pairs are the build's `FinalStosMap`; a re-run with more candidates can leave the earlier pair in it as well
+the center. `SelectBestRegistrationChain` picks the best pair when a section has more than one candidate: the one
+whose two images correlate best over the tissue, after contrast normalisation. The chosen pairs are the build's
+`FinalStosMap`, one control per section; a losing pair stays only when its transform is locked
 ([Edit a StosMap](../how-to/edit-a-stosmap.md)).
 
 A section that was never captured is not in the list, so its two neighbours are registered to each other across the

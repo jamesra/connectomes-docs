@@ -9,7 +9,7 @@ sources:
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh, TEMAlign.sh (Assemble at 16 and 32 in TEMBuild; Assemble of the Registered channel at 32 in TEMAlign)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/assemble_tiles.py, exceptions.py ('Unable to read tile <path>: <reason>', AssembleTileError 'Assemble failed: <n> tile(s) could not be read or warped')"
   - "nornir:nornir-buildmanager/nornir_buildmanager/exceptions.py (MissingMaskError)"
-  - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU, Docker named volume: a two-section volume (RC2 sections 695 and 696 from nornir-testdata RC2_4Square, four tiles each) built with TEMImport, TEMBuild, TEMAlign and kept as the good copy. On fresh copies: (A) level-16 tile 015.png of 695 cut to half its size, TEMBuild; (B) the same plus level-32 015.png deleted, BuildTilePyramids -Downsample 16,32 (source deleted, exit 1), TEMBuild, TEMAlign. Each repaired by hand with BuildTilePyramids, as in the section for older images (also with -Downsample 4,16,32); md5 of every level-16 and level-32 tile, the Leveled section images, Grid16 and SliceToVolume1 .stos compared with the good copy; the errors files of every run read"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU, Docker named volume: a two-section volume (RC2 sections 695 and 696 from nornir-testdata RC2_4Square, four tiles each) built with TEMImport, TEMBuild, TEMAlign and kept as the good copy. On fresh copies: (A) level-16 tile 015.png of 695 cut to half its size, TEMBuild; (B) the same plus level-32 015.png deleted, BuildTilePyramids -Downsample 16,32 (source deleted, exit 1), TEMBuild, TEMAlign. Each repaired by hand with BuildTilePyramids (also with -Downsample 4,16,32); md5 of every level-16 and level-32 tile, the Leveled section images, Grid16 and SliceToVolume1 .stos compared with the good copy; the errors files of every run read"
 ---
 
 (repair-a-pyramid-tile)=
@@ -151,21 +151,6 @@ re-run).
   `TEM/SliceToVolume1` with the backup (`md5sum`). If one changed, follow
   [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md) before
   annotators open the volume.
-
-## On a volume built with an image older than 1.7.39
-
-There, a run does not rebuild the coarser tiles made from a remade tile, and a folder or empty file in a tile's place
-can leave a level short without an error. Repair by hand:
-
-1. Remove the folder or 0-byte file at the bad tile's path (step 3).
-2. Delete the `TilePyramid/<level>` folders from the damaged level down to the coarsest, for example `016` and `032`.
-3. Make them again, then run the scripts (step 4):
-
-   ```bash
-   nornir-build "$VOL" BuildTilePyramids -Channels TEM -Filters Quantized -Downsample 16,32 -Sections 695
-   ```
-
-   Give `-Downsample` with the levels you deleted (its default runs from 1 to 256), or run `TEMBuild` instead.
 
 ## Troubleshooting
 
