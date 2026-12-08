@@ -3208,13 +3208,13 @@
       "inputs": [
         {
           "path": "rc1_motif_RodBC_yACAi_RodBC_synapses.csv (media/scripts/motifs.py, RC1 OData)",
-          "sha256": "c333614d4cbe6eec98756cb1c9c15a284bfd5101c950796e8dd4035ae89b265f"
+          "sha256": "987b954a7b309513dbad9cb5c72ca58e71c77cc9587cdeb443339ee139fd2ac8"
         }
       ],
-      "output_sha256": "c7eb96215db531e052bb863ba03f721a82d22375bd707e1593dbf61283a29a8a",
-      "data": "RC1 public OData, all Structures and StructureLinks and the Locations of the contacts in the motif, 2026-12-06 (python motifs.py --motif RodBC \"yAC Ai\" RodBC --figure)",
+      "output_sha256": "14bdeca659d04ba2c82b97b58e8b04d816c19994faa2b7325ddbc88cb50a74e0",
+      "data": "RC1 public OData, all Structures and StructureLinks and the Locations of the contacts in the motif, 2026-12-07 (python motifs.py --motif RodBC \"yAC Ai\" RodBC --figure)",
       "alt": "Two histograms stacked one above the other, sharing a logarithmic horizontal axis of distance in micrometres from 0.05 to about 300, with a dashed vertical line at 2 micrometres. Each counts RodBC to yAC Ai synapses. The top histogram, distance to the nearest yAC Ai synapse back onto the same rod bipolar cell, has one peak below 1 micrometre, almost all of it left of the dashed line, median 0.79 micrometres. The bottom histogram, distance to the nearest yAC Ai synapse onto another rod bipolar cell, lies almost entirely right of the line, spread from about 4 to 100 micrometres, median about 26 micrometres.",
-      "release_tag": "media-2026-12-07e"
+      "release_tag": "media-2026-12-09w"
     },
     "cable-distance/rc1_cell410_cable_distance.png": {
       "script": "media/scripts/cable_distance.py",
@@ -5986,29 +5986,29 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\reciprocal_ribbons.py",
-          "sha256": "7c1be038de039d4f123203f0ab5c20ffef7afe57c4c340d03d50670ab28b2538"
+          "sha256": "c288aad9738f45f0d697fc49fa9e5e740c8414949085eba89defaf1ae39551ec"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\ribbon_partners.py",
-          "sha256": "92b5eb765ab17ab774f868d6358212239152ed1dfd40762d44d720ee4dcae689"
+          "sha256": "766e60c1a82f7ec31e038f1c1619930627307d5c5736e75a4830b33a75e3b3ae"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\connectivity_matrix.py",
-          "sha256": "a67f63ec59834acb3460f87eeb697e276bd56072284d6a6510ff0786c091e888"
+          "sha256": "443862b6b2f38b39aac257502aeb2e107a21a56b2ff108b3fb1317a28e68d863"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
-          "sha256": "cd6e7d7e6167fdd0e0bb5d0112a50fa0608e88ecd35401461af4d85bd2ccaab4"
+          "sha256": "ac66d422296bcc1daf02baa23982afbd346adfc8da528f0110f16cb0100d1394"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+          "sha256": "d07d84697a0b8dda99b1e6fadbb09529c1b537f90487008b75e252d60728e5b2"
         }
       ],
       "data": "RC1 public OData, Scale(), StructureTypes, Structures and StructureLinks of the whole volume, Locations of the ribbon halves of cells labelled exactly CBb3, CBb3n, CBb5 and CBb6 and of their linked conventional inputs, 2026-12-07 (python reciprocal_ribbons.py --label CBb3 --label CBb3n --label CBb5 --label CBb6 --figure; --near 1)",
       "alt": "Four panels, one per label (CBb3, CBb3n, CBb5, CBb6), each a cumulative plot on a logarithmic distance axis from 0.05 to 100 micrometres with a dotted vertical line at 1 micrometre. A solid blue line with circles, the partner's synapse back onto the cell, rises steeply between 0.1 and 1 micrometre and reaches 64 to 82 per cent at the dotted line, then climbs slowly to 100 per cent by about 30 micrometres. A dashed orange line with squares, as many inputs drawn at random from the same cell, stays below 3 per cent until about 5 micrometres and rises between 5 and 30 micrometres. The number of returns is written in each panel: 269, 197, 530 and 117.",
-      "output_sha256": "6bc95945010967b9b125f1e6f28e9b321633fb39331265a080f9c7db06b69ab2",
-      "release_tag": "media-2026-12-08x"
+      "output_sha256": "5779963b3333e01ea8f2bfe12407d77ed5fe2dbcfc32a4010e206bb33d6e43cd",
+      "release_tag": "media-2026-12-09w"
     },
     "partner-fragments/rc1_ribbon_partner_sizes.png": {
       "script": "media/scripts/partner_fragments.py",
@@ -6019,29 +6019,29 @@
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\dyad_composition.py",
-          "sha256": "73ff1c648c89195c264d3c8118489ed77dc06c06a3be6a9e01dc9a39f055201e"
+          "sha256": "54db35ebdf260d7623a76151950c7c1991ad75d03a349ff5414241da80b49575"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\ribbon_partners.py",
-          "sha256": "92b5eb765ab17ab774f868d6358212239152ed1dfd40762d44d720ee4dcae689"
+          "sha256": "766e60c1a82f7ec31e038f1c1619930627307d5c5736e75a4830b33a75e3b3ae"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\connectivity_matrix.py",
-          "sha256": "a67f63ec59834acb3460f87eeb697e276bd56072284d6a6510ff0786c091e888"
+          "sha256": "443862b6b2f38b39aac257502aeb2e107a21a56b2ff108b3fb1317a28e68d863"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\partner_classes.py",
-          "sha256": "cd6e7d7e6167fdd0e0bb5d0112a50fa0608e88ecd35401461af4d85bd2ccaab4"
+          "sha256": "ac66d422296bcc1daf02baa23982afbd346adfc8da528f0110f16cb0100d1394"
         },
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\compare_cell_class.py",
-          "sha256": "c676816a4300d784fba6b544973d74a8e6696563d05a2487c8cf77b9f4d953fa"
+          "sha256": "d07d84697a0b8dda99b1e6fadbb09529c1b537f90487008b75e252d60728e5b2"
         }
       ],
       "data": "RC1 public OData, Scale(), StructureTypes, Structures and StructureLinks of the whole volume, Locations with LocationLinksA of every partner cell of the ribbons of cells labelled exactly CBb3, CBb3n, CBb5 and CBb6, 2026-12-07 (python partner_fragments.py --label CBb3 --label CBb3n --label CBb5 --label CBb6 --figure; --min-sections 20)",
       "alt": "Two cumulative plots, one above the other, of the partner cells of RC1's CBb3, CBb3n, CBb5 and CBb6 ribbons, by group; unlabelled is a solid black line with circles (2380 partners), amacrine a dashed orange line with squares (940), ganglion a dash-dot blue line with triangles (66). Top, sections spanned on a log axis from 1 to about 400, with a dotted line at 20 sections: about 90 per cent of unlabelled partners lie left of the line, about 45 per cent of amacrine partners and 5 per cent of ganglion partners. Bottom, cable in micrometres on a log axis from 0.1 to about 4000: half the unlabelled partners have under 1 micrometre, half the amacrine partners under about 7, and most ganglion partners between 100 and 1000.",
-      "output_sha256": "307a6e1b73ad4cec4e9f83195ab3657f0a2129c8b7bfb84892ab96d604a1858d",
-      "release_tag": "media-2026-12-08x"
+      "output_sha256": "dcde7693304cb7e0c784487e4c3a170bf6b488d2b2c3895055327ee6f7bd4abc",
+      "release_tag": "media-2026-12-09w"
     },
     "reciprocal-ribbons/rc1_reciprocal_linking.png": {
       "script": "media/scripts/reciprocal_linking_scatter.py",
