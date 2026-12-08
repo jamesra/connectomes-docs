@@ -61,7 +61,7 @@ and some only report:
 |---|---|---|
 | `` :doc:`<target>`: no such page in the Viking repo `` | Yes: `WARNING: unknown document: '<target>'` | Correct the target, or remove the link. |
 | `<file>: file not in the Viking repo (the build will warn)` | Yes: `WARNING: image file not readable: reference/viking/...` | Add the image, or correct its path. |
-| `` :doc:`<target>` points at /reference/viking/... `` | No; the script rewrote it. | Make the target relative (`../../deployment/sql`, not `/deployment/sql`); Viking commit 873c845d3 did this for two pages. |
+| `` :doc:`<target>` points at /reference/viking/... `` | No; the script rewrote it. | Make the target relative (`../../deployment/sql`, not `/deployment/sql`). |
 | `` :doc:`<target>` is not pulled; linked to https://github.com/... `` | No; the link now opens GitHub. | Usually nothing: the page is in a folder this site doesn't pull (such as `methods/`). |
 | `<file> copied to <dest>` | No. | Nothing: an image or download outside the page's folder was copied next to it. |
 | `in no toctree; listed under Other pages in the index` | No. | Add the page to its folder's `toctree.rst`. |

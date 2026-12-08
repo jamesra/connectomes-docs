@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - connectomes-docs:requirements.txt (sphinx-autobuild is not in it)
-  - connectomes-docs:.gitignore (_build/ and the two generated folders are ignored; a virtual environment folder is not)
+  - connectomes-docs:.gitignore (_build/, the two generated folders, .venv/ and venv/ are ignored)
   - connectomes-docs:source/conf.py (exclude_patterns; nothing in it stops sphinx-autobuild)
   - connectomes-docs:scripts/pull_reference.py (writes under _build and swaps source/reference/viking/ in when the pull succeeds)
   - connectomes-docs:scripts/fetch_media.py (skips files whose hash already matches)
@@ -20,8 +20,8 @@ This page is for contributors to the site. The first-time setup (clone, install,
 
 ## 1. Make a virtual environment outside the checkout
 
-The site's `.gitignore` does not list a virtual environment folder, so one inside the checkout shows up in
-`git status` as untracked. Put it next to the checkout instead.
+The site's `.gitignore` ignores a virtual environment inside the checkout only when it is named `.venv` or `venv`;
+any other name shows up in `git status` as untracked. Putting it next to the checkout, as below, works with any name.
 
 On Windows (PowerShell), from the folder that holds `connectomes-docs`:
 

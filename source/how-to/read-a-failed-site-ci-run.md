@@ -59,8 +59,8 @@ The steps run in this order; the table says what each one's failure usually mean
 | `Run python scripts/check_a11y.py _build/html` | Any accessibility error on a page of this site (not under `reference/viking/`). | [Run the site's accessibility check](run-the-sites-accessibility-check-and-read-its-output.md). |
 | `Publish to the site branch` | The push to the `site` branch was refused. Skipped on pull requests. | The action's error; tell the site's owner (Docs). |
 
-The examples step is new in the workflow: runs that list no `check_examples.py` step were made before it was added,
-and the first runs with it (2026-12-07) still ran every example on each push.
+On the scheduled runs every three hours the examples step reads `--offline` instead of `--no-runs`: it makes no RC1
+requests.
 
 ## 3. Get the error from the log
 
@@ -120,8 +120,8 @@ pages as CI does, run `python scripts/pull_reference.py --clone` before the Sphi
 | `fetch_media: <name> has no release_tag` | A manifest entry was added before its file was uploaded. | Upload the file and set `release_tag` ([Add or replace a scripted figure on this site](add-or-replace-a-scripted-figure-on-this-site.md)). |
 | `fetch_media: <name> from <url> does not match its manifest hash` | The release asset is not the file the manifest names. | Upload the new file to a new release and update `output_sha256`; never overwrite an asset. |
 | A traceback ending `KeyError: 'output_sha256'` | A manifest entry has no `output_sha256`. | Add it (the file's SHA-256). |
-| `fetch_media: <name> from <url> failed: HTTP Error 404: Not Found` (before 2026-12-07: a traceback) | No asset of that name in that release. | Check the release's assets: `gh release view <release_tag> -R jamesra/connectomes-docs`. |
-| `fetch_media: <name> from <url> failed: HTTP Error 504: Gateway Time-out` or another 5xx (before 2026-12-07: a traceback) | GitHub's download server failed for a moment. | Nothing is wrong with the pages: re-run (step 6). |
+| `fetch_media: <name> from <url> failed: HTTP Error 404: Not Found` | No asset of that name in that release. | Check the release's assets: `gh release view <release_tag> -R jamesra/connectomes-docs`. |
+| `fetch_media: <name> from <url> failed: HTTP Error 504: Gateway Time-out` or another 5xx | GitHub's download server failed for a moment. | Nothing is wrong with the pages: re-run (step 6). |
 
 ### check_examples.py and check_a11y.py
 
@@ -142,7 +142,6 @@ running build. That is normal; nothing needs doing.
 | What `gh run view` shows | Meaning |
 |---|---|
 | `JOBS` with nothing under it | The run was waiting and was replaced by a newer push (the normal case). |
-| `X build in ...` and the annotation `Canceling since a higher priority waiting request for site exists` | A run cancelled while building. |
 | `X build in ...` and `The operation was canceled.` only | Someone cancelled it by hand (`gh run cancel` or the web page). |
 
 Your change is published by the newest run that succeeds after your push, because each run builds the tip of `main`.
@@ -150,8 +149,8 @@ A commit that never had a successful run of its own is still on the site once a 
 
 ## 6. Run it again
 
-When the cause was outside the pages (a 5xx from GitHub, an RC1 outage during the examples step), re-run only the
-failed job:
+When the cause was outside the pages (a 5xx from GitHub), re-run only the failed job. An RC1 outage never fails the
+run; the examples step only warns.
 
 ```bash
 gh run rerun <run id> -R jamesra/connectomes-docs --failed

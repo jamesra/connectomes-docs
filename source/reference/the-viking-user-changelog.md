@@ -29,7 +29,7 @@ Both branches keep `VikingChangelog.md` at the repository root:
 | Branch | Client it describes | Version from |
 |---|---|---|
 | `Net4.8` | The WCF Viking client annotators install | `Viking.csproj` on `Net4.8` |
-| `dev` | The gRPC Viking client and Jotunn (not released to users yet) | `Viking.csproj` on `dev` |
+| `dev` | The gRPC Viking client and Jotunn (no user release) | `Viking.csproj` on `dev` |
 
 The two files are separate, with separate version numbers. The rules are the `user-changelog`
 rule (`.cursor/rules/user-changelog.mdc`) on each branch. The `Net4.8` rule adds the Viking Test and folding rules
@@ -71,8 +71,9 @@ This site shows the `Net4.8` file as the [change log](viking/client/changelog.md
   does not show comments. Internal refactors and build changes get no bullet.
 
 **Markdown Viking can show** (`ChangelogMarkdown.cs`): `#` headings, `*` or `-` bullets (indent two spaces to nest),
-paragraphs, lines that continue the bullet above, `**bold**`, `` `code` `` and `[text](https://…)` links. Only http
-and https links open; a link into the repository shows as plain text. Anything else shows as written.
+paragraphs, lines that continue the bullet above, `**bold**`, `*italic*` (which may hold bold), `` `code` `` and
+`[text](https://…)` links. A lone `*` with a space after it (`Num *`) stays text. Only http and https links open; a
+link into the repository shows as plain text. Anything else shows as written.
 
 ## Version headings
 
@@ -121,6 +122,8 @@ dotnet test Clients/Viking/VikingCoreTests/VikingCoreTests.csproj --filter "Full
 | `HeadingsBulletsAndContinuationLinesAreRead` | The parser reads headings, bullets, nesting and continuation lines. | both |
 | `CommentsAreNotShown` | HTML comments are left out. | both |
 | `BoldCodeAndWebLinksAreStyled` | Bold, code and web links are styled; repository links are plain text. | both |
+| `ItalicMayHoldBoldAndALoneStarStaysText` | Italic may hold bold; a lone `*` stays text. | `Net4.8` |
+| `TheShippedChangelogShowsNoStrayStars` | No text outside code in the real file shows `**` (unpaired bold). | `Net4.8` |
 | `TheChangelogIsShownOnlyTheFirstTimeAVersionStarts` | The first-start marker works once. | both |
 | `TheShippedChangelogHasAHeadingAndBulletsPerVersionNewestFirst` | Every `##` version heading has at least one bullet, and the newest heading starts with the `ApplicationVersion` in `Viking.csproj` followed by a space. On `Net4.8` it also needs more than 10 version headings. | both |
 | `TestRegressionFixesAppearOnlyInVikingTestSections` | Every `test-regression` marker in the real file is in a `(Viking Test` section, names a three-part version, and names a version earlier than its section. | `Net4.8` |
@@ -135,6 +138,7 @@ none is found, the file tests are inconclusive rather than failed.
 | Message | Fix |
 |---|---|
 | `the newest heading is the version being built; rename it when Viking.csproj's version changes` | Rename the newest `##` heading to the `ApplicationVersion` in `Viking.csproj` (first three parts). |
+| `unpaired bold: <text>` | Close the `**` in that line, or put the stars in `` `code` ``. |
 | `version "<heading>" has no bulleted list` | Add a bullet under that heading, or merge the heading into the next one. |
 | `"<heading>" is not a Viking Test build but holds a test-regression bullet: <line>` | Fold properly: drop that bullet from the release section. |
 | `test-regression marker "<text>" is not a version: <line>` | Write the version as `X.Y.Z`. |

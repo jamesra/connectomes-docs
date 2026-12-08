@@ -8,7 +8,9 @@ sources:
   - nornir:nornir-buildmanager/tests/operations/test_stos_brute_all.py (numpy_backend and cupy_backend fixtures, gpu marker)
   - nornir:nornir-buildmanager/tests/operations/test_stos_warp_histogram_degrees.py (tmp_path, monkeypatch, helpers loaded by file path)
   - nornir:nornir-imageregistration/tests/test_TileToTileAlignment.py (needs_data marker on a TransformTestBase test)
-  - nornir:.github/workflows/unit-tests.yml (A-class and B-class lists, Python 3.13)
+  - nornir:.github/workflows/unit-tests.yml (A-class and B-class lists, Python 3.13, ci-testdata-v1 download)
+  - nornir:nornir-shared, nornir-imageregistration, nornir-buildmanager, nornir-pyre .github/workflows/python-app.yml (per-package test lists)
+  - nornir:nornir-pools/.github/workflows/python-app.yml (branch master: pytest on the whole tests/ folder)
   - nornir:.claude/rules/CI-hygiene.md (Python 3.13 annotations, shared test helpers by path)
   - nornir:.claude/rules/Review-driven-bugfixing.md (a regression test must fail on the old code)
   - nornir:.claude/rules/Stable-path-output-parity.md (small real inputs under TESTINPUTPATH, never the NAS)
@@ -188,15 +190,15 @@ free ([Profile and debug GPU stages](profile-and-debug-gpu-stages.md), "Before y
 
 ## 6. Add it to the CI list
 
-CI does not discover tests: the umbrella's `.github/workflows/unit-tests.yml` names each file. Four packages
-(`nornir-shared`, `nornir-pools`, `nornir-imageregistration`, `nornir-buildmanager`) also list their tests in their
-own `.github/workflows/python-app.yml`; add the file there too ([Ship a Nornir change across
-submodules](ship-a-nornir-change-across-submodules.md)).
+CI does not discover tests: the umbrella's `.github/workflows/unit-tests.yml` names each file. `nornir-shared`,
+`nornir-imageregistration`, `nornir-buildmanager` and `nornir-pyre` also list their tests in their own
+`.github/workflows/python-app.yml`; add the file there too ([Ship a Nornir change across
+submodules](ship-a-nornir-change-across-submodules.md)). `nornir-pools` runs its whole `tests/` folder.
 
 | Your test | Add its file to |
 |---|---|
 | Needs no test data, no GPU, no display | The `Run A-class unit tests` step. |
-| Needs only images or transforms that are in the small `ci-testdata-v1` pack | The `Run B-class unit tests` step (skipped in CI at present; see [Run the Nornir test suites](run-the-nornir-test-suites.md), step 3). |
+| Needs only images or transforms that are in the small `ci-testdata-v1` pack | The `Run B-class unit tests` step. CI downloads the pack from the `nornir-imageregistration` release `ci-testdata-v1`; the run fails if it can't. |
 | Needs the full corpus, the repro corpus, a GPU or a display | Neither list. It runs in the programmer shell only. |
 
 Then:
@@ -213,7 +215,7 @@ Then:
 |---|---|---|
 | `NameError: name '<Class>' is not defined` in CI only | Python 3.13 evaluates the annotation at import. | `from __future__ import annotations` at the top of the file. |
 | `EnvironmentError: TESTOUTPUTPATH environment variable should specify output data directory` | A `TestBase` test ran without `TESTOUTPUTPATH`. | Set it ([Run the Nornir test suites](run-the-nornir-test-suites.md), step 2). |
-| `AssertionError: False is not true : Test input directory specified by TESTINPUTPATH environment variable does not exist` | An `ImageTestBase` or `TransformTestBase` test ran with a wrong `TESTINPUTPATH`. | Point it at the corpus, or mark the test `needs_data`. |
+| `SKIPPED ... needs_data: TESTINPUTPATH is not set` (or `... does not exist`, `... holds no test data`, `test input ... is missing or empty`) | A `TestBase`-derived test that reads the corpus ran without it. | Point `TESTINPUTPATH` at the corpus, and mark the test `needs_data` so `-m "not needs_data"` deselects it. |
 | `PytestUnknownMarkWarning: Unknown pytest.mark.<name>` | The marker is not declared in `pytest.ini`, so `-m` does not filter on it. | Use one of the four markers, or declare the new one. |
 | `ClosePools timed out during tearDown` | The test left a pool task running. | Wait for every task you queue before the test ends. |
 | Passes alone, fails in the suite | Shared state: a backend left on CuPy, a module global, unseeded random data. | Restore what you change in a fixture's teardown; seed your data. |

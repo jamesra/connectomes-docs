@@ -90,8 +90,8 @@ These results show what a pass and a near-fail look like; repeat the check after
 - **Pyre, Composite window** (`pyre-correction/01-wrong-pair.jpg`). Source in magenta and target in green turn
   blue and yellow with deuteranopia and protanopia, and red and cyan with tritanopia: the doubled membranes of a
   misregistered pair stay visible to every reader. The yellow control-point circles are the weak spot: over the
-  target-only area they sit yellow on yellow with deuteranopia and protanopia and are hard to find. From Pyre
-  1.8.17, **Registration → Transform Settings → Point / Mesh → Colour-blind display** (off by default) draws them
+  target-only area they sit yellow on yellow with deuteranopia and protanopia and are hard to find.
+  **Registration → Transform Settings → Point / Mesh → Colour-blind display** (off by default) draws them
   as white rings with a black outline, which stand apart from both overlays for all three kinds.
 
 ## 4. Report a failing tool

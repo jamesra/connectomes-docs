@@ -66,10 +66,12 @@ Run every command in the `dev` checkout (`D:\src\git\Viking` on the [dev box](..
 
    % check: skip needs a Viking dev checkout
    ```bash
-   git diff 766491e04^ 766491e04 -- Clients/Viking/NGVV Clients/VolumeModel Clients/VolumeModelTests | git apply --3way
+   git diff 766491e04^ 766491e04 -- Clients/Viking/NGVV Clients/VolumeModel Clients/VolumeModelTests | git apply
    ```
 
-   On a conflict, resolve toward `dev`'s own client and note what you adapted for the commit message.
+   Don't use `git apply --3way` in a checkout other sessions share: a conflict leaves unmerged index entries that
+   block them. If step 3 reported a failed hunk, leave that file out of the path list and make its change by hand,
+   toward `dev`'s own client; note what you adapted for the commit message.
 
 5. Run the tests the fix brought, on every target framework (`VolumeModelTests` targets `net48` and `net9.0`):
 
@@ -88,9 +90,10 @@ Run every command in the `dev` checkout (`D:\src\git\Viking` on the [dev box](..
    dotnet build Everything.sln
    ```
 
-   The repository checks that guard help, hotkeys and preferences exist only on `Net4.8`
+   The help checks (`HelpCoverageTests`, `KeyBindingTests`) exist only on `Net4.8`; `dev` runs a subset of the
+   hotkey and preference checks
    ([Viking repository checks in the client tests](../reference/viking-repository-checks-in-the-client-tests.md)),
-   so a port of UI code is not checked by them on `dev`. If the port adds or moves a project reference, run
+   so a port of UI code is only partly checked by them on `dev`. If the port adds or moves a project reference, run
    [Viking's architecture tests](../reference/vikings-architecture-tests.md).
 
 7. Add a `dev` changelog bullet if a gRPC Viking or Jotunn user can see the change: the `dev` `user-changelog` rule asks

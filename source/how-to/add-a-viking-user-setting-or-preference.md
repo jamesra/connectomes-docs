@@ -78,7 +78,7 @@ viewer preference, read `TextureLoadingWindow` the same way.
    a section number overlay or PID setting, which the tests also compare there (step 6).
 
 2. **Read and save it in one place.** Annotation settings go through `Global.AnnotationSettings`
-   (`Clients/Viking/WebAnnotation/Global.cs`): a static property that clamps the value, sets
+   (`Clients/Viking/WebAnnotation/Global.cs`), a static class with one property per setting that clamps the value, sets
    `Properties.Settings.Default.<Name>` and calls `Save()`. Viewer settings are read from
    `Viking.Properties.Settings.Default` where they are used. A new version keeps the saved values without any work
    from you: `UpgradeFromPreviousVersionIfNeeded` (WebAnnotation) and `UpgradeIfNeeded` (VikingCore) copy them

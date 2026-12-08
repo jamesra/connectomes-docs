@@ -131,8 +131,8 @@ Run these from the umbrella root. Examples change `nornir-imageregistration` and
    Open a failure with `gh run view <id> --log-failed`. What a failing test line means is in
    [Run the Nornir test suites](run-the-nornir-test-suites.md), step 4.
 
-The umbrella's B-class list (tests that need the small CI fixture pack) does not run at present: the
-`ci-testdata-v1` release it downloads is missing. Nornir is fixing it; see
+The umbrella's B-class list needs the small CI fixture pack, the `ci-testdata-v1` release of
+`nornir-imageregistration`; the run fails if it can't download it. Adding a file to that pack:
 [Add a file to the Nornir test corpus](add-a-file-to-the-nornir-test-corpus.md).
 
 To get the change on another machine: `git pull`, then `git submodule update --init`.

@@ -106,12 +106,12 @@ Only the Viking `dev` copy of `CreateUpdateDatabase.sql` is deployed; leave the 
 
    ```powershell
    $sql = (Get-Content -Raw Viking/Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql).Replace("John", "AnnotationTest").Replace('C:\Databases\', "/var/opt/mssql/data/")
-   $sql | docker exec -i viking-annotation-sql sh -c '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -I'
+   $sql | docker exec -i viking-annotation-sql sh -c '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -I -v SECURITY_LOGIN_PASSWORD=Unused-1Aa MATLAB_LOGIN_PASSWORD=Unused-1Aa'
    docker exec viking-annotation-sql sh -c '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -d AnnotationTest -Q "SELECT DBVersionID, COUNT(*) FROM DBVersion GROUP BY DBVersionID HAVING COUNT(*) > 1"'
    ```
 
-   The last query must return no rows. Ignore the two `CREATE LOGIN` errors; the container's password policy
-   refuses them and the test does not use those logins.
+   The last query must return no rows. The two login passwords only get the script past its guard (without them it
+   stops before any step); ignore the two `CREATE LOGIN` errors, as the test does not use those logins.
 3. If the step does more than add a column, add a test script under `Servers/AnnotationDatabase/scripts/tests/`
    in the shape of `StructureTypeHotKey.tests.sql` (refuses any database but `AnnotationTest`, raises an error on a
    failed check, prints a pass line).

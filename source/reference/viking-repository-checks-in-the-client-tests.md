@@ -20,6 +20,9 @@ sources:
   - Viking:Clients/Viking/VikingCoreTests/ChangelogTests.cs
   - Viking:Clients/Viking/WebAnnotationTests/UserSettingsHotkeysTests.cs
   - Viking:Clients/Viking/WebAnnotationTests/AnnotationPreferencesResetToDefaultsTests.cs
+  - Viking:Clients/Viking/WebAnnotationTests/OverlayHotkeysTests.cs
+  - Viking:Clients/Viking/VikingCoreTests/ViewerPreferencesDefaultsTests.cs
+  - Viking:Clients/Viking/VikingCoreTests/ViewerPreferencesDialogViewModelTests.cs
   - connectomes-docs:scripts/viking_shortcuts.py
 ---
 
@@ -39,10 +42,10 @@ from a new install all look to an annotator like a tracing tool that misbehaves.
 | `HelpCoverageTests` | `Net4.8` |
 | `KeyBindingTests` | `Net4.8` |
 | `UserSettingsSchemaTests` | `Net4.8` |
-| `ViewerPreferencesDefaultsTests` | `Net4.8` |
-| `ViewerPreferencesDialogViewModelTests` (two `_Agree...` tests) | `Net4.8` |
+| `ViewerPreferencesDefaultsTests` | both |
+| `ViewerPreferencesDialogViewModelTests` (two `_Agree...` tests) | both; `dev` has only `OverlayAndPidDefaults_...` |
 | `ChangelogTests` | both |
-| `OverlayHotkeysTests` | `Net4.8` |
+| `OverlayHotkeysTests` | both; `RepoHotkeyHelpHasNoUnavailableHotkey` is only on `Net4.8` |
 | `UserSettingsHotkeysTests` | `dev` |
 | `AnnotationPreferencesResetToDefaultsTests` | both |
 
@@ -125,13 +128,15 @@ help bar.
 Annotation hotkeys live in `Clients/Viking/WebAnnotation/UserSettings.xml` (`<Hotkey KeyName="..." Action="..."/>`).
 The server copy a volume uses can differ.
 
-| Test (`Net4.8` unless noted) | Fails when |
+| Test (both branches unless noted) | Fails when |
 |---|---|
 | `OverlayHotkeysTests.EveryRepoHotkeyNamesAReadableKey` | `KeyName` is not a WinForms `Keys` name. |
 | `OverlayHotkeysTests.NoTwoRepoHotkeysShareAChord` | Two hotkeys have the same key and modifiers; only the first fires. |
 | `OverlayHotkeysTests.NoRepoHotkeyIsShadowedByAnOverlayKey` | The chord is one the annotation overlay handles first (`OverlayHotkeys.IsReserved`), for example F6, F11, Ctrl+Z, Shift+Tab. |
-| `OverlayHotkeysTests.RepoHotkeyHelpHasNoUnavailableHotkey` | The help would mark a hotkey "not available". |
-| `UserSettingsSchemaTests.DefaultUserSettingsXmlIsValidPerSchema` | `UserSettings.xml` does not validate against `WebAnnotationUserSettings.xsd`. |
+| `OverlayHotkeysTests.RepoHotkeyHelpHasNoUnavailableHotkey` (`Net4.8`) | The help would mark a hotkey "not available". |
+| `UserSettingsSchemaTests.DefaultUserSettingsXmlIsValidPerSchema` (`Net4.8`) | `UserSettings.xml` does not validate against `WebAnnotationUserSettings.xsd`. |
+| `UserSettingsSchemaTests.DefaultUserSettingsUseOnlyHandledAnnotationTypes` (`Net4.8`) | An action uses an `AnnotationType` Viking does not place (only `Circle`, `OpenCurve`, `ClosedCurve`, `CurvePolygon` are placed). |
+| `UserSettingsSchemaTests.DefaultUserSettingsActionNamesAreUniquePerType` (`Net4.8`) | Two actions of one element type share a `Name`; a hotkey naming it uses the first. |
 | `UserSettingsHotkeysTests` (`dev`) | Jotunn resolves the default shortcuts differently, for example `C` no longer creates a circle. |
 
 **To satisfy them,** pick a free chord: the [keyboard shortcuts page](viking/client/shortcuts.md) lists every bound key.
@@ -173,7 +178,7 @@ dialog's **Reset to Defaults** takes it from a `Default...` constant on `ViewerP
 | `ViewerPreferencesDefaultsTests.EveryDefaultConstantHasASetting` | A public `Default<X>` constant on the view model has no setting named `<X>` or `SectionNumberOverlay<X>`. |
 | `ViewerPreferencesDefaultsTests.EveryResetValueIsTheInstallDefault` | A `Default<X>` constant differs from its setting's `DefaultSettingValue`. |
 | `ViewerPreferencesDialogViewModelTests.OverlayAndPidDefaults_AgreeAcrossViewModelAppConfigAndSettings` | A section number overlay or PID default differs between the constant, `app.config`, `Properties/Settings.settings` and `Settings.Designer.cs`. |
-| `ViewerPreferencesDialogViewModelTests.OverlayOnOffDefaults_AgreeAcrossViewModelAppConfigAndSettings` | The same for the two overlay on/off settings. |
+| `ViewerPreferencesDialogViewModelTests.OverlayOnOffDefaults_AgreeAcrossViewModelAppConfigAndSettings` (`Net4.8`) | The same for the two overlay on/off settings. |
 
 **To satisfy them,** change the value in all four places in one commit. `ViewerPreferencesDefaultsTests` finds every
 public `Default...` constant itself, so name a new constant `Default<setting name>` (or `Default<X>` for a
@@ -209,6 +214,8 @@ Add a bullet to `VikingChangelog.md`: [The Viking user changelog](the-viking-use
 | `Unreadable KeyName:` | `EveryRepoHotkeyNamesAReadableKey` | Use a `Keys` member name (`D1`, `OemPeriod`, `F8`). |
 | `Only the first of these fires:` | `NoTwoRepoHotkeysShareAChord` | Give one hotkey another chord. |
 | `Handled by AnnotationOverlay before the shortcuts:` | `NoRepoHotkeyIsShadowedByAnOverlayKey` | Choose a chord the overlay does not reserve. |
+| `AnnotationType values Viking does not place:` | `DefaultUserSettingsUseOnlyHandledAnnotationTypes` | Use one of the four placed types. |
+| `Repeated action names:` | `DefaultUserSettingsActionNamesAreUniquePerType` | Rename one of the actions, and the hotkeys that name it. |
 | `No user setting for: <constant>` | `EveryDefaultConstantHasASetting` | Rename the constant `Default<setting name>`, or add the setting. |
 | `<constant> vs <setting>` | `EveryResetValueIsTheInstallDefault` | Make the constant equal the `DefaultSettingValue`. |
 | `app.config <setting>`, `Settings.settings <setting>` or `Settings.Designer.cs <setting>` | `..._AgreeAcrossViewModelAppConfigAndSettings` | Set the same value in the file named. |
@@ -218,7 +225,7 @@ Add a bullet to `VikingChangelog.md`: [The Viking user changelog](the-viking-use
 ## Related pages
 
 - [Viking's architecture tests](vikings-architecture-tests.md): the `dev` checks on project references.
-- [Port a `Net4.8` client fix to `dev`](../how-to/port-a-net48-client-fix-to-dev.md): these tests exist on one branch
-  only, so a port is checked by the tests of the code it touches.
+- [Port a `Net4.8` client fix to `dev`](../how-to/port-a-net48-client-fix-to-dev.md): the help checks exist on
+  `Net4.8` only, so a port is checked on `dev` by the tests of the code it touches.
 - [Keyboard shortcuts](viking/client/shortcuts.md): the page generated from the same `KeyBinding` tables and
   `UserSettings.xml`.

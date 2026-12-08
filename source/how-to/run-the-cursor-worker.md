@@ -76,5 +76,5 @@ The launcher passes other switches to `nornir-docker\start-cursor-worker.ps1`: `
 data, `/data`, test output and NAS mounts as the programmer shell). `Get-Help .\nornir-docker\start-cursor-worker.ps1
 -Full` lists the rest.
 
-An old `D:\Docker\mounted-configs\nornir-cursor-worker\` folder is no longer used; the launcher warns while it
-exists. Delete it once its runs are no longer needed.
+Nothing uses a `D:\Docker\mounted-configs\nornir-cursor-worker\` folder; the launcher warns while one exists, and
+`Cleanup-CursorWorkerClones.ps1` also cleans it. Delete it once its runs are no longer needed.

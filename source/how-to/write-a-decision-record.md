@@ -105,7 +105,7 @@ The commit that carries it out names the id too (`Flag sections registered throu
 
    - a link to `decisions/index` from the documentation's root toctree (Viking `dev` has it in `index.rst`);
    - `myst_parser` in that Sphinx `conf.py`'s extensions, if it is not there. Viking `Net4.8`'s `conf.py` does not
-     load it yet; Nornir's does.
+     load it; Nornir's does.
 5. Where the code carries out the decision (a test, a rule, an exemption), add a comment that cites the record, as
    Viking's architecture tests do:
 

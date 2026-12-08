@@ -13,7 +13,8 @@ sources:
   - nornir:.github/workflows/unit-tests.yml (cache key ci-testdata-v1, B-class step)
   - nornir:nornir-imageregistration/.github/workflows/python-app.yml (the same cache key)
   - nornir:pytest.ini (needs_data marker)
-  - "Checked 2026-12-06 (read-only): gh release view ci-testdata-v1 --repo jamesra/nornir-imageregistration answers 'release not found'; the dev box corpus has Images, PlatformRaw, Transforms, VolumeMetaData, Volumes and refine_fixtures"
+  - "Checked 2026-12-07 (read-only): gh release view ci-testdata-v1 --repo jamesra/nornir-imageregistration lists ci-testdata-v1.zip; both workflows fail the run when the download fails (no continue-on-error)"
+  - "Checked 2026-12-06 (read-only): the dev box corpus has Images, PlatformRaw, Transforms, VolumeMetaData, Volumes and refine_fixtures"
 ---
 
 # Add a file to the Nornir test corpus
@@ -96,10 +97,7 @@ GitHub's runners have no corpus. Tests in the umbrella's B-class list read a sma
 selected corpus files, at most 200 MB uncompressed, published as a GitHub Release asset of `nornir-imageregistration`
 and cached by the workflows under its tag name.
 
-**At present the pack's release `ci-testdata-v1` does not exist, so CI skips the whole B-class list.** Nornir is
-fixing it. Until then a test you add to the B-class list does not run in CI; run it in the programmer shell.
-
-When the pack exists, a new file reaches CI like this:
+The current pack is the release `ci-testdata-v1`. A run that can't download it fails. A new file reaches CI like this:
 
 1. Add the file's path to a selection list in `nornir-imageregistration/tests/fixtures/build_ci_testdata.py`
    (`IMAGES`, `IMAGE_SUBDIRS`, `TRANSFORMS` or `TRANSFORM_SUBDIRS`).
@@ -113,7 +111,7 @@ When the pack exists, a new file reaches CI like this:
    workflows cache the pack under the tag name and would keep the old one.
 4. Change `key: ci-testdata-v1` and the `gh release download` tag to the new tag in both workflows that use it: the
    umbrella's `.github/workflows/unit-tests.yml` and `nornir-imageregistration/.github/workflows/python-app.yml`.
-5. Add the test file to the B-class step of both workflows, push, and check that the B-class step ran (not skipped):
+5. Add the test file to the B-class step of both workflows, push, and check that the B-class step ran and passed:
    `gh run view <id>` lists each step.
 
 ## Troubleshooting
@@ -124,4 +122,4 @@ When the pack exists, a new file reaches CI like this:
 | The test passes on Windows and skips or fails in the programmer shell | The file is in `D:\nornir-testdata` but not in the WSL copy. | Copy it to the WSL copy (step 3). |
 | `/nornir-testdata` is empty in the container | `NORNIR_TESTDATA_HOST` is not set in `nornir-docker/.env`, or the container was made before it was. | Set it, then Rebuild Container ([Nornir programmer shell](nornir-programmer-shell.md)). |
 | `ERROR: ... MB exceeds 200 MB budget — trim the selection lists above.` | The CI pack selection is too large. | Crop the new file further, or keep its test out of the B-class list. |
-| `release not found` in the CI log, B-class step skipped | The pack's release does not exist (step 5). | Nothing to do in your change; run the test in the programmer shell. |
+| `release not found` in the CI log, run failed at `Download CI fixture zip` | The workflow names a pack tag that has no release (step 5, items 3 and 4). | Publish the pack under that tag, or put the workflows back on the published tag. |

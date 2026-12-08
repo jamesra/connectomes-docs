@@ -16,8 +16,8 @@ sources:
   - Viking:Clients/Common/IdentityEndpoints.cs
   - Viking:Clients/Viking/WebAnnotation/AnnotationBootstrap.cs
   - Viking:Clients/Viking/Viking/Program.cs
-  - "Viking:Clients/VikingAU/Program.cs (InitializeAnnotationStores: net48 CreateWinHttpHandler accepts loopback hosts; net9.0 calls GrpcHttpHandlers.CreateSocketsHttpHandler with no callback, checked on dev 7a4b2bd19, 2026-12-06)"
-  - "Viking:Clients/Common/GrpcHttpHandlers.cs (CreateSocketsHttpHandler: a null callback uses the platform's validation)"
+  - "Viking:Clients/VikingAU/Program.cs (InitializeAnnotationStores: net48 CreateWinHttpHandler and the net9.0 CreateSocketsHttpHandler callback both accept loopback hosts, checked on dev ca2c52140, 2026-12-07)"
+  - Viking:Clients/Common/GrpcHttpHandlers.cs
   - "Viking:Clients/VikingAU/PasswordSource.cs (hidden prompt or VIKING_PASSWORD; commit df8513153)"
   - Viking:Clients/WebAnnotationModel.gRPC.Tests/AnnotationStoresTestHost.cs
   - Viking:Clients/WebAnnotationModel.gRPC.Tests/AnnotationStoresSmokeTests.cs
@@ -31,9 +31,7 @@ sources:
 Run the Viking app, {term}`VikingAU` or your own client code against the throwaway annotation server and DevTest
 Identity on your machine, without touching a real volume or a real Identity server.
 
-From Viking `dev` 61984542, Viking and VikingAU can sign in to the test stack and open its `AnnotationTest` volume.
-An older checkout cannot: its DevTest Identity has no `Viking` client and no Permissions routes. The volume has no
-images, one blank section and the seed rows, so it suits testing sign-in, rights and annotation code, not tracing.
+Viking and VikingAU can sign in to the test stack and open its `AnnotationTest` volume. The volume has no images, one blank section and the seed rows, so it suits testing sign-in, rights and annotation code, not tracing.
 
 ## 1. Start the test stack
 
@@ -79,7 +77,8 @@ done: `Get-Help Start-AnnotationTestStack.ps1 -Full` has the command and the res
 
 ### The volume file
 
-`Servers/IdentityServer/DevTest/AnnotationTest.VikingXML` (the file `Start-AnnotationTestStack.ps1` serves) names:
+`Servers/IdentityServer/DevTest/AnnotationTest.VikingXML`, which DevTest Identity also serves at
+`https://host.docker.internal:5020/volumes/AnnotationTest.VikingXML`, names:
 
 - annotations: `https://localhost:5019`
 - sign-in: `https://host.docker.internal:5020/`, with the Permissions routes under `/webapi/`
@@ -93,7 +92,7 @@ printed in the start script's help. It grants that user Read, Annotate and Revie
 % check: skip needs the local test stack
 
 ```powershell
-VikingAU -v <path of AnnotationTest.VikingXML> -u testuser --identity-server-url https://host.docker.internal:5020/
+VikingAU -v <path or URL of AnnotationTest.VikingXML> -u testuser --identity-server-url https://host.docker.internal:5020/
 ```
 
 VikingAU asks `Password for testuser: ` and does not show what you type; type the test password. It takes the
@@ -107,8 +106,8 @@ Without `--identity-server-url`, VikingAU signs in to the real Identity server. 
 
 1. Start Viking. In the login window, set **Identity Server** to `https://host.docker.internal:5020/`.
 2. Sign in as `testuser`.
-3. Open the volume by the path of `AnnotationTest.VikingXML`. The volume picker after login does not list it yet:
-   it asks port 6001 of the Identity host, which DevTest does not serve.
+3. Pick `AnnotationTest` in the volume picker after login (under "Local test stack"), or open the volume by the
+   path or URL of `AnnotationTest.VikingXML`.
 
 ## 3. Write the client code as a test
 
@@ -164,9 +163,9 @@ store. No script in the repository installs either one in the store.
   for the gRPC channel. The paths come from `IdentityServer:CertificatePath` and `GrpcServer:CertificatePath` in the
   test project's `appsettings.json`. An empty path means the `%TEMP%` file.
 - **Loopback names need no pinning in the apps.** The gRPC handlers in `AnnotationBootstrap.cs` (Viking, Jotunn) and
-  the net48 build of VikingAU accept a certificate that fails validation only when the host is `localhost`,
-  `127.0.0.1` or `::1`. The net9.0 build of VikingAU has no such exception: it trusts only certificates in the Windows
-  store. `host.docker.internal` is not on the list, and the Identity sign-in code has no such exception.
+  both builds of VikingAU (net48 and net9.0) accept a certificate that fails validation only when the host is
+  `localhost`, `127.0.0.1` or `::1`. `host.docker.internal` is not on the list, and the Identity sign-in code has no
+  such exception.
 - **Inside the annotation container**, `SSL_CERT_FILE` points at the DevTest certificate (from the shared
   `identity-devtest-certs` volume), so the server trusts that issuer and nothing else.
 

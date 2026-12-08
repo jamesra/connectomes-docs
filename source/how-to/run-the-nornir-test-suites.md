@@ -9,12 +9,13 @@ sources:
   - nornir:docs/deployment/configuration_reference.rst (Test harness variables table, 8f37eba)
   - nornir:nornir-imageregistration/tests/setup_imagetest.py (TestBase: TESTINPUTPATH, TESTOUTPUTPATH, INPUT_NORNIR_DATA, output folder per test)
   - nornir:nornir-imageregistration/tests/grid_seam_metrics.py (NORNIR_REQUIRE_GRID_REFINE_INPUT_SECTION)
-  - nornir:nornir-pools/tests/conftest.py (180 s per-test timeout)
+  - nornir:nornir-pools/tests/conftest.py (180 s per-test timeout; nornir-pools branch master)
   - nornir:nornir-pyre/conftest.py (Qt scripts not collected when headless)
   - nornir:nornir-docker/compose.cursor-dev.yaml (TESTINPUTPATH, TESTOUTPUTPATH, INPUT_NORNIR_DATA, gpus all)
   - "Checked 2026-12-06 in a throwaway nornir:dev-cursor-base container (no GPU) on a git-archive copy of nornir dev e9ea648, with an empty /nornir-testdata: the marker filter, a needs-data failure, a GPU-test collection error, and the A-class list"
   - "GitHub Actions run 47738776315 (nornir dev, 2026-12-07): A-class passed, fixture download 'release not found', B-class skipped"
   - "Release 1.7.36 (umbrella b2575db): e6369ba markers attached; 4ab64a9 missing fixture pack fails CI; nornir-buildmanager ca5e536 and nornir-imageregistration 6332712 needs_data skips; nornir-imageregistration d0623a3, ff9ad44, e665e7f GPU tests skip on HasCudaDevice (commit messages: A-class with CUDA_VISIBLE_DEVICES=-1 and empty TESTINPUTPATH, 43 failed -> 0). Unit-tests workflow on master b2575db concluded failure, 2026-12-07; gh release view ci-testdata-v1: release not found"
+  - "gh release view ci-testdata-v1 --repo jamesra/nornir-imageregistration, 2026-12-07: published 23:22Z with ci-testdata-v1.zip; later unit-tests runs download it and pass A-class"
 ---
 
 # Run the Nornir test suites
@@ -57,7 +58,7 @@ has no PyQt6.
 
 | Variable | In the programmer shell | Holds |
 |---|---|---|
-| `TESTINPUTPATH` | `/nornir-testdata`, read-only (from `NORNIR_TESTDATA_HOST`) | The test corpus: `Images/`, `PlatformRaw/`, `Transforms/`, `VolumeMetaData/` |
+| `TESTINPUTPATH` | `/nornir-testdata`, read-only (from `NORNIR_TESTDATA_HOST`) | The test corpus: `Images/`, `PlatformRaw/`, `Transforms/`, `VolumeMetaData/`, `refine_fixtures/` |
 | `TESTOUTPUTPATH` | `/tmp/nornir-test-output` (from `NORNIR_TESTOUTPUT_HOST`, `D:\nornir-test-output` by default) | Everything a test writes |
 | `INPUT_NORNIR_DATA` | `/data`, read-only (from `NORNIR_REPRO_DATA_HOST`) | An optional large repro corpus a few diagnostic tests read |
 
@@ -85,9 +86,8 @@ runs two fixed lists of test files:
 
 - **A-class:** files that pass with no test data. Run this list before you push a change to `nornir-shared`,
   `nornir-pools`, `nornir-imageregistration` or `nornir-buildmanager`.
-- **B-class:** files that need the small `ci-testdata-v1` fixture pack. The workflow downloads it from a release of
-  `nornir-imageregistration`. That release does not exist at present (checked 2026-12-07). A missing pack fails the
-  run, so the unit-test workflow is red until the pack is published.
+- **B-class:** files that need the small `ci-testdata-v1` fixture pack. The workflow downloads it from the
+  `ci-testdata-v1` release of `nornir-imageregistration`; a missing pack fails the run.
 
 Run the A-class list in the programmer shell, read straight from the workflow so it stays current:
 
@@ -138,8 +138,7 @@ To stop at the first failure and look at the variables there, add `-x --pdb`
 ## Less common
 
 - **Skip the leaked-worker check:** `NORNIR_ALLOW_LEAKED_WORKERS=1` (any value but blank or `0`) turns the check off
-  entirely: leftover pool workers are neither reported nor killed. The `conftest.py` docstring still calls it a
-  printed warning; the code skips the check.
+  entirely: leftover pool workers are neither reported nor killed.
 - **The grid-refine fixture:** tests that need RC2 section 0690 under `PlatformRaw/IDOC/` skip when it is missing;
   `NORNIR_REQUIRE_GRID_REFINE_INPUT_SECTION=1` makes them fail instead.
 - **Every test-harness variable** (these two and `NORNIR_VOLUME_METADATA_TIMINGS_VOLUME_PATH`), with its default:

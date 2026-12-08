@@ -92,8 +92,8 @@ image without alt text. Most errors come from raw HTML in a page, from `site.css
   2026-12-07, light grey text (`#bbbbbb`) with no background of its own gave no error; grey text (`#999999`) with
   an explicit white background on the same element did (the G145 example above). Check such text by eye. The landing page's hero text has a backdrop
   colour in `site.css` for this reason.
-- **Missing figures.** An image whose file wasn't fetched shows as a 404 in the server log, not as an error. The
-  Sphinx build warns about it (`image file not readable`).
+- **Missing figures.** An image whose file wasn't fetched is not an error: the script's local server logs no
+  requests, so its 404 shows nowhere. The Sphinx build warns about it (`image file not readable`).
 - **Colours in figures and screenshots.** Use [Check a figure for colour-blind
   readers](check-a-figure-for-colour-blind-readers.md) and [Check a Viking or Pyre screenshot for colour-blind
   readers](check-a-viking-or-pyre-screenshot-for-colour-blind-readers.md).

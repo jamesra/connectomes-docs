@@ -8,6 +8,7 @@ sources:
   - Viking:AnnotationInterfaces/AnnotationInterfaces.csproj
   - Viking:Servers/SectionCorrectionBuilder/SectionCorrectionBuilder.csproj
   - Viking:Clients/VikingAU/VikingAU.csproj
+  - Viking:Clients/MonogameTestbed/MonogameTestbed.csproj
   - Viking:gRPCAnnotationServiceTypes/AnnotationServiceTypes.gRPC.csproj
   - Viking-Net4.8:Geometry/Geometry.csproj
   - Viking-Net4.8:Clients/VolumeModel/VolumeModel.csproj
@@ -33,10 +34,10 @@ The Viking repository has two long-lived branches, checked out side by side
 
 | Branch | Holds | Uses the shared libraries in |
 |---|---|---|
-| `Net4.8` | The Viking client annotators install (WCF), VikingAU, MonogameTestbed, the WCF annotation server | The client and its annotation layer (`WebAnnotation`), VikingAU |
-| `dev` | Servers, containers, the gRPC client and Jotunn, `gRPC_Protos` | The gRPC client, VikingAU, the section correction builder, the gRPC annotation types |
+| `Net4.8` | The Viking client annotators install (WCF), VikingAU, the WCF annotation server | The client and its annotation layer (`WebAnnotation`), VikingAU |
+| `dev` | Servers, containers, the gRPC client and Jotunn, MonogameTestbed, `gRPC_Protos` | The gRPC client, VikingAU, the section correction builder, the gRPC annotation types |
 
-The branches split in 2026 and are never merged into each other. Each keeps its own copy of every shared library,
+The branches are never merged into each other. Each keeps its own copy of every shared library,
 with its own project files: the target frameworks in `Geometry.csproj` and `AnnotationInterfaces.csproj`, for example,
 are not the same on the two branches. So the same file name can hold different code, and a test that passes on one
 branch says nothing about the other.
@@ -66,7 +67,7 @@ was adapted (for example WCF store calls rewritten for the gRPC stores).
 - **Different users on `dev`.** On `dev`, `VolumeModel` and `AnnotationInterfaces` are also built into server code
   (the section correction builder) and the gRPC types. A change there can need a server deploy as well as a client
   release ([From a commit to a running service](from-a-commit-to-a-running-service.md)).
-- **Fixes not yet ported.** The rule says "where practical", so some fixes wait. Until they are ported, a tool on the
+- **Fixes not yet ported.** The rule asks for the mirror "on a best-effort basis", so some fixes wait. Until they are ported, a tool on the
   other branch keeps the old behaviour.
 - **Fixes that need other code first.** A fix ports alone only when the code it changes exists on both branches.
   The flagging of sections registered through a failed `.stos` ported straight to `dev` (864e0d75f, "port of Net4.8

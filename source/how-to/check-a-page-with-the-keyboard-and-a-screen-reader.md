@@ -124,8 +124,8 @@ link.
 
 | Page | Tab stops before the page text | Skip link | Mermaid diagrams | Movies | Tables |
 |---|---|---|---|---|---|
-| [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md) | 51 | Works | 1, no title or description | 2, no name; one caption track not marked `default` (its captions are burned into the picture) | none |
-| [Architecture: containers](../explanation/architecture/containers.md) | 53 | Works | 3, no title or description; edge labels read before box names | none | 2, headings announced |
+| [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md) | 51 | Works | 1, with `accTitle` and `accDescr` | 2, each with an `aria-label`; one caption track not marked `default` (its captions are burned into the picture) | none |
+| [Architecture: containers](../explanation/architecture/containers.md) | 53 | Works | 3, each with `accTitle` and `accDescr`; without them, edge labels are read before box names | none | 2, headings announced |
 | [Ports and remote access](../reference/ports-and-remote-access.md) | 43 | Works | none | none | 6, headings announced |
 
 On all three pages, the search box in the left menu has no focus outline in either colour scheme: only its text cursor

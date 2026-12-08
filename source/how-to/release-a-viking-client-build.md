@@ -140,6 +140,7 @@ previous full package.
 | `Error: Failed to sign Setup.exe (exit code <n>)` | As above, at the installer step. | As above. |
 | `Warning: Failed to download previous release (exit code <n>)` | No earlier full package locally or on the feed. | Not an error: this release has no delta package. |
 | `Error: Version format '<v>' is not SemVer compliant` | `-Version` or `ApplicationVersion` is not `X.Y.Z`. | Fix the version in `Viking.csproj`, or pass `-Version X.Y.Z`. |
+| `Error: version <v> is already deployed to <feed>. Raise ApplicationVersion in Viking.csproj (or pass -Version).` | The pack folder already holds this version and the feed serves it. | Raise the patch number ("Before either release", step 3) and pack again. |
 | `Error: Releases directory not found at <path>` | `DeployVelopack.ps1` ran before `PublishVelopack.ps1`, or without `-TestChannel` after a Test pack. | Run the publish first; use the same `-TestChannel` setting for both. |
 | `Error: Required files not found:` | `RELEASES` or the installer is missing from the pack folder. | Run `PublishVelopack.ps1` again and read its errors. |
 | `Error: ServerPath parameter is required when using Copy deployment method` | No `-ServerPath`. | Pass the feed folder. |

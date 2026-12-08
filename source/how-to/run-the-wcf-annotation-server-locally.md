@@ -32,15 +32,13 @@ change end to end, still deploy it to the Debug folder as on
 
 The live servers keep their own `web.config`; deploys copy only the binaries
 ([How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md)). The `web.config` in the
-repository is not that file, and IIS refuses it:
+repository is not that file, and on a development machine it fails in two places:
 
-- `<configSections>` comes after `<runtime>`; .NET requires it to be the first element.
-- `<serviceAuthenticationManager type=...>`: WCF calls that attribute `serviceAuthenticationManagerType`.
 - The service certificate is looked up by the subject `codepharm.net` in the local machine store, which a
   development machine does not have.
 - The connection string `ConnectomeEntities` names a lab SQL Server with Windows sign-in.
 
-Step 4 makes a local copy with those four things changed. Never commit that copy: it holds the local `sa` password.
+Step 4 makes a local copy with those two things changed. Never commit that copy: it holds the local `sa` password.
 
 ## Before you start
 
@@ -100,11 +98,6 @@ In the same PowerShell 7 window:
 ```powershell
 $pw = (Select-String '^MSSQL_SA_PASSWORD=(.+)$' D:\Docker\Builds\AnnotationSql\.env).Matches[0].Groups[1].Value
 [xml]$w = Get-Content "$out\web.config" -Raw
-$cs = $w.configuration.SelectSingleNode('configSections')
-$w.configuration.RemoveChild($cs) | Out-Null
-$w.configuration.PrependChild($cs) | Out-Null
-foreach ($n in $w.SelectNodes('//serviceAuthenticationManager')) {
-    $n.SetAttribute('serviceAuthenticationManagerType', $n.GetAttribute('type')); $n.RemoveAttribute('type') }
 foreach ($n in $w.SelectNodes('//serviceCertificate')) { $n.SetAttribute('findValue', 'localhost') }
 ($w.configuration.connectionStrings.add | Where-Object name -eq 'ConnectomeEntities').connectionString =
     "metadata=res://*/;provider=System.Data.SqlClient;provider connection string=`"data source=localhost,1433;initial catalog=AnnotationTest;user id=sa;password=$pw;multipleactiveresultsets=True;Command Timeout=300`""
@@ -171,8 +164,8 @@ Not set up today; nobody has done it. What stands in the way, from the code:
   So Viking needs a volume whose Identity record or VolumeXML names `https://localhost:44300/Annotate.svc`.
 - **Sign-in.** The server accepts access tokens issued by `https://identity.codepharm.net:5001/` for the audience
   `Viking.Annotation.API`, and reads the caller's roles from scopes named `<VolumeName>.<Role>`. `VolumeName` comes
-  from the `VolumeName` (or `DatabaseName`) app setting, which the repository's `web.config` does not set, so it is
-  `Unknown` and no token carries a role for it.
+  from the `VolumeName` app setting (`RC1Test` in the repository's `web.config`), so the token must carry roles for
+  the volume that setting names.
 
 Until both are solved, test calls on the Debug folder after a deploy, as on
 [Debug the IIS services](debug-the-iis-services.md).
@@ -181,8 +174,6 @@ Until both are solved, test calls on the Debug folder after a deploy, as on
 
 | Message | Cause | Fix |
 |---|---|---|
-| `HTTP Error 500.19` with `Only one <configSections> element allowed. It must be the first child element of the root <configuration> element` | The repository's `web.config` used as is. | Step 4. |
-| `Parser Error Message: Unrecognized attribute 'type'.` on `serviceAuthenticationManager` | Same. | Step 4. |
 | `Native assembly not found: ...\SqlServerTypes\x64\msvcr120.dll` | `SqlServerTypes` is only under `bin`. | The second `Copy-Item` of step 3, then restart IIS Express. |
 | `Cannot find the X.509 certificate using the following search criteria` | No certificate with that subject in the local machine store. | Step 4 sets `localhost`; check `Get-ChildItem Cert:\LocalMachine\My` lists `CN=localhost`. |
 | Nothing listens on 44300 | IIS Express did not start, or another site holds the port. | Read the IIS Express window; pick another port from 44301 to 44399 in step 5. |

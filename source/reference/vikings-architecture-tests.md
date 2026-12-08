@@ -5,6 +5,7 @@ sources:
   - Viking:ArchitectureTests/ProjectReferenceRulesTests.cs
   - Viking:ArchitectureTests/ProjectGraph.cs
   - Viking:gRPC.sln
+  - Viking:Everything.sln
   - Viking:Documentation/source/decisions/0006-every-project-reference-resolves.md
   - Viking:Documentation/source/decisions/0007-production-projects-never-reference-test-projects.md
   - Viking:.cursor/skills/viking-server-improve-loop/core/architecture.md
@@ -26,7 +27,7 @@ annotation, but it lets code that should be in one place drift into two copies.
 | What | Where |
 |---|---|
 | Project | `ArchitectureTests/Viking.ArchitectureTests.csproj` (MSTest, `net10.0`) |
-| Solution | `gRPC.sln` only; not in `Everything.sln`, `Clients/Viking.sln` or `Servers/GrpcAnnotationService.sln` |
+| Solution | `gRPC.sln` and `Everything.sln`; not in `Clients/Viking.sln` or `Servers/GrpcAnnotationService.sln` |
 | Branch | `dev` only; `Net4.8` has no architecture tests |
 | Reads | every `.csproj` under the folder that holds `gRPC.sln`, at test time, so it needs the source tree |
 
@@ -120,10 +121,10 @@ decision record:
 A new rule is added only when it holds on the current graph. Give it a one-line `// Reason:` comment in its test, as
 the existing rules have.
 
-## Not covered yet
+## Not covered
 
-The tests read project files only. Rules about namespaces inside the built assemblies (NetArchTest) are planned but
-not written, so a type that reaches across layers through a reference the rules allow is not caught.
+The tests read project files only. Nothing checks namespaces inside the built assemblies, so a type that reaches
+across layers through a reference the rules allow is not caught.
 
 ## Related pages
 

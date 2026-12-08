@@ -6,7 +6,7 @@ sources:
   - nornir:.github/workflows/unit-tests.yml (Verify package versions step, daf47e7), docs.yml, pyre-windows-release.yml (triggers; none builds a Docker image)
   - nornir:docs/development/release.rst (checklist: no git tag, fast-forward master in the umbrella and submodules), .cursor/skills/nornir-commit-push/SKILL.md (Release mode, 744ab4e)
   - nornir:nornir-docker/docker-build.ps1, NornirDockerBuild.ps1 (catalogue order, <name>-<VERSION> tags, revision label, up-to-date skip)
-  - nornir:nornir-docker/docker-push.ps1 (default set, immutable versioned tags, CheckFresh only on prod and cupy)
+  - nornir:nornir-docker/docker-push.ps1 (default set, immutable versioned tags, VERSION and revision label check on every nornir image, 8ff6d50)
   - nornir:nornir-docker/docker-pull.ps1 (-PreferVersioned)
   - nornir:nornir-docker/compose.cursor-dev.yaml (cursor-dev build: NORNIR_RELEASE 0.0.0-dev, SOURCE_REVISION unknown)
   - nornir:.cursor/skills/docker-publish-ghcr/SKILL.md, nornir-bump-version/SKILL.md, nornir-docker-images-ci/SKILL.md
@@ -37,8 +37,7 @@ No CI workflow builds or pushes a Docker image. You build and push them by hand.
 | Nothing (checks only: package versions against `release/package-versions.yaml`, then the tests) | `unit-tests.yml` | Every push to `dev` or `master` |
 
 Two version ids exist: the root `VERSION` file names the release and the image tags; each package's `pyproject.toml`
-holds that package's own version (Pyre's installer uses Pyre's). A Nornir release gets no git tag (the newest `v*`
-tag, `v1.7.6`, is from before that rule); the `Release <VERSION>` commit and the image tags record it. **Don't push a
+holds that package's own version (Pyre's installer uses Pyre's). A Nornir release gets no git tag; the `Release <VERSION>` commit and the image tags record it. **Don't push a
 `v<VERSION>` tag:** a `v*` or `pyre-*` tag starts `pyre-windows-release.yml`, the separate Pyre installer release.
 
 ## Cut a release
@@ -132,10 +131,9 @@ version, or `install-monorepo-editables.sh` changes.
 4. Others refresh with `.\nornir-docker\docker-pull.ps1 -Images dev-cursor-base`, then restart their shell.
 
 `docker compose -f nornir-docker/compose.cursor-dev.yaml build cursor-dev` (and a Dev Containers rebuild) also builds
-`nornir:dev-cursor-base`, but labels it version `0.0.0-dev` and revision `unknown`. That is fine for your own machine.
-Don't push such an image: `docker-push.ps1` checks labels only on `prod` and `cupy`, and would publish it under
-`dev-cursor-base-<VERSION>`. Its default set (no `-Images`) includes `dev-cursor-base`, so always name the images you
-push.
+`nornir:dev-cursor-base`, but labels it version `0.0.0-dev` and revision `unknown`. That is fine for your own machine;
+`docker-push.ps1` refuses to push it. Its default set (no `-Images`) includes the developer images, so always name the
+images you push.
 
 Check what you are about to push:
 
@@ -150,6 +148,7 @@ docker image inspect nornir:dev-cursor-base --format '{{json .Config.Labels}}'
 | Message | Cause | Fix |
 |---|---|---|
 | `Not pushing anything: versioned tags are immutable` | `VERSION` was not bumped since the last push. | Step 2, then build again. |
+| `Not pushing anything: these images are not labelled with this checkout's VERSION (<VERSION>) and a known revision` | The image was built by compose (revision `unknown`) or for another `VERSION`. | Build it with `docker-build.ps1` in the clone and push from there. |
 | `Not pushing anything: these images were not built from this checkout (failed or partial build?)` | `prod` or `cupy` is left over from an older build, or you pushed from another checkout than you built in. | Build again in the clone (step 4) and push from the same clone. |
 | `[nornir:<name>] up to date (sources, Dockerfile and build-args unchanged); skipping build.` | Nothing recorded has changed since the last build in this folder. | Expected. `-Force` builds anyway. |
 | `Unknown image 'prod,cupy'` | `pwsh -File` passed the list as one string. | Run from a PowerShell prompt, or `pwsh -Command "& .\nornir-docker\docker-build.ps1 -Images prod,cupy"`. |

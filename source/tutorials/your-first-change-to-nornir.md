@@ -145,9 +145,8 @@ pointer to record.
 ### Why git runs on Windows
 
 Your clone has Windows line endings on disk, and git on Windows (`core.autocrlf=true`) knows that. The shell's start
-script sets the same `core.autocrlf=true` when it mounts a Windows checkout, but an older `nornir-docker` does not:
-then `git status` in the shell lists hundreds of files as modified although nothing changed, and `git add` would
-commit Windows line endings. Git LFS files (the Pyre installer under `docs/_static/downloads/`) show as modified in
+script sets the same `core.autocrlf=true` when it mounts a Windows checkout; if it can't, it prints a warning, and
+`git status` in the shell then lists hundreds of files as modified although nothing changed. Git LFS files (the Pyre installer under `docs/_static/downloads/`) show as modified in
 the shell either way, because the image has no `git-lfs`. Run git from Windows. If you must use git in the shell,
 [Get commits out of a Nornir dev container](../how-to/get-commits-out-of-a-nornir-dev-container.md) says how; the
 full rule is Nornir's

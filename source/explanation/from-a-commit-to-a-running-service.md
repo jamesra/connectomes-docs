@@ -48,8 +48,8 @@ report which step is still to do.
 | Viking reference pages (Viking `Documentation/source/`) | This site, under [Viking reference](../reference/viking/index.md) | Pulled at the site's next build (within about 3 hours): `client/` from `Net4.8`, `server/` from `dev`. | `scripts/pull_reference.py` in connectomes-docs |
 | Nornir docs (nornir `docs/`) | nornir.github.io | The Documentation workflow publishes only from `master` (or `main`). A push to `dev` builds nothing there; the page appears when `dev` is merged to `master`. | Nornir's [publishing documentation](https://github.com/jamesra/nornir/blob/dev/docs/development/publishing_documentation.rst) |
 
-The galleries run from the Sam2Trainer checkout on the dev box, not from a stack yet
-([Containers](architecture/containers.md) lists where each one runs today).
+The galleries run from the Sam2Trainer checkout on the dev box, not from a stack
+([Containers](architecture/containers.md) lists where each one runs).
 
 ## What runs by itself on a push
 
@@ -84,7 +84,7 @@ Images built by `stack.ps1` or `docker-build.ps1` carry the commit they were bui
 docker inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' <container>
 ```
 
-An empty answer means the image was built some other way (an older deploy), and its commit is unknown. Compare a
+An empty answer means the image was built some other way, and its commit is unknown. Compare a
 commit with what you pushed with `git log --oneline <commit>..origin/<branch>`. For the IIS services, the person who
 deployed records the commit (step 6 of [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md)).
 For the Viking client, the pack takes its version from `ApplicationVersion` in

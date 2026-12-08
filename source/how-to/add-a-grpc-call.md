@@ -19,6 +19,7 @@ sources:
   - Viking:gRPC_Tests/gRPCAnnotationServiceTests.csproj
   - Viking:Documentation/source/developerdocs/grpc/annotate-structures.rst
   - Viking:.cursor/rules/grpc-protos-folder.mdc
+  - Viking-Net4.8:.gitmodules
 ---
 
 # Add a gRPC call end to end
@@ -41,8 +42,8 @@ and the commit order across repositories. This page is the worked path for one a
 | Reference | `Documentation/source/developerdocs/grpc/annotate-*.rst` |
 
 Viking {term}`Net4.8` needs no change for an annotation RPC: the WCF client it ships does not use the annotation
-protos. Its copies of the servers and protos (`Servers/GrpcAnnotationService`, `gRPCAnnotationServiceTypes/Protos`)
-are stale; Viking `dev` and gRPC_Protos are the source.
+protos, and it holds no gRPC annotation server or annotation types project (its `gRPC_Protos` submodule serves the
+segmentation, section-correction and geometry types). Viking `dev` and gRPC_Protos are the source.
 
 ## 1. Add the RPC to the proto
 

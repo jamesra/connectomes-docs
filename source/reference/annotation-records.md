@@ -95,8 +95,8 @@ One RC1 record, location 6735 of cell 180 (shapes shortened):
 | 3 | Polyline with a width |
 | 4 | Polygon (outline) |
 | 5 | Open curve: a smoothed line with a width (synapse 844) |
-| 6 | Closed curve: a smoothed outline |
-| 7 | Closed curve ring: a smoothed ring with a width (RC1 has none) |
+| 6 | Closed curve (`CURVEPOLYGON` in `LocationType`): a smoothed outline |
+| 7 | Closed curve ring (`CLOSEDCURVE` in `LocationType`): a smoothed ring with a width (RC1 has none) |
 
 Type 2 (ellipse) is defined but not used.
 

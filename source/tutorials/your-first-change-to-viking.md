@@ -113,7 +113,7 @@ Annotators read `VikingChangelog.md` in Viking under **Help > Change Log**. A ch
 change, gets a bullet in the same commit.
 
 1. Open `VikingChangelog.md` at the repository root.
-2. Find the newest `##` heading (the first one after the comment at the top; it ends in "not yet released").
+2. Find the newest `##` heading (the first one after the comment at the top; it names the version being built).
 3. Add this line as the first bullet under it:
 
    % check: skip a changelog line, not a command

@@ -44,7 +44,7 @@ Host ports are the defaults; the variable in brackets changes it.
 | web host | 5011/tcp | `viking-annotation` gRPC (`GRPC_ANNOTATION_HTTPS_PORT`) | all | Proxy only |
 | web host | 1433/tcp | `viking-annotation` test SQL (`ANNOTATION_SQL_HOST_PORT`) | all | Local tests only; profile `local-sql` |
 | web host | 41443/tcp | `viking-corrections` gRPC (`SECTION_CORRECTION_HTTPS_PORT`) | all | Proxy only |
-| web host | 8442/tcp | SAM2 gallery router (Sam2Trainer, `GALLERY_ROUTER_HTTPS_PUBLISH`). Planned: no stack deploys a gallery to the web host yet; the galleries run on the dev box | all | Proxy only |
+| web host | 8442/tcp | SAM2 gallery router (Sam2Trainer, `GALLERY_ROUTER_HTTPS_PUBLISH`). No stack deploys a gallery to the web host; the galleries run on the dev box | all | Proxy only |
 | web host | none | `viking-docs` (TLS on 8450 inside the proxy's Docker network) | not published | Proxy, when `VIKING_UPSTREAM_LANDING=viking-docs:8450` |
 | compute host | 40443/tcp | `viking-segmentation` default model (`SEGMENTATION_HTTPS_PORT`) | all | Web host only |
 | compute host | 40444/tcp | `viking-segmentation` demo page (`SEGMENTATION_DEMO_PORT`) | 127.0.0.1 | Web host only, when the demo page is on |
