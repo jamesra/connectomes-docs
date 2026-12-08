@@ -175,7 +175,9 @@ look partly wrong. In section-pair questions A is the control section's assemble
 placed by the pair's current `.stos`.
 
 **Colour vision.** The **Colour-blind** checkbox in the page header switches every red/green and magenta/green pair to
-blue, orange and vermillion; the browser remembers it, and changing it reloads the page. The magenta-and-green overlay stays distinguishable for red-green colour blindness (it shows as
+blue, orange and vermillion; the browser remembers it, and changing it reloads the page. Colour names in the answer buttons and,
+for tile-overlap and layout-merge questions, in the prompt and its description follow the palette you chose; the
+role letters **A** and **B** never change. The magenta-and-green overlay stays distinguishable for red-green colour blindness (it shows as
 blue and yellow), and **Hold: hide B**, the opacity slider, flicker and **A on top** / **B on top** give a check that
 needs no colour. Cues that use colour also differ in another way:
 
