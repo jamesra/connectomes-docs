@@ -2593,72 +2593,72 @@
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\pen-draw-outline.yaml",
-          "sha256": "6c0aa9e46812e2e67488dad979cc37167cab57c670dc30c2678592e234e0c6e9"
+          "sha256": "5ab1c1398ac968d81c72752c1f71c4caac664cd89234f7ec63c3637df027ac14"
         },
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "0f2b7f4c"
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\f872c56c\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "f872c56c"
         }
       ],
-      "output_sha256": "19fb923b4b025f0ed6f43ccb88cae5a07c58ec78d1194bdb7e64a934c4c2cb17",
+      "output_sha256": "05316b18a5e83d7dea5442e1de1757c52e74425b7739639dacc5ede8289d6b2b",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round neurite that has no annotation. When the pen lifts, a column of round buttons appears on the right, one per favourite structure type plus New structure and Cancel; the Cell button is then highlighted and the new outline is previewed. Nothing is saved. (VP9 WebM)",
-      "release_tag": "media-2026-12-06r"
+      "alt": "Movie with captions: RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round neurite that has no annotation. When the pen lifts, round buttons appear on the right in two columns: one per favourite structure type, New structure, Replace boundary (the loop touches a neighbour's outline) and Cancel; the Cell button is then highlighted and the new outline is previewed. Nothing is saved. (VP9 WebM)",
+      "release_tag": "media-2026-12-09u"
     },
     "viking-clips/pen-draw-outline.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\pen-draw-outline.yaml",
-          "sha256": "6c0aa9e46812e2e67488dad979cc37167cab57c670dc30c2678592e234e0c6e9"
+          "sha256": "5ab1c1398ac968d81c72752c1f71c4caac664cd89234f7ec63c3637df027ac14"
         },
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "0f2b7f4c"
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\f872c56c\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "f872c56c"
         }
       ],
-      "output_sha256": "9206d3981b6ba3b8b9276930c9bd9ea52a3a6e48d98b73e772c14717b245f4a5",
+      "output_sha256": "7c36803c0ab55584220fa92f234ce0058c34efb26823e22df4a5099091906229",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "Movie with captions: RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round neurite that has no annotation. When the pen lifts, a column of round buttons appears on the right, one per favourite structure type plus New structure and Cancel; the Cell button is then highlighted and the new outline is previewed. Nothing is saved. (H.264 MP4)",
-      "release_tag": "media-2026-12-06r"
+      "alt": "Movie with captions: RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round neurite that has no annotation. When the pen lifts, round buttons appear on the right in two columns: one per favourite structure type, New structure, Replace boundary (the loop touches a neighbour's outline) and Cancel; the Cell button is then highlighted and the new outline is previewed. Nothing is saved. (H.264 MP4)",
+      "release_tag": "media-2026-12-09u"
     },
     "viking-clips/pen-draw-outline-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\pen-draw-outline.yaml",
-          "sha256": "6c0aa9e46812e2e67488dad979cc37167cab57c670dc30c2678592e234e0c6e9"
+          "sha256": "5ab1c1398ac968d81c72752c1f71c4caac664cd89234f7ec63c3637df027ac14"
         },
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "0f2b7f4c"
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\f872c56c\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "f872c56c"
         }
       ],
-      "output_sha256": "90b700baf7355c2b668e0423b630bf6470d219d3de77cacce171bfa217aabcf2",
+      "output_sha256": "007bbcb2859d34f47b41cbf9552766267db7419dfb820470ecec81103e36ee97",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round neurite that has no annotation. When the pen lifts, a column of round buttons appears on the right, one per favourite structure type plus New structure and Cancel; the Cell button is then highlighted and the new outline is previewed. Nothing is saved. Last frame of the clip.",
-      "release_tag": "media-2026-12-06r"
+      "alt": "RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round neurite that has no annotation. When the pen lifts, round buttons appear on the right in two columns: one per favourite structure type, New structure, Replace boundary (the loop touches a neighbour's outline) and Cancel; the Cell button is then highlighted and the new outline is previewed. Nothing is saved. Last frame of the clip.",
+      "release_tag": "media-2026-12-09u"
     },
     "viking-clips/pen-draw-outline.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\pen-draw-outline.yaml",
-          "sha256": "6c0aa9e46812e2e67488dad979cc37167cab57c670dc30c2678592e234e0c6e9"
+          "sha256": "5ab1c1398ac968d81c72752c1f71c4caac664cd89234f7ec63c3637df027ac14"
         },
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\0f2b7f4c\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "0f2b7f4c"
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\f872c56c\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "f872c56c"
         }
       ],
       "output_sha256": "6a29f621f4989e6a9b14526e61d3ee86982f11e8d62d95a1e6ed019ccbb0b5d6",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "alt": "RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round neurite that has no annotation. When the pen lifts, a column of round buttons appears on the right, one per favourite structure type plus New structure and Cancel; the Cell button is then highlighted and the new outline is previewed. Nothing is saved. Captions in WebVTT.",
-      "release_tag": "media-2026-12-06r"
+      "alt": "RC1 section 181 with its annotations shown. An orange pen stroke is drawn as a loop along the membrane of a round neurite that has no annotation. When the pen lifts, round buttons appear on the right in two columns: one per favourite structure type, New structure, Replace boundary (the loop touches a neighbour's outline) and Cancel; the Cell button is then highlighted and the new outline is previewed. Nothing is saved. Captions in WebVTT.",
+      "release_tag": "media-2026-12-09u"
     },
     "viking-clips/resegment.webm": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -2790,15 +2790,15 @@
           "sha256": "6f6727be1583afa88d982ba327f12eb7de356581109f337aff2422f883fd74ee"
         },
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\80cb7275\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "80cb7275"
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e648bde6\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "e648bde6"
         }
       ],
-      "output_sha256": "042fb62ef5083e9992c596e4283ec3e6ec3a0cb57798b081c81554dbb958916b",
+      "output_sha256": "7731387d537b229bcfc808fb4573fed721544e89179c3f22bb8ca67e16a85c04",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: RC1 section 179, the outline of cell C 185663. For this demo a straight pen stroke is drawn across the left end of the cell and kept with Replace boundary, so the outline's left edge cuts across the cytoplasm. Then a second stroke follows the cell's membrane around the left end; Replace boundary is chosen and the outline again runs along the membrane. Nothing is saved. (VP9 WebM)",
-      "release_tag": "media-2026-12-06x"
+      "release_tag": "media-2026-12-09v"
     },
     "viking-clips/pen-replace-boundary.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -2808,15 +2808,15 @@
           "sha256": "6f6727be1583afa88d982ba327f12eb7de356581109f337aff2422f883fd74ee"
         },
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\80cb7275\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "80cb7275"
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e648bde6\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "e648bde6"
         }
       ],
-      "output_sha256": "d060cccfecbf090bcb736cf2ce5d0d1f326336715300fad61a05e53b6125de10",
+      "output_sha256": "3e0fd755bfa7dcd97d0f931ba5b3191297e5aa84593e6883ecb58133c6fb5493",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "Movie with captions: RC1 section 179, the outline of cell C 185663. For this demo a straight pen stroke is drawn across the left end of the cell and kept with Replace boundary, so the outline's left edge cuts across the cytoplasm. Then a second stroke follows the cell's membrane around the left end; Replace boundary is chosen and the outline again runs along the membrane. Nothing is saved. (H.264 MP4)",
-      "release_tag": "media-2026-12-06x"
+      "release_tag": "media-2026-12-09v"
     },
     "viking-clips/pen-replace-boundary-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -2826,15 +2826,15 @@
           "sha256": "6f6727be1583afa88d982ba327f12eb7de356581109f337aff2422f883fd74ee"
         },
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\80cb7275\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "80cb7275"
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e648bde6\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "e648bde6"
         }
       ],
-      "output_sha256": "eab6444704744c574e270f797d23b7b39c7d272e43cf246d7abcc7eddeecf9fb",
+      "output_sha256": "7a27c99a634599e79ad7054a1106a15e9296306572241c21f7c043fb7c901639",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "RC1 section 179, the outline of cell C 185663. For this demo a straight pen stroke is drawn across the left end of the cell and kept with Replace boundary, so the outline's left edge cuts across the cytoplasm. Then a second stroke follows the cell's membrane around the left end; Replace boundary is chosen and the outline again runs along the membrane. Nothing is saved. Last frame of the clip.",
-      "release_tag": "media-2026-12-06x"
+      "release_tag": "media-2026-12-09v"
     },
     "viking-clips/pen-replace-boundary.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -2844,15 +2844,15 @@
           "sha256": "6f6727be1583afa88d982ba327f12eb7de356581109f337aff2422f883fd74ee"
         },
         {
-          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\80cb7275\\Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "80cb7275"
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e648bde6\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "e648bde6"
         }
       ],
       "output_sha256": "66d3fc9ddc34beda363097eef29818831e39ae73edcb6631236ebebefdb8fa9a",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "alt": "RC1 section 179, the outline of cell C 185663. For this demo a straight pen stroke is drawn across the left end of the cell and kept with Replace boundary, so the outline's left edge cuts across the cytoplasm. Then a second stroke follows the cell's membrane around the left end; Replace boundary is chosen and the outline again runs along the membrane. Nothing is saved. Captions in WebVTT.",
-      "release_tag": "media-2026-12-06x"
+      "release_tag": "media-2026-12-09v"
     },
     "nornir-pipeline/prune.png": {
       "script": "media/scripts/nornir_prune_pyramid_figures.py",
