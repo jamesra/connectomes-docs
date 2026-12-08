@@ -62,7 +62,7 @@ case where the loop traps a process.
 1. Zoom to full resolution and hold **Space** to hide the annotations while you look
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
 2. Step one section at a time (**+**, **-**) from where the tendril first shows to a few sections past where the
-   small profile leaves the ring. Never **Shift+Plus** here: the ring may be closed on one or two sections only.
+   small profile leaves the ring. Never **Shift+=** here: the ring may be closed on one or two sections only.
 3. On each section note: is the ring closed or open, where is the dark contact, and where is the small profile.
 4. Follow the small profile out of the ring both ways until it reaches a swelling or a larger process you can name.
 
@@ -142,7 +142,7 @@ the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 4. **The small circle is hidden under the terminal's outline:** point at the outline and press **Del**. It hides for
    a while; nothing is deleted. **Insert** over the spot brings it back early.
 
-After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+Plus** makes one link across all ten sections; step one section at a time here.
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+=** makes one link across all ten sections; step one section at a time here.
 
 ## Troubleshooting
 

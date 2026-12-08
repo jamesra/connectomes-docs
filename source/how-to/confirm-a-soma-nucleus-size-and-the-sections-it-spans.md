@@ -73,7 +73,7 @@ All four must hold. One that fails is a reason to step through the sections agai
    either flattened, cut by the end of the volume, or not a soma.
 3. If the soma is still wide on the volume's first or last section, it goes on beyond it: the end section cuts it
    ([Estimate how much of a cell lies outside the volume](estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md)).
-4. Check there is one location on every section between the first and the last. **Shift+Plus** jumps ten sections,
+4. Check there is one location on every section between the first and the last. **Shift+=** jumps ten sections,
    and **Enter** after it places one location linked straight across the ten, with nothing on the nine between: soma
    height and volume then miss those sections. Step one section at a time through a soma.
 
@@ -139,7 +139,7 @@ Analyses then leave the cell out of size statistics and use it for the connectio
 | --- | --- | --- |
 | A wide profile with no nucleus on any section | A varicosity, terminal or tangential process | Step further both ways; a soma's nucleus shows somewhere in it. Trace it as a process. |
 | The soma appears on only a few sections | A process running along the section, or a soma cut by an end section | Step past both ends; check whether the volume ends there (step 3). |
-| The soma's height jumps by ten sections with no shapes between | **Enter** after **Shift+Plus** linked across ten sections | Place the missing locations one section at a time and link them. |
+| The soma's height jumps by ten sections with no shapes between | **Enter** after **Shift+=** linked across ten sections | Place the missing locations one section at a time and link them. |
 | The nucleus sits inside the cell's circle, but a membrane crosses between them | The circle reaches into a neighbour | Redraw the soma as an outline on its own membrane ([Draw outlines](draw-outlines-pen-and-segmentation.md)). |
 | **F2** seems to do nothing | The mouse was not on one of the cell's locations, or the tag was already set and was removed | Put the mouse on a location of the cell and press **F2** again; check the tags in the properties window. |
 | A cell has no soma location, and nobody wrote why | Unfinished, or the soma is outside the volume | Follow its branches ("When the soma is outside the volume", step 1), then write the reason in the notes. |

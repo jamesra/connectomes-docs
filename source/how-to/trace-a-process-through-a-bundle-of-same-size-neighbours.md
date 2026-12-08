@@ -41,7 +41,7 @@ The method is the same for both. Which way a bundle runs relative to the section
 
 ## 2. Step through one section at a time
 
-1. Zoom to full resolution (**PgUp**) and step one section (**+** or **-**). Never **Shift+Plus** inside a bundle:
+1. Zoom to full resolution (**PgUp**) and step one section (**+** or **-**). Never **Shift+=** inside a bundle:
    **Enter** after it makes one link across all ten sections, past every place the trace could have changed process.
 2. Find your last location's arrow circle: Viking draws the location from the adjacent section as a circle with an
    arrow, in the cell's colour, at half its size by default (**Adjacent Section Radius**,
@@ -111,7 +111,7 @@ After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../refere
 | --- | --- | --- |
 | The arrow circle sits across two profiles | The previous location was placed on the membrane, or the registration shifts slightly between the sections | Choose by neighbours and landmarks (step 2); if the whole view shifts, [check the registration](check-a-registration-with-the-mesh-views.md). |
 | Your process moves further than its neighbours between two sections | The trace changed process on this or the previous section | Go back to the last section where the neighbours matched; check the next one with step 3. |
-| A long link line crosses the bundle | **Enter** after **Shift+Plus**, or after tracing another branch | Delete the link and trace each section (step 5). |
+| A long link line crosses the bundle | **Enter** after **Shift+=**, or after tracing another branch | Delete the link and trace each section (step 5). |
 | Your trace and another cell's mark the same profile | One of the two traces changed process | Find the section where they meet and follow both back to decide which is right ([Find two cells traced through one profile](find-two-cells-traced-through-one-profile.md)). |
 | **Enter** places nothing | You jumped (**F12**, **Ctrl+G**), or the last location is on this section | Drag from the arrow circle, or press **Backspace**. |
 

@@ -33,8 +33,8 @@ Install the Viking client on a Windows PC, so you can view and trace a {term}`vo
    [Connect to a volume and log in](connect-to-a-volume.md), or, without an account, with
    [Your first Viking session](../tutorials/first-viking-session.md).
 
-The first time each version starts, a **What's new in Viking** window (its title ends with the version number) lists
-that version's changes over the main window. Close it to go on; **Help → Change Log** shows it again.
+The first time each version starts, a **Viking Change Log: what's new in** *version* window lists
+that version's changes over the main window. Close it to go on; **Help → Change Log** shows it again, titled **Viking Change Log**.
 
 Viking checks for a new version each time it starts, before the login window (a small **Checking for Updates**
 window). When there is one, an **Update Available** dialog asks whether to install it now; **Yes** downloads it,

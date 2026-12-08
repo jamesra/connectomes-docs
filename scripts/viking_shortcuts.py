@@ -33,7 +33,7 @@ FKEYS = [f"F{n}" for n in range(1, 13)]
 KEY_ORDER = LETTERS + DIGITS + ["Plus", "Minus", "NumStar"] + FKEYS + [
     "Arrows", "Backspace", "Delete", "End", "Enter", "Escape", "Home", "Insert", "PageDown", "PageUp", "Space", "Tab",
     "Other"]
-KEY_LABELS = {**{f"D{d}": str(d) for d in range(10)}, "Plus": "Plus", "Minus": "Minus", "NumStar": "Num*",
+KEY_LABELS = {**{f"D{d}": str(d) for d in range(10)}, "Plus": "=", "Minus": "Minus", "NumStar": "Num*",
               "Arrows": "Arrows", "Delete": "Del", "Escape": "Esc", "Insert": "Ins", "PageDown": "PgDn",
               "PageUp": "PgUp"}
 #: Modifier combinations a free key is looked for under. Alt is left out: Alt+letter opens the window's menus.
@@ -303,8 +303,8 @@ def generate(root: Path, branch: str = "Net4.8") -> str:
         "# Keyboard shortcuts",
         "",
         "Every key the Viking client binds by default, so you can see what a key does and which keys are free for a new",
-        "hotkey. This page is generated from the client code when the site is built. The number pad's **+** and **-**",
-        "do the same as **Plus** and **Minus**.",
+        "hotkey. This page is generated from the client code when the site is built. **=** is the main keyboard's =/+ key,",
+        "unshifted (a typed **+** is Shift+=, which steps ten). The number pad's **+** and **-** do the same as **=** and **Minus**.",
         "",
         "- **Always**: works whatever command is running.",
         "- **Hotkey**: an annotation hotkey from the default `UserSettings.xml`; works while no command runs. A volume",

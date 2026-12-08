@@ -68,7 +68,7 @@ about 2.5 times full resolution.
 ```
 ````
 
-1. Press **Ctrl+Shift+Plus** to brighten, one step at a time; **Ctrl+Shift+Minus** darkens. The right-hand image is
+1. Press **Ctrl+Shift+=** to brighten, one step at a time; **Ctrl+Shift+Minus** darkens. The right-hand image is
    two steps brighter.
 2. Look at the grey parts: the rim of a vesicle or pit, the coat of a coated pit, a thin membrane against the
    cytoplasm. Brightening turns the cytoplasm paler, so grey edges stand out. A part that is already black (the core
@@ -87,7 +87,7 @@ Contrast...** instead; both are in
 :target: ../_static/figures/small-structure/adjacent-sections.jpg
 ```
 
-1. Keep the pointer on the profile and press **Plus** to step up one section, **Minus** to step down. The view
+1. Keep the pointer on the profile and press **=** to step up one section, **Minus** to step down. The view
    stays on the same place in the volume.
 2. Step two or three sections each way, and back. Watch the profile appear, grow, shrink and disappear.
 3. Hold **Space** on each section: Viking draws the annotations of the adjacent sections with the section's own,
@@ -121,8 +121,8 @@ When a neighbour is damaged or missing, judge from the next good one
 |---|---|---|
 | The profile moves off the pointer when you step sections | Sections are registered to each other only as well as the volume's transform; a small offset is normal | Follow the profile with the pointer; if the whole view jumps, see [Check a registration with the mesh views](check-a-registration-with-the-mesh-views.md) |
 | The image is soft when zoomed in | You are past full resolution, or the full-resolution tiles are still loading | Wait a moment; zoom out until the image is sharp, then judge from the shape |
-| **Ctrl+Shift+Plus** changes nothing | The section's image is not quantized, or a molecular channel is on screen | [Change channels and contrast while tracing](change-channels-and-contrast-while-tracing.md) |
-| **Plus** jumps two sections | The volume has no section with the number between | Normal; see step 3 |
+| **Ctrl+Shift+=** changes nothing | The section's image is not quantized, or a molecular channel is on screen | [Change channels and contrast while tracing](change-channels-and-contrast-while-tracing.md) |
+| **=** jumps two sections | The volume has no section with the number between | Normal; see step 3 |
 
 ## How these images were made
 

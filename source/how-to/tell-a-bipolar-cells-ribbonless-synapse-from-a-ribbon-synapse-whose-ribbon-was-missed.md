@@ -59,7 +59,7 @@ lines.
 1. Zoom to full resolution and hold **Space** to hide the annotations while you look
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
 2. Step one section at a time (**+**, **-**) from two sections before the density first shows to two after it ends.
-   Never **Shift+Plus** here: the ribbon may be on one section only.
+   Never **Shift+=** here: the ribbon may be on one section only.
 3. On each section note: the density (yes or no), a ribbon at the same membrane, and a ribbon cut flat or floating
    near the membrane ([Tell a ribbon synapse from a ribbon cut obliquely across sections](tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.md)).
 4. Note any damaged or missing section in the run
@@ -153,7 +153,7 @@ the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 4. **A half hidden under a cell's outline:** point at the outline and press **Del**. It hides for a while; nothing is
    deleted. **Insert** over the spot brings it back early.
 
-After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+Plus** makes one link across all ten sections; step one section at a time while you place
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+=** makes one link across all ten sections; step one section at a time while you place
 halves.
 
 ## Troubleshooting

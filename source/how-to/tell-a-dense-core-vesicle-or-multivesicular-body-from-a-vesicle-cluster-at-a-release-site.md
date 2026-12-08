@@ -55,7 +55,7 @@ vesicle cluster at a conventional synapse; yellow ticks at the same place on eve
 1. Zoom past your tracing zoom, hold **Space** to hide the annotations, and change the contrast if the membranes are
    faint ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
 2. Step one section at a time (**+**, **-**) two or three sections each way past where the group shows. Never
-   **Shift+Plus** here: a dense-core vesicle may show on one section only.
+   **Shift+=** here: a dense-core vesicle may show on one section only.
 3. On each section note: is there a membrane round the group, does the group touch the cell's membrane, is there a
    density on the other cell, and are any vesicles dark-cored.
 

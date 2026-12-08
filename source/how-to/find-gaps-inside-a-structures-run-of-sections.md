@@ -48,7 +48,7 @@ Two kinds of structure are not traced on every section on purpose:
 - **Boundary markers** ({term}`boundary marker`) are points placed on chosen sections to mark a layer border. Put
   their type numbers in `skip_types` (RC1's are 224 and 235; [Boundary markers](../explanation/boundary-markers.md)
   says how to find your volume's).
-- **Cells with a location only every ten sections** (placed while stepping with **Shift+Plus**, which moves ten
+- **Cells with a location only every ten sections** (placed while stepping with **Shift+=**, which moves ten
   sections) show as long gaps. They are unfinished, not damaged: trace them, or ask whoever placed them.
 
 Note: in older circle-traced cells you will also meet Hopscotch, circles stepping back and forth between two
@@ -256,7 +256,7 @@ Run the script again. A filled gap is gone; a gap across a section you added to 
 | --- | --- | --- |
 | Hundreds of gaps on one section | The section is damaged, or nobody has traced on it yet | Look at it once (step 2); if it is unusable, add it to `damaged`. |
 | Many `one section between circles` lines on one cell | The cell was traced on alternating sections with circles | Not an error; fill them when the cell is redrawn with outlines. |
-| Long gaps every ten sections on one cell | The cell was placed while stepping ten sections at a time (**Shift+Plus**) | Trace it, or ask whoever placed it. |
+| Long gaps every ten sections on one cell | The cell was placed while stepping ten sections at a time (**Shift+=**) | Trace it, or ask whoever placed it. |
 | A boundary marker type fills the list | Its type number is not in `skip_types` | Add it. |
 | A gap you filled is still listed | The change did not save, or the script read the volume first | Run it again; if it stays, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |
 | The script stops with `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name in `odata` | Open the `odata` URL with `/StructureTypes?$top=1` in a browser and read the error. |

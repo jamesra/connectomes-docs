@@ -91,7 +91,7 @@ sections](trace-a-synapse-that-spans-several-sections.md)); don't start one on a
 :target: ../_static/figures/synapse-or-artifact/fold-sections.jpg
 ```
 
-Section 205, with its neighbours 204 and 207 (RC1 has no section 206, so **Plus** steps from 205 to 207). Where
+Section 205, with its neighbours 204 and 207 (RC1 has no section 206, so **=** steps from 205 to 207). Where
 the section folded over on itself, the electron beam passes through two or more layers of tissue, so the band is
 darker than any membrane. It runs straight through several neurites, and on the neighbouring sections the same
 neurites are whole. Zoomed out, this fold runs for tens of micrometres; a larger fold on the same section crosses

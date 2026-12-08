@@ -59,7 +59,7 @@ cluster is not enough to call it an endosome: look for the cues in the table on 
 1. Zoom past your tracing zoom, hold **Space** to hide the annotations, and brighten the section one or two steps if
    the edges are faint: a coat is grey, and grey edges stand out on a paler background
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
-2. Step one section at a time (**+**, **-**) two or three sections each way. Never **Shift+Plus** here: a coated
+2. Step one section at a time (**+**, **-**) two or three sections each way. Never **Shift+=** here: a coated
    vesicle may show on one section only.
 3. On each section note: how many profiles, their size against the vesicles around them, whether one has a coat,
    whether it opens to the membrane, and whether there is a density on the other cell.
@@ -111,7 +111,7 @@ the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 3. **A small circle hidden under a larger annotation:** point at the larger one and press **Del**. It hides for a
    while; nothing is deleted. **Insert** over the spot brings it back early.
 
-After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+Plus** makes one link across all ten sections; step one section at a time here.
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+=** makes one link across all ten sections; step one section at a time here.
 
 ## Troubleshooting
 

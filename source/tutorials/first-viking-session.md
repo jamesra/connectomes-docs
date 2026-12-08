@@ -55,7 +55,7 @@ annotate, so nothing you do in this tutorial changes the data.
 5. On **Select Segmentation Service**, click **None**. You don't need segmentation to look at cells.
 
 A small window shows the section transforms downloading, then the main window opens. On the first start of a new
-Viking version a **What's new in Viking** window opens over it; close it. You should see one whole
+Viking version a **Viking Change Log: what's new in** *version* window opens over it; close it. You should see one whole
 section, section 1, filled with round cell bodies. Section 1 is in colour: its colours come from small-molecule
 markers imaged on that section ({term}`CMP`). Most cell bodies carry a coloured disc with a label such as "C 180".
 

@@ -197,7 +197,7 @@ What the numbers are:
 ## 2. Look at each sign in Viking
 
 1. For a soma group or a calibre jump: press **F12**, enter the location number, and step one section at a time
-   (**+**, **-**) across the sections the line gives. Never **Shift+Plus** here.
+   (**+**, **-**) across the sections the line gives. Never **Shift+=** here.
 2. For two somata: look at each for a nucleus. Then follow the cell from one soma towards the other, one section at
    a time. Somewhere on the way the trace crosses from one cell to the other: a link whose two locations sit on
    different profiles, across a membrane, a gap junction or a synapse
@@ -241,7 +241,7 @@ Keys you need while you fix:
   does not link its neighbours to each other; link the locations on either side by hand.
 - **An annotation in the way:** point at it and press **Del**. It hides for a while; nothing is deleted. **Insert**
   over the spot brings it back early.
-- After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+Plus** makes one link across all ten sections.
+- After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+=** makes one link across all ten sections.
 
 ## RC1 example
 

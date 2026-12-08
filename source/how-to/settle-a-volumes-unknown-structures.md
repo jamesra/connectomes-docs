@@ -235,7 +235,7 @@ Take one cell at a time, so that you read its notes once.
    half and on both cells ([Label, tag and add notes](label-tag-and-note-a-structure.md)).
 2. In Viking, press **F12**, type the location number and press **Enter**. Viking centres on the half.
 3. Step through every section of the contact with **+** and **-**, one section at a time, and one section beyond each
-   end. Don't use **Shift+Plus** for this: it skips ten sections. Where the Unknown line hides the membrane, point at
+   end. Don't use **Shift+=** for this: it skips ten sections. Where the Unknown line hides the membrane, point at
    it and press **Del**: that hides it for a while and deletes nothing; **Insert** over the spot brings it back.
 4. Look for what tells the contact types apart: a vesicle cluster and a density across the cleft, a ribbon, the
    close, even apposition of a gap junction, the symmetric densities of an adherens junction

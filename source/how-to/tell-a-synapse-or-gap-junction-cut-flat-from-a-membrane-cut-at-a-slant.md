@@ -53,7 +53,7 @@ with a pinched rim (a gap junction), on the section or its neighbours. A patch w
 1. Zoom to full resolution and hold **Space** to hide the annotations while you look
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
 2. Step one section at a time (**+**, **-**) through every section where the patch shows, and two beyond each end.
-   Never **Shift+Plus** here: it jumps over the sections that decide the question.
+   Never **Shift+=** here: it jumps over the sections that decide the question.
 3. On each section note where the two cells' membranes are sharp, where they are grey, and on which side vesicles
    gather.
 4. Compare with the table above. Judge the contact from the sections where its rim is cut steeply; the flat sections

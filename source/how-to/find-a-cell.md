@@ -18,7 +18,8 @@ volume. Open the right volume first ([Connect to a volume](connect-to-a-volume.m
 ## Go to a structure
 
 1. Click once on the section near where you want to look. Viking goes to the structure's location nearest the last
-   place you clicked, counting the distance across sections too.
+   place you clicked, counting the distance across sections too. The **Enter Structure ID** box says so: "Goes to the
+   structure's location nearest the point you last clicked on this section."
 2. Press **F11**, or choose **Annotation → Goto Structure**. The **Enter Structure ID** box opens at the top right of
    the viewer.
 3. Type the structure number, for example `180`. **Go** and **OK** become available once Viking finds that number in

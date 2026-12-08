@@ -33,7 +33,7 @@ The opacity and hide time are listed with the other settings in
 
 ## Brighten or darken the image quickly
 
-1. Press **Ctrl+Shift+Plus** to brighten or **Ctrl+Shift+Minus** to darken. The **Plus** and **Minus** keys of the
+1. Press **Ctrl+Shift+=** to brighten or **Ctrl+Shift+Minus** to darken. The **+** and **-** keys of the
    number pad work too. Each press changes the brightness by about a fifth (a quarter of a doubling), from a quarter
    of the normal brightness to 16 times it.
 2. Press **Ctrl+Shift+0** to go back to normal.
@@ -65,7 +65,7 @@ Write what you saw in the cell's notes or tags, so the next annotator doesn't re
 
 | What you see | Cause | What to do |
 |---|---|---|
-| **Ctrl+Shift+Plus** changes nothing | The section's image is not quantized, or a CMP channel is on screen | Choose **Section → Channel → TEM.Quantized**; on volumes without quantized images, the keys have no effect |
+| **Ctrl+Shift+=** changes nothing | The section's image is not quantized, or a CMP channel is on screen | Choose **Section → Channel → TEM.Quantized**; on volumes without quantized images, the keys have no effect |
 | The image is too bright or dark after restarting Viking | A **Section → Contrast...** setting is saved for that section | Open **Section → Contrast...** and click **Auto** |
 | **Backspace** goes somewhere else | It returns to the location you placed last, not the one you looked at | Use **Ctrl+C** before you leave and **Ctrl+G** to come back ([Share a location](share-a-location.md)) |
 | Other contrast problems | | [View the molecular channels](view-molecular-channels.md#molecular-channels-troubleshooting) |

@@ -57,7 +57,7 @@ place nothing yet. One wrong link carries the rest of another cell into yours.
 
 1. Zoom to full resolution (**PgUp**).
 2. Hold **Space** to hide the annotations and see the membranes under them. Let go to bring them back.
-3. Brighten or darken the image (**Ctrl+Shift+Plus**, **Ctrl+Shift+Minus**; **Ctrl+Shift+0** resets) until the
+3. Brighten or darken the image (**Ctrl+Shift+=**, **Ctrl+Shift+Minus**; **Ctrl+Shift+0** resets) until the
    membranes stand out
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
 4. Look for the membrane between the two profiles on this section.
@@ -66,7 +66,7 @@ place nothing yet. One wrong link carries the rest of another cell into yours.
 
 1. Step back one section at a time (**-**), three to five sections, without placing anything. Count the profiles and
    note their width, course and contents.
-2. Step forward one section at a time (**+**) the same distance past the meeting section. Never **Shift+Plus** here:
+2. Step forward one section at a time (**+**) the same distance past the meeting section. Never **Shift+=** here:
    it jumps over the sections that decide the question.
 3. Find the section where the contact is cut most nearly straight across, so the membrane between the profiles is a
    sharp line. One such section is enough to see a membrane.

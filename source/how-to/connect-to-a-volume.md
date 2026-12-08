@@ -50,7 +50,7 @@ You need an account to annotate. Ask in the lab's Slack for one, or for a passwo
 5. On **Select Segmentation Service**, pick a service and click **Select**, or click **None** to work without
    segmentation. You can change it later with **Annotation → Select Segmentation Service…**.
 6. A small window shows the download of the volume's section {term}`transform`s, then the main window opens on one
-   whole section. On the first start of a new Viking version a **What's new in Viking** window opens over it; close it.
+   whole section. On the first start of a new Viking version a **Viking Change Log: what's new in <version>** window opens over it; close it.
 
 ### What you'll see
 

@@ -67,7 +67,7 @@ Three look-alikes:
 1. Zoom to full resolution and hold **Space** to hide the annotations while you look
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
 2. Step one section at a time (**+**, **-**) from one section before the density first shows to one after it ends.
-   Never **Shift+Plus** here: it jumps over the sections that decide the question.
+   Never **Shift+=** here: it jumps over the sections that decide the question.
 3. On each section note three things on the sending side: a vesicle cluster at the membrane, a flat sac under the
    membrane, or neither.
 4. If the contact lies flat on some sections, judge it from the sections where it is cut steeply
@@ -142,7 +142,7 @@ the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 3. **A half hidden under a cell's outline:** point at the outline and press **Del**. It hides for a while; nothing is
    deleted. **Insert** over the spot brings it back early.
 
-After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+Plus** makes one link across all ten sections; step one section at a time while you place
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+=** makes one link across all ten sections; step one section at a time while you place
 halves.
 
 ## Troubleshooting

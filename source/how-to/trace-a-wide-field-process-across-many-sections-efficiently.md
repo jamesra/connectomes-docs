@@ -30,7 +30,7 @@ The steps are general; how a volume divides and labels work belongs to the volum
 
 1. **Claim the cell** and read its notes
    ([Pick a cell to trace and hand it on](pick-a-cell-and-hand-it-on.md)).
-2. **See where it goes, without editing.** From the soma, step ten sections at a time (**Shift+Plus**,
+2. **See where it goes, without editing.** From the soma, step ten sections at a time (**Shift+=**,
    **Shift+Minus**) and zoom out (**PgDn**) to see roughly where each primary process heads. Come back to where you
    started before you place anything (step 1 below explains why).
 3. **Decide whether one person can do it.** A cell with several long primary processes is quicker split between
@@ -43,9 +43,9 @@ Viking links each new location to the one you placed last. Using that well is mo
 
 1. On the next section, put the mouse on the process and press **Enter** (or **F3**). Step on with **+** or **-**,
    and repeat ([Trace a cell and its connections](trace-a-cell-and-its-connections.md)).
-2. Step **one section at a time** while you place locations. After **Shift+Plus**, **Enter** links across all ten
+2. Step **one section at a time** while you place locations. After **Shift+=**, **Enter** links across all ten
    sections at once: one long link that passes any branch, synapse or neighbour on the sections between. Look ahead
-   with **Shift+Plus**, then come back and trace each section.
+   with **Shift+=**, then come back and trace each section.
 3. Where the process runs along the section, draw one outline round the whole long profile on each section, linked
    section to section ([Trace a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)). On a
    stratified wide-field process this is most of the work.
@@ -134,7 +134,7 @@ Speed mistakes on long processes show as links that skip sections and traces tha
 | What you see | Cause | What to do |
 | --- | --- | --- |
 | **Enter** places nothing | You jumped (**F11**, **F12**, **Ctrl+G**, a menu), or the location you placed last is on this section | Drag from the arrow of the location to continue from, or press **Backspace**. |
-| A long link line crosses the view | **Enter** after **Shift+Plus**, or after tracing another branch | Delete the link and place the location again (step 6). |
+| A long link line crosses the view | **Enter** after **Shift+=**, or after tracing another branch | Delete the link and place the location again (step 6). |
 | **Backspace** goes somewhere unexpected | In a new session it goes to your newest location on the server | Go by location number (**F12**). |
 | The process is lost between two sections | A damaged section, or the process runs along the section | Check the neighbouring sections; outline the long profile on each section (step 1). |
 | Another annotator's new locations don't show where you are | Viking shows them on the section you view and those next to it, after a delay | [Work alongside other annotators](work-alongside-other-annotators.md). |

@@ -199,7 +199,7 @@ The list says where to look. The tissue decides. Take one cell at a time, so tha
    position, or words such as "possible merge".
 2. In Viking, press **F12**, type the location number and press **Enter**. Viking centres on it.
 3. Step through the sections around it with **+** and **-**, one section at a time, at least two sections beyond
-   each section in `links to`. Don't use **Shift+Plus** for this: it skips ten sections.
+   each section in `links to`. Don't use **Shift+=** for this: it skips ten sections.
 4. Follow the membrane and the contents from section to section
    ([Tell a crossing or touching process from a branch](tell-a-crossing-or-touching-process-from-a-branch.md),
    [Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)). Where an annotation
@@ -230,7 +230,7 @@ label under the structure loses its `Questionable` line. If your volume binds an
 - A wrong link: right double-click the link's line, **Delete Link**.
 - A wrong location: right double-click it, **Delete**. Delete removes the location, its tag and its links, and does
   not relink its neighbours: link the locations on either side yourself, section to section. Don't press **Enter**
-  after **Shift+Plus** to do it: that makes one link across ten sections.
+  after **Shift+=** to do it: that makes one link across ten sections.
 - If the location was right but a link was wrong, clear the tag after the fix.
 
 **Split.** At the first wrong link, split the cell

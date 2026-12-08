@@ -278,7 +278,7 @@ and `lies on` use positions on one section, which are not affected.
 
 1. In Viking, press **F12**, type the island's location number and press **Enter**. Viking centres on it.
 2. Step with **+** and **-**, one section at a time, to the nearest location the script named and one section
-   beyond. Don't use **Shift+Plus**: it skips ten sections.
+   beyond. Don't use **Shift+=**: it skips ten sections.
 3. Follow the membrane and the contents
    ([Tell a crossing or touching process from a branch](tell-a-crossing-or-touching-process-from-a-branch.md)).
    Where another annotation hides the profile, point at it and press **Del**: that hides it for a while and deletes
@@ -306,7 +306,7 @@ adjacent section. If the cell's location is more than one section away, trace ac
 side, and link the last new location to the island; for a damaged section between, use **Reference Above** or
 **Reference Below** as in
 [Link the pieces a merge left apart](link-the-pieces-a-merge-left-apart.md), "Make each link in Viking". Don't press
-**Enter** after **Shift+Plus** to bridge the gap: that makes one link across ten sections.
+**Enter** after **Shift+=** to bridge the gap: that makes one link across ten sections.
 
 When the island is the middle of a stretch (both the section above and the section below have the cell), link it on
 both sides.

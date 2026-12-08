@@ -42,7 +42,7 @@ Look for a profile of another cell inside a loop the branches make; if there is 
 ## 2. Make sure both sides are the same cell
 
 1. Step one section at a time (**+**, **-**) from the contact along each branch, and follow it to where it joins the
-   cell: a {term}`branch point` or the soma. Never **Shift+Plus** here.
+   cell: a {term}`branch point` or the soma. Never **Shift+=** here.
 2. **Both branches reach the cell through membrane you can follow:** sister branches. Go on to step 3.
 3. **One branch reaches another soma or another traced cell:** two cells. Trace it as a gap junction between cells
    ([Trace a gap-junction partner from start to finish](trace-a-gap-junction-partner-from-start-to-finish.md)).
@@ -135,7 +135,7 @@ For RC1, where Gap Junction is type 28:
 4. **A half hidden under the cell's outline:** point at the outline and press **Del**. It hides for a while; nothing
    is deleted. **Insert** over the spot brings it back early.
 
-After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+Plus** makes one link across all ten sections; step one section at a time here.
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+=** makes one link across all ten sections; step one section at a time here.
 
 ## Troubleshooting
 

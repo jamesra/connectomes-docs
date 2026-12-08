@@ -249,7 +249,7 @@ pattern to check, not as a decided merge.
 The script finds candidates; the tissue decides.
 
 1. Press **F12**, type the fragment's location from the **nearest pair** line, and press **Enter**.
-2. Step one section at a time with **+** and **-** (not **Shift+Plus**, which skips ten) from the fragment into the
+2. Step one section at a time with **+** and **-** (not **Shift+=**, which skips ten) from the fragment into the
    cell and two or three sections beyond.
 3. On each section, check that the two profiles are one process: same membrane, same contents, no second profile
    alongside ([Tell a crossing or touching process from a branch](tell-a-crossing-or-touching-process-from-a-branch.md)).
@@ -291,7 +291,7 @@ the cell **Needs Work** (**F9**) and ask a reviewer
 1. **Link the two parts** at the **nearest pair** (or, after step 4, the fragment's location next to the cell's
    end), on neighbouring sections
    ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Link locations"). Not with **Enter**
-   after **Shift+Plus**: that makes one link across ten sections.
+   after **Shift+=**: that makes one link across ten sections.
 2. **Count the pieces.** The review script's `pieces` line must read 1
    ([Review a finished cell](review-a-finished-cell.md)). For several cells:
    [Link the pieces a merge left apart](link-the-pieces-a-merge-left-apart.md).

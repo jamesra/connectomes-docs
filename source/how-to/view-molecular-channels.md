@@ -107,7 +107,7 @@ control.
 5. Click **Close**.
 
 The setting is kept for that section and channel, on this computer only, in `CrushContrast.xml` ([Your own files](../reference/vikings-local-files.md#your-own-files)).
-While the window is open it follows you to the next section. **Ctrl+Shift+Plus** and **Ctrl+Shift+Minus** brighten
+While the window is open it follows you to the next section. **Ctrl+Shift+=** and **Ctrl+Shift+Minus** brighten
 and darken in steps; **Ctrl+Shift+0** undoes those steps.
 
 ## Look at one channel on its own

@@ -64,7 +64,7 @@ surface only. Tissue continues: a vesicle or a glycogen-rich profile shows again
 
 ## 2. Step through the adjacent sections
 
-1. Press **+** and **-** one section at a time, two sections each way. Never **Shift+Plus** here: a vesicle may show
+1. Press **+** and **-** one section at a time, two sections each way. Never **Shift+=** here: a vesicle may show
    on one or two sections only.
 2. On each section, look at the same place in the same process:
 

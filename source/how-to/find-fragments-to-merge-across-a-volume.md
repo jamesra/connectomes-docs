@@ -279,7 +279,7 @@ Open `fragment-pairs.csv` in a spreadsheet and go down the ranks. For each pair:
    change, and the shared partners that would make the merge fail. This list doesn't.
 3. **Look in Viking.** Press **F12**, type the fragment's location from `fragment_location` and press **Enter**.
    Step one section at a time with **+** and **-** across the sections of the line and two or three beyond. Don't
-   use **Shift+Plus** here: it skips ten sections. Where an annotation hides the profile, point at it and press
+   use **Shift+=** here: it skips ten sections. Where an annotation hides the profile, point at it and press
    **Del** to hide it for a while (nothing is deleted; **Insert** brings it back).
 4. **Decide**, and write it in the `outcome` column:
 
@@ -297,7 +297,7 @@ Open `fragment-pairs.csv` in a spreadsheet and go down the ranks. For each pair:
    checked.
 
 After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. When you link the two
-parts after a merge, don't press **Enter** after **Shift+Plus**: that makes one link across ten sections.
+parts after a merge, don't press **Enter** after **Shift+=**: that makes one link across ten sections.
 
 Merging needs Review rights on the volume. Without them, do steps 1 to 5, write the request in the cell's notes,
 and hand the list of `merge` rows to a reviewer.

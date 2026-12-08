@@ -59,7 +59,7 @@ dendrites in general: {ref}`Tell an axon from a dendrite on a section <axon-dend
 1. Zoom to full resolution and hold **Space** to hide the annotations while you look
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
 2. Step one section at a time (**+**, **-**) along the process for as many sections as it takes to pass several
-   contacts. Never **Shift+Plus** while you read: it jumps over the sections where a vesicle cloud shows.
+   contacts. Never **Shift+=** while you read: it jumps over the sections where a vesicle cloud shows.
 3. At each contact decide which side holds the vesicles or the ribbon
    ([Tell a conventional synapse from an oblique membrane cut or a fold](tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md)).
    A vesicle cluster seen from above on a flat-cut contact counts too
@@ -144,7 +144,7 @@ stale at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 4. **A small half hidden under the dendrite's outline:** point at the outline and press **Del**. It hides for a
    while; nothing is deleted. **Insert** over the spot brings it back early.
 
-After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+Plus** makes one link across all ten sections; step one section at a time while you
+After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+=** makes one link across all ten sections; step one section at a time while you
 place locations.
 
 ## Troubleshooting
@@ -155,6 +155,6 @@ place locations.
 | An amacrine cell has a long smooth process with inputs only, leading down to the GCL | A ganglion cell dendrite joined at a crossing | Follow it to its soma (step 3); split if it leads to another cell. |
 | A process has inputs only for many sections, then a vesicle cloud | An amacrine process that releases farther out | Keep it on the amacrine cell (step 1, item 5). |
 | Two processes touch for many sections with no synapse | Neighbours that only touch | Don't link them; keep each on its own cell. |
-| A long link line crosses the view | **Enter** after **Shift+Plus** | Delete the link and place the locations one section at a time. |
+| A long link line crosses the view | **Enter** after **Shift+=** | Delete the link and place the locations one section at a time. |
 | **Enter** after **F12** adds nothing | The jump cleared the location Viking continues from | Place or drag a location first, or press **Backspace**. |
 | The cell is in pieces after you deleted a location | Delete does not relink the neighbours | Link the locations on either side by hand (step 5). |

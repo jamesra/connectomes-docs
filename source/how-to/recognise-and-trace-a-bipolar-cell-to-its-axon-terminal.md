@@ -109,7 +109,7 @@ From the volume's type notes, or from whoever leads its annotation, find out:
 ## 3. Follow the axon down
 
 1. Find the axon where it leaves the soma's inner end, towards the IPL.
-2. Step one section at a time (**+** or **-**), one location on each. Not **Shift+Plus**: **Enter** after it makes
+2. Step one section at a time (**+** or **-**), one location on each. Not **Shift+=**: **Enter** after it makes
    one link across ten sections.
 3. Keep your axon among same-size neighbours by its position and by landmarks
    ([Trace a process through a bundle of same-size neighbours](trace-a-process-through-a-bundle-of-same-size-neighbours.md)).
@@ -197,6 +197,6 @@ After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../refere
 | The axon reaches the IPL as two profiles | A branch, or another axon running beside it | [Tell a crossing or touching process from a branch](tell-a-crossing-or-touching-process-from-a-branch.md). |
 | A postsynaptic half on the bipolar terminal has the tag `Bipolar` | **Ctrl+R** preset it, or a ribbon's partner half was put on the wrong cell | Check which side has the ribbon; check the tags against your volume's convention (step 5). |
 | An exported network shows the bipolar cell and an amacrine cell joined by one link only, where the tissue shows a reciprocal pair | The synapse back was not marked | Mark it with its own halves and link (step 6). |
-| A long link line crosses the IPL | **Enter** after **Shift+Plus**, or after tracing another branch | Delete the link and place one location on each section (step 3). |
+| A long link line crosses the IPL | **Enter** after **Shift+=**, or after tracing another branch | Delete the link and place one location on each section (step 3). |
 | **Enter** after **F12** adds nothing | The jump cleared the location Viking continues from | Place or drag a location first, or press **Backspace**. |
 | The cell is in pieces after you deleted a location | Delete does not relink the neighbours | Link the locations on either side by hand (step 8). |

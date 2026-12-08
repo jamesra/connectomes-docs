@@ -114,7 +114,7 @@ Write the choice in the cell's notes when you start it, so the next person knows
 ## 3. Follow the stalk across the layers
 
 1. Find where the stalk leaves the soma towards the IPL (and, if the volume holds the outer retina, towards the OPL).
-2. Step one section at a time, one location on each. Not **Shift+Plus**: **Enter** after it makes one link across
+2. Step one section at a time, one location on each. Not **Shift+=**: **Enter** after it makes one link across
    ten sections.
 3. **Stalk only:** centre each circle on the stalk and size it to the trunk, not the sheets. It marks where the stalk
    is, not its extent.
@@ -178,6 +178,6 @@ After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../refere
 | A checkerboard over every neuron in the Müller cell's sheets | The outline was drawn round the region, not along the glial membrane | Cut holes (step 3) or **Give overlap to** the neurons ([Trace a cell wrapped by glia](trace-a-cell-wrapped-by-glia.md)). |
 | Two Müller cells end in one endfoot | The traces crossed at the inner surface where the endfeet touch | Find the membrane between the endfeet (step 4) and split. |
 | A network export lists a Müller cell as a synaptic partner | Glial membrane was drawn as a postsynaptic half | Replace it with the volume's type for glia beside a synapse ([Mark contacts that carry no signal](mark-contacts-that-carry-no-signal.md)). |
-| A long link line crosses the IPL | **Enter** after **Shift+Plus** | Delete the link and place one location on each section (step 3). |
+| A long link line crosses the IPL | **Enter** after **Shift+=** | Delete the link and place one location on each section (step 3). |
 | **Enter** after **F12** adds nothing | The jump cleared the location Viking continues from | Place or drag a location first, or press **Backspace**. |
 | The cell is in pieces after you deleted a location | Delete does not relink the neighbours | Link the locations on either side by hand (step 6). |

@@ -120,7 +120,7 @@ or more means the link joins halves at two different places. `nan` means the hal
 For each line:
 
 1. Press **F12**, enter the location number, and step one section at a time (**+**, **-**) across the sections the
-   line gives, and two or three past them. Never **Shift+Plus** here.
+   line gives, and two or three past them. Never **Shift+=** here.
 2. Look inside the loop the two branches make. A profile of another cell inside it, continuing out of the ring:
    a keyhole. Check it as in
    [Recognise a keyhole and trace the process through it](recognise-a-keyhole-and-trace-the-process-through-it.md)
@@ -163,7 +163,7 @@ Keys you need while you fix:
   does not link its neighbours to each other; link the locations on either side by hand.
 - **A half hidden under the cell's outline:** point at the outline and press **Del**. It hides for a while; nothing
   is deleted. **Insert** over the spot brings it back early.
-- After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+Plus** makes one link across all ten sections.
+- After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+=** makes one link across all ten sections.
 
 ## RC1 example
 

@@ -144,7 +144,7 @@ How to read each pair of lines:
 For each pair of lines:
 
 1. Press **F12**, enter the location number, and step one section at a time (**+**, **-**) across the sections the
-   line gives, and two or three past them. Never **Shift+Plus** here: you would skip the sections that decide it.
+   line gives, and two or three past them. Never **Shift+=** here: you would skip the sections that decide it.
 2. Find the cleft between the two halves. Check that the presynaptic half has vesicles behind it (and a ribbon, for
    a ribbon synapse) and the postsynaptic half a density, on more than one section
    ([Tell a conventional synapse from an oblique membrane cut or a fold](tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md)).
@@ -202,7 +202,7 @@ tracer or your lab lead
   does not link its neighbours to each other; link the locations on either side by hand.
 - **A half hidden under the cell's outline:** point at the outline and press **Del**. It hides for a while; nothing
   is deleted. **Insert** over the spot brings it back early.
-- After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+Plus** makes one link across all ten sections.
+- After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../reference/viking/client/shortcuts.md#where-enter-and-f3-continue-from) says what **Enter**, **F3**, a click on empty tissue and **Backspace** do. **Enter** after **Shift+=** makes one link across all ten sections.
 
 ## RC1 example
 

@@ -41,7 +41,7 @@ This site shows the `Net4.8` file as the [change log](viking/client/changelog.md
 
 - `Viking.csproj` copies the file beside `Viking.exe`, so every install carries it.
 - **Help > Change Log** shows it at any time.
-- The first time each version starts, Viking shows it under the title "What's new in Viking *version*". Each version
+- The first time each version starts, Viking shows it under the title "Viking Change Log: what's new in *version*" (**Help > Change Log** titles it "Viking Change Log"). Each version
   writes its own `ChangelogShown` marker in the user's local application data folder, so going back to an older
   version does not show it again. If the marker cannot be written, the changelog is not shown at start.
 
