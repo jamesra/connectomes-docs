@@ -40,7 +40,7 @@ recorded edit, up to 50, in this Viking session.
 | Pen and control-point edits of an outline or line, and retracing its boundary | Creating or deleting a location |
 | Moving an outline | Creating or deleting a location link or structure link |
 | Moving or resizing a circle | **Flip Direction**, **Bidirectional** |
-| Converting a location's shape (circle to outline and back) | Creating or deleting a structure |
+| Converting a location's shape with a pen loop (**Convert <ID> to polygon**); other shape changes have no undo step ([Convert a location's shape](convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md)) | Creating or deleting a structure |
 | Cutting a hole in an outline | **Change Parent...**, split, merge |
 | **Terminal** and **Off Edge** marks | Labels, tags, notes, confidence, verified |
 | **Give overlap to** | |

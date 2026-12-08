@@ -103,6 +103,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Analyse a cell's network (tutorial) | [Analyse a cell's network](../tutorials/analyze-a-cell-network.md) | new |
 | Pen Mode and segmentation | [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md) | new |
 | Edit an outline's points, holes and position with the mouse | [Reshape an outline with the mouse](../how-to/reshape-an-outline-with-the-mouse-points-holes-and-moving-it.md) | new |
+| Convert a location's shape (circle, outline, line) | [Convert a location's shape](../how-to/convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md) | new |
 | Trace a cell, link synapses and gap junctions, fix mistakes | [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md) | new |
 | Build and test from source | [Build and test the tools from source](../how-to/build-and-test-from-source.md) | new |
 | Cross-repository changes | [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md) | new |

@@ -40,6 +40,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   tab, favourites (F6), the parent, then the shape.
 - [Reshape an outline with the mouse](../how-to/reshape-an-outline-with-the-mouse-points-holes-and-moving-it.md):
   move, add and remove points, cut or remove a hole, and move the whole outline, without redrawing it.
+- [Convert a location's shape](../how-to/convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md): circle,
+  outline or line; what each command keeps (links, tags, position, size) and when to use it.
 - [Mark organelles and markers](../how-to/mark-organelles-and-markers.md): multivesicular bodies, Golgi,
   mitochondria, cilia and varicosity markers.
 - [Judge a small structure](../how-to/judge-a-small-structure-zoom-contrast-and-adjacent-sections.md): zoom,

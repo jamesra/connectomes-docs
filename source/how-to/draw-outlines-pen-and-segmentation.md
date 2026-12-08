@@ -282,8 +282,9 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 
 ## Outlines of different cells
 
-On one section, an area should belong to one cell only. Viking clips segmentation proposals against the outlines and
-circles of other cells already saved on that section; existing annotations win. It keeps an overlap only where clipping would cut
+On one section, an area should belong to one cell only. Viking clips auto-segmentation proposals against the outlines and
+circles of other cells already saved on that section; existing annotations win. A paintbrush result
+(**Segment to Polygon...**, **Resegment...**) is not clipped: check its edge against neighbours. It keeps an overlap only where clipping would cut
 off a foreground point you placed inside the cell (blue, marked **+**; background points are red, marked **-**).
 
 Outlines you draw or change yourself are clipped the same way when they are saved: a new pen outline, **Replace
