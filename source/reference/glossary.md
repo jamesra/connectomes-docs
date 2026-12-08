@@ -105,6 +105,11 @@ SerialEM
   The microscope-control program (University of Colorado) that captures each section as many overlapping tiles
   without an operator. It writes the stage position of every tile to an `.idoc` file, which Nornir imports.
 
+idoc
+.idoc
+  The text file {term}`SerialEM` writes for a section: one block per tile with its image file and stage position.
+  `ImportIDoc` reads it. See [Build a volume](../how-to/build-a-volume.md).
+
 ssTEM
 serial-section TEM
   Serial-section transmission electron microscopy: TEM images of consecutive sections, stacked into a volume. This is
@@ -122,8 +127,7 @@ tile
   measure where they meet. Viking's {term}`tileset` also uses "tile" for a fixed-size, non-overlapping display image;
   that is a different thing.
 
-  Also called: piece or frame (SerialEM, IMOD montages); patch (TrakEM2). In CATMAID, Neuroglancer and webKnossos a
-  "tile" or "chunk" is a non-overlapping storage image, like a tileset tile.
+  Also called: piece or frame (SerialEM, IMOD); patch (TrakEM2).
 ```
 
 ## Building a volume (Nornir)
@@ -153,8 +157,7 @@ blob filter
   neighbourhood varies more or less than the image's median. Blob regions survive heavy downsampling, so slice-to-slice
   brute-force alignment uses them. `CreateBlobFilter` builds it.
 
-  Also called: texture or variance map. Not the same as blob detection (Laplacian of Gaussian) in general image
-  analysis.
+  Also called: texture or variance map.
 
 brute-force registration
   The first, coarse step of registering a section to its neighbour: Nornir tries every rotation and shift of one
@@ -188,16 +191,16 @@ mapped section
 
 crushed
 Quantized
+CrushK
   How Nornir's import stores tiles deeper than 8 bits: each pixel becomes an 8-bit code, its count divided by a
-  step of a few times the section's measured detector noise, kept in the `Quantized` {term}`filter`. A step is small
+  step of a few times the section's measured detector noise, kept in the `Quantized` {term}`filter`. `-CrushK` sets
+  the step in noise sigmas (default 2.5). A step is small
   next to the contrast of a membrane or a vesicle, so tracing loses nothing visible. See
   [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md).
 
 damaged section
-  A section that is torn, folded, holed, warped, stained or partly without image in places. Damage comes in
-  degrees: most damaged sections stay in the registration chain and are readable away from the damage; one with a
-  large hole or warp may be made a {term}`leaf section` (in Nornir, listed in its {term}`block`'s
-  `NonStosSectionNumbers`). Traces across damage may need more care. See
+  A section that is torn, folded, holed, warped, stained or partly without image. Most stay in the registration
+  chain; one with a large hole or warp may be made a {term}`leaf section`. See
   [Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md)
   and [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md).
 
@@ -228,8 +231,7 @@ filter
   pick their input by filter name (`-InputFilter`). A filter holds a {term}`tile pyramid`, an {term}`image set`, or
   both.
 
-  Also called: no direct peer word. Elsewhere "filter" means an image operation (a Gaussian filter), not its result;
-  the closest peer words are layer or image version.
+  Also called: layer or image version. Elsewhere "filter" means an image operation, not its result.
 
 FinalStosMap
   The {term}`StosMap` a build places the volume from: one control section for each section, forming a chain to the
@@ -402,6 +404,20 @@ transform
   (tile to section) and per section in a `.stos` file (section to section). They are stored in ITK text format.
 
   Also called: registration, warp, deformation field, transformation model.
+
+Translate
+  The first step of the `Mosaic` {term}`pipeline`: it measures the offset of each pair of overlapping tiles by
+  correlating the overlap, then moves all tiles together until the offsets agree as well as possible. It removes the
+  stage's position error but not tile distortion, which {term}`grid refine` handles. See
+  [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md).
+
+grid refine
+  The step after {term}`Translate` in `Mosaic`, and the step after brute force for a pair of sections
+  (`RefineSectionAlignment`): a {term}`grid` is laid over each tile or section and each grid point is moved
+  separately, so local distortion is corrected as well as position. See
+  [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md).
+
+  Also called: elastic or non-rigid refinement.
 
 Translate report
   The JSON file Translate writes per section (`Translated_Prune_TranslateReport.json`): the overlaps it could not
@@ -652,6 +668,17 @@ SAM2
 
   Also called: automatic segmentation, auto-segment.
 
+IoU
+intersection over union
+  How well a proposed mask matches the annotator's trace: the area they share divided by the area either covers, from 0
+  to 1. Higher is better. See [How automatic segmentation works](../explanation/automatic-segmentation.md).
+
+connectivity matrix
+  A table of cell classes against cell classes: each entry counts the linked {term}`synapses <synapse>` (or
+  {term}`gap junctions <gap junction>`) between the two. It counts only contacts joined to a partner by a
+  {term}`structure link`, so an empty entry means no linked contacts, not no connection. See
+  [Build a class-by-class connectivity matrix for RC1](../tutorials/build-a-connectivity-matrix.md).
+
 skeleton
   A cell's {term}`location`s joined by its {term}`location link`s: a tree of points, one or more per section, with no
   smoothing or resampling. Export it as an {term}`SWC` file with
@@ -717,6 +744,36 @@ stratified permutation test
   [Match cells on tracing extent before comparing rates between classes](../how-to/match-cells-on-tracing-extent-before-comparing-rates-between-classes.md).
 
   Also called: restricted or blocked permutation test.
+
+p value
+  The chance of a difference at least as large as the one measured if the groups were the same. A small p value says
+  chance is an unlikely explanation, not that the difference matters. A test run on many pairs at once needs a
+  {term}`false discovery rate` correction. See
+  [Compare two cell classes statistically](../how-to/compare-two-cell-classes-statistically.md).
+
+false discovery rate
+FDR
+q-value
+  The expected share of false positives among the results you call significant. When many pairs are tested at once,
+  the Benjamini-Hochberg procedure turns each {term}`p value` into a q-value: sort the m p values, multiply the i-th
+  smallest by m / i, and keep each no larger than any after it. A 5% FDR keeps the pairs with q below 0.05
+  (Benjamini and Hochberg 1995). See
+  [Test many class pairs at once](../how-to/test-many-class-pairs-at-once.md).
+
+regularity index
+  How evenly a class's somata are spaced: the mean of each soma's nearest-neighbour distance divided by its standard
+  deviation. Higher is more regular, but the value of random points depends on their number and on the region's
+  shape, so compare with random patterns, not a fixed threshold. Somata near the edge of the region are not used as
+  reference points, because a nearer neighbour may lie beyond the edge (Wässle and Riemann 1978). See
+  [Measure a class mosaic's regularity and density](../how-to/measure-a-class-mosaic-regularity-and-density.md).
+
+  Also called: conformity ratio.
+
+Cavalieri
+  Cavalieri's principle: the volume of any shape equals the sum of its cross-section areas times the section
+  thickness. For a soma, take the area of its circle or outline on each section, times the section thickness (70 nm
+  on RC1), and sum. See
+  [Measure soma volume and how much circles inflate it](../how-to/measure-soma-volume-and-how-much-circles-inflate-it.md).
 
 permutation test
   A test that shuffles the group labels (or one variable) over the cells many times and asks how often the shuffled
@@ -875,7 +932,7 @@ Untraceable
 
 Update Volume Positions
   The **Annotation > Update Volume Positions…** command. It recomputes the stored volume positions of the
-  annotations on the sections you list, after those sections were re-registered. It needs Review rights and moves no
+  annotations on the sections you list, after those sections were re-registered. It needs the Review or Admin role and moves no
   annotation. See [Update volume positions](../how-to/update-volume-positions.md).
 
 Varicosity Cap
@@ -1023,12 +1080,10 @@ default upstream
 
 dev box
   The Windows machine operators deploy from: it holds `Run/_host/targets.psd1` and runs `stack.ps1` against the other
-  hosts. Until they move to the Pitt hosts it also serves the working Identity, the gRPC annotation services,
-  section correction, segmentation, the galleries and SAM2 training from legacy Docker Desktop deploys. See
-  [Host layout](host-layout.md#dev-box) and
+  hosts. See [Host layout](host-layout.md#dev-box) and
   [Recover the dev box after a Docker Desktop or WSL restart](../how-to/recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md).
 
-  Also called: the workstation, the GPU workstation (older pages).
+  Also called: the workstation, the GPU workstation.
 
 DevTest Identity
   A small Identity server for tests (`Servers/IdentityServer/DevTest`, container `identity-devtest`) with one test
