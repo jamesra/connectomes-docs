@@ -71,6 +71,8 @@ not need to program.
   registration work (needs Review rights).
 - [Choose cells for a compartmental model](../how-to/choose-cells-for-a-compartmental-model.md): soma, one tree,
   sizes and synapses checked; ranked cells written as labelled SWC in µm.
+- [Open a cell's skeleton in a neuron simulator](../how-to/open-a-cells-skeleton-in-a-neuron-simulator.md): one cell
+  as a simulator-ready SWC in µm, checked with NeuroM, with a passive NEURON test.
 - [Export molecular (CMP) channel intensities per cell](../how-to/export-cmp-channel-intensities-per-cell.md):
   GABA, glycine, AGB and taurine inside each soma, as type evidence.
 
