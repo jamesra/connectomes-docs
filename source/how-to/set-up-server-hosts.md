@@ -1,7 +1,8 @@
 ---
 page-kind: how-to
 sources:
-  - connectomes-deploy:bootstrap-ubuntu.sh
+  - "connectomes-deploy:bootstrap-ubuntu.sh at 8813d9e (closing Done. steps: Sam2Trainer clone with submodules, the sed line, the second Initialize-DockerHost run)"
+  - "connectomes-deploy:stack.ps1 at 8813d9e (all stops at the first failure except status; a failed -Sync skips that host)"
   - "connectomes-deploy:Initialize-DockerHost.ps1 at a65315b (Set-ShellBlock markers; Next: lines with the full stack.ps1 path and the doctor FAIL note; Windows -SetUserEnv adds no PATH entry)"
   - connectomes-deploy:stack.ps1
   - connectomes-deploy:lib/StackLib.ps1
@@ -110,13 +111,16 @@ On each server, logged in as the account you will deploy as (it must be able to 
    secrets, the certificate and the source checkouts exist`; the output ends with `[FAIL]` lines for every empty setting, secret and the missing certificate, and
    `<n> problem(s).`: expected until sections 4 to 6 below.
 
-5. Compute host only: set the {term}`Sam2Trainer` checkout (no option for it) in `/srv/docker/Run/_host/host.env`:
+5. Compute host only: fill in the {term}`Sam2Trainer` checkout (`Initialize-DockerHost.ps1` has no option for it).
+   `bootstrap-ubuntu.sh` ends with the command, which sets the empty `SAM2TRAINER_REPO_ROOT_HOST=` line of
+   `/srv/docker/Run/_host/host.env`:
 
-   ```text
-   SAM2TRAINER_REPO_ROOT_HOST=/srv/src/Sam2Trainer
+   ```bash
+   sed -i 's|^SAM2TRAINER_REPO_ROOT_HOST=$|SAM2TRAINER_REPO_ROOT_HOST=/srv/src/Sam2Trainer|' /srv/docker/Run/_host/host.env
    ```
 
-   Then run item 4 again so it copies the `viking-segmentation` templates.
+   Then run item 4 again: its closing note says "and run the Initialize-DockerHost line again (it registers
+   viking-segmentation from that checkout)", and it copies the `viking-segmentation` templates.
 6. Open a new terminal (or log in again). The script's `-SetUserEnv` wrote the exports into `~/.profile` and
    the alias `stack` (for `pwsh -NoLogo -NoProfile -File /srv/docker/stack.ps1`) into `~/.bashrc`, each between
    `# >>> nornir docker host (Initialize-DockerHost.ps1) >>>` and `# <<< nornir docker host <<<`. Running item 4 again
@@ -250,6 +254,10 @@ so the build container joins its network:
 ```powershell
 stack.ps1 all up -Target compute
 ```
+
+`all up` runs one host's stacks in that order and stops at the first one that fails, because the later stacks need
+the earlier ones; fix it and run `all up` again. With `-Target all` and `-Sync`, hosts are independent: a host whose
+sync fails is skipped with a warning (exit 1) and the others go on.
 
 `viking-segmentation up` starts the default model. Add the others on the compute host with
 `stack viking-segmentation model <prefix> <file.pt>`

@@ -1,6 +1,7 @@
 ---
 page-kind: reference
 sources:
+  - "connectomes-deploy:stack.ps1 at 8813d9e (Invoke-OnTargets: a failed -Sync skips that host, sets exit 1, and the loop continues; the all-actions loop stops at the first failure unless the action is status; Test-StackHealth result is discarded)"
   - "connectomes-deploy:stack.ps1 at 86a22cc (down -Service; script stacks refuse -Service); earlier: (Get-LogsOptions: --tail, --timestamps, --since, --until, -f for compose and plain-container stacks; Show-ComposeRendered and Hide-ComposeSecrets: config -Render and env, SecretNamePattern, connection-string passwords; Show-StackSecrets: secrets list; Test-OperatorHost and the operator doctor; certs reissue (440f9f4); Save-StackConsoleLog before restart, rebuild, down and model (81be969); -Service help (eaf5d8f)); at 6e71d9b: Invoke-Doctor DNS loop over Get-CertificateHostnames (lib/StackLib.ps1) and the DOCKER-USER segmentation-port check"
   - "Read-only runs on the dev box, 2026-12-07: stack.ps1 nornir-dashboard env, stack.ps1 secrets list nornir-dashboard (names and states only)"
   - connectomes-deploy:lib/StackLib.ps1
@@ -33,8 +34,10 @@ stack.ps1 [<stack>|all|<tool>] [<action>] [-Target <name>|all] [-Sync] [-Images 
 - Options are `-Name value`. A compose stack's action other than `exec`, `model` and `deploy` refuses any other
   argument with `Unexpected arguments for '<stack> <action>': ... Nothing was run.` `-WhatIf` and `-Confirm` are
   refused with "stack.ps1 has no -WhatIf: nothing was run." before `-Sync` or any remote work.
-- `all` means the stacks in this host's `NORNIR_DOCKER_HOST_STACKS`, in that order (`down` runs in reverse). It stops
-  at the first failure, except for `status`. On an {term}`operator machine` (`NORNIR_DOCKER_HOST_STACKS=none`), `all` without
+- `all` means the stacks in this host's `NORNIR_DOCKER_HOST_STACKS`, in that order (`down` runs in reverse). The list
+  is in dependency order (`viking-proxy`, then `viking-certs`, then `viking-identity`, and so on), so a stack that
+  fails would leave the stacks after it without what they need: `all` stops at the first failure and prints
+  `WARNING: <stack> failed (exit <n>); stopping.` Only `all status` does not stop: it reports every stack. On an {term}`operator machine` (`NORNIR_DOCKER_HOST_STACKS=none`), `all` without
   `-Target` runs nothing.
 - On Ubuntu, after `Initialize-DockerHost.ps1 -SetUserEnv` and a new terminal, `stack` is an alias (in `~/.bashrc`) for
   `pwsh <root>/stack.ps1`.
@@ -146,7 +149,7 @@ it first ([Redact stack output before you share it](../how-to/find-where-a-stack
 | Option | Meaning |
 |---|---|
 | `-Target <name>`, `-Target a,b`, `-Target all` | Run the same arguments on each target over SSH (`pwsh <Root>/stack.ps1 ...`; arguments after `--` reach the remote command unchanged). The target uses its own layout and files; nothing from this machine's `Run/` is sent. `shell`, `exec` and `logs -Follow` get a TTY. `tunnel` and `certs push` run here instead. |
-| `-Sync` | With `-Target`: for each checkout in the target's `Repos`, stop unless the local branch is pushed (HEAD equals its upstream) and warn about uncommitted changes; then `git pull --ff-only` and `git submodule update --recursive` on the target. Submodules not yet initialized there are not added. |
+| `-Sync` | With `-Target`: for each checkout in the target's `Repos`, stop unless the local branch is pushed (HEAD equals its upstream) and warn about uncommitted changes; then `git pull --ff-only` and `git submodule update --recursive` on the target. Submodules not yet initialized there are not added. Hosts are independent of each other, so a host whose sync fails prints `-Sync failed, host skipped`, makes the final exit code 1, and the other targets still run; nothing runs on the skipped host. |
 | `-Images build` | Default: the target builds its images. |
 | `-Images ghcr` | Before `up`, `restart` or `rebuild`, run `pull` on the target (it must be logged in to {term}`GHCR`). `up` never pulls, so without `-Images ghcr` run `pull` first; then `up` recreates a container whose image changed. Use `up`, not `rebuild`, since `rebuild` builds again. With `all`, the target's `Stacks` list in `targets.psd1` says what to pull; an empty list warns `-Images ghcr: target '<key>' has no Stacks in targets.psd1, so no images are pulled or sent there.` (the same for `load`). |
 | `-Images load` | `docker save` each image here and `docker load` it on the target, for hosts that cannot reach the registry. Images missing here are skipped with a warning. |
@@ -161,8 +164,10 @@ it first ([Redact stack output before you share it](../how-to/find-where-a-stack
 ## Exit codes
 
 - A stack action exits with docker's or the launcher's exit code (0 on success).
-- `all` exits with the first failing stack's code and stops there (`status` keeps going).
+- `all` exits with the first failing stack's code and stops there (`all status` keeps going and reports every stack).
+- `status` and `up` exit 0 even when their health line is `[FAIL]`: the health check prints the result but does not
+  change the exit code. Read the line.
 - `doctor` exits 1 when any check is `[FAIL]`.
-- With `-Target`, the exit code is the last non-zero code from any target (0 when all succeed); a failing `-Sync`
-  stops before the command runs.
+- With `-Target`, the exit code is the last non-zero code from any target (0 when all succeed). A target whose
+  `-Sync` fails is skipped and counts as a failure (exit 1); the other targets still run.
 - A configuration error (unknown stack, missing required key, unknown target) exits 1.

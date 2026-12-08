@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "connectomes-deploy:stack.ps1 at 8813d9e (a failed -Sync skips that host and sets exit 1; all stops at the first failed stack except status)"
   - "connectomes-deploy:stack.ps1 at 8f6c81a (Invoke-OnTargets exit hints 255 and 127; Sync-TargetRepos; the all-stops-at-first-failure warning; Test-StackHealth result does not change the exit code; the -WhatIf refusal)"
   - connectomes-deploy:lib/StackLib.ps1
   - connectomes-deploy:host/example.targets.psd1
@@ -39,6 +40,12 @@ from `stack.ps1 list` and any target work the same way.
    ```
 
    Use `up` instead of `rebuild` when the image did not change.
+
+   With `-Target all` the hosts are independent: a host whose `-Sync` fails prints a warning and the command exits 1,
+   but the other hosts still run, because one unreachable host should not hold back the rest. `stack.ps1 all <action>`
+   on one host is different: it runs that host's stacks in dependency order (`viking-proxy`, `viking-certs`,
+   `viking-identity`, ...) and stops at the first failure, because the later stacks need the earlier ones. Only
+   `all status` goes on and reports every stack.
 4. Check it:
 
    ```powershell
