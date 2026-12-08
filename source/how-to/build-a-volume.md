@@ -11,6 +11,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py"
   - "nornir:nornir-buildmanager 4e9becf (TEMAlign.sh: CreateVikingXML -OutputFile Grid32 right after AssembleStosOverlays -StosGroup Grid, so -stop-after RefineSectionAlignment#2 writes Grid32.VikingXML; its test tests/pipeline/test_temalign_vikingxml_rerun.py checks that)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.41, 2026-12-07, CPU, MQTT off, operator walk on a fresh copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 691, 693-695 (4 tiles each): TEMImport, TEMBuild, TEMAlign -stop-after RefineSectionAlignment#2, TEMAlign -start-at SliceToVolume, all exit 0; section folders named 691 with 1.idoc became sections 0691 under TEM/; ambiguous-pose ERROR line in the errors file; overlays in TEM/Grid32; Cropping warning once per section"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.43, 2026-12-08, CPU, MQTT off, operator walk on a fresh copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 691, 693-695: the six steps as written, all exit 0; four runs wrote four log-<time>-Errors.txt files, the ambiguous-pose line in the first TEMAlign run's"
 ---
 
 # Build a volume
@@ -125,7 +126,14 @@ Each pair's result is a {term}`slice-to-slice transform` (`.stos` file).
 
 ## 5. Check the pairs and fix the bad ones
 
-1. Read the run's errors file (`$VOL/logs/log-<time>-Errors.txt`). A line
+1. Read the run's errors file. Each script run writes its own `$VOL/logs/log-<time>-Errors.txt`; the newest is
+   this run's:
+
+   ```bash
+   cat "$(ls -t "$VOL"/logs/*-Errors.txt | head -n 1)"
+   ```
+
+   A line
    `StosBrute: <n> ambiguous pose(s) (weight < 3.0): <pairs>` names pairs whose brute-force pose did not clearly
    beat the others: check those first. It is an ERROR line, but the run went on and exits 0
    ([Read the errors file: which ERROR lines are expected](read-the-errors-file-which-error-lines-are-expected.md)).

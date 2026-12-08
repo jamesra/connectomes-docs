@@ -79,7 +79,10 @@ run the steps for this section only ([Re-run one stage for one section](re-run-o
 
 ## 4. Measure the tile placement again
 
-Remove the section's `Translated_Prune` and `Grid` mosaics, then build again:
+First open `$VOL/TEM/0695/TEM/Translated_Prune_ManualOffsets.csv`. Offsets in it were set by hand for the old
+capture's tiles and are applied to the new ones: remove the rows that no longer apply, keep the header line.
+
+Then remove the section's `Translated_Prune` and `Grid` mosaics and build again:
 
 ```bash
 nornir-build RemoveTransform "$VOL" -Sections 695 -Transform 'Translated_Prune|Grid'
@@ -88,9 +91,6 @@ TEMBuild "$VOL"
 
 `Mosaic` then translates and refines the new tiles from their own overlaps. In the rehearsal the kept placement
 was off by up to 11.5 pixels against the one measured on the new tiles.
-
-Before this build, open `$VOL/TEM/0695/TEM/Translated_Prune_ManualOffsets.csv`. Offsets in it were set by hand for
-the old capture's tiles and are applied to the new ones: remove the rows that no longer apply, keep the header line.
 
 ## 5. Check the new section
 

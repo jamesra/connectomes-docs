@@ -48,6 +48,6 @@ For operators who turn SerialEM captures into a volume.
 ## Reference
 
 On the Nornir site, next to the code: [Pipelines](https://nornir.github.io/pipelines.html) (every `nornir-build`
-stage), [TEM script flags](https://nornir.github.io/guides/tem_scripts.html),
+stage), [TEM build scripts](https://nornir.github.io/guides/tem_scripts.html),
 [Packages](https://nornir.github.io/packages/index.html) and [API](https://nornir.github.io/api/index.html).
 Terms: [Glossary](../reference/glossary.md).

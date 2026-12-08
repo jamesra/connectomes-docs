@@ -29,6 +29,11 @@ uses published images and never builds them:
 
 The launcher picks one by starting a short `nvidia-smi` container; if that fails it uses `nornir:prod`.
 
+The launcher is `stack.ps1` at the layout root. On the compute host it is also the shell command `stack` (an alias
+`Initialize-DockerHost.ps1 -SetUserEnv` adds; log in again after it), so `stack nornir-build pull` there is
+`stack.ps1 nornir-build pull -Target compute` from the dev box. Every verb is in
+[stack.ps1 commands](../reference/stack-commands.md).
+
 ## 1. Set up the host
 
 On the compute host this is done by [Set up the server hosts](set-up-server-hosts.md), steps 2 and 4. Then:
@@ -102,8 +107,7 @@ build that uses it fails at once instead of writing inside the container. When t
 
 ## 3. Start a build session
 
-From the dev box (`stack.ps1` is the launcher at the layout root, `D:\Docker\stack.ps1` by default; every verb is
-in [stack.ps1 commands](../reference/stack-commands.md)):
+From the dev box (`D:\Docker\stack.ps1` by default):
 
 1. Start the dashboard, then the appliance:
 

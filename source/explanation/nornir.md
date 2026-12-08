@@ -80,7 +80,7 @@ How the volume folder is laid out (blocks, sections, channels, filters, levels) 
 [Glossary](../reference/glossary.md).
 
 Reference stays on the Nornir site, next to the code: [Pipelines](https://nornir.github.io/pipelines.html), the
-[TEM script flags](https://nornir.github.io/guides/tem_scripts.html) and the
+[TEM build scripts](https://nornir.github.io/guides/tem_scripts.html) and the
 [package and API pages](https://nornir.github.io/packages/index.html).
 
 ## Citation

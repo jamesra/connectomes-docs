@@ -45,6 +45,9 @@ MyVolume/                      volume
   Mosaic.VikingXML               files Viking opens
   SliceToVolume.VikingXML
   MosaicReport.html              build report
+  VolumeData.xml, VolumeData.db  what the volume holds, and an SQLite copy of it
+  logs/                          one log and one errors file per script run
+  Registered/                    every section in volume space at downsample 32
   TEM/                         block
     StosBrute64/                 StosGroup: brute-force .stos files at downsample 64
     Grid32/                      StosGroup: grid-refined .stos files at downsample 32
