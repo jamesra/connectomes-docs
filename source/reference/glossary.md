@@ -283,7 +283,7 @@ manual offset
   Also called: known offset (in Nornir's code and the {term}`Translate report`).
 
 mask
-  A 1-bit image that marks which pixels of an assembled section hold tissue (covered by tiles) and which are empty.
+  A 1-bit image that marks which pixels of an assembled section have data (where tiles cover the assembled image) and which are empty.
   `Assemble` writes it into a `Mask` filter beside each assembled image, and every slice-to-slice registration uses
   it so empty borders do not count.
 

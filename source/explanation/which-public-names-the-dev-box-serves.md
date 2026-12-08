@@ -93,7 +93,7 @@ docker inspect <container> --format '{{index .Config.Labels "com.docker.compose.
   name for the certificate it serves; [Move a dev box service to viking-certs](../how-to/move-a-dev-box-service-to-viking-certs.md)
   replaces the four with one.
 - **The HTTP hosts have no TLS of their own.** `builds.<domain>` is plain HTTP through the proxy, and the
-  Cloudflare names are encrypted only as far as Cloudflare. The build dashboard and TensorBoard have no sign-in.
+  Cloudflare names are encrypted only as far as Cloudflare.
 - **Moving a service off the dev box** means a new route on the Pitt proxy and a DNS change, not a change here:
   [Move a dev box service to its stack](../how-to/move-a-dev-box-service-to-its-stack.md). Until the DNS
   record moves, this proxy keeps receiving the name.

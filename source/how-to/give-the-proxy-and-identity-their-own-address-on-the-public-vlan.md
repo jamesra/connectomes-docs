@@ -34,7 +34,6 @@ below are documentation examples (`192.0.2.x`); use the ones IT gives you.
 | Where the proxy answers | The host's address, ports 80 and 443 | Its own address on the VLAN, ports 80 and 443; nothing on the host's address |
 | The proxy's default route | The host's uplink | The VLAN's gateway, so replies to the balancer and calls to remote upstreams (the segmentation server) leave through the VLAN |
 | Services on the same host | `host.docker.internal` | The same: the proxy keeps its bridge network |
-| Firewall (`ufw`, `DOCKER-USER`) | Applies to published ports | Doesn't see macvlan traffic: filter at the network |
 | Tests from the host itself | Work | Fail: a host can't reach its own macvlan addresses |
 | `stack.ps1 viking-proxy status` health check | From the host | From inside the container (`STACK_HEALTH_EXEC_SERVICE`) |
 

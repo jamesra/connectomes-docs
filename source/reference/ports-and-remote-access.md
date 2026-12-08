@@ -51,14 +51,14 @@ Host ports are the defaults; the variable in brackets changes it.
 | compute host | 40445/tcp and up | `viking-segmentation`, one per `models.json` row with `"network": "published"` (`port` field) | all | Web host only |
 | compute host | row port + 100 | plain-HTTP demo page of each model row | 127.0.0.1 | Tunnel only |
 | compute host | 80/tcp | `nornir-dashboard` UI (`NORNIR_DASHBOARD_HOST_PORT`, see [Build dashboard port](#dashboard-port)) | 127.0.0.1 (`NORNIR_DASHBOARD_BIND_HOST`) | Tunnel only |
-| compute host | 1883/tcp | `nornir-dashboard` Mosquitto broker, no authentication | 127.0.0.1 (`NORNIR_MQTT_BIND_HOST`) | Tunnel only |
+| compute host | 1883/tcp | `nornir-dashboard` Mosquitto broker | 127.0.0.1 (`NORNIR_MQTT_BIND_HOST`) | Tunnel only |
 | compute host | 5678/tcp | `nornir-build` debugpy (`NORNIR_DEBUGPY=1`, `NORNIR_DEBUGPY_PORT`) | 127.0.0.1 | Tunnel only |
 | compute host | 445/tcp outbound | `nornir-build` CIFS mounts | | To the NAS |
 | IIS host | 443/tcp | `viking-iis` (websvc: WCF annotation, OData, export, tiles) | all | Web host only |
 | IIS host | 80/tcp | `viking-iis` plain HTTP | all | Web host only, and only while `VIKING_HTTP_UPSTREAM_WEBSVC` is set |
 | SQL Server | 1433/tcp | Identity, annotation and IIS databases | | Web host and IIS host only |
 | dev box | 8097/tcp | `review-kit` (agent-hub stack, `REVIEW_KIT_HOST_PORT`) | `REVIEW_KIT_BIND_HOST` (LAN) | Public as `review.<domain>` through the dev box proxy (decided by James) |
-| dev box | 8060/tcp | TensorBoard in the SAM2 training container (Sam2Trainer `compose.cursor-dev.yaml`, container port 6006). Only while that container runs | all | No sign-in. The dev box proxy also routes `tensor.<domain>` to it through Cloudflare, so it is reachable from outside; whether that stays is open with James |
+| dev box | 8060/tcp | TensorBoard in the SAM2 training container (Sam2Trainer `compose.cursor-dev.yaml`, container port 6006). Only while that container runs | all | Through the dev box proxy ([Which public names the dev box serves](../explanation/which-public-names-the-dev-box-serves.md)) |
 | dev box | 8080/tcp | SAM2 `gallery-router`, redirect to HTTPS (`GALLERY_ROUTER_HTTP_PUBLISH`) | all | Nothing needs it from outside; it only redirects to HTTPS |
 | dev box | 8442/tcp | SAM2 `gallery-router`, HTTPS for `gallery.`, `tem.gallery.` and `sem.gallery.<domain>` (`GALLERY_ROUTER_HTTPS_PUBLISH`) | all | Proxy only |
 | dev box | 8081/tcp | TEM mask gallery, plain HTTP | 127.0.0.1 | This machine only (checks; sign-in needs the HTTPS names) |
@@ -69,48 +69,11 @@ Servers that write data (Identity, annotation, corrections) publish HTTPS only; 
 
 (firewall-request)=
 
-## Firewall request
+## Firewall
 
-The rules to send to Pitt IT. "Campus/VPN" is the Pitt campus network and the Pitt VPN (GlobalProtect).
-
-| Host | Port | Allow from |
-|---|---|---|
-| web host | 443/tcp | Internet |
-| web host | 80/tcp | Internet, only for `TLS_MODE=letsencrypt`; otherwise closed |
-| web host, compute host, IIS host | 22/tcp | Campus/VPN |
-| compute host | 40443, 40444, and each published model port | Web host only |
-| segmentation IP (macvlan only) | 443/tcp | Web host only, as a network ACL |
-| IIS host | 443/tcp | Web host only |
-| compute host | 445/tcp outbound | To the NAS |
-| SQL Server | 1433/tcp | Web host and IIS host only |
-
-Never open these: the {term}`build dashboard <dashboard>` and Mosquitto, TensorBoard (8060, no sign-in), debuggers (4024, 5678), the Docker daemon API (2375, 2376),
-WinRM (5985, 5986) and Remote Desktop (3389). Reach them through an SSH tunnel.
-
-## Docker and ufw
-
-Ports Docker publishes are inserted into iptables ahead of ufw, so **ufw does not filter them**.
-`bootstrap-ubuntu.sh --open-web` opens 80 and 443 in ufw on the web host; that does not limit the other published
-ports.
-
-- Internal ports stay on `127.0.0.1` (the `*_BIND_HOST` defaults above). Do not widen them.
-- Ports another host must reach are filtered in the `DOCKER-USER` chain. On the compute host, allow only the web
-  host to the segmentation ports (set the interface from `ip -br link`, the web host's address, and the highest
-  model port):
-
-  ```bash
-  EXT_IF=eno1
-  WEB_IP=203.0.113.10
-  # Inserted in reverse order: the ACCEPT ends up above the DROP.
-  sudo iptables -I DOCKER-USER -i "$EXT_IF" -p tcp -m conntrack --ctorigdstport 40443:40449 --ctdir ORIGINAL -j DROP
-  sudo iptables -I DOCKER-USER -i "$EXT_IF" -p tcp -s "$WEB_IP" -m conntrack --ctorigdstport 40443:40449 --ctdir ORIGINAL -j ACCEPT
-  sudo iptables -L DOCKER-USER -n -v --line-numbers
-  sudo apt-get install -y iptables-persistent
-  sudo netfilter-persistent save
-  ```
-
-- On the web host the Identity, annotation, corrections and gallery ports are published on all interfaces; filter
-  them the same way, or keep them closed at the network firewall.
+The firewall request for the host's network team is not published; ask the deploy maintainers for it. Never expose
+debuggers, the Docker daemon API, WinRM or Remote Desktop; reach internal services through an SSH tunnel
+(see Tunnels below).
 
 ## How the proxy reaches each service
 
@@ -133,7 +96,7 @@ ports.
 | Own MAC and IP (macvlan, Linux) | `STACK_COMPOSE_OVERLAYS=stacks/viking-segmentation/compose.macvlan.yaml` with `SEGMENTATION_LAN_PARENT`, `SEGMENTATION_LAN_SUBNET`, `SEGMENTATION_LAN_GATEWAY`, `SEGMENTATION_LAN_MAC`, `SEGMENTATION_LAN_IP`. Listens on `<IP>:443`; nothing published. Set `VIKING_UPSTREAM_SEGMENTATION=<IP>:443` on the web host. | `"network": "macvlan"` with `mac`, `ip`, `dhcpHostname`. |
 | Backend network | not used | `"network": "backend"` (default with `VIKING_BACKEND_NETWORK`): only when `viking-proxy` runs on the same host; nothing published. |
 
-macvlan traffic bypasses ufw and `DOCKER-USER`, and the host cannot reach its own container's IP: test from the web
+On a macvlan address the host cannot reach its own container's IP: test from the web
 host with `openssl s_client -connect <IP>:443 -servername segmentation.<domain>`. `viking-proxy` and
 `viking-identity` have macvlan overlays too (`stacks/viking-proxy/compose.macvlan.yaml`,
 `stacks/viking-identity/compose.macvlan.yaml` in connectomes-deploy;

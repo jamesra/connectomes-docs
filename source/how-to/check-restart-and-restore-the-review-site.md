@@ -41,7 +41,7 @@ them through `AGENT_HUB_REPO_ROOT_HOST` in `Run/_host/host.env`. The Agent Hub s
 | Relay out | Docker volume `review-kit_relay-out` (an SMB share) | Answer files for hosts that cannot reach the site; it reads their questions from an inbox every minute. |
 | Answers watcher | A scheduled task on the dev box, outside the container | Sends each new answer to the session that asked. Its place in the answer list is `<root>\Logs\review-kit\watch-cursor.txt`. |
 
-The site has no sign-in yet. How it is reached from outside the dev box:
+How the site is reached from outside the dev box:
 [Which public names the dev box serves](../explanation/which-public-names-the-dev-box-serves.md).
 
 ## 1. Check it

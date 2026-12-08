@@ -212,9 +212,9 @@ An upstream on port 9 (`127.0.0.1:9`, a deliberate "refuse") is not probed and p
 
 | Line | Means | Act |
 |---|---|---|
-| `[INFO] ufw present: note Docker-published ports bypass ufw; ...` | A reminder, printed on every Linux host with ufw. | Nothing; [Ports and remote access](../reference/ports-and-remote-access.md) says which ports must be open. |
+| `[INFO] ufw present: note Docker-published ports bypass ufw; ...` | A reminder, printed on every Linux host with ufw. | Nothing; [Ports and remote access](../reference/ports-and-remote-access.md) lists the ports each service uses. |
 | `[OK  ] DOCKER-USER filters segmentation ports <ports>` | A running segmentation container publishes ports on every address, and `DOCKER-USER` has a rule for each. | Nothing. No line when no segmentation container publishes a port. |
-| `[WARN] segmentation ports <ports> are published on all addresses and DOCKER-USER has no rule for them` | Anyone who can route to the host can reach those ports. The rules live only in the host's iptables, so a rebuilt host loses them. | Add the rules ([Ports and remote access](../reference/ports-and-remote-access.md), Docker and ufw). |
+| `[WARN] segmentation ports <ports> are published on all addresses and DOCKER-USER has no rule for them` | The ports have no `DOCKER-USER` rule. The rules live only in the host's iptables, so a rebuilt host loses them. | Add the rules; ask the deploy maintainers for them. |
 | `[WARN] segmentation ports <ports> are published on all addresses; could not read DOCKER-USER (needs sudo): confirm they are filtered` | The deploy user can't run `sudo -n iptables`. | `sudo iptables -L DOCKER-USER -n` by hand. |
 | `[OK  ] sshd active` / `[WARN] sshd not active (remote deploys need it)` | Whether `-Target` can reach this host. | Start `ssh` on the host if you deploy to it. |
 | `[INFO] targets: <names>` | The targets in `Run/_host/targets.psd1` (the dev box). | Nothing. |

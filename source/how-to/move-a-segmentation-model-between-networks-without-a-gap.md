@@ -40,7 +40,7 @@ The example moves row `v7` from `published` to `backend`; other moves differ onl
 |---|---|
 | `published` → `backend` | `viking-proxy` on this host, on the backend network ([Run the proxy and segmentation on one host over the backend network](run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.md), steps 2, 3 and 6). |
 | `backend` → `published` | `SEGMENTATION_UPSTREAM_HOST` in the run env, and a free host port for the row. |
-| `published` → `macvlan` | `viking-proxy` on **another** host (this host cannot reach its own macvlan addresses), a second DHCP reservation (MAC and IP) from your network team, and `SEGMENTATION_LAN_PARENT`, `_SUBNET` and `_GATEWAY` in the run env. Traffic to the address bypasses the host firewall. |
+| `published` → `macvlan` | `viking-proxy` on **another** host (this host cannot reach its own macvlan addresses), a second DHCP reservation (MAC and IP) from your network team, and `SEGMENTATION_LAN_PARENT`, `_SUBNET` and `_GATEWAY` in the run env. |
 | `macvlan` → `published` | `SEGMENTATION_UPSTREAM_HOST` and a free host port. |
 | `backend` ↔ `macvlan` | Not on one host: `backend` needs the proxy here, `macvlan` needs it elsewhere. Move the proxy first, then use the rows above. |
 

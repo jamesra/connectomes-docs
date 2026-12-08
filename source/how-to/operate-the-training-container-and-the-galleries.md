@@ -54,7 +54,7 @@ the training container.
 |---|---|---|
 | Training container | The run in it. Work since its last save is lost unless it was paused first (up to 200 optimizer steps). TensorBoard and the run's dashboard row stop updating. | Segmentation in Viking (its own containers), both galleries. |
 | One gallery | Review, converter and gold sets for that modality; its name answers `502 Bad Gateway`. Reviewers' approve and reject lists stay as they were. | The other gallery, training (it reads the lists already written), Viking. |
-| `gallery-router` | All three gallery names. | The galleries themselves (only on 8081 and 8082, without sign-in), training, Viking. |
+| `gallery-router` | All three gallery names. | The galleries themselves (only on 8081 and 8082), training, Viking. |
 | Certificate renewer | Nothing at once. The certificate expires within 90 days and browsers then refuse the galleries. | Everything until then. Checked in [Check the services each day](check-the-services-each-day.md). |
 | Segmentation server the galleries call | The **SAM2** badge after **Refresh mask** (the refresh itself still works), converter builds, delivery of retraced outlines to the server. A gallery resends undelivered traces when it next starts. | Approve, reject, gold sets, training. |
 | Identity server | Sign-in to both galleries (`identity unavailable`). | Training, and reviewers already signed in until their session ends. |
