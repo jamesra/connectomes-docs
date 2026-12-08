@@ -9,6 +9,8 @@ sources:
   - nornir:nornir-docker/dev/example.cursor-dev.run.env
   - nornir:nornir-docker/dev/example.compose.net-mounts.override.yaml
   - nornir:.devcontainer/devcontainer.json
+  - connectomes-deploy:Initialize-DockerHost.ps1
+  - "Checked 2026-12-07: Initialize-DockerHost.ps1 -Role dev -NornirRepoRoot on a scratch root writes stack.ps1, and that launcher's list shows nornir-dev"
 ---
 
 # Start the Nornir programmer shell
@@ -19,6 +21,20 @@ Windows dev box.
 The `nornir-dev` stack runs the `cursor-dev` compose service on the `nornir:dev-cursor-base` image (Python 3.14,
 CuPy, pytest, no PyQt6). Your checkout is bind-mounted at `/workspace` and installed editable. It is not the build
 appliance ([Run the build appliance](run-the-build-appliance.md)).
+
+## Before you start
+
+`D:\Docker\stack.ps1` (step 3) is a small launcher that the
+[connectomes-deploy](https://github.com/jamesra/connectomes-deploy) repository writes. If that file is missing, clone
+connectomes-deploy and run its setup script once, naming your Nornir checkout:
+
+```powershell
+git clone -b main https://github.com/jamesra/connectomes-deploy.git
+.\connectomes-deploy\Initialize-DockerHost.ps1 -Role dev -NornirRepoRoot D:\src\git\nornir
+```
+
+It creates the `D:\Docker` folders, `D:\Docker\Run\_host\host.env` and the launcher, and never overwrites a file that
+exists. The other options are on [Set up the server hosts](set-up-server-hosts.md), step 3.
 
 ## 1. Make the settings file
 
@@ -50,7 +66,8 @@ Every other key: [Nornir configuration reference](https://nornir.github.io/deplo
 D:\Docker\stack.ps1 nornir-dev shell
 ```
 
-This runs `nornir-docker\run-cursor-dev.ps1`. On start the container fetches, initializes missing submodules
+This runs `nornir-docker\run-cursor-dev.ps1`. Docker Compose builds the `nornir:dev-cursor-base` image from your
+checkout the first time, when it is missing. On start the container fetches, initializes missing submodules
 (existing ones keep their branches) and installs the Nornir packages editable from `/workspace`.
 
 Inside:
@@ -80,6 +97,7 @@ pytest -m "not graphical and not slow and not gpu and not needs_data"
 
 | Message | Cause | Fix |
 |---|---|---|
+| `D:\Docker\stack.ps1` is not recognized, or `Not found: ...\stack.ps1 (set DEPLOY_REPO_ROOT_HOST in Run/_host/host.env)` | The host layout was never set up, or `host.env` names no connectomes-deploy checkout. | Before you start. |
 | `Missing host test data configuration. Do one of: ...` | `nornir-docker/.env` is missing. | Step 1. |
 | `NORNIR_TESTDATA_HOST in nornir-docker/.env still looks like the placeholder.` | Step 2 not done. | Step 2. |
 | Settings in `Run\nornir-dev\.env` are ignored | `nornir-docker\.env` is a stale copy, not the hard link. | Delete it and repeat step 1. |

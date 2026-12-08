@@ -2,12 +2,13 @@
 page-kind: how-to
 sources:
   - nornir:nornir-docker/dev-stacks.psd1
-  - nornir:nornir-docker/windows-docker-layout/Initialize-NornirCursorWorkerLayout.ps1
+  - "connectomes-deploy:Initialize-DockerHost.ps1 at aa972e8 (-Stacks nornir-cursor-worker: the run env, and Builds/nornir/.build.nornir-dev-cursor-base.env and .build.nornir-cursor-worker.env copied from the Nornir checkout with -NornirRepoRoot; Copy-IfMissing)"
   - nornir:nornir-docker/windows-docker-layout/start-nornir-cursor-worker.ps1
   - nornir:nornir-docker/start-cursor-worker.ps1
   - nornir:nornir-docker/Cleanup-CursorWorkerClones.ps1
   - nornir:nornir-docker/docker-build.ps1
   - nornir:nornir-docker/example.nornir-cursor-worker.run.env
+  - connectomes-deploy:Initialize-DockerHost.ps1
 ---
 
 # Run the Cursor worker
@@ -17,16 +18,23 @@ Run Cursor's self-hosted cloud agent for the Nornir repository on a Windows dev 
 The `nornir-cursor-worker` stack starts the `nornir:cursor-worker` image. It connects out to Cursor, clones Nornir
 from GitHub into a new empty folder for each run, and works there; it never touches your own checkout.
 
+## Before you start
+
+`D:\Docker\stack.ps1` (step 4) is a launcher written by connectomes-deploy's setup script. If it is missing, set up
+the host layout first: [Nornir programmer shell](nornir-programmer-shell.md), "Before you start".
+
 ## 1. Create its folders
 
-Once, in PowerShell 7 with Developer Mode on (or elevated, for the links it makes), from the Nornir checkout:
+Once, in PowerShell 7, from your connectomes-deploy checkout:
 
 ```powershell
-& .\nornir-docker\windows-docker-layout\Initialize-NornirCursorWorkerLayout.ps1 -ScriptsRepoRoot D:\src\git\nornir -DockerUserRoot D:\Docker
+pwsh .\Initialize-DockerHost.ps1 -Stacks nornir-cursor-worker -NornirRepoRoot D:\src\git\nornir
 ```
 
-It creates `D:\Docker\Builds\nornir\` (image build settings), `D:\Docker\Run\nornir-cursor-worker\` (the settings
-file) and `D:\Docker\Work\nornir-cursor-worker\` (one folder per run; `DOCKER_WORK_DIR`).
+It writes `D:\Docker\Run\nornir-cursor-worker\nornir-cursor-worker.run.env` (the settings file) and, from the Nornir
+checkout, the image build settings `.build.nornir-dev-cursor-base.env` and `.build.nornir-cursor-worker.env` in
+`D:\Docker\Builds\nornir\`. Runs work under `D:\Docker\Work\` (`DOCKER_WORK_DIR`). It never overwrites a file that
+exists.
 
 ## 2. Fill in the settings
 
