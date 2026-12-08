@@ -8,6 +8,7 @@ sources:
   - Viking-Net4.8:Clients/Viking.UI.WPF/Controls/SegmentationServiceSelectionControl.xaml
   - Viking-Net4.8:Clients/Viking.UI.WPF/ViewModels/*.cs
   - Viking-Net4.8:Clients/WCFTokenInjector/TokenErrorHelper.cs
+  - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/UserCredentialsControl.cs (sign-in POST validates the server certificate)
   - Viking-Net4.8:Clients/Common/VolumeUrls.cs
   - Viking-Net4.8:Clients/Viking/NGVV/VikingApplicationContext.cs
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/VikingMain.Designer.cs
@@ -28,7 +29,7 @@ more than one), pick a segmentation service. Each step below names the buttons a
 
 1. Start Viking ([Install Viking](install-viking.md) if you don't have it). The **Viking Login** window opens.
 2. Type your **Username** and **Password**. Leave **Identity Server URL** as it is unless the lab gave you a different
-   address.
+   address. Viking sends the password only to a sign-in server whose certificate is valid.
 3. Tick **Remember my credentials** if you want Viking to fill them in next time. The password is kept encrypted for
    your Windows account only.
 4. Click **Login**. To browse without an account, click **Anonymous** instead; you can view volumes that allow

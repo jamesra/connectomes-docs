@@ -16,6 +16,7 @@ sources:
   - Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/AutoPolygonizeShimmerStyle.cs
   - Viking-Net4.8:Clients/WebAnnotationModel/Objects/StructureObj.cs (ColorForId: stable ID hash; ColorBlindPalette, d6c3f372f, 59d93d644)
   - Viking-Net4.8:Clients/Viking.SectionCorrectionClient/SectionShimSettings.cs
+  - Viking-Net4.8:Clients/MonogameXNAGraphicsShared/Views/LabelView.cs (MaximumScreenFraction 1/12)
 ---
 
 # Viewer and Annotation Preferences
@@ -97,7 +98,7 @@ Text:
 
 | Setting | Default | Range | What it changes |
 |---|---|---|---|
-| **Location Text Scale** | 5 | 0.1 to 50 | Size of annotation labels (structure number, tags). Raise it on a high-resolution screen. |
+| **Location Text Scale** | 5 | 0.1 to 50 | Size of annotation labels (structure number, tags). Raise it on a high-resolution screen. Labels grow with zoom only until a line of text is 1/12 of the view's height, so close zoom still shows the tissue. |
 | **Reference Text Scale** | 2.5 | 0.1 to 50 | Size of the labels of annotations on adjacent sections. |
 | **Outline annotation text** | On | On, off | A thin outline around label text, so it stays readable over light and dark tissue. |
 | **Outline colors** | Black text, white outline | Black text, white outline; White text, black outline | The two colours of outlined text. Text in another colour (for example an unverified terminal's orange) keeps it. |

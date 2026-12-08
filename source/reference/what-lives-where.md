@@ -35,7 +35,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 |---|---|---|
 | Viking usage | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/useage.rst`, [page](viking/client/useage.rst) |
 | Viking installation errors | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/installationerror.rst`, [page](viking/client/installationerror.rst) |
-| Viking movies (the old 2-hour recordings were deleted in Viking-Net4.8 496962a9; their host is gone) | umbrella | Scripted clips on the pages they explain; the overview movie is on the [home page](../index.md) |
+| Viking movies | umbrella | Scripted clips on the pages they explain; the overview movie is on the [home page](../index.md) |
 
 ## Export
 
@@ -297,7 +297,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Boundary markers (layer borders, depth) | [Boundary markers](../explanation/boundary-markers.md) | new |
 | Write a Nornir test | [Write a Nornir test](../how-to/write-a-nornir-test.md) | new |
 | Release Nornir images | [Release Nornir images](../how-to/release-nornir-images.md) | new |
-| What changes for annotators in the next Viking | [What changes in Viking 1.2.157](../explanation/what-changes-for-annotators-in-viking-1-2-157.md) | new |
+| What changes for annotators in each Viking release | [Viking change log](viking/client/changelog.md) | umbrella (pulled from Viking-Net4.8) |
 | Which build each service container runs | [Find which build each service container runs](../how-to/find-which-build-each-service-container-runs.md) | new |
 | How a schema step reaches each volume | [How one schema step travels from a commit to each volume](../explanation/how-one-schema-step-travels-from-a-commit-to-each-volume.md) | new |
 | Run the Nornir test suites | [Run the Nornir test suites](../how-to/run-the-nornir-test-suites.md) | new |

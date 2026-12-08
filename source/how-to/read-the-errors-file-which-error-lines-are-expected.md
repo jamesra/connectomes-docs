@@ -27,7 +27,7 @@ the triage: which lines a healthy build writes, so that every other line gets yo
 
 ## What a normal build writes
 
-Measured on Nornir 1.7.37 with a five-section volume whose capture was complete:
+Measured on the published Nornir image with a five-section volume whose capture was complete:
 
 | Run | Lines in its errors file |
 |---|---|

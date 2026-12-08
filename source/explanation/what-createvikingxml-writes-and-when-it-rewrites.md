@@ -6,11 +6,12 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml at release 1.7.35 (CreateVikingXML arguments)"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh and TEMAlign.sh at release 1.7.35 (CreateVikingXML -OutputFile Mosaic, Grid32, SliceToVolume)"
   - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (LoadHTTPAsync: the VikingXML at every open; QueueStosGroupAsync and FetchStosZip: each group zip at every open; UpdateCachedStosEntry from 24ed20409, 2026-12-06: a cached member is replaced when its bytes differ and stamped with the current time; before it, only by a newer one)"
-  - "Viking-Net4.8:VikingChangelog.md (1.2.157, not yet released: restored registrations reach every viewer; stos-derived caches rebuilt once)"
+  - "Viking-Net4.8:VikingChangelog.md (1.2.158: restored registrations reach every viewer; stos-derived caches rebuilt once)"
   - "RC1 https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML and TEM/SliceToVolume1.zip, read 2026-12-06 (member times 8 hours behind the served Last-Modified when read in Pacific time)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at release 1.7.36 (umbrella b2575db, buildmanager 33c84a1): _require_stos_map_and_groups (f9b134b), WarnDroppedStosGroups (b302721), KeepExistingDefaultStosGroup warning (ccf86b0), _drop_missing_stos (7ed43b5), .VikingXML.tmp and os.replace (1d4e00a), _stos_group_zip_is_fresh names, sizes and CRC32 (6ecb35c, 29ec7fe), About.xml mismatch warning (a8be930), UpdateVolumePath About.xml path (1373514)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.36, CreateVikingXML on a copy of the Nornir tutorial volume, 2026-12-07: unknown -StosMap and -StosGroup exit 1 with the messages quoted; leaving out SliceToVolumeLinear1 logged the dropped-group warning; a .stos replaced by other bytes one day older rewrote the zip; a missing .stos logged the error and its group was left out"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.39, CreateVikingXML -StosGroup SliceToVolume1 on a copy of a small test volume, 2026-12-07: first run wrote the zip with mtime_ns= member comments; second run 'VikingXML zip up to date'; a .stos touched (same bytes) kept the zip and updated its recorded time; a .stos given other bytes and a 2020 time rewrote the zip"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at release 1.7.41 (umbrella 6989fb8, buildmanager f2cdb3b: DetermineVolumeScale from the StosMap CenterSection's Scale on the exported StosGroups' ControlChannelName; _warn_scale_outliers, 1%; _min_volume_scale fallback with a warning)"
   - "nornir:nornir-buildmanager 4e9becf (TEMAlign.sh: Grid32's CreateVikingXML right after AssembleStosOverlays -StosGroup Grid, SliceToVolume's at the end; TEMBuildQuantized.sh: BuildTilePyramids -Downsample 32 before CreateVikingXML; its test tests/pipeline/test_temalign_vikingxml_rerun.py: a second TEMBuild + TEMAlign changes the three VikingXML files only by ChannelToVolume transform entries)"
 ---
 
@@ -52,6 +53,30 @@ sections unregistered`.
 A `-StosMap` or `-StosGroup` the volume does not have stops the run before anything is written:
 `CreateVikingXML: StosMap '<map>' is not in the volume; existing StosMaps: ...` or `CreateVikingXML: StosGroup
 '<group>' is not in the volume; existing StosGroups: ...`.
+
+(createvikingxml-volume-scale)=
+
+## The volume's scale
+
+The VikingXML holds one scale for the whole volume (nm per pixel), and Viking measures every length, area and
+distance with it. It also holds each section's own scale, which only picks the tile level Viking fetches for that
+section.
+
+`SliceToVolume` maps every section into the pixels of the StosMap's center section, the root of the registration
+chain. So `CreateVikingXML` takes the volume's scale from that root section: its pixel size on the channel the
+exported StosGroups registered it with. The other sections' pixel sizes do not change the volume's scale. A section
+whose recorded size differs from the root's by more than 1% is named in one warning, and its own scale is written as
+recorded:
+
+```text
+CreateVikingXML: volume Scale is root section <c>'s <x> nm/pixel (<channel>); <n> section(s) record a <channel> Scale more than 1% different, left as they are: <section>: <value> nm, ...
+```
+
+A VikingXML written without `-StosMap` (`Mosaic.VikingXML` from `TEMBuild`) has no root, and takes the smallest pixel
+size of any section and channel, with a warning. So does an export whose root section's size cannot be found
+([Nornir build log messages](../reference/nornir-build-messages.md), Volume). A wrong pixel size on the root
+section makes every measurement in the volume wrong by the same factor:
+[Fix sections with the wrong pixel size](../how-to/fix-sections-with-the-wrong-pixel-size.md).
 
 ## The VikingXML is rewritten every run
 

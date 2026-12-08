@@ -22,7 +22,7 @@ turned out worse, after the stored volume positions had already been refreshed t
 Annotations are stored in {term}`mosaic space`, so neither the rebuild nor the rollback moves them on their tissue.
 What has to follow the registration back is everything derived through it: the stored volume positions that OData,
 exports and analysis scripts read, the {term}`correction set`, and every local copy of the `.stos` files. Restoring
-the files alone is not enough for Viking 1.2.156 and earlier, and VikingAU built before 2026-12-06: they keep a
+the files alone is not enough for a Viking older than 1.2.157 or a VikingAU built before 2026-12-06: they keep a
 cached transform as long as it is **not older** than the file on the server, and the restored files are older.
 Step 3 clears those caches.
 
@@ -67,10 +67,10 @@ the rebuild and this prints nothing, set it again
 
 ## 3. Clear the cached transforms
 
-Every program that opened the volume since the rebuild holds the rebuilt `.stos` files. Viking 1.2.156 and earlier
-(and VikingAU built before 2026-12-06) keep them, because they are newer than the restored ones; clear their caches
-as below. Viking 1.2.157 and later load the restored files at their next open, so for them closing and reopening
-Viking, or rebuilding the correction service's volume, is enough.
+Every program that opened the volume since the rebuild holds the rebuilt `.stos` files. Viking loads the restored
+files at its next open, so closing and reopening Viking, or rebuilding the correction service's volume, is enough. A
+Viking older than 1.2.157 (**Help → Version Info**) or a VikingAU built before 2026-12-06 keeps them, because they
+are newer than the restored ones; clear its caches as below.
 
 1. **Each computer that runs Viking or VikingAU on the volume.** Close Viking, then delete the volume's transform
    caches ([Viking's local files](../reference/vikings-local-files.md); bookmarks and settings stay):

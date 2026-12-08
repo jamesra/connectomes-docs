@@ -3,7 +3,7 @@ page-kind: how-to
 sources:
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (KeyTable, SetOverlayVisiblity, AdjustCrushContrast, CrushDisplayWindowFor)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/State.cs (CrushContrast, MinCrushContrast, MaxCrushContrast)
-  - Viking-Net4.8:Clients/Viking/NGVV/UI/CrushContrastStore.cs
+  - Viking-Net4.8:Clients/Viking/NGVV/UI/CrushContrastStore.cs (Get converts a window saved under other crush settings, else Auto)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (Del, Insert, Backspace help entries)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/Properties/Settings.Designer.cs (PolygonOpacityParentless, CircleOpacityParentless)
   - Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/AnnotationPreferencesDialog.xaml
@@ -43,7 +43,9 @@ setting from **Section → Contrast...**. They last until Viking closes and are 
 
 To change one section's black point, white point and gamma, and keep it on this computer, use **Section →
 Contrast...** as in [View the molecular channels](view-molecular-channels.md), "Adjust the contrast". Use it when one section
-is much darker or lighter than its neighbours, so a neurite looks the same as you step through.
+is much darker or lighter than its neighbours, so a neurite looks the same as you step through. When a section's
+quantized images are rebuilt with different settings, Viking moves your saved setting to the new images so it shows
+the same brightness range, or sets it back to **Auto** when that range no longer fits.
 
 ## Check a cell's molecular channel and come back
 
@@ -53,8 +55,8 @@ is much darker or lighter than its neighbours, so a neurite looks the same as yo
    **+** and **-**.
 3. Read the colour over the cell. To judge one molecule on its own, show that channel alone as in
    "Look at one channel on its own" in [View the molecular channels](view-molecular-channels.md).
-4. Press **Backspace** to return to the location you edited last. To carry on tracing, drag a new location from
-   its arrow: after a jump, **Enter** has no location to continue from.
+4. Press **Backspace** to return to the location you edited last. It stays the last edited location, so **Enter**
+   carries on tracing from it.
 
 Write what you saw in the cell's notes or tags, so the next annotator doesn't repeat the check
 ([Label, tag and add notes](label-tag-and-note-a-structure.md)).

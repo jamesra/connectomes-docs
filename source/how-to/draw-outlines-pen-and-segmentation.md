@@ -268,7 +268,7 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | `*` does not switch Pen Mode. | The `*` key is the one on the numeric keypad, or **Shift+8**. | Use either key, or click **Pen On/Off** on the status bar. |
-| The pen's choice buttons are hard to press over a polygon; another choice is picked. | Before Viking 1.2.155 the polygon's preview under a button could take the click. | Update Viking. Meanwhile clear **Annotation > Show Pen Action Buttons** and click the shape preview, or **Esc** and draw again. |
+| The pen's choice buttons are hard to press over a polygon; another choice is picked. | Your Viking is older than 1.2.155 (**Help → Version Info**): a polygon's preview under a button can take the click. | Update Viking. Meanwhile clear **Annotation > Show Pen Action Buttons** and click the shape preview, or **Esc** and draw again. |
 | Accepting a proposal needs a precise click on its thin outline. | The outline is one line wide. | Use the green check button (click, then **?**), or right double-click the circle and choose **Accept segmentation**. |
 | The check does nothing on the first click. | Each button needs two clicks, so a stray click does not accept. | Click once, wait for **?**, click **?** within 2 seconds. |
 | The proposal's buttons are missing. | Buttons fade out when they would be too small to hit at this zoom. | Zoom in, or right double-click the circle and choose **Accept segmentation**. |

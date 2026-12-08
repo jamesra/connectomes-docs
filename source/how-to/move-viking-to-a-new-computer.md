@@ -9,7 +9,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/CrushContrastStore.cs (%LOCALAPPDATA%\\Viking\\CrushContrast.xml)"
   - "Viking-Net4.8:Clients/Viking.UI.WPF/ViewModels/LoginViewModel.cs and Clients/Viking/NGVV/Services/WindowsCredentialManager.cs (sign-in kept in Windows Credential Manager)"
   - "Viking-Net4.8 dd98fbd22 (from 1.2.157, VikingChangelog.md): Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (CreateFileMenu, ExportSettings, ImportSettings: confirm, Application.Restart), Clients/Viking/NGVV/Util/SettingsArchive.cs (manifest.json format 1, settings/, userdata/; hotkeys left out; files not in the archive kept), Clients/Viking/NGVV/Util/UserDataMigration.cs"
-  - "Commands run 2026-12-06 in Windows PowerShell 5.1 and PowerShell 7 against a copy of the folder layout"
 ---
 
 # Move your Viking bookmarks and settings to a new computer
@@ -33,13 +32,11 @@ Where each file is:
 The image cache is left behind; Viking downloads tiles again as you look at them. Your sign-in is not moved: it is in
 Windows Credential Manager, and you sign in again on the new computer.
 
-Choose the way by the Viking version on the old computer (it is in the Viking window title):
+If the old computer's Viking has no **File → Export settings...**, update it first
+([Install Viking](install-viking.md)). At its first start it moves your bookmarks, section settings and contrast to
+where the export reads them.
 
-- **1.2.157 or later**: use the File menu, next section.
-- **Before 1.2.157**: update Viking first if you can, then use the File menu. Otherwise copy the files with
-  PowerShell ([Before Viking 1.2.157](#before-viking-1-2-157)).
-
-## Export and Import settings (Viking 1.2.157 or later)
+## Export and Import settings
 
 **File → Export settings...** saves your preferences, bookmarks, per-section settings and contrast in one `.zip`.
 **File → Import settings...** loads that file on another computer. Annotation hotkeys are not in it: Viking downloads
@@ -53,7 +50,7 @@ On the old computer:
 
 On the new computer:
 
-1. [Install Viking](install-viking.md) 1.2.157 or later and start it.
+1. [Install Viking](install-viking.md) and start it.
 2. Choose **File → Import settings...** and pick the `.zip`.
 3. Viking asks whether to replace your preferences, bookmarks, section references and contrast settings with the ones
    exported, and says which Viking exported them and when. Click **Yes**.
@@ -69,75 +66,9 @@ If the file is not a Viking settings export, or a newer Viking made it, Viking s
 `Viking could not import the settings: <reason>` and changes nothing. Export again from a Viking of the same or an
 older version.
 
-(before-viking-1-2-157)=
-## Before Viking 1.2.157: copy the files by hand
-
-These commands use the folders of Viking before 1.2.157; on 1.2.157 or later use the File menu instead.
-
-### On the old computer
-
-1. Close Viking.
-2. Open **PowerShell** (Start menu, type `PowerShell`).
-3. Paste these lines and press **Enter**:
-
-   % check: skip copies the reader's own Viking files; checked by hand against a copy of the folder layout
-   ```powershell
-   $from = "$env:LOCALAPPDATA\Viking"
-   $to = "$HOME\VikingSettings"
-   New-Item -ItemType Directory -Force $to | Out-Null
-   Get-ChildItem "$from\Viking.exe_Url_*\*\user.config" | Sort-Object LastWriteTime | Select-Object -Last 1 | Copy-Item -Destination $to
-   if (Test-Path "$from\CrushContrast.xml") { Copy-Item "$from\CrushContrast.xml" $to }
-   foreach ($volume in Get-ChildItem "$from\Cache" -Directory) {
-       $keep = @(Get-ChildItem $volume.FullName | Where-Object Name -in 'Bookmarks', 'section-references.json')
-       if ($keep) {
-           New-Item -ItemType Directory -Force "$to\Cache\$($volume.Name)" | Out-Null
-           $keep | Copy-Item -Destination "$to\Cache\$($volume.Name)" -Recurse
-       }
-   }
-   Compress-Archive -Path "$to\*" -DestinationPath "$HOME\VikingSettings.zip" -Force
-   Get-ChildItem $to -Recurse -File | Select-Object -ExpandProperty FullName
-   ```
-
-   It lists the files it copied, for example `...\VikingSettings\Cache\RC1\Bookmarks\Bookmarks.xml`, and writes
-   `VikingSettings.zip` in your user folder (`C:\Users\<you>\`).
-4. Copy `VikingSettings.zip` to the new computer (USB stick, OneDrive, email to yourself).
-
-Each Viking version keeps its preferences in its own folder; the commands take the newest one, the version you used
-last. If you use both Viking and Viking Test, start and close the one whose preferences you want just before step 3.
-
-### On the new computer
-
-1. [Install Viking](install-viking.md), start it once, and close it. The first start makes the folder your
-   preferences go into.
-2. Put `VikingSettings.zip` in your user folder (`C:\Users\<you>\`).
-3. Open **PowerShell**, paste these lines and press **Enter**:
-
-   % check: skip copies into the reader's own Viking folder; checked by hand against a copy of the folder layout
-   ```powershell
-   $from = "$HOME\VikingSettings"
-   $to = "$env:LOCALAPPDATA\Viking"
-   Expand-Archive "$HOME\VikingSettings.zip" $from -Force
-   $config = Get-ChildItem "$to\Viking.exe_Url_*\*\user.config" | Sort-Object LastWriteTime | Select-Object -Last 1
-   if (-not $config) { throw "Start Viking once and close it, then run these lines again." }
-   Copy-Item "$from\user.config" $config.FullName
-   if (Test-Path "$from\CrushContrast.xml") { Copy-Item "$from\CrushContrast.xml" $to }
-   New-Item -ItemType Directory -Force "$to\Cache" | Out-Null
-   if (Test-Path "$from\Cache") { Copy-Item "$from\Cache\*" "$to\Cache" -Recurse -Force }
-   ```
-
-4. Start Viking. Sign in, and tick **Remember my credentials** if you want it to remember you.
-5. Check: open a volume, then the **Bookmarks** tab. Your bookmarks and folders are there.
-
-If the new computer runs Viking 1.2.157 or later, Viking moves the copied bookmarks, section settings and contrast to
-their new place when it starts (step 4).
-
-This replaces any bookmarks the new computer already had for the same volume. If it has some you want to keep, skip
-the `Cache` line and bring the old bookmarks in with **Import into** instead
-([Share a location](share-a-location.md)).
-
 ## Only the bookmarks
 
-To move just the bookmarks, without PowerShell: on the old computer, right-click the top folder on the **Bookmarks**
+To move just the bookmarks: on the old computer, right-click the top folder on the **Bookmarks**
 tab and choose **Export → XML...**; on the new one, import that file ([Share a location](share-a-location.md)). Do it
 once per volume.
 
@@ -145,8 +76,5 @@ once per volume.
 
 | What you see | Cause | What to do |
 |---|---|---|
-| `Start Viking once and close it, then run these lines again.` | Viking has not been started on the new computer, so it has no preferences file yet | Start Viking once, close it, and run step 3 again |
-| `Cannot find path 'C:\Users\<you>\AppData\Local\Viking\Cache' because it does not exist.` on the old computer | Viking never opened a volume there, so there are no bookmarks to copy | Nothing to move but preferences; the rest of the commands still ran |
-| Preferences are back to their defaults after the move | Viking was open while you copied, and saved over the file when it closed | Close Viking and run step 3 again |
-| No bookmarks for a volume | The volume's name differs on the two computers (the folder name under `Cache\` is the volume's name) | Copy the old folder's `Bookmarks\` into the new folder by hand, or import the XML export |
-| Bookmarks vanished on the old computer before you moved | Viking before 1.2.157 could delete them when it trimmed its cache | See [Viking's local files](../reference/vikings-local-files.md), "Automatic trimming" |
+| `Viking could not import the settings: <reason>` | The file is not a Viking settings export, or a newer Viking made it | Export again from a Viking of the same or an older version |
+| No bookmarks for a volume | The volume's name differs on the two computers | Import that volume's XML export into the right volume ([Share a location](share-a-location.md)) |

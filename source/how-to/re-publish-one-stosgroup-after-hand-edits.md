@@ -111,8 +111,8 @@ keeps its web address (`path`), its names and its `DefaultStosGroup`, and `About
 
 Annotators get the edit the next time they open the volume: Viking downloads the VikingXML and each zip at every
 open and replaces a cached `.stos` whose contents differ from the zip's
-([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)). Viking 1.2.156 and
-earlier replace it only with a newer one; there, an edit made from an older file arrives only after the cache is
+([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)). A Viking older than
+1.2.157 replaces it only with a newer one; there, an edit made from an older file arrives only after the cache is
 cleared.
 
 ## Troubleshooting

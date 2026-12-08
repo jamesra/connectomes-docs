@@ -39,7 +39,7 @@ it. Below it is `<name>`.
 
 ```{warning}
 Never rebuild `identity-certbot-renewer` from the current Viking checkout. Its image was built from Viking commit
-`9c905e73` (`Servers/certbot`). That folder is now the `viking-certs` renewer, which no longer reads this host's
+`9c905e73` (`Servers/certbot`). That folder holds the `viking-certs` renewer, which does not read this host's
 `LETSENCRYPT_*` and `CERTBOT_*` settings (Viking `d1fa5bc5`). If the image is lost, see
 [Recreate the renewer](#recreate-the-renewer).
 ```

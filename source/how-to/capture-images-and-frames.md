@@ -36,7 +36,8 @@ Viking has three image exports, all on the **Commands** menu:
 | **Export Frames** | One PNG per row of a table of positions | A series: the same cell on several sections, or several cells |
 | **Export Tiles** | The whole section (or a range of sections) as 512 x 512 pixel PNG tiles | Your own image pyramid or analysis software, not a figure |
 
-**Ctrl+Shift+C** copies the view, as shown, to the clipboard as an image at the window's size. **Ctrl+C** copies the
+**Ctrl+Shift+C** copies the view, as shown (annotations and scale bar included), to the clipboard as an image at the
+window's size, ready to paste into a document or message. **Ctrl+C** copies the
 position as text
 ([Share a location](share-a-location.md)). A Windows screenshot (**Win+Shift+S**) works for a quick look, but it is limited to your screen's pixels and
 includes whatever is drawn over the image.
