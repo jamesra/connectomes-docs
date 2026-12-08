@@ -90,7 +90,9 @@ visible.
 
 ## 4. Step through the sections
 
-1. Press **+** to go up one section, **-** to go down one. Shift with **+** or **-** moves ten section numbers. The side
+1. Press **+** to go up one section, **-** to go down one. Use the **+** and **-** keys of the number pad, or the **=**
+   and **-** keys of the main keyboard without Shift: on the main keyboard, typing a **+** needs Shift, and Shift with
+   **+** or **-** moves ten section numbers. The side
    buttons of a five-button mouse do the same: forward goes up, back goes down.
 2. Press **+** a few times, slowly, and watch one cell.
 
@@ -144,7 +146,7 @@ and inside the disc for cell 180:
   carries signals from cone photoreceptors to the inner retina
   ([Lauritzen et al. 2013](https://pubmed.ncbi.nlm.nih.gov/23042441/);
   [Webvision](https://www.webvision.pitt.edu/) for the anatomy).
-- **The small line of text** (`<initials>: DONE Soma: 1.0`, the first tag a reviewer's initials): tags annotators attached. "Soma" is a tag on the whole cell
+- **The small line of text** (`<initials>: DONE Soma: 1.0`, the first tag a reviewer's initials): {term}`tag`s annotators attached. "Soma" is a tag on the whole cell
   (F2 toggles it); see [Confirm a soma](../how-to/confirm-a-soma-nucleus-size-and-the-sections-it-spans.md).
 - **A small circle with an up or down arrow and a number, inside the disc**: the cell continues on that section, above
   (up) or below (down). These are {term}`location link`s: they chain the cell's outlines from section to section.
@@ -158,7 +160,7 @@ cell body.
 
 ## 7. Follow cell 180 to a synapse
 
-Cell 180's cell body starts on section 1. Its axon runs on through the sections into the {term}`inner plexiform layer`,
+Cell 180's cell body starts on section 1. Its axon (the long fibre that carries the cell's output) runs on through the sections into the {term}`inner plexiform layer`,
 where it makes synapses.
 
 1. Press **F11**, type `847` and press Enter (**Go**). Structure 847 is a ribbon synapse on cell 180.
@@ -170,7 +172,7 @@ You should see, at the edge of cell 180:
 - a small green label **R 847**: the ribbon synapse, the release site of cell 180. A {term}`ribbon synapse` holds
   vesicles of transmitter (glutamate) on a dark ribbon;
 - two brown curved lines labelled **PSD**: the postsynaptic densities on the two cells that receive this synapse,
-  cell 94622 and cell 5303 (class "yAC Ai", an amacrine cell of the rod pathway that CBb6 cells also drive;
+  cell 94622 and cell 5303 (class "yAC Ai", a label given by the annotators for an amacrine cell of the rod pathway that CBb6 cells also drive;
   [Lauritzen et al. 2019](https://pubmed.ncbi.nlm.nih.gov/27447117/));
 - faint white lines from R 847 to each PSD: the {term}`structure link`s. Each link records "cell 180 signals to this
   cell here". One ribbon feeding two partners like this is called a dyad.
