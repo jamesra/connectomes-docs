@@ -165,3 +165,5 @@ first.
 | Clicking or running a `viking://` link does nothing, or Windows asks which app to use | Viking is not installed for this Windows account, or has not started since it was installed. | Install Viking ([Install Viking](install-viking.md)) and start it once. |
 | A link opens Viking but the view stays at the volume's default place | The coordinates are not three numbers (for example a decimal comma split them), or the link uses the Ctrl+C text. | Write `location=X,Y,Z` with whole numbers, or use a location number. |
 | A bookmark HTML page's links point at a web address instead of `viking://open` | The page was exported a while ago, with links to an old installer address. | Export it again, or use the positions in the page with Ctrl+G, or send the XML export. |
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

@@ -135,3 +135,5 @@ For a pair, or a patch of a pair, that is much hotter than the rest:
 | `No transform found for mapping: <mapped> -> <control>` | The map lists a pair that the group lacks. | That pair is skipped; run `TEMAlign` to make it. |
 | The heat map did not change after a new `-MaxAngle` | Images are drawn only when missing. | Step 4. |
 | The colour bar says `radians`, or the hot spot is not where the overlay shows a problem | An old Nornir drew the image, upside down. | Delete the group's `warp_*` files and run step 1 again (step 4). |
+
+Tissue images on this page: RC2 ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).

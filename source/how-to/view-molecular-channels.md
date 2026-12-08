@@ -156,3 +156,5 @@ their own. A set with a single channel draws that channel.
 - [Find a cell by its number](find-a-cell.md): jump to a cell, then check its colour here.
 - [Glossary](../reference/glossary.md): {term}`CMP`, {term}`section`, {term}`downsample`.
 - [Example volumes](../reference/example-volumes.md): RC1 and its papers.
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

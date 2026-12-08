@@ -154,3 +154,5 @@ covers.
 | **Could not replace line**: `Part of the new line lies where this section has no registration mapping. The annotation keeps its previous shape.` | Part of the stroke lies where the section's registration has no mapping. | Draw within the aligned part of the section. |
 | **Cannot edit annotation**: `Part of this annotation lies outside the region this section's alignment maps, so it cannot be edited on this section.` | Some of the line's points lie where the section's registration has no mapping. | Report it with the location number ([Report a bad section or registration](report-a-bad-section.md)). |
 | **Could not save annotation**: `<n> of <m> points of the edited shape, the first at (<x>, <y>), lie outside the region this section's transform maps, so it cannot be saved in section coordinates. Move those points onto the aligned tissue and try again.` then `The annotation keeps its previous shape.` | You moved a point or the line where the section's registration has no mapping. | Keep the line on the aligned part of the section. |
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

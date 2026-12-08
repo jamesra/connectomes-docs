@@ -225,3 +225,5 @@ part of a cell, and its synapses, out of the cell's network.
 
 More messages: [Viking error messages](../reference/viking-error-messages.md) and
 [Structure types and links](../reference/structure-types-and-links.md#refusals).
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

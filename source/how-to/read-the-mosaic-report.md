@@ -151,3 +151,5 @@ first: a rebuilt mosaic moves the tissue under its annotations. For many section
 | No thumbnails; the log says `Missing image file: <path>` | An assembled image is missing. | Run `TEMBuild "$VOL"` again. |
 | No defocus or drift plots for a section | The section has no `.idoc` or SerialEM log in the volume. | Expected for sections imported without them. |
 | A crushed section shows no contrast histogram | Crushed sections have a code histogram instead, which the report does not draw. | See it in Viking's contrast window. |
+
+Tissue images on this page: RC2 ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).

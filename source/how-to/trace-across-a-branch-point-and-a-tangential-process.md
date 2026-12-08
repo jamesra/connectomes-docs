@@ -224,3 +224,5 @@ For the whole cell (pieces, long jumps, unlinked children), use the script in
 | A long link line runs across the view from a branch you are not on | **Enter** linked the new location to the end of another branch. | Right double-click the link, **Delete Link**; draw the location again through the right arrow. |
 | A branch tip stays orange after you continued it | The continuation was linked elsewhere, so the tip still has one link. | Check the new location's links; link it to the tip ([Link locations](trace-a-cell-and-its-connections.md)). |
 | No arrow circle for the branch point on the next section | The branch point has an end mark (Terminal, Off Edge, Untraceable or Varicosity Cap), so Viking offers nothing to continue. | Remove the mark ([Mark the ends of a cell](mark-the-ends-of-a-cell.md)). |
+
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

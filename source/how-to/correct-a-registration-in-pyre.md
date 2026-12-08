@@ -209,3 +209,5 @@ Pyre's session logs are in `%LOCALAPPDATA%\Nornir\Pyre\logs`; send that folder, 
   run `pyre.exe <path>.stos`, or follow a link `pyre://open?stos=<path>`, where `<path>` is the percent-encoded full
   drive or network path (JavaScript `encodeURIComponent(path)`, Python `urllib.parse.quote(path, safe='')`). Pyre
   refuses any other link and says why.
+
+Tissue images on this page: RC2 ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).
