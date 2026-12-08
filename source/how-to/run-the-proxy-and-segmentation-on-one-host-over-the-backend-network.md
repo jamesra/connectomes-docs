@@ -175,7 +175,7 @@ a reload is enough and no name stops
    ([Operate the segmentation server](operate-the-segmentation-server.md), Add a model).
 
 `stack.ps1 doctor` checks each upstream from inside the running `viking-proxy`, so it
-reaches the model rows by container name. A `[WARN] [viking-proxy] upstream segmentation-<prefix>:443: ...` line
+reaches the model rows by container name. A `[WARN] [viking-proxy] upstream segmentation-<prefix>:443 did not answer within 3 s from <container> ...` line
 means the proxy itself can't reach that model: check that both stacks are on `VIKING_BACKEND_NETWORK` (step 4).
 With no proxy running it prints `upstream segmentation-<prefix>:443 is a container name; start viking-proxy to probe it`.
 
@@ -216,4 +216,4 @@ The model rows use no host ports from 40445 up; close them in the host firewall 
 | Proxy log: `connect() failed (111: Connection refused) while proxying connection` | The model container was just stopped or is still starting (the proxy keeps a name's address for 30 s). | Wait for `(healthy)` in `stack.ps1 viking-segmentation status`. |
 | Map lines still end in `<host>:<port>;` after step 7 | The row has `"network": "published"`, or `VIKING_BACKEND_NETWORK` was not in the merged settings when `model` ran. | Edit the row, check `host.env`, run step 7 again. |
 | A new model's name goes to the IIS host (or the default upstream), not the model | The map was written but the proxy still has the old one. | Step 8. |
-| `[WARN] [viking-proxy] upstream segmentation-<prefix>:443: ...` from `stack.ps1 doctor` | The proxy can't reach that model container: not on the backend network, not running, or a wrong name in the row. | Check, step 4; `stack.ps1 viking-segmentation ps`. |
+| `[WARN] [viking-proxy] upstream segmentation-<prefix>:443 did not answer within 3 s from <container> ...` from `stack.ps1 doctor` | The proxy can't reach that model container: not on the backend network, not running, or a wrong name in the row. | Check, step 4; `stack.ps1 viking-segmentation ps`. |

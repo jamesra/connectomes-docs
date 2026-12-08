@@ -57,7 +57,7 @@ Each line starts with `[OK  ]`, `[WARN]`, `[FAIL]` or `[INFO]`. Normal is no `[F
 | `DNS <name> -> ...` | `[OK  ]` | `[WARN] DNS <name> does not resolve yet` |
 
 A `[WARN] privkey.pem is not readable by this user` line is normal for a deploy user outside the key's group.
-Fixes for every other line: [Troubleshoot the server hosts](troubleshoot-server-hosts.md).
+Fixes for every other line: [Read stack.ps1 doctor output line by line](read-stack-doctor-output-line-by-line.md).
 
 ## 2. Check that every stack is up and answers
 
