@@ -30,8 +30,13 @@ part of a script, legacy sections, import settings) are in [Run the TEM scripts]
 - The SerialEM capture folder: one subfolder per {term}`section`, named with the section number, holding that
   section's `.idoc`, its tiles and the SerialEM `.log`. The folder name sets the section number (`0005` or `5`
   becomes section 5, `0005_EggID4567` too); the `.idoc` file name does not matter (`1.idoc` is common). A letter
-  after the number marks a {term}`recapture` (`0005B`); of several folders with one number, the highest letter is imported.
+  after the number marks a {term}`recapture` (`0005B`); of several folders with one number, the highest letter is
+  imported. For an MRC, DM4 or plain-image capture, use
+  [Import from DM4, MRC or a plain image folder](import-from-dm4-mrc-or-a-plain-image-folder.md) instead of step 1;
+  it says which build to run next.
 - Build a volume from one host, and with one script at a time: two pipelines writing the same volume collide.
+- Time: on a full volume the steps run for hours (about 14 h for brute force and 20 h for refine on 1250 pairs).
+  [Disk space and run time for a volume](../reference/volume-disk-space-and-run-time.md) lists what a build needs.
 
 Set the two folders once in the shell; the commands below use them:
 
@@ -39,6 +44,10 @@ Set the two folders once in the shell; the commands below use them:
 CAPTURE=/storage4/Captures/MyVolume   # the SerialEM .idoc folder
 VOL=/storage4/Volumes/MyVolume        # the volume folder Nornir writes
 ```
+
+Both are paths inside the appliance: `/storage4` is a share mounted there
+([Run the build appliance](run-the-build-appliance.md), step 2); use your own mount, or a folder under
+`/projects/<topic>`.
 
 ## 1. Import the tiles
 
@@ -50,7 +59,7 @@ TEMImport "$VOL" "$CAPTURE"
 in `$VOL/TEM/<section>/` (`TEM` is the {term}`block`, and each section's channel is `TEM` too, so section 5's
 files are in `$VOL/TEM/0005/TEM/`). Each tile is
 placed where the microscope stage recorded it (the `Stage` {term}`mosaic`). Tiles deeper than 8 bits are stored as
-8-bit codes in steps of the detector's own noise (the `Quantized` {term}`filter`), after a brightness correction per
+8-bit codes in steps of the detector's own noise (the {term}`Quantized` {term}`filter`), after a brightness correction per
 tile, so little real signal is lost. The import does not stretch the contrast; that is set later on the assembled
 images.
 
@@ -86,7 +95,8 @@ Sections imported with `-NoCrush` (and volumes imported before crushing) are ski
 
 ## 3. Check the mosaics
 
-1. Open `MosaicReport.html` in the volume folder. Look for sections with many pruned tiles or a patchy assembled
+1. Open `MosaicReport.html` in the volume folder (a plain HTML file: open it from a computer that can read the
+   volume folder, as the appliance has no browser). Look for sections with many pruned tiles or a patchy assembled
    image.
 2. Look for sections whose mosaic was flagged for review: the Translate step writes a report beside each mosaic and
    marks a section whose tile blocks may be joined in the wrong place (`NeedsReview="1"` on its transform in
@@ -137,9 +147,10 @@ Each pair's result is a {term}`slice-to-slice transform` (`.stos` file).
    `StosBrute: <n> ambiguous pose(s) (weight < 3.0): <pairs>` names pairs whose brute-force pose did not clearly
    beat the others: check those first. It is an ERROR line, but the run went on and exits 0
    ([Read the errors file: which ERROR lines are expected](read-the-errors-file-which-error-lines-are-expected.md)).
-2. Look at the overlays, `$VOL/TEM/Grid32/overlay_<mapped>-<control>_*.png` (one per pair), or page through
-   `Grid32.VikingXML` in Viking: membranes should continue from one section to the next.
-3. Fix each wrong pair by hand: [Correct a registration in Pyre](correct-a-registration-in-pyre.md). That page ends
+2. Look at the overlays, `$VOL/TEM/Grid32/overlay_<mapped>-<control>_*.png` (one per pair; open them from a computer
+   that can read the volume folder), or page through `Grid32.VikingXML` in Viking: membranes should continue from one section to the next.
+3. Fix each wrong pair by hand in {term}`Pyre`, a desktop program that runs on a Windows PC, not in the appliance:
+   [Correct a registration in Pyre](correct-a-registration-in-pyre.md). That page ends
    with the command that re-runs the refines with your fix.
 
 A neurite is followed from section to section, so a wrong pair becomes a wrong connection in the circuit. Do not go

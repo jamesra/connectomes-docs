@@ -26,8 +26,9 @@ sources:
 
 # What the Nornir TEM pipeline does to the images
 
-What each stage of Nornir's TEM path does to the tissue images, from SerialEM tiles to a registered volume, and why
-each stage matters for tracing neurons and synapses.
+What each stage of Nornir's {term}`TEM` path does to the tissue images, from {term}`SerialEM` {term}`tiles <tile>` to a
+registered {term}`volume`, and why each stage matters for tracing neurons and synapses. Read it before your first
+build; you run nothing on this page.
 
 The commands are in [Build a volume](../how-to/build-a-volume.md) and the flags in Nornir's
 [TEM build scripts](https://nornir.github.io/guides/tem_scripts.html); the
@@ -59,7 +60,7 @@ agree. Grid refine: each part of a tile moves a little so membranes meet at the 
 seamless image. Blob filter: fine texture becomes large shapes that survive shrinking. {term}`Brute force <brute-force registration>`: each section is
 rotated and shifted to fit its neighbour. Grid refine: each part of the section is nudged to fit. Slice to volume:
 every section joins one volume, so a tracer can follow a cell from section to section. Nornir test data, RC2 sections
-690 to 694.
+690 to 694. Each stage is explained in its own section below, in the same order.
 
 **About the figures.** The script `nornir_pipeline_figures.py` in this site's `media/scripts` folder makes them from
 Nornir's test data: four
@@ -75,7 +76,7 @@ test data.
 {term}`SerialEM` captures each {term}`section` as many overlapping tiles and records where the stage was for each one
 in an `.idoc` file. `ImportIDoc` (the {term}`TEMImport` script) copies the tiles into the volume and starts a
 {term}`mosaic` that places every tile at its recorded stage position. Tiles deeper than 8 bits are stored as
-"crushed" 8-bit codes, in steps of the detector's own noise, so that little real signal is lost; legacy imports
+"crushed" 8-bit codes, in steps of the detector's own noise (the {term}`Quantized` filter), so that little real signal is lost; legacy imports
 stretch the contrast to 8 bits instead. Before a tile is crushed, the import divides it by its brightness gain: one
 number per tile, solved from how much brighter or darker it is than its neighbours where they overlap at their stage
 positions. This evens out beam drift between tiles, so the same structure has the same gray across a seam.
@@ -208,7 +209,7 @@ image. The close-up comes from the full-resolution tiles that `AssembleTiles` cu
 `Assemble` writes the section only at downsample 16 and 32. Nornir test data, built with the published Nornir image.
 
 `Assemble` renders the tiles through the mosaic's {term}`transform` into one image per section, at several
-{term}`downsample` levels (16 and 32 in the lab script for crushed sections, 8, 16 and 32 for legacy ones). For crushed imports, the contrast is set on these
+{term}`downsample` levels (16 and 32 in the TEM scripts for crushed sections, 8, 16 and 32 for legacy ones). For crushed imports, the contrast is set on these
 assembled images (`AdjustAssembledContrast`), giving the `Leveled` images that the later stages read. Viking does not
 need these images to show a section: it draws the tiles through the same transform.
 
@@ -297,7 +298,7 @@ two sections. Nornir test data, RC2 sections 690 to 697, downsample 16.
 
 Cutting and imaging stretch each section a little differently, so a rotation and shift cannot match two sections
 everywhere. `RefineSectionAlignment` lays a grid of points over the pair and finds a local offset for each point,
-first at downsample 32 and then at 16 in the lab script. A neurite is followed from one section to the next, so the
+first at downsample 32 and then at 16 in the TEM scripts. A neurite is followed from one section to the next, so the
 remaining offset decides whether a tracer stays on the same cell.
 
 ```{figure} ../_static/figures/nornir-pipeline/06-grid-refine.png

@@ -25,7 +25,10 @@ their work ([Keeping annotations safe while rebuilding](../explanation/keeping-a
 - `TEMAlign` has run to the end on the volume, and no pipeline is running on it now
   ([Watch builds on the dashboard](watch-builds-on-the-dashboard.md)).
 - A shell in the {term}`build appliance` with the volume folder in `VOL`
-  ([Run the build appliance](run-the-build-appliance.md)).
+  ([Run the build appliance](run-the-build-appliance.md); `VOL` is set in
+  [Build a volume](build-a-volume.md), before step 1).
+- Checks 8, 10 and 11 need the web server that will publish the volume and a Viking install; if those are another
+  person's, run checks 1 to 7 and hand the volume folder on with the results.
 
 ## The checklist
 
@@ -87,7 +90,7 @@ for s in sorted(folders - listed):
 print(f"{len(folders)} section folders, {len(listed)} sections in SliceToVolume.VikingXML, {problems} problem(s)")
 ```
 
-Run it in the build appliance:
+Run it in the build appliance, from a folder that outlives the container (`/projects/<topic>`):
 
 ```bash
 python3 -I check_sections_in_volume.py "$VOL"

@@ -39,19 +39,21 @@ it also holds the progress lines. In the {term}`build appliance` shell:
 TEMBuild /storage4/Volumes/MyVolume 2>&1 | tee /var/log/nornir/MyVolume-TEMBuild-$(date +%Y%m%d-%H%M%S).log
 ```
 
-`/var/log/nornir` is `Logs/nornir-build` on the compute host, so the file outlives the container. In the programmer
-shell, write it under `/tmp/nornir-test-output` instead (`D:\nornir-test-output` on Windows).
+`/var/log/nornir` is `Logs/nornir-build` under the {term}`layout root` of the {term}`compute host`, so the file
+outlives the container. (Developers who run Nornir in the [programmer shell](nornir-programmer-shell.md) write it
+under `/tmp/nornir-test-output` instead.)
 
 ## 2. Find the files
 
 Each `nornir-build` process is one log session, named by its start time, `<session>` = `YYYYMMDD-HHMMSS` (UTC in
-the Nornir images). A TEM script is one process, so one session covers all the pipelines it chains with `--then`.
+the Nornir images). A TEM script is one process, so one session covers all the pipelines it chains (`--then` joins one pipeline to the
+next).
 
 | File | Holds |
 |---|---|
 | `<volume>/logs/log-<session>.txt` | Everything the main process logs. Without `-debug`: warnings and errors only. With `-debug`: everything, down to debug lines. The TEM scripts always pass `-debug`. |
 | `<volume>/logs/log-<session>-Errors.txt` | Errors only. Empty for a clean run. It also holds a crash's traceback. |
-| `$NORNIR_LOG_ROOT/<YYYY-MM-DD>/nornir-session-<session>.log` | The main process's lines and those logged inside pool worker processes. `NORNIR_LOG_ROOT` is `/var/log/nornir` in the appliance and `/workspace/.nornir-logs` in the programmer shell. |
+| `$NORNIR_LOG_ROOT/<YYYY-MM-DD>/nornir-session-<session>.log` | The main process's lines and those logged inside pool worker processes. `NORNIR_LOG_ROOT` is `/var/log/nornir` in the appliance and `/workspace/.nornir-logs` in the [programmer shell](nornir-programmer-shell.md) (developers' shell). |
 | `$NORNIR_LOG_ROOT/<YYYY-MM-DD>/nornir-session-<session>-errors.log` | Warnings and errors only. |
 | Your `tee` file (step 1) | Everything above, the progress lines, and the traceback of a crash. |
 | `<volume>/Timing.txt` | One line per pipeline run: date, time, name and run time, also for a run that crashed. |
@@ -112,7 +114,7 @@ Every line is `LEVEL - logger - message`. The logger says which code wrote it: `
 engine and its stages, `nornir_imageregistration...` the image code, and `root` the progress messages that also go
 to the console. Message lines can continue over several lines (the pipeline XML, a traceback).
 
-The lines of a `-debug` run, from the tutorial build:
+The lines of a `-debug` run, from a small test build:
 
 | Line | Meaning |
 |---|---|

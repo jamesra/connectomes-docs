@@ -19,8 +19,9 @@ sources:
 Set up `nornir-build`, the container that builds {term}`volumes <volume>` from the NAS, and open a shell in it to run
 a build.
 
-The appliance runs on the compute host (Ubuntu with a GPU), or on a Windows machine with Docker Desktop and WSL2. It
-uses published images and never builds them:
+The appliance runs on the {term}`compute host` (Ubuntu with a GPU), or on a Windows machine with Docker Desktop and
+WSL2. You need a host like that, and the capture and volume folders on a {term}`NAS` share it can reach (no NAS: see
+Less common, at the end). The appliance uses published images and never builds them:
 
 | Image | When |
 |---|---|
@@ -29,10 +30,11 @@ uses published images and never builds them:
 
 The launcher picks one by starting a short `nvidia-smi` container; if that fails it uses `nornir:prod`.
 
-The launcher is `stack.ps1` at the layout root. On the compute host it is also the shell command `stack` (an alias
-`Initialize-DockerHost.ps1 -SetUserEnv` adds; log in again after it), so `stack nornir-build pull` there is
-`stack.ps1 nornir-build pull -Target compute` from the dev box. Every verb is in
-[stack.ps1 commands](../reference/stack-commands.md).
+The launcher is `stack.ps1` at the {term}`layout root` (`/srv/docker` on Ubuntu, `D:\Docker` on Windows; `<root>` below).
+On the compute host it is also the shell command `stack` (an alias `Initialize-DockerHost.ps1 -SetUserEnv` adds; log
+in again after it), so `stack nornir-build pull` there is `stack.ps1 nornir-build pull -Target compute` from the
+{term}`dev box`. On the compute host itself, or one Windows machine that is both, leave `-Target compute` out of the
+commands below. Every verb is in [stack.ps1 commands](../reference/stack-commands.md).
 
 ## 1. Set up the host
 
@@ -107,7 +109,7 @@ build that uses it fails at once instead of writing inside the container. When t
 
 ## 3. Start a build session
 
-From the dev box (`D:\Docker\stack.ps1` by default):
+From the dev box (`D:\Docker\stack.ps1` by default; on the compute host, `stack` with the same arguments):
 
 1. Start the dashboard, then the appliance:
 
@@ -188,6 +190,9 @@ More: [Troubleshoot the server hosts](troubleshoot-server-hosts.md).
 
 ## Less common
 
+- **No NAS share:** `start-nornir-build.ps1 -SkipNetMounts` starts the appliance without shares; keep the capture and
+  volume under `/projects/<topic>`, which is a folder of the host's `Projects/` and survives a rebuild. Without the
+  switch the launcher stops with `Missing shared CIFS layout`.
 - **Settings:** shared memory, open files, MQTT, debugpy and extra `docker run` arguments are keys of
   `Run/nornir-build/nornir-build.run.env`
   ([Nornir configuration reference](https://nornir.github.io/deployment/configuration_reference.html)).
