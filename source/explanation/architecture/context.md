@@ -16,8 +16,9 @@ sources:
 Who uses the Connectomes system and which outside systems it depends on (C4 level 1). The parts inside the system
 are on [Containers](containers.md).
 
-The system is Nornir (builds volumes from microscope images), Viking (traces cells and their connections in those
-volumes) and the SAM2 segmentation servers that propose cell outlines. See
+The system is Nornir (builds volumes from microscope images; {term}`Pyre` is its program for correcting registrations),
+Viking (traces cells and their connections in those volumes) and the {term}`SAM2` segmentation servers that propose
+cell outlines. See
 [From tissue to circuit](../tissue-to-circuit.md) for what each step does to the data.
 
 ## People
@@ -65,9 +66,9 @@ through Pitt's DNS and load balancer; GitHub, a certificate authority and Slack 
 
 | System | Role |
 |---|---|
-| SerialEM microscopes | Image each section as many overlapping TEM tiles, about 2 nm per pixel. |
-| Light microscopes (CMP) | Image sections probed for small molecules, so cells can be classified by molecular signature. |
-| Lab NAS | Holds the raw tiles and every built volume: mosaics, section registrations (`.stos`) and tile pyramids. Nornir writes there, the tile servers read from there. |
+| {term}`SerialEM` microscopes | Image each section as many overlapping TEM tiles, about 2 nm per pixel. |
+| Light microscopes ({term}`CMP`) | Image sections probed for small molecules, so cells can be classified by molecular signature. |
+| Lab {term}`NAS` | Holds the raw tiles and every built volume: mosaics, section registrations (`.stos`) and tile pyramids. Nornir writes there, the tile servers read from there. |
 | Pitt DNS and load balancer | Publish the public names and pass port 443 (and 80) through to the web host's proxy; `identity` and `segmentation` have their own addresses that skip the proxy. |
 | Certificate authority | Let's Encrypt or InCommon ({term}`ACME` with an account key) issues the one certificate every service presents. |
 | GitHub and GHCR | Source code, container images (`ghcr.io/jamesra/...`), the Pyre installer, and the built copy of this site. |

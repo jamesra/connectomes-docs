@@ -44,7 +44,8 @@ folder, not a checkout you already work in, so throwing the change away at the e
    ```
 
    `core.longpaths=true` lets git write the repository's longest file names, which pass Windows' 260-character limit
-   when the folder path is long.
+   when the folder path is long. `gRPC_Protos` is a submodule: the shared `.proto` files that define the {term}`gRPC`
+   messages the client and servers exchange. This tutorial does not touch it.
 
 3. Check that the working tree is clean and the submodule is checked out:
 

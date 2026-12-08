@@ -28,7 +28,8 @@ sources:
   - nornir:nornir-pools/pyproject.toml (threadpoolctl)
   - nornir:nornir-buildmanager/tests/pipeline/setup_pipeline.py (TESTOUTPUTPATH required)
   - nornir:nornir-buildmanager/nornir_buildmanager/importers/serialem_utils.py (NORNIR_IMPORT_CACHE_PATH)
-  - "Walked the Nornir section 2026-12-08 on a fresh clone of nornir dev a2a48c9 in a Windows Python 3.14 venv: the pyre_development install order left out pytest and threadpoolctl; the bash form of step 3 fails in PowerShell; tests/pipeline took 44 min (163 passed, 2 failed); without NORNIR_IMPORT_CACHE_PATH it rewrote a .pickle in the test data"
+  - "Walked the Nornir section 2026-12-08 on a fresh clone of nornir dev a2a48c9 in a Windows Python 3.14 venv: the bash form of step 3 fails in PowerShell; tests/pipeline took 44 min (163 passed, 2 failed); without NORNIR_IMPORT_CACHE_PATH it rewrote a .pickle in the test data"
+  - "Walked again 2026-12-08 on git-archive copies of Viking dev e3e3d2ead, Viking Net4.8 d85995699, nornir dev ba5d0c6 and Sam2Trainer master 498022b: pyre_development install list (now with pytest, threadpoolctl) in a fresh venv; tests/pipeline with the marker filter and an empty TESTINPUTPATH 130 passed, 36 skipped in 19 s; GrpcSectionCorrectionService.Tests 93 passed; ConnectomeDataModelCoreTests 492 passed, 1 failed (GeometryCanLoad, lab SQL Server); WebAnnotationTests 1727 passed; gallery tests 575 passed"
 ---
 
 # Build and test the tools from source
@@ -43,7 +44,7 @@ feature branches and no pull requests. Commit on that branch and push when the w
 | [Viking](https://github.com/jamesra/Viking) | `dev` | Servers (gRPC annotation, section correction, OData, export, Identity), Docker files, the gRPC clients (gRPC Viking, Jotunn, VikingAU) | C#, .NET 10 |
 | [Viking](https://github.com/jamesra/Viking), checked out a second time | `Net4.8` | The Viking client people install (WCF), VikingAU, MonogameTestbed, and the WCF annotation server | C#, .NET Framework 4.8 |
 | [viking_gRPC_protos](https://github.com/jamesra/viking_gRPC_protos) | `master` | Every `.proto` file; a submodule (`gRPC_Protos`) of both Viking checkouts and of {term}`Sam2Trainer` | Protocol Buffers |
-| [nornir](https://github.com/jamesra/nornir) | `dev` (umbrella); each package submodule on the branch named in `.gitmodules` | Volume building, Pyre, the Docker stack tooling, training-set export | Python |
+| [nornir](https://github.com/jamesra/nornir) | `dev` (the umbrella repository, which holds each package as a {term}`submodule pointer`); each package submodule on the branch named in `.gitmodules` | Volume building, Pyre, the Docker stack tooling, training-set export | Python |
 | [Sam2SegmentationTrainer](https://github.com/jamesra/Sam2SegmentationTrainer) (Sam2Trainer) | `master` | SAM2 fine-tuning, the segmentation server, the annotation galleries | Python |
 | [connectomes-deploy](https://github.com/jamesra/connectomes-deploy) | `main` | `stack.ps1`, the host layout (`Initialize-DockerHost.ps1`), image pins; no application code | PowerShell |
 
@@ -73,10 +74,14 @@ Needs Windows and the .NET SDK named in `global.json` (10.0).
 3. Run the test project next to the code you changed, for example:
 
    ```powershell
-   dotnet test Viking/Servers/ConnectomeDataModelCoreTests/ConnectomeDataModelCoreTests.csproj
+   dotnet test Viking/Servers/GrpcSectionCorrectionService.Tests/GrpcSectionCorrectionService.Tests.csproj
    ```
 
-   Test projects end in `Tests` (find them with `Get-ChildItem -Recurse -Filter *Tests.csproj`). Shared client code
+   Test projects end in `Tests` or `.Tests` (find them with `Get-ChildItem -Recurse -Filter *Tests.csproj`, and the
+   same with `*.Tests.csproj`). Each project names its target framework, and several `dev` test projects target
+   `net9.0`, `net8.0` or `net9.0-windows` rather than `net10.0`: install the matching runtime too, or `dotnet test`
+   stops with `You must install or update .NET to run this application`. Tests that need a live database are in
+   the `LiveData` category; leave them out with `--filter "TestCategory!=LiveData"`. Shared client code
    (`Clients/MonogameXNAGraphicsShared/` and others) must still build in both `Clients/Viking.sln` and
    `Everything.sln`.
 
@@ -137,11 +142,8 @@ Every `nornir-*` package (and `dm4`) is a git submodule of the umbrella reposito
 
 2. Set up Python. On Windows with a display (for Pyre), make a virtual environment and install the packages
    editable, in the order in Nornir's [Pyre development](https://github.com/jamesra/nornir/blob/dev/docs/development/pyre_development.rst)
-   page. That list installs no test tools; add them in the same environment:
-
-   ```powershell
-   pip install pytest threadpoolctl
-   ```
+   page (the list includes `pytest` and `threadpoolctl`). Run it from the umbrella root, with the environment
+   active.
 
    On Linux or in Docker, use the [Nornir programmer shell](nornir-programmer-shell.md), which installs everything
    for you.
@@ -157,7 +159,10 @@ Every `nornir-*` package (and `dm4`) is a git submodule of the umbrella reposito
    ```
 
    `tests/pipeline` builds small volumes end to end and takes most of an hour on a CPU. While you work, name only
-   the test files next to your change; run the whole folder before you push.
+   the test files next to your change; run the whole folder before you push. That time is with the test data: if
+   `TESTINPUTPATH` points at an empty folder, the volume-building tests skip with a `Test data for platform does not
+   exist` message and the run ends in seconds. The corpus and the list of tests that need no data (the CI list) are
+   on [Run the Nornir test suites](run-the-nornir-test-suites.md).
 
    In the programmer shell `NORNIR_HEADLESS` is already set:
 
@@ -196,6 +201,9 @@ Python outside the containers: the segmentation server installs on 3.11 or later
    ```bash
    python -m unittest discover -s tests -t /workspace -v
    ```
+
+   That container needs GPU passthrough and the lab's NAS credentials (the README's prerequisites). Without them,
+   run steps 3 and 4, which need neither.
 
 3. Segmentation server tests (no GPU; SAM2 is replaced by fakes). The suite also fails when the committed gRPC
    stubs no longer match the proto:

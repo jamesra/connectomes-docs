@@ -26,7 +26,9 @@ once, in order.
 
 You need Windows with git, Docker Desktop and the `nornir:dev-cursor-base` image, set up as in
 [Start the Nornir programmer shell](../how-to/nornir-programmer-shell.md) steps 1 and 2. The tests here build a
-tiny volume in a temporary folder, so you need no test data and no real volume.
+tiny volume in a temporary folder, so you need no test data and no real volume. The shell still needs
+`NORNIR_TESTDATA_HOST` set: point it at any empty folder that exists (for example an empty `nornir-testdata` in
+your WSL home); tests that need the test corpus skip.
 
 ## 1. Clone Nornir into a folder of your own
 
@@ -147,7 +149,7 @@ pointer to record.
 
 Your clone has Windows line endings on disk, and git on Windows (`core.autocrlf=true`) knows that. The shell's start
 script sets the same `core.autocrlf=true` when it mounts a Windows checkout; if it can't, it prints a warning, and
-`git status` in the shell then lists hundreds of files as modified although nothing changed. Git LFS files (the Pyre installer under `docs/_static/downloads/`) show as modified in
+`git status` in the shell then lists hundreds of files as modified although nothing changed. Git LFS files (the {term}`Pyre` installer under `docs/_static/downloads/`) show as modified in
 the shell either way, because the image has no `git-lfs`. Run git from Windows. If you must use git in the shell,
 [Get commits out of a Nornir dev container](../how-to/get-commits-out-of-a-nornir-dev-container.md) says how; the
 full rule is Nornir's
