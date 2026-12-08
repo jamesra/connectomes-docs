@@ -11,6 +11,8 @@ sources:
   - "connectomes-docs:source/how-to/review-a-finished-cell.md (the reviewer's checklist and 'Finish the review', linked, not repeated)"
   - "connectomes-docs:source/how-to/work-alongside-other-annotators.md (last save wins; Properties shows Viking's own copy)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/Structures(180)?$select=ID,Label,Tags,Notes (2026-12-07)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
+  - viking-net48:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs at 1a5191e21
 ---
 
 # Answer a reviewer's notes after Needs Work
@@ -62,8 +64,8 @@ then knows not to start a second pass while you fix the first.
 
 For each item in the reviewer's notes:
 
-1. Go to the place it names: paste the position into **Go To Location** (**Ctrl+G**), or type a location number into
-   **Goto Location** (**F12**) ([Share a location](share-a-location.md)).
+1. Go to the place it names: paste the position into **Go to X, Y, Z** (**Ctrl+G**), or type a location number into
+   **Go to Location ID** (**F12**) ([Share a location](share-a-location.md)).
 2. Look at the spot and the sections above and below it. Decide whether you agree.
 3. Fix it with the page for that kind of problem:
 
@@ -97,7 +99,7 @@ For each item in the reviewer's notes:
    3. For the reviewer: cell 4321 is part of this cell; merge needs Review rights.
    ```
 
-   Positions copied with **Ctrl+C** over a spot paste as values anyone can paste into **Go To Location**.
+   Positions copied with **Ctrl+C** over a spot paste as values anyone can paste into **Go to X, Y, Z**.
    If your team keeps a fixed format for notes, use that.
 3. Click **OK**.
 

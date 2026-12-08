@@ -17,6 +17,7 @@ sources:
   - "Papers:32332119.pdf (Sigulinsky et al. 2020: synapse size from the summed open-curve length on each section)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (section numbers; 2026-12-06)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures 6060, 31066, 133045 with Locations, LocationLinks and StructureLinks; 2026-12-06)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Trace a synapse that spans several sections
@@ -50,7 +51,7 @@ RC1 cell 180 (`CBb6`) makes ribbon synapse 6060 onto two cells at once (a dyad),
 | Postsynapse 133045 | 90753 | 249 to 251 |
 
 The ribbon has one line on each section, each linked to the one on the next section. Each postsynaptic density covers
-only the sections where it lies opposite the ribbon. To see it, **Goto Location** (**F12**) and enter `466091`, the
+only the sections where it lies opposite the ribbon. To see it, **Go to Location ID** (**F12**) and enter `466091`, the
 ribbon's line on section 250, where all three halves are present. Its record in the volume's OData service:
 
 % check: odata Locations(466091)

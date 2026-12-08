@@ -7,6 +7,7 @@ sources:
   - "Viking:AnnotationVizLibODataClient/ODataNeuronFactory.cs (network edges come only from structure links)"
   - "wired-em:src/sbfsem/core/types.py (a colour per type; is_synapse is reached only from tests)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureTypes with Notes and ParentID; Structures of types 81, 183, 220, 225, 226, 232, 245-250, 252, 255, 259, 261, 262, 264-266, 269, 270 with parents, Locations, links and LocationLinks; Structures 15559, 87459, 4567, 115; 2026-12-06)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Mark organelles and markers
@@ -30,7 +31,7 @@ RC1's annotators drew these types the same way, and the script in [Check a volum
 4. **No structure links.** Not one of these structures in RC1 is linked to another structure.
 
 Example: multivesicular body 15559 in cell 4567 (`CBa1w`), circles on sections 72 to 75. Press **F12**
-(**Goto Location**) and enter `289692`, its circle on section 73.
+(**Go to Location ID**) and enter `289692`, its circle on section 73.
 
 % check: odata Structures(15559)
 ```json

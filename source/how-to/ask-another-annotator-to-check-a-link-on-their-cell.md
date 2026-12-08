@@ -9,6 +9,7 @@ sources:
   - "Viking-Net4.8:Servers/AnnotationService/AnnotationService/Service/Types/LocationExtensions.cs (Sync sets Username: a tag saved on a location makes you its Last Editor)"
   - "connectomes-docs:source/how-to/review-the-links-you-made-to-other-annotators-cells-this-week.md, move-or-delete-an-annotation-another-annotator-made.md, share-a-location.md, use-unknown-structure-the-questionable-tag-or-a-note.md, label-tag-and-note-a-structure.md, settle-a-volumes-questionable-locations.md, trace-a-cell-and-its-connections.md (linked, not repeated)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureLinks of 96012; Structures 96012 and 14153 with Type and parent Label; their Locations by section; 2026-12-07)"
+  - viking-net48:Clients/Viking/NGVV/UI/Forms/GoToLocationForm.Designer.cs at 1a5191e21
 ---
 
 # Ask another annotator to check a link on their cell
@@ -71,7 +72,7 @@ Send numbers, not descriptions. Each one opens the spot in one step.
 | The volume's name | Location numbers and positions belong to one volume. |
 | The link: both half numbers, in its direction | The cells' **Child Structures** tab, **Name** column; or the script below. |
 | A location of each half, on one section where they face each other | Right double-click the location, **Copy Location ID**. They open it with **F12**. |
-| The position of the contact | Mouse on it, **Ctrl+C**. They open it with **Ctrl+G**, **Ctrl+V**, **Go!** ([Share a location](share-a-location.md)). |
+| The position of the contact | Mouse on it, **Ctrl+C**. They open it with **Ctrl+G**, **Ctrl+V**, **Go** ([Share a location](share-a-location.md)). |
 | The sections each half is on | The half's **Locations** tab, **Section** column. |
 | What you doubt, in one line | Your note. |
 | What you tagged | "Questionable on location ... of my half". |

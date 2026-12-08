@@ -17,6 +17,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/VolumeAccessRoles.cs
   - "connectomes-docs:source/how-to/find-and-fix-common-tracing-mistakes.md and find-and-clean-up-duplicate-synapse-halves.md (their scripts, linked as steps 9 and 10)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180)/Locations, /LocationLinks, /Children with SourceOfLinks and TargetOfLinks, StructureTypes; 2026-12-06)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Review a finished cell
@@ -81,7 +82,7 @@ links from the volume's public OData service and lists:
 
 For each piece and each long jump:
 
-1. Type the location number into **Annotation → Goto Location** (**F12**).
+1. Type the location number into **Annotation → Go to Location ID** (**F12**).
 2. Step through the sections the jump crosses. If the cell is visible there, the tracing missed it.
 3. To fill a jump: right double-click the link, **Delete Link**; continue the cell from one end across the skipped sections;
    then link the last new location to the other end
@@ -207,7 +208,7 @@ nothing.
    print("children with no structure link:", dict(unlinked))
    ```
 
-It prints the four lists. Location numbers go into **Goto Location**; the children with no link are the same rows as
+It prints the four lists. Location numbers go into **Go to Location ID**; the children with no link are the same rows as
 `0` under **Num Links** in step 5, counted by type.
 
 The same data as a skeleton file, with each unmarked tip listed:

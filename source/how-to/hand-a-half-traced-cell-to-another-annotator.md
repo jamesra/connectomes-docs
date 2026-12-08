@@ -9,6 +9,7 @@ sources:
   - "connectomes-docs:source/how-to/find-which-of-your-edits-did-not-save.md (the giver's save check, linked)"
   - "connectomes-docs:source/how-to/share-a-location.md (Export → XML of a bookmark folder, Ctrl+C positions)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180) Notes and Tags; Locations of 180 with LocationLinksA/B expanded; Structures(180)/Children with SourceOfLinks/TargetOfLinks; 2026-12-07)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Hand a half-traced cell to another annotator
@@ -158,7 +159,7 @@ changes nothing.
    ```
 
 The open-end list shows the first 30 by section; the count is the same rule as Viking's **IsUnverifiedTerminal**
-column, so a cell traced as single circles on some sections can show many. Go to a location from the list by typing its number into **Annotation → Goto Location** (**F12**). Organelles and
+column, so a cell traced as single circles on some sections can show many. Go to a location from the list by typing its number into **Annotation → Go to Location ID** (**F12**). Organelles and
 markers never have links, so they appear in the last list too; look only at the halves of contacts.
 
 A position refresh by an operator (Update Volume Positions) changes the time on many locations at once and leaves the

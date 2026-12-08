@@ -10,6 +10,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/Pen/AnnotationOverlayPenFreeDrawCommandV2.cs (PossibleActions)
   - "Papers:32332119.pdf (Sigulinsky et al. 2020, J Neurosci: gap junction appearance, oblique gap junctions look like adherens, adherens junctions immediately adjacent to gap junctions, Fig. 2H and 6)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures 59670, 59671, 95288, 95289, 160650 to 160653 with Locations and StructureLinks; Structures of TypeID 260 and their links; 2026-12-06)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Trace a gap-junction partner from start to finish
@@ -40,7 +41,7 @@ adherens junction 95288 / 95289 next to it (checked 2026-12-06):
 | 95288 | Adherens | 180 | 297 to 301 |
 | 95289 | Adherens | 6169 | 297 to 301 |
 
-Each pair has one two-way link, and each half has one line on every section of its pair. **Goto Location** (**F12**),
+Each pair has one two-way link, and each half has one line on every section of its pair. **Go to Location ID** (**F12**),
 `784061`, opens cell 180's half on section 299. Its record in the volume's OData service:
 
 % check: odata Locations(784061)

@@ -10,6 +10,7 @@ sources:
   - "connectomes-docs:source/how-to/trace-across-a-branch-point-and-a-tangential-process.md (starting a branch from the branch point's arrow; linked)"
   - "connectomes-docs:source/how-to/review-a-finished-cell.md (pieces check; linked)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180|476|5600|6115)/Locations X, Y, Z, Radius and /LocationLinks: overlapping same-section locations, 2 pairs on 476, none on the others; 2026-12-07)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Split one cell's tracing between two annotators by branch
@@ -57,7 +58,7 @@ same process where it crosses section 300.
 
 ## 2. Trace your own branches
 
-1. Go to the location that names your branch (**Annotation → Goto Location**, **F12**).
+1. Go to the location that names your branch (**Annotation → Go to Location ID**, **F12**).
 2. Start on the next section with a **drag from that location's arrow circle** to the process. **Enter** after a
    jump has nothing to link from; and once you have placed a location, **Enter** links to the location *you* placed
    last, never to the other annotator's

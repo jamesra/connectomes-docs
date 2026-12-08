@@ -8,6 +8,7 @@ sources:
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (Terminal, OffEdge columns)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (section numbers; 2026-12-06)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Locations with OffEdge true; Locations with Tags, filtered for Untraceable; LocationLinks and Structures Label, Notes of cells 17527, 13858, 5294, 142, 3756; 2026-12-06)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Choose Off Edge or Untraceable at the end of a process
@@ -72,7 +73,7 @@ If the damage looks like a bad section or a registration error, report it with t
 
 ## Examples in RC1
 
-Checked 2026-12-06. Open each with **Goto Location** (**F12**) and the location number.
+Checked 2026-12-06. Open each with **Go to Location ID** (**F12**) and the location number.
 
 | Location | Cell | Section | Mark | What the record says |
 | --- | --- | --- | --- | --- |

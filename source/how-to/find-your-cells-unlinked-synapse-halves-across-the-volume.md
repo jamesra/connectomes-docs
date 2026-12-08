@@ -9,6 +9,7 @@ sources:
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (ParentID in (...) filter, SourceOfLinks/any() with $count, Locations by Username with Parent expanded; script run on cell 180, 2026-12-07 and 2026-12-08)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (cell 180 children linked only to each other: 132865 and 132866; partner halves with no locations; 2026-12-08)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/StructureLocations/StructureListODataQuery.cs (Num Links counts link ends, not partners; at 50235bfb6)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Find your cells' unlinked synapse halves across the volume
@@ -152,7 +153,7 @@ The type names are RC1's; your volume's list decides what each type is and which
   only rarely; the script skips a type linked in less than `min_share` of its structures. Lower `min_share` to `0`
   to see them all.
 - **The halves**: one row per unlinked half. **go to** is its location on the lowest section; type it into
-  **Annotation → Goto Location** (**F12**). **created** is when the half was made: an old half on a cell you
+  **Annotation → Go to Location ID** (**F12**). **created** is when the half was made: an old half on a cell you
   finished long ago was probably forgotten; a new one may be waiting for a partner someone is tracing now.
 
 ## Decide what each half is

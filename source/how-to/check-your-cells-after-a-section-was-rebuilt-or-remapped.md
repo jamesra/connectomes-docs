@@ -10,6 +10,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (GoToLocation clears LastEditedAnnotationID; Enter continues only from it)"
   - "connectomes-docs:source/how-to/replace-a-section-mosaic.md (the operator's steps, linked)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Locations by Z and LastModified with Parent expanded; script run 2026-12-07)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Check your cells after a section was rebuilt or remapped
@@ -117,7 +118,7 @@ volume's public {term}`OData` service. It needs no account and changes nothing.
        print(f"{cell:<9} {len(ids):>7}  location {ids[0]}")
    ```
 
-Type a number from the last column into **Annotation → Goto Location** (**F12**). The `since` time matters: a
+Type a number from the last column into **Annotation → Go to Location ID** (**F12**). The `since` time matters: a
 position refresh of the whole volume also rewrites **Modified (UTC)** on every location it touches
 ([Resume your own cell after weeks away](resume-your-own-cell-after-weeks-away.md), "When a position refresh hides
 your last edit"), so a `since` before a refresh lists far more than the move.

@@ -11,6 +11,7 @@ sources:
   - "Viking:AnnotationVizLibODataClient/ODataNeuronFactory.cs (one edge per source cell, target cell and source child type; a link per entry)"
   - "connectomes-docs:source/reference/viking/client/VikingUsage_MarshakLab2014.pdf (page 16: discs on alternating sections)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Children of cells 595, 180 and 471 with Locations and links; Structures 40654, 125090, 125188, 125190, 18380, 3171, 3172; 2026-12-06)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Find and clean up duplicate synapse halves
@@ -140,7 +141,7 @@ It needs no account and changes nothing.
    ```
 
 Each candidate is a pair of halves of one type, why it is listed, the sections of each, and either the sections they
-share with the distance between their lines' centres or `no section in common`. Press **F12** (**Goto Location**)
+share with the distance between their lines' centres or `no section in common`. Press **F12** (**Go to Location ID**)
 and enter the location number to look at it.
 
 For RC1 cell 595 (`CBb4`) it prints, among others (checked 2026-12-06):

@@ -14,6 +14,8 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/View/SectionAnnotationsView.cs (adjacent annotations from the reference sections)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (OnReferenceSectionChanged)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/CrushContrastStore.cs
+  - viking-net48:Clients/Viking/NGVV/UI/Forms/GoToLocationForm.Designer.cs at 1a5191e21
+  - viking-net48:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs at 1a5191e21
 ---
 
 # Make one section look different
@@ -36,7 +38,7 @@ section.
 
 Use this to compare a seam on another mosaic while its neighbours stay on the one the volume is built from.
 
-1. Go to the section, for example RC1 section 184 (**Commands → Go To Location**, **Z:** `184`, **Go!**).
+1. Go to the section, for example RC1 section 184 (**Commands → Go to X, Y, Z**, **Z:** `184`, **Go**).
 2. Choose **Section → Section Specific Transforms** so it is ticked.
 3. Choose **Section → Channel → TEM.Quantized.Pyramid → Translated_Stage**.
 4. Step to another section with **+** or **-**: it stays on its own mosaic (**Grid** on RC1). Step back to 184:

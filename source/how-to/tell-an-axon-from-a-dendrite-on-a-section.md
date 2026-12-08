@@ -8,6 +8,7 @@ sources:
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureType 237 'axon', a Point child of Cell with no key and empty notes, on a few cells; Structures(59898) on ganglion cell 5107, Locations 785546 to 811190 on sections 308 to 329; checked 2026-12-07)"
   - "Peters A, Palay SL, Webster HdeF (1991) The Fine Structure of the Nervous System, 3rd ed., Oxford University Press (dendrites: ribosomes and rough ER near the soma, microtubules, taper, spines, postsynaptic sites; axons: initial segment, even calibre, neurofilaments, no ribosomes beyond the initial segment, presynaptic vesicles)"
   - "PubMed:6181232 (Dacheux and Raviola 1982, J Neurosci 2:1486-1493: horizontal cell axon and axon terminal)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Tell an axon from a dendrite on a section
@@ -93,7 +94,7 @@ Where the rule breaks, in the retina for example:
    only as good as the synapses you marked and linked.
 
 Example, RC1: it has a point type **axon** (child of Cell, no key) on a few cells. Ganglion cell 5107 has one on
-sections 308 to 329; press **F12** (**Goto Location**) and enter `785546` to see it.
+sections 308 to 329; press **F12** (**Go to Location ID**) and enter `785546` to see it.
 
 % check: odata Structures(59898)?$select=ID,TypeID,ParentID
 ```json

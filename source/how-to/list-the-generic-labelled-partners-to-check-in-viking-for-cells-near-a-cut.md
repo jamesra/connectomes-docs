@@ -11,6 +11,7 @@ sources:
   - "connectomes-docs:media/scripts/case_series.py (memo)"
   - "connectomes-docs:source/how-to/export-cmp-channel-intensities-per-cell.md (yAC cells GABAergic, GAC and GAC Aii glycinergic)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (all Structures ID/ParentID/TypeID/Label, all StructureLinks, StructureSpatialCaches and Locations of the RodBC, GAC Aii and listed partner cells; 2026-12-07)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # List the generic-labelled partners to check in Viking for cells near a cut
@@ -185,7 +186,7 @@ cell near the cut.
 ## 4. Check each partner in Viking
 
 1. Open RC1 in Viking ([Connect to a volume](connect-to-a-volume.md)).
-2. Press **F12** (**Goto Location**), type the `Location` number and press **Enter**. Viking centres on the
+2. Press **F12** (**Go to Location ID**), type the `Location` number and press **Enter**. Viking centres on the
    partner's half of the synapse.
 3. Follow the partner cell from there. Decide its class from the tissue: its shape, stratification and partners, and
    its molecular channels where the soma is in the volume

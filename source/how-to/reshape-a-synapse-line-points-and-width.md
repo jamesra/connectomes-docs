@@ -21,6 +21,7 @@ sources:
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Location 466091: open curve of ribbon synapse 6060; 2026-12-07)"
   - "connectomes-docs:source/how-to/trace-a-synapse-that-spans-several-sections.md, reshape-an-outline-with-the-mouse-points-holes-and-moving-it.md, convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md, measure-synapse-size-and-position.md, undo-an-edit-or-get-back-a-deleted-annotation.md (linked, not repeated)"
   - "connectomes-docs:media/scripts/viking_clips/clips/synapse-replace-line.yaml"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Reshape a synapse line: points and width
@@ -52,7 +53,7 @@ To edit a line someone else drew, read
    line, so a thin line needs more zoom.
 4. Hover and watch the cursor: it shows what a click or drag will do there. Press **F1** for the help window.
 
-**Example (RC1):** **Goto Location** (**F12**) `466091` shows the line of ribbon synapse 6060 on section 250, with the
+**Example (RC1):** **Go to Location ID** (**F12**) `466091` shows the line of ribbon synapse 6060 on section 250, with the
 lines of its two partners nearby. Look, but practise on your own lines: every edit here saves to the server at once.
 
 % check: odata Locations(466091)

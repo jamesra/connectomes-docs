@@ -14,6 +14,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/StructureChildStructuresPage.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/StructureLocations/StructureRow.cs (NumLinks)
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180)/Children with SourceOfLinks and TargetOfLinks; Structures(31273); Locations(469672); 2026-12-06)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Start a partner cell from an unlinked synapse half
@@ -40,7 +41,7 @@ same synapse ([Pick a cell to trace and hand it on](pick-a-cell-and-hand-it-on.m
 3. Double-click a row of a synapse or gap junction type. Viking goes to that half.
 
 Example: RC1 cell 180 (`CBb6`) has ribbon synapse 31273 on sections 277 and 278 with no link (checked
-2026-12-06). Its location on section 278 is 469672: **Goto Location** (**F12**), `469672`. The
+2026-12-06). Its location on section 278 is 469672: **Go to Location ID** (**F12**), `469672`. The
 ribbon's record in the volume's OData service:
 
 % check: odata Structures(31273)

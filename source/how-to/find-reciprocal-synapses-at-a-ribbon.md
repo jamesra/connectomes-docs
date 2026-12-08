@@ -9,6 +9,7 @@ sources:
   - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; Structures and StructureLinks of the whole volume; Locations of the ribbon halves of cells labelled CBb3, CBb3n, CBb5 and CBb6 and of their linked conventional inputs; 2026-12-07)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (SliceToVolume1, the current registration; 2026-12-07)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 (reciprocal-ribbons)=
@@ -228,7 +229,7 @@ What this means for distance rules on RC1 until the positions are refreshed:
 (reciprocal-ribbons-use)=
 ## 4. Look at the sites in Viking
 
-Every ID opens in Viking with **Goto Structure** (F11), like a cell number ([Find a cell](find-a-cell.md)): `Site`
+Every ID opens in Viking with **Go to Structure ID** (F11), like a cell number ([Find a cell](find-a-cell.md)): `Site`
 and `RibbonIDs` are the ribbon halves, `ReturnID` the return's postsynaptic half on the bipolar cell, `Partner` the
 partner cell. Open a few reciprocal sites and a few returns over 1 µm before you report a number: the near ones
 should show the amacrine process with vesicles beside the ribbon, the far ones a return on another varicosity.

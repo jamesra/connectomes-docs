@@ -16,6 +16,8 @@ sources:
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML <ChannelInfo>, <Tileset>"
   - "Anderson et al. 2011, Mol Vis 17:355-379 (PMID 21311605): Methods, Figures 2 and 3"
   - "connectomes-docs:media/scripts/viking_clips/clips/cmp-channels.yaml"
+  - viking-net48:Clients/Viking/NGVV/UI/Forms/GoToLocationForm.Designer.cs at 1a5191e21
+  - viking-net48:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs at 1a5191e21
 ---
 
 # View the molecular channels of RC1
@@ -62,7 +64,7 @@ electron microscope image.
 ## See the colour
 
 1. Open RC1 ([Your first Viking session](../tutorials/first-viking-session.md) shows how, without an account).
-2. Choose **Commands → Go To Location**, change **Z:** to `184` and click **Go!**. Or press **+** and **-** (with
+2. Choose **Commands → Go to X, Y, Z**, change **Z:** to `184` and click **Go**. Or press **+** and **-** (with
    Shift for ten sections) until the section number on the left edge reads 184.
 3. Zoom to a magnification between about 50 and 15 (status bar, bottom). The profiles that hold GABA are red; bipolar
    cell terminals, glia and AII amacrine cells stay grey.

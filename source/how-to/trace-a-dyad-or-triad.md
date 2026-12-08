@@ -8,6 +8,7 @@ sources:
   - Viking-Net4.8:AnnotationVizLib/Graph/Neurons/NeuronGraph.cs (NeuronEdge.Links: one entry per structure link)
   - "connectomes-docs:source/reference/viking/client/VikingUsage_MarshakLab2014.pdf (pages 14-15; no rule for several partners)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureLinks with Source/TypeID 73 and their Postsynapse targets; Structures 16369, 40654, 125090, 1639 with Locations; 2026-12-06)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Trace a dyad or triad
@@ -48,7 +49,7 @@ RC1 rod bipolar cell 10959 (`RodBC`) has ribbon synapse 16369 on sections 191 to
 | Postsynapse 86750 | 86747 (`AC`) | 192 to 195 |
 | Postsynapse 86755 | 86751 (no label) | 193 to 196 |
 
-To see it, press **F12** (**Goto Location**) and enter `301961`, the ribbon's line on section 194, where all four
+To see it, press **F12** (**Go to Location ID**) and enter `301961`, the ribbon's line on section 194, where all four
 halves are present.
 
 % check: odata Locations(301961)

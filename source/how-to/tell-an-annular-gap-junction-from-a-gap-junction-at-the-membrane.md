@@ -10,6 +10,7 @@ sources:
   - "Jordan K, Chodock R, Hand AR, Laird DW (2001). The origin of annular junctions: a mechanism of gap junction internalization. J Cell Sci 114:763-773 (PMID 11171382)"
   - "Piehl M, Lehmann C, Gumpert A, Denizot JP, Segretain D, Falk MM (2007). Internalization of large double-membrane intercellular vesicles by a clathrin-dependent endocytic process. Mol Biol Cell 18:337-347 (PMID 17108328)"
   - "Falk MM, Baker SM, Gumpert AM, Segretain D, Buckheit RW (2009). Gap junction turnover is achieved by the internalization of small endocytic double-membrane vesicles. Mol Biol Cell 20:3342-3352 (PMID 19458184)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Tell an annular gap junction from a gap junction at the membrane
@@ -118,7 +119,7 @@ RC1's type list has two types for internalised gap junction membrane, **Annular 
 annotators place them under the cell, draw them almost all as circles, and never link them
 ([Structure types and links](../reference/structure-types-and-links.md)). These are RC1's choices, not a rule.
 
-Annular Gap Junction 123711 is on AII amacrine cell 5464, sections 192 to 194. Press **F12** (**Goto Location**) and
+Annular Gap Junction 123711 is on AII amacrine cell 5464, sections 192 to 194. Press **F12** (**Go to Location ID**) and
 enter `1260750` to see it on section 192, then step **+** to see the ring close.
 
 % check: odata Structures(123711)?$select=ID,TypeID,ParentID

@@ -8,6 +8,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (GoToLocation clears LastEditedAnnotationID; Enter continues only from it)"
   - "connectomes-docs:source/how-to/replace-a-section-mosaic.md (the operators' steps, linked)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/$metadata (Location: Z, Created, LastModified, Username, Parent)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Recover edits made while a section's mosaic was being replaced
@@ -108,7 +109,7 @@ window opened, by cell. It reads the volume's public {term}`OData` service, need
            print(f"{cell:<9} {l['ID']:<10} {l['LastModified'][:16]}  {when(l):<21} {l['Username'].strip()}")
    ```
 
-Type a number from the **location** column into **Annotation → Goto Location** (**F12**) and look at it as in
+Type a number from the **location** column into **Annotation → Go to Location ID** (**F12**) and look at it as in
 step 1.
 
 - **made in the window** and **edited in the window**: saved before the move ended, so the move did not touch them.

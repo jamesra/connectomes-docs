@@ -14,6 +14,8 @@ sources:
   - Viking-Net4.8:Clients/Viking/NGVV/Util/ListViewColumnSorter.cs
   - Viking-Net4.8:AnnotationInterfaces/LocationType.cs
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Locations and child Structures of cell 180, the tabs' own queries; 2026-12-06)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
+  - viking-net48:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs at 1a5191e21
 ---
 
 # Locations and Child Structures tab columns
@@ -35,12 +37,12 @@ One row per {term}`location` of the structure, first loaded in order of section,
 | Column | Holds | Units and notes |
 | --- | --- | --- |
 | **Name** | The location's ID again. | Numbers inside names sort as numbers (`9` before `10`). |
-| **ID** | The location's number. | Paste it into **Annotation → Goto Location** (**F12**). |
-| **X**, **Y** | Centre of the shape in {term}`mosaic space` of its section. | Mosaic pixels. `0` for lines (polylines, open curves, rings). Not a position you can paste into **Go To Location**. |
+| **ID** | The location's number. | Paste it into **Annotation → Go to Location ID** (**F12**). |
+| **X**, **Y** | Centre of the shape in {term}`mosaic space` of its section. | Mosaic pixels. `0` for lines (polylines, open curves, rings). Not a position you can paste into **Go to X, Y, Z**. |
 | **Z** | The section number. | Same as **Section**. |
 | **Last Editor** | The user who last changed the location's shape, position, tags or end mark. | See [Work alongside other annotators](../how-to/work-alongside-other-annotators.md). |
 | **Modified (UTC)** | When that change was saved. | Shown in UTC, not your local time. Sorts by date. |
-| **VolumeX**, **VolumeY** | Centre of the shape in {term}`volume space`. | Volume pixels. With **Section**, this is the position for **Go To Location**. A stored cache: after a registration change it can be stale until **Update Volume Positions…** runs. |
+| **VolumeX**, **VolumeY** | Centre of the shape in {term}`volume space`. | Volume pixels. With **Section**, this is the position for **Go to X, Y, Z**. A stored cache: after a registration change it can be stale until **Update Volume Positions…** runs. |
 | **Width** | Line width for polylines, open curves and rings. | Mosaic pixels. `0` for every other shape. |
 | **Radius** | A circle's radius; for an outline, the radius of a circle of the same area; for a line, half its length. | Mosaic pixels. Multiply by the volume's pixel size for nm (2.176 nm on RC1). |
 | **TypeCode** | The shape, by name. | `POINT`, `CIRCLE`, `POLYLINE`, `POLYGON`, `OPENCURVE`, `CURVEPOLYGON` (closed curve), `CLOSEDCURVE` (ring). Sorts alphabetically. [Location types](annotation-records.md#records-location-types). |
@@ -80,5 +82,5 @@ Double-click a row to go to that child: Viking goes to its location nearest the 
 | `Loading locations... {n} so far` stays for a long time | A large cell on a slow connection; rows already listed can be used. | Wait, or work with the rows shown. |
 | `Could not load the locations: {reason}.` or `Loaded {n} locations, then the rest failed: {reason}.` with **Retry** (the same with `child structures`) | The connection to the server failed or timed out. | Click **Retry**. |
 | `This annotation server has no OData service to list locations from.` | The volume's annotation server has no OData endpoint. | Tell the volume's administrator. |
-| **X**, **Y** pasted into **Go To Location** lands in the wrong place | **X**, **Y** are mosaic coordinates. | Use **VolumeX**, **VolumeY** and **Section**, or the location **ID** with **F12**. |
+| **X**, **Y** pasted into **Go to X, Y, Z** lands in the wrong place | **X**, **Y** are mosaic coordinates. | Use **VolumeX**, **VolumeY** and **Section**, or the location **ID** with **F12**. |
 | Double-click on a row does nothing | The location was deleted after the list loaded, or the server did not answer. | Close and reopen the tab to reload the list. |

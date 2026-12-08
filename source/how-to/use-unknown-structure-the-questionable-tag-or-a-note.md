@@ -9,6 +9,7 @@ sources:
   - "Viking:AnnotationVizLibODataClient/ODataNeuronFactory.cs (one network edge per source cell, target cell and source child type, Unknown included; no code reads the Questionable tag)"
   - "connectomes-docs:media/scripts/connectivity_matrix.py (counts Ribbon Synapse, Conventional and BC Conventional Synapse; leaves Unknown out)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureTypes(244); Structures of type 244 with Notes and links; Locations with Tags ne null; Structure 5487 Notes; Structures 55926 and 55927; 2026-12-06)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # When to use Unknown Structure, the Questionable tag or a note, and how reviewers find them
@@ -143,7 +144,7 @@ for row in sorted(rows, key=lambda r: (r["ParentID"], r["Z"])):
         print(f"cell {row['ParentID']}  section {row['Z']}  location {row['ID']}")
 ```
 
-Each line is a location to open with **F12** (**Goto Location**). Read the cell's notes before you decide. For
+Each line is a location to open with **F12** (**Go to Location ID**). Read the cell's notes before you decide. For
 another volume, change `RC1` in `odata`.
 
 ### Notes

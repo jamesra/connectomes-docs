@@ -8,6 +8,7 @@ sources:
   - "Viking:Servers/GrpcAnnotationService/Services/LocationService.cs (LastModified set on every location save)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/$metadata (Structure.Tags is Edm.String over the SQL xml column)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (contains(Tags,'In Progress') answers 'An error has occurred.'; Tags ne null and ParentID eq null pages in under a second; script run 2026-12-07)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # List the cells you have claimed or left open
@@ -113,7 +114,7 @@ newest tracing on a cell, sort its **Locations** tab by **Modified (UTC)**; a vo
 rewrites that time ([Resume your own cell after weeks away](resume-your-own-cell-after-weeks-away.md), "When a
 position refresh hides your last edit").
 
-Type a cell number into **Annotation → Goto Structure** (**F11**) ([Find a cell](find-a-cell.md)).
+Type a cell number into **Annotation → Go to Structure ID** (**F11**) ([Find a cell](find-a-cell.md)).
 
 ## Clean up your claims
 

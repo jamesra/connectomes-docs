@@ -18,6 +18,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/StructureLocations/StructureLocationRow.cs (IsUnverifiedTerminal)
   - "connectomes-docs:source/reference/viking/client/VikingUsage_MarshakLab2014.pdf (pages 9, 11, 16, 18)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(410)/Locations and /LocationLinks; Locations(201775, 201776, 201777, 201778, 315619, 315620, 315621, 315622); Scale(); 2026-12-07)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Trace across a branch point and a tangential process
@@ -202,7 +203,7 @@ service, needs no account, and changes nothing.
 
 `(-1, 1, 1)` is a branch point with one link down and two up; `(-1, -1, 1)` is the same fork the other way up, as in
 the example. A step of `2` is a link across one skipped section, for example a damaged one. Put a location number
-from a `check` line into **Goto Location** (**F12**) and look at its links.
+from a `check` line into **Go to Location ID** (**F12**) and look at its links.
 
 The last line counts locations whose two links go to the same neighbouring section. A few are a process that really
 turns back through the sections; a run of them along one process is Hopscotch. Look at them in Viking; when you

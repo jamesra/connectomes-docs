@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - viking-net48:Clients/Viking/LocalBookmarks/FolderUIObj.cs at 1a5191e21
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/GoToLocationForm.cs
   - Viking-Net4.8:Clients/Viking/NGVV/Util/Util.cs
@@ -16,6 +17,9 @@ sources:
   - Viking:Servers/IdentityServer/Viking.Identity.Server.Extensions/Services/VikingLaunchCodeService.cs
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/Locations (location 5520 of cell 180)"
   - "connectomes-docs:media/scripts/viking_clips/clips/go-to-a-position.yaml"
+  - viking-net48:Clients/Viking/NGVV/UI/Forms/GoToLocationForm.Designer.cs at 1a5191e21
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
+  - viking-net48:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs at 1a5191e21
 ---
 
 # Share a location in a volume
@@ -49,17 +53,17 @@ one; your collaborator must open the same volume ([Connect to a volume](connect-
 To open a position someone sent you:
 
 1. Copy their text (all four numbers, in order).
-2. In Viking, press **Ctrl+G**, or choose **Commands → Go To Location**. The **Go to location** box opens with X, Y, Z
+2. In Viking, press **Ctrl+G**, or choose **Commands → Go to X, Y, Z**. The **Go to X, Y, Z** box opens with X, Y, Z
    and Downsample.
 3. Press **Ctrl+V** in the box. Viking fills the four fields from the pasted text, in order; labels such as `X:` are
    ignored.
-4. Click **Go!**.
+4. Click **Go**.
 
-The view moves to that section, place and zoom. The movie shows the **Go to location** box filled in, then the jump
+The view moves to that section, place and zoom. The movie shows the **Go to X, Y, Z** box filled in, then the jump
 (7 s, captioned, no sound):
 
 ```{raw} html
-<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Go to a position movie: X, Y, Z and downsample are filled in the Go to location box and the view moves to RC1 section 185 at that point. Text version below." poster="../_static/figures/viking-clips/go-to-a-position-still.png">
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Go to a position movie: X, Y, Z and downsample are filled in the Go to X, Y, Z box and the view moves to RC1 section 185 at that point. Text version below." poster="../_static/figures/viking-clips/go-to-a-position-still.png">
   <source src="../_static/figures/viking-clips/go-to-a-position.webm" type="video/webm">
   <source src="../_static/figures/viking-clips/go-to-a-position.mp4" type="video/mp4">
   <track kind="captions" src="../_static/figures/viking-clips/go-to-a-position.vtt" srclang="en" label="English" default>
@@ -67,8 +71,8 @@ The view moves to that section, place and zoom. The movie shows the **Go to loca
 </video>
 ```
 
-Text version: the view starts zoomed out on section 100 of RC1, with many labelled cell bodies. The **Go to location**
-box opens with X 62890, Y 49338, Z 185 and Downsample 1 filled in. After **Go!**, the view shows section 185 at
+Text version: the view starts zoomed out on section 100 of RC1, with many labelled cell bodies. The **Go to X, Y, Z**
+box opens with X 62890, Y 49338, Z 185 and Downsample 1 filled in. After **Go**, the view shows section 185 at
 downsample 1, close in on a ribbon synapse at the edge of cell 180 (label "C 180"), with cells 94622 and 6169 beside
 it.
 
@@ -81,7 +85,7 @@ the number follows the annotation if it is moved.
    and choose **Copy Location ID: {number}**. Viking copies the number.
 2. Send the number and the volume name.
 
-To open it: press **F12**, or choose **Annotation → Goto Location**. Type the number in the **Enter Location ID** box
+To open it: press **F12**, or choose **Annotation → Go to Location ID**. Type the number in the **Enter Location ID** box
 and press Enter or click **Go** (the box stays open for the next number), or click **OK** to jump and close it ([Find a cell](find-a-cell.md) covers the same box for structures).
 
 ## Keep and share bookmarks
@@ -98,13 +102,12 @@ Send bookmarks to a collaborator:
 
 Open bookmarks someone sent you:
 
-1. On the **Bookmarks** tab, right-click empty space and choose **Open File...**, or drag the `.xml` file onto the
+1. On the **Bookmarks** tab, right-click empty space and choose **Open Bookmark File as a Separate List...**, or drag the `.xml` file onto the
    tab.
 2. The file appears as its own list. Viking saves changes to that list back into that file, not into your own
    bookmarks. To stop showing it, right-click its top folder and choose **Remove**; the file is not deleted.
 
-To copy someone's bookmarks into your own list instead, right-click one of your folders and choose **Import into
-folder...**.
+To copy someone's bookmarks into your own list instead, right-click one of your folders and choose **Import Bookmark File into This Folder...**. **Open Bookmark File as a Separate List...** keeps the file as its own list; **Import Bookmark File into This Folder...** copies its bookmarks into that folder of your list.
 
 **Export → HTML...** writes a web page listing each bookmark's name, position and comment. Each
 name is a `viking://` link (below) that opens the spot.
@@ -155,8 +158,8 @@ first.
 
 | What you see | Cause | Fix |
 |---|---|---|
-| **Goto Location** box: `Location ID {number} was not found in volume {volume}.` and `Structure and Location IDs are numbered per volume.` | The number belongs to another volume, or the annotation was deleted. | Open the volume it came from. Ask the sender which volume they meant. |
-| **Goto Location** box: `Location ID {number} could not be loaded in volume {volume} because the annotation service denied access.` | Your account (or Anonymous) may not read this volume's annotations. | Sign in with an account that has access, or ask for access. |
+| **Go to Location ID** box: `Location ID {number} was not found in volume {volume}.` and `Structure and Location IDs are numbered per volume.` | The number belongs to another volume, or the annotation was deleted. | Open the volume it came from. Ask the sender which volume they meant. |
+| **Go to Location ID** box: `Location ID {number} could not be loaded in volume {volume} because the annotation service denied access.` | Your account (or Anonymous) may not read this volume's annotations. | Sign in with an account that has access, or ask for access. |
 | Login window: `The launch link could not be used ({reason}); please sign in.` | An **Open in Viking** link's one-use code expired (it lasts 5 minutes), was already used, or the Identity server could not be reached. | Sign in in that window; Viking still opens the volume. Click **Open in Viking** again for a fresh code. |
 | **Go** stays disabled in the **Enter Location ID** box | The number is not in the open volume. | Check the volume and the number. |
 | Clicking or running a `viking://` link does nothing, or Windows asks which app to use | Viking is not installed for this Windows account, or has not started since it was installed. | Install Viking ([Install Viking](install-viking.md)) and start it once. |

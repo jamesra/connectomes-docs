@@ -9,6 +9,8 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/StructureTypeStructuresPage.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (ReturnToLastEditedLocation)
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180) Notes; status tags on Cell structures; 2026-12-06)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
+  - viking-net48:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs at 1a5191e21
 ---
 
 # Pick a cell to trace and hand it on
@@ -31,7 +33,7 @@ Pick from one of these, in the order your project gives:
 
 | Where the work comes from | How to find it |
 | --- | --- |
-| A cell your project names by number | **Annotation → Goto Structure** (**F11**) ([Find a cell](find-a-cell.md)). |
+| A cell your project names by number | **Annotation → Go to Structure ID** (**F11**) ([Find a cell](find-a-cell.md)). |
 | The partner of a synapse or gap junction on a traced cell | On the traced cell's **Properties**, **Child Structures** tab, sort by **Num Links**. A synapse or gap junction half with `0` has no partner yet. Double-click the row, and trace the cell across the membrane ([List a cell's child structures](list-structures-by-type.md)). |
 | A cell with unfinished branches | Its **Properties**, **Locations** tab, sort by **IsUnverifiedTerminal**; or right double-click a location, **Unmarked process terminals** ({ref}`find-unfinished-branches`). |
 | Cells of a type with no label, or tagged `Needs Work` or `Check` | **Structure Types** tab, right-click **Cell**, **Properties**, **Structures** tab; sort by **Label** or **Attributes** ([List the structures of a type](list-structures-by-type.md)). |
@@ -79,7 +81,7 @@ Do this when you stop for more than a day, when you finish, or when someone else
    X: 71282.0	Y: 59445.6	Z: 305	DS: 2.30
    ```
 
-   Anyone can paste that line into **Go To Location** (**Ctrl+G**) ([Share a location](share-a-location.md)).
+   Anyone can paste that line into **Go to X, Y, Z** (**Ctrl+G**) ([Share a location](share-a-location.md)).
 4. **Change the status tag.** Press **F4** (on RC1: no key) to remove your `In Progress`, then one of:
 
    | The cell is | Press | Tag |

@@ -9,6 +9,7 @@ sources:
   - "connectomes-docs:source/how-to/review-a-finished-cell.md (the reviewer's checklist and its review script, linked, not repeated)"
   - "connectomes-docs:source/reference/annotation-records.md (X, Y are 0 for lines; VolumeX, VolumeY, Radius)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180) Label, Tags, Notes; Structures(180)/Locations Username, LastModified, VolumeX, VolumeY, Radius; Structures(180)/Children expanded with Locations; 2026-12-07)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Check your own cell before you tag it Done
@@ -147,7 +148,7 @@ pixel is 2.18 nm.
 
 For each row you look at:
 
-1. Type the location number into **Annotation → Goto Location** (**F12**).
+1. Type the location number into **Annotation → Go to Location ID** (**F12**).
 2. Step one section up and down with **+** and **-**. Look at whose membrane the child sits on.
 3. On this cell: nothing to do.
 4. On another cell: move it with **Change Parent...**

@@ -9,6 +9,7 @@ sources:
   - "Viking:AnnotationVizLibODataClient/ODataNeuronFactory.cs (one network edge per source cell, target cell and source child type)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureTypes 73, 227, 230 with Notes, Code, HotKey; Structures of type 227 with parents, Notes, links and Locations; Structures 142, 35574, 180, 22338, 16026, 167179; 2026-12-06)"
   - "RC2, RPC1, RPC2 OData:https://websvc.codepharm.net/<volume>/OData/ (StructureTypes 227 and 230; Structures of type 230; 2026-12-06)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Mark ribbon material that is not a synapse
@@ -104,7 +105,7 @@ has no key: in the Structure Types tab it sits under **Cell**, then **Ribbon Syn
 under a cell, most are circles, and some carry a note with the number of ribbons in them.
 
 Ribbon cluster 35574 lies in cell 142 (`CBb3n`, an ON cone bipolar cell), on sections 190 to 198, one circle per
-section. Press **F12** (**Goto Location**) and enter `543494`, its circle on section 193. Cell 180 (`CBb6`) has
+section. Press **F12** (**Go to Location ID**) and enter `543494`, its circle on section 193. Cell 180 (`CBb6`) has
 several, among them 133046 on sections 231 and 232, the one shown in
 [Recognise structures](../explanation/recognise-structures.md). A few RC1 clusters are linked to a postsynaptic half,
 for example cluster 22338 in cell 16026 to Postsynapse 167179.

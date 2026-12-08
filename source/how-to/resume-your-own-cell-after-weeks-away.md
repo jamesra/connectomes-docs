@@ -12,6 +12,7 @@ sources:
   - "connectomes-docs:source/how-to/hand-a-half-traced-cell-to-another-annotator.md (note layout and the read-only cell check, linked)"
   - "connectomes-docs:source/how-to/read-a-cells-history-who-changed-what-and-when.md (what LastModified and Username record, linked)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Locations $count by LastModified window: a position refresh 2026-11-17 07:07-09:28 UTC and 2026-11-18 01:06-01:08 UTC wrote most of RC1's locations; Username unchanged on them, e.g. Locations(6735); 2026-12-07)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Resume your own cell after weeks away
@@ -26,7 +27,7 @@ wrong link, and its skeleton, synapse counts and connectivity carry the error in
 
 ## 1. Find the cells you were working on
 
-If you know the cell's number, go to it with **Annotation → Goto Structure** (**F11**) ([Find a cell](find-a-cell.md))
+If you know the cell's number, go to it with **Annotation → Go to Structure ID** (**F11**) ([Find a cell](find-a-cell.md))
 and skip to step 2.
 
 If you don't:
@@ -133,7 +134,7 @@ changes nothing.
    ```
 
 **made** counts the locations you created since `since`; **changed** also counts ones you moved, resized, tagged or
-marked. Type a location number from the last column into **Annotation → Goto Location** (**F12**).
+marked. Type a location number from the last column into **Annotation → Go to Location ID** (**F12**).
 
 What it can't show: a location you changed before a refresh, and that nobody changed after it, carries the refresh
 time; the script leaves it out. Your notes and the cell's open ends (below) fill that gap.

@@ -20,6 +20,7 @@ sources:
   - "Viking-Net4.8:Clients/VolumeModel/Section.cs, Clients/VolumeModel/Pyramid.cs (a <Pyramid> becomes a channel named by its Name attribute, e.g. G.InvertedLeveledShadingCorrected.Pyramid)"
   - "Not rehearsed: Pyre (step 3) and Viking (step 6); those steps follow Correct a registration in Pyre and View the molecular channels of RC1"
   - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision: CMP sections registered with the TEM volume)"
+  - viking-net48:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs at 1a5191e21
 ---
 
 # Build light-microscopy (CMP) channels and register them into a TEM volume
@@ -175,7 +176,7 @@ in `FinalStosMap`: check step 4.
 Publish the volume as usual ([Publish a volume folder to the web server](publish-a-volume-folder-to-the-web-server.md)),
 then in Viking ([View the molecular channels of RC1](view-molecular-channels.md) shows each control):
 
-1. Go to the CMP section (**Commands → Go To Location**, **Z:** `697`). It is drawn on its own, in grey.
+1. Go to the CMP section (**Commands → Go to X, Y, Z**, **Z:** `697`). It is drawn on its own, in grey.
 2. Go to its TEM neighbour (696). In the **Sections** tab, right-click the section, choose **Properties**, open the
    **Channels** tab and choose **Multi-channel**. Keep the TEM channel with **Section** **Selected** in white, and
    add a row for the CMP channel (`G.InvertedLeveledShadingCorrected.Pyramid`, named after the probe and filter)

@@ -6,6 +6,7 @@ sources:
   - connectomes-docs:media/scripts/cell_skeleton.py (volume_radius_px, build_tree)
   - connectomes-docs:media/scripts/compare_cell_class.py (CONTACTS, class_cells, chunks, get_all)
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; every cell labelled GAC Aii: Locations with VolumeShape, LocationLinks, child Structures of the five contact types and their Locations, NetworkLinks(Hops=0); Structures(175135, 166221)/Locations; 2026-12-07)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Check that a cell's synapses and gap junctions lie on its traced cable
@@ -106,7 +107,7 @@ and 99 % within 0.85 µm.
 | `off the cell` | 50 | 32 | 26 |
 
 The CSV has one row per contact. `Child` is the contact's structure ID and `WorstLocation` the location to open in
-Viking (**Annotation → Goto Location**, **F12**). `Section` is the section of that location, and `SectionsToCell`
+Viking (**Annotation → Go to Location ID**, **F12**). `Section` is the section of that location, and `SectionsToCell`
 how many sections lie between it and the cell's nearest location.
 
 Three patterns cover most flagged rows:

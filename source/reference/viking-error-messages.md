@@ -4,6 +4,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/**/*.cs
   - Viking-Net4.8:Clients/Viking.UI.WPF/**/*.cs
   - Viking-Net4.8:Clients/VolumeModel/*.cs
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Viking error and warning messages
@@ -65,8 +66,8 @@ When you report a message, copy its text (Ctrl+C in a dialog) and add the Viking
 | **Delete location** dialog (warning): `This is the last location of {structure}; deleting it would delete the structure. {structure} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.` | You deleted the only location of another user's structure without Review access; that would delete the structure. | As above. See [Move or delete an annotation another annotator made](../how-to/move-or-delete-an-annotation-another-annotator-made.md), step 4. |
 | **Delete structure** dialog (question): `Delete {structure} and its {n} locations? This permanently erases ... It cannot be undone.` | Confirmation, not an error. | **No** is the default button. Click **Yes** only when sure. |
 | **Merge polygons** dialog: `The new outline overlaps another polygon of this structure (location {ID}). Merge them into one?` | A change type or redraw made an outline overlap another polygon of the same structure. | **Yes** merges them; **No** keeps both. |
-| **Goto Location** dialog: `Location ID {ID} was not found in volume {volume}. ...` | See [Share a location](../how-to/share-a-location.md), Troubleshooting. | |
-| **Goto Location** dialog: `Location ID {ID} could not be loaded in volume {volume} because the annotation service denied access. ...` | See [Share a location](../how-to/share-a-location.md), Troubleshooting. | |
+| **Go to Location ID** dialog: `Location ID {ID} was not found in volume {volume}. ...` | See [Share a location](../how-to/share-a-location.md), Troubleshooting. | |
+| **Go to Location ID** dialog: `Location ID {ID} could not be loaded in volume {volume} because the annotation service denied access. ...` | See [Share a location](../how-to/share-a-location.md), Troubleshooting. | |
 | **Structure not found** dialog: `There is no structure #{ID} in this volume. ...` | See [Find a cell](../how-to/find-a-cell.md#find-a-cell-open-structure). | |
 | **Go to Structure** dialog: `Structure {ID} has no locations to go to.` | The structure has no locations yet. | Nothing to show; delete it if it is stray. |
 | **Go to Structure** dialog: `Could not go to structure {ID}: this annotation server has no OData service to find its locations.` (also `Could not load location {L} of structure {ID}.` and `Could not go to structure {ID}: {reason}.`) | The server answering for this volume cannot list locations, or the request failed. | Report the server and the reason. |

@@ -9,6 +9,7 @@ sources:
   - "connectomes-docs:source/how-to/ask-another-annotator-to-check-a-link-on-their-cell.md (the request this page answers; its message and note line)"
   - "connectomes-docs:source/how-to/move-or-delete-an-annotation-another-annotator-made.md, fix-a-synapse-half-on-the-wrong-cell-or-type.md, use-unknown-structure-the-questionable-tag-or-a-note.md, settle-a-volumes-questionable-locations.md, trace-a-cell-and-its-connections.md, share-a-location.md, label-tag-and-note-a-structure.md (linked, not repeated)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Locations 1318031 and 274702; Structures 96012, 14153 and their cells; StructureLinks of both; Location Tags; 2026-12-07)"
+  - viking-net48:Clients/Viking/NGVV/UI/Forms/GoToLocationForm.Designer.cs at 1a5191e21
 ---
 
 # Reply to a link check another annotator sent you
@@ -29,7 +30,7 @@ The message should give the volume, the link's two half numbers, a location numb
 
 1. Open the volume they named. Location numbers belong to one volume.
 2. Press **F12**, type a location number from the message and press **Enter**. Viking centres on it. Do the same for
-   the other location. Or press **Ctrl+G**, **Ctrl+V** to paste the position, and **Go!**
+   the other location. Or press **Ctrl+G**, **Ctrl+V** to paste the position, and **Go**
    ([Share a location](share-a-location.md)).
 3. Right double-click the location on your cell's side, **Properties**. Check that its structure belongs to your cell:
    the half's parent is the cell number you trace.

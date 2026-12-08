@@ -1,6 +1,7 @@
 ---
 page-kind: reference
 sources:
+  - viking-net48:Clients/Viking/LocalBookmarks/FolderUIObj.cs at 1a5191e21
   - "Viking-Net4.8:Clients/Viking/Viking/VikingChannelIdentity.cs (PackId Viking and VikingTest)"
   - "Viking-Net4.8:Clients/Viking/Viking/PublishVelopack.ps1 (--packId)"
   - "Viking-Net4.8:Clients/Viking/Viking/Program.cs (VelopackApp.Build().Run(), CreateDebugListener: Logs\\<date>.log in every build)"
@@ -152,7 +153,7 @@ In `%TEMP%\`, all safe to delete while Viking is closed:
 
 | What you see | Cause | What to do |
 |---|---|---|
-| Session log line `User data: kept <old file>; <new file> is newer and differs` | Both places held a different copy, and the one at the new place is newer, so Viking kept it and left the old one | Nothing, if your bookmarks look right. To use the old copy instead, close Viking and copy the old file over the new one (or import its bookmarks with **Import into**, [Share a location](../how-to/share-a-location.md)); then delete the old file |
+| Session log line `User data: kept <old file>; <new file> is newer and differs` | Both places held a different copy, and the one at the new place is newer, so Viking kept it and left the old one | Nothing, if your bookmarks look right. To use the old copy instead, close Viking and copy the old file over the new one (or import its bookmarks with **Import Bookmark File into This Folder...**, [Share a location](../how-to/share-a-location.md)); then delete the old file |
 | Session log line `User data: could not move the user files to ...` | A file was locked or not writable | Close every Viking window and start Viking again |
 | Tiles look old after a rebuild | Cached tiles | [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md) |
 | Preferences back to defaults after an update | The new version found no settings to copy forward | Set them again; keep the old `Viking.exe_Url_*` folders until the new version has started once |

@@ -16,6 +16,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/View/StructureLabelsBase.cs (TagLabel, StructureLabel)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/Structures(180) (Label, Notes, Tags, Confidence, Verified; 2026-12-06)"
+  - viking-net48:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs at 1a5191e21
 ---
 
 # Label, tag and add notes to a cell
@@ -88,7 +89,7 @@ why in the cell's notes. Use **Untraceable** on the last location of a branch yo
 2. Click **OK**.
 
 To point to a spot, put the mouse on it, press **Ctrl+C**, and paste into the notes: the position is pasted as
-`X`, `Y`, `Z` and `DS` values that anyone can paste into **Go To Location**
+`X`, `Y`, `Z` and `DS` values that anyone can paste into **Go to X, Y, Z**
 ([Share a location](share-a-location.md)).
 
 ## Set confidence and verified

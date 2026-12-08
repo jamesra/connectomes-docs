@@ -1,6 +1,7 @@
 ---
 page-kind: reference
 sources:
+  - viking-net48:Clients/Viking/WebAnnotation/SegmentationServiceHealth.cs at 1a5191e21
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/server.py (context.abort calls, RequestLimits, tile_answer_timeout_seconds)
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/location_source.py (LocationError)
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/mask_utils.py (NoMatchingMask)
@@ -27,7 +28,7 @@ messages Viking shows before it reaches a server are in [Viking error messages](
 | Where | What it holds |
 |---|---|
 | Viking's status line | `Segment failed: <reason>`. For a timeout, a limit or a model mismatch, `<reason>` is a sentence followed by the server's detail in brackets; for another `FailedPrecondition` it is a sentence followed by `: <detail>`; for `Unavailable` it names the service and drops the detail (table below); for any other status it is `Status(StatusCode="<code>", Detail="<detail>")`. |
-| Viking's **Seg** status-bar chip | `Seg Error`, red, when the server failed (not for `FailedPrecondition`, `NotFound` or a cancelled call). Its tooltip: `The segmentation service is not working: <reason>` and `Viking tries again with the next request.` |
+| Viking's **Seg** status-bar chip | `Seg Error`, red, when the server failed (not for `FailedPrecondition`, `NotFound` or a cancelled call). The status text shows `Segmentation service error: <reason>. Click Seg in the status bar to change or clear the service.` once for each new reason. Its tooltip: `The segmentation service is not working: <reason>` and `Viking tries again with the next request.` |
 | `%TEMP%\viking-seg-diag.log` on the annotator's computer | `<method> req=<id> <code>: <detail>` for each failure in the table below, `<method> req=<id> NO_MATCHING_MASK ...` for an empty prompt, and `<method> error: RpcException: ...` for any other status ([Viking's local files](vikings-local-files.md)). |
 | Server log (`stack.ps1 viking-segmentation logs -Target compute`) | Lines starting `SegmentTiles req=<id>`, `Request refused: ...`, `NO_MATCHING_MASK: ...`, `SegmentLocation context=<id> refused: ...`. The `req=<id>` matches the client log. |
 

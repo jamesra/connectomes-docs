@@ -10,6 +10,7 @@ sources:
   - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureTypes: no nucleus type, Nucleolus 245 and Nuclear filament 248 children of Cell with empty notes; Nucleolus has no structures; Golgi Plaque 87459 in cell 115 (yAC), Locations 992489 to 992494 on sections 58 to 63; checked 2026-12-07)"
   - "Peters A, Palay SL, Webster HdeF (1991) The Fine Structure of the Nervous System, 3rd ed., Oxford University Press (nucleus, nuclear envelope and pores, chromatin, nucleolus, rough and smooth ER, Nissl bodies, Golgi apparatus, mitochondria, lysosomes)"
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
 ---
 
 # Recognise a soma's nucleus and organelles
@@ -64,7 +65,7 @@ What sets the soma apart from its processes:
   between them. Find each soma's own membrane on every section.
 
 Example, RC1: the somata of the inner nuclear layer and ganglion cell layer. Golgi Plaque 87459 is marked in amacrine
-cell 115 on sections 58 to 63; press **F12** (**Goto Location**) and enter `992489` to see it on section 58.
+cell 115 on sections 58 to 63; press **F12** (**Go to Location ID**) and enter `992489` to see it on section 58.
 
 % check: odata Structures(87459)?$select=ID,TypeID,ParentID
 ```json
