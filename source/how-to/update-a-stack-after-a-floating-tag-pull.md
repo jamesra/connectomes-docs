@@ -90,15 +90,15 @@ The digest from step 2 must be in the list. The container has not changed yet.
 ## 4. Recreate the containers
 
 ```powershell
-stack.ps1 viking-proxy restart -Target web
+stack.ps1 viking-proxy up -Target web
 ```
 
 | Stack kind | Action that recreates | Why not the other |
 |---|---|---|
-| Compose stacks (all `viking-*`) | `restart`: `compose up -d --force-recreate --remove-orphans` | `up` can leave the container on the old image after a pull. `rebuild` builds the image again, replacing what you pulled for services that have a build section. |
+| Compose stacks (all `viking-*`) | `up`: `compose up -d --remove-orphans` recreates a container whose tag now names a different image. `restart` (`--force-recreate`) recreates even when nothing changed, and saves the console log first. | `up` never pulls: step 3 comes first. `rebuild` builds the image again, replacing what you pulled for services that have a build section. |
 | `nornir-build` | `rebuild`: removes the container and starts a new one (new `Work/` folder) | `restart` is `docker restart nornir-build`: same container, same old image. Run `rebuild` only when no build is running ([Run the build appliance](run-the-build-appliance.md)). |
 
-`restart` and `rebuild` save each container's console log to `Logs/<stack>/<stack>-before-<action>-<time>.log`
+`restart` and `rebuild` (not `up`) save each container's console log to `Logs/<stack>/<stack>-before-<action>-<time>.log`
 first, so the old run's log survives. Each container is down for a few seconds; for `viking-proxy`,
 `viking-identity` or `viking-annotation` that interrupts every user, so pick a time
 ([Plan a maintenance window](plan-a-maintenance-window.md)).
@@ -106,7 +106,7 @@ first, so the old run's log survives. Each container is down for a few seconds; 
 Steps 3 and 4 in one command, on a host that runs published images:
 
 ```powershell
-stack.ps1 viking-segmentation restart -Target compute -Images ghcr
+stack.ps1 viking-segmentation up -Target compute -Images ghcr
 ```
 
 ## 5. Confirm the container moved
@@ -147,10 +147,10 @@ before cleaning up there.
 
 | What you see | Cause | Fix |
 |---|---|---|
-| Step 5: `.Image` unchanged, equal to the note from step 1 | The container was not recreated (`up` was used), or the pull ran on another host. | Step 3 with the same `-Target`, then `restart`. |
+| Step 5: `.Image` unchanged, equal to the note from step 1 | The pull did not run (`up` never pulls) or ran on another host, or the container was not recreated. | Step 3 with the same `-Target`, then `up` (or `restart`). |
 | Step 5: `.Image` differs from the tag's `.Id` | A newer image arrived under the tag after the recreate, or the compose file names another tag (a fixed `PROXY_NGINX_TAG`). | Check the tag: `docker inspect <c> --format '{{.Config.Image}}'`. |
 | Step 3: the tag's `RepoDigests` lack the registry digest | The pull failed, or the run env names a fixed tag. | Read the `pull` output; check the stack's image variable in `Run/<stack>/<stack>.run.env`. |
 | `denied` from the pull of a `ghcr.io/...` image | The host is not logged in to GHCR, or its token lacks `read:packages`. | [Accounts and tokens](accounts-and-tokens.md). |
 | `<stack>: <services> still run an older build of their image. 'stack.ps1 <stack> restart' moves every service to the current build (a short outage per model).` | Printed after `stack.ps1 viking-segmentation model`: other model containers still run an older image of the shared tag. | `restart` that stack in a quiet moment; segmentation requests to it fail for a few seconds. |
-| `... DOCKER_CERTS_DIR must be set (stack.ps1 exports it)` (or `STACK_DATA_DIR`) | `docker compose` was run directly. | Use `stack.ps1 <stack> restart`. |
+| `... DOCKER_CERTS_DIR must be set (stack.ps1 exports it)` (or `STACK_DATA_DIR`) | `docker compose` was run directly. | Use `stack.ps1 <stack> up`. |
 | `Error response from daemon: No such image: sha256:...` when you inspect the step 1 ID later | The dev box's containerd store dropped the untagged record. | That build can no longer be rolled back to by re-tagging; see [What pruning removes from the dev box's image store](../explanation/what-pruning-removes-from-the-dev-boxs-image-store.md). |

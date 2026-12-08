@@ -69,12 +69,12 @@ Still vulnerable: the upstream image has not been rebuilt yet. Wait for it, or s
 ## 4. Recreate the container
 
 ```powershell
-stack.ps1 viking-proxy restart -Target web
+stack.ps1 viking-proxy up -Target web
 ```
 
-Use `restart`, not `up`: `restart` recreates the container (`compose up -d --force-recreate`), while `up` can leave it
-running the old image after a pull. On a host that runs published images, `stack.ps1 <stack> restart -Target <host>
--Images ghcr` pulls first. Don't call `docker compose` yourself: `stack.ps1` sets variables the compose files need
+Pull first (step 3): `up` never pulls, but recreates a container whose tag now names a different image. `restart`
+(`compose up -d --force-recreate`) recreates even when nothing changed, and saves the console log first. On a host
+that runs published images, `stack.ps1 <stack> up -Target <host> -Images ghcr` pulls first. Don't call `docker compose` yourself: `stack.ps1` sets variables the compose files need
 ([stack.ps1 commands](../reference/stack-commands.md)).
 
 ## 5. Confirm the version changed

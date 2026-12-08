@@ -60,7 +60,7 @@ For the segmentation stack, set `VIKING_SEGMENTATION_IMAGE` in its run env to a 
 stack.ps1 viking-segmentation up -Target compute -Sync -Images ghcr
 ```
 
-`-Images ghcr` pulls before `up`. Use `up`, not `rebuild`: `rebuild` builds again after the pull. To prove each
+`-Images ghcr` pulls before `up`; `up` alone never pulls, so pull first (`stack.ps1 <stack> pull`). Use `up`, not `rebuild`: `rebuild` builds again after the pull. To prove each
 container now runs the pulled image, and to update a stack whose tag moves on its own (`nginx:stable`):
 [Update a stack after a floating-tag pull](update-a-stack-after-a-floating-tag-pull.md). To go back:
 [Roll back an image](roll-back-an-image.md).

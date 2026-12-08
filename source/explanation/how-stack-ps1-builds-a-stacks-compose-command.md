@@ -145,7 +145,8 @@ Compose compares each service's merged settings with the running container. On `
 
 - a container whose settings changed (an interpolated value, a key in its `env_file:`, a key from an overlay) is
   recreated, and the others say `Running`;
-- a container whose tag was pulled again may stay on the old image: after a pull, use `restart` and prove it moved
+- a container whose tag now names a different image is recreated on it; `up` itself never pulls, so run `pull` (or
+  `-Images ghcr`) first and prove it moved
   ([Update a stack after a floating-tag pull](../how-to/update-a-stack-after-a-floating-tag-pull.md));
 - a service that is no longer in any file is removed (`--remove-orphans`). With `-Service <name>`, `up` acts on that
   one service only (`--no-deps`, no `--remove-orphans`).

@@ -70,11 +70,12 @@ build their images on the host: roll them back with step 3.
 3. Pull it and recreate the containers:
 
    ```powershell
-   stack.ps1 viking-segmentation restart -Target compute -Images ghcr
+   stack.ps1 viking-segmentation up -Target compute -Images ghcr
    ```
 
-   `-Images ghcr` pulls before the action. Use `restart`, not `up`: after a pull, `up` can leave the container on
-   the old image; `restart` always recreates it.
+   `-Images ghcr` pulls before the action. `up` never pulls by itself, so pull first (`-Images ghcr`, or
+   `stack.ps1 viking-segmentation pull -Target compute`); then `up` recreates a container whose image changed.
+   Use `restart` instead to force a recreate when nothing changed.
 4. Confirm (step 4 below).
 
 Remove the pin (or set it back to `:latest`) when a fixed image is published, or the stack stays on the old tag.
@@ -122,7 +123,8 @@ Then on the host, compare with what you noted in step 1:
 docker inspect <c> --format '{{.Image}}'
 ```
 
-The ID must be the old one. If it is still the new one, the container was not recreated: run `restart` again.
+The ID must be the old one. If it is still the new one, the pull did not bring the old image, or the container was
+not recreated: check step 2's pull, then run `restart`.
 Then read the log for the errors that started the rollback:
 
 ```powershell
@@ -136,4 +138,4 @@ stack.ps1 viking-corrections logs -Target web -Tail 200
 | `ERROR: ghcr.io/jamesra/<image>:<tag>: not found` from `imagetools inspect` | The tag was never published. | Pick a tag that exists, or use the built-on-host path. |
 | `denied` on pull | The host is not logged in to {term}`GHCR`, or its token lacks `read:packages`. | [Accounts and tokens](accounts-and-tokens.md). |
 | `Error response from daemon: No such image: <id>` | The old image was pruned. | Revert the code and `rebuild -Sync`. |
-| The ID after `restart` is unchanged | `up` was used, or the tag still points at the new image. | Re-tag, then `restart`. |
+| The ID after `up` or `restart` is unchanged | The pull did not run (`up` never pulls), or the tag still points at the new image. | Pull first, or re-tag, then `restart`. |
