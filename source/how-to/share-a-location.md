@@ -82,7 +82,7 @@ the number follows the annotation if it is moved.
 2. Send the number and the volume name.
 
 To open it: press **F12**, or choose **Annotation → Goto Location**. Type the number in the **Enter Location ID** box
-and press Enter or click **Go** ([Find a cell](find-a-cell.md) covers the same box for structures).
+and press Enter or click **Go** (the box stays open for the next number), or click **OK** to jump and close it ([Find a cell](find-a-cell.md) covers the same box for structures).
 
 ## Keep and share bookmarks
 

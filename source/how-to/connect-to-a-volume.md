@@ -91,8 +91,9 @@ Use this for a volume that is not in **Available Volumes**, for example a test c
 1. On **Select Volume**, open **Advanced: Enter Volume URL Manually**. It opens by itself when the volume list could not
    be loaded.
 2. Paste the address into **Volume URL:**. It must point to the volume's {term}`VikingXML` file, for example
-   `https://<server>/<volume>/volume.vikingxml`. An address with no dot anywhere in its path, such as
-   `https://<server>/<volume>`, gets `/volume.vikingxml` added for you; any other address is used exactly as typed.
+   `https://<server>/<volume>/volume.vikingxml`. If the last part of the address has no dot, such as
+   `https://<server>/<volume>` or `https://<server>/RC1.v2/`, Viking adds `/volume.vikingxml` for you. If the last part has
+   a dot (`.../SliceToVolume.VikingXML`), the address is used exactly as typed.
 3. Click **Select**, then go on from step 4 of the list above.
 
 While **Volume URL:** has text in it, **Select** opens that address, not the volume selected in the list. Clear the

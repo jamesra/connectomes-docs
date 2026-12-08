@@ -24,7 +24,8 @@ volume. Open the right volume first ([Connect to a volume](connect-to-a-volume.m
 3. Type the structure number, for example `180`. **Go** and **OK** become available once Viking finds that number in
    the volume.
 4. Press Enter or click **Go** to jump there and keep the box open for the next number. Click **OK** to jump and close
-   it.
+   it. Hover over a button for the same hint: **OK** is "Go to this ID and close the window", **Go** is "Go to this ID
+   and keep the window open for the next one (Enter)".
 
 What you'll see (10 s, captioned, no sound):
 
@@ -44,7 +45,8 @@ right to its neighbour, cell 179.
 ## Go to a location
 
 1. Press **F12**, or choose **Annotation → Goto Location**. The **Enter Location ID** box opens.
-2. Type the location number and press Enter or click **Go**. Viking opens that location's section and centres on it.
+2. Type the location number and press Enter or click **Go** (the box stays open for the next number). Click **OK** to
+   jump and close the box. Viking opens that location's section and centres on it.
 
 What you'll see (7 s, captioned, no sound): the **Enter Location ID** box at the bottom right with `22544` typed in,
 then the jump to that location.
