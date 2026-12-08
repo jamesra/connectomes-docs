@@ -10,6 +10,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py"
   - "nornir:nornir-buildmanager 4e9becf (TEMAlign.sh: CreateVikingXML -OutputFile Grid32 right after AssembleStosOverlays -StosGroup Grid, so -stop-after RefineSectionAlignment#2 writes Grid32.VikingXML; its test tests/pipeline/test_temalign_vikingxml_rerun.py checks that)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py at 29ceea6 (_raise_if_every_pose_ambiguous: AlignSections/StosBrute stops with AllBrutePosesAmbiguousError after writing every pair; BruteWeight recorded on the transform)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.41, 2026-12-07, CPU, MQTT off, operator walk on a fresh copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 691, 693-695 (4 tiles each): TEMImport, TEMBuild, TEMAlign -stop-after RefineSectionAlignment#2, TEMAlign -start-at SliceToVolume, all exit 0; section folders named 691 with 1.idoc became sections 0691 under TEM/; ambiguous-pose ERROR line in the errors file; overlays in TEM/Grid32; Cropping warning once per section"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.43, 2026-12-08, CPU, MQTT off, operator walk on a fresh copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 691, 693-695: the six steps as written, all exit 0; four runs wrote four log-<time>-Errors.txt files, the ambiguous-pose line in the first TEMAlign run's"
 ---
@@ -145,7 +146,8 @@ Each pair's result is a {term}`slice-to-slice transform` (`.stos` file).
 
    A line
    `StosBrute: <n> ambiguous pose(s) (weight < 3.0): <pairs>` names pairs whose brute-force pose did not clearly
-   beat the others: check those first. It is an ERROR line, but the run went on and exits 0
+   beat the others: check those first. It is an ERROR line, but the run went on and exits 0, unless every chosen pair is ambiguous: then the run stops after
+   writing the pairs (see Troubleshooting)
    ([Read the errors file: which ERROR lines are expected](read-the-errors-file-which-error-lines-are-expected.md)).
 2. Look at the overlays, `$VOL/TEM/Grid32/overlay_<mapped>-<control>_*.png` (one per pair; open them from a computer
    that can read the volume folder), or page through `Grid32.VikingXML` in Viking: membranes should continue from one section to the next.
@@ -188,3 +190,4 @@ Existing results are reused by checksum, so re-running a script only redoes what
 | A section's tile blocks are joined in the wrong place; `NeedsReview="1"` | The stage positions were off by more than Translate searches. | A manual offset (step 3). |
 | A section is rotated or shifted against its neighbours in `Grid32` | The brute-force search chose a wrong pose (torn or folded section). | [Correct a registration in Pyre](correct-a-registration-in-pyre.md). |
 | A script stops with an error | See {ref}`tem-scripts-troubleshooting`. | |
+| `StosBrute <group>: every one of the <n> pair(s) has an ambiguous pose (weight < 3), so the poses are likely wrong and later stages would refine from them:`, then one line per pair `<pair>: angle <a> deg, weight <w>`, then `The .stos files are written. Place a Manual .stos for these pairs in <group folder>/Manual, or rerun AlignSections with other brute settings (-Method, -AngleRange, -Downsample).`; the run exits non-zero | Every pair the run chose registered below the weight threshold, so none has a clearly best pose and a refine would start from poses that are probably all wrong. The `.stos` files are written, so you can look at them. Pairs without a recorded weight do not count as ambiguous until they are recomputed; one pair with a clear pose keeps the per-pair `ambiguous pose` warnings only. | Open the overlays of the listed pairs ([Find bad section pairs](find-bad-section-pairs.md)). Place a Manual `.stos` for each ([Correct a registration in Pyre](correct-a-registration-in-pyre.md)), or rerun `AlignSections` with another `-Method`, `-AngleRange` or `-Downsample` ([Narrow the brute-force search](narrow-the-brute-force-search-with-anglerange-and-noflipcheck.md)). |

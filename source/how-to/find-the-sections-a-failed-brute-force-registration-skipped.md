@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py at 29ceea6 (_raise_if_every_pose_ambiguous)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py at release 1.7.35 (d9b1d7c; unchanged at c545ce1): CreateOrUpdateSectionToSectionMapping ('Sections dropped from registration: no channel matching ...'); _stos_brute_pairs ('StosBrute could not prepare pair', 'StosBrute failed for pair', a failed pair stops new submissions, finished pairs are saved, then StosBrutePairError; 'ambiguous pose (weight ... < 3.0)'); prepare_filter_to_filter_brute_registration (a pair whose image cannot be made is skipped without an error); SelectBestRegistrationChain (works only on the mapped sections of PotentialRegistrationChain; 'No control section candidates found', 'No SectionMapping data found', 'Winning transform is none'); BuildSliceToVolumeTransforms ('SliceToVolume stopped before writing')"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/stos_brute_pairs.py (StosBrutePairError; STOS_BRUTE_AMBIGUOUS_WEIGHT = 3.0)"
   - "nornir:nornir-buildmanager at release 1.7.36 (umbrella b2575db; messages from the code, not re-run): a4ea0da 'StosBrute skips ...' and 'N of M pair(s) skipped'; 7ed250d image size check (more than 3 px off); d86e56e ListGroupSectionMappings 'MISSING FILE'; 4a5c6b8 SelectBestRegistrationChain 'Removed <n> <map> row(s) whose mapped section is no longer mapped in <input map>'"
@@ -161,7 +162,7 @@ step 1: it should print `One root: <center>`. Then run step 2 here again: both l
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| `TEMAlign` exits 0, but a section is out of place in the volume | A pair with a low weight, or weight `0.00`, was kept. Not an error. | `grep 'ambiguous pose'` in the output; step 3. |
+| `TEMAlign` exits 0, but a section is out of place in the volume | A pair with a low weight, or weight `0.00`, was kept. Not an error, unless every chosen pair is ambiguous: then `AlignSections` exits non-zero ([Nornir build log messages](../reference/nornir-build-messages.md), Section registration). | `grep 'ambiguous pose'` in the output; step 3. |
 | A section is in `FinalStosMap` but the check lists it in no candidate pair | The row's pair has a locked transform: `SelectBestRegistrationChain` removes rows for sections that are no longer candidates (`Removed <n> FinalStosMap row(s) whose mapped section is no longer mapped in PotentialRegistrationChain: ...`), but keeps a locked one with a warning. | Build the section's images (step 4), or remove the row: [Edit a StosMap](edit-a-stosmap.md), step 2. |
 | The check lists every section, and `ListStosMap` says `No stos map found with name PotentialRegistrationChain` | `TEMAlign` has not run on the volume yet. | Nothing to find: run `TEMAlign "$VOL"`. |
 | `StosBrute ...: no Assemble mask` | The section's `Mask` filter at level 64 is missing. | `TEMBuild "$VOL"`; then step 4. |

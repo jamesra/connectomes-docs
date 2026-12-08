@@ -13,6 +13,7 @@ sources:
   - "image:ghcr.io/jamesra/nornir:prod-1.7.39, CreateVikingXML -StosGroup SliceToVolume1 on a copy of a small test volume, 2026-12-07: first run wrote the zip with mtime_ns= member comments; second run 'VikingXML zip up to date'; a .stos touched (same bytes) kept the zip and updated its recorded time; a .stos given other bytes and a 2020 time rewrote the zip"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at release 1.7.41 (umbrella 6989fb8, buildmanager f2cdb3b: DetermineVolumeScale from the StosMap CenterSection's Scale on the exported StosGroups' ControlChannelName; _warn_scale_outliers, 1%; _min_volume_scale fallback with a warning)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at buildmanager c2f401a (d00cdc4: a CMP-only section's StosMap row is left out of a TEM group, not counted missing; 56fa870 PlanCmpOverlays: a registered CMP-only section's channels are shown on its TEM control section; 4496fe2: the not-registered warning names CMPIntoTEMAlign -start-at CopyStosGroup)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at 9d79001 (_use_for_volume_transforms: UseForVolume marks the transform a channel's Tileset was built from; the name rule for channels with no Tileset record)"
   - "nornir:nornir-buildmanager 4e9becf (TEMAlign.sh: Grid32's CreateVikingXML right after AssembleStosOverlays -StosGroup Grid, SliceToVolume's at the end; TEMBuildQuantized.sh: BuildTilePyramids -Downsample 32 before CreateVikingXML; its test tests/pipeline/test_temalign_vikingxml_rerun.py: a second TEMBuild + TEMAlign changes the three VikingXML files only by ChannelToVolume transform entries)"
 ---
 
@@ -57,6 +58,16 @@ section has a slice-to-volume transform in the export, `CreateVikingXML` shows i
 registered to, as extra channels of that section; until then it logs
 `CreateVikingXML: CMP section <n> (<channels>): not registered yet ...` and names the next step
 ([Build CMP channels and register them into a TEM volume](../how-to/build-cmp-channels-and-register-them-into-a-tem-volume.md)).
+
+Each channel's mosaic transforms carry `UseForVolume="true"` or `"false"`, and Viking opens a section with the last
+transform marked true (the first transform listed if none is). The one marked is the transform the channel's
+assembled tiles were built from: the transform whose name and checksum match the `InputTransform` and
+`InputTransformChecksum` recorded on the channel's Tileset. A trial transform such as `GridTrial`, or a second `Grid`
+that the tiles were not built from, is marked false, so the image Viking shows lines up with the transform it draws
+it with. A channel with no Tileset recording its input transform (a pyramid-only channel, or imported tilesets such
+as RC1's) keeps the name rule: every transform whose name contains `grid` is marked. `CreateVikingXML` logs which rule
+it used for the channel; a Tileset whose recorded transform matches no transform in the channel gets a warning
+(`... matches no transform; rebuild it with AssembleTiles`) and also uses the name rule.
 
 A `-StosMap` or `-StosGroup` the volume does not have stops the run before anything is written:
 `CreateVikingXML: StosMap '<map>' is not in the volume; existing StosMaps: ...` or `CreateVikingXML: StosGroup

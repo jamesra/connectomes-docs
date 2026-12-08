@@ -19,6 +19,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/no_delete.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/vikingvolume.py (locks on adopt)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (GridTransform: a locked Grid wins; e0fabb3)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/tilepyramidnode.py at 5f91827 (a level with no TilesValidated is counted and opened once, then recorded)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/levelnode.py, tilepyramidnode.py (imported level 1 never auto-cleaned; aa2c797)"
 ---
 
@@ -138,6 +139,11 @@ Level 1 of an imported filter (one without a `HistogramChecksum`, such as `Raw8`
 automatically, with or without `-no-delete`: nothing can rebuild it, so an invalid one is reported
 (`Not cleaning level 1 of imported filter: ...`) and its files are kept. Coarser levels, and level 1 of filters
 `AdjustContrast` derives (`Leveled`), are cleaned as usual.
+
+A level whose metadata has no `TilesValidated` (a volume whose metadata was written in the older link style) is not
+judged invalid for that. Nornir counts its tiles and opens each once (`Validating tiles in <path>, tiles were never
+validated`), then records `TilesValidated`, so later runs skip the check. The level is cleaned and rebuilt only if it
+really lacks tiles. Expect one read pass over each such level on the first run.
 
 ## Messages
 

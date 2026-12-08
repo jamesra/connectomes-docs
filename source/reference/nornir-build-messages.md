@@ -1,6 +1,7 @@
 ---
 page-kind: reference
 sources:
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py at 29ceea6 (_raise_if_every_pose_ambiguous)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/idoc.py (284f4c9: NoTilesToImportError, the exit-1 summary)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/serialem_utils.py (284f4c9: remove_spaces_from_dirname, GetPathsWithoutSpaces)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/mrc.py (BuildScriptSummary; _clean_if_crop_border_changed, f8be529; the locked-filter crop line in ToMosaic; 'Section <n> is in FlipList.txt: Stage Y is not inverted', 3f25721)"
@@ -74,6 +75,7 @@ grep -nE 'ERROR|WARNING|Traceback' <log file>
 | `Requested center section <n> was invalid.  Using <m>` | The center section is a {term}`leaf section` (in `NonStosSectionNumbers`) or has no images. | Nothing, or choose another center. |
 | `Requested center section <n> has changed from current value of <m>.  Replacing existing mappings.` | A new center: every pair of the chain is chosen again. | Expected only if you changed the center on purpose. |
 | `StosBrute <pair>: ambiguous pose (weight <w> < 3.0); it may differ between runs or platforms, check it before trusting it` | The search found no clearly best rotation and shift for that pair. | Look at its overlay; fix it in [Pyre](../how-to/correct-a-registration-in-pyre.md) if wrong. |
+| `StosBrute <group>: every one of the <n> pair(s) has an ambiguous pose (weight < 3), so the poses are likely wrong and later stages would refine from them:` then one line per pair `<pair>: angle <a> deg, weight <w>`, then `The .stos files are written. Place a Manual .stos for these pairs in <group folder>/Manual, or rerun AlignSections with other brute settings (-Method, -AngleRange, -Downsample).` The run exits non-zero. | Every pair the run chose registered below the weight threshold; the `.stos` files are written. Pairs without a recorded weight do not count until they are recomputed. | Look at the listed overlays; place a Manual `.stos` in the group's `Manual` folder ([Pyre](../how-to/correct-a-registration-in-pyre.md)), or rerun `AlignSections` with another `-Method`, `-AngleRange` or `-Downsample`. |
 | `Manual override <file> is ignored: StosGroup <group> uses Manual/<name> for section pair <pair>` | A hand fix with the wrong file name. | Rename it to the name in the message. |
 | `Manual override <file> for <m> -> <c> was NOT used: input group <group> has no <m> -> <c> transform ...` | A hand fix for a pair with no brute-force result to carry it, so the pair will be missing and `SliceToVolume` stops. | Register the pair (`StosBrutePair`) and refine again, as the message says. |
 | `Refine output exists but is stale (<reason>): <path>` | The pair's input changed; it is refined again. | Nothing. |
