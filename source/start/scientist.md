@@ -136,6 +136,9 @@ not need to program.
   Sholl and field size per cell, with root and spur checks.
 - [Measure process calibre by IPL depth](../how-to/measure-process-calibre-by-ipl-depth-across-a-class.md): circle
   diameter per cell in each fifth of the IPL; why outlines are kept apart from circles, and the thin circles to check.
+- [Find where synapses sit along a process](../how-to/find-where-synapses-sit-along-a-process-thick-or-thin-stretches.md):
+  calibre at each synapse and gap junction ranked against the same cell's cable at the same IPL depth; circles only,
+  forks checked.
 - [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md): overlap and
   {term}`coverage factor` for one class.
 - [Measure a class's mosaic](../how-to/measure-a-class-mosaic-regularity-and-density.md): soma density, regularity

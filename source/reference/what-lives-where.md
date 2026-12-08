@@ -221,6 +221,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | RepairXML, RecoverLinks, Cleanup, RenameFilter, SetFilterMaskName | [Repair a volume's VolumeData.xml](../how-to/repair-a-volumes-volumedata-xml.md) | new |
 | Morphometrics per class (cable, branch points, Sholl, field size) | [Measure morphometrics across a class](../how-to/measure-morphometrics-across-a-class.md) | new; script `media/scripts/morphometrics.py` |
 | Process calibre (diameter) by IPL depth per class | [Measure process calibre by IPL depth across a class](../how-to/measure-process-calibre-by-ipl-depth-across-a-class.md) | new; inline code over cell_skeleton.py, ipl_depth.py, compare_cell_class.py |
+| Synapse placement on thick or thin stretches of a process | [Find where synapses sit along a process: thick or thin stretches](../how-to/find-where-synapses-sit-along-a-process-thick-or-thin-stretches.md) | new; inline code over synapse_density.py, cell_skeleton.py, ipl_depth.py, compare_cell_class.py |
 | Comparing two classes statistically | [Compare two cell classes statistically](../how-to/compare-two-cell-classes-statistically.md) | new; script `media/scripts/class_stats.py` |
 | Dendritic field coverage and tiling | [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md) | new; script `media/scripts/field_coverage.py` |
 | Network export fields (JSON, GraphML, TLP, DOT) | [Network export fields](network-export-fields.md) | new |
