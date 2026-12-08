@@ -16,6 +16,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh"
   - "nornir:nornir-pyre/pyre/stos_manual_paths.py (find_volume_root: nearest VolumeData.xml; Automatic rows)"
+  - "Checked 2026-12-08 against tag pyre-1.8.18 (nornir-pyre e76122d): README.txt, menus and dialogs in stoswindow.py, frozen_paths.py, image_contrast.py, CHANGELOG.user.md"
   - "Local walk 2026-12-08: nornir-pyre 9c68e06 (the 1.7.43 pin) from source on Windows, real key presses, on a volume built with ghcr.io/jamesra/nornir:prod-1.7.43 from a fresh copy of RC2_4Square sections 691, 693-696; Grid32 listed a _Blob_ row per pair, the save into Grid32\\Manual asked Save STOS to another volume?, and the refine re-run logged Copy manual override stos file to output"
 ---
 
@@ -178,7 +179,7 @@ unchanged. Check the pair again, then fix the next one. When every pair is right
 A build session can ask for a hand registration on the review site. Its **Open in Pyre** button starts Pyre, which
 downloads the pair's `.stos`, images and masks. Fix the pair as in steps 2 to 4, then choose
 **File → Submit to Review…**; the session installs your registration as the pair's hand fix.
-This needs Pyre 1.8.16 or later. More: [Answer volume review questions](answer-review-questions.md).
+Use the newest Pyre installer. More: [Answer volume review questions](answer-review-questions.md).
 
 ## Troubleshooting
 

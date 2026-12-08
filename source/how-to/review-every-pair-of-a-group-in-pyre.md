@@ -8,7 +8,8 @@ sources:
   - "nornir:nornir-pyre/pyre/ui/windows/stoswindow.py (File menu, save into Manual, rescan after save)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/stos_quality.py (stos_quality.json)"
   - "Local run 2026-12-07: nornir-pyre e76122d from source, windows off screen, on a copy of the Nornir test data RC2_4Square_Aligned Grid32 (five pairs, one hand fix in Manual); checked the columns, row order, [Manual] row opening the hand fix, the scores Pyre wrote to stos_quality.json, stepping between rows, and the saved contrast stamp"
-  - "Local walk 2026-12-08: nornir-pyre 9c68e06 (the 1.7.43 pin) from source, real key and mouse-button presses, on a volume built with ghcr.io/jamesra/nornir:prod-1.7.43 from a fresh copy of RC2_4Square sections 691, 693-696: two rows per pair (Leveled and an Automatic _Blob_ row), -, =, +, Shift+-, Shift+numpad +, mouse back and forward, Page Up/Down in the table, Delete (No default), File Source switch, Manual-folder prompt, STOS not found, STOS not opened"
+  - "Checked 2026-12-08 against tag pyre-1.8.18 (nornir-pyre e76122d): README.txt, stosfilebrowser.py (navigation shortcuts, delete confirmation, messages)"
+  - "Local walk 2026-12-08: nornir-pyre 9c68e06 (the 1.7.43 pin) from source, real key and mouse-button presses, on a volume built with ghcr.io/jamesra/nornir:prod-1.7.43 from a fresh copy of RC2_4Square sections 691, 693-696: two rows per pair (Leveled and an Automatic _Blob_ row), -, =, +, Shift+-, Shift+numpad +, mouse back and forward, Page Up/Down in the table, Delete, File Source switch, Manual-folder prompt, STOS not found, STOS not opened"
 ---
 
 # Review every pair of a group in Pyre
@@ -114,7 +115,7 @@ To compare a hand fix with Nornir's own pair, select its row and set **File Sour
 | `Save STOS to another volume?` when saving a fix | Pyre asks on every save into the group's `Manual` folder. | Check the paths, then **Save anyway**: [Correct a registration in Pyre](correct-a-registration-in-pyre.md), step 5. |
 | **File Source** switched back to **Auto** by itself | The row you opened has no file of the kind you chose (for example no hand fix), so Pyre opened the one it has. | Nothing; set it again for the next comparison. |
 | A new or changed file is not in the list | The list is from the last scan. | **Refresh** (F5). |
-| `Delete automatic STOS`: `Delete the automatic STOS file for <pair>?` | **Delete** was pressed in the table. It deletes Nornir's file for that pair (never the hand fix). **No** is the default, so Enter or Esc keeps the file. | **Yes** only if you mean it. |
+| `Delete automatic STOS`: `Delete the automatic STOS file for <pair>?` | **Delete** was pressed in the table. It deletes Nornir's file for that pair (never the hand fix). **Yes** is the default button, so Enter deletes the file. | **No** unless you mean it. |
 | The Quality column stays empty for a while | Pyre is still scoring the pairs that `stos_quality.json` lacks. | Wait; a large group takes minutes. |
 
 <!-- media wanted: a still of Pyre's Stos Directory window on the Nornir RC2 test data Grid32 (five rows, one [Manual] row, Quality column tinted, histogram below) beside the Composite window. media/scripts/pyre_figures.py renders only the Composite window today; it would need a browser grab added. -->
