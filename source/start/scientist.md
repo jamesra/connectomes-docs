@@ -134,6 +134,8 @@ not need to program.
   branch order of each synapse.
 - [Measure morphometrics across a class](../how-to/measure-morphometrics-across-a-class.md): cable, branch points,
   Sholl and field size per cell, with root and spur checks.
+- [Measure process calibre by IPL depth](../how-to/measure-process-calibre-by-ipl-depth-across-a-class.md): circle
+  diameter per cell in each fifth of the IPL; why outlines are kept apart from circles, and the thin circles to check.
 - [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md): overlap and
   {term}`coverage factor` for one class.
 - [Measure a class's mosaic](../how-to/measure-a-class-mosaic-regularity-and-density.md): soma density, regularity
