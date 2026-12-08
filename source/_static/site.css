@@ -197,6 +197,8 @@ article figure.align-default { text-align: left; margin-left: 0; }
 article table.align-default { margin-left: 0; }
 article figcaption { max-width: var(--prose); text-align: left; }
 article[role=main] video:not(.landing-video) { max-width: min(100%, 52em); }
+/* A tall (portrait) movie never grows past the screen: it is letterboxed to fit. */
+article[role=main] video:not(.landing-video) { max-height: 85vh; }
 
 /* Table headers align with their column's text. */
 article table.docutils th { text-align: left; }
