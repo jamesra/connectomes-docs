@@ -1,7 +1,7 @@
-# Tracks and candidates
+# Writer jobs
 
-One candidate per wake. The scout takes the first track in this order that has one; inside build-out it takes the
-first backlog item not in `backlogDone`, `deferred` or blocked on a decision. A `focus:` or `avoid:` line in
+What the main session gives writers, in priority order: Broken first, then freshness audits, moves, the backlog
+(first item not done or held), media and usability, with every reader group kept busy. A `focus:` or `avoid:` line in
 `STEERING.md` overrides the order.
 
 ## 1. Broken (always first)
@@ -22,22 +22,21 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/Commands/**
 ```
 
-`pageSources` in the ledger is rebuilt from that front matter each daily report. Each wake the scout runs, per repo,
-`git log --oneline <lastSeen>..<head> -- <globs>` for every page's globs. A page whose sources changed is a
-candidate: the implementer reads the diff, decides whether the page is still true (commands, options, paths, names,
-behaviour, screenshots, figures), fixes what is not, regenerates affected media (track 4 rules), and sets
-`lastSeen` for that repo once every page touched by the range is checked. A range with no page affected just advances
-`lastSeen`.
+A freshness audit takes one area (a reader group's pages, or one repo's) and a start commit per repo: the head the
+previous audit of that area reported, else a week back. For every page's globs it runs
+`git log --oneline <start>..<head> -- <globs>`. For each page whose sources changed the writer reads the diff,
+decides whether the page is still true (commands, options, paths, names, behaviour, screenshots, figures), fixes
+what is not, marks media to regenerate (Media), and reports the heads it checked up to.
 
 Reference pages in the code repos are their owners'. When a commit changes behaviour that a reference page in its own
-repo describes and the page did not change in the same commit, do not edit it: send the owner (ListAgents, then
-SendMessage: Viking Server, Viking Client, Nornir: General, Sam2Trainer's session) the page, the commit, and the
-mismatch in one message, record it in `reportedMismatches`, and check it again at the next daily report.
+repo describes and the page did not change in the same commit, do not edit it: the writer reports the page, the
+commit and the mismatch, and the main session sends them to the owner (main-session.md) and checks again at the
+next audit of that area.
 
 ## 3. Move (old site → umbrella)
 
 A topic in `source/reference/what-lives-where.md` that belongs on the umbrella (tutorial, how-to, explanation, a topic
-documented twice). One topic per wake, in one change across repos:
+documented twice). One topic per writer, in one change across repos:
 
 1. write the umbrella page (rewritten to this site's standard, not copied),
 2. remove the old page(s) and leave a one-line link to the new URL in their place (a stub page or a toctree entry),
@@ -48,7 +47,7 @@ Ask the owner first when the old file changed today (SKILL.md Scope).
 
 ## 4. Build-out backlog
 
-Ordered. Each item is one or more wakes; mark it in `backlogDone` when its pages are live.
+Ordered. Each item takes one or more rounds; it is done when its pages are live.
 
 **First, from what users actually ask** (Slack, review site, issues; survey of 2026-12-05). These outrank the
 numbered items below:
@@ -83,8 +82,8 @@ numbered items below:
    location link, synapse, gap junction, CMP, annotation, StosGroup. One or two lines each, defined once; pages link
    terms to it. Each entry also lists what peer tools call the same thing ("Also called": CATMAID, webKnossos,
    Neuroglancer, VAST, common EM and image-registration usage; web search to confirm). Those mappings live only in
-   the glossary. When our term differs from the common one, or one of ours means something different elsewhere, add
-   a `termFlags` entry and send James (Questions) the term, where we use it (count of code and doc uses), the common
+   the glossary. When our term differs from the common one, or one of ours means something different elsewhere,
+   send James (SKILL.md Questions) the term, where we use it (count of code and doc uses), the common
    term, and a proposed fix (keep and map, rename in docs only, or rename in code with a migration plan). Never
    rename on our own: a term used pervasively in code is confusing to change.
 2. **What a Nornir pipeline does** (explanation, plus media): per-stage before/after figures for the TEM path (import,
@@ -109,7 +108,7 @@ numbered items below:
 12. **Accessibility check in CI:** pa11y-ci (or axe) over the built site in `.github/workflows/site.yml`; fail on new
     WCAG AA problems. (James approved CI changes for this, 2026-12-05.)
 13. **Version stamp:** every page's front matter `checked:` names the Viking and Nornir versions (and date) it was
-    verified against; the theme shows it under the title. The freshness track refreshes it.
+    verified against; the theme shows it under the title. Freshness audits refresh it.
 14. **Export check** (how-to plus findings): export RC1 annotations and open them in Python (pandas), CSV, SWC
     readers and Neuroglancer; document what works, report what does not to the owner.
 15. **Error message catalogue** (reference, by area): the error strings users can see (grep the code), each with
@@ -136,9 +135,8 @@ Media.
 
 ## 6. Usability (advocate for the user)
 
-Writing and checking pages is when the loop meets the tools as a user would. Every implementer records what made a
-page hard to write in `usability` (ledger), and the scout picks one finding per usability wake (at most one wake in
-four, and whenever a finding blocks a page):
+Writing and checking pages is when the loop meets the tools as a user would. Every writer reports what made a page
+hard to write; the main session turns findings into proposals (below), first those that block a page:
 
 - **Inconsistent arguments:** one idea with different flag names, spellings, units, defaults or volume names across
   Nornir pipelines, `stack.ps1`, VikingAU, Viking settings and server configs.
@@ -169,12 +167,12 @@ unclear step, missing prerequisite or confusing option becomes a page fix or a u
 
 - Each tutorial is run once to success; a new tutorial counts as done only after that run.
 - Re-run a tutorial when the code it relies on changes: a commit in its `sources:` since the heads recorded in
-  `freshRuns` for that tutorial.
+  the tutorial's last run report.
 - At most one fresh-user run per day; a failing tutorial outranks a new one.
 
 ### Real questions
 
-At each daily report, read what users actually asked since `questionsReadAt`: Slack (#ai, #ai-requests, #betatest,
+Once a day, a writer reads what users actually asked since the last such read: Slack (#ai, #ai-requests, #betatest,
 read only), the review-site inbox (`D:\Docker\Logs\review-kit\dispatcher-inbox.log`), the `jamesra/nornir-review`
 issues and connectomes-docs issues. A question the docs answer gets a link back (by its owner, not the loop, in
 Slack); a question they don't becomes a backlog line or an FAQ/troubleshooting entry. Ask HypV1 (by SendMessage) for
@@ -182,17 +180,16 @@ a weekly summary of the docs site's 404 paths with counts (paths only, no IPs or
 that does not exist becomes a redirect or a page. Ignore hits from the loop's own live-page polling (15 s apart, right after a
 push).
 
-The loop changes no code. A usability wake writes one proposal (what, where, the simpler form, who it helps, the
-evidence) and sends it to the owning agent; a proposal that removes or changes an option or user-visible behaviour
-also becomes a decision for James (Questions), since he decides options. Meanwhile the page documents the simplest
-working path, puts rare options in reference, and names the rough edge plainly. Fixes inside the docs themselves
-(accessibility of pages, figures and movies) are ordinary candidates in tracks 2-5.
+The loop changes no code. Each usability finding becomes one proposal (what, where, the simpler form, who it helps,
+the evidence) sent to the owning agent; a proposal that removes or changes an option or user-visible behaviour
+also becomes a decision for James (SKILL.md Questions), since he decides options. Meanwhile the page documents the
+simplest working path, puts rare options in reference, and names the rough edge plainly. Fixes inside the docs
+themselves (accessibility of pages, figures and movies) are ordinary writer jobs (sections 2-5).
 
 ## 7. Audit (weekly)
 
-Every 7 days (`lastAuditAt`): run every command and example on the umbrella that can run on this host, re-screenshot
+Every 7 days one writer runs the audit: run every command and example on the umbrella that can run on this host, re-screenshot
 every diagram at 768, 1024 and 1280 px (and check 420 px for errors only), compare what-lives-where with both old sites' toctrees (a page on neither list is a
 finding), spot-check five reference pages in the code repos against their code, check the 404 summary and the open
-`termFlags`, and re-run the colour-vision simulation on every figure and movie on the site. Each finding becomes a candidate,
-a `reportedMismatches` entry, or a backlog line. The audit wake itself publishes only fixes it can finish in the time
-box.
+term questions, and re-run the colour-vision simulation on every figure and movie on the site. Each finding becomes a
+fix in the audit's own report, a writer job, a mismatch sent to an owner, or a backlog line.

@@ -1,9 +1,8 @@
 ---
 page-kind: how-to
 sources:
-  - "connectomes-docs:.cursor/skills/docs-improve-loop/categories.md (2. Freshness: pageSources, lastSeen, the git log range per page's globs, owners of code-repo reference pages)"
+  - "connectomes-docs:.cursor/skills/docs-improve-loop/categories.md (2. Freshness: audit start commits, the git log range per page's globs, owners of code-repo reference pages)"
   - connectomes-docs:.cursor/skills/docs-improve-loop/gates.md (Page kind and sources gate)
-  - "connectomes-docs:.cursor/skills/docs-improve-loop/SKILL.md (Launch step 4: pageSources and lastSeen)"
   - "connectomes-docs:scripts/check_examples.py (page_repos: how sources: prefixes map to repositories)"
   - connectomes-docs:scripts/pull_reference.py (reference/viking/ is copied from the Viking repository)
   - "connectomes-docs:source/how-to/contribute-to-this-site.md (the sources: format)"
