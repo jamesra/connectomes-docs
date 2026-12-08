@@ -13,6 +13,7 @@ extensions = [
     "myst_parser",
     "notfound.extension",
     "sphinxcontrib.mermaid",
+    "mermaidfallback",
     "pagekind",
     "checked",
     "wlwcheck",
@@ -28,6 +29,8 @@ pagekind_exempt = ["reference/viking/"]
 # Mermaid names each SVG "mermaid-<Date.now()>" by default, so diagrams rendered in the same millisecond share an
 # id and are drawn into one SVG (seen on pages with several diagrams). Deterministic ids are mermaid-0, -1, ...
 mermaid_init_config = {"startOnLoad": False, "deterministicIds": True}
+# Mermaid is served from this site, not a CDN: _static/mermaid-local.js loads figures/vendor/mermaid.min.js (manifest.json, 11.12.1).
+mermaid_use_local = "mermaid-local.js"
 
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 myst_enable_extensions = ["colon_fence", "deflist", "fieldlist"]

@@ -7752,6 +7752,13 @@
       "output_sha256": "4167d19fbb9cd638c2aa82da917bf2d077ceb7745bfbe8fa90225390a1975340",
       "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
       "release_tag": "media-2026-12-10b"
+    },
+    "vendor/mermaid.min.js": {
+      "script": "source/_static/mermaid-local.js",
+      "inputs": [],
+      "output_sha256": "198b19442f86f0b46a17e56d3abf744c3a28a3427e66fa8dada3b589a77babcc",
+      "data": "Mermaid 11.12.1 single-file build, mermaid.min.js from the npm package mermaid@11.12.1 (dist/), downloaded unchanged 2026-12-08",
+      "release_tag": "media-2026-12-10e"
     }
   }
 }
