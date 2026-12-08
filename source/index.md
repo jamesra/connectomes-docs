@@ -114,7 +114,7 @@ synapse and gap junction counts.
   [Example volumes](reference/example-volumes.md) lists the volumes the documentation uses.
 - Anderson JR et al. (2009) A computational framework for ultrastructural mapping of neural circuitry.
   *PLoS Biology* 7(3): e1000074. [doi:10.1371/journal.pbio.1000074](https://doi.org/10.1371/journal.pbio.1000074)
-- Anderson JR et al. (2011) Exploring the retinal connectome. *Molecular Vision* 17: 355-379.
+- Anderson JR et al. (2011) Exploring the retinal connectome. *Molecular Vision* 17: 355&#8209;379.
   [PMID 21311605](https://pubmed.ncbi.nlm.nih.gov/21311605/)
 - [Marc lab](http://marclab.org/): the retina lab that made RC1.
 - [Jones lab](https://bwjoneslab.com/): Bryan William Jones has carried the Marc lab's work forward since Robert Marc
