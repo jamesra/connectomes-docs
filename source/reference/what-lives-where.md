@@ -91,6 +91,8 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Glossary | [Glossary](glossary.md) | new |
 | What the Nornir TEM pipeline does to the images | [Nornir TEM pipeline](../explanation/nornir-tem-pipeline.md) | new |
 | C4 context and containers | [Architecture](../explanation/architecture/index.md) | new |
+| C4 system context (who and what the system talks to) | [System context](../explanation/architecture/context.md) | new |
+| C4 containers (the stacks and the services in them) | [Containers](../explanation/architecture/containers.md) | new |
 | Connect to a volume | [Connect to a volume](../how-to/connect-to-a-volume.md) | new |
 | Find a cell by its number | [Find a cell](../how-to/find-a-cell.md) | new |
 | First Viking session (tutorial: RC1, cell 180) | [First Viking session](../tutorials/first-viking-session.md) | new |
