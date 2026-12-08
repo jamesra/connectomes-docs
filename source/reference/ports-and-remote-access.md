@@ -13,7 +13,7 @@ sources:
   - Viking:Servers/*/docker-compose*.yml
   - Viking:deploy/Deploy-VikingIis.ps1
   - Sam2Trainer:deploy/stacks.psd1
-  - Sam2Trainer:SegmentationServer/docker-compose.yml
+  - Sam2Trainer:SegmentationServer/docker-compose.yml (demo port published on every interface, f1d5f5f; SEGMENTATION_DEMO_SITE, SEGMENTATION_DEMO_BIND)
   - Sam2Trainer:SegmentationServer/rebuild-and-start.ps1
   - Sam2Trainer:docker/compose.cursor-dev.yaml
   - nornir:nornir-docker/compose.dashboard.yaml
@@ -47,7 +47,7 @@ Host ports are the defaults; the variable in brackets changes it.
 | web host | 8442/tcp | SAM2 gallery router ({term}`Sam2Trainer`, `GALLERY_ROUTER_HTTPS_PUBLISH`). No stack deploys a gallery to the web host; the galleries run on the dev box | all | Proxy only |
 | web host | none | `viking-docs` (TLS on 8450 inside the proxy's Docker network) | not published | Proxy, when `VIKING_UPSTREAM_LANDING=viking-docs:8450` |
 | compute host | 40443/tcp | `viking-segmentation` default model (`SEGMENTATION_HTTPS_PORT`) | all | Web host only |
-| compute host | 40444/tcp | `viking-segmentation` demo page (`SEGMENTATION_DEMO_PORT`) | 127.0.0.1 | Web host only, when the demo page is on |
+| compute host | 40444/tcp | `viking-segmentation` demo page (`SEGMENTATION_DEMO_PORT`) | all; nothing answers until `SEGMENTATION_DEMO_SITE=1` and `SEGMENTATION_DEMO_BIND=0.0.0.0` | Web host only, when the demo page is on |
 | compute host | 40445/tcp and up | `viking-segmentation`, one per `models.json` row with `"network": "published"` (`port` field) | all | Web host only |
 | compute host | row port + 100 | plain-HTTP demo page of each model row | 127.0.0.1 | Tunnel only |
 | compute host | 80/tcp | `nornir-dashboard` UI (`NORNIR_DASHBOARD_HOST_PORT`, see [Build dashboard port](#dashboard-port)) | 127.0.0.1 (`NORNIR_DASHBOARD_BIND_HOST`) | Tunnel only |

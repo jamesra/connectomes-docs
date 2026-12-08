@@ -7,8 +7,8 @@ sources:
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/segmentation_service.py (DEFAULT_MODEL_CFG)
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/image_cache.py
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/tile_store.py
-  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/embedding_store.py
-  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/result_store.py
+  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/embedding_store.py (SEGMENTATION_EMBEDDING_RAM_ENTRIES)
+  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/result_store.py (open_result_store: max bytes and age)
   - connectomes-deploy:bootstrap-ubuntu.sh (Docker log limits)
   - Viking:Servers/IdentityServer/IdentityServerStandalone/Program.cs
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Program.cs
@@ -41,7 +41,8 @@ and every one sees the whole GPU (`gpus: all`). All models today use the SAM2.1 
 | GPU working memory per request | Not measured | Not measured | `--inference-workers` (default 1; more contend for GPU memory) |
 | Host memory, per model | 2.3 to 3.9 GiB in use | Measured: `docker stats`, dev box, 2026-12-06 | — |
 | Host memory caps, per model | 8 GiB for cached tiles and embeddings moved off the GPU, plus 2 GiB of uploaded tiles | From code | `--cache-max-memory-bytes`; `SEGMENTATION_TILE_RAM_BYTES` |
-| Results store (finished segmentations), per volume, shared by the host's models | RC1: 1.26 GiB in 26 days (2026-11-10 to 2026-12-06); RC2: 17 MiB | Measured: file sizes, dev box | `SEGMENTATION_RESULTS_MAX_BYTES` (default 16 GiB per volume) |
+| Recent offset-window embeddings in host memory, per model | 4 embeddings by default, 10 MiB each for a 1024 px window (about 40 MiB) | Measured 2026-12-08 (hiera_l) | `SEGMENTATION_EMBEDDING_RAM_ENTRIES` (`0` turns it off) |
+| Results store (finished segmentations), per volume, shared by the host's models | RC1: 1.26 GiB in 26 days (2026-11-10 to 2026-12-06); RC2: 17 MiB | Measured: file sizes, dev box | `SEGMENTATION_RESULTS_MAX_BYTES` (default 16 GiB per volume, `0` for no cap); `SEGMENTATION_RESULTS_MAX_AGE_DAYS` (default: no age limit) |
 | Tile copies on disk, per model | Up to 8 GiB | From code | `SEGMENTATION_TILE_CACHE_MAX_BYTES` |
 | Embedding copies on disk, per model | Off unless a cap is set; about 5.8 MiB per window | From code | `SEGMENTATION_EMBEDDING_CACHE_MAX_BYTES` |
 | Compiled-kernel cache, per model | 159 to 268 MiB | Measured: `du`, dev box | None |
@@ -54,8 +55,7 @@ does not split that per process. On a Linux compute host,
 
 ```{note}
 `cacheMaxMemoryBytes` in a `models.json` row sets `--cache-max-memory-bytes`, the **host** memory cap (default
-8 GiB). It does not limit GPU memory; there is no `models.json` key for `--gpu-cache-max-bytes`. The help text in
-`rebuild-and-start.ps1` says otherwise (reported to the Sam2Trainer owner).
+8 GiB). It does not limit GPU memory; there is no `models.json` key for `--gpu-cache-max-bytes`.
 ```
 
 Loading a checkpoint needs free host memory too: with several models starting at once on the dev box, two

@@ -18,6 +18,8 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/build.py (-no-delete)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/no_delete.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/vikingvolume.py (locks on adopt)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (GridTransform: a locked Grid wins; e0fabb3)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/levelnode.py, tilepyramidnode.py (imported level 1 never auto-cleaned; aa2c797)"
 ---
 
 # Lock and no-delete pipelines
@@ -62,8 +64,10 @@ grep -rl 'Locked="1"' "$VOL" --include=VolumeData.xml
 
 ## What a transform lock does
 
-- The transform counts as valid whatever its inputs say, so it is never cleaned. Prune, Translate and grid refine
-  log `Skipping locked transform <path>` and keep the file.
+- The transform counts as valid whatever its inputs say, so it is never cleaned. Prune and Translate log
+  `Skipping locked transform <path>` and keep the file.
+- Grid refine (`Mosaic`) keeps a locked `Grid` whatever settings the run passes and makes no second `Grid` with
+  other settings: `Keeping locked transform <path> with its settings <Type>; settings passed to this run are not used`.
 - A re-import keeps a locked `Stage` mosaic: `Stage transform is locked, keeping <path>: ...`.
 - Images, tiles and pairs built from a locked mosaic are still checked against it, and rebuilt if they are out of
   date.
@@ -130,11 +134,18 @@ without it.
 TEMBuild "$VOL" -no-delete
 ```
 
+Level 1 of an imported filter (one without a `HistogramChecksum`, such as `Raw8` or `Raw16`) is never cleaned
+automatically, with or without `-no-delete`: nothing can rebuild it, so an invalid one is reported
+(`Not cleaning level 1 of imported filter: ...`) and its files are kept. Coarser levels, and level 1 of filters
+`AdjustContrast` derives (`Leveled`), are cleaned as usual.
+
 ## Messages
 
 | Message | Meaning |
 |---|---|
 | `Skipping locked transform <path>` | A locked mosaic was kept. |
+| `Keeping locked transform <path> with its settings <Type>; settings passed to this run are not used` | Grid refine kept a locked `Grid`. |
+| `Not cleaning level 1 of imported filter: section <n>, channel <name>, filter <name>: <reason>. ...` | Level 1 of an imported filter is out of date; its files were kept. |
 | `Could not delete resource with locked flag set: <path>` | A stage asked to delete a locked transform or filter; it was kept. |
 | `Did not clean locked element <path>` | An out-of-date locked element was selected and kept. |
 | `Transform is locked` | The validity reason given for a locked transform. |

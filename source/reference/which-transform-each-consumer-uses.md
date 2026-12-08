@@ -1,9 +1,8 @@
 ---
 page-kind: reference
 sources:
-  - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (DefaultStosGroup read at line 653; ChooseDefaultVolumeTransform, line 850: DefaultStosGroup if loaded, else first StosGroup in file order)"
+  - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (DefaultStosGroup read at line 706; ChooseDefaultVolumeTransform, line 922: DefaultStosGroup if loaded, else the first group in file order; BareStosGroupName, line 903, bare stos join the file order, 685370498)"
   - "Viking:Clients/VolumeModel/Volume.cs (before 73fe4a7d: DefaultStosGroup read and not used, the group of the first .stos to finish loading became DefaultVolumeTransform; ChooseDefaultVolumeTransform from 73fe4a7d; BareStosGroupName adds bare stos groups to the file order from b9a6d652)"
-  - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (b9a6d652 port staged, not committed, on 2026-12-06)"
   - "Viking:Clients/Jotunn/VolumeViewModel/VolumeViewModel.cs (ActiveVolumeTransform starts at DefaultVolumeTransform)"
   - "Viking:SqlGeometryAnnotationExtensions/VolumeCache.cs (Basis: the stored volume cache is written through the default transform, never the one on screen)"
   - "Viking-Net4.8:SqlGeometryAnnotationExtensions/VolumeCache.cs (same rule in the Net4.8 client)"
@@ -16,8 +15,8 @@ sources:
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.CorrectionShim.cs (line 258: the set of ActiveVolumeTransform)"
   - "Viking:Servers/DataExport/Controllers/MorphologyController.cs (line 314: blank Corrections:StosGroup means no correction, from 5d493dad; before it, the first set by StosGroup name) and Servers/DataExport/appsettings.json (StosGroup empty)"
   - "Viking:gRPC_Protos/SectionCorrection/section_correction_v2.proto (CorrectionSetId: volume and StosGroup in every request)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (MosaicToVolume, line 2516: -InputGroup default SliceToVolume, -InputDownsample default 1; ExportTrainingData)"
-  - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (lines 69-75: CreateVikingXML order, MosaicToVolume without -InputGroup, Assemble Registered_, MosaicReport -Output VolumeReport, ExportImages Registered)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (MosaicToVolume, line 2520: -InputGroup default SliceToVolume, -InputDownsample default 1; ExportTrainingData)"
+  - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (lines 65-75: CreateVikingXML order, MosaicToVolume without -InputGroup, Assemble Registered_, MosaicReport -Output VolumeReport, ExportImages Registered)"
   - "Sam2Trainer:sam2_segmentation_trainer/data/projection.py (find_correction_set line 468; projector_for_volume lines 709 and 726: the correction set's group, chained groups refused)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5) tutorial volume, 2026-12-06: InputTransformChecksum of 696's ChannelToVolume_Untranslated equals the Checksum of SliceToVolume1's 696 transform, not SliceToVolumeLinear1's"
 ---
@@ -36,8 +35,7 @@ consumers name one: most take "the default", and the rule for the default differ
 
 | Consumer | Transform | How it is chosen |
 |---|---|---|
-| Viking | The default transform. On a volume built by Nornir: `SliceToVolume1`. | `DefaultStosGroup` on `<Volume>` in the VikingXML if that group loads; otherwise the first `<StosGroup>` in the file. A volume whose `.stos` are listed as bare `<stos>` elements (no `<StosGroup>`, as on RPC3) takes whichever group's first `.stos` loads first. An annotator can switch under **Volume → Transform**; the choice lasts until Viking closes ([Choose the volume transform](../how-to/choose-the-volume-transform.md)). |
-| The gRPC Viking client, Jotunn and the correction builder (Viking `dev`) | The default transform. | As for Viking, except that bare `<stos>` elements count too: each group is placed by its first `<StosGroup>` or bare `<stos>` in the file (its `GroupName`, else `<type> <pixelSpacing>`), so RPC3 always defaults to `SliceToVolumeLinear1`, its first group. |
+| Viking, the gRPC Viking client, Jotunn and the correction builder | The default transform. On a volume built by Nornir: `SliceToVolume1`. | `DefaultStosGroup` on `<Volume>` in the VikingXML if that group loads; otherwise the first group in the file that loads. A group's place in the file is its first `<StosGroup>` or bare `<stos>` element (a bare `<stos>` belongs to its `GroupName`, else `<type> <pixelSpacing>`), so RPC3, which lists bare `<stos>` elements, defaults to `SliceToVolumeLinear1`, its first group. In Viking an annotator can switch under **Volume → Transform**; the choice lasts until Viking closes ([Choose the volume transform](../how-to/choose-the-volume-transform.md)). |
 | Viking's correction shift | The {term}`correction set` of the transform ticked under **Volume → Transform**. | No set for that group, or **None**: no shift ([Section corrections for annotators](../explanation/section-corrections-for-annotators.md)). |
 
 The **Registration** field of an {term}`annotation context` in Identity does not choose Viking's transform. Viking
@@ -48,7 +46,7 @@ uses it only to match the context to the volume; the correction service reads it
 | Consumer | Transform | How it is chosen |
 |---|---|---|
 | Stored volume positions (`VolumeShape`, `VolumeX`, `VolumeY`) | The default transform of the Viking that last saved the location or refreshed it. Never the transform on screen. | Written at every save; rewritten by **Annotation > Update Volume Positions…** ([Update volume positions](../how-to/update-volume-positions.md)) and by VikingAU's remap commands. If the default transform has not loaded, the save is refused. |
-| Section-correction service: which sets it builds | One set per annotation database and StosGroup: the **Registration** of each context assigned to the service. | **Registration** empty: the service setting `Rebuild__StosGroups`; that empty too: the volume's default, by the Viking `dev` rule above. A volume with no transforms, or `None`: one set named `None` ([Operate the section-correction service](../how-to/operate-the-section-correction-service.md)). |
+| Section-correction service: which sets it builds | One set per annotation database and StosGroup: the **Registration** of each context assigned to the service. | **Registration** empty: the service setting `Rebuild__StosGroups`; that empty too: the volume's default, by the rule above. A volume with no transforms, or `None`: one set named `None` ([Operate the section-correction service](../how-to/operate-the-section-correction-service.md)). |
 | `CorrectStructures` and the other correction calls | The StosGroup named in the request. | Every request carries the set (volume and StosGroup). |
 
 ## Nornir outputs
@@ -79,8 +77,7 @@ uses it only to match the context to the volume; the correction service reads it
   the volume report stay on `SliceToVolume1`. Positions saved before stay in the old frame until you refresh them,
   so OData mixes two frames in between.
 - **Pin the correction set** by entering the StosGroup in the context's **Registration** in Identity. Left empty,
-  the deployed correction service (1.8.0) does not read `DefaultStosGroup`: it takes the group whose first `.stos`
-  finished loading first.
+  the set follows `Rebuild__StosGroups` or the volume's default, so it moves when either changes.
 - **The Morphology export's correction** should name the volume's default in `Corrections:StosGroup`. An empty
   setting exports uncorrected positions.
 

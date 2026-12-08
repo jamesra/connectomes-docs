@@ -6,7 +6,7 @@ sources:
   - "RC2 volume folder: StageTimings.json (413 runs, 2026-07-24 to 2026-11-21) and Stage.mosaic tile counts of 1303 sections; measured 2026-12-06"
   - "RC2-mirror volume folder: StageTimings.json (AssembleTiles of 6 sections, 2026-11-21 to 2026-12-05); du of section 700 (813 tiles), Raw8 and Leveled pyramids, 2026-12-06"
   - "RC1 volume folder: Stage.mosaic tile counts of 341 sections (2026-12-06)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (_WriteStageTimings)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (_WriteStageTimings; unreadable log kept, 95e3e1b)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/build.py (Timing.txt)"
   - "nornir:docs/performance/envelope.rst (volume size, scratch, RAM per core)"
   - "nornir:docs/guides/tem_scripts.rst (ImportMRC staging space)"
@@ -105,6 +105,10 @@ Build two or three sections first, then read what each stage cost. Every pipelin
 `StageTimings.json` in the volume folder: the pipeline name, a UTC time, and the seconds per stage, with the section
 or pair it ran on. `Timing.txt` beside it has an entry per pipeline run, crashed runs included: one tab-separated
 line each.
+
+If `StageTimings.json` cannot be read (a busy network share), that run's record is dropped and the file is left as
+it is (`Could not read StageTimings.json at <path> (<error>); this run's timings are not recorded`). A file that
+does not parse is renamed `StageTimings.json.unreadable-<UTC time>` and a fresh log is started.
 
 % check: skip needs a built volume folder
 ```python
