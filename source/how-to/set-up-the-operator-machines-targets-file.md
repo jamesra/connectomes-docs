@@ -160,7 +160,7 @@ public chat unedited: see the redaction row below.
 | `Permission denied (publickey)` | Your key is not on that host, or not loaded in the SSH agent. | [Set up a new operator machine](set-up-a-new-operator-machine.md), step 5. |
 | `&: The term '<Root>/stack.ps1' is not recognized as a name of a cmdlet, function, script file, or executable program.` (Linux host) | `Root` is not the host's layout root, or the host was never set up with `Initialize-DockerHost.ps1`. | Ask the host's operator for its root, or log in and run `ls /srv/docker/stack.ps1`; correct `Root`. |
 | `The argument '<Root>\stack.ps1' is not recognized as the name of a script file.` (Windows host) | The same, on the IIS host. | Correct `Root`. |
-| `[<host>] git sync of <path> failed (exit <n>)` (with `-Sync`) | A `Repos` path is not a checkout on that host, or the host's checkout has local commits. | Step 4. |
+| `WARNING: [<host>] -Sync failed, host skipped: [<host>] git sync of <path> failed (exit <n>)` (with `-Sync`) | A `Repos` path is not a checkout on that host, or the host's checkout has local commits. | Step 4. |
 | `<KEY> (<path>) branch '<branch>' is not pushed (HEAD != upstream). Push before -Sync.` | Your own checkout of a `Repos` key has unpushed commits. | Push them, or drop `-Sync`. |
 | `certs push: pass -Target <name> or set CertPush = $true on targets in targets.psd1` | No entry has `CertPush = $true`. | Step 3. |
 | `tunnel needs -Target <name> from <path>` | `tunnel` without `-Target`, or with an unknown key. | Add `-Target <host>`. |

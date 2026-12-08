@@ -396,6 +396,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Host layout | [Host layout](host-layout.md) | Nornir `deployment/host_layout.rst` |
 | `stack.ps1` commands | [stack.ps1 commands](stack-commands.md) | Nornir `deployment/stacks_and_commands.rst` |
 | stack.ps1 health line | [Read a stack's health line in stack.ps1 status and up](../how-to/read-a-stacks-health-line-in-stack-ps1-status.md) | new |
+| stack.ps1 -Target SSH failures | [Read stack.ps1 -Target SSH failures](../how-to/read-stack-ps1-target-ssh-failures.md) | new |
 | Deploy and update stacks | [Deploy and update stacks](../how-to/deploy-and-update-stacks.md) | Nornir `deployment/stacks_and_commands.rst` |
 | Build appliance (`nornir-build`) | [Run the build appliance](../how-to/run-the-build-appliance.md) | Nornir `deployment/nornir_build_appliance.rst` |
 | Programmer shell (`nornir-dev`) | [Start the Nornir programmer shell](../how-to/nornir-programmer-shell.md) | Nornir `deployment/nornir_dev_and_worker.rst` |

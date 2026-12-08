@@ -88,6 +88,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   doctor, secrets list, config, redacted config -Render and env against one host, all read-only.
 - [Add or remove an operator's SSH key on every host](../how-to/add-or-remove-an-operators-ssh-key-on-every-host.md):
   list every host's keys from the targets file, add or remove one by its key, check.
+- [Read stack.ps1 -Target SSH failures](../how-to/read-stack-ps1-target-ssh-failures.md): every message a forwarded
+  command prints when SSH, the host's pwsh or launcher, or -Sync fails, with cause and fix.
 - [Check and renew the hosts' registry tokens](../how-to/check-and-renew-the-hosts-registry-tokens.md): which GitHub
   token each host pulls with (name and expiry only), renew without downtime, delete the old one.
 - [Find where a stack's setting or secret is set](../how-to/find-where-a-stacks-setting-or-secret-is-set.md):

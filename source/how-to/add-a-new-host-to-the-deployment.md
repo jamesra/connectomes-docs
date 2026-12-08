@@ -226,7 +226,7 @@ proxy.
 | `No targets defined. Copy host/example.targets.psd1 to <path>.` | This machine has no `targets.psd1`. | Run the command on the dev box, or create the file there. |
 | An SSH password prompt, or `Permission denied (publickey)` | Key login isn't set up for the deploy account. | SSH access in [Ports and remote access](../reference/ports-and-remote-access.md). |
 | `<KEY> (<path>) branch '<branch>' is not pushed (HEAD != upstream). Push before -Sync.` | Your own checkout of a `Repos` key has unpushed commits. | Push, or run without `-Sync`. |
-| `[<new>] git sync of <path> failed (exit <n>)` | That path isn't a checkout on the host, or it has local commits that block a fast-forward. | Fix the path in `Repos`, or clean up the checkout on the host. |
+| `WARNING: [<new>] -Sync failed, host skipped: [<new>] git sync of <path> failed (exit <n>)` | That path isn't a checkout on the host, or it has local commits that block a fast-forward. | Fix the path in `Repos`, or clean up the checkout on the host. |
 | `NORNIR_DOCKER_HOST_STACKS is empty in <path>; list the stacks this host runs (comma separated).` | `Initialize-DockerHost.ps1` ran before `host.env` had the key. | Run step 2 again with `-Stacks`. |
 | `stack '<stack>' in NORNIR_DOCKER_HOST_STACKS is not in any registry` | The checkout the stack runs from isn't named in `host.env`. | Set its key (step 1's table), then run step 2 again. |
 | `docker engine not reachable (is the service running / are you in the docker group?)` | You haven't logged in again since `bootstrap-ubuntu.sh`. | Log out and back in. |

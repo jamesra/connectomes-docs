@@ -85,7 +85,7 @@ Without `-Target` the same commands act on the machine you are on.
 |---|---|---|
 | `NORNIR_REPO_ROOT_HOST (D:\src\git\nornir) branch 'dev' is not pushed (HEAD != upstream). Push before -Sync.` | Local commits not on GitHub. | Push, then run the command again. |
 | `<VAR> (<path>) has uncommitted changes; they will NOT reach compute.` | A warning: uncommitted work stays on the dev box. | Commit and push if it should be deployed. |
-| `[compute] git sync of /srv/src/nornir failed (exit 1)` | The target's checkout has local changes or diverged. | Never edit files on a server; on the target, `git -C <checkout> status` and discard the stray change. |
+| `WARNING: [compute] -Sync failed, host skipped: [compute] git sync of /srv/src/nornir failed (exit 1)` | The target's checkout has local changes or diverged. | Never edit files on a server; on the target, `git -C <checkout> status` and discard the stray change. |
 | You want to paste `env`, `config -Render` or `secrets list` output into a ticket or chat | It masks secrets but names private hosts, addresses, logins and paths. | Redact it first: [Redact stack output before you share it](find-where-a-stacks-setting-or-secret-is-set.md#redact-stack-output-before-you-share-it). |
 
 More: [Troubleshoot the server hosts](troubleshoot-server-hosts.md).
