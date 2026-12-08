@@ -31,8 +31,9 @@ Commands run on the [dev box](../reference/host-layout.md#dev-box) in PowerShell
 
 `stack.ps1 secrets new` and `secrets copy` write values to files and never print them. Keep it that way:
 
-- Don't `cat` or `Get-Content` a secrets file. To see which keys a file has, print only the names:
-  `grep -o '^[A-Z_0-9]*=' <file>`.
+- Don't `cat` or `Get-Content` a secrets file. To see which keys a host has and whether each is set, without values:
+  `stack.ps1 secrets list <stack> -Target <host>` (the host's `secrets.env` and that stack's files). For a file
+  `stack.ps1` doesn't manage (the dev box's Identity env file), print only the names: `grep -o '^[A-Z_0-9]*=' <file>`.
 - Don't paste a value into chat, a ticket, a commit or a shell history.
 - If a value was shown, treat it as leaked and rotate it.
 
@@ -130,7 +131,10 @@ hand (an editor, not the terminal), or send it to their users through an encrypt
 
 ## 4. Check it
 
-1. `stack.ps1 doctor -Target all`: no `[FAIL]` and no `... is empty or a placeholder` line.
+1. `stack.ps1 doctor -Target all`: no `[FAIL]` and no `... is empty or a placeholder` line. For the one key, on the
+   consumer's host: `stack.ps1 secrets list <stack> -Target <host>` shows it `set`, and
+   `stack.ps1 <stack> env -Target <host>` shows it `<set>` under both `Config` and `Running`. Both show only that a value is there, not which one; step 2
+   shows the new value works.
 2. The consumer works again: for `viking-segmentation`, segment one outline in Viking; for `viking-corrections`,
    read its log for `Identity assignments unavailable (attempt ...)`, which must not repeat after the restart
    ([Check the services each day, step 3](check-the-services-each-day.md)).

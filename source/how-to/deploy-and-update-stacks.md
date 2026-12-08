@@ -66,12 +66,15 @@ stack.ps1 viking-segmentation up -Target compute -Sync -Images ghcr
 |---|---|
 | Health of every host | `stack.ps1 doctor -Target all`, then `stack.ps1 all status -Target all` |
 | Follow a stack's log | `stack.ps1 viking-identity logs -Follow -Target web` |
+| Read a stack's log for a time window (UTC) | `stack.ps1 viking-identity logs -Target web -Since 2026-12-07T14:15:00Z -Until 2026-12-07T15:00:00Z -Tail 100000` (or `-Since 30m`) |
+| Check a stack's variables without values | `stack.ps1 viking-annotation env -Target web`; secrets: `stack.ps1 secrets list viking-annotation -Target web` |
 | Run a command in a container | `stack.ps1 viking-annotation exec -Service <service> -Target web -- ls /app` |
 | Restart a stack (same image) | `stack.ps1 viking-identity restart -Target web` |
 | Stop every stack on a host | `stack.ps1 all down -Target web` |
 | Open the dashboard and debugger ports | `stack.ps1 tunnel -Target compute` |
 | Build shell on the compute host | `stack.ps1 nornir-build shell -Target compute` ([Run the build appliance](run-the-build-appliance.md)) |
 | Renew or replace the certificate | `stack.ps1 certs letsencrypt -Target web` (or `acme-eab`, `manual`), then `stack.ps1 certs push -From web` |
+| Replace the certificate after a key leak | `stack.ps1 certs reissue -Target web`, then `stack.ps1 certs push -From web` ([Reissue the shared certificate after a key leak](reissue-the-shared-certificate-after-a-key-leak.md)) |
 | Remove old build workspaces | `stack.ps1 prune -Target compute`, then again with `-Force` |
 
 Without `-Target` the same commands act on the machine you are on.

@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "connectomes-deploy:stack.ps1 (logs = compose logs --tail <Tail>, no time stamps or time filter; Save-StackConsoleLog: docker compose logs --no-color --timestamps to Logs/<stack>/<stack>-before-<action>-<time>.log before restart, rebuild and down, newest 20 kept, nothing when the stack has no containers)"
+  - "connectomes-deploy:stack.ps1 (logs = compose logs --tail <Tail> --timestamps [--since] [--until], dfa2e73; Save-StackConsoleLog: docker compose logs --no-color --timestamps to Logs/<stack>/<stack>-before-<action>-<time>.log before restart, rebuild and down, newest 20 kept, nothing when the stack has no containers)"
   - "connectomes-deploy:bootstrap-ubuntu.sh (json-file console logs, 5 files of 50 MB)"
   - "Viking:Servers/DataExport/web.config (stdoutLogFile=.\\logs\\stdout, one file per process start)"
   - "Viking-Net4.8:Servers/AnnotationService/AnnotationService/web.config (traceFailedRequests for status 500)"
@@ -136,14 +136,15 @@ scp -r deploy@<web host>:incident-20261206-1540-web $dir
 ssh deploy@<web host> rm -r -- incident-20261206-1540-web
 ```
 
-With no shell on a host, `stack.ps1 <stack> logs -Target <host> -Tail 20000 > <file>` from the dev box saves one
-stack's console, for example:
+With no shell on a host, `stack.ps1 <stack> logs` from the dev box saves one stack's console for the same window,
+with a UTC time stamp on each line, for example:
 
 ```powershell
-stack.ps1 viking-proxy logs -Target web -Tail 20000 > "$dir\viking-proxy.log"
+stack.ps1 viking-proxy logs -Target web -Since 2026-12-06T15:15:00Z -Until 2026-12-06T16:00:00Z -Tail 100000 > "$dir\viking-proxy.log"
 ```
 
-It has no time stamps and no time filter, and it saves no state or kernel log, so use it only as a fallback.
+`-Tail` still applies inside the window, so keep it large. It saves no state or kernel log, so use it only as a
+fallback.
 
 (save-incident-logs-devbox)=
 

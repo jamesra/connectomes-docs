@@ -1,7 +1,8 @@
 ---
 page-kind: reference
 sources:
-  - connectomes-deploy:stack.ps1
+  - "connectomes-deploy:stack.ps1 at eaf5d8f (Get-LogsOptions: --tail, --timestamps, --since, --until, -f for compose and plain-container stacks; Show-ComposeRendered and Hide-ComposeSecrets: config -Render and env, SecretNamePattern, connection-string passwords; Show-StackSecrets: secrets list; Test-OperatorHost and the operator doctor; certs reissue (440f9f4); Save-StackConsoleLog before restart, rebuild, down and model (81be969); -Service help (eaf5d8f))"
+  - "Read-only runs on the dev box, 2026-12-07: stack.ps1 nornir-dashboard env, stack.ps1 secrets list nornir-dashboard (names and states only)"
   - connectomes-deploy:lib/StackLib.ps1
   - connectomes-deploy:lib/DockerHostCerts.ps1
   - connectomes-deploy:stacks.psd1
@@ -22,14 +23,16 @@ For the everyday tasks in order, see [Deploy and update stacks](../how-to/deploy
 
 ```text
 stack.ps1 [<stack>|all|<tool>] [<action>] [-Target <name>|all] [-Sync] [-Images build|ghcr|load]
-          [-Profile <p>[,<p>]] [-Service <svc>] [-Follow] [-Tail <n>] [-Force] [-Days <n>] [-From <target>]
+          [-Profile <p>[,<p>]] [-Service <svc>] [-Follow] [-Tail <n>]
+          [-Since <time>] [-Until <time>] [-Render] [-Force] [-Days <n>] [-From <target>]
           [-Root <path>] [-Cert <file> -Key <file> [-Chain <file>] [-PfxPassword <pw>]] [-- <command for exec>]
 ```
 
 - No arguments runs `list`. A stack with no action runs `status`.
 - Stack and action may come in either order: `stack.ps1 viking-identity up` = `stack.ps1 up viking-identity`.
 - `all` means the stacks in this host's `NORNIR_DOCKER_HOST_STACKS`, in that order (`down` runs in reverse). It stops
-  at the first failure, except for `status`.
+  at the first failure, except for `status`. On an operator machine (`NORNIR_DOCKER_HOST_STACKS=none`), `all` without
+  `-Target` runs nothing.
 - On Ubuntu, after `Initialize-DockerHost.ps1 -SetUserEnv` and a new login, `stack` is an alias for
   `pwsh <root>/stack.ps1`.
 
@@ -73,23 +76,43 @@ Sam2Trainer repository; the proxy routes those names to port 8442 on the web hos
 | `build` | `compose build` (needs no secrets) | through the stack's compose files, when it has them |
 | `pull` | `compose pull --ignore-buildable`, then pulls buildable services whose image names a registry (for example `VIKING_SEGMENTATION_IMAGE=ghcr.io/...`) | `nornir-build`: `docker-pull.ps1` (`nornir:prod`, `nornir:cupy`) |
 | `push` | not supported | `nornir-build`: `docker-push.ps1` (maintainers) |
-| `logs` | `compose logs --tail <Tail> [-f] [<Service>]` | `docker logs --tail <Tail> [-f] nornir-build` |
+| `logs` | `compose logs --tail <Tail> --timestamps [--since <Since>] [--until <Until>] [-f] [<Service>]` | `docker logs` of `nornir-build` with the same options; the dashboard through its compose files |
 | `ps`, `status` | `compose ps`; `status` also probes the health URL | `docker ps -a` for the container |
 | `exec` | `compose exec <Service> <command after -->` | `docker exec -it nornir-build <command after -->` |
 | `shell` | bash (or sh) in `<Service>` | `nornir-build`: bash in the running container, otherwise a new interactive `--rm` container |
-| `config` | `compose config --quiet` (checks the merged settings and files) | through the stack's compose files, when it has them |
+| `config` | `compose config --quiet` (checks the merged settings and files). `config -Render` prints the rendered compose configuration as JSON instead, with secrets masked (below), and skips the required-key check. | through the stack's compose files, when it has them (`nornir-build` has none) |
+| `env` | One row per service and variable: `Config` (the rendered compose file) and `Running` (the running container), each `<set>`, `<empty>`, `<placeholder>`, `-` (absent) or `(not running)`. Never prints a value. `-Service` limits it to one service. | through the stack's compose files, when it has them (`nornir-build` has none) |
 | `deploy` | `viking-iis` only: runs Viking's IIS deploy script (`up` and `rebuild` are aliases) | not supported |
 | `model` | Stacks with a models table (`viking-segmentation`): `model <prefix> <file>` adds or changes a row of `Run/<stack>/models.json` and starts that server; `model <prefix>` recreates it; `model` alone recreates every row; `model -Remove <prefix>` deletes it. | not supported |
 
-Before `restart`, `rebuild` and `down`, a compose stack's console logs are saved to
-`Logs/<stack>/<stack>-before-<action>-<time>.log` (the newest 20 are kept).
+Before `restart`, `rebuild`, `down` and a `model` change that recreates servers, a compose stack's console logs are
+saved to `Logs/<stack>/<stack>-before-<action>-<time>.log` (the newest 20 are kept). It is always the whole stack's
+log, also with `-Service`. `up`, `model -Remove` and the script stacks (`nornir-build`, `nornir-dashboard`) save
+none. Finding and reading them:
+[Find and read a stack's saved before-action console logs](../how-to/find-and-read-a-stacks-saved-before-action-console-logs.md).
+
+`logs` always prints a timestamp (UTC) on each line. `-Since` and `-Until` take an absolute time
+(`2026-12-07T14:15:00Z`) or a length back from now (`30m`, `2h`); with both, add a large `-Tail` to save a whole
+incident window, since `-Tail` still applies:
+
+```powershell
+stack.ps1 viking-identity logs -Target web -Since 2026-12-07T14:15:00Z -Until 2026-12-07T15:00:00Z -Tail 100000
+```
+
+`config -Render` masks the services' environment variables whose names contain `SECRET`, `TOKEN`, `PASSWORD`,
+`PASSWD`, `PWD`, `APIKEY`, `API_KEY` or `PRIVATE`, or end in `_KEY`: they show as `<set>`, `<empty>` or
+`<placeholder>`. A `password=` or `pwd=` inside any other variable (a connection string) shows as `<hidden>`.
+Everything else is printed as it is (host names, paths, ports), so keep its output out of tickets and chat. `env`
+prints no values at all.
 
 - `exec` and `shell` use `-Service`, else the registry's `DefaultService`, else the stack's only service; a stack with
   several services and no `DefaultService` stops and names them. `logs` without `-Service` shows every service.
 - `up`, `restart` and `rebuild` with `-Service` act on that one service only (`--no-deps`; `rebuild` builds only it);
-  the rest of the stack is untouched. Use it after a sidecar's bind-mounted script changed on disk: `docker restart`
-  keeps the old file.
-- `up`, `restart`, `rebuild` and `config` first check the stack's required keys and secret files, and stop with the
+  the rest of the stack is untouched. Use it after a bind-mounted file (a sidecar's script, an `appsettings.json`)
+  changed on disk: the running container still sees the old file, and a restart or a recreate both load the new
+  one; `restart -Service` also saves the console log first and applies any compose change
+  ([Recreate one container after its bind-mounted file or setting changed](../how-to/recreate-one-container-after-its-bind-mounted-file-or-setting-changed.md)).
+- `up`, `restart`, `rebuild` and `config` (not `config -Render` or `env`) first check the stack's required keys and secret files, and stop with the
   list of what is missing.
 - `model` writes `Run/<stack>/compose.generated.yaml`, merged after the compose files on every later action.
 
@@ -99,14 +122,16 @@ Before `restart`, `rebuild` and `down`, a compose stack's console logs are saved
 |---|---|
 | `list` | Registered stacks, engines, and which ones this host runs. |
 | `targets` | The targets in `Run/_host/targets.psd1`. |
-| `doctor` | Checks the layout folders, `host.env`, Docker and compose v2, each host stack's settings and `compose config`, launchers, the Viking checkout's branch, GPU runtime (GPU stacks), the certificate and its names, DNS for every `VIKING_HOSTNAME_*`, the proxy's upstreams, sshd (Linux). Exit code 1 when any line is `[FAIL]`. |
+| `doctor` | Checks the layout folders, `host.env`, Docker and compose v2, each host stack's settings and `compose config`, launchers, the Viking checkout's branch, GPU runtime (GPU stacks), the certificate and its names, DNS for every `VIKING_HOSTNAME_*`, the proxy's upstreams, sshd (Linux). Exit code 1 when any line is `[FAIL]`. On an operator machine (`NORNIR_DOCKER_HOST_STACKS=none`) it checks only `ssh`, `scp`, `git`, PowerShell 7 and the targets file. |
 | `secrets new <stack> [KEY ...]` | Gives a random value to the stack's required `*_SECRET`, `*_TOKEN` and `*_PASSWORD` keys that are empty, to keys still holding `REPLACE_WITH_GENERATED...`, and to any key named. Shared client secrets (`VIKING_<CLIENT>_CLIENT_SECRET`) go to `Run/_host/secrets/secrets.env`, the rest to the stack's `secrets/secrets.env` or where the placeholder is. Keeps keys that have a value; never generates SQL passwords or connection strings. Details: [Accounts and tokens](../how-to/accounts-and-tokens.md). |
 | `secrets copy <KEY> -From <target> -To <target>` | Copies one shared client secret (`VIKING_<CLIENT>_CLIENT_SECRET`) from one host's `Run/_host/secrets/secrets.env` to another's over SSH, without printing it; `local` is this machine. Refuses any other key. |
+| `secrets list [<stack>]` | Key names and their state (`set`, `empty`, `placeholder`), never values: the keys in `Run/_host/secrets/secrets.env`, in the stack's `secrets/secrets.env`, and the secret-looking keys of its run env (the same names `config -Render` masks, above). A secret the stack's registry entry requires or generates that no file sets is listed as `missing`, `(required, in no file)`. Without a stack: the host file and every stack in `NORNIR_DOCKER_HOST_STACKS`. |
 | `certs status` | Installed certificate: key match, issuer, days left, intermediates, names covered, last renewal. |
 | `certs letsencrypt` | One-off `viking-certs` issue by HTTP-01 (needs port 80 open to the web host and `viking-proxy` up), then starts the renewer. |
 | `certs acme-eab` | The same against `TLS_ACME_SERVER` with External Account Binding. |
 | `certs manual -Cert <pem> -Key <pem> [-Chain <pem>] [-PfxPassword <pw>] [-Force]` | Checks that key and certificate match, that it is valid now and covers every name (or `TLS_HOSTNAMES`), then writes `Certs/<name>/` (old files kept in `previous-<stamp>/`) and restarts the containers labelled `viking.tls-reload=true` that mount that folder. On a Windows host it only lists them; run `certs reload` yourself. Refuses a certificate that expires sooner than the installed one unless `-Force`. |
 | `certs push [-From <target>] [-Target <name>]` | Copies `Certs/<name>/` to the given targets, or to every target with `CertPush = $true`, then reloads TLS there: `certs install-iis` on Windows; on Linux `certs reload`, unless a `viking-certs` runs there, which restarts the TLS containers itself within about 5 minutes. `-From` fetches the certificate from that target first, so it runs from the dev box; unless this machine already holds that certificate, the copy goes through a temporary folder that is deleted afterwards, so no private key stays here. |
+| `certs reissue` | After a key leak: a new key and certificate now from the host's `TLS_MODE` (`letsencrypt`, `acme-eab` or `dns-cloudflare`; refused in `manual` mode, where you get a new pair from the issuer and use `certs manual`), old files kept in `previous-<stamp>/`, then the old certificate revoked. Then `certs push -From web`. [Reissue the shared certificate after a key leak](../how-to/reissue-the-shared-certificate-after-a-key-leak.md) |
 | `certs reload` | Restarts running containers labelled `viking.tls-reload=true`. |
 | `certs install-iis` | On the IIS host: imports `Certs/<name>/cert.pfx` and binds it to `VIKING_HOSTNAME_WEBSVC`. |
 | `tunnel -Target <name>` | `ssh -N` with one `-L` forward per entry in that target's `Tunnels` ([Ports and remote access](ports-and-remote-access.md)). |
@@ -122,8 +147,10 @@ Before `restart`, `rebuild` and `down`, a compose stack's console logs are saved
 | `-Images ghcr` | Before `up`, `restart` or `rebuild`, run `pull` on the target (it must be logged in to GHCR). Use `up`, not `rebuild`, since `rebuild` builds again. |
 | `-Images load` | `docker save` each image here and `docker load` it on the target, for hosts that cannot reach the registry. Images missing here are skipped with a warning. |
 | `-Profile` | Extra compose profiles. |
-| `-Service` | For `exec`, `shell`, `logs`; with `up`, `restart`, `rebuild`: that service only. |
+| `-Service` | For `exec`, `shell`, `logs`, `env`; with `up`, `restart`, `rebuild`: that service only. |
 | `-Follow`, `-Tail` | For `logs` (`-Tail` default 200). |
+| `-Since`, `-Until` | For `logs`: only lines from or before that time, absolute (`2026-12-07T14:15:00Z`) or relative (`30m`, `2h`). Passed on with `-Target`. |
+| `-Render` | For `config`: print the rendered configuration (secrets masked) instead of only checking it. |
 | `-Days`, `-Force` | For `prune`; `-Force` also for `certs manual`, and passed on to the `model` script (needed for a change that re-issues the certificate). |
 | `-Root` | Another layout root on this machine; refused together with `-Target`. |
 

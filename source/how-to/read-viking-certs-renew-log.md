@@ -5,7 +5,7 @@ sources:
   - "Viking:Servers/certbot/docker-compose.yml (e2f431ca0: STACK_LOGS_DIR mounted at /var/log/letsencrypt; TLS_RENEW_INTERVAL_HOURS 12; TLS_MANUAL_POLL_SECONDS 300; certbot state in the named volume letsencrypt)"
   - "Viking:Servers/certbot/Dockerfile (alpine 3.20 certbot; ENTRYPOINT renew-loop.sh)"
   - "Viking:Servers/proxy/docker-compose.yml, Servers/IdentityServer/docker-compose-all.yml, Servers/GrpcAnnotationService/docker-compose.yml, Servers/GrpcSectionCorrectionService/docker-compose.yml, Servers/docs/docker-compose.yml; Sam2Trainer:SegmentationServer/docker-compose.yml (the services labelled viking.tls-reload=true)"
-  - "connectomes-deploy:stack.ps1 (logs: compose logs --tail <Tail> [-f], -Tail default 200, no time filter; console logs saved to Logs/<stack>/ before restart, rebuild and down)"
+  - "connectomes-deploy:stack.ps1 (logs: compose logs --tail <Tail> [-f], -Tail default 200, --timestamps, -Since/-Until (dfa2e73); console logs saved to Logs/<stack>/ before restart, rebuild and down)"
   - "Rehearsal 2026-12-07 on the dev box, throwaway containers only (servers61-*, removed afterwards): viking-certs built from Viking Servers/certbot at e2f431ca0 against a Pebble test authority, certbot's log folder bind-mounted. Runs: first issue; a second run (the 6-day Pebble certificate was due, so it renewed); a run with the certificate not due; --publish-only; a name added; the authority's address refused (--once and the loop); Pebble without PEBBLE_VA_ALWAYS_VALID for a failed HTTP-01 challenge; manual mode with no files, new files and unchanged files. Each renewer restarted only a throwaway container with its own servers61-* label. The lines below are from those runs with example.org names."
   - "Dev box 2026-12-07, read-only: docker logs of the legacy per-service renewers (identity-certbot-renewer, segmentation-certbot-renewer), which run an older renew loop that prints certbot renew's report. The dev box runs no viking-certs container."
 ---
@@ -49,10 +49,10 @@ On the web host:
 docker logs --timestamps --since 72h viking-certs-viking-certs-1 2>&1 | grep -E '\[viking-certs\]|certbot|Certificate|Renewing|Requesting|Domain:|Type:|Detail:|Error|error'
 ```
 
-From the dev box, without a time filter:
+From the dev box:
 
 ```powershell
-stack.ps1 viking-certs logs -Target web -Tail 400
+stack.ps1 viking-certs logs -Target web -Since 72h -Tail 100000
 ```
 
 The renewer checks every 12 hours (`TLS_RENEW_INTERVAL_HOURS`), so 72 hours holds about six checks. Each check starts

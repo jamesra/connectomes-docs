@@ -1,8 +1,8 @@
 ---
 page-kind: how-to
 sources:
-  - "connectomes-deploy:Initialize-DockerHost.ps1 at fe8edf3 (-Root, -Role dev preset nornir-dashboard, -WithTargets copies example.targets.psd1, -SetUserEnv on Windows and in ~/.profile with the stack alias on Linux, -SkipDoctor; default root D:\\Docker or /srv/docker; never overwrites a file). Rehearsed with -Root on a scratch folder."
-  - "connectomes-deploy:stack.ps1 at fe8edf3 (remote dispatch runs before the local stack list is read; Invoke-OnTargets, Sync-TargetRepos checks only local checkouts named in host.env, Send-ImagesToTarget needs local images and Docker; certs push -From relays the key through a temporary folder it removes; secrets copy -From <target> -To <target> passes the value through memory; Get-HostStackKeys message; Invoke-Doctor checks the local machine as a host; the -Root and -Target refusal)"
+  - "connectomes-deploy:Initialize-DockerHost.ps1 at dfa2e73 (-Role operator: NORNIR_DOCKER_HOST_STACKS=none through Set-EnvFileDefault, which fills only an empty key; copies example.targets.psd1; operator Next: lines; -Root, -SetUserEnv on Windows and in ~/.profile with the stack alias on Linux; default root D:\\Docker or /srv/docker; never overwrites a file)"
+  - "connectomes-deploy:stack.ps1 at dfa2e73 (remote dispatch runs before the local stack list is read; Invoke-OnTargets, Sync-TargetRepos checks only local checkouts named in host.env, Send-ImagesToTarget needs local images and Docker; certs push -From relays the key through a temporary folder it removes; secrets copy -From <target> -To <target> passes the value through memory; Get-HostStackKeys returns no stacks for none; Invoke-Doctor on an operator host: ssh, scp, git, pwsh 7, targets; Show-StackSecrets: secrets list; the -Root and -Target refusal)"
   - "connectomes-deploy:lib/StackLib.ps1 at fe8edf3 (Get-DockerHostLayout, Import-DockerTargets, Get-RemotePwshCommand, Invoke-Ssh)"
   - "connectomes-deploy:host/example.targets.psd1 and host/example.host.secrets.env at fe8edf3"
   - "connectomes-deploy:README.md at fe8edf3 (scripts/ on PATH)"
@@ -68,28 +68,23 @@ on this machine.
 Windows (with no `D:` drive, add `-Root C:\Docker`):
 
 ```powershell
-D:\src\git\connectomes-deploy\Initialize-DockerHost.ps1 -WithTargets -SetUserEnv -SkipDoctor
+D:\src\git\connectomes-deploy\Initialize-DockerHost.ps1 -Role operator -SetUserEnv
 ```
 
 Linux (a folder in your home, so no `sudo` is needed):
 
 ```bash
-pwsh ~/src/connectomes-deploy/Initialize-DockerHost.ps1 -Root ~/docker -WithTargets -SetUserEnv -SkipDoctor
+pwsh ~/src/connectomes-deploy/Initialize-DockerHost.ps1 -Role operator -Root ~/docker -SetUserEnv
 ```
 
-It prints `copied ... targets.psd1 (edit it)` and the files it made. `-SkipDoctor` leaves out the local check, which
-would fail here (step 6).
+`-Role operator` writes `NORNIR_DOCKER_HOST_STACKS=none` into `<root>/Run/_host/host.env`, so this machine runs no
+stack, and copies the targets template. It prints `copied ... targets.psd1 (edit it)`, the files it made, and
+`Next:` with the two steps below, then runs `doctor`, which on this machine checks only `ssh`, `scp`, `git`,
+PowerShell 7 and that the targets file has entries (the template's count; step 4 replaces them).
 
-Then open `<root>/Run/_host/host.env` and empty the stack list, so this machine runs nothing:
-
-```text
-NORNIR_DOCKER_HOST_STACKS=
-```
-
-A `stack.ps1 all ...` command that forgets `-Target` now stops with
-`NORNIR_DOCKER_HOST_STACKS is empty in <path>; list the stacks this host runs (comma separated).` instead of starting
-stacks here. A single-stack command without `-Target` still tries to run on this machine, and fails only because
-Docker or the stack's checkout is missing here; check every command for `-Target` before you press Enter. The `Run/nornir-dashboard/` folder the default preset made holds only a template; leave it.
+A `stack.ps1 all ...` command that forgets `-Target` runs nothing here. A single-stack command without `-Target`
+still tries to run on this machine, and fails only because Docker or the stack's checkout is missing; check every
+command for `-Target` before you press Enter.
 
 Log out and back in (Windows: open a new PowerShell). On Linux, `stack` is now an alias for `<root>/stack.ps1`. On
 Windows, run `<root>\stack.ps1`, or put `<root>` on your `PATH` so `stack.ps1` works from any folder as the other
@@ -114,18 +109,17 @@ Replace the template's entries in `<root>/Run/_host/targets.psd1`:
 ## 6. Check
 
 ```powershell
-stack.ps1 targets
+stack.ps1 doctor
 stack.ps1 doctor -Target all
 stack.ps1 all status -Target all
 ```
 
-- `targets` lists every host you will deploy to.
+- `doctor` checks this machine: `operator host (NORNIR_DOCKER_HOST_STACKS=none): checking ssh, git, pwsh and
+  targets only`, then one line each for `ssh`, `scp`, `git`, PowerShell and `targets: <your target keys>`. It ends
+  with `All checks passed.`
 - `doctor -Target all` runs on each host with no password prompt. Its `[WARN]` lines are about the hosts:
   [Read stack.ps1 doctor output line by line](read-stack-doctor-output-line-by-line.md).
 - `all status` shows each host's containers.
-
-Don't run `stack.ps1 doctor` without `-Target` here: it checks this machine as a host and reports
-`[FAIL] docker CLI not installed ...` and the empty stack list. Both are expected.
 
 From here, deploy as in [Deploy and update stacks](deploy-and-update-stacks.md).
 
@@ -146,14 +140,15 @@ From here, deploy as in [Deploy and update stacks](deploy-and-update-stacks.md).
   ```
 
   Nothing should be listed.
-- **The secrets file** (`Run/_host/secrets/secrets.env`) should have no values. List the names of keys that have
-  one, without the values:
+- **The secrets file** (`Run/_host/secrets/secrets.env`) should have no values. List its key names and states,
+  without the values:
 
   ```powershell
-  Select-String -Path D:\Docker\Run\_host\secrets\secrets.env -Pattern '^\w+=.' | ForEach-Object { ($_.Line -split '=')[0] }
+  stack.ps1 secrets list
   ```
 
-  It prints nothing on a clean operator machine; `GITHUB_TOKEN` only if this machine publishes images.
+  On a clean operator machine every row says `empty` (or it prints `No secret keys in ...`); `GITHUB_TOKEN` says
+  `set` only if this machine publishes images.
 - **Publishing images** from this machine needs Docker and a token with `write:packages`:
   [Release Nornir images](release-nornir-images.md) and
   [Publish and pin a release image set](publish-and-pin-a-release-image-set.md). The hosts' own pull tokens are on
@@ -166,7 +161,9 @@ From here, deploy as in [Deploy and update stacks](deploy-and-update-stacks.md).
 | `No targets file at <path>` (from `stack.ps1 targets`) | No `targets.psd1` in this layout, or `NORNIR_DOCKER_USER_ROOT` points at another root. | Step 3, then step 4; open a new shell after `-SetUserEnv`. |
 | `No targets defined. Copy host/example.targets.psd1 to <path>.` | The same, from a command with `-Target`. | Step 4. |
 | `Unknown target '<host>'. Known: ...` | No entry with that key. | Use a key from the list, or add the entry (step 4). |
-| `NORNIR_DOCKER_HOST_STACKS is empty in <path>; list the stacks this host runs (comma separated).` | An `all` command had no `-Target`, so it ran against this machine. | Add `-Target <host>`. |
+| An `all` command prints nothing and changes nothing | It had no `-Target`, so it ran against this machine, which runs no stacks. | Add `-Target <host>`. |
+| `[FAIL] no targets in <path> (copy host/example.targets.psd1)` (from `doctor`) | The targets file is missing or empty. | Step 4. |
+| `[FAIL] docker CLI not installed ...` (from `doctor`) | `host.env` lacks `NORNIR_DOCKER_HOST_STACKS=none`, so `doctor` checks this machine as a host. | Set the line to `NORNIR_DOCKER_HOST_STACKS=none`. Step 3 fills it only when it is empty; it never changes a value. |
 | `Permission denied (publickey)` | Your key is not on that host, or not loaded in the SSH agent. | Step 5. |
 | `<KEY> (<path>) branch '<branch>' is not pushed (HEAD != upstream). Push before -Sync.` | A local checkout named in this machine's `host.env` has commits that aren't pushed. | Push them, or drop `-Sync`. |
 | `Image <image> not present locally; skipping` | `-Images load` on a machine without the image (or without Docker). | Use `-Images ghcr` or the default `build`. |

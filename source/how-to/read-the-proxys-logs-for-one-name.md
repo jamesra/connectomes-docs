@@ -8,7 +8,7 @@ sources:
   - "Viking:Servers/proxy/entrypoint.d/15-tls-key-group.sh (e2f431ca0: with TLS_KEY_GID set, adds user nginx to the group with that gid, creating group tlskey if none has it; no-op unset)"
   - "Viking:Servers/proxy/docker-compose.yml (e2f431ca0: TLS_KEY_GID passed through; the entrypoint script mounted as one file; image nginx:${PROXY_NGINX_TAG:-stable}; container viking-proxy-viking-proxy-1)"
   - "nginx:stable image (1.30.7): /var/log/nginx/access.log links to /dev/stdout and error.log to /dev/stderr; curl and getent present"
-  - "connectomes-deploy:stack.ps1 (logs runs compose logs --tail <Tail> [-f], -Tail default 200, no time filter; exec; console logs saved to Logs/<stack>/ before restart, rebuild and down)"
+  - "connectomes-deploy:stack.ps1 (logs runs compose logs --tail <Tail> [-f], -Tail default 200, --timestamps, -Since/-Until (dfa2e73); exec; console logs saved to Logs/<stack>/ before restart, rebuild and down)"
   - "Rehearsal 2026-12-07 on the dev box, throwaway containers only (servers60-*, removed afterwards): viking-proxy from Servers/proxy at Viking e2f431ca0 (nginx:stable 1.30.7) on a scratch Docker network with an nginx TLS stand-in, a self-signed certificate for example.org, privkey.pem root:4242 mode 640 and TLS_KEY_GID=4242 (worker groups 101 4242; TLS 1.3 handshakes on the Identity name and the bare domain), then root:101 with TLS_KEY_GID=101. curl from inside the proxy for a working passthrough name, a models.d name and a fixed name whose upstream port was closed, an upstream container that did not exist, an unknown name, no SNI and plain HTTP to 443. Addresses in the examples below are replaced with documentation addresses."
 ---
 
@@ -56,8 +56,9 @@ docker logs --timestamps --since 2026-12-07T13:40:00Z --until 2026-12-07T14:00:0
 
 - Keep the quotes in the pattern: `"segmentation.<domain>"` does not also match `v7.segmentation.<domain>`.
 - For the error lines too, add the upstream from the connection line: `grep -E '"segmentation.<domain>"|192.0.2.20:40443'`.
-- From the dev box without SSH, `stack.ps1 viking-proxy logs -Target web -Tail 2000` prints the last lines; it has
-  no time filter.
+- From the dev box without SSH, the same window:
+  `stack.ps1 viking-proxy logs -Target web -Since 2026-12-07T13:40:00Z -Until 2026-12-07T14:00:00Z -Tail 100000`,
+  then search the output for the name.
 - [Find the log line behind a reported failure](find-the-log-line-behind-a-failure.md) turns a user's local time into
   UTC.
 - A connection line is written when the connection closes, with that time. A long-lived connection (a Viking client's

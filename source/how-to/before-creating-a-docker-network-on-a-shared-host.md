@@ -4,7 +4,7 @@ sources:
   - "connectomes-deploy:stack.ps1 (Confirm-BackendNetwork: docker network create <VIKING_BACKEND_NETWORK> with no --subnet, only when the network is missing)"
   - "connectomes-deploy:stacks/viking-proxy/compose.backend.yaml (backend network external: true)"
   - "connectomes-deploy:stacks/viking-proxy/compose.macvlan.yaml, stacks/viking-segmentation/compose.macvlan.yaml (macvlan ipam subnet = the VLAN's own subnet)"
-  - "connectomes-deploy:bootstrap-ubuntu.sh (daemon.json sets log options only; no default-address-pools)"
+  - "connectomes-deploy:bootstrap-ubuntu.sh at 282a155 (daemon.json: log options and default-address-pools merged with jq, only when not already set; Docker restarted only when no container runs)"
   - "Viking:Servers/IdentityServer/docker-compose.yml (identity-network: driver bridge, no subnet)"
   - "Docker documentation: docker network create --subnet; compose networks.<name>.ipam.config.subnet; default address pools 172.17.0.0/16 to 172.31.0.0/16, then 192.168.0.0/16 in /20 blocks"
   - "Dev box, 2026-12-07, read-only: the docker network inspect listing in step 1; docker compose config of a throwaway compose file with ipam subnets on default and a named network (nothing created)."
@@ -22,6 +22,11 @@ When Docker picks a subnet itself, it takes the next free block from `172.17.0.0
 `192.168.0.0/16`. The host then routes that whole range to the new bridge. If a LAN server (SQL Server, the NAS) has an address in that range, the host and every container on it stop reaching
 that server: annotations stop saving and loading, and builds stop reading their images. Nothing in the logs says
 "wrong subnet"; it looks like the server went down.
+
+On an Ubuntu host set up with `bootstrap-ubuntu.sh`, Docker's default address pools are narrowed so a network
+without a subnet never takes a `192.168.x.x` range ([Set up the server hosts](set-up-server-hosts.md), step 2).
+That does not cover the dev box, a host whose `daemon.json` already set pools, or a LAN server in the remaining
+range, so give every network its own subnet anyway.
 
 This is for **bridge** networks: a compose project's `default` network, a named network in a compose file, and
 networks made with `docker network create`. A macvlan network is different: it takes the VLAN's real subnet from the

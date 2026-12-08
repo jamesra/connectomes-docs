@@ -2,6 +2,7 @@
 page-kind: how-to
 sources:
   - "connectomes-deploy:stack.ps1 (Invoke-ComposeStack: up = compose up -d --remove-orphans, restart = up -d --force-recreate, rebuild = build --pull then up -d --force-recreate; config = compose config --quiet after Assert-StackReady; Sync-TargetRepos: every checkout in the target's Repos, git pull --ff-only, stops unless the local branch is pushed; -Images ghcr pulls before up)"
+  - "connectomes-deploy:stack.ps1 at dfa2e73 (Show-ComposeRendered: env = rendered compose environment vs docker inspect Config.Env of the running container, labels only; config -Render with Hide-ComposeSecrets; neither runs Assert-StackReady)"
   - "connectomes-deploy:lib/StackLib.ps1 (Invoke-Docker prints the docker compose line in grey; Get-StackComposeBaseArgs; Get-RemotePwshCommand)"
   - "connectomes-deploy:host/example.targets.psd1 (Ssh, Root, Repos per target)"
   - "Docker Compose docs, docker compose up: existing containers are recreated when the service's configuration or image changed after they were created; --build builds before starting, otherwise only a missing image is built"
@@ -61,8 +62,21 @@ through a new image: see section 3.
    It prints the `docker compose` line in grey, then nothing more when all is well. A list of missing keys or a compose
    error means `up` would stop at the same place; fix it first
    ([Find where a stack's setting or secret is set](find-where-a-stacks-setting-or-secret-is-set.md)).
+   To read the merged configuration `up` would apply (images, mounts, ports, variables), add `-Render`; secret
+   variables show as `<set>` or `<empty>`, but host names and paths are printed, so keep the output to yourself.
 
-2. On the host, list the settings files changed since the stack's container was created (`/srv/docker` is the layout
+2. Compare the variables the compose files would give each service with those its running container has. It
+   prints names and `<set>`, `<empty>`, `<placeholder>` or `-`, never values:
+
+   ```powershell
+   stack.ps1 <stack> env -Target <host>
+   ```
+
+   A row whose `Config` and `Running` columns disagree (a key added, removed or emptied) is a change `up` applies by
+   recreating that service. `(not running)` means `up` creates it. Rows with `-` under `Config` come from the image
+   and are normal. Two `<set>` columns can still hold different values: the next step finds those.
+
+3. On the host, list the settings files changed since the stack's container was created (`/srv/docker` is the layout
    root on Ubuntu hosts; the container's time is UTC, which `find` reads correctly):
 
    ```bash
@@ -110,6 +124,7 @@ A service listed there that a profile change, or a compose file edit in the new 
 | New commits touch only compose files, or settings files changed | `stack.ps1 <stack> up -Target <host> -Sync` | The services whose settings changed are recreated; the others keep running. |
 | New commits change the source of a host-built image | `stack.ps1 <stack> rebuild -Target <host> -Sync` | Every service is rebuilt and recreated. Add `-Service <service>` to rebuild one. |
 | `older build` in section 3, nothing else | `stack.ps1 <stack> up -Target <host>` | The containers on an older build are recreated. |
+| A mounted file (an `appsettings*.json`, a script) changed | `stack.ps1 <stack> restart -Service <service> -Target <host>` | That one container is recreated and reads the new file; `up` doesn't see mounted files. [Recreate one container after its bind-mounted file or setting changed](recreate-one-container-after-its-bind-mounted-file-or-setting-changed.md) |
 | A service will be removed (section 4) and you want to keep it | Fix the profile or the row first | Then run the check again. |
 
 `restart`, `rebuild` and `down` save the stack's console logs to `Logs/<stack>/` first; `up` does not. If a container

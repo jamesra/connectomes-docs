@@ -4,6 +4,7 @@ sources:
   - "connectomes-deploy:lib/StackLib.ps1 at 207d3c2 (Get-DockerHostLayout and Get-StackDirs: the four file paths; Read-HostEnv: host.env then the host secrets.env; Get-StackEnvironment: run env then the stack secrets.env, later wins; contract variables always set; repo roots, STACK_SOURCE_REVISION, VIKING_HOSTNAME_*, VIKING_IDENTITY_URL, VIKING_IDENTITY_API_URL and TLS_CERT_NAME filled only when empty; Get-StackEnvFileArgs: --env-file in the same order; Invoke-WithProcessEnv)"
   - "connectomes-deploy:lib/DotEnv.ps1 at 207d3c2 (Read-NornirDotEnvFile: a later line of the same key wins, quotes removed, errors name file, line and key, never the value)"
   - "connectomes-deploy:stack.ps1 at 207d3c2 (Invoke-ComposeStack: config prints the compose command line; ps)"
+  - "connectomes-deploy:stack.ps1 at dfa2e73 (Show-StackSecrets: secrets list [<stack>], host secrets.env, stack secrets.env, secret-looking run-env keys, missing required or generated secrets; Show-ComposeRendered: env with Config and Running columns, -Service; Hide-ComposeSecrets for config -Render; Get-ForwardedArgs passes the stack after -- to the target). Read-only runs on the dev box, 2026-12-07: secrets list nornir-dashboard, nornir-dashboard env."
   - "Viking:Servers/GrpcAnnotationService/docker-compose.yml, Servers/GrpcSectionCorrectionService/docker-compose.yml, Servers/IdentityServer/docker-compose-all.yml at 25205e908 (env_file: the run env; environment: entries, some fixed such as ASPNETCORE_URLS=; appsettings*.json mounted from the checkout; viking-identity's secrets.json from STACK_SECRETS_DIR)"
   - "Viking:deploy/stacks.psd1 at 25205e908 (Secrets: files expected in the stack's secrets folder)"
   - "Rehearsal 2026-12-07 on the dev box: the comparison script on a scratch layout under D:/nornir-test-output with a throwaway alpine container carrying compose labels; a key set in all four files, in two, in host.env only, and in none. No live container, host or file was touched; the container, image and layout were removed."
@@ -26,8 +27,34 @@ key, `<KEY>` the setting. Every command is read-only.
 ```{warning}
 These files hold passwords, client secrets and SQL logins. Don't `cat` them, `printenv` a secret, or run
 `docker compose config` or `docker inspect` on these stacks: each prints values. The commands below print file
-names, line numbers and "same" or "differs".
+names, line numbers, states and "same" or "differs". `stack.ps1 <stack> config -Render` masks secret variables but
+prints the other values.
 ```
+
+## Quick check
+
+Often enough, and it runs from your operator machine. Which secret files set a key, without values:
+
+```powershell
+stack.ps1 secrets list <stack> -Target <host>
+```
+
+One row per key: `Scope` (`host` or the stack), `Key`, `State` (`set`, `empty`, `placeholder`, or `missing` for a
+secret the stack needs that no file sets) and `File`. It lists every key of the two `secrets.env` files and the
+secret-looking keys of the run env; ordinary settings are not in it.
+
+Whether each service gets the key, and whether its running container has it:
+
+```powershell
+stack.ps1 <stack> env -Service <service> -Target <host>
+```
+
+`Config` is what the compose files give the service now, `Running` what the container has: `<set>`, `<empty>`,
+`<placeholder>`, `-` (not there) or `(not running)`. `-` under `Config` with a value under `Running` means the image
+sets it, not a settings file.
+
+Neither tells you which file wins when two set the same key, or whether two `<set>` copies hold the same value: for
+that, steps 1 to 3.
 
 ## Where a value can come from
 

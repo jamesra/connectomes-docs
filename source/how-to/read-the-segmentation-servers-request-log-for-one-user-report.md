@@ -63,10 +63,10 @@ On the compute host, save a window around the reported time first; a restart emp
 docker logs --timestamps --since 2026-12-06T07:50:00Z --until 2026-12-06T08:00:00Z $(docker ps -q --filter label=com.docker.compose.service=segmentation-v7) > seg-report.log 2>&1
 ```
 
-From the dev box, without a time filter:
+From the dev box, the same window:
 
 ```powershell
-stack.ps1 viking-segmentation logs -Service segmentation-v7 -Target compute -Tail 20000
+stack.ps1 viking-segmentation logs -Service segmentation-v7 -Target compute -Since 2026-12-06T07:50:00Z -Until 2026-12-06T08:00:00Z -Tail 100000 > seg-report.log
 ```
 
 Every line has the form `<date> <time>,<ms> <LEVEL> <logger>: <message>`, in UTC. One line repeats about every ten

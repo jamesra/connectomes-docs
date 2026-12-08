@@ -51,6 +51,16 @@ On each server, logged in as the account you will deploy as (it must be able to 
    ```
 
    Log out and back in (this adds you to the `docker` group).
+
+   The script also sets two Docker defaults in `/etc/docker/daemon.json`, keeping the keys already there (the
+   NVIDIA runtime) and any value already set: a size limit on each container's console log, so long-running
+   containers can't fill the disk, and the address pools Docker takes new networks from, so a network created
+   without a subnet never takes a range the site's LAN uses
+   ([Before creating a Docker network on a shared host](before-creating-a-docker-network-on-a-shared-host.md)).
+   On a new server it restarts Docker to apply them. When containers already run, it prints
+   `containers are running, so the daemon was NOT restarted.`: run `sudo systemctl restart docker` at a quiet
+   moment, then `stack <stack> restart` for each stack, since only containers created after the restart get the log
+   limit (`nornir-build`'s `restart` keeps its container: use `rebuild` when no build runs).
 2. Clone connectomes-deploy:
 
    ```bash
