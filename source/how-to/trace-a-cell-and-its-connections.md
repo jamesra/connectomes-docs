@@ -34,23 +34,26 @@ sources:
 How to place a cell in Viking, follow it from section to section, mark its synapses and gap junctions, link them to
 the partner cells, and fix mistakes.
 
-You need an account with annotation rights on the volume ([Accounts and tokens](accounts-and-tokens.md)); an
-anonymous session can only look. If Viking is new to you, do [Your first Viking session](../tutorials/first-viking-session.md)
+Saving anything you draw needs an account with annotation rights on the volume; an anonymous session can only look.
+Ask the lab that runs the volume for one ([Connect to a volume and log in](connect-to-a-volume.md)); an
+administrator grants the rights ([Manage users and permissions](manage-users-and-permissions.md)). If Viking is new to you, do [Your first Viking session](../tutorials/first-viking-session.md)
 first: it shows what circles, arrows and links look like. Press **F1** at any time for the keys of the tool you are
 in. The keys below are the defaults; a volume can ship its own hotkeys ([Keyboard shortcuts](../reference/viking/client/shortcuts.md)).
 
 The traced cell is a chain of {term}`location`s joined by {term}`location link`s; its synapses and gap junctions are
-child {term}`structure`s joined to the partner cell's by {term}`structure link`s. Every analysis of the circuit
+{term}`child structure`s (each belongs to the cell it sits on, its {term}`parent structure`) joined to the partner
+cell's by {term}`structure link`s. Every analysis of the circuit
 reads those links ([How Viking is used to trace circuits](../explanation/viking.md)).
 
 ## Place a cell
 
 1. Zoom in until you can see the cell's membrane.
-2. Turn Pen Mode on: `*` on the keypad, **Shift+8**, or **Annotation → Pen Mode**. The status bar under the image
+2. Turn Pen Mode on (strokes then draw outlines and links instead of panning: [Draw and correct cell outlines with Pen Mode](draw-outlines-pen-and-segmentation.md)): `*` on the keypad, **Shift+8**, or **Annotation → Pen Mode**. The status bar under the image
    reads **Pen On**.
 3. Drag a closed loop along the cell's membrane, ending across its own start.
-4. Release. A column of buttons appears on the right, one per favourite {term}`structure type`. Click **Cell** (a
-   favourite by default; **F6** lists the favourites).
+4. Release. A column of buttons appears on the right, one per favourite {term}`structure type` (the types you chose to
+   keep as buttons: **F6**, or **Annotation → Choose Favorited Structure Types**). Click **Cell** (a favourite by
+   default).
 
 Other ways, in [Draw and correct cell outlines with Pen Mode](draw-outlines-pen-and-segmentation.md) and
 [Get and accept a segmentation proposal](get-and-accept-a-segmentation-proposal.md): press **Tab** to let the
@@ -76,7 +79,7 @@ process there. A circle records only a centre and a radius.
 4. Or, with Pen Mode off, drag from the arrow circle to the cell's middle on this section and release: Viking places
    a circle there, linked to the arrow's location.
 
-Repeat on every section. At a branch, continue each branch from the same location ([Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)).
+Repeat on every section. At a {term}`branch point` (where the process forks), continue each branch from the same location ([Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)).
 
 Why it matters: each link says "the same cell continues here". A missed link splits the cell's skeleton in two, so
 its length, branching and the synapses past the gap are no longer counted as one cell.
@@ -124,7 +127,8 @@ to the postsynaptic side.
 1. On the presynaptic cell, press the hotkey of the presynaptic type: **R** (**Annotate Ribbon Synapse**) at a ribbon,
    **S** (**Annotate Conventional Synapse**) at a conventional synapse.
 2. Click points along the membrane of the release site; double-click to place the last point.
-3. A line labelled "Select Parent Structure" follows the mouse. Click the presynaptic cell.
+3. A line labelled "Select Parent Structure" follows the mouse. Click the presynaptic cell: the cell a synapse half
+   sits on is its parent.
 4. On the partner cell, press **Ctrl+R** (**Annotate Ribbon Post-Synaptic Density**) or **Ctrl+S**
    (**Annotate Conventional Post-Synaptic Density**), draw the line along its postsynaptic density, and click the
    partner cell as parent.
@@ -136,7 +140,7 @@ to the postsynaptic side.
    to the structure itself, its parent, or a structure above that.
 
 Check the direction before you go on: a link made the wrong way round is reversed by right double-clicking it and
-choosing **Flip Direction**. A middle double-click opens the same menu (on a pen, a side button set to **Middle
+choosing **Flip Direction** (it swaps which end is presynaptic). A middle double-click opens the same menu (on a pen, a side button set to **Middle
 Click**: [Set up a pen tablet](set-up-a-pen-tablet.md)).
 
 Why it matters: the direction is the direction of signal flow. A link drawn backwards makes the analysis read the

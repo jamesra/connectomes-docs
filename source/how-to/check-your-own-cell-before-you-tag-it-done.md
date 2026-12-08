@@ -41,6 +41,10 @@ Work through the table in [Review a finished cell](review-a-finished-cell.md), "
 scripts. Fix what you can. What needs **Review** rights (a split, a merge, deleting someone else's structure) goes in
 the notes, as that page says under "Fixes that need Review rights".
 
+Viking itself covers only some of these checks: the open ends (step 1), **Num Links**, and each child's type and
+place. It has no tool for pieces, long jumps between sections, link direction or duplicate synapse halves. If you
+cannot run the Python scripts, ask a colleague to run them for your cell number and send you the output.
+
 ## 3. Check what only the tracer knows
 
 This script reads your cell from the volume's public {term}`OData` service. It needs no account and no Viking, and

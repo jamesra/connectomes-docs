@@ -29,8 +29,8 @@ appear.
 ## Log in
 
 1. Start Viking ([Install Viking](install-viking.md) if you don't have it). The **Viking Login** window opens.
-2. Type your **Username** and **Password**. Leave **Identity Server URL** as it is unless the lab gave you a different
-   address. Viking sends the password only to a sign-in server whose certificate is valid.
+2. Type your **Username** and **Password**. Leave **Identity Server URL** (the address of the {term}`Identity server`, the server that checks your password)
+   as it is unless the lab gave you a different address. Viking sends the password only to a sign-in server whose certificate is valid.
 3. Tick **Remember my credentials** if you want Viking to fill them in next time. The password is kept encrypted for
    your Windows account only.
 4. Click **Login**. To browse without an account, click **Anonymous** instead; you can view volumes that allow
