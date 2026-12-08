@@ -162,7 +162,8 @@ From here, deploy as in [Deploy and update stacks](deploy-and-update-stacks.md).
 | `No targets defined. Copy host/example.targets.psd1 to <path>.` | The same, from a command with `-Target`. | Step 4. |
 | `Unknown target '<host>'. Known: ...` | No entry with that key. | Use a key from the list, or add the entry (step 4). |
 | An `all` command prints nothing and changes nothing | It had no `-Target`, so it ran against this machine, which runs no stacks. | Add `-Target <host>`. |
-| `[FAIL] no targets in <path> (copy host/example.targets.psd1)` (from `doctor`) | The targets file is missing or empty. | Step 4. |
+| `[FAIL] no targets file <path> (copy host/example.targets.psd1)` (from `doctor`) | No `targets.psd1` in this layout. | Step 3, then step 4. |
+| `[FAIL] <path> has no 'Targets = @{ ... }' table, or it is empty (see host/example.targets.psd1)` (from `doctor`) | The file is there, but its entries are not inside `Targets = @{ ... }`, or that table has no entries. | Step 4. |
 | `[FAIL] docker CLI not installed ...` (from `doctor`) | `host.env` lacks `NORNIR_DOCKER_HOST_STACKS=none`, so `doctor` checks this machine as a host. | Set the line to `NORNIR_DOCKER_HOST_STACKS=none`. Step 3 fills it only when it is empty; it never changes a value. |
 | `Permission denied (publickey)` | Your key is not on that host, or not loaded in the SSH agent. | Step 5. |
 | `<KEY> (<path>) branch '<branch>' is not pushed (HEAD != upstream). Push before -Sync.` | A local checkout named in this machine's `host.env` has commits that aren't pushed. | Push them, or drop `-Sync`. |

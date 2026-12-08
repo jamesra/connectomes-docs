@@ -160,6 +160,7 @@ missing from that operator's file.
 |---|---|---|
 | `Unknown target '<host>'. Known: ...` | You named a key that is not in your file. | Use a key from `stack.ps1 targets`. |
 | `No targets file at <path>` (from `targets`) | No `targets.psd1` in this machine's layout, or `NORNIR_DOCKER_USER_ROOT` points at another root. | [Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md). |
+| `[FAIL] <path> has no 'Targets = @{ ... }' table, or it is empty (see host/example.targets.psd1)` (from `doctor`) | The file is there, but the entries are not inside `Targets = @{ ... }`, or that table has no entries. | [Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md), step 1. |
 | `Cannot generate a PowerShell object for a ScriptBlock evaluating dynamic expressions.` | A value in the file is a variable or an expression (`$env:...`). | Write the literal string. |
 | `ssh: Could not resolve hostname <name>: ...`, then `WARNING: [<host>] exit 255` | `Ssh` names a host this machine can't resolve. | Correct `Ssh` or your `~/.ssh/config` alias. |
 | `Permission denied (publickey).` | Your key is not on that host, or not in your SSH agent. | [Add or remove an operator's SSH key on every host](add-or-remove-an-operators-ssh-key-on-every-host.md). |

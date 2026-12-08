@@ -153,7 +153,7 @@ Then from the dev box:
 stack.ps1 doctor -Target web
 ```
 
-Every `[viking-proxy] upstream <host>:<port> reachable from <container>` line should be `[OK  ]`: the doctor now
+Every `[viking-proxy] upstream <host>:<port> reachable from <container>` line should be `[OK  ]`: the doctor
 probes each upstream from inside the proxy, the way nginx reaches it. Then run the daily check
 ([Check the services each day](check-the-services-each-day.md)). Say where each check ran from: a check from inside
 campus doesn't prove access from outside.

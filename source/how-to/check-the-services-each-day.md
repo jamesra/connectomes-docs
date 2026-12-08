@@ -53,7 +53,7 @@ Each line starts with `[OK  ]`, `[WARN]`, `[FAIL]` or `[INFO]`. Normal is no `[F
 | `cert <name> issued by '...', expires <date> (<n> days)` | `[OK  ]`, 30 days or more | `[WARN]` under 30 days: the renewer should have renewed it, read its log (step 3). `[FAIL] ... - renew now` under 14 days, or `- EXPIRED`. |
 | `certificate covers all <n> hostnames` | `[OK  ]` | `[FAIL] certificate does not cover: ...` |
 | `GPU: <name>, <driver>` (compute host) | `[OK  ]` | `[WARN] nvidia-smi not on PATH` or `nvidia-smi present but failed`: the driver is gone, often after a kernel update. |
-| `[viking-proxy] upstream <host>:<port> reachable` (web host) | `[OK  ]` for every upstream | `[WARN] ... did not answer within 3 s`: that service or its host is down. |
+| `[viking-proxy] upstream <host>:<port> reachable` (web host) | `[OK  ]` for every upstream | `[WARN] ... did not answer ...`: that service or its host is down. |
 | `DNS <name> -> ...` | `[OK  ]` | `[WARN] DNS <name> does not resolve yet` |
 
 A `[WARN] privkey.pem is not readable by this user` line is normal for a deploy user outside the key's group.

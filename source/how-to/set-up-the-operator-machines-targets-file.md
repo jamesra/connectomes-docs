@@ -153,6 +153,8 @@ public chat unedited: see the redaction row below.
 |---|---|---|
 | `No targets file at <path>` (from `targets`) | No `targets.psd1` in this machine's layout, or `NORNIR_DOCKER_USER_ROOT` points at another root. | Step 1; open a new shell after `Initialize-DockerHost.ps1 -SetUserEnv`. |
 | `No targets defined. Copy host/example.targets.psd1 to <path>.` | The same, from a command with `-Target`. | Step 1. |
+| `[FAIL] no targets file <path> (copy host/example.targets.psd1)` (from `doctor`) | The same, from `doctor`. | Step 1. |
+| `[FAIL] <path> has no 'Targets = @{ ... }' table, or it is empty (see host/example.targets.psd1)` (from `doctor`) | The file is there, but the entries are not inside `Targets = @{ ... }`, or that table has no entries. | Compare the file with the step 1 example. |
 | `Unknown target '<host>'. Known: ...` | No entry with that key, or a typo. | Use a key from the list, or add the entry. |
 | `Cannot generate a PowerShell object for a ScriptBlock evaluating dynamic expressions.` | A value is a variable or an expression (`$env:...`, `Join-Path ...`). | Write the literal string. |
 | `The file '<path>' could not be parsed as a PowerShell Data File.` | A syntax error: a missing `=`, quote, `@` or closing brace. | Compare the entry with the step 1 example. |

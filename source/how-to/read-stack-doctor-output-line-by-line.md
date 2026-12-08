@@ -5,8 +5,10 @@ sources:
   - "connectomes-deploy:lib/StackLib.ps1 (Test-StackRequired, Get-StackRegistryHelp, Get-StackComposeOverlays, Get-StackComposeBaseArgs); at 786b79d: RequiredKeyHints and the VIKING_ANNOTATION_CLIENT_SECRET = IDENTITY_SERVER_API_SECRET check"
   - "Rehearsal 2026-12-08 at connectomes-deploy 786b79d and Viking 11831bf02: a scratch web layout (-Root, process environment only) with viking-identity, viking-annotation and viking-corrections, dummy unequal values for the two annotation secrets; doctor printed the CorrectionService__Name and the must-equal lines above. No host was changed."
   - "connectomes-deploy:lib/DockerHostCerts.ps1 (Test-DockerHostCertificate messages: under 14 days FAIL, under 30 WARN; world-readable key on Linux)"
-  - "connectomes-deploy:stack.ps1 at 786b79d (#Requires -Version 7.2, so the operator-host 'PowerShell 7+ needed' line cannot print; Invoke-Doctor operator branch; DOCKER-USER segmentation-port check; upstream probe catch prints the exception)"
-  - "Rehearsal 2026-12-08 at connectomes-deploy 786b79d on the dev box, Docker kept out of PATH (none, then a stub that always fails): stack.ps1 doctor -Root on throwaway layouts under a scratch folder, an operator layout with and without a targets file, and a web layout with viking-proxy, a 10-day self-signed certificate for an example.invalid name, and upstreams that refuse, don't resolve, and are a container name. Copied: the operator lines, the engine and compose FAIL lines, the cert lines, the upstream error lines, and the stop on 'The term 'docker' is not recognized'. No container, host or Docker engine was touched."
+  - "connectomes-deploy:stack.ps1 at 6e71d9b (Invoke-Doctor: operator branch prints pwsh OK only, #Requires -Version 7.2; targets-file FAIL with and without a file; docker ps for the proxy probe and segmentation ports only when the engine answered; TLS env from the first viking-* stack; DNS skips wildcard names; DOCKER-USER segmentation-port check; upstream catch 'did not answer (<reason>)')"
+  - "connectomes-deploy:lib/StackLib.ps1 at 6e71d9b (Get-RepoRootFromEnv: legacy repo-root warning once per run; Get-CertificateHostnames)"
+  - "Rehearsal 2026-12-08 at connectomes-deploy 6e71d9b (git archive) and Viking 594d196f2 on the dev box, Docker removed from the process PATH: stack.ps1 doctor -Root on scratch layouts, operator layouts with no targets file, a file without a Targets table and an empty table, and a web layout with viking-proxy, no certificate and upstreams that refuse, don't resolve and are a container name. Copied: both targets FAIL lines, the upstream 'did not answer (<reason>)' lines, one legacy-root warning per run, and the run finishing with its count. No container, host or Docker engine was touched."
+  - "Rehearsal 2026-12-08 at connectomes-deploy 786b79d on the dev box, Docker kept out of PATH (none, then a stub that always fails): stack.ps1 doctor -Root on throwaway layouts under a scratch folder, an operator layout with and without a targets file, and a web layout with viking-proxy, a 10-day self-signed certificate for an example.invalid name, and upstreams that refuse, don't resolve, and are a container name. Copied: the operator lines, the engine and compose FAIL lines, the cert lines, the upstream error lines. No container, host or Docker engine was touched."
   - "connectomes-deploy:Initialize-DockerHost.ps1 (existing files are never overwritten)"
   - "connectomes-deploy:host/example.host.env, host/example.targets.psd1"
   - "Viking:deploy/stacks.psd1 (Required, Secrets, HealthUrl per Viking stack)"
@@ -80,7 +82,7 @@ The doctor prints its checks in this order. A failure early on often causes the 
 | `[FAIL] NORNIR_DOCKER_HOST_STACKS is empty in .../host.env; list the stacks this host runs (comma separated).` | `host.env` doesn't say which stacks this host runs, so nothing per stack is checked. | Fill it in, or run `Initialize-DockerHost.ps1 -Role <role>`. |
 
 A `WARNING: NORNIR_MONOREPO_ROOT is deprecated for the host repo path; set NORNIR_REPO_ROOT_HOST in host.env.` line
-(before the first tag, and again between sections) comes from your shell's environment or `host.env`, not from a
+(once, before the first tag) comes from your shell's environment or `host.env`, not from a
 check: rename the variable ([Troubleshoot the server hosts](troubleshoot-server-hosts.md)).
 
 (doctor-operator)=
@@ -96,7 +98,8 @@ doctor checks only what deploying to the hosts needs, then stops: no Docker, sta
 | `[OK  ] ssh found` (also `scp`, `git`) / `[FAIL] <tool> not found (needed to deploy to targets)` | Whether the tool is on `PATH`. | Install OpenSSH or Git ([Set up a new operator machine](set-up-a-new-operator-machine.md)). |
 | `[OK  ] pwsh <version>` | The PowerShell running `stack.ps1`. It needs 7.2 or later; Windows PowerShell 5 refuses the script before the doctor starts. | Nothing; otherwise run it from `pwsh`. |
 | `[OK  ] targets: <names>` | The targets in `Run/_host/targets.psd1`. | Nothing. |
-| `[FAIL] no targets in <path> (copy host/example.targets.psd1)` | The file is missing, or it has no `Targets = @{ ... }` table. | [Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md). |
+| `[FAIL] no targets file <path> (copy host/example.targets.psd1)` | No `targets.psd1` in this layout. | [Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md). |
+| `[FAIL] <path> has no 'Targets = @{ ... }' table, or it is empty (see host/example.targets.psd1)` | The file is there, but its entries are not inside `Targets = @{ ... }`, or that table has no entries. | Compare it with the example in [Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md). |
 
 (doctor-docker)=
 
@@ -109,12 +112,9 @@ doctor checks only what deploying to the hosts needs, then stops: no Docker, sta
 | `[FAIL] docker engine not reachable (is the service running / are you in the docker group?)` | The daemon is down, or your user can't reach it. | Linux: `systemctl status docker`; a user just added to the `docker` group must log in again. On the dev box: Docker Desktop is stopped ([Recover the dev box after a Docker Desktop or WSL restart](recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md)). |
 | `[FAIL] docker compose v2 plugin missing` | Only the old `docker-compose` is installed. | Install the compose plugin (`bootstrap-ubuntu.sh` does). |
 
-When the engine is not reachable, the doctor skips every compose check below, so they show no line at all.
-
-With no `docker` command at all, the doctor stops part way, after the proxy's `neither VIKING_IIS_HOST ...` lines on a
-host that runs `viking-proxy`, and before the `sshd` line on Linux, with
-`stack.ps1: The term 'docker' is not recognized as a name of a cmdlet, function, script file, or executable program.`
-and no count. Install Docker and run it again.
+When the engine is not reachable or there is no `docker` command, the doctor skips every check that needs Docker
+(compose config, the GPU runtime, probing upstreams from inside the proxy, the segmentation ports), so they show no
+line at all, and finishes with its count.
 
 (doctor-stacks)=
 
@@ -159,7 +159,9 @@ everything).`
 ## 8. Certificate and DNS
 
 The doctor reads `fullchain.pem` and `privkey.pem` in `Certs/<TLS_CERT_NAME>/` on this host and checks them against
-the certificate's name list (`TLS_HOSTNAMES`, else every `VIKING_HOSTNAME_*`, plus the names other stacks add). After
+the certificate's name list (`TLS_HOSTNAMES`, else every `VIKING_HOSTNAME_*`, plus the names other stacks add in
+viking-certs' `names.d`), then looks up each name in DNS (not `*.` wildcards). It reads these settings as the first
+`viking-*` stack in `NORNIR_DOCKER_HOST_STACKS` sees them, so that stack's `run.env` can override `host.env`. After
 a renewal, also [Check and push the shared certificate after each renewal](check-and-push-the-shared-certificate-after-each-renewal.md).
 
 | Line | Cause | Fix |
@@ -197,7 +199,7 @@ proxy running, it opens it from the host and skips container names, which resolv
 |---|---|---|
 | `[OK  ] [viking-proxy] upstream <host>:<port> reachable` (`from <container>` when probed inside) | Something listens there. | Nothing. It doesn't prove the service is healthy: `stack.ps1 <stack> status`. |
 | `[WARN] [viking-proxy] upstream <host>:<port> did not answer within 3 s (route or ACL from this host, or the service is down)`, or `... within 3 s from <container> (route or ACL on the proxy's network, or the service is down)` | The service or its host is down, or a firewall or network ACL blocks the web host. | `stack.ps1 <stack> status -Target <host>` for that service; then [Route a name through the web host's proxy](route-a-name-through-the-web-hosts-proxy.md). |
-| `[WARN] [viking-proxy] upstream <host>:<port>: <error>`, e.g. `No connection could be made because the target machine actively refused it.` or `No such host is known.` | Probed from the host (no proxy running): nothing listens there, or the name doesn't resolve on this host. The wording is the operating system's. | The same as the row above; for a name, check its DNS. |
+| `[WARN] [viking-proxy] upstream <host>:<port> did not answer (<reason>): route or ACL from this host, or the service is down`, e.g. reason `No connection could be made because the target machine actively refused it.` or `No such host is known.` | Probed from the host (no proxy running): nothing listens there, or the name doesn't resolve on this host. The reason's wording is the operating system's. | The same as the row above; for a name, check its DNS. |
 | `[WARN] [viking-proxy] neither VIKING_IIS_HOST nor VIKING_UPSTREAM_WEBSVC is set: websvc falls back to the proxy itself and loops ...` (also `DEFAULT`) | No IIS host is set, so those names would point back at the proxy. | Set the upstream the line names. The web host's default upstream must be a live listener for the load balancer's health checks: [Route a name through the web host's proxy](route-a-name-through-the-web-hosts-proxy.md). |
 | `[WARN] [viking-proxy] upstream <name>:<port> is a container name; start viking-proxy to probe it` | The upstream is a container on the backend network (for example `segmentation-<prefix>:443`) and the proxy is stopped. | Start the proxy, then run the doctor again. |
 | `[WARN] [viking-proxy] macvlan overlay on, but no running proxy container to probe upstreams from` | The proxy is stopped, so the doctor can't test from its address. | Start the proxy, then run the doctor again ([Give the proxy and Identity their own address on the public VLAN](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md)). |
