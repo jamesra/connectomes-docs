@@ -1,7 +1,8 @@
 ---
 page-kind: how-to
 sources:
-  - connectomes-docs:media/scripts/class_completeness.py
+  - connectomes-docs:media/scripts/class_completeness.py (run time for GAC Aii, 11 to 12 s, 2026-12-08)
+  - "PubMed:1955580 (Vaney, Gynther and Young 1991, J Comp Neurol 310:154-169: rabbit AII arboreal and lobular fields)"
   - connectomes-docs:media/scripts/mosaic_regularity.py (nearest, empty_share)
   - connectomes-docs:media/scripts/z_truncation.py (z_table, stops, MIN_SOMA_UM)
   - connectomes-docs:media/scripts/edge_effects.py (volume_edge, distance_inside, TOUCH_UM)
@@ -49,7 +50,7 @@ biology you are measuring.
    python class_completeness.py --label "GAC Aii" --out . --figure
    ```
 
-   It takes about a minute, prints one line per check, and writes `rc1_GAC_Aii_completeness.csv` (one row per
+   It takes about 15 seconds, prints one line per check, and writes `rc1_GAC_Aii_completeness.csv` (one row per
    cell, one column per check), `rc1_GAC_Aii_spellings.csv` and `rc1_GAC_Aii_completeness.png`.
 
 ## The checklist
@@ -97,8 +98,10 @@ What the RC1 AII amacrine cells showed (2026-12-06):
    say so.
 2. **No soma:** 35 of 74 cells. Six lie further than 24 µm (the median nearest-neighbour distance) from every soma;
    they are fragments of 16 to 138 sections between sections 76 and 305, whose widest locations (0.2 to 1.6 µm
-   radius) are processes, not somata. An AII cell's arboreal dendrites spread beyond its soma, so a fragment 25 µm
-   from the nearest soma is expected; open them in Viking ([Find a cell](find-a-cell.md)) before you rule out a
+   radius) are processes, not somata. In rabbit retina an AII cell's arboreal dendrites range wider than its lobular
+   appendages, and neighbouring cells' arboreal fields overlap and cover the gaps between their somata (Vaney et al.
+   1991, [PMID 1955580](https://pubmed.ncbi.nlm.nih.gov/1955580/)), so a fragment about one nearest-neighbour
+   distance from the nearest soma can belong to a traced cell; open them in Viking ([Find a cell](find-a-cell.md)) before you rule out a
    missing soma.
 3. **Mosaic gaps:** 8 % of the volume, mostly at the margins. The class was searched everywhere.
 4. **Inner stop:** 24 cells stop at section 305. Their tracing reaches IPL depth 0.84 to 1.12 under the soma, so the

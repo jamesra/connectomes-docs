@@ -3,6 +3,7 @@ page-kind: explanation
 sources:
   - connectomes-docs:media/scripts/tracing_bias.py
   - connectomes-docs:media/scripts/synapse_density.py
+  - connectomes-docs:media/scripts/ipl_depth.py (depth along Z between surfaces fitted to the boundary marks)
   - connectomes-docs:media/scripts/compare_cell_class.py
   - connectomes-docs:media/scripts/connectivity_matrix.py
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (Terminal, OffEdge)"
@@ -25,7 +26,8 @@ Two ways of turning per-cell data into a class number look alike and are not:
 - **Pooled:** add every cell's contacts and every cell's cable, and divide. Each cell counts in proportion to its
   cable, so a fully traced cell outweighs ten fragments. Any statistic over the pooled contacts (a standard error, a
   test between two classes) treats each synapse as an independent sample. They are not: synapses on one cell share
-  its tracer, its annotator, its stretch of the volume and its biology. The sample size is then the number of
+  its annotators (the people who traced it and marked its contacts in Viking), its stretch of the volume and its
+  biology. The sample size is then the number of
   synapses, hundreds or thousands, when the number of independent units is the number of cells.
 - **One value per cell:** compute the measure for each cell (its density, its median path distance, its share of
   a partner class), then describe those values: median and interquartile range, or a test with cells as the
@@ -44,11 +46,11 @@ An annotation exists where someone looked. Each way tracing can be unfinished mo
 
 | What is unfinished | What it does to the numbers | Where to see it |
 |---|---|---|
-| A process stops at the volume edge or a damaged section | Counts per cell are too low; the cell is partial | `OffEdge`, `MaxZ` in [Compare the cells of one class](../tutorials/compare-cells-of-one-class.md) |
-| A process stops where the tracer stopped | Counts too low; densities near the tip uncertain | Unmarked tips, the `trimmed` scope in the density how-to |
+| A process stops at the volume edge or a damaged section | Counts per cell are too low; the cell is partial | `OffEdge`, `MaxZ` from `tracing_extent` in {download}`compare_cell_class.py <../../media/scripts/compare_cell_class.py>` ([Compare the cells of one class](../tutorials/compare-cells-of-one-class.md)) |
+| A process stops where the annotator stopped | Counts too low; densities near the tip uncertain | Unmarked tips, the `trimmed` scope in the density how-to |
 | A process traced for its shape, its synapses never marked | Cable with no contacts: densities far too low, and "no synapses" that is really "not looked at" | Cells far below their class in the figure below |
 | A contact marked, its partner never traced or linked | Partner counts describe the partners someone chose to trace | `Linked %` in [Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md) |
-| A piece of the cell not linked to the rest | Its cable and contacts drop out of the skeleton | `OnUnlinkedPiece`, `LeftOutLocations` |
+| A piece of the cell not linked to the rest | Its cable and contacts drop out of the skeleton | `OnUnlinkedPiece`, `LeftOutLocations` from {download}`synapse_density.py <../../media/scripts/synapse_density.py>` ([Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md)) |
 | Narrow labels given mostly to well-traced cells | A class looks more complete than the cells of that type in the volume are | [Which labels to trust](which-labels-to-trust.md) |
 
 None of these adds synapses that are not there. So counts and densities from annotation are lower bounds, and
@@ -59,7 +61,10 @@ only makes a biased number look more precise.
 
 [Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md) counts the ribbon
 synapses on every RC1 cell labelled `RodBC` (rod bipolar cell), on the cable of its axon terminal
-({term}`IPL depth` 0.6 to 1.2). Cells with
+({term}`IPL depth` 0.6 to 1.2). The window runs past 1 because depth comes from a surface fitted through the
+annotators' IPL/GCL border marks ({download}`ipl_depth.py <../../media/scripts/ipl_depth.py>`), not from the border
+in each image: on 2026-12-08 that surface was off by about 0.04 of the IPL's thickness (leave-one-out), and 4 % of
+the rod bipolar ribbons and 2 % of their cable lay at depth 1.0 to 1.1. No ribbon lay past 1.1, so an upper limit of 1.1 or 1.2 counts the same ribbons. Cells with
 similar terminal cable, about 50 to 150 µm, fall into two groups: one with about 15 to 40 ribbons, and one with fewer
 than 10, many with none. A rod bipolar terminal of that size makes many ribbon synapses, so the lower group is a
 group whose ribbons were not annotated, not a group of cells without ribbons.

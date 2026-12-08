@@ -6,6 +6,8 @@ sources:
   - "RC1 Export:https://websvc.codepharm.net/RC1/Export/Network/gml?ids=180&hops=1"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ Structures(180)/Children, StructureSpatialCaches, StructureTypes"
   - connectomes-docs:media/scripts/cell_network_json.py
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ Structures(180)/Children with links (Gap Junction and Ribbon cluster children; 2026-12-08)"
+  - "Papers:27447117 (Lauritzen et al. 2019, AI γACs), 30487737 (Marc et al. 2018, ON GCs and ON γ+ ACs)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ Structures(410)/Children, Structures, Locations"
 ---
 
@@ -132,8 +134,14 @@ class, the link type, and the direction.
 The classes are the labels annotators gave each cell. In the lab's naming, AC is an amacrine cell, GAC a
 glycine-positive amacrine cell and yAC a GABA-positive one (γAC, typed with a y)
 ([Lauritzen et al. 2013](https://doi.org/10.1002/cne.23244)); GC is a ganglion cell, "GAC Aii" the AII amacrine cell
-and "yAC SAC" a starburst amacrine cell. A trailing `?` marks a class the annotator was not sure of. Most partners
-have no class yet: annotators have not classified them.
+and "yAC SAC" a starburst amacrine cell. "yAC Ai" is an AI amacrine cell, a GABAergic amacrine cell that receives
+rod bipolar cell ribbons and synapses back onto them (the cell called A17 in cat; Lauritzen et al. 2019,
+[PMID 27447117](https://pubmed.ncbi.nlm.nih.gov/27447117/)). ON after a class means its processes lie in the
+inner, ON part of the {term}`IPL` ({term}`IPL depth`), where ON cone bipolar cells drive it: "GC ON" is an ON
+ganglion cell and "yAC ON" an ON GABAergic amacrine cell (Marc et al. 2018,
+[PMID 30487737](https://pubmed.ncbi.nlm.nih.gov/30487737/)). The {term}`label` entry in the glossary says how labels
+are written. A trailing `?` marks a class the annotator was not sure of. Most partners have no class yet: annotators
+have not classified them.
 
 ## 4. List the partners by link type
 
@@ -197,7 +205,19 @@ ChildType
 Postsynapse                186
 Ribbon Synapse             170
 ...
+Gap Junction                23
+...
+Ribbon cluster              12
+...
 ```
+
+Two of these counts don't match the link table below, for annotation reasons:
+
+- **23 Gap Junction children, 21 gap junction links.** Every gap junction has one link, but two of them (132865 and
+  132866) are linked to each other: both halves are on cell 180, and links from a cell to itself are left out.
+- **12 Ribbon cluster children, no links.** A ribbon cluster is ribbon material inside the terminal, away from a
+  release site; it is not a synapse and is never linked
+  ([Mark ribbon material that is not a synapse](../how-to/mark-ribbon-clusters-and-loops.md)).
 
 then the number of links per type, and the ten partners with the most synapses:
 
