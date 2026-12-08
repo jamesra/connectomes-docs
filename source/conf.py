@@ -38,6 +38,18 @@ templates_path = ["_templates"]
 html_favicon = "_static/favicon.ico"
 html_baseurl = "https://connectomes.pitt.edu/"
 html_css_files = ["site.css"]
+# The site mark (also the favicon; media/scripts/site_icons.py) beside the name in the sidebar
+# (templates/sidebar/brand.html).
+html_logo = "_static/site-mark.png"
+# Fonts are the system's own (Segoe UI Variable on Windows 11); no web fonts are downloaded.
+_fonts = {
+    "font-stack": '"Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, '
+    'sans-serif, "Apple Color Emoji", "Segoe UI Emoji"',
+    "font-stack--headings": '"Segoe UI Variable Display", system-ui, -apple-system, "Segoe UI", Roboto, '
+    '"Helvetica Neue", Arial, sans-serif',
+    "font-stack--monospace": '"Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace',
+}
+html_theme_options = {"light_css_variables": _fonts}
 # Served at the site root; robots.txt says whether search engines may index it.
 html_extra_path = ["_extra"]
 

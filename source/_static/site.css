@@ -103,3 +103,64 @@ img.landing-footer-strip { display: block; width: 100%; height: auto; margin-top
 .structure-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem; margin: 1rem 0 0.5rem; }
 .structure-pair p { margin: 0; }
 .structure-pair img { display: block; width: 100%; height: auto; }
+
+/* ----------------------------------------------------------------------------------------------------------------
+   Desktop layout (James, 2026-12-06: most readers use a desktop). Furo fixes the content column at 46em and centres
+   the page, so a wide window stays mostly empty and code blocks scroll. Here the column grows with the window (up to
+   60em). The navigation sidebar is only as wide as its longest entry, "Start here: annotator" (11.6em at 1280 and
+   1920 px; furo gives it 15em).
+   Prose keeps a readable measure (--prose, about 90 characters) on the column's left edge; figures, movies, tables
+   and code start on the same edge and may use the whole column. Furo's breakpoints (em of 16 px): page contents
+   collapse at 82em, the content centres at 67em, the navigation collapses at 63em; the root font is 110% from 97em. */
+:root { --prose: 43em; --cnx-sidebar: 12.25em; --cnx-toc: 15em; --cnx-toc-shown: 15em; --cnx-content: 46em; }
+@media (min-width: 67.0001em) and (max-width: 82em) {
+    :root { --cnx-toc-shown: 0em; --cnx-content: clamp(46em, 100vw - var(--cnx-sidebar) - 9em, 56em); }
+}
+@media (min-width: 82.0001em) {
+    :root { --cnx-content: clamp(46em, 100vw - var(--cnx-sidebar) - var(--cnx-toc) - 8em, 56em); }
+}
+@media (min-width: 110em) { :root { --cnx-toc: 16em; --cnx-toc-shown: 16em; --cnx-content: clamp(46em, 100vw - var(--cnx-sidebar) - var(--cnx-toc) - 12em, 60em); } }
+@media (min-width: 67.0001em) {
+    /* Pages without the "On this page" column (hide-toc) give its width to the content. */
+    .page:has(.toc-drawer.no-toc) { --cnx-toc-shown: 0em;
+        --cnx-content: clamp(46em, 100vw - var(--cnx-sidebar) - 9em, 64em); }
+    .content { width: var(--cnx-content); }
+    .sidebar-container { width: var(--cnx-sidebar); }
+    .sidebar-drawer { min-width: var(--cnx-sidebar);
+        width: calc((100% - var(--cnx-content) - 6em - var(--cnx-sidebar) - var(--cnx-toc-shown)) / 2 + var(--cnx-sidebar)); }
+}
+@media (min-width: 82.0001em) { .toc-drawer { width: var(--cnx-toc); } }
+
+/* Prose column: every block of a section except the wide kinds below keeps the reading measure. */
+article[role=main]:not(:has(.landing-hero-image)) section > :not(section, figure, video, img, iframe, table, pre,
+        .table-wrapper, [class*="highlight-"], .structure-pair, .cnx) { max-width: var(--prose); }
+/* Furo centres admonitions and topics (margin: auto); with the measure above they would sit right of the prose edge. */
+article[role=main] :is(.admonition, .topic) { margin-inline: 0; }
+/* Diagrams are drawn for the text column: centred in the prose measure. */
+article[role=main] section > pre.mermaid { max-width: var(--prose); }
+body pre.mermaid > svg { display: block; margin-inline: auto; }
+/* Landing page: its cards and movie span the column; its paragraphs and lists keep the measure, left-aligned. */
+article[role=main]:has(.landing-hero-image) section > :is(p, ul, ol):not(.landing-lead, .landing-actions) { max-width: var(--prose); }
+/* Code blocks: as wide as their longest line, at least the prose width, at most the column. */
+article[role=main] section > div[class*="highlight-"] { width: fit-content; min-width: min(100%, var(--prose));
+    max-width: 100%; }
+/* Figures and tables start on the prose edge; captions keep the prose measure. Page movies are 800-1280 px
+   masters: up to 52em wide so they stay sharp. */
+article figure.align-default { text-align: left; margin-left: 0; }
+article table.align-default { margin-left: 0; }
+article figcaption { max-width: var(--prose); text-align: left; }
+article[role=main] video:not(.landing-video) { max-width: min(100%, 52em); }
+
+/* Table headers align with their column's text. */
+article table.docutils th { text-align: left; }
+
+/* Sidebar brand: the site mark (decorative, media/scripts/site_icons.py) beside the name (templates/sidebar/brand.html),
+   both sized to fit the narrow sidebar. */
+.sidebar-brand { flex-direction: row; align-items: center; gap: 0.5rem; }
+.sidebar-brand .sidebar-logo-container { margin: 0; flex: none; }
+.sidebar-brand .sidebar-logo { width: 1.75rem; height: 1.75rem; border-radius: 0.3rem; }
+.sidebar-brand-text { font-size: 1.25rem; }
+
+/* Notes and warnings at 15 px: furo draws admonitions at 13 px, which puts code inside them at 10.6 px.
+   html body: outranks furo's own body rule. */
+html body { --admonition-font-size: 0.9375rem; --admonition-title-font-size: 0.9375rem; }
