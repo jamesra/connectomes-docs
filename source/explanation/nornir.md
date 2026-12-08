@@ -65,15 +65,11 @@ What each stage does to the images, with pictures, is
 After Nornir, annotators trace the volume in Viking, and the annotations can be analysed with
 [SBFSEM-tools](https://github.com/neitzlab/SBFSEM-tools) (MATLAB) or [exported](../how-to/export-annotations.md).
 
-## Reading order
+## Where to start
 
-1. [From tissue to circuit](tissue-to-circuit.md): where Nornir fits.
-2. [What the Nornir TEM pipeline does to the images](nornir-tem-pipeline.md), then
-   [Alignment theory](alignment-theory.md).
-3. [Get started with Nornir](../how-to/get-started-with-nornir.md): the first page for your role.
-4. [Run the build appliance](../how-to/run-the-build-appliance.md), [Build a volume](../how-to/build-a-volume.md)
-   and [Run the TEM scripts](../how-to/run-the-tem-scripts.md).
-5. [Correct a registration in Pyre](../how-to/correct-a-registration-in-pyre.md).
+The reading list for building volumes is [Start here: build volumes with Nornir](../start/operator-nornir.md);
+for changing Nornir's code it is [Start here: developer](../start/developer.md). The ideas behind registration are in
+[What the Nornir TEM pipeline does to the images](nornir-tem-pipeline.md) and [Alignment theory](alignment-theory.md).
 
 How the volume folder is laid out (blocks, sections, channels, filters, levels) is
 [How a Nornir volume folder is organised](nornir-volume-structure.md); the words are in the

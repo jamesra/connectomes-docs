@@ -5,26 +5,41 @@ page-kind: landing
 # Start here: build volumes with Nornir
 
 For people who turn microscope tiles into an aligned volume with Nornir. Running the servers that publish a volume
-is on [Run the servers](operator-servers.md).
+is on [Start here: run the servers](operator-servers.md).
 
 ## First steps
 
 1. [Nornir](../explanation/nornir.md): what it is and which packages it has.
-2. [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md): the pipeline from tiles to volume, and what
-   each step does to the tissue images.
-3. [How a volume folder is organised](../explanation/nornir-volume-structure.md): where each build output lands.
-4. [Get started with Nornir](../how-to/get-started-with-nornir.md): install Nornir.
-5. [Run the build appliance](../how-to/run-the-build-appliance.md): build in the container.
-6. [Build a volume](../how-to/build-a-volume.md): run a build from tiles to volume.
-7. [Run the TEM scripts](../how-to/run-the-tem-scripts.md): `TEMImport`, `TEMBuild` and `TEMAlign`, and what to do
+2. [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md): the pipeline from tiles
+   to volume, and what each step does to the tissue images.
+3. [Run the build appliance](../how-to/run-the-build-appliance.md): build in the container.
+4. [Build a volume](../how-to/build-a-volume.md): run a build from tiles to volume.
+5. [Run the TEM scripts](../how-to/run-the-tem-scripts.md): `TEMImport`, `TEMBuild` and `TEMAlign`, and what to do
    when one stops. The scripts are templates:
    [adapt a copy to your capture platform](../how-to/run-the-tem-scripts.md#tem-scripts-adapt).
+6. [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): follow progress.
+7. [Check a finished volume before publishing it](../how-to/check-a-finished-volume-before-publishing-it.md): the
+   checks, in order, from the last TEMAlign to annotators opening it.
+8. [How a Nornir volume folder is organised](../explanation/nornir-volume-structure.md): where each build output
+   lands, once you have one to look at.
+
+Checking registrations in Pyre or developing Nornir instead:
+[Get started with Nornir](../how-to/get-started-with-nornir.md) has the installs for those roles.
 
 ## Plan and follow a build
 
 - [Disk space and run time for a volume](../reference/volume-disk-space-and-run-time.md): what a build needs.
-- [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md): follow progress.
-- [Nornir build messages](../reference/nornir-build-messages.md): what each log message means.
+- [Nornir build log messages](../reference/nornir-build-messages.md): what each log message means.
+- [Read a Nornir build log](../how-to/read-a-nornir-build-log.md): where the log files are, what the lines mean,
+  and how to find a crash.
+- [Read the errors file: which ERROR lines are expected](../how-to/read-the-errors-file-which-error-lines-are-expected.md):
+  sort each line of a run's errors files into expected or fault.
+- [Resume a build that was killed](../how-to/resume-a-build-that-was-killed.md):
+  check nothing runs, find why, leftovers, re-run, check the tile sets.
+- [Find the slow stage of a build from its timing logs](../how-to/find-the-slow-stage-of-a-build-from-its-timing-logs.md):
+  Timing.txt and StageTimings.json, per stage and per section or pair.
+- [Re-run one stage for one section](../how-to/re-run-one-stage-for-one-section.md):
+  rebuild one section's mosaic and images with -Sections, without the whole TEMBuild.
 - [Add newly captured sections to a volume](../how-to/add-newly-captured-sections-to-a-volume.md): import, build
   and register them, and find which sections moved.
 - [Rebuild one section after replacing its tiles](../how-to/rebuild-one-section-after-replacing-its-tiles.md): take
@@ -33,47 +48,44 @@ is on [Run the servers](operator-servers.md).
   aligned images finer than downsample 32, for Fiji and figures.
 - [Free disk space inside a volume](../how-to/free-disk-space-inside-a-volume.md): which folders can go, which come back
   on the next run, and which Viking and re-runs need.
-
 - [Verify the raw capture against the imported tiles before archiving it](../how-to/verify-the-raw-capture-against-the-imported-tiles-before-archiving-it.md):
   tile counts per section, then an md5-checked archive copy.
-- [Verify an MRC capture against its imported tiles before archiving it](../how-to/verify-an-mrc-capture-against-its-imported-tiles-before-archiving-it.md):
-  frames, pixel size and crop from each stack's header, then an md5-checked archive copy.
+- [Build light-microscopy (CMP) channels and register them into a TEM volume](../how-to/build-cmp-channels-and-register-them-into-a-tem-volume.md):
+  import, mosaic, hand registration in Pyre, volume transforms, overlay in Viking.
+
+## A new microscope or build host
+
+- [Import from DM4, MRC or a plain image folder](../how-to/import-from-dm4-mrc-or-a-plain-image-folder.md):
+  ImportMRC, ImportDM4 and ImportImages, what each does to the images, and the checks after import.
 - [Choose -CrushK and -CropTo for a new microscope](../how-to/choose-crushk-and-cropto-for-a-new-microscope.md):
   measure the noise and frame border on one stack before the first import.
+- [Choose -DefaultThreshold from the prune scores of crushed tiles](../how-to/choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.md):
+  measure one section's scores and set the cutoff before the first build.
+- [Verify an MRC capture against its imported tiles before archiving it](../how-to/verify-an-mrc-capture-against-its-imported-tiles-before-archiving-it.md):
+  frames, pixel size and crop from each stack's header, then an md5-checked archive copy.
+- [Keep import caches off an archived capture](../how-to/keep-import-caches-off-an-archived-capture.md):
+  NORNIR_IMPORT_CACHE_PATH, one cache folder per capture.
 - [Size a build host's memory and concurrency](../how-to/size-a-build-hosts-memory-and-concurrency.md): peak
   memory per worker of Assemble, AssembleTiles, brute force and refine, and MAX_PYTHON_THREADS.
 - [Measure refine memory on one full-size section pair](../how-to/measure-refine-memory-on-one-full-size-section-pair.md):
   the memory TEMAlign's refine needs for your largest sections.
-- [Keep import caches off an archived capture](../how-to/keep-import-caches-off-an-archived-capture.md):
-  NORNIR_IMPORT_CACHE_PATH, one cache folder per capture.
-- [Re-run one stage for one section](../how-to/re-run-one-stage-for-one-section.md):
-  rebuild one section's mosaic and images with -Sections, without the whole TEMBuild.
-- [Find the slow stage of a build from its timing logs](../how-to/find-the-slow-stage-of-a-build-from-its-timing-logs.md):
-  Timing.txt and StageTimings.json, per stage and per section or pair.
-- [Resume a build that was killed](../how-to/resume-a-build-that-was-killed.md):
-  check nothing runs, find why, leftovers, re-run, check the tile sets.
-- [Build light-microscopy (CMP) channels and register them into a TEM volume](../how-to/build-cmp-channels-and-register-them-into-a-tem-volume.md):
-  import, mosaic, hand registration in Pyre, volume transforms, overlay in Viking.
-- [Import from DM4, MRC or a plain image folder](../how-to/import-from-dm4-mrc-or-a-plain-image-folder.md):
-  ImportMRC, ImportDM4 and ImportImages, what each does to the images, and the checks after import.
 
 ## When a section is bad
 
-- [Read the mosaic report](../how-to/read-the-mosaic-report.md): decide what to fix.
+- [Read the mosaic report and decide what to fix](../how-to/read-the-mosaic-report.md).
 - [Compare two builds of one section side by side](../how-to/compare-two-builds-of-one-section-side-by-side.md):
   one frame, how far each tile moved, a diff image of the seams.
 - [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md): keep bad sections out of
   the chain.
 - [Find damaged sections from the difference-image means](../how-to/find-damaged-sections-from-the-difference-image-means.md):
   rank every pair before marking.
-- [Change the contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md): for a few sections.
-- [Choose -DefaultThreshold from the prune scores of crushed tiles](../how-to/choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.md):
-  measure one section's scores and set the cutoff before the first build.
+- [Change the contrast or prune cutoff for a few sections](../how-to/change-contrast-or-prune-cutoff.md).
 - [Read and tune Grid refine results](../how-to/read-and-tune-grid-refine-results.md):
   read the refine log line, check seams, try settings in a trial mosaic.
 - [Compute code histograms for older crushed volumes](../how-to/compute-code-histograms-for-older-crushed-volumes.md):
   add the histogram and display range to volumes imported before Nornir kept them.
-- [Replace a section's mosaic](../how-to/replace-a-section-mosaic.md): move annotations with a new mosaic.
+- [Replace a section's mosaic on an annotated volume](../how-to/replace-a-section-mosaic.md): move annotations
+  with a new mosaic.
 - [Fix a section's tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md): when
   the Translate report shows tiles placed wrongly.
 - [Choose a registration layout for a series with many damaged sections](../how-to/choose-a-registration-layout-for-a-series-with-many-damaged-sections.md):
@@ -96,7 +108,7 @@ is on [Run the servers](operator-servers.md).
   rebuilding or reordering a group.
 - [What LinearizeVolume's settings do](../explanation/linearizevolume-settings.md): what each option changes,
   measured.
-- [What CreateVikingXML writes and when it rewrites](../explanation/what-createvikingxml-writes-and-when-it-rewrites.md):
+- [What CreateVikingXML writes and when it rewrites the VikingXML and group zips](../explanation/what-createvikingxml-writes-and-when-it-rewrites.md):
   why a changed registration may not reach Viking.
 - [How About.xml works](../explanation/how-about-xml-works.md): keep VolumeToEndpoint, hotkeys and the web address
   through rebuilds.
@@ -105,8 +117,6 @@ is on [Run the servers](operator-servers.md).
 
 ## Find the bad pair
 
-- [Check a finished volume before publishing it](../how-to/check-a-finished-volume-before-publishing-it.md): the checks,
-  in order, from the last TEMAlign to annotators opening it.
 - [Check a published volume before telling annotators it changed](../how-to/check-a-published-volume-before-telling-annotators-it-changed.md):
   the checks, in order, after a change to a volume annotators already use.
 - [Read the volume report for registration faults](../how-to/read-the-volume-report-for-registration-faults.md): the
@@ -116,19 +126,15 @@ is on [Run the servers](operator-servers.md).
   of a group by {term}`ZNCC`, and read the scores.
 - [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md): see where a pair bends
   the tissue.
-- [Read a Nornir build log](../how-to/read-a-nornir-build-log.md): where the log files are, what the lines mean,
-  and how to find a crash.
-- [Read the errors file: which ERROR lines are expected](../how-to/read-the-errors-file-which-error-lines-are-expected.md):
-  sort each line of a run's errors files into expected or fault.
 - [Find and fix a gap in the registration chain](../how-to/find-and-fix-a-gap-in-the-registration-chain.md): two roots
   in the SliceToVolume map, and the repair.
 - [Check a volume's registration chain for skipped sections](../how-to/check-a-volumes-registration-chain-for-skipped-sections.md):
   controls, sections registered past a neighbour, missing sections; read-only, works on a published volume.
 - [Compare two builds of a whole volume](../how-to/compare-two-builds-of-a-whole-volume.md):
   how far each section moved between two builds, before you publish the new one.
-- [Find the sections a failed brute-force registration skipped](../how-to/find-the-sections-a-failed-brute-force-registration-skipped.md):
-  read the log, list them, re-register or make a leaf section.
-- [Fix sections with the wrong pixel size](../how-to/fix-sections-with-the-wrong-pixel-size.md): when the capture
+- [Find the sections a failed brute-force registration skipped, and decide: re-register or make a leaf section](../how-to/find-the-sections-a-failed-brute-force-registration-skipped.md):
+  read the log and list them.
+- [Fix sections with the wrong pixel size with -PixelSpacingOverrides](../how-to/fix-sections-with-the-wrong-pixel-size.md): when the capture
   recorded the wrong size and brute force cannot find the scale.
 - [Run brute-force registration on GPU workers](../how-to/run-brute-force-registration-on-gpu-workers.md): set
   -GpuWorkers, and read the out-of-memory retry lines.
@@ -164,15 +170,15 @@ is on [Run the servers](operator-servers.md).
   the same refresh from the command line, with the frame check as the test.
 - [Roll back a SliceToVolume1 rebuild after positions were refreshed](../how-to/roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md):
   restore, clear cached transforms, refresh, check.
-- [Empty the section-correction service's transform cache](../how-to/empty-the-section-correction-services-transform-cache.md):
+- [Empty the section-correction service's transform cache and force a rebuild](../how-to/empty-the-section-correction-services-transform-cache.md):
   after older .stos files were restored.
 - [Check that a restored registration reached the server](../how-to/check-that-a-restored-registration-reached-the-server.md):
   what Viking, VikingAU and the correction service will load.
 - [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md): drop a stale set
   such as RC1's grid16.
-- [Check that annotators' Viking caches match the server](../how-to/check-annotators-viking-caches-after-a-registration-change.md):
-  what each annotator does after a registration change.
-- [Re-publish one StosGroup after hand edits](../how-to/re-publish-one-stosgroup-after-hand-edits.md):
+- [Check that annotators' Viking caches match the server after a registration change](../how-to/check-annotators-viking-caches-after-a-registration-change.md):
+  what each annotator does.
+- [Re-publish one StosGroup after hand edits without re-running TEMAlign](../how-to/re-publish-one-stosgroup-after-hand-edits.md):
   CreateVikingXML alone, then check the zip.
 - [Check that a published StosGroup zip matches the group's .stos files](../how-to/check-that-a-published-stosgroup-zip-matches-the-groups-stos-files.md):
   size and CRC32 of every member against the group folder, and missing or extra members.
@@ -186,7 +192,7 @@ is on [Run the servers](operator-servers.md).
 - [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md): read
   this first.
 - [Back up and restore one section](../how-to/back-up-and-restore-a-section.md): before a risky change.
-- [Back up and roll back a whole volume](../how-to/back-up-and-roll-back-a-volume.md): before a big rebuild.
+- [Back up and roll back a whole volume's metadata](../how-to/back-up-and-roll-back-a-volume.md): before a big rebuild.
 - [Lock and unlock a mosaic or section by hand](../how-to/lock-and-unlock-a-mosaic-or-section.md): before changing
   settings on an annotated volume.
 - [Remove or re-run one transform or StosGroup](../how-to/remove-or-re-run-a-transform-or-stosgroup.md): rebuild one
@@ -197,7 +203,7 @@ is on [Run the servers](operator-servers.md).
   RenameFilter.
 - [Re-run a build after a change](../how-to/re-run-a-build-after-a-change.md): change one input and let Nornir rebuild what depends on it.
 - [Lock and no-delete pipelines](../reference/nornir-locks-and-no-delete.md): protect outputs from a re-run.
-- [Adopt an old Viking-layout volume](../how-to/adopt-an-old-viking-volume.md): bring a volume made before Nornir's
+- [Adopt an old Viking-layout volume into Nornir](../how-to/adopt-an-old-viking-volume.md): bring a volume made before Nornir's
   VolumeData.xml under Nornir.
 - [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md): VikingXML,
   Identity Registration, correction set, volume positions and export, in order.
@@ -206,10 +212,10 @@ is on [Run the servers](operator-servers.md).
 
 ## Move a volume
 
-- [Copy or move a volume](../how-to/copy-or-move-a-volume.md): keep file times so nothing rebuilds.
+- [Copy or move a volume safely](../how-to/copy-or-move-a-volume.md): keep file times so nothing rebuilds.
 - [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md): a new image address, and
   Identity's mirrors.
-- [Change a NAS address or SMB encryption](../how-to/change-a-nas-address-or-smb-encryption.md): on a build host.
+- [Change a NAS address or SMB encryption on a build host](../how-to/change-a-nas-address-or-smb-encryption.md).
 - [Publish a volume folder to the web server](../how-to/publish-a-volume-folder-to-the-web-server.md): copy with times
   kept, then check what is served.
 - [Serve a volume over HTTPS with the headers Viking and the segmentation server need](../how-to/serve-a-volume-over-https-for-viking-and-the-segmentation-server.md):
