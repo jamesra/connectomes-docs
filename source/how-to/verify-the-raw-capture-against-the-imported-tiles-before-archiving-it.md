@@ -10,6 +10,7 @@ sources:
   - "image:ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), 2026-12-07, CPU: TEMImport of a four-section copy of the Nornir tutorial capture with no ContrastOverrides.txt wrote one at the top of the capture, 22 bytes, '#Section Min Max Gamma'"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.37 (sha256:e1e6cdb1b14a), 2026-12-07, CPU: a five-section capture (copies of the Nornir tutorial sections 695 and 696, each .idoc trimmed to its four tiles) imported, built and aligned; the capture's md5 list before and after TEMImport compared; the script below run on it (0 problems), the archive check run on a clean copy and on one with a changed byte and a deleted file"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.37, 2026-12-07: a fault capture imported (one tile deleted, one cut to half its size, a section in two folders 702 and 702B), then a folder added and an .idoc edited after the import; the script's output below"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.41, 2026-12-07, CPU, MQTT off, operator walk on a fresh copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 691, 693-695 (4 tiles each): the script, --decode and --manifest as written; --manifest failed with FileNotFoundError until the archive folder existed; after mkdir, rsync and md5sum -c gave exit 0"
 ---
 
 (verify-raw-capture)=
@@ -258,8 +259,12 @@ Run the script once more with `--manifest`: it writes the md5 of every file in t
 to the capture folder. Keep this file outside the capture folder, and keep a copy with the volume's records:
 
 ```bash
+mkdir -p "$ARCHIVE"
 python3 verify_capture.py "$CAPTURE" "$VOL" --manifest "$ARCHIVE/../capture-md5.txt"
 ```
+
+The `mkdir` comes first: the list goes beside the archive folder, and the path `"$ARCHIVE/.."` only resolves once
+that folder exists.
 
 Write it after the last `TEMImport`: import adds cache files to the capture, and a list made earlier misses them.
 

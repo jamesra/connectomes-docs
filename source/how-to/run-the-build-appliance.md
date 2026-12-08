@@ -102,7 +102,8 @@ build that uses it fails at once instead of writing inside the container. When t
 
 ## 3. Start a build session
 
-From the dev box:
+From the dev box (`stack.ps1` is the launcher at the layout root, `D:\Docker\stack.ps1` by default; every verb is
+in [stack.ps1 commands](../reference/stack-commands.md)):
 
 1. Start the dashboard, then the appliance:
 

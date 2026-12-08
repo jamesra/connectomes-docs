@@ -6,6 +6,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/serialem_utils.py (get_import_cache_path: cache files beside the .mrc unless NORNIR_IMPORT_CACHE_PATH is set)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (ImportMRC: -CropTo, -CrushK, -NoCrush; no -Sections)"
   - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), CPU, MQTT off, on copies under a scratch folder: nornir-testdata PlatformRaw/MRC/SmallMouse (sections 1 and 2, 16 frames of 4096 x 4096 each, mode 1, 2.176 nm) imported with ImportMRC (default, -CrushK 1.5, -CrushK 4, -CropTo 4080); the script below run on each, and on a fault copy (a stack cut short, a stack added after the import, a second stack for section 1, a deleted tile); md5sum -c run on an archive copy. The test data are not tissue from an example volume"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.41, 2026-12-07, CPU, MQTT off, a fresh copy of SmallMouse: ImportMRC, the script (0 problems), step 2 as written with mkdir first (exit 0)"
 ---
 
 # Verify an MRC capture against its imported tiles before archiving it
@@ -258,6 +259,7 @@ Write the checksum list after the last import (import adds its cache files to th
 capture folder, then copy and check:
 
 ```bash
+mkdir -p "$ARCHIVE"
 python3 verify_mrc_import.py "$CAP" "$VOL" --manifest "$ARCHIVE/../capture-md5.txt"
 rsync -a "$CAP"/ "$ARCHIVE"/
 cd "$ARCHIVE" && md5sum --quiet -c ../capture-md5.txt; echo "exit $?"

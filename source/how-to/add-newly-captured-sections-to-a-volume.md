@@ -5,6 +5,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (CreateOrUpdateSectionToSectionMapping: the first run's center section is saved in the StosMap and reused, 'Requested center section ... Replacing existing mappings' only when -Center changes it, 'Sections dropped from registration'; StosBruteAll: existing StosBrute files are kept, 'pair(s) to register'; SelectBestRegistrationChain: 'Removing <m> -> <c>: No longer considered a valid control section.'; SliceToVolumeFromRegistrationTreeNode: 'Outdated transform')"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (AlignSections -Center help: the first run center is saved in meta-data and re-used)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35, 2026-12-07, CPU, on a volume made from the Nornir tutorial capture with sections 694, 695 and 697 (copies of the two tutorial sections): TEMImport, TEMBuild, TEMAlign -stop-after CreateVikingXML#2; then section 698 added after the end, the same three commands; then section 696 added into the gap, the same three commands. md5 of every SliceToVolume1 .stos and the file times of every mosaic compared after each round."
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.41, 2026-12-07, CPU, MQTT off, operator walk on a fresh copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 691, 693-695 (4 tiles each): section 697 added after the end with steps 1-4 as written: '1 pair(s) to register', md5sum -c printed nothing"
 ---
 
 # Add newly captured sections to a volume
@@ -84,7 +85,8 @@ Check the new pairs as for any build ([Find bad section pairs](find-bad-section-
 md5sum -c "$VOL/../s2v-before.md5" | grep -v ': OK$'
 ```
 
-Each line is a section whose placement in the volume changed. New sections are not in the list. On the test volume:
+Each line is a section whose placement in the volume changed; no output means none moved. New sections are not in
+the list. On the test volume:
 
 | Added | Chain after | Changed |
 |---|---|---|

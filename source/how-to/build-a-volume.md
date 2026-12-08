@@ -10,6 +10,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py"
   - "nornir:nornir-buildmanager 4e9becf (TEMAlign.sh: CreateVikingXML -OutputFile Grid32 right after AssembleStosOverlays -StosGroup Grid, so -stop-after RefineSectionAlignment#2 writes Grid32.VikingXML; its test tests/pipeline/test_temalign_vikingxml_rerun.py checks that)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.41, 2026-12-07, CPU, MQTT off, operator walk on a fresh copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 691, 693-695 (4 tiles each): TEMImport, TEMBuild, TEMAlign -stop-after RefineSectionAlignment#2, TEMAlign -start-at SliceToVolume, all exit 0; section folders named 691 with 1.idoc became sections 0691 under TEM/; ambiguous-pose ERROR line in the errors file; overlays in TEM/Grid32; Cropping warning once per section"
 ---
 
 # Build a volume
@@ -25,8 +26,10 @@ part of a script, legacy sections, import settings) are in [Run the TEM scripts]
 
 - A shell in the build appliance, inside `tmux`, with the NAS shares mounted:
   [Run the build appliance](run-the-build-appliance.md), step 3.
-- The SerialEM capture folder: one `.idoc` per {term}`section`, named with the section number (`0005.idoc` becomes
-  section 5).
+- The SerialEM capture folder: one subfolder per {term}`section`, named with the section number, holding that
+  section's `.idoc`, its tiles and the SerialEM `.log`. The folder name sets the section number (`0005` or `5`
+  becomes section 5, `0005_EggID4567` too); the `.idoc` file name does not matter (`1.idoc` is common). A letter
+  after the number marks a recapture (`0005B`); of several folders with one number, the highest letter is imported.
 - Build a volume from one host, and with one script at a time: two pipelines writing the same volume collide.
 
 Set the two folders once in the shell; the commands below use them:
@@ -42,7 +45,9 @@ VOL=/storage4/Volumes/MyVolume        # the volume folder Nornir writes
 TEMImport "$CAPTURE" "$VOL"
 ```
 
-`ImportIDoc` copies every {term}`tile` into the volume and writes {term}`VolumeData.xml` at each level. Each tile is
+`ImportIDoc` copies every {term}`tile` into the volume and writes {term}`VolumeData.xml` at each level. Sections go
+in `$VOL/TEM/<section>/` (`TEM` is the {term}`block`, and each section's channel is `TEM` too, so section 5's
+files are in `$VOL/TEM/0005/TEM/`). Each tile is
 placed where the microscope stage recorded it (the `Stage` {term}`mosaic`). Tiles deeper than 8 bits are stored as
 8-bit codes in steps of the detector's own noise (the `Quantized` {term}`filter`), after a brightness correction per
 tile, so little real signal is lost. The import does not stretch the contrast; that is set later on the assembled
@@ -120,9 +125,13 @@ Each pair's result is a {term}`slice-to-slice transform` (`.stos` file).
 
 ## 5. Check the pairs and fix the bad ones
 
-1. Look at the overlays, or page through `Grid32.VikingXML` in Viking: membranes should continue from one section to
-   the next.
-2. Fix each wrong pair by hand: [Correct a registration in Pyre](correct-a-registration-in-pyre.md). That page ends
+1. Read the run's errors file (`$VOL/logs/log-<time>-Errors.txt`). A line
+   `StosBrute: <n> ambiguous pose(s) (weight < 3.0): <pairs>` names pairs whose brute-force pose did not clearly
+   beat the others: check those first. It is an ERROR line, but the run went on and exits 0
+   ([Read the errors file: which ERROR lines are expected](read-the-errors-file-which-error-lines-are-expected.md)).
+2. Look at the overlays, `$VOL/TEM/Grid32/overlay_<mapped>-<control>_*.png` (one per pair), or page through
+   `Grid32.VikingXML` in Viking: membranes should continue from one section to the next.
+3. Fix each wrong pair by hand: [Correct a registration in Pyre](correct-a-registration-in-pyre.md). That page ends
    with the command that re-runs the refines with your fix.
 
 A neurite is followed from section to section, so a wrong pair becomes a wrong connection in the circuit. Do not go
@@ -140,14 +149,18 @@ TEMAlign "$VOL" -start-at SliceToVolume
    variant blended toward a rigid fit (`SliceToVolumeLinear1`).
 3. `CreateVikingXML`: `SliceToVolume.VikingXML`, the file Viking opens; it offers both transform groups.
 4. `MosaicToVolume`, `Assemble`, `MosaicReport` and `ExportImages`: registered images of every section at
-   downsample 32 (`Registered_*` channels, exported to `$VOL/Registered`) and a volume report.
+   downsample 32 (`Registered_*` channels, exported to `$VOL/Registered`) and a volume report
+   (`VolumeReport.html`). `Assemble` logs `WARNING ... Cropping assembled image to volume boundary` once per
+   section: expected, every registered image is cut to the same size.
 
 Existing results are reused by checksum, so re-running a script only redoes what changed.
 
 ## 7. Open it in Viking
 
-Viking reads `SliceToVolume.VikingXML` from the volume's web server. Annotators open a volume as in
-[Connect to a volume](connect-to-a-volume.md).
+1. Check the volume: [Check a finished volume before publishing it](check-a-finished-volume-before-publishing-it.md).
+2. Copy the volume folder to the web server: [Publish a volume folder to the web
+   server](publish-a-volume-folder-to-the-web-server.md). Viking reads `SliceToVolume.VikingXML` from there.
+3. Open it as annotators do: [Connect to a volume](connect-to-a-volume.md).
 
 ## Troubleshooting
 
