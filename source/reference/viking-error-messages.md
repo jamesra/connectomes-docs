@@ -113,7 +113,6 @@ Exporting annotations is a separate tool, not part of the client: see
 | **Frame list** dialog: `Row {n} of the frame list could not be read: ...` | See [Make figures from a volume](../how-to/capture-images-and-frames.md), Troubleshooting. | |
 | **Error** dialog: `There is no section # {Z} in the volume.` | The section number is outside the volume. | Use a number that exists. |
 | **Screen capture** dialog: `Could not save the screenshot: {reason}` | See [Make figures from a volume](../how-to/capture-images-and-frames.md), Troubleshooting. | |
-| **Error** dialog: `Error creating meta-data file for screen capture: ...` | See [Make figures from a volume](../how-to/capture-images-and-frames.md), Troubleshooting. | |
 | **No section selected** dialog: `Please select a section or press cancel.` | OK pressed with no section chosen. | Pick a section. |
 | **Contrast** dialog: `The channel on screen is not a crushed channel that Viking can adjust.` | See [View molecular channels](../how-to/view-molecular-channels.md#molecular-channels-troubleshooting). | |
 | Status line: `Image cache could not be fully cleared.`, with the dialog **Exception clearing cache**: `An exception occurred deleting the cache at {path} ... You may continue to use Viking` | A cache file was in use. | Close other Viking windows, then clear it again; or delete the folder named in the dialog. |
