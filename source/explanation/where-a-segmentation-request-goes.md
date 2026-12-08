@@ -138,6 +138,6 @@ The server tells you which model answered: `GetServerStatus` returns the model's
 in the service picker, and the server's start-up line `Serving <model>` names it too
 ([Operate the segmentation server](../how-to/operate-the-segmentation-server.md), Check the servers). When Viking
 uploads the tiles itself it also sends the model id it expects, and a server serving another model refuses with
-`This server serves model '<id>' (<version>); the request was built for '<other>'.`; a request by location (the
+`MODEL_MISMATCH This server serves model '<id>' (<version>); the request was built for '<other>'.`; a request by location (the
 server reads the volume itself) and a tool that sends no model id get no such check. How to find out which model
 answered: [Check which model answered an outline](../how-to/check-which-model-answered-an-outline.md).

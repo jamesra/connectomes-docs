@@ -2,7 +2,7 @@
 page-kind: explanation
 sources:
   - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (5d44ec8: the row fields, validation messages, a new row's port above lastPort from 40445, a published row without a port refused, network default backend/published, the four files it writes, the certificate check, a certificate re-issue refused without -Force, STACK_ACTION_RESULT services/removed/restartStacks, -DryRun)"
-  - "connectomes-deploy:stack.ps1 (fab1e2f: model -DryRun creates nothing, the backend network included; stack.ps1's own -Force switch, so a -Force after `model` arguments never reaches the model script)"
+  - "connectomes-deploy:stack.ps1 (fab1e2f: model -DryRun creates nothing, the backend network included; stack.ps1 binds -Force itself and passes it on to the model script, locally and with -Target)"
   - "Sam2Trainer:SegmentationServer/docker-compose.yml (segmentation-init, segmentation-server published on 40443 and 127.0.0.1:40444, the segmentation-model template with profiles [template])"
   - "Sam2Trainer:deploy/stacks.psd1 (viking-segmentation: ComposeFiles, ModelScript, ModelsExample, Profiles @())"
   - "Sam2Trainer:deploy/examples/example.viking-segmentation.run.env (SEGMENTATION_UPSTREAM_HOST, SEGMENTATION_PROXY_MAP_DIR, SEGMENTATION_CERT_NAMES_DIR)"
@@ -203,7 +203,7 @@ The script checks every row, not only the one you name, before it writes anythin
 | `Model file not found: <path>` | The weights are not in the models folder (checked for the selected rows only). |
 | `Rows '<a>' and '<b>' both use the host name <name>.` / `... both use port <n>.` | Two rows would collide. |
 | `Row '<prefix>': network backend needs VIKING_BACKEND_NETWORK in host.env (the Docker network viking-proxy shares).` | A row says `backend` on a host without the network. |
-| `Row '<prefix>' is published, but neither SEGMENTATION_UPSTREAM_HOST nor VIKING_COMPUTE_HOST says where viking-proxy reaches this host. ...` | A `published` row with nowhere to point the proxy. Before Sam2Trainer 9c65f60 the line said `localhost` instead. |
+| `Row '<prefix>' is published, but neither SEGMENTATION_UPSTREAM_HOST nor VIKING_COMPUTE_HOST says where viking-proxy reaches this host. ...` | A `published` row with nowhere to point the proxy. |
 | `Row '<prefix>': network macvlan needs 'mac' (the DHCP reservation).` (also `'ip'`, or `SEGMENTATION_LAN_PARENT` and the others in the run env) | A `macvlan` row without its address. |
 | `Row '<prefix>' is published but has no port. Give it a free host port in models.json (each row its own).` | A `published` row written by hand without `port`. |
 | `Changing the certificate names (<name>) restarts viking-certs, which re-issues the certificate with a new key now: ...` | A name not under a wildcard would change the certificate ([When the certificate names change](#models-json-certificate)). |

@@ -163,6 +163,18 @@ sudo rm -r /srv/docker/Data/viking-segmentation/cache/segmentation-v7-inductor
 stack viking-segmentation model v7 v7/v7.3.pt
 ```
 
+`stack.ps1` has no action that stops one service, so this removes the row and adds it again, with side effects:
+
+- The new row holds only `prefix`, `model` and `port`. Note any other fields of the row in `models.json` first
+  (`network`, `hostname`, `mac`, `ip`, `cacheMaxMemoryBytes`, ...); afterwards put them back into the row and run
+  `stack viking-segmentation model v7` again.
+- The row gets a new port (one above `lastPort`). For a `published` row, copy the new proxy map to the proxy and
+  reload it as in [Add a model](#add-a-model), step 3.
+- Both commands change the certificate names. In the case step 2 of [Add a model](#add-a-model) describes, each one
+  stops with the `Changing the certificate names` message.
+
+Do it in a quiet moment.
+
 For the default server use `stack viking-segmentation down` and `up` around the `rm`. Never point a cache at a
 network share: the results store is SQLite.
 

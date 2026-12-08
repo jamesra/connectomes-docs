@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (2e08077: after writing the proxy map it prints the nginx -t / nginx -s reload advice, not a restart)"
-  - Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (proxy-models.map, cert-names.names, SEGMENTATION_PROXY_MAP_DIR, SEGMENTATION_CERT_NAMES_DIR, SEGMENTATION_UPSTREAM_HOST, row network backend/published/macvlan, the localhost warning; 5d44ec8: ports above lastPort, the -Force check only with SEGMENTATION_CERT_NAMES_DIR set)
+  - Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (proxy-models.map, cert-names.names, SEGMENTATION_PROXY_MAP_DIR, SEGMENTATION_CERT_NAMES_DIR, SEGMENTATION_UPSTREAM_HOST, row network backend/published/macvlan, a published row without SEGMENTATION_UPSTREAM_HOST or VIKING_COMPUTE_HOST refused; 5d44ec8: ports above lastPort, the -Force check only with SEGMENTATION_CERT_NAMES_DIR set)
   - Sam2Trainer:deploy/examples/example.viking-segmentation.run.env
   - Viking:Servers/proxy/docker-compose.yml (models.d mount)
   - Viking:Servers/proxy/templates/stream.conf.template (include /etc/nginx/models.d/*.map)
@@ -81,7 +81,7 @@ back in step 4 catches it.
    | The line ends in | Means | Do |
    |---|---|---|
    | `<compute host>:<port>;` | Right: a `published` row the web host can reach. | Go on. |
-   | `localhost:<port>;` | An old map line, written without `SEGMENTATION_UPSTREAM_HOST`. | Step 1, then run step 2 again. |
+   | `localhost:<port>;` | A hand-written line: on the web host `localhost` is the proxy itself. | Step 1, then run step 2 again. |
    | `segmentation-<prefix>:443;` | A `backend` row: only a proxy on this host can resolve that name. | Remove `VIKING_BACKEND_NETWORK` from `host.env` (or set `"network": "published"` in the row of `models.json`), then step 2 again. |
    | `<address>:443;` | A `macvlan` row: the model has its own address on the LAN. | Right, if the web host can reach that address on 443. |
 
@@ -160,8 +160,9 @@ All read-only, on the web host. They run inside the proxy, so they work on the m
    stack.ps1 doctor
    ```
 
-   Look for `[viking-proxy] upstream <compute host>:<port> reachable`. `doctor` skips `localhost` lines, so it says
-   nothing about the wrong line from step 4 above.
+   Look for `[OK  ] [viking-proxy] upstream <compute host>:<port> reachable from <proxy container>` (without a
+   running proxy it probes from the host and leaves out `from ...`). A `[WARN] ... did not answer within 3 s` line for
+   the model's upstream is the firewall row of [Troubleshooting](#troubleshooting).
 
 3. A request for the name reaches the model server with a valid certificate:
 
