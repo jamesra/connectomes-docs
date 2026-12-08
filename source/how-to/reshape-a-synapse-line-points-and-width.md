@@ -20,6 +20,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (key 2: Convert Annotation To Open Curve; synapse and gap junction shortcuts place open curves)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Location 466091: open curve of ribbon synapse 6060; 2026-12-07)"
   - "connectomes-docs:source/how-to/trace-a-synapse-that-spans-several-sections.md, reshape-an-outline-with-the-mouse-points-holes-and-moving-it.md, convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md, measure-synapse-size-and-position.md, undo-an-edit-or-get-back-a-deleted-annotation.md (linked, not repeated)"
+  - "connectomes-docs:media/scripts/viking_clips/clips/synapse-replace-line.yaml"
 ---
 
 # Reshape a synapse line: points and width
@@ -58,11 +59,6 @@ lines of its two partners nearby. Look, but practise on your own lines: every ed
 ```json
 {"ID": 466091, "ParentID": 6060}
 ```
-
-<!-- media wanted: a 12-15 s captioned clip on RC1 location 466091, record mode (saves nothing), Pen Mode off, zoomed
-in: hover a control point (four-way arrow) and drag it to the end of the density; Ctrl+click on the line to add a
-point; Ctrl+click a point to remove it; then Shift+drag a point, roll the wheel to shorten the line, Shift+wheel to
-thin it, and release. Needs runner ops for Shift+drag and Shift+wheel inside a move command. -->
 
 ## Move a point
 
@@ -109,6 +105,23 @@ Use this when the line is wrong along most of its length; it is quicker than mov
 
 The stroke replaces the whole line; the width stays the same. A stroke that crosses itself offers no choice for the
 line. With a pen tablet, **Shift** with the pen tip on the line starts the move above, and the pen drags it.
+
+A staged short line, then a stroke along the whole ribbon that redraws it (11 s, captioned, no sound):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Replace line movie: a staged short line on ribbon synapse 6060, then a pen stroke along the whole ribbon that redraws it. Text version below." poster="../_static/figures/viking-clips/synapse-replace-line-still.png">
+  <source src="../_static/figures/viking-clips/synapse-replace-line.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/synapse-replace-line.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/synapse-replace-line.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: location 466091 in RC1 section 250, the line of ribbon synapse 6060, drawn along the ribbon (the dark
+bar), with the lines of its partners below. To stage a mistake for this demo, a short pen stroke along the top half of
+the ribbon is kept with **Replace line**: the line now stops halfway. A second stroke runs along the whole ribbon,
+across the short line. **Replace line** is chosen, and the line again runs the full length of the ribbon, with the
+same width. The recording saves nothing.
 
 ## What each edit saves, and undo
 

@@ -1,0 +1,35 @@
+# Pen Mode: turn a circle into an outline with a pen loop and Convert <ID> to polygon. RC1 section 123, location
+# 1469209, a circle on amacrine cell 173511 (the cell of the redraw-a-circle-traced-cell tutorial), in a round profile
+# with a clear membrane. The loop follows the membrane round the circle and ends past its start so it crosses itself.
+# Points are volume pixels measured on a frame of this view (ds 1 at 1280x720, centred on the location; RC1 OData
+# VolumeX/Y of 1469209 is about 20-30 px off, so the points come from the frame). Convert cannot be kept in record
+# mode, so the clip shows the choice's preview (as hovering its button does). Nothing is saved.
+# Used on how-to/convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md.
+# 1366x768 at ds 0.937: at 1280x720 or 1920x1080 the Conventional button drops its "i".
+# 24 fps: 48 + 72 + 36 + 72 = 228 frames, 9.5 s. Needs Viking-Net4.8 52f01fb1 or later (pen).
+name: convert-circle-pen-loop
+title: Turn a circle into an outline with a pen loop
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+poster_frame: 140
+width: 1366
+height: 768
+alt: >-
+  RC1 section 123 with its annotations shown. A neurite profile is marked only by a circle smaller than the profile.
+  An orange pen stroke is drawn as a loop along the profile's membrane, round the circle. When the pen lifts, round
+  choice buttons appear; the Convert to polygon button for the circle's location is highlighted and the outline it
+  would save is previewed, filled, along the membrane. Nothing is saved.
+steps:
+  - {op: open, location_id: 1469209, ds: 0.937}
+  - {op: caption, text: "A process traced with a circle. An outline on its membrane gives its real profile"}
+  - {op: hold, frames: 48}
+  - {op: caption, text: "Pen Mode: draw a loop along the membrane, round the circle; choose Convert 1469209 to polygon"}
+  - op: pen
+    points: [[59155, 60039], [59245, 60014], [59315, 59984], [59395, 59964], [59465, 59929], [59480, 59869],
+             [59450, 59799], [59405, 59729], [59355, 59679], [59285, 59644], [59195, 59634], [59095, 59639],
+             [59020, 59659], [58990, 59719], [58995, 59809], [59005, 59899], [59010, 59979], [59020, 60039],
+             [59075, 60054], [59155, 60039], [59245, 60014]]
+    frames: 72
+    hold: 36
+    choose: Convert 1469209 to polygon
+    choose_hold: 72

@@ -15,6 +15,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (Convert Annotation To Circle / Open Curve / Curved Polygon on keys 1, 2, 3)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UndoManager.cs"
   - "connectomes-docs:source/how-to/draw-outlines-pen-and-segmentation.md, reshape-an-outline-with-the-mouse-points-holes-and-moving-it.md, place-a-structure-type-that-has-no-key.md, tutorials/redraw-a-circle-traced-cell-with-outlines.md (linked, not repeated)"
+  - "connectomes-docs:media/scripts/viking_clips/clips/convert-circle-pen-loop.yaml"
 ---
 
 # Convert a location's shape (circle, outline, line) and what it keeps
@@ -63,11 +64,6 @@ To change a structure's type or parent rather than its shape, see
 [Trace a cell and its connections](trace-a-cell-and-its-connections.md) and
 [Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md).
 
-<!-- media wanted: a 12-15 s captioned clip on RC1, record mode (saves nothing): right double-click a cell's circle,
-open Change Shape (Convert to Polygon, Segment to Polygon...), choose Convert to Polygon and show the round outline;
-then a pen loop round another circle and the "Convert <ID> to polygon" button. Needs runner ops for the context menu
-and the convert button. -->
-
 ## Circle to outline: draw a pen loop (usually best)
 
 Use this to replace a circle with the cell's real profile, by hand.
@@ -75,6 +71,22 @@ Use this to replace a circle with the cell's real profile, by hand.
 1. Turn Pen Mode on and draw a closed loop along the membrane, round the circle
    ([Draw outlines](draw-outlines-pen-and-segmentation.md), "Draw a new outline with the pen").
 2. Release and click **Convert *ID* to polygon**, where *ID* is the circle's location number.
+
+A pen loop round a circle, and the outline **Convert *ID* to polygon** would save (10 s, captioned, no sound):
+
+```{raw} html
+<video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Convert to polygon movie: a pen loop along the membrane round the circle of cell 173511, then the Convert 1469209 to polygon button and the outline it would save. Text version below." poster="../_static/figures/viking-clips/convert-circle-pen-loop-still.png">
+  <source src="../_static/figures/viking-clips/convert-circle-pen-loop.webm" type="video/webm">
+  <source src="../_static/figures/viking-clips/convert-circle-pen-loop.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/viking-clips/convert-circle-pen-loop.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video>
+```
+
+Text version: location 1469209 in RC1 section 123, a circle on cell 173511 that is smaller than the profile it
+marks. With Pen Mode on, a loop is drawn along the profile's membrane, round the circle, ending past its start. When
+the pen lifts, the choice buttons appear, among them **Convert 1469209 to polygon**; pointing at it previews, filled,
+the outline it would save, which follows the loop. The recording saves nothing.
 
 What it keeps and changes:
 

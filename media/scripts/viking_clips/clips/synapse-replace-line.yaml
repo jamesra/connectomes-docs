@@ -1,0 +1,50 @@
+# Pen Mode: redraw a synapse line with Replace line. RC1 section 250, location 466091, the line of ribbon synapse 6060
+# along its ribbon (the dark bar), with its partners' lines below. Step 1 is a staged mistake: a stroke along the top
+# half of the ribbon only, kept with Replace line, so the line stops halfway. Step 2 draws along the whole ribbon,
+# crossing the short line, and is kept with Replace line. Points are volume pixels measured on a frame of this view
+# (ds 0.4 at 1280x720, centred on the location; RC1 OData VolumeX/Y of 466091 is about 114 px off, so the points come
+# from the frame, not from OData). Nothing is saved: in record mode a kept edit stays in memory.
+# Used on how-to/reshape-a-synapse-line-points-and-width.md.
+# The pen steps run at ds 0.6 (1366x768): closer zooms shrink the button labels until Conventional is unreadable.
+# The clip opens and ends at ds 0.3 to show the line itself.
+# 24 fps: 36 + 12 + (18 + 6 + 12 + 24) + (48 + 12 + 24 + 12) + 12 + 48 = 264 frames, 11 s. Needs Viking-Net4.8 e648bde6 or later
+# (record mode keeps location saves in memory).
+name: synapse-replace-line
+title: Redraw a synapse line with the pen
+volume: https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML
+fps: 24
+poster_frame: 250
+width: 1366
+height: 768
+alt: >-
+  RC1 section 250, zoomed in on a ribbon synapse: a dark bar (the ribbon) with the synapse's line drawn along it and
+  its partners' lines below. The view zooms out a little; for this demo a short pen stroke is kept with Replace line, so the line covers only the
+  top half of the ribbon. Then a second stroke follows the whole ribbon, crossing the short line; Replace line is
+  chosen and the line again runs the full length of the ribbon, with the same width. The view zooms back in on it. Nothing is saved.
+steps:
+  - {op: open, location_id: 466091, ds: 0.3}
+  - {op: caption, text: "A ribbon synapse: its line runs along the ribbon, the dark bar"}
+  - {op: hold, frames: 36}
+  - {op: zoom, ds: 0.6, frames: 12}
+  - {op: caption, text: "Staged for this demo. The line now stops halfway along the ribbon"}
+  - op: pen
+    points: [[60478, 51245], [60483, 51236], [60488, 51227], [60493, 51218], [60497, 51210]]
+    frames: 18
+    hold: 6
+    choose: Replace line
+    choose_hold: 12
+    keep: true
+    keep_hold: 24
+  - {op: caption, text: "Pen Mode: draw along the whole density, across the line; choose Replace line"}
+  - op: pen
+    points: [[60479, 51245], [60484, 51236], [60488, 51227], [60493, 51218], [60498, 51209], [60503, 51200],
+             [60508, 51191], [60512, 51183], [60516, 51176], [60521, 51169]]
+    frames: 48
+    hold: 12
+    choose: Replace line
+    choose_hold: 24
+    keep: true
+    keep_hold: 12
+  - {op: caption, text: "The line runs the full length of the ribbon again, with the same width"}
+  - {op: zoom, ds: 0.3, frames: 12}
+  - {op: hold, frames: 48}

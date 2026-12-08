@@ -6719,6 +6719,150 @@
       "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-07; panel 1: section 103, volume X 96300.0 Y 52800.0, downsample 32.0, map from 46 circles, residual median 48.5 px max 144.2 px; panel 2: section 104, volume X 96300.0 Y 52800.0, downsample 32.0, map from 44 circles, residual median 39.0 px max 108.1 px; panel 3: section 105, volume X 96300.0 Y 52800.0, downsample 32.0, map from 46 circles, residual median 49.0 px max 141.8 px; panel 4: section 104, volume X 96300.0 Y 52800.0, downsample 6.0, map from 11 circles, residual median 15.6 px max 29.7 px",
       "alt": "Four electron micrographs of the same place in RC1, two by two. Top left, section 103, about 28 micrometres across: cell bodies and neurites, no straight line. Top right, section 104 at the same place: a pale, straight band runs from top to bottom through the centre, across cell bodies and neurites alike, with a ragged white split along part of it; a yellow box marks the close view. Bottom left, section 105 at the same place: no pale band; a thin dark straight line runs from the top edge to the right edge. Bottom right, section 104 zoomed in on the box, about 5 micrometres across: inside the band the tissue is pale and flat, membranes fade, and white gaps open along it.",
       "release_tag": "media-2026-12-09t"
+    },
+    "viking-clips/convert-circle-pen-loop.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\convert-circle-pen-loop.yaml",
+          "sha256": "47537d5d66b7d2b62fc542eb03860d6ea2c6226d99b9334874d0238dd107360c"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e648bde6\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "e648bde6"
+        }
+      ],
+      "output_sha256": "ffc020b4ad6d75d7c17011e66712cfc2c21daab3d49e7badb6ff76b96b63ee18",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 123 with its annotations shown. A neurite profile is marked only by a circle smaller than the profile. An orange pen stroke is drawn as a loop along the profile's membrane, round the circle. When the pen lifts, round choice buttons appear; the Convert to polygon button for the circle's location is highlighted and the outline it would save is previewed, filled, along the membrane. Nothing is saved. (VP9 WebM)",
+      "release_tag": "media-2026-12-09x"
+    },
+    "viking-clips/convert-circle-pen-loop.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\convert-circle-pen-loop.yaml",
+          "sha256": "47537d5d66b7d2b62fc542eb03860d6ea2c6226d99b9334874d0238dd107360c"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e648bde6\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "e648bde6"
+        }
+      ],
+      "output_sha256": "0e0f11a282c72b173102d399302008090c436b53ea86735809a6ddf9cb83b26f",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 123 with its annotations shown. A neurite profile is marked only by a circle smaller than the profile. An orange pen stroke is drawn as a loop along the profile's membrane, round the circle. When the pen lifts, round choice buttons appear; the Convert to polygon button for the circle's location is highlighted and the outline it would save is previewed, filled, along the membrane. Nothing is saved. (H.264 MP4)",
+      "release_tag": "media-2026-12-09x"
+    },
+    "viking-clips/convert-circle-pen-loop-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\convert-circle-pen-loop.yaml",
+          "sha256": "47537d5d66b7d2b62fc542eb03860d6ea2c6226d99b9334874d0238dd107360c"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e648bde6\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "e648bde6"
+        }
+      ],
+      "output_sha256": "70db44a658d28f528c79a3fa43c9f7cfadd25621b3f4cd9312bc5dda6f8d52a5",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 123 with its annotations shown. A neurite profile is marked only by a circle smaller than the profile. An orange pen stroke is drawn as a loop along the profile's membrane, round the circle. When the pen lifts, round choice buttons appear; the Convert to polygon button for the circle's location is highlighted and the outline it would save is previewed, filled, along the membrane. Nothing is saved. Last frame of the clip.",
+      "release_tag": "media-2026-12-09x"
+    },
+    "viking-clips/convert-circle-pen-loop.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\convert-circle-pen-loop.yaml",
+          "sha256": "47537d5d66b7d2b62fc542eb03860d6ea2c6226d99b9334874d0238dd107360c"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e648bde6\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "e648bde6"
+        }
+      ],
+      "output_sha256": "532bd96f059b01f323d8e74cd8f44031dca2f0e92b2c762fb2fd759d16803945",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 123 with its annotations shown. A neurite profile is marked only by a circle smaller than the profile. An orange pen stroke is drawn as a loop along the profile's membrane, round the circle. When the pen lifts, round choice buttons appear; the Convert to polygon button for the circle's location is highlighted and the outline it would save is previewed, filled, along the membrane. Nothing is saved. Captions in WebVTT.",
+      "release_tag": "media-2026-12-09x"
+    },
+    "viking-clips/synapse-replace-line.webm": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\synapse-replace-line.yaml",
+          "sha256": "2ceada86052b8c577046ed0f9803daa2f6f1928520e885ec3c6074bf7b91871a"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e648bde6\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "e648bde6"
+        }
+      ],
+      "output_sha256": "aeb0946d915f540061dc5c2a1945dcc4a1a8803414956a183a8f98207b182ae7",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 250, zoomed in on a ribbon synapse: a dark bar (the ribbon) with the synapse's line drawn along it and its partners' lines below. The view zooms out a little; for this demo a short pen stroke is kept with Replace line, so the line covers only the top half of the ribbon. Then a second stroke follows the whole ribbon, crossing the short line; Replace line is chosen and the line again runs the full length of the ribbon, with the same width. The view zooms back in on it. Nothing is saved. (VP9 WebM)",
+      "release_tag": "media-2026-12-09x"
+    },
+    "viking-clips/synapse-replace-line.mp4": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\synapse-replace-line.yaml",
+          "sha256": "2ceada86052b8c577046ed0f9803daa2f6f1928520e885ec3c6074bf7b91871a"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e648bde6\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "e648bde6"
+        }
+      ],
+      "output_sha256": "93c2c5a1b0d4423e7a09cbb42de7940d94049a33f5a5fefce94be229563bc075",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "Movie with captions: RC1 section 250, zoomed in on a ribbon synapse: a dark bar (the ribbon) with the synapse's line drawn along it and its partners' lines below. The view zooms out a little; for this demo a short pen stroke is kept with Replace line, so the line covers only the top half of the ribbon. Then a second stroke follows the whole ribbon, crossing the short line; Replace line is chosen and the line again runs the full length of the ribbon, with the same width. The view zooms back in on it. Nothing is saved. (H.264 MP4)",
+      "release_tag": "media-2026-12-09x"
+    },
+    "viking-clips/synapse-replace-line-still.png": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\synapse-replace-line.yaml",
+          "sha256": "2ceada86052b8c577046ed0f9803daa2f6f1928520e885ec3c6074bf7b91871a"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e648bde6\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "e648bde6"
+        }
+      ],
+      "output_sha256": "60649d36aab8fabc69b5d518701b17d305b1ec7ad1448009c2e909453cacdba9",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 250, zoomed in on a ribbon synapse: a dark bar (the ribbon) with the synapse's line drawn along it and its partners' lines below. The view zooms out a little; for this demo a short pen stroke is kept with Replace line, so the line covers only the top half of the ribbon. Then a second stroke follows the whole ribbon, crossing the short line; Replace line is chosen and the line again runs the full length of the ribbon, with the same width. The view zooms back in on it. Nothing is saved. Last frame of the clip.",
+      "release_tag": "media-2026-12-09x"
+    },
+    "viking-clips/synapse-replace-line.vtt": {
+      "script": "media/scripts/viking_clips/runner.py",
+      "inputs": [
+        {
+          "path": "D:\\src\\git\\connectomes-docs\\media\\scripts\\viking_clips\\clips\\synapse-replace-line.yaml",
+          "sha256": "2ceada86052b8c577046ed0f9803daa2f6f1928520e885ec3c6074bf7b91871a"
+        },
+        {
+          "path": "D:\\Docker\\Data\\connectomes-docs\\viking-release\\e648bde6\\Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "e648bde6"
+        }
+      ],
+      "output_sha256": "c0e2de64a1956d614f8e83742e4c96690282f2877a16a07da39f60a7d29b8065",
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "alt": "RC1 section 250, zoomed in on a ribbon synapse: a dark bar (the ribbon) with the synapse's line drawn along it and its partners' lines below. The view zooms out a little; for this demo a short pen stroke is kept with Replace line, so the line covers only the top half of the ribbon. Then a second stroke follows the whole ribbon, crossing the short line; Replace line is chosen and the line again runs the full length of the ribbon, with the same width. The view zooms back in on it. Nothing is saved. Captions in WebVTT.",
+      "release_tag": "media-2026-12-09x"
     }
   }
 }
