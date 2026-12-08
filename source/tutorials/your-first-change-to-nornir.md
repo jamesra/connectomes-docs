@@ -13,7 +13,7 @@ sources:
   - nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (Stage implementation not found)
   - nornir:nornir-buildmanager/tests/operations/test_autolevel_assembled.py
   - nornir:nornir-buildmanager/tests/pipeline/test_pipelines_xml_importable_stages.py
-  - "Walked through on a fresh clone of Nornir dev at a2a48c9 (nornir-buildmanager 21562bb), image nornir:dev-cursor-base, Docker Desktop on Windows 11, 2026-12-08: 17 passed, 7 failed with the misspelt name, 17 passed after; the clone listed the Pyre installer as modified until git lfs pull"
+  - "Walked through on a fresh clone of Nornir dev at a2a48c9 (nornir-buildmanager 21562bb), image nornir:dev-cursor-base, Docker Desktop on Windows 11, 2026-12-08: 17 passed, 7 failed with the misspelt name, 17 passed after; repeated on a fresh clone at 5924390 (buildmanager 5f91827), same results; the clone listed the Pyre installer as modified until git lfs pull"
 ---
 
 # Your first change to Nornir: from clone to a tested pipeline change
@@ -143,7 +143,8 @@ git submodule status
 
 You should see `1 file changed, 1 insertion(+), 1 deletion(-)`, and `git submodule status` should show nothing
 unusual for `nornir-buildmanager` yet: the change is inside the submodule, not committed, so the umbrella has no new
-pointer to record.
+pointer to record. `git status --short` in the umbrella lists ` m nornir-buildmanager` (lower-case `m`: the submodule
+has uncommitted changes).
 
 ### Why git runs on Windows
 
@@ -194,7 +195,8 @@ The full list of pipeline error messages and their fixes is in
 
 3. When you no longer need the clone, delete its folder.
 
-You should see no output from `git status --short`, and no `+` in `git submodule status`. The copied settings file
+You should see no output from `git status --short` (apart from the Pyre installer line, if you have not run
+`git lfs pull`), and no `+` in `git submodule status`. The copied settings file
 `nornir-docker\.env` is ignored by git, so it does not show.
 
 ## What you did, and what a real change adds
@@ -222,5 +224,7 @@ a stage of your own.
 | `Missing host test data configuration. Do one of: ...` | The clone has no `nornir-docker\.env`. | Step 2.1. |
 | `git status --short` right after the clone shows ` M docs/_static/downloads/Pyre-<version>-Setup.exe` | Git LFS did not download the Pyre installer during the clone. | `git lfs pull` in the clone (about 140 MB), or ignore it; it does not affect the tests. |
 | `git status` in the shell lists hundreds of modified files | Git in Linux sees Windows line endings as changes. | Run git from Windows (step 5). |
+| `WARNING: NORNIR_TESTDATA_HOST in nornir-docker/.env still looks like the placeholder` although you set it | The settings file's comment lines still contain the example path `/home/youruser/nornir-testdata`; the check reads the whole file, comments included. | Ignore it when your own `NORNIR_TESTDATA_HOST=` line is set, or delete the commented example lines. |
+| `Found orphan containers (...) for this project` | Compose found containers from other stacks started from a `nornir-docker` folder. | Harmless; ignore it. |
 | `+` before `nornir-buildmanager` in `git submodule status` | The submodule is on a different commit from the one the umbrella records. | In a throwaway clone, `git submodule update --init` puts it back. |
 | Tracebacks with `D:\...` paths inside Linux | Old `__pycache__` folders written by Windows Python. | Delete the `__pycache__` folders. |

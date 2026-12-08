@@ -13,7 +13,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/VikingCoreTests/ChangelogTests.cs
   - Viking-Net4.8:Clients/Viking/VikingCoreTests/HelpCoverageTests.cs
   - Viking-Net4.8:Clients/Viking/Viking/Viking.csproj
-  - "Walked through on a fresh clone of Net4.8 at dc8a36dbd, .NET SDK 10.0.301, Windows 11, 2026-12-06; steps 1 to 6 and 8 again at e50157dd5, 2026-12-08"
+  - "Walked through on a fresh clone of Net4.8 at dc8a36dbd, .NET SDK 10.0.301, Windows 11, 2026-12-06; steps 1 to 6 and 8 again at e50157dd5, and steps 1 to 8 (7: build only) at e0e9b91c1, 2026-12-08"
 ---
 
 # Your first change to Viking: from clone to a tested fix
