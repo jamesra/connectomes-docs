@@ -63,50 +63,16 @@ class Example:
     location_id: int
     z: int
     ds: float
-    alt_tissue: str
-    alt_annotated: str
 
 
 EXAMPLES: list[Example] = [
-    Example("ribbon-synapse", 6060, 466091, 250, 1.0,
-            "Electron micrograph, RC1 section 250: a bipolar cell axon terminal with a dark bar, the synaptic ribbon, "
-            "standing at the membrane and ringed by small round vesicles; two smaller processes across the membrane "
-            "below it, each with a dark thickening on its membrane.",
-            "The same view with Viking's annotations: ribbon synapse R 6060 on cell 180 at the ribbon, and two "
-            "postsynaptic densities (PSD) on the two processes below it, linked to the ribbon by thin lines."),
-    Example("postsynapse", 94659, 1059141, 233, 1.0,
-            "Electron micrograph, RC1 section 233: a long dark ribbon lies along the membrane of a bipolar cell "
-            "terminal, ringed by vesicles; across the narrow cleft, the membrane of the process below is darker and "
-            "thicker for the same length, and that process has no vesicle cloud at the contact.",
-            "The same view with Viking's annotations: a green line on the ribbon (ribbon synapse R 6056 on cell 180) "
-            "and a brown line just below it on the thickened membrane (postsynaptic density PSD 94659 on cell 94633)."),
-    Example("conventional-synapse", 96012, 1318029, 232, 1.25,
-            "Electron micrograph, RC1 section 232: a long membrane runs diagonally across the view between a bipolar "
-            "cell terminal (upper left) and an amacrine cell process (lower right), with small round vesicles near it "
-            "and no ribbon.",
-            "The same view with Viking's annotations: conventional synapse CS 96012 on amacrine cell 96011, drawn as a "
-            "long line along that membrane, and the postsynaptic density PSD 14153 on cell 180."),
-    Example("bc-conventional-synapse", 95352, 1063995, 292, 1.0,
-            "Electron micrograph, RC1 section 292: a bipolar cell terminal full of small round vesicles, with no "
-            "ribbon, meets a small process at a short stretch of dark, thickened membrane.",
-            "The same view with Viking's annotations: a line along that contact for BC conventional synapse BCS 95352 "
-            "on cell 180 (CBb6), and the postsynaptic density PSD 95353 on cell 95349 beside it."),
-    Example("ribbon-cluster", 133046, 1318595, 231, 0.7,
-            "Electron micrograph, RC1 section 231 at higher magnification: inside a bipolar cell terminal, a dark, "
-            "irregular clump of ribbon material lies among the vesicles, away from the membrane.",
-            "The same view with Viking's annotations: an orange disc labelled RibCl 133046 on the clump, inside the "
-            "disc of cell 180 (CBb6)."),
-    Example("gap-junction", 16167, 299908, 255, 1.0,
-            "Electron micrograph, RC1 section 255: two neighbouring processes whose membranes merge for a short "
-            "stretch into one dark band, darker than the membranes around them, with no visible space between the "
-            "cells.",
-            "The same view with Viking's annotations: gap junction G 16167 on cell 180 and G 16166 on cell 6169, an "
-            "AII amacrine cell, drawn as a short bar along the contact."),
-    Example("adherens", 95288, 1063611, 300, 1.0,
-            "Electron micrograph, RC1 section 300: two processes joined by a short patch of feathery dense material on "
-            "their membranes, with an even, dark extracellular gap between them and no vesicles gathered at it.",
-            "The same view with Viking's annotations: adherens A 95288 on cell 180 and A 95289 on cell 6169, an AII "
-            "amacrine cell, drawn as a short bar with blue ends along the contact."),
+    Example("ribbon-synapse", 6060, 466091, 250, 1.0),
+    Example("postsynapse", 94659, 1059141, 233, 1.0),
+    Example("conventional-synapse", 96012, 1318029, 232, 1.25),
+    Example("bc-conventional-synapse", 95352, 1063995, 292, 1.0),
+    Example("ribbon-cluster", 133046, 1318595, 231, 0.7),
+    Example("gap-junction", 16167, 299908, 255, 1.0),
+    Example("adherens", 95288, 1063611, 300, 1.0),
 ]
 
 
@@ -195,8 +161,8 @@ def compose(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     entries: dict[str, dict] = {}
     for i, ex in enumerate(EXAMPLES):
-        for kind, frame, alt in (("tissue", frames[2 * i], ex.alt_tissue),
-                                 ("annotated", frames[2 * i + 1], ex.alt_annotated)):
+        for kind, frame in (("tissue", frames[2 * i]),
+                            ("annotated", frames[2 * i + 1])):
             img = Image.open(frame).convert("RGB")
             if img.size != (SIZE, SIZE):
                 raise SystemExit(f"{frame} is {img.size}, expected {SIZE}x{SIZE}")
@@ -212,7 +178,6 @@ def compose(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
                            viking],
                 "output_sha256": sha256(path),
                 "data": f"{DATA}; structure {ex.structure_id}, location {ex.location_id}, section {ex.z}",
-                "alt": alt,
                 "release_tag": RELEASE_TAG,
             }
             print(f"{path} {path.stat().st_size} bytes")

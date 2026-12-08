@@ -40,7 +40,7 @@ RECORDED = "RC1 public volume, anonymous access (Viking --demo --record)"
 
 @dataclass(frozen=True)
 class Output:
-    """One landing image: output name, source picture (or movie), width, alt text and where the data came from.
+    """One landing image: output name, source picture (or movie), width and where the data came from.
 
     ``crop`` is a (left, top, right, bottom) box in source pixels; ``frame_seconds`` takes that frame of a movie;
     ``max_kb`` overrides ``--max-kb``.
@@ -49,7 +49,6 @@ class Output:
     name: str
     source: Path
     width: int
-    alt: str
     data: str = OLD_SITE
     crop: tuple[int, int, int, int] | None = None
     frame_seconds: float | None = None
@@ -61,30 +60,21 @@ OUTPUTS = [
         "banner.jpg",
         VIKING_DOCS / "Banner_V2.jpg",
         1600,
-        "Top: an electron micrograph of retina in Viking, with traced cells filled in blue, orange and green and "
-        "labelled with their structure numbers. Bottom: the same kind of traced cells as 3D reconstructions on black, "
-        "a green neuron with coloured synapse markers on the left and a dense network of cyan processes on the right.",
     ),
     Output(
         "footer.jpg",
         VIKING_DOCS / "Footer_V2.jpg",
         1600,
-        "3D reconstructions of traced retinal neurons on black: a green neuron studded with coloured synapse markers "
-        "and a dense network of cyan processes.",
     ),
     Output(
         "network.jpg",
         VIKING_DOCS / "export" / "Network_2014_11_25.png",
         1000,
-        "A network graph exported from Viking on black: thousands of cyan, yellow and red edges branching from "
-        "a dense centre, with fan-shaped clusters where one cell connects to many partners.",
     ),
     Output(
         "nornir-section.jpg",
         CLIPS / "rc1-section-overview-still.png",
         960,
-        "One whole section of RC1 seen in Viking at low magnification: a disc of gray tissue about 250 µm across, "
-        "assembled from many microscope tiles into one seamless image. Its stepped rim shows where the tiles end.",
         data=RECORDED,
         crop=(240, 200, 1680, 1010),  # 16:9 around the section; drops the section numbers and the scale label
         max_kb=150,
@@ -93,8 +83,6 @@ OUTPUTS = [
         "open-rc1-poster.jpg",
         CLIPS / "open-rc1.mp4",
         1280,
-        "Viking showing a field of cell bodies in RC1, each traced cell filled with a colour and labelled with its "
-        "number, with cell 180 in the middle.",
         data=RECORDED,
         frame_seconds=1.5,
     ),
@@ -173,7 +161,6 @@ def main() -> None:
             "inputs": [{"path": str(out.source), "sha256": sha256(out.source)}],
             "output_sha256": sha256(path),
             "data": out.data,
-            "alt": out.alt,
             "release_tag": args.release_tag,
         }
     args.manifest.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

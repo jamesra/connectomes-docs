@@ -132,11 +132,7 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
     images["synapse-sections"] = (
         img, urls,
         (f"Conventional synapse {SYNAPSE} (annotated on sections {marked[0]}-{marked[-1]}), centred on volume X {cx:.0f} "
-         f"Y {cy:.0f}; sections {SYNAPSE_SECTIONS[0]}-{SYNAPSE_SECTIONS[-1]}, view downsample {CLOSE_DS}; {notes}"),
-        ("Six electron micrographs of the same place on RC1 sections 229 to 234, in two rows of three, yellow ticks "
-         "pointing at the centre. On every section a membrane runs diagonally from upper left to lower right through "
-         "the centre; along it the membrane is dark and thickened, and small round vesicles crowd against it. The dark "
-         "stretch and the vesicles stay in the same place from section to section."))
+         f"Y {cy:.0f}; sections {SYNAPSE_SECTIONS[0]}-{SYNAPSE_SECTIONS[-1]}, view downsample {CLOSE_DS}; {notes}"))
 
     # Oblique membrane at the gap junction pair the tilt series called too oblique.
     with urllib.request.urlopen(f"{ODATA}/Structures({OBLIQUE[0]})?$select=Notes&$expand=Locations($select=ID)",
@@ -152,11 +148,7 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
         img, urls,
         (f"Gap Junction {OBLIQUE[0]} (location {loc_id}, section {oz}) and its partner {OBLIQUE[1]}, notes: tilt-series "
          f"recapture too oblique, no obvious density; centred on volume X {cx:.1f} Y {cy:.1f}; sections "
-         f"{OBLIQUE_SECTIONS[0]}-{OBLIQUE_SECTIONS[-1]}, view downsample {CLOSE_DS}; {notes}"),
-        ("Six electron micrographs of the same place on RC1 sections 231 to 236, in two rows of three, yellow ticks "
-         "pointing at the centre. On section 233, labelled annotated, the centre holds a diffuse grey smudge with no "
-         "sharp membrane, no cleft and no vesicles gathered at it; on 234 a fainter smudge. On 231, 232, 235 and 236 "
-         "the same place shows a process full of vesicles, outlined by sharp membranes."))
+         f"{OBLIQUE_SECTIONS[0]}-{OBLIQUE_SECTIONS[-1]}, view downsample {CLOSE_DS}; {notes}"))
 
     # Fold.
     fx, fy, n, med = mosaic_to_volume(FOLD_SECTION, *FOLD_MOSAIC)
@@ -167,16 +159,12 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
         img, urls,
         (f"Fold on section {FOLD_SECTION} at mosaic X {FOLD_MOSAIC[0]:.0f} Y {FOLD_MOSAIC[1]:.0f} (volume X {fx:.1f} "
          f"Y {fy:.1f}, inverse fit from {n} circles, residual median {med:.1f} px); sections "
-         f"{', '.join(map(str, FOLD_SECTIONS))} (no 206 in RC1), view downsample {FOLD_DS}; {notes}"),
-        ("Three electron micrographs of the same place on RC1 sections 204, 205 and 207, side by side, yellow ticks "
-         "pointing at the centre. On 205, labelled fold, a smooth black band under a micrometre wide runs from top "
-         "to bottom straight through several neurites, ignoring their membranes, and the tissue on 205 looks paler. "
-         "On 204 and 207 the same neurites show with no band."))
+         f"{', '.join(map(str, FOLD_SECTIONS))} (no 206 in RC1), view downsample {FOLD_DS}; {notes}"))
 
     script = Path(__file__).resolve()
     helpers = [HERE / "small_structure_figures.py", HERE / "organelle_gallery.py", HERE / "structure_gallery.py"]
     entries: dict[str, dict] = {}
-    for key, (img, used, data, alt) in images.items():
+    for key, (img, used, data) in images.items():
         path = out / f"{key}.jpg"
         save_jpeg(img, path)
         inputs = [{"path": str(p), "sha256": sha256(p)} for p in [script, *helpers]]
@@ -187,7 +175,6 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
             "inputs": inputs,
             "output_sha256": sha256(path),
             "data": f"{DATA}; {data}",
-            "alt": alt,
             "release_tag": RELEASE_TAG,
         }
         print(f"{path} {path.stat().st_size} bytes")

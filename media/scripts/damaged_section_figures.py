@@ -72,7 +72,6 @@ class Damage:
     section: int
     sections: list[int]
     mosaic: tuple[float, float]
-    alt: str
     release_tag: str = RELEASE_TAG
     #: View downsample, and the radius whose circles fit the maps (wider where few cells are traced).
     ds: float = DS
@@ -80,26 +79,10 @@ class Damage:
 
 
 DAMAGES = [
-    Damage("fold", "fold", 253, [252, 253, 254], (76500.0, 40000.0),
-           "Three electron micrographs of the same place on RC1 sections 252, 253 and 254, side by side, yellow ticks "
-           "pointing at the centre. On 253, labelled fold, a black area with straight edges covers the lower left of "
-           "the view, with fainter overlapping layers inside it, and a thin dark crease runs from it to the right "
-           "edge; neurites show in the rest of the view. On 252 and 254 the same place shows neurites and their "
-           "membranes, with no black area."),
-    Damage("tear", "tear", 257, [256, 257, 258], (30000.0, 52500.0),
-           "Three electron micrographs of the same place on RC1 sections 256, 257 and 258, side by side, yellow ticks "
-           "pointing at the centre. On 257, labelled tear, a white band with ragged edges runs from top to bottom "
-           "through the centre: there is no tissue in it. On 256 and 258 the same place shows neurites with no gap."),
-    Damage("dirt", "dirt", 261, [259, 261, 262], (0.0, 0.0),
-           "Three electron micrographs of the same place on RC1 sections 259, 261 and 262, side by side, yellow ticks "
-           "pointing at the centre. On 261, labelled dirt, the tissue is hazy and low in contrast, membranes are "
-           "blurred, and black specks of different sizes lie over it. On 259 and 262 the same neurites show with "
-           "sharp membranes and no specks."),
+    Damage("fold", "fold", 253, [252, 253, 254], (76500.0, 40000.0)),
+    Damage("tear", "tear", 257, [256, 257, 258], (30000.0, 52500.0)),
+    Damage("dirt", "dirt", 261, [259, 261, 262], (0.0, 0.0)),
     Damage("black", "no image", 86, [85, 86, 88], (30400.0, 31488.0),
-           "Three electron micrographs of the same place on RC1 sections 85, 86 and 88, side by side, yellow ticks "
-           "pointing at the centre. On 86, labelled no image, a black square with straight edges, turned at an angle, "
-           "covers the centre of the view; cell bodies with large round nuclei show around it. On 85 and 88 the same "
-           "place shows the cell bodies and the cytoplasm and small processes between them, with no black area.",
            "media-2026-12-07z", ds=16.0, fit_radius=5000.0),
 ]
 #: The dirt view is centred on Gap Junction 92521's location on section 261 (its notes call the section "blown").
@@ -204,7 +187,6 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
             "output_sha256": sha256(path),
             "data": (f"{DATA}; {dmg.label.capitalize()} on section {dmg.section}, {where}; sections "
                      f"{', '.join(map(str, dmg.sections))}, view downsample {dmg.ds};{'; '.join(notes)}"),
-            "alt": dmg.alt,
             "release_tag": dmg.release_tag,
         }
         print(f"{path} {path.stat().st_size} bytes")

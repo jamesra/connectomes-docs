@@ -69,31 +69,14 @@ class Example:
     location_id: int
     #: Mosaic pixels per output pixel: 0.5 shows the tissue at twice full resolution.
     ds: float
-    alt_tissue: str
-    alt_marked: str
 
 
 EXAMPLES: list[Example] = [
-    Example("multivesicular-body", "multivesicular body", 45513, 665349, 0.6,
-            "Electron micrograph, RC1 section 245, in a ganglion cell: a round body about 0.4 micrometres across, "
-            "bounded by a single membrane and filled with small round vesicles, beside a long band of membranes.",
-            "The same view with the annotator's circle for multivesicular body 45513 drawn round the body."),
-    Example("dense-core-vesicle", "Dense Core Vesicle", 164992, 1414692, 0.4,
-            "Electron micrograph, RC1 section 238, in an AII amacrine cell process: one round vesicle about "
-            "130 nanometres across with a very dark core, larger than the clear vesicles near it.",
-            "The same view with the annotator's circle for dense core vesicle 164992 drawn on the dark vesicle."),
-    Example("cilium", "Cilium", 173157, 1465300, 0.5,
-            "Electron micrograph, RC1 section 60, in an amacrine cell: a cilium cut across, a round profile about "
-            "250 nanometres across with a dark rim, sitting in a pale pocket of the cell.",
-            "The same view with the annotator's circle for cilium 173157 drawn round the cross-section."),
-    Example("caveola", "Caveola", 164868, 1414173, 0.35,
-            "Electron micrograph, RC1 section 137, in an AII amacrine cell: a small pale round pit, about "
-            "75 nanometres across, at the cell membrane where two processes meet.",
-            "The same view with the annotator's circle for caveola 164868 drawn on the pit."),
-    Example("coated-pit", "Coated Pits", 174723, 1478336, 0.4,
-            "Electron micrograph, RC1 section 280, at a Muller glial cell: a round pit about 130 nanometres across, "
-            "joined to the membrane above it by a narrow neck, its rim darker than the membranes around it.",
-            "The same view with the annotator's circle for coated pit 174723 drawn round the pit."),
+    Example("multivesicular-body", "multivesicular body", 45513, 665349, 0.6),
+    Example("dense-core-vesicle", "Dense Core Vesicle", 164992, 1414692, 0.4),
+    Example("cilium", "Cilium", 173157, 1465300, 0.5),
+    Example("caveola", "Caveola", 164868, 1414173, 0.35),
+    Example("coated-pit", "Coated Pits", 174723, 1478336, 0.4),
 ]
 
 
@@ -229,7 +212,7 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
                   {"path": str(helper), "sha256": sha256(helper)},
                   {"path": VIKINGXML, "sha256": hashlib.sha256(xml_bytes).hexdigest()}]
         inputs += [{"path": u, "sha256": sha256(work / "tiles" / u.split("//", 1)[1])} for u in urls]
-        for kind, img, alt in (("tissue", tissue, ex.alt_tissue), ("marked", marked, ex.alt_marked)):
+        for kind, img in (("tissue", tissue), ("marked", marked)):
             draw = ImageDraw.Draw(img)
             boxed_text(draw, (16, 14), "Tissue" if kind == "tissue" else "Marked", LABEL_PX)
             scale_bar(draw, ex.ds)
@@ -241,7 +224,6 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
                 "output_sha256": sha256(path),
                 "data": (f"{DATA}; {ex.type_name} {ex.structure_id}, location {ex.location_id}, section {z}, "
                          f"mosaic X {loc['X']:.1f} Y {loc['Y']:.1f}, radius {loc['Radius']:.1f} px, view downsample {ex.ds}"),
-                "alt": alt,
                 "release_tag": RELEASE_TAG,
             }
             print(f"{path} {path.stat().st_size} bytes")

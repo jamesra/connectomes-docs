@@ -60,17 +60,6 @@ CAPTION_TOP = 8
 #: Side of the close-up at the end, in pixels of the downsample-16 image (about 70 µm of RC2 tissue).
 ZOOM_SIZE = 200
 
-ALTS = {
-    "webm": "Movie, about 26 seconds, with captions. Top: two blob-filtered sections overlaid, section 693 in magenta "
-            "and section 694 in green, while 694 turns through every angle in 2 degree steps. Below: a plot of the "
-            "match score for each angle, which stays low except for one sharp peak near 136 degrees. At that angle "
-            "the magenta and green shapes overlap. The movie ends on a checkerboard of the two sections in which "
-            "cell outlines continue across the squares.",
-    "still": "Last frame of the brute-force movie: a checkerboard of sections 693 and 694 after brute force, cell "
-             "outlines continuing across the squares, above the score plot with one sharp peak near 136 degrees.",
-    "vtt": "Captions of the brute-force movie in WebVTT.",
-}
-
 
 def wrap(text: str) -> str:
     """Wrap a caption to the frame width at ``CAPTION_PX``."""
@@ -276,9 +265,7 @@ def main() -> None:
     plt.close(fig)
     ac.copy_to_static(paths, args.static_dir)
     if args.manifest_snippet:
-        alts = {"webm": ALTS["webm"] + " (VP9 WebM)", "mp4": ALTS["webm"] + " (H.264 MP4)",
-                "still": ALTS["still"], "vtt": ALTS["vtt"]}
-        ac.write_manifest_snippet(args.manifest_snippet, paths, SCRIPT_REL, inputs, alts)
+        ac.write_manifest_snippet(args.manifest_snippet, paths, SCRIPT_REL, inputs)
 
 
 if __name__ == "__main__":

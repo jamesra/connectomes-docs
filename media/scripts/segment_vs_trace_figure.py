@@ -40,12 +40,6 @@ SCALE = 0.5
 GAP = 8
 HEAD_PX, ROW_PX = 30, 24
 FONTS = (r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\arialbd.ttf")
-ALT = ("Three RC1 cells in rows: an AII amacrine cell body (section 70), a rod bipolar cell axon terminal (section "
-       "224) and a ganglion cell dendrite (section 267). Left, the outline an annotator traced, filled in the cell's "
-       "colour with Viking's labels. Right, the same view without annotations: a blue brush mark painted inside the "
-       "cell and the red outline SAM2 proposes from it. The cell body and the dendrite outlines follow the traced "
-       "membrane closely; for the rod bipolar terminal the proposal covers the central part but leaves out the branch "
-       "at the top and the end of the arm on the right, which the annotator included.")
 
 
 def font(px: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -104,7 +98,6 @@ def main() -> None:
             "output_sha256": runner.sha256(out),
             "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the "
                     "SAM2 segmentation server); annotators' polygons from RC1",
-            "alt": ALT,
             "release_tag": args.release_tag,
         }
     }

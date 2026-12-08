@@ -279,13 +279,6 @@ def main() -> None:
             too_big.append(fname)
     print(f"{n} frames, {seconds:.1f} s at {FPS} fps, {WIDTH}x{HEIGHT}, cap {kbit} kbit/s")
     if args.manifest_snippet:
-        alt = (f"Movie, {seconds:.0f} seconds, with captions: AII amacrine cell 410 in RC1 in four chapters. Volume: "
-               "a whole section, then a zoom onto the cell body. Annotation: its traced outline through sections, then "
-               "its dendrites beside partner cells. Segmentation: one click and the outline SAM2 proposes. Analysis: "
-               "its partners grouped by cell class with synapse and gap junction counts.")
-        alts = {"webm": alt + " (VP9 WebM)", "mp4": alt + " (H.264 MP4)",
-                "still": "The cell body of AII amacrine cell 410 filled with its traced outline, labelled C 410.",
-                "vtt": "Captions of the intro movie in WebVTT."}
         here = Path(__file__).resolve().parent
         sources = [here / "viking_clips" / "clips" / f"{c}.yaml" for c in ("intro-volume", "intro-annotation",
                                                                            "intro-segment")]
@@ -303,7 +296,6 @@ def main() -> None:
             "output_sha256": sha256(args.out / fname),
             "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the "
                     "SAM2 segmentation server); cell 410's links from RC1's public OData",
-            "alt": alts[kind],
             "release_tag": None,
         } for kind, fname in names.items()}
         args.manifest_snippet.write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")

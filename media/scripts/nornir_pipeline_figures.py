@@ -68,11 +68,10 @@ class Panel:
 
 @dataclass
 class Figure:
-    """A finished figure: its panels, the files it was made from, and alt text for the page."""
+    """A finished figure: its panels, and the files it was made from."""
 
     name: str
     panels: list[Panel]
-    alt: str
     inputs: list[Path] = field(default_factory=list)
 
 
@@ -299,9 +298,6 @@ def fig_import(d: Data) -> Figure:
     return Figure(
         "01-import",
         [Panel("One captured tile", raw_small), Panel("Four tiles at stage positions", img)],
-        "Left: one raw SerialEM tile of section 690, a gray field of cell membranes and organelles. Right: the "
-        "four tiles of the section placed at the stage coordinates SerialEM recorded, outlined in yellow; the "
-        "strips where they overlap are blurred and doubled because the stage positions are not exact.",
         [raw_tile, stage, *sorted(tiles.glob("*.png"))],
     )
 
@@ -322,9 +318,6 @@ def fig_translate_refine(d: Data) -> Figure:
     return Figure(
         "02-translate-refine",
         panels,
-        "The overlap of two neighbouring tiles of section 690, one drawn in magenta and one in green, at three "
-        "stages. Placed by the stage, membranes appear twice, once in each colour. After Translate most of the "
-        "overlap is gray because the tiles agree. After grid refinement the remaining coloured fringes are gone.",
         [*files, *sorted(tiles.glob("*.png"))],
     )
 
@@ -340,9 +333,6 @@ def fig_assemble(d: Data) -> Figure:
     return Figure(
         "03-assemble",
         [Panel("Tiles at stage positions", to_pil(before)), Panel("Assembled mosaic", to_pil(after))],
-        "Section 690 at one sixteenth of full resolution. Left: the four tiles averaged where the stage put "
-        "them, with blurred cross-shaped seams where they overlap. Right: the assembled mosaic Nornir wrote, "
-        "one continuous image with no visible seams.",
         [stage, *sorted(tiles.glob("*.png")), assembled_path],
     )
 
@@ -354,9 +344,6 @@ def fig_blob(d: Data) -> Figure:
     return Figure(
         "04-blob",
         [Panel("Mosaic", to_pil(load_gray(leveled))), Panel("Blob filter", to_pil(load_gray(blob)))],
-        "Section 690 at one sixteenth of full resolution. Left: the assembled mosaic, where fine membranes "
-        "are already hard to see. Right: the blob-filtered image, dark rounded outlines on white that mark "
-        "where the texture changes; these large shapes stay visible when the image is shrunk further.",
         [leveled, blob],
     )
 
@@ -409,10 +396,6 @@ def fig_brute(d: Data, control: str = "0693", mapped: str = "0694") -> Figure:
         "05-brute",
         [Panel("Before", to_pil(checker_crop(c, before, center))),
          Panel("After brute force", to_pil(checker_crop(c, after, center)))],
-        f"A checkerboard of sections {int(control)} and {int(mapped)}: the squares alternate between the two "
-        "sections. Before: every square shows unrelated tissue and membranes break at each square border. After "
-        "brute-force registration, cell outlines continue from one square into the next, with small breaks where "
-        "the sections are distorted differently.",
         [cpath, mpath, stos],
     )
 
@@ -430,9 +413,6 @@ def fig_grid_refine(d: Data, control: str = "0693", mapped: str = "0694") -> Fig
         "06-grid-refine",
         [Panel("Brute force", to_pil(checker_crop(c, after_brute, center))),
          Panel("Grid refine", to_pil(checker_crop(c, after_grid, center)))],
-        f"The same checkerboard of sections {int(control)} and {int(mapped)} after brute force and after grid "
-        "refinement. Grid refinement moves each part of the image separately, so membranes that were offset at "
-        "square borders after brute force line up.",
         [cpath, mpath, brute, grid],
     )
 
@@ -449,14 +429,8 @@ def fig_slice_to_volume(d: Data, far: str = "0690", center: str = "0693") -> Fig
         "07-slice-to-volume",
         [Panel("Mosaics as built", to_pil(checker_crop(c, f, (c.shape[0] / 2, c.shape[1] / 2)))),
          Panel("In the volume", to_pil(checker_crop(cv, fv, (ys.mean(), xs.mean()))))],
-        f"A checkerboard of centre section {int(center)} and section {int(far)}, which reaches the centre "
-        "through section 691. Left: the two mosaics as built; the squares show unrelated tissue. Right: both "
-        "sections drawn in volume space with their slice-to-volume transforms; cell outlines continue across "
-        "the square borders.",
         [far_m, cen_m, far_v, cen_v],
     )
-
-
 
 
 def build_figures(d: Data) -> list[Figure]:
@@ -515,7 +489,6 @@ def write_outputs(figures: list[Figure], out_dir: Path, static_dir: Path | None,
             "inputs": [{"path": str(p), "sha256": sha256(p)} for p in fig.inputs],
             "output_sha256": sha256(path),
             "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
-            "alt": fig.alt,
             "release_tag": None,
         }
     if manifest is not None:

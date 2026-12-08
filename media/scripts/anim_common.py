@@ -189,9 +189,11 @@ def copy_to_static(paths: dict[str, Path], static_dir: Path) -> None:
         shutil.copy2(p, static_dir / p.name)
 
 
-def write_manifest_snippet(snippet: Path, paths: dict[str, Path], script_rel: str, inputs: list[Path],
-                           alts: dict[str, str]) -> None:
-    """Write manifest entries (same schema as ``media/manifest.json``) for the four outputs of one movie."""
+def write_manifest_snippet(snippet: Path, paths: dict[str, Path], script_rel: str, inputs: list[Path]) -> None:
+    """Write manifest entries (same schema as ``media/manifest.json``) for the four outputs of one movie.
+
+    The manifest has no alt text: it lives on the page that shows the movie.
+    """
     entries = {}
     hashed = [{"path": str(p), "sha256": sha256(p)} for p in inputs]
     for kind, p in paths.items():
@@ -200,7 +202,6 @@ def write_manifest_snippet(snippet: Path, paths: dict[str, Path], script_rel: st
             "inputs": hashed,
             "output_sha256": sha256(p),
             "data": DATA,
-            "alt": alts[kind],
             "release_tag": RELEASE_TAG,
         }
     snippet.parent.mkdir(parents=True, exist_ok=True)

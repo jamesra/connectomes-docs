@@ -251,19 +251,7 @@ def fig_prune(tutorial: Path) -> Made:
 
     n_tiles = len(rows)
     sec_list = " and ".join(str(d["section"]) for d in sections)
-    if pruned:
-        verdict = f"{pruned} of the {n_tiles} tiles fall below the cutoff and were removed."
-    else:
-        verdict = (f"No tile falls below the cutoff, so all {n_tiles} stay in the mosaic; a tile of bare resin or a "
-                   "fold would fall in the hatched area.")
-    alt = (f"Top, a horizontal bar chart of the prune score of each of the {n_tiles} tiles of RC2 sections "
-           f"{sec_list}, lowest at the top, from {rows[0][0]:.0f} to {rows[-1][0]:.0f}, with a dashed line at the "
-           f"cutoff {cutoff:g} and the area below it hatched and marked removed. {verdict} Below, two tiles side by "
-           f"side: A, the lowest-scoring tile ({low[1]['section']} tile {Path(low[2]).stem}), and B, a typical "
-           f"tile ({typical[1]['section']} tile {Path(typical[2]).stem}); both show cell membranes and organelles "
-           "across the whole tile. On each, a dashed rectangle outlines the faded centre; the score is measured "
-           "only in the border band outside it, where the tile overlaps its neighbours.")
-    made = Made("nornir-pipeline/prune", _to_image(fig), alt, inputs,
+    made = Made("nornir-pipeline/prune", _to_image(fig), inputs,
                 f"Nornir test data RC2_4Square sections {sec_list} (tutorial build, crushed import)")
     made.summary = dict(cutoff=cutoff, pruned=pruned, n=n_tiles, units=sections[0]["units"],  # type: ignore[attr-defined]
                         level=sections[0]["level"], low=rows[0][0], high=rows[-1][0])
@@ -415,15 +403,7 @@ def fig_pyramid(tutorial: Path) -> Made:
         um = VIEW_PX[0] * d * nm_per_px / 1000
         axs.text(0, -12, f"View: {um:.0f} µm wide", fontsize=TEXT_PT, va="bottom")
 
-    parts = "; ".join(f"downsample {s['downsample']}: a {s['grid'][0]} by {s['grid'][1]} grid with {s['on_disk']} "
-                      f"tiles on disk, {s['loaded']} loaded" for s in summary)
-    alt = (f"Three rows, top to bottom, of RC2 section {int(PYRAMID_SECTION)} at downsample "
-           + ", ".join(str(d) for d in PYRAMID_LEVELS)
-           + ". In each row, left, the whole section with that level's 512-pixel tile grid in white, a dashed "
-             "rectangle for the part a 1280 by 800 pixel view covers at that zoom, and the tiles under it shaded; "
-             "right, the view drawn from only those tiles. Zoomed out, one coarse tile shows the whole section; "
-             "zoomed in, a few full-resolution tiles show membranes and vesicles. " + parts + ".")
-    made = Made("nornir-volume/tile-pyramid", _to_image(fig), alt, inputs,
+    made = Made("nornir-volume/tile-pyramid", _to_image(fig), inputs,
                 f"Nornir test data RC2_4Square section {int(PYRAMID_SECTION)} (tutorial build, AssembleTiles "
                 "tileset)")
     made.summary = summary  # type: ignore[attr-defined]
@@ -467,7 +447,6 @@ def main() -> None:
             "inputs": [{"path": str(i), "sha256": sha256(i)} for i in fig.inputs],
             "output_sha256": sha256(path),
             "data": fig.data,
-            "alt": fig.alt,
             "release_tag": args.release_tag,
         }
     if args.manifest_snippet is not None:

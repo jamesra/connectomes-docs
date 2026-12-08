@@ -103,11 +103,10 @@ def _to_image(fig: plt.Figure) -> Image.Image:
 
 @dataclass
 class Made:
-    """A finished figure image, the files it was made from, and alt text for the page."""
+    """A finished figure image, and the files it was made from."""
 
     name: str
     image: Image.Image
-    alt: str
     inputs: list[Path]
     data: str
 
@@ -147,7 +146,6 @@ def fig_contrast(tutorial: Path) -> Made:
     leveled = _filter_node(channel / "VolumeData.xml", "Leveled")
     step = int(q.get("CrushStep"))
     sigma = float(q.get("CrushSigma"))
-    k = float(q.get("CrushK"))
     dmin, dmax = float(q.get("CrushDisplayMin")), float(q.get("CrushDisplayMax"))
     # The Leveled filter records the same window as its contrast cutoffs.
     assert (float(leveled.get("MinIntensityCutoff")), float(leveled.get("MaxIntensityCutoff"))) == (dmin, dmax)
@@ -249,16 +247,8 @@ def fig_contrast(tutorial: Path) -> Made:
     ax.legend(loc="upper left", frameon=False, fontsize=TEXT_PT - 1, ncol=3, borderaxespad=0.1, columnspacing=0.8,
               handlelength=1.4)
 
-    alt = (f"Four panels, top to bottom, from RC2 section {int(CONTRAST_SECTION)}. 1: a bar chart of how many pixels "
-           f"of the section have each stored code, with dashed lines at the display range Nornir chose (min "
-           f"{dmin:g} becomes black, max {dmax:g} white); the few codes outside it are hatched gray. 2 and 3: the "
-           "same strip of one tile, from the raw camera counts and from the stored codes, both mapped over that "
-           "range; they look the same. 4: the intensity down a short line across a pair of membranes: the raw "
-           "counts "
-           f"wander by about the noise bar, and the stored code follows them in steps of {step} counts "
-           f"({k:g} times the noise).")
     inputs = [quantized_xml, channel / "VolumeData.xml", raw_path, code_path]
-    return Made("contrast", _to_image(fig), alt, inputs,
+    return Made("contrast", _to_image(fig), inputs,
                 f"Nornir test data RC2_4Square section {int(CONTRAST_SECTION)} (tutorial build, crushed import)")
 
 
@@ -356,16 +346,7 @@ def fig_chain(build: Path) -> Made:
                  fontsize=TITLE_PT, weight="bold", va="top")
         inputs += [cpath, mpath, grid]
 
-    alt = ("A column of section numbers from top to bottom, "
-           + ", ".join(str(n) + (" (missing, dashed)" if n not in present else " (center, bold)" if n == centre
-                                 else "") for n in numbers)
-           + ". Curved arrows point from each section to the section it is registered to; every arrow leads "
-             "toward the center section, and the arrow from "
-           + (f"{span[0]} skips over the missing section to {span[1]}" if span else "each section goes to its neighbour")
-           + "."
-           + (f" Below, a checkerboard of sections {span[0]} and {span[1]} after grid refinement: cell outlines "
-              "continue across the square borders." if span else ""))
-    return Made("registration-chain", _to_image(fig), alt, inputs,
+    return Made("registration-chain", _to_image(fig), inputs,
                 "Nornir test data RC2_4Square (TestIDocBuild output)")
 
 
@@ -403,7 +384,6 @@ def main() -> None:
             "inputs": [{"path": str(i), "sha256": sha256(i)} for i in fig.inputs],
             "output_sha256": sha256(path),
             "data": fig.data,
-            "alt": fig.alt,
             "release_tag": args.release_tag,
         }
     if args.manifest_snippet is not None:

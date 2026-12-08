@@ -236,25 +236,12 @@ def write_vtt(path: Path) -> None:
     path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
-ALT = {
-    "webm": "Movie, 31 seconds, with captions: one section of tissue through eight stages of the Nornir TEM pipeline. "
-            "Each stage fades from the image before to the image after, with a caption saying what changed.",
-}
-
-
 def manifest_entries(figures: list[Figure], out_dir: Path, names: dict[str, str]) -> dict[str, dict]:
     """Manifest entries (same shape as the figure script's) for each output file."""
     inputs: dict[str, str] = {}
     for fig in figures:
         for p in fig.inputs:
             inputs[str(p)] = sha256(p)
-    alts = {
-        "webm": ALT["webm"] + " (VP9 WebM)",
-        "mp4": ALT["webm"] + " (H.264 MP4)",
-        "still": "Last frame of the movie: a checkerboard of two sections placed in one volume, cell outlines "
-                 "continuing across the squares, captioned 'Every section joins one volume'.",
-        "vtt": "Captions of the movie, one line per stage, in WebVTT.",
-    }
     entries: dict[str, dict] = {}
     for kind, fname in names.items():
         entries[f"nornir-pipeline/{fname}"] = {
@@ -262,7 +249,6 @@ def manifest_entries(figures: list[Figure], out_dir: Path, names: dict[str, str]
             "inputs": [{"path": p, "sha256": h} for p, h in inputs.items()],
             "output_sha256": sha256(out_dir / fname),
             "data": DATA,
-            "alt": alts[kind],
             "release_tag": None,
         }
     return entries

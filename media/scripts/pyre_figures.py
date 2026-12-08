@@ -330,24 +330,6 @@ def save_still(img: Image.Image, path: Path) -> Path:
     return path
 
 
-ALTS = {
-    "01-wrong-pair.jpg": "Pyre's Composite window showing sections 695 (magenta) and 694 (green) overlaid. The magenta "
-                         "section is rotated and shifted against the green one, so every membrane appears twice, once "
-                         "in each colour; yellow circles mark the grid of control points.",
-    "02-move-points.jpg": "Pyre's Composite window zoomed in on one grid cell after the rough pose is right. One "
-                          "control point is selected and has been moved into place; around the three corners not yet "
-                          "moved, membranes still appear twice, in magenta and green, offset from each other.",
-    "03-registered.jpg": "The same zoomed view after the four control points are back in place. The overlay is mostly "
-                         "gray and each membrane appears once, running continuously from section 695 into 694.",
-    "correction.mp4": "Clip of Pyre's Composite window: a wrongly registered pair is rotated and shifted into rough "
-                      "register, the view zooms in on a grid cell where membranes still appear twice, and four "
-                      "control points are moved one at a time until each membrane appears once.",
-    "correction-poster.jpg": "Last frame of the clip: the zoomed Composite view after correction, membranes appearing "
-                             "once, with the caption 'Registered'.",
-    "correction.vtt": "Captions for the Pyre correction clip.",
-}
-
-
 def render(scene: PyreScene, out_dir: Path) -> list[Path]:
     """Draw the stills and the clip; return the output paths."""
     good = scene.good
@@ -455,7 +437,7 @@ def main() -> None:
         failed |= size > limit
         shutil.copy2(out, args.static_dir / out.name)
         entries[f"{GROUP}/{out.name}"] = {"script": SCRIPT_REL, "inputs": hashed, "output_sha256": sha256(out),
-                                          "data": data, "alt": ALTS[out.name], "release_tag": RELEASE_TAG}
+                                          "data": data, "release_tag": RELEASE_TAG}
     if args.manifest_snippet is not None:
         args.manifest_snippet.parent.mkdir(parents=True, exist_ok=True)
         args.manifest_snippet.write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")

@@ -97,7 +97,6 @@ def main() -> None:
     p.add_argument("--poster-frame", type=int, default=0, help="1-based frame for the still (default: the last)")
     p.add_argument("--viking", type=Path, required=True, help="the Viking.exe both halves were recorded with")
     p.add_argument("--release-tag", default=None)
-    p.add_argument("--alt", required=True, help="description of the movie for the manifest")
     p.add_argument("--manifest-snippet", type=Path, default=None)
     args = p.parse_args()
 
@@ -118,18 +117,15 @@ def main() -> None:
     viking = {"path": str(args.viking), "version": runner.version_text(numbers), "commit": product.partition("+")[2][:8]}
     yamls = [CLIPS_DIR / f"{d.name}.yaml" for d in (args.left, args.right)]
     inputs = [{"path": str(y), "sha256": runner.sha256(y)} for y in yamls] + [viking]
-    kinds = {"webm": " (VP9 WebM)", "mp4": " (H.264 MP4)", "still": " Still from the movie.",
-             "vtt": " Captions in WebVTT."}
     entries = {
         f"viking-clips/{path.name}": {
             "script": SCRIPT_REL,
             "inputs": inputs,
             "output_sha256": runner.sha256(path),
             "data": runner.DATA,
-            "alt": ("Movie with captions: " + args.alt + kinds[kind]) if kind in ("webm", "mp4") else args.alt + kinds[kind],
             "release_tag": args.release_tag,
         }
-        for kind, path in paths.items()
+        for path in paths.values()
     }
     text = json.dumps(entries, indent=2)
     if args.manifest_snippet:

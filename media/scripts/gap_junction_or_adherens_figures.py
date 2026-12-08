@@ -50,19 +50,10 @@ PANEL = 400
 GAP = 8
 DS = 1.0
 
-#: key, structure, its partner, the location whose volume position centres the view, sections, panel label, alt text.
+#: key, structure, its partner, the location whose volume position centres the view, sections, panel label.
 EXAMPLES = [
-    ("oblique-gap-junction", 53818, 53826, 732155, [246, 247, 248, 249, 250, 251], "G",
-     "Six electron micrographs of the same place on RC1 sections 246 to 251, in two rows of three, yellow ticks "
-     "pointing at the centre. Two vesicle-filled processes meet along a membrane that runs from left to right. On "
-     "247, 248 and 249, labelled G, a stretch of that membrane at the centre is dark and thickened, without a "
-     "visible gap between the two cells; on 250 and 251 the membrane and its dark stretch lie above the centre, "
-     "broader and fuzzier; on 246 the membrane is thin."),
-    ("oblique-adherens", 66308, 66309, 846776, [236, 237, 238, 239, 240, 241], "A",
-     "Six electron micrographs of the same place on RC1 sections 236 to 241, in two rows of three, yellow ticks "
-     "pointing at the centre. On 238, 239 and 240, labelled A, a fuzzy dark patch sits on the membrane where two "
-     "processes meet, with no sharp edges and no visible gap between the cells; on 236, 237 and 241 the membranes "
-     "at the centre are thin."),
+    ("oblique-gap-junction", 53818, 53826, 732155, [246, 247, 248, 249, 250, 251], "G"),
+    ("oblique-adherens", 66308, 66309, 846776, [236, 237, 238, 239, 240, 241], "A"),
 ]
 
 
@@ -83,7 +74,7 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
     helpers = [HERE / "small_structure_figures.py", HERE / "organelle_gallery.py", HERE / "structure_gallery.py"]
     entries: dict[str, dict] = {}
 
-    for key, sid, partner, loc_id, zs, label, alt in EXAMPLES:
+    for key, sid, partner, loc_id, zs, label in EXAMPLES:
         rec = get(f"Structures({sid})?$select=TypeID,ParentID,Notes")
         if "confirmed" not in (rec.get("Notes") or ""):
             raise SystemExit(f"structure {sid}'s notes no longer say 'confirmed': {rec.get('Notes')!r}")
@@ -121,7 +112,6 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
                      f"annotated on sections {', '.join(map(str, marked))}, notes say the identification was confirmed by a recapture tilt series; centred "
                      f"on location {loc_id} (volume X {cx:.1f} Y {cy:.1f}); sections {zs[0]}-{zs[-1]}, view "
                      f"downsample {DS}; {'; '.join(notes)}"),
-            "alt": alt,
             "release_tag": RELEASE_TAG,
         }
         print(f"{path} {path.stat().st_size} bytes")

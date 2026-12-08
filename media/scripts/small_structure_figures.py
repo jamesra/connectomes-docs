@@ -245,10 +245,7 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
     d.rectangle((c - half, c - half, c + half, c + half), outline=MARK_RGB, width=3)
     boxed_text(d, (16, 14), "Zoomed out", LABEL_PX)
     scale_bar(d, ZOOM_OUT_DS, 1000)
-    images["zoom-out"] = (zoom_out, urls, f"section {OWN_SECTION}, view downsample {ZOOM_OUT_DS}",
-                          ("Electron micrograph, RC1 section 238, zoomed out: neurites and their membranes over about "
-                          "6 micrometres; a small yellow square in the middle marks the area of the zoomed-in view; "
-                          "inside it the vesicle is only a dark dot."))
+    images["zoom-out"] = (zoom_out, urls, f"section {OWN_SECTION}, view downsample {ZOOM_OUT_DS}")
 
     urls = []
     lv = level_for(volume, host, OWN_SECTION, ZOOM_IN_DS)
@@ -257,9 +254,7 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
     d = ImageDraw.Draw(zoom_in)
     boxed_text(d, (16, 14), "Zoomed in", LABEL_PX)
     scale_bar(d, ZOOM_IN_DS)
-    images["zoom-in"] = (zoom_in, urls, f"section {OWN_SECTION}, view downsample {ZOOM_IN_DS}",
-                         ("The same place zoomed in about ten times: a round vesicle about 130 nanometres across with "
-                         "a dark core sits in the middle, larger than the pale vesicles near it."))
+    images["zoom-in"] = (zoom_in, urls, f"section {OWN_SECTION}, view downsample {ZOOM_IN_DS}")
 
     # Contrast pair.
     default = base.copy()
@@ -267,18 +262,14 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
     boxed_text(d, (16, 14), "Default contrast", LABEL_PX)
     scale_bar(d, ZOOM_IN_DS)
     images["contrast-default"] = (default, list(urls), (f"section {OWN_SECTION}, view downsample {ZOOM_IN_DS}, "
-                                  "Viking's Auto window and gamma"),
-                                  ("Zoomed-in electron micrograph at Viking's default contrast: the dense-core vesicle "
-                                  "in the middle and the membranes around it."))
+                                  "Viking's Auto window and gamma"))
     urls = []
     brighter = render(lv, fits[OWN_SECTION], cx, cy, ZOOM_IN_DS, SIZE, BRIGHTER, tiles, urls)
     d = ImageDraw.Draw(brighter)
     boxed_text(d, (16, 14), "Ctrl+Shift+Plus twice", LABEL_PX)
     scale_bar(d, ZOOM_IN_DS)
     images["contrast-brighter"] = (brighter, urls, (f"section {OWN_SECTION}, view downsample {ZOOM_IN_DS}, "
-                                   f"window narrowed by {BRIGHTER:.3f} (two presses of Ctrl+Shift+Plus)"),
-                                   ("The same view two steps brighter: the cytoplasm turns paler, so the membranes and "
-                                   "the vesicle's grey rim stand out more; the black core looks the same."))
+                                   f"window narrowed by {BRIGHTER:.3f} (two presses of Ctrl+Shift+Plus)"))
 
     # Adjacent sections, three by two.
     urls = []
@@ -292,16 +283,12 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
         if i == 0:
             small_bar(d, PANEL, ADJACENT_DS, 100)
         grid.paste(panel, ((i % 3) * (PANEL + 8), (i // 3) * (PANEL + 8)))
-    images["adjacent-sections"] = (grid, urls, f"sections {ADJACENT[0]}-{ADJACENT[-1]}, view downsample {ADJACENT_DS}",
-                                   ("Six electron micrographs of the same place on RC1 sections 236 to 241, in two rows "
-                                   "of three, yellow ticks pointing at the centre. The dark-cored vesicle shows at the "
-                                   "centre on sections 238, 239 and 240, labelled circled; on 236, 237 and 241 the "
-                                   "centre holds membranes and cytoplasm but no dark-cored vesicle."))
+    images["adjacent-sections"] = (grid, urls, f"sections {ADJACENT[0]}-{ADJACENT[-1]}, view downsample {ADJACENT_DS}")
 
     script = Path(__file__).resolve()
     helpers = [HERE / "organelle_gallery.py", HERE / "structure_gallery.py"]
     entries: dict[str, dict] = {}
-    for key, (img, used, where, alt) in images.items():
+    for key, (img, used, where) in images.items():
         path = out / f"{key}.jpg"
         save_jpeg(img, path)
         zs = ADJACENT if key == "adjacent-sections" else [OWN_SECTION]
@@ -314,7 +301,6 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
             "output_sha256": sha256(path),
             "data": (f"{DATA}; Dense Core Vesicle {STRUCTURE_ID} (circled on sections {', '.join(map(str, marked))}), "
                      f"centred on volume X {cx:.1f} Y {cy:.1f} (location {CENTRE_LOCATION}); {where}; {fit_note(zs)}"),
-            "alt": alt,
             "release_tag": RELEASE_TAG,
         }
         print(f"{path} {path.stat().st_size} bytes")

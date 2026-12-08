@@ -57,13 +57,6 @@ CLOSE_DS = 6.0
 #: Circles within this many volume pixels fit each view's map (the wide views need a wide fit).
 WIDE_FIT = 8000.0
 CLOSE_FIT = 4000.0
-ALT = ("Four electron micrographs of the same place in RC1, two by two. Top left, section 103, about 28 micrometres "
-       "across: cell bodies and neurites, no straight line. Top right, section 104 at the same place: a pale, straight "
-       "band runs from top to bottom through the centre, across cell bodies and neurites alike, with a ragged white "
-       "split along part of it; a yellow box marks the close view. Bottom left, section 105 at the same place: no pale "
-       "band; a thin dark straight line runs from the top edge to the right edge. Bottom right, section 104 zoomed in on the box, about "
-       "5 micrometres across: inside the band the tissue is pale and flat, membranes fade, and white gaps open along "
-       "it.")
 
 
 def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
@@ -111,7 +104,6 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
         "inputs": inputs,
         "output_sha256": sha256(path),
         "data": f"{DATA}; {'; '.join(notes)}",
-        "alt": ALT,
         "release_tag": RELEASE_TAG,
     }
     print(f"{path} {path.stat().st_size} bytes")

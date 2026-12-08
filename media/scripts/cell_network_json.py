@@ -13,8 +13,9 @@ Reads RC1's public, read-only OData service (no account):
 Partners are grouped by class label as in the intro movie (``intro_analysis_animation.partner_group``; a doubtful
 label such as ``GAC Aii?`` joins no class group: it is under "Other or no class" with the unlabelled partners). Contacts
 that are not synapses or gap junctions (adherens, touch, unknown) are left out of the explorer and the still, but
-counted in ``other_contacts``. The JSON's ``alt`` is the still's alt text and summary, built from the data
-(``alt_text``); copy it into the still's manifest entry. The page's own alt text carries no counts.
+counted in ``other_contacts``. The JSON's ``alt`` is a text summary built from the data (``alt_text``, every count
+computed); the script prints it so you can paste it into the page as the still's text version. The manifest keeps no
+alt text: the page is its one source. The page's own alt text carries no counts.
 
 Usage::
 
@@ -308,7 +309,7 @@ def main() -> None:
     for name, g in summary(data).items():
         print(f"{name}: {g['cells']} cells, {g['links']}")
     print(f"{len(data['partners'])} partners, {sum(sum(q['contacts'].values()) for q in data['partners'])} links")
-    print(f"alt: {data['alt']}")
+    print(f"Text summary (for the page, not the manifest): {data['alt']}")
     for f in (args.json, args.png):
         print(f"Wrote {f} ({f.stat().st_size} bytes, sha256 {hashlib.sha256(f.read_bytes()).hexdigest()})")
 

@@ -46,31 +46,6 @@ CROPS: dict[str, tuple[int, int, int, int]] = {
     "mosaic-report/mosaic-report-drift.png": (780, 0, 1650, 630),
     "mosaic-report/mosaic-report-prune.png": (1650, 0, 2300, 360),
 }
-#: Figure names under source/_static/figures, alt text for each.
-FIGURES: dict[str, str] = {
-    "mosaic-report/mosaic-report-row.png":
-        "One row of a Nornir mosaic report, for section 696. From left: the assembled section image with an "
-        "Optimized (Quantized) and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with "
-        "the microscope settings below it; a plot of stage drift against dwell time and a grid of capture "
-        "positions, with capture times and drift figures below; links to the manual offsets, translate settings "
-        "and translate report; a histogram of tile prune scores with the threshold 400 marked. A grey notes bar "
-        "runs along the bottom.",
-    "mosaic-report/mosaic-report-image-defocus.png":
-        "Left part of a mosaic report row for section 696: the assembled section image, grey tissue full of cell "
-        "profiles, with a thin dark strip along the bottom-left edge where no tile covers; below it the labels "
-        "Optimized (Quantized), Unlocked, 15 - 35 and Gamma 1. To the right a 3D surface titled Defocus deviation from planar "
-        "fit, mostly flat with a few spikes, and the settings Exposure Time 0.5 sec, Magnification 5000 X, Pixel "
-        "Spacing 21.76, Spot Size 2, Target Defocus -0.5.",
-    "mosaic-report/mosaic-report-drift.png":
-        "Middle part of a mosaic report row for section 696: a line plot titled Stage settle time, max drift 5.42, "
-        "drift in nm per second against dwell time in seconds, one line per tile, falling to about 2 to 4 nm per "
-        "second; a grid of grey squares, one per capture position, in a circle; below, tables of capture timing "
-        "(813 tiles, total time 5:17:14) and tile drift (average 2.22, min 0.8, max 5.42 nm per second).",
-    "mosaic-report/mosaic-report-prune.png":
-        "Right part of a mosaic report row for section 696: links Manual Offsets, Translate Mosaic Settings and "
-        "Translate Report, and a histogram titled Threshold 400.0 of tile prune scores (counts against intensity "
-        "400 to 700), with a green line at 400 and every bar to the right of it, near 650 and 700.",
-}
 
 
 def sha256(path: Path) -> str:
@@ -126,7 +101,7 @@ def main() -> None:
             out = args.out_dir / Path(name).name
             shot.crop(box).convert("RGB").save(out, optimize=True)
             entries[name] = {"script": SCRIPT_REL, "inputs": inputs, "output_sha256": sha256(out), "data": DATA,
-                             "alt": FIGURES[name], "release_tag": args.release_tag}
+                             "release_tag": args.release_tag}
             print(f"{out}  {out.stat().st_size} bytes")
     if args.manifest_snippet is not None:
         args.manifest_snippet.write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")

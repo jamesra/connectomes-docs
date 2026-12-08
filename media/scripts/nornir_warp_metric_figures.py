@@ -50,12 +50,6 @@ NAME = "warp-metrics/warp-grid32-grid16.png"
 GROUPS: list[tuple[str, int]] = [("Grid32", 32), ("Grid16", 16)]
 #: Downsample of the background image of section 696.
 IMAGE_DOWNSAMPLE = 16
-ALT = ("Two panels of the same image of section 696, a gray field of cell membranes and organelles, with a "
-       "colour wash over it and the control points of the section-pair transform as small white dots. Left, "
-       "labelled Grid32: a three by three grid of points and a uniformly dark purple wash, near zero degrees "
-       "everywhere. Right, labelled Grid16: a four by four grid of points and a green wash over most of "
-       "the section, brightest yellow-green left of centre in the lower half, at about 1.6 degrees, and bluer at "
-       "the upper left edge and the right-hand corners. One colour bar for both panels runs from 0 to 2 degrees.")
 
 
 def sha256(path: Path) -> str:
@@ -121,7 +115,7 @@ def main() -> None:
     inputs = draw(args.volume, out)
     print(f"{out}  {out.stat().st_size} bytes")
     entry = {NAME: {"script": SCRIPT_REL, "inputs": [{"path": str(p), "sha256": sha256(p)} for p in inputs],
-                    "output_sha256": sha256(out), "data": DATA, "alt": ALT, "release_tag": args.release_tag}}
+                    "output_sha256": sha256(out), "data": DATA, "release_tag": args.release_tag}}
     if args.manifest_snippet is not None:
         args.manifest_snippet.write_text(json.dumps(entry, indent=2) + "\n", encoding="utf-8")
 

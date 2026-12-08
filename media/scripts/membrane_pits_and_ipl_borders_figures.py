@@ -62,13 +62,6 @@ PITS = [
     (174281, 247, 5048, 1477334, "Cav"),
     (174301, 262, 5048, 1477413, "CP"),
 ]
-PITS_ALT = (
-    "Three electron micrographs from RC1 at the same scale, yellow ticks pointing at the centre of each. Left, "
-    "labelled Endo: on an AII amacrine cell, the cell membrane dips into the cell as a small omega-shaped pit about "
-    "the size of a synaptic vesicle. Middle, labelled Cav: on a Muller cell, a pale round pit about a tenth of a "
-    "micrometre across, with a thin smooth rim, beside the cell membrane. Right, labelled CP: on the same Muller "
-    "cell, a slightly larger round pit hanging from the membrane on a short neck, its rim thick and dark."
-)
 
 BORDER_PANEL = 600
 BORDER_DS = 160.0
@@ -79,14 +72,6 @@ BORDERS = [
     (224, "INL-IPL Boundary", 110),
     (235, "IPL-GCL Boundary", 339),
 ]
-BORDERS_ALT = (
-    "Two low-magnification electron micrographs of whole RC1 sections, each about 200 micrometres across, with small "
-    "yellow rings. Left, section 110: a band of fine-textured neuropil, the inner plexiform layer, runs across the "
-    "middle, with rows of large round cell bodies of the inner nuclear layer above and below; the rings, INL-IPL "
-    "Boundary markers, sit along both edges of the band, near where the cell bodies begin. Right, section 339: mostly "
-    "smooth tissue with scattered large cell bodies, the ganglion cell layer, with patches of neuropil at the top "
-    "right and bottom; the rings, IPL-GCL Boundary markers, sit along the edges of those patches."
-)
 
 
 def get(path: str) -> dict:
@@ -212,8 +197,8 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
     script = Path(__file__).resolve()
     helpers = [HERE / "small_structure_figures.py", HERE / "organelle_gallery.py", HERE / "structure_gallery.py"]
     entries: dict[str, dict] = {}
-    for key, maker, alt in (("membrane-pits", pits_figure, PITS_ALT),
-                            ("ipl-border-markers", borders_figure, BORDERS_ALT)):
+    for key, maker in (("membrane-pits", pits_figure),
+                       ("ipl-border-markers", borders_figure)):
         urls: list[str] = []
         image, data = maker(volume, host, tiles, urls)
         path = out / f"{key}.jpg"
@@ -228,7 +213,6 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
             "inputs": inputs,
             "output_sha256": sha256(path),
             "data": f"{DATA}; {data}",
-            "alt": alt,
             "release_tag": RELEASE_TAG,
         }
         print(f"{path} {path.stat().st_size} bytes")

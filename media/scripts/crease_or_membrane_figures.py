@@ -53,13 +53,6 @@ FOLD_MOSAIC = (76500.0, 40000.0)
 #: Offsets from the fold's centre, in volume pixels, and each view's downsample.
 OVERVIEW = (1600.0, 600.0, 8.0)
 CLOSE = (1280.0, 620.0, 2.0)
-ALT = ("Three electron micrographs from RC1. Left, section 253 zoomed out, about 7 micrometres across: a black fold "
-       "covers the lower left corner, and from its edge a narrow dark band with straight edges runs to the right, "
-       "straight across several neurites; a yellow box marks the middle panel. Middle, section 253 zoomed in on the "
-       "box: two dark, slightly blurred lines run straight from left to right through several processes and the "
-       "mitochondria inside them, while the thin sharp membranes curve round each process. Right, section 254 at the "
-       "same place and zoom: the same processes and mitochondria, whole, with only curved membranes and no straight "
-       "band.")
 
 
 def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
@@ -111,7 +104,6 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
         "inputs": inputs,
         "output_sha256": sha256(path),
         "data": f"{DATA}; {'; '.join(notes)}",
-        "alt": ALT,
         "release_tag": RELEASE_TAG,
     }
     print(f"{path} {path.stat().st_size} bytes")

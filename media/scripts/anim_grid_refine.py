@@ -62,19 +62,6 @@ CAPTION_TOP = 8
 ZOOM_SIZE = 150
 CLOSE_DOWNSAMPLE = 1
 
-ALTS = {
-    "webm": "Movie, about 27 seconds, with captions. Sections 693 (magenta) and 694 (green) of the Nornir test data "
-            "overlaid after brute force; gray where they agree, coloured fringes where membranes miss. A 5 by 5 grid "
-            "of points appears, each with an arrow showing how far its patch has to move to match. The section warps "
-            "so each point moves by its arrow; points that stop moving are marked as locked squares, and a second "
-            "pass measures the rest. The movie ends on a full-resolution close-up that switches between brute force, "
-            "with patches of magenta and green where the sections disagree, and grid refinement, where the "
-            "membranes of both sections line up as dark lines.",
-    "still": "Last frame of the grid refinement movie: a full-resolution close-up of sections 693 and 694 after grid "
-             "refinement, the membranes of both sections lined up as dark lines.",
-    "vtt": "Captions of the grid refinement movie in WebVTT.",
-}
-
 
 def wrap(text: str) -> str:
     """Wrap a caption to the frame width at ``CAPTION_PX``."""
@@ -377,9 +364,7 @@ def main() -> None:
     plt.close(fig)
     ac.copy_to_static(paths, args.static_dir)
     if args.manifest_snippet:
-        alts = {"webm": ALTS["webm"] + " (VP9 WebM)", "mp4": ALTS["webm"] + " (H.264 MP4)",
-                "still": ALTS["still"], "vtt": ALTS["vtt"]}
-        ac.write_manifest_snippet(args.manifest_snippet, paths, SCRIPT_REL, inputs, alts)
+        ac.write_manifest_snippet(args.manifest_snippet, paths, SCRIPT_REL, inputs)
 
 
 if __name__ == "__main__":

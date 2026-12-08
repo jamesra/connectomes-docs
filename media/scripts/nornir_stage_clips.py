@@ -300,10 +300,10 @@ def crop(arr: NDArray, center: tuple[float, float], side: int) -> NDArray:
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# The five clips. Each returns (output paths, input files, alt texts).
+# The five clips. Each returns (output paths, input files).
 # ---------------------------------------------------------------------------------------------------------------
 
-Result = tuple[dict[str, Path], list[Path], dict[str, str]]
+Result = tuple[dict[str, Path], list[Path]]
 
 
 def clip_import_prune(build: Path, out: Path) -> Result:
@@ -377,14 +377,7 @@ def clip_import_prune(build: Path, out: Path) -> Result:
     clip.hold(3.5)
     paths = clip.close()
     inputs = [stage, *pd["inputs"], *sorted(pd["tile_dir"].glob("*.png"))]
-    desc = (f"Movie, {clip.movie.seconds:.0f} seconds, with captions: the {len(names)} tiles of RC2 section {n} "
-            f"placed where the microscope stage recorded them, outlined and numbered, then a bar per tile growing "
-            f"to its prune score next to a dashed cutoff line at {cutoff:g}; {verdict.lower()}")
-    alts = {"webm": desc + " (VP9 WebM)", "mp4": desc + " (H.264 MP4)",
-            "still": f"The {len(names)} tiles of RC2 section {n} at their stage positions, each with a dashed box "
-                     f"marking the unscored centre, above a bar chart of their prune scores and the cutoff.",
-            "vtt": "Captions of the import and prune clip in WebVTT."}
-    return paths, inputs, alts
+    return paths, inputs
 
 
 def clip_mosaic_seams(build: Path, out: Path) -> Result:
@@ -431,15 +424,7 @@ def clip_mosaic_seams(build: Path, out: Path) -> Result:
     clip.hold(1.2)
     paths = clip.close()
     inputs = [p for _, p in mosaics] + [tp / lvl / name for lvl in ("004", "001") for name in pair]
-    desc = (f"Movie, {clip.movie.seconds:.0f} seconds, with captions: where two tiles of RC2 section {n} overlap, at "
-            "full resolution, placed by the stage, after Translate and after grid refine. Each state is shown as a "
-            "magenta and green overlay, then flips between the two tiles: placed by the stage the membranes show "
-            "twice and jump; after Translate and grid refine the overlap is gray and the flip barely moves")
-    alts = {"webm": desc + " (VP9 WebM)", "mp4": desc + " (H.264 MP4)",
-            "still": f"The overlap of two tiles of RC2 section {n} after grid refine, one tile in magenta and one "
-                     "in green: the overlap is gray because the tiles agree.",
-            "vtt": "Captions of the mosaic seams clip in WebVTT."}
-    return paths, inputs, alts
+    return paths, inputs
 
 
 def crossing(placed: "npf.PlacedTiles") -> tuple[float, float]:
@@ -489,16 +474,8 @@ def clip_assemble(build: Path, out: Path) -> Result:
     clip.show(after_full, "Assembled")
     clip.hold(3.0)
     paths = clip.close()
-    desc = (f"Movie, {clip.movie.seconds:.0f} seconds, with captions: RC2 section {n}, first its tiles averaged at "
-            "their stage positions with a box where four tiles meet; then a full-resolution close-up of that place, "
-            "where membranes show twice, fading to the assembled image of the same place, where each membrane "
-            "shows once; last the whole assembled section, one seamless image")
-    alts = {"webm": desc + " (VP9 WebM)", "mp4": desc + " (H.264 MP4)",
-            "still": f"The assembled image of RC2 section {n}: one continuous image of the section with no visible "
-                     "seams, a dashed box where four tiles meet.",
-            "vtt": "Captions of the assemble clip in WebVTT."}
     inputs = [stage, grid, *sorted(tp.glob("00[14]/*.png")), *sorted(set(used4 + used1))]
-    return paths, inputs, alts
+    return paths, inputs
 
 
 def clip_section_registration(build: Path, out: Path) -> Result:
@@ -540,16 +517,7 @@ def clip_section_registration(build: Path, out: Path) -> Result:
     clip.show(last[1], f"{last[0]}: overlay")
     clip.hold(1.2)
     paths = clip.close()
-    desc = (f"Movie, {clip.movie.seconds:.0f} seconds, with captions: neighbouring RC2 sections {nm} and {nc} "
-            "before registration, after brute force and after grid refine, each as a magenta and green overlay and "
-            "then flipping between the two sections. Before, unrelated tissue overlaps and the view jumps; after "
-            "brute force and grid refine the cell profiles and a dark gap between them stay in place when the "
-            "view flips, while their fine detail changes from section to section")
-    alts = {"webm": desc + " (VP9 WebM)", "mp4": desc + " (H.264 MP4)",
-            "still": f"RC2 section {nm} (magenta) over section {nc} (green) after grid refine: the cell "
-                     "profiles and a dark gap of the two sections on top of each other.",
-            "vtt": "Captions of the section registration clip in WebVTT."}
-    return paths, [cpath, mpath, brute, grid], alts
+    return paths, [cpath, mpath, brute, grid]
 
 
 def clip_slice_to_volume(build: Path, out: Path) -> Result:
@@ -589,15 +557,7 @@ def clip_slice_to_volume(build: Path, out: Path) -> Result:
     step_through(in_volume, vcentre, "in the volume")
     clip.hold(0.8)
     paths = clip.close()
-    first, last = int(FLY[0]), int(FLY[-1])
-    desc = (f"Movie, {clip.movie.seconds:.0f} seconds, with captions: RC2 sections {first} to {last} stepped "
-            "through forward and back at the same place, with a ring marking that place. As built, the tissue "
-            "under the ring jumps from section to section; in the volume, after slice-to-volume, the same cells "
-            "stay under the ring and change shape gradually")
-    alts = {"webm": desc + " (VP9 WebM)", "mp4": desc + " (H.264 MP4)",
-            "still": f"RC2 section {first} in the volume, with a ring marking the place to watch.",
-            "vtt": "Captions of the slice-to-volume clip in WebVTT."}
-    return paths, inputs, alts
+    return paths, inputs
 
 
 def center_of(build: Path, group: str) -> str:
@@ -640,13 +600,13 @@ def main() -> None:
         if args.only and name not in args.only:
             continue
         registration = name in REGISTRATION_CLIPS
-        paths, inputs, alts = make(args.registration_build_dir if registration else args.build_dir, args.out_dir)
+        paths, inputs = make(args.registration_build_dir if registration else args.build_dir, args.out_dir)
         data = REGISTRATION_DATA if registration else DATA
         ac.copy_to_static(paths, args.static_dir)
         hashed = [{"path": str(i), "sha256": ac.sha256(i)} for i in inputs]
         for kind, path in paths.items():
             entries[f"{GROUP}/{path.name}"] = {"script": SCRIPT_REL, "inputs": hashed,
-                                               "output_sha256": ac.sha256(path), "data": data, "alt": alts[kind],
+                                               "output_sha256": ac.sha256(path), "data": data,
                                                "release_tag": args.release_tag}
     if args.manifest_snippet:
         args.manifest_snippet.parent.mkdir(parents=True, exist_ok=True)

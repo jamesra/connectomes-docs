@@ -96,14 +96,6 @@ def build(out: Path, static: bool, snippet: Path | None) -> None:
     print("\n".join(described))
     print(f"{path} {path.stat().st_size} bytes")
 
-    alt = ("Two maps of RC1 seen from above, volume X and Y in micrometres, one per border, each showing a round "
-           "area about 250 micrometres across. Left, INL-IPL Boundary: dots, coloured by section, purple to "
-           "blue-green (sections about 20 to 185), are spread evenly over the whole round area, a few to about 15 "
-           "micrometres apart. Right, IPL-GCL Boundary: dots, green to yellow (sections about 240 to 370), cover "
-           "the same round area, denser and partly in rows. In both, grey shading marks ground more than "
-           f"{FAR_UM:.0f} micrometres from every marker: only the corners outside the round area. Black crosses "
-           "mark markers the depth fit leaves out: two on the left lie outside the area, one on the right lies "
-           "among the others but on a far-off section.")
     inputs = [{"path": str(p), "sha256": sha256(p)}
               for p in [Path(__file__).resolve(), HERE / "ipl_depth.py", HERE / "compare_cell_class.py"]]
     entry = {
@@ -114,7 +106,6 @@ def build(out: Path, static: bool, snippet: Path | None) -> None:
             "data": (f"RC1 public OData, Scale(), StructureTypes, every Location of INL-IPL Boundary and IPL-GCL "
                      f"Boundary structures, read {date.today().isoformat()} (python boundary_marker_coverage.py); "
                      + "; ".join(described)),
-            "alt": alt,
             "release_tag": RELEASE_TAG,
         }
     }

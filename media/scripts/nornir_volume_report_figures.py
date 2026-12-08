@@ -43,22 +43,6 @@ DATA = "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, b
 PAIR = "696-695_ctrl-TEM_Leveled_map-TEM_Leveled"
 #: Browser window for the render.
 WINDOW = (2300, 1600)
-#: Alt text of each figure, by name under source/_static/figures.
-FIGURES: dict[str, str] = {
-    "volume-report/volume-report-rows.png":
-        "Two rows of a Nornir volume report, for sections 696 (top) and 695 (bottom). Each row has the section "
-        "number, then a column captioned Registered_TEM.Leveled with the section's image in volume space, then a "
-        "column captioned TEM.Leveled with the section's own mosaic image. Under each image are a lock label "
-        "(Unlocked), the display range and a tiles label: Unoptimized (Quantized) under the registered image, "
-        "Optimized (Quantized) under the mosaic. The registered image of 696 is turned a few degrees, with grey corners "
-        "where it does not cover the frame; the registered image of 695, the centre section, is not turned.",
-    "volume-report/pair-overlay-diff.png":
-        "Left: the overlay image of section pair 696-695 at downsample 32, section 696 in magenta over section 695 "
-        "in green. Where both sections have tissue the image is grey with a green tint and only small magenta and "
-        "green fringes, so the membranes line up; a strip along the right and bottom edges is pure green, where "
-        "only section 695 has tissue. Right: the difference image of the same pair, dark where the sections agree, "
-        "with faint bright membrane lines, and bright in the strip only one section covers.",
-}
 
 
 def sha256(path: Path) -> str:
@@ -140,7 +124,7 @@ def main() -> None:
         shot.crop(rows_box(shot)).convert("RGB").save(out, optimize=True)
     report = args.volume / "VolumeReport.html"
     entries[name] = {"script": SCRIPT_REL, "inputs": [{"path": str(report), "sha256": sha256(report)}],
-                     "output_sha256": sha256(out), "data": DATA, "alt": FIGURES[name],
+                     "output_sha256": sha256(out), "data": DATA,
                      "release_tag": args.release_tag}
     print(f"{out}  {out.stat().st_size} bytes")
 
@@ -148,7 +132,7 @@ def main() -> None:
     out = args.out_dir / Path(name).name
     inputs = overlay_diff(args.volume, out)
     entries[name] = {"script": SCRIPT_REL, "inputs": [{"path": str(p), "sha256": sha256(p)} for p in inputs],
-                     "output_sha256": sha256(out), "data": DATA, "alt": FIGURES[name],
+                     "output_sha256": sha256(out), "data": DATA,
                      "release_tag": args.release_tag}
     print(f"{out}  {out.stat().st_size} bytes")
 

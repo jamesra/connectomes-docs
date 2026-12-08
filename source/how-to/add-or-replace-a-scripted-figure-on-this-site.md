@@ -5,7 +5,7 @@ sources:
   - connectomes-docs:scripts/fetch_media.py (manifest schema it reads: files, output_sha256, release_tag, asset; download URL; error messages)
   - connectomes-docs:scripts/check_examples.py (python <media script> --option is checked against add_argument)
   - connectomes-docs:scripts/check_a11y.py
-  - connectomes-docs:media/manifest.json (keys in use: script, inputs, output_sha256, data, alt, release_tag)
+  - connectomes-docs:media/manifest.json (keys in use: script, inputs, output_sha256, data, release_tag)
   - connectomes-docs:media/scripts/anim_common.py (sha256, copy_to_static, write_manifest_snippet)
   - connectomes-docs:media/scripts/soma_size.py (a script with --out and --figure)
   - connectomes-docs:source/how-to/measure-soma-size-per-class.md (figure directive with alt and a caption naming the command)
@@ -89,7 +89,6 @@ procedure. You need write access to the repository to create a release.
        "inputs": [],
        "output_sha256": "<sha256 of the file>",
        "data": "RC1 OData, label GAC Aii, 2026-12-07",
-       "alt": "<what the image shows, for screen readers>",
        "release_tag": "media-<YYYY-MM-DD><letter>"
      }
    }
@@ -98,14 +97,13 @@ procedure. You need write access to the repository to create a release.
    | Field | Holds |
    |---|---|
    | `script` | Path of the script, from the repository root. |
-   | `inputs` | Each input file as `{"path": ..., "sha256": ...}`; empty when the data came over OData. `fetch_media.py` does not read it; the path is a note for the next maintainer, so use a path from the repository root for files in git (the older entries hold absolute local paths). |
+   | `inputs` | Each input file as `{"path": ..., "sha256": ...}`; empty when the data came over OData. `fetch_media.py` does not read it; the path is a note for the next maintainer, so use a path from the repository root for files in git and a neutral description for anything else (`<Nornir test output>/...`, `<lab storage server>/...`): no hostnames, drive letters or personal folders. |
    | `output_sha256` | SHA-256 of the uploaded file; `fetch_media.py` fails the build on any other file. |
    | `data` | Which volume or test data, and the query or date. |
-   | `alt` | What the image shows, the same text as on the page. |
-   | `release_tag` | The release holding the file. |
+      | `release_tag` | The release holding the file. |
    | `asset` | Optional: the asset name, when it is not the file's base name. |
 
-   Edit the file by hand (or paste a snippet in); don't load and re-dump it with a JSON library, which reflows
+   The manifest holds no alt text: the page's `:alt:` is its one source. Edit the file by hand (or paste a snippet in); don't load and re-dump it with a JSON library, which reflows
    every entry and hides your change in the diff.
 
 7. **Show it on the page.** A figure:
@@ -139,7 +137,7 @@ procedure. You need write access to the repository to create a release.
 ## Replace a figure
 
 Upload the new file to a **new** release (steps 4 and 5) and change that entry's `output_sha256` and
-`release_tag`, with its `inputs`, `data` and `alt` if they changed. Don't overwrite the asset in its old release
+`release_tag`, with its `inputs` and `data` if they changed. Don't overwrite the asset in its old release
 (`gh release upload --clobber`): every earlier commit of the site names the old hash, and its build would then fail.
 
 ## Leave a request instead

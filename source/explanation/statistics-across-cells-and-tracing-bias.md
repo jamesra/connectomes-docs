@@ -72,13 +72,15 @@ than 10, many with none. A rod bipolar terminal of that size makes many ribbon s
 group whose ribbons were not annotated, not a group of cells without ribbons.
 
 ```{figure} ../_static/figures/tracing-bias/rc1_RodBC_tracing_bias.png
-:alt: Two plots, one above the other. Top, a histogram of ribbon synapses per micrometre of terminal cable, one value per RC1 rod bipolar cell with at least 40 micrometres of cable. Most cells are piled up between 0 and 0.1; a second, flatter group spreads from about 0.1 to 0.4, with one cell near 0.47. Three vertical lines mark class estimates, each named with its value in the legend: a solid black line for the pooled density of all these cells (0.11), a dashed blue line for the median per cell of the same cells (0.07), and a dotted orange line for the median per cell of the cells with 10 or more postsynaptic sites marked (0.22). Bottom, a scatter plot of each cell's ribbon synapses against its postsynaptic sites on the same cable. Hollow grey circles, cells with fewer than 10 postsynaptic sites marked, crowd near the origin with mostly under 10 ribbons, a few higher. Filled orange squares, cells with 10 or more, spread upward to about 40 ribbons and 85 postsynaptic sites.
+:alt: Two plots, one above the other. Top, a histogram of ribbon synapses per micrometre of terminal cable, one value per RC1 rod bipolar cell: most cells lie below 0.1, a flatter group runs from 0.1 to 0.4, and three vertical lines mark class estimates (0.11, 0.07 and 0.22). Bottom, a scatter plot of each cell's ribbons against its postsynaptic sites: cells with fewer than 10 sites crowd near the origin, cells with 10 or more reach about 40 ribbons.
 :width: 90%
 
 RC1 rod bipolar cells: per-cell ribbon density with three class estimates (top), and each cell's ribbon count
 against its postsynaptic sites (bottom), from `tracing_bias.py --density rc1_RodBC_density.csv --figure` on the
 table `synapse_density.py --label RodBC --depth-range 0.6 1.2` wrote (RC1 OData, 2026-12-06).
 ```
+
+Text version: Two plots, one above the other. Top, a histogram of ribbon synapses per micrometre of terminal cable, one value per RC1 rod bipolar cell with at least 40 micrometres of cable. Most cells are piled up between 0 and 0.1; a second, flatter group spreads from about 0.1 to 0.4, with one cell near 0.47. Three vertical lines mark class estimates, each named with its value in the legend: a solid black line for the pooled density of all these cells (0.11), a dashed blue line for the median per cell of the same cells (0.07), and a dotted orange line for the median per cell of the cells with 10 or more postsynaptic sites marked (0.22). Bottom, a scatter plot of each cell's ribbon synapses against its postsynaptic sites on the same cable. Hollow grey circles, cells with fewer than 10 postsynaptic sites marked, crowd near the origin with mostly under 10 ribbons, a few higher. Filled orange squares, cells with 10 or more, spread upward to about 40 ribbons and 85 postsynaptic sites.
 
 Three class estimates from the same cells:
 
