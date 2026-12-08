@@ -10,7 +10,7 @@ sources:
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.cmd"
   - "nornir:nornir-buildmanager/scripts/TEMBuild.cmd"
-  - "nornir:nornir-buildmanager/scripts/_nornir_tem_common.sh"
+  - "nornir:nornir-buildmanager/scripts/_nornir_tem_common.sh at 048452d (-h/--help usage, -computational-library alias)"
   - "nornir:nornir-buildmanager 3b18a67 scripts/CMPBuild.sh, CMPAlign.sh, CMPIntoTEMAlign.sh (same header and global options as TEMAlign.sh)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/build.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
@@ -119,7 +119,13 @@ the same for both kinds.
 
 `TEMImport` sends its own `nornir-build` options (`-debug`, `-verbose`, `-lowpriority`/`-lp`, `-no-delete`,
 `-computational_library`, `-start-at`, `-stop-after`) to `nornir-build`, and every other option after the two folders
-to `ImportIDoc`:
+to `ImportIDoc`. `-computational-library` works as well as `-computational_library` in the scripts; `nornir-build`
+itself takes only the underscore spelling.
+
+`-h` or `--help` prints the script's usage and exits without running anything. For `nornir-build`'s own options run
+`nornir-build --help`; for one stage's, `nornir-build help <Pipeline>`. The Windows `.cmd` scripts take no options.
+
+An import with options:
 
 ```bash
 TEMImport /storage4/Volumes/MyVolume /storage4/Captures/MyVolume -NoCrush -CameraBpp 14 -Sections 1-10
