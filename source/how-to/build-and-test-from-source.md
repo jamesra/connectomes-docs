@@ -5,6 +5,7 @@ sources:
   - Viking:global.json
   - Viking:Everything.sln
   - Viking:Servers/GrpcAnnotationService.sln
+  - Viking:Servers/AnnotationDatabase/AnnotationDatabase.sqlproj
   - Viking:Clients/Viking.sln
   - Viking:.cursor/rules/repo-roles.mdc
   - Viking:.cursor/rules/Solution-Overview.mdc
@@ -61,6 +62,11 @@ Needs Windows and the .NET SDK named in `global.json` (10.0).
    ```
 
    The C# gRPC types are generated from `gRPC_Protos` at build time (`Grpc.Tools`); nothing generated is committed.
+
+   From the command line this solution ends with one error, `MSB4278`, from `Servers/AnnotationDatabase/AnnotationDatabase.sqlproj`:
+   a SQL Server Data Tools project that only Visual Studio builds. Every other project in it still builds. For a
+   build with no errors, build the server project itself:
+   `dotnet build Viking/Servers/GrpcAnnotationService/GrpcAnnotationService.csproj`.
 
 3. Run the test project next to the code you changed, for example:
 

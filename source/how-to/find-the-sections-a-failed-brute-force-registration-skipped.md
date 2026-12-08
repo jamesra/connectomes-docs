@@ -31,7 +31,9 @@ moves with it: a neurite traced across that section lands on the wrong cell.
 Search the run's output for these lines:
 
 ```bash
-grep -nE 'StosBrute (failed|could not|skips)|pair\(s\) skipped|StosBrutePairError|Sections dropped|ambiguous pose|No control section|No SectionMapping|Winning transform is none|stopped before writing|Removed [0-9]+ FinalStosMap' <tee file> | cut -c1-300
+grep -nE -e 'StosBrute (failed|could not|skips)|pair\(s\) skipped|StosBrutePairError|Sections dropped' \
+  -e 'ambiguous pose|No control section|No SectionMapping|Winning transform is none' \
+  -e 'stopped before writing|Removed [0-9]+ FinalStosMap' <tee file> | cut -c1-300
 ```
 
 | Line | What happened | Which sections |

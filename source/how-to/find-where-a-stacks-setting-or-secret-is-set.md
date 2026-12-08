@@ -94,7 +94,9 @@ Some stacks also read whole files from their `secrets/` folder, not keys: `vikin
 On the host, names and line numbers only:
 
 ```bash
-cd /srv/docker/Run && grep -nH -E '^[[:space:]]*<KEY>[[:space:]]*=' _host/host.env _host/secrets/secrets.env <stack>/<stack>.run.env <stack>/secrets/secrets.env 2>/dev/null | cut -d= -f1
+cd /srv/docker/Run && grep -nH -E '^[[:space:]]*<KEY>[[:space:]]*=' \
+  _host/host.env _host/secrets/secrets.env <stack>/<stack>.run.env <stack>/secrets/secrets.env \
+  2>/dev/null | cut -d= -f1
 ```
 
 Each line is `<file>:<line>:<KEY>`, in the merge order. The last line printed is the copy that wins for the merged
@@ -134,8 +136,10 @@ filled in:
 $stack = '<stack>'; $service = '<service>'; $key = '<KEY>'
 $root = '/srv/docker'
 . /srv/connectomes-deploy/lib/DotEnv.ps1
-$files = "$root/Run/_host/host.env", "$root/Run/_host/secrets/secrets.env", "$root/Run/$stack/$stack.run.env", "$root/Run/$stack/secrets/secrets.env"
-$c = docker ps -q --filter "label=com.docker.compose.project=$stack" --filter "label=com.docker.compose.service=$service" | Select-Object -First 1
+$files = "$root/Run/_host/host.env", "$root/Run/_host/secrets/secrets.env",
+    "$root/Run/$stack/$stack.run.env", "$root/Run/$stack/secrets/secrets.env"
+$c = docker ps -q --filter "label=com.docker.compose.project=$stack" `
+    --filter "label=com.docker.compose.service=$service" | Select-Object -First 1
 $live = if ($c) { docker exec $c printenv $key } else { $null }
 foreach ($f in $files) {
     $v = (Read-NornirDotEnvFile $f)[$key]
@@ -194,7 +198,11 @@ On a Linux host, after the `stack` alias:
 
 % check: skip a redaction pipeline around the stack alias
 ```bash
-stack <stack> config -Render 2>&1 | sed -E 's/host: [^ ]+/host: <host>/; s/\b[0-9]{1,3}(\.[0-9]{1,3}){3}\b/<ip>/g; s/\b[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*\.(edu|org|net|com|local|lan|internal)\b/<host>/g; s#(/srv|/home|/mnt)[^[:space:]",]*#<path>#g' > redacted.txt
+stack <stack> config -Render 2>&1 | sed -E \
+  -e 's/host: [^ ]+/host: <host>/' \
+  -e 's/\b[0-9]{1,3}(\.[0-9]{1,3}){3}\b/<ip>/g' \
+  -e 's/\b[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*\.(edu|org|net|com|local|lan|internal)\b/<host>/g' \
+  -e 's#(/srv|/home|/mnt)[^[:space:]",]*#<path>#g' > redacted.txt
 ```
 
 It replaces dotted host names, IPv4 addresses and absolute paths; public image names (`ghcr.io/...`) stay. Short host

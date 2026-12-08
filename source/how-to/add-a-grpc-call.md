@@ -223,7 +223,8 @@ Add a row for the RPC to the service's page under `Documentation/source/develope
    `gRPC_Protos` commit in the message:
 
    ```powershell
-   git -C Viking add gRPC_Protos Servers/GrpcAnnotationService Clients/WebAnnotationModel.gRPC Clients/WebAnnotationModel.gRPC.Tests Documentation/source/developerdocs/grpc
+   git -C Viking add gRPC_Protos Servers/GrpcAnnotationService Clients/WebAnnotationModel.gRPC `
+       Clients/WebAnnotationModel.gRPC.Tests Documentation/source/developerdocs/grpc
    git -C Viking commit -m "NumberOfLocations RPC: server, client, tests (gRPC_Protos <sha>)"
    git -C Viking push
    ```

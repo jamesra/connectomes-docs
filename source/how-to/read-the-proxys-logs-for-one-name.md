@@ -139,7 +139,8 @@ stack.ps1 viking-proxy exec -- grep -rn 'segmentation.<domain>' /etc/nginx/conf.
 To see what answers, ask the name yourself from inside the proxy:
 
 ```powershell
-stack.ps1 viking-proxy exec -- curl -sk -o /dev/null -w '%{http_code} %{ssl_verify_result} %{errormsg}\n' --resolve 'segmentation.<domain>:443:127.0.0.1' https://segmentation.<domain>/
+stack.ps1 viking-proxy exec -- curl -sk -o /dev/null -w '%{http_code} %{ssl_verify_result} %{errormsg}\n' `
+    --resolve 'segmentation.<domain>:443:127.0.0.1' https://segmentation.<domain>/
 ```
 
 A refused or unreachable upstream prints `000` and `unexpected eof while reading`, and a new connection line and

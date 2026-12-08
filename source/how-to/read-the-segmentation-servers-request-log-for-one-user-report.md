@@ -60,7 +60,8 @@ On the compute host, save a window around the reported time first; a restart emp
 
 % check: skip runs on the compute host
 ```bash
-docker logs --timestamps --since 2026-12-06T07:50:00Z --until 2026-12-06T08:00:00Z $(docker ps -q --filter label=com.docker.compose.service=segmentation-v7) > seg-report.log 2>&1
+docker logs --timestamps --since 2026-12-06T07:50:00Z --until 2026-12-06T08:00:00Z \
+  $(docker ps -q --filter label=com.docker.compose.service=segmentation-v7) > seg-report.log 2>&1
 ```
 
 From the dev box, the same window:

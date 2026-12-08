@@ -62,7 +62,10 @@ docker ps --filter health=unhealthy --format '{{.Names}}\t{{.Status}}'
 ## 2. Read the probe results
 
 ```powershell
-docker inspect <c> --format '{{json .State.Health}}' | ConvertFrom-Json | Select-Object Status, FailingStreak -ExpandProperty Log | Format-List Status, FailingStreak, Start, End, ExitCode, Output
+docker inspect <c> --format '{{json .State.Health}}' |
+    ConvertFrom-Json |
+    Select-Object Status, FailingStreak -ExpandProperty Log |
+    Format-List Status, FailingStreak, Start, End, ExitCode, Output
 ```
 
 On a Linux host: `docker inspect <c> --format '{{json .State.Health}}' | jq '.Status, .FailingStreak, .Log'`.

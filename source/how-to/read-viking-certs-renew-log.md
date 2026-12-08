@@ -46,7 +46,8 @@ On the web host:
 
 % check: skip runs on the web host
 ```bash
-docker logs --timestamps --since 72h viking-certs-viking-certs-1 2>&1 | grep -E '\[viking-certs\]|certbot|Certificate|Renewing|Requesting|Domain:|Type:|Detail:|Error|error'
+docker logs --timestamps --since 72h viking-certs-viking-certs-1 2>&1 |
+  grep -E '\[viking-certs\]|certbot|Certificate|Renewing|Requesting|Domain:|Type:|Detail:|Error|error'
 ```
 
 From the dev box:

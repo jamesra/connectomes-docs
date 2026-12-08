@@ -11,6 +11,7 @@ sources:
   - Viking:Servers/IdentityServer/Viking.Identity.Server.Extensions/Viking.Identity.Server.Extensions.csproj
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/IdentityManagementWebsite.csproj
   - Viking:Servers/IdentityServer/DevTest/DevTest.csproj
+  - Viking:Servers/GrpcAnnotationService/GrpcAnnotationService.csproj
   - Viking:Servers/IdentityServer/docker-compose-all.yml
 ---
 
@@ -47,14 +48,14 @@ From the Viking checkout on `dev`:
 % check: skip needs the Viking checkout
 
 ```powershell
-git -C D:\src\git\Viking grep -n "Duende\." -- "Servers/*.csproj"
+git -C Viking grep -n "Duende\." -- "Servers/*.csproj"
 ```
 
 The `Duende.IdentityServer*` packages appear in `Identity.Configuration`, `IdentityServerStandalone`,
 `Viking.Identity.Server.Extensions`, `Viking.Identity.Server.WebManagement` and `DevTest`. Give them all the same
 version: the three apps share the grants and Identity databases, and two versions of the same store in one container
 is asking for trouble. `Duende.AspNetCore.Authentication.OAuth2Introspection` has its own version numbers; upgrade it
-on its own.
+on its own. The gRPC annotation server (`GrpcAnnotationService`) uses it too, so step 1 also lists that project.
 
 ## 2. Change the versions
 
@@ -68,7 +69,7 @@ and the base images in `Servers/IdentityServer.Dockerfile`.
 % check: skip needs a Windows shell with the .NET SDK
 
 ```powershell
-Set-Location D:\src\git\Viking\Servers\IdentityServer\IdentityServerStandalone
+Set-Location Viking/Servers/IdentityServer/IdentityServerStandalone
 dotnet build
 ```
 
@@ -85,15 +86,16 @@ contacted here) and `Development`:
 % check: skip needs a Windows shell with the .NET SDK
 
 ```powershell
-Set-Location D:\src\git\Viking\Servers\IdentityServer\IdentityServerStandalone
+Set-Location Viking/Servers/IdentityServer/IdentityServerStandalone
 dotnet tool restore
 $env:ASPNETCORE_ENVIRONMENT = 'Development'
 dotnet ef migrations has-pending-model-changes -c PersistedGrantDbContext
 ```
 
 `dotnet tool restore` installs the EF tool version pinned in this folder's `.config/dotnet-tools.json`. The tool
-prints a `Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.` line: that is how it stops the
-host once it has the context, not an error. Then:
+prints a `Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.` stack trace, ending at
+`Program.Main`: that is how it stops the host once it has the context, not an error. The answer is the line after
+it:
 
 - `No changes have been made to the model since the last migration.`: no grants migration. Go to step 6.
 - `Changes have been made to the model since the last migration. Add a new migration.`: step 5.

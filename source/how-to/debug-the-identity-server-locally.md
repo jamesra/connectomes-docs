@@ -141,26 +141,32 @@ file overrides an earlier one, and a variable set in your shell beats all of the
 
 ## 4. The shared key ring
 
-The management site writes the login cookie and the sign-in server must read it, so the apps need the same
-data-protection keys. Outside Docker all three keep them in
-`%LOCALAPPDATA%\Viking\IdentityServer\DataProtectionKeys`, so there is nothing to set up.
+The management site writes the login cookie and the sign-in server must read it, so the two need the same
+data-protection keys. Outside Docker both keep them in
+`%LOCALAPPDATA%\Viking\IdentityServer\DataProtectionKeys`, so there is nothing to set up. The WebApi reads no login
+cookie and uses the ASP.NET default key store.
 
 ## 5. Start the three apps
 
-Open three PowerShell windows. In each, go to the project folder and start it:
+Open three PowerShell windows. In each, set the environment, go to the project folder and start it:
 
 % check: skip needs a Windows shell with the .NET SDK
 
 ```powershell
+$env:ASPNETCORE_ENVIRONMENT = 'Development'
 Set-Location Viking/Servers/IdentityServer/IdentityServerStandalone
-dotnet run
+dotnet run --no-launch-profile
 ```
 
 Then the same in `Viking.Identity.Server.WebApi` and in `Viking.Identity.Server.WebManagement`. Start the sign-in
-server first: it applies the database migrations. `Servers/IdentityServer/run_servers.cmd` opens all three windows
-the same way. `dotnet run` uses each project's launch profile (`Properties/launchSettings.json`), which sets
-`ASPNETCORE_ENVIRONMENT=Development`. The port each app listens on comes from its `*_CONTAINER_HTTPS_PORT` variable,
-not from the profile's `applicationUrl`. Expect `Starting IdentityServer` and no `Fatal` line.
+server first: it applies the database migrations. The port each app listens on comes from its
+`*_CONTAINER_HTTPS_PORT` variable. Expect `Starting IdentityServer` and no `Fatal` line in the sign-in server's
+window, and `Now listening on: https://[::]:<port>` in each.
+
+Set the environment yourself rather than rely on the launch profiles: the .NET 10 SDK cannot read the profiles of the
+sign-in server and the WebApi (`dotnet run` prints `The launch profile "(Default)" could not be applied.`), and
+without `Development` the sign-in server stops at start. `Servers/IdentityServer/run_servers.cmd` opens three windows
+with plain `dotnet run`, so it has the same problem.
 
 Check each one answers:
 
@@ -171,7 +177,7 @@ curl.exe https://localhost:5001/.well-known/openid-configuration
 curl.exe -o NUL -w "%{http_code}\n" https://localhost:4001/Account/Login
 ```
 
-The first prints a discovery document whose `issuer` is `https://localhost:5001`. If it names
+The first prints a discovery document whose `issuer` is `https://localhost:5001/`. If it names
 `identity.codepharm.net`, the URL overrides in step 3 did not load.
 
 Without a Duende licence file the sign-in server runs unlicensed and says so in the log. That is fine on your
@@ -179,8 +185,8 @@ machine.
 
 ## 6. Make yourself the administrator
 
-Open `https://localhost:4001/Account/Register` and register. The first account in an empty database becomes
-**Admin**, and in `Development` its e-mail counts as confirmed, so you are signed in at once. Create organizations,
+Open `https://localhost:4001/Account/Register` and register. The first account in an empty database gets the
+**Administrator** role, and in `Development` its e-mail counts as confirmed, so you are signed in at once. Create organizations,
 volumes and grants from the menus as on [manage users and permissions](manage-users-and-permissions.md).
 
 ## 7. Debug
@@ -203,6 +209,8 @@ To stop, press Ctrl+C in each window. To start from empty databases, drop `Ident
 | `No value found for configuration variable ...` | A `${NAME}` in an `appsettings*.json` file has no value. | Add `NAME=` to `.env` (step 3). |
 | `IdentityServer signing certificate is missing or unusable. Refusing to start with developer signing credentials outside local Development.` | `ASPNETCORE_ENVIRONMENT` is not `Development`, or `HOSTING_ENVIRONMENT` is `Docker`. | Set `Development` and leave `HOSTING_ENVIRONMENT` unset. |
 | `Data Protection requires the SSL certificate to encrypt keys at rest outside local Development.` | Same cause, in the management site. | Same fix. |
+| `The launch profile "(Default)" could not be applied.` ... `The JSON value could not be converted to System.Boolean. Path: $.dotnetRunMessages` | The .NET 10 SDK rejects the launch profile of the sign-in server and the WebApi, so `ASPNETCORE_ENVIRONMENT` is not set. | Set it in the window and use `dotnet run --no-launch-profile` (step 5). |
+| `schannel: SEC_E_UNTRUSTED_ROOT` from `curl.exe` in step 5 | The .NET development certificate exists but is not trusted. | Step 2 (`dotnet dev-certs https --check --trust` tells you whether it is trusted). |
 | `SSL certificate not found; using the ASP.NET development certificate`, then the app stops at start | No `SSL` settings and no development certificate on the machine. | Step 2. |
 | `Failed to bind to address https://[::]:5001: address already in use.` | Another Identity (often the container) holds the port. | Set `IDENTITY_STANDALONE_CONTAINER_HTTPS_PORT`, `IDENTITY_WEBAPI_CONTAINER_HTTPS_PORT` and `IDENTITY_MANAGEMENT_CONTAINER_HTTPS_PORT` to free ports in your shell, and the URLs in step 3 to match. |
 | `A network-related or instance-specific error occurred while establishing a connection to SQL Server.` | The SQL container is not running, or `SQL_SERVER_HOST`/`SQL_SERVER_PORT` are wrong. | `docker ps`, then step 1. |

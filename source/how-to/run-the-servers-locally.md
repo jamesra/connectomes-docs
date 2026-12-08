@@ -49,6 +49,9 @@ Every server is HTTPS only; there is no plain-HTTP port to fall back on.
   ([Build and test the tools from source](build-and-test-from-source.md)).
 - Port 1433 free on the host. If a SQL Server already listens there, set `ANNOTATION_SQL_HOST_PORT` to another port
   before starting.
+- One test stack per machine. The containers have fixed names (`identity-devtest`, `viking-annotation-sql`,
+  `annotation-test-stack-grpc-annotation-service-1`), so the script reuses or recreates a stack someone else on the
+  machine started, and drops its `AnnotationTest` database. Check `docker ps -a` and ask first.
 
 ## 1. Start the annotation test stack
 
@@ -61,7 +64,8 @@ script:
 
 1. Creates `D:\Docker\Builds\AnnotationSql\.env` (the SQL Server `sa` password) from
    `Servers/AnnotationDatabase/config-template/build/env-template.txt` if it does not exist. Give another file with
-   `-AnnotationSqlEnv`.
+   `-AnnotationSqlEnv`. On a machine without a `D:` drive, give another root with `-DockerRoot` (or set
+   `NORNIR_DOCKER_USER_ROOT`); the `D:\Docker` paths on this page then start from that root.
 2. Starts `identity-devtest`.
 3. Starts `viking-annotation-sql` and waits until it is healthy.
 4. Drops `AnnotationTest`, builds it with the deploy script `CreateUpdateDatabase.sql`, checks it reached the last
