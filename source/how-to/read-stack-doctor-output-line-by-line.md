@@ -2,7 +2,8 @@
 page-kind: how-to
 sources:
   - "connectomes-deploy:stack.ps1 (Invoke-Doctor: the checks and their order; Write-Check [OK  ]/[WARN]/[FAIL]/[INFO]; exit 1 on any FAIL; Get-HostStackKeys; Invoke-OnTargets for -Target)"
-  - "connectomes-deploy:lib/StackLib.ps1 (Test-StackRequired, Get-StackRegistryHelp, Get-StackComposeOverlays, Get-StackComposeBaseArgs)"
+  - "connectomes-deploy:lib/StackLib.ps1 (Test-StackRequired, Get-StackRegistryHelp, Get-StackComposeOverlays, Get-StackComposeBaseArgs); at 786b79d: RequiredKeyHints and the VIKING_ANNOTATION_CLIENT_SECRET = IDENTITY_SERVER_API_SECRET check"
+  - "Rehearsal 2026-12-08 at connectomes-deploy 786b79d and Viking 11831bf02: a scratch web layout (-Root, process environment only) with viking-identity, viking-annotation and viking-corrections, dummy unequal values for the two annotation secrets; doctor printed the CorrectionService__Name and the must-equal lines above. No host was changed."
   - "connectomes-deploy:lib/DockerHostCerts.ps1 (Test-DockerHostCertificate messages)"
   - "connectomes-deploy:Initialize-DockerHost.ps1 (existing files are never overwritten)"
   - "connectomes-deploy:host/example.host.env, host/example.targets.psd1"
@@ -96,6 +97,8 @@ Each line names its stack in brackets.
 |---|---|---|
 | `[OK  ] [<stack>] configuration complete` | Every required key is set and every secret file exists. | Nothing. |
 | `[FAIL] [<stack>] <KEY> is empty or a placeholder (Run/<stack>/<stack>.run.env, its secrets/secrets.env, or host.env)` | A required key is empty or still `REPLACE_WITH_...`. | Generated secrets: `stack.ps1 secrets new <stack>`. An existing account's password (`SQL_SERVER_PASSWORD`) and other keys: set by hand ([Accounts and tokens](accounts-and-tokens.md)). |
+| `[FAIL] [viking-corrections] CorrectionService__Name is empty or a placeholder (Run/viking-corrections/viking-corrections.run.env, its secrets/secrets.env, or host.env): choose a name now; after Identity is up, create the CorrectionService resource with that name in the Identity management site and assign its volumes` | The service's name in Identity is still the template's placeholder. It is a name you choose; the Identity resource can come later. | Write the name, then create the resource after Identity is up ([Set up the server hosts](set-up-server-hosts.md), step 4). |
+| `[FAIL] [viking-annotation] VIKING_ANNOTATION_CLIENT_SECRET must equal viking-identity's IDENTITY_SERVER_API_SECRET (copy it; don't generate a new one)` | The annotation server's client secret is not Identity's API secret, often because `secrets new viking-annotation` generated one. Identity would refuse it. | Copy `IDENTITY_SERVER_API_SECRET` into `VIKING_ANNOTATION_CLIENT_SECRET` in `Run/_host/secrets/secrets.env` without printing it ([Accounts and tokens](accounts-and-tokens.md), step 4.4), then restart `viking-annotation`. |
 | `[FAIL] [<stack>] missing secret file <root>/Run/<stack>/secrets/<file>` | A secret file the stack mounts is not there, e.g. Identity's `secrets.json` or `Duende_License.key`. | [Accounts and tokens](accounts-and-tokens.md); the licence: [Set up and check the Duende licence key](set-up-and-check-the-duende-licence-key.md). |
 | `[FAIL] [<stack>] missing <root>/Run/<stack>/<stack>.run.env (copy from <example>)` | The stack's settings file was never copied. | `Initialize-DockerHost.ps1` copies it. |
 | `[FAIL] [<stack>] <VAR> is not set in host.env (this stack runs from that checkout)` | The checkout the stack is built from isn't named in `host.env`. | Set it in `Run/_host/host.env`. |

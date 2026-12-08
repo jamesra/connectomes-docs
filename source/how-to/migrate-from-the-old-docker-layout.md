@@ -38,7 +38,9 @@ them has a `<root>/stack.ps1` that still forwards there and a `host.env` without
    ```
 
    It rewrites `<root>/stack.ps1` to forward to the new checkout, adds `DEPLOY_REPO_ROOT_HOST` to `host.env`, and
-   copies only the templates that are missing.
+   copies only the templates that are missing. A host that runs `viking-*` stacks other than `viking-segmentation`
+   needs `VIKING_REPO_ROOT_HOST` in `host.env`, or `-VikingRepoRoot <Viking checkout>` on this command; without it
+   the script stops before writing anything.
 3. On the dev box, add `DEPLOY_REPO_ROOT_HOST` to each target's `Repos` in `Run/_host/targets.psd1`, so `-Sync`
    updates the new checkout.
 4. Compare each `Run/<stack>/<stack>.run.env` with its current template, then:

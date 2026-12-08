@@ -10,6 +10,9 @@ sources:
   - Viking:deploy/stacks.psd1
   - Viking:deploy/Deploy-VikingIis.ps1
   - Viking:deploy/examples/example.viking-docs.run.env
+  - "Viking:deploy/examples/example.viking-annotation.run.env and example.viking-corrections.run.env at 11831bf02 (names chosen before Identity is up; behaviour until the resources exist; Rebuild__Cron)"
+  - "Viking:Servers/GrpcSectionCorrectionService/CorrectionRebuildHostedService.cs ('Startup section-correction rebuild failed; waiting for the next cron.')"
+  - "connectomes-deploy at 786b79d: Initialize-DockerHost.ps1 (-Role compute writes TLS_MODE=manual into a new host.env; Viking stacks stop without a Viking checkout); lib/StackLib.ps1 (RequiredKeyHints, the VIKING_ANNOTATION_CLIENT_SECRET must-equal check); stack.ps1 New-StackSecrets"
   - Viking:Servers/docs/docker-compose.yml
   - Sam2Trainer:deploy/stacks.psd1
 ---
@@ -133,8 +136,8 @@ that only deploys and runs no stack is set up with
 
 On each host, `Initialize-DockerHost.ps1` copied a template into every file below. Edit them on that host.
 
-- `Run/_host/host.env`: `VIKING_DOMAIN`, `TLS_MODE`, `TLS_EMAIL`. On the compute host `TLS_MODE=manual`: its
-  `viking-certs` only receives the web host's certificate. On the web host also `VIKING_COMPUTE_HOST` and
+- `Run/_host/host.env`: `VIKING_DOMAIN`, `TLS_MODE`, `TLS_EMAIL`. On the compute host keep `TLS_MODE=manual`, which
+  `-Role compute` wrote: its `viking-certs` only receives the web host's certificate. On the web host also `VIKING_COMPUTE_HOST` and
   `VIKING_IIS_HOST` (LAN names or addresses the proxy uses). The checkout paths and `NORNIR_DOCKER_HOST_STACKS` are
   already filled in.
 - `Run/<stack>/<stack>.run.env` for every stack the host runs. Each key is described in the template; Viking
@@ -143,14 +146,54 @@ On each host, `Initialize-DockerHost.ps1` copied a template into every file belo
   ([Restore the documentation site on a new web host](restore-the-documentation-site-on-a-new-web-host.md), step 3).
 - Compute host: the NAS shares ({ref}`appliance-nas-shares`).
 - Accounts and generated secrets: [Accounts and tokens, steps 2 to 4](accounts-and-tokens.md).
-- Web host, two names from the management site of the Identity these stacks use: `IdentityServer__AnnotationServerName`
-  in `viking-annotation.run.env` (the annotation server, for example `RC1`) and `CorrectionService__Name` in
-  `viking-corrections.run.env` (create the Correction Service resource first:
-  [Section correction](../reference/viking/server/deployment/corrections.rst)).
+- Web host: the Identity names and client secrets, below.
 
 Web host, before the first `viking-identity` start: put the Identity data-protection keys from the machine where
 Identity ran before into `/srv/docker/Data/viking-identity/DataProtectionKeys/`. Without them every user is signed
 out. They are not in git.
+
+(setup-identity-names)=
+### Web host: Identity names and client secrets
+
+`viking-annotation` and `viking-corrections` each have a name in Identity. You pick both names; Identity need not
+be running yet. Both services start before their Identity resources exist: until then the annotation server refuses
+every call for lack of rights, and the correction service logs `Startup section-correction rebuild failed` and
+answers that Identity is unavailable.
+
+1. Client secrets, on the web host:
+
+   ```bash
+   stack secrets new viking-identity
+   ```
+
+   Then copy `IDENTITY_SERVER_API_SECRET` from `Run/viking-identity/` into `Run/_host/secrets/secrets.env` as
+   `VIKING_ANNOTATION_CLIENT_SECRET`, without printing it
+   ([Accounts and tokens](accounts-and-tokens.md), step 4.4). Don't let `stack secrets new viking-annotation`
+   generate it: Identity would not know a random value. Then:
+
+   ```bash
+   stack secrets new viking-identity VIKING_CORRECTIONS_CLIENT_SECRET
+   ```
+
+2. Choose the two names and write them: `IdentityServer__AnnotationServerName` in
+   `Run/viking-annotation/viking-annotation.run.env` (for example `RC1`) and `CorrectionService__Name` in
+   `Run/viking-corrections/viking-corrections.run.env`.
+3. Check and start the host: steps 5 and 6 below (`doctor`, then `all up`). Two doctor lines belong to this list:
+
+   | Line | Fix |
+   |---|---|
+   | `[FAIL] [viking-corrections] CorrectionService__Name is empty or a placeholder (Run/viking-corrections/viking-corrections.run.env, its secrets/secrets.env, or host.env): choose a name now; after Identity is up, create the CorrectionService resource with that name in the Identity management site and assign its volumes` | Item 2. |
+   | `[FAIL] [viking-annotation] VIKING_ANNOTATION_CLIENT_SECRET must equal viking-identity's IDENTITY_SERVER_API_SECRET (copy it; don't generate a new one)` | Item 1: copy it again, then restart `viking-annotation`. |
+
+4. After step 6, in the Identity management site, create the AnnotationServer and CorrectionService resources with
+   exactly those names, and assign the correction service its volumes
+   ([Section correction](../reference/viking/server/deployment/corrections.rst)). The annotation server reads rights
+   on each call, so it works at once. The correction service rebuilds at its next scheduled run (`Rebuild__Cron`), or
+   at once after:
+
+   ```bash
+   stack viking-corrections restart
+   ```
 
 ## 5. Check every host
 
@@ -186,7 +229,9 @@ Fix every `[FAIL]` line. Certificate lines fail until step 6, and DNS lines warn
    stack.ps1 all up -Target web
    ```
 
-4. Check the documentation site and send the bare domain to it:
+4. Create the annotation and correction resources in Identity:
+   [Identity names and client secrets](#setup-identity-names), item 4.
+5. Check the documentation site and send the bare domain to it:
    [Restore the documentation site on a new web host](restore-the-documentation-site-on-a-new-web-host.md), steps 5
    to 9.
 

@@ -144,7 +144,10 @@ On the web host:
 4. Annotation service: `VIKING_ANNOTATION_CLIENT_SECRET` in `Run/_host/secrets/secrets.env` holds the value of
    Identity's `IDENTITY_SERVER_API_SECRET` (generated in step 4.1). Copy it by hand, never with `secrets new`:
    [Register or replace the gRPC annotation introspection client](register-or-replace-the-grpc-annotation-introspection-client.md).
-   Until then `doctor` prints `required variable VIKING_ANNOTATION_CLIENT_SECRET is missing a value`.
+   Until then `doctor` prints `required variable VIKING_ANNOTATION_CLIENT_SECRET is missing a value`; a value that
+   differs prints `[FAIL] [viking-annotation] VIKING_ANNOTATION_CLIENT_SECRET must equal viking-identity's IDENTITY_SERVER_API_SECRET (copy it; don't generate a new one)`.
+   On a new web host, the order of the secrets, the two Identity names and the Identity resources is in
+   [Set up the server hosts, Identity names and client secrets](set-up-server-hosts.md#setup-identity-names).
 
 5. Check every stack on the host:
 

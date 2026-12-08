@@ -1,7 +1,8 @@
 ---
 page-kind: how-to
 sources:
-  - "connectomes-deploy:Initialize-DockerHost.ps1 at 11d4f90 (-Role presets; -Stacks fills an empty NORNIR_DOCKER_HOST_STACKS or appends to it, never removes; copies example.targets.psd1 only for -Role dev, a call with no arguments, or -WithTargets (11d4f90); never overwrites a file; 'copied ... (edit it)', 'added ... to NORNIR_DOCKER_HOST_STACKS'; registry warnings)"
+  - "connectomes-deploy:Initialize-DockerHost.ps1 at 11d4f90 (-Role presets; -Stacks fills an empty NORNIR_DOCKER_HOST_STACKS or appends to it, never removes; copies example.targets.psd1 only for -Role dev, a call with no arguments, or -WithTargets (11d4f90); never overwrites a file; 'copied ... (edit it)', 'added ... to NORNIR_DOCKER_HOST_STACKS'; registry warnings); at 04604ae: viking-* stacks except viking-segmentation stop before writing without a Viking checkout, a new host.env on -Role compute gets TLS_MODE=manual, the unregistered-stack warning text"
+  - "Rehearsal 2026-12-08 at connectomes-deploy 04604ae on scratch -Root folders (process environment only): -Role compute without a Viking checkout stopped with the message above and created no root; -Role compute -Stacks viking-segmentation wrote TLS_MODE=manual and printed the unregistered-stack warning and the doctor's [FAIL] line; -Role web kept letsencrypt."
   - "connectomes-deploy:host/example.targets.psd1 (Ssh, SshOptions, Os, Root, Stacks, Repos, Tunnels, CertPush, CertKeyGid)"
   - "connectomes-deploy:host/example.host.env and host/example.host.secrets.env (which keys every host needs, which only the web host needs; GITHUB_TOKEN; shared client secrets copied with secrets copy)"
   - "connectomes-deploy:stack.ps1 at 207d3c2 (Invoke-OnTargets: unknown target and no-targets messages, Stacks used for -Images, the host's own NORNIR_DOCKER_HOST_STACKS for all; Sync-TargetRepos messages; Show-Targets; Invoke-Doctor lines; Copy-SharedSecret messages; Invoke-CertsTool push, status)"
@@ -63,8 +64,9 @@ pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -Stacks <st
 
 - `-Stacks` writes the list into `NORNIR_DOCKER_HOST_STACKS`; the role's own list is then ignored.
 - `-Role` (`compute` or `web`) fills the host's defaults for that kind of host.
-- Add `-VikingRepoRoot /srv/src/Viking` or `-NornirRepoRoot /srv/src/nornir` for the checkouts you cloned. There is
-  no option for Sam2Trainer: for
+- Add `-VikingRepoRoot /srv/src/Viking` or `-NornirRepoRoot /srv/src/nornir` for the checkouts you cloned. A
+  `viking-*` stack other than `viking-segmentation` needs `-VikingRepoRoot` (or `VIKING_REPO_ROOT_HOST` in an
+  existing `host.env`); without it the script stops before writing anything. There is no option for Sam2Trainer: for
   `viking-segmentation`, add `SAM2TRAINER_REPO_ROOT_HOST=/srv/src/Sam2Trainer` to `/srv/docker/Run/_host/host.env`
   and run the command again, so it copies that stack's templates.
 
@@ -83,9 +85,9 @@ not secrets; print them on both hosts and copy what differs:
 grep -E '^(VIKING_DOMAIN|TLS_CERT_NAME|VIKING_HOSTNAME_[A-Z_]+|VIKING_IDENTITY_URL|VIKING_IDENTITY_API_URL)=' /srv/docker/Run/_host/host.env
 ```
 
-Leave out the web host's own keys: `VIKING_COMPUTE_HOST`, `VIKING_IIS_HOST`, `TLS_EMAIL`. If the host will run its
-own `viking-certs` only to restart its services after each certificate push, set `TLS_MODE=manual`
-([How one certificate reaches every host](../explanation/how-one-certificate-reaches-every-host.md)).
+Leave out the web host's own keys: `VIKING_COMPUTE_HOST`, `VIKING_IIS_HOST`, `TLS_EMAIL`. Keep `TLS_MODE=manual`: with `-Role compute` the
+script wrote it into the new `host.env`, because the host's own `viking-certs` only restarts its services after each
+certificate push ([How one certificate reaches every host](../explanation/how-one-certificate-reaches-every-host.md)).
 
 ## 4. Add the secrets
 
@@ -228,7 +230,8 @@ proxy.
 | `<KEY> (<path>) branch '<branch>' is not pushed (HEAD != upstream). Push before -Sync.` | Your own checkout of a `Repos` key has unpushed commits. | Push, or run without `-Sync`. |
 | `WARNING: [<new>] -Sync failed, host skipped: [<new>] git sync of <path> failed (exit <n>)` | That path isn't a checkout on the host, or it has local commits that block a fast-forward. | Fix the path in `Repos`, or clean up the checkout on the host. |
 | `NORNIR_DOCKER_HOST_STACKS is empty in <path>; list the stacks this host runs (comma separated).` | `Initialize-DockerHost.ps1` ran before `host.env` had the key. | Run step 2 again with `-Stacks`. |
-| `stack '<stack>' in NORNIR_DOCKER_HOST_STACKS is not in any registry` | The checkout the stack runs from isn't named in `host.env`. | Set its key (step 1's table), then run step 2 again. |
+| `<stack>, ... need a Viking checkout on branch dev: pass -VikingRepoRoot <path> (or set VIKING_REPO_ROOT_HOST in host.env). Nothing was written.` | Step 2 named a Viking stack without its checkout. | Clone Viking (step 1), then run step 2 again with `-VikingRepoRoot`. |
+| `stack '<stack>' not in any registry: the checkout that registers it is not set in host.env` (step 2), or `stack '<stack>' in NORNIR_DOCKER_HOST_STACKS is not in any registry` (doctor) | The checkout the stack runs from isn't named in `host.env`. The lines under it list the registry files read and not read. | Set its key (step 1's table), then run step 2 again. |
 | `docker engine not reachable (is the service running / are you in the docker group?)` | You haven't logged in again since `bootstrap-ubuntu.sh`. | Log out and back in. |
 | `nvidia container runtime not registered with docker (...)` | The NVIDIA container toolkit isn't set up on a GPU host. | Run `bootstrap-ubuntu.sh --gpu` again after the driver is installed. |
 | `<KEY> is not set on web (...)` from `secrets copy` | The Identity host has no value for that client. | Follow the message: `secrets new viking-identity` there first, or set it by hand there ([Accounts and tokens](accounts-and-tokens.md)). |

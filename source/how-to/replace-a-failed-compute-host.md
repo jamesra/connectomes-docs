@@ -82,9 +82,10 @@ with [Size a new compute host](size-a-new-compute-host.md).
 On the new machine, with the stacks from "Before you start", item 2:
 
 ```bash
-pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -Stacks nornir-build,nornir-dashboard,viking-certs,viking-segmentation -SetUserEnv
+pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -Stacks nornir-build,nornir-dashboard,viking-certs,viking-segmentation -VikingRepoRoot /srv/src/Viking -SetUserEnv
 ```
 
+`viking-certs` runs from the Viking checkout: without `-VikingRepoRoot` the script stops before writing anything.
 Log out and back in. The templates it copies are replaced in step 3.
 
 ## 3. Restore Run/ and the models
@@ -279,6 +280,7 @@ once the DNS record moved. Go to step 10.
 |---|---|---|
 | `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` from `ssh` or `stack.ps1 -Target` | The dev box still holds the old machine's host key for the same name. | Step 6.2. |
 | `Unknown target '<new>'. Known: ...` | No entry with that key in the dev box's `targets.psd1`. | Step 6.2. |
+| `viking-certs need a Viking checkout on branch dev: pass -VikingRepoRoot <path> (or set VIKING_REPO_ROOT_HOST in host.env). Nothing was written.` | Step 2 ran without `-VikingRepoRoot`. | Clone Viking (step 1), then run step 2 as shown. |
 | `stack '<stack>' in NORNIR_DOCKER_HOST_STACKS is not in any registry` | A checkout path in the restored `host.env` does not exist on the new machine. | Step 4.1: clone it there, or correct the path. |
 | `<KEY> is empty or a placeholder (Run/<stack>/<stack>.run.env, its secrets/secrets.env, or host.env)` | The archive is older than that key, or step 2's template replaced a file the archive did not have. | Fill it in ([Find where a stack's setting or secret is set](find-where-a-stacks-setting-or-secret-is-set.md)); a shared client secret comes from the Identity host with `secrets copy` ([Add a new host to the deployment](add-a-new-host-to-the-deployment.md), step 4). |
 | `no certificate at <path> (stack.ps1 certs letsencrypt \| acme-eab \| manual)` | The certificate was not pushed. | Step 7. |
