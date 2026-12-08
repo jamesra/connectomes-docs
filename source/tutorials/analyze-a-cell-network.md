@@ -27,26 +27,37 @@ You need Python 3.10 or later and an internet connection. You don't need Viking 
 ## 1. Set up
 
 1. Make a new folder and open a terminal in it.
-2. Install the four packages the scripts use (a [virtual environment](https://docs.python.org/3/library/venv.html)
-   keeps them apart from your other Python work):
+2. Make a [virtual environment](https://docs.python.org/3/library/venv.html) (a private copy of Python that keeps
+   these packages apart from your other Python work) and switch it on. In Windows PowerShell:
+
+   % check: skip the checker already runs this page in a fresh virtual environment
+   ```powershell
+   python -m venv venv
+   venv\Scripts\Activate.ps1
+   ```
+
+   On Linux or macOS use `python3 -m venv venv` and `source venv/bin/activate`. The prompt now starts with `(venv)`.
+
+3. Install the four packages the scripts use: requests (web downloads), pandas (tables), NetworkX (graphs) and
+   Matplotlib (the picture):
 
    % check: run
    ```console
    python -m pip install requests pandas networkx matplotlib
    ```
 
-3. Download both scripts into the folder:
+4. Download both scripts into the folder:
    {download}`analyze_cell_network.py <../../media/scripts/analyze_cell_network.py>` (this tutorial) and
    {download}`export_rc1_example.py <../../media/scripts/export_rc1_example.py>` (from
    [Export annotations](../how-to/export-annotations.md); step 5 uses it).
-4. Start Python in the folder:
+5. Start Python in the folder:
 
    % check: run
    ```console
    python
    ```
 
-5. Paste these lines at the `>>>` prompt:
+6. Paste these lines at the `>>>` prompt:
 
    % check: run
    ```python
@@ -319,6 +330,9 @@ and arrows, as well as colour, tell the link types apart.
 ```
 
 Text version: Graph of cell 180 (CBb6) and its strongest partners, top to bottom. Top row, five cells with conventional synapses onto cell 180, drawn as dashed orange arrows pointing down to it, labelled GAC 5280 (4 synapses), AC 94664 (3), AC 34601, AC 65963 and AC 90969 (2 each). Middle row, cell 180 with two AII amacrine cells joined by dotted teal lines without arrows: GAC Aii 6169 (13 gap junctions) and GAC Aii 3679 (4). Bottom row, five cells receiving ribbon synapses from cell 180, drawn as solid blue arrows pointing down: yAC SAC 8579 (7), yAC SAC 4890 (5), yAC SAC 8577 (5), AC 29277 (5) and GC 8720 (4). A legend names the three line styles.
+
+The picture shows the circuit role in one view: cell 180 (a bipolar cell) sends ribbon output to amacrine and
+ganglion cells, receives conventional synapses from amacrine cells, and is electrically coupled to two AII cells.
 
 `draw_partner_graph` places the partners in rows and draws them with NetworkX on a Matplotlib figure. Read it in
 the script to change the layout or the number of partners per row (`per_row`).
