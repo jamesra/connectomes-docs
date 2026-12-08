@@ -12,6 +12,7 @@ sources:
   - "image:ghcr.io/jamesra/nornir:prod-1.7.36, CreateVikingXML on a copy of the Nornir tutorial volume, 2026-12-07: unknown -StosMap and -StosGroup exit 1 with the messages quoted; leaving out SliceToVolumeLinear1 logged the dropped-group warning; a .stos replaced by other bytes one day older rewrote the zip; a missing .stos logged the error and its group was left out"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.39, CreateVikingXML -StosGroup SliceToVolume1 on a copy of a small test volume, 2026-12-07: first run wrote the zip with mtime_ns= member comments; second run 'VikingXML zip up to date'; a .stos touched (same bytes) kept the zip and updated its recorded time; a .stos given other bytes and a 2020 time rewrote the zip"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at release 1.7.41 (umbrella 6989fb8, buildmanager f2cdb3b: DetermineVolumeScale from the StosMap CenterSection's Scale on the exported StosGroups' ControlChannelName; _warn_scale_outliers, 1%; _min_volume_scale fallback with a warning)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at buildmanager c2f401a (d00cdc4: a CMP-only section's StosMap row is left out of a TEM group, not counted missing; 56fa870 PlanCmpOverlays: a registered CMP-only section's channels are shown on its TEM control section; 4496fe2: the not-registered warning names CMPIntoTEMAlign -start-at CopyStosGroup)"
   - "nornir:nornir-buildmanager 4e9becf (TEMAlign.sh: Grid32's CreateVikingXML right after AssembleStosOverlays -StosGroup Grid, SliceToVolume's at the end; TEMBuildQuantized.sh: BuildTilePyramids -Downsample 32 before CreateVikingXML; its test tests/pipeline/test_temalign_vikingxml_rerun.py: a second TEMBuild + TEMAlign changes the three VikingXML files only by ChannelToVolume transform entries)"
 ---
 
@@ -49,6 +50,13 @@ A pair the StosMap names but the group has no transform for is left out of both 
 `No Section Mapping found in <group> for <mapped> -> <control>`, writes the files anyway, and then stops the run with
 `CreateVikingXML wrote <file> without <n> slice-to-volume transform(s) named by StosMap '<map>'; Viking shows those
 sections unregistered`.
+
+A section with only {term}`CMP` channels (none of the group's registration channels) has no transform in a TEM group
+by design. Its StosMap row is left out of that group with an information line, not counted as missing. Once the
+section has a slice-to-volume transform in the export, `CreateVikingXML` shows its channels on the TEM section it was
+registered to, as extra channels of that section; until then it logs
+`CreateVikingXML: CMP section <n> (<channels>): not registered yet ...` and names the next step
+([Build CMP channels and register them into a TEM volume](../how-to/build-cmp-channels-and-register-them-into-a-tem-volume.md)).
 
 A `-StosMap` or `-StosGroup` the volume does not have stops the run before anything is written:
 `CreateVikingXML: StosMap '<map>' is not in the volume; existing StosMaps: ...` or `CreateVikingXML: StosGroup

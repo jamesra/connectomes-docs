@@ -3,7 +3,7 @@ page-kind: explanation
 sources:
   - "connectomes-deploy:lib/StackLib.ps1 (Get-StackComposeBaseArgs: project, env files, ComposeFiles, overlays, compose.generated.yaml, profiles; Get-StackEnvFileArgs; Get-StackEnvironment; Get-StackComposeOverlays; Test-StackRequired; Invoke-WithProcessEnv; Get-RepoRootFromEnv; Import-StackRegistry)"
   - "connectomes-deploy:lib/DotEnv.ps1 (Parse-NornirEnvLine, Read-NornirEnvFile: quotes, comments, errors by file, line and key; the `$` warning)"
-  - "connectomes-deploy:stack.ps1 (Invoke-ComposeStack: the action arguments, Push-Location to the checkout, Save-StackConsoleLog; Invoke-ModelAction; -Root with -Target refused)"
+  - "connectomes-deploy:stack.ps1 (Invoke-ComposeStack: the action arguments, Push-Location to the checkout, Save-StackConsoleLog; Invoke-ModelAction; -Root with -Target refused; rechecked at bfa0ec3: logs saved before restart, rebuild and down, newest 20 kept; -Service on up uses --no-deps without --remove-orphans)"
   - "connectomes-deploy:docs/conventions.md (STACK_COMPOSE_OVERLAYS, STACK_PROFILES are opt-in)"
   - "connectomes-deploy:stacks/viking-proxy/compose.backend.yaml, stacks/*/compose.macvlan.yaml"
   - "Viking:deploy/stacks.psd1 (ComposeFiles, Profiles, Required per stack)"
@@ -147,10 +147,11 @@ Compose compares each service's merged settings with the running container. On `
   recreated, and the others say `Running`;
 - a container whose tag was pulled again may stay on the old image: after a pull, use `restart` and prove it moved
   ([Update a stack after a floating-tag pull](../how-to/update-a-stack-after-a-floating-tag-pull.md));
-- a service that is no longer in any file is removed (`--remove-orphans`).
+- a service that is no longer in any file is removed (`--remove-orphans`). With `-Service <name>`, `up` acts on that
+  one service only (`--no-deps`, no `--remove-orphans`).
 
-`restart` recreates every container of the stack, changed or not, and saves the old containers' console logs to
-`Logs/<stack>/` first; `up` doesn't save them. Script stacks (`nornir-build` and the other `script` stacks) don't go
+`restart` recreates every container of the stack, changed or not. Before `restart`, `rebuild` and `down`, `stack.ps1`
+saves the old containers' console logs to `Logs/<stack>/` (the newest 20 per stack are kept); `up` doesn't save them. Script stacks (`nornir-build` and the other `script` stacks) don't go
 through this function: they get the merged values as environment when their container is created.
 
 Running `up` twice in a row is a cheap check: when every line of the second run says `Running`, the containers match

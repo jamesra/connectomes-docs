@@ -4,6 +4,7 @@ sources:
   - "Sam2Trainer:SegmentationServer/docker-compose.yml (restart unless-stopped, gpus all, no mem_limit or deploy.resources.limits; only a GPU reservation)"
   - "Sam2Trainer:SegmentationServer/start.sh (PID 1 is start.sh; the server is its child python3 process)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/__main__.py (--cache-max-memory-bytes, the server's own host-memory cap)"
+  - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/embedding_store.py and tile_store.py at 5cdc1cc (SEGMENTATION_EMBEDDING_RAM_ENTRIES default 4, 40 to 85 MiB each; SEGMENTATION_TILE_RAM_BYTES default 2 GiB; docker-compose.yml passes the first through since d5c6a2c)"
   - "Sam2Trainer:docker/compose.cursor-dev.yaml (trainer container: gpus all, shm_size 64gb, nofile ulimit, no memory limit)"
   - "Sam2Trainer:sam2_segmentation_trainer/config/em_finetune.yaml (num_workers 4, persistent_workers)"
   - "Sam2Trainer:sam2_segmentation_trainer/train.py (handles torch.cuda.OutOfMemoryError only; host-memory kills are not caught)"
@@ -43,7 +44,7 @@ No compose file or launch script for the GPU host sets `mem_limit`, `deploy.reso
 
 | Container | Memory setting | What bounds it instead |
 |---|---|---|
-| Segmentation servers, one per model | None | Its own caps: 8 GiB of cached tiles and embeddings plus 2 GiB of uploaded tiles by default ([Capacity of the services](../reference/capacity-of-the-services.md)) |
+| Segmentation servers, one per model | None | Its own caps: 8 GiB of cached tiles and embeddings plus 2 GiB of uploaded tiles by default, and a few hundred MiB for the last 4 image embeddings (`SEGMENTATION_EMBEDDING_RAM_ENTRIES`) ([Capacity of the services](../reference/capacity-of-the-services.md)) |
 | Trainer (`sam2-trainer-cursor-dev-1`) | None; `/dev/shm` up to 64 GB | The batch size and the 4 data-loader workers |
 | `nornir-build` | None; `/dev/shm` up to 64 GB | The worker count (about 2 to 3 GB per worker) |
 | Segmentation galleries, `nornir-dashboard` | None | Their own use |

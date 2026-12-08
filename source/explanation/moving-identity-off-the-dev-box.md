@@ -2,7 +2,7 @@
 page-kind: explanation
 sources:
   - Viking:Servers/IdentityServer/Identity.Configuration/SharedIdentityDataProtection.cs
-  - Viking:Servers/IdentityServer/Identity.Configuration/SigningKeyRecovery.cs
+  - "Viking:Servers/IdentityServer/Identity.Configuration/SigningKeyRecovery.cs (9f6da2d5b: deletes unreadable keys only when at least one stored key is readable; otherwise logs an error and deletes nothing)"
   - Viking:Servers/IdentityServer/IdentityServerStandalone/Program.cs
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Program.cs
   - Viking:Servers/IdentityServer/IdentityServerStandalone/appsettings.Docker.json
@@ -68,9 +68,13 @@ together with that key ring.
 When Identity starts with a key ring it cannot unwrap:
 
 1. The sign-in cookie cannot be read: every browser session is signed out.
-2. `SigningKeyRecovery` finds stored signing keys whose data-protection key is missing, logs
-   `Deleting IdentityServer signing key <kid> because its data-protection key is not in the key ring.`, deletes
-   them, and creates a new one. No token was signed with them, so this alone breaks nothing.
+2. `SigningKeyRecovery` looks for stored signing keys it cannot unwrap. When none of them can be read, the usual case
+   with a fresh key ring, it deletes nothing and logs an error starting
+   `None of the <n> stored IdentityServer signing key(s) (<kids>) can be read with this data-protection key ring.`:
+   another Identity server may still sign with them. The keys stay in the grants database until someone deletes them
+   by hand. When only some cannot be read, it logs
+   `Deleting IdentityServer signing key <kid> because its data-protection key is not in the key ring.` for each and
+   deletes them. No token was signed with these automatic keys, so this alone breaks nothing.
 3. Stored grants protected with the old ring, and emailed confirmation or password-reset links, no longer work.
 4. With a new certificate, tokens are signed with the new key, and the old certificate's key is no longer
    published. Tokens signed before the restart are refused (`IDX10503`) until they expire, within an hour. The

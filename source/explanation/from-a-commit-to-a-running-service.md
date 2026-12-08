@@ -11,7 +11,7 @@ sources:
   - Viking:.cursor/skills/deploy-iis-services/SKILL.md
   - Viking-Net4.8:Clients/Viking/Viking/PublishVelopack.ps1
   - Viking-Net4.8:Clients/Viking/Viking/DeployVelopack.ps1
-  - Viking-Net4.8:.claude/skills/deploy-viking-test/SKILL.md
+  - Viking-Net4.8:.cursor/skills/deploy-viking-test/SKILL.md
   - nornir:.github/workflows/unit-tests.yml
   - nornir:.github/workflows/docs.yml
   - nornir:.github/workflows/pyre-windows-release.yml
@@ -37,11 +37,11 @@ report which step is still to do.
 
 | You changed | Where it runs | What carries it there | Step-by-step |
 |---|---|---|---|
-| Viking client (Viking `Net4.8`, `Clients/`) | Every annotator's workstation | `PublishVelopack.ps1` builds, signs and packs; `DeployVelopack.ps1` copies the pack to the update feed. Installed clients pick it up from the feed. The signed channel needs the maintainer's code-signing key; the unsigned Viking Test channel (`-TestChannel`) does not. | Skill `deploy-viking-test` in Viking `Net4.8` (`.claude/skills/deploy-viking-test/SKILL.md`); users: [Install Viking](../how-to/install-viking.md) |
+| Viking client (Viking `Net4.8`, `Clients/`) | Every annotator's workstation | `PublishVelopack.ps1` builds, signs and packs; `DeployVelopack.ps1` copies the pack to the update feed. Installed clients pick it up from the feed. The signed channel needs the maintainer's code-signing key; the unsigned Viking Test channel (`-TestChannel`) does not. | Skill `deploy-viking-test` in Viking `Net4.8` (`.cursor/skills/deploy-viking-test/SKILL.md`); users: [Install Viking](../how-to/install-viking.md) |
 | OData or Export (Viking `dev`), WCF annotation server (Viking `Net4.8`) | IIS host, one copy for every volume | A build copied into the IIS host's `Services` folder; a deploy updates every volume at once. | [How the IIS services are deployed](how-the-iis-services-are-deployed.md), [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md) |
 | Identity, gRPC annotation, corrections, proxy, certificates (Viking `dev`, `Servers/`) | Web host, in Docker | `stack.ps1 <stack> rebuild -Target web -Sync`: fast-forwards the host's checkout to what you pushed, builds the image there and recreates the container. | [Deploy and update stacks](../how-to/deploy-and-update-stacks.md) |
 | Segmentation server ({term}`Sam2Trainer` `SegmentationServer/`) | Compute host, in Docker | `stack.ps1 viking-segmentation rebuild -Target compute -Sync`. New weights are not code: `stack.ps1 viking-segmentation model <prefix> <file.pt>`. | [Deploy and update stacks](../how-to/deploy-and-update-stacks.md), [Operate the segmentation server](../how-to/operate-the-segmentation-server.md) |
-| Nornir packages (`nornir-*` submodules) | Compute host, inside the `nornir:cupy` or `nornir:prod` image | The packages are baked into the image. `stack.ps1 nornir-build rebuild` only restarts the container, so build (or pull) a new image first. | [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md), [Run the build appliance](../how-to/run-the-build-appliance.md) |
+| Nornir packages (`nornir-*` submodules) | Compute host, inside the `nornir:cupy` or `nornir:prod` image | The packages are baked into the image. `stack.ps1 nornir-build rebuild` only recreates the container from the image already on the host, so build (or pull) a new image first. | [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md), [Run the build appliance](../how-to/run-the-build-appliance.md) |
 | Pyre (`nornir-pyre`) | Workstations | A `pyre-*` or `v*` tag starts the Pyre Windows Release workflow, which publishes `Pyre-Setup.exe` as a GitHub Release. | [Installing Pyre on Windows](https://nornir.github.io/packages/pyre_install.html) |
 | `.proto` files (`gRPC_Protos`) | Every server and client that uses them | Nothing on their own: each parent repository must move its submodule pointer, then deploy as above. | [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md) |
 | This site (connectomes-docs `main`) | connectomes.pitt.edu | The `site` workflow builds on every push to `main` and every 3 hours, and publishes to the `site` branch; the viking-docs container fetches that branch every 300 s by default. | [Add or change a page on this site](../how-to/contribute-to-this-site.md) |

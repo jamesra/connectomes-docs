@@ -4,9 +4,8 @@ sources:
   - "Sam2Trainer:SegmentationServer/docker-compose.yml (one image, ${VIKING_SEGMENTATION_IMAGE:-viking-segmentation-server:latest}, in the shared segmentation-common template; build section on every server)"
   - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (writes compose.generated.yaml, one service per models.json row extending segmentation-model; reports only the selected rows as services to start)"
   - "Sam2Trainer:deploy/stacks.psd1 (viking-segmentation ModelScript)"
-  - "connectomes-deploy:stack.ps1 (Invoke-ModelAction: compose up -d --remove-orphans <selected services>; Write-StaleServiceWarning; restart = up -d --force-recreate --remove-orphans; rebuild = build --pull, then the same)"
-  - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/result_store.py (primary key includes model_version and server_version)"
-  - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/server.py (_server_version: the package version)"
+  - "connectomes-deploy:stack.ps1 (rechecked at bfa0ec3. Invoke-ModelAction: compose up -d --remove-orphans --force-recreate <selected services>, no --force-recreate after -Remove; Write-StaleServiceWarning names restart -Service; restart = up -d --force-recreate --remove-orphans, or --no-deps <service> with -Service; rebuild = build --pull, then the same)"
+  - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/result_store.py (primary key includes model_version and server_version; server_version holds results-v<RESULTS_VERSION>, not the package version; 5cdc1cc)"
   - "Viking:Servers/certbot/renew-loop.sh (docker restart after a renewal: same container, same image)"
   - "Dev box legacy deploy, D:/Docker/Builds/SegmentationServer/rebuild-and-start.ps1 (builds the image every run, then up -d --force-recreate --no-deps --no-build for the selected servers only)"
   - "Read-only checks on the dev box, 2026-12-07: docker inspect of viking-segmentation-latest-1, -v3-1, -sem-v1-1 and -v5-1 (Created, Image, Config.Image, compose labels, SAM2_CHECKPOINT); docker image inspect viking-segmentation-server:latest. Nothing was recreated. The compute host was not checked for this page."
@@ -41,8 +40,9 @@ explains this for any stack). The model action touches only the models it names:
 
 | Action | Builds or pulls the image? | Recreates |
 |---|---|---|
-| `stack.ps1 viking-segmentation model v7 v7/v7.4.pt` | No; it uses the tag as it is on the host | Only `segmentation-v7`, and only if its settings or the tag's image changed |
+| `stack.ps1 viking-segmentation model v7 v7/v7.4.pt` | No; it uses the tag as it is on the host | Only `segmentation-v7`, always (`--force-recreate`, so weights replaced under the same path are loaded) |
 | `stack.ps1 viking-segmentation model` (no prefix) | No | Every model row |
+| `stack.ps1 viking-segmentation model -Remove <prefix>` | No | None; the removed model's container goes |
 | `stack.ps1 viking-segmentation rebuild` | Builds (`build --pull`) | Every container of the stack |
 | `stack.ps1 viking-segmentation restart` | No (`-Images ghcr` pulls first) | Every container of the stack |
 | `stack.ps1 viking-segmentation pull` | Pulls | None |
@@ -57,7 +57,7 @@ image ID) for all of them.
 `stack.ps1 viking-segmentation model` warns when this happens, after it starts the servers it selected:
 
 ```text
-viking-segmentation: segmentation-v3, segmentation-sem-v1 still run an older build of their image. 'stack.ps1 viking-segmentation restart' moves every service to the current build (a short outage per model).
+viking-segmentation: segmentation-v3, segmentation-sem-v1 still run an older build of their image. 'stack.ps1 viking-segmentation restart -Service <name>' moves one to the current build; without -Service, all of them.
 ```
 
 The warning only reads; it never recreates anything. The dev box's legacy deploy has no such warning.
@@ -96,7 +96,7 @@ locations are segmented anew. Manual traces are never affected.
 ## Bringing them together
 
 Moving every model onto the current build is one command, `stack.ps1 viking-segmentation restart -Target <host>`,
-which recreates every container: each model is down for its start-up (up to 10 minutes while the model loads and
+which recreates every container; `-Service segmentation-<prefix>` limits it to one model. Each recreated model is down for its start-up (up to 10 minutes while the model loads and
 the encoder compiles), and Viking's segment requests to it fail meanwhile. Plan it like any
 other outage ([Plan a maintenance window](../how-to/plan-a-maintenance-window.md)); who approves it is on
 [Find which build each service container runs](../how-to/find-which-build-each-service-container-runs.md), "Who
