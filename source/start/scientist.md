@@ -125,20 +125,32 @@ pages need no programming; the analysis pages give short Python scripts to copy 
   cells the first and last sections cut.
 - [Check for edge effects: partner counts by distance from the volume's lateral edge](../how-to/check-for-edge-effects-by-distance-from-the-volume-edge.md):
   whether tracing or the edge explains a drop.
+- [Rank cells whose tracing stops short of their synapses](../how-to/rank-cells-whose-tracing-stops-short-of-their-synapses.md):
+  contacts on sections beyond a cell's own first or last section.
+- [Find cells whose tracing stops at a hole of missing tiles](../how-to/find-cells-whose-tracing-stops-at-a-hole-of-missing-tiles.md):
+  open ends at a gap in a section's mosaic.
+- [Find synapses that sit over a hole of missing tiles](../how-to/find-synapses-that-sit-over-a-hole-of-missing-tiles.md):
+  contacts drawn where the section has no image.
 - [Check that a cell's synapses and gap junctions lie on its traced cable](../how-to/check-that-a-cells-synapses-and-gap-junctions-lie-on-its-cable.md):
   contacts off the cell or on unlinked pieces.
 - [Check that both halves of a gap junction agree](../how-to/check-that-both-halves-of-a-gap-junction-agree.md):
   unpartnered, one-way, wrong-type and same-cell links.
 - [Screen a class for same-cell chemical synapses](../how-to/screen-a-class-for-same-cell-chemical-synapses.md): cells
   and fragments to audit before a partner analysis.
+- [Audit same-cell chemical synapses: autapse or merged cells](../how-to/audit-same-cell-chemical-synapses-autapse-or-merged-cells.md):
+  decide for each whether the tissue shows an autapse or the annotation is wrong.
 - [Use self gap junctions per class as a tracing-quality check](../how-to/use-self-gap-junctions-per-class-as-a-tracing-quality-check.md):
   classes that should have none point to cells to audit.
+- [Audit a cell's self gap junctions: keyhole or annotation error](../how-to/audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md):
+  decide for each whether the tissue shows a keyhole or the annotation is wrong.
 - [Measure how consistently annotators size synapses](../how-to/measure-how-consistently-annotators-size-synapses.md):
   contact line length by anonymous annotator.
 - [Compare presynaptic and postsynaptic line lengths on the same synapse](../how-to/compare-presynaptic-and-postsynaptic-line-lengths-on-the-same-synapse.md):
   the two halves of each synapse, one annotator against two.
 - [Measure how consistently annotators draw soma circles](../how-to/measure-how-consistently-annotators-draw-soma-circles.md):
   each annotator's circles against the others' and against outlines.
+- [Read a cell's history: who changed what and when](../how-to/read-a-cells-history-who-changed-what-and-when.md):
+  whose tracing a cell is and when it last changed, before you measure it.
 
 ### Compare with cells as samples
 
@@ -240,7 +252,7 @@ pages need no programming; the analysis pages give short Python scripts to copy 
   coupled ON cone bipolar cells.
 - [Test the gap-junction coupling matrix](../how-to/test-the-gap-junction-coupling-matrix.md): each class pair read
   from both classes, false discovery rate controlled.
-- [Check the gap-junction coupling matrix with doubtful cells counted](../how-to/check-the-gap-junction-coupling-matrix-with-doubtful-cells-counted.md):
+- [Check how a result moves when doubtful cells are counted: the coupling matrix](../how-to/check-how-a-result-moves-when-doubtful-cells-are-counted.md#doubtful-cells-coupling-matrix):
   robust at the default 5-link rule, not below it.
 - [Compute gap-junction coupling density per µm of cable, matched on extent](../how-to/compute-gap-junction-coupling-density-per-um-of-cable-matched-on-extent.md):
   CBb5 and CBb6, self gap junctions left out.
