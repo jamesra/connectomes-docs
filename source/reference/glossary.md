@@ -36,6 +36,10 @@ TrakEM2) or in general image registration. Use the term on the left on this site
 ## Imaging
 
 ```{glossary}
+chatter
+  Light and dark stripes at a regular spacing, parallel to the knife edge, from the knife or block vibrating during
+  the cut. See [Tell a knife mark or chatter from a membrane](../how-to/tell-a-knife-mark-or-chatter-from-a-membrane.md).
+
 CMP
 computational molecular phenotyping
   A light-microscope method that labels sections with antibodies against small molecules (for example GABA, glycine,
@@ -43,6 +47,11 @@ computational molecular phenotyping
   sections, so a traced cell can be matched to its molecular class (Anderson et al. 2009, 2011).
 
   Also called: small-molecule immunocytochemistry; multiplexed molecular profiling.
+
+crease
+  The line where a section turned over on itself: the edges of a fold, or a single line where it bent. It runs
+  straight across cells and is on one section only. See
+  [Tell a fold's crease from a membrane](../how-to/tell-a-folds-crease-from-a-membrane.md).
 
 en face
   Seen face-on. Of a contact (a synapse or gap junction), lying flat in the section, so the section holds a slab of it
@@ -53,8 +62,17 @@ en face
   Also called: face-on; cut flat; tangential section (of a contact).
 
 fold
-  A crease where a section folded over on itself while it was cut or picked up: a band darker than any membrane, on one
-  section only. See [Tell a conventional synapse from an oblique membrane cut or a fold](../how-to/tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md).
+  A place where a section folded over on itself while it was cut or picked up: a band darker than any membrane, on one
+  section only. See [Tell a conventional synapse from an oblique membrane cut or a fold](../how-to/tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md)
+  and [Tell a fold's crease from a membrane](../how-to/tell-a-folds-crease-from-a-membrane.md).
+
+knife mark
+  A straight line left in a section by a nick or debris on the knife edge, along the cutting direction. Usually paler
+  than the tissue (the section is thinner there) and may split. A nick marks the same place on a run of sections;
+  debris marks one or a few. See
+  [Tell a knife mark or chatter from a membrane](../how-to/tell-a-knife-mark-or-chatter-from-a-membrane.md).
+
+  Also called: score; knife score.
 
 oblique cut
   A membrane that runs at a slant through the section's thickness, so it shows as a grey smudge without a sharp edge
@@ -151,11 +169,14 @@ Quantized
   [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md).
 
 damaged section
-  A section listed in its {term}`block`'s `NonStosSectionNumbers`: it is still registered to a neighbour, but no
-  other section is registered to it, so the registration chain steps over it. See
-  [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md).
+  A section that is torn, folded, holed, warped, stained or partly without image in places. Damage comes in
+  degrees: most damaged sections stay in the registration chain and are readable away from the damage; one with a
+  large hole or warp may be made a {term}`leaf section` (in Nornir, listed in its {term}`block`'s
+  `NonStosSectionNumbers`). Traces across damage may need more care. See
+  [Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md)
+  and [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md).
 
-  Also called: bad section, excluded reference section.
+  Also called: bad section.
 
 DefaultStosGroup
   An attribute of the `<Volume>` element in the {term}`VikingXML` that names the {term}`StosGroup` Viking opens with
@@ -522,7 +543,7 @@ skeleton
 
 status tag
   A {term}`tag` that says where a cell stands, set with one key and given your user name as its value:
-  such as `In Progress`, `Check`, `Done` or `Needs Work` (for example `Done: jsmith`). See
+  such as `In Progress`, `Check`, `Done` or `Needs Work` (for example `Done: <user name>`). See
   [Work alongside other annotators](../how-to/work-alongside-other-annotators.md) and
   [Review a finished cell](../how-to/review-a-finished-cell.md).
 
@@ -625,6 +646,10 @@ sensitivity check
   [Check how a result moves when doubtful cells are counted](../how-to/check-how-a-result-moves-when-doubtful-cells-are-counted.md).
 
   Also called: sensitivity analysis, robustness check.
+
+leaf section
+  A section that the registration chain registers onto one neighbour, with no section registered onto it; the next
+  section is registered past it. Damage, holes and warp are common reasons.
 
 linking completeness
   The share of a cell's synapse or gap junction halves that are joined by a {term}`structure link` to a partner
@@ -1408,6 +1433,10 @@ coverage factor
 divergence
   For a pathway from class A to class B, the number of different B cells one A cell makes a linked synapse onto. The
   reverse of {term}`convergence`.
+
+generic label
+  A label naming only a broad class (`AC`, `GAC`, `yAC`, `BC`, `CB`, `GC`) that could hide a subclass. Which broad
+  labels matter depends on the pathway: an AII cell can hide behind `AC` or `GAC`, not the GABAergic `yAC`.
 
 path distance
   The distance from the soma to a point measured along the cell's processes, not in a straight line. See

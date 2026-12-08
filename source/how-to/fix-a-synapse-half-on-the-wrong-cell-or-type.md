@@ -11,7 +11,7 @@ sources:
   - 'Viking-Net4.8:Servers/AnnotationService/AnnotationService/AnnotateService.cs (Update(Structure[]): write rights; a deleted structure''s links are removed)'
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/TranslateLocationCommand.cs (Ctrl copies another line's shape)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (structure keys and preset tags; Shift+R, Shift+S, Shift+B, Shift+E tag keys)
-  - 'Viking-Net4.8:VikingChangelog.md (1.2.157, not yet released: Change Parent..., parent type check)'
+  - 'Viking-Net4.8:VikingChangelog.md (1.2.157: Change Parent..., parent type check)'
 ---
 
 # Fix a synapse half on the wrong cell or of the wrong type

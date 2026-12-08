@@ -153,6 +153,8 @@ For people who trace cells, synapses and gap junctions in Viking.
 
 - [Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md):
   trace across a gap.
+- [Tell a knife mark or chatter from a membrane](../how-to/tell-a-knife-mark-or-chatter-from-a-membrane.md):
+  straight pale lines and evenly spaced stripes left by the knife, and what to draw across them.
 - [Report a bad section or registration](../how-to/report-a-bad-section.md): tell the operators.
 - [Check a registration with the mesh views](../how-to/check-a-registration-with-the-mesh-views.md): see whether
   sections line up.
@@ -177,6 +179,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   the shifted tissue beside a tear, following a process across it, a tear versus a cell boundary, and when to tag Questionable.
 - [Trace a cell across a fold](../how-to/trace-a-cell-across-a-fold.md):
   which layer belongs to which side, never outline or link inside the band, the shift beside it, and when to tag Questionable.
+- [Tell a fold's crease from a membrane](../how-to/tell-a-folds-crease-from-a-membrane.md):
+  a straight line across processes that is gone on the next section, and how to outline across it.
 - [Check a cell's links after its section's mosaic was replaced](../how-to/check-a-cells-links-after-its-sections-mosaic-was-replaced.md):
   a read-only check that your cells' linked shapes still meet and sit on the tiles after a remap.
 
@@ -296,8 +300,12 @@ For people who trace cells, synapses and gap junctions in Viking.
   Review-only actions.
 - [Review the links you made to other annotators' cells this week](../how-to/review-the-links-you-made-to-other-annotators-cells-this-week.md):
   a read-only list of your new links onto cells others traced or claimed, what to check, and telling the owner.
+- [Ask another annotator to check a link on their cell](../how-to/ask-another-annotator-to-check-a-link-on-their-cell.md):
+  tag your half Questionable with a note, send location numbers and a Ctrl+C position, close it when they answer.
 - [Move or delete an annotation another annotator made](../how-to/move-or-delete-an-annotation-another-annotator-made.md):
   when to fix it yourself, when to ask, and how to leave the request in the cell's notes.
+- [Reply to a link check another annotator sent you](../how-to/reply-to-a-link-check-another-annotator-sent-you.md):
+  find the spot by number, decide, fix your side or answer, and clear only your own Questionable tag.
 - [Undo an edit or get back a deleted annotation](../how-to/undo-an-edit-or-get-back-a-deleted-annotation.md):
   what Ctrl+Z puts back, what to redo by hand, and what to report when a structure is deleted.
 - [Find which of your edits did not save](../how-to/find-which-of-your-edits-did-not-save.md): Viking's messages,

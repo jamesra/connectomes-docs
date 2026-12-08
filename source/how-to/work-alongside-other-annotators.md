@@ -40,7 +40,7 @@ seeing it, and a branch traced twice gives the cell a wrong skeleton.
 ## Mark the cells you are working on
 
 Put the mouse on any location of the cell and press the key. Each adds a tag with your user name as its value, for
-example `In Progress: jsmith`, and saves at once.
+example `In Progress: <user name>`, and saves at once.
 
 | Key | Tag | Use it for |
 | --- | --- | --- |
