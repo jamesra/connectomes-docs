@@ -14,11 +14,11 @@ sources:
 
 # Analyse cell 180's connections in Python
 
-In about 20 minutes you will download cell 180's network from RC1's public export, load it with NetworkX and pandas,
+In about 20 minutes you will download cell 180's network from RC1's public export, load it with {term}`NetworkX` and pandas,
 list the cells it connects to by cell class and by link type, count its synapses per partner, and draw its strongest
 partners as a small graph.
 
-This continues [Your first Viking session](first-viking-session.md), where you found cell 180, a CBb6 ON cone bipolar
+This continues [Your first Viking session](first-viking-session.md), where you found cell 180, a {term}`CBb6` ON cone bipolar
 cell, and followed it to one {term}`ribbon synapse` and one {term}`gap junction`. Here you look at all of them at once.
 
 You need Python 3.10 or later and an internet connection. You don't need Viking or an account: RC1's export and
@@ -78,7 +78,7 @@ names the earlier ones made.
 
 ## 2. Download the network
 
-The Network export returns a cell, every cell linked to it, and the links between them (`hops=1`), as GraphML, a
+The Network export returns a cell, every cell linked to it, and the links between them (`hops=1`), as {term}`GraphML`, a
 graph format NetworkX reads.
 
 % check: run

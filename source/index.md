@@ -127,6 +127,8 @@ Topics move onto this site one at a time. Until a topic moves, its page stays on
 <img class="landing-footer-strip" src="_static/figures/landing/footer.jpg" width="1367" height="400" alt="3D reconstructions of traced retinal neurons on black: a green neuron studded with coloured synapse markers and a dense network of cyan processes.">
 ```
 
+Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).
+
 ```{toctree}
 :hidden:
 
