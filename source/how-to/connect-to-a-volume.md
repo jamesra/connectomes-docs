@@ -26,6 +26,9 @@ Viking asks for these in one window, in order: log in, pick a {term}`volume`, pi
 (only when there is more than one), pick a {term}`segmentation service`. Each step below names the buttons as they
 appear.
 
+What each choice means for your tracing: the volume fixes the images and how the sections are aligned to each other; the annotation server holds
+the traced cells, synapses and gap junctions, so a different server shows a different set of annotations on the same images. The
+segmentation service only supplies proposed outlines; it changes nothing you have traced.
 ## Log in
 
 1. Start Viking ([Install Viking](install-viking.md) if you don't have it). The **Viking Login** window opens.
@@ -122,7 +125,7 @@ page you are on, and a dialog box.
 | **Authentication Error** dialog: `Failed to authenticate to volume:` followed by `Volume element not found in XML` or `Volume name not found in XML` | The file is XML but not a valid `.VikingXML` volume description. | Use the correct file; ask the volume's owner. |
 | **Authentication Error** dialog: `Failed to authenticate to volume:` with any other text | The Identity server refused permission for this volume, or could not be reached. | If the text mentions time or network, the Identity server is down. Otherwise your account may lack access to this volume: ask for it, and quote the text. |
 | **Volume Load Failed** dialog: `Could not load the volume from: ...` | Login worked, but the volume's files could not be downloaded. | Viking closes. Start it again; if it repeats, report the volume's server (below). |
-| **Transforms Missing** warning: `... section transforms (.stos) could not be loaded from the server ...` | Some section-to-section transforms did not download. Those sections are shown unaligned, and annotations cannot be saved on the sections the warning lists. | Close Viking and open the volume again; this usually fixes it. If it repeats, report it with the "First:" line from the warning. |
+| **Transforms Missing** warning: `... section transforms (.stos) could not be loaded from the server ...` | Some section-to-section transforms did not download. Those sections are shown without their transform, so their images do not line up with their neighbours: a cell's profile can sit in the wrong place from one section to the next. Annotations cannot be saved on the sections the warning lists. | Close Viking and open the volume again; this usually fixes it. If it repeats, report it with the "First:" line from the warning. |
 | **Viking** dialog: `Viking could not load annotations.` | The volume opened, but the annotation server refused or failed. | You can still view images. Report it as an annotation server problem (below) with the text from the dialog. |
 
 ## Reporting a problem

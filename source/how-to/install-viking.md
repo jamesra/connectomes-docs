@@ -52,12 +52,7 @@ that the publisher is unknown. Use it when a Viking developer asks you to try a 
 
 The version you run is in the Viking window title.
 
-| Channel | Version | Date |
-|---|---|---|
-| Viking (signed release, from a verified publisher) | 1.2.158 | 2026-12-07 |
-| Viking Test (unsigned) | 1.2.157 | 2026-12-07 |
-
-A version's changes reach Viking Test first and the signed Viking at a later release. What each version changed is in
+A version's changes reach Viking Test first and the signed Viking at a later release. The latest version of each and what it changed are in
 the [Viking change log](../reference/viking/client/changelog.md).
 
 ## Troubleshooting
