@@ -3,7 +3,7 @@
  * Reads the JSON written by media/scripts/cell_network_json.py (data-src on the .cnx element) and draws the cell in
  * the middle with its partner cells grouped by class around it: inputs above, gap junction partners beside, outputs
  * and the rest below. One line per group and contact type joins the group to the cell; line style, arrows and words
- * carry the type, colour only helps. Selecting (click, tap or keyboard focus) a partner shows its contacts and where
+ * carry the type, colour only helps. Selecting (click, tap, or Tab to it and press Enter or Space) a partner shows its contacts and where
  * to find it in Viking. Check boxes filter by contact type. Narrow containers stack the groups and drop the lines.
  * Without JavaScript, or if the data can't be loaded, the still image (data-fallback) is shown instead.
  * Plain JavaScript, no libraries.
@@ -115,7 +115,6 @@
           [el("span", { "class": "cnx-chip-id", text: String(p.id) }),
            el("span", { "class": "cnx-chip-n", "aria-hidden": "true", text: String(total) })]);
         b.addEventListener("click", function () { select(p, b, box); });
-        b.addEventListener("focus", function () { select(p, b, box); });
         chips.appendChild(b);
         view.buttons.push({ partner: p, button: b });
       });
@@ -138,7 +137,7 @@
 
     function showPlaceholder() {
       details.textContent = "";
-      details.appendChild(el("p", { text: "Select a partner cell (click, tap, or Tab to it) to see its contacts " +
+      details.appendChild(el("p", { text: "Select a partner cell (click, tap, or Tab to it and press Enter or Space) to see its contacts " +
         "with cell " + cellId + " and where to find it in Viking." }));
     }
 

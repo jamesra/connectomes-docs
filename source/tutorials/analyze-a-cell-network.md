@@ -341,7 +341,7 @@ the script to change the layout or the number of partners per row (`per_row`).
 
 The movie on the [home page](../index.md) ends with RC1 cell 410, an AII amacrine cell like cell 180's strongest
 partner, 6169. The explorer below shows cell 410's partners grouped by class: inputs above the cell, gap junction
-partners beside it, outputs and the rest below. Select a partner (click, tap, or Tab to it) to see its contacts with
+partners beside it, outputs and the rest below. Select a partner (click, tap, or Tab to it and press Enter or Space) to see its contacts with
 cell 410 and a `viking://` link or Ctrl+G position that opens it in Viking
 ([Share a location](../how-to/share-a-location.md)). The check boxes show or hide each contact type.
 
