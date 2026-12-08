@@ -72,10 +72,20 @@ Viking, and it changes nothing.
    min_mine = 5          # a cell counts as yours when you last saved at least this many of its locations
    max_sections = 10     # look for the nearest pair of locations up to this many sections apart
 
+   def fetch(url, params=None):
+       """One GET. On an error, say so without the URL: the query can hold your user name."""
+       try:
+           r = requests.get(url, params=params, timeout=300)
+           r.raise_for_status()
+           return r.json()
+       except requests.RequestException as e:
+           why = f"HTTP {e.response.status_code}" if e.response is not None else type(e).__name__
+           raise RuntimeError(f"OData query failed ({why}); check odata and me, or try again later") from None
+
    def get_all(path, **params):
        rows, url = [], f"{odata}/{path}"
        while url:
-           page = requests.get(url, params=params, timeout=300).json()
+           page = fetch(url, params)
            rows += page["value"]
            url, params = page.get("@odata.nextLink"), None
        return rows
@@ -252,6 +262,6 @@ Linking needs Annotate rights. Locations another annotator traced are theirs to 
 | The drag does not snap to the other location, or the line is red | The other location is not on an adjacent section, is of another structure, or is already linked to this one. | Check both numbers belong to the cell, and that the other section is the one above or below (row 3 of the table). |
 | `cells: 0` | `me` is not your user name as stored, or every location of yours was saved since by someone else (a reviewer, or an operator's remap, which makes the operator the **Last Editor**). | Copy the name from **Last Editor**, or set `cells` by hand. |
 | The pieces count did not drop after you linked | The link was not saved, or the script read the volume first. | Run the script again; if it stays, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |
-| The script stops with `KeyError: 'value'` or `KeyError: 'Notes'` | The OData service answered with an error, for example a wrong volume name or cell number, or a user name with a `'` in it. | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error; write a `'` in `me` as `''`. |
+| The script stops with `RuntimeError: OData query failed (HTTP <code>)`, `KeyError: 'value'` or `KeyError: 'Notes'` | The OData service answered with an error, for example a wrong volume name or cell number, or a user name with a `'` in it. | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error; write a `'` in `me` as `''`. |
 | Every section is listed as `sections between` | `volume_xml` is another volume's, or did not load. | Set it to the address under **Selected URL:** for this volume. |
 | You want to know when the merge happened | No record says; `LastModified` on the moved locations is rewritten by every volume position refresh. | [Check a cell after someone else merged or split it](check-a-cell-after-someone-else-merged-or-split-it.md), "Who did it, and when". |

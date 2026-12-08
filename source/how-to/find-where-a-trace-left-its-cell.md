@@ -81,10 +81,20 @@ Viking, and it changes nothing.
                   # and this many times the usual step of the links on either side
    many = 5       # name two sections between which the cell has at least this many jumps
 
+   def fetch(url, params=None):
+       """One GET. On an error, say so without the URL: the query can hold your user name."""
+       try:
+           r = requests.get(url, params=params, timeout=300)
+           r.raise_for_status()
+           return r.json()
+       except requests.RequestException as e:
+           why = f"HTTP {e.response.status_code}" if e.response is not None else type(e).__name__
+           raise RuntimeError(f"OData query failed ({why}); check odata and me, or try again later") from None
+
    def get_all(path, **params):
        rows, url = [], f"{odata}/{path}"
        while url:
-           page = requests.get(url, params=params, timeout=300).json()
+           page = fetch(url, params)
            rows += page["value"]
            url, params = page.get("@odata.nextLink"), None
        return rows
@@ -240,7 +250,7 @@ When the trace went into a cell someone else traces, write in that cell's notes 
 | --- | --- | --- |
 | `cells: 0` | `me` is not your user name as stored, or every location of yours was saved since by someone else (a reviewer, or an operator's remap, which makes the operator the **Last Editor**). | Copy the name from **Last Editor**, or set `cells` by hand. |
 | `ModuleNotFoundError: No module named 'shapely'` | Step 1 was skipped, or ran in another Python. | Run step 1 with the same `python` you start in step 2. |
-| The script stops with `KeyError: 'value'` or `IndexError: list index out of range` | The OData service answered with an error or nothing, for example a wrong volume name or cell number, or a user name with a `'` in it. | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error; write a `'` in `me` as `''`. |
+| The script stops with `RuntimeError: OData query failed (HTTP <code>)`, `KeyError: 'value'` or `IndexError: list index out of range` | The OData service answered with an error or nothing, for example a wrong volume name or cell number, or a user name with a `'` in it. | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error; write a `'` in `me` as `''`. |
 | `0 links between neighbouring sections` on a traced cell | `volume_xml` is another volume's, or the cell's locations are on alternate sections only. | Set `volume_xml` to the address under **Selected URL:** for this volume. Links that skip a section are checked in [Review a finished cell](review-a-finished-cell.md). |
 | A jump you fixed is still listed | Viking saved the change after the script read the volume, or it did not save. | Run the script again; if it stays, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |
 | You want to know when the trace went wrong | `LastModified` is rewritten by every volume position refresh, not only by edits. | Read the history as in [Read a cell's history](read-a-cells-history-who-changed-what-and-when.md). |

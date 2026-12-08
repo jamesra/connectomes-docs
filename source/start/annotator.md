@@ -175,6 +175,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   synapse and gap junction locations drawn where a section has no tiles, which gaps are holes in the tissue, and what to fix.
 - [Trace a cell across a torn section](../how-to/trace-a-cell-across-a-torn-section.md):
   the shifted tissue beside a tear, following a process across it, a tear versus a cell boundary, and when to tag Questionable.
+- [Trace a cell across a fold](../how-to/trace-a-cell-across-a-fold.md):
+  which layer belongs to which side, never outline or link inside the band, the shift beside it, and when to tag Questionable.
 - [Check a cell's links after its section's mosaic was replaced](../how-to/check-a-cells-links-after-its-sections-mosaic-was-replaced.md):
   a read-only check that your cells' linked shapes still meet and sit on the tiles after a remap.
 
@@ -292,6 +294,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   both halves on every section, one two-way link, and the adherens beside it.
 - [Work alongside other annotators](../how-to/work-alongside-other-annotators.md): status tags, Last Editor and
   Review-only actions.
+- [Review the links you made to other annotators' cells this week](../how-to/review-the-links-you-made-to-other-annotators-cells-this-week.md):
+  a read-only list of your new links onto cells others traced or claimed, what to check, and telling the owner.
 - [Move or delete an annotation another annotator made](../how-to/move-or-delete-an-annotation-another-annotator-made.md):
   when to fix it yourself, when to ask, and how to leave the request in the cell's notes.
 - [Undo an edit or get back a deleted annotation](../how-to/undo-an-edit-or-get-back-a-deleted-annotation.md):

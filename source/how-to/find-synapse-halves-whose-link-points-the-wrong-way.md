@@ -69,10 +69,20 @@ nothing.
    min_links = 20      # judge a pair of types only when the volume has at least this many links between them
    min_share = 0.90    # ... and at least this share of them agree on one way of linking
 
+   def fetch(url, params=None):
+       """One GET. On an error, say so without the URL: the query can hold your user name."""
+       try:
+           r = requests.get(url, params=params, timeout=300)
+           r.raise_for_status()
+           return r.json()
+       except requests.RequestException as e:
+           why = f"HTTP {e.response.status_code}" if e.response is not None else type(e).__name__
+           raise RuntimeError(f"OData query failed ({why}); check odata and me, or try again later") from None
+
    def get_all(url, **params):
        rows = []
        while url:
-           page = requests.get(url, params=params, timeout=300).json()
+           page = fetch(url, params)
            rows += page["value"]
            url, params = page.get("@odata.nextLink"), None
        return rows
@@ -226,4 +236,4 @@ links new locations from.
 | `cells: 0` | `me` is not your user name as stored, or every location of yours was saved since by someone else (a reviewer, or an operator's remap, which makes the operator the **Last Editor**). | Copy the name from **Last Editor**, or set `cells` by hand. |
 | A link you flipped is still listed | The change was saved after the query, or did not save. | Run the script again; if it stays, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |
 | A type pair you know is directional is never judged | Fewer than `min_links` links between those types, or no clear majority on this volume. | Lower `min_links`, or ask whoever leads the annotation of the volume which way the pair links. |
-| The script stops with `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name, or a user name with a `'` in it. | Open the `odata` URL with `/Structures?$top=1` in a browser and read the error; write a `'` in `me` as `''`. |
+| The script stops with `RuntimeError: OData query failed (HTTP <code>)` or `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name, or a user name with a `'` in it. | Open the `odata` URL with `/Structures?$top=1` in a browser and read the error; write a `'` in `me` as `''`. |

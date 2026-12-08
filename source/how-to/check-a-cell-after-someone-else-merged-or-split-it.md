@@ -57,9 +57,7 @@ distance from the child to the nearest location of each part. The child goes to 
 has a location on that section, the child stays with the kept number, however far away it is. So a synapse half
 annotated on two sections is judged on the lower one, and one beside a skipped section can stay on the wrong part.
 
-This will change. A new rule is written but not yet on the volumes' databases (DBVersion 108): each child goes to
-the part with the location nearest any of its own locations, measured in 3D across sections, and a tie goes to the
-kept number. Until the volume's database has it, check the children on both parts after every split.
+Check the children on both parts after every split.
 
 ## Who did it, and when
 
@@ -112,10 +110,20 @@ their own, and the links between the parts.
        r = requests.get(f"{odata}/{path}", params=params, timeout=300)
        return r.json() if r.status_code == 200 else None
 
+   def fetch(url, params=None):
+       """One GET. On an error, say so without the URL: the query can hold your user name."""
+       try:
+           r = requests.get(url, params=params, timeout=300)
+           r.raise_for_status()
+           return r.json()
+       except requests.RequestException as e:
+           why = f"HTTP {e.response.status_code}" if e.response is not None else type(e).__name__
+           raise RuntimeError(f"OData query failed ({why}); check odata and me, or try again later") from None
+
    def get_all(path, **params):
        rows, url = [], f"{odata}/{path}"
        while url:
-           page = requests.get(url, params=params, timeout=300).json()
+           page = fetch(url, params)
            rows += page["value"]
            url, params = page.get("@odata.nextLink"), None
        return rows
@@ -292,4 +300,4 @@ Review rights ([Fix a cell traced into its neighbour, or join two pieces of one 
 | A synapse half sits on one part but lies on the other part's membrane | Today's split rule judged it on one section only. | **Change Parent...** (step 3, item 3). |
 | The script prints `cells: 0` | `me` is not your user name as stored, or every location of yours was saved since by someone else. | Copy the name from **Last Editor**, or set `cells` by hand. |
 | The script lists no split for a cell you know was split | The other part was merged or deleted since, or many structures share the `Created` time. | Set `cells` to both numbers and compare them in Viking. |
-| The script stops with `KeyError: 'value'` or `TypeError: 'NoneType'` | The OData service answered with an error, for example a wrong volume name. | Open the `odata` URL with `/Structures?$top=1` in a browser and read the error. |
+| The script stops with `RuntimeError: OData query failed (HTTP <code>)`, `KeyError: 'value'` or `TypeError: 'NoneType'` | The OData service answered with an error, for example a wrong volume name. | Open the `odata` URL with `/Structures?$top=1` in a browser and read the error. |

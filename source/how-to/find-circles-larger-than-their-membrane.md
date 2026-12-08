@@ -85,10 +85,20 @@ It reads the volume's public {term}`OData` service. It needs no account and no V
    min_cover = 0.2        # list a circle when other cells' outlines cover at least this share of it
    size_ratio = 2.0       # or when its radius is this many times that of the locations linked to it
 
+   def fetch(url, params=None):
+       """One GET. On an error, say so without the URL: the query can hold your user name."""
+       try:
+           r = requests.get(url, params=params, timeout=300)
+           r.raise_for_status()
+           return r.json()
+       except requests.RequestException as e:
+           why = f"HTTP {e.response.status_code}" if e.response is not None else type(e).__name__
+           raise RuntimeError(f"OData query failed ({why}); check odata and me, or try again later") from None
+
    def get_all(path, **params):
        rows, url = [], f"{odata}/{path}"
        while url:
-           page = requests.get(url, params=params, timeout=300).json()
+           page = fetch(url, params)
            rows += page["value"]
            url, params = page.get("@odata.nextLink"), None
        return rows
@@ -246,7 +256,7 @@ from. **Backspace**, which goes back to the location you edited last, keeps it.
 | --- | --- | --- |
 | `cells: 0` | `me` is not your user name as stored, or every location of yours was saved since by someone else (a reviewer, or an operator's remap, which makes the operator the **Last Editor**; a position refresh keeps it). | Copy the name from **Last Editor**, or set `cells` by hand. |
 | `ModuleNotFoundError: No module named 'shapely'` | Step 1 was skipped, or ran in another Python. | Run step 1 with the same `python` you start in step 2. |
-| The script stops with `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name or cell number, or a user name with a `'` in it. | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error; write a `'` in `me` as `''`. |
+| The script stops with `RuntimeError: OData query failed (HTTP <code>)` or `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name or cell number, or a user name with a `'` in it. | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error; write a `'` in `me` as `''`. |
 | `0 circles` on a traced cell | The cell is drawn with outlines only. | Nothing to check here; outlines are checked in [Find two cells traced through one profile](find-two-cells-traced-through-one-profile.md). |
 | Many circles listed under one neighbour's outline on every section | That outline is drawn round a region, not along a membrane. | Row 4 of the table. |
 | A circle you fixed is still listed | Viking saved the change after the script read the volume, or the change did not save. | Run the script again; if it stays, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |

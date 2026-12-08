@@ -62,10 +62,20 @@ It reads the volume's public {term}`OData` service. It needs no account and no V
    max_gap = 1.0       # µm: list a child location farther than this outside its own cell
    touch = 0.5         # µm: name another cell when the child location is within this of it
 
+   def fetch(url, params=None):
+       """One GET. On an error, say so without the URL: the query can hold your user name."""
+       try:
+           r = requests.get(url, params=params, timeout=300)
+           r.raise_for_status()
+           return r.json()
+       except requests.RequestException as e:
+           why = f"HTTP {e.response.status_code}" if e.response is not None else type(e).__name__
+           raise RuntimeError(f"OData query failed ({why}); check odata and me, or try again later") from None
+
    def get_all(path, **params):
        rows, url = [], f"{odata}/{path}"
        while url:
-           page = requests.get(url, params=params, timeout=300).json()
+           page = fetch(url, params)
            rows += page["value"]
            url, params = page.get("@odata.nextLink"), None
        return rows
@@ -233,7 +243,7 @@ from a cell to itself ([Find and fix common tracing mistakes](find-and-fix-commo
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
 | `cells: 0` | `me` is not your user name as stored, or every location of yours was saved since by someone else (a reviewer, or an operator's remap, which makes the operator the **Last Editor**). | Copy the name from **Last Editor**, or set `cells` by hand. |
-| The script stops with `KeyError: 'value'` or `IndexError: list index out of range` | The OData service answered with an error or nothing, for example a wrong volume name or cell number, or a user name with a `'` in it. | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error; write a `'` in `me` as `''`. |
+| The script stops with `RuntimeError: OData query failed (HTTP <code>)`, `KeyError: 'value'` or `IndexError: list index out of range` | The OData service answered with an error or nothing, for example a wrong volume name or cell number, or a user name with a `'` in it. | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error; write a `'` in `me` as `''`. |
 | Many locations of one cell listed on a run of sections, each `no location of the cell within one section` | The cell is not traced on those sections. | Look at one; if the cell is visible there, trace it ([Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md)). |
 | A child you moved is still listed with its old cell | Viking saved the new parent after the script read the volume, or the change did not save. | Run the script again; if it stays, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |
 | **Parent refused**: "That structure cannot be the parent: ..." | The cell you clicked is of a type the child's type does not sit under. | Click the cell itself, not another child on it ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)). |

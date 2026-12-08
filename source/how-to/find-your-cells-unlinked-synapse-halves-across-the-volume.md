@@ -49,17 +49,26 @@ nothing.
    min_mine = 5      # a cell counts as yours when you last saved at least this many of its locations
    min_share = 0.10  # skip child types that are linked this rarely across the volume
 
+   def fetch(url):
+       """One GET. On an error, say so without the URL: the query can hold your user name."""
+       try:
+           r = requests.get(url, timeout=300)
+           r.raise_for_status()
+           return r.json()
+       except requests.RequestException as e:
+           why = f"HTTP {e.response.status_code}" if e.response is not None else type(e).__name__
+           raise RuntimeError(f"OData query failed ({why}); check odata and me, or try again later") from None
+
    def get_all(url):
        rows = []
        while url:
-           page = requests.get(url, timeout=300).json()
+           page = fetch(url)
            rows += page["value"]
            url = page.get("@odata.nextLink")
        return rows
 
    def count(filter_):
-       return requests.get(f"{odata}/Structures?$filter={filter_}&$count=true&$top=0",
-                           timeout=300).json()["@odata.count"]
+       return fetch(f"{odata}/Structures?$filter={filter_}&$count=true&$top=0")["@odata.count"]
 
    # 1. Your cells: those where you are Last Editor of enough locations
    if not cells:
@@ -175,4 +184,4 @@ Run the script again when you are done: the rows you linked are gone; the ones l
 | A cell you traced is not listed | Fewer than `min_mine` of its locations show you as Last Editor | Lower `min_mine`, or add the cell to `cells`. |
 | A half you linked today is still listed | The link was saved after the query, or did not save | Run the script again; if it stays, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |
 | A type you expect to link is marked `skipped` | Few structures of that type are linked in this volume | Set `min_share = 0`, and read the type's link rules ({ref}`Structure types and links <which-types-may-link>`). |
-| The script stops with `KeyError: 'value'` or `KeyError: '@odata.count'` | The OData service answered with an error (wrong volume name, or a user name with a `'` in it) | Open the `odata` URL with `/Structures?$top=1` in a browser and read the error; write a `'` in `me` as `''`. |
+| The script stops with `RuntimeError: OData query failed (HTTP <code>)` | The OData service answered with an error (wrong volume name, or a user name with a `'` in it) | Open the `odata` URL with `/Structures?$top=1` in a browser and read the error; write a `'` in `me` as `''`. |

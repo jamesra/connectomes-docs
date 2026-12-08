@@ -70,10 +70,20 @@ It reads the volume's public {term}`OData` service. It needs no account and no V
    min_mine = 5              # a cell counts as yours when you last saved at least this many of its locations
    min_share = 0.5           # list two locations when they overlap by at least this share of the smaller one
 
+   def fetch(url, params=None):
+       """One GET. On an error, say so without the URL: the query can hold your user name."""
+       try:
+           r = requests.get(url, params=params, timeout=300)
+           r.raise_for_status()
+           return r.json()
+       except requests.RequestException as e:
+           why = f"HTTP {e.response.status_code}" if e.response is not None else type(e).__name__
+           raise RuntimeError(f"OData query failed ({why}); check odata and me, or try again later") from None
+
    def get_all(path, **params):
        rows, url = [], f"{odata}/{path}"
        while url:
-           page = requests.get(url, params=params, timeout=300).json()
+           page = fetch(url, params)
            rows += page["value"]
            url, params = page.get("@odata.nextLink"), None
        return rows
@@ -233,7 +243,7 @@ Write in the other cell's notes what you changed, so its tracer finds it.
 | --- | --- | --- |
 | `cells: 0` | `me` is not your user name as stored, or every location of yours was saved since by someone else (a reviewer, or an operator's remap, which makes the operator the **Last Editor**). | Copy the name from **Last Editor**, or set `cells` by hand. |
 | `ModuleNotFoundError: No module named 'shapely'` | Step 1 was skipped, or ran in another Python. | Run step 1 with the same `python` you start in step 2. |
-| The script stops with `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name or cell number, or a user name with a `'` in it. | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error; write a `'` in `me` as `''`. |
+| The script stops with `RuntimeError: OData query failed (HTTP <code>)` or `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name or cell number, or a user name with a `'` in it. | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error; write a `'` in `me` as `''`. |
 | `pairs of cells with overlapping locations: 0` on a volume where you expect some | `cell_types` does not hold the volume's cell type. | Look the number up ([Read a volume's structure types before you start](read-a-volumes-structure-types-before-you-start.md)). |
 | Many pairs on one section only, all on cells drawn as circles, with small shares of the larger | Circles of neighbouring processes drawn a little too large. | Fix the ones on your cells as in row 3 of the table; they don't change which cell is which. |
 | A pair you fixed is still listed | Viking saved the change after the script read the volume, or the change did not save. | Run the script again; if it stays, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |
