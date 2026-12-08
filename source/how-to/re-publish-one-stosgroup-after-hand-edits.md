@@ -66,7 +66,9 @@ grep -o '<StosGroup Name="[^"]*"' "$VOL"/*.VikingXML
 ```
 
 A trial group's StosMap is the one you exported it with
-([Try registration settings side by side](try-registration-settings-side-by-side.md)).
+([Try registration settings side by side](try-registration-settings-side-by-side.md)). For a file whose map you
+don't know, see
+[Find which StosMap and StosGroup a published VikingXML was made from](find-which-stosmap-and-stosgroup-a-published-vikingxml-was-made-from.md).
 
 ## 2. Write the file again
 
@@ -82,8 +84,8 @@ Look for the zip line in the output:
 Writing VikingXML zip (stale or membership changed): TEM/Grid32.zip
 ```
 
-`CreateVikingXML` compares each file's size and contents with the zip's copy and writes the zip again whenever one
-differs, whatever its time. Groups you did not edit say `VikingXML zip up to date: TEM/<group>.zip`; that is expected. Without `-Host` the file
+`CreateVikingXML` compares each file's size and recorded time with the zip's copy, reads the contents only when the
+time differs, and writes the zip again whenever the contents differ. Groups you did not edit say `VikingXML zip up to date: TEM/<group>.zip`; that is expected. Without `-Host` the file
 keeps its web address (`path`), its names and its `DefaultStosGroup`, and `About.xml` is merged again
 ([How About.xml works](../explanation/how-about-xml-works.md)).
 

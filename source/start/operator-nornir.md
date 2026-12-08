@@ -87,6 +87,8 @@ is on [Run the servers](operator-servers.md).
 - [Alignment theory](../explanation/alignment-theory.md): why the order matters.
 - [SliceToVolume1 and SliceToVolumeLinear1](../explanation/slicetovolume1-and-slicetovolumelinear1.md): what
   LinearizeVolume changes and which one Viking opens with.
+- [Find which StosMap and StosGroup a published VikingXML was made from](../how-to/find-which-stosmap-and-stosgroup-a-published-vikingxml-was-made-from.md):
+  the map, the groups, and whether the published file still matches them.
 - [Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md): what follows from
   rebuilding or reordering a group.
 - [What LinearizeVolume's settings do](../explanation/linearizevolume-settings.md): what each option changes,
@@ -115,6 +117,10 @@ is on [Run the servers](operator-servers.md).
   sort each line of a run's errors files into expected or fault.
 - [Find and fix a gap in the registration chain](../how-to/find-and-fix-a-gap-in-the-registration-chain.md): two roots
   in the SliceToVolume map, and the repair.
+- [Check a volume's registration chain for skipped sections](../how-to/check-a-volumes-registration-chain-for-skipped-sections.md):
+  controls, sections registered past a neighbour, missing sections; read-only, works on a published volume.
+- [Compare two builds of a whole volume](../how-to/compare-two-builds-of-a-whole-volume.md):
+  how far each section moved between two builds, before you publish the new one.
 - [Find the sections a failed brute-force registration skipped](../how-to/find-the-sections-a-failed-brute-force-registration-skipped.md):
   read the log, list them, re-register or mark damaged.
 - [Fix sections with the wrong pixel size](../how-to/fix-sections-with-the-wrong-pixel-size.md): when the capture
