@@ -80,6 +80,10 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   deploys with `-Target` and runs no services; checkouts, targets file, your own key, and what it must not hold.
 - [Set up the operator machine's targets file](../how-to/set-up-the-operator-machines-targets-file.md): one entry per
   host, each field read from the host (doctor, secrets list, host.env), then checked.
+- [Rehearse an operator machine's first deploy against one host](../how-to/rehearse-an-operator-machines-first-deploy-against-one-host.md):
+  doctor, secrets list, config, redacted config -Render and env against one host, all read-only.
+- [Add or remove an operator's SSH key on every host](../how-to/add-or-remove-an-operators-ssh-key-on-every-host.md):
+  list every host's keys from the targets file, add or remove one by its key, check.
 - [Check and renew the hosts' registry tokens](../how-to/check-and-renew-the-hosts-registry-tokens.md): which GitHub
   token each host pulls with (name and expiry only), renew without downtime, delete the old one.
 - [Find where a stack's setting or secret is set](../how-to/find-where-a-stacks-setting-or-secret-is-set.md):
