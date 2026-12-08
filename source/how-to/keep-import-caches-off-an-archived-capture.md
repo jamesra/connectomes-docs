@@ -91,7 +91,7 @@ Mark the time first, so step 3 can show what changed:
 
 ```bash
 touch /tmp/before-import
-TEMImport "$CAPTURE" "$VOL"
+TEMImport "$VOL" "$CAPTURE"
 ```
 
 For a capture on its own share or disk, mount it read-only as well. A read-only capture imports without the variable

@@ -7,6 +7,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (Skipping locked transform; manual offsets checksum)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/idoc.py (locked Stage kept on re-import)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (locked elements not cleaned; StageTimings write)"
+  - "nornir:nornir-buildmanager aa2c797 (release 1.7.42) volumemanager/levelnode.py CleanIfInvalid, tilepyramidnode.py IsImportedSourceLevel, ReportInvalidImportedSourceLevel ('Not cleaning level ... of imported filter')"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (SetMosaicLock, SetTransformLock, SetFilterLock)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/build.py (-no-delete)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/no_delete.py"
@@ -48,6 +49,11 @@ cleaned and made again on the next run. For a mosaic that chain is `Stage` → `
 prune cutoff, a changed manual offset or different refinement settings rebuild `Translated` and `Grid`, and the
 images and Viking tiles are then assembled from the new placement. On a volume nobody has annotated, that is what you
 want. On an annotated one it silently moves the tissue.
+
+The imported tiles themselves are never cleaned this way. Level 1 of an imported filter (`Quantized`, `Raw8`) cannot
+be made again without the capture, so when it looks invalid Nornir keeps the files and logs
+`Not cleaning level 1 of imported filter: ...` in the errors file. Coarser levels, and level 1 of `Leveled`, are
+cleaned and rebuilt as usual.
 
 ## A locked mosaic is kept
 

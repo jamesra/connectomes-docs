@@ -66,7 +66,7 @@ In the tables, `<sec>` is a section folder such as `TEM/0695`, and image levels 
 | Step | Name | Reads | Writes |
 |---|---|---|---|
 | 1 | `Prune` | `Quantized` tiles at level 4, `Stage` | `Prune_Thr400.0.mosaic` (the `Prune` transform), `PruneScores_*` in `Quantized` |
-| 2 | `Mosaic` | `Quantized` tiles at level 4, `Prune` | `Translated_Prune_*.mosaic`, then the `Grid` transform (`Grid_*.mosaic`), the Translate report |
+| 2 | `Mosaic` | `Quantized` tiles at level 4, `Prune` | `Translated_Prune_*.mosaic`, then the `Grid` transform (`Grid_*.mosaic`), the Translate report and graph |
 | 3 | `Assemble` | `Quantized` tiles, `Grid` | `Quantized` and `Mask` assembled images at levels 16 and 32 |
 | 4 | `AdjustAssembledContrast` | `Quantized` assembled images | `Leveled` assembled images at levels 16 and 32 (no tiles) |
 | 5 | `AssembleTiles` | `Quantized` tiles, `Grid` | `Quantized/Tileset`, the {term}`tileset` Viking draws |

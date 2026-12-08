@@ -43,7 +43,7 @@ md5sum "$VOL"/TEM/SliceToVolume1/*.stos > "$VOL/../s2v-before.md5"
 ## 2. Import and build the new sections
 
 ```bash
-TEMImport "$CAPTURE" "$VOL"
+TEMImport "$VOL" "$CAPTURE"
 TEMBuild "$VOL"
 ```
 

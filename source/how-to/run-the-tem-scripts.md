@@ -22,6 +22,9 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (CrushK on ImportIDoc and ImportMRC; CropTo on ImportMRC only)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py _RaiseIfAnyRequiredSelectNeverMatched"
   - "James, q001071 (2026-12-07): the TEM scripts are templates, a guide; each capture platform needs its own tweaks"
+  - "nornir:nornir-buildmanager a9e824c (release 1.7.42) scripts/TEMImport.sh, TEMBuild-import.sh (<volume> <capture>, James q001254), _nornir_tem_common.sh is_capture_dir, volume_then_capture (the 'order is deprecated' note), export_nornir_tem_env (NORNIR_MQTT_ENABLE default 1)"
+  - "nornir:nornir-shared/nornir_shared/mqtt_config.py (MQTT_ENABLE: 0, false, no turn it off), prettyoutput.py (_initialize_mqtt: a failed connect is logged at INFO and the run goes on)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.42, 2026-12-08, CPU, on fresh copies of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 695 and 696: TEMImport <volume> <capture> exit 0; TEMImport <capture> <volume> printed the note and imported (exit 0); <volume> <capture> with a VolumeData.xml at the top of the capture printed the note, swapped the folders and stopped with 'error: import folder does not exist: <volume>' (exit 1); NORNIR_MQTT_HOST=nohost.invalid: ListStosMap exit 0, nothing on the console"
 ---
 
 # Run the TEM scripts
@@ -40,11 +43,13 @@ tweaks: copy the script and edit the copy ({ref}`tem-scripts-adapt`).
 
 | Script | Arguments | Does |
 |---|---|---|
-| `TEMImport` | capture folder, volume folder | Imports SerialEM `.idoc` tile sets (`ImportIDoc`). |
+| `TEMImport` | volume folder, capture folder | Imports SerialEM `.idoc` tile sets (`ImportIDoc`). |
 | `TEMBuild` | volume folder | Builds the mosaics of crushed sections (runs `TEMBuildQuantized`). |
 | `TEMBuildLegacy` | volume folder | Builds the mosaics of legacy (`Raw8`) sections. |
-| `TEMBuild-import` | capture folder, volume folder | `TEMImport`, then `TEMBuild`. |
+| `TEMBuild-import` | volume folder, capture folder | `TEMImport`, then `TEMBuild`. |
 | `TEMAlign` | volume folder | Registers the sections and builds the volume. |
+
+The volume folder comes first, as for `nornir-build`.
 
 The light-microscopy scripts `CMPBuild`, `CMPAlign` and `CMPIntoTEMAlign` sit next to them and take the same global
 options: [Build light-microscopy (CMP) channels and register them into a TEM volume](build-cmp-channels-and-register-them-into-a-tem-volume.md).
@@ -115,7 +120,7 @@ the same for both kinds.
 to `ImportIDoc`:
 
 ```bash
-TEMImport /storage4/Captures/MyVolume /storage4/Volumes/MyVolume -NoCrush -CameraBpp 14 -Sections 1-10
+TEMImport /storage4/Volumes/MyVolume /storage4/Captures/MyVolume -NoCrush -CameraBpp 14 -Sections 1-10
 ```
 
 `TEMBuild-import` takes no import options (its extra arguments go to `TEMBuild`); run `TEMImport` first, then
@@ -142,6 +147,7 @@ To keep the caches elsewhere, see [Keep import caches off an archived capture](k
 | `NORNIR_COMPUTATIONAL_LIBRARY` | `cupy` with a usable GPU, else `numpy` | Compute library for every stage. |
 | `NORNIR_PIXEL_SPACING_OVERRIDES` | unset | `TEMAlign` only: a file of corrected pixel sizes per section, passed to `AlignSections -PixelSpacingOverrides` (used only for the brute force's scale estimate). |
 | `NORNIR_MQTT_HOST`, `NORNIR_MQTT_PORT` | `host.docker.internal`, `1883` | Where progress is sent; leave unset in the appliance. |
+| `NORNIR_MQTT_ENABLE` | `1` | `0` sends no progress at all, e.g. for a test run you want off the [build dashboard](watch-builds-on-the-dashboard.md). A broker that cannot be reached does not stop a run either; the run carries on without progress. |
 | `NORNIR_BUILD_PYTHON` | `python3`, then `python` | The Python that runs `nornir-build`. |
 
 (tem-scripts-adapt)=
@@ -200,6 +206,7 @@ in your copy against the import.
 |---|---|---|
 | `error: volume folder does not exist: <path>` | Typo, or the share is not mounted. | Check the path; `findmnt -t cifs` ([Run the build appliance](run-the-build-appliance.md)). |
 | `error: import folder does not exist: <path>` | As above, for the capture folder. | As above. |
+| `note: <capture> <volume> order is deprecated; use <volume> <capture> (as nornir-build). Using volume <second>, capture <first>.` | The first folder holds `.idoc` or `.mrc` files (within two folder levels), or the second holds a `VolumeData.xml`, so the script takes the two as capture, then volume. | Put the volume folder first. If it was first, the capture holds a `VolumeData.xml` at its top: move that file out of the capture and run again. |
 | `$'\r': command not found` as soon as your copy of a script starts | The copy was edited or saved on Windows, which wrote CRLF line endings. | Strip them from your copy: `sed -i 's/\r$//' <copy>`, and from your copy of `_nornir_tem_common.sh` beside it. Set your editor to LF line endings for these files. |
 | `-start-at RefineSectionAlignment: RefineSectionAlignment occurs 2 times in the chain; use one of RefineSectionAlignment#1 (step 5), RefineSectionAlignment#2 (step 8)` | The name occurs twice. | Use one of the listed choices. |
 | `-start-at <name>: no pipeline named "<name>" in the chain (1=CreateBlobFilter, ...)` | Not a step of this script. | Pick a name or number from the list. |

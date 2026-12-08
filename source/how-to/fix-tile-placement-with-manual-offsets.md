@@ -5,6 +5,8 @@ sources:
   - "nornir:nornir-imageregistration/nornir_imageregistration/settings/mosaic_tile_offset.py (TileOffset: B minus A, Y X; nan nan no overlap; LoadMosaicOffsets, SaveMosaicOffsets, MosaicOffsetsChecksum)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/arrange_mosaic.py (KNOWN_OFFSET_WEIGHT_SCALE, _known_offset_links skip reasons, _apply_known_offsets)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/translate_report.py (TranslateReport fields, review_reasons, load_known_offsets)"
+  - "nornir:nornir-buildmanager 90abc08 (release 1.7.42) operations/registration.py (Translated_<Input>_Graph.tsv, 'Translate Graph' data node); nornir-imageregistration translate_report.py (GRAPH_COLUMNS, GraphEdge sources measured/known/stage-merge/disconnected-merge, save_graph)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.42, 2026-12-08, CPU, MQTT off: TEMImport and TEMBuild of a fresh copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 695 and 696 wrote Translated_Prune_Graph.tsv (header as above) and a Translate Graph link in MosaicReport.html"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/factory.py (ParseRigid2DTransform: vp angle X Y)"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh (Mosaic -RegistrationDownsample 4)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/xcontainerelementwrapper.py (Clean forgets the file signature: no false 'Could not re-read'; 2a7bac0, from 1.7.34)"
@@ -51,12 +53,13 @@ C="$VOL/TEM/$(printf %04d $S)/TEM"
 
 ## The files
 
-Translate keeps two files beside each section's translated mosaic, in the channel folder (`$C`):
+Translate keeps three files beside each section's translated mosaic, in the channel folder (`$C`):
 
 | File | What it holds |
 |---|---|
 | `Translated_Prune_TranslateReport.json` | What Translate did: its tile `groups`; `failed_pairs`, the overlaps it could not measure, with the reason; `known_offsets`, the manual offsets it applied, and `known_offsets_skipped`, with the reason; `median_ncc`, how well the overlaps match on the final layout; `review_reasons`, why the section was flagged. The report's **Translate Report** link opens it. |
 | `Translated_Prune_ManualOffsets.csv` | Your manual offsets, one per row: `A B Y X comment`. Tile B's position minus tile A's, `Y` then `X`, in full-resolution pixels. `A B nan nan no overlap` says the two tiles do not overlap, and Translate drops whatever it measured between them. The first line is a header. The report's **Manual Offsets** link opens it. |
+| `Translated_Prune_Graph.tsv` | Every offset Translate placed the tiles with, one tab-separated row each: tiles `A` and `B`, their groups (`component_A`, `component_B`), the offset `dy` `dx` (B minus A, full-resolution pixels), its `weight`, the overlap's `ncc`, its `source` (`measured`, `known` for a manual offset, `stage-merge` or `disconnected-merge` where a group was placed by the stage), and `residual_px`, how far the final layout is from the offset. A large `residual_px` on a `measured` row with weight is an offset the final layout disagrees with. The report's **Translate Graph** link opens it. |
 
 Tile numbers are the tile image names without leading zeros: tile `15` is `015.png`.
 

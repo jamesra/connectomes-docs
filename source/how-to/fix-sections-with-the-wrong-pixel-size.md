@@ -204,7 +204,7 @@ The override above does not change the scale. Fix the root's size at import:
 3. Import the root section again, then write the VikingXML again:
 
    ```bash
-   TEMImport "$CAP" "$VOL" -Sections 694
+   TEMImport "$VOL" "$CAP" -Sections 694
    TEMAlign "$VOL" -start-at CreateVikingXML#2
    ```
 

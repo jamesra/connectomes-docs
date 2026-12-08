@@ -29,7 +29,7 @@ by the same factor. Both can only be repaired from the raw stack.
 
 - `ImportMRC` has run on the whole capture and its errors file has been read
   ([Import from DM4, MRC or a plain image folder](import-from-dm4-mrc-or-a-plain-image-folder.md), step 3).
-- A shell in the build appliance with the volume in `VOL`, the capture in `CAP` and the archive folder in `ARCHIVE`
+- A shell in the build appliance with the volume in `VOL`, the capture in `CAPTURE` and the archive folder in `ARCHIVE`
   ([Run the build appliance](run-the-build-appliance.md)).
 
 ## What import does with each stack
@@ -208,7 +208,7 @@ if __name__ == '__main__':
 Run it:
 
 ```bash
-python3 verify_mrc_import.py "$CAP" "$VOL"
+python3 verify_mrc_import.py "$CAPTURE" "$VOL"
 ```
 
 Each stack gets one line, then the count of problems. The two test stacks, imported with defaults:
@@ -250,7 +250,7 @@ To check that every imported tile also reads, add `--decode`. It opens every ful
 long as reading the section's level-1 folder once:
 
 ```bash
-python3 verify_mrc_import.py "$CAP" "$VOL" --decode
+python3 verify_mrc_import.py "$CAPTURE" "$VOL" --decode
 ```
 
 ## 2. Archive the capture and check the copy
@@ -260,8 +260,8 @@ capture folder, then copy and check:
 
 ```bash
 mkdir -p "$ARCHIVE"
-python3 verify_mrc_import.py "$CAP" "$VOL" --manifest "$ARCHIVE/../capture-md5.txt"
-rsync -a "$CAP"/ "$ARCHIVE"/
+python3 verify_mrc_import.py "$CAPTURE" "$VOL" --manifest "$ARCHIVE/../capture-md5.txt"
+rsync -a "$CAPTURE"/ "$ARCHIVE"/
 cd "$ARCHIVE" && md5sum --quiet -c ../capture-md5.txt; echo "exit $?"
 ```
 

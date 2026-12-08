@@ -41,8 +41,11 @@ In the appliance:
 
 ```bash
 VOL=/storage4/Volumes/MyVolume
-CAP=/storage4/Captures/MyVolume
+CAPTURE=/storage4/Captures/MyVolume
 ```
+
+Progress goes to the [build dashboard](watch-builds-on-the-dashboard.md); `export NORNIR_MQTT_ENABLE=0` keeps a test
+import off it.
 
 ## 1. Name and arrange the files
 
@@ -50,16 +53,16 @@ Each importer reads the section number from the file name. Rename before importi
 
 | Importer | Files | Name | Example |
 |---|---|---|---|
-| `ImportMRC` | One `.mrc` stack per section, anywhere below `$CAP` | Starts with the section number, then an optional version letter | `0005.mrc` or `5.mrc` is section 5; `0347B.mrc` is a recapture of 347 |
-| `ImportDM4` | One `.dm4` file per tile, anywhere below `$CAP` | `<name>_<tile>_<anything>_<section>.dm4` | `Glumi1_3VBSED_stack_03_slice_0476.dm4` is tile 3 of section 476 |
-| `ImportImages` | One image per section and {term}`channel`, in a subfolder of `$CAP` | `<section>_<channel>[_<filter>[_<downsample>]].png` | `0001_LM.png` is section 1, channel `LM` |
+| `ImportMRC` | One `.mrc` stack per section, anywhere below `$CAPTURE` | Starts with the section number, then an optional version letter | `0005.mrc` or `5.mrc` is section 5; `0347B.mrc` is a recapture of 347 |
+| `ImportDM4` | One `.dm4` file per tile, anywhere below `$CAPTURE` | `<name>_<tile>_<anything>_<section>.dm4` | `Glumi1_3VBSED_stack_03_slice_0476.dm4` is tile 3 of section 476 |
+| `ImportImages` | One image per section and {term}`channel`, in a subfolder of `$CAPTURE` | `<section>_<channel>[_<filter>[_<downsample>]].png` | `0001_LM.png` is section 1, channel `LM` |
 
 - **MRC:** when two files name the same section, the higher version letter is imported, then the later file; the
   log says `Section <n>: importing <file>, skipping <file> (higher version wins, then later creation date)`. A folder
   whose name has a space is renamed on the share (the space removed) before import.
 - **DM4:** the tile number sets the tile's place in the montage grid, row by row. A copied file such as
   `..._slice_0476 (copy).dm4` stops the import (troubleshooting); move it out first.
-- **Plain images:** the subfolder's name becomes the {term}`block` name (`$CAP/LM/0001_LM.png` goes into block
+- **Plain images:** the subfolder's name becomes the {term}`block` name (`$CAPTURE/LM/0001_LM.png` goes into block
   `LM`). A third part is the {term}`filter` name and a fourth the {term}`downsample` level, which must be an integer.
   Every part must fill one of these fields: a fifth part, or a fourth that is not an integer, stops the import
   (troubleshooting). Files with `histogram` in the name are skipped.
@@ -69,7 +72,7 @@ Each importer reads the section number from the file name. Rename before importi
 ### MRC stacks
 
 ```bash
-nornir-build ImportMRC "$VOL" "$CAP"
+nornir-build ImportMRC "$VOL" "$CAPTURE"
 ```
 
 What it does to the images:
@@ -78,7 +81,7 @@ What it does to the images:
   stack, as for an `.idoc` capture.
 - **Every tile is flipped top to bottom.** SerialEM stores rows from the bottom up; the flip makes the tiles match
   the orientation of the rest of Nornir.
-- **`FlipList.txt`** at the top of `$CAP` (one section number per line) mirrors a listed section's tile places top to
+- **`FlipList.txt`** at the top of `$CAPTURE` (one section number per line) mirrors a listed section's tile places top to
   bottom, as for an `.idoc` capture: its tiles keep the flip above, and its `Stage.mosaic` takes the stage's Y axis
   as it is. The log names each listed section: `Section 2 is in FlipList.txt: Stage Y is not inverted`.
   To change the list for a section already imported, edit `FlipList.txt` and run the import again. The import
@@ -119,7 +122,7 @@ The import takes one of two paths. They share no settings except `-CropTo`, `-Mi
 | `-NoCrush` | `-NoCrush` | off | Chooses the `-NoCrush` path. A floating-point stack's histogram spans the pixel values of a sample of its tiles, unless `-CameraBpp` or a `ContrastOverrides.txt` line is given. |
 | `-CameraBpp 14` | `-NoCrush` only | none | The camera's real bit depth, which bounds the stretch. Given without `-NoCrush`, the import stops (troubleshooting). |
 
-`ImportMRC` has no `-Sections` option: it imports every `.mrc` below `$CAP`. To import a few sections, point it at a
+`ImportMRC` has no `-Sections` option: it imports every `.mrc` below `$CAPTURE`. To import a few sections, point it at a
 folder that holds only those stacks.
 
 The import ends with one line per filter it wrote, naming the build script for step 4:
@@ -151,7 +154,7 @@ The next import or build of those sections drops them from `VolumeData.xml` and 
 ### DM4 montage tiles
 
 ```bash
-nornir-build ImportDM4 "$VOL" "$CAP"
+nornir-build ImportDM4 "$VOL" "$CAPTURE"
 ```
 
 What it does to the images:
@@ -171,7 +174,7 @@ What it does to the images:
 Give the pixel size in nm; the importer cannot read it from a PNG:
 
 ```bash
-nornir-build ImportImages "$VOL" "$CAP" -Scale 280
+nornir-build ImportImages "$VOL" "$CAPTURE" -Scale 280
 ```
 
 Each image is copied unchanged into an {term}`image set` in the `Imported` filter. There are no tiles and no
@@ -265,10 +268,10 @@ hundred pixels across at that level. Then check the pairs as for TEM
 | `-CameraBpp 14 is not allowed with crush imports; it is only valid with -NoCrush. Crushed codes come from the measured noise and the raw counts, so a camera bit depth is unnecessary when crushing.` | `-CameraBpp` without `-NoCrush`. | Leave `-CameraBpp` out, or add `-NoCrush` if you want 8-bit `Raw8` tiles. |
 | `UNHEALTHY <file>: truncated: <n> bytes, header implies <m>; section skipped` | The `.mrc` is shorter than its header says: an unfinished copy or a failed write. | Copy the stack again from the microscope or archive and re-run; finished sections are skipped. |
 | `-CropTo 4080 cannot be reached symmetrically from a 4095 pixel frame` | The frame and the crop differ by an odd number of pixels. | Choose a size that differs by an even number. |
-| `Cannot read the section number from the last '_' part (...) of DM4 file '<file>'` | A DM4 name that does not end in the section number. | Rename it, or move it out of `$CAP`. |
+| `Cannot read the section number from the last '_' part (...) of DM4 file '<file>'` | A DM4 name that does not end in the section number. | Rename it, or move it out of `$CAPTURE`. |
 | `DM4 import only handles 16 bit images; this file reports <n> bpp.` | The montage was saved at another bit depth. | Save it again as 16-bit in Digital Micrograph. |
 | `DM4 scale is expressed in '<unit>', which this importer cannot convert to nanometres.` | An unknown unit in the file. | Report it to the Nornir maintainers with the file. |
-| `DM4 import cannot honour the options requested for this section: ...` | The section is listed in `FlipList.txt` or `ContrastOverrides.txt` in `$CAP`. | Remove its line and import it as it is. |
+| `DM4 import cannot honour the options requested for this section: ...` | The section is listed in `FlipList.txt` or `ContrastOverrides.txt` in `$CAPTURE`. | Remove its line and import it as it is. |
 | `Tile <n> sits at grid position (Y=..., X=...), which is outside the <rows> x <columns> montage grid this DM4 file declares.` | More tiles than the montage describes, or files from two captures mixed. | Keep one capture's files per section. |
 | `Too many underscores in filename <name>: '<parts>' does not fit the format Section_Channel_Filter_Downsample` | A plain image name with a part left over: more than four parts, or a fourth part that is not an integer. | Rename to `<section>_<channel>.png`. |
 | `Select FilterNode matched nothing in any section: XPath Filter[@Name='Raw8']. Existing Filter: Raw16. ...` from `TEMBuildLegacy` | No section is in `Raw8`: the tiles are in `Raw16` or `Quantized`. Sections of the other kind alone are skipped with `Select matched nothing; skipping the rest of this step`. | `Raw16`: import again with `-NoCrush` (step 2, sections with a `Raw16` filter). `Quantized`: `TEMBuild`. |

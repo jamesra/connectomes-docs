@@ -42,7 +42,7 @@ VOL=/storage4/Volumes/MyVolume        # the volume folder Nornir writes
 ## 1. Import the tiles
 
 ```bash
-TEMImport "$CAPTURE" "$VOL"
+TEMImport "$VOL" "$CAPTURE"
 ```
 
 `ImportIDoc` copies every {term}`tile` into the volume and writes {term}`VolumeData.xml` at each level. Sections go

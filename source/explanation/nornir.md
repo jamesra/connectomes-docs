@@ -5,6 +5,7 @@ sources:
   - "nornir:nornir-buildmanager/scripts/TEMImport.sh"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh"
+  - "nornir:nornir-buildmanager 90abc08 (release 1.7.42) operations/registration.py (Translated_<Input>_Graph.tsv beside the TranslateReport, 'Translate Graph' data node); nornir-imageregistration translate_report.py (GRAPH_COLUMNS, GraphEdge)"
   - "nornir:nornir-pyre/pyre/ui/windows/stoswindow.py"
   - "Papers:19855814.pdf (Anderson et al. 2009, PLoS Biology)"
 ---
@@ -46,8 +47,9 @@ Everything is written into the volume folder and listed in {term}`VolumeData.xml
   sections, in {term}`StosGroup` folders such as `StosBrute64`, `Grid32` and `Grid16`.
 - **{term}`Slice-to-volume transforms <slice-to-volume transform>`** that map every section into the volume.
 - **{term}`VikingXML` files** (`Mosaic.VikingXML`, `SliceToVolume.VikingXML`) that Viking opens.
-- **Reports**: a mosaic report web page per build, overlay pictures of each section pair, and a Translate report
-  per mosaic.
+- **Reports**: a mosaic report web page per build, overlay pictures of each section pair, and per mosaic a Translate
+  report and a Translate graph (`Translated_<input>_Graph.tsv`, every offset Translate used and how far the final
+  layout is from it).
 
 What each stage does to the images, with pictures, is
 [What the Nornir TEM pipeline does to the images](nornir-tem-pipeline.md); the theory is

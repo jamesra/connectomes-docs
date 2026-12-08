@@ -3,6 +3,7 @@ page-kind: explanation
 sources:
   - "nornir:docs/overview_alignment_theory.rst (moved here)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/arrange_mosaic.py"
+  - "nornir:nornir-imageregistration cd1613a (release 1.7.42) arrange_mosaic.py _unlinked_tile_layouts: a tile no offset links gets a one-tile layout, placed by MergeDisconnectedLayoutsWithOffsets from its stage offsets"
   - "nornir:nornir-imageregistration/nornir_imageregistration/translate_report.py"
   - "nornir:nornir-imageregistration/nornir_imageregistration/blob_filter.py"
   - "nornir:nornir-imageregistration/nornir_imageregistration/stos_brute.py"
@@ -89,6 +90,11 @@ Translate measures an offset for every pair of overlapping tiles. The offsets do
 Nornir treats each measured offset as a spring between two tiles and relaxes the layout until the springs pull as
 little as possible (the tension vectors of Anderson et al. 2009). The stage positions from SerialEM are the starting
 layout, so only overlapping pairs need to be measured; the work grows with the number of tiles, not with its square.
+
+Some tiles end up linked to nothing: every offset measured to them was rejected or had no weight, or they overlap no
+other tile. Such a tile is still kept. Like a block of tiles cut off from the rest, it is placed by its stage
+position relative to its neighbours, so it is only as accurate as the stage. Its seams are worth a look in the
+[mosaic report](../how-to/read-the-mosaic-report.md).
 
 A group of tiles whose stage positions are wrong by more than the pair search covers can end up joined in the wrong
 place. Two checks guard against it:

@@ -10,6 +10,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py"
+  - "nornir:nornir-imageregistration cd1613a (release 1.7.42) arrange_mosaic.py _unlinked_tile_layouts (unlinked tiles kept, placed by stage offsets)"
   - "connectomes-docs:media/scripts/nornir_pipeline_figures.py"
   - "connectomes-docs:media/scripts/nornir_contrast_figures.py"
   - "connectomes-docs:media/scripts/nornir_prune_pyramid_figures.py"
@@ -137,7 +138,8 @@ centre is not scored. Nornir test data, RC2 sections 695 and 696, downsample 4.
 
 `Mosaic` runs two steps. **Translate** measures how far each pair of overlapping tiles is offset, by correlating
 the overlap (masked normalized cross-correlation), then moves all tiles together until the offsets agree as well as possible. This removes
-the stage error. **Grid refine** then lays a grid over each tile and moves each grid point separately, because tiles
+the stage error. A tile that no measured offset links to the rest stays in the mosaic, placed by its stage offsets to its neighbours.
+**Grid refine** then lays a grid over each tile and moves each grid point separately, because tiles
 are also slightly distorted by the microscope and cannot be matched by moving them as a whole.
 
 This matters at the scale of synapses: a seam that is off by a few pixels can cut a membrane or a vesicle cloud in

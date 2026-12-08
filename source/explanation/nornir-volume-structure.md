@@ -9,6 +9,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
   - "nornir:nornir-buildmanager/scripts/TEM*"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (AssembleTilesetNumpy, tileset levels)"
+  - "nornir:nornir-buildmanager aa2c797 (release 1.7.42) volumemanager/levelnode.py CleanIfInvalid, tilepyramidnode.py IsImportedSourceLevel (level 1 of a filter without HistogramChecksum), ReportInvalidImportedSourceLevel ('Not cleaning level ... of imported filter', prettyoutput.LogErr)"
   - "Viking-Net4.8:Clients/VolumeModel/MappingBase.cs (NearestAvailableLevel)"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (levels to render)"
   - "connectomes-docs:media/scripts/nornir_prune_pyramid_figures.py"
@@ -127,7 +128,10 @@ view drawn from only those tiles. The counts above each row are read from the bu
 - **Each step records its inputs.** Every folder down to the filter (and the tile pyramid and image set) has its own
   {term}`VolumeData.xml`, which lists what the folder holds and the checksum of the transform or settings each
   product was built from. When an input changes, `nornir-build` removes the products built from the old input and
-  makes them again; products whose inputs did not change are kept.
+  makes them again; products whose inputs did not change are kept. The one exception is level 1 of an imported
+  filter (`Quantized`, `Raw8`): nothing can make the imported tiles again, so when that level looks invalid Nornir
+  keeps the files and logs `Not cleaning level 1 of imported filter: section <n>, channel <c>, filter <f>: <reason>`
+  in the errors file. Coarser levels, and level 1 of `Leveled`, are still cleaned and rebuilt.
 - **Viking reads one file.** `CreateVikingXML` writes a {term}`VikingXML` file that names, per section, the channels,
   the tile pyramids and tilesets, the mosaic transforms, and the chosen StosGroups. Viking never reads
   `VolumeData.xml`.

@@ -44,7 +44,7 @@ With the capture in `/srv/capture` and a scratch folder `/srv/scratch/refine` (h
 mkdir -p /srv/scratch/refine/cap
 cp -a /srv/capture/18 /srv/capture/19 /srv/scratch/refine/cap/
 docker run --rm --shm-size 16g -v /srv/scratch/refine:/w ghcr.io/jamesra/nornir:prod bash -c \
-  'TEMImport /w/cap /w/base && TEMBuild /w/base && TEMAlign /w/base -stop-after SelectBestRegistrationChain'
+  'TEMImport /w/base /w/cap && TEMBuild /w/base && TEMAlign /w/base -stop-after SelectBestRegistrationChain'
 ```
 
 Copy also `ContrastOverrides.txt` from the top of the capture if it has one. The import reads the capture only; the
