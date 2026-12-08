@@ -267,6 +267,9 @@ For people who trace cells, synapses and gap junctions in Viking.
   that finds where locations of two cells cover the same area of a section, on your cells or the whole volume.
 - [Find where a trace left its cell](../how-to/find-where-a-trace-left-its-cell.md): a script that lists links
   whose locations jump sideways farther than the cell's own radius, and the cell they land in.
+- [Find and fix a link to a location far away](../how-to/find-and-fix-a-link-to-a-location-far-away.md): a script
+  that lists a cell's links longer than a set distance (20 µm), tells a stray location from a wrong link, and how to
+  unlink and relink in Viking.
 - [Audit same-cell chemical synapses: autapse or merged cells](../how-to/audit-same-cell-chemical-synapses-autapse-or-merged-cells.md):
   list chemical synapses from a cell onto itself, tell an autapse from a half on the wrong cell, a trace into a neighbour or a wrong link, and fix each.
 - [Find cells merged from two cells](../how-to/find-cells-merged-from-two-cells.md): two somata, links from a cell to
