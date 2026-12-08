@@ -3,7 +3,12 @@ page-kind: explanation
 sources:
   - connectomes-deploy:stacks.psd1
   - connectomes-deploy:release/Update-ImageLock.ps1
-  - connectomes-deploy:Initialize-DockerHost.ps1
+  - connectomes-deploy:Initialize-DockerHost.ps1 (role presets)
+  - connectomes-deploy:lib/StackLib.ps1 (host name defaults)
+  - connectomes-deploy:.cursor/skills/operate-web-host/SKILL.md (public DNS, which name reaches which backend)
+  - nornir:nornir-docker/dev-stacks.psd1
+  - Viking:Servers/docs/docker-compose.yml
+  - Viking:deploy/examples/example.viking-proxy.run.env
   - Viking:Servers/certbot/docker-compose.yml
   - Viking:deploy/stacks.psd1
   - Viking:Servers/proxy/docker-compose.yml
@@ -33,7 +38,9 @@ Every program and server of the Connectomes system, where it runs and how the pa
 and outside systems are on [System context](context.md).
 
 Servers run as *stacks*: one Docker Compose project or launcher script each (plus one IIS deployment), started with `stack.ps1` from
-connectomes-deploy. Port numbers behind the proxy are in
+connectomes-deploy. The exceptions are the SAM2 trainer and the galleries, which run from Sam2Trainer's own compose
+file on the dev box. Developer-only stacks (a Nornir programming shell and agent worker) are left out. Port numbers
+behind the proxy are in
 [Ports and remote access](../../reference/ports-and-remote-access.md).
 
 ## Hosts
@@ -68,17 +75,19 @@ dashboard; Pyre edits section registrations on the NAS; IIS serves the finished 
 ```{mermaid}
 flowchart TB
     accTitle: Public entry through one proxy
-    accDescr: Clients and browsers connect on HTTPS port 443 to Pitt DNS and the load balancer, which pass them to viking-proxy. The proxy routes each connection by name to the web host, the compute host or the IIS host.
+    accDescr: Clients and browsers connect on HTTPS port 443 to Pitt DNS and the load balancer. The bare domain goes to viking-proxy, which routes each connection by name to these docs on the web host, or to the compute host or the IIS host for names that have a DNS record. The identity name goes straight to the web host's Identity and the segmentation name straight to the compute host.
     pU["Clients,<br/>browsers"] -->|"HTTPS 443"| pLB["Pitt DNS,<br/>load balancer"]
-    pLB --> pP["viking-proxy<br/>routes by name"]
-    pP --> pWeb["Web<br/>host"]
-    pP --> pComp["Compute<br/>host"]
-    pP --> pIis["IIS<br/>host"]
+    pLB --> pP["viking-proxy:<br/>bare domain"]
+    pLB --> pId["Identity:<br/>identity"]
+    pLB --> pComp["Compute host:<br/>segmentation"]
+    pP --> pDocs["viking-docs"]
+    pP -.-> pIis["IIS host"]
 ```
 
-Summary: every client connects on port 443 to viking-proxy, which passes each connection to the service named in its
-TLS host name: these docs on the web host, segmentation on the compute host,
-and WCF, OData, export and tiles on the IIS host.
+Summary: the bare domain reaches viking-proxy, which passes each connection to the service named in its TLS host
+name (these docs on the web host). `identity` and `segmentation` have their own public addresses and skip the
+proxy. The proxy is also set up for the IIS host's names (WCF, OData, export and tiles) and the compute host's, but
+those work publicly only once they have a DNS record (dashed).
 
 The proxy passes TLS through unchanged (SNI routing), so each service presents the shared certificate itself. Two
 names are the exception: the proxy terminates TLS for Identity (to route `/manage/` and `/webapi/` by path) and for
@@ -88,10 +97,10 @@ status), so a passed-through connection still leaves a trace.
 
 Pitt's load balancer passes TLS through to the proxy, and one wildcard certificate covers every
 `*.connectomes.pitt.edu` name, so TLS and routing work for any name. Each public name needs a DNS record from Pitt
-IT. Public DNS has records for `connectomes.pitt.edu` (the proxy), `identity` and `segmentation` (the compute host
-directly). `identity` has its own address, not through the proxy, and serves an empty database for Pitt's security
-scan; the working Identity is `identity.codepharm.net`. `annotation` and `corrections` have no DNS record and no
-service on the Pitt hosts. Unknown names reach these docs. Test these names through public DNS only: a `--resolve` to the proxy gives errors that real users never see.
+IT. Public DNS has records for `connectomes.pitt.edu` (the proxy), `identity` (the web host's Identity, not through
+the proxy) and `segmentation` (the compute host directly). The web host's Identity serves an empty database for
+Pitt's security scan; the working Identity is `identity.codepharm.net`. `annotation` and `corrections` have no DNS
+record and no service on the Pitt hosts. Unknown names reach these docs. Test these names through public DNS only: a `--resolve` to the proxy gives errors that real users never see.
 
 ## Who calls whom
 
