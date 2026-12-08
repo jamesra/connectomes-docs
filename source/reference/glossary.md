@@ -600,7 +600,7 @@ Questionable
 SAM2
   Segment Anything Model 2 (Meta), the image segmentation model behind Viking's segmentation servers. It proposes a
   cell outline from a circle or painted strokes; an annotator accepts or corrects it
-  ([Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md)). How it works and how accurate it is:
+  ([Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md)). How it works and how accurate it is:
   [How automatic segmentation works](../explanation/automatic-segmentation.md).
 
   Also called: automatic segmentation, auto-segment.
@@ -816,7 +816,7 @@ Auto Polygonize
   Viking's switch (status bar **AutoPoly**, or **Annotation > Auto Polygonize Circles**) that sends each cell circle
   in view to the {term}`segmentation service` and shows the outline it returns as a {term}`proposal`. Circles of
   child structures, and circles smaller than **Auto Polygonize Min Size**, get none. See
-  [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md).
+  [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md).
 
 core recall
   The share of a cell's interior (10 pixels or more inside the traced edge) that SAM2's proposal covers. The goal is
@@ -848,7 +848,7 @@ prompt
 proposal
   An outline {term}`SAM2` returns for a {term}`prompt`, drawn over the circle in the cell's colour. Nothing is saved
   until you accept it; then it is saved as the cell's outline on that section. See
-  [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md).
+  [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md).
 
   Also called: suggested outline, predicted mask.
 
@@ -1247,8 +1247,8 @@ inner plexiform layer
 IPL depth
 stratification
   Where in the {term}`IPL` a process or synapse lies: 0 at the INL/IPL border, 1 at the IPL/GCL border. Cells of one
-  class branch at a typical depth (they stratify there); OFF pathways sit in the outer part (below 0.5) and ON
-  pathways in the inner part. In RC1 the borders are marked with the structure types `INL-IPL Boundary` and
+  class branch at a typical depth (they stratify there); OFF cells stratify in the outer 40 % (below 0.4) and ON
+  cells in the inner 60 % ([Lauritzen et al. 2013](https://doi.org/10.1002/cne.23244), PMID 23042441). In RC1 the borders are marked with the structure types `INL-IPL Boundary` and
   `IPL-GCL Boundary`. See [Place cells by depth in the retina](../how-to/place-cells-by-depth-in-the-retina.md).
 
   Also called: stratification depth, IPL percentage (0 to 100 %).

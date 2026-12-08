@@ -22,7 +22,7 @@ How to pick the segmentation server Viking sends circles and paint to, see which
 and switch to another one mid-session.
 
 A segmentation service is a server running a {term}`SAM2` model that proposes cell outlines
-([Draw outlines](draw-outlines-pen-and-segmentation.md)). Each service runs one model. Different models give different
+([Get and accept a segmentation proposal](get-and-accept-a-segmentation-proposal.md)). Each service runs one model. Different models give different
 outlines from the same circle, so the model you choose decides the outlines you accept into the database
 ([Automatic segmentation](../explanation/automatic-segmentation.md)). Segmentation is optional: Viking traces without
 it.

@@ -17,8 +17,9 @@ how-to page already explains has a one-line row here that links to it. These are
 
 - Login, volume list, volume address, **Authentication Error**, **Volume Load Failed**, **Transforms Missing**,
   **Viking could not load annotations**: [Connect to a volume and log in](../how-to/connect-to-a-volume.md).
-- Pen Mode, auto-segment proposals, **Segment skipped**, **No segmentation service is selected**:
-  [Draw outlines with the pen and segmentation](../how-to/draw-outlines-pen-and-segmentation.md).
+- Pen Mode: [Draw and correct cell outlines with Pen Mode](../how-to/draw-outlines-pen-and-segmentation.md).
+- Auto-segment proposals, **Segment skipped**, **No segmentation service is selected**:
+  [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md).
 
 When you report a message, copy its text (Ctrl+C in a dialog) and add the Viking version from **Help → Version Info**.
 
@@ -83,7 +84,7 @@ When you report a message, copy its text (Ctrl+C in a dialog) and add the Viking
 ## Segmentation
 
 The segmentation messages for proposals and the paintbrush are in
-[Draw outlines with the pen and segmentation](../how-to/draw-outlines-pen-and-segmentation.md). Those below come from
+[Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md). Those below come from
 the right double-click menu and the mask editor.
 
 | Message | Cause | What to do |
