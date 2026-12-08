@@ -86,12 +86,12 @@ Nothing is saved until you tap a choice. **Esc** also cancels.
 | Middle button, drag | Across a stroke you are drawing: erases it back to that point. Elsewhere: **turns (rotates) the view**. |
 | Tap a number in the section number column | Goes to that section (a missing number goes to the next section that exists). |
 
-To hide the round choice buttons and tap the shape previews instead, clear **Annotation → Show Pen Action Buttons**.
-The red **X** stays.
+## Less common
 
-## A second window for a pen display
+**Hide the round choice buttons.** To tap the shape previews instead, clear **Annotation → Show Pen Action Buttons**.
+The red **X** stays. This changes only what is drawn over the image; nothing in the tracing changes.
 
-**Annotation → Show Pen Input Window** opens a second viewer window on the current section, without menus or status
+**A second window for a pen display.** **Annotation → Show Pen Input Window** opens a second viewer window on the current section, without menus or status
 bar, so you can move it to a pen display and maximise it. It is titled **Pen Input** and opens at the main viewer's
 position and zoom. Choose the menu item again to hide or show it.
 

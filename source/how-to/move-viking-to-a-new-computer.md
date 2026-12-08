@@ -60,7 +60,7 @@ On the new computer:
 
 Import replaces the new computer's bookmarks of the same volume; it does not merge them. If the new computer has
 bookmarks you want to keep, export them first (**Export → XML...** on the top folder) and bring them back with
-**Import into** afterwards ([Share a location](share-a-location.md)). Files the `.zip` does not hold are kept.
+**Import into folder...** afterwards ([Share a location](share-a-location.md)). Files the `.zip` does not hold are kept.
 
 If the file is not a Viking settings export, or a newer Viking made it, Viking shows
 `Viking could not import the settings from <file>: <reason>`. The message says whether anything changed: either

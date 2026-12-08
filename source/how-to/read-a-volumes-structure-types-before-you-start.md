@@ -53,7 +53,26 @@ You can do this before your account has annotation rights: reading changes nothi
    A type with no key is placed from the **Structure Types** tab
    ([Place a structure type that has no key](place-a-structure-type-that-has-no-key.md)).
 
-## Without Viking: the volume's OData service
+## What to settle before you trace
+
+Write the answers down, or ask whoever leads the annotation of the volume:
+
+- **Which type for each thing you will mark**, where two types look alike. Example: RC1 has both **Adherens** and
+  **Peri GJ Adherens** for adherens junctions between neurons; a query must then ask for both
+  ([Annotation conventions](../explanation/annotation-conventions.md)).
+- **Which parent**, where the type list allows a choice. Example: RC1's annotators put Annular Gap Junction under
+  the cell, though its parent type is Gap Junction ([Child structures](../explanation/annotation-conventions.md#child-structures)).
+- **Which types are not connections**: types whose links record a contact without a signal. Example: RC1's
+  **Touch** ([Mark contacts that carry no signal](mark-contacts-that-carry-no-signal.md)).
+- **Which types are boundary markers**, and which borders are already marked
+  ([Place boundary markers for a layer](place-boundary-markers-for-a-layer.md)).
+- **Which labels and tags** the project uses for cell classes and work status
+  ([Label, tag and add notes](label-tag-and-note-a-structure.md)).
+
+Where the volume's notes or your project's rules differ from an example on this site, follow the volume and the
+project.
+
+## Less common: the list without Viking, from OData
 
 The same list as a table, for any volume with a public OData service. Replace the volume address with yours
 ([Query annotations with OData](query-annotations-with-odata.md)):
@@ -82,25 +101,6 @@ One line per type: ID, name, code, parent type (`-` for none) and the start of i
    3  Vessel                     Vessel   -
   28  Gap Junction               G        Cell
 ```
-
-## What to settle before you trace
-
-Write the answers down, or ask whoever leads the annotation of the volume:
-
-- **Which type for each thing you will mark**, where two types look alike. Example: RC1 has both **Adherens** and
-  **Peri GJ Adherens** for adherens junctions between neurons; a query must then ask for both
-  ([Annotation conventions](../explanation/annotation-conventions.md)).
-- **Which parent**, where the type list allows a choice. Example: RC1's annotators put Annular Gap Junction under
-  the cell, though its parent type is Gap Junction ([Child structures](../explanation/annotation-conventions.md#child-structures)).
-- **Which types are not connections**: types whose links record a contact without a signal. Example: RC1's
-  **Touch** ([Mark contacts that carry no signal](mark-contacts-that-carry-no-signal.md)).
-- **Which types are boundary markers**, and which borders are already marked
-  ([Place boundary markers for a layer](place-boundary-markers-for-a-layer.md)).
-- **Which labels and tags** the project uses for cell classes and work status
-  ([Label, tag and add notes](label-tag-and-note-a-structure.md)).
-
-Where the volume's notes or your project's rules differ from an example on this site, follow the volume and the
-project.
 
 ## Troubleshooting
 

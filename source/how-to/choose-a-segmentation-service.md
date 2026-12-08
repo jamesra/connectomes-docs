@@ -101,9 +101,9 @@ When the current service has failed, the dialog opens with a red line at the top
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| `You are not signed in, so Viking cannot list the segmentation services. ...` or `A signed-in bearer token is required to list segmentation services.` (from **Seg**) | See [Viking error messages](../reference/viking-error-messages.md#login-and-volumes) and [Segmentation](../reference/viking-error-messages.md#segmentation). | |
+| `You are not signed in, so Viking cannot list the segmentation services. Restart Viking and log in, or type a service address under "Advanced: Enter Segmentation Service Endpoint Manually".` or `A signed-in bearer token is required to list segmentation services.` (from **Seg**) | Viking has no sign-in token for this session. | Restart Viking and sign in, or type a service address ([Viking error messages](../reference/viking-error-messages.md#segmentation)). |
 | `No segmentation services available. Use manual entry or recent services.` | Your account may use no segmentation service. | Ask the volume's administrator for access. |
-| `Segmentation service list unavailable. Use manual entry or recent services.` or `Cannot load segmentation services from server. Use manual entry or recent services.` | See [Viking error messages](../reference/viking-error-messages.md#login-and-volumes). | |
+| `Segmentation service list unavailable. Use manual entry or recent services.` or `Cannot load segmentation services from server. Use manual entry or recent services.` | Viking could not get the list from the server. | Choose from **Recent Services**, type an address you were given, or pick **None** ([Viking error messages](../reference/viking-error-messages.md#login-and-volumes)). |
 | Every row is grey, `offline` | The servers did not answer from your computer. | Check your network; choose **None** and trace without segmentation. |
 | Status bar **Seg Error** | The last request failed. Point at **Seg** for the reason. | Click **Seg** and choose another service, or try again. |
 | `Your last service, <address>, is not listed by Identity (retired?). Pick another, or type it under "Advanced" to use it anyway.` | The service you used last was removed from Identity, usually because it was retired. Viking does not preselect it. | Pick a listed service. |
