@@ -76,15 +76,15 @@ section on **Translated_Stage** while its neighbours stay on **Grid**.
 
 1. Check that **Volume → Transform** has a transform ticked (on RC1, **SliceToVolume1**). With **None** there is
    nothing to draw.
-2. Choose **Section → Show Mesh**. Two meshes are drawn over the section, with the same number at each corner of
-   both. A number is the same colour wherever it sits, so tell the meshes apart by the corner the number touches:
-   - **green** mesh, number written just above its corner: where each point sits in the volume (the transform's
-     control points);
-   - **yellow** mesh, number written just below its corner: where the same point sits on the section's own,
-     unregistered mosaic.
+2. Choose **Section → Show Mesh**. Two meshes are drawn over the section, with the same point number at each corner
+   of both:
+   - **C** labels (`C12`), on the green mesh just above each corner: where each point sits in the volume (the
+     transform's control points);
+   - **M** labels (`M12`), on the yellow mesh just below each corner: where the same point sits on the section's
+     own, unregistered mosaic.
 3. Zoom out until the whole section and its mesh fit on screen.
 
-The distance from a number below a yellow corner to the number above a green corner with the same value is how far
+The distance from an **M** label to the **C** label with the same number (`M12` to `C12`) is how far
 registration moved that part of the section.
 
 What it tells you:
