@@ -106,7 +106,7 @@ Only the rows you marked in "What was on it":
 | On the machine | Do |
 |---|---|
 | A value in its host secrets file (a `VIKING_<CLIENT>_CLIENT_SECRET`, a token) | [Rotate a secret](rotate-a-secret.md), for each key that had a value |
-| The certificate's private key (`Certs/<name>/`, a `certs-relay-*` folder) | Tell the deployment owner the key leaked. `stack.ps1` has no command that re-issues a certificate with a new key before it is due; the owner decides how and when. |
+| The certificate's private key (`Certs/<name>/`, a `certs-relay-*` folder) | [Reissue the shared certificate after a key leak](reissue-the-shared-certificate-after-a-key-leak.md): `stack.ps1 certs reissue` gets a new key and certificate and revokes the old one. It signs everyone out. |
 | Host archives or database backups | Every secret inside them: the host secrets file, the run envs, Identity's key ring ([Rotate Identity's data-protection keys](rotate-identitys-data-protection-keys.md)), SQL passwords ([Rotate a secret](rotate-a-secret.md), "Other secrets") |
 | Another operator's handover note | Nothing, if it held names and dates only, as it should |
 

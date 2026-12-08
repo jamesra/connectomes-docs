@@ -124,7 +124,9 @@ docker exec identity-certbot-renewer certbot renew --cert-name <name> --force-re
 ```
 
 Certbot saved `reload-identity.sh` as this certificate's renew hook, so the copy and the Identity restart follow by
-themselves. Check as in step 1.
+themselves. Check as in step 1. The new certificate has a new key, but the old certificate is not revoked. For the
+shared certificate of the `stack.ps1` hosts, `stack.ps1 certs reissue` does both
+([Reissue the shared certificate after a key leak](reissue-the-shared-certificate-after-a-key-leak.md)).
 
 ## 5. Replace the Cloudflare token
 

@@ -126,6 +126,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Manage users and permissions](../how-to/manage-users-and-permissions.md): who may open and edit each volume.
 - [Update the Identity server safely](../how-to/update-the-identity-server-safely.md): deploy a new Identity build.
 - [Renew the Identity certificate](../how-to/renew-the-identity-certificate.md): keep sign-in working.
+- [Reissue the shared certificate after a key leak](../how-to/reissue-the-shared-certificate-after-a-key-leak.md):
+  a new key now and the old certificate revoked, with `stack.ps1 certs reissue`; signs everyone out.
 - [Rotate the Cloudflare token and the Let's Encrypt account](../how-to/rotate-the-cloudflare-token-and-lets-encrypt-account.md):
   replace the credentials certificate renewal uses.
 - [Set up and check the Duende licence key](../how-to/set-up-and-check-the-duende-licence-key.md): license sign-in
