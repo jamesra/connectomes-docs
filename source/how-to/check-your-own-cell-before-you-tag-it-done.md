@@ -22,7 +22,7 @@ child structures you placed sit on the cell. Why it matters: a cell tagged finis
 Every open end, missed link or synapse half on the wrong cell you fix now is one that never reaches an exported
 network or a published count.
 
-Which tag marks a finished cell is your team's choice: `Check` asks for a review, `Done` says it is finished
+Which {term}`tag` marks a finished cell is your team's choice: `Check` asks for a review, `Done` says it is finished
 ([Work alongside other annotators](work-alongside-other-annotators.md)). This page is the same for both.
 
 ## 1. Finish what you know is open

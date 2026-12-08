@@ -22,8 +22,9 @@ sources:
 
 How to log in to Viking, open a volume from the list or from your own address, and what to do when it fails.
 
-Viking asks for these in one window, in order: log in, pick a volume, pick an annotation server (only when there is
-more than one), pick a segmentation service. Each step below names the buttons as they appear.
+Viking asks for these in one window, in order: log in, pick a {term}`volume`, pick an {term}`annotation server`
+(only when there is more than one), pick a {term}`segmentation service`. Each step below names the buttons as they
+appear.
 
 ## Log in
 
@@ -48,12 +49,12 @@ You need an account to annotate. Ask in the lab's Slack for one, or for a passwo
    "(default)") and click **Continue**.
 5. On **Select Segmentation Service**, pick a service and click **Select**, or click **None** to work without
    segmentation. You can change it later with **Annotation → Select Segmentation Service…**.
-6. A small window shows the download of the volume's section transforms, then the main window opens. On the first
-   start of a new Viking version a **What's new in Viking** window opens over it; close it.
+6. A small window shows the download of the volume's section {term}`transform`s, then the main window opens on one
+   whole section. On the first start of a new Viking version a **What's new in Viking** window opens over it; close it.
 
 ### What you'll see
 
-Viking opens RC1 at one location of a labelled cell and zooms in (10 s, captioned, no sound):
+Zoomed in on a labelled cell of RC1, the view looks like this (10 s, captioned, no sound):
 
 ```{raw} html
 <video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Open RC1 movie: Viking opens RC1 on labelled cell bodies and zooms in on cell 180. Text version below." poster="../_static/figures/landing/open-rc1-poster.jpg">
@@ -89,9 +90,9 @@ Use this for a volume that is not in **Available Volumes**, for example a test c
 
 1. On **Select Volume**, open **Advanced: Enter Volume URL Manually**. It opens by itself when the volume list could not
    be loaded.
-2. Paste the address into **Volume URL:**. It must point to the volume's `.VikingXML` file, for example
-   `https://<server>/<volume>/volume.vikingxml`. An address that ends in a folder name (no dot in the last part) gets
-   `volume.vikingxml` added for you; any other address is used exactly as typed.
+2. Paste the address into **Volume URL:**. It must point to the volume's {term}`VikingXML` file, for example
+   `https://<server>/<volume>/volume.vikingxml`. An address with no dot anywhere in its path, such as
+   `https://<server>/<volume>`, gets `/volume.vikingxml` added for you; any other address is used exactly as typed.
 3. Click **Select**, then go on from step 4 of the list above.
 
 While **Volume URL:** has text in it, **Select** opens that address, not the volume selected in the list. Clear the
@@ -110,7 +111,7 @@ page you are on, and a dialog box.
 | `Error: The identity server did not respond in time. Please check your network and try again.` (on the login page) | The Identity server (the login server) is down or unreachable from your network. | Check that other web sites load. If they do, the Identity server is down: report it (below). Nothing on your computer needs changing. |
 | `Login failed: Incorrect username or password, or the account may be locked or disabled.` | Wrong username or password, or the account is not active. | Retype the password (check Caps Lock). Still failing: ask in the lab's Slack for a reset. |
 | `Invalid Identity Server URL` | The **Identity Server URL** box is empty or not a full address. | Restore the address the lab gave you, including `https://`. |
-| `Cannot load volumes from server. Use manual entry or recent volumes.` or `No volumes available from server. Use manual entry or recent volumes.` | Viking could not get the volume list, or your account has no volumes yet. | Double-click a volume under **Recent Volumes**, or enter its address (custom endpoint, above). If you expected volumes, ask for access. |
+| `Cannot load volumes from server. Use manual entry or recent volumes.`, `Volume list unavailable. Please use manual entry or recent volumes.` or `No volumes available from server. Use manual entry or recent volumes.` | Viking could not get the volume list, or your account has no volumes yet. | Double-click a volume under **Recent Volumes**, or enter its address (custom endpoint, above). If you expected volumes, ask for access. |
 | `Volume endpoint request timed out` | The server that holds the volume did not answer within 10 seconds. When every volume on one server does this, that server is down. | Try a volume on another server to confirm. Report the server as down (below); retry later. |
 | `Volume endpoint returned error: 404 NotFound` (or another number) | The address is wrong, or the volume moved. | Check the address for typos. Select the volume from **Available Volumes** instead of an old recent entry. |
 | `Unable to connect to volume endpoint: ...` | The server name does not resolve or refuses the connection. | Check the address and your network (VPN, if the lab requires one). |

@@ -10,7 +10,7 @@ sources:
 
 # Install Viking
 
-Install the Viking client on a Windows PC, so you can view and trace a volume.
+Install the Viking client on a Windows PC, so you can view and trace a {term}`volume`.
 
 ```{raw} html
 <p><a class="download-button" href="https://websvc.codepharm.net/Software/Viking/Viking-win-Setup.exe">Download Viking for Windows</a></p>
@@ -36,8 +36,9 @@ Install the Viking client on a Windows PC, so you can view and trace a volume.
 The first time each version starts, a **What's new in Viking** window lists that version's changes over the main
 window. Close it to go on; **Help → Change Log** shows it again.
 
-Viking checks for a new version each time it starts. When there is one, an **Update Available** dialog asks whether
-to install it now; **Yes** downloads it, closes Viking and restarts it on the new version.
+Viking checks for a new version each time it starts, before the login window (a small **Checking for Updates**
+window). When there is one, an **Update Available** dialog asks whether to install it now; **Yes** downloads it,
+closes Viking and restarts it on the new version. **No** starts the version you have.
 
 ## Test version
 

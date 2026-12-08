@@ -46,29 +46,34 @@ reads those links ([How Viking is used to trace circuits](../explanation/viking.
 ## Place a cell
 
 1. Zoom in until you can see the cell's membrane.
-2. Put the mouse on the middle of the cell and press **C** (**Annotate Cell with Circle**).
-3. Move the mouse to size the circle to the largest that fits inside the cell, then click.
+2. Turn Pen Mode on: `*` on the keypad, **Shift+8**, or **Annotation → Pen Mode**. The status bar under the image
+   reads **Pen On**.
+3. Drag a closed loop along the cell's membrane, ending across its own start.
+4. Release. A column of buttons appears on the right, one per favourite {term}`structure type`. Click **Cell** (a
+   favourite by default; **F6** lists the favourites).
 
-Or press **Tab** to let the segmentation service outline a new structure from a brush mark, or turn Pen Mode on and
-draw a loop round the cell, then click the **Cell** button. Both are in
-[Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md).
+Other ways, all in [Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md): press **Tab** to let the
+segmentation service outline a new structure from a brush mark, or, with Pen Mode off, press **C** (**Annotate Cell
+with Circle**) over the middle of the cell, move the mouse to size the circle, and click.
 
-Why it matters: the circle (or outline) is where the cell is on this section; its size is the measured calibre of
-the process there.
+Why it matters: the outline is where the cell is on this section, and its shape is the measured profile of the
+process there. A circle records only a centre and a radius.
 
 ## Continue onto the next section
 
 1. Press **+** (up) or **-** (down) to move to the next section. The cell's location on the section you left shows as
    a circle with an arrow.
-2. Put the mouse on the cell's middle on this section and press **Enter** (or **F3**). A circle the size of the last
-   one appears centred on the pointer; click to place it there (a left-drag moves it first). Viking links it to the location you placed last
-   (moving or reshaping a location doesn't count).
-3. Or drag from the arrow circle to the cell's middle on this section and release: Viking places a circle there,
-   linked to the arrow's location.
-4. In Pen Mode, draw a closed loop round the cell's profile, ending across its own start, and draw it through the
+2. In Pen Mode, draw a closed loop round the cell's profile, ending across its own start, and draw it through the
    arrow: start the stroke on the arrow, or let the loop run over it. A loop that only encloses the arrow offers
    nothing. Click **Linked location**: the outline is saved as a new location linked to the arrow's location.
    This works over the arrow of a circle as well as of an outline.
+3. Or put the mouse on the cell's middle on this section and press **Enter** (or **F3**). A copy of the location you
+   placed last (a circle of the same size, or the same outline or line) appears centred on the pointer; click to
+   place it there (a left-drag moves it first). Viking links it to that location; moving or reshaping a location
+   doesn't make it the last one. After a jump (**F11**, **F12**, a bookmark) **Enter** does nothing until you place
+   a location; **Backspace** goes back to the last one you placed, and **Enter** works again from there.
+4. Or, with Pen Mode off, drag from the arrow circle to the cell's middle on this section and release: Viking places
+   a circle there, linked to the arrow's location.
 
 Repeat on every section. At a branch, continue each branch from the same location ([Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)).
 
