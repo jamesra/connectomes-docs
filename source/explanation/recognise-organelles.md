@@ -39,7 +39,7 @@ dark or round profile is, so it is not mistaken for a synapse, a vesicle cloud o
 ```
 
 ```{image} ../_static/figures/organelle-gallery/multivesicular-body-marked.jpg
-:alt: The same view with the annotator's circle for multivesicular body 45513 drawn round the body.
+:alt: The same view with the annotator's thin yellow circle for multivesicular body 45513 drawn round the body.
 :target: ../_static/figures/organelle-gallery/multivesicular-body-marked.jpg
 ```
 ````
@@ -59,7 +59,7 @@ encloses the whole body.
 ```
 
 ```{image} ../_static/figures/organelle-gallery/dense-core-vesicle-marked.jpg
-:alt: The same view with the annotator's circle for dense core vesicle 164992 drawn on the dark vesicle.
+:alt: The same view with the annotator's thin yellow circle for dense core vesicle 164992 drawn round the dark vesicle.
 :target: ../_static/figures/organelle-gallery/dense-core-vesicle-marked.jpg
 ```
 ````
@@ -79,7 +79,7 @@ including its pale rim.
 ```
 
 ```{image} ../_static/figures/organelle-gallery/cilium-marked.jpg
-:alt: The same view with the annotator's circle for cilium 173157 drawn round the cross-section.
+:alt: The same view with the annotator's thin yellow circle for cilium 173157 drawn round the cross-section.
 :target: ../_static/figures/organelle-gallery/cilium-marked.jpg
 ```
 ````
@@ -99,7 +99,7 @@ usually larger and has no regular ring. Continue the cilium on each section wher
 ```
 
 ```{image} ../_static/figures/organelle-gallery/caveola-marked.jpg
-:alt: The same view with the annotator's circle for caveola 164868 drawn on the pit.
+:alt: The same view with the annotator's thin yellow circle for caveola 164868 drawn round the pit, in the centre of the view.
 :target: ../_static/figures/organelle-gallery/caveola-marked.jpg
 ```
 ````
@@ -117,7 +117,7 @@ just inside the cell membrane, a little larger than a synaptic vesicle, with a t
 ```
 
 ```{image} ../_static/figures/organelle-gallery/coated-pit-marked.jpg
-:alt: The same view with the annotator's circle for coated pit 174723 drawn round the pit.
+:alt: The same view with the annotator's thin yellow circle for coated pit 174723 drawn round the pit.
 :target: ../_static/figures/organelle-gallery/coated-pit-marked.jpg
 ```
 ````

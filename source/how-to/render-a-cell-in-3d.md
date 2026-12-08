@@ -54,7 +54,7 @@ square box makes a flat cell look tall and changes every angle you read from it.
    ```
 
 ```{figure} ../_static/figures/render-cell-3d/rc1_cell180_3d.png
-:alt: RC1 cell 180, a CBb6 bipolar cell, drawn as lines in 3D at true scale. Top, an oblique view: a single process rises from near the bottom of the volume and branches into a wide, flat arbor about 18 to 21 µm deep, spreading about 50 µm in x and 30 µm in y. Bottom, a side view of x against depth showing the same flat arbor near the top and the single process below it. Colour runs from dark purple at the bottom to yellow at the top and repeats the depth axis.
+:alt: RC1 cell 180, a CBb6 bipolar cell, drawn as lines in 3D at true scale. Top, an oblique view: a single process rises from near the bottom of the volume and branches into a wide, flat arbor about 18 to 21 µm deep, spreading about 50 µm in x and 30 µm in y. Bottom, a side view of x against depth showing the same flat arbor near the top and the single process below it. Colour runs from dark purple at the bottom to yellow at the top, in the colour-blind-safe viridis scale, and repeats the depth axis, so no meaning rests on colour alone.
 :width: 100%
 
 RC1 cell 180 from the Morphology export, registered positions, all axes in µm at one scale. Colour repeats depth.

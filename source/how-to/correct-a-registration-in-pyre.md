@@ -113,7 +113,7 @@ image, turn on **Registration → Transform Settings… → Point / Mesh → Col
 ones black, white mesh lines).
 
 ```{figure} ../_static/figures/pyre-correction/02-move-points.jpg
-:alt: Pyre's Composite window zoomed in on one grid cell after the rough pose is right. One control point is selected and has been moved into place; around the three corners not yet moved, membranes still appear twice, in magenta and green, offset from each other.
+:alt: Pyre's Composite window zoomed in on one grid cell after the rough pose is right. One control point, drawn as a blue ring among the yellow rings of the other control points, is selected and has been moved into place; around the three corners not yet moved, membranes still appear twice, in magenta and green, offset from each other.
 
 The same pair after the rough pose, zoomed in. The selected point (blue) is in place; around the other corners of
 its grid cell, membranes still appear twice.

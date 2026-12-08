@@ -34,7 +34,7 @@ evenly scaling the section changes no angle, so it scores zero; only a change of
 each point by its value and blends between points.
 
 ```{figure} ../_static/figures/warp-metrics/warp-grid32-grid16.png
-:alt: Two panels of the same image of section 696, a gray field of cell membranes and organelles, with a colour wash over it and the control points of the section-pair transform as small white dots. Left, labelled Grid32: a three by three grid of points and a uniformly dark purple wash, near zero degrees everywhere. Right, labelled Grid16: a four by four grid of points and a green wash over most of the section, brightest yellow-green left of centre in the lower half, at about 1.6 degrees, and bluer at the upper left edge and the right-hand corners. One colour bar for both panels runs from 0 to 2 degrees.
+:alt: Two panels of the same image of section 696, a gray field of cell membranes and organelles, with a colour wash over it and the control points of the section-pair transform as small white dots. Left, labelled Grid32: a three by three grid of points and a uniformly dark purple wash, near zero degrees everywhere. Right, labelled Grid16: a four by four grid of points and a green wash over most of the section, brightest yellow-green left of centre in the lower half, at about 1.6 degrees, and bluer at the upper left edge and the right-hand corners. One colour bar for both panels, in the colour-blind-safe viridis scale from dark purple to yellow, runs from 0 to 2 degrees; each panel is also labelled with its grid size.
 
 The warp metric of pair 696-695 after the first refine (`Grid32`, left) and the second (`Grid16`, right), over
 section 696, on one scale in degrees. `Grid32` keeps the section's shape; `Grid16` bends it by at most 1.6°. Nornir
