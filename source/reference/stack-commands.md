@@ -30,6 +30,9 @@ stack.ps1 [<stack>|all|<tool>] [<action>] [-Target <name>|all] [-Sync] [-Images 
 
 - No arguments runs `list`. A stack with no action runs `status`.
 - Stack and action may come in either order: `stack.ps1 viking-identity up` = `stack.ps1 up viking-identity`.
+- Options are `-Name value`. A compose stack's action other than `exec`, `model` and `deploy` refuses any other
+  argument with `Unexpected arguments for '<stack> <action>': ... Nothing was run.` `-WhatIf` and `-Confirm` are
+  refused with "stack.ps1 has no -WhatIf: nothing was run." before `-Sync` or any remote work.
 - `all` means the stacks in this host's `NORNIR_DOCKER_HOST_STACKS`, in that order (`down` runs in reverse). It stops
   at the first failure, except for `status`. On an operator machine (`NORNIR_DOCKER_HOST_STACKS=none`), `all` without
   `-Target` runs nothing.

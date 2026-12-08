@@ -19,7 +19,7 @@ leaves it running. A recreated container drops its open connections: for Identit
 the annotation service an aborted save. Knowing the list first tells you whether you need a window
 ([Plan a maintenance window](plan-a-maintenance-window.md)).
 
-`stack.ps1` has no dry run, so the steps below look at each cause on its own. `<host>` is a target in your
+`stack.ps1` has no dry run (it refuses `-WhatIf`), so the steps below look at each cause on its own. `<host>` is a target in your
 `Run/_host/targets.psd1`, `<ssh>` its `Ssh` value, and `<checkout>` a path from its `Repos`. `stack.ps1` commands run
 on your operator machine in PowerShell 7; "on the host" means a bash shell there.
 

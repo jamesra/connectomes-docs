@@ -93,8 +93,10 @@ It prints key names with `set`, `empty`, `placeholder` or `missing`, never value
 host's shared secrets file) or one of the host's stacks; every stack name there must be in that host's `Stacks`. The
 `File` column starts with the host's `Root`.
 
-`all` on a host always runs the host's own list; `Stacks` is used for `-Images load` and `-Images ghcr` (which images
-to send or pull). A stack missing from `Stacks` deploys with the image the host already has.
+`all` on a host always runs the host's own list. `Stacks` picks the images `-Images load` sends; a stack missing from
+it deploys with the image the host already has. For `-Images ghcr` the host pulls its own list (`all pull`), but only
+if `Stacks` is not empty; otherwise `stack.ps1` warns
+`-Images ghcr: target '<key>' has no Stacks in targets.psd1, so no images are pulled or sent there.`
 
 Set `CertPush`, and `CertKeyGid` on a host that runs `viking-segmentation`, as in the field table of
 [Add a new host to the deployment](add-a-new-host-to-the-deployment.md), step 5.
