@@ -31,7 +31,7 @@ one; your collaborator must open the same volume ([Connect to a volume](connect-
 | Copy the position (Ctrl+C, then Ctrl+G) | One spot, sent in chat or email | Any Viking release |
 | Location number (F12) | An annotated spot: a synapse, a gap junction, a point on a cell | Any Viking release |
 | Bookmarks (Export XML) | A list of spots with names and comments | Any release; **Open File...** as a separate list needs 1.2.64 or later |
-| `viking://` link | One click from the chat to the spot | Viking 1.2.64 or later on the receiving PC |
+| `viking://` link | One click from the chat to the spot | Viking on the receiving PC |
 
 ## Copy the position you are looking at
 
@@ -96,7 +96,7 @@ Send bookmarks to a collaborator:
 1. Right-click the folder to share and choose **Export → XML...**. Save the file.
 2. Send the file, with the volume name.
 
-Open bookmarks someone sent you (Viking 1.2.64 or later):
+Open bookmarks someone sent you:
 
 1. On the **Bookmarks** tab, right-click empty space and choose **Open File...**, or drag the `.xml` file onto the
    tab.

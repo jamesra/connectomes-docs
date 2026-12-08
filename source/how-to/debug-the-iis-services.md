@@ -45,8 +45,8 @@ read-only OData. It writes nothing back.
    dotnet build Viking/Servers/DataExport/DataExport.csproj
    ```
 
-2. The launch profile runs in the `Development` environment, whose `appsettings.Development.json` points at RC1
-   (Viking 6fe2ff5b). To use another volume, set `AppSettings__ODataURL`, `AppSettings__VolumeURL` and
+2. The launch profile runs in the `Development` environment, whose `appsettings.Development.json` points at RC1.
+   To use another volume, set `AppSettings__ODataURL`, `AppSettings__VolumeURL` and
    `AppSettings__AnnotationURL` in the shell.
 
 3. Start it:
@@ -135,7 +135,7 @@ What to do instead:
 
 | Message | Cause | Fix |
 |---|---|---|
-| Export requests hang, then fail | Your checkout predates Viking 6fe2ff5b, whose `Development` settings name a test volume that no longer answers | Pull `dev`, or set the three variables in step 2 |
+| Export requests hang, then fail | Your checkout is out of date: its `Development` settings name a test volume that no longer answers | Pull `dev`, or set the three variables in step 2 |
 | `AppSettings:ODataURL not configured` | The variable is empty or misspelled (two underscores between the parts) | `$env:AppSettings__ODataURL = 'https://websvc.codepharm.net/RC1/OData'` |
 | `DataServiceQueryException: An error occurred while processing this request.` in `DataExport.Tests` | A controller test read the retired test volume's URL | Run with the filter above |
 | `Failed to bind to address http://127.0.0.1:62418: address already in use` | Another copy of the export service is still running | Stop it (`Get-Process DataExport \| Stop-Process`), then start again |

@@ -59,11 +59,11 @@ image that no longer carried the tag, while RC2's (2026-11-19) ran the current `
 different builds against their databases until each is recreated. Check before comparing behaviour:
 `docker inspect <container> --format '{{.Created}} {{.Image}}'`.
 
-**The test stack was also called `viking-annotation`.** Until 2026-12-07, `Start-AnnotationTestStack.ps1` ran the
-{term}`test stack` (image `viking-annotation:test-stack`, port 5019, database `AnnotationTest`) as compose project
-`viking-annotation`, the name `stack.ps1` gives the web host's stack. It now uses `annotation-test-stack`, but a
-dev box keeps the old project until the script next runs and moves it. Until then a `stack.ps1 viking-annotation`
-command on the dev box would act on the test stack's containers. Its default port 5011 is RC1's in any case: don't
+**The test stack's project name.** `Start-AnnotationTestStack.ps1` runs the {term}`test stack` (image
+`viking-annotation:test-stack`, port 5019, database `AnnotationTest`) as compose project `annotation-test-stack`. If
+`docker compose ls` on a dev box shows the test stack's containers under `viking-annotation` (the name `stack.ps1`
+gives the web host's stack), run the script once: it moves them. Until then a `stack.ps1 viking-annotation` command
+on the dev box would act on the test stack's containers. Its default port 5011 is RC1's in any case: don't
 run the stack on the dev box.
 
 **No schema step travels with a deploy.** Neither deploy changes the database. A build that needs a newer schema

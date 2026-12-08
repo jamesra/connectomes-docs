@@ -65,8 +65,7 @@ before it, never further back, unless a header carries the address on and the se
 | The IIS host, `websvc` on 443 | The web host's address | IIS logs, `c-ip` ([Who calls a volume's OData](../reference/who-calls-a-volumes-odata.md)). |
 | The IIS host, `websvc` over plain HTTP on port 80 (only with `VIKING_HTTP_UPSTREAM_WEBSVC`) | The proxy's address, with the address the proxy saw in `X-Forwarded-For` | IIS does not log that header by default. |
 
-Identity does not read forwarded headers (it never did in effect, and the no-op call was removed in Viking
-`dev` b118a8040), so the `X-Forwarded-For` header the proxy adds changes nothing. It would only show `127.0.0.1` anyway: the address was
+Identity does not read forwarded headers, so the `X-Forwarded-For` header the proxy adds changes nothing. It would only show `127.0.0.1` anyway: the address was
 already lost at the proxy's own internal hop.
 
 ## What it means for logs

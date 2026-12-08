@@ -138,7 +138,7 @@ Leave out the `Annotation` line if you don't need to debug saves; that keeps the
 
 ### 6. Add the Export child (changes IIS; untested)
 
-Run `Scripts\Deploy-ExportApplication.ps1` from a Viking checkout on `dev` (from Viking `9145f9150` it addresses
+Run `Scripts\Deploy-ExportApplication.ps1` from a Viking checkout on `dev` (it addresses
 `/<volume>Test/Export`, not the site-root `/Export` of the Export Portal). Give it the Debug binaries with
 `-SourceFolder`; without it, it takes `C:\Services\Release\Export`:
 
@@ -153,7 +153,7 @@ Reading the code, it creates `$root\$test\Export` with `logs`, `Output` and `Res
 `VolumeURL` to `https://websvc.<domain>/<volume>Test` and `ODataURL` to that plus `/OData`, copies `Content` and
 `Resources`, creates the pool `net9-<volume>Test` (No Managed Code) if it is missing, and adds the application
 `/<volume>Test/Export` on it. Run it again after a Debug deploy that changes `Content` or `Resources`; it keeps
-`logs` and `Output`, and from Viking `5d493dad` the `Corrections` section of `appsettings.json`. A new test
+`logs` and `Output`, and the `Corrections` section of `appsettings.json`. A new test
 application has none, so the script warns `No previous Corrections section` and its Morphology exports are
 uncorrected until `Corrections:StosGroup` is set
 ([Switch a published volume's default transform safely](switch-a-volumes-default-transform.md), step 7).

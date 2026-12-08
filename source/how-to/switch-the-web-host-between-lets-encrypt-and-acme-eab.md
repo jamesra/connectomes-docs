@@ -198,7 +198,7 @@ in chat.
      `<root>/Run/viking-certs/secrets/eab_hmac_key`), the layout of `deploy/examples/example.tls-eab.env` in Viking.
    - To `letsencrypt`: `TLS_MODE=letsencrypt` **and delete the `TLS_ACME_SERVER` line**. Left in place, it keeps
      the renewer asking the EAB authority, through the account it already has, although the mode says
-     `letsencrypt` (from Viking `dev` 6f34eab71 the renewer logs a line saying so). Keep `TLS_EMAIL` set;
+     `letsencrypt` (the renewer logs a line saying so). Keep `TLS_EMAIL` set;
      `TLS_STAGING=0`.
 
 2. **Recreate the renewer** so it reads the new values. This only runs a check; with the certificate not due, it
@@ -270,7 +270,7 @@ in chat.
 | `[viking-certs] acme-eab needs TLS_ACME_SERVER, TLS_EAB_KID and TLS_EAB_HMAC_KEY (or TLS_EAB_HMAC_KEY_FILE).` | One of the three is empty, or the key file is not in `Run/viking-certs/secrets/`. | Step 1, then step 2. |
 | `Unable to register an account with ACME server. Error returned by the ACME server: ...`, then `certbot failed; details in /var/log/letsencrypt/letsencrypt.log (STACK_LOGS_DIR on the host).` | The authority refused the EAB key id or HMAC key (the wording after the colon is the authority's). The old certificate stays published and served. | Check the values with IT; a key id is often single-use. Fix and restart. Meanwhile the renewer retries every 10 minutes (`Cycle failed; retrying in 10 minutes.`). |
 | `Certificate not yet due for renewal; no action taken.` and the issuer did not change | Expected after the switch (way A). | Nothing, or step 4. |
-| A new certificate from the old authority after switching to `letsencrypt` (from 6f34eab71 the log says letsencrypt mode uses `TLS_ACME_SERVER`) | `TLS_ACME_SERVER` is still in `host.env`. | Delete it, restart (step 2), and use step 4 if the new certificate must come now. |
+| A new certificate from the old authority after switching to `letsencrypt` (the log says letsencrypt mode uses `TLS_ACME_SERVER`) | `TLS_ACME_SERVER` is still in `host.env`. | Delete it, restart (step 2), and use step 4 if the new certificate must come now. |
 | `The dry run was successful.` fails with `Some challenges have failed.` | A name does not reach `viking-proxy` on port 80, or its DNS points elsewhere. | [Add a name to the shared certificate](add-a-name-to-the-shared-certificate.md), Troubleshooting. |
 | An error with `CAA record for <name> prevents issuance` (from Let's Encrypt) | The domain's CAA records allow only the other authority. | Ask whoever runs the DNS to add `letsencrypt.org`, or stay on `acme-eab`. |
 | `Client with the currently selected authenticator does not support any combination of challenges that will satisfy the CA.` | A wildcard in the list with `letsencrypt`. | Replace it with plain names, or stay on `acme-eab`. |

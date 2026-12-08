@@ -167,14 +167,14 @@ Viking cannot use this server: its segmentation channel trusts only certificates
 | `Refusing to start: ... must point ConnectionStrings__AnnotationConnection at Server=annotation-sql and Database=AnnotationTest, the local test container.` | Your `-GrpcEnvFile` names another database. | Use the default env file, or name `annotation-sql` and `AnnotationTest`. |
 | `annotation-sql reported unhealthy. Check: docker logs viking-annotation-sql` | SQL Server failed to start, often a password the policy rejects or port 1433 in use. | Read the log; set a password with upper and lower case, a digit and a symbol, or change `ANNOTATION_SQL_HOST_PORT`. |
 | `CreateUpdateDatabase.sql stopped at DBVersion '<n>', not <m>.` | A step in the deploy script failed on `AnnotationTest`. | Read the `Msg` lines printed above it. |
-| `Could not copy the service certificate to ...; the tests will fail the TLS handshake unless a real certificate is mounted.` | The gRPC container had not made its certificate yet, or did not start. | `docker logs annotation-test-stack-grpc-annotation-service-1` (`viking-annotation-grpc-annotation-service-1` on a box where the script has not run since 2026-12-07), then run the script again. |
+| `Could not copy the service certificate to ...; the tests will fail the TLS handshake unless a real certificate is mounted.` | The gRPC container had not made its certificate yet, or did not start. | `docker logs annotation-test-stack-grpc-annotation-service-1` (`viking-annotation-grpc-annotation-service-1` on a box whose test stack still has the old project name), then run the script again. |
 | `MSSQL_SA_PASSWORD not found in D:\Docker\Builds\AnnotationSql\.env` | The `.env` file has no password line. | Add `MSSQL_SA_PASSWORD=...` or delete the file so the script copies the template. |
 
-The stack runs as compose project `annotation-test-stack`. Until 2026-12-07 it ran as `viking-annotation`, the
-project name `stack.ps1` gives the production `viking-annotation` stack. The script's next start moves it: it
-removes the old project's test containers and creates them under the new one. Until then a box still shows the old
-project and the gRPC container's old name, `viking-annotation-grpc-annotation-service-1`; don't run `docker compose
-down` on project `viking-annotation`. The move leaves the old project's SQL data volume behind; delete it by hand.
+The stack runs as compose project `annotation-test-stack`. If a box shows the test containers under project
+`viking-annotation` (the project name `stack.ps1` gives the production stack; gRPC container
+`viking-annotation-grpc-annotation-service-1`), the script's next start moves them: it removes those test containers
+and creates them under the new project. Don't run `docker compose down` on project `viking-annotation`. The move
+leaves the old project's SQL data volume behind; delete it by hand.
 
 To stop the stack, stop its three containers:
 

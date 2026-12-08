@@ -118,7 +118,7 @@ Keep the old copy until the new one has been built once and opens in Viking; the
 ## What happened on the tutorial volume
 
 Copies of the volume the Nornir tutorial builds (RC2 test data: two sections, one pair) were built with
-`TEMBuild` and `TEMAlign` (Nornir 1.7.32):
+`TEMBuild` and `TEMAlign`:
 
 | Copy | What the next build redid |
 |---|---|

@@ -70,8 +70,7 @@ Get-Help .\Scripts\Diagnose-ExportDeployments.ps1 -Detailed
 Without `-Repair` the script only reads: the IIS configuration, each Export folder's files and log, and one HTTP
 `GET` to each configured `ODataURL`. The header says `Mode: report only`. For every application whose path ends in
 `/Export` (test sets such as `/RC1Test/Export` included) it prints its folder and pool, one `[ OK ]` or `[FAIL]`
-line per check, the `ODataURL`, and the end of its newest `stdout` log. It ends with a summary table. From Viking
-`3efcfabb` it skips the site-root `/Export` (the Export Portal, static files), so the portal has no row.
+line per check, the `ODataURL`, and the end of its newest `stdout` log. It ends with a summary table. It skips the site-root `/Export` (the Export Portal, static files), so the portal has no row.
 
 Example summary (made-up state):
 
@@ -136,8 +135,7 @@ robocopy exit codes 0 to 7 are success. No restart is needed; the next Morpholog
 ### 4.3 Anything else: rebuild the volume's Export application
 
 `Deploy-VikingIis.ps1 -Action Export` rebuilds the Export application of the volumes you name. It keeps only `logs`
-and `Output` and rewrites `web.config` and `appsettings.json`, so any per-volume edit in them is lost (from Viking
-`5d493dad` the `Corrections` section of `appsettings.json` is kept): see
+and `Output` and rewrites `web.config` and `appsettings.json`, so any per-volume edit in them is lost (the `Corrections` section of `appsettings.json` is kept): see
 [What `-Action Export` deletes](deploy-the-iis-services-and-roll-back.md#what-action-export-deletes) before you run it.
 
 Dry run first, in the same Viking checkout:
@@ -160,7 +158,7 @@ as in step 6 of [Add or remove a volume's test IIS applications](add-or-remove-a
 ## 5. Repair every Export application at once (changes IIS; untested)
 
 `-Repair` is for a host where many volumes are wired wrong, for example after a restore. Run it read-only first
-(step 2) and read every row. Reading the code (from Viking `3efcfabb`), it changes only the per-volume Export
+(step 2) and read every row. Reading the code, it changes only the per-volume Export
 applications with at least one fault; a row that says `none` is left as it is. For each faulty one it:
 
 1. creates `<site root>\<volume>\Export` with `logs` and `Output` if they are missing;

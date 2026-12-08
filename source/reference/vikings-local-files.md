@@ -88,8 +88,8 @@ What you made yourself and nobody else has: no server keeps a copy.
 uninstalling Viking do not touch these files. **File → Export settings...** copies all of them, with your preferences,
 into one `.zip` ([Move your Viking bookmarks and settings to a new computer](../how-to/move-viking-to-a-new-computer.md)).
 
-**Files at the old place.** Viking 1.2.156 and earlier kept these files in `%LOCALAPPDATA%\Viking\Cache\<volume>\`
-and `%LOCALAPPDATA%\Viking\CrushContrast.xml`. At start, before it opens a volume, Viking moves any it finds there to
+**Files at the old place.** If these files are in `%LOCALAPPDATA%\Viking\Cache\<volume>\` or
+`%LOCALAPPDATA%\Viking\CrushContrast.xml` (where older versions kept them): at start, before it opens a volume, Viking moves any it finds there to
 the new place. For each file:
 
 - Nothing at the new place yet: the file is moved.
@@ -154,5 +154,5 @@ In `%TEMP%\`, all safe to delete while Viking is closed:
 |---|---|---|
 | Session log line `User data: kept <old file>; <new file> is newer and differs` | Both places held a different copy, and the one at the new place is newer, so Viking kept it and left the old one | Nothing, if your bookmarks look right. To use the old copy instead, close Viking and copy the old file over the new one (or import its bookmarks with **Import into**, [Share a location](../how-to/share-a-location.md)); then delete the old file |
 | Session log line `User data: could not move the user files to ...` | A file was locked or not writable | Close every Viking window and start Viking again |
-| Tiles look old after a rebuild | Cached tiles (Viking 1.2.152 never rechecks them) | [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md) |
+| Tiles look old after a rebuild | Cached tiles | [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md) |
 | Preferences back to defaults after an update | The new version found no settings to copy forward | Set them again; keep the old `Viking.exe_Url_*` folders until the new version has started once |

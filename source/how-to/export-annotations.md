@@ -108,7 +108,7 @@ is at `https://websvc.codepharm.net/RC1/OData/`.
 | CSV | The Python script above | Works |
 | GraphML (network graph) | `https://websvc.codepharm.net/RC1/Export/Network/gml?ids=180&hops=1` | Works; reads in NetworkX (`networkx.read_graphml`) |
 | DOT (Graphviz), TLP (Tulip), JSON | Same URL with `dot`, `tlp` or `json` in place of `gml` | Downloads; not opened in Graphviz or Tulip for this page |
-| Morphology (3D skeleton) | `https://websvc.codepharm.net/RC1/Export/Morphology/tlp?ids=180`, opens in [Tulip](https://tulip.labri.fr/) | TLP works; JSON returns empty objects today (fixed in the source; it reaches RC1 with the next server deploy) |
+| Morphology (3D skeleton) | `https://websvc.codepharm.net/RC1/Export/Morphology/tlp?ids=180`, opens in [Tulip](https://tulip.labri.fr/) | Works (TLP and JSON) |
 | SWC (NEURON, neuron viewers) | [Get a cell's skeleton in Python](get-a-cell-skeleton.md) | Works (Python 3 script, nm) |
 | Neuroglancer | None | Not available |
 
@@ -126,17 +126,11 @@ In GraphML the node IDs are 0, 1, 2, ...; the structure ID is the last line of e
 
 ### Areas, volumes and section ranges in Network exports
 
-Checked on RC1 on 2026-12-05 (`Network/json?ids=180&hops=0` and `Network/gml?ids=180&hops=0`).
-
-- **Today on RC1:** JSON edges print `TotalSourceArea` and `TotalTargetArea` as `0.0` and `MinZ`/`MaxZ` as
-  `±1.7976931348623157E+308` (placeholders, not data); JSON nodes and GraphML nodes carry no `Area`, `Volume`,
-  `MaxDimension`, `MinZ` or `MaxZ`. Do not use these numbers. Take areas and section ranges from
-  `StructureSpatialCaches`, as the script does.
-- **After the next server deploy** (fixed in the Viking source, not yet live): Network JSON, GraphML and TLP read the
+- **Spatial fields:** Network JSON, GraphML and TLP read the
   volume's spatial cache. Nodes get `Area` (nm²), `Volume`, `MaxDimension`, `MinZ` and `MaxZ`; edges get
   `TotalSourceArea`, `TotalTargetArea`, `MinZ` and `MaxZ`. A structure or edge side with no cache row prints `null` in
   JSON, no `data` element in GraphML, and 0 in Tulip (TLP cannot hold a missing number). DOT prints none of them.
-- **Edge sides** (after the same deploy): `TotalSourceArea` sums the linked children on the `SourceStructureID` cell
+- **Edge sides:** `TotalSourceArea` sums the linked children on the `SourceStructureID` cell
   and `TotalTargetArea` those on the `TargetStructureID` cell, also for a non-directional edge (gap junction, adherens)
   whose links were drawn both ways. The edge's linked structures still list each link as it was drawn, so sum their
   children by parent cell to reproduce the totals.
@@ -149,9 +143,10 @@ Checked on RC1 on 2026-12-05 (`Network/json?ids=180&hops=0` and `Network/gml?ids
 
 | What you see | Cause | Fix |
 |---|---|---|
-| An export URL returns a web page titled "Instructions for file export" (HTTP 200 on RC1 today; HTTP 404 after the next server deploy) | The report or format in the path is misspelled, for example `Network/csv` or `motifs/tlp` | Use `Network`, `Morphology` or `Motif` and one of `tlp`, `json`, `dot`, `gml`. After the deploy the status code tells you a URL was wrong; only the `/Export/` root answers 200 with the page |
+| An export URL returns HTTP 404 with a web page titled "Instructions for file export" | The report or format in the path is misspelled, for example `Network/csv` or `motifs/tlp` | Use `Network`, `Morphology` or `Motif` and one of `tlp`, `json`, `dot`, `gml`. Only the `/Export/` root answers 200 with the page |
 | Every `/RC1/Export/...` request times out with no reply, while `/RC1/OData/` still answers | A whole-volume export (for example `Motif/dot`) is running and holds the volume's export service | Use the OData path (the Python script) meanwhile; try the export again later |
-| `{"Morphology":[{}]}` | Morphology JSON returns one empty object per cell (a server bug, fixed in the source and live after the next server deploy) | Use `Morphology/tlp` until then |
+| `{"Morphology":[{}]}` | The volume's Export application is out of date | Use `Morphology/tlp`, and ask the operator to deploy Export |
+| Edge areas `0.0`, `MinZ`/`MaxZ` `±1.7976931348623157E+308`, or no `Area` on nodes | The volume's Export application is out of date: placeholders, not data | Take areas and section ranges from `StructureSpatialCaches`, as the script does, and ask the operator to deploy Export |
 | An ID list exports the whole volume | The IDs were a range (`1-10`) or labels; the service reads numeric IDs only, and no IDs means everything | List numeric IDs, or use the export portal |
 | `400 Bad Request - Invalid URL` or `404` on a long `$filter` | IIS limits a URL path segment to 260 characters and a query string to about 2048 | Send IDs in chunks of about 100, as the script does |
 | Only 2048 rows from `Structures` or `StructureSpatialCaches` | The service pages results | Follow `@odata.nextLink` until it is absent (`get_all` in the script) |

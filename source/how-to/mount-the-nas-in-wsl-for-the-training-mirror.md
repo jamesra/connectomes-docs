@@ -114,7 +114,7 @@ dd if=/mnt/y/SAM2TrainingData/TEM/<set>/<volume>/annotation_crops.sqlite of=/dev
 | `mount error(13): Permission denied` | Wrong user or password in `/root/.storage4.cred`, or the password changed. | Fix the file (step 3). After a password change: [Change an IIS pool account's password](change-an-iis-pool-accounts-password.md), step 5.5, lists the other `.cred` files with the same login. |
 | `mount error(95): Operation not supported` | The NAS does not support an option asked for (on build hosts this was `seal` with encryption off). | Try `vers=3.0`; for encryption see [Change a NAS address or SMB encryption](change-a-nas-address-or-smb-encryption.md). |
 | `bad option; for several filesystems (e.g. nfs, cifs) you might need a /sbin/mount.<type> helper program.` | `cifs-utils` is not installed. | Step 2. |
-| Mirror: `no TEM folder under /mnt/y/SAM2TrainingData (is the NAS share mounted? ls /mnt/y/SAM2TrainingData)` (from Sam2Trainer 5679a3b; older scripts say `missing source /mnt/y/SAM2TrainingData/<set>` or `no version directories under /mnt/y/SAM2TrainingData`) | The share is not mounted. | `sudo mount /mnt/y`, then step 1. |
+| Mirror: `no TEM folder under /mnt/y/SAM2TrainingData (is the NAS share mounted? ls /mnt/y/SAM2TrainingData)` | The share is not mounted. | `sudo mount /mnt/y`, then step 1. |
 | Mirror: `no SEM folder under /mnt/y/SAM2TrainingData` | The same for SEM. | `sudo mount /mnt/y`. |
 | Mirror: `missing source /mnt/y/SAM2TrainingData/TEM/<set>` | The share is mounted but that set is not on the NAS. | `ls /mnt/y/SAM2TrainingData/TEM`; check the set name. |
 | A set just exported on the NAS is not listed | `actimeo=20` caching. | Wait 20 s and list again. |

@@ -70,9 +70,13 @@ host's port 40443 instead of a `models.d` line.
 
 ## What fails at each hop
 
-From the rehearsal (see `sources:`). The Viking column is the status a Viking built on Grpc.Core 2.38 (every
-released Viking) receives; for these statuses Viking adds no sentence of its own, so the status line reads
-`Segment failed: ` followed by it, and the **Seg** chip turns red
+From the rehearsal (see `sources:`). The Viking column is the status Viking (built on Grpc.Core 2.38) receives and
+writes to its segmentation log. The **Seg** chip turns red, and for an `Unavailable` status the status line names the
+service instead of repeating the status: a name that doesn't resolve reads
+`the name v7.segmentation.<domain> doesn't resolve; ask the operator to check its DNS record`, and every other
+`Unavailable` status reads
+`Segment failed: the segmentation service v7.segmentation.<domain> didn't answer; ask the operator to check the proxy route for v7.segmentation.<domain>`
+(the port is added when it is not 443). Other statuses read `Segment failed: ` followed by the status
 ([Segmentation server error messages](../reference/segmentation-server-error-messages.md)).
 
 | Hop | What went wrong | Viking receives | Where the difference shows |
@@ -88,15 +92,8 @@ released Viking) receives; for these statuses Viking adds no sentence of its own
 
 The status may be followed by a long `DebugException` text; its `description` fields repeat the same words.
 
-```{note}
-Viking 1.2.157 and later name the service: a name that doesn't resolve reads `the name v7.segmentation.<domain> doesn't resolve; ask the operator to check its DNS
-record`, and every other `Unavailable` status reads
-`Segment failed: the segmentation service v7.segmentation.<domain> didn't answer; ask the operator to check the proxy route for v7.segmentation.<domain>`
-(the port is added when it is not 443). The raw status stays in Viking's segmentation log.
-```
-
-The lesson of the table: apart from DNS, every failure between Viking and the model server reaches the annotator as
-the same `failed to connect to all addresses`. Ask which name they use (Viking shows it in **Annotation > Select
+The lesson of the table: apart from DNS, every failure between Viking and the model server reaches Viking as the same
+`failed to connect to all addresses`, and the annotator sees the same `didn't answer`. Ask which name they use (Viking shows it in **Annotation > Select
 Segmentation Service…**), then look at the hop from the server side. The checks, in path order, all read-only:
 
 1. `dig @8.8.8.8 <name>` from outside your network: the proxy's address.
@@ -115,21 +112,15 @@ and [Run the proxy and segmentation on one host over the backend network](../how
 ## Why a retired name keeps getting requests
 
 Viking chooses the address once, at sign-in, and saves it. Deleting a Segmentation Service in Identity does not
-reach a running Viking, and at the next sign-in the saved address is still used:
-
-- In the picker, an address Identity no longer lists is put in the manual-entry box, so **Select** connects to it.
-- Opening Viking from a link or a launch code skips the picker and uses the saved address directly.
+reach a running Viking. At the next sign-in, when Identity lists segmentation services but not the saved address, the
+picker says
+`Your last service, <address>, is not listed by Identity (retired?). Pick another, or type it under "Advanced" to use it anyway.`
+and does not preselect it, and a link or launch code opens the picker instead of using it. When there is no list to
+compare with (not signed in, or the list failed to load), the saved address is still used.
 
 Until the annotator picks another service, every segment request goes to the retired name: to the default upstream
 while the DNS record exists, and to a DNS failure once it is gone. Retiring a model therefore includes telling its
 users: [Retire or rename a segmentation model row safely](../how-to/retire-or-rename-a-segmentation-model-row-safely.md).
-
-```{note}
-In Viking 1.2.157 and later, when Identity lists segmentation services but not the saved address, the picker says
-`Your last service, <address>, is not listed by Identity (retired?). Pick another, or type it under "Advanced" to use it anyway.`
-and does not preselect it, and a link or launch code opens the picker instead of using it. When there is no list to
-compare with (not signed in, or the list failed to load), the saved address is still used.
-```
 
 (request-path-wrong-model)=
 
@@ -140,7 +131,7 @@ not fail. Two ways this happens:
 
 - **A map line copied from another host's table**, pointing a name at another row's port.
 - **A setting that names the wrong row's port or address**, such as the gallery converter's
-  `GALLERY_SEGMENTATION_TARGET`. Since Sam2Trainer 5d44ec8 a removed row's port is never given to a new row, so a
+  `GALLERY_SEGMENTATION_TARGET`. A removed row's port is never given to a new row, so a
   stale setting fails instead of reaching newer weights; a port typed wrong still reaches whichever row has it.
 
 The server tells you which model answered: `GetServerStatus` returns the model's name and version, which Viking shows

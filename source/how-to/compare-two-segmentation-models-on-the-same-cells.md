@@ -72,7 +72,7 @@ and no annotation.
    docker exec sam2-trainer-cursor-dev-1 python -m sam2_segmentation_trainer.card_scores --checkpoint best:sam2_em_v8 --volumes RC1 --locations 6735,6736,6737
    ```
 
-   From Sam2Trainer `983cb78` on, the package also installs the console script `sam2-em-score-cards`, which takes
+   The package also installs the console script `sam2-em-score-cards`, which takes
    the same options (`docker exec sam2-trainer-cursor-dev-1 sam2-em-score-cards --checkpoint ...`). It exists only
    after the package is installed again, which the container's entry script does at each start. The `python -m`
    form above works either way.

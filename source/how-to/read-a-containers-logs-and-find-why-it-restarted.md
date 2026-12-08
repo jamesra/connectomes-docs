@@ -100,8 +100,8 @@ Only the end of a long log:
 docker logs <c> --timestamps --tail 300
 ```
 
-`--since` and `--until` take UTC times (`Z`) or a length (`--since 30m`). The same through the stack, with no time
-filter: `stack.ps1 <stack> logs -Target <host> -Tail 2000 -Service <service>`.
+`--since` and `--until` take UTC times (`Z`) or a length (`--since 30m`). The same through the stack:
+`stack.ps1 <stack> logs -Target <host> -Service <service> -Since <time> -Until <time>`.
 
 Filter for the lines that end a process:
 
@@ -112,7 +112,7 @@ docker logs <c> --since 2h 2>&1 | Select-String -Pattern 'emerg|fatal|critical|e
 On a Linux host: `docker logs <c> --since 2h 2>&1 | grep -Ei 'emerg|fatal|critical|exception|cannot start|exiting'`.
 
 The `gallery-router` loop above, read this way, printed the same line once a minute until its configuration was fixed (it named a certificate path that did not
-exist on the dev box; Sam2Trainer 805ddb2):
+exist on the dev box):
 
 ```text
 2026-12-06T23:37:19.502760738Z nginx: [emerg] cannot load certificate "/tls/fullchain.pem": BIO_new_file() failed (SSL: error:80000002:system library::No such file or directory:calling fopen(/tls/fullchain.pem, r) error:10000080:BIO routines::no such file)

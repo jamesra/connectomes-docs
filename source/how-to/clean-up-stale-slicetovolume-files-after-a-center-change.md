@@ -14,16 +14,14 @@ sources:
 
 # Clean up stale SliceToVolume files after a center change
 
-Move the old frame's {term}`slice-to-volume transform` files out of a volume after
-[the center section was moved](choose-or-change-the-center-section.md) with Nornir 1.7.36 or earlier, without
-touching the ones the volume uses.
+Move the old frame's {term}`slice-to-volume transform` files out of a volume that still holds them after
+[the center section was moved](choose-or-change-the-center-section.md), without touching the ones the volume uses.
 
-A center moved with Nornir 1.7.37 or later leaves no stale files: the run that writes the new transforms deletes the
-old ones, and step 2 lists nothing. For a center moved with 1.7.36 or earlier, the next plain `TEMAlign` on a current
-Nornir deletes the old files (tested: 23 deleted, `0 pair(s) to register`, no current file changed). Use the steps
-below only to keep a copy of the old frame's files before that run.
+When Nornir moves a center, the run that writes the new transforms deletes the old ones, and step 2 lists nothing.
+If step 2 lists old files, the next plain `TEMAlign` deletes them (tested: 23 deleted, `0 pair(s) to register`, no
+current file changed). Use the steps below only to keep a copy of the old frame's files before that run.
 
-A center moved with Nornir 1.7.36 or earlier left the old transform of every section (`690-694_...` for the old
+Such a volume holds the old transform of every section (`690-694_...` for the old
 center 694) beside the new one (`690-696_...` for center 696). Viking never reads the old files:
 the VikingXML names only the new ones. But they look like real transforms. Anyone who copies, compares or exports
 `*.stos` from these folders mixes two coordinate frames, and annotation positions computed from an old file land in
@@ -122,5 +120,5 @@ removed nothing, and the next `TEMAlign` registered nothing and changed no `.sto
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | Step 3 prints a `<stos ... path="...">` line | The VikingXML was written before the center change finished. | `TEMAlign "$VOL" -start-at SliceToVolume`, then step 3 again. |
-| `SliceToVolume stopped before writing: 1 pair(s) of StosMap 'FinalStosMap' have no transform in Grid16 ...` | A slice-to-slice pair was moved, or `nornir-build Cleanup` was run on Nornir 1.7.35 or earlier. | Restore the volume from the backup. |
+| `SliceToVolume stopped before writing: 1 pair(s) of StosMap 'FinalStosMap' have no transform in Grid16 ...` | A slice-to-slice pair was moved. | Restore the volume from the backup. |
 | `md5sum -c` lists a file after step 5 | A current file was moved, or the run rebuilt one. | Move it back from the step 4 folder if it is there; otherwise compare with the backup. |

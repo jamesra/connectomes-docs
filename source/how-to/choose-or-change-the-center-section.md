@@ -139,7 +139,7 @@ to 5 again with the old center.
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | `Center section 700 does not exist in block TEM. Nearest sections: 698 below, none above. ...`, exit 1 | No section 700. Nothing was changed. | Run step 2 again with a section that exists. |
-| `StosMap PotentialRegistrationChain's saved center 700 does not exist in block TEM. ...` from a plain `TEMAlign`, or `StosMap FinalStosMap's center 700 ...` from `SliceToVolume` | A Nornir older than 1.7.37 saved a center that is not a section. | Step 2 with a section that exists, then step 3. |
+| `StosMap PotentialRegistrationChain's saved center 700 does not exist in block TEM. ...` from a plain `TEMAlign`, or `StosMap FinalStosMap's center 700 ...` from `SliceToVolume` | The StosMap holds a saved center that is not a section. | Step 2 with a section that exists, then step 3. |
 | `Requested center section 695 was invalid.  Using 696` | 695 is marked damaged or has no `Blob` images. | Choose another section, or [mark it undamaged](handle-damaged-and-missing-sections.md). |
 | `Buildscript: error: argument command: invalid choice: '<volume>'` | `-Center` was given to `TEMAlign`. | Step 2. |
 | Annotations sit on the right tissue but measurements across sections are wrong | Volume positions and the correction set are still in the old frame. | Step 5. |

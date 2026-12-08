@@ -50,7 +50,7 @@ same base name.
   `caption` step sets the caption for the frames that follow, until the next one; an empty `text` clears it.
   `poster_frame` picks the still (1-based frame number); without it the still is the last frame. Viking doesn't
   draw the captions into the frames: they exist only in the `.vtt`. Then record it on a Windows computer with
-  Viking 1.2.157 or later:
+  Viking:
 
   ```bash
   python media/scripts/viking_clips/runner.py find-a-cell --out <folder> --manifest-snippet <folder>/find-a-cell.json

@@ -157,7 +157,6 @@ without moving the annotations back leaves those annotations on the wrong tissue
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `bash: rsync: command not found` | The build appliance image is older than Nornir 1.7.34, which added `rsync`. | Use a current image. |
 | The backup has empty `Manual` or `Automatic` folders | `rsync --files-from` ran without `-r`. | Copy again with `rsync -a -r --files-from=...`. |
 | `mv: cannot stat '.../*/[!0-9]*/Manual/*'` in step 2 | `shopt -s nullglob` was not set in this shell, so a pattern with no match was listed as a file. | Harmless (nothing matched); set it and run the step again. |
 | `rsync: [sender] link_stat "<path>" failed: No such file or directory (2)` (or, with `tar`, `Cannot stat`) | A file was removed between listing and copying (a pipeline is running). | Wait for the pipeline to end; make the backup again. |

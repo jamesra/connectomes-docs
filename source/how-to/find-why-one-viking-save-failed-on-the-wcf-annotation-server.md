@@ -47,7 +47,7 @@ server's code. Report what differs to the Docs session.
 |---|---|---|
 | The **Details** text in Viking's **Change not saved** dialog, and the same text in the annotator's session log | The server's own reason for a refused save (the WCF server sends its exception message back to Viking), or the network error | Nothing on the server |
 | The IIS W3C log | One line per call: time, status, time taken | Which operation, which cell, which user |
-| The Application event log | Failures outside the service's own code: it could not start, its configuration or an assembly is broken (event 1309), a message could not be authenticated, and (from Net4.8 90743b67) refused sign-in tokens | The reason for an ordinary refused save: the server writes no log of its own for those |
+| The Application event log | Failures outside the service's own code: it could not start, its configuration or an assembly is broken (event 1309), a message could not be authenticated, and refused sign-in tokens | The reason for an ordinary refused save: the server writes no log of its own for those |
 
 So the annotator's **Details** text comes first, and the server's logs say whether the fault was theirs, the
 server's, or in between.
@@ -189,7 +189,7 @@ Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'ASP.NE
 |---|---|---|
 | `System.ServiceModel 4.0.0.0`: `WebHost failed to process a request.` | The same kind of start-up failure as a 1309 `ServiceActivationException`, written by WCF. | As `ServiceActivationException` above. |
 | `ServiceModel Audit <version>`, category `MessageAuthentication`, failure | A call's message could not be authenticated (the server's audit setting logs failures). | Several from one annotator: they sign out and in again. Many from everyone: Identity (next row). |
-| `Application`: `AnnotationService [<volume>] identity: token refused, ...` or `... signing key '<id>' was not cached ...` | From Net4.8 90743b67 (2026-12-07): the server refused the annotator's sign-in token; the line says why (audience, issuer, signing key). At most one of each kind per minute per volume, with the number held back. The build on the IIS host on 2026-12-07 is older and writes none. | [Check Identity's token-signing keys and what IDX10503 means](check-identitys-token-signing-keys-and-what-idx10503-means.md). |
+| `Application`: `AnnotationService [<volume>] identity: token refused, ...` or `... signing key '<id>' was not cached ...` | The server refused the annotator's sign-in token; the line says why (audience, issuer, signing key). At most one of each kind per minute per volume, with the number held back. | [Check Identity's token-signing keys and what IDX10503 means](check-identitys-token-signing-keys-and-what-idx10503-means.md). |
 | `Application`: `AnnotationService [<volume>] identity: JWT inspection error: ...` | The token could not be read at all. | As above. |
 
 An expired token is not logged (the code treats it as routine). A save made with one is refused with
@@ -208,8 +208,8 @@ $dir = [Environment]::ExpandEnvironmentVariables((Get-WebApplication -Site 'Defa
 (Get-Item "$dir\bin\AnnotationService.dll").VersionInfo.ProductVersion
 ```
 
-It prints `1.0.0.0+<commit>`: the commit it was built from (the deployed build on 2026-12-07 predates the move of
-the source to Net4.8, so its commit is in the Viking history, not Net4.8's). Put it in the report with the Details
+It prints `1.0.0.0+<commit>`: the commit it was built from (if Net4.8's history lacks it, look in Viking's `dev`
+history, where the source lived before). Put it in the report with the Details
 text, the IIS line's time and status, and the event's `Exception` and `Message`.
 
 ## Troubleshooting

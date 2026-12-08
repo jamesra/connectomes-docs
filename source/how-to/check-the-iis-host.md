@@ -209,7 +209,7 @@ $exportDirs = ($apps | Where-Object path -like '*/Export').PhysicalPath
 |---|---|---|
 | `C:\Services\_<service>-<config>-backup-<stamp>` | A whole copy of one service folder, taken before each deploy ([Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), step 3) | Up to about 1 GB per deploy of Export, a few hundred MB for OData. Nothing deletes them. |
 | IIS logs (`W3SVC<id>`) | One file per day | Several MB a day. IIS never deletes them. |
-| `<volume>\Export\Output` | Exports while they stream to the caller | Nothing once Export is built from Viking 95a59f1f or later: each file is deleted when its response ends. The build deployed on 2026-12-07 does not delete them, so files collect there until Export is deployed again. |
+| `<volume>\Export\Output` | Exports while they stream to the caller | Nothing: each file is deleted when its response ends. |
 | `<volume>\Export\logs` | Export's `stdout` log, one file per start | Small. |
 
 ## 6. Make room (deletes files; untested)

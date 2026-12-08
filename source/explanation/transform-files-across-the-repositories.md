@@ -96,8 +96,7 @@ transform. Which reader accepts which name (checked 2026-12-07):
 | `LegendrePolynomialTransform_double_2_2_1` | Only a compatibility copy for the old SCI ir-tools | Yes | No (logged, see below) | No |
 | `TranslationTransform_double_2_2` | Never (old mosaics only; Nornir cannot read it) | Yes | No | No |
 
-Reading `CenteredSimilarity2D` and `FixedCenterOfRotationAffine` needs Viking 1.2.157 or later (VikingAU and the
-corrections builder from Viking `dev` commit 798638bae or later). Its tests (`StosRigidFamilyParseTests`) match
+Viking, VikingAU and the corrections builder read `CenteredSimilarity2D` and `FixedCenterOfRotationAffine`. Their tests (`StosRigidFamilyParseTests`) match
 Nornir's own mapping of both types to within 1e-6 pixel. In practice these types appear in brute-force output, which no VikingXML exports;
 no exported group of RC1 or RC2 held one when Nornir searched every `.stos` and `.mosaic` (2026-12-07).
 

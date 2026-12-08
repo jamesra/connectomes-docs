@@ -32,11 +32,11 @@ service's container.
 
 ## When the cache is stale
 
-A service built from Viking dev after 2026-12-06 (commit 5ff48469f) replaces a cached `.stos` file whenever the
-server's copy has different contents, and stamps it with the time it was replaced, so its next check sees the
-section as changed and rebuilds it. It needs this page only if the server itself still serves the wrong files.
+The service replaces a cached `.stos` file whenever the server's copy has different contents, and stamps it with the
+time it was replaced, so its next check sees the section as changed and rebuilds it. You need this page only if the
+server itself still serves the wrong files, or the service runs an out-of-date build.
 
-A service built before that replaces a cached `.stos` file only when the server's copy is **newer** than it. A server
+An out-of-date build replaces a cached `.stos` file only when the server's copy is **newer** than it. A server
 copy that is older or the same age is ignored. So its cache goes stale when:
 
 - a registration was restored from a backup with its original file times

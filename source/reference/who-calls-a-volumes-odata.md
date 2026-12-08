@@ -64,8 +64,8 @@ So, in practice:
 | Caller | `cs(User-Agent)` | `cs-uri-query` looks like |
 |---|---|---|
 | Viking, Review tab (fills the change feed when the tab opens or a filter is applied) | `-` (.NET `HttpClient` sends none) | `Locations`, `$orderby=LastModified desc&$top=<n>`, often with a `$filter` on user names |
-| Segmentation server (neighbouring outlines for a prompt) | `Sam2Seg/<version>` from the release after Sam2Trainer `ce7aa3e`; before it `Python-urllib/3.<minor>` | `Locations` with `$select=ID,ParentID,TypeCode,Z,X,Y,MosaicShape,LastModified,Radius` and `$expand=Parent(...)` |
-| Segmentation gallery and training-set converter | `Sam2Gallery` from the release after Sam2Trainer `ce7aa3e`; before it `Python-urllib/3.<minor>` | `Locations?$filter=...&$select=ID&$orderby=ID`, and `$count=true&$top=1&$select=ID` |
+| Segmentation server (neighbouring outlines for a prompt) | `Sam2Seg/<version>` (`Python-urllib/3.<minor>` from an out-of-date server) | `Locations` with `$select=ID,ParentID,TypeCode,Z,X,Y,MosaicShape,LastModified,Radius` and `$expand=Parent(...)` |
+| Segmentation gallery and training-set converter | `Sam2Gallery` (`Python-urllib/3.<minor>` from an out-of-date build) | `Locations?$filter=...&$select=ID&$orderby=ID`, and `$count=true&$top=1&$select=ID` |
 | Export (network, morphology and Motif exports) | Set by the .NET OData client; check with a known export (below) | Whatever the export needs; arrives seconds after a request to `/<volume>/Export` |
 | This site's example check (CI, RC1 only) | `connectomes-docs-example-check` | The queries on [Query annotations with OData](../how-to/query-annotations-with-odata.md) |
 | A scientist's Python script | `python-requests/<version>` or `Python-urllib/3.<minor>` | Varies; often paged `Locations` or `Structures` queries |

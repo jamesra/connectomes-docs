@@ -214,7 +214,7 @@ script running.
 | `curl: (3) URL rejected: Bad query` | A space in the URL | Spaces as `%20`, quotes as `%27`. |
 | `status=200`, but the answer ignores the filter | The URL was in double quotes, so the shell replaced `$filter` with nothing and the server got `?=...` | Single quotes around the URL. |
 | `status=500` after about 90 s | The database command passed OData's 90-second limit | Narrow the query (step 4), or count it first; the error details are hidden on the public volumes. |
-| `status=400`, or `500` at once | `$select` together with `$apply`: `400` from Viking 44da99fa1, `500` on a server not yet updated (RC1 on 2026-12-07) | [Query annotations with OData](query-annotations-with-odata.md), Troubleshooting. |
+| `status=400`, or `500` at once | `$select` together with `$apply` (an out-of-date OData server answers `500`) | [Query annotations with OData](query-annotations-with-odata.md), Troubleshooting. |
 | `first_byte` long on the first try only | The first request after a quiet spell warms the server and the database's cache | Time it again; compare the second try. |
 | The Python block stops with `HTTP Error 400: Bad Request` | An option not encoded the way the server expects | Print the URL it built and open it in a browser. |
 | Fewer rows than `@odata.count` | The script read only the first page | Follow `@odata.nextLink` (`get_all` in step 3). |

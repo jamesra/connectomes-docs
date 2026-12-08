@@ -90,7 +90,7 @@ Look for where that stops, and match it to a row of this table:
 | A run of damaged sections, and the sections past them misplaced. | Damaged sections in the chain. | [Choose a registration layout for a series with many damaged sections](choose-a-registration-layout-for-a-series-with-many-damaged-sections.md). |
 | A seam, a doubled block or a hole inside a section, in both columns. | The section's mosaic, not the registration. | [Read the mosaic report](read-the-mosaic-report.md). |
 | The outline lines up, but part of the tissue is stretched or bent against its neighbours. | The grid refine bent the pair locally. | [Read the stos warp-metric heat maps](read-the-stos-warp-metric-heat-maps.md), then Pyre. |
-| The center section is turned or shifted against both its neighbours, after the center was moved. | The new center kept its volume image from the old frame (center moved by Nornir 1.7.37 or earlier). One plain `TEMAlign` rebuilds it. | {ref}`The center's own volume images <center-channeltovolume-stays-in-the-other-frame>`. |
+| The center section is turned or shifted against both its neighbours, after the center was moved. | The new center's volume image is still in the old frame. One plain `TEMAlign` rebuilds it. | {ref}`The center's own volume images <center-channeltovolume-stays-in-the-other-frame>`. |
 | Every section beyond one point is placed far off, and no pair there scores low in step 4. | Possibly a gap in the chain: those sections reach no center. | [Find and fix a gap in the registration chain](find-and-fix-a-gap-in-the-registration-chain.md). |
 
 On the test volume, the pair `697-696` was replaced with one turned by 8 degrees and shifted by 8% of the section's
@@ -132,6 +132,6 @@ first fix, and [update the volume positions](update-volume-positions.md) once, a
 |---|---|---|
 | No `VolumeReport.html` | `TEMAlign` stopped before `MosaicReport`. | Run `TEMAlign "$VOL"` again; see [Run the TEM scripts](run-the-tem-scripts.md). |
 | No registered column | `TEMAlign` stopped before `Assemble`, or an older Nornir built crushed sections. | [Find bad section pairs](find-bad-section-pairs.md), Troubleshooting. |
-| The report's cells are black | A report written by an old Nornir. | [Read the mosaic report](read-the-mosaic-report.md), Troubleshooting. |
-| The last page's **Next** link opens a missing file, and **Next** names the current page's sections | A report written by Nornir 1.7.37 or earlier. | Use the numbered page links, or run `TEMAlign "$VOL"` again to rewrite the report. |
+| The report's cells are black | An old report on the volume. | [Read the mosaic report](read-the-mosaic-report.md), Troubleshooting. |
+| The last page's **Next** link opens a missing file, and **Next** names the current page's sections | An old report on the volume. | Use the numbered page links, or run `TEMAlign "$VOL"` again to rewrite the report. |
 | A section was marked damaged, but the chain still runs through it | `TEMAlign` has not run since. | Run `TEMAlign "$VOL"`; `ListStosMap` then shows its neighbours registered past it. |

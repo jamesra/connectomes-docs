@@ -43,8 +43,8 @@ The run that moves the center also rebuilds the new center's `ChannelToVolume` m
 so its image in `Registered/` and its column in the volume report are in the new frame like every other section's
 (tested: center 695 moved to 694, and moved back).
 
-A center moved with Nornir 1.7.37 or earlier kept the `ChannelToVolume` mosaic it had in the other frame, and so did
-its `Registered` image and its report column. One plain `TEMAlign "$VOL"` on 1.7.38 or later puts that right (tested: the center's `ChannelToVolume_Untranslated.mosaic` became a copy of its own `Grid` mosaic,
+If the center's `ChannelToVolume` mosaic, `Registered` image or report column is still in the other frame, one plain
+`TEMAlign "$VOL"` puts that right (tested: the center's `ChannelToVolume_Untranslated.mosaic` became a copy of its own `Grid` mosaic,
 `0 pair(s) to register`). Don't delete those mosaics to force a rebuild: the next `MosaicToVolume` then stops with
 `ValueError: Expected valid mosaic file path: .../ChannelToVolume_Untranslated.mosaic`.
 
@@ -139,5 +139,5 @@ step 2 lists nothing (tested). Leave the stale pairs (`694-695`, `695-696`) in `
 | `Center section <n> does not exist in block TEM. Nearest sections: ...` | The number is not a section of the volume. | Step 2 again with the right number. |
 | `Requested center section 694 was invalid.  Using 693` | The old center was marked damaged in between. | [Mark it undamaged](handle-damaged-and-missing-sections.md), or keep the current center. |
 | `Buildscript: error: argument command: invalid choice: '<volume>'` | `-Center` was given to `TEMAlign`. | Step 2. |
-| The center's image in `Registered/` or the volume report is turned or shifted against its neighbours | Nornir 1.7.37 or earlier moved the center: its `ChannelToVolume` mosaic is still in the other frame. | Run `TEMAlign "$VOL"` on 1.7.38 or later ({ref}`The center's own volume images <center-channeltovolume-stays-in-the-other-frame>`). |
+| The center's image in `Registered/` or the volume report is turned or shifted against its neighbours | Its `ChannelToVolume` mosaic is still in the other frame. | Run `TEMAlign "$VOL"` ({ref}`The center's own volume images <center-channeltovolume-stays-in-the-other-frame>`). |
 | `ValueError: Expected valid mosaic file path: .../ChannelToVolume_Untranslated.mosaic` | A `ChannelToVolume` mosaic was deleted by hand. | Restore it from the backup. |

@@ -57,8 +57,7 @@ back in step 4 catches it.
 
    Leave `SEGMENTATION_PROXY_MAP_DIR` and `SEGMENTATION_CERT_NAMES_DIR` unset (the proxy's folders are on the
    other host), and leave `VIKING_BACKEND_NETWORK` out of this host's `host.env`. Without `SEGMENTATION_UPSTREAM_HOST`
-   (or `VIKING_COMPUTE_HOST`, which the compute host's set-up leaves empty) the script stops on a published row from
-   Sam2Trainer 9c65f60; older scripts wrote `localhost` into the line.
+   (or `VIKING_COMPUTE_HOST`, which the compute host's set-up leaves empty) the script stops on a published row.
 
 2. Add or update the model (as in [Operate the segmentation server](operate-the-segmentation-server.md), Add a model):
 
@@ -82,7 +81,7 @@ back in step 4 catches it.
    | The line ends in | Means | Do |
    |---|---|---|
    | `<compute host>:<port>;` | Right: a `published` row the web host can reach. | Go on. |
-   | `localhost:<port>;` | Written by a script before Sam2Trainer 9c65f60 when `SEGMENTATION_UPSTREAM_HOST` was not set (it warned `the proxy map line uses localhost`); current scripts stop instead. | Step 1, then run step 2 again. |
+   | `localhost:<port>;` | An old map line, written without `SEGMENTATION_UPSTREAM_HOST`. | Step 1, then run step 2 again. |
    | `segmentation-<prefix>:443;` | A `backend` row: only a proxy on this host can resolve that name. | Remove `VIKING_BACKEND_NETWORK` from `host.env` (or set `"network": "published"` in the row of `models.json`), then step 2 again. |
    | `<address>:443;` | A `macvlan` row: the model has its own address on the LAN. | Right, if the web host can reach that address on 443. |
 

@@ -109,8 +109,8 @@ earlier fetch hold it. Rotate it first ([Rotate a secret](rotate-a-secret.md)).
 
 ### In a hurry: point `current` at a kept build
 
-The web host keeps the build it serves and the five before it (`KEEP=6` in `sync.sh`; a host started before
-Viking `dev` c3d3320cd keeps two until its stack is restarted). Pointing `current` at an older one takes effect at
+The web host keeps the build it serves and the five before it (`KEEP=6` in `sync.sh`; if it keeps only two, restart its
+stack). Pointing `current` at an older one takes effect at
 once, but the sync puts the newest build back on its next pass, so stop the sync first.
 
 ```{warning}

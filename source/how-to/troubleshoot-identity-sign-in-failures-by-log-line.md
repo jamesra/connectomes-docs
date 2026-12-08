@@ -47,8 +47,8 @@ messages: [Viking error messages](../reference/viking-error-messages.md) and
 
 ## 2. Pull the candidate lines
 
-One search over the issuer's day finds every line in the tables below. Inside the container (builds before Viking
-`492fe4340`; for later builds use the host folder, as in
+One search over the issuer's day finds every line in the tables below. Inside the container (an old build that writes
+there; otherwise use the host folder, as in
 [Find and read Identity's log files](find-and-read-identitys-log-files.md), step 2):
 
 % check: skip runs on the dev box

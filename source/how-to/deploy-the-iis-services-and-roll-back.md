@@ -242,10 +242,10 @@ the IIS host, as administrator, once per volume, and rebuilds the volume's Expor
    `appsettings.json`, `Content`, `Resources` and anything else there. `logs` and `Output` (users' finished exports)
    are kept;
 3. writes `web.config` and `appsettings.json` again from `<Release>\Export`, pointing `web.config` at
-   `<Release>\Export\DataExport.dll` and setting only `VolumeURL` and `ODataURL` in `appsettings.json`. From Viking
-   `5d493dad` it also keeps the old file's `Corrections` section (which correction set the Morphology export
+   `<Release>\Export\DataExport.dll` and setting only `VolumeURL` and `ODataURL` in `appsettings.json`. It also
+   keeps the old file's `Corrections` section (which correction set the Morphology export
    applies) and prints `Corrections kept from the previous deployment (StosGroup '<group>')`, or warns
-   `No previous Corrections section` when there was none; older checkouts drop it. Any other per-volume edit in those
+   `No previous Corrections section` when there was none. Any other per-volume edit in those
    two files is lost;
 4. copies `Content` and `Resources` from `<Release>\Export`;
 5. creates the pool `net9-<volume>` (No Managed Code) **only if it is missing**; an existing pool keeps its identity,
@@ -256,8 +256,7 @@ It does not touch OData, the WCF server, the site-root `/Export` application (th
 
 Before running it:
 
-1. Back up the volume's `web.config` and `appsettings.json` from `<volume>\Export` if they hold edits of your own
-   (on a checkout older than `5d493dad`, the `Corrections` section too).
+1. Back up the volume's `web.config` and `appsettings.json` from `<volume>\Export` if they hold edits of your own.
 2. Take the per-volume export in
    [Back up and restore the IIS host's per-volume configuration](back-up-and-restore-the-iis-volume-configuration.md).
 3. Dry-run it on the IIS host, in a Viking checkout on `dev`:
@@ -290,6 +289,6 @@ Export, step by step: [Diagnose and repair a volume's Export application](diagno
 | `No volumes. Pass -Volume RC1,RC2 or set VIKING_IIS_VOLUMES.` | `-Action Export` without `-Volume`. | Pass `-Volume <volume>`. |
 | `DeployRoot is not set. Pass -DeployRoot or set VIKING_IIS_DEPLOY_ROOT in the viking-iis run env.` (or `UrlBase is not set. ...`) | `-Action Export` without the run env exported. | Pass `-DeployRoot C:\Services -UrlBase https://websvc.<domain>/`. |
 | `Could not find IIS site containing parent folder: <path>` | No IIS site's physical path is a prefix of `<site root>\<volume>`. | Compare the two paths the script prints. |
-| `Parent folder does not exist: <path>` | `-Action Export` with a volume folder that is not under the site root. If `<path>` starts with `%SystemDrive%`, the script is older than Viking `753e7467`, which expands it. | Check the name, and `-SiteRoot` / `VIKING_IIS_SITE_ROOT`. |
+| `Parent folder does not exist: <path>` | `-Action Export` with a volume folder that is not under the site root. If `<path>` starts with `%SystemDrive%`, the checkout is out of date; pull `dev`. | Check the name, and `-SiteRoot` / `VIKING_IIS_SITE_ROOT`. |
 | `This script must be run as Administrator` | `-Action Export` not elevated, or not on the IIS host. | Run it on the IIS host in an elevated PowerShell 7. |
 | Works in a browser, fails in Viking or an analysis script | The client's query differs from the hand-typed one. | Step 6's real-client check; print the inner `DataServiceClientException` message. |

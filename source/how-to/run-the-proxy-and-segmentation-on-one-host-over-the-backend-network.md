@@ -174,12 +174,12 @@ a reload is enough and no name stops
 6. In Viking, pick the model's segmentation service and segment a cell you know
    ([Operate the segmentation server](operate-the-segmentation-server.md), Add a model).
 
-`stack.ps1 doctor` checks each upstream from inside the running `viking-proxy` (connectomes-deploy fab1e2f), so it
-reaches the model rows by container name. A `[WARN] [viking-proxy] upstream segmentation-<prefix>:443: ...` line now
+`stack.ps1 doctor` checks each upstream from inside the running `viking-proxy`, so it
+reaches the model rows by container name. A `[WARN] [viking-proxy] upstream segmentation-<prefix>:443: ...` line
 means the proxy itself can't reach that model: check that both stacks are on `VIKING_BACKEND_NETWORK` (step 4).
 With no proxy running it prints `upstream segmentation-<prefix>:443 is a container name; start viking-proxy to probe it`.
 
-Host ports from 40445 up are no longer used by the model rows; close them in the host firewall if you opened them
+The model rows use no host ports from 40445 up; close them in the host firewall if you opened them
 ([Ports and remote access](../reference/ports-and-remote-access.md)).
 
 (backend-roll-back)=

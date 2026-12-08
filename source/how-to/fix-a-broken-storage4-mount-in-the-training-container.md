@@ -29,8 +29,7 @@ its run folder (`/storage4/Sam2Trainer/runs/<run>`, `/storage4/Sam2Trainer/SEM/r
 `best_model.pt` and the TensorBoard events, and the volumes' registration files the trainer reads to place outlines
 carried from adjacent sections (`data.registration_root`). The trainer saves `last.pt` every 200 optimizer steps
 (`training.save_every_n_steps`) and when it is paused, and writes `best_model.pt` after a better epoch. A save into a
-broken share is retried after 10, 30 and 90 seconds, each failure logged as `CHECKPOINT SAVE FAILED ...` (from
-Sam2Trainer 86c3308; before it, the first failure ended the run). A short outage is survived. If the share is still
+broken share is retried after 10, 30 and 90 seconds, each failure logged as `CHECKPOINT SAVE FAILED ...`. A short outage is survived. If the share is still
 broken after the last retry, the run ends with the previous good file kept, and the work since that save is trained
 again after the resume.
 
@@ -168,7 +167,7 @@ When the container never had the share, or step 3 fails. Recreating it stops the
 
 1. Ask the run's owner, and record the trainer's command line (`pgrep`, step 1) so you can resume it.
 2. Check that the share list exists: `D:\Docker\Run\sam2-dev\compose.net-mounts.override.yaml`. Both `docker-build.ps1`
-   (from Sam2Trainer 86c3308; older copies left it out without a word) and `run-cursor-dev.ps1` stop with
+   and `run-cursor-dev.ps1` stop with
    `Missing compose.net-mounts.override.yaml under ...` when it is missing.
 3. Stop and start the container as on
    [Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md), **Stop

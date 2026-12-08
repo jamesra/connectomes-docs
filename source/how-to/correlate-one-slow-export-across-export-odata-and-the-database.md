@@ -98,7 +98,7 @@ time. Each export kind makes its own calls:
 | Network `dot` | `StructureTypes`, then `Network(IDs=...,Hops=...)`, `NetworkChildStructures(...)`, `NetworkLinks(...)` | The three network calls start together; the export ends soon after the slowest. |
 | Network `tlp`, `gml` | As `dot`, plus `NetworkSpatialData(...)` and `NetworkEdgeSpatialData(...)` | As above. |
 | Morphology | `Scale`, `Structures`, `Locations`, and one `StructureLocationLinks(...)` per structure with two or more locations | Many short calls, at most four at a time (`VIKING_ODATA_MAX_CONCURRENT` on the IIS host changes that). |
-| Motif (whole volume) | `StructureTypes`, `StructureLinks`, `Structures` in batches | A few long calls; stopped at 5 minutes from Viking 9a8ebb44 ([Export page, step 1](read-export-log-request)). |
+| Motif (whole volume) | `StructureTypes`, `StructureLinks`, `Structures` in batches | A few long calls; stopped at 5 minutes ([Export page, step 1](read-export-log-request)). |
 
 Paged answers are one row per page (`$skip` or a `nextLink`), so one call can be several rows.
 
@@ -106,7 +106,7 @@ Paged answers are one row per page (`$skip` or a `nextLink`), so one call can be
 
 ## 3. Look for retries in Export's file
 
-From Viking d25bee825, Morphology retries an OData call that answered 502, 503 or 504 or timed out, up to five
+Morphology retries an OData call that answered 502, 503 or 504 or timed out, up to five
 attempts, waiting 0.5, 2, 4.5 and 8 seconds between them. Each retry writes one plain line to Export's stdout file,
 with no level header and no time, so the entry script on the Export page skips it. Find the file for the export's
 time with [step 3 of the Export page](read-export-log-file) (`$dir` and `$file` as there), then:

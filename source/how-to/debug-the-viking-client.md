@@ -75,8 +75,7 @@ carries on. Under the debugger that means an exception does not stop the program
    example `System.NullReferenceException`) and tick only that.
 3. Repeat what the annotator did.
 
-The dialog's exception is also written to the session log as `Unhandled UI exception: <exception>` (Viking 1.2.157
-and later). When an annotator on an older Viking reports one, ask for the copied text.
+The dialog's exception is also written to the session log as `Unhandled UI exception: <exception>`. If the annotator's session log has no such line, ask for the copied text.
 
 To stop in startup code before you can set a breakpoint, add `System.Diagnostics.Debugger.Launch();` at the top of
 `Main` in `Clients\Viking\Viking\Program.cs`, start `Viking.exe` from File Explorer and pick your Visual Studio

@@ -26,16 +26,13 @@ commit it. Every step below checks that the file exists and is not empty, never 
 
 ## Which file the server reads
 
-From Viking `dev` commit `82c4f38b`, the sign-in server (`IdentityServerStandalone`) reads the key once, at start:
+The sign-in server (`IdentityServerStandalone`) reads the key once, at start:
 
 1. the file named by `DUENDE_KEY_PATH`, if that file exists inside the container (or on the machine, outside Docker);
 2. otherwise `/app/Duende_License.key`, where every compose file mounts the key.
 
 In Docker, `DUENDE_KEY_PATH` is the *host* path the compose file mounts from, so it does not exist inside the
 container and the server falls through to `/app/Duende_License.key`. That is normal.
-
-Builds before `82c4f38b` read the key only when `HOSTING_ENVIRONMENT` was `Local`, so every Docker deploy ran in
-trial mode, whatever file was mounted. Those need a rebuild (step 4).
 
 Where each deploy expects the file on the host:
 
@@ -88,8 +85,8 @@ folder or file in its place. The older single-service `docker-compose.yml` mount
 
 ## 4. Deploy a build that loads it
 
-The key is read only at start, so after putting a new or renewed key in place, restart the container. If the build
-predates `82c4f38b`, rebuild first:
+The key is read only at start, so after putting a new or renewed key in place, restart the container. If the image is out of date
+(no `read from` line, step 5), rebuild first:
 
 - stack: [Deploy and update stacks](deploy-and-update-stacks.md);
 - working Identity: [Update the Identity server safely](update-the-identity-server-safely.md).
@@ -120,7 +117,7 @@ On a stack host: `stack.ps1 viking-identity logs -Target <host> -Tail 2000`, and
 | `Duende license key file "<path>" is empty` | That file exists but is empty; the server tries the next one. |
 | `Failed to read the Duende license key from "<path>"` | The file exists but could not be read (permissions). |
 | `No Duende license key found (DUENDE_KEY_PATH "<path>", "/app/Duende_License.key"); running in trial mode` | Neither file exists in the container: fix the mount (step 3). |
-| `You do not have a valid license key for the Duende software. ...` (Duende's own warning) | Running unlicensed. With none of the lines above, the build predates `82c4f38b`: rebuild (step 4). |
+| `You do not have a valid license key for the Duende software. ...` (Duende's own warning) | Running unlicensed. With none of the lines above, the image is out of date: rebuild (step 4). |
 | `You are using IdentityServer in trial mode and have exceeded the trial threshold of 500 requests ...` | Unlicensed and past the trial limit. Fix as above, then restart. |
 
 The paths in the first four lines are file names only; the key itself is never logged.
@@ -129,7 +126,7 @@ The paths in the first four lines are file names only; the key itself is never l
 
 | What you see | Cause | Fix |
 |---|---|---|
-| Key file in place, `test -s` says `present`, but Duende's "valid license key" warning and no `read from` line | Image built before `82c4f38b`. | Rebuild and redeploy (step 4). |
+| Key file in place, `test -s` says `present`, but Duende's "valid license key" warning and no `read from` line | An out-of-date image that does not read the mounted key. | Rebuild and redeploy (step 4). |
 | `missing secret file .../Run/viking-identity/secrets/Duende_License.key` from `stack.ps1` | Key not copied to the host. | Step 1. |
 | `running in trial mode` after renewing the licence | Old file replaced by an empty one, or the container not restarted. | Step 2, then restart the container. |
 

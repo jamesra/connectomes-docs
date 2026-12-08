@@ -165,8 +165,7 @@ What the check covers and what it doesn't:
   annotation context assigned), Viking sends location requests, which carry no model id.
 - A server without a manifest (`model_id` `unknown`) accepts every request.
 
-The server also reads `SEGMENTATION_REQUIRE_MODEL_ID` (`1` or `0`, overriding the manifest), but at Sam2Trainer
-5d44ec8 neither `docker-compose.yml` nor the generated rows pass it into the containers, so setting it in the run env
+The server also reads `SEGMENTATION_REQUIRE_MODEL_ID` (`1` or `0`, overriding the manifest), but neither `docker-compose.yml` nor the generated rows pass it into the containers, so setting it in the run env
 changes nothing. Use the manifest field.
 
 (which-model-troubleshooting)=

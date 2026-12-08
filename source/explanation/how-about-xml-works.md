@@ -73,8 +73,9 @@ is not well-formed XML stops the run (troubleshooting below).
    - Two `About.xml` elements with the same tag: the first is added, the second is dropped.
    - A section is reached through the VikingXML's `Sections` element:
      `<Sections><Section Number="696" Comment="knife mark" /></Sections>` adds `Comment` to section 696 and to no
-     other section; a section number the volume lacks is ignored. A bare `<Section .../>` under the root is added as
-     a new element at the top of `Volume`, outside `Sections`, and the section's own entry is unchanged.
+     other section; a section number the volume lacks is ignored. A bare `<Section Number="696" .../>` under the root
+     merges into the same section, children such as `ChannelInfo` included. One whose number matches no section is
+     skipped with `About.xml <Section> Number="<n>" matches no <Section> of the export; skipped`.
    - `<Scale UnitsPerPixel="2.0" />` changes nothing: Nornir already wrote a `Scale` with its own value.
 4. **Higher folders win for attributes and elements.** The top file is merged first, so its attributes and elements
    are in place before a lower file is read, and rules 1 to 3 keep them. A volume-folder `About.xml` whose `host`
@@ -124,4 +125,3 @@ grep -E '<Volume |<VolumeToEndpoint|<DefaultWebAnnotationUserSettings' "$VOL/Sli
 | `<About.xml>: <attribute>="<value>" (export has "<value>") does not match the export; skipped its other attributes and child elements (only the host was applied)` | The root has an attribute that differs from the VikingXML (rule 1). | Leave only `host` on the root. |
 | An element or attribute from `About.xml` is missing; nothing in the log | A parent `About.xml` has a different `host` (rule 4), the tag was already there (rule 3), or the element is not under the parent the VikingXML has it under, such as `Section` outside `Sections`. | Leave only `host` on the root; keep one `host`; put elements in one file, nested as in the VikingXML. |
 | `path` names the parent's address plus an unexpected folder | A `host` in a parent folder (rule 5). | Put the `host` in the volume folder's `About.xml`, or run with `-Host`. |
-| `<file> has no volume path: pass -Host <volume URL> or put an About.xml with a host in the volume folder or a parent` although the file has a `path` | Nornir older than 1.7.36, and the `About.xml` gives `path` directly, not `host`. | Use `host`, or Nornir 1.7.36 or later. |

@@ -19,7 +19,7 @@ port, the Identity pair, a VikingXML copy, and the checks, end to end.
 The new service reads and writes the volume's **production** annotation database: the traced cells, synapses and
 links scientists rely on. The database owner says yes before the first real deploy and before any VikingAU write.
 Only the `-WhatIf` preview below was run while this page was written; the deploy steps follow
-`Deploy-AnnotationGrpc.ps1` at Viking `dev` 7a4b2bd1.
+`Deploy-AnnotationGrpc.ps1` on Viking `dev`.
 ```
 
 The service does not replace WCF. Annotators keep using the released Viking through the IIS host; both reach the
@@ -65,8 +65,7 @@ Fill in these keys in the env file, then re-run:
   VIKING_ANNOTATION_CLIENT_SECRET
 ```
 
-A checkout older than Viking `dev` 40f6e6bb has `REPLACE_WITH_INTROSPECTION_CLIENT_ID` in the template; update the
-checkout first.
+If the template still has `REPLACE_WITH_INTROSPECTION_CLIENT_ID`, the checkout is out of date; update it first.
 
 Check:
 

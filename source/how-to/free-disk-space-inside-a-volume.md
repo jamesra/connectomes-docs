@@ -49,7 +49,7 @@ du -sh .
 ## 2. Decide what can go
 
 Measured on a test volume of five sections of four 4080 x 4080 tiles each (246 MB), built with `TEMImport`,
-`TEMBuild` and `TEMAlign` on Nornir 1.7.37. Each group was deleted from a copy of the volume, then `TEMBuild` and
+`TEMBuild` and `TEMAlign`. Each group was deleted from a copy of the volume, then `TEMBuild` and
 `TEMAlign` were run on it.
 
 | Folder | Test volume | What it is | Can it go? |

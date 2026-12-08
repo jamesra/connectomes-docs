@@ -28,8 +28,7 @@ annotators' saved addresses.
 
 ```{note}
 The command output below comes from a rehearsal on scratch folders on 2026-12-07 (see `sources:`). Nothing on a
-live host was changed while writing this page. The port and certificate behaviour was checked again at Sam2Trainer
-5d44ec8.
+live host was changed while writing this page.
 ```
 
 A model row decides which weights draw the outlines an annotator accepts in Pen Mode. Retiring one carelessly does
@@ -58,7 +57,7 @@ recreating the other models; compose removes the old container as an orphan.
 | `cert-names.names` | Written without the name. With `SEGMENTATION_CERT_NAMES_DIR` set, `TLS_MODE` not `manual` and the name not under a wildcard, `model -Remove` **stops before writing anything** and asks for `-Force`; with `-Force`, `stack.ps1` restarts `viking-certs` at once, which re-issues the certificate. | You: plan for it ([Before you start](#retire-model-before)). |
 | The name in DNS | Still there. The proxy now sends it to its default upstream (the IIS host), which presents a certificate for another name. | Your DNS owner, on request. |
 | The Segmentation Service in Identity | Still listed, with its assigned annotation contexts and grants. | You, in the management site. |
-| Annotators' saved address | Viking keeps the last-used service address. At the next sign-in an address Identity no longer lists becomes the manual entry, and opening Viking from a link or launch code uses it without asking. Fixed in the next Viking build (Net4.8 90c399c15): the picker flags it `not listed by Identity (retired?)`, does not preselect it, and links open the picker. | Each annotator, once you tell them. |
+| Annotators' saved address | Viking keeps the last-used service address. At the next sign-in the picker flags an address Identity no longer lists as `not listed by Identity (retired?)` and does not preselect it, and links and launch codes open the picker. Until the annotator picks another service, a running Viking keeps using it. | Each annotator, once you tell them. |
 | The weights `<file>.pt` and `<stem>.model.json` | Still in `Data/viking-segmentation/models`. | Keep them while anyone may need to reproduce outlines made with that model. |
 | The cache folders `segmentation-<prefix>-inductor` and `-embeddings` | Still on disk. `segmentation-init` stops creating them, nothing uses them. | You, [step 6](#retire-model-steps). |
 | Outlines in `segmentation-results` | Still in the shared per-volume store, keyed by model version. | Nobody: they are evicted under the store's caps. Never delete the store: it holds the gallery's manual traces. |
@@ -243,10 +242,10 @@ If you only want different weights under the same name, don't rename: run `model
 | What you see | Cause | Fix |
 |---|---|---|
 | `'v7' is not in /srv/docker/Run/viking-segmentation/models.json.` | The row was already removed, or the prefix is misspelled (prefixes are lower case). | `cat models.json`. |
-| An annotator gets `Segment failed: Status(StatusCode="Unavailable", Detail="failed to connect to all addresses"...)` after the retirement. Fixed in the next Viking build (Net4.8 90c399c15), which reads `Segment failed: the segmentation service v7.segmentation.<domain> didn't answer; ask the operator to check the proxy route for v7.segmentation.<domain>` | Their Viking still uses the retired address (saved last-used address, or a link or launch code). | They pick another service under **Annotation > Select Segmentation Service…** ([Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md#request-path-failures)). In the next build the picker shows the old address as `not listed by Identity (retired?)`. |
+| An annotator gets `Segment failed: the segmentation service v7.segmentation.<domain> didn't answer; ask the operator to check the proxy route for v7.segmentation.<domain>` after the retirement | Their Viking still uses the retired address (saved last-used address). | They pick another service under **Annotation > Select Segmentation Service…** ([Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md#request-path-failures)); the picker shows the old address as `not listed by Identity (retired?)`. |
 | The gallery or another tool stops getting outlines after the retirement | It names the retired row's host port, which nothing listens on now. | Point it at another model's name or port ([Before you start](#retire-model-before), step 3). |
 | `model -Remove` stops with `Changing the certificate names (<name>) restarts viking-certs, ... Run again with -Force to go ahead, ...` | The name is on the certificate by itself (no wildcard in `TLS_HOSTNAMES`) and `TLS_MODE` is not `manual`. Nothing was written. | In a window: step 2 with `-Force`. Or list `*.segmentation.<domain>` in `TLS_HOSTNAMES` first. |
-| `-Force` was given but it still stops with the same message | connectomes-deploy before d1bdce3 kept `-Force` for `stack.ps1`. | Pull connectomes-deploy (`-Sync` on a target), then run step 2 again. |
+| `-Force` was given but it still stops with the same message | The connectomes-deploy checkout is out of date and keeps `-Force` for `stack.ps1`. | Pull connectomes-deploy (`-Sync` on a target), then run step 2 again. |
 | Everyone was signed out right after `model -Remove ... -Force` | The expected effect: `stack.ps1` restarted `viking-certs`, which issued a certificate with a new key. | Push the certificate to the other hosts and [tell users](tell-users-about-a-change.md). |
 | `model -Remove` stops with `Row '<prefix>' is published, but neither SEGMENTATION_UPSTREAM_HOST nor VIKING_COMPUTE_HOST ...` | The script checks every remaining row, not only the one you remove. | Fix that row first ([How models.json becomes ...](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md#models-json-checks)). |
 | The removed model's container is still running | `model -Remove` ran with a `-Service` filter or failed before `up`. | `stack.ps1 viking-segmentation up`: `--remove-orphans` removes it. |

@@ -184,11 +184,10 @@ set by name (on RC1 `grid16`). Name NEW. On the IIS host:
 3. Export one cell's morphology, then read the newest `<site root>\<volume>\Export\logs\stdout_*.log`. It must show
    `Loaded service residual field <volume>/SliceToVolumeLinear1`.
 
-The deployed export applies no correction yet, whatever this setting says, until the build that adds it is
-deployed ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)). Set it anyway.
-`Deploy-VikingIis.ps1 -Action Export` rewrites `appsettings.json`. Run from a Viking checkout at `5d493dad` or later
-it keeps the `Corrections` section and prints `Corrections kept from the previous deployment (StosGroup '...')`;
-older checkouts drop it, so set it again after such a run
+How exports apply it: [Corrected positions in exports](../explanation/corrected-positions-in-exports.md).
+`Deploy-VikingIis.ps1 -Action Export` rewrites `appsettings.json`. It keeps the `Corrections` section and prints
+`Corrections kept from the previous deployment (StosGroup '...')`; if it does not print that line, set it again after
+the run
 ([Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), "What `-Action Export` deletes").
 
 ## 8. Check the result
@@ -219,5 +218,5 @@ To switch back, run the same steps with the groups swapped.
 | The status in step 5 has no row for NEW | The rebuild has not run, or failed | Read the log ([Operate the section-correction service](operate-the-section-correction-service.md), step 4) |
 | **Corrections: On** but the offset stays `0.0x, 0.0y nm` under NEW | No set for NEW yet, or the context's Registration still names OLD | Steps 4 and 5 |
 | `Correction service cannot be used (<url>). Falling back to Corrections:RootDirectory.` in the export log, with `No published correction set for volume '<volume>' StosGroup 'SliceToVolumeLinear1' on the correction service.` | The set for NEW is not built yet, or `VolumeName` does not match | Step 5, then recycle the pool again |
-| `Morphology positions are exported uncorrected: Corrections:StosGroup is not set.` in the export log | The setting is empty (Viking `5d493dad` and later), for example after an `-Action Export` run from an older checkout | Step 7 |
+| `Morphology positions are exported uncorrected: Corrections:StosGroup is not set.` in the export log | The setting is empty, for example after an `-Action Export` run from an out-of-date checkout | Step 7 |
 | OData positions jump between nearby sections | Some sections were refreshed and others not, or someone saved before step 3 took | Run step 6 again over all sections |

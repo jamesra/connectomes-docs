@@ -42,7 +42,7 @@ docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' viking-annotation-sq
 | You see | Means |
 |---|---|
 | `Detected 4096 MB of RAM, ...` and a limit of `5GiB` | The cap is applied. Nothing to do. |
-| `Detected 77244 MB of RAM, ...` (or about 80 % of your machine) and the VM's or host's total as the limit | The container was made before Viking 411f53f2 and has not been recreated. Step 2. |
+| `Detected 77244 MB of RAM, ...` (or about 80 % of your machine) and the VM's or host's total as the limit | The container was made from an old checkout and has not been recreated. Step 2. |
 
 The dev box's container read the second on 2026-12-07:
 
@@ -53,7 +53,7 @@ viking-annotation-sql 2.389GiB / 94.29GiB
 
 ## 2. Apply it
 
-Settings take effect only when the container is recreated. Update your Viking checkout to 411f53f2 or later, then run
+Settings take effect only when the container is recreated. Update your Viking checkout, then run
 the stack's start script as usual ([Run the servers locally](run-the-servers-locally.md)):
 
 % check: skip needs Docker and the test stack
@@ -122,7 +122,7 @@ What each setting did in throwaway containers on 2026-12-07 (a 2048 MB cap, a 3 
 
 | What you see | Cause | Fix |
 |---|---|---|
-| Still `Detected 77244 MB of RAM` after the start script | The checkout is older than 411f53f2, or the setting went into the `.env` file. | `git -C Viking log -1 --oneline -- Servers/GrpcAnnotationService/docker-compose.yml`; run the start script again. |
+| Still `Detected 77244 MB of RAM` after the start script | The checkout is out of date, or the setting went into the `.env` file. | `git -C Viking log -1 --oneline -- Servers/GrpcAnnotationService/docker-compose.yml`; run the start script again. |
 | `Detected 4096 MB` but `docker stats` shows the VM's total | `mem_limit` is missing from your compose file. | Restore it from Viking. |
 | Container `Restarting`, `docker inspect` shows `oom=true` or exit 137 | `MSSQL_MEMORY_LIMIT_MB` at or above `mem_limit`. | Keep `mem_limit` 10 to 20 % higher. [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md) |
 | A cap set earlier with `mssql-conf` (`/var/opt/mssql/mssql.conf`, `[memory] memorylimitmb`) seems ignored | `MSSQL_MEMORY_LIMIT_MB` wins over `mssql.conf`. The file lives in the data volume and survives a recreate. | Use the compose setting only. |

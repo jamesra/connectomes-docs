@@ -74,10 +74,8 @@ To count connections, read JSON, or count each non-directional edge once in Grap
 
 Sections are 70 nm thick on RC1 (`https://websvc.codepharm.net/RC1/OData/Scale()`).
 
-**On RC1 today** (checked 2026-12-06) these spatial fields are not filled: JSON prints `0.0` areas and
-`±1.7976931348623157E+308` section ranges on edges and no spatial fields on nodes, and GraphML and TLP leave them out.
-Take areas and section ranges from OData `StructureSpatialCaches` there ("Areas, volumes and section ranges in
-Network exports" in [Export annotations](../how-to/export-annotations.md)). When filled, a value the cache doesn't have is `null` in JSON, absent in GraphML, and 0 in TLP.
+A value the cache doesn't have is `null` in JSON, absent in GraphML, and 0 in TLP ("Areas, volumes and section
+ranges in Network exports" in [Export annotations](../how-to/export-annotations.md)).
 
 ## JSON
 
@@ -224,7 +222,7 @@ For NetworkX and pandas, follow [Analyse a cell's network](../tutorials/analyze-
 | More GraphML or TLP edges than JSON edges | Non-directional edges are written once each way | Count them once, or use JSON |
 | One edge for many synapses | An edge groups every link of one type between two cells | Count `Links` (JSON) or the lines of `LinkedStructures` (TLP) |
 | `Type` or `edgeType` compares unequal to `"Gap Junction"` | The name is padded with spaces | `.strip()` it |
-| Edge areas `0.0` and `MinZ` `1.7976931348623157E+308` in JSON | Placeholders on RC1 today, not data | Use OData `StructureSpatialCaches` ([Units](#units)) |
+| Edge areas `0.0` and `MinZ` `1.7976931348623157E+308` in JSON | The volume's Export application is out of date: placeholders, not data | Use OData `StructureSpatialCaches` ([Units](#units)) |
 | `Label` is `null` | The cell has no label | Use `StructureID` |
 | A web page titled "Instructions for file export" | The report or format in the URL is misspelled | Use `Network/json`, `gml`, `tlp` or `dot` |
 | The file is huge or the request runs for minutes | `hops` too large, or no `ids` | Use `hops=0` or `1`; always give `ids` |

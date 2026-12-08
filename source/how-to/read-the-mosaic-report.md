@@ -35,7 +35,7 @@ The report has one row per section, highest section number first, 50 rows to a p
 :alt: One row of a Nornir mosaic report, for section 696. From left: the assembled section image with an Optimized (Quantized) and an Unlocked label and the range 15 - 35; a 3D plot of defocus deviation from a plane with the microscope settings below it; a plot of stage drift against dwell time and a grid of capture positions, with capture times and drift figures below; links to the manual offsets, translate settings and translate report; a histogram of tile prune scores with the threshold 400 marked. A grey notes bar runs along the bottom.
 
 One row of the report. Nornir test data, RC2 section 696 (the test data keep 4 of the 813 tiles the capture log
-records), built with Nornir 1.7.35 and shown as written. `TEMBuild` writes this report after it makes the Viking
+records), shown as written. `TEMBuild` writes this report after it makes the Viking
 tiles, so the label reads `Optimized (Quantized)`.
 ```
 
@@ -147,7 +147,7 @@ first: a rebuilt mosaic moves the tissue under its annotations. For many section
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| The report's cells are black and the text cannot be read | A report written by Nornir 1.7.33 or earlier: `bgcolor="None"` on the table cells, which browsers draw nearly black. | Run `TEMBuild` again; it rewrites the report. Meanwhile select the text, or use the browser's reader view. |
+| The report's cells are black and the text cannot be read | An old report on the volume has `bgcolor="None"` on its table cells, which browsers draw nearly black. | Run `TEMBuild` again; it rewrites the report. Meanwhile select the text, or use the browser's reader view. |
 | No thumbnails; the log says `Missing image file: <path>` | An assembled image is missing. | Run `TEMBuild "$VOL"` again. |
 | No defocus or drift plots for a section | The section has no `.idoc` or SerialEM log in the volume. | Expected for sections imported without them. |
 | A crushed section shows no contrast histogram | Crushed sections have a code histogram instead, which the report does not draw. | See it in Viking's contrast window. |

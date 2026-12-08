@@ -133,9 +133,7 @@ file overrides an earlier one, and a variable set in your shell beats all of the
 
 The management site writes the login cookie and the sign-in server must read it, so the apps need the same
 data-protection keys. Outside Docker all three keep them in
-`%LOCALAPPDATA%\Viking\IdentityServer\DataProtectionKeys`, so there is nothing to set up. (A checkout older than
-Viking `dev` 8831937f gave each app its own `DataProtectionKeys` folder under its project folder; update, or sign-in
-from a client returns to the login page.)
+`%LOCALAPPDATA%\Viking\IdentityServer\DataProtectionKeys`, so there is nothing to set up.
 
 ## 5. Start the three apps
 
@@ -196,4 +194,4 @@ To stop, press Ctrl+C in each window. To start from empty databases, drop `Ident
 | `SSL certificate not found; using the ASP.NET development certificate`, then the app stops at start | No `SSL` settings and no development certificate on the machine. | Step 2. |
 | `Failed to bind to address https://[::]:5001: address already in use.` | Another Identity (often the container) holds the port. | Debug on a machine without it; the ports cannot be moved from the shell. |
 | `A network-related or instance-specific error occurred while establishing a connection to SQL Server.` | The SQL container is not running, or `SQL_SERVER_HOST`/`SQL_SERVER_PORT` are wrong. | `docker ps`, then step 1. |
-| Logging in at the management site works, but a client's sign-in returns to the login page | The two apps do not share a key ring (a checkout older than 8831937f). | Step 4: update to Viking `dev` 8831937f or later, then restart both. |
+| Logging in at the management site works, but a client's sign-in returns to the login page | The two apps do not share a key ring (an out-of-date checkout keeps one per project folder). | Step 4: update your Viking `dev` checkout, then restart both. |

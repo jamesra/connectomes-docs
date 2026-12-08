@@ -27,9 +27,8 @@ changes nothing and exits with code 1. Otherwise it puts each package on its bra
 local work is never merged by accident.
 
 % check: skip-inline update-submodules.ps1 is in the Nornir umbrella repo, which the checker does not search
-A checkout from before umbrella commit `bdad173` (2026-12-06) has the older script, which ran
-`git submodule update --remote --merge`: it merged into local commits, left detached packages detached, and could stop
-part way. Step 1 brings the new one.
+If your `update-submodules.ps1` runs `git submodule update --remote --merge`, it is out of date: it merges into local
+commits, leaves detached packages detached, and can stop part way. Step 1 brings the current one.
 
 ## Steps
 

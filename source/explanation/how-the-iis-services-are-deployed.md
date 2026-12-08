@@ -84,7 +84,7 @@ This is why a setting changed in the repository's `Web.config` does not reach th
 edits the server's copy.
 
 The binary copy keeps Export's `web.config`, `appsettings*.json` and `Resources`, but `Deploy-VikingIis.ps1 -Action
-Export` rebuilds a volume's Export folder and keeps only `logs` and `Output`, plus, from Viking `5d493dad`, the
+Export` rebuilds a volume's Export folder and keeps only `logs` and `Output`, plus the
 `Corrections` section of `appsettings.json`
 ([What `-Action Export` deletes](../how-to/deploy-the-iis-services-and-roll-back.md#what-action-export-deletes)).
 

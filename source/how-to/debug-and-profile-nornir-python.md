@@ -42,7 +42,7 @@ add the NAS-share override, that override replaces both lists and must name them
 py-spy --version
 ```
 
-Images built before nornir-docker `c90fa9b` (2026-11-09) do not have it. Install it for this session with
+If an old image lacks it, install it for this session with
 `pip install py-spy` (the shell is removed when you leave it, so the install goes with it), or rebuild the image
 once from the checkout in PowerShell:
 
@@ -204,7 +204,7 @@ from a NAS share that stopped answering.
 | Message | Cause | Fix |
 |---|---|---|
 | `Error: Permission denied (os error 13)` from `py-spy` | The container has no `SYS_PTRACE`. | Start the shell with `stack.ps1 nornir-dev shell` or `run-cursor-dev.ps1`. With the NAS-share override, check that it names `SYS_PTRACE` and `seccomp:unconfined`. Then start a new shell: the setting applies when the container is created. |
-| `bash: py-spy: command not found` | Image older than nornir-docker `c90fa9b`. | "Before you start". |
+| `bash: py-spy: command not found` | An old image without it. | "Before you start". |
 | `py-spy> 26.25s behind in sampling, results may be inaccurate. Try reducing the sampling rate` | `--subprocesses` samples every pool worker. | Lower `--rate` (20 or 10), or record one worker's PID without `--subprocesses`. |
 | `ModuleNotFoundError: No module named 'debugpy'` | debugpy is not in the image. | `pip install debugpy` (section 2). |
 | A `breakpoint()` in a stage never stops | The code runs in a pool worker. | Section 3: `python -m pdb -p <worker pid>`, or `py-spy dump`. |

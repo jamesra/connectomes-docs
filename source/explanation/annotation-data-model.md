@@ -165,8 +165,8 @@ pixels; for volume-space work take the radius from `VolumeShape`.
 
 **Synapse and cell sizes.** `StructureSpatialCaches` holds one precomputed row per structure: its section range,
 `Area` and `Volume`, computed from the mosaic shapes. For a synapse drawn as a line on each section, `Area` is the
-synapse's area; for a cell drawn with circles it is the summed circle circumferences, not the membrane area. `Volume`
-needs a unit correction until DBVersion 105 is deployed to the volume's database; see
+synapse's area; for a cell drawn with circles it is the summed circle circumferences, not the membrane area. On a
+database without DBVersion 105, `Volume` needs a unit correction; see
 [Structure sizes](../reference/annotation-records.md#structure-cache).
 
 **After a re-registration.** The volume fields follow the registration only after the cache is refreshed. The mosaic

@@ -191,8 +191,7 @@ network with the same parent and subnet. So the proxy goes first.
    ```
 
 Identity keeps its bridge network for SQL Server. With the VLAN as its gateway, Docker publishes no host ports for
-it: 443, 5001 and 6001 answer on its VLAN address only (measured on the web host, 2026-12-07; connectomes-deploy
-392728b). Its replies to the balancer leave through the VLAN (the overlay's `gw_priority`), which the balancer needs
+it: 443, 5001 and 6001 answer on its VLAN address only (measured on the web host, 2026-12-07). Its replies to the balancer leave through the VLAN (the overlay's `gw_priority`), which the balancer needs
 because it connects from addresses off the VLAN.
 
 (vlan-roll-back)=

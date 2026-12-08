@@ -34,7 +34,7 @@ before you paste a line into Slack or an issue.
 
 | Program, port | Console prefix | Daily file | Where the file is |
 |---|---|---|---|
-| Issuer (sign-in, tokens, introspection), 5001 | `[IS]` | `IdentityServerApiLogs<yyyyMMdd>.json` | Inside the container, `/app/identity-standalone/`, for builds before Viking `492fe4340`. From that build on: the host's `identity-standalone` log folder. |
+| Issuer (sign-in, tokens, introspection), 5001 | `[IS]` | `IdentityServerApiLogs<yyyyMMdd>.json` | The host's `identity-standalone` log folder. |
 | WebApi (permissions, volume lists), 6001 | `[API]` | none | Console only. |
 | Management site (login page, accounts, volumes), 4001 | `[MGMT]` | `IdentityServerManagement<yyyyMMdd>.json`, and `IdentityManagerLogs<yyyyMMdd>.json` for start-up only | The host's `identity-server` log folder. |
 
@@ -44,10 +44,6 @@ The host's log folder is:
 |---|---|
 | Working Identity on the dev box | `D:\src\git\Viking\Servers\IdentityServer\logs\` (`identity-server`, `identity-standalone`, `identity-webapi`) |
 | `viking-identity` stack (placeholder) | `<root>/Logs/viking-identity/` with the same three folders |
-
-The working Identity running on 2026-12-07 was built before `492fe4340`, so its issuer files are inside the
-container and its `identity-standalone` folder on the host is empty. They move to the host folder at the next
-deploy ([Update the Identity server safely](update-the-identity-server-safely.md)).
 
 ## 1. List the files
 
@@ -147,7 +143,7 @@ A console line:
 
 | Log | Kept | Lost when |
 |---|---|---|
-| Daily files (both programs, any folder) | The newest 31 files of each name (Serilog's default; the code sets no limit). Older files are deleted when a new day's file starts. | Inside the container (issuer, builds before `492fe4340`): when the container is recreated. On the host: not by a recreate. |
+| Daily files (both programs, any folder) | The newest 31 files of each name (Serilog's default; the code sets no limit). Older files are deleted when a new day's file starts. | Inside the container (issuer, an old build that writes there): when the container is recreated. On the host: not by a recreate. |
 | One day's file | Up to 1 GB. Past that, Serilog stops writing for the rest of that day. On the dev box an issuer day is about 10 MB, so this is far away. | |
 | Console log | The dev box's Docker uses the `local` driver: about 100 MB of text per container, which for Identity is about three days ([Rotate Docker console logs on the dev box](rotate-docker-console-logs-on-the-dev-box.md)). Linux hosts: 5 files of 50 MB. | When the container is recreated: `docker-compose up` after a settings change, a deploy, `stack.ps1 viking-identity restart`. |
 
@@ -163,10 +159,10 @@ that writes inside the container, the issuer files you need (step 2's `docker cp
 
 | What you see | Cause | Fix |
 |---|---|---|
-| `D:\...\logs\identity-standalone` and `identity-webapi` are empty | The WebApi writes no file; the issuer writes inside the container until a build from Viking `492fe4340` is deployed. | Read the issuer file in the container (step 2) or the console (step 3). |
+| `D:\...\logs\identity-standalone` and `identity-webapi` are empty | The WebApi writes no file; an old issuer build writes inside the container. | Read the issuer file in the container (step 2) or the console (step 3). |
 | `grep: /app/identity-standalone/appsettings.Production.json: Is a directory` | A `grep` over `/app/identity-standalone/*.json` also matches a mounted settings path that Docker made into a folder (its source file is missing on the host). | Harmless for reading; name the log files (`IdentityServerApiLogs*.json`). |
 | `docker logs` starts only a few days back | The console log rotated, or the container was recreated. | Use the daily files; they reach further back. |
 | No file for the day of the failure | Older than the last 31 files, or the container was recreated since (issuer files inside it). | Nothing to recover; say so in the incident notes. |
 | `Error response from daemon: No such container` | The working Identity's container was renamed or recreated under another compose project. | `docker ps --filter name=identity` and use the name it shows. |
 
-<!-- media wanted: a top-to-bottom diagram of the Identity container: three boxes (issuer 5001 [IS], WebApi 6001 [API], management 4001 [MGMT]) each with an arrow to "console (docker logs)", and arrows from issuer and management to their daily files, the management one into the host log folder and the issuer one inside the container (dashed, "until 492fe4340"); short labels, readable at 768 px. -->
+<!-- media wanted: a top-to-bottom diagram of the Identity container: three boxes (issuer 5001 [IS], WebApi 6001 [API], management 4001 [MGMT]) each with an arrow to "console (docker logs)", and arrows from issuer and management to their daily files, the management one into the host log folder and the issuer one inside the container (dashed, "old builds"); short labels, readable at 768 px. -->

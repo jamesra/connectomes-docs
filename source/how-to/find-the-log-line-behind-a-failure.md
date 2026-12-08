@@ -31,8 +31,8 @@ a step says "on the host"; options are in [stack.ps1 commands](../reference/stac
 
 ```{important}
 `stack.ps1 <stack> restart` recreates the container (`compose up --force-recreate`), and so do `rebuild`, `down`
-and an `up` that picks up a new image or setting. A recreated container starts with an empty console log. From
-connectomes-deploy `1497a50`, `restart`, `rebuild` and `down` first save the compose stack's console log to
+and an `up` that picks up a new image or setting. A recreated container starts with an empty console log.
+`restart`, `rebuild` and `down` first save the compose stack's console log to
 `Logs/<stack>/<stack>-before-<action>-<time>.log` (newest 20 kept); an `up` does not. Save the log (step 3) before
 anything else that recreates a container.
 ```
@@ -86,13 +86,13 @@ client addresses.
 
 ## 4. Read the container log around the time
 
-`stack.ps1 <stack> logs` has no time filter. On the host, `docker logs` has one. Find the container's name first:
+Read ten minutes either side of the reported time (UTC):
 
 ```powershell
-stack.ps1 viking-annotation ps -Target web
+stack.ps1 viking-annotation logs -Target web -Since 2026-12-06T15:30:00Z -Until 2026-12-06T15:50:00Z -Tail 100000
 ```
 
-Then, on the host, read ten minutes either side of the reported time:
+The same on the host itself, after `stack.ps1 viking-annotation ps -Target web` gives the container's name:
 
 % check: skip runs on a server host
 ```bash
@@ -111,8 +111,7 @@ Lines worth acting on, beyond those in the daily check's table:
 | `viking-annotation` | `JWT authentication failed for gRPC request`, `JWT challenge on <path>. Authorization header present: False` | The client's token was rejected or missing: an expired sign-in, or a token from another Identity. |
 | `viking-certs` | `Restarting <container> to load the new certificate.` | Normal after a renewal. A failure reported within a minute of this line was the restart. |
 
-The proxy logs one `sni` line per connection on 443, with the name, the upstream and the status (Viking
-e2f431ca0; an older proxy logs only failures); see [Read the proxy's logs for one name](read-the-proxys-logs-for-one-name.md).
+The proxy logs one `sni` line per connection on 443, with the name, the upstream and the status; see [Read the proxy's logs for one name](read-the-proxys-logs-for-one-name.md).
 
 ## 5. Read the Identity files
 
@@ -160,6 +159,6 @@ that case. They take effect at the next planned restart ([Plan a maintenance win
 | What you see | Cause | Fix |
 |---|---|---|
 | `docker logs` prints nothing for the time | The container was recreated after it, or the line rotated out | Use the file you saved in step 3. Next time, save before restarting. |
-| Identity's `identity-webapi` and `identity-standalone` folders are empty | The WebApi writes no file; the token issuer writes to `identity-standalone` only from Viking `492fe434` (after the next Identity deploy) | Normal; use the console log. |
+| Identity's `identity-webapi` and `identity-standalone` folders are empty | The WebApi writes no file; an old issuer build writes inside the container instead of `identity-standalone` | Use the console log, or the issuer file in the container ([Find and read Identity's log files](find-and-read-identitys-log-files.md)). |
 | Times in two logs are an hour or more apart for one event | One time was read in local time | Convert both to UTC (step 1). |
 | The IIS log has no line for the minute | IIS writes its log in batches | Wait a minute and read it again. |

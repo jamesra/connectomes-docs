@@ -123,10 +123,9 @@ To start only the training container (no galleries, no image build), use `run-cu
 & D:\src\git\Sam2Trainer\docker\run-cursor-dev.ps1 -Modality TEM
 ```
 
-From Sam2Trainer c274bda it starts the same lasting `sam2-trainer-cursor-dev-1` (`docker compose up -d`, TensorBoard
+It starts the same lasting `sam2-trainer-cursor-dev-1` (`docker compose up -d`, TensorBoard
 on host port 8060), and leaves a running trainer of that modality alone. Open a shell with
-`docker exec -it sam2-trainer-cursor-dev-1 bash`. Before c274bda it started a throwaway `run --rm` container without
-port 8060; update your checkout.
+`docker exec -it sam2-trainer-cursor-dev-1 bash`.
 
 ## Switch the trainer between TEM and SEM
 
@@ -184,5 +183,5 @@ Stopping a gallery changes no training data, review list or annotation.
 | `set GALLERY_SESSION_SECRET ...`, `set VIKING_IDENTITY_URL ...` or `copy VIKING_GALLERY_TEM_CLIENT_SECRET from the Identity host secrets.env ...` when Compose starts | A required setting is missing from the shared `.env` or `host.env`. | Add it ([Accounts and tokens](accounts-and-tokens.md)); never commit it. |
 | A gallery name answers `502 Bad Gateway` | That gallery container is down or restarting. | **Check them**; start it. |
 | All gallery names fail; 8081 and 8082 answer | `gallery-router` is down, or it cannot load its certificate. | `docker logs --tail 50 gallery-router`; certificate errors: [Move a dev box service to viking-certs](move-a-dev-box-service-to-viking-certs.md), **Troubleshooting**. |
-| `http://127.0.0.1:8060` does not answer | The training container is stopped, or it was started by `run-cursor-dev.ps1` before Sam2Trainer c274bda. | Start it with `docker-build.ps1`, or `run-cursor-dev.ps1` from an updated checkout. |
+| `http://127.0.0.1:8060` does not answer | The training container is stopped, or an out-of-date `run-cursor-dev.ps1` started it without port 8060. | Start it with `docker-build.ps1`, or `run-cursor-dev.ps1` from an updated checkout. |
 | `gallery.<domain>` opens the wrong modality | The redirect follows the modality the trainer was last started with. | Use `tem.gallery.<domain>` or `sem.gallery.<domain>` directly. |

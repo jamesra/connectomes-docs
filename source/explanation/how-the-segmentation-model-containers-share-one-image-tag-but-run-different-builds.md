@@ -90,9 +90,8 @@ runs](../how-to/find-which-build-each-service-container-runs.md).
 Accuracy comes first, so when you compare models, judge a new one in the gallery, or report a segmentation bug,
 first check that the containers involved run the same build.
 
-The results store keys each finished outline on the model version and a results version, not on the image. From Sam2Trainer 8969fa0 the key is `RESULTS_VERSION`, which a server change that alters outlines bumps, so cached
-locations are segmented anew. Before it the key was the package version, fixed at 0.1.0, so a rebuild never
-invalidated cached outlines. Manual traces are never affected.
+The results store keys each finished outline on the model version and a results version, not on the image. The key is `RESULTS_VERSION`, which a server change that alters outlines bumps, so cached
+locations are segmented anew. Manual traces are never affected.
 
 ## Bringing them together
 

@@ -58,8 +58,8 @@ Two other annotation containers run on the dev box and are **not** RC1 or RC2. T
 (compose project `annotation-test-stack`, started by `Start-AnnotationTestStack.ps1`):
 
 - `annotation-test-stack-grpc-annotation-service-1` on `https://localhost:5019`, against `AnnotationTest` only.
-  Until 2026-12-07 the test stack ran as project `viking-annotation`; a dev box keeps the old name,
-  `viking-annotation-grpc-annotation-service-1`, until the script runs again and moves it.
+  If it is named `viking-annotation-grpc-annotation-service-1` instead, run `Start-AnnotationTestStack.ps1` once:
+  it moves it.
 - `viking-annotation-sql` on port 1433: a throwaway SQL Server with the test databases. It never holds RC1 or RC2.
   Tests and experiments go there, never to 5011 or 5013: [Run the servers locally](run-the-servers-locally.md).
 
@@ -89,9 +89,8 @@ Every step in this section only reads.
 
    `ready` means an HTTPS `GET /` answered with the service's own text within 2 s. `not answering` means the
    container runs but the service does not (still starting, or failing: read the log, step 3). `stopped` means the
-   container is not running. `-Status` lists every project named `viking-annotation-*`. Until the test stack moves to
-   `annotation-test-stack` (Viking b39912e1, on the next `Start-AnnotationTestStack.ps1` run) its old project
-   `viking-annotation` is listed too; that one is not a volume.
+   container is not running. `-Status` lists every project named `viking-annotation-*`. A project named just `viking-annotation` is the
+   test stack under its old name, not a volume; `Start-AnnotationTestStack.ps1` moves it.
 
 2. Ask one service yourself:
 
@@ -214,7 +213,7 @@ annotation database".
 | Message | Cause | Fix |
 |---|---|---|
 | `Refusing a Production deployment without -ConfirmProduction. Re-run with -Environment Production -ConfirmProduction.` | `-Environment Production` without the switch | Add `-ConfirmProduction` once you have the go-ahead. |
-| `Refusing: <env file> reaches production (<host>). Re-run with -ConfirmProduction if that is intended.` | The env file names a production SQL server or Identity issuer (Viking `dev` 7a4b2bd1 and later) | Add `-Environment Production -ConfirmProduction` once you have the go-ahead. |
+| `Refusing: <env file> reaches production (<host>). Re-run with -ConfirmProduction if that is intended.` | The env file names a production SQL server or Identity issuer | Add `-Environment Production -ConfirmProduction` once you have the go-ahead. |
 | `The env file still has placeholders for:` followed by key names, then `Fill in <file>, then re-run.` | A key still holds `REPLACE_WITH_...` | Fill in the named keys; the script never prints their values. |
 | `Compose is missing:` `Identity issuer: ...` or `Introspection client secret: ...` | Neither `host.env`, the process nor the env file sets the issuer or the secret | Set `VIKING_IDENTITY_URL` and `VIKING_ANNOTATION_CLIENT_SECRET` in the env file. |
 | `Port <n> is already in use on this host.` | `-Port` names a port another program listens on | Leave `-Port` out: a running project keeps its own port. |
