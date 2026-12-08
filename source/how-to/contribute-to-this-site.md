@@ -99,10 +99,12 @@ replacing a figure (always in a new release: overwriting an asset breaks older b
 [Add or replace a scripted figure on this site](add-or-replace-a-scripted-figure-on-this-site.md). In short:
 
 1. Write the script in `media/scripts/` and run it on data from an example volume.
-2. Upload the output to a dated release of connectomes-docs:
+2. Create a new dated release of connectomes-docs (a letter after the date if that name is taken; `gh release list`
+   shows the newest) and upload the output to it:
 
    ```bash
-   gh release upload media-<YYYY-MM-DD> <file> --repo jamesra/connectomes-docs
+   gh release create media-<YYYY-MM-DD><letter> --repo jamesra/connectomes-docs --title media-<YYYY-MM-DD><letter> --notes "<what the files are>"
+   gh release upload media-<YYYY-MM-DD><letter> <file> --repo jamesra/connectomes-docs
    ```
 
 3. Add the file to `media/manifest.json`: `script`, `inputs` (each `path` with its `sha256`), `output_sha256`,

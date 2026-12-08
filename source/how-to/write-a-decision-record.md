@@ -10,6 +10,9 @@ sources:
   - Viking-Net4.8:Documentation/source/conf.py
   - nornir:docs/conf.py
   - connectomes-docs:scripts/pull_reference.py
+  - Viking:Documentation/source/conf.py
+  - nornir:docs/development/publishing_documentation.rst
+  - "Checked 2026-12-07: Viking dev Documentation/source built clean with sphinx, myst-parser, sphinxcontrib-httpdomain and sphinx-argparse in a fresh Python 3.12 virtual environment"
 ---
 
 # Write a decision record
@@ -114,8 +117,17 @@ The commit that carries it out names the id too (`Flag sections registered throu
    ```
 
 6. Commit the record with the work it describes, or just before it, and name the decision in the commit message.
-7. Build the repository's documentation to check the page appears
-   ([Build and test the tools from source](build-and-test-from-source.md)).
+7. Build the repository's documentation to check the page appears. For Viking `dev`, from the folder that holds the
+   checkout, into a folder outside it:
+
+   ```powershell
+   python -m pip install sphinx myst-parser sphinxcontrib-httpdomain sphinx-argparse
+   python -m sphinx -b html Viking/Documentation/source viking-docs-html
+   ```
+
+   The new record is `viking-docs-html/decisions/NNNN-<short-slug>.html`. For Nornir, follow its
+   [publishing documentation](https://github.com/jamesra/nornir/blob/dev/docs/development/publishing_documentation.rst)
+   page (the packages must be installed first).
 
 ## Changing a decision
 

@@ -84,7 +84,9 @@ Installed Viking clients and outside tools cannot update the moment a server cha
    ```
 
    The annotation gallery keeps its own copy of the proto and stubs in `annotation-gallery/seg_proto`, with the
-   source commit in `PROTO_COMMIT`; update both.
+   source commit in `PROTO_COMMIT`; update both, as its
+   [README](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/annotation-gallery/seg_proto/README.md)
+   ("Regenerating") describes.
 
 5. Name the counterpart commits (repository and short SHA) in each commit message, so either side can be traced.
 

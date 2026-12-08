@@ -106,7 +106,8 @@ $env:SQL_SERVER_PASSWORD = (Select-String '^MSSQL_SA_PASSWORD=(.+)$' D:\Docker\B
 dotnet test Viking/Servers/Identity.Tests/Identity.Tests.csproj
 ```
 
-`SQL_SERVER_HOST`, `SQL_SERVER_PORT` and `SQL_SERVER_USER` default to `localhost`, `1433` and `sa`.
+`SQL_SERVER_HOST`, `SQL_SERVER_PORT` and `SQL_SERVER_USER` default to `localhost`, `1433` and `sa`. If you moved
+SQL Server with `ANNOTATION_SQL_HOST_PORT`, set `SQL_SERVER_PORT` to the same port.
 
 ## 4. Run the segmentation server
 

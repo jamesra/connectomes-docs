@@ -19,13 +19,15 @@ sources:
   - Sam2Trainer:.gitmodules
   - Sam2Trainer:README.md
   - Sam2Trainer:SegmentationServer/README.md
+  - Sam2Trainer:SegmentationServer/segmentation_server/pyproject.toml
+  - connectomes-deploy:README.md
 ---
 
 # Build and test the tools from source
 
 Clone each code repository on the branch you commit to, build it and run its tests.
 
-The code lives in four repositories, plus the shared `.proto` files. Work on the branch in the table: there are no
+The code lives in four repositories, plus the shared `.proto` files and the deployment tooling. Work on the branch in the table: there are no
 feature branches and no pull requests. Commit on that branch and push when the work is finished.
 
 | Repository | Branch | Holds | Language |
@@ -35,6 +37,7 @@ feature branches and no pull requests. Commit on that branch and push when the w
 | [viking_gRPC_protos](https://github.com/jamesra/viking_gRPC_protos) | `master` | Every `.proto` file; a submodule (`gRPC_Protos`) of both Viking checkouts and of Sam2Trainer | Protocol Buffers |
 | [nornir](https://github.com/jamesra/nornir) | `dev` (umbrella); each package submodule on the branch named in `.gitmodules` | Volume building, Pyre, the Docker stack tooling, training-set export | Python |
 | [Sam2SegmentationTrainer](https://github.com/jamesra/Sam2SegmentationTrainer) (Sam2Trainer) | `master` | SAM2 fine-tuning, the segmentation server, the annotation galleries | Python |
+| [connectomes-deploy](https://github.com/jamesra/connectomes-deploy) | `main` | `stack.ps1`, the host layout (`Initialize-DockerHost.ps1`), image pins; no application code | PowerShell |
 
 Which change goes where: server and container work in Viking `dev`; client fixes first in `Net4.8`, then the same
 edit in Viking `dev` `Clients/` where the code matches (see [Make a cross-repo change](make-a-cross-repo-change.md)).
@@ -168,9 +171,13 @@ The trainer and the segmentation server need an NVIDIA GPU for training and serv
    stubs no longer match the proto:
 
    ```bash
-   cd Sam2Trainer/SegmentationServer/segmentation_server
+   cd Sam2Trainer/SegmentationServer
+   pip install -e segmentation_grpc -e "segmentation_server[dev]"
+   cd segmentation_server
    python -m pytest
    ```
+
+   The install pulls SAM2 itself (the package `SAM-2`): the server imports it even though the tests replace it.
 
 ## Troubleshooting
 

@@ -10,23 +10,22 @@ For people who change Nornir, Viking or the servers, and for agents working in t
 
 1. [From tissue to circuit](../explanation/tissue-to-circuit.md): the scientific goal your changes serve.
 2. [Architecture: context and containers](../explanation/architecture/index.md): the systems and how they connect.
-3. [What lives where](../reference/what-lives-where.md): which docs belong on this site and which stay in each
-   repository.
-4. [Build and test the tools from source](../how-to/build-and-test-from-source.md): clone each repository on its
+3. [Build and test the tools from source](../how-to/build-and-test-from-source.md): clone each repository on its
    branch, build and test.
-5. [Run the servers locally](../how-to/run-the-servers-locally.md): a local stack to test against.
-6. [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md): protos, database schema, OData,
+4. [Your first change to Viking](../tutorials/your-first-change-to-viking.md): clone, change, test and revert
+   one help line.
+5. [Your first change to Nornir](../tutorials/your-first-change-to-nornir.md): a pipeline help change, its tests
+   in the programmer shell, reverted.
+6. [Run the servers locally](../how-to/run-the-servers-locally.md): a local stack to test against.
+7. [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md): protos, database schema, OData,
    client mirror.
-7. [From a commit to a running service](../explanation/from-a-commit-to-a-running-service.md): what carries each kind
+8. [From a commit to a running service](../explanation/from-a-commit-to-a-running-service.md): what carries each kind
    of change to users, and what CI does.
-8. [Add or change a page on this site](../how-to/contribute-to-this-site.md): document what you changed.
 9. [Write a decision record](../how-to/write-a-decision-record.md): record why a choice was made, in the repository it
    is about.
-
-Then try [Your first change to Viking](../tutorials/your-first-change-to-viking.md): clone, change, test and revert
-one help line.
-Then try [Your first change to Nornir](../tutorials/your-first-change-to-nornir.md): a pipeline help change, its tests
-in the programmer shell, reverted.
+10. [What lives where](../reference/what-lives-where.md): which docs belong on this site and which stay in each
+   repository.
+11. [Add or change a page on this site](../how-to/contribute-to-this-site.md): document what you changed.
 
 ## Understand the systems
 
