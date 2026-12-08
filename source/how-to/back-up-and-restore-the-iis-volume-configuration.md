@@ -14,7 +14,7 @@ sources:
 
 # Back up and restore the IIS host's per-volume configuration
 
-Save each volume's IIS settings (application pools, applications, connection strings and scale settings) so a lost
+Save each volume's {term}`IIS` settings (application pools, applications, connection strings and scale settings) so a lost
 or broken volume can be served again exactly as before.
 
 The IIS deploy copies binaries and never writes these settings

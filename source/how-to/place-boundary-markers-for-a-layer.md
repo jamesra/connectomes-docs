@@ -24,7 +24,7 @@ marked, over the same ground, and every marker counts: a gap makes the surface a
 spot bends it.
 
 You need an account with annotation rights on the volume ([Accounts and tokens](accounts-and-tokens.md)). The
-examples below are RC1's inner plexiform layer (IPL) and its two border types; your volume may have other layers and
+examples below are {term}`RC1`'s inner plexiform layer (IPL) and its two border types; your volume may have other layers and
 other types.
 
 ## Before you start

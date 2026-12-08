@@ -37,7 +37,7 @@ wrong geometry.
 | IIS host (Windows) | Not checked for this page. | None. |
 
 A container has no clock of its own. It can only show the time in another zone: every service container on the dev
-box runs in UTC except the legacy reverse proxy, which sets `TZ: America/Los_Angeles`.
+box runs in UTC except the legacy {term}`reverse proxy`, which sets `TZ: America/Los_Angeles`.
 
 Checked on the dev box on 2026-12-07: Windows was about half a second from `time.windows.com`; the Docker Desktop
 VM and the Ubuntu distribution were within a second of Windows; Ubuntu's `timedatectl` reported

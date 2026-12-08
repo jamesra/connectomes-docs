@@ -37,7 +37,7 @@ applied, and no container was recreated.
   compressed older ones, 20 MB each before compression, so at most about 100 MB of text per container.
 - **The driver is fixed when a container is created.** Containers created before mid-October 2026 kept the old
   default, `json-file` with no limit, and keep it until they are recreated.
-- **One compose file sets its own:** the legacy reverse proxy, `json-file` with 50 MB × 5.
+- **One compose file sets its own:** the legacy {term}`reverse proxy`, `json-file` with 50 MB × 5.
 
 For the busiest service, Identity, 100 MB held three days of console output on 2026-12-07. Identity also writes its
 own daily files in its log folder, so its history does not depend on the console log alone.

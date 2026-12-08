@@ -51,7 +51,7 @@ Checking registrations in Pyre or developing Nornir instead:
 - [Verify the raw capture against the imported tiles before archiving it](../how-to/verify-the-raw-capture-against-the-imported-tiles-before-archiving-it.md):
   tile counts per section, then an md5-checked archive copy.
 - [Build light-microscopy (CMP) channels and register them into a TEM volume](../how-to/build-cmp-channels-and-register-them-into-a-tem-volume.md):
-  import, mosaic, hand registration in Pyre, volume transforms, overlay in Viking.
+  import, mosaic, hand {term}`registration` in Pyre, volume transforms, overlay in Viking.
 
 ## A new microscope or build host
 

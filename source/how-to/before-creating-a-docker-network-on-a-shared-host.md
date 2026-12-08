@@ -29,7 +29,7 @@ That does not cover the dev box, a host whose `daemon.json` already set pools, o
 range, so give every network its own subnet anyway.
 
 This is for **bridge** networks: a compose project's `default` network, a named network in a compose file, and
-networks made with `docker network create`. A macvlan network is different: it takes the VLAN's real subnet from the
+networks made with `docker network create`. A macvlan network is different: it takes the {term}`VLAN`'s real subnet from the
 network team ([Give the proxy and Identity their own address on the public VLAN](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md)).
 
 ```{important}

@@ -175,7 +175,7 @@ layout moves the tissue under the annotations.
 
 ## Worked example: a column placed by its stage position
 
-Section 2 of the SmallMouse MRC test capture (16 tiles of 4080 x 4080 after `-CropTo 4080`, a 4 x 4 grid) was
+Section 2 of the SmallMouse {term}`MRC` test capture (16 tiles of 4080 x 4080 after `-CropTo 4080`, a 4 x 4 grid) was
 imported with `ImportMRC` and built with `TEMBuild`. The log and the transform flagged it:
 
 ```text

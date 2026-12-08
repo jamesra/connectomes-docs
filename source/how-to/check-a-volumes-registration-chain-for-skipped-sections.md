@@ -28,7 +28,7 @@ and [Edit a StosMap](edit-a-stosmap.md); for a chain that splits in two, see
 
 ## Before you start
 
-- Python 3. The script uses only its standard library; it needs no Nornir, no account and no build host.
+- Python 3. The script uses only its standard library; it needs no Nornir, no account and no {term}`build host`.
 - The block's `VolumeData.xml`:
   - **A published volume:** the address Viking shows under **Selected URL:** when you open the volume, then
     `/TEM/VolumeData.xml`. For RC1:

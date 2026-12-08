@@ -74,7 +74,7 @@ explicitly), or rename the sites.
    ```
 
    `dns-cloudflare` is the DNS-01 mode the old renewers use: no port has to be open, which suits the dev box,
-   whose ports 80 and 443 belong to its reverse proxy. Viking's TLS page lists it with the other modes, and the
+   whose ports 80 and 443 belong to its {term}`reverse proxy`. Viking's TLS page lists it with the other modes, and the
    `Unsupported TLS_MODE` message names all four. Leave `TLS_KEY_GID` unset on Docker
    Desktop: the files are then readable by every container user (Identity runs as uid 1654).
 

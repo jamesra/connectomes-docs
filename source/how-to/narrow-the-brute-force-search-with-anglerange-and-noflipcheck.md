@@ -14,7 +14,7 @@ sources:
 
 # Narrow the brute-force search with -AngleRange and -NoFlipCheck
 
-Make brute-force registration faster by not searching rotations or flips that cannot occur, and know when that
+Make {term}`brute-force <brute-force registration>` registration faster by not searching rotations or flips that cannot occur, and know when that
 gives a wrong pair instead.
 
 Brute-force registration (`AlignSections`, step 2 of `TEMAlign`) finds the rough rotation, shift and scale between

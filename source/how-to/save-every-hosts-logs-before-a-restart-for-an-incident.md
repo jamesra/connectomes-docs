@@ -174,7 +174,7 @@ Then copy the files that are not in a container's console:
 - **`before-` files** from earlier restarts of a dev box stack: `Get-ChildItem D:\Docker\Logs -Recurse -Filter '*-before-*.log' | Where-Object LastWriteTime -gt (Get-Date).AddDays(-1)`, then copy those.
 - **The training run's own log**, if a run was affected: [Watch a training run's health](watch-a-training-runs-health.md)
   says where it is.
-- The dev box's older reverse proxy logs in **Pacific** time, not UTC; note that next to its file.
+- The dev box's older {term}`reverse proxy` logs in **Pacific** time, not UTC; note that next to its file.
 
 (save-incident-logs-iis)=
 

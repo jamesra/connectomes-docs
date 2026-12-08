@@ -22,7 +22,7 @@ and find the ones that do not come back by themselves.
 
 The dev box runs the working Identity (sign-in for everyone), the gRPC annotation services for RC1 and RC2, the
 test stack, segmentation models, a section-correction
-service, the TEM and SEM mask galleries, the SAM2 training container and the Nornir dashboard, all in Docker Desktop.
+service, the TEM and SEM mask galleries, the SAM2 training container and the Nornir {term}`dashboard`, all in Docker Desktop.
 They are legacy deploys, not `stack.ps1` stacks; the Linux hosts have their own page:
 [Recover a host after a reboot or power cut](recover-a-host-after-a-reboot.md).
 

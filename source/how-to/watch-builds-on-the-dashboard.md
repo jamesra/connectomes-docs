@@ -12,7 +12,7 @@ sources:
 
 # Watch builds on the dashboard
 
-Start the build dashboard next to `nornir-build`, open it from your desk, and find a run's progress and logs.
+Start the {term}`build dashboard <dashboard>` next to `nornir-build`, open it from your desk, and find a run's progress and logs.
 
 `nornir-dashboard` is a Mosquitto broker plus a web page. `nornir-build` on the same host publishes each run's
 progress, status and log lines to it; the dashboard keeps them in SQLite, so finished runs stay visible.

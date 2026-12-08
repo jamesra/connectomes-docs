@@ -21,7 +21,7 @@ and see which of its numbers will move and by how much, before anyone runs **Upd
 are RC1's rod bipolar → AI amacrine → rod bipolar loops and three cells' cable lengths. No account and no Viking.
 
 Why: Viking keeps each location in its section's {term}`mosaic space` and a copy in {term}`volume space`, written
-through the volume's registration when the location was saved. When the volume is registered again, the copies stay
+through the volume's {term}`registration` when the location was saved. When the volume is registered again, the copies stay
 where the old registration put them until a reviewer refreshes them ([Update volume positions](update-volume-positions.md)).
 OData, the exports and every analysis script read the copies. The preview tells you, before the refresh, whether
 your result depends on it: whether to wait for the refresh, or to publish now with the size of the change stated.

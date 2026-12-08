@@ -16,7 +16,7 @@ sources:
 
 # Deploy the IIS services and roll back
 
-Copy a new build of OData, Export or the WCF annotation server to the IIS host, with a backup first, check it, and
+Copy a new build of OData, Export or the {term}`WCF` annotation server to the IIS host, with a backup first, check it, and
 put the backup back if it breaks.
 
 The WCF annotation server is where Viking saves every traced location, link and structure; OData and Export are how

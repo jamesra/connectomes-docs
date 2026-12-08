@@ -17,7 +17,7 @@ sources:
 
 # Who calls a volume's OData
 
-How to read the IIS logs to find which scripts, people and agents query a volume's OData service, and how much: the
+How to read the {term}`IIS` logs to find which scripts, people and agents query a volume's OData service, and how much: the
 log fields, what each caller looks like in them, and a read-only PowerShell summary.
 
 Use it before changing or retiring an OData address, when OData is slow, or to find whose script fails with a 500.

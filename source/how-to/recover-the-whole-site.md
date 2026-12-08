@@ -32,7 +32,7 @@ For one volume's bad edit, use [Restore one volume's annotation database](restor
 ## What matters most
 
 The annotation databases are the only part no rebuild can recreate: every cell, synapse and gap junction annotators
-traced. Everything else comes back from git, the container registry, the NAS or a fresh certificate, some of it with
+traced. Everything else comes back from git, the container registry, the {term}`NAS` or a fresh certificate, some of it with
 work. So the order is: get the annotations safe and served first, then sign-in, then the helper services.
 
 ## Who does what

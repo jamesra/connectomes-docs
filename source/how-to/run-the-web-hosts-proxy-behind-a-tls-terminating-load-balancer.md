@@ -16,7 +16,7 @@ sources:
 # Run the web host's proxy behind a TLS-terminating load balancer
 
 Set `viking-proxy` up for a load balancer that decrypts HTTPS itself and forwards plain HTTP to port 80, and give
-the balancer health checks that pass.
+the balancer {term}`health checks <health check>` that pass.
 
 ```{note}
 Rehearsed on 2026-12-07 in throwaway containers (see `sources:`); the table of answers below comes from that

@@ -17,7 +17,7 @@ sources:
 Find why a reviewer can't sign in to a mask gallery, or gets `not found` or `review required`, from the logs of
 `gallery-router` and the two galleries on the dev box.
 
-A request to `tem.gallery.<domain>` or `sem.gallery.<domain>` passes the reverse proxy, then `gallery-router` (it
+A request to `tem.gallery.<domain>` or `sem.gallery.<domain>` passes the {term}`reverse proxy`, then `gallery-router` (it
 holds the certificate), then the gallery of that modality. Sign-in goes to the Identity server and back. Each hop has
 its own log, and none of them alone tells the whole story. What runs where:
 [Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md). What

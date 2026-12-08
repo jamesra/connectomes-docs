@@ -52,7 +52,7 @@ How Nornir names and tags its images: [Nornir Docker images](https://nornir.gith
 .\nornir-docker\docker-push.ps1 -Images prod,cupy,dashboard,gallery,segmentation -List
 ```
 
-These are Nornir `prod` and `cupy`, the build dashboard, the annotation gallery and the segmentation server. Each
+These are Nornir `prod` and `cupy`, the {term}`build dashboard <dashboard>`, the annotation gallery and the segmentation server. Each
 row shows the floating tag and the versioned tag:
 
 | State | Meaning |

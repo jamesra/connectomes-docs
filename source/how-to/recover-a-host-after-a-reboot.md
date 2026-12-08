@@ -18,7 +18,7 @@ sources:
 
 # Recover a host after a reboot or power cut
 
-Bring a server host back to normal after it restarted: check the NAS shares and SQL Server, start what does not
+Bring a server host back to normal after it restarted: check the {term}`NAS` shares and SQL Server, start what does not
 start by itself, and check that every stack came back.
 
 Commands run on the [dev box](../reference/host-layout.md#dev-box) in PowerShell 7 unless a step says "on the host". Each option is in

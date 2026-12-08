@@ -74,9 +74,19 @@ knife mark
 
   Also called: score; knife score.
 
+MRC
+  A file format for a stack of images, written by SerialEM and IMOD, with a header that holds the pixel size and, in an
+  extended header, the stage position of each tile. Nornir imports one `.mrc` stack per section with `ImportMRC`. See
+  [Import from DM4, MRC or a plain image folder](../how-to/import-from-dm4-mrc-or-a-plain-image-folder.md).
+
 oblique cut
   A membrane that runs at a slant through the section's thickness, so it shows as a grey smudge without a sharp edge
   instead of a thin dark line.
+
+RC1
+  The Marc lab's rabbit-retina volume, the example volume on this site: serial-section TEM at 70 nm per section and
+  2.18 nm per pixel, with {term}`CMP` sections. Its published papers are listed in
+  [Example volumes](example-volumes.md).
 
 recapture
   Imaging a section again, for example after a focus failure. The new capture folder takes the section number with a
@@ -146,6 +156,12 @@ blob filter
   Also called: texture or variance map. Not the same as blob detection (Laplacian of Gaussian) in general image
   analysis.
 
+brute-force registration
+  The first, coarse step of registering a section to its neighbour: Nornir tries every rotation and shift of one
+  image against the other and keeps the best match, so it needs no starting guess. `AlignSections` does it, on the GPU
+  when one is available. See [Alignment theory](../explanation/alignment-theory.md) and
+  [Run brute-force registration on GPU workers](../how-to/run-brute-force-registration-on-gpu-workers.md).
+
 build appliance
   `nornir-build`, the container on a {term}`compute host` that runs Nornir: it reads captures and volumes on the NAS
   and runs the {term}`TEM scripts <TEMAlign>`. See [Run the build appliance](../how-to/run-the-build-appliance.md).
@@ -186,6 +202,11 @@ damaged section
   and [Handle damaged and missing sections](../how-to/handle-damaged-and-missing-sections.md).
 
   Also called: bad section.
+
+dashboard
+  The Nornir build dashboard: a web page, run beside `nornir-build` with a message broker, that shows each run's
+  progress, status and log lines, and keeps finished runs in a database. See
+  [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md).
 
 DefaultStosGroup
   An attribute of the `<Volume>` element in the {term}`VikingXML` that names the {term}`StosGroup` Viking opens with.
@@ -312,6 +333,12 @@ pyramid level
   `004`, ...). Viewers load the level that matches the screen zoom; registration usually measures a downsampled level.
 
   Also called: zoom level (CATMAID); mag (webKnossos); scale (Neuroglancer); mip level (VAST); mipmap level.
+
+registration
+  Finding the {term}`transform` that places one image on another so that the same structure lies on the same pixels:
+  tiles into a {term}`mosaic`, each section onto its neighbour, then every section into the volume. Accurate
+  registration is what lets a cell's trace continue from one section to the next. See
+  [Alignment theory](../explanation/alignment-theory.md).
 
 slice-to-slice transform
 .stos
@@ -856,6 +883,11 @@ application pool identity
   domain account, because SQL Server signs in the pool by that account; IIS keeps its own copy of the password. See
   [Change an IIS pool account's password](../how-to/change-an-iis-pool-accounts-password.md).
 
+build host
+  A machine that runs `nornir-build` and holds the working folders of a build, with the volume itself often on the
+  {term}`NAS`. How much memory and how many workers it can use:
+  [Size a build host's memory and concurrency](../how-to/size-a-build-hosts-memory-and-concurrency.md).
+
 CDC
 change data capture
   A SQL Server feature that copies every change to the tracked tables into capture tables, read from the
@@ -949,6 +981,16 @@ grants database
   back up both from the same time. See
   [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md).
 
+gRPC
+  The remote-procedure protocol the current Viking annotation servers and clients use. The older
+  {term}`WCF` annotation server is the Net4.8 equivalent. See
+  [Operate the dev box's gRPC annotation services](../how-to/operate-the-dev-boxs-grpc-annotation-services.md).
+
+health check
+  A command Docker runs inside a container on a timer; its result shows as `(healthy)` or `(unhealthy)` and changes
+  nothing by itself. It says only that the probe passed from inside the container. See
+  [What a Docker health check tells you](../explanation/what-a-docker-health-check-tells-you.md).
+
 host secrets file
   `Run/_host/secrets/secrets.env` under the {term}`layout root`: the secrets every {term}`stack` on that host reads,
   such as each {term}`shared client secret`. It is read after `host.env` and before each stack's {term}`run env`, so
@@ -958,6 +1000,11 @@ Identity server
   The login server for Viking and the services. It checks your account, issues the sign-in token the annotation
   and other servers accept, and holds the list of who may open each volume. See
   [Update the Identity server safely](../how-to/update-the-identity-server-safely.md).
+
+IIS
+  Internet Information Services, the web server built into Windows. It runs the OData, Export and WCF annotation
+  services for every volume. See {term}`IIS services` and
+  [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md).
 
 IIS services
   The services that still run on Windows IIS rather than Docker: OData, Export and the WCF annotation server. All
@@ -1021,6 +1068,10 @@ mirror
   volume's mirrors (**Image Set and Mirrors**) and sends clients to the enabled one with the lowest Priority. See
   [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md).
 
+NAS
+  Network-attached storage: the lab's file server, which holds volumes and training sets and is mounted over SMB on
+  build hosts and in WSL. See [Mount the NAS in WSL for the training mirror](../how-to/mount-the-nas-in-wsl-for-the-training-mirror.md).
+
 Net4.8
 dev
   The two branches of the Viking repository. `Net4.8` holds the Viking client people install (WCF), VikingAU and the
@@ -1043,6 +1094,11 @@ restart policy
   `on-failure`, `unless-stopped` or `always`. A container with `unless-stopped` or `always` comes back after every
   reboot, even one no {term}`stack` manages. See
   [Find containers a host runs outside its stacks](../how-to/find-containers-a-host-runs-outside-its-stacks.md).
+
+reverse proxy
+  A server that takes every incoming connection and passes it to the service behind it chosen by the name asked for.
+  Viking's is `viking-proxy`, the one public entry on port 443. See
+  [Route a name through the web host's proxy](../how-to/route-a-name-through-the-web-hosts-proxy.md).
 
 run env
   A stack's own settings file, `Run/<stack>/<stack>.run.env` under the {term}`layout root`. It is read after the
@@ -1124,9 +1180,27 @@ VikingAU
   [VikingAU commands and options](vikingau-commands-and-options.md). Why the stored positions need refreshing:
   [Annotation data model](../explanation/annotation-data-model.md).
 
+VLAN
+  A virtual LAN: a separate network segment on shared switches. The proxy and Identity can take their own address on a
+  public VLAN with {term}`macvlan`. See
+  [Give the proxy and Identity their own address on the public VLAN](../how-to/give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md).
+
+WCF
+  Windows Communication Foundation, the .NET Framework protocol used by the installed Viking client and the WCF
+  annotation server, both in the Net4.8 branch. See {term}`Net4.8` and
+  [Run the WCF annotation server locally](../how-to/run-the-wcf-annotation-server-locally.md).
+
+WebApi
+  Identity's Permissions API, served on its own port beside the sign-in (issuer) and management site, and reached
+  through the proxy at `/webapi/`. See [How Viking sign-in tokens are checked](../explanation/how-viking-sign-in-tokens-are-checked.md).
+
 web host
   The Linux server that runs `viking-proxy`, the one public entry on port 443, and the Viking services behind it,
   such as Identity. See [Ports and remote access](ports-and-remote-access.md).
+
+WSL
+  Windows Subsystem for Linux: the Linux environment inside Windows that the dev box uses for Docker Desktop and
+  the training-set mirror scripts. See [Check and compact the WSL virtual disk](../how-to/check-and-compact-the-wsl-virtual-disk.md).
 ```
 
 ## The retina

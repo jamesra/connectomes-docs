@@ -17,7 +17,7 @@ sources:
 
 # Read the IIS W3C log for one OData or Export request
 
-Find the one line in the IIS host's request log that belongs to a scientist's failed or slow OData query or Export
+Find the one line in the {term}`IIS` host's request log that belongs to a scientist's failed or slow OData query or Export
 download, and read its status, sub-status, Windows status and time taken.
 
 An analysis that reads a volume's cells and synapses through OData or Export is only as complete as the answers it

@@ -72,7 +72,7 @@ The log also holds a progress bar, so a line can be long; the `-Tail` lines show
 
 ## 3. Look at the dashboard
 
-When the dev box's build dashboard is running, every run is one row named after the run, with the pipeline
+When the dev box's {term}`build dashboard <dashboard>` is running, every run is one row named after the run, with the pipeline
 `sam2-em-train`: an epochs bar, a steps bar with loss and learning rate, and the log lines above. Open the
 dashboard's page on the dev box (`docker ps` shows its port). Reading a row and the stale marker:
 [Watch builds on the dashboard](watch-builds-on-the-dashboard.md), step 3.

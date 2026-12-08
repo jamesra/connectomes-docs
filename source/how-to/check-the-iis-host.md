@@ -16,7 +16,7 @@ sources:
 
 # Check the IIS host's health
 
-A read-only check of the Windows IIS host that serves each volume's annotation server, OData and Export: are the
+A read-only check of the Windows {term}`IIS` host that serves each volume's annotation server, OData and Export: are the
 application pools running, how many requests failed with a 500, what the event log says, and how full the disk is.
 It ends with what can be deleted when the disk fills.
 

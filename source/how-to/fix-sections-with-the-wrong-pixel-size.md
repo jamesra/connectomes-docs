@@ -13,7 +13,7 @@ sources:
 
 # Fix sections with the wrong pixel size with -PixelSpacingOverrides
 
-When the capture recorded the wrong pixel size for some sections, give Nornir's brute-force registration the right
+When the capture recorded the wrong pixel size for some sections, give Nornir's {term}`brute-force <brute-force registration>` registration the right
 size in a small file, and register those sections' pairs again.
 
 Brute-force registration (`AlignSections`, step 2 of {term}`TEMAlign`) first resizes one section's image by the ratio of

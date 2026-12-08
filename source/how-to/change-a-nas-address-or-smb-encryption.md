@@ -13,7 +13,7 @@ sources:
 
 # Change a NAS address or SMB encryption on a build host
 
-When the lab storage gets a new address, or SMB encryption is turned on or off, change the build host's share list to
+When the lab storage gets a new address, or SMB encryption is turned on or off, change the {term}`build host`'s share list to
 match and prove that large files read correctly again.
 
 Nornir reads every section's tiles from the NAS and writes the mosaics and registrations back to it. A share that is

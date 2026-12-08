@@ -21,7 +21,7 @@ sources:
 
 # Fix a broken /storage4 mount in the training container
 
-Find out whether the NAS share at `/storage4` in the SAM2 training container still works, and repair it before the
+Find out whether the {term}`NAS` share at `/storage4` in the SAM2 training container still works, and repair it before the
 run's next save fails.
 
 The training container mounts the lab NAS at `/storage4` once, when it starts. Everything a run must keep goes there:
@@ -34,7 +34,7 @@ broken after the last retry, the run ends with the previous good file kept, and 
 again after the resume.
 
 The container is described in [Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md).
-The separate, read-only `/mnt/y` mount in WSL is on [Mount the NAS in WSL for the training mirror](mount-the-nas-in-wsl-for-the-training-mirror.md).
+The separate, read-only `/mnt/y` mount in {term}`WSL` is on [Mount the NAS in WSL for the training mirror](mount-the-nas-in-wsl-for-the-training-mirror.md).
 
 ```{warning}
 **Untested.** Only read-only checks were run for this page (on the dev box, 2026-12-06): the container's

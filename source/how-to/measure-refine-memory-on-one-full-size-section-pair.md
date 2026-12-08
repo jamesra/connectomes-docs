@@ -14,7 +14,7 @@ sources:
 # Measure refine memory on one full-size section pair
 
 Measure how much memory the two refine steps of {term}`TEMAlign` take on one pair of your own full-size sections, and work
-out from it whether a build host has the memory for your volume.
+out from it whether a {term}`build host` has the memory for your volume.
 
 Refine (`RefineSectionAlignment`) warps one section onto its neighbour in many small cells to follow the tissue's
 local stretch and fold. It holds the whole pair, warped, in memory at the refine level (downsample 32, then 16), so

@@ -70,7 +70,7 @@ script:
 3. Starts `viking-annotation-sql` and waits until it is healthy.
 4. Drops `AnnotationTest`, builds it with the deploy script `CreateUpdateDatabase.sql`, checks it reached the last
    `DBVersion`, and inserts the seed rows (StructureType 1, Structure 1, Location 1).
-5. Starts the gRPC server from image `viking-annotation:test-stack`, never `:latest`, which real volumes run.
+5. Starts the {term}`gRPC` server from image `viking-annotation:test-stack`, never `:latest`, which real volumes run.
 6. Copies both self-signed certificates to `%TEMP%\annotation-test-stack-stack.pem` and
    `%TEMP%\viking-identity-test-stack.pem`.
 

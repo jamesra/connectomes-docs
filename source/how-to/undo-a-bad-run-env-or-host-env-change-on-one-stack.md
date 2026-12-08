@@ -16,7 +16,7 @@ Put a stack's settings back after an edit broke it: find what changed, put the o
 
 Use it after an edit to `Run/<stack>/<stack>.run.env`, `Run/<stack>/secrets/secrets.env`, `Run/_host/host.env` or
 `Run/_host/secrets/secrets.env` left a stack failing, refusing to start, or acting differently. For a bad image, see
-[Roll back an image](roll-back-an-image.md); for a bad overlay on the VLAN, that page's
+[Roll back an image](roll-back-an-image.md); for a bad overlay on the {term}`VLAN`, that page's
 [Roll back](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md#vlan-roll-back). How the files are
 combined: [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
 
@@ -117,7 +117,7 @@ connections: Viking users of that service see a short error and retry
 ## 5. Check
 
 1. Run `up` again. Every container line now says `Running`, none `Recreate`: the containers match the files.
-2. The health check and the container list:
+2. The {term}`health check` and the container list:
 
    ```powershell
    stack.ps1 <stack> status -Target <target>

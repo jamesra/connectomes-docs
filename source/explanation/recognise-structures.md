@@ -10,7 +10,7 @@ sources:
 
 # Recognise structures in the tissue
 
-What each common {term}`structure type` in RC1 looks like in the electron micrograph, and what an annotator marks
+What each common {term}`structure type` in {term}`RC1` looks like in the electron micrograph, and what an annotator marks
 in Viking. The type names are RC1's; another volume may name or split these structures differently
 ([Structure types belong to the volume](annotation-conventions.md#structure-types-belong-to-the-volume)). Each
 example shows the same view twice: **Tissue**, with every overlay off, and **Annotated**, as Viking

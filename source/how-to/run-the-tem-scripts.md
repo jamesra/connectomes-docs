@@ -156,7 +156,7 @@ To keep the caches elsewhere, see [Keep import caches off an archived capture](k
 
 ## Adapt a script to your capture platform
 
-The scripts are a guide, written for one platform: SerialEM `.idoc` and MRC captures, whose import puts every
+The scripts are a guide, written for one platform: SerialEM `.idoc` and {term}`MRC` captures, whose import puts every
 section in channel `TEM`. Another microscope, camera or file format needs its own copy with its own settings. Edit
 a copy, never the scripts in the appliance: those come from the image and are replaced when it is updated.
 

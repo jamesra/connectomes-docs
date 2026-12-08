@@ -55,7 +55,7 @@ A structure type is a row in the volume's `StructureType` table. No code changes
 The code treats only one type specially: type 1 is Cell (for example in
 `Clients/Viking/WebAnnotation/ViewModel/Structure.cs`). The segmentation training export takes structures whose
 parent is a Cell or a child type of Cell (`segmentationtraining/records.py`), so a new type under Cell reaches the
-training data without code changes. Programs can also create types through the gRPC
+training data without code changes. Programs can also create types through the {term}`gRPC`
 `AnnotateStructureTypes.CreateStructureType` call.
 
 ## Add a field

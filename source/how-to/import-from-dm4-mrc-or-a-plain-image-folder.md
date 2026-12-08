@@ -57,7 +57,7 @@ Each importer reads the section number from the file name. Rename before importi
 | `ImportDM4` | One `.dm4` file per tile, anywhere below `$CAPTURE` | `<name>_<tile>_<anything>_<section>.dm4` | `Glumi1_3VBSED_stack_03_slice_0476.dm4` is tile 3 of section 476 |
 | `ImportImages` | One image per section and {term}`channel`, in a subfolder of `$CAPTURE` | `<section>_<channel>[_<filter>[_<downsample>]].png` | `0001_LM.png` is section 1, channel `LM` |
 
-- **MRC:** when two files name the same section, the higher version letter is imported, then the later file; the
+- **{term}`MRC`:** when two files name the same section, the higher version letter is imported, then the later file; the
   log says `Section <n>: importing <file>, skipping <file> (higher version wins, then later creation date)`. A folder
   whose name has a space is renamed on the share (the space removed) before import.
 - **DM4:** the tile number sets the tile's place in the montage grid, row by row. A copied file such as

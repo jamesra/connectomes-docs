@@ -119,7 +119,7 @@ lists which clients get which):
   `active: true` or `active: false`, and logs it.
 
 JWT failures, in the gRPC annotation service log (`JWT authentication failed for gRPC request` and an exception), or
-the WebApi console (`[API]`):
+the {term}`WebApi` console (`[API]`):
 
 | Line | Cause | Fix |
 |---|---|---|

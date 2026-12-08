@@ -23,7 +23,7 @@ You need both to re-publish the file with the same
 arguments ([Re-publish one StosGroup after hand edits](re-publish-one-stosgroup-after-hand-edits.md)), to know which
 registration annotators traced on, and to tell whether a later edit to the map or the group has reached them. A
 published file that lists other pairs than the map, or other `.stos` files than the group, shows annotators a
-registration that is no longer the one on the build host.
+registration that is no longer the one on the {term}`build host`.
 
 How `CreateVikingXML` uses the map and the group is on
 [How StosMaps pick the pairs each VikingXML lists](../explanation/how-stosmaps-pick-the-pairs-each-vikingxml-lists.md).

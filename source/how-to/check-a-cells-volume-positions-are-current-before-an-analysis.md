@@ -14,7 +14,7 @@ sources:
 # Check a cell's volume positions are current before an analysis
 
 A read-only check, per cell, that the volume positions an analysis will read were written through the volume's
-current registration, and what to ask a reviewer when they were not.
+current {term}`registration`, and what to ask a reviewer when they were not.
 
 Why it matters: Viking stores each location in its section's {term}`mosaic space` and keeps a copy in
 {term}`volume space` ({ref}`mosaic-space-and-volume-space`). Viking draws from the mosaic copy, so the cell always

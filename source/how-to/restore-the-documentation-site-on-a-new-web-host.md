@@ -100,7 +100,7 @@ On the web host, as the deploy user (the user that owns `/srv/docker`):
 
    The log ends with `published <site commit> from https://github.com/jamesra/connectomes-docs.git site`, and
    `current` points at `releases/<site commit>`.
-7. Check that `viking-docs` serves the site. The status shows `(healthy)` once its health check has passed (up to
+7. Check that `viking-docs` serves the site. The status shows `(healthy)` once its {term}`health check` has passed (up to
    30 s):
 
    ```bash

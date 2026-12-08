@@ -30,7 +30,7 @@ Three services still run on Windows IIS rather than in Docker:
 | Export (graphs, morphology, Motif) | Viking `dev`, `Servers/DataExport` | .NET 9 under IIS |
 | WCF annotation server (what the Viking client saves to) | Viking `Net4.8`, `Servers/AnnotationService` | .NET Framework 4.8, WCF |
 
-The WCF annotation server lives only in the `Net4.8` branch, usually in a second checkout beside `dev`; `dev`
+The {term}`WCF` annotation server lives only in the `Net4.8` branch, usually in a second checkout beside `dev`; `dev`
 keeps no WCF code.
 
 ## One copy of the binaries serves every volume

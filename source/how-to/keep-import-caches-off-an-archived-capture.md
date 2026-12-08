@@ -39,7 +39,7 @@ next import of the same capture can skip the measurement:
 | `Histogram.noise.json` | The camera noise of the section. | The step between stored grey levels (`-CrushK` noise sigmas). |
 | `Histogram.xml`, `Histogram.png`, `Histogram.cache.json` | The intensity histogram (`-NoCrush` imports only). | The contrast range of `Raw8` tiles. |
 
-The `Histogram.*` names above are those of an `.idoc` section. An MRC import keeps them for the folder that holds the
+The `Histogram.*` names above are those of an `.idoc` section. An {term}`MRC` import keeps them for the folder that holds the
 `.mrc` file (that folder, or its mirror under the cache folder of step 1), with the section number in the name: `Histogram-<n>.gains.json`, `Histogram-<n>.noise.json`,
 `Histogram-<n>.xml`, `Histogram-<n>.png` and `Histogram-<n>.cache.json` (for section 690, `Histogram-690.gains.json`).
 | `UndecodableTiles.json` | Tiles whose pixels did not decode. | Which tiles are left out. |

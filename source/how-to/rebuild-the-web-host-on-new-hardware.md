@@ -15,7 +15,7 @@ sources:
 # Rebuild the web host on new hardware
 
 Put a new machine in place of a lost web host: restore its settings, start the proxy, get the certificate back,
-then the placeholder Identity and the documentation site, in an order that keeps the load balancer's health checks
+then the placeholder Identity and the documentation site, in an order that keeps the load balancer's {term}`health checks <health check>`
 passing.
 
 Use it when one web host is gone for good (dead disk or board, a machine sent away). If it may come back after a
@@ -90,7 +90,7 @@ that route must lead to a live listener ([Route a name through the web host's pr
    from its step 2 for the documentation site.
 4. **Ask IT for the network**, as for any new host ([Add a new host to the deployment](add-a-new-host-to-the-deployment.md),
    "Before you start", item 3). Keep the old addresses if you can: the load balancer and public DNS then need no
-   change. When the proxy and Identity have their own addresses on the public VLAN, the VLAN must also be trunked to
+   change. When the proxy and Identity have their own addresses on the public {term}`VLAN`, the VLAN must also be trunked to
    the new machine's switch ports, with the same two MAC addresses allowed
    ([Give the proxy and Identity their own address on the public VLAN](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md),
    "Before you start").

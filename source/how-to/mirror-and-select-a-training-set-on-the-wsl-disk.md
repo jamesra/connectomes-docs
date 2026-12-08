@@ -16,7 +16,7 @@ sources:
 
 # Mirror and select a training set on the WSL disk
 
-Check there is room, copy a training set from the NAS to the [dev box](../reference/host-layout.md#dev-box)'s WSL disk, and point `current` at it
+Check there is room, copy a training set from the {term}`NAS` to the [dev box](../reference/host-layout.md#dev-box)'s {term}`WSL` disk, and point `current` at it
 without pulling the data out from under a run or a reviewer.
 
 The trainer and both mask galleries read training sets from a local copy on the WSL disk, because reading

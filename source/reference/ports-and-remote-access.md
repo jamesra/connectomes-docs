@@ -84,7 +84,7 @@ The rules to send to Pitt IT. "Campus/VPN" is the Pitt campus network and the Pi
 | compute host | 445/tcp outbound | To the NAS |
 | SQL Server | 1433/tcp | Web host and IIS host only |
 
-Never open these: the build dashboard and Mosquitto, TensorBoard (8060, no sign-in), debuggers (4024, 5678), the Docker daemon API (2375, 2376),
+Never open these: the {term}`build dashboard <dashboard>` and Mosquitto, TensorBoard (8060, no sign-in), debuggers (4024, 5678), the Docker daemon API (2375, 2376),
 WinRM (5985, 5986) and Remote Desktop (3389). Reach them through an SSH tunnel.
 
 ## Docker and ufw

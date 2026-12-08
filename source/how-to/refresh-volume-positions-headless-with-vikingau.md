@@ -41,7 +41,7 @@ Try them on one section first and run the frame check before the whole volume.
 - **The volume's VikingXML address**, the one Viking opens.
 - **Python 3.10 or later** for the frame check.
 - **The volume's annotation server speaks gRPC.** VikingAU on `dev` talks only to the gRPC annotation server. Step 2
-  checks this. RC1 does not qualify today: its VikingXML points at the WCF annotation service, so for RC1 use the
+  checks this. RC1 does not qualify today: its VikingXML points at the {term}`WCF` annotation service, so for RC1 use the
   menu in Viking, or the `Net4.8` VikingAU below.
 
 **A WCF volume such as RC1:** the `VikingAU` on the `Net4.8` branch talks to the WCF annotation service and loads the

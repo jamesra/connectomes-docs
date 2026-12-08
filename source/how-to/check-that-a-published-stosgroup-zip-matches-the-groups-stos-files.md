@@ -15,7 +15,7 @@ size and CRC32, and list members that are missing, extra or misnamed. The check 
 Viking reads a volume's registration from the group zips, not from the group folders
 ([What CreateVikingXML writes](../explanation/what-createvikingxml-writes-and-when-it-rewrites.md)). Each `.stos`
 in a zip places one {term}`section`'s tissue in the volume. A zip that holds an older copy of a pair than the group
-folder shows annotators an older registration than the one on the build host: profiles in that section sit where
+folder shows annotators an older registration than the one on the {term}`build host`: profiles in that section sit where
 the older registration put them, and a neurite traced across it can be continued into the wrong profile. The {term}`VikingXML` alone does not show this; the names in it can match while the bytes differ.
 
 Use this page after a hand edit, a restore from a backup or a re-run, before telling annotators about it. Related

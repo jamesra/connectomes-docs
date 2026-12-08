@@ -11,7 +11,7 @@ sources:
 
 # Size the dev box's WSL VM memory and swap (.wslconfig)
 
-Read how much memory and swap the WSL 2 VM on the [dev box](../reference/host-layout.md#dev-box) has, decide
+Read how much memory and swap the {term}`WSL` 2 VM on the [dev box](../reference/host-layout.md#dev-box) has, decide
 whether it should change, and see the change written out. Steps 1 to 3 only read.
 
 Every container on the dev box (the working Identity, the segmentation models, the galleries, the gRPC annotation

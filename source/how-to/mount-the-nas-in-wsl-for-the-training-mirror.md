@@ -9,7 +9,7 @@ sources:
 
 # Mount the NAS in WSL for the training mirror
 
-Mount the lab NAS read-only at `/mnt/y` in the [dev box](../reference/host-layout.md#dev-box)'s WSL (Ubuntu), so the mirror scripts can copy
+Mount the lab {term}`NAS` read-only at `/mnt/y` in the [dev box](../reference/host-layout.md#dev-box)'s {term}`WSL` (Ubuntu), so the mirror scripts can copy
 training sets from it, and keep the mount working after restarts.
 
 The mirror ([Mirror and select a training set on the WSL disk](mirror-and-select-a-training-set-on-the-wsl-disk.md))

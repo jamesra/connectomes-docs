@@ -16,7 +16,7 @@ sources:
 
 # Read the gRPC annotation service's log for one user report
 
-Find the lines in a gRPC annotation service's log that belong to one failed call, and tell a refused edit from a
+Find the lines in a {term}`gRPC` annotation service's log that belong to one failed call, and tell a refused edit from a
 rejected token and from a server fault.
 
 The gRPC annotation service writes traced locations, links and structures to a volume's annotation database for

@@ -42,7 +42,7 @@ Where each deploy expects the file on the host:
 | Working Identity on the [dev box](../reference/host-layout.md#dev-box) (legacy compose) | `D:\Docker\mounted-configs\IdentityServer\Duende_License.key` | `DUENDE_KEY_PATH` in the shell that runs `docker-compose` ([Update the Identity server safely](update-the-identity-server-safely.md), step 4) |
 | Run outside Docker (debugging) | The file `DUENDE_KEY_PATH` names | |
 
-Only the sign-in process uses the key; the WebApi and the management site in the same container don't.
+Only the sign-in process uses the key; the {term}`WebApi` and the management site in the same container don't.
 
 ## 1. Get the key
 

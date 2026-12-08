@@ -56,7 +56,7 @@ The same stages as a short movie, one stage after another (captioned, no sound):
 Text version of the movie: eight stages, each fading from the image before to the image after. Import: tiles are placed
 where the microscope stage says, and their edges do not match yet. Translate: whole tiles slide until their overlaps
 agree. Grid refine: each part of a tile moves a little so membranes meet at the seams. Assemble: the tiles become one
-seamless image. Blob filter: fine texture becomes large shapes that survive shrinking. Brute force: each section is
+seamless image. Blob filter: fine texture becomes large shapes that survive shrinking. {term}`Brute force <brute-force registration>`: each section is
 rotated and shifted to fit its neighbour. Grid refine: each part of the section is nudged to fit. Slice to volume:
 every section joins one volume, so a tracer can follow a cell from section to section. Nornir test data, RC2 sections
 690 to 694.
@@ -96,7 +96,7 @@ detector noise of each section and stores every pixel as a code: its count divid
 (the `-CrushK` default), in the `Quantized` filter. It counts how many pixels of the section have each code and picks a display
 range from that histogram: the codes that cut off the darkest and brightest 0.01% of pixels (the `-Min` and `-Max` defaults).
 After Assemble, `AdjustAssembledContrast` maps that range to 8 bits, black to white, which gives the `Leveled` images
-that registration reads.
+that {term}`registration` reads.
 
 For tracing, nothing visible is lost: a step is small next to the contrast of a membrane, a vesicle or a synaptic
 density, so the stored codes follow the raw counts to within about the camera's own noise. The range is set once per

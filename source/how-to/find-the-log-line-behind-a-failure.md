@@ -131,7 +131,7 @@ Select-String -Path .\IdentityServerManagement20261206.json -Pattern '\[(ERR|FTL
 ```
 
 The issuer (port 5001, the sign-in the Viking client uses) writes its file inside the container, so it is lost when
-the container is recreated; the WebApi writes none. For both, read the console log (step 4) of the Identity
+the container is recreated; the {term}`WebApi` writes none. For both, read the console log (step 4) of the Identity
 container.
 
 | Line | Meaning |

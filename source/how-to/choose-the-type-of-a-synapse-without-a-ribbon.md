@@ -85,7 +85,7 @@ fix the label.
 
 ## Example: RC1's types for contacts without a ribbon
 
-These are RC1's types and keys, with what RC1's notes and the Marc lab papers say about them. Other volumes may have
+These are {term}`RC1`'s types and keys, with what RC1's notes and the Marc lab papers say about them. Other volumes may have
 other types for the same contacts. The analyses on this site count RC1's Ribbon Synapse, Conventional and BC
 Conventional Synapse as outputs and leave the Cistern and Plaque-like types out.
 

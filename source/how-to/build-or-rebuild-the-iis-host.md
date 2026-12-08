@@ -20,7 +20,7 @@ sources:
 
 # Build or rebuild the IIS host
 
-The order, and the check after each part, for bringing up the Windows IIS host from a bare server: Windows
+The order, and the check after each part, for bringing up the Windows {term}`IIS` host from a bare server: Windows
 features, runtimes, certificate, shared binaries, each volume's pools and applications, Export, test sets and the
 Export Portal. Each part has its own page; this one is the running order.
 

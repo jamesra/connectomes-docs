@@ -17,7 +17,7 @@ sources:
 
 # Install and renew the IIS certificate
 
-Put the renewed TLS certificate on the IIS host, point the `websvc.<domain>` https binding at it, and keep the WCF
+Put the renewed TLS certificate on the IIS host, point the `websvc.<domain>` https binding at it, and keep the {term}`WCF`
 annotation server's `serviceCertificate` setting matched to it.
 
 The IIS host serves what the Viking client opens: the WCF annotation server (where every traced location and link

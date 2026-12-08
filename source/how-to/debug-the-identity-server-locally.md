@@ -30,7 +30,7 @@ sources:
 
 # Debug the Identity server and management site locally
 
-Run the three Identity apps (the sign-in server, the permissions WebApi and the management site) from source on your
+Run the three Identity apps (the sign-in server, the permissions {term}`WebApi` and the management site) from source on your
 own machine, against your own throwaway databases, and step through them in a debugger.
 
 Identity decides who may open, annotate and review each volume. A local copy lets you change that code without

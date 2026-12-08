@@ -14,7 +14,7 @@ sources:
 
 # Give the proxy and Identity their own address on the public VLAN
 
-Put `viking-proxy`, and then `viking-identity`, on their own MAC and IP address on a public-facing VLAN while the
+Put `viking-proxy`, and then `viking-identity`, on their own MAC and IP address on a public-facing {term}`VLAN` while the
 web host itself stays on its own VLAN, check it from outside, and put it back.
 
 This is how the web host is set up today: the campus load balancer passes HTTPS straight through to the proxy's

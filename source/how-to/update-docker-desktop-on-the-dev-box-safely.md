@@ -27,7 +27,7 @@ lists them). The Linux hosts update Docker with apt instead: [Patch the OS, Dock
 
 ## What the update stops
 
-Installing an update restarts Docker Desktop, and with it the engine in WSL: **every container on the dev box
+Installing an update restarts Docker Desktop, and with it the engine in {term}`WSL`: **every container on the dev box
 stops**, as at any Docker Desktop restart.
 
 | Stops | Who notices | Comes back |

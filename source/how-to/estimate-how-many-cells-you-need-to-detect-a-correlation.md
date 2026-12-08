@@ -13,7 +13,7 @@ sources:
 # Estimate how many cells you need to detect a correlation
 
 Estimate, before you trace more cells, how many cells a study needs to find a correlation of a given size between two
-per-cell counts, by simulating studies with the spread RC1's own cells show. The example is the trade-off question of
+per-cell counts, by simulating studies with the spread {term}`RC1`'s own cells show. The example is the trade-off question of
 [Test whether AII cells trade one coupling partner for another](test-whether-aii-cells-trade-one-coupling-partner-for-another.md):
 the number of linked {term}`gap junction`s each AII amacrine cell (`GAC Aii`) makes with `CBb6` and with `CBb3n`
 cone bipolar cells, compared at equal {term}`tracing extent`. The script reads RC1's public OData service; no account

@@ -123,7 +123,7 @@ Summary: clients call the annotation, tile, segmentation and correction services
 segmentation and corrections read annotations and volume files from the IIS services, and the annotation services
 read and write SQL Server.
 
-Every client signs in at Identity and sends its token with each call. The gRPC annotation and corrections
+Every client signs in at Identity and sends its token with each call. The {term}`gRPC` annotation and corrections
 servers check tokens; corrections and segmentation also ask Identity which volumes (annotation contexts) they
 serve. Identity keeps its own databases in SQL Server. Those arrows, and the gRPC client's calls to segmentation and corrections (table below), are left out above for
 clarity.

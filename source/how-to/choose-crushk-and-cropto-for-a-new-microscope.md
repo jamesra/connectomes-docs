@@ -24,7 +24,7 @@ them means importing again and rebuilding):
   between a membrane or a synaptic density and the cytoplasm beside it survives in the stored image. Background:
   [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md). {term}`TEMImport` takes the same `-CrushK` for
   `.idoc` captures; the script below reads only `.mrc` stacks.
-- **`-CropTo`** (MRC stacks only; `TEMImport` has no such option) cuts the same number of pixels off every side of
+- **`-CropTo`** ({term}`MRC` stacks only; `TEMImport` has no such option) cuts the same number of pixels off every side of
   each frame. Some cameras write a band at the frame edge that is not tissue. Left in, mosaic registration compares
   that band with the neighbouring tile as if it were tissue.
 

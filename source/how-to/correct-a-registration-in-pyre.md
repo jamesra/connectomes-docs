@@ -22,7 +22,7 @@ sources:
 # Correct a registration in Pyre
 
 Fix a pair of neighbouring sections that Nornir registered wrongly, by hand in {term}`Pyre`, so that the next
-{term}`TEMAlign` run uses your registration.
+{term}`TEMAlign` run uses your {term}`registration`.
 
 Each pair's registration is a {term}`slice-to-slice transform` (`.stos` file) that maps the mapped section onto its
 neighbour, the control section ({term}`control section`). A wrong pair shows as a section rotated or shifted against

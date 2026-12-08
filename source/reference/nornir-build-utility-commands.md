@@ -210,7 +210,7 @@ SliceToVolume` to write the note into the published VikingXML.
 nornir-build CleanupStos "$VOL"
 ```
 
-Checks every brute-force pair in `StosBrute64` and removes the entries whose files are missing or invalid: the
+Checks every {term}`brute-force <brute-force registration>` pair in `StosBrute64` and removes the entries whose files are missing or invalid: the
 `.stos` (`Cleaning invalid transform <pair>.stos. IsValid returned false`) and its overlay, difference and warped
 images (`--- File not found <image>`). Files are not touched. It works on `StosBrute64` only and takes no options.
 

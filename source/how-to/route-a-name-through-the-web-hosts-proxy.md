@@ -167,7 +167,7 @@ step 7, for `viking-docs`).
 ## Check a route
 
 All of these are read-only. Run them on the web host. They run inside the proxy container, so they also work where
-the proxy has its own address on the VLAN (the macvlan overlay), which the host itself cannot reach.
+the proxy has its own address on the {term}`VLAN` (the macvlan overlay), which the host itself cannot reach.
 
 1. The configuration the running proxy has loaded passes the test:
 

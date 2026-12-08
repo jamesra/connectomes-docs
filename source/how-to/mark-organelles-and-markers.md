@@ -12,7 +12,7 @@ sources:
 # Mark organelles and markers
 
 How to annotate an organelle (multivesicular body, Golgi, mitochondrion, dense-core vesicle, cilium and the like) or
-a marker type in a cell, which parent to give it, and what RC1 does and does not settle. What five of them look like
+a marker type in a cell, which parent to give it, and what {term}`RC1` does and does not settle. What five of them look like
 in the tissue: [Recognise organelles in the tissue](../explanation/recognise-organelles.md).
 
 Why it matters: an organelle is a child {term}`structure` of the cell it lies in, not a connection. Marked under the

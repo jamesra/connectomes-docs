@@ -79,7 +79,7 @@ pixels, so a search over it is much faster, and the result is refined at a lower
 {term}`pyramid level` folders are named by that factor: level 1 is full resolution, and a higher level is a smaller
 image.
 
-Shrinking a TEM image blurs membranes into an even gray, so brute force on a shrunken image finds no peak. The
+Shrinking a TEM image blurs membranes into an even gray, so {term}`brute force <brute-force registration>` on a shrunken image finds no peak. The
 {term}`blob filter` keeps something to match: for each pixel it divides the image's median local variance by that
 pixel's local variance (capped at a maximum), then stretches the result to 8 bits. Smooth regions become bright and
 textured regions dark, and these large shapes survive shrinking.

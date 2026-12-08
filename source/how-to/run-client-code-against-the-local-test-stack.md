@@ -31,7 +31,7 @@ sources:
 Run the Viking app, {term}`VikingAU` or your own client code against the throwaway annotation server and DevTest
 Identity on your machine, without touching a real volume or a real {term}`Identity server`.
 
-This page is for the gRPC clients in a Viking `dev` checkout. The Viking client annotators install (`Net4.8`) talks
+This page is for the {term}`gRPC` clients in a Viking `dev` checkout. The Viking client annotators install (`Net4.8`) talks
 WCF and cannot open this volume; to run a `Net4.8` server change locally, see
 [Run the WCF annotation server against a local SQL Server](run-the-wcf-annotation-server-locally.md).
 

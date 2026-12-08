@@ -58,7 +58,7 @@ Users stay signed in only if everything that ties tokens and cookies together mo
 2. **The network allows it.** Ask whoever runs the firewalls for:
    - ports 5001, 6001 and 4001 on the new host, open to the web host only;
    - port 1433 to the SQL Server from the new host;
-   - HTTPS from the new host to the public Identity name (Identity's WebApi checks tokens against its own public
+   - HTTPS from the new host to the public Identity name (Identity's {term}`WebApi` checks tokens against its own public
      issuer), and the mail relay named in `secrets.json` for invitation and password mail.
 3. **Backups.** Have the SQL Server owner take copy-only backups of both Identity databases, and archive the old
    host's `Run/viking-identity`, its key ring and the certificate together
