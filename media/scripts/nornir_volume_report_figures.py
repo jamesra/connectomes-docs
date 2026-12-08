@@ -34,6 +34,7 @@ import time
 from pathlib import Path
 
 from PIL import Image
+from anim_common import neutral_path  # noqa: E402
 
 DEFAULT_VOLUME = r"D:\Docker\Data\connectomes-docs\nornir-tutorial-1734\volume"
 DEFAULT_OUT = r"D:\Docker\Data\connectomes-docs\media\volume-report"
@@ -123,7 +124,7 @@ def main() -> None:
         print(f"raw screenshot {shot.size} at {raw}")
         shot.crop(rows_box(shot)).convert("RGB").save(out, optimize=True)
     report = args.volume / "VolumeReport.html"
-    entries[name] = {"script": SCRIPT_REL, "inputs": [{"path": str(report), "sha256": sha256(report)}],
+    entries[name] = {"script": SCRIPT_REL, "inputs": [{"path": neutral_path(report), "sha256": sha256(report)}],
                      "output_sha256": sha256(out), "data": DATA,
                      "release_tag": args.release_tag}
     print(f"{out}  {out.stat().st_size} bytes")
@@ -131,7 +132,7 @@ def main() -> None:
     name = "volume-report/pair-overlay-diff.png"
     out = args.out_dir / Path(name).name
     inputs = overlay_diff(args.volume, out)
-    entries[name] = {"script": SCRIPT_REL, "inputs": [{"path": str(p), "sha256": sha256(p)} for p in inputs],
+    entries[name] = {"script": SCRIPT_REL, "inputs": [{"path": neutral_path(p), "sha256": sha256(p)} for p in inputs],
                      "output_sha256": sha256(out), "data": DATA,
                      "release_tag": args.release_tag}
     print(f"{out}  {out.stat().st_size} bytes")

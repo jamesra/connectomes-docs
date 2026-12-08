@@ -30,6 +30,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from PIL import Image
+from anim_common import neutral_path  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 VIKING_DOCS = Path(r"D:\src\git\Viking-Net4.8\Documentation\source")
@@ -158,7 +159,7 @@ def main() -> None:
         print(f"{path.name}: {size[0]}x{size[1]}, {path.stat().st_size // 1024} KB")
         manifest["files"][f"landing/{out.name}"] = {
             "script": "media/scripts/landing_images.py",
-            "inputs": [{"path": str(out.source), "sha256": sha256(out.source)}],
+            "inputs": [{"path": neutral_path(out.source), "sha256": sha256(out.source)}],
             "output_sha256": sha256(path),
             "data": out.data,
             "release_tag": args.release_tag,

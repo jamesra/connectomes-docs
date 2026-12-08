@@ -38,6 +38,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from anim_common import neutral_path  # noqa: E402
 
 SCRIPT_REL = "media/scripts/intro_movie.py"
 FPS = 24
@@ -283,12 +284,12 @@ def main() -> None:
         sources = [here / "viking_clips" / "clips" / f"{c}.yaml" for c in ("intro-volume", "intro-annotation",
                                                                            "intro-segment")]
         sources += [here / "intro_analysis_animation.py", here / "analyze_cell_network.py"]
-        inputs: list[dict[str, str]] = [{"path": str(pth), "sha256": sha256(pth)} for pth in sources]
+        inputs: list[dict[str, str]] = [{"path": neutral_path(pth), "sha256": sha256(pth)} for pth in sources]
         if args.viking:
             from viking_clips.runner import file_version, version_text
 
             numbers, product = file_version(args.viking)
-            inputs.append({"path": str(args.viking), "version": version_text(numbers),
+            inputs.append({"path": neutral_path(args.viking), "version": version_text(numbers),
                            "commit": product.partition("+")[2][:8]})
         entries = {f"intro/{fname}": {
             "script": SCRIPT_REL,

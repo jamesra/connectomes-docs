@@ -66,6 +66,7 @@ from structure_gallery import (
     scale_bar,
     sha256,
 )
+from anim_common import neutral_path  # noqa: E402
 
 SCRIPT_REL = "media/scripts/small_structure_figures.py"
 GROUP = "small-structure"
@@ -292,9 +293,9 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
         path = out / f"{key}.jpg"
         save_jpeg(img, path)
         zs = ADJACENT if key == "adjacent-sections" else [OWN_SECTION]
-        inputs = [{"path": str(p), "sha256": sha256(p)} for p in [script, *helpers]]
-        inputs.append({"path": VIKINGXML, "sha256": hashlib.sha256(xml_bytes).hexdigest()})
-        inputs += [{"path": u, "sha256": sha256(tiles / u.split("//", 1)[1])} for u in used]
+        inputs = [{"path": neutral_path(p), "sha256": sha256(p)} for p in [script, *helpers]]
+        inputs.append({"path": neutral_path(VIKINGXML), "sha256": hashlib.sha256(xml_bytes).hexdigest()})
+        inputs += [{"path": neutral_path(u), "sha256": sha256(tiles / u.split("//", 1)[1])} for u in used]
         entries[f"{GROUP}/{path.name}"] = {
             "script": SCRIPT_REL,
             "inputs": inputs,

@@ -40,6 +40,7 @@ sys.path.insert(0, str(HERE))
 from organelle_gallery import ODATA, VIKINGXML, fetch
 from small_structure_figures import fit_section, level_for, odata, render, small_bar, ticks
 from structure_gallery import LABEL_PX, ROOT, boxed_text, save_jpeg, sha256
+from anim_common import neutral_path  # noqa: E402
 
 SCRIPT_REL = "media/scripts/gap_junction_or_adherens_figures.py"
 GROUP = "gap-junction-or-adherens"
@@ -101,9 +102,9 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
             grid.paste(panel, ((i % 3) * (PANEL + GAP), (i // 3) * (PANEL + GAP)))
         path = out / f"{key}.jpg"
         save_jpeg(grid, path)
-        inputs = [{"path": str(p), "sha256": sha256(p)} for p in [script, *helpers]]
-        inputs.append({"path": VIKINGXML, "sha256": hashlib.sha256(xml_bytes).hexdigest()})
-        inputs += [{"path": u, "sha256": sha256(tiles / u.split("//", 1)[1])} for u in urls]
+        inputs = [{"path": neutral_path(p), "sha256": sha256(p)} for p in [script, *helpers]]
+        inputs.append({"path": neutral_path(VIKINGXML), "sha256": hashlib.sha256(xml_bytes).hexdigest()})
+        inputs += [{"path": neutral_path(u), "sha256": sha256(tiles / u.split("//", 1)[1])} for u in urls]
         entries[f"{GROUP}/{path.name}"] = {
             "script": SCRIPT_REL,
             "inputs": inputs,

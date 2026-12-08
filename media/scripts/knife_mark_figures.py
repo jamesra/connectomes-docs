@@ -40,6 +40,7 @@ from damaged_section_figures import fit_section
 from organelle_gallery import VIKINGXML, fetch
 from small_structure_figures import MARK_RGB, level_for, render, small_bar, ticks
 from structure_gallery import LABEL_PX, ROOT, boxed_text, save_jpeg, sha256
+from anim_common import neutral_path  # noqa: E402
 
 SCRIPT_REL = "media/scripts/knife_mark_figures.py"
 GROUP = "knife-mark"
@@ -96,9 +97,9 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
     script = Path(__file__).resolve()
     helpers = [HERE / "damaged_section_figures.py", HERE / "small_structure_figures.py", HERE / "organelle_gallery.py",
                HERE / "structure_gallery.py"]
-    inputs = [{"path": str(p), "sha256": sha256(p)} for p in [script, *helpers]]
-    inputs.append({"path": VIKINGXML, "sha256": hashlib.sha256(xml_bytes).hexdigest()})
-    inputs += [{"path": u, "sha256": sha256(tiles / u.split("//", 1)[1])} for u in urls]
+    inputs = [{"path": neutral_path(p), "sha256": sha256(p)} for p in [script, *helpers]]
+    inputs.append({"path": neutral_path(VIKINGXML), "sha256": hashlib.sha256(xml_bytes).hexdigest()})
+    inputs += [{"path": neutral_path(u), "sha256": sha256(tiles / u.split("//", 1)[1])} for u in urls]
     entry = {
         "script": SCRIPT_REL,
         "inputs": inputs,

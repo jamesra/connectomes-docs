@@ -44,6 +44,7 @@ import nornir_imageregistration
 from nornir_imageregistration import assemble
 from nornir_imageregistration.files.stosfile import StosFile
 from nornir_imageregistration.mosaic import Mosaic
+from anim_common import neutral_path  # noqa: E402
 
 #: Width of one panel in a two-panel figure, in pixels. Two panels plus the gap stay under 900 px.
 PANEL_WIDTH = 380
@@ -486,7 +487,7 @@ def write_outputs(figures: list[Figure], out_dir: Path, static_dir: Path | None,
         print(f"{path} {image.width}x{image.height} {size} bytes{' (copied)' if copied else ''}")
         entries[f"nornir-pipeline/{path.name}"] = {
             "script": SCRIPT_REL,
-            "inputs": [{"path": str(p), "sha256": sha256(p)} for p in fig.inputs],
+            "inputs": [{"path": neutral_path(p), "sha256": sha256(p)} for p in fig.inputs],
             "output_sha256": sha256(path),
             "data": "Nornir test data RC2_4Square (TestIDocBuild output)",
             "release_tag": None,

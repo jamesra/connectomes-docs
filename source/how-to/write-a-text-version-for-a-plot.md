@@ -4,7 +4,7 @@ sources:
   - connectomes-docs:media/scripts/soma_size.py (writes rc1_<label>_soma.csv with Keep and Reason; draw() makes the dot plot)
   - connectomes-docs:source/how-to/measure-soma-size-per-class.md (the figure, its alt text and the table after it)
   - connectomes-docs:source/how-to/write-alt-text-and-a-text-version-for-a-tissue-figure.md (alt text parts and length)
-  - connectomes-docs:source/how-to/add-or-replace-a-scripted-figure-on-this-site.md (figure directive, manifest alt)
+  - connectomes-docs:source/how-to/add-or-replace-a-scripted-figure-on-this-site.md (figure directive and its alt text)
   - connectomes-docs:.cursor/skills/docs-improve-loop/gates.md (accessible gate)
   - "Checked 2026-12-07: soma_size.py --label \"GAC Aii\" --label \"yAC Ai\" --label GAC run on RC1 OData; the snippet below rebuilt the page's table from its CSV files, same numbers"
 ---
@@ -41,7 +41,7 @@ reader can compare two rows without scanning a sentence.
 3. **Put the table straight after the figure,** after its caption, with a lead-in line that names the volume and the
    date of the data. When the table only restates the figure, start that line "Text version:".
 4. **Shorten the alt text.** Keep what is plotted against what, the encoding (filled or hollow, line style) and the
-   shape; end it with "Values in the table below." Put the same text in the figure's `alt` in `media/manifest.json`.
+   shape; end it with "Values in the table below." This is the `:alt:` of the figure on the page; the manifest holds no alt text.
 5. **Units in the header or in every cell,** written the same way as the axis label (`µm`, `µm²`). Round to the
    precision the data support, the same as any number quoted in the paragraph next to it.
 6. **Build and look at the table at 420 px.** A table wider than the column scrolls sideways; it must not push the

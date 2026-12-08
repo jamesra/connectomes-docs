@@ -33,6 +33,8 @@ from typing import Any
 import yaml
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from anim_common import neutral_path  # noqa: E402
 CLIPS_DIR = HERE / "clips"
 DEFAULT_OUT = Path(r"D:\Docker\Data\connectomes-docs\media\viking-clips")
 SCRIPT_REL = "media/scripts/viking_clips/runner.py"
@@ -445,16 +447,12 @@ def sha256(path: Path) -> str:
 def manifest_entries(spec: dict[str, Any], paths: dict[str, Path], clip_yaml: Path,
                      viking: dict[str, str]) -> dict[str, dict[str, Any]]:
     """Entries in the shape of media/manifest.json, keyed ``viking-clips/<file>``."""
-    alt = spec.get("alt", spec.get("title", spec["name"]))
-    kinds = {"webm": " (VP9 WebM)", "mp4": " (H.264 MP4)", "still": " Last frame of the clip.",
-             "vtt": " Captions in WebVTT."}
     return {
         f"viking-clips/{p.name}": {
             "script": SCRIPT_REL,
-            "inputs": [{"path": str(clip_yaml), "sha256": sha256(clip_yaml)}, viking],
+            "inputs": [{"path": neutral_path(clip_yaml), "sha256": sha256(clip_yaml)}, viking],
             "output_sha256": sha256(p),
             "data": DATA,
-            "alt": "Movie with captions: " + alt + kinds[kind] if kind in ("webm", "mp4") else alt + kinds[kind],
             "release_tag": None,
         }
         for kind, p in paths.items()
@@ -513,7 +511,7 @@ def main() -> None:
         raise SystemExit(f"{exe} was built from a checkout with uncommitted changes ({product}); published clips must "
                          "come from a committed build. Rebuild from a clean checkout, or pass --allow-dirty for a test.")
     commit = args.viking_commit[:8] or stamp[:8]
-    viking = {"path": str(exe), "version": version_text(numbers), "commit": commit}
+    viking = {"path": neutral_path(exe), "version": version_text(numbers), "commit": commit}
     print(f"Viking {viking['version']} ({commit or 'commit unknown'}) at {exe}", file=sys.stderr)
     ffmpeg = find_ffmpeg()
     entries: dict[str, dict[str, Any]] = {}

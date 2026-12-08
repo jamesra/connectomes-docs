@@ -39,6 +39,7 @@ from PIL import Image  # noqa: E402
 import nornir_imageregistration  # noqa: E402
 from nornir_imageregistration.transforms import factory  # noqa: E402
 from nornir_imageregistration.transforms.metrics import TriangleVertexAngleDelta  # noqa: E402
+from anim_common import neutral_path  # noqa: E402
 
 DEFAULT_VOLUME = r"D:\Docker\Data\connectomes-docs\nornir-tutorial-1734\volume"
 DEFAULT_OUT = r"D:\Docker\Data\connectomes-docs\media\warp-metrics"
@@ -114,7 +115,7 @@ def main() -> None:
     out = args.out_dir / Path(NAME).name
     inputs = draw(args.volume, out)
     print(f"{out}  {out.stat().st_size} bytes")
-    entry = {NAME: {"script": SCRIPT_REL, "inputs": [{"path": str(p), "sha256": sha256(p)} for p in inputs],
+    entry = {NAME: {"script": SCRIPT_REL, "inputs": [{"path": neutral_path(p), "sha256": sha256(p)} for p in inputs],
                     "output_sha256": sha256(out), "data": DATA, "release_tag": args.release_tag}}
     if args.manifest_snippet is not None:
         args.manifest_snippet.write_text(json.dumps(entry, indent=2) + "\n", encoding="utf-8")

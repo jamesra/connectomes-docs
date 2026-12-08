@@ -45,6 +45,7 @@ import small_structure_figures as ssf  # noqa: E402
 from organelle_gallery import ODATA, VIKINGXML, fetch  # noqa: E402
 from small_structure_figures import fit_section, level_for, odata, render, small_bar, ticks  # noqa: E402
 from structure_gallery import LABEL_PX, ROOT, boxed_text, font, save_jpeg, sha256  # noqa: E402
+from anim_common import neutral_path  # noqa: E402
 
 SCRIPT_REL = "media/scripts/membrane_pits_and_ipl_borders_figures.py"
 GROUP = "pits-and-borders"
@@ -203,10 +204,10 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
         image, data = maker(volume, host, tiles, urls)
         path = out / f"{key}.jpg"
         save_jpeg(image, path)
-        inputs = [{"path": str(p), "sha256": sha256(p)} for p in [script, *helpers]]
-        inputs.append({"path": VIKINGXML, "sha256": hashlib.sha256(xml_bytes).hexdigest()})
+        inputs = [{"path": neutral_path(p), "sha256": sha256(p)} for p in [script, *helpers]]
+        inputs.append({"path": neutral_path(VIKINGXML), "sha256": hashlib.sha256(xml_bytes).hexdigest()})
         # tiles outside the round mosaic were never downloaded (drawn black), so they are not inputs
-        inputs += [{"path": u, "sha256": sha256(tiles / u.split("//", 1)[1])} for u in urls
+        inputs += [{"path": neutral_path(u), "sha256": sha256(tiles / u.split("//", 1)[1])} for u in urls
                    if (tiles / u.split("//", 1)[1]).exists()]
         entries[f"{GROUP}/{path.name}"] = {
             "script": SCRIPT_REL,

@@ -47,6 +47,7 @@ sys.path.insert(0, str(HERE))
 from structure_gallery import (  # noqa: E402  (shared label, scale bar and JPEG helpers)
     LABEL_PX, ROOT, SIZE, boxed_text, save_jpeg, scale_bar, sha256,
 )
+from anim_common import neutral_path  # noqa: E402
 
 SCRIPT_REL = "media/scripts/organelle_gallery.py"
 GROUP = "organelle-gallery"
@@ -208,10 +209,10 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
         r = loc["Radius"] / ex.ds
         c = SIZE / 2
         ImageDraw.Draw(marked).ellipse((c - r, c - r, c + r, c + r), outline=CIRCLE_RGB, width=3)
-        inputs = [{"path": str(script), "sha256": sha256(script)},
-                  {"path": str(helper), "sha256": sha256(helper)},
-                  {"path": VIKINGXML, "sha256": hashlib.sha256(xml_bytes).hexdigest()}]
-        inputs += [{"path": u, "sha256": sha256(work / "tiles" / u.split("//", 1)[1])} for u in urls]
+        inputs = [{"path": neutral_path(script), "sha256": sha256(script)},
+                  {"path": neutral_path(helper), "sha256": sha256(helper)},
+                  {"path": neutral_path(VIKINGXML), "sha256": hashlib.sha256(xml_bytes).hexdigest()}]
+        inputs += [{"path": neutral_path(u), "sha256": sha256(work / "tiles" / u.split("//", 1)[1])} for u in urls]
         for kind, img in (("tissue", tissue), ("marked", marked)):
             draw = ImageDraw.Draw(img)
             boxed_text(draw, (16, 14), "Tissue" if kind == "tissue" else "Marked", LABEL_PX)

@@ -55,6 +55,7 @@ from nornir_contrast_figures import (  # noqa: E402
 from nornir_pipeline_figures import STATIC_LIMIT_BYTES, save_small_png, sha256  # noqa: E402
 
 from nornir_imageregistration.image_stats import Prune  # noqa: E402
+from anim_common import neutral_path  # noqa: E402
 
 SCRIPT_REL = "media/scripts/nornir_prune_pyramid_figures.py"
 
@@ -444,7 +445,7 @@ def main() -> None:
         print(f"  {fig.summary}")  # type: ignore[attr-defined]
         entries[f"{fig.name}.png"] = {
             "script": SCRIPT_REL,
-            "inputs": [{"path": str(i), "sha256": sha256(i)} for i in fig.inputs],
+            "inputs": [{"path": neutral_path(i), "sha256": sha256(i)} for i in fig.inputs],
             "output_sha256": sha256(path),
             "data": fig.data,
             "release_tag": args.release_tag,

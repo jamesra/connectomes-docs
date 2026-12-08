@@ -43,6 +43,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nornir_pipeline_figures import Data, Figure, Panel, build_figures, sha256  # noqa: E402
+from anim_common import neutral_path  # noqa: E402
 
 DEFAULT_BUILD_DIR = r"D:\nornir-test-output\TestIDocBuild"  # durable build of the Nornir TestIDocBuild test
 SCRIPT_REL = "media/scripts/nornir_pipeline_movie.py"
@@ -246,7 +247,7 @@ def manifest_entries(figures: list[Figure], out_dir: Path, names: dict[str, str]
     for kind, fname in names.items():
         entries[f"nornir-pipeline/{fname}"] = {
             "script": SCRIPT_REL,
-            "inputs": [{"path": p, "sha256": h} for p, h in inputs.items()],
+            "inputs": [{"path": neutral_path(p), "sha256": h} for p, h in inputs.items()],
             "output_sha256": sha256(out_dir / fname),
             "data": DATA,
             "release_tag": None,

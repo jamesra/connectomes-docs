@@ -39,6 +39,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE / "viking_clips"))
 import runner  # noqa: E402  (viking_clips/runner.py: Viking version checks and the record-mode run)
+from anim_common import neutral_path  # noqa: E402
 
 SCRIPT_REL = "media/scripts/structure_gallery.py"
 GROUP = "structure-gallery"
@@ -105,7 +106,7 @@ def record(viking: Path | None, work: Path, allow_dirty: bool) -> None:
     clip_json.write_text(json.dumps(spec, indent=2), encoding="utf-8")
     timeout = runner.TIMEOUT_BASE_SECONDS + runner.TIMEOUT_PER_FRAME_SECONDS * runner.frames_rendered(spec)
     runner.run_viking(exe, clip_json, work, timeout)
-    (work / "viking.json").write_text(json.dumps({"path": str(exe), "version": runner.version_text(numbers),
+    (work / "viking.json").write_text(json.dumps({"path": neutral_path(exe), "version": runner.version_text(numbers),
                                                   "commit": stamp[:8]}, indent=2), encoding="utf-8")
     print(f"recorded {len(EXAMPLES) * 2} frames with Viking {runner.version_text(numbers)} ({stamp[:8]})")
 
@@ -174,7 +175,7 @@ def compose(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
             save_jpeg(img, path)
             entries[f"{GROUP}/{path.name}"] = {
                 "script": SCRIPT_REL,
-                "inputs": [{"path": str(Path(__file__).resolve()), "sha256": sha256(Path(__file__).resolve())},
+                "inputs": [{"path": neutral_path(Path(__file__).resolve()), "sha256": sha256(Path(__file__).resolve())},
                            viking],
                 "output_sha256": sha256(path),
                 "data": f"{DATA}; structure {ex.structure_id}, location {ex.location_id}, section {ex.z}",

@@ -30,6 +30,7 @@ import time
 from pathlib import Path
 
 from PIL import Image
+from anim_common import neutral_path  # noqa: E402
 
 DEFAULT_VOLUME = r"D:\Docker\Data\connectomes-docs\nornir-tutorial-1735\volume"
 DEFAULT_OUT = r"D:\Docker\Data\connectomes-docs\media\mosaic-report"
@@ -94,7 +95,7 @@ def main() -> None:
     render(args.edge, patched_report(args.volume, work), raw)
 
     entries: dict[str, dict[str, object]] = {}
-    inputs = [{"path": str(args.volume / "MosaicReport.html"), "sha256": sha256(args.volume / "MosaicReport.html")}]
+    inputs = [{"path": neutral_path(args.volume / "MosaicReport.html"), "sha256": sha256(args.volume / "MosaicReport.html")}]
     with Image.open(raw) as shot:
         print(f"raw screenshot {shot.size} at {raw}")
         for name, box in CROPS.items():

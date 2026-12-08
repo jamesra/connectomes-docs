@@ -34,6 +34,7 @@ import numpy as np  # noqa: E402
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from ipl_depth import BOUNDARIES, load_ipl  # noqa: E402
+from anim_common import neutral_path  # noqa: E402
 
 ROOT = HERE.parent.parent
 SCRIPT_REL = "media/scripts/boundary_marker_coverage.py"
@@ -96,7 +97,7 @@ def build(out: Path, static: bool, snippet: Path | None) -> None:
     print("\n".join(described))
     print(f"{path} {path.stat().st_size} bytes")
 
-    inputs = [{"path": str(p), "sha256": sha256(p)}
+    inputs = [{"path": neutral_path(p), "sha256": sha256(p)}
               for p in [Path(__file__).resolve(), HERE / "ipl_depth.py", HERE / "compare_cell_class.py"]]
     entry = {
         f"{GROUP}/{NAME}": {

@@ -30,6 +30,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "viking_clips"))
 import runner  # noqa: E402  (viking_clips/runner.py: encode, build_vtt, file_version, sha256)
+from anim_common import neutral_path  # noqa: E402
 
 SCRIPT_REL = "media/scripts/before_after.py"
 CLIPS_DIR = runner.CLIPS_DIR
@@ -114,9 +115,9 @@ def main() -> None:
     paths["vtt"] = vtt
 
     numbers, product = runner.file_version(args.viking)
-    viking = {"path": str(args.viking), "version": runner.version_text(numbers), "commit": product.partition("+")[2][:8]}
+    viking = {"path": neutral_path(args.viking), "version": runner.version_text(numbers), "commit": product.partition("+")[2][:8]}
     yamls = [CLIPS_DIR / f"{d.name}.yaml" for d in (args.left, args.right)]
-    inputs = [{"path": str(y), "sha256": runner.sha256(y)} for y in yamls] + [viking]
+    inputs = [{"path": neutral_path(y), "sha256": runner.sha256(y)} for y in yamls] + [viking]
     entries = {
         f"viking-clips/{path.name}": {
             "script": SCRIPT_REL,

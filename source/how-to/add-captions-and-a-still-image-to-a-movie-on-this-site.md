@@ -108,11 +108,8 @@ still for colour-blind readers like any figure:
 ## 4. Upload the files and add their manifest entries
 
 Follow steps 4 to 6 of [Add or replace a scripted figure on this site](add-or-replace-a-scripted-figure-on-this-site.md)
-for all four files. A movie has four entries, one per file, each with its own `alt`:
-
-- the WebM and MP4: what the movie shows, its length, and that it has captions;
-- the still: what that frame shows;
-- the `.vtt`: "Captions of the ... movie in WebVTT."
+for all four files. A movie has four entries, one per file. The manifest holds no alt text: the page's `:alt:` is its one source (step 5),
+and a longer description goes in a "Text version:" paragraph on the page.
 
 `--manifest-snippet` writes the four entries for you. The Viking clip runner leaves `release_tag` empty (`null`):
 fill in the release you uploaded to, or `fetch_media.py` stops with `has no release_tag`.

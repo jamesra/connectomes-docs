@@ -42,6 +42,7 @@ os.environ["QT_SCALE_FACTOR"] = "1.5"
 import numpy as np  # noqa: E402
 from numpy.typing import NDArray  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
+from anim_common import neutral_path  # noqa: E402
 
 GROUP = "pyre-correction"
 RELEASE_TAG = "media-2026-12-06l"
@@ -427,7 +428,7 @@ def main() -> None:
     version = getattr(pyre, "__version__", None)
     data = "Nornir test data RC2_4Square_Aligned, Grid8 695-694, rendered by Pyre" + (f" {version}" if version else "")
     entries = {}
-    hashed = [{"path": str(q), "sha256": sha256(q)} for q in inputs.all()]
+    hashed = [{"path": neutral_path(q), "sha256": sha256(q)} for q in inputs.all()]
     args.static_dir.mkdir(parents=True, exist_ok=True)
     failed = False
     for out in outputs:

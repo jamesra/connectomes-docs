@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -21,6 +22,9 @@ from pathlib import Path
 ROOT: Path = Path(__file__).resolve().parent.parent
 MANIFEST: Path = ROOT / "media" / "manifest.json"
 DEST: Path = ROOT / "source" / "_static" / "figures"
+#: A drive letter path or a host name (.edu, .net, .com) in a manifest text: the manifest is public and records
+#: neutral names such as ``<repo>/...`` and ``<lab storage server>/...`` instead.
+PRIVATE_TEXT = re.compile(r"[A-Za-z]:[\\/]|\b[\w-]+(?:\.[\w-]+)*\.(?:edu|net|com)\b")
 
 
 def sha256(path: Path) -> str:
@@ -28,11 +32,25 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def private_texts(value: object, where: str) -> list[str]:
+    """Return ``where: text`` for every string in ``value`` (nested dicts and lists) that has a drive letter or host name."""
+    if isinstance(value, str):
+        return [f"{where}: {value}"] if PRIVATE_TEXT.search(value) else []
+    if isinstance(value, dict):
+        return [m for k, v in value.items() for m in private_texts(v, f"{where}/{k}")]
+    if isinstance(value, list):
+        return [m for i, v in enumerate(value) for m in private_texts(v, f"{where}[{i}]")]
+    return []
+
+
 def fetch(repo: str) -> int:
     """Download every manifest file whose local copy is missing or stale; return the number of failures."""
     files: dict[str, dict[str, object]] = json.loads(MANIFEST.read_text(encoding="utf-8"))["files"]
     failures = 0
     for name, entry in files.items():
+        for message in private_texts(entry, name):
+            print(f"fetch_media: {message} (use a neutral name such as <repo>/..., not a drive letter or host)", file=sys.stderr)
+            failures += 1
         target = DEST / name
         want = str(entry["output_sha256"])
         if target.exists() and sha256(target) == want:

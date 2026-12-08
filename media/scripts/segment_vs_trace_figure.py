@@ -23,6 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "viking_clips"))
 import runner  # noqa: E402  (viking_clips/runner.py: file_version, version_text, sha256)
+from anim_common import neutral_path  # noqa: E402
 
 SCRIPT_REL = "media/scripts/segment_vs_trace_figure.py"
 CLIP_YAML = runner.CLIPS_DIR / "segment-vs-trace.yaml"
@@ -89,12 +90,12 @@ def main() -> None:
     out = args.out / OUT_NAME
     compose(args.work / "frames", out)
     numbers, product = runner.file_version(args.viking)
-    viking = {"path": str(args.viking), "version": runner.version_text(numbers),
+    viking = {"path": neutral_path(args.viking), "version": runner.version_text(numbers),
               "commit": product.partition("+")[2][:8] or args.viking.parent.name}
     entry = {
         f"viking-clips/{OUT_NAME}": {
             "script": SCRIPT_REL,
-            "inputs": [{"path": str(CLIP_YAML), "sha256": runner.sha256(CLIP_YAML)}, viking],
+            "inputs": [{"path": neutral_path(CLIP_YAML), "sha256": runner.sha256(CLIP_YAML)}, viking],
             "output_sha256": runner.sha256(out),
             "data": "RC1 public volume, anonymous access (Viking --demo --record, with the segment step against the "
                     "SAM2 segmentation server); annotators' polygons from RC1",

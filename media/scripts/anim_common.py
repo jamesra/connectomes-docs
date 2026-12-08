@@ -189,13 +189,50 @@ def copy_to_static(paths: dict[str, Path], static_dir: Path) -> None:
         shutil.copy2(p, static_dir / p.name)
 
 
+#: Local folders and the neutral name the manifest records for each, most specific first. The manifest is public:
+#: it holds no drive letter, user folder or hostname.
+_NEUTRAL_ROOTS: tuple[tuple[str, str], ...] = (
+    ("D:/Docker/Data/connectomes-docs/viking-release", "<Viking release build>"),
+    ("D:/Docker/Data/connectomes-docs", "<docs scratch>"),
+    ("D:/src/git/connectomes-docs", "<repo>"),
+    ("D:/nornir-test-output", "<Nornir test output>"),
+    ("D:/nornir-testdata", "<nornir-testdata>"),
+)
+#: Web hosts and the neutral name recorded for each.
+_NEUTRAL_HOSTS: tuple[tuple[str, str], ...] = (("storage2.connectomes.pitt.edu", "<lab storage server>"),)
+
+
+def neutral_path(path: str | Path) -> str:
+    """The form of ``path`` that a manifest entry records: a neutral root name plus the path below it.
+
+    ``D:\\nornir-test-output\\TestIDocBuild\\x.mosaic`` becomes ``<Nornir test output>/TestIDocBuild/x.mosaic``; a
+    ``https://storage2.connectomes.pitt.edu/RC1_Crush/x`` URL becomes ``<lab storage server>/RC1_Crush/x``. A
+    ``Viking.exe`` outside the release-build folder keeps its folder name under ``<Viking release build>``. Any other
+    path keeps only its file name under ``<elsewhere>``, so a drive letter or host never reaches the manifest.
+    Only what is recorded changes; hash the real path.
+    """
+    text = str(path).replace("\\", "/")
+    if "://" in text:
+        host, _, rest = text.split("://", 1)[1].partition("/")
+        label = dict(_NEUTRAL_HOSTS).get(host.lower(), "<web server>")
+        return f"{label}/{rest}"
+    for root, label in _NEUTRAL_ROOTS:
+        if text.lower() == root.lower() or text.lower().startswith(root.lower() + "/"):
+            return label + text[len(root):]
+    parts = text.rstrip("/").split("/")
+    if parts[-1].lower() == "viking.exe" and len(parts) > 1:
+        return f"<Viking release build>/{parts[-2]}/{parts[-1]}"
+    return f"<elsewhere>/{parts[-1]}"
+
+
 def write_manifest_snippet(snippet: Path, paths: dict[str, Path], script_rel: str, inputs: list[Path]) -> None:
     """Write manifest entries (same schema as ``media/manifest.json``) for the four outputs of one movie.
 
-    The manifest has no alt text: it lives on the page that shows the movie.
+    The manifest has no alt text: it lives on the page that shows the movie. Input paths are recorded in the neutral
+    form of ``neutral_path``.
     """
     entries = {}
-    hashed = [{"path": str(p), "sha256": sha256(p)} for p in inputs]
+    hashed = [{"path": neutral_path(p), "sha256": sha256(p)} for p in inputs]
     for kind, p in paths.items():
         entries[f"{GROUP}/{p.name}"] = {
             "script": script_rel,

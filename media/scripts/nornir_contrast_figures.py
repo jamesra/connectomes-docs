@@ -53,6 +53,7 @@ from nornir_pipeline_figures import (  # noqa: E402
     DEFAULT_BUILD_DIR, STATIC_LIMIT_BYTES, Data, _mosaic_image, _stos_path, checker_crop, load_gray,
     save_small_png, sha256, warp_stos,
 )
+from anim_common import neutral_path  # noqa: E402
 
 DEFAULT_TUTORIAL_DIR = r"D:\Docker\Data\connectomes-docs\nornir-tutorial-1732"
 SCRIPT_REL = "media/scripts/nornir_contrast_figures.py"
@@ -381,7 +382,7 @@ def main() -> None:
               f"{'' if size < STATIC_LIMIT_BYTES else ' (too large, not copied)'}")
         entries[f"nornir-pipeline/{path.name}"] = {
             "script": SCRIPT_REL,
-            "inputs": [{"path": str(i), "sha256": sha256(i)} for i in fig.inputs],
+            "inputs": [{"path": neutral_path(i), "sha256": sha256(i)} for i in fig.inputs],
             "output_sha256": sha256(path),
             "data": fig.data,
             "release_tag": args.release_tag,

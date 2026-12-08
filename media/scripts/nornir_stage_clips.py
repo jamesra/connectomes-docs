@@ -603,7 +603,7 @@ def main() -> None:
         paths, inputs = make(args.registration_build_dir if registration else args.build_dir, args.out_dir)
         data = REGISTRATION_DATA if registration else DATA
         ac.copy_to_static(paths, args.static_dir)
-        hashed = [{"path": str(i), "sha256": ac.sha256(i)} for i in inputs]
+        hashed = [{"path": ac.neutral_path(i), "sha256": ac.sha256(i)} for i in inputs]
         for kind, path in paths.items():
             entries[f"{GROUP}/{path.name}"] = {"script": SCRIPT_REL, "inputs": hashed,
                                                "output_sha256": ac.sha256(path), "data": data,

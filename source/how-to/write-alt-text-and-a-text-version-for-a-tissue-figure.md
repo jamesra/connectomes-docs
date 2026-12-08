@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - connectomes-docs:media/manifest.json (alt of every figure; intro/intro-still.jpg, small-structure/contrast-default.jpg, structure-gallery/ribbon-synapse-tissue.jpg, organelle-gallery/dense-core-vesicle-tissue.jpg, cell-network/rc1_cell410_partners.png)
+  - connectomes-docs:media/manifest.json (the files below; intro/intro-still.jpg, small-structure/contrast-default.jpg, structure-gallery/ribbon-synapse-tissue.jpg, organelle-gallery/dense-core-vesicle-tissue.jpg, cell-network/rc1_cell410_partners.png)
   - connectomes-docs:source/_ext/pagekind.py (check_alt_text: an image without alt text stops the build)
   - connectomes-docs:media/scripts/intro_movie.py (intro-still.jpg: chapter 2, frame 1; its alt)
   - connectomes-docs:media/scripts/viking_clips/clips/intro-annotation.yaml (cell 410, sections 70 to 76)
@@ -11,7 +11,7 @@ sources:
   - connectomes-docs:source/tutorials/analyze-a-cell-network.md (shortened alt of the cell 410 diagram; counts in the page's tables)
   - connectomes-docs:source/how-to/add-or-replace-a-scripted-figure-on-this-site.md (manifest entry and figure directive)
   - "W3C WAI images tutorial, complex images: https://www.w3.org/WAI/tutorials/images/complex/"
-  - "Checked 2026-12-07: alt texts of the built site compared with the manifest by a script; the images above opened and their scale bars measured"
+  - "Checked 2026-12-07: alt texts of the built site listed by a script; the images above opened and their scale bars measured"
 ---
 
 # Write alt text and a text version for a tissue figure
@@ -58,7 +58,7 @@ so that readers find it, as [How Nornir builds a volume](../explanation/nornir-t
 A table is better than a paragraph for numbers: a screen reader can move through it by row and column.
 
 [Analyse cell 180's connections in Python](../tutorials/analyze-a-cell-network.md) does this for the diagram of cell 410's partners:
-the manifest's alt text lists every count, over a thousand characters; the page's alt text names the groups and line
+a text listing every count would run over a thousand characters; the page's alt text names the groups and line
 styles only, and the counts are in the page's tables.
 
 ## Examples rewritten from the site's figures
@@ -100,9 +100,9 @@ core, larger than the clear vesicles near it."
 
 ## Put the text in both places
 
-The figure's `alt` in `media/manifest.json` is the default text for that file. The `:alt:` of the image on the page is
-what the reader hears. Write the full description in the manifest, then copy it to the page; shorten the page's copy
-only when the page holds the details in a text version, as in the cell 410 example.
+The `:alt:` of the image on the page is what the reader hears, and the one place the alt text lives: `media/manifest.json`
+holds none. When the details are too long for alt text, put them in a "Text version:" paragraph or table on the page, as
+in the cell 410 example, and keep the `:alt:` short.
 
 To list the alt texts of the figures on your built page and their lengths, open the page, press F12, and run in the
 Console:
