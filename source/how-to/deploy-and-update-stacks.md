@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - connectomes-deploy:stack.ps1
+  - "connectomes-deploy:stack.ps1 at 8f6c81a (Invoke-OnTargets exit hints 255 and 127; Sync-TargetRepos; the all-stops-at-first-failure warning; Test-StackHealth result does not change the exit code; the -WhatIf refusal)"
   - connectomes-deploy:lib/StackLib.ps1
   - connectomes-deploy:host/example.targets.psd1
   - connectomes-deploy:docs/conventions.md
@@ -45,7 +45,9 @@ from `stack.ps1 list` and any target work the same way.
    stack.ps1 viking-segmentation status -Target compute
    ```
 
-   `status` prints the container list and, for stacks with a health URL, the HTTP code (`[OK  ]` below 500).
+   `status` prints the container list and, for stacks with a health URL, the HTTP code (`[OK  ]` below 500, else
+   `[FAIL]`). The command exits 0 either way, and so does `up` after its own health line: read the line, don't rely on
+   the exit code.
 5. If anything looks wrong, read the logs:
 
    ```powershell
@@ -93,9 +95,14 @@ Without `-Target` the same commands act on the machine you are on.
 
 | Message | Cause | Fix |
 |---|---|---|
-| `NORNIR_REPO_ROOT_HOST (D:\src\git\nornir) branch 'dev' is not pushed (HEAD != upstream). Push before -Sync.` | Local commits not on GitHub. | Push, then run the command again. |
+| `WARNING: [compute] -Sync failed, host skipped: NORNIR_REPO_ROOT_HOST (D:\src\git\nornir) branch 'dev' is not pushed (HEAD != upstream). Push before -Sync.` | Local commits not on GitHub. The host was skipped; with `-Target all` the others still ran. | Push, then run the command again. |
 | `<VAR> (<path>) has uncommitted changes; they will NOT reach compute.` | A warning: uncommitted work stays on the dev box. | Commit and push if it should be deployed. |
 | `WARNING: [compute] -Sync failed, host skipped: [compute] git sync of /srv/src/nornir failed (exit 1)` | The target's checkout has local changes or diverged. | Never edit files on a server; on the target, `git -C <checkout> status` and discard the stray change. |
+| `WARNING: [compute] exit 255 (ssh failed: check the name, port, host key and your key; try: ssh <login> true)` | SSH did not connect (15 s limit). | Run the `ssh <login> true` it names; [Read `stack.ps1 -Target` SSH failures](read-stack-ps1-target-ssh-failures.md). |
+| `WARNING: [compute] exit 127 (pwsh not found on the target: install PowerShell 7 there)` | The host has no `pwsh` for a non-interactive login. | Install PowerShell 7 on the host. |
+| `Stack <stack> is not configured. Fix the items above (stack.ps1 doctor lists everything).` | A required setting or secret is empty on the host; the red lines above name each one. | [Read `stack.ps1` config and up refusals](read-stack-ps1-config-and-up-refusals.md). |
+| `WARNING: <stack> failed (exit <n>); stopping.` | `all up`, `all rebuild` and the like stop at the first stack that fails; later stacks did not run. | Fix that stack, then run the command again. |
+| "stack.ps1 has no -WhatIf: nothing was run. To see what a stack would change, use '<stack> config -Render'." | `-WhatIf` and `-Confirm` are not options. | [Check what `stack.ps1 <stack> up` would change on a host](check-what-stack-ps1-up-would-change-on-a-host.md). |
 | You want to paste `env`, `config -Render` or `secrets list` output into a ticket or chat | It masks secrets but names private hosts, addresses, logins and paths. | Redact it first: [Redact stack output before you share it](find-where-a-stacks-setting-or-secret-is-set.md#redact-stack-output-before-you-share-it). |
 
 More: [Troubleshoot the server hosts](troubleshoot-server-hosts.md).

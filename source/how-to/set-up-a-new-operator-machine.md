@@ -66,7 +66,8 @@ git clone https://github.com/jamesra/connectomes-deploy.git ~/src/connectomes-de
 The other checkouts are optional. `-Sync` fast-forwards the hosts' checkouts either way. When this machine has a
 checkout of the same repository (named in its `host.env`), `-Sync` first refuses if your local branch is not pushed,
 which stops you deploying work that only exists here. Clone Viking, Nornir or Sam2Trainer only if you change code
-on this machine.
+on this machine. Step 3 records them: add `-NornirRepoRoot <path>` and `-VikingRepoRoot <path>` to its command. For a
+Sam2Trainer checkout there is no option; set `SAM2TRAINER_REPO_ROOT_HOST=<path>` in `<root>/Run/_host/host.env`.
 
 ## 3. Create the layout and the targets file
 
@@ -178,8 +179,11 @@ From here, deploy as in [Deploy and update stacks](deploy-and-update-stacks.md).
 | An `all` command prints nothing and changes nothing | It had no `-Target`, so it ran against this machine, which runs no stacks. | Add `-Target <host>`. |
 | `[FAIL] no targets file <path> (copy host/example.targets.psd1)` (from `doctor`) | No `targets.psd1` in this layout. | Step 3, then step 4. |
 | `[FAIL] <path> has no 'Targets = @{ ... }' table, or it is empty (see host/example.targets.psd1)` (from `doctor`) | The file is there, but its entries are not inside `Targets = @{ ... }`, or that table has no entries. | Step 4. |
-| `[FAIL] docker CLI not installed ...` (from `doctor`) | `host.env` lacks `NORNIR_DOCKER_HOST_STACKS=none`, so `doctor` checks this machine as a host. | Set the line to `NORNIR_DOCKER_HOST_STACKS=none`. Step 3 fills it only when it is empty; it never changes a value. |
+| `[FAIL] docker CLI not installed ...`, then `[FAIL] NORNIR_DOCKER_HOST_STACKS is empty in <path>; list the stacks this host runs (comma separated).` (from `doctor`) | `host.env` lacks `NORNIR_DOCKER_HOST_STACKS=none`, so `doctor` checks this machine as a host. | Set the line to `NORNIR_DOCKER_HOST_STACKS=none`. Step 3 fills it only when it is empty; it never changes a value. |
+| `[FAIL] NORNIR_DOCKER_HOST_STACKS is empty in <path>; list the stacks this host runs (comma separated).` (from `stack.ps1 all ...` without `-Target`) | The same line is empty, so `all` has no stack list. | The same fix. |
 | `Permission denied (publickey)` | Your key is not on that host, or not loaded in the SSH agent. | Step 5. |
+| `WARNING: [<host>] exit 255 (ssh failed: check the name, port, host key and your key; try: ssh <login> true)` | SSH did not connect (the first try gives up after 15 s). | Run the `ssh <login> true` it names; [Read `stack.ps1 -Target` SSH failures](read-stack-ps1-target-ssh-failures.md). |
+| `WARNING: [<host>] exit 127 (pwsh not found on the target: install PowerShell 7 there)` | The host has no `pwsh` for a non-interactive login. | Install PowerShell 7 on the host. |
 | `<KEY> (<path>) branch '<branch>' is not pushed (HEAD != upstream). Push before -Sync.` | A local checkout named in this machine's `host.env` has commits that aren't pushed. | Push them, or drop `-Sync`. |
 | `Image <image> not present locally; skipping` | `-Images load` on a machine without the image (or without Docker). | Use `-Images ghcr` or the default `build`. |
 | `-Root and -Target together: ...` | `-Root` names a layout on this machine; the target uses its own. | Drop `-Root`. |

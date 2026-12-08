@@ -165,5 +165,9 @@ public chat unedited: see the redaction row below.
 | `WARNING: [<host>] -Sync failed, host skipped: [<host>] git sync of <path> failed (exit <n>)` (with `-Sync`) | A `Repos` path is not a checkout on that host, or the host's checkout has local commits. | Step 4. |
 | `<KEY> (<path>) branch '<branch>' is not pushed (HEAD != upstream). Push before -Sync.` | Your own checkout of a `Repos` key has unpushed commits. | Push them, or drop `-Sync`. |
 | `certs push: pass -Target <name> or set CertPush = $true on targets in targets.psd1` | No entry has `CertPush = $true`. | Step 3. |
-| `tunnel needs -Target <name> from <path>` | `tunnel` without `-Target`, or with an unknown key. | Add `-Target <host>`. |
+| `tunnel needs -Target <name>` | `tunnel` without `-Target`. | Add `-Target <host>`. |
+| `tunnel needs -Target <name> from <path>` | `tunnel -Target <key>` with a key the file doesn't have. | Use a key from `stack.ps1 targets`. |
+| `WARNING: [<host>] exit 255 (ssh failed: check the name, port, host key and your key; try: ssh <login> true)` | Any SSH failure; the line above it from `ssh` says which. | Run the `ssh <login> true` it names. |
+| `WARNING: [<host>] exit 127 (pwsh not found on the target: install PowerShell 7 there)` | The host has no `pwsh` for a non-interactive login. | Install PowerShell 7 on the host. |
+| `WARNING: [<host>] exit 64 (the target could not run stack.ps1 as called: check Os and Root in targets.psd1)` | `Os` or `Root` is wrong for that host. | Step 2. |
 | You need to share `doctor` or `secrets list` output | It names private host names, accounts and folders. | Redact before pasting: [Redact stack output before you share it](find-where-a-stacks-setting-or-secret-is-set.md#redact-stack-output-before-you-share-it). |

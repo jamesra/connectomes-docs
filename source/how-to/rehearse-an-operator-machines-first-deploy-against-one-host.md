@@ -41,8 +41,9 @@ stack.ps1 doctor -Target <host>
 Read the first two lines before the rest:
 
 1. `==== <host> (<login>) ====`: the login every `-Target <host>` command uses.
-2. A grey line starting `ssh <login> pwsh -NoLogo -NoProfile -Command`, followed by `<Root>/stack.ps1` and `doctor`
-   in quotes: the exact command the host runs. Every later command prints the same line with its own arguments, `up`
+2. A grey line starting `ssh -o ConnectTimeout=15 <login> pwsh -NoLogo -NoProfile -Command` (your entry's `SshOptions`
+   come before `-o`; an IIS host shows `-File` instead of `-Command`), followed by `<Root>/stack.ps1` and `doctor` in
+   quotes: the exact command the host runs. Every later command prints the same line with its own arguments, `up`
    included, before it runs.
 
 Then the host's own checks: `[INFO] layout root:` equals `Root`, and the `[<stack>]` line says
@@ -118,7 +119,8 @@ alone and `Recreated` or `Started` for the ones it changed.
 | Message | Cause | Fix |
 |---|---|---|
 | `Unknown target '<host>'. Known: ...` | The key is not in this machine's `targets.psd1`. | [Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md). |
-| `ssh: Could not resolve hostname <name>: ...`, then `WARNING: [<host>] exit 255` | `Ssh` names a host this machine can't resolve. | The same page, troubleshooting. |
+| `ssh: Could not resolve hostname <name>: ...`, then `WARNING: [<host>] exit 255 (ssh failed: check the name, port, host key and your key; try: ssh <login> true)` | `Ssh` names a host this machine can't resolve. | The same page, troubleshooting. |
+| `WARNING: [<host>] exit 127 (pwsh not found on the target: install PowerShell 7 there)` | The host has no `pwsh` for a non-interactive login. | Install PowerShell 7 on the host. |
 | `Permission denied (publickey).` | Your key is not on the host, or not in your SSH agent. | [Add or remove an operator's SSH key on every host](add-or-remove-an-operators-ssh-key-on-every-host.md). |
 | `Stack <stack> is not configured. Fix the items above (stack.ps1 doctor lists everything).` | A required key or secret file is missing on the host. | The red lines above it name each one. |
 | `-Root and -Target together: -Root is a layout on this machine, but -Target runs on the target with its own Root (targets.psd1). Drop one.` | `-Root` names a layout on this machine. | Drop `-Root`. |

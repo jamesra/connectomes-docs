@@ -275,9 +275,26 @@ stack.ps1 doctor -Target all
 stack.ps1 all status -Target all
 ```
 
-Every line should be `[OK]` and every health line starting with `[OK  ]`. From here on, updates are
+Every `doctor` line should be `[OK  ]` or `[INFO]`, it should end with `All checks passed.`, and every health line
+of `status` should start with `[OK  ]`. From here on, updates are
 [Deploy and update stacks](deploy-and-update-stacks.md); problems are
 [Troubleshoot the server hosts](troubleshoot-server-hosts.md).
+
+## Troubleshooting
+
+| Message | Cause | Fix |
+|---|---|---|
+| `bootstrap-ubuntu.sh installs packages, so run it with sudo: sudo bash bootstrap-ubuntu.sh ...` | Run without `sudo`. | Step 2.1 as written. |
+| `No deploy user. You are running as root directly, so there is no sudo account to default to.` | Logged in as `root`, so the script can't tell which account deploys. | Log in as the deploy account and use `sudo`, or add `--user <account>`. |
+| `The deploy user '<name>' does not exist on this host. --user must name an existing account.` | `--user` names no account. | Create it (`sudo adduser <name>`) or leave `--user` out. |
+| `<stacks> need a Viking checkout on branch dev: pass -VikingRepoRoot <path> (or set VIKING_REPO_ROOT_HOST in host.env). Nothing was written.` | `Initialize-DockerHost.ps1` ran before the Viking clone, or without `-VikingRepoRoot`. | Step 2.3, then step 2.4 again. |
+| `[FAIL] stack '<stack>' in NORNIR_DOCKER_HOST_STACKS is not in any registry` | The checkout that defines the stack is not set in `host.env`. | Set its `*_REPO_ROOT_HOST` key; for `viking-segmentation`, step 2.5. |
+| `[FAIL] no certificate at <folder> (stack.ps1 certs letsencrypt \| acme-eab \| manual)` | No certificate yet. | Expected until step 6. |
+| `[WARN] DNS <name> does not resolve yet` | The DNS request of step 1 is not done. | Wait for it; check again. |
+| `[WARN] nvidia-smi not on PATH (GPU stacks fall back to CPU or fail)` | The NVIDIA driver is not installed on the compute host. | The first command of step 2, then reboot. |
+| `[WARN] nvidia container runtime not registered with docker (install nvidia-container-toolkit; nvidia-ctk runtime configure --runtime=docker)` | `bootstrap-ubuntu.sh` ran without `--gpu`, or before the driver. | Run it again with `--gpu` (it is safe to repeat). |
+| `Stack <stack> is not configured. Fix the items above (stack.ps1 doctor lists everything).` | A required setting or secret is empty; the red lines above it name each one. | Step 4; [Read `stack.ps1` config and up refusals](read-stack-ps1-config-and-up-refusals.md). |
+| `WARNING: <stack> failed (exit <n>); stopping.` | `all up` stops at the first stack that fails; the later stacks did not start. | Fix that stack, then run `all up` again: stacks already running are left alone. |
 
 ## Less common
 
