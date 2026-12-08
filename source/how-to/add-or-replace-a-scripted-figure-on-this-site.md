@@ -159,4 +159,5 @@ it:
 | `fetch_media: <name> from <url> does not match its manifest hash` | The asset was replaced, or `output_sha256` was taken from another file. | Hash the uploaded file again (step 3); if the asset changed, publish under a new release (Replace a figure). |
 | `urllib.error.HTTPError: HTTP Error 404: Not Found` from `fetch_media.py` | No asset of that name in that release: a typo in `release_tag`, or the asset name differs from the file name. | `gh release view <tag> --repo jamesra/connectomes-docs` lists the assets; fix `release_tag` or set `asset`. |
 | `image '<file>' has no alt text` | A figure without `:alt:`. | Add alt text that says what the image shows. |
+| `raw HTML: <img> has no alt text` | An `<img>` in a `{raw} html` block without a non-empty `alt` (a `<video>` needs `poster`, `aria-label` and a captions `<track>` too). | Add the attribute; the message gives the page line. |
 | `image file not readable: _static/figures/<name>` | `fetch_media.py` was not run, or the page's path differs from the manifest key. | Run `fetch_media.py`; make the path after `figures/` match the key exactly. |

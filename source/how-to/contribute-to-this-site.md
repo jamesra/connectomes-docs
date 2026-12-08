@@ -153,5 +153,6 @@ publishes the site within a few minutes.
 |---|---|---|
 | `page-kind missing or not one of explanation, how-to, landing, reference, tutorial` | Front matter lacks `page-kind:` or has another value. | Add one of those. |
 | `image '<file>' has no alt text` | An image without alt text. | Add alt text that says what the image shows. |
+| `raw HTML: <img> has no alt text`, `<video> has no poster attribute`, `<video> has no aria-label or aria-labelledby`, `<video> has no <track kind="captions"> child` | Raw HTML (a `{raw} html` block) with an `<img>` lacking a non-empty `alt`, or a `<video>` lacking `poster`, a label or a captions track. The message names the page line. | Add the missing attribute or `<track>`. |
 | `fetch_media: <name> has no release_tag` | A manifest entry was added before its upload. | Upload the file and set `release_tag`. |
 | `document isn't included in any toctree` | A page outside the globbed folders. | Put it in one of the folders in step 2. |
