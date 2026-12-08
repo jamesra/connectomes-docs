@@ -47,7 +47,7 @@ behind the proxy are in
 
 | Host | Runs |
 |---|---|
-| Web host (Ubuntu) | viking-proxy, viking-certs, viking-docs, and an Identity with an empty database that answers Pitt's security scan |
+| Web host (Ubuntu) | viking-proxy, viking-certs, viking-docs, and an Identity with an empty database that answers Pitt's security scan. Its role also starts the gRPC annotation and corrections servers, which are not public |
 | Compute host (Ubuntu, GPU) | Segmentation servers, `nornir-build`, build dashboard and MQTT broker, viking-certs (manual mode: receives the web host's certificate) |
 | IIS host (Windows Server) | Legacy services: WCF annotation, OData, DataExport, tiles |
 | [Dev box](../../reference/host-layout.md#dev-box) (Windows) | Deploys every stack. Runs the SAM2 trainer, the galleries, and the build dashboard and MQTT broker. It also serves the production Identity (`identity.codepharm.net`), gRPC annotation (RC1 and RC2), section correction and segmentation servers, behind its own proxy. |
@@ -100,34 +100,38 @@ Pitt's load balancer passes TLS through to the proxy, and one wildcard certifica
 IT. Public DNS has records for `connectomes.pitt.edu` (the proxy), `identity` (the web host's Identity, not through
 the proxy) and `segmentation` (the compute host directly). The web host's Identity serves an empty database for
 Pitt's security scan; the working Identity is `identity.codepharm.net`. The web host's role preset includes `viking-annotation` and `viking-corrections`, but their names `annotation`
-and `corrections` are not public yet: they have no DNS record. Unknown names reach these docs. Test these names through public DNS only: a `--resolve` to the proxy gives errors that real users never see.
+and `corrections` are not public: they have no DNS record. Unknown names reach these docs. Test these names through public DNS only: a `--resolve` to the proxy gives errors that real users never see.
 
 ## Who calls whom
 
 ```{mermaid}
 flowchart TB
     accTitle: Who calls whom
-    accDescr: The Viking client calls the IIS services for WCF and tiles and the segmentation and corrections services over gRPC. Galleries and the segmentation and corrections services read from the IIS services over OData, the gRPC client and VikingAU call the gRPC annotation service, and the IIS services, corrections and gRPC annotation all store their data in SQL Server.
-    cVW["Viking client<br/>(WCF)"] -->|"WCF,<br/>tiles"| cIis["IIS<br/>services"]
-    cVW -->|"gRPC"| cSC["Segmentation,<br/>corrections"]
-    cGal["Galleries"] -->|"OData"| cIis
-    cSC -->|"OData,<br/>files"| cIis
-    cSC ~~~ cVG["gRPC<br/>client,<br/>VikingAU"]
-    cVG -->|"gRPC"| cAn["gRPC<br/>annotation"]
+    accDescr: The Viking client calls the IIS services for WCF and tiles, and the segmentation and corrections services over gRPC. Galleries call segmentation over gRPC. Galleries, segmentation, corrections and DataExport (an IIS service) read from the IIS OData service, and DataExport asks corrections for correction fields. The gRPC client and VikingAU call the gRPC annotation service. The IIS services, corrections and gRPC annotation store their data in SQL Server.
+    cGal["Galleries"] -->|"gRPC"| cSeg["Segmentation"]
+    cVW["Viking client<br/>(WCF)"] -->|"gRPC"| cSeg
+    cVW -->|"gRPC"| cCor["Corrections"]
+    cExp["DataExport"] -->|"gRPC"| cCor
+    cVG["gRPC client,<br/>VikingAU"] -->|"gRPC"| cAn["gRPC<br/>annotation"]
+    cVW -->|"WCF,<br/>tiles"| cIis["IIS: WCF,<br/>OData, tiles"]
+    cGal -->|"OData"| cIis
+    cSeg -->|"OData,<br/>tiles"| cIis
+    cCor -->|"OData"| cIis
+    cExp -->|"OData"| cIis
     cIis --> cSQL["SQL Server"]
-    cSC -->|"corrections"| cSQL
+    cCor --> cSQL
     cAn --> cSQL
 ```
 
 Summary: clients call the annotation, tile, segmentation and correction services through the proxy;
-segmentation and corrections read annotations and volume files from the IIS services, and the annotation services
+galleries call segmentation, segmentation and corrections read annotations and volume files from the IIS services, and the annotation services
 read and write SQL Server.
 
 Every client signs in at Identity and sends its token with each call. The {term}`gRPC` annotation and corrections
 servers check tokens; corrections and segmentation also ask Identity which volumes (annotation contexts) they
 serve. Identity keeps its own databases in SQL Server. Those arrows, and the gRPC client's calls to segmentation and corrections (table below), are left out above for
 clarity.
-Corrections writes its maps to a folder that gRPC annotation reads. DataExport, on the IIS host, reads annotations through OData, not SQL Server, and asks the corrections server for correction fields. Calls to the services pass through
+Clients read section corrections only from the corrections server; gRPC annotation does not serve them. DataExport, on the IIS host, reads annotations through OData, not SQL Server, and asks the corrections server for correction fields. Calls to the services pass through
 a proxy (viking-proxy on the Pitt hosts, the dev box's own proxy for the services it serves); calls to SQL Server do not.
 
 ## Every container
@@ -142,11 +146,11 @@ Protocols: gRPC and HTTPS are both TLS on the service's own port, reached on 443
 | viking-proxy | Web host, ports 80 and 443 | nginx, SNI passthrough | Every server below | [Proxy](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/proxy.rst) |
 | viking-certs | Web host; compute host in manual mode | certbot (Let's Encrypt or {term}`ACME` with an account key; manual mode watches copied files) | Certificate authority; restarts the TLS services after renewal. The compute host's copy receives the web host's certificate; the IIS host gets `cert.pfx` by hand | [TLS](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/tls.rst) |
 | Identity (issuer, management site, WebApi) | Dev box (`identity.codepharm.net`); the web host runs one with an empty database | ASP.NET Core, Duende IdentityServer, OIDC | SQL Server | [Identity](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/identity.rst) |
-| gRPC annotation server | Dev box (RC1 and RC2) | ASP.NET Core, gRPC | SQL Server, Identity, correction maps | [Annotation (gRPC)](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/annotation_grpc.rst) |
+| gRPC annotation server | Dev box (RC1 and RC2) | ASP.NET Core, gRPC | SQL Server, Identity | [Annotation (gRPC)](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/annotation_grpc.rst) |
 | Corrections server | Dev box | ASP.NET Core, gRPC | SQL Server (or OData), Identity | [Section correction](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/corrections.rst) |
 | Segmentation server (SAM2) | Compute host (GPU), one container per model; legacy deploys on the dev box | Python, PyTorch, gRPC | Identity; OData and tiles (IIS) for the volumes Identity assigns it; otherwise clients send the tiles | [SegmentationServer](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/SegmentationServer/README.md) |
 | SAM2 trainer (`sam2-trainer:dev`, TensorBoard) | Dev box (GPU) | Python, PyTorch, Docker | Training sets on local disk, checkpoints on the NAS (SMB/CIFS), MQTT broker (progress) | [Train a segmentation model](../../how-to/train-a-segmentation-model.md) |
-| Galleries (TEM, SEM, router) | Dev box. The web host's proxy has gallery routes; no gallery runs there | Python web app behind nginx | OData, Identity (sign-in), segmentation, annotation crops on disk | [Annotation gallery](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/annotation-gallery/README.md) |
+| Galleries (TEM, SEM, router) | Dev box. The web host's proxy has gallery routes; no gallery runs there | Python web app behind nginx | OData and tiles (IIS), Identity (sign-in), segmentation (converter), annotation crops on disk | [Annotation gallery](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/annotation-gallery/README.md) |
 | Legacy IIS services (WCF annotation, OData, DataExport, tiles) | IIS host | .NET Framework 4.8 (WCF, built from Viking `Net4.8`; OData v4), ASP.NET Core (DataExport), static files | WCF and OData: SQL Server. DataExport: OData for annotations, the corrections server for correction fields. Tiles from volume folders | [Viking servers](https://github.com/jamesra/Viking/blob/dev/Documentation/source/server/architecture.rst), [IIS services](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/iis_legacy_services.rst) |
 | SQL Server | External server | Microsoft SQL Server | (none) | [SQL](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/sql.rst) |
 | Viking client (WCF, Net4.8): the one users run | Workstation | .NET Framework 4.8, WinForms, XNA | IIS (WCF, tiles), Identity, segmentation, corrections | [Viking usage](https://github.com/jamesra/Viking/blob/Net4.8/Documentation/source/Client/useage.rst) |
