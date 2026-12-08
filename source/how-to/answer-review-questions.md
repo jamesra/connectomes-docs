@@ -173,12 +173,16 @@ placed by the pair's current `.stos`.
 
 **Colour vision.** The magenta-and-green overlay stays distinguishable for red-green colour blindness (it shows as
 blue and yellow), and **Hold: hide B**, the opacity slider, flicker and **A on top** / **B on top** give a check that
-needs no colour. Two cues rely on red against green alone:
+needs no colour. Cues that use colour also differ in another way:
 
-- The prune view's kept and pruned outlines and histogram bars. Pruned tiles are also darkened, so read the tiles
-  by brightness; read the histogram by the yellow threshold line (bars left of it are pruned).
-- Overlay shapes a session draws in red and green (for example worse and better seams). Tap each shape to read its
-  label.
+- **Prune:** kept tiles are blue and pruned tiles orange; pruned tiles are shaded with a dashed outline, and pruned
+  histogram bars are hatched.
+- **Overlay shapes** a session draws: a red shape (usually worse) is dashed, other colours solid. Tap a shape to read
+  its label.
+- **Seams:** tension runs light to dark, and the highest bin is also hatched; tap a seam for its tension in pixels.
+  A threshold cut is a thin cyan X, a hand cut a thick white X. An undecided suspect has a dashed ring, a decided
+  one a solid ring.
+- **Merging layouts:** the base layout's tile outlines are dashed, the new layouts' solid.
 
 ## Troubleshooting
 
