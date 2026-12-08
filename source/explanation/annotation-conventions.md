@@ -178,7 +178,7 @@ glial membrane beside a synapse ([Mark contacts that carry no signal](../how-to/
 Which types count as connections is the analysis's choice, and it depends on the volume's type list
 ([Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md)).
 
-How to make, flip and check links: [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md).
+How the records are stored (`Bidirectional`, source and target, `ParentID`): [How annotations are stored](annotation-data-model.md#structure-links). How to make, flip and check links: [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md).
 Which type pairs annotators have linked in RC1, and why Viking refuses a link:
 [Structure types and links](../reference/structure-types-and-links.md). What each contact looks like in the tissue:
 [Recognise structures](recognise-structures.md).

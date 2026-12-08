@@ -93,24 +93,27 @@ The locations of a structure and its location links form its skeleton, a graph w
 
 ## Structure links
 
-A structure link joins two different structures; it makes the circuit.
+A structure link joins two different structures, the two halves of a contact. Each record has a source and a target
+and a `Bidirectional` flag. Which kinds of link are directed and which are not is in
+[Annotation conventions](annotation-conventions.md#links); how the records look:
 
-- **Chemical synapse:** one-way, from the presynaptic structure (source) to the postsynaptic one (target). Synapse
-  844 (Ribbon Synapse, parent cell 180) links to 95383 (Postsynapse, parent cell 95382): cell 180 is presynaptic to
+- **One-way (`Bidirectional` false):** source is the presynaptic structure, target the postsynaptic one. Synapse 844
+  (Ribbon Synapse, parent cell 180) links to 95383 (Postsynapse, parent cell 95382): cell 180 is presynaptic to
   cell 95382.
-- **Gap junction, adherens junction:** bidirectional; source and target carry no meaning. Adherens 95289 (cell 6169)
-  links to 95288 (cell 180) this way.
+- **Two-way (`Bidirectional` true):** source and target carry no meaning. Adherens 95289 (cell 6169) links to 95288
+  (cell 180) this way.
 
 Structure links join the child structures, not the cells. To get the cell-to-cell circuit, follow each end's
-`ParentID` to its cell. Fields: [Structure links](../reference/annotation-records.md#records-structure-links). Which
-types annotators link, and in which direction, is listed in
-[Structure types and links](../reference/structure-types-and-links.md).
+`ParentID` to its cell ([child structures](annotation-conventions.md#child-structures)). Fields:
+[Structure links](../reference/annotation-records.md#records-structure-links). Which types annotators link, and in
+which direction, is listed in [Structure types and links](../reference/structure-types-and-links.md).
 
 (types-and-tags)=
 ## Types and tags
 
-Each volume has its own list of {term}`structure type`s. A type's parent says which type its structures normally
-belong to; in RC1 most types sit under Cell. Fields:
+Each structure has a `TypeID`. The list of {term}`structure type`s is stored per volume, and its meaning comes from
+the volume ([Structure types belong to the volume](annotation-conventions.md#structure-types-belong-to-the-volume)).
+A type's `ParentID` names the type its structures normally belong to. Fields:
 [Structure types](../reference/annotation-records.md#records-structure-types); the RC1 list is in
 [Structure types and links](../reference/structure-types-and-links.md).
 
