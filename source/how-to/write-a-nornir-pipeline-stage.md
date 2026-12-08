@@ -16,6 +16,12 @@ sources:
   - nornir:.cursor/skills/nornir-pipelines-xml/SKILL.md
   - nornir:.cursor/rules/Self-updating-pipelines.mdc
   - nornir:pytest.ini
+  - nornir:nornir-shared/nornir_shared/checksum.py (FileChecksum is the md5 of the bytes; FilesizeChecksum is the file size)
+  - nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (Select Required="Any", _RaiseIfAnyRequiredSelectNeverMatched)
+  - nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh (Leveled assembled levels 16 and 32)
+  - nornir:nornir-docker/compose.cursor-dev.yaml (/nornir-testdata read-only, /tmp/nornir-test-output)
+  - nornir:nornir-docker/cursor-dev-entry.sh (TEM scripts on PATH in the programmer shell)
+  - "Walked 2026-12-08 on a git-archive copy of nornir dev at release 1.7.42 (dd577b8 and its submodule commits) in nornir:dev-cursor-base, CPU, with an example pipeline InvertAssembled (Leveled level 16 -> Inverted) in a new module operations/example.py: before the __init__.py import, test_pipelines_xml_importable_stages.py failed with 'function not found'; after it, 4 pipeline tests + that file passed; on a fresh copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square section 695, TEMImport and TEMBuild exit 0 (77 s), the stage wrote Inverted/Images/016, a rerun left it byte-identical with the same time, a changed Leveled image rebuilt it (input + output = 255 everywhere), TEMBuild again kept the Inverted filter; -InputFilter Levelled exited 0 with a warning, and exit 1 with the 'matched nothing in any section' message once the Select had Required=\"Any\"; two different 16x16 PNGs had the same size (74 bytes), so a size checksum missed the change"
 ---
 
 # Write a Nornir pipeline stage
@@ -32,7 +38,8 @@ function in `nornir_buildmanager.operations`. That function is the stage.
 The engine already selects nodes, skips missing ones, deletes invalid ones and saves what changed. Leave all of
 that to the XML. The Python handles one node it is given.
 
-Set up the checkout first: [Build and test the tools from source](build-and-test-from-source.md), section Nornir.
+Set up the checkout first: [Build and test the tools from source](build-and-test-from-source.md), section Nornir,
+or the [Nornir programmer shell](nornir-programmer-shell.md), which step 5 uses.
 
 ## 1. Find a pipeline that does something similar
 
@@ -82,10 +89,14 @@ the output filter once, then handles each assembled level:
 |---|---|---|
 | `<Argument flag dest default type help>` | An `argparse` option. `dest` becomes a keyword argument of every `PythonCall` and a `#dest` variable. `type="IntegerList"` parses `1,3,5-7`. | Omitted with no default: `None`. |
 | `<Iterate VariableName XPath [Root] [Validate] [SortAttribute]>` | Runs its children once per matching node, bound to `VariableName`. | Each node is validated first; an invalid node is **deleted** and skipped. `Validate="False"` keeps invalid nodes (needed when you repair what they point to). |
-| `<Select VariableName XPath [Root] [Required]>` | Binds the first match. | Inside an `Iterate`: skips that iteration. At the top level: skips the rest of the pipeline and exits 0. `Required="True"` makes no match an error instead; use it on the node the pipeline exists to process, never on per-section selects. |
+| `<Select VariableName XPath [Root] [Required]>` | Binds the first match. | Inside an `Iterate`: skips that iteration. At the top level: skips the rest of the pipeline and exits 0. `Required="True"` makes no match an error instead; use it on the node the pipeline exists to process, never on per-section selects. `Required="Any"` skips sections that lack the node, but stops the run with an error if it matched in no section at all. |
 | `<RequireMatch Attribute RegEx [Root]>` | The attribute must match the regular expression. | Skips the iteration. |
 | `<RequireSetMembership Attribute List [Root]>` | The attribute must be in a list argument (`#Sections`, `#Levels`). | Skips the iteration. If the list argument was not given, everything passes. |
 | `<PythonCall Function="module.func" [Module] name="#var">` | Calls `nornir_buildmanager.operations.<module>.<func>` (or `Module`). | An exception stops the pipeline. |
+
+Put `Required="Any"` on the per-section `Select` of the input the user names (`Filter[@Name='#InputFilter']`).
+Without it, a misspelt `-InputFilter` skips every section and the run exits 0 with only a warning; with it, the run
+exits 1 and lists the filters that do exist.
 
 Give the pipeline `Help`, `Description` and an `Epilog` example in the command-first order
 `nornir-build <Pipeline> <volume> ...`; `nornir-build help <Pipeline>` prints them.
@@ -114,6 +125,38 @@ Give the pipeline `Help`, `Description` and an `Epilog` example in the command-f
    the output node, and return `None` when they still match. This is how volumes rebuild themselves: when an input
    changes, the next run of the same pipeline rebuilds only what depended on it. Users never delete derived
    filters by hand, so a stage that misses an input change leaves stale images in the volume.
+
+   Use `nornir_shared.checksum.FileChecksum` (the md5 of the file's bytes) for an input image.
+   `FilesizeChecksum` is only the file size: two different images of the same size match, and the stale output
+   stays.
+
+### Inputs and outputs in the volume tree
+
+A stage reads nodes the XML handed it and writes a new node next to them, never into the input. For an image stage
+the input is a level of a filter's assembled images and the output is a new filter in the same channel, in its own
+folder ([how a volume folder is organised](../explanation/nornir-volume-structure.md)):
+
+```text
+TEM/0695/TEM/Leveled/Images/016/0695_TEM_Leveled.png      input: section 695, channel TEM, filter Leveled, level 16
+TEM/0695/TEM/Inverted/Images/016/0695_TEM_Inverted.png    output: a new filter Inverted, same level
+```
+
+Get or create the output with `channel_node.GetOrCreateFilter(name)`, then
+`output_filter.Imageset.GetOrCreateImage(downsample, output_filter.DefaultImageName('.png'), GenerateData=False)`.
+The output filter's `VolumeData.xml` then records what the image was built from:
+
+% check: skip VolumeData.xml written by an example stage on a test volume
+
+```xml
+<ImageSet Path="Images" InputTransform="Grid" InputTransformChecksum="6130cd96..." InputTransformType="...">
+  <Level Path="016" Downsample="16">
+    <Image Path="0695_TEM_Inverted.png" SourceImageChecksum="8a5753a1..." Checksum="165792" />
+  </Level>
+</ImageSet>
+```
+
+`InputTransform*` are copied from the input's `ImageSet`, so later stages know which mosaic placed the image;
+`SourceImageChecksum` is the md5 of the input image that step 3.5 compares.
 
 A stage that changes images changes what annotators trace. Say in the pipeline's `Help` what it does to the tissue
 image (contrast, geometry, resolution), and keep the transform and mask attributes of the input on the output, as
@@ -158,10 +201,53 @@ Then check the command line the user will see:
 nornir-build help AdjustAssembledContrast
 ```
 
-## 5. Commit
+## 5. Run it on test data
+
+A real section catches what a fixture misses: the node names TEMBuild writes, image sizes, and whether a later
+build keeps your output. Work in the [Nornir programmer shell](nornir-programmer-shell.md), where your checkout is
+installed and the test data is mounted read-only. Copy one section each time; never reuse a copy a failed run
+touched.
+
+1. Copy section 695 of the `RC2_4Square` capture (four tiles) and build it. On a CPU this takes a few minutes:
+
+   ```bash
+   W=/tmp/nornir-test-output/my-stage
+   mkdir -p $W/capture
+   cp -r /nornir-testdata/PlatformRaw/IDOC/RC2_4Square/695 $W/capture/
+   TEMImport $W/volume $W/capture
+   TEMBuild $W/volume
+   ```
+
+   The section now has `Quantized`, `Leveled` (assembled levels 16 and 32) and `Mask` filters.
+
+2. Run your pipeline, then check its output in the section's folder (`$W/volume/TEM/0695/TEM/`) and in its
+   `VolumeData.xml`:
+
+   ```bash
+   nornir-build <YourPipeline> $W/volume -Downsample 16
+   ```
+
+3. Run it again: nothing may be rewritten. Record the output's md5 first and compare after:
+
+   ```bash
+   md5sum $(find $W/volume/TEM -path '*<OutputFilter>*' -name '*.png') > $W/out.md5
+   nornir-build <YourPipeline> $W/volume -Downsample 16
+   md5sum -c --quiet $W/out.md5
+   ```
+
+   `md5sum -c --quiet` prints nothing when every file is unchanged; check the file times too.
+
+4. Change the input (rebuild it with other settings, or overwrite the input image), run again and check the output
+   was rebuilt.
+5. Run `TEMBuild $W/volume` again and check your filter is still there. A node that fails validation is deleted
+   by the next pipeline that iterates over it.
+6. Pass a misspelt input name (`-InputFilter Levelled`): the run should exit 1 (`Required="Any"`, step 2).
+7. Delete `$W` when done.
+
+## 6. Commit
 
 1. Commit inside `nornir-buildmanager`, then the new submodule pointer in the umbrella
-   ([Build and test the tools from source](build-and-test-from-source.md), Nornir step 4).
+   ([Ship a Nornir change across submodules](ship-a-nornir-change-across-submodules.md)).
 2. If the pipeline belongs on the usual path for building a volume, add it to Nornir's
    [pipeline catalogue](https://github.com/jamesra/nornir/blob/dev/docs/pipelines.rst) and to
    [Build a volume](build-a-volume.md).
@@ -176,7 +262,9 @@ nornir-build help AdjustAssembledContrast
 | `Unexpected element name in Pipeline.XML: <tag>` | An element the engine does not know (a typo, or `<Parameter>` for `<Parameters>`). | Use only the elements in the table above. |
 | `List attribute missing on <RequireSetMembership> node` | `RequireSetMembership` without `List`. | Add `List="#<dest>"`. |
 | `Required Select matched nothing: XPath ... under ...` | A `Select Required="True"` found no node, for example a misspelt `StosMap` name. | Check the name the user passed; the pipeline stopped on purpose. |
-| The pipeline exits 0 and did nothing | A top-level `Select` without `Required="True"` matched nothing. | Add `Required="True"` to the node the pipeline exists to process. |
+| The pipeline exits 0 and did nothing | A top-level `Select` without `Required="True"` matched nothing, or a per-section one without `Required="Any"` matched in no section (`Select matched nothing; skipping the rest of this step` warnings). | Add `Required="True"` to the node the pipeline exists to process, `Required="Any"` to the per-section input. |
+| `Select <Variable> matched nothing in any section: XPath ... Existing Filter: ...` | A `Required="Any"` select found nothing in any section, for example a misspelt `-InputFilter`. | Use one of the names listed. |
+| A changed input image does not rebuild the output | The stored checksum is the file size (`FilesizeChecksum`), and the new image has the same size. | Store `FileChecksum` (md5) instead (step 3.5). |
 | Nodes vanish from `VolumeData.xml` during a run | `Iterate` deleted nodes that failed validation. | Use `Validate="False"` on an `Iterate` that must see invalid nodes; `nornir-build -no-delete ...` logs what would be deleted without deleting it. |
 | `<module>.<func> Exception` followed by a traceback | The stage raised; without `-debug` the engine wraps the exception and stops the pipeline. | Read the traceback; run with `-debug` to stop in a debugger at the original exception. |
 | An attribute on `PythonCall` always has its default value | The stage reads it from `Parameters`, which holds only `<Entry>` items. | Take it as a keyword argument of the function. |

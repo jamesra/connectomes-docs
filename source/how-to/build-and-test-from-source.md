@@ -146,8 +146,8 @@ Every `nornir-*` package (and `dm4`) is a git submodule of the umbrella reposito
    [Ship a Nornir change across submodules](ship-a-nornir-change-across-submodules.md).
 
 Pipelines and their arguments are declared in `nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml`;
-Nornir's [pipelines reference](https://github.com/jamesra/nornir/blob/dev/docs/pipelines.rst) lists them.
-<!-- media wanted: none; a how-to "Write a Nornir pipeline stage" is a candidate next page. -->
+Nornir's [pipelines reference](https://github.com/jamesra/nornir/blob/dev/docs/pipelines.rst) lists them. To add
+one, or a step in one: [Write a Nornir pipeline stage](write-a-nornir-pipeline-stage.md).
 
 
 ## Sam2Trainer (`master`)
