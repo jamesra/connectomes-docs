@@ -93,7 +93,9 @@ sam2-em-train -refresh training.run_name=sam2_em_v7 data.root=/data-local/v4 dat
   shell; from outside the container use `docker exec -d sam2-trainer-cursor-dev-1 bash -c '...'` as in
   [Resume a run](run-training-and-serving-on-one-gpu.md#resume-a-run).
 - It trains the volumes in `data.volumes` (RC1, RC2, RPC1 and RPC2). A volume folder not in that list is ignored; to
-  add one, pass the whole list, for example `'data.volumes=[RC1,RC2,RPC1,RPC2,<volume>]'`.
+  add one, pass the whole list, for example `'data.volumes=[RC1,RC2,RPC1,RPC2,<volume>]'`. At startup the log names
+  every exported volume it leaves out:
+  `WARNING: <data.root> also holds exported volume(s) <names>, which are not in data.volumes and will not train`.
 - A run trains until its validation stops improving (early stopping) or `training.num_epochs` is reached.
 - Every 200 steps and every epoch it saves `last.pt`; the best epoch is `best_model.pt`.
 - Run directory (checkpoints, `split.json`, TensorBoard events): `$SAM2_CHECKPOINT_ROOT/runs/<run>`.

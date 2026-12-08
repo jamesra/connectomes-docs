@@ -20,6 +20,10 @@ sources:
   - Sam2Trainer:README.md
   - Sam2Trainer:SegmentationServer/README.md
   - Sam2Trainer:SegmentationServer/segmentation_server/pyproject.toml
+  - Sam2Trainer:pyproject.toml (requires-python)
+  - Sam2Trainer:docker/Dockerfile (python3.13)
+  - Sam2Trainer:annotation-gallery/README.md (Tests)
+  - Sam2Trainer:annotation-gallery/Dockerfile
   - connectomes-deploy:README.md
 ---
 
@@ -153,6 +157,8 @@ one, or a step in one: [Write a Nornir pipeline stage](write-a-nornir-pipeline-s
 ## Sam2Trainer (`master`)
 
 The trainer and the segmentation server need an NVIDIA GPU for training and serving; their unit tests do not.
+Python outside the containers: the segmentation server installs on 3.11 or later, the trainer needs 3.13 or later
+(its container has 3.13), and the gallery image runs 3.14.
 
 1. Clone with the `gRPC_Protos` submodule:
 
@@ -178,6 +184,18 @@ The trainer and the segmentation server need an NVIDIA GPU for training and serv
    ```
 
    The install pulls SAM2 itself (the package `SAM-2`): the server imports it even though the tests replace it.
+
+4. Gallery tests (no GPU, no container). In a virtual environment, install the gallery image's packages plus the
+   test tools, then run the tests from the gallery folder:
+
+   ```bash
+   pip install "numpy>=2.2" pillow scipy grpcio protobuf contourpy pytest hypothesis
+   cd Sam2Trainer/annotation-gallery
+   python -m pytest tests
+   ```
+
+   The package list is the `pip install` line in `annotation-gallery/Dockerfile`. The mask-refresh import test also
+   needs the Nornir checkout at `D:\src\git\nornir\nornir-buildmanager` and skips without it.
 
 ## Troubleshooting
 

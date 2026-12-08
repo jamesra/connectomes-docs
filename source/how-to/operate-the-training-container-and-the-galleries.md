@@ -10,7 +10,8 @@ sources:
   - "Sam2Trainer:docker/example.TEM.env, docker/example.SEM.env"
   - "Sam2Trainer:annotation-gallery/server.py (/health, require_registry, segmentation-server sync at start, error replies)"
   - "Sam2Trainer:annotation-gallery/identity.py (required settings)"
-  - "Sam2Trainer:README.md (Build; Run / Dev Container; Gallery hostnames, certificate and access)"
+  - "Sam2Trainer:docker/example.cursor-dev.run.env (gallery keys, commented out)"
+  - "Sam2Trainer:README.md (One-time machine layout, required gallery keys; Build; Run / Dev Container; Gallery hostnames, certificate and access)"
   - "Sam2Trainer:.cursor/skills/sam2trainer-startup/SKILL.md (Where things are; Touching a run)"
 ---
 
@@ -154,7 +155,7 @@ This leaves the training container alone and does not change where `gallery.<dom
 
 - After a change to `docker\gallery-router\gallery.conf`: `docker exec gallery-router nginx -t`, then
   `docker exec gallery-router nginx -s reload`.
-- After a change to the shared `.env` (Identity URLs, client secrets, permissions): run the `up -d` line again;
+- After a change to `docker\.env` (Identity URLs, client secrets, permissions): run the `up -d` line again;
   Compose recreates the containers whose settings changed.
 - Certificate moves: [Move a dev box service to viking-certs](move-a-dev-box-service-to-viking-certs.md).
 
@@ -179,8 +180,8 @@ Stopping a gallery changes no training data, review list or annotation.
 | `Missing ...\docker\.env (Compose substitution).` or `Missing compose.net-mounts.override.yaml under ...` | The machine-local settings are not in place. | The Sam2Trainer README, **One-time machine layout**. |
 | `Left <container> (TEM) running. Nothing was changed.` | You answered **No** to replacing the other modality. | Nothing to fix; pause that run first if you meant to switch. |
 | `Ignoring container <id>: docker ps lists it but docker inspect fails` | Stale Docker state after a crash. | `docker rm -f <id>` as the message says, or restart Docker Desktop. |
-| Gallery log: `annotation-gallery: no volumes in GALLERY_VOLUME_DIR=/data-local; the data bind is missing or empty, exiting`, and the gallery keeps restarting | Docker started it before the WSL mirror was reachable. | Usually clears on the next restart. If not, check that the WSL distribution runs and the mirror path in the shared `.env` exists. |
-| `set GALLERY_SESSION_SECRET ...`, `set VIKING_IDENTITY_URL ...` or `copy VIKING_GALLERY_TEM_CLIENT_SECRET from the Identity host secrets.env ...` when Compose starts | A required setting is missing from the shared `.env` or `host.env`. | Add it ([Accounts and tokens](accounts-and-tokens.md)); never commit it. |
+| Gallery log: `annotation-gallery: no volumes in GALLERY_VOLUME_DIR=/data-local; the data bind is missing or empty, exiting`, and the gallery keeps restarting | Docker started it before the WSL mirror was reachable. | Usually clears on the next restart. If not, check that the WSL distribution runs and the mirror path in `docker\.env` (`SAM2_LOCAL_DATA_HOST_TEM` or `_SEM`) exists. |
+| `set GALLERY_SESSION_SECRET ...`, `set VIKING_IDENTITY_URL (the Identity issuer URL) in docker/.env`, `set SAM2_LOCAL_DATA_HOST_TEM in the shared .env ...` or `copy VIKING_GALLERY_TEM_CLIENT_SECRET from the Identity host secrets.env into docker/.env ...` when Compose starts | A key the galleries need is unset in `docker\.env` (on the dev box a hard link to `D:\Docker\Run\sam2-dev\.env`). The example file lists them commented out: `GALLERY_SESSION_SECRET`, `VIKING_GALLERY_TEM_CLIENT_SECRET`, `VIKING_GALLERY_SEM_CLIENT_SECRET`, `VIKING_IDENTITY_URL`, `VIKING_IDENTITY_API_URL`, `SAM2_LOCAL_DATA_HOST_TEM` and `SAM2_LOCAL_DATA_HOST_SEM`. | Set the key the message names in `docker\.env` ([Accounts and tokens](accounts-and-tokens.md)); never commit it. |
 | A gallery name answers `502 Bad Gateway` | That gallery container is down or restarting. | **Check them**; start it. |
 | All gallery names fail; 8081 and 8082 answer | `gallery-router` is down, or it cannot load its certificate. | `docker logs --tail 50 gallery-router`; certificate errors: [Move a dev box service to viking-certs](move-a-dev-box-service-to-viking-certs.md), **Troubleshooting**. |
 | `http://127.0.0.1:8060` does not answer | The training container is stopped. | Start it ([Start the training container](#start-the-training-container)). |
