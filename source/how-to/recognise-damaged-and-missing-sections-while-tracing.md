@@ -22,9 +22,18 @@ How to tell, while tracing in Viking, whether a section is missing or damaged, h
 to judge a link that jumps several sections.
 
 A **missing** section is a section number the volume does not have: it was never imaged or was lost. A
-{term}`damaged section` is in the volume, but torn, folded, stained or partly without image. Neither is a reason to
-stop a cell, but a jump across good sections is: the cell may branch or touch a partner there. Operators decide what
-to do with a bad section; their page is [Handle damaged and missing sections](handle-damaged-and-missing-sections.md).
+{term}`damaged section` is in the volume, but torn, folded, holed, warped, stained or partly without image in places.
+Damage comes in degrees, from a few specks to a hole across the cell you trace, so judge each place, not the section
+as a whole. Neither damage nor a missing number is a reason to stop a cell, but a jump across readable sections is:
+the cell may branch or touch a partner there. Operators decide what to do with a bad section; their page is
+[Handle damaged and missing sections](handle-damaged-and-missing-sections.md).
+
+Badly damaged sections are sometimes a {term}`leaf section` of the registration chain: registered onto one
+neighbour, with nothing registered onto them, so the next section is registered past them. Viking shows no sign of
+it, and a leaf can still be readable over most of its area. Across a leaf, and across any stretch of damage, traces
+may need more care: a process can sit a little off its place on the neighbours, or move further than usual between
+the two readable sections on either side. To list the cells whose tracing stops at such a place, see
+[Find open ends next to a missing or damaged section](find-open-ends-next-to-a-missing-or-damaged-section.md).
 
 ## See a missing section
 
@@ -43,22 +52,23 @@ from 100 to 103 joins neighbouring sections; nothing was skipped.
 If the section number column is hidden, turn it on in **Edit → Viewer Preferences → Section Number Overlay**. With a
 pen you can tap a number in the column to go to that section ([Set up a pen tablet](set-up-a-pen-tablet.md)).
 
-## See a damaged section
+## See damage on a section
 
-Viking does not mark damaged sections; you see the damage in the image. Step back and forth (**-**, **+**) and
-compare with the neighbours:
+Viking does not mark damage; you see it in the image. Step back and forth (**-**, **+**) and compare with the
+neighbours. The same section can be unreadable in one place and fine a few micrometres away:
 
 | What you see | What it is | Can you trace through it? |
 | --- | --- | --- |
 | A dark band where the tissue looks doubled or smeared | A fold: two layers of the section lie on top of each other. | Not inside the band; the rest of the section is usable. |
 | A bright gap with torn tissue edges | A tear: no tissue there, so the beam passes freely. | Not across the gap. |
 | A black area with straight edges | No image there (tiles missing). Black is also what you see while tiles still load. | Wait a few seconds; if it stays black, no. |
-| Dark spots or a haze over the membranes | Stain precipitate or dirt. | Often yes, with care at membranes and synapses. |
+| Dark spots or a haze over the membranes | Stain precipitate or dirt. | Often yes, with care at membranes and synapses. One speck alone: [Tell a stain-precipitate speck from a dense-core vesicle or glycogen](tell-a-stain-precipitate-speck-from-a-dense-core-vesicle-or-glycogen.md). |
 | The whole field shifts or turns against the sections above and below | A registration error, not damage to the tissue. | Don't trace across it: links would join different cells. Tell the volume's administrator, with the position (**Ctrl+C**, [Share a location](share-a-location.md)). |
 
-The four examples below are RC1, each damaged section between its neighbours at the same place and the same zoom,
+The four examples below are RC1, each section shown between its neighbours at the same place and the same zoom,
 drawn in the registered volume's orientation as Viking shows them. The yellow ticks point at the same place on every
-section. The fold and the tear run much further than the view: each crosses the whole section.
+section. The fold and the tear run much further than the view: each crosses the whole section. Each picture shows
+one kind of damage at one place; it does not say the whole section is unreadable.
 
 ```{image} ../_static/figures/damaged-sections/fold.jpg
 :alt: Three electron micrographs of the same place on RC1 sections 252, 253 and 254, side by side, yellow ticks pointing at the centre. On 253, labelled fold, a black area with straight edges covers the lower left of the view, with fainter overlapping layers inside it, and a thin dark crease runs from it to the right edge; neurites show in the rest of the view. On 252 and 254 the same place shows neurites and their membranes, with no black area.

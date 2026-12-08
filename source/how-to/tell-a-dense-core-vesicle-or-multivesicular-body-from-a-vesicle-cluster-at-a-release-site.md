@@ -95,9 +95,9 @@ density next to a fusing dense-core vesicle. Press **F12**, enter `690570`, and 
 the habit of leaving such a half unlinked with a note are RC1's, not a rule
 ([Which labels to trust](../explanation/which-labels-to-trust.md)).
 
-% check: odata Locations(690570)?$select=ID,ParentID,Z
+% check: odata Locations(690570)?$select=ID,ParentID
 ```json
-{"ID": 690570, "ParentID": 48284, "Z": 234}
+{"ID": 690570, "ParentID": 48284}
 ```
 
 Compare positions in Viking, not from exported volume positions, unless they are current; on RC1 they are stale at

@@ -100,6 +100,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   a ribbon on adjacent sections, the size of the postsynaptic density across sections, and what to record.
 - [Tell a dense-core vesicle or multivesicular body from a vesicle cluster at a release site](../how-to/tell-a-dense-core-vesicle-or-multivesicular-body-from-a-vesicle-cluster-at-a-release-site.md):
   a membrane round the group, dark cores, a density across the cleft, and the sections on either side.
+- [Tell a stain-precipitate speck from a dense-core vesicle or glycogen](../how-to/tell-a-stain-precipitate-speck-from-a-dense-core-vesicle-or-glycogen.md):
+  darkness, edge, halo and the adjacent sections, and what to mark for each.
 - [Link a gap junction between sister branches of one cell](../how-to/link-a-gap-junction-between-sister-branches-of-one-cell.md):
   check both branches are the cell's, place both halves on it, link once, and leave it out of counts between cells.
 - [Audit a cell's self gap junctions: keyhole or annotation error](../how-to/audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md):
