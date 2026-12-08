@@ -16,11 +16,13 @@ stack.
 
 (dev-box)=
 The **dev box** is the Windows machine operators deploy from: it holds `Run/_host/targets.psd1` and runs
-`stack.ps1 -Target <name>` against the other hosts.
+`stack.ps1 -Target <name>` against the other hosts. A machine that only deploys, and runs no stack, is an
+{term}`operator machine`; it holds the same `targets.psd1`.
 
 Every machine that runs a stack (dev box, compute host, web host, IIS host) has the same tree under one root,
 `NORNIR_DOCKER_USER_ROOT`: `D:\Docker` on Windows, `/srv/docker` on Ubuntu. `Initialize-DockerHost.ps1` creates it
-and copies the templates in; it never overwrites a file, so re-run it after adding a stack to a host. Nothing under
+and copies the templates in; it never replaces a settings or secrets file or a value already set (it fills empty
+keys in `host.env` and writes its own launchers again), so re-run it after adding a stack to a host. Nothing under
 the root is in git. Set-up steps: [Set up the server hosts](../how-to/set-up-server-hosts.md).
 
 ## The tree

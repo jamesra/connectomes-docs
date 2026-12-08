@@ -16,7 +16,7 @@ sources:
 # Find why one Viking save failed on the WCF annotation server
 
 Go from an annotator's **Change not saved** report to the reason, through the {term}`WCF` annotation server's line in the
-IIS log and, when there is one, its entry in the IIS host's Application event log.
+IIS log and, when there is one, its entry in the {term}`IIS host`'s Application event log.
 
 Each save is a traced location, link or structure that should now be in the volume's database. A save that failed
 is missing tissue in a cell's reconstruction, or a synapse missing from its circuit, until someone redoes it. The

@@ -82,7 +82,7 @@ with [Size a new compute host](size-a-new-compute-host.md).
 On the new machine, with the stacks from "Before you start", item 2:
 
 ```bash
-pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -Stacks nornir-build,nornir-dashboard,viking-certs,viking-segmentation -VikingRepoRoot /srv/src/Viking -SetUserEnv
+pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -Stacks nornir-dashboard,nornir-build,viking-certs,viking-segmentation -VikingRepoRoot /srv/src/Viking -SetUserEnv
 ```
 
 `viking-certs` runs from the Viking checkout: without `-VikingRepoRoot` the script stops before writing anything.

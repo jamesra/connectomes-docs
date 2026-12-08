@@ -101,6 +101,10 @@ On each server, logged in as the account you will deploy as (it must be able to 
    pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role web -VikingRepoRoot /srv/src/Viking -SetUserEnv
    ```
 
+   It prints each folder and file it made (`copied ... (edit it)`), a short `Next:` list, then runs `doctor`. On a new
+   host `doctor` ends with `[FAIL]` lines for every empty setting and secret and for the missing certificate, and
+   `<n> problem(s).`: expected until steps 4 to 6. The `Next:` list names the order `all up` will use; follow this page for the rest.
+
 5. Compute host only: `Initialize-DockerHost.ps1` has no option for the {term}`Sam2Trainer` checkout. Set it in
    `/srv/docker/Run/_host/host.env`:
 
@@ -237,13 +241,11 @@ Fix every `[FAIL]` line. Certificate lines fail until step 6, and DNS lines warn
 
 ## 7. Start the compute host
 
-Start the dashboard first, so the build container joins its network:
+One command starts the four stacks in `NORNIR_DOCKER_HOST_STACKS` order. `-Role compute` lists the dashboard first,
+so the build container joins its network:
 
 ```powershell
-stack.ps1 nornir-dashboard up -Target compute
-stack.ps1 nornir-build up -Target compute
-stack.ps1 viking-certs up -Target compute
-stack.ps1 viking-segmentation up -Target compute
+stack.ps1 all up -Target compute
 ```
 
 `viking-segmentation up` starts the default model. Add the others on the compute host with

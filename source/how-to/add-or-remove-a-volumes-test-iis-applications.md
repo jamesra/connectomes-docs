@@ -35,7 +35,7 @@ applications (read 2026-12-06), the Viking scripts in `sources:` and Microsoft's
 marked **read-only** change nothing. Report what happens to the Docs session so the page can be fixed.
 ```
 
-Every command runs on the IIS host in PowerShell 7 as administrator. Below, `<volume>` is the volume's IIS
+Every command runs on the {term}`IIS host` in PowerShell 7 as administrator. Below, `<volume>` is the volume's IIS
 application name (for example `RC1`), and `<site>` is `Default Web Site` unless `VIKING_IIS_SITE_NAME` says
 otherwise. The site root is `C:\inetpub\wwwroot` and the deploy root `C:\Services`; use yours if they differ
 (`Deploy-VikingIis.ps1 -Action Status` prints both).

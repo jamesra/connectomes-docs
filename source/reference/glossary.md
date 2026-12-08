@@ -991,6 +991,12 @@ health check
   nothing by itself. It says only that the probe passed from inside the container. See
   [What a Docker health check tells you](../explanation/what-a-docker-health-check-tells-you.md).
 
+host.env
+  `Run/_host/host.env` under the {term}`layout root`: the host settings file. It holds the machine's settings for every
+  {term}`stack` on that host (domain, TLS mode, checkout folders, and `NORNIR_DOCKER_HOST_STACKS`, the stacks the host
+  runs and the order `stack.ps1 all up` starts them), but no secrets. `Initialize-DockerHost.ps1` creates it from the
+  example. See [Host layout](host-layout.md).
+
 host secrets file
   `Run/_host/secrets/secrets.env` under the {term}`layout root`: the secrets every {term}`stack` on that host reads,
   such as each {term}`shared client secret`. It is read after `host.env` and before each stack's {term}`run env`, so
@@ -1005,6 +1011,11 @@ IIS
   Internet Information Services, the web server built into Windows. It runs the OData, Export and WCF annotation
   services for every volume. See {term}`IIS services` and
   [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md).
+
+IIS host
+  The Windows machine that runs the {term}`IIS services` for every volume; it is the `iis` {term}`target` and the
+  default upstream of the web host's proxy. See
+  [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md).
 
 IIS services
   The services that still run on Windows IIS rather than Docker: OData, Export and the WCF annotation server. All
@@ -1142,6 +1153,11 @@ submodule pointer
   The commit of a submodule's repository that the parent repository records. After you commit inside a submodule,
   commit the new pointer in the parent too. `git submodule status` shows `+` where they differ. See
   [Build and test from source](../how-to/build-and-test-from-source.md).
+
+target
+  A host that `stack.ps1` acts on from the {term}`operator machine`. The `-Target <name>` switch picks it; the name is
+  the key of its entry in the {term}`targets file` (for example `compute`, `web` or `iis`). `all` with `-Target` acts
+  on that entry's `Stacks`. Without `-Target` the command runs on the machine you type it on.
 
 targets file
   `Run/_host/targets.psd1` on an {term}`operator machine`: one entry per host with its SSH login and folders, which

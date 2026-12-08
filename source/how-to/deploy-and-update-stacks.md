@@ -9,20 +9,22 @@ sources:
 
 # Deploy and update stacks
 
-Roll a pushed change out to a server host, check it came up, and read its logs, all from the dev box.
+Roll a pushed change out to a server host, check it came up, and read its logs, all from the machine you deploy from.
 
-Every command here runs on the dev box (the Windows machine with `Run/_host/targets.psd1`) in PowerShell 7. Each
-option and action: [stack.ps1 commands](../reference/stack-commands.md). First-time set-up:
-[Set up the server hosts](set-up-server-hosts.md).
+Every command here runs in PowerShell 7 on the machine that holds the {term}`targets file`: the {term}`dev box` or an
+{term}`operator machine`. Each option and action: [stack.ps1 commands](../reference/stack-commands.md). First-time
+set-up: [Set up the server hosts](set-up-server-hosts.md).
 
 ## Roll out a change
 
-1. Check the target host; fix every `[FAIL]` line before going on:
+1. Check the {term}`target` host; fix every `[FAIL]` line before going on:
 
    ```powershell
    stack.ps1 doctor -Target compute
    ```
 
+   To see first what the step 3 command would change on the host (code, settings, image tags), read-only:
+   [Check what `stack.ps1 <stack> up` would change on a host](check-what-stack-ps1-up-would-change-on-a-host.md).
 2. Push the commits you want deployed (submodule commits first, then the parent repository). `-Sync` deploys what is
    on GitHub, not your working tree, and stops if your branch is not pushed.
 3. Rebuild the stack on the target from the pushed code:
@@ -58,7 +60,10 @@ For the segmentation stack, set `VIKING_SEGMENTATION_IMAGE` in its run env to a 
 stack.ps1 viking-segmentation up -Target compute -Sync -Images ghcr
 ```
 
-`-Images ghcr` pulls before `up`. Use `up`, not `rebuild`: `rebuild` builds again after the pull.
+`-Images ghcr` pulls before `up`. Use `up`, not `rebuild`: `rebuild` builds again after the pull. To prove each
+container now runs the pulled image, and to update a stack whose tag moves on its own (`nginx:stable`):
+[Update a stack after a floating-tag pull](update-a-stack-after-a-floating-tag-pull.md). To go back:
+[Roll back an image](roll-back-an-image.md).
 
 ## Everyday commands
 

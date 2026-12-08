@@ -25,7 +25,7 @@ This page moves the stack between two `stack.ps1` hosts. The working Identity on
 runs from a legacy deploy, and moving it is a separate question: [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md).
 Moving a gRPC service instead: [Move a gRPC service stack to another host](move-a-grpc-service-stack-to-another-host.md).
 
-Commands run on the dev box in PowerShell 7 unless a step says otherwise. `<old>` and `<new>` are target names in
+Commands run on the dev box in PowerShell 7 unless a step says otherwise. `<old>` and `<new>` are {term}`target` names in
 `Run/_host/targets.psd1`; `<old-ssh>` and `<new-ssh>` their `Ssh` values; `<new host>` the name the web host's proxy
 uses for the new host; `<identity name>` the public Identity name (`VIKING_HOSTNAME_IDENTITY`); `<cert name>` the
 `TLS_CERT_NAME`. Paths assume Ubuntu (`/srv/docker`).

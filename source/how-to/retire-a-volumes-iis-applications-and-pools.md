@@ -12,7 +12,7 @@ sources:
 # Retire a volume's IIS applications and pools
 
 Remove one retired volume's applications (the volume, its `Annotation`, `OData` and `Export` children and its
-`...Test` set) and the application pools only it used from the IIS host, without touching any other volume.
+`...Test` set) and the application pools only it used from the {term}`IIS host`, without touching any other volume.
 
 This is step 5 of [Retire a volume](retire-a-volume.md) in detail. Do it after that page's steps 2 and 3: the
 database archive is confirmed and the volume is gone from Identity, so no annotator is sent to these applications

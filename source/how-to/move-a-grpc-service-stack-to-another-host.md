@@ -27,7 +27,7 @@ The public name (`annotation.<domain>`, `corrections.<domain>`) stays the same. 
 name changes, so clients need no new VikingXML or settings. The annotation databases stay on the SQL Server: the move
 copies settings, secrets and, for corrections, the published correction maps, never annotations.
 
-Commands run on the dev box in PowerShell 7 unless a step says otherwise. `<old>` and `<new>` are target names in
+Commands run on the dev box in PowerShell 7 unless a step says otherwise. `<old>` and `<new>` are {term}`target` names in
 `Run/_host/targets.psd1`; `<old-ssh>` and `<new-ssh>` are their `Ssh` values. `<stack>` is `viking-annotation` or
 `viking-corrections`. Paths assume Ubuntu hosts (`/srv/docker`); on a Windows host the root is `D:\Docker`. Every
 option: [stack.ps1 commands](../reference/stack-commands.md).

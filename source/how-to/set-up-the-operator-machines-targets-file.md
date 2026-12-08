@@ -20,7 +20,7 @@ sends a command to the wrong host or folder, pulls the wrong images, or leaves a
 Before you start: the operator machine is set up and your SSH key is on every host
 ([Set up a new operator machine](set-up-a-new-operator-machine.md), steps 1 to 3 and 5).
 
-Placeholders: `<host>` is a target key (`web`, `compute`, `iis`), `<login>` the host's deploy account and name
+Placeholders: `<host>` is a {term}`target` key (`web`, `compute`, `iis`), `<login>` the host's deploy account and name
 (`deploy@<host name>`), `<root>` the host's layout root.
 
 ## 1. Start with the fields that reach each host

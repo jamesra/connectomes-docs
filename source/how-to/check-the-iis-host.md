@@ -20,7 +20,7 @@ A read-only check of the Windows {term}`IIS` host that serves each volume's anno
 application pools running, how many requests failed with a 500, what the event log says, and how full the disk is.
 It ends with what can be deleted when the disk fills.
 
-The IIS host is where Viking saves every traced location, link and structure, and where analysis scripts read them
+The {term}`IIS host` is where Viking saves every traced location, link and structure, and where analysis scripts read them
 (OData, Export). A stopped pool means a volume can't save; a run of 500s means saves or queries fail for someone.
 [Check the services each day](check-the-services-each-day.md) only asks `https://websvc.<domain>/` for a status
 below 500, which passes even when one volume's pool is stopped. Run this page once a week, and whenever an annotator

@@ -202,7 +202,7 @@ web host, after `stack.ps1 viking-proxy up` in step 6 has created the folders (o
 
 ## 5. Point the dev box at the new machine
 
-Follow [Replace a failed compute host](replace-a-failed-compute-host.md), step 6, with the `web` target: your key
+Follow [Replace a failed compute host](replace-a-failed-compute-host.md), step 6, with the `web` {term}`target`: your key
 in the deploy account, the old host key forgotten, the `Ssh` entry changed for a new name. Then:
 
 ```powershell

@@ -24,7 +24,7 @@ The order, and the check after each part, for bringing up the Windows {term}`IIS
 features, runtimes, certificate, shared binaries, each volume's pools and applications, Export, test sets and the
 Export Portal. Each part has its own page; this one is the running order.
 
-The IIS host serves what Viking opens for each volume: the WCF annotation server (where every traced location, link
+The {term}`IIS host` serves what Viking opens for each volume: the WCF annotation server (where every traced location, link
 and structure is saved), OData and Export (how annotations are read and exported for analysis). Use this page for a
 new host, or to replace one that was lost; inside a whole-site recovery it is step 5 of
 [Recover the whole site after losing several hosts](recover-the-whole-site.md). Why the services are laid out this

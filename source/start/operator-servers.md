@@ -6,17 +6,28 @@ page-kind: landing
 
 Set up, deploy, check, fix and move the hosts and services that publish volumes to Viking.
 
-Read the five pages marked **Start here** first. Building the volumes themselves is on
-[Start here: build volumes with Nornir](operator-nornir.md).
+Building the volumes themselves is on [Start here: build volumes with Nornir](operator-nornir.md).
+
+## Day one
+
+1. [Architecture](../explanation/architecture/index.md): what runs where.
+2. [Host layout](../reference/host-layout.md): the folders on a host.
+3. [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md): the machine you deploy from.
+4. [Set up the server hosts](../how-to/set-up-server-hosts.md): bare OS to running stacks.
+5. [Deploy and update stacks](../how-to/deploy-and-update-stacks.md): roll out a change.
+6. [Check the services each day](../how-to/check-the-services-each-day.md): the daily health check.
+7. [Read a container's logs and find why it restarted](../how-to/read-a-containers-logs-and-find-why-it-restarted.md): when a check fails.
+8. [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.
+9. [Update a stack after a floating-tag pull and confirm the container moved](../how-to/update-a-stack-after-a-floating-tag-pull.md): pull, recreate, prove by digest.
 
 ## Set up hosts
 
-- **Start here.** [Architecture](../explanation/architecture/index.md): what runs where.
-- **Start here.** [Host layout](../reference/host-layout.md): the folders on a host.
+- [Architecture](../explanation/architecture/index.md): what runs where.
+- [Host layout](../reference/host-layout.md): the folders on a host.
 - [Ports and remote access](../reference/ports-and-remote-access.md): the firewall request for a new installation.
 - [Set up accounts and tokens](../how-to/accounts-and-tokens.md): the requests that take time, and the secrets.
 - [Set up the server hosts](../how-to/set-up-server-hosts.md): bare OS to running stacks.
-- **Start here.** [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md): the machine you deploy from with `-Target`; checkouts, {term}`targets file`, your own SSH key.
+- [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md): the machine you deploy from with `-Target`; checkouts, {term}`targets file`, your own SSH key.
 - [Set up the operator machine's targets file](../how-to/set-up-the-operator-machines-targets-file.md): one entry per host, each field read from the host.
 - [Rehearse an operator machine's first deploy against one host](../how-to/rehearse-an-operator-machines-first-deploy-against-one-host.md): every read-only check before the first `up`.
 - [Add a new host to the deployment](../how-to/add-a-new-host-to-the-deployment.md): layout, host.env, secrets, targets entry, certificate push, first stack.
@@ -33,7 +44,7 @@ Read the five pages marked **Start here** first. Building the volumes themselves
 
 ### Stacks
 
-- **Start here.** [Deploy and update stacks](../how-to/deploy-and-update-stacks.md): roll out a change.
+- [Deploy and update stacks](../how-to/deploy-and-update-stacks.md): roll out a change.
 - [Rehearse a stack change on a scratch layout](../how-to/rehearse-a-stack-change-on-a-scratch-layout.md): `config` and `doctor` with `-Root` on a copy, never with `-Target`.
 - [Check what `stack.ps1 <stack> up` would change on a host](../how-to/check-what-stack-ps1-up-would-change-on-a-host.md): code, settings, moved tags and orphans; read-only.
 - [Turn a compose profile on or off safely](../how-to/turn-a-compose-profile-on-or-off-safely.md): `STACK_PROFILES`, `-Profile` and `down -Profile`.
@@ -102,7 +113,7 @@ Read the five pages marked **Start here** first. Building the volumes themselves
 
 ## Check daily
 
-- **Start here.** [Check the services each day](../how-to/check-the-services-each-day.md): the daily health check.
+- [Check the services each day](../how-to/check-the-services-each-day.md): the daily health check.
 - [Read `stack.ps1 doctor` output line by line](../how-to/read-stack-doctor-output-line-by-line.md): every [OK]/[WARN]/[FAIL] line, which warnings are normal, the fix.
 - [Read a stack's health line in `stack.ps1` status and up](../how-to/read-a-stacks-health-line-in-stack-ps1-status.md): each health line's cause and fix; `status` exits 0 even on `[FAIL]`.
 - [Check the IIS host's health](../how-to/check-the-iis-host.md): pools, 500s, event log and disk.

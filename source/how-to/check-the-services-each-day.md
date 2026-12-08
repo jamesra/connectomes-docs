@@ -36,8 +36,9 @@ sources:
 A five-minute check, from the [dev box](../reference/host-layout.md#dev-box), that every server host and the working Identity are up, every service
 answers, no certificate is about to expire and no log is filling with errors.
 
-Annotators notice a dead service only when Viking fails in front of them. This check finds it first. Every command
-runs on the dev box in PowerShell 7; each option is in [stack.ps1 commands](../reference/stack-commands.md).
+Annotators notice a dead service only when Viking fails in front of them. This check finds it first. The `stack.ps1` commands
+run in PowerShell 7 on the machine you deploy from (the {term}`dev box` or an {term}`operator machine`); every other
+command says where it runs. Each option is in [stack.ps1 commands](../reference/stack-commands.md).
 
 ## 1. Run the doctor on every host
 
@@ -54,7 +55,7 @@ Each line starts with `[OK  ]`, `[WARN]`, `[FAIL]` or `[INFO]`. Normal is no `[F
 | `certificate covers all <n> hostnames` | `[OK  ]` | `[FAIL] certificate does not cover: ...` |
 | `GPU: <name>, <driver>` (compute host) | `[OK  ]` | `[WARN] nvidia-smi not on PATH` or `nvidia-smi present but failed`: the driver is gone, often after a kernel update. |
 | `[viking-proxy] upstream <host>:<port> reachable` (web host) | `[OK  ]` for every upstream | `[WARN] ... did not answer ...`: that service or its host is down. |
-| `DNS <name> -> ...` | `[OK  ]` | `[WARN] DNS <name> does not resolve yet` |
+| `DNS <name> -> ...` (web host only; other hosts print one `[INFO]` line) | `[OK  ]`; `[WARN] DNS <name> does not resolve yet` for a name no service uses yet, such as the gallery names while the galleries run on the dev box | `[WARN] DNS <name> does not resolve yet` for a name people use: ask IT for the record |
 
 A `[WARN] privkey.pem is not readable by this user` line is normal for a deploy user outside the key's group.
 Fixes for every other line: [Read stack.ps1 doctor output line by line](read-stack-doctor-output-line-by-line.md).
@@ -68,7 +69,7 @@ stack.ps1 all status -Target all
 For each stack this prints the containers (`docker compose ps`) and, for stacks with a health URL, one line
 `[OK  ] health <url> -> <code>`. Normal:
 
-- every container's `STATUS` is `Up ...`, with `(healthy)` where the container has a health check;
+- every container's `STATUS` is `Up ...`, with `(healthy)` where the container has a {term}`health check`;
 - every `health` line starts with `[OK  ]` and ends in an HTTP code below 500.
 
 `(health: starting)` is normal for a few minutes after a start (Identity waits up to 15 minutes for SQL Server; a
