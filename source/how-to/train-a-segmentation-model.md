@@ -84,21 +84,29 @@ Start from the pretrained SAM2 weights (`-refresh`) under a new run name, and va
 compare with earlier models:
 
 ```bash
-sam2-em-train -refresh training.run_name=sam2_em_v7 data.root=/data-local/v4 data.frozen_split=v5
+mkdir -p /outputs/sam2_em_v7
+sam2-em-train -refresh training.run_name=sam2_em_v7 data.root=/data-local/v4 data.frozen_split=v5 >> /outputs/sam2_em_v7/train.log 2>&1 &
 ```
 
+- The trainer writes no log file of its own: the redirect makes `train.log` (on the host,
+  `D:\Docker\mounted-configs\sam2-trainer\<run>\train.log`; `-sem` for SEM). Started with `&`, the run outlives the
+  shell; from outside the container use `docker exec -d sam2-trainer-cursor-dev-1 bash -c '...'` as in
+  [Resume a run](run-training-and-serving-on-one-gpu.md#resume-a-run).
+- It trains the volumes in `data.volumes` (RC1, RC2, RPC1 and RPC2). A volume folder not in that list is ignored; to
+  add one, pass the whole list, for example `'data.volumes=[RC1,RC2,RPC1,RPC2,<volume>]'`.
 - A run trains until its validation stops improving (early stopping) or `training.num_epochs` is reached.
 - Every 200 steps and every epoch it saves `last.pt`; the best epoch is `best_model.pt`.
-- Run directory: `$SAM2_CHECKPOINT_ROOT/runs/<run>`.
+- Run directory (checkpoints, `split.json`, TensorBoard events): `$SAM2_CHECKPOINT_ROOT/runs/<run>`.
 
 ## 5. Watch it
 
 1. TensorBoard runs with the container: open `http://localhost:8060`. The goal metrics are under
    `val_subset/` (every epoch) and `val_full/` (every few epochs and at the end).
-2. In the run's `train.log`, `saved best_model.pt` marks a new best epoch, and `early stopping at epoch N` or
+2. In `/outputs/<run>/train.log`, `saved best_model.pt` marks a new best epoch, and `early stopping at epoch N` or
    `Training complete` means it has finished.
 
-To pause, press **Ctrl+C** (or send SIGINT): it finishes the step, writes `last.pt` and exits. To resume, run the same
+To pause, send SIGINT to the trainer ([Pause a run](run-training-and-serving-on-one-gpu.md#pause-a-run)): it
+finishes the step, writes `last.pt` and exits. To resume, run the same
 command without `-refresh`, with the same `data.*` settings. A resume refuses a changed prompt layout; start a new run
 for that.
 
