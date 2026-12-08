@@ -36,7 +36,7 @@ which one the annotation context was set up for.
 
 ## Switch the transform
 
-1. In the menu bar of Viking's main window, choose **Volume → Transform**. The current transform is ticked.
+1. In the menu bar of Viking's main window, choose **Volume → Transform**. **None** is always first; the active transform is ticked (nothing is ticked while **None** is active).
 2. Choose another name. The view redraws with the new placement.
 
 Switching ends a command you are in the middle of, as **Esc** would, because its points were placed under the old

@@ -18,6 +18,7 @@ sources:
   - Viking-Net4.8:Clients/Common/UserDataPaths.cs (BookmarksFolder, from 1.2.157)
   - Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasurementMenu.cs
   - Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasureCommand.cs
+  - Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasureOverlay.cs (Show Scale Bar)
   - Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasureAxisLock.cs
   - Viking-Net4.8:Clients/Viking/MeasurementExtension/ScaleForm.cs
   - Viking-Net4.8:Clients/Viking/MeasurementExtension/ScaleForm.Designer.cs
@@ -109,6 +110,13 @@ Close it with **Cancel**. Change it only if the volume's value is wrong:
 Changing only **Units of Measure:** keeps the number: 2.176 nm becomes 2.176 um, a thousand times larger. Change
 the number with it.
 
+### Show or hide the viewer's scale bar
+
+**Measurement → Show Scale Bar** turns the bar at the lower right of the viewer on or off. It is on at first, and
+Viking remembers your choice. The bar uses the scale above, so it is not drawn when the volume gives no scale and you
+have not set one. It does not change what a capture draws: figures have their own check boxes
+([Make figures from a volume](capture-images-and-frames.md#add-a-scale-bar)).
+
 ### Measure a distance
 
 1. Choose **Measurement → Measure Line**. The cursor becomes a cross.
@@ -151,6 +159,7 @@ When only one length shows, the view has no registration, and that length is the
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
 | `"{unit}" is not a unit of measure Viking knows. ...` | See [Viking error messages](../reference/viking-error-messages.md#settings-bookmarks-and-graphics). | |
+| The scale bar is not in the viewer | **Measurement → Show Scale Bar** was switched off, or the volume gives no scale | Choose **Show Scale Bar** again; set the scale with **Set Scale** |
 | Measure shows `<n> px (no scale: use Set Scale)` and no scale bar | The volume gives no scale. | Set the scale with **Measurement → Set Scale**; tell the volume's administrator. |
 | Lengths are a thousand times too large or small | The unit was changed in **Set Scale** without the number. | Restart Viking, or set both again. |
 | A bookmark's star is not in the viewer | It is on another section, or bookmarks are hidden. | Double-click it in the tree; **Bookmarks → Show Bookmarks**. |

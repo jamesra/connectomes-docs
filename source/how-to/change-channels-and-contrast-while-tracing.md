@@ -25,7 +25,7 @@ molecular ({term}`CMP`) channels, are in [View the molecular channels](view-mole
 |---|---|
 | Hide all annotations for a moment | Hold **Space**. They come back when you let go. |
 | See only the annotations | Hold **Ctrl+Space**. |
-| Hide one annotation or link to reach what is under it | Point at it and press **Del**. It fades back after 30 s; point at its place and press **Insert** to bring it back early. |
+| Hide one annotation or link to reach what is under it | Point at it and press **Del**. It fades back after the **Hide annotation time** (30 s by default); point at its place and press **Insert** to bring it back early. |
 | See membranes through every traced cell | Lower **Polygon Opacity (Parentless)** in **Edit → Annotation Preferences → Visuals** (default 0.5). |
 
 The opacity and hide time are listed with the other settings in
@@ -55,8 +55,8 @@ the same brightness range, or sets it back to **Auto** when that range no longer
    **+** and **-**.
 3. Read the colour over the cell. To judge one molecule on its own, show that channel alone as in
    "Look at one channel on its own" in [View the molecular channels](view-molecular-channels.md).
-4. Press **Backspace** to return to the location you placed last. It stays the location Viking continues from, so **Enter**
-   carries on tracing from it.
+4. Press **Backspace** to return to the location you placed last. Press **Enter** (or **F3**) to place the next location
+   on this section, linked to that one, so the trace carries on where you left it.
 
 Write what you saw in the cell's notes or tags, so the next annotator doesn't repeat the check
 ([Label, tag and add notes](label-tag-and-note-a-structure.md)).
@@ -66,6 +66,7 @@ Write what you saw in the cell's notes or tags, so the next annotator doesn't re
 | What you see | Cause | What to do |
 |---|---|---|
 | **Ctrl+Shift+=** changes nothing | The section's image is not quantized, or a CMP channel is on screen | Choose **Section → Channel → TEM.Quantized**; on volumes without quantized images, the keys have no effect |
+| **Section → Contrast...** is greyed out | The channel on screen is not a quantized one Viking can adjust (a CMP channel, for example) | Choose **Section → Channel → TEM.Quantized** first |
 | The image is too bright or dark after restarting Viking | A **Section → Contrast...** setting is saved for that section | Open **Section → Contrast...** and click **Auto** |
 | **Backspace** goes somewhere else | It returns to the location you placed last, not the one you looked at | Use **Ctrl+C** before you leave and **Ctrl+G** to come back ([Share a location](share-a-location.md)) |
 | Other contrast problems | | [View the molecular channels](view-molecular-channels.md#molecular-channels-troubleshooting) |
