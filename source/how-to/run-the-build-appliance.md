@@ -31,8 +31,8 @@ Less common, at the end). The appliance uses published images and never builds t
 The launcher picks one by starting a short `nvidia-smi` container; if that fails it uses `nornir:prod`.
 
 The launcher is `stack.ps1` at the {term}`layout root` (`/srv/docker` on Ubuntu, `D:\Docker` on Windows; `<root>` below).
-On the compute host it is also the shell command `stack` (an alias `Initialize-DockerHost.ps1 -SetUserEnv` adds; log
-in again after it), so `stack nornir-build pull` there is `stack.ps1 nornir-build pull -Target compute` from the
+On the compute host it is also the shell command `stack` (an alias `Initialize-DockerHost.ps1 -SetUserEnv` adds to `~/.bashrc`;
+open a new terminal after it), so `stack nornir-build pull` there is `stack.ps1 nornir-build pull -Target compute` from the
 {term}`dev box`. On the compute host itself, or one Windows machine that is both, leave `-Target compute` out of the
 commands below. Every verb is in [stack.ps1 commands](../reference/stack-commands.md).
 

@@ -36,7 +36,7 @@ shares with Identity must hold the same value on the [dev box](../reference/host
 ## Where secrets go
 
 `<root>` is the host layout root (`/srv/docker` on Linux, `D:\Docker` on Windows) that `Initialize-DockerHost.ps1`
-creates. On a Linux host it also adds the `stack` alias for `pwsh <root>/stack.ps1`.
+creates. With `-SetUserEnv` on a Linux host it also puts the `stack` alias for `pwsh <root>/stack.ps1` in `~/.bashrc`.
 
 | File | Holds |
 |---|---|

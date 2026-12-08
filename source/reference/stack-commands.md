@@ -36,7 +36,7 @@ stack.ps1 [<stack>|all|<tool>] [<action>] [-Target <name>|all] [-Sync] [-Images 
 - `all` means the stacks in this host's `NORNIR_DOCKER_HOST_STACKS`, in that order (`down` runs in reverse). It stops
   at the first failure, except for `status`. On an {term}`operator machine` (`NORNIR_DOCKER_HOST_STACKS=none`), `all` without
   `-Target` runs nothing.
-- On Ubuntu, after `Initialize-DockerHost.ps1 -SetUserEnv` and a new login, `stack` is an alias for
+- On Ubuntu, after `Initialize-DockerHost.ps1 -SetUserEnv` and a new terminal, `stack` is an alias (in `~/.bashrc`) for
   `pwsh <root>/stack.ps1`.
 
 ## Stacks

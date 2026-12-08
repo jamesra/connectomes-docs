@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - connectomes-deploy:bootstrap-ubuntu.sh
-  - connectomes-deploy:Initialize-DockerHost.ps1
+  - "connectomes-deploy:Initialize-DockerHost.ps1 at a65315b (Set-ShellBlock markers; Next: lines with the full stack.ps1 path and the doctor FAIL note; Windows -SetUserEnv adds no PATH entry)"
   - connectomes-deploy:stack.ps1
   - connectomes-deploy:lib/StackLib.ps1
   - connectomes-deploy:host/example.host.env
@@ -39,7 +39,7 @@ accounts of step 1. Nothing here works from the dev box alone: with no host to l
 rehearse on a copy with
 [Rehearse a stack change on a scratch layout](rehearse-a-stack-change-on-a-scratch-layout.md).
 
-In the commands, `stack.ps1` is the launcher in the layout root (on Ubuntu type `stack`; step 2 sets the alias). The
+In the commands, `stack.ps1` is the launcher in the layout root (on Ubuntu, `stack` works after step 2 in a new terminal; the full path always works). The
 domain is `VIKING_DOMAIN` in step 4: these pages show `connectomes.pitt.edu`; use your own parent domain.
 
 ## 1. Request what takes time
@@ -105,8 +105,9 @@ On each server, logged in as the account you will deploy as (it must be able to 
    pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role web -VikingRepoRoot /srv/src/Viking -SetUserEnv
    ```
 
-   It prints each file it made (`copied ... (edit it)`), a `Next:` list (the order `all up` uses) and runs `doctor`,
-   which ends with `[FAIL]` lines for every empty setting, secret and the missing certificate, and
+   It prints each file it made (`copied ... (edit it)`), a `Next:` list (the order `all up` uses, each command with the
+   launcher's full path, `/srv/docker/stack.ps1`) and runs `doctor`. `Next:` also says `doctor reports FAIL until the
+   secrets, the certificate and the source checkouts exist`; the output ends with `[FAIL]` lines for every empty setting, secret and the missing certificate, and
    `<n> problem(s).`: expected until sections 4 to 6 below.
 
 5. Compute host only: set the {term}`Sam2Trainer` checkout (no option for it) in `/srv/docker/Run/_host/host.env`:
@@ -116,7 +117,10 @@ On each server, logged in as the account you will deploy as (it must be able to 
    ```
 
    Then run item 4 again so it copies the `viking-segmentation` templates.
-6. Log out and back in. `stack` is now an alias for `pwsh /srv/docker/stack.ps1`.
+6. Open a new terminal (or log in again). The script's `-SetUserEnv` wrote the exports into `~/.profile` and
+   the alias `stack` (for `pwsh -NoLogo -NoProfile -File /srv/docker/stack.ps1`) into `~/.bashrc`, each between
+   `# >>> nornir docker host (Initialize-DockerHost.ps1) >>>` and `# <<< nornir docker host <<<`. Running item 4 again
+   replaces the block.
 
 ## 3. Prepare the dev box
 
@@ -130,8 +134,8 @@ that only deploys and runs no stack is set up with
    D:\src\git\connectomes-deploy\Initialize-DockerHost.ps1 -Role dev -NornirRepoRoot D:\src\git\nornir -VikingRepoRoot D:\src\git\Viking -WithTargets -SetUserEnv
    ```
 
-   `-SetUserEnv` adds no `stack` alias on Windows. Add `D:\Docker` to your `PATH` and open a new shell, so
-   `stack.ps1` in the steps below runs the launcher from any folder.
+   `-SetUserEnv` adds no `stack` alias and no `PATH` entry on Windows. Open a new shell and run the launcher by the full
+   path `Next:` prints (`D:\Docker\stack.ps1`) wherever the steps below write `stack.ps1`.
 
 2. Edit `D:\Docker\Run\_host\targets.psd1`: `Ssh`, `Root` and `Repos` for each target. The compute target's
    `Repos` includes the Sam2Trainer checkout (`SAM2TRAINER_REPO_ROOT_HOST`), so `-Sync` updates it too; check its path.

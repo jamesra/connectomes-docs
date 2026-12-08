@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "connectomes-deploy:Initialize-DockerHost.ps1 at 11d4f90 (-Role presets; -Stacks fills an empty NORNIR_DOCKER_HOST_STACKS or appends to it, never removes; copies example.targets.psd1 only for -Role dev, a call with no arguments, or -WithTargets (11d4f90); never overwrites a file; 'copied ... (edit it)', 'added ... to NORNIR_DOCKER_HOST_STACKS'; registry warnings); at 04604ae: viking-* stacks except viking-segmentation stop before writing without a Viking checkout, a new host.env on -Role compute gets TLS_MODE=manual, the unregistered-stack warning text"
+  - "connectomes-deploy:Initialize-DockerHost.ps1 at 11d4f90 (-Role presets; -Stacks fills an empty NORNIR_DOCKER_HOST_STACKS or appends to it, never removes; copies example.targets.psd1 only for -Role dev, a call with no arguments, or -WithTargets (11d4f90); never overwrites a file; 'copied ... (edit it)', 'added ... to NORNIR_DOCKER_HOST_STACKS'; registry warnings); at 04604ae: viking-* stacks except viking-segmentation stop before writing without a Viking checkout, a new host.env on -Role compute gets TLS_MODE=manual, the unregistered-stack warning text; at a65315b: Linux -SetUserEnv writes marked blocks (exports in ~/.profile, alias in ~/.bashrc), Next: prints the full <root>/stack.ps1 path"
   - "Rehearsal 2026-12-08 at connectomes-deploy 04604ae on scratch -Root folders (process environment only): -Role compute without a Viking checkout stopped with the message above and created no root; -Role compute -Stacks viking-segmentation wrote TLS_MODE=manual and printed the unregistered-stack warning and the doctor's [FAIL] line; -Role web kept letsencrypt."
   - "connectomes-deploy:host/example.targets.psd1 (Ssh, SshOptions, Os, Root, Stacks, Repos, Tunnels, CertPush, CertKeyGid)"
   - "connectomes-deploy:host/example.host.env and host/example.host.secrets.env (which keys every host needs, which only the web host needs; GITHUB_TOKEN; shared client secrets copied with secrets copy)"
@@ -70,8 +70,9 @@ pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role compute -Stacks <st
   `viking-segmentation`, add `SAM2TRAINER_REPO_ROOT_HOST=/srv/src/Sam2Trainer` to `/srv/docker/Run/_host/host.env`
   and run the command again, so it copies that stack's templates.
 
-It never overwrites a file. Each file it makes prints `copied   <path>  (edit it)`. Log out and back in: `stack` is
-then the alias for `pwsh /srv/docker/stack.ps1`.
+It never overwrites a file. Each file it makes prints `copied   <path>  (edit it)`. Open a new terminal (or log in again): `stack` is
+then the alias for `pwsh /srv/docker/stack.ps1` (in `~/.bashrc`; running the script again replaces that block). The
+`Next:` list prints each command with the full path, `/srv/docker/stack.ps1`.
 
 ## 3. Fill in host.env
 

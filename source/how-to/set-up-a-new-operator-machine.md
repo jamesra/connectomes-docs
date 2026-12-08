@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "connectomes-deploy:Initialize-DockerHost.ps1 at dfa2e73 (-Role operator: NORNIR_DOCKER_HOST_STACKS=none through Set-EnvFileDefault, which fills only an empty key; copies example.targets.psd1; operator Next: lines; -Root, -SetUserEnv on Windows and in ~/.profile with the stack alias on Linux; default root D:\\Docker or /srv/docker; never overwrites a file)"
+  - "connectomes-deploy:Initialize-DockerHost.ps1 at a65315b (-Role operator: NORNIR_DOCKER_HOST_STACKS=none through Set-EnvFileDefault, which fills only an empty key; copies example.targets.psd1; operator Next: lines; -Root, -SetUserEnv on Windows, and on Linux exports in ~/.profile and the stack alias in ~/.bashrc, each between '# >>> nornir docker host (Initialize-DockerHost.ps1) >>>' and '# <<< nornir docker host <<<' markers and replaced every run; Next: lines print the full <root>/stack.ps1 path; default root D:\\Docker or /srv/docker; never overwrites a file)"
   - "connectomes-deploy:stack.ps1 at dfa2e73 (remote dispatch runs before the local stack list is read; Invoke-OnTargets, Sync-TargetRepos checks only local checkouts named in host.env, Send-ImagesToTarget needs local images and Docker; certs push -From relays the key through a temporary folder it removes; secrets copy -From <target> -To <target> passes the value through memory; Get-HostStackKeys returns no stacks for none; Invoke-Doctor on an operator host: ssh, scp, git, pwsh 7, targets; Show-StackSecrets: secrets list; the -Root and -Target refusal)"
   - "connectomes-deploy:lib/StackLib.ps1 at fe8edf3 (Get-DockerHostLayout, Import-DockerTargets, Get-RemotePwshCommand, Invoke-Ssh)"
   - "connectomes-deploy:host/example.targets.psd1 and host/example.host.secrets.env at fe8edf3"
@@ -44,7 +44,7 @@ The Windows commands below use the default root `D:\Docker`; use your own `<root
   `openssh-client`. Don't run `bootstrap-ubuntu.sh` here: it installs Docker and changes the firewall, which a machine
   that runs nothing doesn't need.
 
-The pages write the launcher as `stack.ps1`. On Linux type `stack` (step 3 sets the alias).
+The pages write the launcher as `stack.ps1`. On Linux, `stack` works after step 3 in a new terminal; the full path always works.
 
 Docker is not needed. Only `-Images load` (send images that exist on this machine) and building images locally use
 it; with `-Images build` (the default) or `-Images ghcr` each host builds or pulls its own.
@@ -84,17 +84,20 @@ pwsh ~/src/connectomes-deploy/Initialize-DockerHost.ps1 -Role operator -Root ~/d
 
 `-Role operator` writes `NORNIR_DOCKER_HOST_STACKS=none` into `<root>/Run/_host/host.env`, so this machine runs no
 stack, and copies the targets template. It prints `copied ... targets.psd1 (edit it)`, the files it made, and
-`Next:` with two steps (edit the targets file; run `doctor`, then `doctor -Target all`: steps 4 and 6 below), then runs
-`doctor`, which on this machine checks only `ssh`, `scp`, `git`,
+`Next:` with two steps (edit the targets file; run `doctor`, then `doctor -Target all`: steps 4 and 6 below), each
+with the launcher's full path (`<root>/stack.ps1`), then runs `doctor`, which on this machine checks only `ssh`, `scp`, `git`,
 PowerShell 7 and that the {term}`targets file` has entries (the template's count; step 4 replaces them).
 
 A `stack.ps1 all ...` command that forgets `-Target` runs nothing here. A single-stack command without `-Target`
 still tries to run on this machine, and fails only because Docker or the stack's checkout is missing; check every
 command for `-Target` before you press Enter.
 
-Log out and back in (Windows: open a new PowerShell). On Linux, `stack` is now an alias for `<root>/stack.ps1`. On
-Windows, run `<root>\stack.ps1`, or put `<root>` on your `PATH` so `stack.ps1` works from any folder as the other
-pages write it.
+Open a new terminal (or log in again); on Linux the script prints `open a new terminal (or re-login) to pick them up`.
+Linux: `-SetUserEnv` writes the `NORNIR_DOCKER_USER_ROOT` exports into `~/.profile` and the `stack` alias for
+`<root>/stack.ps1` into `~/.bashrc`, so every interactive `bash` has it. Each part sits between
+`# >>> nornir docker host (Initialize-DockerHost.ps1) >>>` and `# <<< nornir docker host <<<`; running the script
+again (a new `-Root`, a moved checkout) replaces the block, and your other lines stay. Windows: `-SetUserEnv` adds no
+`PATH` entry; run the full path `<root>\stack.ps1`, as `Next:` prints it, wherever these pages write `stack.ps1`.
 
 ## 4. Fill in the targets file
 
