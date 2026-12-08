@@ -8,6 +8,9 @@ sources:
   - "Viking:deploy/stacks.psd1 (viking-annotation: Required keys, HealthUrl, Ports 5011)"
   - Viking:deploy/examples/example.viking-annotation.run.env
   - "Viking:Servers/proxy/docker-compose.yml and templates/stream.conf.template (VIKING_UPSTREAM_ANNOTATION, default host.docker.internal:5011)"
+  - "Viking:Clients/VikingAU/Program.cs (LoadAndParseVolumeXmlAsync: the endpoint comes from VolumeToEndpoint; no override option)"
+  - "Viking:Clients/VolumeModel/Volume.cs (the Volume path attribute sets where sections and .stos files are read)"
+  - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (Volume path attribute is absolute; VolumeToEndpoint names the WCF service; read 2026-12-06)"
   - "connectomes-deploy:lib/StackLib.ps1 (compose project = stack name unless the registry sets ComposeProject)"
   - "Read-only checks on the dev box, 2026-12-06: docker ps -a, docker compose ls, docker image ls, docker inspect (Created, Image) of both RC containers; public DNS for annotation.connectomes.pitt.edu at 8.8.8.8"
 ---
@@ -50,6 +53,25 @@ lets a remap on RC2 restart or redeploy without touching RC1, and a new volume g
 anyone else's settings
 ([Set up a gRPC annotation service for a new or WCF-only volume](../how-to/set-up-a-grpc-annotation-service-for-a-new-volume.md)).
 The stack registry has no such loop: one stack name, one run env, one connection string.
+
+## Why VikingAU reaches a dev box project through a local copy of the VikingXML
+
+VikingAU on `dev` talks only to a gRPC annotation server, and takes that server from the `Endpoint` attribute of the
+VikingXML's `VolumeToEndpoint` element. RC1's and RC2's published VikingXML name the WCF service on the IIS host,
+which the released Viking uses. VikingAU has no option to override the endpoint, so it is given a copy of the file
+in which only `Endpoint` names the dev box service
+([Point VikingAU at a dev box gRPC annotation service safely](../how-to/point-vikingau-at-a-dev-box-grpc-annotation-service.md)).
+Everything else stays as published:
+
+- **Tiles, sections and `.stos` files** are read from the address in the `<Volume path="...">` attribute, which is
+  absolute in RC1's file. VikingAU therefore uses the same registration as everyone else.
+- **Sign-in** still goes to the Identity server and the permissions address (`IdentityApi`) the file names. The dev
+  box services accept tokens from the same issuer (`VIKING_IDENTITY_URL` in their env files), so no
+  `--identity-server-url` is needed.
+- **The volume name** stays the same, so the Review-rights check and VikingAU's cache folder are the volume's own.
+
+Nothing is changed on the published file or on the IIS host. Annotators keep working through WCF; both paths reach
+the same database.
 
 ## Three things that catch people out
 

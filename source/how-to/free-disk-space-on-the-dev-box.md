@@ -21,19 +21,9 @@ Only the measurements in steps 1 and 2 were run for this page (on the dev box, 2
 The removals in step 3 are the same Docker commands as on the Linux hosts; read the lists before you remove anything.
 ```
 
-## Why the drive does not shrink
-
-Docker Desktop keeps every image, container, volume and build cache inside one virtual disk file,
-`docker_data.vhdx`, in `%LOCALAPPDATA%\Docker\wsl\disk\` on the system drive (C:). The training mirrors and the
-correction service's files are inside a second one, the Ubuntu distribution's `ext4.vhdx`, on another drive.
-
-A virtual disk file grows when Linux writes into it. On the dev box Docker's file is **not sparse**: it stays
-at the largest size it ever reached. Removing images or build cache frees space *inside* the file, so Docker can
-grow again without growing it, but C: gets nothing back. Only compaction, in a maintenance window with every
-container stopped, returns the space to Windows:
-[Check and compact the WSL virtual disk](check-and-compact-the-wsl-virtual-disk.md).
-
-So when C: is nearly full, removing images stops the growth; it does not raise C:'s free space.
+When C: is nearly full, removing images stops the growth; it does not raise C:'s free space
+([why](../explanation/what-pruning-removes-from-the-dev-boxs-image-store.md#why-removing-images-doesnt-shrink-docker_datavhdx)).
+Only compaction gives it back: [Check and compact the WSL virtual disk](check-and-compact-the-wsl-virtual-disk.md).
 
 ## 1. Measure the drives
 

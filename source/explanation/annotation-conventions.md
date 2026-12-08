@@ -8,6 +8,8 @@ sources:
   - "Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/StructureTypeManagementForm.xaml (F7: each type's Parent Type and Notes)"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/StructureType.sql (Name, Code, ParentID, Notes per volume database)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureTypes 85, 229, 253, 260, 263: Notes, ParentID; parents of their structures; links between Touch halves; 2026-12-06)"
+  - "connectomes-docs:media/scripts/cell_skeleton.py (circle radius from VolumeShape's rim; outline radius sqrt(area / pi), as Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql)"
+  - "connectomes-docs:source/how-to/find-circles-larger-than-their-membrane.md and measure-process-calibre-by-ipl-depth-across-a-class.md (what a circle's radius feeds; circle against outline at a slant)"
   - "James Anderson, review answers 2026-12-07 (placing and linking child structures is the general concept; each project's structure definitions are examples only)"
 ---
 
@@ -39,6 +41,28 @@ processes, so each circle sits at the centre of the profile and stays inside the
 "Annotate at the center of mass of a cell without exceeding the bounds of the plasma membrane – even for
 oddly-shaped or uneven cells." (p. 18.) Because the 3D shape is built from them, "it is important to place discs
 with as much accuracy as possible" (p. 16).
+
+**A circle's radius is a measurement.** A circle {term}`location` stands for one profile of a process or soma, and
+analyses take its radius as the process's:
+
+- Skeleton exports carry it as each node's radius ([Get a cell skeleton](../how-to/get-a-cell-skeleton.md)), and
+  3D views draw tubes of that radius ([Render a cell in 3D](../how-to/render-a-cell-in-3d.md)).
+- A {term}`compartmental model`'s axial resistance goes with one over the radius squared, and its membrane area with
+  the radius ([Choose cells for a compartmental model](../how-to/choose-cells-for-a-compartmental-model.md)). A
+  circle twice too large gives a process a quarter of its true resistance.
+- Soma size and volume add up circle areas section by section
+  ([Measure soma volume and how much circles inflate it](../how-to/measure-soma-volume-and-how-much-circles-inflate-it.md)).
+- A circle that covers part of a neighbour puts that neighbour's area, and anything placed there, inside the cell.
+  On a section, an outline drawn along a membrane shows where the neighbouring cell is; where a circle reaches into
+  such an outline, one of the two shapes is past the membrane between them
+  ([Find circles larger than their membrane](../how-to/find-circles-larger-than-their-membrane.md)).
+
+**A circle and an outline measure different things.** A circle stays inside the plasma membrane; an outline goes
+round the whole profile. A round process cut at a slant shows an oval profile: its short axis is the true diameter,
+its long axis grows with the slant. A circle inside it measures about the short axis. An outline round it measures
+the oval's area, and the diameter of a circle of that area is larger than the process: 1.4 times at 60° and twice at
+75°. An outline round a fork or a swelling is larger again. So a class's measured calibre moves with the share of
+each shape ([Measure process calibre by IPL depth across a class](../how-to/measure-process-calibre-by-ipl-depth-across-a-class.md)).
 
 **One annotation per profile.** Each continuous region of a cell on a section is one node of the cell's skeleton, so
 it gets one annotation. Circles cannot follow every profile, and the example guide lists the exceptions: "In general,

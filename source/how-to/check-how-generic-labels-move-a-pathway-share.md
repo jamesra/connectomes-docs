@@ -23,28 +23,19 @@ Read [Use the rod bipolar share of AII inputs as the linking rule for convergenc
 and [Measure divergence with the AII-only share of rod bipolar outputs as the linking rule](measure-divergence-with-the-aii-only-share-of-rod-bipolar-outputs-as-the-linking-rule.md)
 first: this page reruns their shares.
 
-## Why generic labels matter
+## The labels this page tests
 
-The two scripts sort each synapse by its partner's label:
-
-- A partner labelled with **another class** is known not to be the pathway's class: the synapse is left out of the
-  share (`Other classes`).
-- A partner with **no label, or a doubtful one** (`GC?`), could be the pathway's class: the synapse counts as not yet
-  linked (`Could be pre` or `Could be post`), which lowers the share.
-
-A cell labelled only by a broad class is a labelled class to the scripts, so its synapses are left out. But such a
-cell could be of the pathway's class. Counting it as another class makes the share look more complete than it may
-be. Which broad labels could hide the class depends on the pathway and on the volume's labelling conventions; RC1's
-are an example ([Which labels to trust](../explanation/which-labels-to-trust.md)).
+The scripts leave a synapse out of the share (`Other classes`) when its partner has another class's label, and count
+it as not yet linked (`Could be pre` or `Could be post`) when the partner has no label or a doubtful one (`GC?`). A
+broad label counts as another class, though it could hide the pathway's class
+([why](../explanation/which-labels-to-trust.md#a-broad-label-in-a-connectivity-matrix-is-not-a-cell-type)). In RC1
+these are the ones to test; `yAC` stays under other classes, since it marks GABAergic cells
+([Export molecular (CMP) channel intensities per cell](export-cmp-channel-intensities-per-cell.md)):
 
 | Generic label | Could hide | Moves |
 |---|---|---|
 | `BC` (bipolar cell) | a rod bipolar cell | the convergence share (rod bipolar inputs to an AII cell) |
 | `AC` (amacrine cell), `GAC` (glycinergic amacrine cell) | an AII cell, which is glycinergic | the divergence share (AII outputs of a rod bipolar cell) |
-
-`yAC` is not in the set: in RC1 it marks GABAergic amacrine cells, which rank high on GABA and low on glycine
-([Export molecular (CMP) channel intensities per cell](export-cmp-channel-intensities-per-cell.md)), so a `yAC` cell
-cannot be an AII cell. Its synapses stay under other classes.
 
 ## 1. Install and download
 

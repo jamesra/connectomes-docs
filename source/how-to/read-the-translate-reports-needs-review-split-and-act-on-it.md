@@ -16,13 +16,9 @@ sources:
 Read why Nornir flagged a section's tile layout for review, decide whether a block of tiles is really misplaced, and
 fix it or accept it before the section is registered.
 
-Translate places each section's {term}`tile`s by matching the overlaps of neighbouring tiles. Where it cannot match
-them (too little texture, or a stage position off by more than it searches), it places a tile or a block of tiles by
-its {term}`stage` position alone. When that position is wrong, the assembled section has a seam where the tissue does
-not continue: a membrane breaks or steps sideways, a structure in the overlap shows twice or not at all. A tracer who
-follows a neurite across that seam lands in another cell, and a synapse or gap junction that sits on the seam can be
-doubled, cut, or attached to the wrong profile. Every later step (grid refine, registration to the neighbouring
-sections, the Viking tiles) is built on this layout, so the flag is cheapest to settle now.
+Where Translate cannot match a block of {term}`tile`s (too little texture, or a {term}`stage` position off by more
+than it searches), it places them by stage position alone, and a wrong position leaves a seam that cuts or doubles
+cells ([why it matters for tracing](../explanation/alignment-theory.md#placing-tiles-from-many-pairwise-offsets)).
 
 The flag is a check, not a verdict: it says the images do not confirm part of the layout. This page shows how to read
 it; the fix itself is [Fix a section's tile placement with manual
@@ -38,15 +34,10 @@ offsets](fix-tile-placement-with-manual-offsets.md).
 
 ## How Nornir decides a section needs review
 
-After Translate has placed the tiles, it scores every overlap of the final layout (each pair of tiles side by side or
-one above the other; diagonal neighbours are left out). The score is the normalized cross-correlation (NCC) of the two
-tiles' pixels where they overlap, on the downsample 4 tiles averaged down by 4 again: 1 means the texture continues
-across the overlap, 0 means it is unrelated. Overlaps too small to score, or blank on one side, get no score.
-
-An overlap **matches** when its NCC is significantly above zero. The test allows for neighbouring pixels being alike
-(so a large overlap does not count as many independent samples) and for testing all of a section's overlaps at once
-(a 5% false discovery rate). Tiles joined by matching overlaps form a **matched group**. In a good section all tiles
-form one group.
+After Translate, Nornir scores every side-by-side and above-below overlap by normalized cross-correlation (NCC); an
+overlap **matches** when its NCC is significantly above zero, and tiles joined by matching overlaps form a **matched
+group** ([how the scoring works](../explanation/alignment-theory.md#placing-tiles-from-many-pairwise-offsets)). In a
+good section all tiles form one group.
 
 The section is flagged when any of these holds:
 

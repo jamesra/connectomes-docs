@@ -5,6 +5,7 @@ sources:
   - "connectomes-deploy:stack.ps1 (restart = compose up -d --force-recreate; rebuild = compose build --pull, then up -d --force-recreate; the prune verb removes old nornir-build Work folders only, never images)"
   - "Search of D:/src/git and D:/Docker/Builds scripts for docker rmi, image rm, image prune and system prune, 2026-12-06: only the old Identity build-docker.ps1 scripts remove an image (their own tag before a build); no deploy script prunes."
   - nornir-docker:docker-push.ps1
+  - "Docker Desktop for Windows, WSL 2 backend: docker_data.vhdx in %LOCALAPPDATA%\\Docker\\wsl\\disk; fsutil sparse queryflag on the dev box, 2026-12-06 and 2026-12-07 (not sparse)"
 ---
 
 # What pruning removes from the dev box's image store, and what "No such image" means for rollback
@@ -55,7 +56,23 @@ recorded.
 | Docker Desktop **Troubleshoot > Clean / Purge data** | Every image, container and volume | Everything, including certificate volumes. Never. |
 
 What to clear and what to keep on the dev box: [Free disk space on the dev box](../how-to/free-disk-space-on-the-dev-box.md).
-Removing images doesn't shrink `docker_data.vhdx` either; that page says why.
+Removing images doesn't shrink `docker_data.vhdx` either (next section).
+
+## Why removing images doesn't shrink `docker_data.vhdx`
+
+Docker Desktop runs its engine in a WSL 2 virtual machine and keeps every image, container, volume and build cache
+inside one virtual disk file, `docker_data.vhdx`, in `%LOCALAPPDATA%\Docker\wsl\disk\` on the system drive (C:).
+The training mirrors and the correction service's files are inside a second one, the Ubuntu distribution's
+`ext4.vhdx`, on another drive.
+
+A virtual disk file grows when Linux writes into it. When Linux deletes, the blocks are free inside the file, but the
+file keeps its size unless it is sparse and the freed blocks are handed back. On the dev box Docker's file is **not
+sparse**, so it stays at the largest size it ever reached.
+
+So `docker image rm` and `docker builder prune` free space *inside* the file: Docker can grow again without growing
+it, and the growth stops, but C: gets nothing back. Only compacting the file in a maintenance window with every
+container stopped ([Check and compact the WSL virtual disk](../how-to/check-and-compact-the-wsl-virtual-disk.md)),
+or moving it to another drive, returns the space to Windows.
 
 ## What still works when the record is gone
 

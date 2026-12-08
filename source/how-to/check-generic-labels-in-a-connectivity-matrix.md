@@ -16,25 +16,9 @@ Build RC1's class-by-class matrix twice, once with cells labelled only by a broa
 It reuses the code of [Build a class-by-class connectivity matrix](../tutorials/build-a-connectivity-matrix.md);
 read that first. It reads RC1's public OData service; no account and no Viking.
 
-## Why it matters
-
-`connectivity_matrix.py` gives a label its own row and column when at
-least `--min-cells` cells carry it. In RC1 the broad labels have thousands of cells, so they get rows and columns
-like any class. But an `AC` row is not a cell type: it holds every amacrine cell nobody has classified yet, of many
-types. Its links are partners that are traced and still unclassified, like `(no label)`.
-
-The squares between two narrow classes are the same either way. What changes is everything you compute **over a
-row or column**:
-
-- the share of a class's links that reach a classified partner;
-- a share **among labelled partners** ("of the AII cells' labelled inputs, what share comes from rod bipolar cells");
-- which partner class looks largest in a row.
-
-Which labels are broad depends on the volume and the question
-([Which labels to trust](../explanation/which-labels-to-trust.md)). In RC1, `AC`, `GC`, `CB` and `BC` name only a
-cell family, `yAC` (GABAergic) and `GAC` (glycinergic) only a transmitter
-([Export molecular (CMP) channel intensities per cell](export-cmp-channel-intensities-per-cell.md)). `CBa` and `CBb`
-name only OFF or ON; add them for a question about cone bipolar types.
+A broad-label row is not a cell type, so shares computed over a row or column move when it is folded away
+([why, and which labels are broad](../explanation/which-labels-to-trust.md#a-broad-label-in-a-connectivity-matrix-is-not-a-cell-type)).
+Add `CBa` and `CBb` to the set for a question about cone bipolar types.
 
 ## 1. Install and download
 

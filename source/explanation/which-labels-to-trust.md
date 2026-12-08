@@ -2,6 +2,9 @@
 page-kind: explanation
 sources:
   - connectomes-docs:media/scripts/label_evidence.py
+  - "connectomes-docs:media/scripts/connectivity_matrix.py (cell_classes: a row per label with --min-cells cells; doubtful labels into (no label))"
+  - "connectomes-docs:media/scripts/pathway_linked_share.py and divergence_linked_share.py (Other classes, Could be pre/post)"
+  - "connectomes-docs:source/how-to/export-cmp-channel-intensities-per-cell.md (yAC GABAergic, GAC glycinergic)"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Structure.sql (Label, Notes, Tags, Confidence, Verified; no label history)"
   - "Viking:Servers/AnnotationDatabase/dbo/Stored Procedures/MergeStructures.sql (BEGIN/END MERGE FROM markers)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (the Done tag on F8)"
@@ -43,6 +46,35 @@ variants (`CBa2-3`, `CBa2w`) when you collect a class; the label list with count
 The summary shows how labels go with tracing: cells with no label or a broad label are mostly short fragments of a
 few sections, and narrow labels sit on cells traced through much of the volume. A broad label on a fragment says
 "seen, not studied", not "studied, and it is an amacrine cell of no known type".
+
+## A broad label in a connectivity matrix is not a cell type
+
+A class-by-class connectivity matrix gives a label its own row and column when enough cells carry it
+(`--min-cells` in `connectivity_matrix.py`). In RC1 the broad labels have thousands of cells, so they get rows and
+columns like any class. But an `AC` row is not a cell type: it holds every amacrine cell nobody has classified yet,
+of many types. Its links are partners that are traced and still unclassified, like `(no label)`.
+
+The squares between two narrow classes are the same whether the broad labels have rows or are folded into
+`(no label)`. What changes is everything computed **over a row or column**:
+
+- the share of a class's links that reach a classified partner;
+- a share **among labelled partners** ("of the AII cells' labelled inputs, what share comes from rod bipolar cells");
+- which partner class looks largest in a row.
+
+Which labels are broad depends on the volume and the question. In RC1, `AC`, `GC`, `CB` and `BC` name only a cell
+family, `yAC` (GABAergic) and `GAC` (glycinergic) only a transmitter
+([Export molecular (CMP) channel intensities per cell](../how-to/export-cmp-channel-intensities-per-cell.md)).
+`CBa` and `CBb` name only OFF or ON, so they are broad for a question about cone bipolar types.
+[Check generic labels in a connectivity matrix](../how-to/check-generic-labels-in-a-connectivity-matrix.md) measures
+how much each number moves.
+
+A pathway share (of a rod bipolar cell's outputs, the share onto AII cells) has the same blind spot. A partner with
+another class's label is known not to be the pathway's class and is left out of the share, but a broad label is a
+class label too: a cell labelled only `BC` could be a rod bipolar cell, and one labelled `AC` or `GAC` could be an
+AII cell, which is glycinergic. Counting such cells as another class makes the share look more complete than it may
+be. `yAC` cannot hide an AII cell: in RC1 it marks GABAergic amacrine cells, which rank high on GABA and low on
+glycine. [Check how generic labels move a pathway share](../how-to/check-how-generic-labels-move-a-pathway-share.md)
+measures it.
 
 ## Labels change, and only the notes remember
 

@@ -102,6 +102,16 @@ place. Two checks guard against it:
 - **Join check.** After Translate, Nornir scores every overlap of the final layout by normalized cross-correlation,
   links tiles through overlaps whose texture continues, and flags a section where two blocks of tiles meet only
   through overlaps that do not match. The flag is written to a report beside the mosaic.
+
+  In detail: each pair of tiles side by side or one above the other is scored (diagonal neighbours are left out).
+  The score is the NCC of the two tiles' pixels where they overlap, on the downsample 4 tiles averaged down by 4
+  again: 1 means the texture continues across the overlap, 0 means it is unrelated. Overlaps too small to score, or
+  blank on one side, get no score. An overlap **matches** when its NCC is significantly above zero. The test allows
+  for neighbouring pixels being alike (an effective sample size, so a large overlap does not count as many
+  independent samples) and for testing all of a section's overlaps at once (a 5% false discovery rate,
+  Benjamini-Hochberg). Tiles joined by matching overlaps form a **matched group**; in a good section all tiles form
+  one group. The flags it raises and how to act on them:
+  [Read the Translate report's needs-review split](../how-to/read-the-translate-reports-needs-review-split-and-act-on-it.md).
 - **Manual offsets.** An operator can give a known offset between two tiles. It outweighs every measured offset ten
   to one, so one correct offset across a misjoin pulls the whole block into place.
 
@@ -109,7 +119,11 @@ The report, the offsets file and how to use them are in
 [Fix a section's tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md).
 
 For tracing, a misjoined block is serious: membranes look continuous inside the block, but every cell that crosses
-its edge is cut or doubled.
+its edge is cut or doubled. At the seam a membrane breaks or steps sideways, and a structure in the overlap shows
+twice or not at all. A tracer who follows a neurite across it lands in another cell, and a synapse or gap junction
+on the seam can be doubled, cut, or attached to the wrong profile. Every later step (grid refine, registration to
+the neighbouring sections, the Viking tiles) is built on this layout, so a flag is cheapest to settle before the
+section is registered.
 
 ## Registering sections to each other
 

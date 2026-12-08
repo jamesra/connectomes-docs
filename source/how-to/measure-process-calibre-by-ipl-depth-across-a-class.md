@@ -37,14 +37,11 @@ Each cell's value is the median diameter of its circles in each depth band, so a
 once ([Statistics across cells and tracing bias](../explanation/statistics-across-cells-and-tracing-bias.md)). A
 cell needs at least 10 circles in a band to count there.
 
-## Why circles and outlines are kept apart
+## Circles and outlines are reported apart
 
-The annotation conventions say a circle stays inside the plasma membrane, and an outline goes round the whole
-profile ([Annotation conventions](../explanation/annotation-conventions.md)). A round process cut at a slant shows an
-oval profile: its short axis is the true diameter, its long axis grows with the slant. A circle inside it measures
-about the short axis. An outline round it measures the oval's area, and the diameter of a circle of that area is
-larger than the process: 1.4 times at 60° and twice at 75°. An outline round a fork or a swelling is larger again.
-So the two shapes measure different things, and a class's value moves with the share of each.
+A circle measures about a slanted process's true diameter; an outline measures the whole oval profile, larger by
+1.4 times at 60° of slant and twice at 75°. So the code reports the two shapes separately
+([why](../explanation/annotation-conventions.md#cells)).
 
 ## Measure two classes
 

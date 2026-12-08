@@ -85,30 +85,22 @@ range, its profile overlapped CBb4's mean most, and it fell inside CBb4's range 
 to labelled cells were gap junctions with cells labelled `CBb3` and `CBb3n`. That agrees with the annotator's tag
 `CBb3/4` and does not settle it.
 
-## Why the result stays a hypothesis
-
-- **The classes are labels too.** Each candidate class is the set of cells annotators gave that label, and RC1's
-  narrow bipolar classes were revised as a group ([Which labels to trust](../explanation/which-labels-to-trust.md)).
-  A cell matching a class matches the current labels, not a defined type.
-- **Partner labels are hypotheses.** A gap junction with a `CBb3` cell is evidence only as far as that cell's label
-  is. Prefer partners whose classes are well established and fully traced.
-- **Size measures depend on tracing.** A field or cable smaller than the class's may be a cell traced only in part.
-  Check `IPLCable_um` and how far the cell was traced
-  ([Compare the cells of one class](../tutorials/compare-cells-of-one-class.md)) before reading a low rank as a
-  difference.
-- **Classes that share a depth need other evidence.** CBb3 and CBb4 overlap heavily in depth; neighbouring classes
-  are often told apart by partners, molecular signature ([View molecular channels](view-molecular-channels.md)) or
-  the criteria in the lab's papers ([Cite the data and tools](../reference/cite-the-data-and-tools.md)).
-- **Don't feed the result back into a class comparison.** A cell placed in a class because it resembles the class
-  makes the class look more uniform. Keep matched cells out of tests between classes, or report them separately.
-
 ## Record the hypothesis
 
-1. In your own table, keep the database label and add your hypothesis in a separate column, with the date, the
+The result is evidence, not a label
+([why](../explanation/clustering-cells-into-types-and-circularity.md#why-matching-one-cell-to-a-class-stays-a-hypothesis)).
+
+1. Before reading a low rank as a difference, check `IPLCable_um` and how far the cell was traced; a cell traced
+   only in part has a smaller field and cable than its class.
+2. Where the candidates share a depth (CBb3 and CBb4 in RC1), weigh the partners and the molecular signature
+   ([View molecular channels](view-molecular-channels.md)) over stratification, and prefer partners whose classes
+   are well established and fully traced.
+3. Keep matched cells out of tests between classes, or report them separately.
+4. In your own table, keep the database label and add your hypothesis in a separate column, with the date, the
    candidates and the measures that decided it.
-2. Report it to the lab with the cell's ID and the evidence. Annotators with edit rights set labels and notes in
+5. Report it to the lab with the cell's ID and the evidence. Annotators with edit rights set labels and notes in
    Viking ([Label, tag and note a structure](label-tag-and-note-a-structure.md)); a `?` in a label marks doubt.
-3. When you publish, say which cells were classified by you rather than by the annotators, and how
+6. When you publish, say which cells were classified by you rather than by the annotators, and how
    ([Make an analysis reproducible](make-an-analysis-reproducible.md)).
 
 ## Troubleshooting

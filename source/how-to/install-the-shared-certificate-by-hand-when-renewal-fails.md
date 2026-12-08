@@ -40,16 +40,9 @@ through the web host's Identity, post a notice before step 4 ([Tell users about 
 The private key unlocks every service's traffic. Never print it, paste it into chat or a ticket, or e-mail it. Every
 command below reads only the certificate, which is public.
 
-## Why switch the renewer to manual mode
-
-`viking-certs` never replaces a published certificate with an older one of its own, so a certificate you install
-stays even while its renewals fail. Switch it to `manual` anyway (step 3), for two reasons:
-
-- In `manual` mode the renewer finishes your files within 5 minutes: it adds the cross-certificates that old gRPC
-  clients, among them the released Viking client, need ([TLS](../reference/viking/server/deployment/tls.rst),
-  Cross-certificates), rebuilds `cert.pfx`, and restarts the TLS services so they load the result.
-- In `letsencrypt` or `acme-eab` mode, the first renewal that works replaces your certificate at once, at whatever
-  hour that happens, and signs out the web host's Identity users. In `manual` mode you choose that moment (step 7).
+Step 3 switches the renewer to `manual` mode: it then adds the cross-certificates and restarts the TLS services
+within 5 minutes, and no automatic renewal replaces your certificate until you switch back in step 7
+([why](../explanation/how-one-certificate-reaches-every-host.md#a-certificate-installed-by-hand-and-manual-mode)).
 
 ## 1. List the names the certificate must cover (read-only)
 

@@ -102,6 +102,10 @@ For tracing, nothing visible is lost: a step is small next to the contrast of a 
 density, so the stored codes follow the raw counts to within about the camera's own noise. The range is set once per
 section, so the same structure has the same gray in every tile of a section.
 
+The display range matters twice: registration reads the `Leveled` images (through the {term}`blob filter`), and
+Viking gets the same range for display. Too narrow a range turns dark membranes and bright cytoplasm into flat black
+and white; too wide a range makes the section look grey and low in contrast.
+
 ```{figure} ../_static/figures/nornir-pipeline/contrast.png
 :alt: Four panels, top to bottom, from RC2 section 695. 1, a bar chart of how many pixels of the section have each stored code, with dashed lines at the display range Nornir chose, the low end becoming black and the high end white; the few codes outside it are hatched gray. 2 and 3, the same strip of one tile, from the raw camera counts and from the stored codes, both mapped over that range; they look the same. 4, the intensity down a short line across a pair of membranes; the stored code follows the raw counts in steps about as large as the noise bar.
 
@@ -140,7 +144,8 @@ The TEM build script uses a cutoff of 400 (`-DefaultThreshold`); `SetPruneCutoff
 
 Pruning matters because Translate places each tile by correlating the strips where it overlaps its neighbours. A blank
 strip matches equally well at any offset, so the best match is chosen by noise; that tile then pulls itself and its
-neighbours out of place, and the seams cut membranes or show them twice.
+neighbours out of place, and the seams cut membranes or show them twice. A cutoff that is too high fails the other
+way: it drops tiles of real tissue, which leaves a hole where a neurite or synapse can no longer be followed.
 
 ```{figure} ../_static/figures/nornir-pipeline/prune.png
 :alt: Top, a horizontal bar chart of the prune score of each tile of RC2 sections 695 and 696, lowest first, with a dashed line at the cutoff and the area below it hatched and marked removed; every bar ends to the right of the cutoff. Below, two tiles side by side, A the lowest-scoring tile and B a typical one; both show cell membranes and organelles across the whole tile. On each, a dashed rectangle outlines the faded centre; the score is measured only in the border band outside it.

@@ -25,17 +25,9 @@ later run. What each does to the images is in
 [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md) (Contrast and Prune). The
 general rebuild rules are in [Re-run a build after a change](re-run-a-build-after-a-change.md).
 
-## Why change them
-
-- **Prune cutoff.** A cutoff that is too low keeps blank or folded {term}`tile`s. Translate then places them by
-  noise, and they pull their neighbours with them: seams cut membranes or show them twice. A cutoff that is too high
-  drops tiles of real tissue, which leaves a hole where a neurite or synapse can no longer be followed.
-- **Contrast.** The display range sets which codes become black and white in the `Leveled` images. Registration reads
-  those images (through the {term}`blob filter`), and Viking gets the same range for display. Too narrow a range
-  turns dark membranes and bright cytoplasm into flat black and white; too wide a range makes the section look grey
-  and low in contrast.
-
-Change them only for sections that look wrong in `MosaicReport.html` or in Viking, not for the whole volume.
+Change them only for sections that look wrong in `MosaicReport.html` or in Viking, not for the whole volume: a prune
+cutoff too low leaves seams, too high leaves holes; a contrast range too narrow flattens membranes, too wide greys
+the section.
 
 ## Before you start
 

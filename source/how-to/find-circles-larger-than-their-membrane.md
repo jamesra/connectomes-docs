@@ -18,24 +18,10 @@ sources:
 A read-only script that lists the circles on your cells that reach past the cell's membrane into a neighbouring
 cell, and what to do with each one.
 
-## Why it matters
-
-A circle {term}`location` stands for one profile of a process or soma: the cut through it on one section. Its
-centre should sit in the middle of the profile and its edge on the membrane, never past it
-([Annotation conventions](../explanation/annotation-conventions.md), "Where to place a disc"). The radius is a
-measurement, and morphometrics take it as one:
-
-- Skeleton exports carry it as each node's radius ([Get a cell skeleton](get-a-cell-skeleton.md)), and 3D views
-  draw tubes of that radius ([Render a cell in 3D](render-a-cell-in-3d.md)).
-- A {term}`compartmental model`'s axial resistance goes with one over the radius squared, and its membrane area with the
-  radius ([Choose cells for a compartmental model](choose-cells-for-a-compartmental-model.md)). A circle twice too
-  large gives a process a quarter of its true resistance.
-- Soma size and volume add up circle areas section by section
-  ([Measure soma volume and how much circles inflate it](measure-soma-volume-and-how-much-circles-inflate-it.md)).
-- A circle that covers part of a neighbour puts that neighbour's area, and anything placed there, inside your cell.
-
-On a section, an outline drawn along a membrane shows where the neighbouring cell is. Where your circle reaches into
-such an outline, one of the two shapes is past the membrane between them.
+A circle's centre sits in the middle of the profile and its edge on the membrane, never past it. Its radius is a
+measurement that skeletons, 3D views, models and soma volumes use, so an oversized circle changes them all
+([why](../explanation/annotation-conventions.md#cells)). Where a circle reaches into a neighbour's outline on the
+same section, one of the two shapes is past the membrane between them: that overlap is what this page finds.
 
 ## What the script measures
 

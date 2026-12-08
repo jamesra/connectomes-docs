@@ -28,22 +28,9 @@ VikingAU write moves or deletes traced cells, synapses and links that annotators
 has no undo. The steps below were read from the code; none of the writing steps was run while this page was written.
 ```
 
-## Why a local copy
-
-VikingAU on `dev` talks only to a gRPC annotation server, and takes that server from the `Endpoint` attribute of the
-VikingXML's `VolumeToEndpoint` element. RC1's and RC2's published VikingXML name the WCF service on the IIS host,
-which the released Viking uses. VikingAU has no option to override the endpoint, so you give it a copy of the file
-in which only `Endpoint` names the dev box service. Everything else stays as published:
-
-- **Tiles, sections and `.stos` files** are read from the address in the `<Volume path="...">` attribute, which is
-  absolute in RC1's file. VikingAU therefore uses the same registration as everyone else.
-- **Sign-in** still goes to the Identity server and the permissions address (`IdentityApi`) the file names. The dev
-  box services accept tokens from the same issuer (`VIKING_IDENTITY_URL` in their env files), so no
-  `--identity-server-url` is needed.
-- **The volume name** stays the same, so the Review-rights check and VikingAU's cache folder are the volume's own.
-
-Nothing is changed on the published file or on the IIS host. Annotators keep working through WCF; both paths reach
-the same database.
+VikingAU has no option to override the endpoint, so you give it a copy of the VikingXML in which only `Endpoint`
+names the dev box service; tiles, `.stos` files, sign-in and the volume name stay as published
+([why](../explanation/how-the-dev-boxs-grpc-annotation-projects-differ-from-the-web-hosts-stack.md#why-vikingau-reaches-a-dev-box-project-through-a-local-copy-of-the-vikingxml)).
 
 ## Who decides what
 

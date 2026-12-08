@@ -39,15 +39,9 @@ compacted. The commands in step 3 change things: read each one's cost first.
 | Docker Desktop update downloads | `%TEMP%\DockerDesktopUpdates\` and `%TEMP%\DockerDesktop\` | Each update Docker Desktop downloads | No |
 | Tool scratch folders and package caches | `%TEMP%\<tool>\`, pip, NuGet and npm caches, local build output | Agents, builds and package installs | Rarely |
 
-### Why `docker_data.vhdx` never shrinks by itself
-
-Docker Desktop runs its engine in a WSL 2 virtual machine. Every image, container, volume and build cache lives in
-one virtual disk file. When Linux writes into it, the file grows on C:. When Linux deletes, the blocks are free
-inside the file but the file keeps its size, unless the file is sparse and the freed blocks are handed back. On the
-machine measured for this page the file was **not** sparse, so it stays at the largest size it ever reached.
-
-So `docker image rm` and `docker builder prune` stop the file from growing further; they never raise C:'s free
-space. Only compacting the file (with Docker stopped) or moving it to another drive does.
+`docker image rm` and `docker builder prune` stop `docker_data.vhdx` from growing; they never raise C:'s free space.
+Only compacting it (step 3.6) or moving it to another drive does
+([why](../explanation/what-pruning-removes-from-the-dev-boxs-image-store.md#why-removing-images-doesnt-shrink-docker_datavhdx)).
 
 ## 1. Measure (read-only)
 

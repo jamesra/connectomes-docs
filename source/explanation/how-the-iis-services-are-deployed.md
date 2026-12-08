@@ -8,6 +8,8 @@ sources:
   - Viking:Documentation/source/deployment/iis_legacy_services.rst
   - Viking:Servers/ConnectomeODataV4/ConnectomeODataV4.csproj
   - Viking:Servers/ConnectomeODataV4/Web.config
+  - Viking:Servers/VolumeAnnotationServices/Dockerfile
+  - Viking-Net4.8:Servers/AnnotationService/AnnotationService/Program.cs
   - Viking:Servers/DataExport/DataExport.csproj
   - Viking-Net4.8:Servers/AnnotationService/AnnotationService/AnnotationService.csproj
   - Viking-Net4.8:Servers/AnnotationService/DeployProduction.cmd
@@ -118,6 +120,25 @@ Copying into `bin` restarts the application, so the first requests after a deplo
 starts. The deploy then checks one address per service, for example
 `https://websvc.codepharm.net/RC1/OData/Scale()`, and runs a real client query: a hand-typed request can pass where
 the client's query fails.
+
+## Why OData and the WCF annotation server don't run on a developer's machine
+
+Neither has a way to run outside IIS:
+
+- Both projects build a class library for IIS (`OutputType` `Library`, .NET Framework 4.8). IIS Express is switched
+  off for OData (`UseIISExpress` `False`), and neither project has a site configuration to start one.
+- Their `Web.config` connects to a lab SQL Server with Windows sign-in, which a developer's machine can't reach. The
+  local test stack's SQL Server (`AnnotationTest`) uses a password sign-in and has no `Web.config` pointing at it.
+- The Windows-container image in `Servers/VolumeAnnotationServices` (OData and Export under IIS) was generated and
+  never tested. Its connection-string environment variable isn't read by a .NET Framework `Web.config`, so it can't
+  reach a database either.
+- The WCF server's `Program.cs` has a self-hosting `Main`, but the project builds a library, so nothing runs it.
+  IIS Express can host its build with a hand-made local `web.config`
+  ([Run the WCF annotation server against a local SQL Server](../how-to/run-the-wcf-annotation-server-locally.md)),
+  but Viking can't be pointed at it.
+
+So OData is debugged against the live read-only service and its in-memory unit tests, and the WCF server through
+the test applications ([Debug the IIS services](../how-to/debug-the-iis-services.md)).
 
 ## What it means for you
 

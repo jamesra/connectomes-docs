@@ -106,6 +106,20 @@ Nothing pushes by itself. Between a renewal on the web host and the next push, t
 send the previous certificate. That is harmless while it is still valid, but the push must happen before it expires.
 `stack.ps1 certs status` on each host shows the expiry of the copy that host has.
 
+## A certificate installed by hand, and manual mode
+
+`viking-certs` never replaces a published certificate with an older one of its own, so a certificate installed by
+hand stays even while renewals fail. The web host's renewer is still switched to `TLS_MODE=manual` while it is in
+use ([Install the shared certificate by hand when renewal fails](../how-to/install-the-shared-certificate-by-hand-when-renewal-fails.md)),
+for two reasons:
+
+- In `manual` mode the renewer finishes the installed files within 5 minutes: it adds the cross-certificates that old
+  gRPC clients, among them the released Viking client, need ([TLS](../reference/viking/server/deployment/tls.rst),
+  Cross-certificates), rebuilds `cert.pfx`, and restarts the TLS services so they load the result.
+- In `letsencrypt` or `acme-eab` mode, the first renewal that works replaces the installed certificate at once, at
+  whatever hour that happens, and signs out the web host's Identity users. In `manual` mode the operator chooses
+  that moment by switching back.
+
 ## Where the push runs from
 
 `certs push` runs on a machine that has `targets.psd1` with an SSH login to each host:

@@ -79,6 +79,25 @@ Three checks don't depend on the feature used to draw the groups:
 
 Worked example: [Cluster cells by stratification and test the clusters with their partners](../tutorials/cluster-cells-by-stratification-and-test-with-partners.md).
 
+## Why matching one cell to a class stays a hypothesis
+
+Matching a single unlabelled cell to a class ([Match an unlabelled cell to a class](../how-to/match-an-unlabelled-cell-to-a-class.md))
+meets the same limits on a small scale:
+
+- **The classes are labels too.** Each candidate class is the set of cells annotators gave that label, and RC1's
+  narrow bipolar classes were revised as a group ([Which labels to trust](which-labels-to-trust.md)). A cell
+  matching a class matches the current labels, not a defined type.
+- **Partner labels are hypotheses.** A gap junction with a `CBb3` cell is evidence only as far as that cell's label
+  is. Partners whose classes are well established and fully traced are stronger evidence.
+- **Size measures depend on tracing.** A field or cable smaller than the class's may be a cell traced only in part
+  ([Compare the cells of one class](../tutorials/compare-cells-of-one-class.md)), so a low rank is not yet a
+  difference.
+- **Classes that share a depth need other evidence.** In RC1, CBb3 and CBb4 overlap heavily in depth; neighbouring
+  classes are often told apart by partners, molecular signature
+  ([View molecular channels](../how-to/view-molecular-channels.md)) or the criteria in the lab's papers
+  ([Cite the data and tools](../reference/cite-the-data-and-tools.md)).
+- **A matched cell makes its class look more uniform** (the circle above), so it stays out of tests between classes.
+
 ## What this means for RC1 data
 
 - **The label is part of the method.** Record, with any class-level result, which classes you used, what evidence
