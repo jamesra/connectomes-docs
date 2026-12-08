@@ -169,7 +169,9 @@ What to do:
 1. **You changed the capture or the import settings on purpose:** let it run. The noise is measured again, so the
    crush step may move by a count or two (237 to 238 here). Then run `TEMBuild "$VOL"`. In the rehearsal it remade the
    assembled images and kept the `Translated` and `Grid` mosaics: the gains change brightness, not where the tiles
-   are. Then `TEMAlign "$VOL"`, and check the section in the mosaic report.
+   are. Then `TEMAlign "$VOL"`, and check the section in the mosaic report. If tiles were replaced or recaptured,
+   the kept mosaics were measured on the old tiles: rebuild them as in
+   [Rebuild one section after replacing its tiles](rebuild-one-section-after-replacing-its-tiles.md), step 4.
 2. **You did not expect it:** stop before the build. Compare the capture folder with your archive copy
    ([Verify an MRC capture against its imported tiles](verify-an-mrc-capture-against-its-imported-tiles-before-archiving-it.md)):
    a changed or extra file is the usual cause.

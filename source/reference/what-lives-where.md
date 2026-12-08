@@ -273,6 +273,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Add or replace a scripted figure | [Add or replace a scripted figure on this site](../how-to/add-or-replace-a-scripted-figure-on-this-site.md) | new |
 | Narrow the brute-force search | [Narrow the brute-force search with -AngleRange and -NoFlipCheck](../how-to/narrow-the-brute-force-search-with-anglerange-and-noflipcheck.md) | new |
 | Add newly captured sections to a volume | [Add newly captured sections to a volume](../how-to/add-newly-captured-sections-to-a-volume.md) | new |
+| Rebuild one section after replacing its tiles | [Rebuild one section after replacing its tiles](../how-to/rebuild-one-section-after-replacing-its-tiles.md) | new |
 | Clock sync and skew | [Clock sync on the hosts and what a skewed clock breaks](../explanation/clock-sync-on-the-hosts-and-what-a-skewed-clock-breaks.md) | new |
 | Dev box console log rotation | [Rotate Docker console logs on the dev box](../how-to/rotate-docker-console-logs-on-the-dev-box.md) | new |
 | Get commits out of a Nornir dev container | [Get commits out of a Nornir dev container](../how-to/get-commits-out-of-a-nornir-dev-container.md) | new |

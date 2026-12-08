@@ -27,6 +27,8 @@ is on [Run the servers](operator-servers.md).
 - [Nornir build messages](../reference/nornir-build-messages.md): what each log message means.
 - [Add newly captured sections to a volume](../how-to/add-newly-captured-sections-to-a-volume.md): import, build
   and register them, and find which sections moved.
+- [Rebuild one section after replacing its tiles](../how-to/rebuild-one-section-after-replacing-its-tiles.md): take
+  a recaptured section into a built volume, re-measure its tile placement, and find which sections moved.
 - [Export the registered sections as an image stack](../how-to/export-the-registered-sections-as-an-image-stack.md):
   aligned images finer than downsample 32, for Fiji and figures.
 - [Free disk space inside a volume](../how-to/free-disk-space-inside-a-volume.md): which folders can go, which come back
