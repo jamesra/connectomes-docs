@@ -113,6 +113,7 @@ builder's steps.
 
 | Message | Cause | Fix |
 |---|---|---|
+| `Rebuild finished with errors: ...` (the menu, after the progress bar) | One or more sets failed; the text is the status's `last error`. | Read the log for the named volume and StosGroup (step 4). |
 | `Section-correction rebuild failed for <database> / <StosGroup>.` | That set failed; the line's exception says why. Other volumes still ran. | Fix the cause, then rebuild that volume (step 3). |
 | `Publisher exited <code> for <database> / <StosGroup>.` | The map builder failed. | Read the builder lines just above it. |
 | `Skipping <database>: no annotation SQL mapping and no OData endpoint.` | Neither `AnnotationConnections__<database>` nor an OData endpoint in Identity. | [Add a volume to the services, step 6](add-a-volume-to-the-services.md). |

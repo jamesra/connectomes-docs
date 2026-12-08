@@ -124,4 +124,4 @@ A file that is missing or half-written (a run stopped part way) is rebuilt on th
 | You changed an input and nothing was rebuilt | The output is locked (`Skipping locked transform`), or the stage does not check that input. | Unlock it if you mean to rebuild it ([Lock and no-delete pipelines](../reference/nornir-locks-and-no-delete.md)); otherwise report the stage as a bug. |
 | `Could not delete resource with locked flag set: <path>` | A stage wanted to replace a locked mosaic or filter. | Expected for a hand-fixed or installed mosaic. |
 | Annotations on a section sit off the tissue after a re-run | Its mosaic was rebuilt. | [Replace a section's mosaic](replace-a-section-mosaic.md) moves annotations with a new mosaic. |
-| `BlockingIOError` | Two pipelines on one volume. | Run one at a time. |
+| `write lock <path> still held by another writer after <n> s` (`WriteLockTimeout`), or `BlockingIOError` on a CIFS share | Two pipelines on one volume. | Run one at a time. |

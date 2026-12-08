@@ -53,13 +53,16 @@ partners someone chose to trace.
 
 | Column | Means |
 |---|---|
-| `Contact` | The child structure type on the class's side: `Ribbon Synapse` and `BC Conventional Synapse` are its outputs, `Postsynapse` its inputs, `Gap Junction` electrical contacts. |
+| `Contact` | The child structure type on the class's side: `Ribbon Synapse`, `Conventional` and `BC Conventional Synapse` are its outputs, `Postsynapse` its inputs, `Gap Junction` electrical contacts. |
 | `Direction` | `out`: the link starts on the class's side (presynaptic). `in`: it ends there. `both`: the link has no direction (gap junctions, adherens junctions, touches). |
 | `PartnerLabel` | The label of the cell on the other side. `(no label)` is a cell nobody classified; `NULL` is a label someone typed. |
 | `Links` | Links of that kind. A link between two cells of the class is counted once from each side. |
 | `Partner cells` | Different partner cells. Many links to few cells is a different circuit from few links each to many cells. |
 | `Class cells` | Cells of the class that have at least one such link: whether the connection is typical of the class or comes from one well-traced cell. |
 | `Same-cell links` | Links whose two ends are on the same cell. Check these in Viking before you count them as contacts between cells. |
+
+A link records that someone traced a contact between two structures. It does not show whether a synapse excites or inhibits,
+how strong it is, or whether a contact that nobody traced exists; a partner class missing here is untraced, not proven absent.
 
 Read `(no label)` and the broad labels (`AC`, `GC`, `CB`) as "partner traced, class not decided". Narrow labels are
 annotator judgements; [Which labels to trust](../explanation/which-labels-to-trust.md) says how to weigh them.
