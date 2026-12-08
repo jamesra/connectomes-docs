@@ -46,7 +46,7 @@ An annotation exists where someone looked. Each way tracing can be unfinished mo
 
 | What is unfinished | What it does to the numbers | Where to see it |
 |---|---|---|
-| A process stops at the volume edge or a damaged section | Counts per cell are too low; the cell is partial | `OffEdge`, `MaxZ` from `tracing_extent` in {download}`compare_cell_class.py <../../media/scripts/compare_cell_class.py>` ([Compare the cells of one class](../tutorials/compare-cells-of-one-class.md)) |
+| A process stops at the volume edge or a damaged section | Counts per cell are too low; the cell is partial | `OffEdge` (locations marked {term}`Off Edge`) and `MaxZ` (the last section traced) from `tracing_extent` in {download}`compare_cell_class.py <../../media/scripts/compare_cell_class.py>` ([Compare the cells of one class](../tutorials/compare-cells-of-one-class.md)) |
 | A process stops where the annotator stopped | Counts too low; densities near the tip uncertain | Unmarked tips, the `trimmed` scope in the density how-to |
 | A process traced for its shape, its synapses never marked | Cable with no contacts: densities far too low, and "no synapses" that is really "not looked at" | Cells far below their class in the figure below |
 | A contact marked, its partner never traced or linked | Partner counts describe the partners someone chose to trace | `Linked %` in [Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md) |

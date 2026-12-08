@@ -50,7 +50,9 @@ annotation servers. {term}`SAM2` segmentation proposes outlines to speed this up
 one.
 
 **Export.** Annotations leave Viking in common formats ({term}`OData` queries, files) for morphology, network and
-modelling analyses.
+modelling analyses. An exported count is only as complete as the tracing behind it, so a count of synapses or
+partners is a lower bound; see
+[Statistics across cells and tracing bias](statistics-across-cells-and-tracing-bias.md).
 
 ## Scale
 

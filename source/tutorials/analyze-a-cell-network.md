@@ -21,8 +21,8 @@ partners as a small graph.
 This continues [Your first Viking session](first-viking-session.md), where you found cell 180, a CBb6 ON cone bipolar
 cell, and followed it to one {term}`ribbon synapse` and one {term}`gap junction`. Here you look at all of them at once.
 
-You need Python 3.10 or later and an internet connection. You don't need Viking or an account: RC1's export and OData
-services are public and read-only.
+You need Python 3.10 or later and an internet connection. You don't need Viking or an account: RC1's export and
+{term}`OData` services (web addresses that return annotation tables) are public and read-only.
 
 ## 1. Set up
 
@@ -142,7 +142,9 @@ inner, ON part of the {term}`IPL` ({term}`IPL depth`), where ON cone bipolar cel
 ganglion cell and "yAC ON" an ON GABAergic amacrine cell (Marc et al. 2018,
 [PMID 30487737](https://pubmed.ncbi.nlm.nih.gov/30487737/)). The {term}`label` entry in the glossary says how labels
 are written. A trailing `?` marks a class the annotator was not sure of. Most partners have no class yet: annotators
-have not classified them.
+have not classified them. So a table of partners by class describes fewer than a third of cell 180's partners, and
+a class-level conclusion needs the checks in
+[Statistics across cells and tracing bias](../explanation/statistics-across-cells-and-tracing-bias.md).
 
 ## 4. List the partners by link type
 
