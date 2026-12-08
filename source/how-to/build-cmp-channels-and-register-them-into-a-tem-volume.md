@@ -6,7 +6,7 @@ sources:
   - "nornir:nornir-docker 9eb8a73 prod/Dockerfile (CMP*.sh installed in ~/scripts without .sh, on the PATH)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (SelectBestRegistrationChain rewrites FinalStosMap; CreateVikingXML -OutputFile Grid32 before SliceToVolume)"
   - "nornir:nornir-buildmanager 7322184 (release 1.7.42) operations/block.py _remove_rows_of_dropped_sections ('Kept <n> FinalStosMap row(s) not in PotentialRegistrationChain: section <m> has no TEM channel (...); not part of this registration'); scripts/CMPIntoTEMAlign.sh (rerun from CopyStosGroup after every TEMAlign, AddStos/AddToStosMap not repeated)"
-  - "Rehearsal 2026-12-08, image ghcr.io/jamesra/nornir:prod-1.7.42, CPU, MQTT off, fresh copies of the same data (TEM 695, 696; CMP 697 from 6750 probe G, -Scale 300; rigid .stos from nornir_imageregistration in place of Pyre): steps 1, 4 and 5 exit 0, two 697 lines; a full TEMAlign kept the row (INFO line above) and stopped at CreateVikingXML#1 with the Grid32 message, exit 1; TEMAlign -start-at RefineSectionAlignment#2 and CMPIntoTEMAlign -start-at CopyStosGroup exit 0, two 697 lines"
+  - "Rehearsal 2026-12-08, image ghcr.io/jamesra/nornir:prod-1.7.43, CPU, MQTT off, fresh copies of the same data (TEM 695, 696 imported with TEMImport <volume> <capture>; CMP 697 from 6750 probe G, -Scale 300; rigid .stos from nornir_imageregistration in place of Pyre): steps 1, 4 and 5 exit 0, two 697 lines; a full TEMAlign kept the row (INFO line above), logged the Grid32 line below and ran all 17 steps, exit 0; CMPIntoTEMAlign -start-at CopyStosGroup exit 0, two 697 lines"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (ImportPMG -Scale required; ShadeCorrect, Histogram, AdjustContrast, InvertFilter, BuildTilePyramids, Mosaic, Assemble, MosaicReport, CreateStosGroup, AddStos, CopyStosGroup, AddToStosMap, ListStosMap, SliceToVolume)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/pmg.py (file name Slide_Block_[Section_]Initials_Mag_Spot_Probe; section = Section, else Spot; channel = Probe, spaces become _; block TEM; filter Raw8)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (CorrectTiles: one shading image per section and channel, Correction.png; InvertFilter writes level 1 only)"
@@ -14,9 +14,9 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (RequireMatch: re.match; the (?i:...) group makes the exclusion ignore case)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/stosgroup.py (ImportStos: copies the file to <group>/Originals, rescales the mapped side to the control downsample, points the image lines at the volume's images; adds no StosMap mapping)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (BuildSliceToVolumeTransforms registers only the sections in the input StosMap)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py ('CreateVikingXML wrote ... without <n> slice-to-volume transform(s) named by StosMap ...')"
-  - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.38, CPU, MQTT off. CMP data: nornir-testdata PlatformRaw/PMG/6750 (two brightfield sections, probes G and E, 20x), not tissue from an example volume; -Scale 300 is a stand-in. Into-TEM: a copy of the two-section RC2 test volume (sections 695, 696) built with TEMImport, TEMBuild and TEMAlign; the G capture renamed with section 0697. Steps 1, 4 and 5 run exactly as on this page (exit 0; 697 in SliceToVolume.VikingXML); a full TEMAlign afterwards dropped 696-697 from FinalStosMap and 697 from the VikingXML, and the re-add put it back. The hand registration of step 3 was replaced by a rigid .stos written with nornir_imageregistration (Pyre needs a desktop). The light-only chains run (exit 0). Raw8 vs ShadingCorrected tile means checked: no inversion"
-  - "Rehearsal 2026-12-07 (scripts): image ghcr.io/jamesra/nornir:prod-1.7.38 with nornir-buildmanager 3b18a67 mounted over it and its CMP*/TEM* scripts installed as in the image, CPU, MQTT off; same data as above. CMPBuild then CMPAlign on the two light sections (exit 0; <volume>_Mosaic and <volume>_Registered written), then the BuildTilePyramids + CreateVikingXML line (exit 0). Into-TEM: step 1 as on this page, CMPIntoTEMAlign -stop-after CreateStosGroup, AddStos, AddToStosMap, CMPIntoTEMAlign -start-at CopyStosGroup (exit 0; two 697 lines in SliceToVolume.VikingXML); a full TEMAlign removed them; AddToStosMap and CMPIntoTEMAlign -start-at CopyStosGroup put them back"
+  - "nornir:nornir-buildmanager d00cdc4 (release 1.7.43) operations/vikingxml.py ('<group> does not register section <n> (<channels>: no <group> channel); its <map> row is left out of this group' for a CMP-only section)"
+  - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.38, CPU, MQTT off. CMP data: nornir-testdata PlatformRaw/PMG/6750 (two brightfield sections, probes G and E, 20x), not tissue from an example volume; -Scale 300 is a stand-in. Into-TEM: a copy of the two-section RC2 test volume (sections 695, 696) built with TEMImport, TEMBuild and TEMAlign; the G capture renamed with section 0697. Steps 1, 4 and 5 run exactly as on this page (exit 0; 697 in SliceToVolume.VikingXML). The hand registration of step 3 was replaced by a rigid .stos written with nornir_imageregistration (Pyre needs a desktop). The light-only chains run (exit 0). Raw8 vs ShadingCorrected tile means checked: no inversion"
+  - "Rehearsal 2026-12-07 (scripts): image ghcr.io/jamesra/nornir:prod-1.7.38 with nornir-buildmanager 3b18a67 mounted over it and its CMP*/TEM* scripts installed as in the image, CPU, MQTT off; same data as above. CMPBuild then CMPAlign on the two light sections (exit 0; <volume>_Mosaic and <volume>_Registered written), then the BuildTilePyramids + CreateVikingXML line (exit 0). Into-TEM: step 1 as on this page, CMPIntoTEMAlign -stop-after CreateStosGroup, AddStos, AddToStosMap, CMPIntoTEMAlign -start-at CopyStosGroup (exit 0; two 697 lines in SliceToVolume.VikingXML)"
   - "Viking-Net4.8:Clients/VolumeModel/Section.cs, Clients/VolumeModel/Pyramid.cs (a <Pyramid> becomes a channel named by its Name attribute, e.g. G.InvertedLeveledShadingCorrected.Pyramid)"
   - "Not rehearsed: Pyre (step 3) and Viking (step 6); those steps follow Correct a registration in Pyre and View the molecular channels of RC1"
   - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision: CMP sections registered with the TEM volume)"
@@ -195,13 +195,16 @@ If it is off, fix the `.stos` in Pyre, then run steps 4 and 5 again. `AddStos` r
 Kept 1 FinalStosMap row(s) not in PotentialRegistrationChain: section 697 has no TEM channel (697 -> 696); not part of this registration
 ```
 
-The CMP pairs have no `Grid32` registration, so a full `TEMAlign` stops at its step 7 (`CreateVikingXML#1`) with
-`CreateVikingXML wrote <volume>/Grid32.VikingXML without 1 slice-to-volume transform(s) named by StosMap 'FinalStosMap'`
-and exit code 1. Finish it from step 8, then repeat step 5 so each CMP section is composed onto the new TEM
-transforms:
+The CMP pairs have no `Grid32` registration, so `Grid32.VikingXML` leaves them out, also with one line, and the run
+goes on:
+
+```text
+Grid32 does not register section 697 (G: no Grid32 channel); its FinalStosMap row is left out of this group
+```
+
+Then repeat step 5 so each CMP section is composed onto the new TEM transforms:
 
 ```bash
-TEMAlign "$VOL" -start-at RefineSectionAlignment#2
 CMPIntoTEMAlign "$VOL" -start-at CopyStosGroup
 ```
 
@@ -246,5 +249,4 @@ nornir-build BuildTilePyramids "$VOL" -Filters ShadingCorrected -Downsample 2,4,
 |---|---|---|
 | `Buildscript ImportPMG: error: the following arguments are required: -Scale` | Step 1 run without a pixel size. | Add `-Scale <nm per pixel>` (step 1). |
 | The CMP section is drawn in Viking but does not move with the volume | It is not in `SliceToVolume.VikingXML` with a transform: its pair is not in `FinalStosMap`, or step 5 has not run since the last `TEMAlign`. | Check step 4's `AddToStosMap`, then {ref}`After each TEMAlign <cmp-after-each-temalign>`. |
-| `CreateVikingXML wrote <volume>/Grid32.VikingXML without 1 slice-to-volume transform(s) named by StosMap 'FinalStosMap'; ...` from `TEMAlign`, exit code 1 | The volume has CMP pairs, which `TEMAlign` does not register at `Grid32`. | {ref}`After each TEMAlign <cmp-after-each-temalign>`. |
 | No section with the CMP number in Viking; the CMP channel is listed in a TEM section | The `.pmg` named a section number a TEM section already had, so the channel went into that section. | Restore the backup, rename the `.pmg` with a free number, and import again. |

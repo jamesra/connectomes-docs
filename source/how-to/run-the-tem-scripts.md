@@ -22,9 +22,11 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (CrushK on ImportIDoc and ImportMRC; CropTo on ImportMRC only)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py _RaiseIfAnyRequiredSelectNeverMatched"
   - "James, q001071 (2026-12-07): the TEM scripts are templates, a guide; each capture platform needs its own tweaks"
-  - "nornir:nornir-buildmanager a9e824c (release 1.7.42) scripts/TEMImport.sh, TEMBuild-import.sh (<volume> <capture>, James q001254), _nornir_tem_common.sh is_capture_dir, volume_then_capture (the 'order is deprecated' note), export_nornir_tem_env (NORNIR_MQTT_ENABLE default 1)"
+  - "nornir:nornir-buildmanager a9e824c (release 1.7.42) scripts/TEMImport.sh, TEMBuild-import.sh (<volume> <capture>, James q001254), _nornir_tem_common.sh is_capture_dir, export_nornir_tem_env (NORNIR_MQTT_ENABLE default 1)"
+  - "nornir:nornir-buildmanager d00cdc4 (release 1.7.43) scripts/_nornir_tem_common.sh volume_then_capture (swaps and prints the 'order is deprecated' note only when the first folder holds .idoc/.mrc files, the second does not, and the first has no VolumeData.xml; a VolumeData.xml in the capture does not swap a correct call)"
   - "nornir:nornir-shared/nornir_shared/mqtt_config.py (MQTT_ENABLE: 0, false, no turn it off), prettyoutput.py (_initialize_mqtt: a failed connect is logged at INFO and the run goes on)"
-  - "image:ghcr.io/jamesra/nornir:prod-1.7.42, 2026-12-08, CPU, on fresh copies of nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 695 and 696: TEMImport <volume> <capture> exit 0; TEMImport <capture> <volume> printed the note and imported (exit 0); <volume> <capture> with a VolumeData.xml at the top of the capture printed the note, swapped the folders and stopped with 'error: import folder does not exist: <volume>' (exit 1); NORNIR_MQTT_HOST=nohost.invalid: ListStosMap exit 0, nothing on the console"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.43, 2026-12-08, CPU, MQTT off, on fresh copies of nornir-testdata PlatformRaw/IDOC/RC2_4Square: sections 695 and 696 with the capture's VolumeData.xml at its top, TEMImport <volume> <capture> exit 0, no note; section 695 without it, TEMImport <capture> <volume> printed the note and imported (exit 0); <capture> <volume> with the VolumeData.xml: 'error: import folder does not exist: <volume>' (exit 1)"
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.42, 2026-12-08: NORNIR_MQTT_HOST=nohost.invalid: ListStosMap exit 0, nothing on the console"
 ---
 
 # Run the TEM scripts
@@ -205,8 +207,8 @@ in your copy against the import.
 | Message | Cause | Fix |
 |---|---|---|
 | `error: volume folder does not exist: <path>` | Typo, or the share is not mounted. | Check the path; `findmnt -t cifs` ([Run the build appliance](run-the-build-appliance.md)). |
-| `error: import folder does not exist: <path>` | As above, for the capture folder. | As above. |
-| `note: <capture> <volume> order is deprecated; use <volume> <capture> (as nornir-build). Using volume <second>, capture <first>.` | The first folder holds `.idoc` or `.mrc` files (within two folder levels), or the second holds a `VolumeData.xml`, so the script takes the two as capture, then volume. | Put the volume folder first. If it was first, the capture holds a `VolumeData.xml` at its top: move that file out of the capture and run again. |
+| `error: import folder does not exist: <path>` | As above, for the capture folder; or the folders are in the order capture, volume. | As above; put the volume folder first. |
+| `note: <capture> <volume> order is deprecated; use <volume> <capture> (as nornir-build). Using volume <second>, capture <first>.` | The first folder holds `.idoc` or `.mrc` files (within two folder levels) and the second does not, so the script takes the two as capture, then volume, and runs. | Put the volume folder first next time. |
 | `$'\r': command not found` as soon as your copy of a script starts | The copy was edited or saved on Windows, which wrote CRLF line endings. | Strip them from your copy: `sed -i 's/\r$//' <copy>`, and from your copy of `_nornir_tem_common.sh` beside it. Set your editor to LF line endings for these files. |
 | `-start-at RefineSectionAlignment: RefineSectionAlignment occurs 2 times in the chain; use one of RefineSectionAlignment#1 (step 5), RefineSectionAlignment#2 (step 8)` | The name occurs twice. | Use one of the listed choices. |
 | `-start-at <name>: no pipeline named "<name>" in the chain (1=CreateBlobFilter, ...)` | Not a step of this script. | Pick a name or number from the list. |
