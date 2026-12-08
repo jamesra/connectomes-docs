@@ -85,9 +85,11 @@ extrapolated ([Measure a cell's stratification profile](measure-a-cells-stratifi
 RC1's markers meet these aims over the whole volume:
 
 ```{image} ../_static/figures/boundary-markers/marker-coverage.png
-:alt: Two maps of RC1 seen from above, volume X and Y in micrometres, one per border, each showing a round area about 250 micrometres across. Left, INL-IPL Boundary: dots, coloured by section, purple to blue-green (sections about 20 to 185), are spread evenly over the whole round area, a few to about 15 micrometres apart. Right, IPL-GCL Boundary: dots, green to yellow (sections about 240 to 370), cover the same round area, denser and partly in rows. In both, grey shading marks ground more than 20 micrometres from every marker: only the corners outside the round area. Black crosses mark markers the depth fit leaves out: two on the left lie outside the area, one on the right lies among the others but on a far-off section.
+:alt: Two maps of RC1 seen from above, volume X and Y in micrometres, one per border, each over a round area. Left, INL-IPL Boundary; right, IPL-GCL Boundary. Dots coloured by section (colour bar) are spread over the round area, evenly on the left and denser, partly in rows, on the right. Grey shading marks ground far from every marker; black crosses mark markers the depth fit leaves out. Numbers in the text version below.
 :target: ../_static/figures/boundary-markers/marker-coverage.png
 ```
+
+Text version: Two maps of RC1 seen from above, volume X and Y in micrometres, one per border, each showing a round area about 250 micrometres across. Left, INL-IPL Boundary: dots, coloured by section, purple to blue-green (sections about 20 to 185), are spread evenly over the whole round area, a few to about 15 micrometres apart. Right, IPL-GCL Boundary: dots, green to yellow (sections about 240 to 370), cover the same round area, denser and partly in rows. In both, grey shading marks ground more than 20 micrometres from every marker: only the corners outside the round area. Black crosses mark markers the depth fit leaves out: two on the left lie outside the area, one on the right lies among the others but on a far-off section.
 
 RC1's two IPL borders seen from above. Each dot is a marker, coloured by its section; grey is ground more than 20 µm
 from every marker of that border. The INL-IPL markers sit on low sections and the IPL-GCL markers on high ones,

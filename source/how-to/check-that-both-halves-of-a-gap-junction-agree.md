@@ -92,12 +92,14 @@ and `Copy` when the two lengths agree within 0.5 %: one line was made from the o
 ## Read the result
 
 ```{figure} ../_static/figures/gap-junction-halves/rc1_gj_halves.png
-:alt: Two panels, one above the other. Top, horizontal bars of gap junction halves per finding, on a log scale, under the title 8751 gap junction halves, 3962 linked pairs: no partner 826, two partners 3, partner not a gap junction 8, one-way link 0, stored twice 0, same cell 172, sections differ 133. Bottom, two histograms on a log count axis of one half's line length over the other's on a section, on a log axis from one quarter to four, copies left out: a solid green line for 1196 section pairs one annotator drew twice (86 percent of 8417 are copies), narrow and peaked at 1, almost all between 0.8 and 1.3; a dashed orange line for 32 pairs two annotators drew (94 percent of 510 are copies), scattered from about 0.7 to 2.2.
+:alt: Two panels, one above the other. Top, horizontal bars of gap junction halves per finding on a log scale, each bar labelled with its count; most findings are small, no partner is the largest. Bottom, two histograms of the ratio of the two halves' line lengths on a section: a solid green line for one annotator and a dashed orange line for two, both peaked at 1. Numbers in the text version below.
 :width: 90%
 
 Gap junction halves per finding (top) and the ratio of the two halves' line lengths on a section, copies left out
 (bottom), from `gap_junction_halves.py --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: Two panels, one above the other. Top, horizontal bars of gap junction halves per finding, on a log scale, under the title 8751 gap junction halves, 3962 linked pairs: no partner 826, two partners 3, partner not a gap junction 8, one-way link 0, stored twice 0, same cell 172, sections differ 133. Bottom, two histograms on a log count axis of one half's line length over the other's on a section, on a log axis from one quarter to four, copies left out: a solid green line for 1196 section pairs one annotator drew twice (86 percent of 8417 are copies), narrow and peaked at 1, almost all between 0.8 and 1.3; a dashed orange line for 32 pairs two annotators drew (94 percent of 510 are copies), scattered from about 0.7 to 2.2.
 
 What RC1 showed (2026-12-07): 8,751 gap junction halves and 3,962 linked pairs.
 

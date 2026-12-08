@@ -71,7 +71,7 @@ density of 6 per 100 µm, and one more makes it 8.
 ## 2. Read the figure
 
 ```{figure} ../_static/figures/aii-coupling-extent/rc1_aii_coupling_extent.png
-:alt: A scatter plot. The horizontal axis is the number of locations on each AII cell, on a log scale from about 100 to 5000; the vertical axis is gap junctions per 100 µm of cable, 0 to 14. Each cell appears twice: a blue circle for every gap junction and an orange square for gap junctions linked to another AII cell. A solid blue line with a pale blue band rises from about 0 at 120 locations to about 11 at 5000. A dashed orange line with a pale orange band rises from 0 at about 300 locations to about 5 at 5000. Many orange squares sit at 0 below 1000 locations; the points scatter widely around both lines.
+:alt: A scatter plot of gap junctions per 100 micrometres of cable (vertical) against locations on each AII cell (horizontal, log scale). Each cell appears twice: a blue circle for every gap junction and an orange square for those linked to another AII cell. A solid blue line and a dashed orange line, each with a pale band, rise with extent; the orange line is lower. Numbers in the text version below.
 :width: 100%
 
 Gap junctions per 100 µm of cable for each RC1 AII cell with 100 µm of cable or more (41 cells), against its
@@ -79,6 +79,8 @@ locations. Blue circles and solid line: every gap junction, self gap junctions l
 line: those linked to another AII cell. Lines: least-squares fit against the logarithm of locations; bands: 95 % from
 2000 bootstrap resamples of cells. From `aii_coupling_extent_figure.py --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: A scatter plot. The horizontal axis is the number of locations on each AII cell, on a log scale from about 100 to 5000; the vertical axis is gap junctions per 100 µm of cable, 0 to 14. Each cell appears twice: a blue circle for every gap junction and an orange square for gap junctions linked to another AII cell. A solid blue line with a pale blue band rises from about 0 at 120 locations to about 11 at 5000. A dashed orange line with a pale orange band rises from 0 at about 300 locations to about 5 at 5000. Many orange squares sit at 0 below 1000 locations; the points scatter widely around both lines.
 
 On 2026-12-07 the script printed:
 

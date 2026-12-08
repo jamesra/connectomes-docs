@@ -80,13 +80,15 @@ drew it. A shape resized by a reviewer counts as the reviewer's.
 ## Read the result
 
 ```{figure} ../_static/figures/soma-agreement/rc1_soma_circle_agreement.png
-:alt: Three panels, one above the other. Top, a dot plot of 13 anonymous annotators, each dot the median area of their soma circles against other annotators' shapes nearby, with a 95 percent interval; the dots run from about minus 3 percent (A05) to plus 5 percent (A16), and the dashed line for all annotators is at 0. Middle, two histograms of the area change between consecutive sections drawn as circles; the same-annotator histogram (green, median 5.9 percent) is taller near 0 than the handover histogram (orange, median 7.8 percent), and both have long tails. Bottom, one row per cell drawn partly with circles and partly with outlines, each dot a circle's area over the nearby outline's: 11 neurons (green) lie mostly between 0.5 and 0.9, one at 1.1; glia (orange) lie between 0.36 and 0.6 except one Müller cell at about 1.2.
+:alt: Three panels, one above the other. Top, a dot plot of anonymous annotators, each dot the median circle area against others' shapes nearby with a 95 percent interval, around a dashed line at 0. Middle, two histograms of area change between consecutive sections, same annotator (green) and handover (orange). Bottom, one row per cell, each dot a circle's area over the nearby outline's, neurons green and glia orange. Numbers in the text version below.
 :width: 90%
 
 How large each annotator draws a soma circle against the others (top), the size change between sections where one
 annotator kept drawing and where another took over (middle), and circles against outlines on the same cell
 (bottom), from `soma_circle_agreement.py --figure` (RC1 OData, 2026-12-06).
 ```
+
+Text version: Three panels, one above the other. Top, a dot plot of 13 anonymous annotators, each dot the median area of their soma circles against other annotators' shapes nearby, with a 95 percent interval; the dots run from about minus 3 percent (A05) to plus 5 percent (A16), and the dashed line for all annotators is at 0. Middle, two histograms of the area change between consecutive sections drawn as circles; the same-annotator histogram (green, median 5.9 percent) is taller near 0 than the handover histogram (orange, median 7.8 percent), and both have long tails. Bottom, one row per cell drawn partly with circles and partly with outlines, each dot a circle's area over the nearby outline's: 11 neurons (green) lie mostly between 0.5 and 0.9, one at 1.1; glia (orange) lie between 0.36 and 0.6 except one Müller cell at about 1.2.
 
 What RC1 showed (2026-12-06):
 

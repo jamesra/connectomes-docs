@@ -85,13 +85,15 @@ is too narrow whenever cells differ.
 ## Read the result
 
 ```{figure} ../_static/figures/matrix-square-ci/rc1_GAC_Aii_row_ci.png
-:alt: Two panels, one above the other. Top, titled GAC Aii to CBa, 23 cells: one hollow blue circle per AII amacrine cell, placed by the share of its labelled outputs onto CBa cells, spread from 0 to about 89 percent with no clear cluster; below them an orange dot at 45 percent with an error bar from about 35 to 55 percent. Bottom, one row per postsynaptic class of the AII row, from CBa at the top to GAC at the bottom, each with three horizontal intervals: the mean share with its bootstrap interval in orange, the pooled share with its bootstrap interval in blue, and the pooled share with the interval that treats synapses as independent in grey. For CBa the orange interval runs from about 35 to 55 percent, the blue from about 43 to 63 and the grey only from about 50 to 60. In most rows the grey interval is the narrowest.
+:alt: Two panels, one above the other. Top, one hollow blue circle per AII amacrine cell placed by its share of labelled outputs onto CBa cells, spread widely, with an orange dot and error bar for the mean below. Bottom, one row per postsynaptic class, each with three horizontal intervals: mean share (orange), pooled share (blue) and pooled share treating synapses as independent (grey, usually narrowest). Numbers in the text version below.
 :width: 90%
 
 The AII amacrine (`GAC Aii`) row of RC1's synapse matrix: each cell's share onto OFF cone bipolar cells (`CBa`,
 top) and every square of the row with its three intervals (bottom), from
 `matrix_square_ci.py --pre "GAC Aii" --post CBa --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: Two panels, one above the other. Top, titled GAC Aii to CBa, 23 cells: one hollow blue circle per AII amacrine cell, placed by the share of its labelled outputs onto CBa cells, spread from 0 to about 89 percent with no clear cluster; below them an orange dot at 45 percent with an error bar from about 35 to 55 percent. Bottom, one row per postsynaptic class of the AII row, from CBa at the top to GAC at the bottom, each with three horizontal intervals: the mean share with its bootstrap interval in orange, the pooled share with its bootstrap interval in blue, and the pooled share with the interval that treats synapses as independent in grey. For CBa the orange interval runs from about 35 to 55 percent, the blue from about 43 to 63 and the grey only from about 50 to 60. In most rows the grey interval is the narrowest.
 
 What RC1 gave (2026-12-07): 23 AII cells with at least 5 labelled linked outputs, 423 such outputs in all.
 

@@ -66,7 +66,7 @@ AII gap junctions with a labelled ON cone bipolar subclass; the next, `CBbwf`, h
 ## 2. Read the depths
 
 ```{figure} ../_static/figures/aii-gj-depths/rc1_aii_gj_depths.png
-:alt: A strip plot. IPL depth runs down the page from 0.3 at the top to 1.0 (the GCL border, dashed line) at the bottom; a dotted line at 0.5 is marked OFF / ON. There are five columns of points, one point per AII cell, with a black bar at each column's median. Blue circles: CBb3n, median about 0.64, points from about 0.55 to 0.73 with one at 0.43; CBb4w, median about 0.63, points 0.52 to 0.72; CBb5, median about 0.76, points 0.70 to 0.83; CBb6, median about 0.83, points 0.74 to 0.93 with two near 0.6. Orange squares, other AII cells: median about 0.90, points 0.77 to 1.0. The medians step deeper from left to right except that CBb3n and CBb4w are at the same depth.
+:alt: A strip plot of IPL depth, running down from shallow at the top to the GCL border at 1, with a dotted line at 0.5 marking OFF and ON. Five columns, one point per AII cell, a black bar at each median: blue circles for CBb3n, CBb4w, CBb5 and CBb6 gap junctions, orange squares for other AII cells. Medians step deeper from left to right. Numbers in the text version below.
 :width: 100%
 
 Median IPL depth of each RC1 AII cell's linked gap junctions with each partner class (one point per AII cell; bar:
@@ -74,6 +74,8 @@ median over cells). From
 `aii_gap_junction_depths.py --partner CBb3n --partner CBb4w --partner CBb5 --partner CBb6 --partner "GAC Aii" --figure`
 (RC1 OData, 2026-12-07).
 ```
+
+Text version: A strip plot. IPL depth runs down the page from 0.3 at the top to 1.0 (the GCL border, dashed line) at the bottom; a dotted line at 0.5 is marked OFF / ON. There are five columns of points, one point per AII cell, with a black bar at each column's median. Blue circles: CBb3n, median about 0.64, points from about 0.55 to 0.73 with one at 0.43; CBb4w, median about 0.63, points 0.52 to 0.72; CBb5, median about 0.76, points 0.70 to 0.83; CBb6, median about 0.83, points 0.74 to 0.93 with two near 0.6. Orange squares, other AII cells: median about 0.90, points 0.77 to 1.0. The medians step deeper from left to right except that CBb3n and CBb4w are at the same depth.
 
 On 2026-12-07 the script printed:
 

@@ -84,13 +84,15 @@ label and kind), and prints the ribbon and input rows of the second. On 2026-12-
 Add `--figure` to draw the per-cell shares:
 
 ```{figure} ../_static/figures/linking-completeness/rc1_linking_completeness.png
-:alt: Two dot plots side by side, one marker per RC1 cell with at least 10 halves of that kind, one column per label: CBb3 blue circles, CBb3n orange squares, CBb5 green triangles, CBb6 pink diamonds. Vertical axis, halves linked to a partner, 0 to 100 per cent. A solid black bar marks the median of the cells, a dashed black bar the pooled share. Left, ribbon synapse halves: in every label most cells sit between 5 and 35 per cent, with a few cells between 60 and 95 per cent; the medians lie between 12 and 19 per cent and the pooled shares higher, between 30 and 45 per cent. Right, postsynaptic halves: the same pattern, medians between 9 and 17 per cent, pooled shares between 20 and 54 per cent.
+:alt: Two dot plots side by side, one marker per RC1 cell, one column per class: CBb3 blue circles, CBb3n orange squares, CBb5 green triangles, CBb6 pink diamonds. Vertical axis, share of halves linked to a partner. A solid bar marks the median of cells, a dashed bar the pooled share. Left, ribbon synapse halves; right, postsynaptic halves. Most cells are low, a few high, and pooled shares exceed medians. Numbers in the text version below.
 :width: 90%
 
 Per RC1 cell, the share of its ribbon synapse halves (left) and postsynaptic halves (right) linked to a partner,
 from `linking_completeness.py --figure` (RC1 OData, 2026-12-07). Solid bar: median of the cells; dashed bar: pooled
 share of the class.
 ```
+
+Text version: Two dot plots side by side, one marker per RC1 cell with at least 10 halves of that kind, one column per label: CBb3 blue circles, CBb3n orange squares, CBb5 green triangles, CBb6 pink diamonds. Vertical axis, halves linked to a partner, 0 to 100 per cent. A solid black bar marks the median of the cells, a dashed black bar the pooled share. Left, ribbon synapse halves: in every label most cells sit between 5 and 35 per cent, with a few cells between 60 and 95 per cent; the medians lie between 12 and 19 per cent and the pooled shares higher, between 30 and 45 per cent. Right, postsynaptic halves: the same pattern, medians between 9 and 17 per cent, pooled shares between 20 and 54 per cent.
 
 How to read it:
 

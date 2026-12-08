@@ -93,13 +93,15 @@ CBb6: 135 dyads, 48 with both partners labelled: {'amacrine + ganglion': 12, 'am
 Only 18 to 36 % of the dyads have both partners labelled. Add `--figure` to draw the labelled ones:
 
 ```{figure} ../_static/figures/dyad-composition/rc1_dyad_composition.png
-:alt: Horizontal stacked bars, two per label: all cells, and cells with at least half their ribbon sites linked. Each bar splits the dyads with both partners labelled into amacrine + ganglion (blue, plain), amacrine + amacrine (orange, diagonal hatching), ganglion + ganglion (green, dotted) and other pair (pink, cross-hatched), 0 to 100 per cent. Amacrine + amacrine is the largest part of every bar, 58 to 78 per cent; amacrine + ganglion 20 to 41 per cent; ganglion + ganglion appears only for CBb3 and CBb3n, at most 10 per cent. Beside each bar: CBb3 42 dyads from 10 cells and 22 from 3; CBb3n 40 from 17 and 24 from 8; CBb5 84 from 11 and 73 from 6; CBb6 48 from 7 and 37 from 4.
+:alt: Horizontal stacked bars, two per class: all cells, and cells with at least half their ribbon sites linked. Each bar splits dyads into amacrine plus ganglion (blue, plain), amacrine plus amacrine (orange, diagonal hatching), ganglion plus ganglion (green, dotted) and other pair (pink, cross-hatched). Amacrine plus amacrine is the largest part of every bar. Dyad and cell counts are printed beside each bar. Numbers in the text version below.
 :width: 90%
 
 Dyads of RC1's ON cone bipolar labels whose two partner cells are both labelled, by the partners' groups, for all
 cells and for cells with half their ribbon sites linked, from `dyad_composition.py --figure` (RC1 OData,
 2026-12-07). The text beside each bar gives the dyads and the cells they come from.
 ```
+
+Text version: Horizontal stacked bars, two per label: all cells, and cells with at least half their ribbon sites linked. Each bar splits the dyads with both partners labelled into amacrine + ganglion (blue, plain), amacrine + amacrine (orange, diagonal hatching), ganglion + ganglion (green, dotted) and other pair (pink, cross-hatched), 0 to 100 per cent. Amacrine + amacrine is the largest part of every bar, 58 to 78 per cent; amacrine + ganglion 20 to 41 per cent; ganglion + ganglion appears only for CBb3 and CBb3n, at most 10 per cent. Beside each bar: CBb3 42 dyads from 10 cells and 22 from 3; CBb3n 40 from 17 and 24 from 8; CBb5 84 from 11 and 73 from 6; CBb6 48 from 7 and 37 from 4.
 
 (dyad-composition-labels)=
 ## 2. Check how much the labels can tell

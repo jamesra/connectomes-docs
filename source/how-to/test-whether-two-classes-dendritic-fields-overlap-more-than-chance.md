@@ -105,13 +105,15 @@ for all the evidence on one split, [Bring the evidence for a class split togethe
 ## Read the result
 
 ```{figure} ../_static/figures/field-overlap/rc1_CBb3_x_CBb3n_fields.png
-:alt: Two panels, one above the other. Top, a map about 10 to 250 micrometres in x and 10 to 225 in y with 29 CBb3 axon terminal fields drawn as solid blue outlines, each with a blue circle at its root, and 45 CBb3n fields drawn as dashed orange outlines with orange triangles. Each colour on its own forms a patchwork of fields that mostly abut, while blue and orange fields overlap each other freely, many blue fields lying largely over an orange one. A dotted black line encloses the window, the central area where both classes were sampled. Bottom, a grey histogram of the overlap ratio for 1000 random shifts of the CBb3n fields, from about 0.92 to 1.09 with its peak near 1.00, a dashed line at 1 and an orange line at 1.03 for the real fields, inside the histogram.
+:alt: Two panels, one above the other. Top, a map of CBb3 axon terminal fields as solid blue outlines with circles and CBb3n fields as dashed orange outlines with triangles; each class forms a patchwork of abutting fields, while the two classes overlap freely; a dotted line encloses the sampled window. Bottom, a grey histogram of overlap ratio for random shifts, with a dashed line at 1 and an orange line for the real fields. Numbers in the text version below.
 :width: 75%
 
 RC1 `CBb3` and `CBb3n` axon terminal fields (top) and their overlap ratio against random shifts of the `CBb3n`
 fields (bottom), from `field_overlap_test.py --a CBb3 --b CBb3n --figure` on the tables
 `morphometrics.py --depth-range 0 1.2` wrote (RC1 OData, 2026-12-07).
 ```
+
+Text version: Two panels, one above the other. Top, a map about 10 to 250 micrometres in x and 10 to 225 in y with 29 CBb3 axon terminal fields drawn as solid blue outlines, each with a blue circle at its root, and 45 CBb3n fields drawn as dashed orange outlines with orange triangles. Each colour on its own forms a patchwork of fields that mostly abut, while blue and orange fields overlap each other freely, many blue fields lying largely over an orange one. A dotted black line encloses the window, the central area where both classes were sampled. Bottom, a grey histogram of the overlap ratio for 1000 random shifts of the CBb3n fields, from about 0.92 to 1.09 with its peak near 1.00, a dashed line at 1 and an orange line at 1.03 for the real fields, inside the histogram.
 
 What RC1 gave (2026-12-07):
 

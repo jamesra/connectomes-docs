@@ -83,13 +83,15 @@ amacrine, ganglion and all-partner rows of the second. On 2026-12-07:
 | `CBb6` | 428 | 178 of 246 (72 %) | 12, 1.8 µm | 17 % | 0 of 25 | 48 % | 28 % |
 
 ```{figure} ../_static/figures/partner-fragments/rc1_ribbon_partner_sizes.png
-:alt: Two cumulative plots, one above the other, of the partner cells of RC1's CBb3, CBb3n, CBb5 and CBb6 ribbons, by group; unlabelled is a solid black line with circles (2380 partners), amacrine a dashed orange line with squares (940), ganglion a dash-dot blue line with triangles (66). Top, sections spanned on a log axis from 1 to about 400, with a dotted line at 20 sections: about 90 per cent of unlabelled partners lie left of the line, about 45 per cent of amacrine partners and 5 per cent of ganglion partners. Bottom, cable in micrometres on a log axis from 0.1 to about 4000: half the unlabelled partners have under 1 micrometre, half the amacrine partners under about 7, and most ganglion partners between 100 and 1000.
+:alt: Two cumulative plots, one above the other, of ribbon partner cells by group: unlabelled (solid black, circles), amacrine (dashed orange, squares) and ganglion (dash-dot blue, triangles). Top, sections spanned on a log axis with a dotted line at 20 sections; bottom, cable length on a log axis. Unlabelled partners are the smallest, ganglion partners the largest. Numbers in the text version below.
 :width: 90%
 
 Partner cells of RC1's ON cone bipolar ribbons by sections spanned (top) and cable (bottom), unlabelled against
 labelled amacrine and ganglion partners, from `partner_fragments.py --figure` (RC1 OData, 2026-12-07). Dotted line:
 the 20-section fragment rule.
 ```
+
+Text version: Two cumulative plots, one above the other, of the partner cells of RC1's CBb3, CBb3n, CBb5 and CBb6 ribbons, by group; unlabelled is a solid black line with circles (2380 partners), amacrine a dashed orange line with squares (940), ganglion a dash-dot blue line with triangles (66). Top, sections spanned on a log axis from 1 to about 400, with a dotted line at 20 sections: about 90 per cent of unlabelled partners lie left of the line, about 45 per cent of amacrine partners and 5 per cent of ganglion partners. Bottom, cable in micrometres on a log axis from 0.1 to about 4000: half the unlabelled partners have under 1 micrometre, half the amacrine partners under about 7, and most ganglion partners between 100 and 1000.
 
 How to read it:
 

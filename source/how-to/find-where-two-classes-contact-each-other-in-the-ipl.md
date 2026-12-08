@@ -76,13 +76,15 @@ partner class. How much of each class is linked is the first table of
 ## Read the figure
 
 ```{figure} ../_static/figures/class-contacts/rc1_GAC_Aii_CBa2_contact_depths.png
-:alt: Two panels side by side. In each, IPL depth runs down the page from 0 (INL border, top) to 1 (GCL border, bottom); the horizontal axis is the share of contacts per depth bin. Left panel, CBa2 to GAC Aii, ribbon synapse: a grey area, every AII postsynapse linked or not, is low through the outer and middle IPL and peaks at about 0.85 to 0.95; a blue line with circles, the 18 contacts with CBa2, lies between about 0.15 and 0.55 and is zero below 0.6. Right panel, GAC Aii to CBa2, conventional: the grey area, every AII conventional synapse, peaks at about 0.3 and is near zero below 0.5; the blue line, 37 contacts with CBa2, follows it with a peak at about 0.3. Legends under each panel name the two profiles.
+:alt: Two panels side by side. In each, IPL depth runs down from the INL border at 0 to the GCL border at 1, and the horizontal axis is the share of contacts per depth bin. A grey area shows every synapse of that kind on the AII cell; a blue line with circles shows the contacts with CBa2. Left, ribbon synapse; right, conventional. Both blue lines sit in the outer half of the IPL. Numbers in the text version below.
 :width: 100%
 
 Depth of the linked contacts between RC1's AII amacrine cells and CBa2 OFF cone bipolar cells (blue), against
 every AII contact of the same type (grey), in bins of 0.05 of the IPL. From
 `class_contacts.py --label "GAC Aii" --partner CBa2 --figure` (RC1 OData, 2026-12-06).
 ```
+
+Text version: Two panels side by side. In each, IPL depth runs down the page from 0 (INL border, top) to 1 (GCL border, bottom); the horizontal axis is the share of contacts per depth bin. Left panel, CBa2 to GAC Aii, ribbon synapse: a grey area, every AII postsynapse linked or not, is low through the outer and middle IPL and peaks at about 0.85 to 0.95; a blue line with circles, the 18 contacts with CBa2, lies between about 0.15 and 0.55 and is zero below 0.6. Right panel, GAC Aii to CBa2, conventional: the grey area, every AII conventional synapse, peaks at about 0.3 and is near zero below 0.5; the blue line, 37 contacts with CBa2, follows it with a peak at about 0.3. Legends under each panel name the two profiles.
 
 - **CBa2 input is a small part of the AII cell's input stratum.** Most AII postsynapses lie deep in the IPL, where
   rod bipolar cells end. The ribbon synapses from CBa2 sit in the outer, OFF half (median depth about 0.3): the

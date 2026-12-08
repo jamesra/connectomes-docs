@@ -79,7 +79,7 @@ python cmp_intensity.py --label "GAC Aii" --label RodBC --label yAC --label "yAC
 ```
 
 ```{figure} ../_static/figures/cmp-intensity/rc1_cmp_cells.png
-:alt: Four strip plots stacked top to bottom, one per channel (AGB, GABA, glycine, taurine), sharing a horizontal axis of soma percentile from 0 to 100. Each plot has one row per label (yAC Ai, yAC, RodBC, GC, GAC Aii, GAC, CBa) with one marker per cell; each label keeps its colour and marker shape in every plot. In the GABA plot the yAC and yAC Ai cells sit together between about 70 and 95, the ganglion cells spread from 30 to 90, and every other label lies mostly below 65. In the glycine plot the GAC and GAC Aii cells sit mostly between 70 and 93, the rod bipolar cells between 3 and 35, and the others in between. In the AGB plot the ganglion cells and CBa cells sit high, from 60 to 92, and the yAC Ai cells low, from 18 to 50. In the taurine plot the ganglion cells sit lowest, from 5 to 15.
+:alt: Four strip plots stacked top to bottom, one per channel (AGB, GABA, glycine, taurine), sharing a horizontal axis of soma percentile. Each plot has one row per cell label with one marker per cell; every label keeps its colour and marker shape in all plots. Labels separate by channel, for example yAC high in GABA and ganglion cells lowest in taurine. Numbers in the text version below.
 :width: 90%
 
 The soma percentile of each sampled cell, per channel and label, from
@@ -87,6 +87,8 @@ The soma percentile of each sampled cell, per channel and label, from
 --figure` (RC1 tiles and OData, 2026-12-06). Channels sampled on only one class (glutamate, glutamine, aspartate:
 ganglion cells on section 371) are in the table, not drawn.
 ```
+
+Text version: Four strip plots stacked top to bottom, one per channel (AGB, GABA, glycine, taurine), sharing a horizontal axis of soma percentile from 0 to 100. Each plot has one row per label (yAC Ai, yAC, RodBC, GC, GAC Aii, GAC, CBa) with one marker per cell; each label keeps its colour and marker shape in every plot. In the GABA plot the yAC and yAC Ai cells sit together between about 70 and 95, the ganglion cells spread from 30 to 90, and every other label lies mostly below 65. In the glycine plot the GAC and GAC Aii cells sit mostly between 70 and 93, the rod bipolar cells between 3 and 35, and the others in between. In the AGB plot the ganglion cells and CBa cells sit high, from 60 to 92, and the yAC Ai cells low, from 18 to 50. In the taurine plot the ganglion cells sit lowest, from 5 to 15.
 
 The labels separate as their names say: `yAC` and `yAC Ai` (γ+, GABAergic) rank high on GABA, `GAC` and `GAC Aii`
 (G+, glycinergic) high on glycine (Anderson et al. 2011). A few cells sit far from the rest of their label, for

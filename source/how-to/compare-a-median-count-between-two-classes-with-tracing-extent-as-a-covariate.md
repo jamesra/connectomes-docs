@@ -89,7 +89,7 @@ upper quartile instead of the median.
 ## 2. Read the fit
 
 ```{figure} ../_static/figures/quantile-regression/rc1_quantile_regression_GACAii_yACAi_RodBC_post.png
-:alt: Two scatter plots, one above the other, sharing a log x axis of locations drawn on the cell (200 to 5000); y is rod bipolar cells onto one cell (0 to 17). Blue circles are AII cells, orange squares AI cells; the AI squares lie between 207 and 2138 locations, the AII circles from 222 to 4837. Top, one extent slope for both classes: the blue solid and orange dashed fitted median lines lie on top of each other, rising from about -1.5 at 200 locations to about 8 at 5000. Bottom, a slope per class: the orange dashed AI line rises gently from 0 at 207 locations to about 4.5 at 2138, then continues dotted to about 6 at 5000; the blue solid AII line is steeper, from about -4 at 222 locations to about 11 at 4837, crossing the AI line near 900 locations. Both panels have a grey line at 0.
+:alt: Two scatter plots, one above the other, sharing a log horizontal axis of locations drawn on the cell; vertical axis, rod bipolar cells onto one cell. AII cells are blue circles, AI cells orange squares. Top, one extent slope for both classes: the two fitted lines coincide. Bottom, a slope per class: the AII line (solid) is steeper than the AI line (dashed) and crosses it. Numbers in the text version below.
 :width: 90%
 
 Rod bipolar cells onto one AII cell and onto one AI cell, against the locations drawn on the cell, with the fitted
@@ -97,6 +97,8 @@ median lines of the one-slope model (top) and of the slope-per-class model (bott
 dotted beyond its class's cells. From `quantile_regression_compare.py --a "GAC Aii" --b "yAC Ai" --partner RodBC --figure` (RC1 OData,
 2026-12-07).
 ```
+
+Text version: Two scatter plots, one above the other, sharing a log x axis of locations drawn on the cell (200 to 5000); y is rod bipolar cells onto one cell (0 to 17). Blue circles are AII cells, orange squares AI cells; the AI squares lie between 207 and 2138 locations, the AII circles from 222 to 4837. Top, one extent slope for both classes: the blue solid and orange dashed fitted median lines lie on top of each other, rising from about -1.5 at 200 locations to about 8 at 5000. Bottom, a slope per class: the orange dashed AI line rises gently from 0 at 207 locations to about 4.5 at 2138, then continues dotted to about 6 at 5000; the blue solid AII line is steeper, from about -4 at 222 locations to about 11 at 4837, crossing the AI line near 900 locations. Both panels have a grey line at 0.
 
 On 2026-12-07 (35 whole AII cells, 222 to 4837 locations, median 1390; 16 whole AI cells, 207 to 2138, median 563):
 

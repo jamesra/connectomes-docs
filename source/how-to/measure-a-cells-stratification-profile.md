@@ -76,13 +76,15 @@ border and 1 the IPL/GCL border; how the borders are fitted, and how far to trus
 ## Compare class profiles
 
 ```{figure} ../_static/figures/stratification/rc1_CBb3_CBb4_CBb5_CBb6_strata.png
-:alt: Four panels side by side, one per RC1 ON cone bipolar class: CBb3, CBb4, CBb5 and CBb6. In each, IPL depth runs down the page from 0 (INL border, top) to 1 (GCL border, bottom), and the horizontal axis is the share of the class's IPL cable, 0 to about 0.35. A thick line gives the class mean and a pale band the middle half of the cells. All four have a thin tail near zero in the outer IPL and one peak. CBb3 peaks at about 0.6 to 0.65 and is the broadest; CBb4 peaks at about 0.6 to 0.65 and is narrower; CBb5 peaks at about 0.75 to 0.8; CBb6 peaks deepest, at about 0.8 to 0.85, and ends sharply before 0.95.
+:alt: Four panels side by side, one per ON cone bipolar class: CBb3, CBb4, CBb5 and CBb6. In each, IPL depth runs down from the INL border at 0 to the GCL border at 1; the horizontal axis is the share of the class's IPL cable. A thick line is the class mean and a pale band the middle half of the cells. Each class has one peak, deeper from CBb3 to CBb6. Numbers in the text version below.
 :width: 100%
 
 Mean stratification profiles of RC1's ON cone bipolar classes (line) with the middle half of the cells (band), in
 bins of 0.05 of the IPL. From `stratification.py --label CBb3 --label CBb4 --label CBb5 --label CBb6 --figure`
 (RC1 OData, 2026-12-06).
 ```
+
+Text version: Four panels side by side, one per RC1 ON cone bipolar class: CBb3, CBb4, CBb5 and CBb6. In each, IPL depth runs down the page from 0 (INL border, top) to 1 (GCL border, bottom), and the horizontal axis is the share of the class's IPL cable, 0 to about 0.35. A thick line gives the class mean and a pale band the middle half of the cells. All four have a thin tail near zero in the outer IPL and one peak. CBb3 peaks at about 0.6 to 0.65 and is the broadest; CBb4 peaks at about 0.6 to 0.65 and is narrower; CBb5 peaks at about 0.75 to 0.8; CBb6 peaks deepest, at about 0.8 to 0.85, and ends sharply before 0.95.
 
 Where each class makes and receives synapses within these strata: [Compare a class's synapse depths with its arbor](compare-synapse-depths-with-the-arbor.md).
 

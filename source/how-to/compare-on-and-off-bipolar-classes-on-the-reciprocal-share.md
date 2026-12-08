@@ -204,13 +204,15 @@ Reciprocal %        57         15       15.0        28.6      -26.9 to 6.7      
 ```
 
 ```{figure} ../_static/figures/reciprocal-ribbons/rc1_reciprocal_linking.png
-:alt: Two scatter plots side by side with a shared vertical axis, the reciprocal share of each RC1 cone bipolar cell's linked release sites from 0 to 100 per cent. The left plot's horizontal axis is the share of the cell's inputs that are linked, the right plot's the share of its ribbon halves that are linked, both 0 to 100 per cent. OFF cells (CBa labels) are orange squares and ON cells (CBb labels) blue circles; cells with 10 or more linked sites are filled and outlined in black, cells with fewer are small and hollow. The hollow points lie mostly on the rows at 0, 33, 50 and 100 per cent. The 15 filled orange squares sit between 7 and 42 per cent of inputs linked and rise from about 0 to 60 per cent reciprocal as more inputs are linked. The filled blue circles form two groups on the left plot, one between 0 and 35 per cent of inputs linked with reciprocal shares from 0 to 50 per cent, and one between 55 and 100 per cent with shares mostly from 10 to 40 per cent.
+:alt: Two scatter plots side by side with a shared vertical axis, the reciprocal share of each RC1 cone bipolar cell's linked release sites. Horizontal axes: share of inputs linked (left) and share of ribbon halves linked (right). OFF cells are orange squares, ON cells blue circles; cells with enough linked sites are large, filled and outlined, the rest small and hollow. Details in the text version below.
 :width: 100%
 
 Every cell's `Reciprocal %` against its inputs linked (left) and ribbon halves linked (right); filled points are
 the cells with 10 or more linked sites compared here. To draw it, see
 [Plot reciprocal share against linking for every bipolar cell](plot-reciprocal-share-against-linking-for-every-bipolar-cell.md).
 ```
+
+Text version: Two scatter plots side by side with a shared vertical axis, the reciprocal share of each RC1 cone bipolar cell's linked release sites from 0 to 100 per cent. The left plot's horizontal axis is the share of the cell's inputs that are linked, the right plot's the share of its ribbon halves that are linked, both 0 to 100 per cent. OFF cells (CBa labels) are orange squares and ON cells (CBb labels) blue circles; cells with 10 or more linked sites are filled and outlined in black, cells with fewer are small and hollow. The hollow points lie mostly on the rows at 0, 33, 50 and 100 per cent. The 15 filled orange squares sit between 7 and 42 per cent of inputs linked and rise from about 0 to 60 per cent reciprocal as more inputs are linked. The filled blue circles form two groups on the left plot, one between 0 and 35 per cent of inputs linked with reciprocal shares from 0 to 50 per cent, and one between 55 and 100 per cent with shares mostly from 10 to 40 per cent.
 
 How to read it:
 

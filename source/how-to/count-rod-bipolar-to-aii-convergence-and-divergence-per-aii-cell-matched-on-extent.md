@@ -79,13 +79,15 @@ It writes:
 ## 2. Read the bands
 
 ```{figure} ../_static/figures/convergence-by-extent/rc1_convergence_by_extent_RodBC_GACAii_bands.png
-:alt: Two scatter plots, one above the other, one point per cell, with dotted vertical lines at the band edges and a black bar at each band's median. Hollow grey circles are fragments or cells with a location off the edge; blue circles are whole cells with under 70 percent of their contacts linked; orange squares are whole cells with 70 percent or more linked. Top, rod bipolar cells onto one AII cell against locations on the AII cell, log scale from 3 to about 5000: fragments below 300 locations have 0 to 2 partners; band medians rise from 1 (about 200 to 1000 locations) to 4 (1000 to 1900) to 8.5 (2000 to 4800); the three orange squares, all above 3900 locations, have 10, 14 and 17. Bottom, AII cells reached by one rod bipolar cell against ribbon synapses drawn on it, log scale from 1 to 43: band medians 1, 2 and 3; most orange squares with 25 or more ribbons reach 3 to 6 AII cells.
+:alt: Two scatter plots, one above the other, one point per cell, dotted vertical lines at the band edges and a black bar at each band's median. Hollow grey circles are fragments, blue circles whole cells with fewer contacts linked, orange squares whole cells with most linked. Top, rod bipolar cells onto one AII cell against locations; bottom, AII cells per rod bipolar cell against ribbons. Medians rise with band. Numbers in the text version below.
 :width: 90%
 
 Convergence of rod bipolar cells onto each AII cell against its locations (top) and divergence of each rod bipolar
 cell onto AII cells against its ribbon synapses drawn (bottom); counts spread up or down by up to 0.15 so that ties
 stay visible. From `convergence_by_extent.py --pre RodBC --post "GAC Aii" --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: Two scatter plots, one above the other, one point per cell, with dotted vertical lines at the band edges and a black bar at each band's median. Hollow grey circles are fragments or cells with a location off the edge; blue circles are whole cells with under 70 percent of their contacts linked; orange squares are whole cells with 70 percent or more linked. Top, rod bipolar cells onto one AII cell against locations on the AII cell, log scale from 3 to about 5000: fragments below 300 locations have 0 to 2 partners; band medians rise from 1 (about 200 to 1000 locations) to 4 (1000 to 1900) to 8.5 (2000 to 4800); the three orange squares, all above 3900 locations, have 10, 14 and 17. Bottom, AII cells reached by one rod bipolar cell against ribbon synapses drawn on it, log scale from 1 to 43: band medians 1, 2 and 3; most orange squares with 25 or more ribbons reach 3 to 6 AII cells.
 
 On 2026-12-07 (196 connected pairs; 35 of 62 AII cells and 92 of 103 rod bipolar cells whole):
 

@@ -88,13 +88,15 @@ It prints how many cells have each status and the rules table, and writes:
 ## 2. Read which terminals are drawn
 
 ```{figure} ../_static/figures/terminal-completeness/rc1_RodBC_terminals.png
-:alt: Three panels, one above the other. Top, one point per rod bipolar cell, ribbon synapses drawn from 0 to 43 against ribbons linked from 0 to 100 percent, with a dotted vertical line at 20 ribbons and a dotted horizontal line at 70 percent. Light blue triangles, terminal not drawn (67 cells), crowd below 10 ribbons at every linked share, many at 0 or 100 percent; a few lie between 10 and 17. Dark blue circles, terminal not linked (14), lie between 20 and 36 ribbons at 20 to 69 percent linked. Orange squares, complete (22), lie between 21 and 43 ribbons at 70 to 98 percent. Grey hollow circles and crosses for fragments and cells off the edge are few, at low ribbon counts. Middle, AII cells reached by one rod bipolar cell against the fewest ribbons a whole cell needs to be kept: the median is 2 with no cut, 3 from a cut of 6 to 30 ribbons, and jumps between 3 and 6 above 30, where few cells remain; the grey interquartile band is 3 to 4 from a cut of 10 to 30. Bottom, whole cells kept falls from 103 with no cut to 42 at 10 ribbons, 36 at 20 and 27 at 30.
+:alt: Three panels, one above the other. Top, one point per rod bipolar cell: ribbons drawn against share of ribbons linked, with dotted threshold lines; marker shape and colour give terminal status, and complete terminals fill the upper right. Middle, median AII cells reached per rod bipolar cell against the ribbon cut. Bottom, whole cells kept falls as the cut rises. Numbers in the text version below.
 :width: 90%
 
 Rod bipolar cells by ribbons drawn and the share linked (top), and what the ribbon cut does to their divergence onto
 AII cells (middle) and to the number of whole cells kept (bottom). Counts spread sideways by up to 0.3 so that ties
 stay visible. From `terminal_completeness.py --pre RodBC --post "GAC Aii" --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: Three panels, one above the other. Top, one point per rod bipolar cell, ribbon synapses drawn from 0 to 43 against ribbons linked from 0 to 100 percent, with a dotted vertical line at 20 ribbons and a dotted horizontal line at 70 percent. Light blue triangles, terminal not drawn (67 cells), crowd below 10 ribbons at every linked share, many at 0 or 100 percent; a few lie between 10 and 17. Dark blue circles, terminal not linked (14), lie between 20 and 36 ribbons at 20 to 69 percent linked. Orange squares, complete (22), lie between 21 and 43 ribbons at 70 to 98 percent. Grey hollow circles and crosses for fragments and cells off the edge are few, at low ribbon counts. Middle, AII cells reached by one rod bipolar cell against the fewest ribbons a whole cell needs to be kept: the median is 2 with no cut, 3 from a cut of 6 to 30 ribbons, and jumps between 3 and 6 above 30, where few cells remain; the grey interquartile band is 3 to 4 from a cut of 10 to 30. Bottom, whole cells kept falls from 103 with no cut to 42 at 10 ribbons, 36 at 20 and 27 at 30.
 
 On 2026-12-07 (114 rod bipolar cells with a contact):
 

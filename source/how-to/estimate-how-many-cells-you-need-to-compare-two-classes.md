@@ -87,13 +87,15 @@ whose contacts are drawn like the ones you will study: the variances come from t
 ## Read the result
 
 ```{figure} ../_static/figures/class-sample-size/rc1_CBb5_vs_CBb6_Ribbon_Synapse_power.png
-:alt: Two panels, one above the other. Top, power on a vertical axis from 0 to 1 against cells per class on a log axis from 3 to 50, with a dashed line at 0.8. Four true differences, 10, 15, 20 and 30 percent, each as a solid line for annotators as in RC1 and a dotted line for the annotator part removed. Every dotted line lies above its solid line. Solid lines reach 0.8 at about 15 cells for 30 percent, 25 for 20 percent, 50 for 15 percent, and the 10 percent line stays below 0.6 at 50 cells. Dotted lines reach 0.8 at about 8, 12, 20 and 40 cells. Bottom, false positives with no true difference against cells per class: the line for annotators as in RC1 stays near the dashed line at 0.05; the line for one annotator per class starts at 0.4 with 3 cells and rises to almost 0.9 at 40 and 50 cells.
+:alt: Two panels, one above the other, against cells per class on a log axis. Top, statistical power for four true differences, each as a solid line (annotators as in RC1) and a dotted line (annotator part removed), with a dashed line at 0.8; power rises with cells and dotted lines lie above solid ones. Bottom, false positives with no true difference: near the dashed line for RC1 annotators, much higher for one annotator per class. Numbers in the text version below.
 :width: 90%
 
 Power to find a true difference in ribbon synapse length between two classes (top) and false positives with no true
 difference (bottom), by cells per class, with the variances of RC1's `CBb5` and `CBb6` ribbon synapses, from
 `class_sample_size.py --a CBb5 --b CBb6 --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: Two panels, one above the other. Top, power on a vertical axis from 0 to 1 against cells per class on a log axis from 3 to 50, with a dashed line at 0.8. Four true differences, 10, 15, 20 and 30 percent, each as a solid line for annotators as in RC1 and a dotted line for the annotator part removed. Every dotted line lies above its solid line. Solid lines reach 0.8 at about 15 cells for 30 percent, 25 for 20 percent, 50 for 15 percent, and the 10 percent line stays below 0.6 at 50 cells. Dotted lines reach 0.8 at about 8, 12, 20 and 40 cells. Bottom, false positives with no true difference against cells per class: the line for annotators as in RC1 stays near the dashed line at 0.05; the line for one annotator per class starts at 0.4 with 3 cells and rises to almost 0.9 at 40 and 50 cells.
 
 What RC1 gave (2026-12-07): 5,419 ribbon synapses on 42 cells, by 23 annotators. Variances of the log length: cell
 0.018, annotator 0.081, residual 0.18. As typical factors, that is about 14 % between cells, 33 % between annotators

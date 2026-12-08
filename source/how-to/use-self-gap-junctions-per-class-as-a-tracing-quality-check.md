@@ -153,7 +153,7 @@ The labels are RC1's ([Which labels to trust](../explanation/which-labels-to-tru
 2026-12-07; someone may have changed them since.
 
 ```{figure} ../_static/figures/same-cell-contacts/rc1_same_cell_contacts.png
-:alt: Two dot plots, one above the other, one marker per RC1 cell with at least 10 halves of that kind, one column per label, each label with its own colour and marker: CBb4w blue circles, CBb4 orange squares, CBb5 green triangles, CBb3n pink diamonds, CBb3 sky-blue downward triangles, GAC Aii vermilion plus signs, CBb6 black crosses. The number of cells is under each label. A solid black bar marks the median of the cells, a dashed bar the pooled share. Top, chemical synapse halves linked to the same cell, 0 to 6 per cent: every cell sits at 0 except one CBb4 cell at 5.5 per cent, three GAC Aii cells between 0.5 and 1 per cent and one CBb6 cell at 0.5 per cent; every median is 0. Bottom, gap junction halves linked to the same cell, 0 to 35 per cent: CBb4w cells mostly between 3 and 27 per cent, with 3 of 15 at 0 with median 15; CBb4 and CBb5 medians near 6 and 7 with cells up to 34 per cent; CBb3n, CBb3, GAC Aii and CBb6 medians 0, with a minority of cells between 1 and 13 per cent.
+:alt: Two dot plots, one above the other, one marker per RC1 cell, one column per cell class, each class with its own colour and marker shape. A solid bar marks each class's median and a dashed bar its pooled share. Top, chemical synapse halves linked to the same cell: almost every cell sits at zero. Bottom, gap junction halves linked to the same cell: CBb4w is highest, CBb4 and CBb5 intermediate, the other classes near zero. Numbers in the text version below.
 
 Per-cell self gap junction rate by class in RC1: the bottom panel (2026-12-07; cells with 10 or more gap junction
 halves). The keyhole-forming classes `CBb4w` and `CBb4` are high, `CBb5` about as high as `CBb4`, and `GAC Aii`
@@ -161,6 +161,8 @@ and `CBb6` mostly at 0 with a few cells above. The top panel is the same screen 
 ([Screen a class for same-cell chemical synapses](screen-a-class-for-same-cell-chemical-synapses.md)). Made by
 `same_cell_contacts.py --figure`.
 ```
+
+Text version: Two dot plots, one above the other, one marker per RC1 cell with at least 10 halves of that kind, one column per label, each label with its own colour and marker: CBb4w blue circles, CBb4 orange squares, CBb5 green triangles, CBb3n pink diamonds, CBb3 sky-blue downward triangles, GAC Aii vermilion plus signs, CBb6 black crosses. The number of cells is under each label. A solid black bar marks the median of the cells, a dashed bar the pooled share. Top, chemical synapse halves linked to the same cell, 0 to 6 per cent: every cell sits at 0 except one CBb4 cell at 5.5 per cent, three GAC Aii cells between 0.5 and 1 per cent and one CBb6 cell at 0.5 per cent; every median is 0. Bottom, gap junction halves linked to the same cell, 0 to 35 per cent: CBb4w cells mostly between 3 and 27 per cent, with 3 of 15 at 0 with median 15; CBb4 and CBb5 medians near 6 and 7 with cells up to 34 per cent; CBb3n, CBb3, GAC Aii and CBb6 medians 0, with a minority of cells between 1 and 13 per cent.
 
 ## Troubleshooting
 

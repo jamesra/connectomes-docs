@@ -310,13 +310,15 @@ its conventional input comes from amacrine cells, and 19 of its 21 gap junctions
 You should see `Wrote rc1_cell180_partners.png`. Open the file:
 
 ```{figure} ../_static/figures/cell-network/rc1_cell180_partners.png
-:alt: Graph of cell 180 (CBb6) and its strongest partners, top to bottom. Top row, five cells with conventional synapses onto cell 180, drawn as dashed orange arrows pointing down to it, labelled GAC 5280 (4 synapses), AC 94664 (3), AC 34601, AC 65963 and AC 90969 (2 each). Middle row, cell 180 with two AII amacrine cells joined by dotted teal lines without arrows: GAC Aii 6169 (13 gap junctions) and GAC Aii 3679 (4). Bottom row, five cells receiving ribbon synapses from cell 180, drawn as solid blue arrows pointing down: yAC SAC 8579 (7), yAC SAC 4890 (5), yAC SAC 8577 (5), AC 29277 (5) and GC 8720 (4). A legend names the three line styles.
+:alt: Graph of cell 180 (CBb6) and its strongest partners, top to bottom. Top row, cells with conventional synapses onto it, dashed orange arrows pointing down. Middle row, cell 180 flanked by two AII amacrine cells joined by dotted teal lines without arrows (gap junctions). Bottom row, cells receiving ribbon synapses from it, solid blue arrows pointing down. Labels give cell type, ID and count. Numbers in the text version below.
 :width: 100%
 
 Cell 180's five strongest inputs (top), its two main gap junction partners (middle) and five strongest outputs
 (bottom). The number on each line is the synapse count; where counts tie, the lower cell IDs are shown. Line style
 and arrows, as well as colour, tell the link types apart.
 ```
+
+Text version: Graph of cell 180 (CBb6) and its strongest partners, top to bottom. Top row, five cells with conventional synapses onto cell 180, drawn as dashed orange arrows pointing down to it, labelled GAC 5280 (4 synapses), AC 94664 (3), AC 34601, AC 65963 and AC 90969 (2 each). Middle row, cell 180 with two AII amacrine cells joined by dotted teal lines without arrows: GAC Aii 6169 (13 gap junctions) and GAC Aii 3679 (4). Bottom row, five cells receiving ribbon synapses from cell 180, drawn as solid blue arrows pointing down: yAC SAC 8579 (7), yAC SAC 4890 (5), yAC SAC 8577 (5), AC 29277 (5) and GC 8720 (4). A legend names the three line styles.
 
 `draw_partner_graph` places the partners in rows and draws them with NetworkX on a Matplotlib figure. Read it in
 the script to change the layout or the number of partners per row (`per_row`).

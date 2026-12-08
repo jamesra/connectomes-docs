@@ -83,13 +83,15 @@ It prints every fifth cut and writes:
 ## 2. Choose the cut from the spans
 
 ```{figure} ../_static/figures/fragment-cut/rc1_fragment_cut_RodBC_GACAii_cut.png
-:alt: Three panels, one above the other, sharing an x axis, the fragment cut from 0 to 300 sections, with a dotted vertical line at 100. Top, histograms of sections spanned per cell: rod bipolar cells (blue outline) and AII cells (orange hatched) form a small group under 100 sections and a large group from about 230 to 380, with only three AII cells and one rod bipolar cell between 100 and 230. Middle, median per cell against the cut: AII cells reached by one rod bipolar cell (blue circles) stays at 3 at every cut, quartiles 3 to 4; rod bipolar cells onto one AII cell (orange squares) rises from 1 at no cut to 2 at 20 and 4 from 60 to 230, then 5 from 245 and 7 at 300, with a wide shaded quartile band of about 1 to 8; the grey dotted line for whole partners only follows it except at 55 sections, where it is 2, and from 290, where it stays at 5 and then 4. Bottom, whole cells kept: rod bipolar cells with their terminal drawn stay at 36 until 270 and fall to 26 at 300; AII cells fall from 56 at no cut to 39 at 60, 35 at 100, 33 at 200 and 17 at 300.
+:alt: Three panels sharing a horizontal axis, the fragment cut in sections, with a dotted line at the default cut. Top, histograms of sections spanned per cell for rod bipolar and AII cells: a small group of short cells and a large group of long ones. Middle, median partners per cell against the cut, with quartile bands. Bottom, whole cells kept, falling as the cut rises. Numbers in the text version below.
 :width: 90%
 
 Sections spanned per cell (top), the rod pathway's median divergence and convergence at every fragment cut (middle,
 quartiles shaded), and the whole cells kept (bottom). The dotted line marks the default cut of 100. From
 `fragment_cut_sweep.py --pre RodBC --post "GAC Aii" --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: Three panels, one above the other, sharing an x axis, the fragment cut from 0 to 300 sections, with a dotted vertical line at 100. Top, histograms of sections spanned per cell: rod bipolar cells (blue outline) and AII cells (orange hatched) form a small group under 100 sections and a large group from about 230 to 380, with only three AII cells and one rod bipolar cell between 100 and 230. Middle, median per cell against the cut: AII cells reached by one rod bipolar cell (blue circles) stays at 3 at every cut, quartiles 3 to 4; rod bipolar cells onto one AII cell (orange squares) rises from 1 at no cut to 2 at 20 and 4 from 60 to 230, then 5 from 245 and 7 at 300, with a wide shaded quartile band of about 1 to 8; the grey dotted line for whole partners only follows it except at 55 sections, where it is 2, and from 290, where it stays at 5 and then 4. Bottom, whole cells kept: rod bipolar cells with their terminal drawn stay at 36 until 270 and fall to 26 at 300; AII cells fall from 56 at no cut to 39 at 60, 35 at 100, 33 at 200 and 17 at 300.
 
 1. **Look at the top panel first.** On 2026-12-07, 6 of the 103 rod bipolar cells with a ribbon span under 100
    sections and 1 spans 100 to 225; the rest span 225 or more. Of the 62 AII cells with an input, 22 span under 100,

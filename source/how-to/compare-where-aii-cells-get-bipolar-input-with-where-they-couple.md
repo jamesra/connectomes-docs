@@ -71,13 +71,15 @@ how many links that leaves out. It writes:
 ## 2. Read the depths
 
 ```{figure} ../_static/figures/aii-input-coupling-depths/rc1_aii_input_coupling_depths.png
-:alt: A strip plot. IPL depth runs down the page from 0 (INL border, dashed line) at the top to 1 (GCL border, dashed line) at the bottom; a dotted line at 0.5 is marked OFF / ON. Five columns, one point per AII cell and a black bar at each column's median. Green triangles for ribbon input: OFF cone bipolar input, median about 0.32, points 0.17 to 0.47; ON cone bipolar input, few points, median about 0.83, points 0.5 to 0.94; rod bipolar input, median about 0.85, most points 0.8 to 0.93 with a few between 0.4 and 0.7. Blue circles: ON cone bipolar gap junctions, median about 0.69, points 0.58 to 0.82 with one at 0.43 and one at 0.9. Orange squares: gap junctions with other AII cells, median about 0.88, points 0.7 to 0.98 with one at 0.29.
+:alt: A strip plot of IPL depth, running down from the INL border at 0 to the GCL border at 1, with a dotted line at 0.5 marking OFF above and ON below. Five columns, one point per AII cell, a black bar at each median: ribbon input as green triangles, ON cone bipolar gap junctions as blue circles, AII-to-AII gap junctions as orange squares. OFF input lies shallowest, the rest deeper. Numbers in the text version below.
 :width: 100%
 
 Median IPL depth of each RC1 AII cell's linked ribbon inputs (triangles) and gap junctions (circles, squares) per
 group; one point per AII cell, bar: median over cells. From `aii_input_coupling_depths.py --figure` (RC1 OData,
 2026-12-07).
 ```
+
+Text version: A strip plot. IPL depth runs down the page from 0 (INL border, dashed line) at the top to 1 (GCL border, dashed line) at the bottom; a dotted line at 0.5 is marked OFF / ON. Five columns, one point per AII cell and a black bar at each column's median. Green triangles for ribbon input: OFF cone bipolar input, median about 0.32, points 0.17 to 0.47; ON cone bipolar input, few points, median about 0.83, points 0.5 to 0.94; rod bipolar input, median about 0.85, most points 0.8 to 0.93 with a few between 0.4 and 0.7. Blue circles: ON cone bipolar gap junctions, median about 0.69, points 0.58 to 0.82 with one at 0.43 and one at 0.9. Orange squares: gap junctions with other AII cells, median about 0.88, points 0.7 to 0.98 with one at 0.29.
 
 On 2026-12-07 the script printed:
 

@@ -94,12 +94,14 @@ Two rules keep annotation detail out of the branch order:
 of distance or order gives the cable in that range.
 
 ```{figure} ../_static/figures/cable-distance/rc1_cell410_cable_distance.png
-:alt: Two bar charts sharing a horizontal axis of path distance from the soma, 0 to 100 micrometres, in 5 micrometre bins. Top, grey bars of traced cable per bin: under 35 micrometres of cable per bin up to 35 micrometres from the soma, rising to about 160 micrometres per bin between 55 and 75 micrometres, then falling to the last bin at 95. Bottom, three bars per bin counting contacts: postsynaptic sites (solid blue), gap junctions (orange, hatched) and conventional synapses (green, dotted). Postsynaptic sites peak between 55 and 75 micrometres. Gap junctions start at about 40 micrometres and follow the same peak. Conventional synapses are spread more evenly from about 10 micrometres outward, with a group between 35 and 40.
+:alt: Two bar charts sharing a horizontal axis of path distance from the soma in 5 micrometre bins. Top, grey bars of traced cable per bin, peaking in the middle of the range. Bottom, three bars per bin counting contacts: postsynaptic sites (solid blue), gap junctions (orange, hatched) and conventional synapses (green, dotted). Postsynaptic sites and gap junctions peak together; conventional synapses are spread more evenly. Numbers in the text version below.
 :width: 90%
 
 AII amacrine cell 410: cable and contacts by path distance from the soma, from
 `cable_distance.py --cell 410 --figure` (RC1 OData, 2026-12-06).
 ```
+
+Text version: Two bar charts sharing a horizontal axis of path distance from the soma, 0 to 100 micrometres, in 5 micrometre bins. Top, grey bars of traced cable per bin: under 35 micrometres of cable per bin up to 35 micrometres from the soma, rising to about 160 micrometres per bin between 55 and 75 micrometres, then falling to the last bin at 95. Bottom, three bars per bin counting contacts: postsynaptic sites (solid blue), gap junctions (orange, hatched) and conventional synapses (green, dotted). Postsynaptic sites peak between 55 and 75 micrometres. Gap junctions start at about 40 micrometres and follow the same peak. Conventional synapses are spread more evenly from about 10 micrometres outward, with a group between 35 and 40.
 
 Read the two panels together. A peak of contacts where the cable also peaks is a peak of cable, not of synapses.
 Divide by the cable to compare distances; start `python` in the folder and paste:

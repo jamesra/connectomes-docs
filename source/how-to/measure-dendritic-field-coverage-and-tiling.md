@@ -60,13 +60,15 @@ It needs no network: it reads `rc1_CBb5_morphometrics.csv` and `rc1_CBb5_hulls.c
 the pairs that overlap most, and writes `rc1_CBb5_overlap.csv` and `rc1_CBb5_coverage.png`.
 
 ```{figure} ../_static/figures/field-coverage/rc1_CBb5_coverage.png
-:alt: Two maps of the same area, about 10 to 245 micrometres in x and 15 to 215 in y. Left, titled CBb5: 24 fields, each cell's axon terminal field drawn as a coloured convex outline with light fill, and each cell's root as a black dot. The outlines abut like irregular tiles, most touching their neighbours along an edge, with a few clear gaps between them and a few overlapping pairs; one pair near x 60, y 110 overlaps by about half. A dashed line joins the outermost roots (the sampled region) and a dotted line inside it marks the inner region. Right, titled fields covering each point, the same area shaded by how many fields cover each point: white for none, light blue for one over most of the area, darker blue for two in small slivers where outlines overlap, and one larger patch of two near x 60, y 110; the same dashed and dotted lines are drawn on top, with a colour bar from 0 to 4.
+:alt: Two maps of the same area. Left, CBb5 axon terminal fields as coloured convex outlines with light fill, each root a black dot; fields abut like irregular tiles with a few gaps and overlaps; a dashed line marks the sampled region and a dotted line the inner region. Right, the same area shaded by how many fields cover each point, from white for none to darker blue for more, with a colour bar. Numbers in the text version below.
 :width: 100%
 
 RC1 `CBb5` axon terminal fields (left) and the number of fields covering each point (right), from
 `field_coverage.py --label CBb5 --min-cable 100 --figure` on the tables `morphometrics.py --label CBb5
 --depth-range 0 1.2` wrote (RC1 OData, 2026-12-06).
 ```
+
+Text version: Two maps of the same area, about 10 to 245 micrometres in x and 15 to 215 in y. Left, titled CBb5: 24 fields, each cell's axon terminal field drawn as a coloured convex outline with light fill, and each cell's root as a black dot. The outlines abut like irregular tiles, most touching their neighbours along an edge, with a few clear gaps between them and a few overlapping pairs; one pair near x 60, y 110 overlaps by about half. A dashed line joins the outermost roots (the sampled region) and a dotted line inside it marks the inner region. Right, titled fields covering each point, the same area shaded by how many fields cover each point: white for none, light blue for one over most of the area, darker blue for two in small slivers where outlines overlap, and one larger patch of two near x 60, y 110; the same dashed and dotted lines are drawn on top, with a colour bar from 0 to 4.
 
 ## 3. Read the coverage table
 

@@ -120,13 +120,15 @@ Look at the per-group numbers at the other distances too: replace `SitesPerGroup
 ## 4. Read the result
 
 ```{figure} ../_static/figures/ribbons-per-terminal/rc1_ribbons_per_terminal.png
-:alt: Two dot plots side by side, one dot per RC1 cell with a black bar at each label's median. Left, ribbon release sites per terminal, on a vertical axis from 0 to about 220: CBb3 (blue circles) spread from about 30 to 205 with a median near 78; CBb3n (orange squares) from about 10 to 110 with a median near 49; CBb5 (green triangles) from about 30 to 220 with a median near 106; CBb6 (pink diamonds) from about 45 to 185 with a median near 111. Right, release sites per 2 micrometre group, from 0 to 4: CBb3 from about 1.35 to 3.0, median 1.85; CBb3n tightly between 1.0 and 2.0, median 1.48; CBb5 from about 1.35 to 3.0, median 2.08; CBb6 from 1.5 to 3.9, median 2.62.
+:alt: Two dot plots side by side, one dot per RC1 cell, a black bar at each class's median. Left, ribbon release sites per terminal; right, release sites per 2 micrometre group. Classes CBb3, CBb3n, CBb5 and CBb6 differ in colour and marker shape (circle, square, triangle, diamond). CBb3n is lowest on both; CBb6 is highest per group. Numbers in the text version below.
 :width: 90%
 
 Ribbon release sites per axon terminal (left) and per 2 µm group of ribbons (right) for RC1 `CBb3`, `CBb3n`,
 `CBb5` and `CBb6` cells with at least 100 µm of terminal cable and 10 postsynaptic sites on it, from
 `ribbons_per_terminal.py --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: Two dot plots side by side, one dot per RC1 cell with a black bar at each label's median. Left, ribbon release sites per terminal, on a vertical axis from 0 to about 220: CBb3 (blue circles) spread from about 30 to 205 with a median near 78; CBb3n (orange squares) from about 10 to 110 with a median near 49; CBb5 (green triangles) from about 30 to 220 with a median near 106; CBb6 (pink diamonds) from about 45 to 185 with a median near 111. Right, release sites per 2 micrometre group, from 0 to 4: CBb3 from about 1.35 to 3.0, median 1.85; CBb3n tightly between 1.0 and 2.0, median 1.48; CBb5 from about 1.35 to 3.0, median 2.08; CBb6 from 1.5 to 3.9, median 2.62.
 
 On 2026-12-07 (23 `CBb3` and 43 `CBb3n` cells; 23 `CBb5` and 15 `CBb6`):
 

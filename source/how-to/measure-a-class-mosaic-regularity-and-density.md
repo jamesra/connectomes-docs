@@ -94,13 +94,15 @@ about half the cells are missing (Cook 1996). Before you report a number, check 
 ## Read the result
 
 ```{figure} ../_static/figures/mosaic-regularity/rc1_GAC_Aii_mosaic.png
-:alt: Three panels, one above the other. Top, a map of the RC1 volume, about 260 micrometres across, its edge drawn as a dashed polygon, with 39 orange dots for AII amacrine somata spread evenly across it, about 25 micrometres apart; filled dots in the middle are reference somata, hollow dots near the edge are not. Middle, the density recovery profile as bars in 5 micrometre rings from 0 to 60 micrometres: no somata closer than 15 micrometres, about 300 per square millimetre at 15 to 20, then bars around 600 to 800 with one at 1400, near a black line for the mean density of 801; a dashed orange line marks the effective radius at 20.8 micrometres. Bottom, histograms of the regularity index of random patterns: unconstrained ones peak near 1.9, ones with somata at least 9.4 micrometres apart peak near 2.8 and end before 5; an orange line for the AII somata stands alone at 6.27.
+:alt: Three panels, one above the other. Top, a map of the RC1 volume with a dashed edge and orange dots for AII amacrine somata spread evenly; filled dots are reference somata, hollow dots are near the edge. Middle, density recovery profile bars with an empty zone near zero and a dashed line at the effective radius. Bottom, histograms of random patterns' regularity index, with the AII value far to the right. Numbers in the text version below.
 :width: 90%
 
 RC1 AII amacrine somata: map (top), density recovery profile (middle), and their regularity index against random
 patterns in the same region (bottom), from `mosaic_regularity.py --label "GAC Aii" --figure` (RC1 OData,
 2026-12-06).
 ```
+
+Text version: Three panels, one above the other. Top, a map of the RC1 volume, about 260 micrometres across, its edge drawn as a dashed polygon, with 39 orange dots for AII amacrine somata spread evenly across it, about 25 micrometres apart; filled dots in the middle are reference somata, hollow dots near the edge are not. Middle, the density recovery profile as bars in 5 micrometre rings from 0 to 60 micrometres: no somata closer than 15 micrometres, about 300 per square millimetre at 15 to 20, then bars around 600 to 800 with one at 1400, near a black line for the mean density of 801; a dashed orange line marks the effective radius at 20.8 micrometres. Bottom, histograms of the regularity index of random patterns: unconstrained ones peak near 1.9, ones with somata at least 9.4 micrometres apart peak near 2.8 and end before 5; an orange line for the AII somata stands alone at 6.27.
 
 What the RC1 AII amacrine cells showed (2026-12-06):
 

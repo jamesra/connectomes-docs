@@ -107,12 +107,14 @@ branch order) and say so.
 | `MinZ`, `MaxZ`, `OffEdge` | First and last section, and locations marked where the process leaves the volume. |
 
 ```{figure} ../_static/figures/morphometrics/rc1_GAC_Aii_morphometrics.png
-:alt: Two plots side by side. Left, Sholl crossings against distance from the root, 0 to about 125 micrometres, one thin blue line per AII cell with at least 100 micrometres of cable (41 cells), and a thick black median line. Most lines rise to a peak between 10 and 20 micrometres, some as high as 30 to 39 crossings, and fall to zero by about 40 to 55 micrometres; the median peaks at about 12 crossings at 15 micrometres. One line continues at one crossing out to 120 micrometres. Right, field diameter against traced cable, one point per cell: hollow grey circles for the 33 cells with under 100 micrometres of cable, crowded near the origin below 16 micrometres; filled orange squares for the 41 cells with more, rising from about 12 micrometres of field at 120 micrometres of cable to 50 to 68 micrometres of field at 700 to 1300 micrometres of cable.
+:alt: Two plots side by side. Left, Sholl crossings against distance from the root, one thin blue line per AII cell and a thick black median line; the lines rise to a peak near the root and fall to zero within about 50 micrometres. Right, field diameter against traced cable, one point per cell: hollow grey circles for short cables, filled orange squares for longer ones, rising together. Numbers in the text version below.
 :width: 100%
 
 RC1 AII amacrine cells (`GAC Aii`): Sholl crossings per cell (left) and field diameter against traced cable (right),
 from `morphometrics.py --label "GAC Aii" --figure` (RC1 OData, 2026-12-06).
 ```
+
+Text version: Two plots side by side. Left, Sholl crossings against distance from the root, 0 to about 125 micrometres, one thin blue line per AII cell with at least 100 micrometres of cable (41 cells), and a thick black median line. Most lines rise to a peak between 10 and 20 micrometres, some as high as 30 to 39 crossings, and fall to zero by about 40 to 55 micrometres; the median peaks at about 12 crossings at 15 micrometres. One line continues at one crossing out to 120 micrometres. Right, field diameter against traced cable, one point per cell: hollow grey circles for the 33 cells with under 100 micrometres of cable, crowded near the origin below 16 micrometres; filled orange squares for the 41 cells with more, rising from about 12 micrometres of field at 120 micrometres of cable to 50 to 68 micrometres of field at 700 to 1300 micrometres of cable.
 
 ## Branch points and the spur threshold
 

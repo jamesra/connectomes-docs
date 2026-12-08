@@ -94,12 +94,14 @@ Compare the bands column by column. The pattern tells you the cause:
 | No column changes with distance | No edge effect at this sample size | Pool the bands, and say you checked |
 
 ```{figure} ../_static/figures/edge-effects/rc1_GAC_Aii_edge.png
-:alt: Two scatter plots, one above the other, sharing a horizontal axis of soma distance from the volume's lateral edge, from 0 to about 110 micrometres, with light vertical lines every 20 micrometres. One point per whole AII amacrine cell; filled orange squares have 70 percent or more of their contacts linked, hollow grey circles less. Top, partners per cell on a log axis: cells within 40 micrometres of the edge mostly have 1 to 30 partners, cells further in mostly 15 to 60, and four well-linked cells between 50 and 90 micrometres have about 250 to 350. Bottom, contacts per cell on a log axis, with the same shape: under 100 for most cells near the edge, 50 to 700 further in.
+:alt: Two scatter plots, one above the other, sharing a horizontal axis of soma distance from the volume's lateral edge. One point per whole AII amacrine cell: filled orange squares are well linked, hollow grey circles less so. Top, partners per cell; bottom, contacts per cell, both on log axes. Cells near the edge have fewer partners and contacts than cells further in. Numbers in the text version below.
 :width: 90%
 
 Partners (top) and contacts (bottom) of each whole AII amacrine cell against its soma's distance from the volume's
 lateral edge, from `edge_effects.py --label "GAC Aii" --figure` (RC1 OData, 2026-12-06).
 ```
+
+Text version: Two scatter plots, one above the other, sharing a horizontal axis of soma distance from the volume's lateral edge, from 0 to about 110 micrometres, with light vertical lines every 20 micrometres. One point per whole AII amacrine cell; filled orange squares have 70 percent or more of their contacts linked, hollow grey circles less. Top, partners per cell on a log axis: cells within 40 micrometres of the edge mostly have 1 to 30 partners, cells further in mostly 15 to 60, and four well-linked cells between 50 and 90 micrometres have about 250 to 350. Bottom, contacts per cell on a log axis, with the same shape: under 100 for most cells near the edge, 50 to 700 further in.
 
 What the RC1 example showed (2026-12-06), for the 40 whole AII cells:
 

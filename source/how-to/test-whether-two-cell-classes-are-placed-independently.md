@@ -90,13 +90,15 @@ two mosaics look related. The shift keeps both mosaics as they are.
 ## Read the result
 
 ```{figure} ../_static/figures/class-independence/rc1_GAC_Aii_x_CBb5_cross.png
-:alt: Three panels, one above the other. Top, a map of the RC1 volume about 250 micrometres across with its edge as a dashed polygon, 39 dark blue circles for AII amacrine somata and 20 orange triangles for CBb5 somata, both spread evenly and mixed with no visible pattern between them. Middle, the density of CBb5 somata around AII somata in 5 micrometre rings from 0 to 60 micrometres, as a ratio of the mean density: an orange step line between about 0.8 and 1.6, inside a grey band for 95 percent of random shifts that is widest near 0 (0 to 3.4) and narrows to about 0.6 to 1.5 at 60 micrometres; a dashed line marks 1. Bottom, two rows: AII to nearest CBb5 at 17.8 micrometres and CBb5 to nearest AII at 14.5, each an orange diamond inside a grey bar for 95 percent of random shifts, near the bar's median tick.
+:alt: Three panels, one above the other. Top, a map of the RC1 volume with a dashed edge, dark blue circles for AII somata and orange triangles for CBb5 somata, mixed with no visible pattern. Middle, density of CBb5 somata around AII somata in rings, an orange step line inside a grey band for random shifts, with a dashed line at 1. Bottom, two nearest-neighbour distances as orange diamonds inside grey bars. Numbers in the text version below.
 :width: 85%
 
 RC1 AII amacrine and `CBb5` somata (top), the density of `CBb5` somata around AII somata (middle) and the cross
 nearest-neighbour distances (bottom), each against random shifts of the `CBb5` pattern, from
 `class_independence.py --a "GAC Aii" --b CBb5 --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: Three panels, one above the other. Top, a map of the RC1 volume about 250 micrometres across with its edge as a dashed polygon, 39 dark blue circles for AII amacrine somata and 20 orange triangles for CBb5 somata, both spread evenly and mixed with no visible pattern between them. Middle, the density of CBb5 somata around AII somata in 5 micrometre rings from 0 to 60 micrometres, as a ratio of the mean density: an orange step line between about 0.8 and 1.6, inside a grey band for 95 percent of random shifts that is widest near 0 (0 to 3.4) and narrows to about 0.6 to 1.5 at 60 micrometres; a dashed line marks 1. Bottom, two rows: AII to nearest CBb5 at 17.8 micrometres and CBb5 to nearest AII at 14.5, each an orange diamond inside a grey bar for 95 percent of random shifts, near the bar's median tick.
 
 What RC1 gave (2026-12-07):
 

@@ -91,12 +91,14 @@ The script keeps only cells whose label is exactly what you typed (OData's `Labe
 ## Read the result
 
 ```{figure} ../_static/figures/soma-volume/rc1_soma_volume.png
-:alt: Two panels, one above the other. Top, a scatter of 25 AII amacrine somata, the sphere volume from the widest diameter (about 190 to 760 cubic micrometres) against the Cavalieri volume (about 130 to 490), with a dashed line where they are equal; most points lie above the line, a few below. Bottom, histograms of circle area over outline area for 73 outlines on RC1 neurons. The fitted-circle histogram (green) has a tall peak just above 1, a smaller group from 1.15 to 1.3 and a thin tail to 3; the covering-circle histogram (orange) spreads from 1.2 to 2.9 with its largest group piled at 3 and above.
+:alt: Two panels, one above the other. Top, a scatter of AII amacrine somata, sphere volume from the widest diameter against Cavalieri volume, with a dashed line where they are equal; most points lie above it. Bottom, histograms of circle area over outline area: fitted circles (green) peak just above 1, covering circles (orange) spread higher and pile up at 3 and above. Numbers in the text version below.
 :width: 90%
 
 AII amacrine soma volume from summed sections against the sphere shortcut (top), and what a circle on each outlined
 neuron cross-section would add (bottom), from `soma_volume.py --label "GAC Aii" --figure` (RC1 OData, 2026-12-06).
 ```
+
+Text version: Two panels, one above the other. Top, a scatter of 25 AII amacrine somata, the sphere volume from the widest diameter (about 190 to 760 cubic micrometres) against the Cavalieri volume (about 130 to 490), with a dashed line where they are equal; most points lie above the line, a few below. Bottom, histograms of circle area over outline area for 73 outlines on RC1 neurons. The fitted-circle histogram (green) has a tall peak just above 1, a smaller group from 1.15 to 1.3 and a thin tail to 3; the covering-circle histogram (orange) spreads from 1.2 to 2.9 with its largest group piled at 3 and above.
 
 What RC1 showed (2026-12-06):
 
