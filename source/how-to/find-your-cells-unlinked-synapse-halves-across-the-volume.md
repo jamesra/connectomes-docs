@@ -6,13 +6,15 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (GoToLocation clears LastEditedAnnotationID; Enter continues only from it)"
   - "Viking:Servers/GrpcAnnotationService/Services/LocationService.cs (Username set to the user who saves a location; LastModified set on every save)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/$metadata (Structure: ParentID, TypeID, Created, SourceOfLinks, TargetOfLinks, Locations; Location: Username)"
-  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (ParentID in (...) filter, SourceOfLinks/any() with $count, Locations by Username with Parent expanded; script run on cell 180, 2026-12-07)"
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (ParentID in (...) filter, SourceOfLinks/any() with $count, Locations by Username with Parent expanded; script run on cell 180, 2026-12-07 and 2026-12-08)"
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (cell 180 children linked only to each other: 132865 and 132866; partner halves with no locations; 2026-12-08)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/StructureLocations/StructureListODataQuery.cs (Num Links counts link ends, not partners; at 50235bfb6)"
 ---
 
 # Find your cells' unlinked synapse halves across the volume
 
-A read-only script that lists, for every cell you traced, the synapse and gap junction halves that have no
-{term}`structure link`, and what to do with each.
+A read-only script that lists, for every cell you traced or for the cells you name, the synapse and gap junction
+halves that have no {term}`structure link`, and what to do with each.
 
 A synapse or gap junction is two {term}`child structure`s, one on each cell, joined by a structure link
 ([Annotation conventions](../explanation/annotation-conventions.md#links)). A half with no link says "this cell has
@@ -21,7 +23,7 @@ every unlinked half is a contact missing from the circuit
 ([Find the partner classes of a cell class](find-the-partner-classes-of-a-cell-class.md)).
 
 For one cell, Viking shows the same thing: **Properties**, **Child Structures** tab, sort by **Num Links**
-([Review a finished cell](review-a-finished-cell.md), check 5). This page is for all your cells at once.
+([Review a finished cell](review-a-finished-cell.md), check 5). This page is for all your cells at once, or for the cells you list in `cells`.
 
 ## Run the script
 
@@ -116,7 +118,7 @@ nothing.
 
 It takes seconds for a few dozen cells.
 
-Example: on RC1, with `cells = [180]` (checked 2026-12-07), the start of the output:
+Example: on RC1, with `cells = [180]` (checked 2026-12-08), the start of the output:
 
 ```text
 cells: 1
@@ -175,6 +177,26 @@ the partner half with its key, or start a cell with a drag from an arrow circle,
 ([Resume your own cell after weeks away](resume-your-own-cell-after-weeks-away.md), step 5).
 
 Run the script again when you are done: the rows you linked are gone; the ones left should each have a note.
+
+## Halves that are linked but still lack a partner
+
+The script, like **Num Links**, counts links, not partners. A half can carry a link and still have no partner on
+another cell. These pages find each case:
+
+| The half's link goes to | What it means | Where to fix it |
+|---|---|---|
+| A half on the same cell | The cell is connected to itself: a real {term}`keyhole` or {term}`autapse`, or one half on the wrong parent | [Find synapse halves linked to their own cell](find-synapse-halves-linked-to-their-own-cell.md); for gap junctions, [Audit a cell's self gap junctions](audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md) |
+| A half with no locations | Viking draws nothing for the partner, but exports keep the connection | [Find structures with no locations or with locations on a missing section](find-structures-with-no-locations-or-with-locations-on-a-missing-section.md) |
+| A half on a {term}`fragment` | The partner process is traced for a few sections only, under its own number | [Merge a fragment into its cell](merge-a-fragment-into-its-cell.md) |
+
+Example: on RC1, cell 180 has two gap junction halves, 132865 and 132866, linked only to each other (checked
+2026-12-08). Both rows show `1` under **Num Links**, and the script does not list them. One of them, in the volume's
+OData service:
+
+% check: odata Structures(132865)
+```json
+{"ID": 132865, "ParentID": 180, "TypeID": 28}
+```
 
 ## Troubleshooting
 

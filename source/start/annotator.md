@@ -257,7 +257,7 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Redraw a circle-traced cell with outlines](../tutorials/redraw-a-circle-traced-cell-with-outlines.md):
   a worked lesson on one RC1 cell: list its circle sections, accept proposals, pen loops where they fail, check overlaps and ends.
 - [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md):
-  every half with no partner link on all your cells, and what to do with each.
+  every half with no partner link on your cells (or one cell), what to do with each, and links that reach no partner.
 
 - [Find child structures on the wrong cell](../how-to/find-child-structures-on-the-wrong-cell.md): synapse and gap
   junction halves that sit away from their cell or on another cell, across all your cells, and how to move them.

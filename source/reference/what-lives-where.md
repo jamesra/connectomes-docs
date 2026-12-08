@@ -106,6 +106,7 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Convert a location's shape (circle, outline, line) | [Convert a location's shape](../how-to/convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md) | new |
 | Edit a line's points, width and position (synapse halves, gap junctions) | [Reshape a synapse line](../how-to/reshape-a-synapse-line-points-and-width.md) | new |
 | Links to a location far away (long-distance mislinks) | [Find and fix a link to a location far away](../how-to/find-and-fix-a-link-to-a-location-far-away.md) | new |
+| Unlinked synapse and gap junction halves of your cells | [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md) | new |
 | Trace a cell, link synapses and gap junctions, fix mistakes | [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md) | new |
 | Build and test from source | [Build and test the tools from source](../how-to/build-and-test-from-source.md) | new |
 | Cross-repository changes | [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md) | new |
