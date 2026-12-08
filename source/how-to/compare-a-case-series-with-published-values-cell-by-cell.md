@@ -101,7 +101,7 @@ On 2026-12-07:
 | 2610 | 10 | 10 to 10 | above | includes |
 
 ```{figure} ../_static/figures/case-series-published/rc1_published_RodBC_GACAii_cells.png
-:alt: Dot plot, the x axis rod bipolar cells converging on each AII cell from 0 to 25. Top two rows are published values in black, Marc 2014 rabbit RC1 a bar from 9 to 17, Strettoi 1992 rabbit a diamond at 9. Below them one row per RC1 AII cell, a blue dot for its linked partners and a grey line from the fewest to the most it could be. Cell 514, dot at 17, line 17 to 19. Cell 3679, dot at 14, line 12 to 15. Cell 410, 2 off the edge, dot at 12, line 11 to 24. Cell 2610, dot at 10. A dashed line drops from the diamond at 9 and lies left of every cell's line; a hatched band from 9 to 17 covers every cell's dot.
+:alt: Dot plot of rod bipolar cells converging on each AII cell, x axis 0 to 25. Top, two published values in black: a bar and a diamond. Below, one row per RC1 AII cell: a blue dot for linked partners, a grey line from the fewest to the most the count could be. A dashed line from the diamond lies left of every cell's line; a hatched band from the bar covers every cell's dot.
 :width: 90%
 
 Rod bipolar convergence onto the four best-linked RC1 AII cells (dot: linked partners; line: the fewest to the most
@@ -109,6 +109,8 @@ the count could be), 2026-12-07, below two published values: a point from anothe
 dashed line) and a range from five RC1 AII cells (bar, hatched band). From
 `case_series_published.py --pre RodBC --post "GAC Aii" --figure`.
 ```
+
+Text version: the published values are Marc 2014, rabbit RC1, a bar from 9 to 17, and Strettoi 1992, rabbit, a diamond at 9. Cell 514: dot at 17, line 17 to 19. Cell 3679: dot at 14, line 12 to 15. Cell 410 (2 off the edge): dot at 12, line 11 to 24. Cell 2610: dot at 10.
 
 ## 4. Judge agreement without a test
 

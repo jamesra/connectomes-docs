@@ -79,9 +79,11 @@ processes. The adjacent sections settle it.
 ## Example: RC1 section 253
 
 ```{image} ../_static/figures/crease-or-membrane/crease.jpg
-:alt: Three electron micrographs from RC1. Left, section 253 zoomed out, about 7 micrometres across: a black fold covers the lower left corner, and from its edge a narrow dark band with straight edges runs to the right, straight across several neurites; a yellow box marks the middle panel. Middle, section 253 zoomed in on the box: two dark, slightly blurred lines run straight from left to right through several processes and the mitochondria inside them, while the thin sharp membranes curve round each process. Right, section 254 at the same place and zoom: the same processes and mitochondria, whole, with only curved membranes and no straight band.
+:alt: Three electron micrographs from RC1. Left, a black fold in the lower left corner with a narrow dark band with straight edges running from it across several neurites; a yellow box marks the band. Middle, zoomed on the box: two straight, blurred dark lines cross processes and mitochondria while the sharp membranes curve round each process. Right, the next section at the same place: whole processes, no straight band.
 :target: ../_static/figures/crease-or-membrane/crease.jpg
 ```
+
+Text version: the left panel is section 253 zoomed out, about 7 micrometres across; the middle panel is section 253 zoomed in on the yellow box; the right panel is section 254 at the same place and zoom.
 
 Left: RC1 section 253 zoomed out. A narrow fold leaves the edge of the large fold (lower left) and runs to the right
 across the neurites. Middle: the yellow box, zoomed in. Its two edges are creases: blurred, darker than the

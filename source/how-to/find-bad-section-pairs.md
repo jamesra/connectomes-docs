@@ -101,11 +101,13 @@ section onto the wrong neighbour.
 added as the first column.
 
 ```{figure} ../_static/figures/volume-report/volume-report-rows.png
-:alt: Two rows of a Nornir volume report, for sections 696 (top) and 695 (bottom). Each row has the section number, then a column captioned Registered_TEM.Leveled with the section's image in volume space, then a column captioned TEM.Leveled with the section's own mosaic image. Under each image are a lock label (Unlocked), the display range and a tiles label: Unoptimized (Quantized) under the registered image, Optimized (Quantized) under the mosaic. The registered image of 696 is turned a few degrees, with grey corners where it does not cover the frame; the registered image of 695, the centre section, is not turned.
+:alt: Two rows of a Nornir volume report, sections 696 (top) and 695 (bottom). Each row shows the section number, the registered image in volume space and the section's own mosaic image, with lock, display-range and tiles labels beneath. The registered image of 696 is turned a few degrees, with grey corners where it does not cover the frame; the registered image of 695 is not turned.
 
 The first two columns of the tutorial volume's report: the registered image (`Registered_TEM.Leveled`) and the
 section's own mosaic (`TEM.Leveled`), shown as written. RC2 test data.
 ```
+
+Text version: under each image are a lock label (Unlocked), the display range and a tiles label: Unoptimized (Quantized) under the registered image, Optimized (Quantized) under the mosaic.
 
 Scroll down the first column and compare each registered image with the rows above and below, as in step 3. When
 one looks wrong, its other columns tell you whether the fault is in the section's own mosaic (a seam, a hole: see

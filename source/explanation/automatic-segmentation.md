@@ -167,7 +167,7 @@ What the numbers mean for tracing:
   measurement yet.
 
 ```{figure} ../_static/figures/viking-clips/segment-vs-trace.png
-:alt: Three RC1 cells in rows: an AII amacrine cell body (section 70), a rod bipolar cell axon terminal (section 224) and a ganglion cell dendrite (section 267). Left, the outline an annotator traced, filled in the cell's colour with Viking's labels. Right, the same view without annotations: a blue brush mark painted inside the cell and the red outline SAM2 proposes from it. The cell body and the dendrite outlines follow the traced membrane closely; for the rod bipolar terminal the proposal covers the central part but leaves out the branch at the top and the end of the arm on the right, which the annotator included.
+:alt: Three rows of RC1 electron micrographs. Left, the hand-traced cell in colour with Viking's labels; right, the same view with a blue brush mark and the red outline SAM2 proposes from it. The cell body and dendrite outlines follow the membrane; the rod bipolar terminal outline misses its upper branch and the tip of its right arm. Sections are in the text version below.
 
 Three RC1 cells, each traced by hand years before SAM2 (left), and the outline model `v5.10` proposes from one brush
 mark painted inside the same cell (the closed outline in the right-hand column, drawn in red around the brush
@@ -175,6 +175,8 @@ mark). The cell body and the dendrite follow the traced membrane; the rod
 bipolar terminal's proposal leaves out its upper branch and the tip of its right arm, the kind of miss the annotator
 corrects before accepting. Recorded in Viking; nothing was saved.
 ```
+
+Text version: the top row is an AII amacrine cell body (cell 410, section 70), the middle row a rod bipolar axon terminal (cell 10897, section 224) and the bottom row a ganglion cell dendrite (cell 29198, section 267).
 
 ## Why a person accepts each proposal
 

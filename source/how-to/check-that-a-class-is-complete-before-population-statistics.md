@@ -85,12 +85,14 @@ Pick the rows for your measure, decide the rule before you compute anything, and
 ## Read the result
 
 ```{figure} ../_static/figures/class-completeness/rc1_GAC_Aii_completeness.png
-:alt: A map of the RC1 volume seen en face, about 260 micrometres across, with its lateral edge as a dashed polygon. AII amacrine cells are drawn by status. 15 filled green circles (pass every check) and 12 hollow green circles (whole soma, but the tracing reaches an end, the section-305 stop or the edge) are spread across the volume. 12 orange squares (soma cut by the top or bottom of the volume) lie mostly in the upper left half. 29 small grey crosses mark cells with no soma near a soma, and 6 large purple crosses mark cells with no soma further than 24 micrometres from every soma, scattered inside the volume.
+:alt: A map of the RC1 volume seen en face with its lateral edge as a dashed polygon. AII amacrine cells by status: filled green circles pass every check, hollow green circles have a whole soma but the tracing reaches an end or the edge, orange squares have the soma cut by the top or bottom, small grey and large purple crosses have no soma. Counts are in the text version below.
 :width: 90%
 
 RC1 AII amacrine cells seen en face, by completeness check, from
 `class_completeness.py --label "GAC Aii" --figure` (RC1 OData, 2026-12-06).
 ```
+
+Text version: the map is about 260 micrometres across. There are 15 filled green circles and 12 hollow green circles, spread across the volume; 12 orange squares, mostly in the upper left half; 29 small grey crosses (no soma near a soma); and 6 large purple crosses (no soma further than 24 micrometres from every soma), scattered inside the volume.
 
 What the RC1 AII amacrine cells showed (2026-12-06):
 

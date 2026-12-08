@@ -71,13 +71,15 @@ to a partner, so the profiles include synapses whose partner is not traced.
 ## Read the figure
 
 ```{figure} ../_static/figures/synapse-strata/rc1_CBb6_GAC_Aii_synapse_strata.png
-:alt: Two panels side by side, CBb6 on the left and GAC Aii on the right. In each, IPL depth runs down the page from 0 (INL border, top) to 1 (GCL border, bottom); the horizontal axis is the share per depth bin. A grey area is the class's cable profile; an orange solid line with circles is outputs, a blue dashed line with squares is inputs, and a green dotted line with triangles is gap junctions. In CBb6 the grey area and all three lines peak together at about 0.8 to 0.85 and are near zero above 0.6. In GAC Aii the grey area spreads through the whole IPL; the output line peaks at about 0.3 and is near zero below 0.5; the input line is low through the middle and peaks at about 0.85 to 0.95; the gap junction line is near zero above 0.5 and high from 0.6 to 0.9. Under each panel a legend gives the number of cells behind each profile.
+:alt: Two panels side by side, CBb6 left and GAC Aii right. IPL depth runs down the page from 0 (INL border) to 1 (GCL border); the horizontal axis is the share per depth bin. A grey area is the cable profile; an orange solid line with circles is outputs, a blue dashed line with squares inputs, a green dotted line with triangles gap junctions. In CBb6 all peak together deep in the IPL. In GAC Aii outputs peak near the INL border; inputs and gap junctions are deep.
 :width: 100%
 
 Mean profiles of RC1's CBb6 and AII amacrine cells, in bins of 0.05 of the IPL: cable (grey), outputs, inputs and
 gap junctions. A cell joins a contact profile only with 10 or more contacts of that group in the IPL. From
 `synapse_strata.py --label CBb6 --label "GAC Aii" --figure` (RC1 OData, 2026-12-06).
 ```
+
+Text version: in CBb6 the grey area and all three lines peak together at about 0.8 to 0.85 and are near zero above 0.6. In GAC Aii the grey area spreads through the whole IPL; the output line peaks at about 0.3 and is near zero below 0.5; the input line is low through the middle and peaks at about 0.85 to 0.95; the gap junction line is near zero above 0.5 and high from 0.6 to 0.9. A legend under each panel gives the number of cells behind each profile.
 
 - **CBb6: outputs, inputs and cable coincide.** The axon terminal is where the cell's cable is, and it both makes
   ribbon synapses and receives amacrine cell synapses there. The thin cable above 0.6 is the axon descending to the

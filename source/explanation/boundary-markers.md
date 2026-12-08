@@ -64,9 +64,11 @@ on RC1 the second key doesn't work ({ref}`RC1's keys <rc1-keys>`), so annotators
 Types** tab ([Place a structure type that has no key](../how-to/place-a-structure-type-that-has-no-key.md)).
 
 ```{image} ../_static/figures/pits-and-borders/ipl-border-markers.jpg
-:alt: Two low-magnification electron micrographs of whole RC1 sections, each about 200 micrometres across, with small yellow rings. Left, section 110: a band of fine-textured neuropil, the inner plexiform layer, runs across the middle, with rows of large round cell bodies of the inner nuclear layer above and below; the rings, INL-IPL Boundary markers, sit along both edges of the band, near where the cell bodies begin. Right, section 339: mostly smooth tissue with scattered large cell bodies, the ganglion cell layer, with patches of neuropil at the top right and bottom; the rings, IPL-GCL Boundary markers, sit along the edges of those patches.
+:alt: Two low-magnification electron micrographs of whole RC1 sections with small yellow rings marking layer borders. Left, the inner plexiform layer as a band of fine-textured neuropil between rows of cell bodies, with rings along both edges of the band. Right, the ganglion cell layer with patches of neuropil, rings along the patch edges. Details in the text version below.
 :target: ../_static/figures/pits-and-borders/ipl-border-markers.jpg
 ```
+
+Text version: each section is about 200 micrometres across. Left, section 110: the band of neuropil runs across the middle, with rows of large round cell bodies of the inner nuclear layer above and below; the rings, INL-IPL Boundary markers, sit near where the cell bodies begin. Right, section 339: mostly smooth tissue with scattered large cell bodies, with patches of neuropil at the top right and bottom; the rings, IPL-GCL Boundary markers, sit along the edges of those patches.
 
 Left: RC1 section 110 with its INL-IPL Boundary markers, where the inner nuclear layer's cell bodies meet the IPL's
 neuropil. Right: section 339 with its IPL-GCL Boundary markers, where the neuropil ends and the ganglion cell layer

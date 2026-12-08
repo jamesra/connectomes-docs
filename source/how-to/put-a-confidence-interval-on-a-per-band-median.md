@@ -94,7 +94,7 @@ pathway.
 ## Read the intervals
 
 ```{figure} ../_static/figures/band-median-ci/rc1_band_median_ci_RodBC_GACAii_post.png
-:alt: Two panels, one above the other. Top, rod bipolar cells onto one AII cell for three bands of locations drawn, 222 to 983 (12 cells), 985 to 1910 (11 cells) and 1960 to 4837 (12 cells); hollow grey circles for the cells, then an orange dot with error bar for the median and its bootstrap interval, then a blue square with error bar for the order-statistic interval. Band 1, median 1, both intervals 0 to 2. Band 2, median 4, bootstrap 2 to 5, order-statistic 1 to 9. Band 3, median 8.5, bootstrap 6 to 10, order-statistic 5 to 10; its cells spread from 5 to 17. Bottom, share of intervals that hold the true median against cells in the band, 5 to 30, with a dotted line at 0.95: the orange bootstrap line stays between 0.95 and 0.98; the dashed blue order-statistic line starts at 6 cells and stays between 0.98 and 1.
+:alt: Two panels. Top, rod bipolar cells onto one AII cell in three bands of locations drawn: hollow grey circles for the cells, an orange dot with error bar for the median and its bootstrap interval, a blue square with error bar for the order-statistic interval. Bottom, the share of intervals that hold the true median against cells in the band, with a dotted line at 0.95; the orange bootstrap line stays at or just above it and the dashed blue line above that.
 :width: 90%
 
 Median rod bipolar convergence onto AII cells in each band of tracing extent, with its bootstrap and
@@ -102,6 +102,8 @@ order-statistic 95 % intervals (top), and how often each interval holds the true
 30 cells drawn from RC1's whole AII cells (bottom). From `band_median_ci.py --pre RodBC --post "GAC Aii" --coverage
 --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: top, the bands are 222 to 983 locations (12 cells), 985 to 1910 (11 cells) and 1960 to 4837 (12 cells). Band 1: median 1, both intervals 0 to 2. Band 2: median 4, bootstrap 2 to 5, order-statistic 1 to 9. Band 3: median 8.5, bootstrap 6 to 10, order-statistic 5 to 10, its cells spread from 5 to 17. Bottom, cells in the band run from 5 to 30; the bootstrap line stays between 0.95 and 0.98 and the order-statistic line starts at 6 cells and stays between 0.98 and 1.
 
 On 2026-12-07 (three bands; 35 whole AII cells and 92 whole rod bipolar cells):
 

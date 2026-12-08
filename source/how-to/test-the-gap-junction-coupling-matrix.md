@@ -82,12 +82,14 @@ such cells to get a row, and partners with no label or a rare one are left out o
 ## Read the result
 
 ```{figure} ../_static/figures/gap-junction-pair-tests/rc1_gj_pair_tests.png
-:alt: A grid with 8 RC1 classes as rows (CBb3, CBb3n, CBb4, CBb4w, CBb5, CBb6, GAC, GAC Aii) and 15 partner classes as columns. Each square is coloured by how much more (orange) or less (purple) of its gap junctions the row class has with the column class than all other coupled cells, from minus 70 to plus 70 percentage points. Black dots mark squares with q below 0.05 and crosses squares with p below 0.05 only. The darkest orange squares are CBb3 with CBb3n and CBb6 with GAC Aii; CBb4 with CBb4w, CBb4w with CBb4, CBb5 with CBb5 and GAC with CBb3 are also orange with dots. The GAC Aii row is pale throughout, with dots at CBb3, CBb4 and CBb6.
+:alt: A grid with 8 RC1 classes as rows and 15 partner classes as columns. Each square is orange where the row class has more of its gap junctions with the column class than all other coupled cells do, purple where less, from minus 70 to plus 70 percentage points; black dots mark q below 0.05, crosses p below 0.05 only. The darkest orange squares are CBb3 with CBb3n and CBb6 with GAC Aii; the GAC Aii row is pale.
 :width: 90%
 
 Every tested square of RC1's gap-junction matrix, with the row class's cells as the samples, from
 `gap_junction_pair_tests.py --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: the rows are CBb3, CBb3n, CBb4, CBb4w, CBb5, CBb6, GAC and GAC Aii. CBb4 with CBb4w, CBb4w with CBb4, CBb5 with CBb5 and GAC with CBb3 are also orange, with dots. The GAC Aii row is pale throughout, with dots at CBb3, CBb4 and CBb6.
 
 What RC1 gave (2026-12-07): 203 cells with at least 5 linked gap junctions onto labelled cells, 8 classes with a
 row, 120 squares tested.

@@ -92,13 +92,15 @@ It writes:
 ## 2. Read the bands
 
 ```{figure} ../_static/figures/band-median-perm/rc1_band_median_perm_GACAii_yACAi_RodBC_post.png
-:alt: Scatter plot, one point per cell: rod bipolar cells onto one cell (0 to 17) against locations drawn on the cell (log scale, 200 to 5000). Blue circles are AII cells, orange squares AI cells. Dotted vertical lines split three bands; above each band the cells per class: 6 to 11, 13 to 4, 16 to 1. Each band has a solid blue bar at the AII median and a dashed orange bar at the AI median. Band 1, both medians 1. Band 2, AII 2 and AI 2.5. Band 3, AII 8.5 and AI 5, the AI bar resting on its one cell. The AI squares sit mostly in band 1, below 800 locations; the AII circles spread to 4837 locations and up to 17 partners.
+:alt: Scatter plot, one point per cell: rod bipolar cells onto one cell against locations drawn on the cell, on a log axis. Blue circles are AII cells, orange squares AI cells. Dotted vertical lines split three bands; each band has a solid blue bar at the AII median and a dashed orange bar at the AI median. AI squares sit mostly in band 1; AII circles spread across all three bands.
 :width: 90%
 
 Rod bipolar cells onto one AII cell and onto one AI cell, against the locations drawn on the cell, in three bands
 of the pooled cells, with each class's band median. From `band_median_perm.py --a "GAC Aii" --b "yAC Ai" --partner
 RodBC --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: the vertical axis runs from 0 to 17 and the locations axis from 200 to 5000. Above each band are the cells per class, AII then AI: 6 and 11, 13 and 4, 16 and 1. Band 1: both medians 1. Band 2: AII 2 and AI 2.5. Band 3: AII 8.5 and AI 5, the AI bar resting on its one cell. The AI squares sit mostly below 800 locations; the AII circles spread to 4837 locations and up to 17 partners.
 
 On 2026-12-07 (35 whole AII cells, 16 whole AI cells):
 

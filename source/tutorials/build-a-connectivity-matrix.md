@@ -89,12 +89,14 @@ two synapse columns: for most classes it is higher.
 ## 4. Read the matrix
 
 ```{figure} ../_static/figures/connectivity/rc1_chemical_matrix.png
-:alt: A heat map with one row per presynaptic RC1 cell class and one column per postsynaptic class, labels alphabetical with "(other labels)" and "(no label)" last. Each square holds the number of synapse links from the row class to the column class, shaded from light blue for one link to dark blue for over a thousand on a log scale; blank squares have none. A bar chart to the right gives, for each row, the percentage of that class's output synapses that are linked; a bar chart below gives, for each column, the percentage of its postsynaptic sites that are linked. The rod bipolar row has its darkest square in the AII amacrine column; most cone bipolar rows have their largest numbers in the amacrine, ganglion cell and unlabelled columns, and their output bars are short.
+:alt: Heat map, one row per presynaptic RC1 cell class and one column per postsynaptic class. Each square is the number of synapse links from row to column, light blue for one link to dark blue for over a thousand on a log scale; blank squares have none. Bar charts to the right and below give the linked percentage of each class's outputs and inputs. The rod bipolar row's darkest square is the AII amacrine column.
 :width: 100%
 
 RC1's synapse matrix with the linked share of each class's outputs (right) and inputs (below), from
 `connectivity_matrix.py --figure` (RC1 OData, 2026-12-06).
 ```
+
+Text version: labels are alphabetical, with "(other labels)" and "(no label)" last. Most cone bipolar rows have their largest numbers in the amacrine, ganglion cell and unlabelled columns, and their output bars are short.
 
 Start with a pathway you know. {term}`Rod bipolar cells <rod bipolar cell>` (`RodBC`) drive
 {term}`AII amacrine cells <AII amacrine cell>` (`GAC Aii`) through ribbon synapses, and AII cells in turn make

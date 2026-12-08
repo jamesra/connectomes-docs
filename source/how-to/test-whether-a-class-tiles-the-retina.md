@@ -88,13 +88,15 @@ random patterns and splits; `--min-soma-um` the smallest soma radius.
 ## Read the result
 
 ```{figure} ../_static/figures/class-tiling/rc1_CBb3_vs_CBb3n_tiling.png
-:alt: Three panels. Top left, a map of the RC1 volume about 250 micrometres across with its edge as a dashed polygon and 20 dark blue dots for CBb3 somata, evenly spread, each in its Voronoi domain; the 9 domains wholly inside the edge are shaded light blue. Top right, the same for 37 orange triangles for CBb3n somata, closer together and also evenly spread, with 21 whole domains shaded light orange. Bottom, a grey histogram of the mean nearest-neighbour regularity index of 1000 random splits of the 57 somata into groups of 20 and 37, from about 1.9 to 5.2 with its peak near 2.7, and an orange line at 5.35 for the two labels, beyond every random split.
+:alt: Three panels. Top left and top right, maps of the RC1 volume with its edge as a dashed polygon: dark blue dots for CBb3 somata and orange triangles for CBb3n somata, each in its Voronoi domain, both evenly spread; domains wholly inside the edge are shaded. Bottom, a grey histogram of the mean regularity index of random splits of the somata, with an orange line for the two labels beyond every random split.
 :width: 85%
 
 RC1 `CBb3` and `CBb3n` somata with their Voronoi domains (top; shaded domains lie wholly inside the volume), and
 the two labels' mean regularity index against random splits of the same somata (bottom), from
 `class_tiling.py --a CBb3 --b CBb3n --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: the maps are about 250 micrometres across. CBb3 has 20 somata, with 9 whole domains shaded light blue; CBb3n has 37, closer together, with 21 whole domains shaded light orange. The histogram is of the mean nearest-neighbour regularity index of 1000 random splits of the 57 somata into groups of 20 and 37, from about 1.9 to 5.2 with its peak near 2.7; the orange line is at 5.35.
 
 What RC1 gave (2026-12-07):
 

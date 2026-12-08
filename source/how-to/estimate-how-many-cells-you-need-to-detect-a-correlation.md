@@ -75,7 +75,7 @@ Any two partner labels work (`--pair CBb5 CBb3n`); `--min-locations` sets the cu
 ## Read the result
 
 ```{figure} ../_static/figures/correlation-sample-size/rc1_aii_correlation_CBb6_CBb3n_power.png
-:alt: Two panels, one above the other, both against AII cells in the study on a log axis from 10 to 200. Top, power from 0 to 1 with a dashed line at 0.8 and a dotted vertical line at 38 cells marked RC1 now. Four rising curves for true correlations -0.2, -0.3, -0.4 and -0.5, each with its own colour, marker and line style. The -0.5 curve crosses 0.8 near 40 cells, -0.4 near 60, -0.3 near 100, and -0.2 reaches only 0.75 at 200. Bottom, false positives with no true correlation: the given-extent line stays at the dashed 0.05 line at every size; the raw-counts line starts at 0.55 with 10 cells and reaches 1 by 50.
+:alt: Two panels, both against the number of AII cells in the study on a log axis. Top, power for four true correlations (-0.2, -0.3, -0.4, -0.5), each curve with its own colour, marker and line style, a dashed line at power 0.8 and a dotted vertical line marking RC1 now. Bottom, false positives with no true correlation: the given-extent line stays at the dashed 0.05 line; the raw-counts line is far above it.
 :width: 90%
 
 Power to find a true correlation between AII cells' `CBb6` and `CBb3n` gap-junction counts, given tracing extent
@@ -83,6 +83,8 @@ Power to find a true correlation between AII cells' `CBb6` and `CBb3n` gap-junct
 cells; 2,000 simulated studies per point. From `correlation_sample_size.py --pair CBb6 CBb3n --figure` (RC1 OData,
 2026-12-07).
 ```
+
+Text version: the cell axis runs from 10 to 200 and power from 0 to 1; the dotted line is at 38 cells. The -0.5 curve crosses 0.8 near 40 cells, -0.4 near 60 and -0.3 near 100; -0.2 reaches only 0.75 at 200. In the bottom panel the given-extent line stays at 0.05 at every size; the raw-counts line starts at 0.55 with 10 cells and reaches 1 by 50.
 
 On 2026-12-07 (38 AII cells with 300 locations or more):
 

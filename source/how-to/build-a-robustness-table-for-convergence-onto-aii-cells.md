@@ -76,13 +76,15 @@ It prints the one-at-a-time rows and a summary, and writes:
 ## 2. Read the table
 
 ```{figure} ../_static/figures/convergence-grid/rc1_convergence_grid_RodBC_GACAii_grid.png
-:alt: Four heat-map panels in two rows of two, one per AII linking cut (0, 50, 70 and 90 %). In each, rows are the AII fragment cut (0, 50, 100, 200 sections) and columns the partner ribbon cut (0, 10, 20, 30 ribbons); each square shows the median rod bipolar cells onto one AII cell and, below it, the AII cells kept. At linking cut 0 % the squares are dark, medians 0 to 4 with 33 to 56 cells; within a row the median falls from left to right as the ribbon cut rises (4, 3, 2, 1 at fragment cut 100). At 50 % the medians are 2 to 7.5 with 6 to 10 cells. At 70 and 90 % the squares are light, medians 9 to 14, with 3 or 5 cells. Squares with under 10 cells are hatched: every square at 70 and 90 %, and all but the top row at 50 %. The default square (fragment 100, ribbon 20, linking 70 %, median 11, 3 cells) is outlined in orange.
+:alt: Four heat-map panels, one per AII linking cut (0, 50, 70 and 90 percent). In each, rows are the AII fragment cut and columns the partner ribbon cut; each square shows the median rod bipolar cells onto one AII cell and the AII cells kept. Squares are dark at 0 percent and light at 70 and 90; hatching marks squares with under 10 cells; the default square is outlined in orange.
 :width: 90%
 
 Median rod bipolar cells onto one AII cell, and the AII cells kept, for every combination of the three cuts. Hatched
 squares keep under 10 cells; the default combination is outlined. From
 `convergence_grid.py --pre RodBC --post "GAC Aii" --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: the rows of each panel are the AII fragment cut (0, 50, 100, 200 sections) and the columns the partner ribbon cut (0, 10, 20, 30 ribbons). At linking cut 0 %, medians are 0 to 4 with 33 to 56 cells; within a row the median falls as the ribbon cut rises (4, 3, 2, 1 at fragment cut 100). At 50 %, medians are 2 to 7.5 with 6 to 10 cells. At 70 and 90 %, medians are 9 to 14, with 3 or 5 cells. Squares with under 10 cells are hatched: every square at 70 and 90 %, and all but the top row at 50 %. The default square (fragment 100, ribbon 20, linking 70 %) has median 11 with 3 cells.
 
 On 2026-12-07, one at a time (other rules at their defaults: 100 sections, 20 partner ribbons, 70 % linked):
 

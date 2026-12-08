@@ -84,12 +84,14 @@ instead, use [Find cells whose partners differ from their class](find-cells-whos
 ## Read the result
 
 ```{figure} ../_static/figures/class-split-test/rc1_CBb3_vs_CBb3n_split.png
-:alt: Two panels, one above the other. Top, a square scatter plot with one point per cell: the horizontal axis is the cell's distance from the mean CBb3 partner profile and the vertical axis its distance from the mean CBb3n profile, both from 0 to about 0.8, with a dashed diagonal. Blue circles are the 25 cells labelled CBb3 and lie mostly above the diagonal, nearer CBb3; orange triangles are the 46 cells labelled CBb3n and lie mostly below it, nearer CBb3n. Two circles and two triangles lie on the wrong side, close to the line. Bottom, a grey histogram of the balanced accuracy of 10,000 random relabellings, centred on 0.5 and spread from about 0.2 to 0.75, with an orange vertical line far to the right at 0.94, labelled p = 0.0001.
+:alt: Two panels. Top, a square scatter, one point per cell: across, its distance from the mean CBb3 partner profile; up, its distance from the mean CBb3n profile; a dashed diagonal. Blue circles (CBb3) lie mostly above it, orange triangles (CBb3n) mostly below. Bottom, a grey histogram of balanced accuracy for random relabellings, with an orange vertical line far to its right.
 :width: 80%
 
 Each `CBb3` and `CBb3n` cell's held-out distance from the two labels' partner profiles (top), and the score
 against random relabellings (bottom), from `class_split_test.py --a CBb3 --b CBb3n --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: both axes run from 0 to about 0.8. The 25 blue circles are the cells labelled CBb3 and the 46 orange triangles those labelled CBb3n; two circles and two triangles lie on the wrong side, close to the line. The histogram is of 10,000 random relabellings, centred on 0.5 and spread from about 0.2 to 0.75; the orange line is at 0.94, labelled p = 0.0001.
 
 What RC1 gave (2026-12-07): 25 `CBb3` and 46 `CBb3n` cells with at least 10 linked contacts onto labelled cells.
 

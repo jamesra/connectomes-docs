@@ -86,13 +86,15 @@ Columns: `Cells` kept, `Connected` (cells with a count above zero), `Median`, `I
 and `Median of connected`. Change the thresholds with `--min-sections` and `--min-linked`.
 
 ```{figure} ../_static/figures/convergence/rc1_convergence_RodBC_GACAii_linked.png
-:alt: Two scatter plots, one above the other, one point per cell, each against the share of that cell's contacts linked to a partner, from 0 to 100 percent, with a dotted vertical line at 70 percent. Hollow grey circles are fragments or cells with a process off the edge; filled orange squares span at least 100 sections with nothing off the edge. Top, convergence: rod bipolar cells onto one AII cell. Cells with no inputs linked sit at zero; between 20 and 60 percent linked, most orange squares lie between 1 and 10 partners; the three orange squares at 100 percent linked have 10, 14 and 17 partners. Bottom, divergence: AII cells reached by one rod bipolar cell. Points spread from 0 to 6 at every linked share above about 30 percent, most between 1 and 3.
+:alt: Two scatter plots, one above the other, one point per cell, against the share of that cell's contacts linked to a partner, 0 to 100 percent, with a dotted line at 70 percent. Hollow grey circles are fragments or cells with a process off the edge; orange squares span at least 100 sections with nothing off the edge. Top, convergence: rod bipolar cells onto one AII cell. Bottom, divergence: AII cells reached by one rod bipolar cell.
 :width: 90%
 
 Convergence of rod bipolar cells onto each AII cell (top) and divergence of each rod bipolar cell onto AII cells
 (bottom), against the linked share of the cell's contacts, from
 `convergence.py --pre RodBC --post "GAC Aii" --figure` (RC1 OData, 2026-12-06).
 ```
+
+Text version: top, cells with no inputs linked sit at zero; between 20 and 60 percent linked, most orange squares have 1 to 10 partners; the three orange squares at 100 percent linked have 10, 14 and 17 partners. Bottom, points spread from 0 to 6 at every linked share above about 30 percent, most between 1 and 3.
 
 What the RC1 example shows (2026-12-06):
 

@@ -113,13 +113,15 @@ And the cuts, over the 35 whole AII cells:
 ## 3. Plot the two shares
 
 ```{figure} ../_static/figures/pathway-linked-share/rc1_pathway_linked_RodBC_GACAii_cells.png
-:alt: Scatter plot, one point per AII cell. Across, the share of all the cell's inputs linked to a partner, 0 to 100 percent; up, the share of its possible rod bipolar inputs linked to a rod bipolar cell, 0 to 100 percent. Orange squares are whole cells, open grey circles are fragments or cells with locations off the edge. A grey diagonal marks equal shares; every point lies on or below it. Dotted lines at 70 percent on both axes. Three orange squares sit at the top right near 100 and 100; one open circle at 97 across and 88 up; one at 83 and 82; the rest lie below 70 on both axes, most well below the diagonal.
+:alt: Scatter plot, one point per AII cell. Across, the share of all its inputs linked to a partner; up, the share of its possible rod bipolar inputs linked to a rod bipolar cell, both 0 to 100 percent. Orange squares are whole cells, open grey circles fragments or cells off the edge. A grey diagonal marks equal shares and every point lies on or below it; dotted lines at 70 percent. Most points lie below 70 on both axes.
 :width: 90%
 
 All-input linked share against rod bipolar linked share for each RC1 AII cell, 2026-12-07, with the 70 % cut on both
 axes. Points below the diagonal are cells whose linked share is lifted by inputs from other classes. From
 `pathway_linked_share.py --pre RodBC --post "GAC Aii" --figure`.
 ```
+
+Text version: three orange squares sit at the top right near 100 across and 100 up; one open circle at 97 across and 88 up; one at 83 and 82; the rest lie below 70 on both axes, most well below the diagonal.
 
 `--figure` writes `rc1_pathway_linked_RodBC_GACAii_cells.png`. The distance below the diagonal is how much of a cell's
 all-input share comes from linked inputs of other classes. A cell labelled with its ID passes the cut under one rule

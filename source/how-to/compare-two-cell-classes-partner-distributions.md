@@ -101,13 +101,15 @@ Two checks come with it:
 ## Read the result
 
 ```{figure} ../_static/figures/partner-profile-test/rc1_CBb5_vs_CBb6_profiles.png
-:alt: Two panels, one above the other. Top, horizontal bar pairs for the 10 partners that differ most between CBb5 (22 cells, solid dark blue) and CBb6 (15 cells, hatched orange), as the mean share of a cell's linked contacts. Gap junctions with GAC Aii are about 15 percent for CBb5 and 36 for CBb6; inputs from AC about 28 for CBb5 and 12 for CBb6; gap junctions with CBb5 or CBb6 about 17 for CBb5 and 2 for CBb6; the other seven bars are at most 11 percent. Bottom, one row each for the whole profile, outputs, inputs and gap junctions: a grey bar for 95 percent of random relabellings with a tick at their median, and an orange diamond for the two classes. The whole profile diamond is at 0.38, far right of its grey bar, p = 0.0001; outputs at 0.07 lie inside their grey bar, p = 0.16; inputs at 0.12 and gap junctions at 0.19 lie right of theirs, p = 0.0003 and 0.0001.
+:alt: Two panels. Top, horizontal bar pairs for the 10 partners that differ most between CBb5 (22 cells, solid dark blue) and CBb6 (15 cells, hatched orange), as the mean share of a cell's linked contacts. Bottom, one row each for the whole profile, outputs, inputs and gap junctions: a grey bar for 95 percent of random relabellings and an orange diamond for the two classes, right of its bar in every row except outputs.
 :width: 85%
 
 `CBb5` against `CBb6`: the partners that differ most (top), and each part of the distance against random
 relabellings of the cells (bottom), from `partner_profile_test.py --a CBb5 --b CBb6 --figure` (RC1 OData,
 2026-12-07).
 ```
+
+Text version: top, gap junctions with GAC Aii are about 15 percent for CBb5 and 36 for CBb6; inputs from AC about 28 for CBb5 and 12 for CBb6; gap junctions with CBb5 or CBb6 about 17 for CBb5 and 2 for CBb6; the other seven bars are at most 11 percent. Bottom, each grey bar has a tick at the median of the relabellings. The whole profile diamond is at 0.38, p = 0.0001; outputs at 0.07, inside the grey bar, p = 0.16; inputs at 0.12, p = 0.0003; gap junctions at 0.19, p = 0.0001.
 
 What RC1 gave (2026-12-07): 22 `CBb5` and 15 `CBb6` cells with at least 10 linked contacts onto labelled cells.
 

@@ -93,13 +93,15 @@ Conventional` or `--type "Gap Junction"`. The labels and how many cells carry ea
 ## Read the result
 
 ```{figure} ../_static/figures/annotator-model/rc1_CBb5_vs_CBb6_Ribbon_Synapse_models.png
-:alt: Two panels, one above the other. Top, five horizontal intervals of the difference in longest ribbon line of CBb6 against CBb5, in per cent, all left of a dashed zero line. Contacts as independent: minus 16 percent, a narrow interval from minus 18 to minus 14. One mean per cell: minus 22, from minus 33 to minus 9. Cell random: minus 21, from minus 32 to minus 9. Cell plus annotator random: minus 14.5, from minus 22 to minus 6.5. Cell random plus annotator fixed: minus 14, from minus 21 to minus 6. Bottom, a dot per anonymous annotator with 5 or more contacts, labelled with their CBb5 and CBb6 contacts, at their random effect in per cent of length: A01, A03, A04 and A06, who drew most contacts in both classes, sit between minus 23 and minus 17 percent; A02, A05, A07, A09, A12 and A13 sit between plus 22 and plus 36 percent; A02 drew twice, and A07 four and a half times, as many CBb5 as CBb6 contacts.
+:alt: Two panels. Top, five horizontal intervals, one per model, of the difference in longest ribbon line of CBb6 against CBb5, in per cent, all left of a dashed zero line; the contacts-as-independent interval is narrow and the other four wide. Bottom, a dot per anonymous annotator with 5 or more contacts at their random effect: four annotators near minus 20 percent, six between plus 22 and plus 36 percent.
 :width: 90%
 
 The difference in longest ribbon line between `CBb6` and `CBb5` from five models (top), and each annotator's random
 effect in the crossed model (bottom), from `annotator_mixed_model.py --a CBb5 --b CBb6 --figure` (RC1 OData,
 2026-12-07).
 ```
+
+Text version: top, contacts as independent: minus 16 percent, interval minus 18 to minus 14. One mean per cell: minus 22, from minus 33 to minus 9. Cell random: minus 21, from minus 32 to minus 9. Cell plus annotator random: minus 14.5, from minus 22 to minus 6.5. Cell random plus annotator fixed: minus 14, from minus 21 to minus 6. Bottom, dots are labelled with the annotator's CBb5 and CBb6 contacts. A01, A03, A04 and A06, who drew most contacts in both classes, sit between minus 23 and minus 17 percent; A02, A05, A07, A09, A12 and A13 sit between plus 22 and plus 36 percent; A02 drew twice, and A07 four and a half times, as many CBb5 as CBb6 contacts.
 
 What RC1 showed (2026-12-07): 3,053 ribbon synapses on 25 `CBb5` cells and 2,366 on 17 `CBb6` cells, drawn by 19
 annotators in each class.

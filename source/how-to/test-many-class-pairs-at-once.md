@@ -92,12 +92,14 @@ square's q-value is the smallest FDR at which it would pass, so "q < 0.05" is th
 ## Read the result
 
 ```{figure} ../_static/figures/class-pair-tests/rc1_class_pair_tests.png
-:alt: Two panels, one above the other. Top, a grid with 14 presynaptic RC1 classes as rows and 20 postsynaptic classes as columns. Each square is coloured by how much more (orange) or less (purple) of its outputs the row class sends to the column class than all other presynaptic cells do, from minus 90 to plus 90 percentage points; most squares are near white. Black dots mark squares with q below 0.05 and crosses squares with p below 0.05 only. The strongest orange squares are RodBC to GAC Aii, yAC Ai to RodBC, and GAC Aii to CBa, all with dots; the cone bipolar rows have dots in the AC column. Bottom, the 280 p-values sorted from smallest, on a log axis, against their rank, with a rising Benjamini-Hochberg line from about 0.0002 to 0.05, a dashed horizontal line at 0.05 and a dotted one at 0.05 divided by 280. The p-values lie below the Benjamini-Hochberg line up to about rank 53 and below the dashed line up to about rank 76.
+:alt: Two panels. Top, a grid of 14 presynaptic RC1 classes by 20 postsynaptic classes, orange where the row class sends more of its outputs to the column class than other cells do and purple where less, most squares near white; black dots mark q below 0.05, crosses p below 0.05 only. Bottom, the 280 sorted p-values on a log axis against rank, with the Benjamini-Hochberg line and two 0.05 thresholds.
 :width: 90%
 
 Every tested square of RC1's synapse matrix (top) and the sorted p-values against the three thresholds (bottom),
 from `class_pair_tests.py --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: the colour scale runs from minus 90 to plus 90 percentage points. The strongest orange squares are RodBC to GAC Aii, yAC Ai to RodBC, and GAC Aii to CBa, all with dots; the cone bipolar rows have dots in the AC column. In the bottom panel the Benjamini-Hochberg line rises from about 0.0002 to 0.05, a dashed horizontal line is at 0.05 and a dotted one at 0.05 divided by 280. The p-values lie below the Benjamini-Hochberg line up to about rank 53 and below the dashed line up to about rank 76.
 
 What RC1 gave (2026-12-07): 378 presynaptic cells, 14 classes with a row, 280 squares tested.
 

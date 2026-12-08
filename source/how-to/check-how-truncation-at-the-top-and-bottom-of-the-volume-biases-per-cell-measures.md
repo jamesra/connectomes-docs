@@ -75,13 +75,15 @@ The script keeps only cells whose label is exactly what you typed (OData's `Labe
 ## Read the result
 
 ```{figure} ../_static/figures/z-truncation/rc1_RodBC_z.png
-:alt: Two panels, one above the other. Top, a scatter of soma radius, about 2 to 4 micrometres, against the distance of the soma's widest circle from the nearer end of the volume, with a dashed diagonal where distance equals radius. Almost every point is an orange square between 0 and 1.6 micrometres from the end, left of the diagonal; three green circles lie beyond 4 micrometres. Bottom, one horizontal line per rod bipolar cell from its first to its last section, along a depth axis of 0 to 26 micrometres. Almost every line is orange and starts at the first section on the left, with a black dot for the soma at or near the start; most run to about 20 to 26 micrometres, and a group stops at the dotted purple line for section 305. A few short green lines near the right are fragments.
+:alt: Two panels. Top, a scatter of soma radius against the distance of the soma's widest circle from the nearer end of the volume, with a dashed diagonal where distance equals radius; almost every point is an orange square near the end, left of the diagonal. Bottom, one horizontal line per rod bipolar cell from its first to its last section; most are orange and start at the first section, with the soma at or near the start.
 :width: 90%
 
 RC1 rod bipolar cells: soma radius against the soma's distance from the nearer end of the volume (top), and each
 cell's span of sections with its soma (bottom), from `z_truncation.py --label RodBC --figure` (RC1 OData,
 2026-12-06).
 ```
+
+Text version: top, soma radius runs from about 2 to 4 micrometres; almost every orange square is between 0 and 1.6 micrometres from the end, and three green circles lie beyond 4 micrometres. Bottom, the depth axis runs from 0 to 26 micrometres; most lines run to about 20 to 26 micrometres and a group stops at the dotted purple line for section 305; a few short green lines near the right are fragments.
 
 What the RC1 example showed (2026-12-06):
 

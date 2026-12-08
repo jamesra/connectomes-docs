@@ -73,13 +73,15 @@ dozens of different user names on them, so that update did not replace the names
 ## Read the result
 
 ```{figure} ../_static/figures/synapse-agreement/rc1_synapse_length_agreement.png
-:alt: Two panels, one above the other. Top, a dot plot of 17 anonymous annotators, each dot the median length of their contact lines against other annotators' lines on the same contact nearby, with a 95 percent interval; 14 dots lie between about minus 6 and plus 1 percent, three lie higher at about plus 7 (A09), plus 12 (A13) and plus 15 percent (A23); the dashed line for all annotators is at 0. Bottom, two histograms of the length change between consecutive sections of a contact; the same-annotator histogram (green, median 24 percent) and the handover histogram (orange, median 25 percent) almost coincide, both falling from a peak at 0 with a long tail piled at 150 percent.
+:alt: Two panels. Top, a dot plot of 17 anonymous annotators, each dot the median length of their contact lines against other annotators' lines on the same contact, with a 95 percent interval and a dashed line for all annotators. Bottom, two histograms of the length change between consecutive sections of a contact, for the same annotator (green) and after a handover (orange), which almost coincide.
 :width: 90%
 
 How long each annotator draws a contact line against the others (top), and the length change between sections where
 one annotator kept drawing and where another took over (bottom), from `synapse_length_agreement.py --figure` (RC1
 OData, 2026-12-06).
 ```
+
+Text version: top, 14 dots lie between about minus 6 and plus 1 percent; three lie higher, at about plus 7 (A09), plus 12 (A13) and plus 15 percent (A23); the dashed line for all annotators is at 0. Bottom, the same-annotator histogram has a median of 24 percent and the handover histogram a median of 25 percent; both fall from a peak at 0 with a long tail piled at 150 percent.
 
 What RC1 showed (2026-12-06):
 

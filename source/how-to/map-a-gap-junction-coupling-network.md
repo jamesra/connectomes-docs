@@ -91,12 +91,14 @@ the few AII partners among them are cells nobody has classified further.
 ## 4. Look at each cell
 
 ```{figure} ../_static/figures/gap-junction-network/rc1_GAC_Aii_gj_cells.png
-:alt: A horizontal bar chart with one bar per RC1 AII amacrine cell, the most traced cell at the top and the least traced at the bottom. Each bar is the cell's gap junctions, split into links to other AII cells (solid blue), links to ON cone bipolar cells labelled CBb (orange, hatched), links to cells with other labels (green, dotted) and unlinked gap junctions (white); self gap junctions are left out. The top twenty or so cells have about 20 to 175 gap junctions each, with blue and orange segments of similar size and short white ends. Further down the bars get shorter; the bottom twenty cells have one to five gap junctions each, many all blue or all orange.
+:alt: Horizontal bar chart, one bar per RC1 AII amacrine cell, the most traced cell at the top. Each bar splits the cell's gap junctions into links to other AII cells (solid blue), to CBb cone bipolar cells (orange, hatched), to other labels (green, dotted) and unlinked (white); self gap junctions are left out. Bars are long at the top with blue and orange of similar size, and shrink downward.
 :width: 90%
 
 Gap junctions per RC1 AII amacrine cell by partner, most traced cell at the top, from
 `gap_junction_network.py --label "GAC Aii" --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: the top twenty or so cells have about 20 to 175 gap junctions each, with short white ends. The bottom twenty cells have one to five gap junctions each, many all blue or all orange.
 
 The cells at the bottom are fragments: a few sections of dendrite with one or two gap junctions. They are part of
 some AII cell in the tissue that has not been traced as one. Leave them out of statistics per cell, and keep them in

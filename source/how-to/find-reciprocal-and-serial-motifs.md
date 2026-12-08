@@ -76,13 +76,15 @@ Lauritzen et al. 2016). [Which labels to trust](../explanation/which-labels-to-t
 | `median distance ...` | Median of `Return_um` and `Onward_um`. |
 
 ```{figure} ../_static/figures/motifs/rc1_motif_RodBC_yACAi_RodBC_distance.png
-:alt: Two histograms stacked one above the other, sharing a logarithmic horizontal axis of distance in micrometres from 0.05 to about 300, with a dashed vertical line at 2 micrometres. Each counts RodBC to yAC Ai synapses. The top histogram, distance to the nearest yAC Ai synapse back onto the same rod bipolar cell, has one peak below 1 micrometre, almost all of it left of the dashed line, median 0.79 micrometres. The bottom histogram, distance to the nearest yAC Ai synapse onto another rod bipolar cell, lies almost entirely right of the line, spread from about 4 to 100 micrometres, median about 26 micrometres.
+:alt: Two histograms stacked, sharing a logarithmic horizontal axis of distance in micrometres, with a dashed vertical line at 2 micrometres; each counts RodBC to yAC Ai synapses. Top, distance to the nearest yAC Ai synapse back onto the same rod bipolar cell: one peak, almost all of it left of the dashed line. Bottom, distance to the nearest yAC Ai synapse onto another rod bipolar cell: almost entirely right of the line.
 :width: 90%
 
 Distance from each RodBC → AI synapse to the AI cell's nearest synapse back onto the same rod bipolar cell (top)
 and onto another rod bipolar cell (bottom), from `motifs.py --motif RodBC "yAC Ai" RodBC --figure` (RC1 OData,
 2026-12-06).
 ```
+
+Text version: the distance axis runs from 0.05 to about 300 micrometres. Top, the peak lies below 1 micrometre; median 0.79 micrometres. Bottom, the distances spread from about 4 to 100 micrometres; median about 26 micrometres.
 
 In RC1 the AI cell's return synapse onto the same rod bipolar cell is usually within a micrometre or two of the
 ribbon that drives it: the reciprocal synapse at the rod bipolar terminal. Its synapses onto other rod bipolar cells

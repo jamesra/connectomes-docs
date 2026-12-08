@@ -98,13 +98,15 @@ cut.
 ## 3. Plot the two shares
 
 ```{figure} ../_static/figures/divergence-linked-share/rc1_divergence_linked_RodBC_GACAii_cells.png
-:alt: Scatter plot, one point per rod bipolar cell. Across, the share of all the cell's ribbon outputs linked to a partner, 0 to 100 percent; up, the share of its possible AII outputs linked to an AII cell, 0 to 100 percent. Orange squares are whole cells with 20 or more ribbons drawn, light blue triangles whole cells with fewer, open grey circles fragments or cells off the edge. A grey diagonal marks equal shares; every point lies on or below it. Dotted lines at 70 percent on both axes. Most orange squares lie on or just below the diagonal, from about 20 to 100 percent; a few sit up to 14 points below it between 79 and 91 percent across, and one sits at 20 across and 8 up. Light blue triangles spread further below the diagonal, several at 100 percent across and 0 to 75 percent up.
+:alt: Scatter plot, one point per rod bipolar cell. Across, the share of all its ribbon outputs linked to a partner; up, the share of its possible AII outputs linked to an AII cell, both 0 to 100 percent. Orange squares are whole cells with 20 or more ribbons drawn, light blue triangles whole cells with fewer, open grey circles fragments. A grey diagonal marks equal shares; dotted lines at 70 percent. Orange squares hug the diagonal; triangles lie further below it.
 :width: 90%
 
 All-output linked share against AII linked share for each RC1 rod bipolar cell, 2026-12-07, with the 70 % cut on
 both axes. Points below the diagonal are cells with ribbons linked only to other classes. From
 `divergence_linked_share.py --pre RodBC --post "GAC Aii" --figure`.
 ```
+
+Text version: every point lies on or below the diagonal. Most orange squares lie on or just below it, from about 20 to 100 percent across; a few sit up to 14 points below it between 79 and 91 percent across, and one sits at 20 across and 8 up. Several light blue triangles are at 100 percent across and 0 to 75 percent up.
 
 `--figure` writes `rc1_divergence_linked_RodBC_GACAii_cells.png`. Cells with few ribbons drawn fall furthest below
 the diagonal: with 1 to 3 ribbons, one ribbon linked to an AI cell moves the share by a third or more.

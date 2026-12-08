@@ -83,13 +83,15 @@ It prints the one-at-a-time rows and a summary, and writes:
 ## 2. Read the table
 
 ```{figure} ../_static/figures/inclusion-grid/rc1_inclusion_grid_RodBC_GACAii_grid.png
-:alt: Four heat-map panels in two rows of two, one per linking cut (0, 50, 70 and 90 %). In each, rows are the fragment cut (0, 50, 100, 200 sections) and columns the ribbon cut (0, 10, 20, 30 ribbons); each square shows the median AII cells reached by one rod bipolar cell and, below it, the cells kept. The ribbon cut 0 column is dark, median 2, in every panel, with 98 cells at no cut down to 26. Every other square is median 3 in a mid shade, except ribbon cut 30 at linking cut 70, which is 3.5 in the lightest shade, with 20 cells. Within a panel the four rows are the same apart from the cell counts in the ribbon cut 0 column. The default square (fragment 100, ribbon 20, linking 70 %, median 3, 22 cells) is outlined in orange.
+:alt: Four heat-map panels, one per linking cut (0, 50, 70 and 90 percent). Rows are the fragment cut and columns the ribbon cut; each square shows the median AII cells reached by one rod bipolar cell and the cells kept. The ribbon cut 0 column is dark in every panel and all other squares are one mid shade, except one lighter square at linking cut 70. The default square is outlined in orange.
 :width: 90%
 
 Median AII cells reached by one rod bipolar cell, and the cells kept, for every combination of the three cuts. The
 default combination is outlined. From `inclusion_grid.py --pre RodBC --post "GAC Aii" --figure` (RC1 OData,
 2026-12-07).
 ```
+
+Text version: rows are fragment cuts of 0, 50, 100 and 200 sections, columns ribbon cuts of 0, 10, 20 and 30 ribbons. The ribbon cut 0 column is median 2 in every panel, with 98 cells at no cut down to 26. Every other square is median 3, except ribbon cut 30 at linking cut 70, which is 3.5 with 20 cells. Within a panel the four rows are the same apart from the cell counts in the ribbon cut 0 column. The default square (fragment 100, ribbon 20, linking 70 %) is median 3 with 22 cells.
 
 On 2026-12-07 the default (100 sections, 20 ribbons, 70 % linked) kept 22 rod bipolar cells, median divergence 3
 (quartiles 3 to 4.75). Of the 64 combinations, none kept fewer than 10 cells; their medians run from 2 to 3.5, and

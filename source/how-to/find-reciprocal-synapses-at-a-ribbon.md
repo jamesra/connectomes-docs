@@ -89,13 +89,15 @@ per label and the class table. On 2026-12-07:
 | `CBb6` | 16 | 631 | 117 | 64 % | 0.61 µm | 3 % | 13.4 µm | 12 % | 8 % (11 cells) |
 
 ```{figure} ../_static/figures/reciprocal-ribbons/rc1_reciprocal_distance.png
-:alt: Four panels, one per label (CBb3, CBb3n, CBb5, CBb6), each a cumulative plot on a logarithmic distance axis from 0.05 to 100 micrometres with a dotted vertical line at 1 micrometre. A solid blue line with circles, the partner's synapse back onto the cell, rises steeply between 0.1 and 1 micrometre and reaches 64 to 82 per cent at the dotted line, then climbs slowly to 100 per cent by about 30 micrometres. A dashed orange line with squares, as many inputs drawn at random from the same cell, stays below 3 per cent until about 5 micrometres and rises between 5 and 30 micrometres. The number of returns is written in each panel: 269, 197, 530 and 117.
+:alt: Four panels, one per label (CBb3, CBb3n, CBb5, CBb6), each a cumulative plot on a logarithmic distance axis with a dotted vertical line at 1 micrometre. A solid blue line with circles, the partner's synapse back onto the cell, rises steeply below the dotted line, then levels off at 100 per cent. A dashed orange line with squares, as many inputs drawn at random from the same cell, stays low until far beyond it.
 :width: 90%
 
 For each RC1 ON cone bipolar label, the share of partners' return synapses within each distance of the ribbon
 (blue), against as many inputs drawn at random from the same cell (orange), from `reciprocal_ribbons.py --figure`
 (RC1 OData, 2026-12-07). Dotted line: the 1 µm rule.
 ```
+
+Text version: the distance axis runs from 0.05 to 100 micrometres. The blue line rises steeply between 0.1 and 1 micrometre and reaches 64 to 82 per cent at the dotted line, then reaches 100 per cent by about 30 micrometres. The orange line stays below 3 per cent until about 5 micrometres and rises between 5 and 30 micrometres. The number of returns written in the panels is 269, 197, 530 and 117.
 
 How to read it:
 

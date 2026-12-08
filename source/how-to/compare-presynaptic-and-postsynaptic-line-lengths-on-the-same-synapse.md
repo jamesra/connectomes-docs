@@ -69,12 +69,14 @@ appear twice on a section; the resampling keeps those rows together.
 ## Read the result
 
 ```{figure} ../_static/figures/pre-post-lengths/rc1_pre_post_lengths.png
-:alt: Three histograms, one above the other, of the presynaptic over postsynaptic line length on one section, on a log axis from one quarter to four, each with a solid green line for pairs one annotator drew and a dashed orange line for pairs two annotators drew; copies are left out. Top, Ribbon Synapse, 1 percent copies: both histograms are broad and flat, spread over the whole axis, with piles at both ends; the middle half runs from minus 47 to plus 33 percent for one annotator and minus 38 to plus 44 percent for two. Middle, Conventional, 75 percent copies: both peak sharply at 1; one annotator's peak is about twice as tall and narrow (middle half minus 7 to plus 7 percent) as two annotators' (minus 16 to plus 11 percent). Bottom, BC Conventional Synapse, 30 percent copies: the same pattern, minus 7 to plus 10 percent for one annotator and minus 10 to plus 19 percent for two.
+:alt: Three histograms, one above the other, of presynaptic over postsynaptic line length on one section, on a log axis from one quarter to four. A solid green line is for pairs one annotator drew and a dashed orange line for pairs two annotators drew; copies are left out. Top, Ribbon Synapse: broad and flat. Middle, Conventional, and bottom, BC Conventional Synapse: both peak sharply at 1, one annotator's peak taller and narrower.
 :width: 90%
 
 Presynaptic over postsynaptic line length on the same section, by presynaptic type, where one annotator or two drew
 the lines, from `pre_post_lengths.py --figure` (RC1 OData, 2026-12-07).
 ```
+
+Text version: top, Ribbon Synapse, 1 percent copies: both histograms are spread over the whole axis, with piles at both ends; the middle half runs from minus 47 to plus 33 percent for one annotator and minus 38 to plus 44 percent for two. Middle, Conventional, 75 percent copies: one annotator's peak is about twice as tall and narrow, with the middle half from minus 7 to plus 7 percent, against minus 16 to plus 11 percent for two. Bottom, BC Conventional Synapse, 30 percent copies: minus 7 to plus 10 percent for one annotator and minus 10 to plus 19 percent for two.
 
 What RC1 showed (2026-12-07): 22,197 links from a presynaptic to a postsynaptic half; 20,134 of them have lines on a
 shared section, in 48,737 section pairs. One annotator drew both lines in 85 % of the pairs.

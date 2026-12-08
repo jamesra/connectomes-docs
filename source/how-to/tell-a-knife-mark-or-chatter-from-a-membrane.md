@@ -87,9 +87,11 @@ in the knife. A membrane is there on the neighbours too, but moves a little and 
 ## Example: RC1 section 104
 
 ```{image} ../_static/figures/knife-mark/knife-mark.jpg
-:alt: Four electron micrographs of the same place in RC1, two by two. Top left, section 103, about 28 micrometres across: cell bodies and neurites, no straight line. Top right, section 104 at the same place: a pale, straight band runs from top to bottom through the centre, across cell bodies and neurites alike, with a ragged white split along part of it; a yellow box marks the close view. Bottom left, section 105 at the same place: no pale band; a thin dark straight line runs from the top edge to the right edge. Bottom right, section 104 zoomed in on the box, about 5 micrometres across: inside the band the tissue is pale and flat, membranes fade, and white gaps open along it.
+:alt: Four electron micrographs of the same place in RC1, two by two. First section: cell bodies and neurites, no straight line. Second: a pale straight band runs top to bottom across cell bodies and neurites, with a ragged white split. Third: no pale band, but a thin dark straight line from the top edge to the right edge. Zoom of the second: pale flat tissue, faded membranes and white gaps along the band.
 :target: ../_static/figures/knife-mark/knife-mark.jpg
 ```
+
+Text version: top left is section 103, about 28 micrometres across; top right is section 104 at the same place, with a yellow box marking the close view; bottom left is section 105 at the same place; bottom right is section 104 zoomed in on the box, about 5 micrometres across.
 
 Top right: on RC1 section 104 a pale band runs dead straight from top to bottom, through a cell body and the neurites
 beside it, with a white split along part of it. Top left and bottom left: sections 103 and 105 at the same place have

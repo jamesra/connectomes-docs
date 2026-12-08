@@ -95,13 +95,15 @@ one observation of where that cell stratifies, not 300
 ## Read the result
 
 ```{figure} ../_static/figures/stratification-test/rc1_CBb3_vs_CBb3n_strata_test.png
-:alt: Two panels, one above the other. Top, IPL depth running down the page from 0 to 1, and the share of a cell's IPL cable across, 0 to 0.3. A solid blue line for the mean of 29 CBb3 cells and a dashed orange line for 47 CBb3n cells, each with a pale band for the middle half of the cells. Both are near zero above 0.35 and below 0.8 and peak at 0.60 to 0.65; the blue CBb3 line rises earlier, with more cable at 0.40 to 0.55, and the orange CBb3n line is higher at 0.60 to 0.75. Bottom, a grey histogram of the distance between the mean profiles for 10,000 random relabellings of the same cells, from about 0.02 to 0.2 with its peak near 0.06, and an orange line at 0.13 for CBb3 against CBb3n, in the right tail.
+:alt: Two panels. Top, IPL depth down the page and the share of a cell's IPL cable across: a solid blue line for the mean CBb3 cell and a dashed orange line for CBb3n, each with a pale band for the middle half of the cells. Both peak deep in the IPL; blue rises earlier, orange is higher deeper. Bottom, a grey histogram of the distance between mean profiles for random relabellings, with an orange line in its right tail.
 :width: 85%
 
 `CBb3` and `CBb3n`: mean profiles with the middle half of the cells (top), and the distance between them against
 random relabellings of the same cells (bottom), from `stratification_test.py --a CBb3 --b CBb3n --figure` (RC1
 OData, 2026-12-07).
 ```
+
+Text version: depth runs from 0 to 1 and the cable share from 0 to 0.3; the means are of 29 CBb3 cells and 47 CBb3n cells. Both lines are near zero above 0.35 and below 0.8 and peak at 0.60 to 0.65; CBb3 has more cable at 0.40 to 0.55 and CBb3n is higher at 0.60 to 0.75. The histogram is of 10,000 relabellings, from about 0.02 to 0.2 with its peak near 0.06; the orange line for CBb3 against CBb3n is at 0.13.
 
 What RC1 gave (2026-12-07): 29 `CBb3` and 47 `CBb3n` cells with at least 50 µm of IPL cable.
 
