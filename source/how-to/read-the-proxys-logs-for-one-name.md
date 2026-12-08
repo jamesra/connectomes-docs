@@ -55,7 +55,7 @@ docker logs --timestamps --since 2026-12-07T13:40:00Z --until 2026-12-07T14:00:0
 ```
 
 - Keep the quotes in the pattern: `"segmentation.<domain>"` does not also match `v7.segmentation.<domain>`.
-- For the error lines too, add the upstream from the connection line: `grep -E '"segmentation.<domain>"|192.0.2.20:40443'`.
+- For the error lines too, add the upstream from the connection line: `grep -E '"segmentation.<domain>"|192.0.2.20:40443'`. (Port 40443 is `SEGMENTATION_HTTPS_PORT`; see [Ports and remote access](../reference/ports-and-remote-access.md).)
 - From the dev box without SSH, the same window:
   `stack.ps1 viking-proxy logs -Target web -Since 2026-12-07T13:40:00Z -Until 2026-12-07T14:00:00Z -Tail 100000`,
   then search the output for the name.

@@ -1,12 +1,12 @@
 ---
 page-kind: how-to
 sources:
-  - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/server.py (5d44ec8: GetServerStatus fields and message; _model_id_ok: MODEL_MISMATCH texts, the once-only warning for a request without model_id; _model_id_required reads SEGMENTATION_REQUIRE_MODEL_ID 1/0, else the manifest; the check runs in SegmentTilesStream's start only; SegmentTiles/SegmentLocation log lines)"
+  - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/server.py (5d44ec8: GetServerStatus fields and message; _model_id_ok: MODEL_MISMATCH texts, the once-only warning for a request without model_id; _model_id_required reads only the manifest's client_contract.requires_model_id (Sam2Trainer 039665c); the check runs in SegmentTilesStream's start only; SegmentTiles/SegmentLocation log lines)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/model_manifest.py (ModelInfo fields; describe(): the 'Serving model ...' start-up line; without a manifest model_id stays 'unknown', version is the file stem, display name SEGMENTATION_MODEL_NAME)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/location_source.py (location requests write the server's own model_id, so they always pass the check)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/result_store.py (<volume>.sqlite per volume; segmentation table keyed by location_key, location_lm, model_version, server_version; created_ticks in .NET ticks, UTC; manual_trace rows)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/healthcheck.py (GetServerStatus over TLS with ssl_target_name_override and the system roots)"
-  - "Sam2Trainer:SegmentationServer/docker-compose.yml, SegmentationServer/rebuild-and-start.ps1 (5d44ec8: SEGMENTATION_MODEL_NAME is the row's prefix or 'default'; SEGMENTATION_REQUIRE_MODEL_ID is not passed into any container)"
+  - "Sam2Trainer:SegmentationServer/docker-compose.yml, SegmentationServer/rebuild-and-start.ps1 (5d44ec8: SEGMENTATION_MODEL_NAME is the row's prefix or 'default')"
   - "Sam2Trainer:gRPC_Protos/Segmentation/SAM2/segmentation.proto via segmentation_pb2.py (ModelInfo; SegmentTilesRequest.model_id; LocationStart has no model_id)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationViewportSession.cs (ModelIdToAdopt ignores 'unknown'; ResetServerModel after FailedPrecondition; the GetServerStatus diagnostic line)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationViewportSession.Location.cs, SegmentationViewportSession.Tiles.cs (location path when the server reads the context; model_id sent on the tile path; diagnostic lines)"
@@ -165,8 +165,7 @@ What the check covers and what it doesn't:
   annotation context assigned), Viking sends location requests, which carry no model id.
 - A server without a manifest (`model_id` `unknown`) accepts every request.
 
-The server also reads `SEGMENTATION_REQUIRE_MODEL_ID` (`1` or `0`, overriding the manifest), but neither `docker-compose.yml` nor the generated rows pass it into the containers, so setting it in the run env
-changes nothing. Use the manifest field.
+Whether a request must name the model is set only by the manifest field `client_contract.requires_model_id`; no environment variable overrides it.
 
 (which-model-troubleshooting)=
 

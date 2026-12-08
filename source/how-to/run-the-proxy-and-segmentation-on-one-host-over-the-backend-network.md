@@ -26,7 +26,7 @@ When the proxy runs on another host, use
 instead.
 
 Only the model rows of `models.json` use the backend network. The default server (`segmentation.<domain>`) keeps its
-published port 40443, which the proxy reaches as `host.docker.internal:40443` when `VIKING_COMPUTE_HOST` is not
+published port 40443 (`SEGMENTATION_HTTPS_PORT`, see [Ports and remote access](../reference/ports-and-remote-access.md)), which the proxy reaches as `host.docker.internal:40443` when `VIKING_COMPUTE_HOST` is not
 set ([Ports and remote access](../reference/ports-and-remote-access.md)).
 
 The commands run on the host itself, layout root `/srv/docker`.

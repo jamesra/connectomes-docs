@@ -132,6 +132,8 @@ volume must be rebuilt.
    nornir-build StosBrutePair "$VOL" -Control 511 -Mapped 512 -Downsample 64 -Filters Blob
    ```
 
+   Note: StosBrutePair takes `-Control` and `-Mapped`; the StosMap commands (`AddToStosMap`, `RemoveFromStosMap`) take `-ControlSection` and `-MappedSection`. Both name the same two section numbers.
+
    A current `.stos` for the pair is kept. It is recomputed by itself when either section's images change; don't
    delete it by hand ([re-run a build after a change](re-run-a-build-after-a-change.md)).
 

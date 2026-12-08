@@ -100,7 +100,7 @@ server adds that prefix.
 | Detail | Cause | Fix |
 |---|---|---|
 | `This server serves model '<id>' (<version>); the request was built for '<other>'.` | The prefix now serves different weights than the client last saw, often right after a swap. Viking forgets the old model and the next request works. | Nothing if it stops after one retry. If it repeats, the Segmentation Service in Identity points at the wrong prefix. |
-| `This server serves model '<id>' and requires model_id on every request.` | An old client that does not send the model id. `SEGMENTATION_REQUIRE_MODEL_ID` or the model's manifest makes it required. | Update the client, or set `SEGMENTATION_REQUIRE_MODEL_ID=0` while old clients remain. |
+| `This server serves model '<id>' and requires model_id on every request.` | An old client that does not send the model id. The model's manifest (`client_contract.requires_model_id`) makes it required. | Update the client. |
 
 ## Server faults
 

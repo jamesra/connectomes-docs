@@ -61,7 +61,7 @@ It runs the container `viking-annotation-sql` on `localhost,1433` with the datab
 same schema (`DBVersion` steps) as a volume's annotation database
 ([Run the servers locally, step 1](run-the-servers-locally.md)). Its `sa` password is in
 `Builds\AnnotationSql\.env` under the script's `-DockerRoot` (default `D:\Docker`, or `NORNIR_DOCKER_USER_ROOT` when
-set); change the path in step 4 if yours differs.
+set; `stack.ps1` calls the same folder `-Root`); change the path in step 4 if yours differs.
 
 ## 2. Build the Debug configuration
 
@@ -163,7 +163,7 @@ Not set up today; nobody has done it. What stands in the way, from the code:
 
 - **Address.** Viking takes the annotation address from Identity first. The `Endpoint` in the volume's
   `VolumeToEndpoint` element is used only when Identity names none (`IdentityEndpoints.ResolveAnnotationServiceEndpoint`).
-  So Viking needs a volume whose Identity record or VolumeXML names `https://localhost:44300/Annotate.svc`.
+  So Viking needs a volume whose Identity record or VikingXML names `https://localhost:44300/Annotate.svc`.
 - **Sign-in.** The server accepts access tokens issued by `https://identity.codepharm.net:5001/` for the audience
   `Viking.Annotation.API`, and reads the caller's roles from scopes named `<VolumeName>.<Role>`. `VolumeName` comes
   from the `VolumeName` app setting (`RC1Test` in the repository's `web.config`), so the token must carry roles for

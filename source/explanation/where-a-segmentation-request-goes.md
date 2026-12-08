@@ -64,7 +64,7 @@ flowchart TB
    VikingXML, OData and tiles itself.
 
 The bare `segmentation.<domain>` follows the same path, with a fixed map entry to the default model on the compute
-host's port 40443 instead of a `models.d` line.
+host's port 40443 (`SEGMENTATION_HTTPS_PORT`, see [Ports and remote access](../reference/ports-and-remote-access.md)) instead of a `models.d` line.
 
 (request-path-failures)=
 

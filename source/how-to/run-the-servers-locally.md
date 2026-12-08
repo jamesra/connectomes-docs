@@ -65,7 +65,7 @@ script:
 1. Creates `D:\Docker\Builds\AnnotationSql\.env` (the SQL Server `sa` password) from
    `Servers/AnnotationDatabase/config-template/build/env-template.txt` if it does not exist. Give another file with
    `-AnnotationSqlEnv`. On a machine without a `D:` drive, give another root with `-DockerRoot` (or set
-   `NORNIR_DOCKER_USER_ROOT`); the `D:\Docker` paths on this page then start from that root.
+   `NORNIR_DOCKER_USER_ROOT`; `stack.ps1` calls the same folder `-Root`); the `D:\Docker` paths on this page then start from that root.
 2. Starts `identity-devtest`.
 3. Starts `viking-annotation-sql` and waits until it is healthy.
 4. Drops `AnnotationTest`, builds it with the deploy script `CreateUpdateDatabase.sql`, checks it reached the last

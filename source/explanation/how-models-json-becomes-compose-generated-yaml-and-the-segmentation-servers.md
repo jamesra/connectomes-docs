@@ -65,7 +65,7 @@ flowchart TB
 | `SegmentationServer/docker-compose.yml` (Sam2Trainer) | the repository | The default server, `segmentation-server`, and the template every row copies, `segmentation-model`. | No: a change goes through Sam2Trainer. |
 
 The default server is not a row. It serves the bare `segmentation.<domain>` with the weights in `SAM2_CHECKPOINT`
-(the run env), publishes host port 40443, and the proxy reaches it through `VIKING_UPSTREAM_SEGMENTATION`. Nothing
+(the run env), publishes host port 40443 (`SEGMENTATION_HTTPS_PORT`, see [Ports and remote access](../reference/ports-and-remote-access.md)), and the proxy reaches it through `VIKING_UPSTREAM_SEGMENTATION`. Nothing
 in `models.json` changes it.
 
 (models-json-row)=
