@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "Viking-Net4.8:Clients/Viking/NGVV/UI/Command/Command.cs (DefaultKeyTable: Plus and Minus step one section, Shift+Plus and Shift+Minus ten; PgUp and PgDn change magnification; Home rounds it; arrows move the view a quarter of the screen; Esc cancels)"
+  - "Viking-Net4.8:Clients/Viking/NGVV/UI/Command/Command.cs (DefaultKeyTable at d85995699 and aa5cd8a09: = and - step one section, Shift ten; PgUp and PgDn zoom in and out; Home rounds it; arrows move the view a quarter of the screen; Esc cancels)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (OverlayKeyTable: Enter and F3 continue the last trace, only onto another section; F11 Goto Structure, F12 Goto Location; Backspace returns to the last edited location and keeps it, else the server's last modified location; GoToLocation and NextLastEditedAnnotationID: F12, Ctrl+G and the other jumps clear the last edited location; Del hides for a while, Insert restores)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/StructureLocations/StructureGoTo.cs (Go to Structure picks the location nearest the last mouse-down point)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Copy Location ID: {ID}; Delete removes the location's links and does not relink its neighbours)"

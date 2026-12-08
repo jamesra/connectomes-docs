@@ -9,6 +9,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/ResizeCircleCommand.cs
+  - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs at aa5cd8a09
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationCommand.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationPaintCommand.cs
   - Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasureCommand.cs
@@ -83,7 +84,7 @@ with mouse help, held-modifier help and the default keys.
    | You want | Write |
    |---|---|
    | A key with Ctrl, Shift or Alt | `HelpEntry.For(HelpInput.Z, "Undo the last stroke", HelpModifiers.Ctrl)`. Without `anyModifiers: true` the row matches exactly those modifiers. |
-   | Two keys that do the same thing | `new HelpEntry("Change magnification", HelpModifiers.None, [HelpInput.PageUp, HelpInput.PageDown])`; the help draws them as `PgUp / PgDn`. |
+   | Two keys that do the same thing | `new HelpEntry("Continue the trace", HelpModifiers.None, [HelpInput.F3, HelpInput.Enter])`; the help draws them as `F3 / Enter`. |
    | A key that works only some of the time | `KeyBinding.Do(..., when: () => HasPlacementFallback)`. While the condition is false the row is neither handled nor listed. |
    | Your own Escape | Put your Escape row before `.. DefaultKeyTable`, or drop the default one (`SegmentationMaskEditCommand`). |
    | Let the key go on when your handler declines | `new KeyBinding(help, e => { if (e.Control) return false; Accept(); return true; })`. A handler that returns false leaves the key unhandled. |
@@ -142,7 +143,7 @@ with mouse help, held-modifier help and the default keys.
    `Clients/Viking.UI.WPF/Viking.UI.WPF.csproj` first, and build the entries in the script the way step 5 does.
 
    ```{figure} ../_static/figures/viking-help/measure-help-window.png
-   :alt: Viking's help window for the Measure command. Under "Active command: Measure", four rows: Shift keycap, hold to measure a horizontal line; Ctrl keycap, hold to measure a vertical line; mouse icon "click", start measuring from this point; mouse icon "right click", finish measuring. Under "Always active", the default command keys: plus and Shift plus step up one or ten sections, minus and Shift minus step down, the arrow keys move the view, Esc cancels the command, Home rounds the magnification to the nearest power of 2, PgUp and PgDn change magnification.
+   :alt: Viking's help window for the Measure command. Under "Active command: Measure", four rows: Shift keycap, hold to measure a horizontal line; Ctrl keycap, hold to measure a vertical line; mouse icon "click", start measuring from this point; mouse icon "right click", finish measuring. Under "Always active", the default command keys: = and Shift = step up one or ten sections, minus and Shift minus step down, the arrow keys move the view, Esc cancels the command, Home rounds the magnification to the nearest power of 2, PgDn zooms out, PgUp zooms in.
 
    The help window for `MeasureCommand`, drawn from its `MeasureHelp` and `Command.DefaultKeyTable` without starting
    Viking. In Viking, "Always active" also lists the viewer's and the annotation overlay's keys.

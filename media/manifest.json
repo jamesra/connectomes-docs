@@ -3313,13 +3313,13 @@
       "script": "media/scripts/viking_help_window_preview.ps1",
       "inputs": [
         {
-          "path": "Viking-Net4.8:Clients/Viking.UI.WPF (Release build at Net4.8 cbda6697c; entries from MeasureCommand.MeasureHelp and Command.DefaultKeyTable)",
+          "path": "Viking-Net4.8:Clients/Viking.UI.WPF (Release build at Net4.8 1a5191e21, passed to the script as -Bin <Viking release build>; entries from MeasureCommand.MeasureHelp and Command.DefaultKeyTable)",
           "sha256": ""
         }
       ],
-      "output_sha256": "48522cfee6b0e8f4ba2410ba8e67e6796c550eb0cec1fee0e1a273713b47a0a8",
-      "data": "No volume data: Viking's WPF help window rendered offscreen (powershell.exe -NoProfile -STA -File viking_help_window_preview.ps1 window; output preview-window.png, renamed)",
-      "release_tag": "media-2026-12-07p"
+      "output_sha256": "afb013eb30148d14d105cb704035564247b5801bf753ce10c752cc3bd5e2ca35",
+      "data": "No volume data: Viking's WPF help window rendered offscreen (powershell.exe -NoProfile -STA -File viking_help_window_preview.ps1 window <Viking release build>; output preview-window.png, renamed)",
+      "release_tag": "media-2026-12-10d"
     },
     "class-contacts/rc1_GAC_Aii_CBa2_contact_depths.png": {
       "script": "media/scripts/class_contacts.py",

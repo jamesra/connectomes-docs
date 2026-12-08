@@ -1,6 +1,6 @@
-param([string]$Mode = 'window')
+param([string]$Mode = 'window', [string]$Bin = 'D:\src\git\Viking-Net4.8\Clients\Viking.UI.WPF\bin\Release\net48')
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms
-$bin = 'D:\src\git\Viking-Net4.8\Clients\Viking.UI.WPF\bin\Release\net48'
+$bin = $Bin
 Get-ChildItem $bin -Filter *.dll | ForEach-Object { try { [Reflection.Assembly]::LoadFrom($_.FullName) | Out-Null } catch {} }
 
 $HI = [Viking.Common.HelpInput]
@@ -22,7 +22,8 @@ $defaults = @(
     $HE::For($HI::Minus, 'Step down a section', $HM::None, $null).In($AA),
     $HE::For($HI::Plus, 'Step up ten sections', $HM::Shift, $null).In($AA),
     $HE::For($HI::Minus, 'Step down ten sections', $HM::Shift, $null).In($AA),
-    [Viking.Common.HelpEntry]::new('Change magnification', $HM::None, [Viking.Common.HelpInput[]]@($HI::PageUp, $HI::PageDown), $null, $null).In($AA),
+    $HE::For($HI::PageUp, 'Zoom in', $HM::None, $null).In($AA),
+    $HE::For($HI::PageDown, 'Zoom out', $HM::None, $null).In($AA),
     $HE::For($HI::Arrows, 'Move view', $HM::None, $null).In($AA),
     $HE::For($HI::Home, 'Round magnification to nearest power of 2', $HM::None, $null).In($AA)
 )
