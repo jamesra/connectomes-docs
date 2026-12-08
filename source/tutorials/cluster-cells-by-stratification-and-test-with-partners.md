@@ -7,12 +7,13 @@ sources:
   - connectomes-docs:media/scripts/ipl_depth.py, synapse_density.py, cell_skeleton.py (used by stratification.py)
   - connectomes-docs:source/explanation/clustering-cells-into-types-and-circularity.md
   - "scikit-learn 1.9 (KMeans: n_init, random_state, predict)"
-  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); IPL boundary markers; every cell labelled CBb3, CBb4, CBb5 and CBb6: Locations, LocationLinks, child Structures, NetworkLinks(IDs=[...],Hops=0); label counts of CB and CBb; 2026-12-06)"
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); IPL boundary markers; every cell labelled CBb3, CBb4, CBb5 and CBb6: Locations, LocationLinks, child Structures, NetworkLinks(IDs=[...],Hops=0); label counts of CB and CBb; 2026-12-06; tutorial rerun 2026-12-08)"
 ---
 
 # Cluster cells by stratification and test the clusters with their partners
 
-In this tutorial you split a group of RC1 bipolar cells into candidate types by where they stratify, then test the
+In this tutorial you split a group of RC1 {term}`bipolar cells <bipolar cell>` into candidate types by where they
+stratify, then test the
 split with evidence it never saw: the partners of cells held out of the clustering. It takes about half an hour,
 most of it reading. The result is a hypothesis about types, and the last step writes it up as one.
 
@@ -25,9 +26,11 @@ You need Python 3.10 or later and an internet connection. No account and no Viki
 
 ## Choose the cells
 
-RC1's broad bipolar labels (`CB`, `CBb`) are mostly short fragments: on 2026-12-06 the median `CBb` cell had about
-30 µm of cable in the inner plexiform layer (IPL), too little for a stratification profile. So this tutorial makes
-its own broad group: every cell labelled `CBb3`, `CBb4`, `CBb5` or `CBb6`, the ON cone bipolar classes of
+RC1's broad bipolar {term}`labels <label>` (`CB`, `CBb`) are mostly short {term}`fragments <fragment>`: on
+2026-12-06 the median `CBb` cell had about 30 µm of {term}`cable <cable length>` in the
+{term}`inner plexiform layer` (IPL), too little for a {term}`stratification profile`. So this tutorial makes
+its own broad group: every cell labelled `CBb3`, `CBb4`, `CBb5` or `CBb6`, the
+{term}`ON cone bipolar <ON cone bipolar cell>` classes of
 [Measure a cell's stratification profile](../how-to/measure-a-cells-stratification-profile.md), with the labels put
 aside until the end. Because the cells have labels, you can see at the end how the clusters compare with them, and
 why that comparison is not a test.
@@ -66,7 +69,8 @@ why that comparison is not a test.
    ```
 
    Each cell's `Centroid` is the mean IPL depth of its cable, and `P90` the depth above which 90 % of it lies: the
-   bottom of its axon terminal. Depth 0 is the inner nuclear layer border and 1 the ganglion cell layer border.
+   bottom of its {term}`axon terminal`. Depth 0 is the {term}`inner nuclear layer` border and 1 the
+   {term}`ganglion cell layer` border.
 
 ## Define the clusters on half of the cells
 
@@ -108,7 +112,8 @@ why that comparison is not a test.
 
 ## Test the clusters with partners
 
-6. Collect each cell's linked synapses and gap junctions, and sum them by the kind of partner. Coarse groups keep
+6. Collect each cell's linked {term}`synapses <synapse>` and {term}`gap junctions <gap junction>`, and sum them by
+   the kind of partner. Coarse groups keep
    the test from depending on fine partner labels that may themselves have been given from these cells' contacts:
 
    % check: run
@@ -139,8 +144,8 @@ why that comparison is not a test.
    count, so a fully traced cell does not count for more than a partly traced one.
 
 7. Choose the test statistic before you look at the result: the summed difference between the two clusters' mean
-   partner shares, on the **test half only**. Its p-value is the share of random relabellings of the test cells that
-   give a difference at least as large:
+   partner shares, on the **test half only**. Its p-value (a {term}`permutation test`) is the share of random
+   relabellings of the test cells that give a difference at least as large:
 
    % check: run
    ```python
@@ -158,9 +163,9 @@ why that comparison is not a test.
    print(test.groupby("Cluster")[kinds].mean().round(2))
    ```
 
-   On 2026-12-06, with 50 test cells, the difference was about 0.67 and no relabelling of 5000 reached it. The
-   shallower cluster's links went mostly to other bipolar cells and amacrine cells and almost never to AII amacrine
-   cells; the deeper cluster's went to AII cells for about 15 % of its links. The partners differ, and nothing about
+   On 2026-12-08, with 50 test cells, the difference was about 0.67 and no relabelling of 5000 reached it. The
+   shallower cluster's links went mostly to other bipolar cells and {term}`amacrine cells <amacrine cell>` and almost
+   never to {term}`AII amacrine cells <AII amacrine cell>`; the deeper cluster's went to AII cells for about 15 % of its links. The partners differ, and nothing about
    partners was used to make the clusters.
 
 ## Check that the clusters are stable
@@ -183,8 +188,8 @@ why that comparison is not a test.
    ```
 
    A cell with a stability near 0.5 sits between the clusters: its group depends on which cells happened to define
-   them. On 2026-12-06 one cell of 88 was below 0.9. Report such cells as unassigned rather than forcing them into
-   a group.
+   them. On 2026-12-08 two cells of 88 were below 0.9, one of them near 0.5. Report such cells as unassigned rather
+   than forcing them into a group.
 
 ## Only now, compare with the labels
 
@@ -196,7 +201,7 @@ why that comparison is not a test.
    print(pd.crosstab([cells["Half"], cells["Cluster"]], cells["Label"]))
    ```
 
-   On 2026-12-06 the shallower cluster held almost all CBb3 and CBb4 cells and the deeper one almost all CBb5 and
+   On 2026-12-08 the shallower cluster held almost all CBb3 and CBb4 cells and the deeper one almost all CBb5 and
    CBb6 cells. This is **not** a test of the clusters, or of the labels: annotators may have told these classes
    apart partly by where they stratify, so agreement can be the same evidence seen twice. It says only that the
    clusters and the labels are consistent.

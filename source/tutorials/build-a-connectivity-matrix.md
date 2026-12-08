@@ -12,11 +12,13 @@ sources:
 
 # Build a class-by-class connectivity matrix for RC1
 
-In about 30 minutes you will build RC1's connectivity matrix: for every pair of cell classes, how many synapses the
-first makes onto the second, and how many gap junctions they share. Next to it you will put the number that decides
-how far to trust each row and column: what share of each class's contacts are linked to a partner at all.
+In about 30 minutes you will build RC1's connectivity matrix: for every pair of cell classes, how many
+{term}`synapses <synapse>` the first makes onto the second, and how many {term}`gap junctions <gap junction>` they
+share. Next to it you will put the number that decides how far to trust each row and column: what share of each
+class's contacts are linked to a partner at all.
 
-The matrix counts only **linked** contacts. An annotator who marks a synapse on one cell links it to the
+The matrix counts only **linked** contacts, those joined to a partner by a {term}`structure link`. An annotator who
+marks a synapse on one cell links it to the
 postsynaptic site on the partner cell only when the partner has been traced to that spot; until then the synapse has
 no known partner. So an empty cell in the matrix means "no linked contacts", not "no connection".
 
@@ -55,7 +57,7 @@ It reads every structure and every link in RC1 (about half a minute), prints the
 | `rc1_matrix_links.csv` | One row per link counted, with both structures, both cells and both classes. |
 | `rc1_chemical_matrix.png` | The synapse matrix with its coverage, as below. |
 
-`--min-cells 15` gives a label its own row and column when at least 15 cells carry it. Rarer labels go into
+`--min-cells 15` gives a {term}`label` its own row and column when at least 15 cells carry it. Rarer labels go into
 `(other labels)`; cells with no label, the text `NULL`, or a doubtful label with a `?` (`GC?`) into `(no label)`
 ([Which labels to trust](../explanation/which-labels-to-trust.md) explains these;
 [Record a cell's class](../how-to/record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md)
@@ -78,8 +80,8 @@ apart, the same way as [Map a gap-junction coupling network](../how-to/map-a-gap
 RC1 they sit mostly on the ON cone bipolar classes (`CBb…`), where keyholes form.
 
 Look for the classes whose outputs are mostly unlinked. Their rows in the matrix describe the partners someone chose
-to trace, not all their partners. In RC1 look at the cone bipolar classes (`CBa…`, `CBb…`): they have many
-ribbon synapses, and for most of them fewer than half are linked. Compare the `Gap junctions Linked %` column with the
+to trace, not all their partners. In RC1 look at the {term}`cone bipolar <cone bipolar cell>` classes (`CBa…`,
+`CBb…`): they have many {term}`ribbon synapses <ribbon synapse>`, and for most of them fewer than half are linked. Compare the `Gap junctions Linked %` column with the
 two synapse columns: for most classes it is higher.
 
 ## 4. Read the matrix
@@ -92,8 +94,10 @@ RC1's synapse matrix with the linked share of each class's outputs (right) and i
 `connectivity_matrix.py --figure` (RC1 OData, 2026-12-06).
 ```
 
-Start with a pathway you know. Rod bipolar cells (`RodBC`) drive AII amacrine cells (`GAC Aii`) through ribbon
-synapses, and AII cells in turn make conventional synapses onto OFF cone bipolar cells (`CBa` and its subclasses).
+Start with a pathway you know. {term}`Rod bipolar cells <rod bipolar cell>` (`RodBC`) drive
+{term}`AII amacrine cells <AII amacrine cell>` (`GAC Aii`) through ribbon synapses, and AII cells in turn make
+{term}`conventional synapses <conventional synapse>` onto {term}`OFF cone bipolar cells <OFF cone bipolar cell>`
+(`CBa` and its subclasses).
 Find the `RodBC` row and the `GAC Aii` column, then the `GAC Aii` row. Then look at the last two columns:
 `(no label)` and `(other labels)` hold many links for most classes. Each of those is a traced partner whose class
 nobody has decided; the narrow-class columns are a lower bound.
@@ -140,7 +144,7 @@ and a junction within a class twice on the diagonal. Print the AII row:
 print(gap.loc["GAC Aii"][gap.loc["GAC Aii"] > 0])
 ```
 
-AII cells are coupled to each other and to ON cone bipolar cells (the `CBb` classes); the OFF classes (`CBa`) should
+AII cells are coupled to each other and to {term}`ON cone bipolar cells <ON cone bipolar cell>` (the `CBb` classes); the OFF classes (`CBa`) should
 not appear in this row.
 
 ## What the script does
@@ -169,3 +173,9 @@ not appear in this row.
 
 Report the date you queried and the `--min-cells` you used, so the numbers can be reproduced
 ([Cite the data and tools](../reference/cite-the-data-and-tools.md)).
+
+## Next
+
+- Put an uncertainty on one square:
+  [Put a confidence interval on one connectivity-matrix square](../how-to/put-a-confidence-interval-on-one-connectivity-matrix-square.md).
+- Look inside one class before you trust its row: [Compare the cells of one class](compare-cells-of-one-class.md).

@@ -12,7 +12,8 @@ sources:
 # Compare the cells of one class
 
 In about 20 minutes you will put every CBb6 {term}`ON cone bipolar cell` in RC1 side by side: how far each was traced, and
-how many ribbon synapses, conventional synapses, postsynaptic sites and gap junctions each has. Then you will see
+how many {term}`ribbon synapses <ribbon synapse>`, {term}`conventional synapses <conventional synapse>`, postsynaptic
+sites and {term}`gap junctions <gap junction>` each has. Then you will see
 which differences the tracing can support and which it can't.
 
 The queries are the ones in [Query annotations with OData](../how-to/query-annotations-with-odata.md), run for a whole
@@ -67,10 +68,10 @@ print(len(ids), "cells labelled", label)
 print(cells)
 ```
 
-Each row is one cell. `Done` lists the tags an annotator set to `DONE` on the cell, such as a reviewer's initials; these are lab
+Each row is one cell. `Done` lists the {term}`tags <tag>` an annotator set to `DONE` on the cell, such as a reviewer's initials; these are lab
 notes on who reviewed the cell, not a check the database makes. An empty `Done` means nobody marked the cell.
 
-The label is the class an annotator assigned. It can change: the notes of many CBb6 cells start with an older
+The {term}`label` is the class an annotator assigned. It can change: the notes of many CBb6 cells start with an older
 label, for example cell 180's
 [`Structures(180)?$select=ID,Label,Notes`](https://websvc.codepharm.net/RC1/OData/Structures(180)?$select=ID,Label,Notes). Open a cell in Viking before you build an argument on its class.
 
@@ -86,8 +87,8 @@ print(extent)
 |---|---|
 | `MinZ`, `MaxZ` | First and last section with an annotation of the cell. |
 | `Locations` | How many shapes the annotators drew for the cell: a rough measure of tracing effort. |
-| `Terminal` | Locations marked as the true end of a process. |
-| `OffEdge` | Locations marked where the process leaves the imaged volume. |
+| `Terminal` | Locations marked as the true end of a process ({term}`terminal`). |
+| `OffEdge` | Locations marked where the process leaves the imaged volume ({term}`Off Edge`). |
 
 Now compare the section range with the volume's:
 
@@ -118,7 +119,7 @@ contacts = contact_counts(ids)
 print(contacts)
 ```
 
-Each count is the number of child structures of that type on the cell. For a bipolar cell:
+Each count is the number of {term}`child structures <child structure>` of that type on the cell. For a bipolar cell:
 
 | Column | What it is on this cell |
 |---|---|
@@ -195,7 +196,8 @@ written as `_` (here `rc1_GAC_Aii_compare.csv`):
 python compare_cell_class.py --label "GAC Aii" --out .
 ```
 
-AII amacrine cells (`GAC Aii` in RC1) show the problem plainly: many are fragments spanning a few sections, with a
+{term}`AII amacrine cells <AII amacrine cell>` (`GAC Aii` in RC1) show the problem plainly: many are
+{term}`fragments <fragment>` spanning a few sections, with a
 handful of contacts. Filter on `Locations` or on the section range before you compare them. The list of labels and
 how many cells carry each is under "Find cells" in
 [Query annotations with OData](../how-to/query-annotations-with-odata.md).

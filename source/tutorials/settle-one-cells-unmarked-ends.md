@@ -18,13 +18,14 @@ sources:
 # Settle one cell's unmarked ends: cell 260 in RC1
 
 In this lesson you take one traced cell, find every branch end that has no end mark, gather the evidence for each from
-the tissue, and decide: trace on, mark **Terminal**, mark **Off Edge**, or flag it for someone else.
+the tissue, and decide: trace on, mark **Terminal**, mark **Off Edge** (the two {term}`end marks <end mark>`), or
+flag it for someone else.
 
-The cell is 260 in RC1, labelled CBa (a {term}`bipolar cell` of class a): a {term}`soma` (cell body) at the top of the volume and an axon that
-branches near section 86. On 2026-12-07 it had four ends with no mark, each of a different kind. You do the deciding
+The cell is 260 in RC1, labelled CBa (an {term}`OFF cone bipolar cell`): a {term}`soma` (cell body) at the top of
+the volume and an axon that branches near {term}`section` 86. On 2026-12-07 it had four ends with no mark, each of a different kind. You do the deciding
 and the marking in Viking; nothing in this lesson writes to the volume for you.
 
-Why it matters: an {term}`end mark` tells every analysis whether the cell stops there. An unmarked end reads as "not
+Why it matters: an end mark tells every analysis whether the cell stops there. An unmarked end reads as "not
 finished": the cell's length, branching and synapse counts may be short, and reviewers can't tell a real end from
 a forgotten one ([Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md)). A wrong mark is worse: a cell
 marked **Off Edge** inside the tissue is counted as cut by the volume.
@@ -45,10 +46,11 @@ already, step 2 prints `open ends: 0`; use one of your own cells instead and fol
 
 ## 1. See the open ends in Viking
 
-1. Press **F12**, type `6835` and press **Enter**. Viking goes to a location of cell 260's soma on section 1.
+1. Press **F12**, type `6835` and press **Enter**. Viking goes to a {term}`location` of cell 260's soma on section 1.
 2. Right double-click the soma and point at **Unmarked process terminals**. The submenu lists the cell's ends that
    have no **Terminal** or **Off Edge** mark, by section.
-3. Click each entry in turn and look: the location's number is drawn in **orange** while the end is open.
+3. Click each entry in turn and look: while the end is open, the cell's number on that location is drawn in
+   **orange** and followed by ` ?`.
 
 The same list, and how it differs from the **IsUnverifiedTerminal** column of the **Locations** tab, is in
 {ref}`Find the unfinished branches of a cell <find-unfinished-branches>`.
