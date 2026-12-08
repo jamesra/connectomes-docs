@@ -20,7 +20,7 @@ sources:
 In this lesson you take one traced cell, find every branch end that has no end mark, gather the evidence for each from
 the tissue, and decide: trace on, mark **Terminal**, mark **Off Edge**, or flag it for someone else.
 
-The cell is 260 in RC1, labelled CBa (a bipolar cell of class a): a soma at the top of the volume and an axon that
+The cell is 260 in RC1, labelled CBa (a {term}`bipolar cell` of class a): a {term}`soma` (cell body) at the top of the volume and an axon that
 branches near section 86. On 2026-12-07 it had four ends with no mark, each of a different kind. You do the deciding
 and the marking in Viking; nothing in this lesson writes to the volume for you.
 
@@ -195,7 +195,7 @@ can leave the volume sideways, so **Off Edge** is possible; it is right only if 
    | --- | --- |
    | The branch runs into the black area beyond the tiles, and doesn't come back on the sections after | Go back (**F12**, `130970`), right double-click the location, **Off Edge**. |
    | The branch tapers and stops in the tissue, and nothing of it is on the next sections | **Terminal**: mouse on the location, **Shift+X**. Confetti confirms it. |
-   | The branch goes on in good tissue | Trace on. Draw an outline round it on the next section with a pen loop that crosses the end's arrow circle, and click **Linked location** ([Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md)). Continue to its real end and mark that. |
+   | The branch goes on in good tissue | Trace on. Draw an outline round it on the next section with a pen loop that crosses the end's {term}`arrow circle`, and click **Linked location** ([Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md)). Continue to its real end and mark that. |
    | A fold, a tear or missing tiles hide it, and no section further on lets you pick it up | **Untraceable**: mouse on the location, **Shift+U**, and a note naming the location and the damage. |
    | You can't tell which profile on the next section it is | Leave the end open, tag the location **Questionable** (**Shift+Q**) and say in the cell's notes what you saw ([Unknown, Questionable or a note](../how-to/use-unknown-structure-the-questionable-tag-or-a-note.md)). |
 

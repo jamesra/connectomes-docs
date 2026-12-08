@@ -155,7 +155,7 @@ cell body.
 
 ## 7. Follow cell 180 to a synapse
 
-Cell 180's cell body starts on section 1. Its axon runs on through the sections into the inner plexiform layer,
+Cell 180's cell body starts on section 1. Its axon runs on through the sections into the {term}`inner plexiform layer`,
 where it makes synapses.
 
 1. Press **F11**, type `847` and click **OK**. Structure 847 is a ribbon synapse on cell 180.

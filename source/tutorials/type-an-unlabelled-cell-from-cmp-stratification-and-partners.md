@@ -23,7 +23,7 @@ takes about half an hour, eight minutes of it waiting for downloads. The result 
 type.
 
 [Match an unlabelled cell to a class](../how-to/match-an-unlabelled-cell-to-a-class.md) lines one cell up against
-candidate classes on stratification, field and partners, and leaves the decision to you. Here you add the molecular
+candidate classes on {term}`stratification`, field and partners, and leaves the decision to you. Here you add the molecular
 signature, combine the three into one score per class, and measure how often that score picks the right class
 before you trust it on a cell whose type nobody knows.
 
@@ -86,7 +86,7 @@ separates differently:
 Each kind of evidence becomes one table with a row per cell. The three functions below also work for cells outside
 the candidate classes; step 9 uses that.
 
-4. **Molecular signature.** For each cell with its soma on a CMP section, the GABA and glycine percentile of the soma
+4. **Molecular signature.** For each cell with its {term}`soma` on a {term}`CMP` section, the GABA and glycine percentile of the soma
    core, as in [Export molecular (CMP) channel intensities per cell](../how-to/export-cmp-channel-intensities-per-cell.md):
 
    % check: run

@@ -18,7 +18,7 @@ most of it reading. The result is a hypothesis about types, and the last step wr
 
 [Clustering cells into types, and why it can be circular](../explanation/clustering-cells-into-types-and-circularity.md)
 explains why a difference used to draw groups is not evidence that the groups are real. Here you follow its advice
-on real data: one kind of evidence (stratification) defines the groups, another (partners) tests them, on cells
+on real data: one kind of evidence ({term}`stratification`) defines the groups, another (partners) tests them, on cells
 that took no part in defining them, and the stability of each cell's group is measured.
 
 You need Python 3.10 or later and an internet connection. No account and no Viking.

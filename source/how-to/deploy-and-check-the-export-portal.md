@@ -166,7 +166,7 @@ also works. The backup goes to `\\<iis-host>\c$\Services`, on the IIS host.
    [Check the IIS host's health](check-the-iis-host.md), step 2.
 4. Download a small export (RC1, Network, cell 180, one hop) and open the file.
 
-A green volume means its OData answers. It doesn't prove that its Export service works: DataExport answers its help
+A volume listed without `— did not respond` after its name means its OData answers. It doesn't prove that its Export service works: DataExport answers its help
 page with HTTP 200 even when every export fails. Step 4 is the real test.
 
 ## 7. Roll back (changes the IIS host's files; untested)

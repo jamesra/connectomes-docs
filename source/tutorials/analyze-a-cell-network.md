@@ -16,7 +16,7 @@ list the cells it connects to by cell class and by link type, count its synapses
 partners as a small graph.
 
 This continues [Your first Viking session](first-viking-session.md), where you found cell 180, a CBb6 ON cone bipolar
-cell, and followed it to one ribbon synapse and one gap junction. Here you look at all of them at once.
+cell, and followed it to one {term}`ribbon synapse` and one {term}`gap junction`. Here you look at all of them at once.
 
 You need Python 3.10 or later and an internet connection. You don't need Viking or an account: RC1's export and OData
 services are public and read-only.

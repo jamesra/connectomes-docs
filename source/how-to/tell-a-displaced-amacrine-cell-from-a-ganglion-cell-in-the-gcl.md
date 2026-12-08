@@ -46,6 +46,8 @@ separate light-microscope sections registered to the TEM sections, so it only ex
 
 ```{mermaid}
 flowchart TB
+  accTitle: Ganglion cell or displaced amacrine cell
+  accDescr: For a soma in the GCL, first ask whether a process runs into the NFL. Yes means a ganglion cell. No, with the NFL in view, means a displaced amacrine cell. If you can't see, ask whether its processes make output synapses: yes means a displaced amacrine cell. If not yet, ask whether it has a GABA or glycine signal: a strong signal means likely amacrine, note it; no signal or no CMP means undecided, note it and trace on.
   A[Soma in the GCL] --> B{Process into<br/>the NFL?}
   B -- yes --> GC[Ganglion cell]
   B -- "can't see" --> C{Output synapse<br/>on its processes?}

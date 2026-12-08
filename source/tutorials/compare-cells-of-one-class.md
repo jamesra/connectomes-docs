@@ -11,7 +11,7 @@ sources:
 
 # Compare the cells of one class
 
-In about 20 minutes you will put every CBb6 ON cone bipolar cell in RC1 side by side: how far each was traced, and
+In about 20 minutes you will put every CBb6 {term}`ON cone bipolar cell` in RC1 side by side: how far each was traced, and
 how many ribbon synapses, conventional synapses, postsynaptic sites and gap junctions each has. Then you will see
 which differences the tracing can support and which it can't.
 
