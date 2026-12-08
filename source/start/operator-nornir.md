@@ -111,7 +111,7 @@ is on [Run the servers](operator-servers.md).
   registered column across the series, what each fault looks like, and which page fixes it.
 - [Find bad section pairs](../how-to/find-bad-section-pairs.md): scores, overlays and the volume report.
 - [Score every pair with ScoreStosGroupQuality](../how-to/score-every-pair-with-scorestosgroupquality.md): rank the pairs
-  of a group by ZNCC, and read the scores.
+  of a group by {term}`ZNCC`, and read the scores.
 - [Read the stos warp-metric heat maps](../how-to/read-the-stos-warp-metric-heat-maps.md): see where a pair bends
   the tissue.
 - [Read a Nornir build log](../how-to/read-a-nornir-build-log.md): where the log files are, what the lines mean,

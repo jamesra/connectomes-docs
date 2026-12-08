@@ -83,7 +83,7 @@ not need to program.
 - [Check generic labels in a connectivity matrix](../how-to/check-generic-labels-in-a-connectivity-matrix.md):
   the matrix with broad labels (AC, yAC, GAC, BC, CB, GC) as rows and as no label; which shares move.
 - [Put a confidence interval on one connectivity-matrix square](../how-to/put-a-confidence-interval-on-one-connectivity-matrix-square.md):
-  resample cells, not synapses; mean against pooled share.
+  resample cells, not synapses; mean against {term}`pooled share`.
 - [Find reciprocal and serial motifs](../how-to/find-reciprocal-and-serial-motifs.md): loops such as rod bipolar →
   AI amacrine → rod bipolar, and how far apart their synapses are.
 - [Find reciprocal synapses at a ribbon](../how-to/find-reciprocal-synapses-at-a-ribbon.md): partners that synapse back
@@ -135,7 +135,7 @@ not need to program.
 - [Measure morphometrics across a class](../how-to/measure-morphometrics-across-a-class.md): cable, branch points,
   Sholl and field size per cell, with root and spur checks.
 - [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md): overlap and
-  coverage factor for one class.
+  {term}`coverage factor` for one class.
 - [Measure a class's mosaic](../how-to/measure-a-class-mosaic-regularity-and-density.md): soma density, regularity
   index and density recovery profile, corrected for the volume edge.
 - [Check truncation at the top and bottom of the volume](../how-to/check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md):
@@ -151,7 +151,7 @@ not need to program.
 
 - [Compare the cells of one class](../tutorials/compare-cells-of-one-class.md): synapse counts, and how far each
   cell was traced.
-- [Compare two cell classes statistically](../how-to/compare-two-cell-classes-statistically.md): permutation tests
+- [Compare two cell classes statistically](../how-to/compare-two-cell-classes-statistically.md): {term}`permutation tests <permutation test>`
   and effect sizes with cells as samples.
 - [Put annotator variance into class comparisons](../how-to/put-annotator-variance-into-class-comparisons.md): a mixed
   model with cell and annotator as random effects, and what it does to the confidence interval.

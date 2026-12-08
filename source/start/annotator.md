@@ -77,7 +77,7 @@ For people who trace cells, synapses and gap junctions in Viking.
 - [Trace a wide-field process across many sections efficiently](../how-to/trace-a-wide-field-process-across-many-sections-efficiently.md):
   look ahead without editing, one section at a time, jumps and what they clear, waypoints and a note others can follow.
 - [Trace a process through a bundle of same-size neighbours](../how-to/trace-a-process-through-a-bundle-of-same-size-neighbours.md):
-  keep your place among identical processes in IPL fascicles and the NFL, and what to do when you lose it.
+  keep your place among identical processes in IPL {term}`fascicles <fascicle>` and the {term}`NFL`, and what to do when you lose it.
 - [Recognise and trace a bipolar cell to its axon terminal](../how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md):
   dendrites, soma, axon and terminal stratum, its ribbons and the synapses it receives back.
 - [Tell a crossing or touching process from a branch](../how-to/tell-a-crossing-or-touching-process-from-a-branch.md):

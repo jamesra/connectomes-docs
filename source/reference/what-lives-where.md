@@ -26,24 +26,24 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Topic | Site | Path |
 |---|---|---|
 | Viking overview | Viking | `index.rst` (its install section is superseded by [Install Viking](../how-to/install-viking.md)) |
-| Viking server architecture | umbrella (pulled from Viking dev) | `Documentation/source/server/architecture.rst`, [page](viking/server/server/architecture.rst) |
+| Viking server architecture | umbrella (pulled from Viking dev) | `Documentation/source/server/architecture.rst`, [Architecture](viking/server/server/architecture.rst) |
 | Viking client architecture | umbrella | [Viking: how annotators trace circuits](../explanation/viking.md) (Viking-Net4.8 has no client architecture page) |
 
 ## Tutorials and how-to
 
 | Topic | Site | Path |
 |---|---|---|
-| Viking usage | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/useage.rst`, [page](viking/client/useage.rst) |
-| Viking installation errors | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/installationerror.rst`, [page](viking/client/installationerror.rst) |
+| Viking usage | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/useage.rst`, [Usage](viking/client/useage.rst) |
+| Viking installation errors | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/installationerror.rst`, [Known Installation Issues](viking/client/installationerror.rst) |
 | Viking movies | umbrella | Scripted clips on the pages they explain; the overview movie is on the [home page](../index.md) |
 
 ## Export
 
 | Topic | Site | Path |
 |---|---|---|
-| Export through OData | umbrella (pulled from Viking dev) | `Documentation/source/export/odata.rst`, [page](viking/server/export/odata.rst) |
-| Export files | umbrella (pulled from Viking dev) | `Documentation/source/export/files.rst`, [page](viking/server/export/files.rst) |
-| VikingView | umbrella (pulled from Viking dev) | `Documentation/source/export/vikingview.rst`, [page](viking/server/export/vikingview.rst) |
+| Export through OData | umbrella (pulled from Viking dev) | `Documentation/source/export/odata.rst`, [OData Web Service](viking/server/export/odata.rst) |
+| Export files | umbrella (pulled from Viking dev) | `Documentation/source/export/files.rst`, [Network Visualization](viking/server/export/files.rst) |
+| VikingView | umbrella (pulled from Viking dev) | `Documentation/source/export/vikingview.rst`, [Viking View](viking/server/export/vikingview.rst) |
 
 ## Deployment and operations
 
@@ -52,8 +52,8 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Nornir host requirements | Nornir | `host_requirements.rst` |
 | Nornir deployment settings and debugging | Nornir | `deployment/configuration_reference.rst`, `deployment/debugging.rst` |
 | Nornir performance | Nornir | `performance/` |
-| Viking server deployment (proxy, TLS, Identity, SQL, segmentation, IIS) | umbrella (pulled from Viking dev) | `Documentation/source/deployment/`, [page](viking/server/deployment/toctree.rst) |
-| Viking server operation | umbrella (pulled from Viking dev) | `Documentation/source/server/`, [page](viking/server/server/toctree.rst) |
+| Viking server deployment (proxy, TLS, Identity, SQL, segmentation, IIS) | umbrella (pulled from Viking dev) | `Documentation/source/deployment/`, [Deployment Documentation](viking/server/deployment/toctree.rst) |
+| Viking server operation | umbrella (pulled from Viking dev) | `Documentation/source/server/`, [Developer Documentation](viking/server/server/toctree.rst) |
 | connectomes-deploy guides (proxy on the public VLAN, segmentation host) | connectomes-deploy | `docs/` |
 
 ## Reference (stays in the repo with the code)
@@ -72,12 +72,12 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Nornir publication notes (citations, formulas, method decisions) | Nornir | `publication_notes.md` |
 | Viking credits (programmers and contributors) | Viking | `about.rst` (dev and Net4.8) |
 | Viking methods (paper drafts, factsheets) | Viking | `methods/` (dev only) |
-| Viking developer docs (gRPC, mesh) | umbrella (pulled from Viking dev) | `Documentation/source/developerdocs/`, [page](viking/server/developerdocs/toctree.rst) |
-| Viking client version history (1.1.x) | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/versionhistory.rst`, [page](viking/client/versionhistory.rst) |
-| Viking client change log | umbrella (pulled from Viking-Net4.8) | `VikingChangelog.md`, [page](viking/client/changelog.md) |
-| Viking keyboard shortcuts | umbrella (generated from Viking-Net4.8 code) | `Clients/**` `KeyBinding` tables and `Clients/Viking/WebAnnotation/UserSettings.xml`, [page](viking/client/shortcuts.md) |
-| VikingVolume XML | umbrella (pulled from Viking dev) | `Documentation/source/server/viking_volume_xml.rst`, [page](viking/server/server/viking_volume_xml.rst) |
-| Viking decision records (dev) | umbrella (pulled from Viking dev) | `Documentation/source/decisions/`, [page](viking/server/decisions/index.md) |
+| Viking developer docs (gRPC, mesh) | umbrella (pulled from Viking dev) | `Documentation/source/developerdocs/`, [Developer Documentation](viking/server/developerdocs/toctree.rst) |
+| Viking client version history (1.1.x) | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/versionhistory.rst`, [Version Information](viking/client/versionhistory.rst) |
+| Viking client change log | umbrella (pulled from Viking-Net4.8) | `VikingChangelog.md`, [Viking changelog](viking/client/changelog.md) |
+| Viking keyboard shortcuts | umbrella (generated from Viking-Net4.8 code) | `Clients/**` `KeyBinding` tables and `Clients/Viking/WebAnnotation/UserSettings.xml`, [Keyboard shortcuts](viking/client/shortcuts.md) |
+| VikingVolume XML | umbrella (pulled from Viking dev) | `Documentation/source/server/viking_volume_xml.rst`, [The VikingXML format](viking/server/server/viking_volume_xml.rst) |
+| Viking decision records (dev) | umbrella (pulled from Viking dev) | `Documentation/source/decisions/`, [Decision records](viking/server/decisions/index.md) |
 | Decision records | each repo | `decisions/` (see rules above) |
 
 ## Moved to this site
