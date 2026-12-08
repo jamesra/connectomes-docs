@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import re
 from pathlib import Path
+from typing import NamedTuple
 
 import pandas as pd
 
@@ -74,25 +75,37 @@ def pathway_share(pre: str, post: str, min_sections: int = MIN_SECTIONS, fetch=g
 
 
 # [compare]
-def both_rules(cells: pd.DataFrame, min_linked: float, min_sections: int) -> pd.DataFrame:
-    """``convergence.estimates`` under the all-input linking rule and under the pathway-only one."""
-    pathway_only = cells.drop(columns="Linked %").rename(columns={"Pre linked %": "Linked %"}).fillna({"Linked %": 0})
-    return pd.concat({"All inputs": estimates(cells, "Convergence", min_linked, min_sections),
-                      "Pathway inputs only": estimates(pathway_only, "Convergence", min_linked, min_sections)})
+class Names(NamedTuple):
+    """The columns ``both_rules`` and ``cuts`` read, and the word their rows and columns name the sites by."""
+
+    measure: str  # the per-cell count, e.g. Convergence
+    share: str  # the pathway-only linked share, e.g. Pre linked %
+    side: str  # inputs or outputs
 
 
-def cuts(cells: pd.DataFrame, min_sections: int, linking=LINKING_CUTS) -> pd.DataFrame:
+CONVERGENCE = Names("Convergence", "Pre linked %", "inputs")
+
+
+def both_rules(cells: pd.DataFrame, min_linked: float, min_sections: int, names: Names = CONVERGENCE) -> pd.DataFrame:
+    """``convergence.estimates`` of ``names.measure`` under the all-site linking rule and the pathway-only one."""
+    pathway_only = cells.drop(columns="Linked %").rename(columns={names.share: "Linked %"}).fillna({"Linked %": 0})
+    return pd.concat({f"All {names.side}": estimates(cells, names.measure, min_linked, min_sections),
+                      f"Pathway {names.side} only": estimates(pathway_only, names.measure, min_linked, min_sections)})
+
+
+def cuts(cells: pd.DataFrame, min_sections: int, linking=LINKING_CUTS, names: Names = CONVERGENCE) -> pd.DataFrame:
     """For each linking cut: cells each rule keeps (whole cells, nothing off the edge), and the cells only one keeps."""
     whole = cells[(cells["Sections"] >= min_sections) & (cells["OffEdge"] == 0)]
+    every, only = f"all {names.side}", f"pathway {names.side} only"
     rows = []
     for cut in linking:
         by_all = set(whole.index[whole["Linked %"] >= cut])
-        by_pre = set(whole.index[whole["Pre linked %"].fillna(0) >= cut])
-        rows.append({"Cut %": cut, "Kept, all inputs": len(by_all), "Kept, pathway inputs only": len(by_pre),
-                     "Median, all inputs": whole.loc[sorted(by_all), "Convergence"].median(),
-                     "Median, pathway inputs only": whole.loc[sorted(by_pre), "Convergence"].median(),
-                     "Only all inputs keeps": " ".join(map(str, sorted(by_all - by_pre))),
-                     "Only pathway inputs keeps": " ".join(map(str, sorted(by_pre - by_all)))})
+        by_pathway = set(whole.index[whole[names.share].fillna(0) >= cut])
+        rows.append({"Cut %": cut, f"Kept, {every}": len(by_all), f"Kept, {only}": len(by_pathway),
+                     f"Median, {every}": whole.loc[sorted(by_all), names.measure].median(),
+                     f"Median, {only}": whole.loc[sorted(by_pathway), names.measure].median(),
+                     f"Only {every} keeps": " ".join(map(str, sorted(by_all - by_pathway))),
+                     f"Only pathway {names.side} keeps": " ".join(map(str, sorted(by_pathway - by_all)))})
     return pd.DataFrame(rows).set_index("Cut %")
 # [/compare]
 

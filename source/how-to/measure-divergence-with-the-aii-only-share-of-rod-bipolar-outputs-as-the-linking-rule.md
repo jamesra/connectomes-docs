@@ -162,8 +162,9 @@ So:
 
 ## Read it with care
 
-- **Generic labels count as other classes.** A ribbon linked to a cell labelled only `AC` or `yAC` is left out, but
-  such a cell could be an AII cell ([Which labels to trust](../explanation/which-labels-to-trust.md)).
+- **Generic labels count as other classes.** A ribbon linked to a cell labelled only `AC` or `GAC` is left out, but
+  such a cell could be an AII cell ([Which labels to trust](../explanation/which-labels-to-trust.md)). How much this
+  moves the result: [Check how generic labels (AC, GAC, BC) move a pathway share](check-how-generic-labels-move-a-pathway-share.md).
 - **One partner per ribbon is common.** Of the rod bipolar ribbons linked to an AII cell, most have one linked
   partner, so a single partner of another class does not prove that an AII half is missing. The third share in step 4
   is the worst case.

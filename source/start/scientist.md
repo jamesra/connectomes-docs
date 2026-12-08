@@ -80,6 +80,8 @@ not need to program.
   class connects to.
 - [Build a class-by-class connectivity matrix](../tutorials/build-a-connectivity-matrix.md): RC1's wiring, with how
   much of it is linked.
+- [Check generic labels in a connectivity matrix](../how-to/check-generic-labels-in-a-connectivity-matrix.md):
+  the matrix with broad labels (AC, yAC, GAC, BC, CB, GC) as rows and as no label; which shares move.
 - [Put a confidence interval on one connectivity-matrix square](../how-to/put-a-confidence-interval-on-one-connectivity-matrix-square.md):
   resample cells, not synapses; mean against pooled share.
 - [Find reciprocal and serial motifs](../how-to/find-reciprocal-and-serial-motifs.md): loops such as rod bipolar →
@@ -188,6 +190,8 @@ not need to program.
 - [Check whether unlabelled partners are fragments](../how-to/check-whether-unlabelled-partners-are-fragments.md):
   partner size (shapes, sections, cable) of unlabelled against labelled partners, and what fragments do to partner
   counts, convergence and composition.
+- [List the generic-labelled partners to check in Viking for cells near a cut](../how-to/list-the-generic-labelled-partners-to-check-in-viking-for-cells-near-a-cut.md):
+  the broad-labelled partners whose class decides whether a cell passes an inclusion cut, with a location to open with F12.
 - [Compare ON and OFF bipolar classes on the reciprocal share](../how-to/compare-on-and-off-bipolar-classes-on-the-reciprocal-share.md):
   cells as samples, the 1 µm rule, and why RC1 has too few linked OFF cells for a firm answer.
 - [Plot reciprocal share against linking for every bipolar cell](../how-to/plot-reciprocal-share-against-linking-for-every-bipolar-cell.md):
@@ -224,6 +228,8 @@ not need to program.
   rate of synapses linked to the same cell, and the cells and fragments to audit before a partner analysis.
 - [Summarise a share when most cells have none](../how-to/summarise-a-share-when-most-cells-have-none.md): share of
   cells with any, median among those, or a bootstrap mean, instead of a median of 0.
+- [Check how generic labels (AC, GAC, BC) move a pathway share](../how-to/check-how-generic-labels-move-a-pathway-share.md):
+  the shares with broad-labelled partners counted as other classes and as unlabelled; only the broad labels that could hide the class (an AII cell behind AC or GAC, not the GABAergic yAC).
 - [Which partner classes share a ribbon (dyad composition)](../how-to/which-partner-classes-share-a-ribbon-dyad-composition-per-bipolar-class.md):
   amacrine + ganglion against amacrine + amacrine per cell and class, and how unlabelled partners limit it.
 - [Test whether a class tiles the retina](../how-to/test-whether-a-class-tiles-the-retina.md): nearest-neighbour and

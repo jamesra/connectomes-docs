@@ -43,7 +43,7 @@ from connectivity_matrix import NO_LABEL, matrix_links
 from convergence import MIN_LINKED, MIN_SECTIONS, pathway
 from motifs import matches
 from odata_snapshot import Snapshot
-from pathway_linked_share import both_rules, cuts
+from pathway_linked_share import Names, both_rules, cuts
 from terminal_completeness import MIN_RIBBONS
 
 
@@ -83,14 +83,13 @@ def divergence_share(pre: str, post: str, min_sections: int = MIN_SECTIONS, fetc
 
 
 # [compare]
+DIVERGENCE = Names("Divergence", "Post linked %", "outputs")
+
+
 def compare(cells: pd.DataFrame, min_linked: float, min_sections: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     """``both_rules`` and ``cuts`` from ``pathway_linked_share.py``, on divergence and the outputs' shares."""
-    as_convergence = cells.rename(columns={"Divergence": "Convergence", "Post linked %": "Pre linked %"})
-    rules = both_rules(as_convergence, min_linked, min_sections).rename(
-        index={"All inputs": "All outputs", "Pathway inputs only": "Pathway outputs only"}, level=0)
-    table = cuts(as_convergence, min_sections)
-    table.columns = [c.replace("inputs", "outputs") for c in table.columns]
-    return rules, table
+    return (both_rules(cells, min_linked, min_sections, DIVERGENCE),
+            cuts(cells, min_sections, names=DIVERGENCE))
 # [/compare]
 
 
