@@ -37,7 +37,8 @@ RC1 is a block of rabbit retina cut into 70 nm sections and imaged by electron m
 ## 1. Log in without an account
 
 1. Start Viking from the Start menu. The **Viking Login** window opens.
-2. Click **Anonymous**.
+2. Click **Anonymous**. If you have an account, sign in as described in
+   [Connect to a volume and log in](../how-to/connect-to-a-volume.md) instead.
 
 You should see the window switch to the **Select Volume** page. An anonymous session can view volumes but not
 annotate, so nothing you do in this tutorial changes the data.
@@ -116,7 +117,7 @@ Stop on any section below 20.
 1. Click once on the image. Viking will go to the part of the cell nearest this click.
 2. Press **F11** (or choose **Annotation → Goto Structure**). The **Enter Structure ID** box opens at the top right
    of the view.
-3. Type `180` and click **OK**.
+3. Type `180` and press Enter (**Go**). The view jumps and the box stays open.
 
 You should see the view jump to cell 180's cell body and zoom in on it (9.5 s):
 
@@ -159,7 +160,7 @@ cell body.
 Cell 180's cell body starts on section 1. Its axon runs on through the sections into the {term}`inner plexiform layer`,
 where it makes synapses.
 
-1. Press **F11**, type `847` and click **OK**. Structure 847 is a ribbon synapse on cell 180.
+1. Press **F11**, type `847` and press Enter (**Go**). Structure 847 is a ribbon synapse on cell 180.
 2. Viking opens section 185 and zooms in very close. Roll the mouse wheel towards you until you can read the labels
    "C 180" and "CBb6" again.
 
@@ -193,7 +194,7 @@ drives cells 94622 and 5303. That chain of links, for every cell, is the circuit
 
 ## 8. Find a gap junction
 
-1. Press **F11**, type `11942` and click **OK**. Structure 11942 is a gap junction on cell 180.
+1. Press **F11**, type `11942` and press Enter (**Go**). Structure 11942 is a gap junction on cell 180.
 2. Viking opens one of sections 255 to 259 and zooms in. Labels on small structures such as gap junctions show only
    close up: if you can't read them, roll the mouse wheel away from you to zoom in.
 

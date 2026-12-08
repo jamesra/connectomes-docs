@@ -56,7 +56,7 @@ use has not been tested yet:
 |---|---|---|
 | Verbs | `update-positions`, `remap-to-tiles`, `remap-from-tiles` | None: the options of `update-positions` only |
 | Annotation server | gRPC only | WCF only |
-| Sign-in | Identity server, Review rights required | `-u` and the password ({ref}`vikingau-password`) sent to the annotation server |
+| Sign-in | {term}`Identity server`, Review rights required | `-u` and the password ({ref}`vikingau-password`) sent to the annotation server |
 | `--identity-server-url` | Yes | No |
 | Loads the sections and `.stos` files | Yes | Yes |
 | `--help` | Prints the help once, exit code 0 | Prints the help twice after `ERROR: Unable to parse command line arguments.` and `CommandLine.HelpRequestedError`, exit code 1 |

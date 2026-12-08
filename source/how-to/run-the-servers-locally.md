@@ -28,7 +28,7 @@ sources:
 
 # Run the servers locally for development
 
-Start a throwaway annotation server, SQL Server and Identity server in Docker on your own machine, run the
+Start a throwaway annotation server, SQL Server and {term}`Identity server` in Docker on your own machine, run the
 integration tests against them, and run the segmentation server without a production certificate.
 
 Nothing here touches a real volume. The test stack has its own database, ports and image tag, and the tests refuse

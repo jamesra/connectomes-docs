@@ -27,7 +27,7 @@ When you report a message, copy its text (Ctrl+C in a dialog) and add the Viking
 | Message | Cause | What to do |
 |---|---|---|
 | `Authenticating to {Identity Server URL}...`, `Login successful!` | Progress, not an error. | Wait. |
-| `Error: {text}` under the login page | Login could not finish; the text is the network or server reason (for example the Identity server did not respond). | See the table in [Connect to a volume and log in](../how-to/connect-to-a-volume.md). |
+| `Error: {text}` under the login page | Login could not finish; the text is the network or server reason (for example the {term}`Identity server` did not respond). | See the table in [Connect to a volume and log in](../how-to/connect-to-a-volume.md). |
 | `The launch link could not be used (unreadable token); please sign in.` | Viking was started from a link (for example from a web page) whose sign-in token could not be read. | Type your username and password. |
 | **Viking** dialog: `Sign-in completed, but the access token could not be read. Annotation loading will fail.` | The Identity server accepted the login but sent a token Viking cannot parse. | Sign in again. If it repeats, update Viking, then report it. |
 | `Error: Volume URL is not available. Please enter URL manually.` or `Error: Volume URL is empty` | The chosen volume has no address, or the manual address box is empty. | Paste the volume's `.VikingXML` address into **Volume URL:**. |

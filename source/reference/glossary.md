@@ -954,6 +954,11 @@ host secrets file
   such as each {term}`shared client secret`. It is read after `host.env` and before each stack's {term}`run env`, so
   a key in a run env, even an empty one, hides it. See [Host layout](host-layout.md).
 
+Identity server
+  The login server for Viking and the services. It checks your account, issues the sign-in token the annotation
+  and other servers accept, and holds the list of who may open each volume. See
+  [Update the Identity server safely](../how-to/update-the-identity-server-safely.md).
+
 IIS services
   The services that still run on Windows IIS rather than Docker: OData, Export and the WCF annotation server. All
   volumes run one shared copy of each. See
@@ -1551,7 +1556,7 @@ NeuroM
 
 NEURON
   A widely used simulator for {term}`compartmental models <compartmental model>` of neurons
-  ([neuron.yale.edu](https://www.neuron.yale.edu/)), run here from Python; it reads SWC skeletons in micrometres. See
+  ([neuronsimulator.org](https://www.neuronsimulator.org/)), run here from Python; it reads SWC skeletons in micrometres. See
   [Open a cell's skeleton in a neuron simulator](../how-to/open-a-cells-skeleton-in-a-neuron-simulator.md) and
   [Place a cell's annotated synapses as inputs in a NEURON model](../how-to/place-a-cells-synapses-as-inputs-in-a-neuron-model.md).
 
