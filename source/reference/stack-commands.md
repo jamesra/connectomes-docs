@@ -102,8 +102,9 @@ stack.ps1 viking-identity logs -Target web -Since 2026-12-07T14:15:00Z -Until 20
 `config -Render` masks the services' environment variables whose names contain `SECRET`, `TOKEN`, `PASSWORD`,
 `PASSWD`, `PWD`, `APIKEY`, `API_KEY` or `PRIVATE`, or end in `_KEY`: they show as `<set>`, `<empty>` or
 `<placeholder>`. A `password=` or `pwd=` inside any other variable (a connection string) shows as `<hidden>`.
-Everything else is printed as it is (host names, paths, ports), so keep its output out of tickets and chat. `env`
-prints no values at all.
+Everything else is printed as it is (host names, paths, ports), so keep its output out of tickets and chat, or redact
+it first ([Redact stack output before you share it](../how-to/find-where-a-stacks-setting-or-secret-is-set.md#redact-stack-output-before-you-share-it)).
+`env` prints no values at all.
 
 - `exec` and `shell` use `-Service`, else the registry's `DefaultService`, else the stack's only service; a stack with
   several services and no `DefaultService` stops and names them. `logs` without `-Service` shows every service.

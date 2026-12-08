@@ -5,6 +5,7 @@ sources:
   - "connectomes-deploy:lib/DotEnv.ps1 at 207d3c2 (Read-NornirDotEnvFile: a later line of the same key wins, quotes removed, errors name file, line and key, never the value)"
   - "connectomes-deploy:stack.ps1 at 207d3c2 (Invoke-ComposeStack: config prints the compose command line; ps)"
   - "connectomes-deploy:stack.ps1 at dfa2e73 (Show-StackSecrets: secrets list [<stack>], host secrets.env, stack secrets.env, secret-looking run-env keys, missing required or generated secrets; Show-ComposeRendered: env with Config and Running columns, -Service; Hide-ComposeSecrets for config -Render; Get-ForwardedArgs passes the stack after -- to the target). Read-only runs on the dev box, 2026-12-07: secrets list nornir-dashboard, nornir-dashboard env."
+  - "connectomes-deploy:stack.ps1 at eaf5d8f (redaction section: config -Render writes JSON with Write-Output; env (Show-ComposeRendered) and secrets list (Show-StackSecrets) print their tables with Out-Host, and doctor with Write-Host). Checked 2026-12-07 on a scratch operator layout: a pipe after stack.ps1 run in the current PowerShell got no table, the same command through pwsh -NoProfile -File did; both replace patterns tested on sample lines (host names, IPv4, /srv and D:\\ paths, a ghcr.io image)."
   - "Viking:Servers/GrpcAnnotationService/docker-compose.yml, Servers/GrpcSectionCorrectionService/docker-compose.yml, Servers/IdentityServer/docker-compose-all.yml at 25205e908 (env_file: the run env; environment: entries, some fixed such as ASPNETCORE_URLS=; appsettings*.json mounted from the checkout; viking-identity's secrets.json from STACK_SECRETS_DIR)"
   - "Viking:deploy/stacks.psd1 at 25205e908 (Secrets: files expected in the stack's secrets folder)"
   - "Rehearsal 2026-12-07 on the dev box: the comparison script on a scratch layout under D:/nornir-test-output with a throwaway alpine container carrying compose labels; a key set in all four files, in two, in host.env only, and in none. No live container, host or file was touched; the container, image and layout were removed."
@@ -173,6 +174,33 @@ After any change, check with [Undo a bad run-env or host.env change on one stack
 step 5. For a stack on another host, log in to that host to run these commands: `stack.ps1 -Target` forwards only
 `stack.ps1` actions.
 
+(redact-stack-output-before-you-share-it)=
+
+## Redact stack output before you share it
+
+These commands print no secret values, but other private details: `config -Render` prints host names, internal
+addresses and paths; `secrets list` and `doctor` print paths and the host's name; with `-Target`, every command
+first prints the host's SSH login (`==== <host> (<login>) ====`, `ssh <login> ...`). Before you paste their output into a ticket, a chat or a page, write
+it to a file with those replaced. On the operator machine (default root `D:\Docker`; use your own `<root>`):
+
+% check: skip a redaction pipeline around stack.ps1; its arguments are the reader's own command
+```powershell
+pwsh -NoProfile -File D:\Docker\stack.ps1 <stack> config -Render -Target <host> *>&1 | ForEach-Object { $_ -replace 'host: \S+', 'host: <host>' -replace '\b\d{1,3}(\.\d{1,3}){3}\b', '<ip>' -replace '\b[\w-]+(\.[\w-]+)*\.(edu|org|net|com|local|lan|internal)\b', '<host>' -replace '(/srv|/home|/mnt|[A-Za-z]:[\\/])[^\s",'']*', '<path>' } | Set-Content redacted.txt
+```
+
+Put any other `stack.ps1` arguments after `stack.ps1`. Run it through `pwsh -File` as shown: `env` and
+`secrets list` print their tables straight to the console, so a pipe after a plain `stack.ps1 ...` gets nothing.
+On a Linux host, after the `stack` alias:
+
+% check: skip a redaction pipeline around the stack alias
+```bash
+stack <stack> config -Render 2>&1 | sed -E 's/host: [^ ]+/host: <host>/; s/\b[0-9]{1,3}(\.[0-9]{1,3}){3}\b/<ip>/g; s/\b[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*\.(edu|org|net|com|local|lan|internal)\b/<host>/g; s#(/srv|/home|/mnt)[^[:space:]",]*#<path>#g' > redacted.txt
+```
+
+It replaces dotted host names, IPv4 addresses and absolute paths; public image names (`ghcr.io/...`) stay. Short host
+names without a dot (a bare machine name) and account names stay too: read `redacted.txt` and replace them by hand
+before you share it.
+
 ## Troubleshooting
 
 | Message or symptom | Cause | Fix |
@@ -182,3 +210,5 @@ step 5. For a stack on another host, log in to that host to run these commands: 
 | `Access to the path '<file>' is denied.` | A `secrets.env` belongs to another account (mode 600). | Run as the deploy account that owns the layout. |
 | `grep` prints nothing, but the container has the key | The key comes from a fixed `environment:` line, a compose default, or `stack.ps1`. | Step 2. |
 | The script prints nothing for the container and `docker ps` shows it | The service name is wrong. | Copy it from the `SERVICE` column of `stack <stack> ps`. |
+| You need to share `config -Render`, `env` or `secrets list` output | It names private hosts, addresses and paths. | [Redact stack output before you share it](#redact-stack-output-before-you-share-it). |
+| `redacted.txt` is empty | `stack.ps1` ran inside the current PowerShell, whose tables go straight to the console. | Run it through `pwsh -NoProfile -File`, as in the redaction command. |

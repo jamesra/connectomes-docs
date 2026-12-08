@@ -95,8 +95,8 @@ pages write it.
 Replace the template's entries in `<root>/Run/_host/targets.psd1`:
 
 - **From an operator who already deploys:** copy their `Run/_host/targets.psd1`. It holds names and paths only.
-- **From scratch:** one entry per host, fields as in
-  [Add a new host to the deployment](add-a-new-host-to-the-deployment.md), step 5.
+- **From scratch:** one entry per host, each field read from the host itself:
+  [Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md). It needs step 5 first.
 
 ## 5. Give your key to every host
 

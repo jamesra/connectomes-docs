@@ -86,6 +86,7 @@ These come after the grey `docker compose ...` line, once the check has passed.
 | `... required variable VIKING_DOMAIN is missing a value: VIKING_DOMAIN must be set`, or `... set VIKING_DOMAIN in host.env, or VIKING_IDENTITY_URL` | `VIKING_DOMAIN` is empty, and the host names are made from it. | Set `VIKING_DOMAIN` in `Run/_host/host.env`. |
 | `compose file "<path>" is invalid: open <path>: ...` | A compose file the stack names is not in the checkout: it is on another branch, or behind. | Check the checkout's branch on that host (Viking: `dev`), then `-Sync`. |
 | `no such service: <name>` | `-Service` names something that is not a service of the stack. | `stack.ps1 <stack> ps -Target <host>`: the `SERVICE` column. |
+| You need help with an error and want to paste `config -Render` or `env` output | It masks secrets but names private hosts, addresses, logins and paths. | Redact it first: [Redact stack output before you share it](find-where-a-stacks-setting-or-secret-is-set.md#redact-stack-output-before-you-share-it). |
 
 ## 5. Warnings that don't stop
 

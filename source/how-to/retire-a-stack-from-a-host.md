@@ -84,34 +84,28 @@ unchanged.
 
 Skip this step after a move: the name now routes to the new host.
 
-If the service is gone everywhere:
+If the service is gone everywhere, do these in order, after step 1 stopped it:
 
-1. **Proxy.** Removing a `VIKING_UPSTREAM_*` key does not remove the name: it falls back to the default upstream,
-   the web host's own port. Point the name at a closed port instead, so clients get a refusal rather than whatever
-   later listens there. On the web host, in `Run/viking-proxy/viking-proxy.run.env`:
-
-   ```text
-   VIKING_UPSTREAM_ANNOTATION=127.0.0.1:9
-   ```
-
-   Then restart the proxy at a quiet time (every name stops for a few seconds) and check, as in
-   [Route a name through the web host's proxy](route-a-name-through-the-web-hosts-proxy.md), section A. For a name
-   in a `models.d` file of your own, delete its line, `nginx -t`, and reload (section B of that page).
-2. **Certificate names.** The certificate keeps covering the name: `viking-certs` lists every
+1. **Certificate names**, before the DNS record goes. The certificate keeps covering the name: `viking-certs` lists every
    `VIKING_HOSTNAME_*`, with defaults for the standard ones, plus every name in `Data/viking-certs/names.d/*.names`.
    - A `.names` file you added for this stack: delete it. Never edit `segmentation.names`; the segmentation model
      script writes it.
    - A standard name (annotation, corrections, ...) leaves the certificate only when `TLS_HOSTNAMES` in the web
      host's `host.env` lists the names to keep without it. The next renewal check then issues a new certificate,
      which signs everyone out ([Tell users before an Identity certificate renewal](tell-users-before-an-identity-certificate-renewal.md)).
-     Leaving the name on the certificate costs nothing. See also
-     [TLS](../reference/viking/server/deployment/tls.rst), "Names on the certificate".
-3. **DNS.** In `letsencrypt` mode, every name on the certificate must still point at the proxy at each renewal, or
-   the renewal fails for all names. Ask IT to delete the record only after step 2 took the name off and a renewal
+     See also [TLS](../reference/viking/server/deployment/tls.rst), "Names on the certificate".
+2. **DNS.** In `letsencrypt` mode, every name on the certificate must still point at the proxy at each renewal, or
+   the renewal fails for all names. Ask IT to delete the record only after step 1 took the name off and a renewal
    succeeded ([Read viking-certs' renew log](read-viking-certs-renew-log.md)).
-4. **Identity.** Remove the stack's {term}`shared client secret` (`VIKING_<CLIENT>_CLIENT_SECRET`) from this host's
+3. **Identity.** Remove the stack's {term}`shared client secret` (`VIKING_<CLIENT>_CLIENT_SECRET`) from this host's
    `Run/_host/secrets/secrets.env` in an editor. The client or API resource in Identity stays until whoever runs
    Identity removes it there.
+
+```{note}
+`viking-proxy` needs no change: it has no admin page, and its names come from `host.env` and the stack's run env, so
+a stopped service's name gets refused connections. If you run a different reverse proxy (for example Nginx Proxy
+Manager, which has an admin page), also remove the name's entry there.
+```
 
 ## 4. Wait the keep period
 
@@ -181,4 +175,4 @@ Never `docker image prune -a`: it also removes the images of other stopped stack
 | `Stack '<stack>' runs from the VIKING_REPO_ROOT_HOST checkout; set VIKING_REPO_ROOT_HOST in host.env.` | The host's Viking checkout is gone or unset. | As the row above. |
 | `stack.ps1 doctor` on the web host: `[viking-proxy] upstream <host>:<port> did not answer within 3 s ...` | The proxy still has an upstream for the retired stack's old host. | Step 3.1, or after a move check the proxy points at the new host. |
 | `Error response from daemon: conflict: unable to remove repository reference "<image>" (must force) - container <id> is using its referenced image <id>` | A container, perhaps a stopped one, still uses the image. | `docker ps -a --filter ancestor=<image>` names it; find its owner before removing anything. |
-| A renewal fails after the DNS record was deleted | The name is still on the certificate. | Ask IT to restore the record, or take the name off (step 3.2) first. The published certificate stays until it expires. |
+| A renewal fails after the DNS record was deleted | The name is still on the certificate. | Ask IT to restore the record, or take the name off (step 3.1) first. The published certificate stays until it expires. |

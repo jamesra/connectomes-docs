@@ -78,6 +78,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   layout, host.env, host secrets, targets.psd1 entry, certificate push, first stack, checks.
 - [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md): a Windows or Linux machine that
   deploys with `-Target` and runs no services; checkouts, targets file, your own key, and what it must not hold.
+- [Set up the operator machine's targets file](../how-to/set-up-the-operator-machines-targets-file.md): one entry per
+  host, each field read from the host (doctor, secrets list, host.env), then checked.
 - [Check and renew the hosts' registry tokens](../how-to/check-and-renew-the-hosts-registry-tokens.md): which GitHub
   token each host pulls with (name and expiry only), renew without downtime, delete the old one.
 - [Find where a stack's setting or secret is set](../how-to/find-where-a-stacks-setting-or-secret-is-set.md):

@@ -57,6 +57,9 @@ Re-running the import adds new sections and leaves imported ones alone. Import o
 TEMBuild "$VOL"
 ```
 
+The scripts are templates for SerialEM TEM captures; for another microscope or camera,
+[adapt a copy](run-the-tem-scripts.md#tem-scripts-adapt).
+
 For every crushed section this runs, in order:
 
 1. `Prune`: removes tiles without enough texture to align (blank, bare resin, folds) from the mosaic. The tile files

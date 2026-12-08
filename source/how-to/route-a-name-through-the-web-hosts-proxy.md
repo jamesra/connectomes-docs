@@ -113,7 +113,8 @@ On the web host:
 5. [Check the route](#check-a-route).
 
 To go back, copy the backup over the run env and restart again. Removing a key does not remove the name: it falls
-back to that service's default upstream. To refuse a name, point it at a closed port such as `127.0.0.1:9`.
+back to that service's default upstream. To refuse a name while its service still runs, point it at a closed port such as `127.0.0.1:9`;
+retiring a service needs no proxy change ([Retire a stack from a host](retire-a-stack-from-a-host.md)).
 
 ## B. Add another name with a models.d file
 
