@@ -100,11 +100,11 @@ stack.ps1 certs status
 
 ## 3. Fix the web host's renewal (only when its file is expired or failing)
 
-This step issues a new certificate with a new key. `viking-certs` then restarts every labelled container on the web
-host, Identity among them, and **everyone signed in through the web host's Identity is signed out**
+This issues a new certificate with a new key. `viking-certs` then restarts every labelled container on the web host,
+Identity among them, so **everyone signed in through the web host's Identity is signed out**
 ([Tell users before an Identity certificate renewal](tell-users-before-an-identity-certificate-renewal.md) says why).
-The working Identity on the dev box signs with its own certificate; its users stay signed in.
-While the certificate is expired nobody can sign in anyway, so don't wait for a quiet hour.
+The working Identity on the dev box has its own certificate; its users stay signed in. Nobody can sign in while the
+certificate is expired anyway, so don't wait for a quiet hour.
 
 1. Read why the renewal fails:
 
@@ -149,13 +149,13 @@ for that host only:
 stack.ps1 certs push -Target compute
 ```
 
-or `-Target iis`, or `stack.ps1 certs push -From web -Target compute` from the dev box. A push copies the files, and
-the services on that host restart; it does not touch Identity, so it signs nobody out.
+or `-Target iis`, or `stack.ps1 certs push -From web -Target compute` from the dev box. The push copies the files and
+the services on that host restart; Identity is untouched, so nobody is signed out.
 
-- **Compute host:** the compute host's own `viking-certs` (manual mode) sees the new files within 5 minutes and
-  restarts the segmentation servers; the push prints `[compute] viking-certs runs there: it restarts the TLS
-  containers itself within its cycle (about 5 min).` When no `viking-certs` runs there, the push restarts them
-  itself (`certs reload`). A server reads the certificate only when it starts.
+- **Compute host:** its own `viking-certs` (manual mode) sees the new files within 5 minutes and restarts the
+  segmentation servers, which read the certificate only when they start. The push prints `[compute] viking-certs
+  runs there: it restarts the TLS containers itself within its cycle (about 5 min).` Where no `viking-certs` runs,
+  the push restarts them itself (`certs reload`).
 - **IIS host:** the push imports the certificate and rebinds IIS, but leaves the expired one in the store. Finish with
   [Install and renew the IIS certificate](install-and-renew-the-iis-certificate.md), steps 2 to 4.
 - **After step 3:** push to both hosts, and recycle the IIS annotation service's pool if it uses the web host's
@@ -185,116 +185,10 @@ Then make sure it doesn't happen again: push after each renewal
 ([Check and push the shared certificate](check-and-push-the-shared-certificate-after-each-renewal.md)), and keep the
 daily certificate check ([Check the services each day](check-the-services-each-day.md), step 5).
 
-## Practise it in throwaway containers
+## Practise it
 
-On a machine with Docker, `openssl`, `python3` and a Viking checkout, not on a live host. This builds the renewer,
-starts one Pebble test authority that issues 4-minute certificates, plays the web host and the compute host with two
-nginx containers, lets the compute copy expire and recovers it. Everything is named `practice-*`; each renewer
-restarts only the containers with its own `practice-*` label. Pebble accepts every name without a challenge, so this
-practises the order, not your DNS or port 80.
-
-1. Set up (replace `<Viking checkout>`):
-
-   % check: skip needs Docker
-   ```bash
-   export MSYS_NO_PATHCONV=1
-   R=$(mktemp -d); cd "$R" && mkdir -p web/certs web/webroot compute/certs/example.org
-   git clone -q --depth 1 https://github.com/letsencrypt/pebble.git
-   python3 - <<'EOF'
-   import json
-   c = json.load(open('pebble/test/config/pebble-config.json'))
-   c['pebble']['profiles'] = {'default': {'description': '4 minutes', 'validityPeriod': 240}}
-   json.dump(c, open('pebble.json', 'w'))
-   EOF
-   printf 'server { listen 443 ssl; ssl_certificate /c/fullchain.pem; ssl_certificate_key /c/privkey.pem; return 200; }\n' > site.conf
-   docker build -q -t practice-viking-certs <Viking checkout>/Servers/certbot
-   docker network create --subnet 10.213.250.0/24 practice-net   # a /24 no other network uses (docker network inspect)
-   docker run -d --name practice-pebble --network practice-net -e PEBBLE_VA_ALWAYS_VALID=1 \
-     -v "$PWD/pebble.json:/test/config/c.json:ro" ghcr.io/letsencrypt/pebble:latest -config /test/config/c.json
-   ```
-
-2. Define the web host's renewer, the push and the outside check:
-
-   % check: skip needs Docker
-   ```bash
-   ip() { docker inspect -f '{{(index .NetworkSettings.Networks "practice-net").IPAddress}}' "$1"; }
-   renew() {  # renew [address to use for the authority]
-     docker run --rm --network practice-net --add-host "pebble:${1:-$(ip practice-pebble)}" \
-       -e TLS_MODE=letsencrypt -e TLS_CERT_NAME=example.org \
-       -e TLS_HOSTNAMES=identity.example.org,segmentation.example.org \
-       -e TLS_ACME_SERVER=https://pebble:14000/dir -e TLS_EMAIL=ops@example.org \
-       -e REQUESTS_CA_BUNDLE=/pebble/test/certs/pebble.minica.pem -e TLS_RELOAD_LABEL=practice-web \
-       -v "$PWD/pebble:/pebble:ro" -v "$PWD/web/certs:/certs" -v "$PWD/web/webroot:/var/www/certbot" \
-       -v practice-le:/etc/letsencrypt -v /var/run/docker.sock:/var/run/docker.sock practice-viking-certs --once
-   }
-   push() { cp -p --remove-destination web/certs/example.org/* web/certs/example.org/.renewed-at compute/certs/example.org/; }
-   served() {
-     for h in web compute; do
-       printf '%-8s ' $h
-       docker run --rm --network practice-net --entrypoint sh alpine/openssl -c \
-         "openssl s_client -connect practice-$h:443 </dev/null 2>/dev/null | openssl x509 -noout -enddate -fingerprint -sha256" | tr '\n' ' '
-       echo
-     done
-   }
-   ```
-
-   `push` copies the files as `certs push` does, but deletes each old file first: the compute host's renewer
-   rewrites `cert.pfx` as root, and a plain copy can't overwrite it
-   ([Check and push the shared certificate](check-and-push-the-shared-certificate-after-each-renewal.md),
-   Troubleshooting).
-
-3. Issue, push and start both hosts. The compute host's renewer runs in manual mode, as on a real compute host:
-
-   % check: skip needs Docker
-   ```bash
-   renew; push
-   for h in web compute; do
-     docker run -d --name practice-$h --network practice-net --label practice-$h=true \
-       -v "$PWD/$h/certs/example.org:/c:ro" -v "$PWD/site.conf:/etc/nginx/conf.d/default.conf:ro" nginx:stable-alpine
-   done
-   docker run -d --name practice-compute-certs -e TLS_MODE=manual -e TLS_CERT_NAME=example.org \
-     -e TLS_MANUAL_POLL_SECONDS=20 -e TLS_RELOAD_LABEL=practice-compute \
-     -v "$PWD/compute/certs:/certs" -v /var/run/docker.sock:/var/run/docker.sock practice-viking-certs
-   served
-   ```
-
-   Both lines show the same fingerprint.
-
-4. Renew on the web host without pushing, then wait 4 minutes:
-
-   % check: skip needs Docker
-   ```bash
-   renew; served
-   ```
-
-   The web line has a new fingerprint and `practice-web` was restarted; the compute line keeps the old one. Run
-   `served` again after its date has passed: nothing warns you, the compute host simply sends an expired
-   certificate.
-
-5. Recover (steps 2 and 4 of this page). The web certificate may have expired as well by now, so renew first:
-
-   % check: skip needs Docker
-   ```bash
-   renew; push; served
-   ```
-
-   The compute line still shows the old certificate: the files are new, but nginx hasn't restarted. Within 20 seconds
-   `docker logs practice-compute-certs` prints `manual mode: new PEMs in /certs/example.org` and
-   `Restarting practice-compute to load the new certificate.`; then `served` shows one fingerprint again.
-
-6. To see a failed renewal (step 3), point the authority's name somewhere else: `renew "$(ip practice-web)"` ends in
-   `certbot failed; details in ...` and leaves the published certificate as it was. `renew` alone then issues again.
-
-7. Clean up (only what this made; the renewers wrote some files as root, so a throwaway container deletes those):
-
-   % check: skip needs Docker
-   ```bash
-   docker container rm -f practice-compute-certs practice-compute practice-web practice-pebble
-   docker volume rm practice-le; docker network rm practice-net
-   docker run --rm -v "$PWD:/w" alpine:3.20 rm -rf /w/web /w/compute
-   docker image rm practice-viking-certs
-   cd ~ && rm -r -- "${R:?}"
-   ```
+[Practise recovering from an expired certificate in throwaway containers](practise-recovering-from-an-expired-certificate.md)
+rehearses steps 2 to 4 with a Pebble test authority and two nginx stand-ins.
 
 ## Troubleshooting
 

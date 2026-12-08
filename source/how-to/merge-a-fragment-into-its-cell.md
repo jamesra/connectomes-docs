@@ -19,44 +19,24 @@ sources:
 How to check that a {term}`fragment` is a piece of a traced cell, prepare it, merge it into the cell, and check the
 cell afterwards.
 
-A fragment is a short piece of a process traced as its own cell, often only far enough to hold one half of a
-synapse ([Check whether unlabelled partners are fragments](check-whether-unlabelled-partners-are-fragments.md)).
-Until it is merged, every partner analysis counts it as a cell of its own, and the real cell misses the fragment's
-synapses and its stretch of {term}`skeleton`. A wrong merge is worse: it gives one cell another cell's synapses, and
-it can't be undone with **Ctrl+Z**. So the checks come first.
-
-How Viking's merge works, its window and its error messages are on
-[Fix a cell traced into its neighbour, or join two pieces of one cell](split-or-merge-a-cell.md#merge-cells). This
-page is the procedure around it for one fragment.
-
-## What a merge does to the fragment
-
-With the fragment as **Merge Structure ID:** and the cell as **Keep Structure ID:**:
-
-| Part of the fragment | After the merge |
-| --- | --- |
-| Its number | Deleted, not reused. |
-| Its {term}`location`s and {term}`location link`s | Move to the cell, unchanged. Nothing links them to the cell's own locations. |
-| Its {term}`child structure`s (synapse and gap junction halves) | Move to the cell with their {term}`structure link`s. Their partners now link to the cell. |
-| A structure link directly between fragment and cell | Deleted. |
-| Its label and tags | Dropped. |
-| Its notes | Added to the cell's notes between `*****BEGIN MERGE FROM {ID}*****` and `*****END MERGE FROM {ID}*****`; nothing is added when it has no notes. |
+Until it is merged, partner analyses count the fragment as a cell of its own, and the cell misses its synapses and
+its stretch of {term}`skeleton`. A wrong merge gives one cell another cell's synapses and can't be undone with
+**Ctrl+Z**, so the checks come first. What a merge does, its window and its messages:
+[Fix a cell traced into its neighbour, or join two pieces of one cell](split-or-merge-a-cell.md#merge-cells).
 
 ## 1. Find the fragment and its cell
 
-Fragments turn up in many places: an unlabelled partner across a synapse, a cell of a few locations in the
-[doubtful labels list](settle-a-doubtful-cell-and-relabel-it.md), a second number on a profile you trace
-([Find two cells traced through one profile](find-two-cells-traced-through-one-profile.md)), or a
-`Fragment` tag. Note two numbers: the fragment's, and the cell you think it belongs to.
-
-The number to keep is the one other people use: the labelled cell, the one in a paper, the one with most of the
-tracing. That is usually the cell, not the fragment.
+Fragments turn up as an unlabelled partner across a synapse, a cell of a few locations in the
+[doubtful labels list](settle-a-doubtful-cell-and-relabel-it.md), a second number on a profile
+([Find two cells traced through one profile](find-two-cells-traced-through-one-profile.md)), or a `Fragment` tag.
+Note the fragment's number and the cell's. Keep the number other people use
+([Split or merge a cell](split-or-merge-a-cell.md#merge-cells), step 1): usually the cell's.
 
 ## 2. Check before you merge
 
-The script reads the volume's public {term}`OData` service. It needs no account and no Viking, and it changes
-nothing. It prints the two records, where the fragment meets the cell, and every link that would change, and marks
-each line that needs a look with `CHECK:`.
+The script reads the volume's public {term}`OData` service; it needs no account and changes nothing. It prints the
+two records, where the fragment meets the cell and every link that would change, and marks lines to look at with
+`CHECK:`.
 
 1. Install the one package it needs:
 
@@ -225,8 +205,8 @@ pattern to check, not as a decided merge.
 
 **1. Records**
 
-- **different types**: Merge Structures joins only structures of one type. A fragment traced with the wrong type
-  needs its type changed first
+- **different types**: Merge Structures joins only structures of one type (its **Merge** button stays grey). Change
+  the fragment's type first
   ({ref}`Trace a cell and its connections, "Change a structure's type" <change-a-structures-type>`).
 - **labels differ**: the merge keeps the cell's label and drops the fragment's. Two firm, different classes mean one
   of them is wrong, or the fragment is not this cell's; settle that first
@@ -266,20 +246,17 @@ pattern to check, not as a decided merge.
 
 ## 3. Look at the join in Viking
 
-The script finds candidates. The tissue decides.
+The script finds candidates; the tissue decides.
 
 1. Press **F12**, type the fragment's location from the **nearest pair** line, and press **Enter**.
-2. Step one section at a time with **+** and **-** from the fragment into the cell and two or three sections beyond.
-   Don't use **Shift+Plus** here: it skips ten sections.
-3. On each section, check that the fragment's profile and the cell's are one process: the same membrane, the same
-   contents, no second profile alongside
-   ([Tell a crossing or touching process from a branch](tell-a-crossing-or-touching-process-from-a-branch.md)).
-   Where one location hides the other, point at it and press **Del** to hide it for a while; nothing is deleted,
-   and **Insert** over the spot brings it back.
-4. If there is a gap of untraced sections between them, trace it first on the cell, or the merge joins two pieces
-   you can't show are one.
-5. If you are not sure, don't merge. Write what you saw in both structures' notes, tag one location of the join
-   **Questionable** (**Shift+Q**), and leave it for a reviewer
+2. Step one section at a time with **+** and **-** (not **Shift+Plus**, which skips ten) from the fragment into the
+   cell and two or three sections beyond.
+3. On each section, check that the two profiles are one process: same membrane, same contents, no second profile
+   alongside ([Tell a crossing or touching process from a branch](tell-a-crossing-or-touching-process-from-a-branch.md)).
+   **Del** over a location hides it for a while (nothing is deleted); **Insert** brings it back.
+4. Trace any untraced gap between them on the cell first.
+5. Not sure? Don't merge. Write what you saw in both structures' notes, tag one location of the join
+   **Questionable** (**Shift+Q**) and leave it for a reviewer
    ([Unknown, Questionable or a note](use-unknown-structure-the-questionable-tag-or-a-note.md)).
 
 ## 4. Prepare the fragment
@@ -289,56 +266,51 @@ These steps need Annotate rights.
 1. **Fix the children first.** Move any half that sits on the wrong cell with **Change Parent...**
    ([Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md)),
    and delete the fragment's link to any partner the cell already links to.
-2. **Remove the copies traced twice.** On each section the script listed as an overlap, keep the location that
-   follows the membrane better (usually the cell's), right double-click the other and choose **Delete**. Delete
-   removes the location and its links and does not relink its neighbours. Keep at least one location of the
-   fragment: deleting a structure's last location deletes the structure.
-3. **Write a note on the fragment.** Right double-click a location of it, **Properties**, **Notes** tab: what it is
-   and why it joins the cell, for example "Fragment of cell 108045: one process, checked on sections 245-250.
-   2026-12-07, <your name>". The merge copies it into the cell's notes as a record.
-4. **Copy what you want to keep** from the fragment's label and tags into that note. The merge drops them.
+2. **Remove the copies traced twice.** On each overlap section, keep the location that follows the membrane better
+   (usually the cell's); right double-click the other and choose **Delete**. Delete removes the location and its
+   links and does not relink its neighbours. Keep at least one location: deleting a structure's last location
+   deletes the structure.
+3. **Write a note on the fragment** (right double-click a location, **Properties**, **Notes** tab): what it is and
+   why it joins the cell, for example "Fragment of cell 108045: one process, checked on sections 245-250.
+   2026-12-07, <your name>". Copy into it anything you want to keep from the fragment's label and tags. The merge
+   copies the note into the cell's notes and drops the label and tags.
 
 ## 5. Merge
 
-Merging needs Review rights on the volume. Without them, write the request in the cell's notes (both numbers, and
-that the fragment's checks are done), tag the cell **Needs Work** with **F9**, and ask a reviewer
+Merging needs Review rights. Without them, write the request in the cell's notes (both numbers, checks done), tag
+the cell **Needs Work** (**F9**) and ask a reviewer
 ([Review a finished cell](review-a-finished-cell.md), "Fixes that need Review rights").
 
 1. Choose **Annotation > Merge Structures**.
-2. Enter the cell's number in **Keep Structure ID:** and the fragment's in **Merge Structure ID:**. Each box shows
-   the structure's label beside it; check that they are the two you mean.
-3. Click **Merge**.
-
-The window, the order of the two boxes and every message it can show:
-[Split or merge a cell](split-or-merge-a-cell.md#merge-cells).
+2. Enter the cell's number in **Keep Structure ID:** and the fragment's in **Merge Structure ID:**. Check the label
+   shown beside each box.
+3. Click **Merge**. Messages: [Split or merge a cell](split-or-merge-a-cell.md#troubleshooting).
 
 ## 6. Check the cell after the merge
 
-1. **Link the two parts.** Go to the **nearest pair** (or, after step 4, the fragment's location next to the cell's
-   end). Link the two locations on neighbouring sections
-   ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Link locations"). Don't press **Enter**
-   after **Shift+Plus** to do it: that makes one link across ten sections.
+1. **Link the two parts** at the **nearest pair** (or, after step 4, the fragment's location next to the cell's
+   end), on neighbouring sections
+   ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Link locations"). Not with **Enter**
+   after **Shift+Plus**: that makes one link across ten sections.
 2. **Count the pieces.** The review script's `pieces` line must read 1
-   ([Review a finished cell](review-a-finished-cell.md)). For several cells at once:
+   ([Review a finished cell](review-a-finished-cell.md)). For several cells:
    [Link the pieces a merge left apart](link-the-pieces-a-merge-left-apart.md).
-3. **Run the check script again** with the same numbers. It now stops with `no such structure (deleted, or already
-   merged)` for the fragment: the merge is saved.
-4. **Read the cell's notes.** The fragment's note sits between the `MERGE FROM` lines. Add a line if you fixed
-   anything in step 4.
-5. **Check the label.** If the fragment's synapses settle a doubt about the cell's class, relabel it as in
-   [Settle a doubtful cell and relabel it](settle-a-doubtful-cell-and-relabel-it.md).
-6. **Tell others.** Anyone who had the volume open sees the old numbers until they open it again
+3. **Run the check script again.** It now stops with `no such structure (deleted, or already merged)` for the
+   fragment: the merge is saved.
+4. **Read the cell's notes.** The fragment's note sits between the `MERGE FROM` lines; add a line for any fix from
+   step 4.
+5. **Check the label** if the fragment's synapses settle a doubt about the class
+   ([Settle a doubtful cell and relabel it](settle-a-doubtful-cell-and-relabel-it.md)).
+6. **Tell others.** Anyone with the volume open sees the old numbers until they reopen it
    ([Check a cell after someone else merged or split it](check-a-cell-after-someone-else-merged-or-split-it.md),
    step 1). Tell whoever traced the fragment that its number is gone.
 
 ## RC1 example
 
-Cell 108045 and the piece 114564 (both labelled `AC`, RC1's broad amacrine label) cover the same
-small profile on sections 245 to 248; 114564 then goes on alone to section 263, and its two synapse halves both
-face cell 5531 (labelled `CBb3`). If the tissue shows one process, the steps are: delete 114564's four locations on
-245-248, note the fragment, merge 114564 into 108045, and link location 1183239 (section 249) to 1146144 (section
-248, where 108045 now ends). Labels and types here are RC1's and show the pattern only
-([Which labels to trust](../explanation/which-labels-to-trust.md)).
+In the output above, 108045 and 114564 cover one profile on sections 245-248, and 114564 goes on alone to 263. If
+the tissue shows one process: delete 114564's four locations on 245-248, note the fragment, merge it into 108045, and
+link location 1183239 (section 249) to 1146144 (section 248, where 108045 now ends). The labels are RC1's and show
+the pattern only ([Which labels to trust](../explanation/which-labels-to-trust.md)).
 
 % check: odata Locations(1183239)?$select=ID,ParentID,Z
 ```json
@@ -354,9 +326,8 @@ These were the data on 2026-12-07; someone may have merged or changed them since
 
 ## Undo
 
-A merge is not in Viking's undo history. Splitting the cell at the link you made in step 6 gives the fragment's part
-a new number, not its old one, and the dropped label and tags don't come back
-([Split or merge a cell](split-or-merge-a-cell.md), "Undo a split or a merge"). That is why the checks come first.
+Split the cell at the link you made in step 6; the part gets a new number and the dropped label and tags don't come
+back ([Split or merge a cell](split-or-merge-a-cell.md#undo-a-split-or-a-merge)).
 
 ## Troubleshooting
 
@@ -364,9 +335,7 @@ a new number, not its old one, and the dropped label and tags don't come back
 | --- | --- | --- |
 | `{number}: no such structure (deleted, or already merged)` before you merged | A wrong number, or someone merged or deleted it already. | Look for `BEGIN MERGE FROM {number}` in nearby cells' notes ([Check a cell after someone else merged or split it](check-a-cell-after-someone-else-merged-or-split-it.md)). |
 | The script stops with `KeyError: 'value'` or `TypeError: 'NoneType'` | The OData service answered with an error, for example a wrong volume name. | Open the `odata` URL with `/Structures?$top=1` in a browser and read the error. |
-| `Structures #{KeepID} and #{MergeID} are both linked to #{ID}, ...` in **Merge Structures** | Both link to the same partner. | Delete the fragment's link to each partner named, then merge again. |
-| **Merge error** right after you click | Most often no Review rights on this volume. | Run the script and read its `3. Links` lines; otherwise ask a reviewer. |
-| The **Merge** button stays grey, with `Merged structures must have the same type...` | The fragment is of another type. | Change its type first (see **different types** under "Read the output"). |
+| A message in **Merge Structures** or a **Merge error** | See [Split or merge a cell](split-or-merge-a-cell.md#troubleshooting). | The script's `1. Records` and `3. Links` lines name most causes before you click. |
 | After the merge the cell has two pieces | The merge links nothing. | Step 6, item 1. |
 | After the merge the cell has a synapse onto itself | A child of the fragment was linked to a half on the cell. | [Find fragments that carry both halves of one synapse](find-fragments-that-carry-both-halves-of-one-synapse.md). |
 

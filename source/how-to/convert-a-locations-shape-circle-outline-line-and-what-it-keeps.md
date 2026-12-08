@@ -109,7 +109,7 @@ Both are on **Change Shape** in the circle's right double-click menu.
 
 - **Segment to Polygon...** opens the paintbrush with the circle painted as the cell. It is on the menu only while a
   segmentation service is selected. Correct the paint and accept
-  ([Draw outlines](draw-outlines-pen-and-segmentation.md), "A proposal you guide with a paintbrush").
+  ([Get and accept a segmentation proposal](get-and-accept-a-segmentation-proposal.md), "A proposal you guide with a paintbrush").
 - **Convert to Polygon** needs no service. It saves at once a round outline on the circle's edge, with the circle's
   centre and radius. Then move its points onto the membrane
   ([Reshape an outline with the mouse](reshape-an-outline-with-the-mouse-points-holes-and-moving-it.md)). Until you

@@ -21,15 +21,14 @@ How to recognise a {term}`bipolar cell` on a section and trace it from its dendr
 soma in the {term}`INL` and its axon, to its {term}`axon terminal` in the {term}`IPL`, with the ribbons it releases
 from and the synapses it receives back.
 
-Why it matters: bipolar cells carry every signal from the photoreceptors to the inner retina, and each type passes on
-a different version of it ([Euler et al. 2014](https://doi.org/10.1038/nrn3783)). Whether a cone bipolar cell is ON
-or OFF is read from the depth of its axon terminal in the IPL: OFF terminals branch in the outer part, ON terminals
-in the inner part ([Famiglietti and Kolb 1976](https://doi.org/10.1126/science.959847)). A terminal joined to the
-wrong axon, or an axon that slips onto a neighbour on its way down, gives the cell another cell's partners and can
-move it into the other pathway.
+Bipolar cells carry every signal from the photoreceptors to the inner retina, each type a different version of it
+([Euler et al. 2014](https://doi.org/10.1038/nrn3783)). A cone bipolar cell is OFF if its axon terminal branches in
+the outer part of the IPL, ON if in the inner part
+([Famiglietti and Kolb 1976](https://doi.org/10.1126/science.959847)). A terminal joined to the wrong axon gives the
+cell another cell's partners and can move it into the other pathway.
 
-The anatomy here is general to the mammalian retina; species differ in how many types there are. How a volume labels
-bipolar cells, and which structure types it uses for their contacts, belong to the volume
+The anatomy is general to the mammalian retina; species differ in the number of types. Labels and structure types
+belong to the volume
 ([Read a volume's structure types before you start](read-a-volumes-structure-types-before-you-start.md)).
 
 (bipolar-cell-what-you-see)=
@@ -62,12 +61,11 @@ What sets a bipolar cell apart from its neighbours:
   part of the IPL, before their terminal ([Hoshi et al. 2009](https://doi.org/10.1523/JNEUROSCI.0912-09.2009)). A
   ribbon on the axon does not mark where the terminal is.
 
-RC1 as an example: RC1 begins in the inner nuclear layer
-([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)), so its bipolar cells have their somata
-and axon terminals in the volume but not their dendrites in the OPL. Its labels say the pathway: `CBa` for OFF cone
-bipolar cells, `CBb` for ON cone bipolar cells, `RodBC` for rod bipolar cells, followed by a type number, such as
-cell 180 (`CBb6`) and cell 172 (`CBa2`). Those labels are RC1's, not a rule
-([Which labels to trust](../explanation/which-labels-to-trust.md)). Find either by its number
+RC1 as an example: it begins in the INL
+([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)), so its bipolar cells have somata and
+axon terminals but no OPL dendrites. Its labels (RC1's, not a rule;
+[Which labels to trust](../explanation/which-labels-to-trust.md)) say the pathway, then a type number: `CBa` OFF cone,
+`CBb` ON cone, `RodBC` rod bipolar, such as cell 180 (`CBb6`) and cell 172 (`CBa2`)
 ([Find a cell](find-a-cell.md)).
 
 % check: odata Structures(180)?$select=ID,TypeID,Label
@@ -111,14 +109,13 @@ From the volume's type notes, or from whoever leads its annotation, find out:
 ## 3. Follow the axon down
 
 1. Find the axon where it leaves the soma's inner end, towards the IPL.
-2. Step one section at a time (**+** or **-**) and place one location on each. Never **Shift+Plus** here: **Enter**
-   after it makes one link across all ten sections, past every place where the trace could have slipped.
-3. Bipolar axons run down side by side with others of the same size. Keep yours by its position among its neighbours
-   and by landmarks ([Trace a process through a bundle of same-size neighbours](trace-a-process-through-a-bundle-of-same-size-neighbours.md)).
-4. Where another process meets yours, decide on the adjacent sections whether it is a branch or a process passing by
+2. Step one section at a time (**+** or **-**), one location on each. Not **Shift+Plus**: **Enter** after it makes
+   one link across ten sections.
+3. Keep your axon among same-size neighbours by its position and by landmarks
+   ([Trace a process through a bundle of same-size neighbours](trace-a-process-through-a-bundle-of-same-size-neighbours.md)).
+4. Where another process meets yours, decide on the adjacent sections: branch or passing process
    ([Tell a crossing or touching process from a branch](tell-a-crossing-or-touching-process-from-a-branch.md)).
-5. If you see a ribbon on the axon before it branches, mark it (step 5) and trace on: the terminal is where the axon
-   branches, not where the first ribbon is.
+5. A ribbon on the axon before it branches: mark it (step 5) and trace on. The terminal is where the axon branches.
 
 ## 4. Trace the axon terminal
 
@@ -178,10 +175,10 @@ On RC1 they are stale at the moment ({ref}`RC1 volume positions <rc1-volume-posi
 
 ## 8. Fix a mistake
 
-1. **A location that must go:** right double-click it and choose **Delete**. Delete removes the location's links and
-   does not link its neighbours to each other, so link the locations on either side by hand.
-2. **Can't reach a ribbon half under the terminal's outline:** point at the outline and press **Del**. It hides for
-   a while; nothing is deleted. **Insert** over the spot brings it back early
+1. **A location that must go:** right double-click it, **Delete**. Its links go and its neighbours are not relinked:
+   link them by hand.
+2. **A ribbon half hidden under the terminal's outline:** point at the outline and press **Del** to hide it for a
+   while (nothing is deleted); **Insert** brings it back
    ([Hide and show structure types](hide-and-show-structure-types.md)).
 3. **A neighbour's axon or terminal joined in:** split the cell at the first wrong link
    ([Split or merge a cell](split-or-merge-a-cell.md)).

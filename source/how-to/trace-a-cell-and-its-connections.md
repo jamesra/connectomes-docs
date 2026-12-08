@@ -52,7 +52,8 @@ reads those links ([How Viking is used to trace circuits](../explanation/viking.
 4. Release. A column of buttons appears on the right, one per favourite {term}`structure type`. Click **Cell** (a
    favourite by default; **F6** lists the favourites).
 
-Other ways, all in [Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md): press **Tab** to let the
+Other ways, in [Draw and correct cell outlines with Pen Mode](draw-outlines-pen-and-segmentation.md) and
+[Get and accept a segmentation proposal](get-and-accept-a-segmentation-proposal.md): press **Tab** to let the
 segmentation service outline a new structure from a brush mark, or, with Pen Mode off, press **C** (**Annotate Cell
 with Circle**) over the middle of the cell, move the mouse to size the circle, and click.
 

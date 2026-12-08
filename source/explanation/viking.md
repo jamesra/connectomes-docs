@@ -102,7 +102,7 @@ Drawing an exact outline by hand is slow. A segmentation service running {term}`
 tiles under a circle or a painted brush mark, and the service returns an outline. The annotator accepts, corrects or
 rejects it; nothing is saved until they accept. The proposal covers one structure on one section. It does not decide
 which cell a process belongs to or where a synapse is. How to use it:
-[Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md).
+[Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md).
 
 ## What Viking is not
 
@@ -124,7 +124,7 @@ which cell a process belongs to or where a synapse is. How to use it:
 | Go to a cell by its number | [Find a cell](../how-to/find-a-cell.md) |
 | Send someone a position | [Share a location](../how-to/share-a-location.md) |
 | See the molecular (CMP) channels | [View molecular channels](../how-to/view-molecular-channels.md) |
-| Draw outlines, use segmentation | [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md) |
+| Draw outlines, use segmentation | [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md), [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md) |
 | Link locations and structures | [Structure types and links](../reference/structure-types-and-links.md) ("How a link is made") |
 | Make figures | [Make figures from a volume](../how-to/capture-images-and-frames.md) |
 | Export cells and connections | [Export annotations](../how-to/export-annotations.md) |

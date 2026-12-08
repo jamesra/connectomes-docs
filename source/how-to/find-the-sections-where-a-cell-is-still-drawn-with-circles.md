@@ -27,7 +27,8 @@ a disc ([Measure soma volume and how much circles inflate it](measure-soma-volum
 were traced with circles; this page finds where they still are.
 
 The script changes nothing. Redrawing is done in Viking, with
-[Draw and correct cell outlines: Pen Mode and segmentation](draw-outlines-pen-and-segmentation.md).
+[Draw and correct cell outlines with Pen Mode](draw-outlines-pen-and-segmentation.md) and
+[Get and accept a segmentation proposal](get-and-accept-a-segmentation-proposal.md).
 
 ## What the script lists
 
@@ -213,7 +214,8 @@ two sections every RC1 cell skips. The listed numbers are cells, structures with
 
    An accepted proposal, or a pen loop drawn round a circle, turns the circle into an outline and takes in the
    cell's other circles on that section that it touches or holds, with their links. The steps and keys are in
-   [Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md).
+   [Get and accept a segmentation proposal](get-and-accept-a-segmentation-proposal.md) and
+   [Draw and correct cell outlines with Pen Mode](draw-outlines-pen-and-segmentation.md).
 3. Share the sections out by runs, not by single sections: one person per run, so two annotators don't redraw the
    same section ([Split one cell's tracing between two annotators by branch](split-one-cells-tracing-between-two-annotators-by-branch.md)
    says how to agree it in the cell's notes).
@@ -233,6 +235,6 @@ Redrawing changes another annotator's cell: check who is working on it first
 | A cell you asked for is missing from the list | It has no circles or points: it is drawn only with outlines, or it has no locations | Nothing to redraw. A cell with no locations: [Find structures with no locations](find-structures-with-no-locations-or-with-locations-on-a-missing-section.md). |
 | A synapse or organelle number gives nothing | Only cells (structures with no parent) are listed | Give the number of the cell it belongs to. |
 | A section you redrew is still in `circle_sections` | The outline did not save, or a circle of the cell is left elsewhere on the section | Go to the section and look for a second circle; if there is none, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |
-| No proposal appears on a listed circle | The circle is a point or smaller than **Auto Polygonize Min Size**, or the view is zoomed out too far | See the troubleshooting table in [Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md). |
+| No proposal appears on a listed circle | The circle is a point or smaller than **Auto Polygonize Min Size**, or the view is zoomed out too far | See the troubleshooting table in [Get and accept a segmentation proposal](get-and-accept-a-segmentation-proposal.md#troubleshooting). |
 | The script stops with `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name in `odata` | Open the `odata` URL with `/StructureTypes?$top=1` in a browser and read the error. |
 | The script stops with a `requests` error on `volume_xml` | The volume address is wrong or not public | Open the volume in Viking and copy the address under **Selected URL:**. |

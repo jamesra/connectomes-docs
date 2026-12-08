@@ -19,19 +19,16 @@ How to recognise a {term}`Müller cell` on a section, follow its stalk across th
 {term}`INL` to its {term}`endfoot` at the {term}`inner limiting membrane`, and decide what to outline: the glial
 cytoplasm, not the neurons its sheets wrap.
 
-Why it matters: Müller cells span the whole thickness of the retina and wrap every retinal neuron
-([Bringmann et al. 2006](https://doi.org/10.1016/j.preteyeres.2006.05.003)). On a section their thin sheets lie
-between almost every pair of neurons. A neuron's trace that slips into a Müller sheet takes in a glial cell; a Müller
-outline drawn round the neurons it wraps claims their area. Where Müller sheets pull back, two neurons touch
-directly, and that is where their contacts can be
+Müller cells span the whole retina and wrap every retinal neuron
+([Bringmann et al. 2006](https://doi.org/10.1016/j.preteyeres.2006.05.003)), so their sheets lie between almost every
+pair of neurons. A neuron's trace that slips into a sheet takes in a glial cell; a Müller outline drawn round the
+neurons claims their area. Where the sheets pull back, two neurons touch, and that is where their contacts can be
 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).
 
-The anatomy here is general to vertebrate retina. Which structure type a volume uses for glia, how it labels Müller
-cells, and how much of each Müller cell it traces belong to the volume
-([Read a volume's structure types before you start](read-a-volumes-structure-types-before-you-start.md)). RC1 appears
-below only as an example. Telling a glial profile from a neuronal one by its contents is in
-[Tell glial from neuronal profiles by their contents](tell-glial-from-neuronal-profiles-by-their-contents.md); drawing
-an outline with holes is in [Trace a cell wrapped by glia](trace-a-cell-wrapped-by-glia.md).
+The anatomy is general to vertebrate retina. The glial structure type, the label and how much of each Müller cell is
+traced belong to the volume
+([Read a volume's structure types before you start](read-a-volumes-structure-types-before-you-start.md)); RC1 is only
+an example.
 
 (muller-cell-what-you-see)=
 ## What you see in the tissue
@@ -64,25 +61,20 @@ Cues that it is a Müller cell and not a neuron:
 - **Molecular signal**, where the volume has small-molecule channels: Müller cells have their own signature
   ([View molecular channels](view-molecular-channels.md)).
 
-How the stalk shows depends on how the volume was cut. In a volume cut parallel to the retina's layers, the stalk
-crosses each section as one profile, and each section shows one depth. In a volume cut across the layers, the stalk
-runs along the section: trace it as a {term}`tangential process`
+In a volume cut parallel to the layers, the stalk crosses each section as one profile. In a volume cut across the
+layers, it runs along the section: trace it as a {term}`tangential process`
 ([Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)).
 
-RC1 as an example: RC1 is cut parallel to the layers, from the middle of the INL through the IPL to the GCL
-([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)), so its Müller cells have their somata
-and inner stalks in the volume, but not their outer stalks. RC1 traces glial cells as type Cell with the label `MC`
-for Müller cells, and traces them to different extents:
+RC1 as an example: it is cut parallel to the layers from the mid-INL to the GCL
+([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)), so it holds Müller somata and inner
+stalks but not outer stalks. It traces them as type Cell, label `MC`, to different extents (RC1's choices, not a rule;
+press **F12** and enter a location number to see one):
 
-- Cell 153 is traced as one circle per section on sections 1 to 371, small in the IPL (section 150, location
-  `923628`) and wide near the volume's inner end (section 340, location `923803`), with adherens contacts and a few
-  other children.
-- Cell 9025 is traced with outlines that follow its sheets, holes and all, on sections 1 to 371 (location `1474340`
-  on section 289), with its glial adjacencies, adherens, caveolae and other child structures.
-- Many other `MC` cells have circles on only a few sections at the soma.
-
-Those are RC1's choices, not a rule. Press **F12** and enter a location number to see one
-([Find a cell](find-a-cell.md)).
+- Cell 153: one circle per section on sections 1 to 371, small in the IPL (location `923628`, section 150), wide
+  near the inner end (`923803`, section 340), with adherens contacts and a few other children.
+- Cell 9025: outlines that follow its sheets, holes and all, on sections 1 to 371 (`1474340`, section 289), with
+  glial adjacencies, adherens, caveolae and other children.
+- Many other `MC` cells: circles on a few sections at the soma.
 
 % check: odata Structures(153)?$select=ID,TypeID,Label
 ```json
@@ -122,18 +114,16 @@ Write the choice in the cell's notes when you start it, so the next person knows
 ## 3. Follow the stalk across the layers
 
 1. Find where the stalk leaves the soma towards the IPL (and, if the volume holds the outer retina, towards the OPL).
-2. Step one section at a time and place one location on each. Never **Shift+Plus** here: **Enter** after it makes
-   one link across all ten sections, past every place where the trace could have slipped onto a neighbour.
-3. **Stalk only:** centre each circle on the stalk and size it to the trunk, not to the sheets that leave it. The
-   circle marks where the stalk is, not its full extent.
-4. **With sheets:** draw the outline along the glial membrane. Each neuron inside the Müller cell's outline is a hole
-   (in Pen Mode, hold **Ctrl** and draw a loop along the neuron's membrane, or draw the loop and click **Cut hole**)
+2. Step one section at a time, one location on each. Not **Shift+Plus**: **Enter** after it makes one link across
+   ten sections.
+3. **Stalk only:** centre each circle on the stalk and size it to the trunk, not the sheets. It marks where the stalk
+   is, not its extent.
+4. **With sheets:** draw the outline along the glial membrane, with a hole for each neuron inside it
    ([Trace a cell wrapped by glia](trace-a-cell-wrapped-by-glia.md), step 3).
-5. Neighbouring Müller cells lie close together, and their sheets meet. Keep yours by the membrane between them on
-   each section; where you can't see one, decide on the adjacent sections as for any two processes
+5. Neighbouring Müller cells' sheets meet. Keep yours by the membrane between them; where you can't see one, decide
+   on the adjacent sections
    ([Tell a crossing or touching process from a branch](tell-a-crossing-or-touching-process-from-a-branch.md)).
-6. A side branch that leaves the stalk and runs along the layer is part of the cell: link it at its
-   {term}`branch point` like a neuron's branch.
+6. Link a side branch that runs along the layer at its {term}`branch point`, like a neuron's branch.
 
 ## 4. Trace the endfoot at the inner limiting membrane
 
@@ -166,10 +156,10 @@ cell they came from. Read the type's notes before you use it.
 
 ## 6. Fix a mistake
 
-1. **A location that must go:** right double-click it and choose **Delete**. Delete removes the location's links and
-   does not link its neighbours to each other, so link the locations on either side by hand.
-2. **The Müller outline hides a neuron you need to click:** point at the outline and press **Del**. It hides for a
-   while; nothing is deleted. **Insert** over the spot brings it back early.
+1. **A location that must go:** right double-click it, **Delete**. Its links go and its neighbours are not relinked:
+   link them by hand.
+2. **The Müller outline hides a neuron you need to click:** point at the outline and press **Del** to hide it for a
+   while (nothing is deleted); **Insert** brings it back.
 3. **A neuron's trace ran into the Müller cell, or the Müller trace into a neuron:** move the wrong locations onto
    their own cell; if the trace followed the wrong cell for many sections, split it
    ([Find where a trace left its cell](find-where-a-trace-left-its-cell.md),

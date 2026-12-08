@@ -4,19 +4,31 @@ page-kind: landing
 
 # Start here: annotator
 
-Every page for people who trace cells, synapses and gap junctions in Viking, in the order you meet them; read the five marked **Start** first.
+Start here if you trace cells, synapses and gap junctions in Viking, or are learning to. The sections below follow the
+order you meet the work; an unfamiliar word ({term}`structure`, {term}`location`, {term}`location link`) is in the
+[Glossary](../reference/glossary.md).
+
+## Read these first
+
+1. [Install Viking](../how-to/install-viking.md)
+2. [Your first Viking session: cell 180 in RC1](../tutorials/first-viking-session.md): no account needed
+3. [Connect to a volume and log in](../how-to/connect-to-a-volume.md)
+4. [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md)
+5. [Check your own cell before you tag it Done](../how-to/check-your-own-cell-before-you-tag-it-done.md)
 
 ## Get set up
 
-- **Start 1:** [Install Viking](../how-to/install-viking.md)
-- [Known Installation Issues](../reference/viking/client/installationerror.rst): when the installer or an update fails
-- **Start 2:** [Your first Viking session: cell 180 in RC1](../tutorials/first-viking-session.md): no account needed
-- **Start 3:** [Connect to a volume and log in](../how-to/connect-to-a-volume.md)
+### Install and configure
+
+- [Known installation issues](../reference/viking/client/installationerror.rst): when the installer or an update fails
 - [Set up a pen tablet for Viking](../how-to/set-up-a-pen-tablet.md)
 - [Choose a segmentation service and model in Viking](../how-to/choose-a-segmentation-service.md)
 - [Move your Viking bookmarks and settings to a new computer](../how-to/move-viking-to-a-new-computer.md)
+
+### Before you trace
+
 - [From tissue to circuit](../explanation/tissue-to-circuit.md): what you trace and why
-- [Viking: how annotators trace circuits](../explanation/viking.md)
+- [Viking: how annotators trace circuits](../explanation/viking.md): the ideas behind the tool
 - [Read a volume's structure types before you start](../how-to/read-a-volumes-structure-types-before-you-start.md)
 
 ## Find your way around a volume
@@ -34,23 +46,26 @@ Every page for people who trace cells, synapses and gap junctions in Viking, in 
 
 ## Trace a cell
 
-### Draw and link
+### Draw outlines and markers
 
-- **Start 4:** [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md)
-- [Draw and correct cell outlines: Pen Mode and segmentation](../how-to/draw-outlines-pen-and-segmentation.md)
+- [Draw and correct cell outlines with Pen Mode](../how-to/draw-outlines-pen-and-segmentation.md)
+- [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md)
 - [How automatic segmentation works](../explanation/automatic-segmentation.md)
 - [Reshape an outline with the mouse: points, holes and moving it](../how-to/reshape-an-outline-with-the-mouse-points-holes-and-moving-it.md)
 - [Convert a location's shape (circle, outline, line) and what it keeps](../how-to/convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md)
 - [Place a structure type that has no key](../how-to/place-a-structure-type-that-has-no-key.md)
+- [Boundary markers](../explanation/boundary-markers.md): what they are and how depth is measured from them
+- [Place boundary markers for a layer](../how-to/place-boundary-markers-for-a-layer.md)
+- [Redraw a circle-traced cell with outlines: cell 173511 in RC1](../tutorials/redraw-a-circle-traced-cell-with-outlines.md)
+
+### Follow a process through the sections
+
 - [Trace across a branch point and a tangential process](../how-to/trace-across-a-branch-point-and-a-tangential-process.md)
 - [Trace a varicosity and a rapidly narrowing process](../how-to/trace-a-varicosity-and-a-rapidly-narrowing-process.md)
 - [Trace a wide-field process across many sections efficiently](../how-to/trace-a-wide-field-process-across-many-sections-efficiently.md)
 - [Trace a process through a bundle of same-size neighbours](../how-to/trace-a-process-through-a-bundle-of-same-size-neighbours.md)
 - [Tell a crossing or touching process from a branch](../how-to/tell-a-crossing-or-touching-process-from-a-branch.md)
 - [Trace a cell wrapped by glia](../how-to/trace-a-cell-wrapped-by-glia.md)
-- [Boundary markers](../explanation/boundary-markers.md)
-- [Place boundary markers for a layer](../how-to/place-boundary-markers-for-a-layer.md)
-- [Redraw a circle-traced cell with outlines: cell 173511 in RC1](../tutorials/redraw-a-circle-traced-cell-with-outlines.md)
 
 ### Recognise what you see
 
@@ -83,6 +98,8 @@ Every page for people who trace cells, synapses and gap junctions in Viking, in 
 
 ## Mark synapses and gap junctions
 
+### Synapses
+
 - [Trace a synapse that spans several sections](../how-to/trace-a-synapse-that-spans-several-sections.md)
 - [Reshape a synapse line: points and width](../how-to/reshape-a-synapse-line-points-and-width.md)
 - [Trace a dyad or triad](../how-to/trace-a-dyad-or-triad.md)
@@ -93,15 +110,23 @@ Every page for people who trace cells, synapses and gap junctions in Viking, in 
 - [Tell a conventional synapse from an oblique membrane cut or a fold](../how-to/tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md)
 - [Tell a cistern contact from a conventional synapse across sections](../how-to/tell-a-cistern-contact-from-a-conventional-synapse-across-sections.md)
 - [Tell a synapse or gap junction cut flat from a membrane cut at a slant](../how-to/tell-a-synapse-or-gap-junction-cut-flat-from-a-membrane-cut-at-a-slant.md)
+
+### Gap junctions
+
 - [Tell an oblique gap junction from an adherens junction](../how-to/tell-an-oblique-gap-junction-from-an-adherens-junction.md)
 - [Tell an annular gap junction from a gap junction at the membrane](../how-to/tell-an-annular-gap-junction-from-a-gap-junction-at-the-membrane.md)
 - [Trace a gap-junction partner from start to finish](../how-to/trace-a-gap-junction-partner-from-start-to-finish.md)
 - [Recognise a keyhole and trace the process through it](../how-to/recognise-a-keyhole-and-trace-the-process-through-it.md)
 - [Link a gap junction between sister branches of one cell](../how-to/link-a-gap-junction-between-sister-branches-of-one-cell.md)
+
+### Partners and other contacts
+
 - [Mark contacts that carry no signal](../how-to/mark-contacts-that-carry-no-signal.md)
 - [Start a partner cell from an unlinked synapse half](../how-to/start-a-partner-cell-from-an-unlinked-synapse-half.md)
 
 ## When a section looks wrong
+
+### Damaged sections
 
 - [Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md)
 - [Trace a cell across a torn section](../how-to/trace-a-cell-across-a-torn-section.md)
@@ -109,6 +134,12 @@ Every page for people who trace cells, synapses and gap junctions in Viking, in 
 - [Tell a fold's crease from a membrane](../how-to/tell-a-folds-crease-from-a-membrane.md)
 - [Trace a cell across a tile seam](../how-to/trace-a-cell-across-a-tile-seam.md)
 - [Tell a knife mark or chatter from a membrane](../how-to/tell-a-knife-mark-or-chatter-from-a-membrane.md)
+- [Find cells whose tracing stops at a hole of missing tiles](../how-to/find-cells-whose-tracing-stops-at-a-hole-of-missing-tiles.md)
+- [Find synapses that sit over a hole of missing tiles](../how-to/find-synapses-that-sit-over-a-hole-of-missing-tiles.md)
+- [Find open ends next to a missing or damaged section](../how-to/find-open-ends-next-to-a-missing-or-damaged-section.md)
+
+### Misaligned sections, stale tiles and missing annotations
+
 - [Check a registration with the mesh views](../how-to/check-a-registration-with-the-mesh-views.md)
 - [Section corrections for annotators](../explanation/section-corrections-for-annotators.md): the **Corrections:** item in the status bar
 - [Report a bad section or registration from Viking](../how-to/report-a-bad-section.md)
@@ -116,19 +147,18 @@ Every page for people who trace cells, synapses and gap junctions in Viking, in 
 - [Clear Viking's image cache when tiles look stale](../how-to/clear-vikings-image-cache.md)
 - [Check that annotators' Viking caches match the server after a registration change](../how-to/check-annotators-viking-caches-after-a-registration-change.md)
 - [What to do when many traces jump between two sections](../how-to/what-to-do-when-many-traces-jump-between-two-sections.md)
+
+### After a section is rebuilt
+
 - [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md)
 - [Check your cells after a section was rebuilt or remapped](../how-to/check-your-cells-after-a-section-was-rebuilt-or-remapped.md)
 - [Check a cell's links after its section's mosaic was replaced](../how-to/check-a-cells-links-after-its-sections-mosaic-was-replaced.md)
 - [Recover edits made while a section's mosaic was being replaced](../how-to/recover-edits-made-while-a-sections-mosaic-was-being-replaced.md)
-- [Find cells whose tracing stops at a hole of missing tiles](../how-to/find-cells-whose-tracing-stops-at-a-hole-of-missing-tiles.md)
-- [Find synapses that sit over a hole of missing tiles](../how-to/find-synapses-that-sit-over-a-hole-of-missing-tiles.md)
-- [Find open ends next to a missing or damaged section](../how-to/find-open-ends-next-to-a-missing-or-damaged-section.md)
 
-## Check and finish a cell
+## Check and finish a cell in Viking
 
-### In Viking
+### Ends, labels and tags
 
-- **Start 5:** [Check your own cell before you tag it Done](../how-to/check-your-own-cell-before-you-tag-it-done.md)
 - [Mark the ends of a cell and find unfinished branches](../how-to/mark-the-ends-of-a-cell.md)
 - [Choose Off Edge or Untraceable at the end of a process](../how-to/choose-off-edge-or-untraceable.md)
 - [Settle one cell's unmarked ends: cell 260 in RC1](../tutorials/settle-one-cells-unmarked-ends.md)
@@ -136,6 +166,9 @@ Every page for people who trace cells, synapses and gap junctions in Viking, in 
 - [When to use Unknown Structure, the Questionable tag or a note, and how reviewers find them](../how-to/use-unknown-structure-the-questionable-tag-or-a-note.md)
 - [Record a cell's class when the soma is outside the volume or the class is uncertain](../how-to/record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md)
 - [List the structures of a type, or a cell's children](../how-to/list-structures-by-type.md)
+
+### Fix mistakes and lost edits
+
 - [Find and fix common tracing mistakes](../how-to/find-and-fix-common-tracing-mistakes.md)
 - [Fix a cell traced into its neighbour, or join two pieces of one cell](../how-to/split-or-merge-a-cell.md)
 - [Fix a synapse half on the wrong cell or of the wrong type](../how-to/fix-a-synapse-half-on-the-wrong-cell-or-type.md)
@@ -143,14 +176,13 @@ Every page for people who trace cells, synapses and gap junctions in Viking, in 
 - [Undo an edit or get back a deleted annotation](../how-to/undo-an-edit-or-get-back-a-deleted-annotation.md)
 - [Find which of your edits did not save](../how-to/find-which-of-your-edits-did-not-save.md)
 
-### With a read-only script
+## Check a cell with a read-only script
+
+These scripts read the annotation database and change nothing; each page says what to fix in Viking.
+
+### The cell's own trace
 
 - [Review the cells you traced this week](../how-to/review-the-cells-you-traced-this-week.md)
-- [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md)
-- [Find synapse halves whose link points the wrong way](../how-to/find-synapse-halves-whose-link-points-the-wrong-way.md)
-- [Find child structures on the wrong cell](../how-to/find-child-structures-on-the-wrong-cell.md)
-- [Find synapse halves that sit outside their cell's sections](../how-to/find-synapse-halves-that-sit-outside-their-cells-sections.md)
-- [Check that a cell's synapses and gap junctions lie on its traced cable](../how-to/check-that-a-cells-synapses-and-gap-junctions-lie-on-its-cable.md)
 - [Find where a trace left its cell](../how-to/find-where-a-trace-left-its-cell.md)
 - [Find and fix a link to a location far away](../how-to/find-and-fix-a-link-to-a-location-far-away.md)
 - [Find unlinked location islands inside a cell](../how-to/find-unlinked-location-islands-inside-a-cell.md)
@@ -160,17 +192,28 @@ Every page for people who trace cells, synapses and gap junctions in Viking, in 
 - [Find two cells traced through one profile](../how-to/find-two-cells-traced-through-one-profile.md)
 - [Find the sections where a cell is still drawn with circles](../how-to/find-the-sections-where-a-cell-is-still-drawn-with-circles.md)
 - [Find cells merged from two cells](../how-to/find-cells-merged-from-two-cells.md)
+
+### Synapse halves and child structures
+
+- [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md)
+- [Find synapse halves whose link points the wrong way](../how-to/find-synapse-halves-whose-link-points-the-wrong-way.md)
 - [Find synapse halves linked to their own cell](../how-to/find-synapse-halves-linked-to-their-own-cell.md)
-- [Audit a cell's self gap junctions: keyhole or annotation error](../how-to/audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md)
-- [Audit same-cell chemical synapses: autapse or merged cells](../how-to/audit-same-cell-chemical-synapses-autapse-or-merged-cells.md)
 - [Find and clean up duplicate synapse halves](../how-to/find-and-clean-up-duplicate-synapse-halves.md)
 - [Find fragments that carry both halves of one synapse](../how-to/find-fragments-that-carry-both-halves-of-one-synapse.md)
+- [Find child structures on the wrong cell](../how-to/find-child-structures-on-the-wrong-cell.md)
+- [Find synapse halves that sit outside their cell's sections](../how-to/find-synapse-halves-that-sit-outside-their-cells-sections.md)
+- [Check that a cell's synapses and gap junctions lie on its traced cable](../how-to/check-that-a-cells-synapses-and-gap-junctions-lie-on-its-cable.md)
+- [Audit a cell's self gap junctions: keyhole or annotation error](../how-to/audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md)
+- [Audit same-cell chemical synapses: autapse or merged cells](../how-to/audit-same-cell-chemical-synapses-autapse-or-merged-cells.md)
+
+### Before the cell goes into an analysis
+
 - [Check a cell's volume positions are current before an analysis](../how-to/check-a-cells-volume-positions-are-current-before-an-analysis.md)
 - [Estimate how much of a cell lies outside the volume before measuring it](../how-to/estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md)
 
 ## Work with others and fix problems
 
-### Share a cell
+### Claim, hand on and resume a cell
 
 - [Pick a cell to trace and hand it on](../how-to/pick-a-cell-and-hand-it-on.md)
 - [Work alongside other annotators](../how-to/work-alongside-other-annotators.md)
@@ -179,6 +222,9 @@ Every page for people who trace cells, synapses and gap junctions in Viking, in 
 - [Split one cell's tracing between two annotators by branch](../how-to/split-one-cells-tracing-between-two-annotators-by-branch.md)
 - [Resume your own cell after weeks away](../how-to/resume-your-own-cell-after-weeks-away.md)
 - [Read a cell's history: who changed what and when](../how-to/read-a-cells-history-who-changed-what-and-when.md)
+
+### Edits and links on other annotators' cells
+
 - [Check a cell after someone else merged or split it](../how-to/check-a-cell-after-someone-else-merged-or-split-it.md)
 - [Move or delete an annotation another annotator made](../how-to/move-or-delete-an-annotation-another-annotator-made.md)
 - [Review the links you made to other annotators' cells this week](../how-to/review-the-links-you-made-to-other-annotators-cells-this-week.md)
@@ -194,12 +240,18 @@ Every page for people who trace cells, synapses and gap junctions in Viking, in 
 - [Review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md)
 - [Answer volume review questions](../how-to/answer-review-questions.md): tile placement and registration questions on the review site
 
-### Clean up a whole volume
+### Settle doubtful marks across a volume
 
 - [Settle a volume's Unknown structures](../how-to/settle-a-volumes-unknown-structures.md)
 - [Settle a volume's Questionable locations](../how-to/settle-a-volumes-questionable-locations.md)
 - [Settle a doubtful cell and relabel it](../how-to/settle-a-doubtful-cell-and-relabel-it.md)
 - [Settle one-way links between same-type halves](../how-to/settle-one-way-links-between-same-type-halves.md)
+- [Find cells whose end marks contradict children beyond them](../how-to/find-cells-whose-end-marks-contradict-children-beyond-them.md)
+- [Find Off Edge marks placed away from the volume's edge](../how-to/find-off-edge-marks-placed-away-from-the-volumes-edge.md)
+- [Settle Off Edge marks on locations linked above and below](../how-to/settle-off-edge-marks-on-locations-linked-above-and-below.md)
+
+### Find problems across a whole volume
+
 - [Check that both halves of a gap junction agree](../how-to/check-that-both-halves-of-a-gap-junction-agree.md)
 - [Use self gap junctions per class as a tracing-quality check](../how-to/use-self-gap-junctions-per-class-as-a-tracing-quality-check.md)
 - [Find child structures whose type doesn't fit their parent](../how-to/find-child-structures-whose-type-doesnt-fit-their-parent.md)
@@ -207,23 +259,25 @@ Every page for people who trace cells, synapses and gap junctions in Viking, in 
 - [Find structures with no locations or with locations on a missing section](../how-to/find-structures-with-no-locations-or-with-locations-on-a-missing-section.md)
 - [Find fragments to merge across a volume](../how-to/find-fragments-to-merge-across-a-volume.md)
 - [Rank cells whose tracing stops short of their synapses](../how-to/rank-cells-whose-tracing-stops-short-of-their-synapses.md)
-- [Find cells whose end marks contradict children beyond them](../how-to/find-cells-whose-end-marks-contradict-children-beyond-them.md)
-- [Find Off Edge marks placed away from the volume's edge](../how-to/find-off-edge-marks-placed-away-from-the-volumes-edge.md)
-- [Settle Off Edge marks on locations linked above and below](../how-to/settle-off-edge-marks-on-locations-linked-above-and-below.md)
 - [List a volume's untraced sections](../how-to/list-a-volumes-untraced-sections.md)
 
 ## Look it up
 
+### Viking
+
 - [Keyboard shortcuts](../reference/viking/client/shortcuts.md)
 - [How a volume's UserSettings.xml is served and updated](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md): why a volume's keys can differ from the defaults
-- [Structure types and links](../reference/structure-types-and-links.md)
-- [Annotation conventions](../explanation/annotation-conventions.md)
-- [How annotations are stored](../explanation/annotation-data-model.md)
-- [Annotation records](../reference/annotation-records.md)
-- [Glossary](../reference/glossary.md)
 - [Locations and Child Structures tab columns](../reference/locations-and-child-structures-columns.md)
 - [Viewer and Annotation Preferences](../reference/viewer-and-annotation-preferences.md)
 - [Viking error and warning messages](../reference/viking-error-messages.md)
 - [Viking's local files](../reference/vikings-local-files.md)
 - [Viking changelog](../reference/viking/client/changelog.md): also under **Help → Change Log** in Viking
-- [Viking reference](../reference/viking/index.md)
+- [Viking reference](../reference/viking/index.md): the client and server pages kept in the Viking repository
+
+### Annotations
+
+- [Structure types and links](../reference/structure-types-and-links.md)
+- [Annotation conventions](../explanation/annotation-conventions.md)
+- [How annotations are stored](../explanation/annotation-data-model.md)
+- [Annotation records](../reference/annotation-records.md)
+- [Glossary](../reference/glossary.md)

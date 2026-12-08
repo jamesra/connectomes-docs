@@ -23,14 +23,12 @@ sources:
 
 For every fork of every cell in a class, measure the angle between the two daughter branches in 3D and how the
 calibre changes from the parent branch to the daughters, and check each number against what 70 nm sections and
-hand-drawn circles can resolve. Rall's 3/2 power rule is one use of the taper. The code reads RC1's public OData
-service; no account and no Viking.
+hand-drawn circles can resolve. The code reads RC1's public OData service; no account and no Viking.
 
-Branch angles and taper are part of a cell's shape that a model inherits. The angle sets how a tree fills its field
-for a given length of cable (Cuntz et al. 2010). The calibres at a fork set how current divides there. If the parent's
-diameter to the 3/2 power equals the sum of the daughters' diameters to the 3/2 power, a tree can be reduced to one
-equivalent cylinder (Rall 1959; Rall and Rinzel 1973), so the check says whether that simplification is fair for a
-class.
+A model inherits these numbers. The angle sets how a tree fills its field for a given length of cable (Cuntz et al.
+2010); the calibres set how current divides at a fork. If the parent's diameter to the 3/2 power equals the sum of the
+daughters', the tree reduces to one equivalent cylinder (Rall 1959; Rall and Rinzel 1973): the `Rall` column says
+whether that is fair for a class.
 
 ## What the code measures
 
@@ -59,38 +57,11 @@ its main continuation.
 | With three or more daughters | No single angle | Taper only |
 | With fewer than 2 circles on any branch within 0.5 to 3 µm | Outlines and points are not a calibre (below) | Angles only |
 
-Only circles give a calibre. A circle is the largest that fits inside the cell on that section (Anderson et al.
-2011), so on a process cut at a slant it measures the short axis, the true diameter. An outline goes round the whole
-profile and grows with slant, forks and swellings
-([Measure process calibre by IPL depth across a class](measure-process-calibre-by-ipl-depth-across-a-class.md)). The
-fork location itself is left out of the taper (the first 0.5 µm), because a fork's profile is drawn wide. A fork
+Only circles give a calibre: a circle is the largest that fits inside the cell on a section (Anderson et al. 2011),
+while an outline grows with slant, forks and swellings
+([Measure process calibre by IPL depth across a class](measure-process-calibre-by-ipl-depth-across-a-class.md#circles-and-outlines-are-reported-apart)).
+The fork location itself is left out of the taper (the first 0.5 µm) because a fork's profile is drawn wide. A fork
 drawn as an outline keeps its angle: the outline's centre is the fork's position.
-
-## What 70 nm sections and hand-drawn circles can resolve
-
-RC1's sections are 70 nm thick and its pixels 2.18 nm (Anderson et al. 2011), but neither number is the limit here.
-Step 6 measures the limits from the data:
-
-- **Where a centre is placed.** Along runs of three circles on consecutive sections, a straight process would put
-  the middle centre on the line between the other two. The scatter about that line is about 65 nm per section in X
-  and Y. That includes the annotator's placement, registration between sections and any real bend, so it is an upper
-  limit. In Z a location sits somewhere within its 70 nm section (± 35 nm).
-- **What that does to an angle.** Moving every fork and chord end by that scatter moves a fork's angle by a median
-  of 3° when both daughters run near the section plane, 4° when they slant, and 6° when a daughter runs within 30°
-  of the Z axis. A daughter near the Z axis is short in X and Y, so tens of nanometres of scatter turn its direction
-  further. Read differences between classes of a few degrees as noise.
-- **What the section plane hides.** Most branches here run nearly within the sections: at 85 % of the counted forks a
-  link within the first 2 µm moves more than 1 µm in X and Y between its two sections. There the process runs
-  inside one section, which shows it as one profile. Where along that run the fork lies, and any bend within the
-  section, are not recorded; the chord follows the link.
-- **The Z scale.** If the true section thickness were 10 % less or more than `Scale()` says (compression in cutting,
-  shrinkage), angles would move by a median of 1° and at 90 % of forks by under 3°.
-- **A projection is not a 3D angle.** Measured with Z left out, as one section or a flat drawing shows it, the angle
-  differs from the 3D angle by a median of 7°, and by more than 20° at a quarter of the forks.
-- **Calibre.** Circles on neighbouring sections of one process differ by about 0.02 µm at 0.16 µm across (13 %) and
-  0.11 µm at 1.9 µm across (6 %). A thin daughter's diameter is the least certain, and the 3/2 power makes a 13 %
-  diameter error about 20 % in `Rall`. Circles under 0.1 µm across are worth a look in Viking first
-  ([Measure process calibre by IPL depth across a class](measure-process-calibre-by-ipl-depth-across-a-class.md)).
 
 ## Measure two classes
 
@@ -414,6 +385,29 @@ Most rod bipolar cells in RC1 are traced without their soma, so fewer than half 
   [Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md).
 - **A link over 10 µm** between two sections (3 forks). Such a link usually joins the wrong location; open it with
   [Find a cell](find-a-cell.md).
+
+### What 70 nm sections and hand-drawn circles can resolve
+
+RC1's sections are 70 nm thick and its pixels 2.18 nm (Anderson et al. 2011), but neither is the limit here. Step 6
+measures the limits:
+
+- **Centre placement.** Along runs of three circles on consecutive sections, the middle centre scatters about 65 nm
+  per section in X and Y from the line through the other two. That includes placement, registration and any real
+  bend, so it is an upper limit. In Z a location sits anywhere within its 70 nm section (± 35 nm).
+- **Angle.** That scatter moves a fork's angle by a median of 3° when both daughters run near the section plane, 4°
+  when they slant, and 6° when a daughter runs within 30° of the Z axis (short in X and Y, so it turns further).
+  Read class differences of a few degrees as noise.
+- **The section plane hides some forks.** At 85 % of counted forks a link within the first 2 µm moves more than 1 µm
+  in X and Y: the process runs inside one section, shown as one profile. Where along that run the fork lies, and any
+  bend within the section, are not recorded; the chord follows the link.
+- **Z scale.** Sections 10 % thinner or thicker than `Scale()` says (cutting compression, shrinkage) move angles by a
+  median of 1°, and by under 3° at 90 % of forks.
+- **Projection.** Without Z, as one section or a flat drawing shows it, the angle differs from 3D by a median of 7°,
+  and by more than 20° at a quarter of the forks.
+- **Calibre.** Circles on neighbouring sections of one process differ by about 0.02 µm at 0.16 µm across (13 %) and
+  0.11 µm at 1.9 µm across (6 %). The 3/2 power makes a 13 % error in a thin daughter about 20 % in `Rall`. Look at
+  circles under 0.1 µm across in Viking first
+  ([Measure process calibre by IPL depth across a class](measure-process-calibre-by-ipl-depth-across-a-class.md)).
 
 ## Use it
 

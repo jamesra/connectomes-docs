@@ -103,7 +103,8 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Re-register a CMP section after a TEM re-registration | [Re-register a CMP section after a TEM re-registration](../how-to/re-register-a-cmp-section-after-a-tem-re-registration.md) | new |
 | Make figures from a volume (Capture Screen, Export Frames, Export Tiles, scale, citing) | [Make figures from a volume](../how-to/capture-images-and-frames.md) | new |
 | Analyse a cell's network (tutorial) | [Analyse a cell's network](../tutorials/analyze-a-cell-network.md) | new |
-| Pen Mode and segmentation | [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md) | new |
+| Draw and correct outlines with Pen Mode | [Draw and correct cell outlines with Pen Mode](../how-to/draw-outlines-pen-and-segmentation.md) | new |
+| Segmentation proposals in Viking (AutoPoly, paintbrush, Resegment) | [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md) | new (split from Draw outlines) |
 | Redraw a circle-traced cell with outlines | [Redraw a circle-traced cell with outlines: cell 173511 in RC1](../tutorials/redraw-a-circle-traced-cell-with-outlines.md) | new |
 | Edit an outline's points, holes and position with the mouse | [Reshape an outline with the mouse](../how-to/reshape-an-outline-with-the-mouse-points-holes-and-moving-it.md) | new |
 | Convert a location's shape (circle, outline, line) | [Convert a location's shape](../how-to/convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md) | new |
@@ -209,6 +210,7 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Install the shared certificate by hand when renewal fails | [Install the shared certificate by hand when renewal fails](../how-to/install-the-shared-certificate-by-hand-when-renewal-fails.md) | new |
 | Read viking-certs' renew log | [Read viking-certs' renew log](../how-to/read-viking-certs-renew-log.md) | new |
 | Recover from an expired certificate on one host | [Recover from an expired certificate on one host](../how-to/recover-from-an-expired-certificate-on-one-host.md) | new |
+| Practise recovering from an expired certificate (Pebble, throwaway containers) | [Practise recovering from an expired certificate in throwaway containers](../how-to/practise-recovering-from-an-expired-certificate.md) | new (split from Recover from an expired certificate) |
 | Reissue the shared certificate after a key leak | [Reissue the shared certificate after a key leak](../how-to/reissue-the-shared-certificate-after-a-key-leak.md) | new |
 | Switching the web host between Let's Encrypt and ACME-EAB | [Switch the web host between Let's Encrypt and ACME-EAB without a sign-out gap](../how-to/switch-the-web-host-between-lets-encrypt-and-acme-eab.md) | new |
 | Tell users before an Identity certificate renewal | [Tell users before an Identity certificate renewal](../how-to/tell-users-before-an-identity-certificate-renewal.md) | new |
@@ -487,7 +489,7 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Certificate for an nginx volume server | [Get and renew a certificate for an nginx volume server](../how-to/get-and-renew-a-certificate-for-an-nginx-volume-server.md) | new |
 | Read health-check output | [Read health-check output and fix an unhealthy container](../how-to/read-health-check-output-and-fix-an-unhealthy-container.md) | new |
 | WSL VM memory and swap on the dev box | [Size the dev box's WSL VM memory and swap](../how-to/size-the-dev-boxs-wsl-vm-memory-and-swap.md) | new |
-| Swap and memory headroom on a compute host | [Swap and memory headroom on a Linux compute host](../explanation/swap-and-memory-headroom-on-a-linux-compute-host.md) | new |
+| Swap and memory on a compute host | [Swap and memory on a Linux compute host](../explanation/swap-and-memory-headroom-on-a-linux-compute-host.md) | new |
 | Memory on the GPU host | [Memory on the GPU host](../explanation/memory-on-the-gpu-host.md) | new |
 | Out-of-memory kills after an incident | [Find and read out-of-memory kills after an incident](../how-to/find-and-read-out-of-memory-kills-after-an-incident.md) | new |
 | Find and read a stack's saved before-action console logs | [Find and read a stack's saved before-action console logs](../how-to/find-and-read-a-stacks-saved-before-action-console-logs.md) | new |

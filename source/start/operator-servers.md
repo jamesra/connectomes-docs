@@ -164,7 +164,7 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 - [What pruning removes from the dev box's image store, and what "No such image" means for rollback](../explanation/what-pruning-removes-from-the-dev-boxs-image-store.md): before you prune.
 - [Find and read out-of-memory kills after an incident](../how-to/find-and-read-out-of-memory-kills-after-an-incident.md): read them before anything restarts.
 - [Memory on the GPU host: no container limits, what the kernel kills first, training next to serving](../explanation/memory-on-the-gpu-host.md): why a container was killed.
-- [Swap and memory headroom on a Linux compute host](../explanation/swap-and-memory-headroom-on-a-linux-compute-host.md): what bootstrap sets today.
+- [Swap and memory on a Linux compute host](../explanation/swap-and-memory-headroom-on-a-linux-compute-host.md): what bootstrap sets today.
 - [Recover a host after a reboot or power cut](../how-to/recover-a-host-after-a-reboot.md): bring the services back.
 - [Recover the dev box after a Docker Desktop or WSL restart](../how-to/recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md): what comes back by itself and what doesn't.
 - [A service account is locked or expired](../how-to/recover-a-locked-or-expired-service-account.md): unlock in the right order, bring the pools back.
@@ -217,7 +217,8 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 - [Add a name to the shared certificate](../how-to/add-a-name-to-the-shared-certificate.md): names.d, wildcard limits, the sign-out restart.
 - [Renew the Identity certificate, and fix a failed renewal](../how-to/renew-the-identity-certificate.md): keep sign-in working.
 - [Tell users before an Identity certificate renewal](../how-to/tell-users-before-an-identity-certificate-renewal.md): the renewal date and hour, and the notice.
-- [Recover from an expired certificate on one host](../how-to/recover-from-an-expired-certificate-on-one-host.md): what users see and the order; practise with Pebble.
+- [Recover from an expired certificate on one host](../how-to/recover-from-an-expired-certificate-on-one-host.md): what users see and the order.
+- [Practise recovering from an expired certificate in throwaway containers](../how-to/practise-recovering-from-an-expired-certificate.md): Pebble and two nginx stand-ins.
 - [Install the shared certificate by hand when renewal fails](../how-to/install-the-shared-certificate-by-hand-when-renewal-fails.md): certs manual, push, back to automatic.
 - [Switch the web host between Let's Encrypt and ACME-EAB without a sign-out gap](../how-to/switch-the-web-host-between-lets-encrypt-and-acme-eab.md): rehearse with Pebble first.
 - [Reissue the shared certificate after a key leak](../how-to/reissue-the-shared-certificate-after-a-key-leak.md): `stack.ps1 certs reissue`; signs everyone out.

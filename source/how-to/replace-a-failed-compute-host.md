@@ -19,13 +19,13 @@ sources:
 Put a new machine in place of a compute host that is gone: restore its settings and models from the last archive,
 give it the certificate, start its stacks, point the web host's proxy at it, and check.
 
-Use it when the machine will not come back (dead disk or board, sent away for repair). If it may come back after a
-restart, use [Recover a host after a reboot or power cut](recover-a-host-after-a-reboot.md) first. The web host, the IIS host and Identity have their
-own order: [Recover the whole site after losing several hosts](recover-the-whole-site.md).
+Use it when the machine will not come back. If it may come back after a restart:
+[Recover a host after a reboot or power cut](recover-a-host-after-a-reboot.md). Other hosts lost too:
+[Recover the whole site after losing several hosts](recover-the-whole-site.md).
 
-Placeholders: `<new>` is the new machine's target key on the dev box (keep the old key, for example `compute`, when
-the name stays); `<host name>` the LAN name the web host and the dev box use for it; `<date>` the archive's date.
-Commands run on the dev box in PowerShell 7 unless a step says otherwise.
+`<new>` is the new machine's target key on the dev box (the old key, such as `compute`, if the name stays); `<host
+name>` its LAN name; `<date>` the archive's date. Commands run on the dev box in PowerShell 7 unless a step says
+otherwise.
 
 ## What stops while it is gone
 
@@ -55,9 +55,7 @@ Commands run on the dev box in PowerShell 7 unless a step says otherwise.
    tar -tzf viking-compute-<date>.tgz | grep '^Data/viking-segmentation/models/'
    ```
 
-   With no archive, fill in the settings again as for a new host
-   ([Add a new host to the deployment](add-a-new-host-to-the-deployment.md), steps 3 and 4) and fetch each model's
-   weights from where it was trained, or train it again ([Train a segmentation model](train-a-segmentation-model.md)).
+   No archive? See [Less common](#replace-compute-no-archive).
 4. **Choose the name.**
    - **Same name** (simplest): ask IT to move the old host's DNS record and address reservation to the new
      machine. The proxy then needs no change (step 9).
@@ -65,17 +63,13 @@ Commands run on the dev box in PowerShell 7 unless a step says otherwise.
 5. **Send the network requests** for the new machine, as for any new host
    ([Add a new host to the deployment](add-a-new-host-to-the-deployment.md), "Before you start", item 3). With the
    same name and address, the existing firewall openings usually still apply; ask IT to confirm.
-6. **If someone else may read the old disk** (a repair shop, a warranty return), replace what it held: revoke its
-   `GITHUB_TOKEN` on GitHub and use a new one ([Set up accounts and tokens](accounts-and-tokens.md)); give each
-   `VIKING_<CLIENT>_CLIENT_SECRET` it held a new value ([Rotate a secret](rotate-a-secret.md)); ask the NAS owner
-   for a new password for the share login in `Run/nornir-net-mounts`.
+6. **Old disk out of your hands?** See [Less common](#replace-compute-old-disk).
 
 ## 1. Prepare the machine
 
-Follow [Add a new host to the deployment](add-a-new-host-to-the-deployment.md), step 1: the NVIDIA driver,
-`bootstrap-ubuntu.sh --gpu`, the connectomes-deploy clone and the checkouts the old host's stacks ran from. Use the
-same paths as the old host (`/srv/src/...`), so the restored `host.env` points at them. Size a different machine
-with [Size a new compute host](size-a-new-compute-host.md).
+Follow [Add a new host to the deployment](add-a-new-host-to-the-deployment.md), step 1, with the old host's paths
+(`/srv/src/...`) so the restored `host.env` points at them. Size a different machine with
+[Size a new compute host](size-a-new-compute-host.md).
 
 ## 2. Create the layout
 
@@ -102,10 +96,10 @@ Log out and back in. The templates it copies are replaced in step 3.
    ls -l /srv/docker/Run /srv/docker/Data/viking-segmentation
    ```
 
-   The deploy account must own them. If they show another account or a number, give them back:
+   The deploy account must own them; if not:
    `sudo chown -R deploy: /srv/docker/Run /srv/docker/Data/viking-segmentation`.
 3. Every secret file must keep mode `600` ([Host layout](../reference/host-layout.md), Permissions). This lists any
-   that don't:
+   other:
 
    ```bash
    find /srv/docker/Run -path '*secrets*' -type f ! -perm 600
@@ -141,8 +135,8 @@ On the new machine. These lines hold paths and names, not secrets:
    ls -R /srv/docker/Data/viking-segmentation/models
    ```
 
-   The default model's file is `SAM2_CHECKPOINT` in the run env (`/models/<file>` in the container is the models
-   folder). If `SEGMENTATION_MODEL_HOST` is set, the weights live there instead, and the archive did not hold them.
+   The default model's file is `SAM2_CHECKPOINT` in the run env (`/models/<file>` in the container). If
+   `SEGMENTATION_MODEL_HOST` is set, the weights live there and were not in the archive.
 
 ## 5. Log Docker in to GHCR
 
@@ -219,16 +213,15 @@ must show `[<stack>] configuration complete`.
    stack.ps1 doctor -Target <new>
    ```
 
-   It must show no firewall warning. Either of these means the filter is missing or unchecked:
+   It must show no firewall warning:
    - `[WARN] segmentation ports <ports> are published on all addresses and DOCKER-USER has no rule for them`: item 1
      is not done.
    - `[WARN] segmentation ports <ports> are published on all addresses; could not read DOCKER-USER (needs sudo): confirm they are filtered`:
-     the deploy account could not read the rules without a password. Ask the server owner to confirm the filter.
+     the deploy account can't read the rules; ask the server owner to confirm the filter.
 
 ## 9. Point the proxy at it
 
-**Same name:** nothing to change. The proxy looks the name up again every 30 seconds, so it reaches the new machine
-once the DNS record moved. Go to step 10.
+**Same name:** nothing to change; the proxy looks the name up every 30 seconds. Go to step 10.
 
 **New name** (users notice): on the web host,
 
@@ -261,8 +254,8 @@ once the DNS record moved. Go to step 10.
    Every segmentation upstream reads `[viking-proxy] upstream <host name>:<port> reachable from <container>`.
 2. **A model answers:** [Check which model answered an outline](check-which-model-answered-an-outline.md), for the
    default model and one row.
-3. **A person segments.** In Viking, draw one outline with Pen Mode on a volume
-   ([Draw and correct cell outlines: Pen Mode and segmentation](draw-outlines-pen-and-segmentation.md)).
+3. **A person segments.** In Viking, get and accept one proposal on a volume
+   ([Get and accept a segmentation proposal](get-and-accept-a-segmentation-proposal.md)).
 4. **The NAS shares** are mounted for `nornir-build`:
    [Recover a host after a reboot or power cut](recover-a-host-after-a-reboot.md), step 2.
 5. **Builds.** Tell build owners to start their builds again ([Run the TEM scripts](run-the-tem-scripts.md)).
@@ -273,6 +266,24 @@ once the DNS record moved. Go to step 10.
 2. Tell users segmentation is back, and close the incident.
 3. The daily check covers the new machine through `targets.psd1`
    ([Check the services each day](check-the-services-each-day.md)).
+
+## Less common
+
+(replace-compute-no-archive)=
+### No archive
+
+Fill in the settings again as for a new host
+([Add a new host to the deployment](add-a-new-host-to-the-deployment.md), steps 3 and 4) and fetch each model's
+weights from where it was trained, or train it again ([Train a segmentation model](train-a-segmentation-model.md)).
+Skip step 3 of this page.
+
+(replace-compute-old-disk)=
+### The old disk may be read by someone else
+
+If the old disk goes to a repair shop or a warranty return, replace what it held: revoke its `GITHUB_TOKEN` on GitHub
+and use a new one ([Set up accounts and tokens](accounts-and-tokens.md)); give each `VIKING_<CLIENT>_CLIENT_SECRET`
+it held a new value ([Rotate a secret](rotate-a-secret.md)); ask the NAS owner for a new password for the share login
+in `Run/nornir-net-mounts`.
 
 ## Troubleshooting
 

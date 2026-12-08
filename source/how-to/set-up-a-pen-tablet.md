@@ -30,7 +30,8 @@ the pen's buttons, and what each part of the pen does in Viking.
 
 A pen draws outlines along membranes faster and more closely than a mouse. Viking reads the pen's tip, hover,
 side (barrel) button and eraser separately; drawing itself is in
-[Draw outlines: Pen Mode and segmentation](draw-outlines-pen-and-segmentation.md).
+[Draw and correct cell outlines with Pen Mode](draw-outlines-pen-and-segmentation.md) and
+[Get and accept a segmentation proposal](get-and-accept-a-segmentation-proposal.md).
 
 ## 1. Set up the tablet driver
 

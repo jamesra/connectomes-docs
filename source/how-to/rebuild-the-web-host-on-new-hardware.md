@@ -14,22 +14,17 @@ sources:
 
 # Rebuild the web host on new hardware
 
-Put a new machine in place of a lost web host: restore its settings, start the proxy, get the certificate back,
-then the placeholder Identity and the documentation site, in an order that keeps the load balancer's {term}`health checks <health check>`
-passing.
+Put a new machine in place of a lost web host, in an order that keeps the load balancer's
+{term}`health checks <health check>` passing. If the host may come back after a restart:
+[Recover a host after a reboot or power cut](recover-a-host-after-a-reboot.md). Other hosts lost too:
+[Recover the whole site after losing several hosts](recover-the-whole-site.md), which sends you here.
 
-Use it when one web host is gone for good (dead disk or board, a machine sent away). If it may come back after a
-restart, use [Recover a host after a reboot or power cut](recover-a-host-after-a-reboot.md). When other hosts are
-lost too, follow [Recover the whole site after losing several hosts](recover-the-whole-site.md); its step 4 sends you
-here.
-
-Placeholders: `<date>` is the date of the newest `viking-web-<date>.tgz` archive, `<host name>` the LAN name of the
-new machine, `<domain>` the `VIKING_DOMAIN`. Commands run on the dev box in PowerShell 7 unless a step says "on the
-web host".
+`<date>` is the newest `viking-web-<date>.tgz` archive's date, `<host name>` the new machine's LAN name, `<domain>`
+the `VIKING_DOMAIN`. Commands run on the dev box in PowerShell 7 unless a step says "on the web host".
 
 ```{note}
-Written from the code and the linked pages, not rehearsed on a real web host. Rehearse the parts you can on a scratch
-layout first ([Rehearse a stack change on a scratch layout](rehearse-a-stack-change-on-a-scratch-layout.md)).
+Not rehearsed on a real web host. Rehearse what you can first
+([Rehearse a stack change on a scratch layout](rehearse-a-stack-change-on-a-scratch-layout.md)).
 ```
 
 ## What stops while it is gone
@@ -63,9 +58,9 @@ flowchart TB
     F --> G["11. Check"]
 ```
 
-The proxy goes first: every other stack on the host joins its network, and Let's Encrypt checks names through it.
-The documentation site goes last, because the load balancer's health checks reach the proxy's default route, and
-that route must lead to a live listener ([Route a name through the web host's proxy](route-a-name-through-the-web-hosts-proxy.md)).
+The proxy goes first: every other stack joins its network, and Let's Encrypt checks names through it. The
+documentation site goes last: the load balancer's health checks reach the proxy's default route, which must lead to
+a live listener ([Route a name through the web host's proxy](route-a-name-through-the-web-hosts-proxy.md)).
 
 ## Before you start
 
@@ -90,14 +85,11 @@ that route must lead to a live listener ([Route a name through the web host's pr
    from its step 2 for the documentation site.
 4. **Ask IT for the network**, as for any new host ([Add a new host to the deployment](add-a-new-host-to-the-deployment.md),
    "Before you start", item 3). Keep the old addresses if you can: the load balancer and public DNS then need no
-   change. When the proxy and Identity have their own addresses on the public {term}`VLAN`, the VLAN must also be trunked to
-   the new machine's switch ports, with the same two MAC addresses allowed
+   change. When the proxy and Identity have their own addresses on the public {term}`VLAN`, the VLAN must also be
+   trunked to the new machine's switch ports, with the same two MAC addresses allowed
    ([Give the proxy and Identity their own address on the public VLAN](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md),
    "Before you start").
-5. **If someone else may read the old disk** (a repair shop, a warranty return), replace what it held: each host's
-   `GITHUB_TOKEN`, the shared client secrets, the placeholder Identity's own secrets, and the ACME account key if
-   `TLS_MODE` is `acme-eab` ([Rotate a secret](rotate-a-secret.md)). Do it after the rebuild, at a time you
-   announce.
+5. **Old disk out of your hands?** See [Less common](#less-common).
 
 ## 1. Prepare the machine
 
@@ -116,9 +108,8 @@ On the web host:
    ```
 
    Log out and back in.
-2. Copy the archive to your home folder, unpack it, check owners and secret modes, then delete the copy (it holds
-   secrets). The checks and the owner fix are those of
-   [Replace a failed compute host](replace-a-failed-compute-host.md), step 3:
+2. Copy the archive to your home folder, unpack it, check owners and secret modes (and fix them as in
+   [Replace a failed compute host](replace-a-failed-compute-host.md), step 3), then delete the copy: it holds secrets.
 
    ```bash
    sudo tar -xzf ~/viking-web-<date>.tgz -C /srv/docker
@@ -137,8 +128,8 @@ On the web host. These commands print names and paths, not secrets.
    grep -E '^[A-Z0-9_]*REPO_ROOT_HOST=' /srv/docker/Run/_host/host.env
    ```
 
-2. **The network card.** A new machine often names its card differently. Compare the card in the proxy's run env
-   with the machine's cards, and correct `PROXY_LAN_PARENT` (keep the `.<VLAN id>` part) if it is missing:
+2. **The network card**, often named differently on a new machine. If `PROXY_LAN_PARENT` names a card the machine
+   lacks, correct it (keep the `.<VLAN id>` part):
 
    ```bash
    grep -E '^PROXY_LAN_PARENT=' /srv/docker/Run/viking-proxy/viking-proxy.run.env
@@ -161,11 +152,10 @@ On the web host. These commands print names and paths, not secrets.
    grep -E '^DOCS_SYNC_UID=' /srv/docker/Run/viking-docs/viking-docs.run.env
    ```
 
-   Change it in an editor if they differ
-   ([Restore the documentation site on a new web host](restore-the-documentation-site-on-a-new-web-host.md), step 5,
-   says why).
+   Change it if they differ (why:
+   [Restore the documentation site on a new web host](restore-the-documentation-site-on-a-new-web-host.md), step 5).
 5. **Hold the bare domain on the proxy's landing page.** If the proxy's run env sends the bare domain and the
-   default route to `viking-docs`, comment both lines out for now; step 10 puts them back once the site answers:
+   default route to `viking-docs`, comment both lines out; step 10 puts them back:
 
    ```bash
    cp /srv/docker/Run/viking-proxy/viking-proxy.run.env /srv/docker/Run/viking-proxy/viking-proxy.run.env.bak-$(date +%Y%m%d-%H%M%S)
@@ -184,17 +174,17 @@ On the web host. These commands print names and paths, not secrets.
 
 ## 4. Copy the files Run/ does not hold
 
-The archive has no `Data/`. Two drop-in folders there matter, and the compute host keeps the source of both. On the
-web host, after `stack.ps1 viking-proxy up` in step 6 has created the folders (or create them with `mkdir -p`):
+The archive has no `Data/`. Two drop-in folders there matter; the compute host keeps the source of both. On the web
+host, after step 6 has created the folders (or `mkdir -p` them):
 
 1. **The segmentation routes** (`models.d`): copy the compute host's map in
    ([Route a segmentation model from a compute host to the web host's proxy](route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md),
    "On the web host", step 2).
 2. **The certificate's extra names** (`names.d`): copy the compute host's names file (same page, step 3, the `scp`
-   line only). The compute host's copy of the certificate lists every name the old one covered. Any name there that
-   is in neither `names.d` nor a `VIKING_HOSTNAME_*` key was added by hand; write it into a file of your own in
-   `names.d` ([Add a name to the shared certificate](add-a-name-to-the-shared-certificate.md), step 3.1). To read
-   the list, on the compute host:
+   line only). A name in the compute host's certificate that is in neither `names.d` nor a `VIKING_HOSTNAME_*` key
+   was added by hand: write it into a file of your own in `names.d`
+   ([Add a name to the shared certificate](add-a-name-to-the-shared-certificate.md), step 3.1). The list, on the
+   compute host:
 
    ```bash
    openssl x509 -in /srv/docker/Certs/<name>/fullchain.pem -noout -ext subjectAltName
@@ -220,10 +210,9 @@ stack.ps1 viking-proxy up -Target web
 stack.ps1 viking-proxy status -Target web
 ```
 
-`status` ends with an `[OK  ] health ... -> 200` line. With the VLAN overlay, the health check runs inside the container,
-and tests from the host itself fail by design; check from another machine as in
-[Give the proxy and Identity their own address on the public VLAN](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md),
-step 4. Then do step 4 above.
+`status` ends with an `[OK  ] health ... -> 200` line. With the VLAN overlay, tests from the host itself fail by
+design; check from another machine
+([VLAN page](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md), step 4). Then do step 4 above.
 
 ## 7. Get the certificate
 
@@ -235,27 +224,13 @@ stack.ps1 certs status -Target web
 ```
 
 `certs status` must show `[OK  ]` on the `cert <name> ...` line and `certificate covers all <n> hostnames`. The
-command also starts `viking-certs`, which renews from now on. A new certificate has a new key. The working Identity
-has its own certificate on the dev box, so this signs nobody out of their work.
+command also starts `viking-certs`, which renews from now on. The new certificate has a new key; the working
+Identity has its own certificate on the dev box, so this signs nobody out.
 
-**If it can't be issued yet** (no account key, the authority unreachable, port 80 closed for `letsencrypt`): serve
-the certificate the compute host still holds, with the renewer in `manual` mode. Set `TLS_MODE=manual` in
-`host.env` (and in the run env if it has the line), then:
-
-```powershell
-stack.ps1 certs push -From compute -Target web
-stack.ps1 viking-certs up -Target web
-stack.ps1 certs status -Target web
-```
-
-Within 5 minutes the renewer gives the key files the group from `TLS_KEY_GID` and restarts the services that load
-the certificate. Go back to automatic renewal before that certificate expires:
-[Install the shared certificate by hand when renewal fails](install-the-shared-certificate-by-hand-when-renewal-fails.md),
-step 7.
+Can't be issued yet (no account key, authority unreachable, port 80 closed)? See
+[Serve the compute host's copy for now](#rebuild-web-serve-compute-copy), then skip step 8.
 
 ## 8. Push the certificate to the other hosts
-
-Only after a new certificate was issued in step 7; the copy from the compute host is already on them.
 
 ```powershell
 stack.ps1 certs push -From web
@@ -313,6 +288,32 @@ step 8 puts back the two lines you commented out in step 3.5 here; step 9 checks
 1. Take a new archive of the host ([Back up the server data](back-up-the-server-data.md)).
 2. Tell users the services are back, and close the incident.
 3. If step 7 used the compute host's copy, put a reminder in the calendar for the switch back to automatic renewal.
+
+## Less common
+
+(rebuild-web-serve-compute-copy)=
+### Serve the compute host's copy for now
+
+When step 7 can't issue a certificate, serve the one the compute host still holds, with the renewer in `manual`
+mode. Set `TLS_MODE=manual` in `host.env` (and in the run env if it has the line), then:
+
+```powershell
+stack.ps1 certs push -From compute -Target web
+stack.ps1 viking-certs up -Target web
+stack.ps1 certs status -Target web
+```
+
+Within 5 minutes the renewer gives the key files the group from `TLS_KEY_GID` and restarts the services that load
+the certificate. The other hosts already have this copy, so step 8 is not needed. Go back to automatic renewal
+before it expires:
+[Install the shared certificate by hand when renewal fails](install-the-shared-certificate-by-hand-when-renewal-fails.md),
+step 7.
+
+### The old disk may be read by someone else
+
+If the old disk goes to a repair shop or a warranty return, replace what it held after the rebuild, at a time you
+announce: each host's `GITHUB_TOKEN`, the shared client secrets, the placeholder Identity's own secrets, and the ACME
+account key if `TLS_MODE` is `acme-eab` ([Rotate a secret](rotate-a-secret.md)).
 
 ## Troubleshooting
 

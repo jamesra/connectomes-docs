@@ -198,7 +198,7 @@ How SAM2 results become outlines ([How automatic segmentation works](../explanat
 | **Show foreground and background points (debug)** | Off | On, off | Draws the blue foreground points sent with each automatic segmentation request. |
 
 Auto-Segmentation Buttons (the accept and hide buttons inside each proposal,
-[Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md)):
+[Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md)):
 
 | Setting | Default | Range | What it changes |
 |---|---|---|---|

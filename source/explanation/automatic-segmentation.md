@@ -23,7 +23,7 @@ sources:
 What happens between placing a circle in Viking and seeing a proposed outline, what the fine-tuned model learned, how
 accurate it is, and why a person still accepts every outline.
 
-How to use it in Viking: [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md).
+How to use it in Viking: [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md).
 
 ## SAM2 in one paragraph
 
@@ -81,7 +81,7 @@ Full resolution (downsample 1) is where membranes are sharpest: a membrane is a 
 pixel, and at coarser levels thin processes and membranes blur together. One fixed level also means one cached answer
 per location, whatever zoom the annotator happens to be at. Viking pauses automatic proposals when you zoom out past
 **Max Auto-Segment Downsample**
-(see Troubleshooting in [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md)).
+(see Troubleshooting in [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md#troubleshooting)).
 
 The protocol also has a volume space, for prompts that cross sections later; the server reads tiles itself only in
 mosaic space.
@@ -196,7 +196,7 @@ So the model proposes and the annotator decides:
 
 | To | Page |
 | --- | --- |
-| Use segmentation in Viking | [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md) |
+| Use segmentation in Viking | [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md) |
 | Review training masks and proposals | [Review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md) |
 | Train and evaluate a model | [Train a segmentation model](../how-to/train-a-segmentation-model.md) |
 | Deploy a model to a server | [Segmentation deployment](../reference/viking/server/deployment/segmentation.rst) |

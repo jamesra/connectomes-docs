@@ -55,15 +55,10 @@ On each server, logged in as the account you will deploy as (it must be able to 
 
    Log out and back in (this adds you to the `docker` group).
 
-   The script also sets two Docker defaults in `/etc/docker/daemon.json`, keeping the keys already there (the
-   NVIDIA runtime) and any value already set: a size limit on each container's console log, so long-running
-   containers can't fill the disk, and the address pools Docker takes new networks from, so a network created
-   without a subnet never takes a range the site's LAN uses
-   ([Before creating a Docker network on a shared host](before-creating-a-docker-network-on-a-shared-host.md)).
-   On a new server it restarts Docker to apply them. When containers already run, it prints
-   `containers are running, so the daemon was NOT restarted.`: run `sudo systemctl restart docker` at a quiet
-   moment, then `stack <stack> restart` for each stack, since only containers created after the restart get the log
-   limit (`nornir-build`'s `restart` keeps its container: use `rebuild` when no build runs).
+   The script also caps each container's console log and sets the address pools for new networks in
+   `/etc/docker/daemon.json`, keeping what is already there
+   ([Before creating a Docker network on a shared host](before-creating-a-docker-network-on-a-shared-host.md)), and
+   restarts Docker. Containers already running: see [Less common](#setup-docker-not-restarted).
 2. Clone connectomes-deploy:
 
    ```bash
@@ -101,12 +96,11 @@ On each server, logged in as the account you will deploy as (it must be able to 
    pwsh /srv/connectomes-deploy/Initialize-DockerHost.ps1 -Role web -VikingRepoRoot /srv/src/Viking -SetUserEnv
    ```
 
-   It prints each folder and file it made (`copied ... (edit it)`), a short `Next:` list, then runs `doctor`. On a new
-   host `doctor` ends with `[FAIL]` lines for every empty setting and secret and for the missing certificate, and
-   `<n> problem(s).`: expected until steps 4 to 6. The `Next:` list names the order `all up` will use; follow this page for the rest.
+   It prints each file it made (`copied ... (edit it)`), a `Next:` list (the order `all up` uses) and runs `doctor`,
+   which ends with `[FAIL]` lines for every empty setting, secret and the missing certificate, and
+   `<n> problem(s).`: expected until steps 4 to 6.
 
-5. Compute host only: `Initialize-DockerHost.ps1` has no option for the {term}`Sam2Trainer` checkout. Set it in
-   `/srv/docker/Run/_host/host.env`:
+5. Compute host only: set the {term}`Sam2Trainer` checkout (no option for it) in `/srv/docker/Run/_host/host.env`:
 
    ```text
    SAM2TRAINER_REPO_ROOT_HOST=/srv/src/Sam2Trainer
@@ -140,10 +134,10 @@ that only deploys and runs no stack is set up with
 
 On each host, `Initialize-DockerHost.ps1` copied a template into every file below. Edit them on that host.
 
-- `Run/_host/host.env`: `VIKING_DOMAIN`, `TLS_MODE`, `TLS_EMAIL`. On the compute host keep `TLS_MODE=manual`, which
-  `-Role compute` wrote: its `viking-certs` only receives the web host's certificate. On the web host also `VIKING_COMPUTE_HOST` and
-  `VIKING_IIS_HOST` (LAN names or addresses the proxy uses). The checkout paths and `NORNIR_DOCKER_HOST_STACKS` are
-  already filled in.
+- `Run/_host/host.env`: `VIKING_DOMAIN`, `TLS_MODE`, `TLS_EMAIL` (checkout paths and `NORNIR_DOCKER_HOST_STACKS`
+  are filled in). Compute host: keep the `TLS_MODE=manual` that `-Role compute` wrote; its `viking-certs` only
+  receives the web host's certificate. Web host: also `VIKING_COMPUTE_HOST` and `VIKING_IIS_HOST`, the LAN names or
+  addresses the proxy uses.
 - `Run/<stack>/<stack>.run.env` for every stack the host runs. Each key is described in the template; Viking
   service keys are in the [Viking deployment pages](../reference/viking/server/deployment/toctree.rst).
 - Web host: `DOCS_REPO` and `DOCS_SYNC_UID` in `Run/viking-docs/viking-docs.run.env`
@@ -159,10 +153,9 @@ out. They are not in git.
 (setup-identity-names)=
 ### Web host: Identity names and client secrets
 
-`viking-annotation` and `viking-corrections` each have a name in Identity. You pick both names; Identity need not
-be running yet. Both services start before their Identity resources exist: until then the annotation server refuses
-every call for lack of rights, and the correction service logs `Startup section-correction rebuild failed` and
-answers that Identity is unavailable.
+`viking-annotation` and `viking-corrections` each have a name in Identity, which you pick now (Identity need not
+run yet). Until their Identity resources exist, the annotation server refuses every call for lack of rights, and the
+correction service logs `Startup section-correction rebuild failed` and answers that Identity is unavailable.
 
 1. Client secrets, on the web host:
 
@@ -170,10 +163,9 @@ answers that Identity is unavailable.
    stack secrets new viking-identity
    ```
 
-   Then copy `IDENTITY_SERVER_API_SECRET` from `Run/viking-identity/` into `Run/_host/secrets/secrets.env` as
-   `VIKING_ANNOTATION_CLIENT_SECRET`, without printing it
-   ([Accounts and tokens](accounts-and-tokens.md), step 4.4). Don't let `stack secrets new viking-annotation`
-   generate it: Identity would not know a random value. Then:
+   Copy `IDENTITY_SERVER_API_SECRET` from `Run/viking-identity/` into `Run/_host/secrets/secrets.env` as
+   `VIKING_ANNOTATION_CLIENT_SECRET`, without printing it ([Accounts and tokens](accounts-and-tokens.md), step 4.4);
+   a value `stack secrets new viking-annotation` generates is unknown to Identity. Then:
 
    ```bash
    stack secrets new viking-identity VIKING_CORRECTIONS_CLIENT_SECRET
@@ -191,9 +183,8 @@ answers that Identity is unavailable.
 
 4. After step 6, in the Identity management site, create the AnnotationServer and CorrectionService resources with
    exactly those names, and assign the correction service its volumes
-   ([Section correction](../reference/viking/server/deployment/corrections.rst)). The annotation server reads rights
-   on each call, so it works at once. The correction service rebuilds at its next scheduled run (`Rebuild__Cron`), or
-   at once after:
+   ([Section correction](../reference/viking/server/deployment/corrections.rst)). The annotation server works at once
+   (it reads rights on each call); the correction service rebuilds at its next run (`Rebuild__Cron`), or now after:
 
    ```bash
    stack viking-corrections restart
@@ -217,9 +208,7 @@ Fix every `[FAIL]` line. Certificate lines fail until step 6, and DNS lines warn
    stack.ps1 certs status -Target web
    ```
 
-   Without port 80, use `TLS_MODE=acme-eab` and `stack.ps1 certs acme-eab -Target web`, or install Pitt IT's
-   certificate with `stack.ps1 certs manual -Target web -Cert <crt> -Key <key> -Chain <chain>`
-   ([Viking TLS](../reference/viking/server/deployment/tls.rst)).
+   No port 80: see [Less common](#setup-no-port-80).
 2. Copy the certificate to the hosts that terminate TLS themselves (every target with `CertPush = $true`: compute
    and iis):
 
@@ -254,13 +243,12 @@ stack.ps1 all up -Target compute
 
 ## 8. Deploy the IIS host
 
-There is no single deploy command for the IIS host. `stack.ps1 viking-iis deploy -Target iis` runs only
-`Deploy-VikingIis.ps1 -Action Annotation` (it copies the WCF annotation server's binaries to `Release`); it creates
-no pools or applications and copies neither OData nor Export. Follow
-[Build or rebuild the IIS host](build-or-rebuild-the-iis-host.md) in its order: Windows features and runtimes, the
-certificate, the shared binaries
+Follow [Build or rebuild the IIS host](build-or-rebuild-the-iis-host.md) in its order: Windows features and
+runtimes, the certificate, the shared binaries
 ([Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), steps 1 to 4), each volume's
-pools and applications, then each volume's Export, test sets and the Export Portal.
+pools and applications, then each volume's Export, test sets and the Export Portal. `stack.ps1 viking-iis deploy
+-Target iis` alone is not enough: it runs only `Deploy-VikingIis.ps1 -Action Annotation` (the WCF annotation
+server's binaries to `Release`) and creates no pools or applications, nor copies OData or Export.
 
 `certs push` in step 6 already installed the certificate there; after changing the PFX by hand, run
 `stack.ps1 certs install-iis -Target iis`. What runs on the host:
@@ -276,3 +264,20 @@ stack.ps1 all status -Target all
 Every line should be `[OK]` and every health line starting with `[OK  ]`. From here on, updates are
 [Deploy and update stacks](deploy-and-update-stacks.md); problems are
 [Troubleshoot the server hosts](troubleshoot-server-hosts.md).
+
+## Less common
+
+(setup-no-port-80)=
+### No port 80 for Let's Encrypt
+
+In step 6, use `TLS_MODE=acme-eab` and `stack.ps1 certs acme-eab -Target web`, or install Pitt IT's certificate with
+`stack.ps1 certs manual -Target web -Cert <crt> -Key <key> -Chain <chain>`
+([Viking TLS](../reference/viking/server/deployment/tls.rst)).
+
+(setup-docker-not-restarted)=
+### Docker was not restarted
+
+On a server where containers already run, `bootstrap-ubuntu.sh` prints
+`containers are running, so the daemon was NOT restarted.` Run `sudo systemctl restart docker` at a quiet moment, then
+`stack <stack> restart` for each stack: only containers created after the restart get the log limit. `nornir-build`'s
+`restart` keeps its container; use `rebuild` when no build runs.

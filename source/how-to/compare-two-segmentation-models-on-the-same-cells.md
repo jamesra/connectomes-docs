@@ -149,7 +149,7 @@ the gallery's `GALLERY_SEGMENTATION_TARGET` reaches, and the next refresh overwr
    ([Manage users and permissions](manage-users-and-permissions.md)), so other annotators don't pick a model under
    test.
 3. In Viking, go to a section where the listed cells are still circles, with **AutoPoly** on
-   ([Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md)). Select the current model under
+   ([Get and accept a segmentation proposal](get-and-accept-a-segmentation-proposal.md)). Select the current model under
    **Annotation > Select Segmentation Service…**, look at each proposal, and reject it with the red **X**. Select the
    candidate and press **Shift+F8**: it drops this section's proposals and rejections and sends every circle in view
    again. Look at the same cells.

@@ -141,43 +141,22 @@ runs the Identity annotators sign in to ([Update the Identity server safely, Whi
    [Containers](../explanation/architecture/containers.md)): bring each back the way it was deployed, or move it to
    its stack instead ([Move a dev box service to its stack](move-a-dev-box-service-to-its-stack.md)).
 
-Without the Identity archive: Identity starts on the restored databases, everyone signs in again, and the
-management site cannot send mail or sign in until `secrets.json` is rebuilt from
-`D:\Docker\mounted-configs\IdentityServer\secrets.json.example` with new secrets
-([Rotate a secret](rotate-a-secret.md)). Without the licence key, request it again
-([Set up and check the Duende licence key](set-up-and-check-the-duende-licence-key.md)).
+No Identity archive? See [Less common](#recover-site-no-identity-archive).
 
 ## 4. The web host
 
-1. Prepare the server ([Set up the server hosts, step 2](set-up-server-hosts.md)).
-2. Unpack `viking-web-<date>.tgz` into `/srv/docker` ([Back up the server data, Restore](back-up-the-server-data.md)).
-   Without it, fill in the settings again ([Set up the server hosts, step 4](set-up-server-hosts.md)).
-3. Start the proxy, get a certificate, push it to the other hosts, then start the rest
-   ([Set up the server hosts, step 6](set-up-server-hosts.md)). The web host's certificate is not backed up; it is
-   issued again.
+Follow [Rebuild the web host on new hardware](rebuild-the-web-host-on-new-hardware.md) with `viking-web-<date>.tgz`.
+Skip its "Before you start" items 1 and 4: this recovery is already the incident, and the network requests were sent
+in step 1 here. The web host's certificate is not backed up; it is issued again (its step 7).
 
 ## 5. The IIS host
 
-The IIS host serves the WCF annotation service, OData, export and tiles: what the Viking client opens.
-
-Follow [Build or rebuild the IIS host](build-or-rebuild-the-iis-host.md), steps 1 to 9. In short:
-
-1. Install Windows Server with IIS, OpenSSH, the Windows features and the .NET 9 Hosting Bundle (its step 2;
-   [Ports and remote access](../reference/ports-and-remote-access.md)).
-2. Install the certificate: `stack.ps1 certs push -From web` from the dev box (its step 3).
-3. Copy the shared binaries of all three services, Release and Debug
-   ([Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), steps 1 to 4).
-   `stack.ps1 viking-iis deploy -Target iis` is not enough: it runs only `Deploy-VikingIis.ps1 -Action Annotation`,
-   which copies the WCF annotation server alone.
-4. The per-volume folders, application pools, connection strings and scale settings are IIS configuration, not
-   files any deploy writes. Restore them from the export in
-   [Back up and restore the IIS host's per-volume configuration](back-up-and-restore-the-iis-volume-configuration.md);
-   without an export, create them again for each volume
-   ([Add a volume to the services, step 3](add-a-volume-to-the-services.md)), with each volume's scales from
-   [Create and register a volume database, step 8](create-and-register-a-volume-database.md).
-5. Each volume's Export, the test sets and the Export Portal: its steps 6 to 8.
-6. Check: `https://websvc.<domain>/<volume>/OData/` answers with the OData service document for every volume, then
-   its step 9.
+The IIS host serves the WCF annotation service, OData, export and tiles: what the Viking client opens. Follow
+[Build or rebuild the IIS host](build-or-rebuild-the-iis-host.md), steps 1 to 9: the per-volume pools, connection
+strings and scales come from the export in
+[Back up and restore the IIS host's per-volume configuration](back-up-and-restore-the-iis-volume-configuration.md),
+not from any deploy. Check that `https://websvc.<domain>/<volume>/OData/` answers with the OData service document
+for every volume.
 
 ## 6. The compute host
 
@@ -210,6 +189,16 @@ step 1 here.
 | Segmentation models | Segmentation is unavailable for that model. | Fetch or train again. |
 | Correction maps, caches, logs | None. | Rebuilt by the services. |
 
+## Less common
+
+(recover-site-no-identity-archive)=
+### No Identity archive
+
+Identity starts on the restored databases and everyone signs in again. The management site cannot send mail or sign
+in until `secrets.json` is rebuilt from `D:\Docker\mounted-configs\IdentityServer\secrets.json.example` with new
+secrets ([Rotate a secret](rotate-a-secret.md)). Without the licence key, request it again
+([Set up and check the Duende licence key](set-up-and-check-the-duende-licence-key.md)).
+
 ## Troubleshooting
 
 | Message | Cause | Fix |
@@ -217,4 +206,4 @@ step 1 here.
 | `Deleting IdentityServer signing key <kid> because its data-protection key is not in the key ring.` | The keys, the certificate that wrapped them and the grants database are not from the same backup. | Accept the sign-in again, or restore the three from one backup (step 3). |
 | `ERROR: Timed out after <n>s waiting for SQL Server at <host>:<port>` | SQL Server is not back, or the host cannot reach it. | Step 2, then restart Identity. |
 | `Skipping <database>: no annotation SQL mapping and no OData endpoint.` | The correction service started before the volume's services were registered. | Finish step 5, then rebuild (step 7.2). |
-| Viking lists the volume but annotations do not load | The IIS application or its connection string for that volume is missing. | Step 5.3. |
+| Viking lists the volume but annotations do not load | The IIS application or its connection string for that volume is missing. | Step 5 ([Build or rebuild the IIS host](build-or-rebuild-the-iis-host.md), step 5). |
