@@ -141,7 +141,7 @@ workload filled the host.
 | Host | Next page |
 |---|---|
 | Dev box | [Size the dev box's WSL VM memory and swap](size-the-dev-boxs-wsl-vm-memory-and-swap.md); [Run training and serving on one GPU safely](run-training-and-serving-on-one-gpu.md); for the local test SQL Server, [Check or change the test SQL Server's memory cap](check-or-change-the-test-sql-servers-memory-cap.md) |
-| Linux compute host | [Swap and memory headroom on a Linux compute host](../explanation/swap-and-memory-headroom-on-a-linux-compute-host.md); [Size a new compute host](size-a-new-compute-host.md) |
+| Linux compute host | [Swap and memory on a Linux compute host](../explanation/swap-and-memory-headroom-on-a-linux-compute-host.md); [Size a new compute host](size-a-new-compute-host.md) |
 
 ## Troubleshooting
 

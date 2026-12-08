@@ -4,7 +4,7 @@ sources:
   - Viking-Net4.8:Documentation/source/index.rst
   - Viking-Net4.8:Clients/Viking/Viking/VikingChannelIdentity.cs
   - Viking-Net4.8:Clients/Viking/Viking/Services/UpdateService.cs
-  - Viking-Net4.8:.claude/skills/deploy-viking-test/SKILL.md
+  - Viking-Net4.8:.cursor/skills/deploy-viking-test/SKILL.md
   - "Viking-Net4.8:VikingChangelog.md (version headings, checked 2026-12-06)"
 ---
 

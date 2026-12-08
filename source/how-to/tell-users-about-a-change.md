@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "Viking-Net4.8:.claude/skills/deploy-viking-test/SKILL.md (#betatest announcement)"
+  - "Viking-Net4.8:.cursor/skills/deploy-viking-test/SKILL.md (#betatest announcement)"
   - Viking-Net4.8:Clients/Viking/Viking/Services/UpdateService.cs
   - Viking-Net4.8:Clients/Viking/NGVV/UI/ChangelogStartup.cs
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/VikingMain.cs
