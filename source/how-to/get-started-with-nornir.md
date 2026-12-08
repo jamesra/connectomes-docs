@@ -32,7 +32,8 @@ For operators who turn SerialEM captures into a volume.
 2. Start the build appliance and open a shell in it:
    [Run the build appliance](run-the-build-appliance.md). `TEMImport`, `TEMBuild` and `TEMAlign` are on its `PATH`.
 3. Build: [Build a volume](build-a-volume.md), with the script options in
-   [Run the TEM scripts](run-the-tem-scripts.md).
+   [Run the TEM scripts](run-the-tem-scripts.md). The scripts are templates: for a capture platform other than
+   SerialEM TEM, adapt a copy ({ref}`tem-scripts-adapt`).
 4. Watch progress: [Watch builds on the dashboard](watch-builds-on-the-dashboard.md).
 
 ## Develop Nornir

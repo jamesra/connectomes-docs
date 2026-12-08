@@ -16,7 +16,8 @@ is on [Run the servers](operator-servers.md).
 4. [Get started with Nornir](../how-to/get-started-with-nornir.md): install Nornir.
 5. [Build a volume](../how-to/build-a-volume.md): run a build from tiles to volume.
 6. [Run the TEM scripts](../how-to/run-the-tem-scripts.md): `TEMImport`, `TEMBuild` and `TEMAlign`, and what to do
-   when one stops.
+   when one stops. The scripts are templates:
+   [adapt a copy to your capture platform](../how-to/run-the-tem-scripts.md#tem-scripts-adapt).
 7. [Run the build appliance](../how-to/run-the-build-appliance.md): build in the container.
 
 ## Plan and follow a build

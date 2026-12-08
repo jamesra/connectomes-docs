@@ -47,6 +47,10 @@ The build appliance has the CMP scripts on the `PATH`, without `.sh`, next to th
 | `CMPIntoTEMAlign` | Adds hand-made registrations of the CMP sections to a TEM volume and builds the volume transforms. | Steps 4 and 5 |
 | `CMPBuild`, `CMPAlign` | Build and register a series of light sections on their own, without TEM. | {ref}`A light-only series <cmp-light-only-series>` |
 
+Like the TEM scripts, these are templates: `CMPBuild` builds every channel except `DAPI`, `TEM` and `SEM`
+(`CMPBuild.sh` 86-91) with the brightfield shading correction. Copy and edit a script when your probes or microscope
+need other channels or settings ({ref}`tem-scripts-adapt`).
+
 Importing CMP sections into a TEM volume (`CMPIntoTEMBuild.cmd`) exists only as a Windows script; step 1 gives its
 stages as one `nornir-build` chain. On Windows, each script above also has a `.cmd` version with the same stages.
 

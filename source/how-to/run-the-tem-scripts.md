@@ -16,7 +16,12 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/source_staging.py"
-  - "nornir:nornir-docker/prod/Dockerfile"
+  - "nornir:nornir-docker/prod/Dockerfile (scripts installed in /root/scripts without .sh, with _nornir_tem_common.sh beside them)"
+  - "nornir:nornir-buildmanager 543efc8 scripts/TEMBuildQuantized.sh 48, 70-76; TEMBuildLegacy.sh 56-60; TEMAlign.sh 47-48, 59-60, 70-71 (channel TEM, filters, DefaultThreshold, PixelSpacingOverrides); _nornir_tem_common.sh tem_script"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/idoc.py, mrc.py (channel TEM), dm4.py (channel SEM)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (CrushK on ImportIDoc and ImportMRC; CropTo on ImportMRC only)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py _RaiseIfAnyRequiredSelectNeverMatched"
+  - "James, q001071 (2026-12-07): the TEM scripts are templates, a guide; each capture platform needs its own tweaks"
 ---
 
 # Run the TEM scripts
@@ -29,6 +34,9 @@ on the Nornir site: [TEM build scripts](https://nornir.github.io/guides/tem_scri
 
 Each script is one `nornir-build` process. Its stages are joined by `--then`, run in order, and the run stops at the
 first failure. Progress goes to the [build dashboard](watch-builds-on-the-dashboard.md).
+
+The scripts are templates, set up for SerialEM TEM captures (channel `TEM`). Each capture platform needs its own
+tweaks: copy the script and edit the copy ({ref}`tem-scripts-adapt`).
 
 | Script | Arguments | Does |
 |---|---|---|
@@ -136,6 +144,54 @@ To keep the caches elsewhere, see [Keep import caches off an archived capture](k
 | `NORNIR_MQTT_HOST`, `NORNIR_MQTT_PORT` | `host.docker.internal`, `1883` | Where progress is sent; leave unset in the appliance. |
 | `NORNIR_BUILD_PYTHON` | `python3`, then `python` | The Python that runs `nornir-build`. |
 
+(tem-scripts-adapt)=
+
+## Adapt a script to your capture platform
+
+The scripts are a guide, written for one platform: SerialEM `.idoc` and MRC captures, whose import puts every
+section in channel `TEM`. Another microscope, camera or file format needs its own copy with its own settings. Edit
+a copy, never the scripts in the appliance: those come from the image and are replaced when it is updated.
+
+1. Copy the script and its helper file to a folder on the volume share. Each script reads
+   `_nornir_tem_common.sh` from its own folder (`TEMBuildQuantized.sh` line 48), so copy both:
+
+   ```bash
+   mkdir -p /storage4/Scripts/MyScope
+   cp /root/scripts/TEMBuildLegacy /root/scripts/_nornir_tem_common.sh /storage4/Scripts/MyScope/
+   ```
+
+   Copy the script that holds the stages: `TEMBuildQuantized` (crushed sections) or `TEMBuildLegacy` (`Raw8`), and
+   `TEMAlign`. `TEMBuild` only calls `TEMBuildQuantized`. In a Nornir checkout the same files are
+   `nornir-buildmanager/scripts/*.sh`.
+2. Edit the stage lines of the copy (the lines after `exec`). What usually changes:
+
+   | Setting | In the scripts | Change it when |
+   |---|---|---|
+   | `-Channels TEM` | Build scripts: every stage. `TEMAlign.sh` 59-60. | Your import names another channel: DM4 imports into channel `SEM`, plain images into the channel in their file name ([Import from DM4, MRC or a plain image folder](import-from-dm4-mrc-or-a-plain-image-folder.md)). The later `TEMAlign` stages select `'(?!Registered)'` and need no change. |
+   | Filter names | `Quantized`; Legacy: `Raw8`, then `Leveled` | Your import writes another filter, e.g. `Raw16` from DM4: change `-InputFilter` and `-Filters`. |
+   | Prune threshold | `400` crushed, `10.0` `Raw8` | Your tiles score on another scale: change `Prune -DefaultThreshold` ([Choose DefaultThreshold from the prune scores of crushed tiles](choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.md)). |
+   | Pixel size | `TEMAlign.sh` 47-48 | Some sections have the wrong pixel size: [Fix sections with the wrong pixel size](fix-sections-with-the-wrong-pixel-size.md). Set `NORNIR_PIXEL_SPACING_OVERRIDES`, or write `-PixelSpacingOverrides <file>` on the `AlignSections` line of your copy. |
+
+   Import settings belong to the import, not the build: `-CrushK` and `-NoCrush` (`ImportIDoc`, `ImportMRC`), and
+   `-CropTo` (`ImportMRC` only) go on the import command
+   ([Choose CrushK and CropTo for a new microscope](choose-crushk-and-cropto-for-a-new-microscope.md)).
+   `TEMImport` imports `.idoc` captures only. For MRC, the `nornir-build ImportMRC` command
+   ([Import from DM4, MRC or a plain image folder](import-from-dm4-mrc-or-a-plain-image-folder.md)) is the
+   template; to keep the wrapper, copy `TEMImport` and replace `ImportIDoc` with `ImportMRC`.
+3. Run your copy with `bash`, in the appliance shell inside `tmux`. It takes the same arguments and options as the
+   original:
+
+   ```bash
+   bash /storage4/Scripts/MyScope/TEMBuildLegacy /storage4/Volumes/MyVolume
+   ```
+
+4. Check the first sections on the [build dashboard](watch-builds-on-the-dashboard.md) and in the mosaic report
+   ([Read the mosaic report](read-the-mosaic-report.md)) before building the whole volume.
+
+A stage whose filter or transform name matches no section stops with `Select <name> matched nothing in any
+section: XPath ...`, followed by the names that exist (`Existing Filter: Raw16`). Check the channel and filter names
+in your copy against the import.
+
 (tem-scripts-troubleshooting)=
 
 ## Troubleshooting
@@ -144,6 +200,7 @@ To keep the caches elsewhere, see [Keep import caches off an archived capture](k
 |---|---|---|
 | `error: volume folder does not exist: <path>` | Typo, or the share is not mounted. | Check the path; `findmnt -t cifs` ([Run the build appliance](run-the-build-appliance.md)). |
 | `error: import folder does not exist: <path>` | As above, for the capture folder. | As above. |
+| `$'\r': command not found` as soon as the script starts | The script file has Windows (CRLF) line endings. | Strip them from your copy: `sed -i 's/\r$//' <copy>`, and from `_nornir_tem_common.sh` beside it. |
 | `-start-at RefineSectionAlignment: RefineSectionAlignment occurs 2 times in the chain; use one of RefineSectionAlignment#1 (step 5), RefineSectionAlignment#2 (step 8)` | The name occurs twice. | Use one of the listed choices. |
 | `-start-at <name>: no pipeline named "<name>" in the chain (1=CreateBlobFilter, ...)` | Not a step of this script. | Pick a name or number from the list. |
 | `-stop-after <a> (step n) comes before -start-at <b> (step m)` | The range is backwards. | Swap them. |
