@@ -92,7 +92,7 @@ Anyone with Annotate rights can do this, on any location.
    ([Draw outlines](draw-outlines-pen-and-segmentation.md)).
 2. If you changed someone else's location on a cell they are tracing, add a note saying what you changed.
 
-**Ctrl+Z** undoes your edits and moves of an outline, and moving or resizing a circle
+**Ctrl+Z** undoes your edits and moves of an outline or line, and moving or resizing a circle
 ([Undo an edit or get back a deleted annotation](undo-an-edit-or-get-back-a-deleted-annotation.md)).
 
 To move a whole child structure (a synapse half) to another cell, see

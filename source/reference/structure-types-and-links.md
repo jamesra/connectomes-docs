@@ -73,7 +73,7 @@ annotation server (in development; no released Viking uses it) does enforce the 
 whose pair of types has no rule, and saves nothing.
 
 Each volume's database can store link rules (table `PermittedStructureLink`: source type, target type, either
-direction). You see and edit them in Structure Type Management ({kbd}`F7`), tab **Link Rules**. On the volumes
+direction). You see and edit them in the Structure Type Manager ({kbd}`F7`), tab **Link Rules**. On the volumes
 in use they are a record of intent only: nothing checks a new link against them. RC1 stores none (below).
 
 Follow the type's own notes for direction. For example RC1's Glial Adjacency (267) says: a marker for glial membrane

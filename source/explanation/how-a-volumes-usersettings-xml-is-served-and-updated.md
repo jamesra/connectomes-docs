@@ -126,7 +126,7 @@ the file binds the same key. Without a working key, add a structure tag in the p
 | Action | RC1's file | Repository file |
 |---|---|---|
 | Toggle `In Progress` tag | **F6**: never fires (F6 opens the favorite structure types) | **F4** |
-| Toggle `Check` tag | **F7**: never fires (F7 opens structure type management) | **Shift+F4** |
+| Toggle `Check` tag | **F7**: never fires (F7 opens the Structure Type Manager) | **Shift+F4** |
 | IPL-GCL Boundary (235) | **Ctrl+Z**: never fires (Ctrl+Z undoes the last annotation edit) | **Ctrl+Shift+I** |
 | Toggle `Cell Morphology Region Boundary` tag | **Shift+R**: never fires (toggles `Ribbon`, listed first) | **Ctrl+Shift+R** |
 | Toggle `Study Specific Marker` tag | **Shift+M**: never fires (toggles `mNTA`, listed first) | **Ctrl+Shift+M** |

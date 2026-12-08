@@ -85,7 +85,7 @@ the same name to different things, or the same thing different names and IDs.
 
 So the definition of a type comes from the volume, not from this site. To read it:
 
-- In Viking, press **F7** (Structure Type Management) and click the type: its **Parent Type** and **Notes** are the
+- In Viking, press **F7** (Structure Type Manager) and click the type: its **Parent Type** and **Notes** are the
   volume's own description. Many types have no notes; then ask whoever leads the annotation of that volume.
 - From the volume's OData service, without Viking: `<volume>/OData/StructureTypes?$select=ID,Name,Code,ParentID,Notes`
   ([Query annotations with OData](../how-to/query-annotations-with-odata.md)).

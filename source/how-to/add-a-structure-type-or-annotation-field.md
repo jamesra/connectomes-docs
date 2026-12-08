@@ -46,7 +46,7 @@ commit order and the rules that keep released clients working. This page is the 
 
 A structure type is a row in the volume's `StructureType` table. No code changes.
 
-1. In Viking, open Structure Type Management ({kbd}`F7`). You need write access to the volume.
+1. In Viking, open the Structure Type Manager ({kbd}`F7`). You need write access to the volume.
 2. Add the type under its parent type (most types sit under Cell). Give it a name, a code and a colour.
 3. If it links to other types, add the pairs on the **Link Rules** tab. What the rules do today is on
    {ref}`Structure types and links, "Which types may link" <which-types-may-link>`.

@@ -1,15 +1,15 @@
 ---
 page-kind: how-to
 sources:
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationLineView.cs (LocationLineViewBase.GetMouseClickActionForPositionOnAnnotation: drag on a control point adjusts it, off a point links, Shift+drag on a point moves the line, Ctrl+click on the line adds a point, on a point removes it unless 2 remain, edits only on the line's own section; GetPenContactActionForPositionOnAnnotation: Shift moves; control-point hit radius is half the width; Help entries; LocationLineView (straight-segment polyline): plain drag starts a linked location, Ctrl+click only adds a point, Shift does nothing)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationLineView.cs (LocationLineViewBase.GetMouseClickActionForPositionOnAnnotation: drag on a control point adjusts it, off a point links, Shift+drag on a point moves the line, Ctrl+click on the line adds a point, on a point removes it unless 2 remain, edits only on the line's own section; GetPenContactActionForPositionOnAnnotation: Shift moves; control-point hit radius is half the width; Help entries incl. 'Move control point'; LocationLineView (straight-segment polyline) uses the same mouse handling as curves)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationOpenCurveView.cs (control points hidden in Pen Mode; GetPenActionsForShapeAnnotation: a stroke that does not cross itself offers Change1DContourAction)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/AnnotationViewFactory.cs (OPENCURVE drawn as LocationOpenCurveView, POLYLINE as LocationLineView; on the adjacent section an open curve is an arrow circle, a polyline a faint line)"
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationActions.cs (GetCursor; CreateCommandForlineOrOpenCurve; UpdateLineLocationCallback saves with no undo step; 'Could not save annotation'; EditableGeometry and UneditableMessage 'Cannot edit annotation'; ShowUnmappedEdit)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationActions.cs (GetCursor; CreateCommandForlineOrOpenCurve; UpdateLineLocationCallback: a saved edit pushes one undo step, 'Move' or 'Edit Shape', restoring shape and width; a failed save restores them at once; 'Could not save annotation'; EditableGeometry and UneditableMessage 'Cannot edit annotation'; ShowUnmappedEdit)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/AdjustControlPointCommand.cs (AdjustCurveControlPointCommand: 'Release Left Mouse Button to place control point')"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Pen/AddRemoveLineControlPointCommand.cs (a point is added on the nearest segment where the pointer is and saved at once; the point nearest the pointer is removed)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/TranslateLocationCommand.cs (TranslateOpenCurveCommand: Shift+wheel changes the width, which never goes below 1; middle click resets the size, not the width; TranslateCurveLocationCommand: Ctrl over another open curve copies its control points)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/RotateTranslateScaleCommand.cs, TranslateScaleCommandBase.cs (right drag rotates, wheel resizes, release the left button to place)"
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/ChangeContourAction.cs (Change1DContourAction: replaces the whole line, keeps the width, undo step 'Change Contour'; an unmapped stroke changes nothing and shows no message)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/ChangeContourAction.cs (Change1DContourAction: replaces the whole line, keeps the width, undo step 'Change Contour'; an unmapped stroke changes nothing and shows 'Could not replace line' via LocationActions.ShowUnmappedEdit)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/ChangeTypeAction.cs (ChangeToPolylineAction, undo step 'Change Type')"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/CreateNewLinkedLocation.cs (a pen Linked location from an open stroke is a POLYLINE)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Pen/ActionSelectionCanvasControl.cs (LabelFor: 'Replace line', 'Convert <ID> to line')"
@@ -104,7 +104,8 @@ Use this when the line is wrong along most of its length; it is quicker than mov
 3. Release, then click **Replace line**.
 
 The stroke replaces the whole line; the width stays the same. A stroke that crosses itself offers no choice for the
-line. With a pen tablet, **Shift** with the pen tip on the line starts the move above, and the pen drags it.
+line. On a straight-segment line (one drawn by a pen **Linked location**) the button reads **Convert *ID* to line**
+and does the same. The mouse edits above work the same on both kinds of line. With a pen tablet, **Shift** with the pen tip on the line starts the move above, and the pen drags it.
 
 A staged short line, then a stroke along the whole ribbon that redraws it (11 s, captioned, no sound):
 
@@ -127,15 +128,15 @@ same width. The recording saves nothing.
 
 Every edit saves when you release or click; nothing waits for a later save.
 
-| Edit | Ctrl+Z |
-| --- | --- |
-| **Replace line** with the pen | Puts the old line back. |
-| Moving, adding or removing a point | No undo step. |
-| Moving, turning, resizing or changing the width | No undo step. |
+Each edit is one **Ctrl+Z** step:
 
-After a mouse edit of a line, **Ctrl+Z** does not undo that edit: it reverts the edit before it that has an undo step,
-which may be on another location, such as an outline you changed a minute ago. To take back a mouse edit of a line,
-edit the line again by hand, or redraw it with the pen. See
+| Edit | Ctrl+Z step | Ctrl+Z |
+| --- | --- | --- |
+| **Replace line** with the pen | Change Contour | Puts the old line back. |
+| Moving, adding or removing a point | Edit Shape | Puts back the old points. |
+| Moving, turning, resizing or changing the width | Move | Puts back the old points and the old width. |
+
+If the server does not confirm the save, Viking says so and the line goes back to its old shape and width at once. See
 [Undo an edit or get back a deleted annotation](undo-an-edit-or-get-back-a-deleted-annotation.md) for what **Ctrl+Z**
 covers.
 
@@ -148,9 +149,7 @@ covers.
 | **Ctrl**+click on a dot does nothing. | The line has only two points. | Add a point first, or redraw it with the pen. |
 | **Ctrl**+click beside the line does nothing. | The click missed the line: the target is only as wide as the line. | Zoom in, or widen the line first. |
 | The wheel changes the width, not the length. | **Shift** is still held. | Release **Shift**, then roll the wheel. |
-| **Ctrl+Z** changed a different annotation. | Mouse edits of a line have no undo step, so **Ctrl+Z** reverted the edit before. | Redo that edit by hand; fix the line by editing it again. |
 | No **Replace line** after a pen stroke. | The stroke crossed itself, or did not touch the line. | Draw again, as an open stroke across the line. |
-| **Replace line** leaves the old line, with no message. | Part of the stroke lies where the section's registration has no mapping. | Draw within the aligned part of the section. |
+| **Could not replace line**: `Part of the new line lies where this section has no registration mapping. The annotation keeps its previous shape.` | Part of the stroke lies where the section's registration has no mapping. | Draw within the aligned part of the section. |
 | **Cannot edit annotation**: `Part of this annotation lies outside the region this section's alignment maps, so it cannot be edited on this section.` | Some of the line's points lie where the section's registration has no mapping. | Report it with the location number ([Report a bad section or registration](report-a-bad-section.md)). |
 | **Could not save annotation**: `<n> of <m> points of the edited shape, the first at (<x>, <y>), lie outside the region this section's transform maps, so it cannot be saved in section coordinates. The annotation keeps its previous shape.` | You moved a point or the line where the section's registration has no mapping. | Keep the line on the aligned part of the section. |
-| **Recoverable Error**: `The new linked location must be on a different section.  Location links cannot be linked on the same section.` after a drag on the line | The line is a straight-segment line (drawn by a pen **Linked location** or **Convert *ID* to line**). With the mouse such a line only takes added points; on the next section it shows as a faint line, not an arrow circle. | Point at it and press **2** to redraw it as a curved line ([Convert a location's shape](convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md)), or redraw it with the pen (the button reads **Convert *ID* to line**). |

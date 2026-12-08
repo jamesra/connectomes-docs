@@ -554,7 +554,7 @@ parent chain
 parent type
 type tree
   The {term}`structure type` that a type's structures belong under, set per type in Viking's Structure Type
-  Management window (**F7**). A child may go under a structure of its parent type or of any type above it; a type
+  Manager window (**F7**). A child may go under a structure of its parent type or of any type above it; a type
   with no parent type is not a child. The parent types together form the volume's type tree. See
   [Child structures](../explanation/annotation-conventions.md#child-structures).
 

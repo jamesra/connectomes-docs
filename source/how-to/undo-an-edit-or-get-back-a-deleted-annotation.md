@@ -3,7 +3,8 @@ page-kind: how-to
 sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UndoManager.cs (MaxEntries, only in-place location edits)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (UndoLastEditIfIdle, Ctrl+Z key binding)
-  - Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationActions.cs (Move and Edit Shape undo for outlines; UpdateCircleLocationCallback pushes "Move"/"Resize" from 365c359f9)
+  - Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationActions.cs (Move and Edit Shape undo for outlines; UpdateCircleLocationCallback pushes "Move"/"Resize" from 365c359f9; UpdateLineLocationCallback pushes "Move"/"Edit Shape" for lines, 91034b3ca)
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs, LocationShapeUpdate.cs, UI/AnnotationOverlay.cs SaveReshape (undo steps 'Convert to Circle', 'Convert to Polygon', 'Segment to Polygon', 'Resegment', 'Change Shape'; e50157dd5)"
   - Viking-Net4.8:VikingChangelog.md (1.2.157)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/ChangeContourAction.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/ChangeTypeAction.cs
@@ -37,10 +38,10 @@ recorded edit, up to 50, in this Viking session.
 
 | Ctrl+Z reverts | Ctrl+Z does not revert |
 | --- | --- |
-| Pen and control-point edits of an outline, retracing its boundary, and redrawing a line with the pen (**Replace line**); mouse edits of a line's points, width or position have no undo step ([Reshape a synapse line](reshape-a-synapse-line-points-and-width.md)) | Creating or deleting a location |
+| Pen and control-point edits of an outline, retracing its boundary, redrawing a line with the pen (**Replace line**), and mouse edits of a line's points, width or position ([Reshape a synapse line](reshape-a-synapse-line-points-and-width.md)) | Creating or deleting a location |
 | Moving an outline | Creating or deleting a location link or structure link |
 | Moving or resizing a circle | **Flip Direction**, **Bidirectional** |
-| Converting a location's shape with a pen loop (**Convert <ID> to polygon**); other shape changes have no undo step ([Convert a location's shape](convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md)) | Creating or deleting a structure |
+| Converting a location's shape: a pen loop or stroke (**Convert <ID> to polygon**, **Convert <ID> to line**), **Change Shape > Circle**, **Convert to Polygon**, **Segment to Polygon...**, **Resegment...** and the shape keys ([Convert a location's shape](convert-a-locations-shape-circle-outline-line-and-what-it-keeps.md)) | Creating or deleting a structure |
 | Cutting a hole in an outline | **Change Parent...**, split, merge |
 | **Terminal** and **Off Edge** marks | Labels, tags, notes, confidence, verified |
 | **Give overlap to** | |

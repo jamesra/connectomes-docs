@@ -11,6 +11,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/PlaceOpenCurveCommand.cs (PlaceClosedCurveCommand: click to place points, click the first or last point or double-click to finish, right double-click removes the last point)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/TranslatePolygonCommand.cs, RotateTranslateScaleCommand.cs, TranslateScaleCommandBase.cs (move: wheel resizes, Shift+wheel slowly, right-drag rotates, middle click resets size, release the left button to place)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AutoPolygonize/OutlineOverlapClip.cs (vertex edits, hole removal and moves clipped against other unrelated structures' outlines and circles; a move asks first; an outline wholly inside another is refused; caption 'Outline overlaps another structure')"
+  - "Viking-Net4.8 44eb5ba9b: LocationPolygonView.cs (non-pen Help entries match the drag handling), TranslatePolygonCommand.cs (unmapped move: 'Could not save annotation' box), OutlineOverlapClip.cs (a clip saved without asking shows the status line 'Outline cut back where it overlapped <names>.')"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Command/Command.cs (DefaultKeyTable: Esc cancels the running command)"
   - "Viking-Net4.8:VikingChangelog.md (1.2.158: Outlines no longer overlap their neighbours)"
   - "connectomes-docs:source/how-to/draw-outlines-pen-and-segmentation.md, undo-an-edit-or-get-back-a-deleted-annotation.md, trace-a-cell-wrapped-by-glia.md, move-or-delete-an-annotation-another-annotator-made.md (linked, not repeated)"
@@ -39,7 +40,16 @@ a few misplaced points, a hole, or an outline in the wrong place. To edit an out
    stroke.
 3. Zoom in until the points along the edge are easy to hit.
 4. Hover over the outline and watch the cursor: it shows what a click or drag will do there. Press **F1** for the
-   help window, which lists the actions of what is under the cursor.
+   help window, which lists the actions of what is under the cursor. For an outline with Pen Mode off it lists:
+
+   | Mouse | Where | Action |
+   | --- | --- | --- |
+   | Drag | On a control point | Move control point |
+   | Drag | Near the middle | Move shape |
+   | Drag | Inside, away from the middle | Create link |
+   | **Shift**+drag | Anywhere inside | Move shape |
+   | **Ctrl**+click | Off a control point | Add a control point |
+   | **Ctrl**+click | On a control point | Remove control point |
 
 <!-- media wanted: a 10-15 s captioned clip on RC1, Pen Mode off, zoomed in on one cell outline: hover over a point
 (four-way arrow), drag it onto the membrane; Ctrl+click on the edge to add a point and drag it; Ctrl+click a point to
@@ -103,8 +113,9 @@ hole or a moved outline, Viking cuts off any part that lies on another structure
 section. The structure's own other locations, its parent and its child structures (its synapses, for example) are not
 cut against. If the cut leaves the outline in pieces, the largest piece is kept.
 
-- Dragging a point into a neighbour is cut back without asking. The edge then follows the neighbour's saved outline,
-  not the membrane: if the neighbour's outline is wrong, fix that first.
+- Dragging a point into a neighbour is cut back without asking, and the status line says
+  `Outline cut back where it overlapped <structure names>.` The edge then follows the neighbour's saved outline, not
+  the membrane: if the neighbour's outline is wrong, fix that first.
 - Moving the whole outline onto a neighbour asks first (**Outline overlaps another structure**). **No** keeps the
   outline where it was.
 - An outline that would lie entirely inside another structure is not saved.
@@ -129,5 +140,5 @@ cut against. If the cut leaves the outline in pieces, the largest piece is kept.
 | **Could not save annotation**: `<n> of <m> points of the edited shape, the first at (<x>, <y>), lie outside the region this section's transform maps, so it cannot be saved in section coordinates. The annotation keeps its previous shape.` | You moved a point where the section's registration has no mapping. | Keep the points on the aligned part of the section. |
 | **Could not save outline**: `Viking did not save this outline. This happens when the outline crosses itself, or when some of its points lie where this section is not aligned to the volume.` | The edit made the edge cross itself, or a hole crosses the outline's edge. | Move the point or draw the hole so no edges cross. |
 | **Outline overlaps another structure**: `The outline lies entirely inside <structure>, so it was not saved. Outlines of different structures never overlap.` | The outline would sit wholly on another structure. | Check which cell owns the profile; fix the other outline first if it is wrong. |
-| A moved outline jumps back when you release it. | It was released where the section is not aligned; Viking does not save it and shows no message. | Move it again within the aligned part of the section. |
+| **Could not save annotation**: `Part of the moved outline lies where this section has no registration mapping. The annotation keeps its previous shape.` | The moved outline was released where the section is not aligned. | Move it again within the aligned part of the section. |
 | A point dragged onto the membrane ends short of it. | A neighbour's saved outline reaches past the membrane, and the edit was cut against it. | Fix the neighbour's outline, then drag the point again. |

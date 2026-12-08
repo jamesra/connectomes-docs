@@ -40,7 +40,7 @@ and [Tell a conventional synapse from an oblique membrane cut or a fold](tell-a-
 
 ## Find your volume's type
 
-1. Press **F7** (Structure Type Management) and read the **Notes** of the candidate types; or list them from the
+1. Press **F7** (Structure Type Manager) and read the **Notes** of the candidate types; or list them from the
    volume's OData service: `<volume>/OData/StructureTypes?$select=ID,Name,Code,ParentID,Notes`
    ([Query annotations with OData](query-annotations-with-odata.md)).
 2. If the volume splits conventional synapses by cell class, the class of the presynaptic cell decides: look at its

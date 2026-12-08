@@ -7,7 +7,8 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationStatusChips.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AutoPolygonize/*.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/CellOverlap/*.cs
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AutoPolygonize/OutlineOverlapClip.cs (drawn and edited outlines clipped against unrelated structures' outlines and circles; whole-outline move asks; fully covered outline refused)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AutoPolygonize/OutlineOverlapClip.cs (drawn and edited outlines clipped against unrelated structures' outlines and circles; whole-outline move asks; fully covered outline refused; a clip saved without asking shows 'Outline cut back where it overlapped <names>.')"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/LocationShapeUpdate.cs, Location_ViewModelBase.cs, UI/AnnotationOverlay.cs SaveReshape (Convert to Polygon, Segment to Polygon, Resegment and the shape keys are clipped and undoable; e50157dd5)"
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Pen/*.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/*.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationPolygonView.cs
@@ -283,12 +284,14 @@ shows **Seg Busy** until the result arrives. A failure is reported on the status
 ## Outlines of different cells
 
 On one section, an area should belong to one cell only. Viking clips auto-segmentation proposals against the outlines and
-circles of other cells already saved on that section; existing annotations win. A paintbrush result
-(**Segment to Polygon...**, **Resegment...**) is not clipped: check its edge against neighbours. It keeps an overlap only where clipping would cut
-off a foreground point you placed inside the cell (blue, marked **+**; background points are red, marked **-**).
+circles of other cells already saved on that section; existing annotations win. A proposal keeps an overlap only
+where clipping would cut off a foreground point you placed inside the cell (blue, marked **+**; background points are
+red, marked **-**).
 
 Outlines you draw or change yourself are clipped the same way when they are saved: a new pen outline, **Replace
-boundary**, a moved control point, a pen loop that converts a circle, and a moved outline. The structure's own
+boundary**, a moved control point, a pen loop that converts a circle, a moved outline, a paintbrush result from
+**Segment to Polygon...** or **Resegment...**, **Convert to Polygon**, and an outline made with a shape key. When an
+edit is cut back without asking, the status line says so: `Outline cut back where it overlapped <structure names>.` The structure's own
 locations, its parent and its child structures (its synapses, for example) are not clipped against. If the clip
 splits the outline, the largest part is kept. Moving a whole outline onto a neighbour asks first
 (**Outline overlaps another structure**: `At its new place the outline overlaps {structure}. ... Move it and cut off

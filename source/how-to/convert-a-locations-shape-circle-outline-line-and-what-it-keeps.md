@@ -1,14 +1,15 @@
 ---
 page-kind: how-to
 sources:
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (_AddConvertShapeMenus: Change Shape > Circle for a non-circle, Convert to Polygon and Segment to Polygon... for a circle, Resegment... for a polygon, no Curve item; ContextMenu_ConvertShape: circle at the shape's centre with the equal-area radius, set without a save or an undo step; ContextMenu_ConvertCircleToPolygon: 24-point ring, messages 'This circle could not be mapped onto the volume.' and 'There is no open section viewer to convert in.'; UpdateLocationShapeFromVolumePolygon: save, then MergeOverlappingSiblings)"
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/LocationShapeUpdate.cs (ApplyVolumePolygon: simplify, save, no undo step, no clip against other structures)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (_AddConvertShapeMenus: Change Shape > Circle for a non-circle, Convert to Polygon and Segment to Polygon... for a circle, Resegment... for a polygon, no Curve item; ContextMenu_ConvertShape: circle at the shape's centre with the equal-area radius, saved at once, undo step 'Convert to Circle', 'Could not change shape' when unmapped, a failed save restores the old shape; ContextMenu_ConvertCircleToPolygon: 24-point ring, messages 'This circle could not be mapped onto the volume.' and 'There is no open section viewer to convert in.'; UpdateLocationShapeFromVolumePolygon: clip, save, undo steps 'Convert to Polygon', 'Segment to Polygon', 'Resegment', then MergeOverlappingSiblings; e50157dd5)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/LocationShapeUpdate.cs (ApplyVolumePolygon: simplify, OutlineOverlapClip.ClipBeforeSave, save, undo step with the given name)"
   - "Viking-Net4.8:Clients/WebAnnotationModel/Objects/LocationObj.cs (Position: centroid of an outline or line, bounding-box centre of a circle; Radius: sqrt(area/pi) for an outline, half the length for a line)"
   - "Viking-Net4.8:SqlGeometryUtils/Extensions.cs (Centroid: bounding-box centre when a shape has no centroid, as a line)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/ChangeTypeAction.cs (ChangeToPolygonAction: pen loop round a circle, OutlineOverlapClip, undo step 'Change Type', MergeAfterPenLoop, 'Merge polygons' question)"
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (AddConvertCircleActions; OnChangeLocationAnnotationType: shape keys redraw the location under the mouse, on the current section only; QueuePlacementCommandFor*Structure with SaveToStore; PlaceFromVolume: 'Could not place annotation'; UsePenStrokePlacement)"
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationActions.cs (UpdateCircleLocationCallback: undo step only when a description is given, none from the shape key; 'Could not save circle'; ShowUnmappedEdit)"
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Pen/ActionSelectionCanvasControl.cs (button 'Convert <ID> to polygon')"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (AddConvertCircleActions; OnChangeLocationAnnotationType: shape keys redraw the location under the mouse, on the current section only; QueuePlacementCommandFor*Structure with SaveToStore; SaveReshape: shape keys clip outlines, save, undo step 'Change Shape', MergeOverlappingSiblings for outlines, 'Could not change shape'; UsePenStrokePlacement)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationActions.cs (UpdateCircleLocationNoSaveCallback used by key 1; ShowUnmappedEdit appends 'The annotation keeps its previous shape.')"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Pen/ActionSelectionCanvasControl.cs (buttons 'Convert <ID> to polygon', 'Convert <ID> to line')"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/ChangeTypeAction.cs (ChangeToPolylineAction: an open stroke becomes a POLYLINE, undo step 'Change Type', no clip; an unmapped stroke changes nothing); View/LocationCircleView.cs, LocationPolygonView.cs, LocationLineView.cs (GetPenActionsForShapeAnnotation: an open stroke on the location's own section offers it)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AutoPolygonize/SameStructureMerge.cs (MergeOverlappingSiblings leaves circles alone; MergeAfterPenLoop takes circles, asks for polygons; CarryMarks: Terminal, Off Edge, location tags)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AutoPolygonize/LocationSiblingMerge.cs (the kept location has the most links, then the lowest number)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/PlaceOpenCurveCommand.cs (PlaceCurveCommand help: double-click places the last point, right double-click removes the last point)"
@@ -51,6 +52,7 @@ location may have another number.
 | Circle | Outline | Pen loop round it, then **Convert *ID* to polygon** | Your loop, along the membrane. |
 | Circle | Outline | **Change Shape > Segment to Polygon...** | The segmentation service's outline, painted from the circle. |
 | Circle | Outline | **Change Shape > Convert to Polygon** | A round outline on the circle, to reshape by hand. |
+| Circle or outline | Line | Open pen stroke across it, then **Convert *ID* to line** | Your stroke, as a straight-segment line. |
 | Outline or line | Circle | **Change Shape > Circle** | A circle computed from the shape (no drawing). |
 | Any | Circle | Key **1** | A new circle you size at the mouse. |
 | Any | Line | Key **2** | A new line you draw. |
@@ -58,7 +60,7 @@ location may have another number.
 
 The menu is the location's right double-click menu. The keys act on the location under the mouse and are the
 default keys; a volume can ship its own ([Keyboard shortcuts](../reference/viking/client/shortcuts.md)). There is no
-menu item that turns a line into an outline or an outline into a line: use keys **2** and **3**.
+menu item that turns a line into an outline or an outline into a line: use keys **2** and **3**, or a pen stroke.
 
 To change a structure's type or parent rather than its shape, see
 [Trace a cell and its connections](trace-a-cell-and-its-connections.md) and
@@ -117,10 +119,10 @@ What both keep and change:
 
 - **Merge**: the new outline joins outlines of the same structure that it overlaps on the section, without asking.
   Other circles of the structure are left alone: delete a leftover circle yourself if it marked the same profile.
-- **Neighbours**: the new outline is not cut back against other structures. Look for a checkerboard where it overlaps
-  another cell, and use **Give overlap to** ([Draw outlines](draw-outlines-pen-and-segmentation.md), "Outlines of
-  different cells").
-- **Ctrl+Z** does not revert the conversion. To go back, use **Change Shape > Circle** (below).
+- **Neighbours**: the new outline is cut back where it covers another structure's outline or circle on the section
+  ([Draw outlines](draw-outlines-pen-and-segmentation.md), "Outlines of different cells").
+- **Ctrl+Z** puts the circle back (undo steps **Convert to Polygon** and **Segment to Polygon**). **Resegment...** of
+  an outline is undone the same way (**Resegment**).
 
 ## Outline or line to circle: Change Shape > Circle
 
@@ -137,8 +139,7 @@ What it keeps and changes:
   whose diameter is the line's length.
 - **Shape**: the outline's edge, its holes and the line's path are lost. Nothing keeps them, so redraw if you need
   them back.
-- **Saving**: Viking shows the circle at once but sends it to the server with your next saved edit, or when you close
-  Viking. **Ctrl+Z** does not revert it.
+- **Saving**: the circle is saved at once. **Ctrl+Z** puts the old shape back (undo step **Convert to Circle**).
 
 ## Any shape, redrawn: keys 1, 2 and 3
 
@@ -157,9 +158,25 @@ With Pen Mode on, keys **2** and **3** take a pen stroke instead of clicks.
 What it keeps and changes:
 
 - **Position and size** come only from what you draw. The old shape is discarded, whatever it was.
-- **Neighbours and merge**: the new shape is not cut back against other structures and does not merge with the
-  structure's other locations.
-- **Ctrl+Z** does not revert it.
+- **Neighbours and merge**: a new outline (key **3**) is cut back where it covers another structure's outline or
+  circle, and joins outlines of the same structure that it overlaps on the section, without asking. Circles and lines
+  are not cut back.
+- **Ctrl+Z** puts the old shape back (undo step **Change Shape**).
+
+## Circle or outline to line: a pen stroke
+
+Use this to turn a circle or an outline into a line drawn along a membrane.
+
+1. Go to the location's section and turn Pen Mode on.
+2. Draw an open stroke (one that does not cross itself) across the location.
+3. Release and click **Convert *ID* to line**, where *ID* is the location number.
+
+What it keeps and changes:
+
+- **Position and length** come from your stroke. The line is made of straight segments; its points are edited as in
+  [Reshape a synapse line](reshape-a-synapse-line-points-and-width.md).
+- **Neighbours and merge**: lines are not cut back against other structures and do not merge.
+- **Ctrl+Z** puts the old shape back (undo step **Change Type**).
 
 ## Troubleshooting
 
@@ -169,8 +186,9 @@ What it keeps and changes:
 | **Change Shape** has no **Segment to Polygon...** or **Resegment...**. | No segmentation service is selected (the status bar shows **Seg Off**). | Click **Seg Off** and choose a service, or use **Convert to Polygon**. |
 | A shape key does nothing. | The mouse is not on a location, or the location is on another section. | Go to the location's section and point at it. |
 | **Convert to Polygon**: `This circle could not be mapped onto the volume.` | Part of the circle lies where the section's registration has no mapping. | Report it with the location number ([Report a bad section or registration](report-a-bad-section.md)). |
-| **Could not place annotation** or **Could not save circle**, ending `The annotation keeps its previous shape.` | A point you drew lies where the section's registration has no mapping. | Draw within the aligned part of the section. |
+| **Could not change shape**, ending `The annotation keeps its previous shape.` | Part of the new shape (key **1**, **2** or **3**, or **Change Shape > Circle**) lies where the section's registration has no mapping. | Draw within the aligned part of the section. |
+| **Convert *ID* to line** leaves the old shape, with no message. | Part of the stroke lies where the section's registration has no mapping. | Draw within the aligned part of the section. |
 | **Merge polygons**: `The new outline overlaps another polygon of this structure (location <n>). Merge them into one?` | Your pen loop overlaps an outline the structure already has on the section. | **Yes** if both are one profile; **No** keeps them apart. |
 | The location number changed after a conversion. | The new outline merged with another location of the structure, and that one was kept. | Nothing: the links moved with it. Use the new number. |
-| A checkerboard of two colours along a converted outline. | **Convert to Polygon**, **Segment to Polygon...** and the keys are not cut back against other cells. | Right double-click it and choose **Give overlap to**. |
+| A converted outline stops short of the membrane. | It was cut back against a neighbour's saved outline or circle; the status line names it. | Fix the neighbour's outline, then the edge of this one. |
 | A circle from **Change Shape > Circle** sits beside the profile. | The centroid of a curved profile lies outside it. | Move the circle onto the profile. |
