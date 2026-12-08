@@ -62,7 +62,7 @@ or missing, and a process can move further between the span's two end sections t
   219 to 223. Overlapping steps are merged into one span. You give the spans to check, or the script reads them from
   the chain VikingXML.
 - **An open end** is a location with fewer than two links and no **Terminal** or **Off Edge** mark, the rule Viking's
-  **IsUnverifiedTerminal** column uses. **Varicosity Cap** ends are left out; **Untraceable** ends are listed in a
+  **IsUnverifiedTerminal** column uses. {term}`Varicosity Cap` ends are left out; {term}`Untraceable` ends are listed in a
   group of their own.
 - **Pointing into the span**: the end lies on a section of the span, and its one link goes away from the span's far
   end, or it has none. Its `carry_to` is the far end.

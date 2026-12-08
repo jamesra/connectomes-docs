@@ -137,7 +137,7 @@ child locations farthest from the cell:
 | `label: (none)` | Always, for a cell you call finished. | Set the label ([Label, tag and add notes](label-tag-and-note-a-structure.md)). An analysis counts a cell with no label as unclassified. |
 | `tags:` | `In Progress` is still there, or `Needs Work` from someone else that you have not answered. | Remove your `In Progress` when you tag the cell finished (step 4). Read the notes for the `Needs Work` reason first. |
 | `notes: 0 characters` | Always, for a finished cell. | Write what you traced and why each branch ends where it does (step 4). |
-| `locations last changed by someone else` | The newest are recent and you don't know why. | Go to them (**Annotation → Goto Location**, **F12**) and look; ask the {term}`Last Editor` ([Work alongside other annotators](work-alongside-other-annotators.md)). |
+| `locations last changed by someone else` | The newest are recent and you don't know why. | Go to them (**Annotation →** {term}`Goto Location`, **F12**) and look; ask the {term}`Last Editor` ([Work alongside other annotators](work-alongside-other-annotators.md)). |
 | `child locations farthest from the cell` | A row far outside, or `no cell location within one section`. | Go to the location and step through the sections around it (below). |
 
 The distance is a rough measure. It treats every location as a circle (an outline counts by its radius), and a cell

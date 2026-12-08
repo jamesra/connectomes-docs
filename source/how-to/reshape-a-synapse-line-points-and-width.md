@@ -47,7 +47,7 @@ To edit a line someone else drew, read
 
 1. Go to the section the line is on. A line is edited only on its own section; on the next section it shows as a
    circle with an arrow.
-2. For the mouse edits, turn Pen Mode off (`*`, or **Pen On** on the status bar). Pen Mode hides the line's points.
+2. For the mouse edits, turn {term}`Pen Mode` off (`*`, or **Pen On** on the status bar). Pen Mode hides the line's points.
 3. Zoom in until the dots along the line (its control points) are easy to hit. A point's target is as wide as the
    line, so a thin line needs more zoom.
 4. Hover and watch the cursor: it shows what a click or drag will do there. Press **F1** for the help window.

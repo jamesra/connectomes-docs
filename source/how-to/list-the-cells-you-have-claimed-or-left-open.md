@@ -12,7 +12,7 @@ sources:
 
 # List the cells you have claimed or left open
 
-How to find every cell that carries your `In Progress` tag, and every cell tagged `Needs Work` or `Check`, across a
+How to find every cell that carries your `In Progress` tag, and every cell tagged {term}`Needs Work` or `Check`, across a
 whole volume.
 
 What the tags mean and when to set them: [Pick a cell to trace and hand it on](pick-a-cell-and-hand-it-on.md) and

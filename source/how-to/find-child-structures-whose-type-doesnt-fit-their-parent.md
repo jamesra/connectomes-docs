@@ -28,7 +28,7 @@ kinds of misfit:
 | `under a type it may not sit under` | A glial contact placed under a synapse half instead of under a cell | It is counted for the synapse, not for a cell; a query for the cell's children misses it. |
 | `no parent type, but under a structure` | A cell placed under another cell | The volume's tree says the type stands alone; here it is stored as a child of the other cell, and shows in that cell's **Child Structures** tab. |
 
-Viking refuses a parent that doesn't fit when you place a child or use **Change Parent...**, but the database does
+Viking refuses a parent that doesn't fit when you place a child or use {term}`Change Parent`, but the database does
 not check, so a volume can hold misfits. [Find child structures on the wrong
 cell](find-child-structures-on-the-wrong-cell.md) is the other check: children whose parent type is right but whose
 locations sit away from their cell.

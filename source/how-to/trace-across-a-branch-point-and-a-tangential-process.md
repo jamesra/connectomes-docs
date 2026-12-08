@@ -44,7 +44,7 @@ counts as separate fragments.
   `Cannot link: both annotations belong to one structure on one section; link them across sections`.
 - **Linked location links to the arrow you drew over.** On the next section, a location of the section you left
   shows as a circle with an arrow, also when it is an outline. Once it is linked to a location on this section that
-  it overlaps, it shows only as a small numbered link marker inside that location. In Pen Mode, a closed loop drawn
+  it overlaps, it shows only as a small numbered link marker inside that location. In {term}`Pen Mode`, a closed loop drawn
   through the arrow
   offers **Linked location**, which saves the loop as a new outline linked to the arrow's location.
 - **Enter, F3, and a left click on empty tissue** (Pen Mode off) place a new location linked to the **location you

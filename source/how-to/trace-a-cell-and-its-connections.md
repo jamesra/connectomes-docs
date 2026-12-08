@@ -48,7 +48,7 @@ reads those links ([How Viking is used to trace circuits](../explanation/viking.
 ## Place a cell
 
 1. Zoom in until you can see the cell's membrane.
-2. Turn Pen Mode on (strokes then draw outlines and links instead of panning: [Draw and correct cell outlines with Pen Mode](draw-outlines-pen-and-segmentation.md)): `*` on the keypad, **Shift+8**, or **Annotation → Pen Mode**. The status bar under the image
+2. Turn {term}`Pen Mode` on (strokes then draw outlines and links instead of panning: [Draw and correct cell outlines with Pen Mode](draw-outlines-pen-and-segmentation.md)): `*` on the keypad, **Shift+8**, or **Annotation → Pen Mode**. The status bar under the image
    reads **Pen On**.
 3. Drag a closed loop along the cell's membrane, ending across its own start.
 4. Release. A column of buttons appears on the right, one per favourite {term}`structure type` (the types you chose to

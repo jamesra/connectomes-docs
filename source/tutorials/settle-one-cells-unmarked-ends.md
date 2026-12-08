@@ -47,7 +47,7 @@ already, step 2 prints `open ends: 0`; use one of your own cells instead and fol
 ## 1. See the open ends in Viking
 
 1. Press **F12**, type `6835` and press **Enter**. Viking goes to a {term}`location` of cell 260's soma on section 1.
-2. Right double-click the soma and point at **Unmarked process terminals**. The submenu lists the cell's ends that
+2. Right double-click the soma and point at {term}`Unmarked process terminals`. The submenu lists the cell's ends that
    have no **Terminal** or **Off Edge** mark, by section.
 3. Click each entry in turn and look: while the end is open, the cell's number on that location is drawn in
    **orange** and followed by ` ?`.

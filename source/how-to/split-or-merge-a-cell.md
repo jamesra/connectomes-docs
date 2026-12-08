@@ -37,7 +37,7 @@ and ask a reviewer ([Review a finished cell](review-a-finished-cell.md), "Fixes 
 | The last few locations of a branch are on the neighbour, and nobody else traced there | Delete those locations: right double-click each, **Delete**. | Annotate |
 | A longer stretch, or a branch, is the neighbour's, perhaps with synapses on it | [Split the cell](#split-cell) at the first wrong link. | Review |
 | One cell has two structure numbers | [Merge the two](#merge-cells), then link them. | Review |
-| A synapse or gap junction half sits on the wrong cell | Right double-click it, **Change Parent...**, click the right cell. | Annotate |
+| A synapse or gap junction half sits on the wrong cell | Right double-click it, {term}`Change Parent`, click the right cell. | Annotate |
 
 A right double-click opens the menu of the annotation under the pointer; a middle double-click does the same.
 

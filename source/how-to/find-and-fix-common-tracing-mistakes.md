@@ -35,7 +35,7 @@ and the [review checklist](review-a-finished-cell.md).
 | A circle crosses the membrane | Part of the circle lies outside the cell. The circle is the cell's calibre on that section, so the cell measures too thick. | With Pen Mode off, drag the circle's edge inwards until it fits inside the membrane. |
 | An end is not marked | The location's number is orange. | [Mark the ends of a cell](mark-the-ends-of-a-cell.md). |
 | A synapse or gap junction half has no partner | `0` under **Num Links** on the cell's **Child Structures** tab. | Place the partner half and link it, or say in the notes that the partner is not traced ([Review a finished cell](review-a-finished-cell.md), step 5). |
-| A synapse is linked backwards | The script below prints `backwards`. | Right double-click the link, **Flip Direction**. |
+| A synapse is linked backwards | The script below prints `backwards`. | Right double-click the link, {term}`Flip Direction`. |
 | A chemical synapse is linked both ways | The script prints `synapse two-way`; the link's menu has **Bidirectional** checked and no **Flip Direction**. | Click **Bidirectional** to make it one-way, then check its direction. |
 | A gap junction or adherens junction is linked one way | The script prints `should be two-way`; the link's menu shows **Flip Direction**. | Click **Bidirectional**. |
 | Both halves of a link are on one cell | The script prints `both on one cell`. | Look first; if a half sits on another cell, right double-click it, **Change Parent...**, click that cell. |

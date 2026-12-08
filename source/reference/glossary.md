@@ -468,6 +468,15 @@ arrow circle
   The marker Viking draws on the adjacent section for a location on this one; half the location's size by default
   (**Adjacent Section Radius**).
 
+Bidirectional
+  A {term}`structure link` that points both ways, as a gap junction does. A one-way link has a source and a target, as
+  a synapse does. **Bidirectional** on a structure link's menu switches a link between the two. See
+  [Find synapse halves whose link points the wrong way](../how-to/find-synapse-halves-whose-link-points-the-wrong-way.md).
+
+bookmark
+  A named spot in a volume that you place with **Place Bookmark...** in the **Bookmarks** tab. It is kept on your own
+  PC, not on the annotation server. See [Bookmarks and measuring](../how-to/bookmarks-and-measuring.md).
+
 boundary marker
   A special kind of annotation: a point on the border between two tissue layers, with no parent and no links.
   Analyses join the markers of one border into a surface and read each annotation's depth between two such
@@ -480,11 +489,21 @@ branch point
 
   Also called: branch node (CATMAID, webKnossos).
 
+Change Parent
+  The **Change Parent...** item on a structure's right double-click menu. It moves the structure to another parent
+  structure, for example a synapse half onto the cell it sits on, and saves at once. See
+  [Fix a synapse half on the wrong cell or of the wrong type](../how-to/fix-a-synapse-half-on-the-wrong-cell-or-type.md).
+
 child structure
 parent structure
   A {term}`structure` that belongs to another: a synapse half or gap junction half is a child of the cell it sits on,
   its parent (the structure's `ParentID`). A cell has no parent. See
   [Child structures](../explanation/annotation-conventions.md#child-structures).
+
+Delete Link
+  The item on a {term}`location link`'s menu that removes only that link; the locations stay. It is how you cut the
+  last link joining two parts of a cell before a split. See
+  [Fix a cell traced into its neighbour, or join two pieces of one cell](../how-to/split-or-merge-a-cell.md).
 
 entity set
   One table of the {term}`OData` service, such as `Structures`, `Locations` or `StructureLinks`. A query names an
@@ -493,12 +512,21 @@ entity set
 
   Also called: table, resource, collection.
 
+Flip Direction
+  The item on a one-way {term}`structure link`'s menu that swaps its source and target, so a link drawn from the
+  postsynaptic half to the presynaptic half points the right way. See
+  [Find synapse halves whose link points the wrong way](../how-to/find-synapse-halves-whose-link-points-the-wrong-way.md).
+
 gap junction
   An electrical synapse: a patch where two cell membranes come very close and are joined by channels. In Viking it is
   a structure of type "Gap Junction" on each of the two cells, joined by a structure link. See Webvision for the
   anatomy.
 
   Also called: electrical synapse.
+
+Goto Location
+  The **Annotation > Goto Location** command (**F12**). A box takes a location's ID number and jumps there; IDs are
+  numbered per volume. See [Share a location](../how-to/share-a-location.md).
 
 island
   One {term}`location` of a cell, or a few linked to each other, that no {term}`location link` joins to the rest of
@@ -522,6 +550,11 @@ Last Editor
   [Work alongside other annotators](../how-to/work-alongside-other-annotators.md).
 
   Also called: last modified by.
+
+Linked location
+  The choice offered after a pen stroke over the arrow of a location on another section: it saves the outline as a new
+  location linked to that one. See
+  [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md).
 
 location
   One shape on one section that marks where a structure is: a circle, a point, a line or an outline (polygon or
@@ -552,6 +585,15 @@ volume space
   all sections line up. Viking stores annotations in mosaic space; volume positions are computed from them.
 
   Also called: section (local, unaligned) coordinates and global (aligned, world) coordinates.
+
+Needs Work
+  A {term}`status tag` set on a cell (default key **F9**) to say it is not right yet; the cell's notes say what to
+  fix. See [Answer a reviewer's notes after Needs Work](../how-to/answer-a-reviewers-notes-after-needs-work.md).
+
+note
+  Free text on a {term}`structure`, in the **Notes** tab of its properties window, for the next annotator: what is
+  done, what is doubtful and why. Unlike a {term}`tag`, a note has no name and value. See
+  [Label, tag and add notes to a cell](../how-to/label-tag-and-note-a-structure.md).
 
 Off Edge
   An end mark on a location: the process leaves the volume there. Stored as `OffEdge`. A mark exists only where an
@@ -588,6 +630,11 @@ type tree
 pen loop
   A closed stroke drawn round a profile in Viking's Pen Mode, ending across its own start; it becomes an outline of
   the type you then pick. See
+  [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md).
+
+Pen Mode
+  Viking's drawing mode for outlines: you stroke round a profile with a pen or the mouse instead of placing a circle.
+  Switch it with `*` on the numeric keypad or **Shift+8**; the status bar reads **Pen On** or **Pen Off**. See
   [Draw and correct cell outlines](../how-to/draw-outlines-pen-and-segmentation.md).
 
 Questionable
@@ -765,6 +812,17 @@ end mark
 
   Also called: ending or end node (CATMAID, webKnossos).
 
+text version
+  A written description that follows a figure or movie on this site and says everything the picture shows, for readers
+  who cannot see it. See
+  [Write alt text and a text version for a tissue figure](../how-to/write-alt-text-and-a-text-version-for-a-tissue-figure.md).
+
+unmarked end
+Unmarked process terminals
+  A branch end nobody has marked: Viking draws its ID in orange with ` ?` after it. The item **Unmarked process
+  terminals** on a location's right double-click menu lists the unfinished ends by section. See
+  [Mark the ends of a cell and find unfinished branches](../how-to/mark-the-ends-of-a-cell.md).
+
 synapse
 ribbon synapse
 conventional synapse
@@ -798,6 +856,20 @@ untraced section
   A section whose images are good but where nobody has traced yet, so every cell passing through skips it. Unlike a
   {term}`damaged section`, skipping it is a gap in the data: a branch, synapse or gap junction there is never seen.
   See [List a volume's untraced sections](../how-to/list-a-volumes-untraced-sections.md).
+
+Untraceable
+  A tag (default key **Shift+U**) on the last {term}`location` of a branch that cannot be followed further because a
+  fold, tear, stain or missing tiles cover it, although the tissue goes on. See
+  [Choose Off Edge or Untraceable at the end of a process](../how-to/choose-off-edge-or-untraceable.md).
+
+Update Volume Positions
+  The **Annotation > Update Volume Positions…** command. It recomputes the stored volume positions of the
+  annotations on the sections you list, after those sections were re-registered. It needs Review rights and moves no
+  annotation. See [Update volume positions](../how-to/update-volume-positions.md).
+
+Varicosity Cap
+  A tag (default key **Shift+V**) on the last {term}`location` of a branch that ends in a varicosity, a swelling. See
+  [Mark the ends of a cell and find unfinished branches](../how-to/mark-the-ends-of-a-cell.md).
 
 VikingXML
   The file Viking opens to load a volume (`Volume.VikingXML` by default). It lists each section's channels, pyramid

@@ -92,7 +92,7 @@ The parent click decides which cell the half belongs to. A half on the wrong cel
 1. Turn Pen Mode off (`*` on the keypad, or **Shift+8**).
 2. On any section, drag from your half's line (off its control points) to the partner's line and release. Both are
    Gap Junctions, so Viking makes the link two-way; it does not matter which way you drag.
-3. Check it: right double-click the link. **Bidirectional** is checked and there is no **Flip Direction**. If
+3. Check it: right double-click the link. {term}`Bidirectional` is checked and there is no {term}`Flip Direction`. If
    **Flip Direction** is there, the link is one-way: click **Bidirectional**.
 
 One structure link joins the two halves on every section. Don't link them again on other sections: Viking answers

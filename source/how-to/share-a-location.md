@@ -21,7 +21,7 @@ sources:
 # Share a location in a volume
 
 How to send a collaborator to the spot you are looking at in a volume: as a position they paste into Viking, as a
-{term}`location` number, as bookmarks, or as a link that opens Viking there.
+{term}`location` number, as {term}`bookmarks <bookmark>`, or as a link that opens Viking there.
 
 Positions and location numbers belong to one {term}`volume`. Say which volume (for example RC1) every time you share
 one; your collaborator must open the same volume ([Connect to a volume](connect-to-a-volume.md)).

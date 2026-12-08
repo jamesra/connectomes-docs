@@ -73,6 +73,11 @@ linkcheck_ignore = [
     r"https://doi\.org/10\.1091/.*",
     r"https://doi\.org/10\.1098/.*",
     r"https://doi\.org/10\.1111/.*",
+    r"https://doi\.org/10\.1073/.*",
+    r"https://doi\.org/10\.1083/.*",
+    r"https://doi\.org/10\.1126/.*",
+    r"https://doi\.org/10\.1152/.*",
+    r"http://127\.0\.0\.1:8000/.*",  # local preview example
     r"https?://marclab\.org/.*",
     r"https://tulip\.labri\.fr/.*",
 ]

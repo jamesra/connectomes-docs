@@ -42,7 +42,7 @@ Most gaps are holes in the tissue. In the RC1 example below, the gap on section 
 section 120 is tissue cut off at tile edges.
 
 An open end here is a location of a cell with fewer than two links and no end mark: no **Terminal** or **Off Edge**,
-no **Untraceable** or **Varicosity Cap** tag ([Mark the ends of a cell](mark-the-ends-of-a-cell.md)). Ends at the
+no {term}`Untraceable` or {term}`Varicosity Cap` tag ([Mark the ends of a cell](mark-the-ends-of-a-cell.md)). Ends at the
 outer edge of the tiles are in
 [Find Off Edge marks placed away from the volume's edge](find-off-edge-marks-placed-away-from-the-volumes-edge.md).
 
