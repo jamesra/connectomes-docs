@@ -3,8 +3,7 @@ page-kind: how-to
 sources:
   - connectomes-deploy:.cursor/skills/operate-web-host/SKILL.md
   - connectomes-deploy:stack.ps1
-  - connectomes-deploy:release/images.psd1
-  - connectomes-deploy:release/Update-ImageLock.ps1
+  - "connectomes-deploy:release/Update-ImageLock.ps1 (rewrites images.psd1 next to itself; the file is not in the repo)"
   - Viking:Servers/proxy/docker-compose.yml
   - Viking:Servers/docs/docker-compose.yml
   - Viking:Servers/certbot/Dockerfile
@@ -54,7 +53,7 @@ Which way depends on how the stack gets its image:
 | Image | Stacks | Get the fixed image |
 |---|---|---|
 | Upstream image on a floating tag (`nginx:stable`) | `viking-proxy`, `viking-docs` | `stack.ps1 viking-proxy pull -Target web` (and `viking-docs`) |
-| Built on the host from a Dockerfile | `viking-identity`, `viking-annotation`, `viking-corrections` and `viking-certs` (their images are not published, so these are built on the host even with `-Images ghcr`), and any Viking stack on a host using the default `-Images build` | `stack.ps1 <stack> rebuild -Target <host>`: it builds with `--pull`, so the base image is fetched again, and recreates the container (skip step 4) |
+| Built on the host from a Dockerfile | `viking-identity`, `viking-annotation`, `viking-corrections` and `viking-certs` (built on each host; `-Images ghcr` pulls nothing for them), and any Viking stack on a host using the default `-Images build` | `stack.ps1 <stack> rebuild -Target <host>`: it builds with `--pull`, so the base image is fetched again, and recreates the container (skip step 4) |
 | Published on GHCR | `viking-segmentation` and the Nornir images, on hosts started with `-Images ghcr` or with a run env naming `ghcr.io/...` | A maintainer builds and publishes a new image ([Publish and pin a release image set](publish-and-pin-a-release-image-set.md)), then the host pulls it in step 4 |
 | The working Identity on the dev box | `identityserver-identity-all-services-1` | Deploy as in [Update the Identity server safely](update-the-identity-server-safely.md): its build runs with `--pull`, so the base image is fetched again (check the new image's `org.opencontainers.image.revision` label to see which Viking commit it holds) |
 
@@ -106,9 +105,10 @@ docker image prune -f
 `docker image prune` removes the untagged image the container left behind. Remove any image you pulled only to compare
 with `docker rmi <image>`: `docker run` pulls a tag you do not have.
 
-For an upstream image recorded in `release/images.psd1`, refresh its pin
-(`pwsh release/Update-ImageLock.ps1 -Name <entry>`, [Publish and pin a release image set](publish-and-pin-a-release-image-set.md),
-step 4) and commit it with a note naming the advisory.
+For an upstream image recorded in the operator machine's `release\images.psd1` (the file `Update-ImageLock.ps1`
+writes; not in the repository), refresh its pin with `pwsh release/Update-ImageLock.ps1 -Name <entry>`
+([Publish and pin a release image set](publish-and-pin-a-release-image-set.md), step 4), and note the advisory with
+your change notes.
 
 If the fixed image breaks the service, go back as in [Roll back an image](roll-back-an-image.md), and record that the
 vulnerability is open again.

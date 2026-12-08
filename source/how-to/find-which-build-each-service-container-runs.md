@@ -2,8 +2,7 @@
 page-kind: how-to
 sources:
   - "connectomes-deploy:lib/StackLib.ps1 (Get-SourceRevision: STACK_SOURCE_REVISION, the HEAD commit plus -dirty)"
-  - connectomes-deploy:release/images.psd1
-  - "connectomes-deploy:release/Update-ImageLock.ps1 (-Check: read-only comparison with the registry)"
+  - "connectomes-deploy:release/Update-ImageLock.ps1 (-Check: read-only comparison with the registry; reads images.psd1 next to itself, a file not in the repo)"
   - "Viking:Servers/GrpcAnnotationService/Dockerfile (LABEL org.opencontainers.image.revision from SOURCE_REVISION; no version label of its own)"
   - "Viking:Servers/GrpcAnnotationService/docker-compose.yml (SOURCE_REVISION: ${STACK_SOURCE_REVISION:-})"
   - "Viking:Servers/GrpcAnnotationService/scripts/Deploy-AnnotationGrpc.ps1 (sets no STACK_SOURCE_REVISION, so its builds carry an empty revision label)"
@@ -113,7 +112,9 @@ and `eclipse-mosquitto:2` for the build dashboard's broker): fine until an advis
 
 ## 4. Compare with the pinned release
 
-When a release was pinned, the record is `release/images.psd1` in connectomes-deploy. This only reads:
+When a release was pinned, the record is `images.psd1` on the operator machine that pinned it: `Update-ImageLock.ps1`
+writes it next to itself in that machine's connectomes-deploy checkout (`release\images.psd1`); it is not in the
+repository. On that machine, this only reads:
 
 ```powershell
 pwsh D:\src\git\connectomes-deploy\release\Update-ImageLock.ps1 -Check

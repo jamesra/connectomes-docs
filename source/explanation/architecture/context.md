@@ -5,7 +5,7 @@ sources:
   - Viking:Documentation/source/deployment/index.rst
   - Viking:Documentation/source/deployment/tls.rst
   - connectomes-deploy:stacks.psd1
-  - connectomes-deploy:release/images.psd1
+  - connectomes-deploy:release/Update-ImageLock.ps1
   - Sam2Trainer:deploy/stacks.psd1
   - nornir:nornir-docker
 ---

@@ -3,8 +3,6 @@ page-kind: how-to
 sources:
   - connectomes-deploy:stack.ps1
   - connectomes-deploy:lib/StackLib.ps1
-  - connectomes-deploy:release/images.psd1
-  - connectomes-deploy:release/Update-ImageLock.ps1
   - connectomes-deploy:.cursor/skills/operate-web-host/SKILL.md
   - nornir-docker:docker-push.ps1
   - Viking:deploy/examples/example.viking-annotation.run.env
@@ -52,8 +50,8 @@ newer one has migrated. Back up the Identity databases before the update
 ## 2. Roll back a published image (GHCR)
 
 For a stack that runs a published image (`-Images ghcr`, or an image variable in its run env set to `ghcr.io/...`).
-Of the Viking stacks, only `viking-segmentation` has a published image on GHCR. The Identity, annotation, corrections
-and certificate images are not published: those stacks are built on the host, so roll them back with step 3.
+Of the Viking stacks, that is `viking-segmentation`. The Identity, annotation, corrections and certificate stacks
+build their images on the host: roll them back with step 3.
 
 1. Find the tag to return to. The segmentation image is published as `:latest` and as the first 8
    characters of its build commit (`nornir-docker/docker-push.ps1`). Check the tag exists:
@@ -62,19 +60,8 @@ and certificate images are not published: those stacks are built on the host, so
    docker buildx imagetools inspect ghcr.io/jamesra/viking-segmentation-server:<tag>
    ```
 
-2. On the host, pin that tag in the stack's run env (`Run/<stack>/<stack>.run.env`). The variables for the four
-   unpublished images work the same way, but only after a maintainer publishes them
-   ([Publish and pin a release image set](publish-and-pin-a-release-image-set.md)):
-
-   | Stack | Variable |
-   |---|---|
-   | `viking-identity` | `VIKING_IDENTITY_IMAGE` |
-   | `viking-annotation` | `VIKING_ANNOTATION_IMAGE` |
-   | `viking-corrections` | `VIKING_CORRECTIONS_IMAGE` |
-   | `viking-certs` | `VIKING_CERTS_IMAGE` |
-   | `viking-segmentation` | `VIKING_SEGMENTATION_IMAGE` |
-
-   For example:
+2. On the host, pin that tag with `VIKING_SEGMENTATION_IMAGE` in the stack's run env
+   (`Run/viking-segmentation/viking-segmentation.run.env`):
 
    ```text
    VIKING_SEGMENTATION_IMAGE=ghcr.io/jamesra/viking-segmentation-server:<tag>
