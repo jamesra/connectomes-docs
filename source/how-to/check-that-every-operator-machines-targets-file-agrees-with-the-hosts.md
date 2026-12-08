@@ -29,7 +29,8 @@ What `-Target` does with each field, and what a wrong value does:
 - **`Root`**: the host runs `<Root>/stack.ps1`. Wrong: every command fails with "not recognized".
 - **`Stacks`** is read only by `all` with `-Images load` (which images to send) and `-Images ghcr` (pull first only
   when `Stacks` is not empty). What `all` deploys is always the host's own `NORNIR_DOCKER_HOST_STACKS`. Wrong: `load`
-  sends the wrong images; with an empty list, `ghcr` skips the pull and deploys the images already on the host.
+  sends the wrong images; with an empty list, `ghcr` skips the pull and deploys the images already on the host, after the warning
+  `-Images ghcr: target '<key>' has no Stacks in targets.psd1, so no images are pulled or sent there.`
 - **`Repos`**: `-Sync` runs `git pull --ff-only` in exactly these paths before any command. Wrong: a missing checkout
   is never updated, so the host runs older code from it; a wrong path stops `-Sync`.
 

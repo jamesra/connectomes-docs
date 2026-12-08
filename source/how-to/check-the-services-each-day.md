@@ -88,6 +88,10 @@ What each health check asks:
 | `nornir-dashboard` | `http://<bind host>:<host port>/` (`127.0.0.1:80` by default) | below 500, the dashboard page | `GET /api/health` inside the container, answer `{"ok":true,"clients":<n>}` |
 | `viking-certs`, `viking-docs` | none | | `viking-docs`: its own page in the container |
 
+A bind host of `0.0.0.0` or `[::]` is checked on `127.0.0.1`. When a variable in the health URL is not set in the
+stack's run env, `status` prints a yellow `health check skipped: <VARIABLE>, ... unset (set in <run env path>)` and
+counts the stack as passing. Set the variable in that file to get the check back.
+
 `status` runs on the host itself, so a green line does not prove the service is reachable from outside.
 Step 4 checks that.
 

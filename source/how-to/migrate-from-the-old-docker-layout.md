@@ -119,7 +119,7 @@ What `Move-DockerHostLayout.ps1` copies:
 
 | Old | New |
 |---|---|
-| `Run\nornir-dashboard\dashboard.run.env` | `Run\nornir-dashboard\nornir-dashboard.run.env` (the old name is still read) |
+| `Run\nornir-dashboard\dashboard.run.env` | `Run\nornir-dashboard\nornir-dashboard.run.env` (nothing reads the old name) |
 | `Builds\IdentityServer\.env.All`, `.env.All.Production`, `.env.All.Docker` | `Run\viking-identity\viking-identity.run.env` |
 | `Configs\IdentityServer\Duende_License.key` or `mounted-configs\IdentityServer\Duende_License.key` | `Run\viking-identity\secrets\Duende_License.key` |
 | `mounted-configs\IdentityServer\secrets.json` | `Run\viking-identity\secrets\secrets.json` |

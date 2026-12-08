@@ -24,6 +24,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
 - [Stack commands](../reference/stack-commands.md): every `stack.ps1` option.
 - [Read stack.ps1 doctor output line by line](../how-to/read-stack-doctor-output-line-by-line.md): every
   [OK]/[WARN]/[FAIL] line in order, which warnings are normal, and the fix.
+- [Read a stack's health line in stack.ps1 status and up](../how-to/read-a-stacks-health-line-in-stack-ps1-status.md):
+  every green, yellow and red health line, its cause and fix; `status` exits 0 even when it is red.
 - [Undo a bad run-env or host.env change on one stack](../how-to/undo-a-bad-run-env-or-host-env-change-on-one-stack.md):
   find what changed with values hidden, rehearse with `config -Root`, put it back, `up`, check.
 - [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md):

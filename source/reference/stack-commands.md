@@ -80,7 +80,7 @@ Sam2Trainer repository; the proxy routes those names to port 8442 on the web hos
 | `pull` | `compose pull --ignore-buildable`, then pulls buildable services whose image names a registry (for example `VIKING_SEGMENTATION_IMAGE=ghcr.io/...`) | `nornir-build`: `docker-pull.ps1` (`nornir:prod`, `nornir:cupy`) |
 | `push` | not supported | `nornir-build`: `docker-push.ps1` (maintainers) |
 | `logs` | `compose logs --tail <Tail> --timestamps [--since <Since>] [--until <Until>] [-f] [<Service>]` | `docker logs` of `nornir-build` with the same options; the dashboard through its compose files |
-| `ps`, `status` | `compose ps`; `status` also probes the health URL | `docker ps -a` for the container |
+| `ps`, `status` | `compose ps`; `status` also probes the health URL (below 500 passes; a `0.0.0.0` or `[::]` host is called on `127.0.0.1`; a URL variable unset in the run env skips the probe with `health check skipped: <VAR> unset (set in <run env>)`) | `docker ps -a` for the container |
 | `exec` | `compose exec <Service> <command after -->` | `docker exec -it nornir-build <command after -->` |
 | `shell` | bash (or sh) in `<Service>` | `nornir-build`: bash in the running container, otherwise a new interactive `--rm` container |
 | `config` | `compose config --quiet` (checks the merged settings and files). `config -Render` prints the rendered compose configuration as JSON instead, with secrets masked (below), and skips the required-key check. | through the stack's compose files, when it has them (`nornir-build` has none) |
@@ -148,7 +148,7 @@ it first ([Redact stack output before you share it](../how-to/find-where-a-stack
 | `-Target <name>`, `-Target a,b`, `-Target all` | Run the same arguments on each target over SSH (`pwsh <Root>/stack.ps1 ...`; arguments after `--` reach the remote command unchanged). The target uses its own layout and files; nothing from this machine's `Run/` is sent. `shell`, `exec` and `logs -Follow` get a TTY. `tunnel` and `certs push` run here instead. |
 | `-Sync` | With `-Target`: for each checkout in the target's `Repos`, stop unless the local branch is pushed (HEAD equals its upstream) and warn about uncommitted changes; then `git pull --ff-only` and `git submodule update --recursive` on the target. Submodules not yet initialized there are not added. |
 | `-Images build` | Default: the target builds its images. |
-| `-Images ghcr` | Before `up`, `restart` or `rebuild`, run `pull` on the target (it must be logged in to GHCR). Use `up`, not `rebuild`, since `rebuild` builds again. |
+| `-Images ghcr` | Before `up`, `restart` or `rebuild`, run `pull` on the target (it must be logged in to GHCR). Use `up`, not `rebuild`, since `rebuild` builds again. With `all`, the target's `Stacks` list in `targets.psd1` says what to pull; an empty list warns `-Images ghcr: target '<key>' has no Stacks in targets.psd1, so no images are pulled or sent there.` (the same for `load`). |
 | `-Images load` | `docker save` each image here and `docker load` it on the target, for hosts that cannot reach the registry. Images missing here are skipped with a warning. |
 | `-Profile` | Extra compose profiles. |
 | `-Service` | For `exec`, `shell`, `logs`, `env`; with `up`, `restart`, `rebuild`: that service only. |

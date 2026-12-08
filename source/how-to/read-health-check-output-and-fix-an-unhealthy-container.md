@@ -42,7 +42,8 @@ compute host, run them in a bash shell there ([Ports and remote access](../refer
 | Holds back a service with `depends_on: condition: service_healthy` at `up` until its dependency is healthy. Only `viking-annotation` uses it, on `annotation-sql`. | Re-check `depends_on` later: a dependency that turns unhealthy after `up` leaves the dependent running. |
 
 `stack.ps1 <stack> status` runs a second, separate check: an HTTP request to the stack's `HealthUrl`, green below
-code 500 ([Stack commands](../reference/stack-commands.md)). A stack can be green there and `(unhealthy)` in Docker,
+code 500, or skipped with a yellow `health check skipped: ...` line when a variable in the URL is not set
+([Stack commands](../reference/stack-commands.md)). A stack can be green there and `(unhealthy)` in Docker,
 or the other way round. This page is about Docker's check.
 
 ## 1. Find the unhealthy containers
