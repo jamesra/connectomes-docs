@@ -107,12 +107,12 @@ img.landing-footer-strip { display: block; width: 100%; height: auto; margin-top
 /* ----------------------------------------------------------------------------------------------------------------
    Desktop layout (James, 2026-12-06: most readers use a desktop). Furo fixes the content column at 46em and centres
    the page, so a wide window stays mostly empty and code blocks scroll. Here the column grows with the window (up to
-   60em). The navigation sidebar is only as wide as its longest entry, "Start here: annotator" (11.6em at 1280 and
-   1920 px; furo gives it 15em).
+   60em). The navigation sidebar is 14.5em (furo gives it 15em): wide enough that most nested entries wrap to at most two
+   lines (q001256).
    Prose keeps a readable measure (--prose, about 90 characters) on the column's left edge; figures, movies, tables
    and code start on the same edge and may use the whole column. Furo's breakpoints (em of 16 px): page contents
    collapse at 82em, the content centres at 67em, the navigation collapses at 63em; the root font is 110% from 97em. */
-:root { --prose: 43em; --cnx-sidebar: 12.25em; --cnx-toc: 15em; --cnx-toc-shown: 15em; --cnx-content: 46em; }
+:root { --prose: 43em; --cnx-sidebar: 14.5em; --cnx-toc: 15em; --cnx-toc-shown: 15em; --cnx-content: 46em; }
 @media (min-width: 67.0001em) and (max-width: 82em) {
     :root { --cnx-toc-shown: 0em; --cnx-content: clamp(46em, 100vw - var(--cnx-sidebar) - 9em, 56em); }
 }
