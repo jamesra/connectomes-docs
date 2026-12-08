@@ -123,7 +123,7 @@ Step 6 measures the limits from the data:
    import numpy as np
    import pandas as pd
    from cable_distance import walk_from_soma
-   from compare_cell_class import class_cells, get_all
+   from compare_cell_class import class_cells
    from edge_effects import distance_inside, volume_edge
    from ipl_depth import load_ipl, volume_scale
    from synapse_density import load_skeleton

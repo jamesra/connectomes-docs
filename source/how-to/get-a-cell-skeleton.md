@@ -57,7 +57,8 @@ Python.
 | `P` | Parent row, `-1` for the root. |
 
 Units are nanometres throughout. NEURON and most SWC tools expect micrometres: divide `x`, `y`, `z` and `R` by
-1000. The `#` header lines record the source, the date, the scale and everything left out. The soma spans many rows
+1000. The `#` header lines record the source, the date, the scale and everything left out. One of them,
+`# scale_nm: xy=2.176 z=70.0` on RC1, is the scale for programs: `swc_scale` in `cell_skeleton.py` reads it. The soma spans many rows
 (one per section): only the root has type 1. For a simulator, merge the other soma rows into the root, or NEURON
 counts the soma's membrane twice; [Open a cell's skeleton in a neuron
 simulator](open-a-cells-skeleton-in-a-neuron-simulator.md) does this.

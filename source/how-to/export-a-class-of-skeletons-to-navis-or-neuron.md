@@ -114,7 +114,7 @@ def write_um(cell, out):
     root = int(nodes.loc[soma_location[cell], "n"]) if cell in soma_location else 1
     rows = [(int(n), int(t), x / 1000, y / 1000, z / 1000, r / 1000, int(p))
             for n, t, x, y, z, r, p in swc.itertuples(index=False)]
-    rows, merged, area = soma_merged(rows, root, soma=cell not in no_soma)
+    rows, merged, area, _ = soma_merged(rows, root, soma=cell not in no_soma)
     header = [line for line in open(folder / f"rc1_cell{cell}.swc") if line.startswith("#")][:2]
     with open(out / f"rc1_cell{cell}_um.swc", "w", newline="\n") as f:
         f.writelines(header)

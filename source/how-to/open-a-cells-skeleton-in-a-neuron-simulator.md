@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - connectomes-docs:media/scripts/cell_skeleton.py (cell_skeleton, volume_radius_px, build_tree root rule and depth-first rows, soma_merged)
+  - connectomes-docs:media/scripts/cell_skeleton.py (cell_skeleton, volume_radius_px, build_tree root rule and depth-first rows, soma_merged, swc_scale)
   - connectomes-docs:media/scripts/cable_distance.py (walk_from_soma: the soma is the locations within the root's radius of the root)
   - connectomes-docs:media/scripts/model_candidates.py (write_um merges the soma rows the same way)
   - "Viking:AnnotationInterfaces/LocationType.cs (Point has no size)"
@@ -62,16 +62,15 @@ Start `python` in the folder and paste:
 % check: run
 ```python
 import math
-import re
-from cell_skeleton import soma_merged
+from cell_skeleton import soma_merged, swc_scale
 
 cell = 514
 text = open(f"rc1_cell{cell}.swc").read()
-section_um = float(re.search(r"Z x ([\d.]+) nm", text).group(1)) / 1000
+section_um = swc_scale(f"rc1_cell{cell}.swc")[1] / 1000  # the header's scale_nm line
 rows = [(int(n), int(t), *(float(v) / 1000 for v in (x, y, z, r)), int(p))  # nm to µm
         for n, t, x, y, z, r, p in (line.split() for line in text.splitlines() if not line.startswith("#"))]
 
-sim, merged, area = soma_merged(rows)  # the soma merged into row 1, rows depth first
+sim, merged, area, _ = soma_merged(rows)  # the soma merged into row 1, rows depth first
 soma = [rows[0]] + [rows[n - 1] for n in merged]  # the root is row 1
 print(f"soma: {len(soma)} rows, sections {min(r[4] for r in soma) / section_um:.0f} to "
       f"{max(r[4] for r in soma) / section_um:.0f}")

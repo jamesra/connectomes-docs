@@ -1,10 +1,12 @@
 ---
 page-kind: how-to
 sources:
-  - connectomes-docs:media/scripts/cell_skeleton.py (cell_skeleton header Scale() line, soma_merged: the soma merged into row 1, rows depth first)
+  - connectomes-docs:media/scripts/cell_skeleton.py (cell_skeleton header scale_nm line, swc_scale, soma_merged: the soma merged into row 1, rows depth first)
+  - "connectomes-docs:media/scripts/neuron_placement.py (place: the section mapping and placement rule; at: x moved just inside a section; couple: one LinearMechanism per junction, conductance divided by each segment's area)"
+  - connectomes-docs:media/scripts/synapse_density.py (surface_nearest, used by place)
   - connectomes-docs:media/scripts/partner_classes.py (partner_links: child structures, Contact, PartnerChild, PartnerContact, PartnerCell, PartnerLabel, SameCell; links come back once from each side when both cells are in the query)
   - connectomes-docs:media/scripts/compare_cell_class.py (get_all, chunks)
-  - connectomes-docs:source/how-to/place-a-cells-synapses-as-inputs-in-a-neuron-model.md (the section mapping and placement rule, reused here as a function)
+  - connectomes-docs:source/how-to/place-a-cells-synapses-as-inputs-in-a-neuron-model.md (the same section mapping and placement rule)
   - "NEURON 9.0.2 (Import3d_GUI.instantiate(obj) into a Python object: obj.soma, obj.dend_0, obj.all, names from obj.__str__; LinearMechanism rows for membrane potentials in mA/cm2, so a conductance is divided by its segment's area, checked against G/(G + g_in) on two single-compartment cells of different size; a segment at x 0 or 1 has no area; no compiler in python:3.13-slim, so no NMODL gap mechanism without one); run on Linux in python:3.13-slim, 2026-12-08"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures labelled GAC Aii, their child Structures and NetworkLinks(IDs=[...],Hops=0); Structures(514) and (2610), their Locations and LocationLinks; Locations of the 33 linked Gap Junction halves between them; 2026-12-08)"
   - "Veruki ML, Hartveit E (2002). AII (rod) amacrine cells form a network of electrically coupled interneurons in the mammalian retina. Neuron 33:935-946 (PMID 11906699): rat slices, paired recordings, about 700 pS"
@@ -38,18 +40,20 @@ its checks, or the model misses membrane and junctions.
    ```
 
 2. Download {download}`cell_skeleton.py <../../media/scripts/cell_skeleton.py>`,
-   {download}`compare_cell_class.py <../../media/scripts/compare_cell_class.py>` and
-   {download}`partner_classes.py <../../media/scripts/partner_classes.py>` into the folder.
+   {download}`compare_cell_class.py <../../media/scripts/compare_cell_class.py>`,
+   {download}`partner_classes.py <../../media/scripts/partner_classes.py>`,
+   {download}`neuron_placement.py <../../media/scripts/neuron_placement.py>` and
+   {download}`synapse_density.py <../../media/scripts/synapse_density.py>` into the folder.
 3. Start `python` in the folder and count the linked gap junctions between every two AII cells (label `GAC Aii`). A
    link between two AII cells comes back once from each side, so each junction is counted by its pair of halves:
 
    % check: run
    ```python
-   import re
    import numpy as np
    import pandas as pd
-   from cell_skeleton import soma_merged
+   from cell_skeleton import soma_merged, swc_scale
    from compare_cell_class import chunks, get_all
+   from neuron_placement import place
    from partner_classes import partner_links
 
    links, _ = partner_links(label="GAC Aii")
@@ -89,62 +93,24 @@ its checks, or the model misses membrane and junctions.
 
 This block makes each cell's simulator file (micrometres, the soma merged into row 1, rows depth first), as in "Make
 the simulator file" on [Open a cell's skeleton in a neuron simulator](open-a-cells-skeleton-in-a-neuron-simulator.md),
-and defines `place`: the section mapping and placement rule of
-[Place a cell's annotated synapses as inputs](place-a-cells-synapses-as-inputs-in-a-neuron-model.md), as a function
-of one cell's rows. Paste it into the same `python` session:
+and keeps each cell's rows for `place` in `neuron_placement.py`: the section mapping and placement rule of
+[Place a cell's annotated synapses as inputs](place-a-cells-synapses-as-inputs-in-a-neuron-model.md). Paste it into
+the same `python` session:
 
 % check: run
 ```python
 pair = (514, 2610)
 models = {}
 for cell in pair:
+    xy_nm, z_nm = swc_scale(f"rc1_cell{cell}.swc")  # nm per pixel and per section, from the header
     text = open(f"rc1_cell{cell}.swc").read()
-    xy_nm, z_nm = map(float, re.search(r"x ([\d.]+) nm and section number Z x ([\d.]+) nm", text).groups())
     rows = [(int(n), int(t), *(float(v) / 1000 for v in (x, y, z, r)), int(p))  # nm to µm
             for n, t, x, y, z, r, p in (line.split() for line in text.splitlines() if not line.startswith("#"))]
-    sim, merged, soma_area = soma_merged(rows)
+    sim, merged, soma_area, _ = soma_merged(rows)
     with open(f"rc1_cell{cell}_sim_um.swc", "w", newline="\n") as f:
         f.write(f"# Cell {cell}, micrometres; {len(merged)} soma rows merged into row 1; soma area {soma_area:.0f} um2\n")
         f.writelines(f"{n} {t} {x:.4f} {y:.4f} {z:.4f} {r:.4f} {p}\n" for n, t, x, y, z, r, p in sim)
     models[cell] = sim
-
-
-def place(sim, centre):
-    """NEURON section, x, distance outside the cable (µm) and section length for each contact centre (µm)."""
-    xyz = {n: np.array([x, y, z]) for n, _, x, y, z, _, _ in sim}
-    radius = {n: r for n, *_, r, _ in sim}
-    parent = {n: p for n, *_, p in sim}
-    children = pd.Series(list(parent.values())).value_counts()
-    section, points = {}, []  # the section of each row; each section's rows
-    for n, *_, p in sim[1:]:
-        if p == 1 or children[p] > 1:
-            points.append([n] if p == 1 else [p, n])
-        else:
-            points[section[p]].append(n)
-        section[n] = len(points) - 1
-    arc, length = {}, []
-    for s, run in enumerate(points):
-        steps = [0.0] + [float(np.linalg.norm(xyz[b] - xyz[a])) for a, b in zip(run, run[1:])]
-        arc.update({(s, n): d for n, d in zip(run, np.cumsum(steps))})
-        length.append(sum(steps))
-    child = np.array([n for n in parent if n != 1])
-    a = np.array([xyz[parent[n]] for n in child])
-    b = np.array([xyz[n] for n in child])
-    t = np.clip(((centre[:, None] - a[None]) * (b - a)[None]).sum(axis=2) / ((b - a) ** 2).sum(axis=1), 0, 1)
-    r = (1 - t) * np.array([radius[parent[n]] for n in child]) + t * np.array([radius[n] for n in child])
-    gap = np.linalg.norm(centre[:, None] - (a[None] + t[..., None] * (b - a)[None]), axis=2) - r
-    nearest = gap.argmin(axis=1)
-    soma_gap = np.linalg.norm(centre - xyz[1], axis=1) - radius[1]
-    placed = []
-    for i, j in enumerate(nearest):
-        n, p = child[j], parent[child[j]]
-        s = section[n]
-        if soma_gap[i] <= gap[i, j]:
-            placed.append(("soma[0]", 0.5, soma_gap[i], np.nan))
-        else:
-            start = arc.get((s, p), 0.0)  # a stretch from the soma starts at its section's first point
-            placed.append((f"dend_0[{s}]", (start + t[i, j] * (arc[(s, n)] - start)) / length[s], gap[i, j], length[s]))
-    return pd.DataFrame(placed, columns=["Section", "X", "Gap_um", "SectionL_um"])
 ```
 
 Now take the links between the two cells. Each link names one half on cell 514 and its partner half on cell 2610; each
@@ -235,8 +201,9 @@ each cell's 70 or so junctions with other AII cells and its junctions with ON co
 NEURON ships no gap-junction mechanism. A `.mod` file with a `POINTER` needs `nrnivmodl` and a C compiler; this page
 uses `LinearMechanism`, which is built in and needs no compiling. One `LinearMechanism` per junction adds a current
 `G × (v1 − v2)` out of one segment and into the other. Its rows for membrane potentials are current densities
-(mA/cm²), so the conductance in each row is divided by the area of that row's segment; the code does this. A junction
-at `X` 0 or 1 sits on a section's end, which has no area: the code moves it just inside the section.
+(mA/cm²), so the conductance in each row is divided by the area of that row's segment; `couple` in
+`neuron_placement.py` does this. A junction at `X` 0 or 1 sits on a section's end, which has no area: `at` moves it
+just inside the section.
 
 [NEURON](https://www.neuronsimulator.org/)'s pip package is built for Linux and macOS. On Windows, run it in a
 throwaway Linux container started in PowerShell from the folder (Docker Desktop; `--rm` removes the container when
@@ -255,6 +222,7 @@ Paste:
 ```python
 import pandas as pd
 from neuron import h
+from neuron_placement import at, couple  # couple: one LinearMechanism per junction
 
 pair = (514, 2610)
 REST = -65.0  # mV
@@ -282,7 +250,7 @@ class Cell:
 
     def seg(self, section, x):
         name, i = section.rstrip("]").split("[")
-        return getattr(self, name)[int(i)](min(max(x, 1e-6), 1 - 1e-6))  # x 0 or 1 is a section end, of no area
+        return at(getattr(self, name)[int(i)], x)  # moved just inside: x 0 or 1 is a section end, of no area
 
 
 cells = {c: Cell(c) for c in pair}
@@ -295,26 +263,6 @@ for c in pair:
 ends = [(cells[pair[0]].seg(j[f"Section{pair[0]}"], j[f"X{pair[0]}"]),
          cells[pair[1]].seg(j[f"Section{pair[1]}"], j[f"X{pair[1]}"])) for _, j in junctions.iterrows()]
 somas = [(cells[pair[0]].soma[0](0.5), cells[pair[1]].soma[0](0.5))]
-
-
-def couple(seg_pairs, g_ns):
-    """A conductance of g_ns nS between the two segments of each pair, one LinearMechanism per pair.
-
-    Rows for membrane potentials are current densities (mA/cm2): each row's conductance is divided by its own
-    segment's area, g_ns * 1e-9 S / (area um2 * 1e-8 cm2/um2).
-    """
-    kept = []
-    for one, two in seg_pairs:
-        g, c = h.Matrix(2, 2, 2), h.Matrix(2, 2, 2)  # sparse; c stays 0
-        for row, seg in enumerate((one, two)):
-            g.setval(row, row, 0.1 * g_ns / seg.area())
-            g.setval(row, 1 - row, -0.1 * g_ns / seg.area())
-        nodes = h.SectionList()
-        nodes.append(sec=one.sec)
-        nodes.append(sec=two.sec)
-        y, b, x = h.Vector(2), h.Vector(2), h.Vector([one.x, two.x])
-        kept.append((h.LinearMechanism(c, g, y, b, nodes, x), g, c, y, b, nodes, x))
-    return kept  # the mechanism exists only while this list is kept
 
 
 def coupling_coefficient(source, target):
@@ -412,10 +360,11 @@ How to read it:
 
 | What you see | Cause | Fix |
 |---|---|---|
-| `ModuleNotFoundError: No module named 'partner_classes'` (or another script) | A script is not in the folder | Download all three scripts into one folder (step 2) |
-| `ImportError: cannot import name 'soma_merged' from 'cell_skeleton'` | An older copy of `cell_skeleton.py` | Download it again from this page |
+| `ModuleNotFoundError: No module named 'partner_classes'` (or another script) | A script is not in the folder | Download all five scripts into one folder (step 2) |
+| `ImportError: cannot import name 'swc_scale' from 'cell_skeleton'` (or `soma_merged`) | An older copy of `cell_skeleton.py` | Download it again from this page |
+| `ValueError: rc1_cell514.swc has no '# scale_nm:' line` | The SWC files were written by an older `cell_skeleton.py` | Run step 4 again |
 | `FileNotFoundError: [Errno 2] No such file or directory: 'rc1_cell2610.swc'` | Step 4 did not run in this folder | Run `cell_skeleton.py` for both cells in the folder you started `python` in |
 | `KeyError` naming `VolumeX` in the placement block | The two cells share no linked gap junction, so no locations came back | Take a pair from step 3's output |
-| `ZeroDivisionError: float division by zero` in `couple` | A segment of no area: a junction at `X` 0 or 1 passed to `sec(x)` directly | Use `Cell.seg`, which moves it just inside the section |
-| Coupling coefficients far above `G / (G + g_in)` for the conductance you set | The conductance went into `LinearMechanism` without dividing by the segment area: NEURON read it as S/cm² | Use `couple` as written |
+| `ZeroDivisionError: float division by zero` in `couple` | A segment of no area: a junction at `X` 0 or 1 passed to `sec(x)` directly | Use `Cell.seg`, which moves it just inside the section with `at` |
+| Coupling coefficients far above `G / (G + g_in)` for the conductance you set | The conductance went into `LinearMechanism` without dividing by the segment area: NEURON read it as S/cm² | Use `couple` from `neuron_placement.py` |
 | `ERROR: Could not find a version that satisfies the requirement neuron` | pip has no NEURON build for this system (Windows) | Run the block in the Linux container above, or use NEURON's installer for Windows |

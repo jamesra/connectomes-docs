@@ -1,10 +1,11 @@
 ---
 page-kind: how-to
 sources:
-  - connectomes-docs:media/scripts/cell_skeleton.py (cell_skeleton header Scale() line, soma_merged: the soma merged into row 1, rows depth first)
+  - connectomes-docs:media/scripts/cell_skeleton.py (cell_skeleton header scale_nm line, swc_scale, soma_merged: the soma merged into row 1, rows depth first)
+  - "connectomes-docs:media/scripts/neuron_placement.py (section_map: Import3d's sections from the rows; place: nearest surface point of the cable or the soma, section and x)"
   - connectomes-docs:media/scripts/partner_classes.py (partner_links: child structures, Linked, PartnerCell, PartnerLabel)
   - connectomes-docs:media/scripts/compare_cell_class.py (get_all, chunks)
-  - connectomes-docs:media/scripts/synapse_density.py (place_contacts: contact at the mean of its locations, gap to the cable minus the radius; MAX_GAP_UM)
+  - connectomes-docs:media/scripts/synapse_density.py (place_contacts: contact at the mean of its locations, gap to the cable minus the radius; MAX_GAP_UM; surface_nearest, used by place)
   - connectomes-docs:media/scripts/contacts_on_cell.py (the 1 µm limit for a contact on the cable)
   - "NEURON 9.0.2 (Import3d_SWC_read and Import3d_GUI.instantiate: one section per unbranched run, dend_0[i] in row order, a soma child's section without the soma point; Impedance.input and ratio; ExpSyn; SEClamp rs in MOhm; NetStim, NetCon); PyPI wheels for Linux and macOS only; run on Linux in python:3.13-slim, 2026-12-08"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); Structures(514), its Locations and LocationLinks; child Structures of 514 and the Locations of its Postsynapse and Gap Junction children; NetworkLinks(IDs=[514],Hops=0) and the partners' Structures; 2026-12-08)"
@@ -38,8 +39,10 @@ the volume, or whose synapses were not marked along the whole arbor, gives a mod
    ```
 
 2. Download {download}`cell_skeleton.py <../../media/scripts/cell_skeleton.py>`,
-   {download}`compare_cell_class.py <../../media/scripts/compare_cell_class.py>` and
-   {download}`partner_classes.py <../../media/scripts/partner_classes.py>` into the folder.
+   {download}`compare_cell_class.py <../../media/scripts/compare_cell_class.py>`,
+   {download}`partner_classes.py <../../media/scripts/partner_classes.py>`,
+   {download}`neuron_placement.py <../../media/scripts/neuron_placement.py>` and
+   {download}`synapse_density.py <../../media/scripts/synapse_density.py>` into the folder.
 3. Export cell 514:
 
    % check: run
@@ -53,19 +56,19 @@ the volume, or whose synapses were not marked along the whole arbor, gives a mod
 
    % check: run
    ```python
-   import re
    import numpy as np
    import pandas as pd
-   from cell_skeleton import soma_merged
+   from cell_skeleton import soma_merged, swc_scale
    from compare_cell_class import chunks, get_all
+   from neuron_placement import place, section_map
    from partner_classes import partner_links
 
    cell = 514
+   xy_nm, z_nm = swc_scale(f"rc1_cell{cell}.swc")  # nm per pixel and per section, from the header
    text = open(f"rc1_cell{cell}.swc").read()
-   xy_nm, z_nm = map(float, re.search(r"x ([\d.]+) nm and section number Z x ([\d.]+) nm", text).groups())
    rows = [(int(n), int(t), *(float(v) / 1000 for v in (x, y, z, r)), int(p))  # nm to µm
            for n, t, x, y, z, r, p in (line.split() for line in text.splitlines() if not line.startswith("#"))]
-   sim, merged, soma_area = soma_merged(rows)
+   sim, merged, soma_area, _ = soma_merged(rows)
    with open(f"rc1_cell{cell}_sim_um.swc", "w", newline="\n") as f:
        f.write(f"# Cell {cell}, micrometres; {len(merged)} soma rows merged into row 1; soma area {soma_area:.0f} um2\n")
        f.writelines(f"{n} {t} {x:.4f} {y:.4f} {z:.4f} {r:.4f} {p}\n" for n, t, x, y, z, r, p in sim)
@@ -78,35 +81,19 @@ NEURON's `Import3d` makes one section of each unbranched run of rows and names t
 row order; the soma row becomes `soma[0]`. A run starts at a child of the soma or of a {term}`branch point`. Its
 section's 3D points are its rows, plus the branch point it starts from (a section on the soma starts at its own first
 row: the soma is a sphere). A position on a section is `x`, the distance along those points divided by the section's
-length, from 0 at its start to 1 at its end. This block builds the same sections from the file, so the mapping runs on
-any system, without NEURON:
+length, from 0 at its start to 1 at its end. `section_map` in `neuron_placement.py` builds the same sections from the
+file, so the mapping runs on any system, without NEURON:
 
 % check: run
 ```python
-xyz = {n: np.array([x, y, z]) for n, _, x, y, z, _, _ in sim}
-radius = {n: r for n, *_, r, _ in sim}
-parent = {n: p for n, *_, p in sim}
-children = pd.Series(list(parent.values())).value_counts()
-section, points = {}, []  # the section of each row; each section's rows
-for n, *_, p in sim[1:]:
-    if p == 1 or children[p] > 1:
-        points.append([n] if p == 1 else [p, n])
-    else:
-        points[section[p]].append(n)
-    section[n] = len(points) - 1
-
-arc, length = {}, []  # distance of each row from its section's start, and each section's length, in µm
-for s, run in enumerate(points):
-    steps = [0.0] + [float(np.linalg.norm(xyz[b] - xyz[a])) for a, b in zip(run, run[1:])]
-    arc.update({(s, n): d for n, d in zip(run, np.cumsum(steps))})
-    length.append(sum(steps))
-
-print(f"{len(points)} sections and the soma; median section length {np.median(length):.2f} um")
+sections = section_map(sim)  # each row's section, each section's rows, distances along them, lengths in µm
+print(f"{len(sections.points)} sections and the soma; median section length {np.median(sections.length):.2f} um")
 ```
 
 Now place the inputs. A contact's position is the mean of its {term}`location`s, as in
 [Compute a synapse density per µm of cable](compute-a-synapse-density-per-um-of-cable-matched-on-tracing-extent.md).
-It goes on the nearest point of the cable, or on the soma if the soma's surface is nearer. `Gap_um` is its distance
+`place` in `neuron_placement.py` puts it on the cable point whose process surface is nearest, or on the soma if the
+soma's surface is nearer. `Gap_um` is its distance
 from that point minus the process radius there: about 0 for a contact on the membrane. A contact more than 1 µm
 outside the cable is not placed (the limit of
 [Check that a cell's synapses and gap junctions lie on its traced cable](check-that-a-cells-synapses-and-gap-junctions-lie-on-its-cable.md)).
@@ -130,25 +117,7 @@ span = where.groupby("ParentID")[["x", "y", "z"]].apply(
     lambda g: float(np.max(np.linalg.norm(g.values[:, None] - g.values[None], axis=2))))
 centre = where.groupby("ParentID")[["x", "y", "z"]].mean().loc[kids.index].to_numpy()
 
-child = np.array([n for n in parent if n != 1])  # one stretch of cable from each row to its parent
-a = np.array([xyz[parent[n]] for n in child])
-b = np.array([xyz[n] for n in child])
-t = np.clip(((centre[:, None] - a[None]) * (b - a)[None]).sum(axis=2) / ((b - a) ** 2).sum(axis=1), 0, 1)
-r = (1 - t) * np.array([radius[parent[n]] for n in child]) + t * np.array([radius[n] for n in child])
-gap = np.linalg.norm(centre[:, None] - (a[None] + t[..., None] * (b - a)[None]), axis=2) - r
-nearest = gap.argmin(axis=1)
-soma_gap = np.linalg.norm(centre - xyz[1], axis=1) - radius[1]
-placed = []
-for i, j in enumerate(nearest):
-    n, p = child[j], parent[child[j]]
-    s = section[n]
-    if soma_gap[i] <= gap[i, j]:
-        placed.append(("soma[0]", 0.5, soma_gap[i], np.nan))
-    else:
-        start = arc.get((s, p), 0.0)  # a stretch from the soma starts at its section's first point
-        placed.append((f"dend_0[{s}]", (start + t[i, j] * (arc[(s, n)] - start)) / length[s], gap[i, j], length[s]))
-
-inputs = pd.DataFrame(placed, index=kids.index.rename("Child"), columns=["Section", "X", "Gap_um", "SectionL_um"]).round(3)
+inputs = place(sections, centre).set_index(kids.index.rename("Child")).round(3)  # Section, X, Gap_um, SectionL_um
 inputs.insert(0, "Contact", kids["Contact"])
 partner = links.drop_duplicates("Child").set_index("Child")
 inputs["PartnerCell"] = partner["PartnerCell"].reindex(inputs.index).astype("Int64")
@@ -348,8 +317,9 @@ the cell class and say where they came from. One annotated contact becomes one p
 
 | What you see | Cause | Fix |
 |---|---|---|
-| `ModuleNotFoundError: No module named 'partner_classes'` (or another script) | A script is not in the folder | Download all three scripts into one folder (step 2) |
-| `ImportError: cannot import name 'soma_merged' from 'cell_skeleton'` | An older copy of `cell_skeleton.py` | Download it again from this page |
+| `ModuleNotFoundError: No module named 'partner_classes'` (or another script) | A script is not in the folder | Download all five scripts into one folder (step 2) |
+| `ImportError: cannot import name 'swc_scale' from 'cell_skeleton'` (or `soma_merged`) | An older copy of `cell_skeleton.py` | Download it again from this page |
+| `ValueError: rc1_cell514.swc has no '# scale_nm:' line` | The SWC file was written by an older `cell_skeleton.py` | Run step 3 again |
 | `FileNotFoundError: [Errno 2] No such file or directory: 'rc1_cell514.swc'` | Step 3 did not run in this folder | Run `cell_skeleton.py` in the folder you started `python` in |
 | `KeyError: 'dend_0[...]'` in NEURON | NEURON read a different file than the mapping used | Load the `rc1_cell<ID>_sim_um.swc` written in step 4, from the same run as the CSV |
 | Section lengths agree only to a micrometre or more | The file was edited, or the cell re-exported, between the two steps | Run both steps on the same export |
