@@ -65,7 +65,7 @@ from matplotlib.patches import Rectangle  # noqa: E402
 
 import nornir_pipeline_figures as npf  # noqa: E402
 from nornir_prune_pyramid_figures import (  # noqa: E402
-    _display_window, _prune_data, _scored_band, _tile_name, _tileset,
+    _display_window, _prune_data, decode_tile, _scored_band, _tile_name, _tileset,
 )
 
 SCRIPT_REL = "media/scripts/nornir_stage_clips.py"
@@ -207,21 +207,6 @@ def decoded_tiles(window: tuple[float, float]) -> Iterator[None]:
         yield
     finally:
         npf.load_gray = original
-
-
-def decode_tile(path: Path, window: tuple[float, float]) -> NDArray[np.float32]:
-    """A crushed tile as 0-1 gray over the section's display window.
-
-    Decoded with the step and offset in the tile's own ``nornir_crush`` chunk. Code 0 is the darkest real value
-    here (the dense dark structure in section 693 has it), so it is not treated as "no image": the tile's extent
-    comes from the mosaic instead.
-    """
-    with Image.open(path) as im:
-        chunk = json.loads(im.text["nornir_crush"])
-        codes = np.asarray(im).astype(np.float64)
-    counts = (codes + 0.5) * float(chunk["step"]) + float(chunk["offset"])
-    lo, hi = window
-    return np.clip((counts - lo) / (hi - lo), 0.0, 1.0).astype(np.float32)
 
 
 def tileset_region(ch: Path, level: int, top: float, left: float, size: tuple[int, int],

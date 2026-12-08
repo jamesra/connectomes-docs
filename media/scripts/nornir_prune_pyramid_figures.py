@@ -62,7 +62,7 @@ SCRIPT_REL = "media/scripts/nornir_prune_pyramid_figures.py"
 PYRAMID_SECTION = "0695"
 PYRAMID_LEVELS = (16, 4, 1)
 VIEW_PX = (1280, 800)
-#: Shown where a tile holds no image (code 0: outside the section).
+#: Shown outside the section's image (the padding of edge tiles), never for code 0 inside it.
 EMPTY_GRAY = 0.86
 
 
@@ -84,13 +84,30 @@ def _display_window(channel: Path) -> tuple[float, float]:
     return (dmin + 0.5) * step + offset, (dmax + 0.5) * step + offset
 
 
-def _level_codes_to_display(codes: NDArray, step: float, offset: float, window: tuple[float, float]) -> NDArray:
-    """Codes of one level to 0-1 gray over the section's display window; code 0 (no image) becomes light gray."""
-    counts = (codes.astype(np.float64) + 0.5) * step + offset
+def decode_tile(path: Path, window: tuple[float, float]) -> NDArray[np.float32]:
+    """A crushed tile as 0-1 gray over the section's display window.
+
+    Decoded with the step and offset in the tile's own ``nornir_crush`` chunk (the tileset's VolumeData.xml leaves
+    CrushStep off its coarsest level, so the chunk is the reliable source). Code 0 is the darkest real value (the
+    dense dark structure in RC2_4Square section 693 has it), so it is never treated as "no image": callers that need
+    the tile's extent take it from the mosaic or from ``image_extent``.
+    """
+    with Image.open(path) as im:
+        chunk = json.loads(im.text["nornir_crush"])
+        codes = np.asarray(im).astype(np.float64)
+    counts = (codes + 0.5) * float(chunk["step"]) + float(chunk["offset"])
     lo, hi = window
-    out = np.clip((counts - lo) / (hi - lo), 0.0, 1.0)
-    out[codes == 0] = EMPTY_GRAY
-    return out
+    return np.clip((counts - lo) / (hi - lo), 0.0, 1.0).astype(np.float32)
+
+
+def image_extent(codes: NDArray) -> tuple[int, int]:
+    """(height, width) of the image in a padded tile: the last row and column that hold any code above 0.
+
+    Tiles at the right and bottom edge of a tileset are padded with code 0 beyond the section. A real code 0 inside
+    the image is surrounded by other values, so a whole row or column of 0 only occurs in the padding.
+    """
+    rows, cols = np.nonzero((codes > 0).any(axis=1))[0], np.nonzero((codes > 0).any(axis=0))[0]
+    return int(rows[-1]) + 1, int(cols[-1]) + 1
 
 
 def _mosaic_count(path: Path) -> int:
@@ -216,9 +233,7 @@ def fig_prune(tutorial: Path) -> Made:
     for i, (label, (score, d, name)) in enumerate((("A. Lowest", low), ("B. Typical", typical))):
         path = d["tile_dir"] / name
         inputs.append(path)
-        codes = np.asarray(Image.open(path))
-        chunk = json.loads(Image.open(path).text["nornir_crush"])
-        img = _level_codes_to_display(codes, float(chunk["step"]), float(chunk["offset"]), window[d["section"]])
+        img = decode_tile(path, window[d["section"]])
         h, w = img.shape
         top, bottom, left, right = _scored_band(h, w, d["overlap"])
         x0 = 0.15 + i * (tile_w + 0.15)
@@ -280,15 +295,14 @@ def fig_pyramid(tutorial: Path) -> Made:
     window = _display_window(channel)
     nm_per_px = float(ET.parse(channel / "VolumeData.xml").getroot().find("Scale/X").get("UnitsPerPixel"))
 
-    def tile_display(path: Path) -> NDArray:
-        """A tile as 0-1 gray, decoded with the step and offset in its own ``nornir_crush`` chunk.
-
-        (The tileset's VolumeData.xml leaves CrushStep off its coarsest level, so the chunk is the reliable source.)
-        """
-        with Image.open(path) as im:
-            chunk = json.loads(im.text["nornir_crush"])
-            codes = np.asarray(im)
-        return _level_codes_to_display(codes, float(chunk["step"]), float(chunk["offset"]), window)
+    def tile_display(path: Path, ix: int, iy: int, d: int) -> NDArray:
+        """A tile of level ``d`` as 0-1 gray; the padding beyond the section's image is ``EMPTY_GRAY``."""
+        out = decode_tile(path, window).astype(np.float64)
+        # Section extent in this level's pixels, from the coarsest tile (code 0 inside the image is real).
+        w_px, h_px = -(-ext_w // d), -(-ext_h // d)
+        out[max(0, h_px - iy * th):, :] = EMPTY_GRAY
+        out[:, max(0, w_px - ix * tw):] = EMPTY_GRAY
+        return out
 
     # The whole section from the coarsest level, as the background of every overview.
     coarsest = max(levels)
@@ -296,11 +310,20 @@ def fig_pyramid(tutorial: Path) -> Made:
     gx, gy = int(lv.get("GridDimX")), int(lv.get("GridDimY"))
     over = np.full((gy * th, gx * tw), EMPTY_GRAY)
     inputs = [tdir / "VolumeData.xml", channel / "Quantized" / "VolumeData.xml"]
+    # Extent of the section's image in full-resolution pixels: the part of the coarsest grid holding any code above 0.
+    coarse_codes = np.zeros((gy * th, gx * tw), dtype=np.uint8)
     for ix in range(gx):
         for iy in range(gy):
             p = tdir / lv.get("path", lv.get("Path")) / _tile_name(root, ix, iy)
             if p.exists():
-                over[iy * th:(iy + 1) * th, ix * tw:(ix + 1) * tw] = tile_display(p)
+                with Image.open(p) as im:
+                    coarse_codes[iy * th:(iy + 1) * th, ix * tw:(ix + 1) * tw] = np.asarray(im)
+    ext_h, ext_w = (n * coarsest for n in image_extent(coarse_codes))
+    for ix in range(gx):
+        for iy in range(gy):
+            p = tdir / lv.get("path", lv.get("Path")) / _tile_name(root, ix, iy)
+            if p.exists():
+                over[iy * th:(iy + 1) * th, ix * tw:(ix + 1) * tw] = tile_display(p, ix, iy, coarsest)
                 inputs.append(p)
     extent_px = gx * tw * coarsest  # section width covered by the grid, full-resolution pixels
     # Centre of the views: the centre of the part of the section that has image.
@@ -339,7 +362,7 @@ def fig_pyramid(tutorial: Path) -> Made:
         for ix, iy in in_view:
             p = ldir / _tile_name(root, ix, iy)
             inputs.append(p)
-            tile = tile_display(p)
+            tile = tile_display(p, ix, iy, d)
             # Tile origin in screen pixels.
             sx, sy = int(round(ix * tw - vx0 / d)), int(round(iy * th - vy0 / d))
             a0, b0 = max(0, sx), max(0, sy)

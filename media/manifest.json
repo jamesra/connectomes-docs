@@ -2898,10 +2898,10 @@
           "sha256": "7b5bffef27f48a7c507e723f1b64243665a889d281e5b0060fdc67f24fbfc00c"
         }
       ],
-      "output_sha256": "2072c68691705db26c80cd86d5a6082cd123ecbf8c22d41553ab3754acd29c0c",
+      "output_sha256": "2cfc6d53ef28b22ada1cbfe89dce5cba6f814fa9a22de083fe5a9c3a3073de31",
       "data": "Nornir test data RC2_4Square sections 695 and 696 (tutorial build, crushed import)",
       "alt": "Top, a horizontal bar chart of the prune score of each of the 8 tiles of RC2 sections 695 and 696, lowest at the top, from 612 to 728, with a dashed line at the cutoff 400 and the area below it hatched and marked removed. No tile falls below the cutoff, so all 8 stay in the mosaic; a tile of bare resin or a fold would fall in the hatched area. Below, two tiles side by side: A, the lowest-scoring tile (695 tile 397), and B, a typical tile (696 tile 398); both show cell membranes and organelles across the whole tile. On each, a dashed rectangle outlines the faded centre; the score is measured only in the border band outside it, where the tile overlaps its neighbours.",
-      "release_tag": "media-2026-12-06y"
+      "release_tag": "media-2026-12-10c"
     },
     "nornir-volume/tile-pyramid.png": {
       "script": "media/scripts/nornir_prune_pyramid_figures.py",
@@ -2987,10 +2987,10 @@
           "sha256": "0d4433080c379c146ea7fdace3a0b42ec5a606235ae1b2c36fd1a32aa2427281"
         }
       ],
-      "output_sha256": "70df7addda154416e4878b5155aaa84befb66086e3fda8cb7afece066739bd8e",
+      "output_sha256": "b9e1b35bc3ace979e5b0db6f2e5377f019a3bdd8defa0d1b436cec0d1a063253",
       "data": "Nornir test data RC2_4Square section 695 (tutorial build, AssembleTiles tileset)",
       "alt": "Three rows, top to bottom, of RC2 section 695 at downsample 16, 4, 1. In each row, left, the whole section with that level's 512-pixel tile grid in white, a dashed rectangle for the part a 1280 by 800 pixel view covers at that zoom, and the tiles under it shaded; right, the view drawn from only those tiles. Zoomed out, one coarse tile shows the whole section; zoomed in, a few full-resolution tiles show membranes and vesicles. downsample 16: a 1 by 1 grid with 1 tiles on disk, 1 loaded; downsample 4: a 4 by 4 grid with 16 tiles on disk, 8 loaded; downsample 1: a 16 by 16 grid with 254 tiles on disk, 9 loaded.",
-      "release_tag": "media-2026-12-06y"
+      "release_tag": "media-2026-12-10c"
     },
     "viking-clips/continue-pen-linked-location.webm": {
       "script": "media/scripts/viking_clips/runner.py",
