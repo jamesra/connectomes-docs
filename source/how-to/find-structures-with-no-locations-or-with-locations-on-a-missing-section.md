@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Structure.cs (context menu Properties and Delete; Delete asks with the location count and needs the structure's own user or Review access)"
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/StructureDeletePrompt.cs (Delete {type} #{id} and its {n} locations?; Deleting a structure that is not yours needs Review access to this volume.)"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/StructureDeletePrompt.cs (Delete {type} #{id} and its {n} locations?; Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/StructureLocations/StructureRow.cs (a list row's right-click menu is the structure's menu)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/StructureLocations/StructureGoTo.cs (Structure {id} has no locations to go to.)"
   - "Viking-Net4.8:Clients/WebAnnotationModel/Store/StructureStore.cs (CheckForOrphan: deleting a structure's last location deletes the structure unless it has children, e6c2328e9)"
@@ -241,7 +241,7 @@ undone; it removes the structure's links too. A structure that still has child s
 delete its children first.
 
 Deleting a structure that someone else last edited needs Review rights; without them Viking shows
-`Deleting a structure that is not yours needs Review access to this volume.` Then write in the parent cell's notes
+`Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.` Then write in the parent cell's notes
 which structure to delete and why, and ask a reviewer
 ([Move or delete an annotation another annotator made](move-or-delete-an-annotation-another-annotator-made.md)).
 
@@ -266,7 +266,7 @@ Run the script again. A deleted structure is gone from the list. A cell whose ch
 | --- | --- | --- |
 | **Go to Structure**: `Structure {id} has no locations to go to.` | The structure has no locations. | Find it in this list and settle it (step 2). |
 | The delete fails for a cell listed with children | A structure with child structures can't be deleted. | Move or delete the children first. |
-| **Delete structure**: `... Deleting a structure that is not yours needs Review access to this volume.` | Someone else last edited the structure. | Ask a reviewer (step 2). |
+| **Delete structure**: `... Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.` | Someone else last edited the structure. | Ask a reviewer (step 2). |
 | `sections with locations but not in the volume` lists every section | `volume_xml` is another volume's, or did not load. | Set it to the address under **Selected URL:** for this volume. |
 | The script stops with `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name in `odata`. | Open the `odata` URL with `/StructureTypes?$top=1` in a browser and read the error. |
 | A structure you deleted is still listed | The delete did not save, or the script read the volume first. | Run it again; if it stays, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |

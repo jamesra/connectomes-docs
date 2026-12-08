@@ -217,7 +217,7 @@ part of a cell, and its synapses, out of the cell's network.
 | The pen offers no structure link (**Link #{A} to #{B}** or **Link #{A} and #{B}**) | Fewer than three passes, the pair is already linked (either way), or dragging the link would be refused ([Refusals](../reference/structure-types-and-links.md#refusals)). | Scribble across again: three passes for one-way, four for two-way. For a linked pair, right double-click the link to flip it or make it two-way. |
 | **Merge error**: `Merged structures must have the same type. Merged {B} is not a {A}` | Merge joins only structures of one type. | Check the two IDs. |
 | `Location IDs must be from the same structure. Structure {A} not equal to {B}` in **Split Structures** | The two locations belong to different structures. | Right double-click a link of the structure you want to split. |
-| **Delete structure**: `Deleting a structure that is not yours needs Review access to this volume.` | Someone else last edited the structure. | Ask a reviewer. |
+| **Delete structure**: `Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.` | Someone else last edited the structure. | Ask a reviewer to delete it. |
 
 More messages: [Viking error messages](../reference/viking-error-messages.md) and
 [Structure types and links](../reference/structure-types-and-links.md#refusals).

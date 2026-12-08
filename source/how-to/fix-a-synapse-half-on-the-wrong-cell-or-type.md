@@ -82,7 +82,7 @@ changes it. Place a new half of the right type and delete the old one.
 3. Viking asks `Delete {type} #{number} and its {n} locations?`. Check the number and click **Yes**.
 
 Viking deletes the half, its line on every section and its links. This can't be undone. If someone else last edited
-the half, Viking refuses with `Deleting a structure that is not yours needs Review access to this volume.`: tag the
+the half, Viking refuses with `Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.`: tag the
 cell **Needs Work**, write in its notes which half to delete and why, and ask a reviewer
 ([Work alongside other annotators](work-alongside-other-annotators.md)).
 
@@ -94,7 +94,7 @@ cell **Needs Work**, write in its notes which half to delete and why, and ask a 
 | `Cannot be the parent: {reason}` on the red line, then **Parent refused**: `That structure cannot be the parent: {reason}.` | The structure under the mouse is not of a type the half may sit under, for example another synapse half. | Move onto the cell's circle or outline. |
 | The line does not snap to anything | The pointer is over a line of the half itself, or over no annotation. | Move onto the cell, on this section or the next. |
 | **Parent not changed**: `The server did not confirm the new parent of structure {number}, so it was probably not changed (it was #{old}).` | The connection failed, or you have no write rights on the volume. | Check your connection and sign-in, then try again. |
-| **Delete structure**: `... was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.` | The half is someone else's. | Ask a reviewer (above). |
+| **Delete structure**: `... was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.` | The half is someone else's. | Ask a reviewer (above). |
 | The new half has no partners in a network export | Its links were not drawn again (step 4). | Run the check script and link each partner. |
 
 <!-- media wanted: RC1 Change Parent... on a half placed on the wrong cell, the "Select New Parent" line, a red refusal

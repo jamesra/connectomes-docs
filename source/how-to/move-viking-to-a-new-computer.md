@@ -63,8 +63,8 @@ bookmarks you want to keep, export them first (**Export → XML...** on the top 
 **Import into** afterwards ([Share a location](share-a-location.md)). Files the `.zip` does not hold are kept.
 
 If the file is not a Viking settings export, or a newer Viking made it, Viking shows
-`Viking could not import the settings: <reason>` and changes nothing. Export again from a Viking of the same or an
-older version.
+`Viking could not import the settings from <file>: <reason>`. The message says whether anything changed: either
+`Nothing was changed; your current settings stay in use.` or `Some settings may already be imported. Restart Viking to use them, or import the file again.` Export again from a Viking of the same or an older version.
 
 ## Only the bookmarks
 
@@ -76,5 +76,5 @@ once per volume.
 
 | What you see | Cause | What to do |
 |---|---|---|
-| `Viking could not import the settings: <reason>` | The file is not a Viking settings export, or a newer Viking made it | Export again from a Viking of the same or an older version |
+| `Viking could not import the settings from <file>: <reason>` | The file is not a Viking settings export, or a newer Viking made it | Follow the second sentence of the message; export again from a Viking of the same or an older version |
 | No bookmarks for a volume | The volume's name differs on the two computers | Import that volume's XML export into the right volume ([Share a location](share-a-location.md)) |

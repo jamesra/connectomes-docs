@@ -113,7 +113,7 @@ not ask first: the delete is saved at once, and Viking does not keep them.
 Deleting a structure's last location deletes the structure too; a structure that still has child structures (a
 cell with synapses, for example) is kept, with its children and no locations. Viking runs the same check as in
 step 5 first: if you are not the structure's **Last Editor** and have no Review rights, it refuses with
-`This is the last location of {type} #{number}; deleting it would delete the structure. {type} #{number} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.`
+`This is the last location of {type} #{number}; deleting it would delete the structure. {type} #{number} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.`
 Leave a note and ask instead (step 2). The annotation server
 checks only Annotate (write) rights on this delete, so another program can still do it: don't use
 it to get around step 5.
@@ -126,7 +126,7 @@ it to get around step 5.
    `Delete {type} #{number} and its {n} locations?` and says that it cannot be undone. Check the number and click
    **Yes**.
 3. Otherwise Viking refuses with
-   `{type} #{number} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.`
+   `{type} #{number} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.`
    Leave a note and the **Needs Work** tag (step 2), and ask that user or a reviewer.
 
 The structure, every location of it on every section, and its links are erased.
@@ -151,8 +151,8 @@ Who has which rights: [Manage users and permissions](manage-users-and-permission
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| `{type} #{number} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.` | Someone else saved the structure last. | Ask that user or a reviewer (step 2). |
-| `{type} #{number} has no recorded user. Deleting a structure that is not yours needs Review access to this volume.` | The structure has no **Last Editor** (old data). | Ask a reviewer. |
+| `{type} #{number} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.` | Someone else saved the structure last. | Ask that user or a reviewer (step 2). |
+| `{type} #{number} has no recorded user. Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.` | The structure has no **Last Editor** (old data). | Ask a reviewer. |
 | `This is the last location of {type} #{number}; deleting it would delete the structure. ...` | You deleted a structure's only location, and you may not delete the structure (step 4). | Ask its **Last Editor** or a reviewer (step 2). |
 | Your move or reshape is back as it was | The other annotator saved the same location from an older copy. | Check **Last Editor** on the **Locations** tab, talk to them, then fix it again. |
 | A whole structure disappeared after you deleted one location | It was the structure's last location. | It can't be restored in Viking; see [Undo an edit or get back a deleted annotation](undo-an-edit-or-get-back-a-deleted-annotation.md). |

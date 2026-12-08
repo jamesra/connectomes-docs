@@ -56,7 +56,7 @@ every 15 seconds, so it may not repeat while the problem lasts.
 | --- | --- | --- |
 | `The server did not answer in time.` | The server or the network is slow, or the section has very many annotations in view. | Zoom in to a smaller area, wait, and step off the section and back. If it repeats, report it (step 6). |
 | `The annotation server could not be reached.` | No network path to the server: your network, a VPN the lab requires, or the server is down. | Check that other web sites load, and the volume's OData address (step 5). |
-| `The server denied access: {detail}` | Your sign-in expired, or your account lacks access to this volume. | Restart Viking and sign in again. Still denied: ask for access, and quote the detail. |
+| `The server denied access: {detail}. Sign in again; if it still fails, ask for access to this volume.` | Your sign-in expired, or your account lacks access to this volume. | Restart Viking and sign in again. Still denied: ask for access, and quote the detail. |
 | `Server error: {detail}` or `HTTP 500 Internal Server Error.` (or another number) | The server failed while answering. Nothing on your computer causes this. | Report it with the whole line (step 6). |
 
 Two dialogs at start-up mean annotations are off for the whole session, not one section:

@@ -116,7 +116,7 @@ on the volume ([Manage users and permissions](manage-users-and-permissions.md)):
 
 | Action | Where | Without Review |
 | --- | --- | --- |
-| Delete a structure whose **Last Editor** is someone else | Right (or middle) double-click a location, **Delete** on the structure | `{structure} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.` |
+| Delete a structure whose **Last Editor** is someone else | Right (or middle) double-click a location, **Delete** on the structure | `{structure} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.` |
 | Merge two structures | **Annotation > Merge Structures** (the window is titled "Administrators Only") | The server refuses ([Viking error messages](../reference/viking-error-messages.md)). |
 | Split a structure | Right double-click a location link, **Split structure** | The server refuses. |
 | Update Volume Positions | **Annotation > Update Volume Positions…** | The menu item is hidden. See [Replace a section mosaic](replace-a-section-mosaic.md). |
@@ -152,7 +152,7 @@ card with the time, the user and the location.
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| `{structure} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume.` | Someone else saved the structure last. | Ask a reviewer to delete it, or ask that user. |
+| `{structure} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.` | Someone else saved the structure last. | Ask a reviewer to delete it, or ask that user. |
 | A tag you added has gone | Someone saved the same cell or location from an older copy, or pressed the same tag key. | Check **Last Editor**; add the tag again. |
 | Someone else's edit does not appear | It is on a section you are not viewing, or less than 30 seconds old. | Wait, or go to that section. |
 | **F4** removed a tag instead of adding yours | The cell already had an `In Progress` tag from someone else. | Press **F4** again to add yours, after checking with that person. |

@@ -154,5 +154,5 @@ When only one length shows, the view has no registration, and that length is the
 | Measure shows `<n> px (no scale: use Set Scale)` and no scale bar | The volume gives no scale. | Set the scale with **Measurement → Set Scale**; tell the volume's administrator. |
 | Lengths are a thousand times too large or small | The unit was changed in **Set Scale** without the number. | Restart Viking, or set both again. |
 | A bookmark's star is not in the viewer | It is on another section, or bookmarks are hidden. | Double-click it in the tree; **Bookmarks → Show Bookmarks**. |
-| `Viking could not save your bookmarks, so the last change is not saved.` or `Could not parse bookmark XML: {reason}` | See [Viking error messages](../reference/viking-error-messages.md#settings-bookmarks-and-graphics). | |
+| `Viking could not save your bookmarks, so the last change is not saved.` or `Could not read the bookmark file {path}: {reason}` | See [Viking error messages](../reference/viking-error-messages.md#settings-bookmarks-and-graphics). | |
 | Your bookmarks are gone after moving to another PC | They are kept per PC. | Export them on the old PC and open or import them on the new one ([Share a location](share-a-location.md)). |
