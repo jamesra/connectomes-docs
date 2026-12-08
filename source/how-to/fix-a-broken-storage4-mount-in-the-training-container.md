@@ -37,9 +37,9 @@ The container is described in [Operate the training container and the galleries]
 The separate, read-only `/mnt/y` mount in {term}`WSL` is on [Mount the NAS in WSL for the training mirror](mount-the-nas-in-wsl-for-the-training-mirror.md).
 
 ```{warning}
-**Untested.** Only read-only checks were run for this page (on the dev box, 2026-12-06): the container's
-settings, the `/storage4` row of the share list, and the kernel log. The training container was stopped at the
-time, so the in-container checks were run in the Nornir container that mounts `/storage4` with the same script.
+**Untested.** Only read-only checks were run for this page (on the dev box, re-run 2026-12-08): the container's
+settings (`CapAdd`, `NORNIR_NET_MOUNTS`, `SAM2_CHECKPOINT_ROOT`), `findmnt` on `/storage4` in the running training
+container, the `/storage4` row of the share list, and the kernel log.
 The repair steps (3 and 4) follow the scripts and were never run. A run belongs to whoever started it: ask them
 before you remount, pause or recreate anything.
 ```
