@@ -97,8 +97,8 @@ The translate files and the prune scores. RC2 section 696.
 
 - **Manual Offsets**, **Translate Mosaic Settings**, **Translate Report**: the files beside the section's mosaic
   (below).
-- **The histogram** counts the tiles at each prune score (the axis reads "Intensity"); the green line is the cutoff.
-  Tiles left of the line were left out of the mosaic. The full chart with every tile is
+- **The histogram** counts the tiles at each prune score (the axis reads "Intensity"); the green vertical line is the cutoff, and
+  the chart's title states its value (`Threshold 400.0`). Tiles left of the line were left out of the mosaic. The full chart with every tile is
   `Quantized/PruneScores_*.svg` in the section's channel folder.
 
 The grey bar under the row is the section's capture notes.

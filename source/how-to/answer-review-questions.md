@@ -83,11 +83,11 @@ tile placement, answer **Unsure** and say so: a warped layout can't show where a
 ### Fix how the layout's fragments are merged (`layout_merge`)
 
 **Shows:** a section's layout split into rigid fragments (groups of tiles that are right among themselves). The
-largest fragment is usually fixed. A yellow ring marks the tile that raised the question.
+largest fragment is usually fixed. A dashed yellow ring marks the tile that raised the question.
 
-**Decide:** tap a fragment to select it (green; the others magenta) and drag it. Ctrl/Shift-click or **Multi-select**
+**Decide:** tap a fragment to select it (outlined in green; the others magenta) and drag it. The line under the view names the selected fragment and its position. Ctrl/Shift-click or **Multi-select**
 moves several together; **Group selected (G)** keeps pieces together from now on. **Remove selected** marks a damaged
-fragment with a red X. **Start from** picks a version as the starting layout.
+fragment with a red X drawn across it; the line under the view lists the removed fragments. **Start from** picks a version as the starting layout.
 
 | Answer | What it changes |
 |---|---|
@@ -123,7 +123,7 @@ answer that picks it.
 
 **Shows:** the section's tiles over the layout, and a histogram of prune scores when the tiles have scores.
 
-**Decide:** pick a preset, or drag the slider (tiles scoring below the yellow line are pruned), then tap tiles to
+**Decide:** pick a preset, or drag the slider (tiles scoring below the yellow line are pruned; the text under the slider gives the same cutoff in numbers, for example `<score name> ≥ 400`), then tap tiles to
 toggle them by hand. **Clear hand toggles** undoes the taps.
 
 | Answer | What it changes |
@@ -144,7 +144,7 @@ hand-made `.stos`. Mark each item done, skipped or saved, then **Save progress**
 
 ## Reading the overlay
 
-| Where | Colour | Means |
+| Where | Mark | Means |
 |---|---|---|
 | `image_overlap`, colour overlay on | magenta (`#ff00ff`) | image A; on screen this reads as purple |
 | | green (`#00ff00`) | image B |
@@ -152,26 +152,30 @@ hand-made `.stos`. Mark each item done, skipped or saved, then **Save progress**
 | | magenta and green fringes | A and B are offset |
 | `image_overlap`, colour overlay off | blue outline | image A |
 | | orange outline | image B |
-| `layout_merge` | green / magenta | selected fragment / the others |
-| | red X | fragment marked for removal |
-| | yellow ring | the tile the question is about |
-| `image_overlap`, `layout_merge` | red ring | a bad seam you marked |
-| `approve_images` | border, chip and label colour | which frame is showing: gold, cyan, white, red, violet, tan, grey, pink, in order; dashed after 8 |
-| | yellow X / cyan line | a seam mark / a cut line you drew |
-| | red line between tile centres | a join that will be cut |
-| | red ring | the close-up spot |
-| | other shapes | the session's overlay (default yellow); tap a shape for its label |
-| `prune` | dark red fill, red outline | pruned tile |
-| | green outline | kept tile |
+| `layout_merge` | green outline / magenta | selected fragment / the others |
+| | X drawn across a fragment | fragment marked for removal |
+| | dashed yellow ring | the tile the question is about |
+| | dashed tile outlines / solid tile outlines | the base layout / the new layouts (when the question names the roles) |
+| `image_overlap`, `layout_merge`, `approve_images` | solid red ring with a black edge | a bad seam you marked |
+| `approve_images` | border, chip and label colour, and the label's name written on the view | which frame is showing: gold, cyan, white, red, violet, tan, grey, pink, in order; the border is dashed after 8 |
+| | cyan line with a dot at each point you tapped | a cut line you drew |
+| | thick red line between two tile centres | a join that will be cut |
+| | red ring sized to the area | the close-up spot |
+| | other shapes | the session's overlay (default yellow, solid); a red shape is dashed; tap a shape for its label |
+| `prune` | blue, solid outline | kept tile |
+| | orange, shaded, dashed outline | pruned tile |
 | | thick yellow outline | toggled by hand |
-| | histogram red / green | pruned / kept tiles in each score bin |
+| | histogram: blue bars on top, orange hatched bars below | kept / pruned tiles in each score bin |
+
+In the colour-blind mode (below) the colours in this table change as the page describes there; the shapes stay.
 
 **Which transform each layer uses.** In mosaic questions both images are rendered from the section's rigid
 translated layout, so each tile is one rigid piece. A Grid (refined) layout warps tiles and makes a rigid placement
 look partly wrong. In section-pair questions A is the control section's assembled image and B the mapped section's,
 placed by the pair's current `.stos`.
 
-**Colour vision.** The magenta-and-green overlay stays distinguishable for red-green colour blindness (it shows as
+**Colour vision.** The **Colour-blind** checkbox in the page header switches every red/green and magenta/green pair to
+blue, orange and vermillion; the browser remembers it, and changing it reloads the page. The magenta-and-green overlay stays distinguishable for red-green colour blindness (it shows as
 blue and yellow), and **Hold: hide B**, the opacity slider, flicker and **A on top** / **B on top** give a check that
 needs no colour. Cues that use colour also differ in another way:
 

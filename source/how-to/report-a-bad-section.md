@@ -31,7 +31,7 @@ in [Recognise damaged and missing sections while tracing](recognise-damaged-and-
 | A torn, folded, stained or black part of one section | Damaged section |
 | Inside one section, a straight seam where the tissue jumps, is doubled or is cut off | Tile (mosaic) error |
 | The whole field, or one region, shifted or turned against the neighbouring sections | Registration error |
-| A section number drawn in red in the section number column | Nothing: a missing section is already known |
+| A section number drawn in red and struck through in the section number column | Nothing: a missing section is already known |
 
 To check for a tile error, choose **Section → Colorize Tiles**: each tile is tinted its own colour, so a seam that
 lines up with a tile edge is a tile error. Choose it again to turn it off.

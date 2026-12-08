@@ -34,7 +34,7 @@ Viking closes.
 1. Go to the place you want to check and zoom in until single tiles fill a good part of the view.
 2. Choose **Section → Colorize Tiles**. Each tile is tinted its own colour.
 3. Choose **Section → Show Tile Mesh**. Each tile's triangle mesh is drawn in a light colour of its own, and the
-   tile's image file name is written in yellow at its centre.
+   tile's image file name is written at its centre.
 
 What it tells you:
 
@@ -77,13 +77,15 @@ section on **Translated_Stage** while its neighbours stay on **Grid**.
 1. Check that **Volume → Transform** has a transform ticked (on RC1, **SliceToVolume1**). With **None** there is
    nothing to draw.
 2. Choose **Section → Show Mesh**. Two meshes are drawn over the section, with the same number at each corner of
-   both:
-   - **green**: where each point sits in the volume (the transform's control points);
-   - **yellow**: where the same point sits on the section's own, unregistered mosaic.
+   both. A number is the same colour wherever it sits, so tell the meshes apart by the corner the number touches:
+   - **green** mesh, number written just above its corner: where each point sits in the volume (the transform's
+     control points);
+   - **yellow** mesh, number written just below its corner: where the same point sits on the section's own,
+     unregistered mosaic.
 3. Zoom out until the whole section and its mesh fit on screen.
 
-The distance from a yellow number to the green number with the same value is how far registration moved that part of
-the section.
+The distance from a number below a yellow corner to the number above a green corner with the same value is how far
+registration moved that part of the section.
 
 What it tells you:
 

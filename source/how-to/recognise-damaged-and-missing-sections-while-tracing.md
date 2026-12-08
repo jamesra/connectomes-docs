@@ -38,7 +38,7 @@ the two readable sections on either side. To list the cells whose tracing stops 
 ## See a missing section
 
 1. Look at the column of section numbers on the left edge of the view. A number the volume does not have is drawn in
-   **red** (in a registered volume such as RC1).
+   **red** with a line through it (in a registered volume such as RC1).
 2. Press **+** or **-**. Viking steps over missing numbers: in RC1, **+** on section 100 goes to 103, because 101 and
    102 are missing.
 3. To see every section the volume has, open the **Sections** tab in the panel on the left. Missing numbers are not

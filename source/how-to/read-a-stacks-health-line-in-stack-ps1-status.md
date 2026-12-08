@@ -32,6 +32,10 @@ error above).
 The exit code does not tell you anything about the line: `status` exits 0 with a red health line. Read the line;
 don't script on the exit code.
 
+The colour is not the only cue. After `->` a code below 500 is a pass (green); a code of 500 or more, an error message
+or `000` is a failure (red). The `skipped` line (yellow) starts with `health check skipped`. The `Colour` column below
+repeats the colour for reference; the `Line` column already tells the cases apart.
+
 ## 2. Find the line in this table
 
 `<url>` is the health URL after `{VARIABLE}`s are filled in from the stack's settings. The exception texts are
@@ -62,7 +66,8 @@ After the fix:
 stack.ps1 viking-annotation status -Target web
 ```
 
-The line is green, or it is the yellow `skipped` line only for a stack you know has no value for that variable.
+The line ends in a code below 500 (green), or it is the `health check skipped` line (yellow) only for a stack you know
+has no value for that variable.
 
 ## See it on a throwaway stack
 

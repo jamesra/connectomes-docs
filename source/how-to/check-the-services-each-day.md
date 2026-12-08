@@ -69,7 +69,7 @@ For each stack this prints the containers (`docker compose ps`) and, for stacks 
 `health <url> -> <code>`. Normal:
 
 - every container's `STATUS` is `Up ...`, with `(healthy)` where the container has a health check;
-- every `health` line is green: an HTTP code below 500.
+- every `health` line ends in an HTTP code below 500 (the line is green).
 
 `(health: starting)` is normal for a few minutes after a start (Identity waits up to 15 minutes for SQL Server; a
 segmentation server up to 10 minutes for its model). `(unhealthy)`, `Restarting` or `Exited` is not: read that
@@ -89,10 +89,10 @@ What each health check asks:
 | `viking-certs`, `viking-docs` | none | | `viking-docs`: its own page in the container |
 
 A bind host of `0.0.0.0` or `[::]` is checked on `127.0.0.1`. When a variable in the health URL is not set in the
-stack's run env, `status` prints a yellow `health check skipped: <VARIABLE>, ... unset (set in <run env path>)` and
+stack's run env, `status` prints a `health check skipped: <VARIABLE>, ... unset (set in <run env path>)` line (yellow) and
 counts the stack as passing. Set the variable in that file to get the check back.
 
-`status` runs on the host itself, so a green line does not prove the service is reachable from outside.
+`status` runs on the host itself, so a passing line (code below 500) does not prove the service is reachable from outside.
 Step 4 checks that.
 
 ### The working Identity
@@ -312,7 +312,7 @@ the disk.
 | What you see | First command |
 |---|---|
 | A container `Exited` or `Restarting` | `stack.ps1 <stack> logs -Target <host> -Tail 500`, then `stack.ps1 <stack> up -Target <host>` |
-| A health line red with a code of 500 or more | The same stack's log |
+| A health line with a code of 500 or more (red) | The same stack's log |
 | Every `health` line on one host fails | `stack.ps1 doctor -Target <host>`: Docker or the certificate |
 | `[FAIL]` on the certificate | [TLS](../reference/viking/server/deployment/tls.rst), then `stack.ps1 certs push -From web` for the other hosts |
 | A `Killed process` line or an out-of-memory kill in step 7 | [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md), before any restart |

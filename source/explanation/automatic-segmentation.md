@@ -170,7 +170,8 @@ What the numbers mean for tracing:
 :alt: Three RC1 cells in rows: an AII amacrine cell body (section 70), a rod bipolar cell axon terminal (section 224) and a ganglion cell dendrite (section 267). Left, the outline an annotator traced, filled in the cell's colour with Viking's labels. Right, the same view without annotations: a blue brush mark painted inside the cell and the red outline SAM2 proposes from it. The cell body and the dendrite outlines follow the traced membrane closely; for the rod bipolar terminal the proposal covers the central part but leaves out the branch at the top and the end of the arm on the right, which the annotator included.
 
 Three RC1 cells, each traced by hand years before SAM2 (left), and the outline model `v5.10` proposes from one brush
-mark painted inside the same cell (right, in red). The cell body and the dendrite follow the traced membrane; the rod
+mark painted inside the same cell (the closed outline in the right-hand column, drawn in red around the brush
+mark). The cell body and the dendrite follow the traced membrane; the rod
 bipolar terminal's proposal leaves out its upper branch and the tip of its right arm, the kind of miss the annotator
 corrects before accepting. Recorded in Viking; nothing was saved.
 ```

@@ -67,8 +67,8 @@ To remove a mark, do the same again: each item and each hotkey turns its mark on
 
 | What you see | Meaning |
 | --- | --- |
-| The location's number is drawn in **orange** | One link or none, and no end mark: tracing may have stopped here by mistake. |
-| The number is drawn in black (or white on a dark cell) | The location has two or more links, or a mark. |
+| The location's number is drawn in **orange**, and a ` ?` follows the ID in its label | One link or none, and no end mark: tracing may have stopped here by mistake. |
+| The number is drawn in black (or white on a dark cell), with no ` ?` after the ID | The location has two or more links, or a mark. |
 | On the next section, no circle with an arrow for this location | It has a mark (Terminal, Off Edge, Untraceable or Varicosity Cap), so there is nothing to continue. |
 | The tag text under the number, for example `Untraceable: <user name>` | The tag and the user who set it. |
 
@@ -84,14 +84,14 @@ To remove a mark, do the same again: each item and each hotkey turns its mark on
 4. Continue the tracing there, or mark the end.
 
 This list comes from the server and counts **Terminal** and **Off Edge** only: a location with the **Untraceable**
-or **Varicosity Cap** tag still appears in it, although its number is not orange.
+or **Varicosity Cap** tag still appears in it, although its number is not orange and has no ` ?`.
 
 **From the Locations tab:**
 
 1. Right double-click any location of the cell and click **Properties**.
 2. Open the **Locations** tab. Rows arrive a page at a time; the line above the table says how far the load got.
 3. Click the **IsUnverifiedTerminal** column header to sort, so the `True` rows come together. This column uses the
-   same rule as the orange number: all four marks count.
+   same rule as the orange number and the ` ?`: all four marks count.
 4. Double-click a row to go to that location.
 
 <!-- media wanted: a still of a cell with one orange (unmarked) end and one marked end, the right double-click menu open on

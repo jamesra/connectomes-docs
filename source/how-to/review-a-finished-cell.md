@@ -60,7 +60,7 @@ otherwise. A middle double-click opens the same menu (on a pen, a side button se
 
 ### 2. Ends
 
-A location with one link or none, and no end mark, is an end nobody finished. Its number is drawn in orange. For each
+A location with one link or none, and no end mark, is an end nobody finished. Its number is drawn in orange, and a ` ?` follows the ID in its label. For each
 `True` row: double-click it, then continue the tracing or mark the end. Which mark to use, and the right double-click list
 **Unmarked process terminals**: [Mark the ends of a cell](mark-the-ends-of-a-cell.md).
 

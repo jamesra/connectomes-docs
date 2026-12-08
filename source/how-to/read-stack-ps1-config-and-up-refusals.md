@@ -47,12 +47,12 @@ Other read-only views:
 - `stack.ps1 doctor -Target <host>`: the same check for every stack of the host ([Read stack.ps1 doctor output line
   by line](read-stack-doctor-output-line-by-line.md)).
 
-## 2. "Not configured": the red lines
+## 2. "Not configured": the `[<stack>]` lines
 
-Each red line `  [<stack>] <problem>` is one missing item; the last line is always
+Each line `  [<stack>] <problem>` (printed in red) is one missing item; the last line is always
 `Stack <stack> is not configured. Fix the items above (stack.ps1 doctor lists everything).`
 
-| Red line | Cause | Fix |
+| Line | Cause | Fix |
 |---|---|---|
 | `missing <root>/Run/<stack>/<stack>.run.env (copy from <example>)` | The stack's run env doesn't exist on this host. | Copy the example named in the line to that path, then fill it in ([Deploy and update stacks](deploy-and-update-stacks.md)). |
 | `<KEY> is empty or a placeholder (Run/<stack>/<stack>.run.env, its secrets/secrets.env, or host.env)` | No file sets the key, or its value is empty or still contains `REPLACE_ME` or `REPLACE_WITH...`. | Set it in one of the three files ([Find where a stack's setting or secret is set](find-where-a-stacks-setting-or-secret-is-set.md)). Generated secrets: `stack.ps1 secrets new <stack> -Target <host>` ([Accounts and tokens](accounts-and-tokens.md)). |
