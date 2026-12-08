@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "Viking-Net4.8 c6c6a2d72 (Annotation Preferences opens Advanced Settings for pen users until the barrel button is first pressed)"
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/VikingMain.cs (EnableMouseInPointer)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (WndProc pen messages, HandleSectionNumberOverlayPen)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.ButtonLayer.cs
@@ -52,7 +53,8 @@ a pen.
 
 ## 2. Tell Viking which button is the barrel button
 
-1. Choose **Edit → Annotation Preferences** and open **Advanced Settings**.
+1. Choose **Edit → Annotation Preferences**. Once you have used a pen, **Advanced Settings** opens already expanded
+   until you first press the button you choose here; otherwise expand it.
 2. Next to **Barrel button:**, click **Click your pen button...**. It reads `Press the pen button now...`.
 3. Hold the pen over that button and press the side button you want to use.
 4. Check the text beside **Barrel button:**: `Pen barrel button (Windows default)` or `Pen eraser button`. Some
