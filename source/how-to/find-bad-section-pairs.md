@@ -55,7 +55,7 @@ for k,v in sorted(e.items(), key=lambda kv: kv[1]['pair_zncc']): print(f\"{v['pa
 
 The scores only rank the pairs of one volume. Their size depends on the tissue and contrast; a good pair on the
 tutorial volume scores 0.19. Look first at the lowest tenth, and at any pair that scores far below its neighbours.
-Pyre shows the same scores in the ZNCC column of its STOS folder browser, low ones tinted magenta.
+Pyre shows the same scores in the Quality column of its STOS folder browser, low ones tinted magenta.
 
 ## 2. Look at the overlays of the low pairs
 

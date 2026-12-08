@@ -135,6 +135,8 @@ is on [Run the servers](operator-servers.md).
 
 - [Correct a registration in Pyre](../how-to/correct-a-registration-in-pyre.md): fix a pair of sections that
   registered wrongly.
+- [Review every pair of a group in Pyre](../how-to/review-every-pair-of-a-group-in-pyre.md): step through a group's
+  pairs and note the ones to fix.
 - [Score a hand fix against the automatic pair](../how-to/score-a-hand-fix-against-the-automatic-pair.md): decide
   which registration the volume keeps.
 - [Protect a slice-to-slice pair](../how-to/protect-a-slice-to-slice-pair.md): keep a good pair through later

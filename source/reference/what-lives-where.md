@@ -404,3 +404,4 @@ Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (sourc
 | Build a volume | [Build a volume](../how-to/build-a-volume.md) | Nornir `guides/build_volume.rst` |
 | TEM scripts (how to run them) | [Run the TEM scripts](../how-to/run-the-tem-scripts.md) | Nornir `guides/tem_scripts.rst` (stage flags and file formats stay there as reference) |
 | Use Pyre (stos editor) | [Correct a registration in Pyre](../how-to/correct-a-registration-in-pyre.md) | Nornir `guides/pyre_use.rst` |
+| Review a group's pairs in Pyre | [Review every pair of a group in Pyre](../how-to/review-every-pair-of-a-group-in-pyre.md) | new |

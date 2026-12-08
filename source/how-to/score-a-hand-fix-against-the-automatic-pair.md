@@ -58,7 +58,7 @@ Put your pair's mapped and control section numbers in the `grep`. The output has
 The first line is Nornir's pair, the second your fix. Here the fix was the automatic pair shifted by 6 pixels at
 {term}`downsample` 32, made on purpose for this page on the tutorial volume: it scores 0.009 against 0.187.
 
-In Pyre's STOS folder browser the same scores are in the ZNCC column: set **File Source** to **Original** for
+In Pyre's STOS folder browser the same scores are in the Quality column: set **File Source** to **Original** for
 Nornir's file and to **Manual** for yours.
 
 ## 3. Decide

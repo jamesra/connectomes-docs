@@ -8,6 +8,10 @@ sources:
   - "nornir:nornir-pyre/pyre/stos_manual_paths.py"
   - "nornir:nornir-pyre/pyre/open_request.py"
   - "nornir:nornir-pyre/pyre/review_session.py"
+  - "nornir:nornir-pyre/pyre/image_contrast.py (per-image contrast, file stamp, Auto)"
+  - "nornir:nornir-pyre/pyre/settings/app.py (SavedImageContrast, ImageFileStamp)"
+  - "nornir:nornir-pyre/pyre/ui/windows/contrast_adjustment_window.py"
+  - "nornir:nornir-pyre/pyre/frozen_paths.py (settings and log folders)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/stosgroupnode.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh"
@@ -39,8 +43,8 @@ section to section, so a wrong pair becomes a wrong connection. Background:
 
 1. In Pyre, choose **File → Open STOS Folder Browser…** and open the volume's `Grid32` folder, for example
    `Y:\Volumes\MyVolume\TEM\Grid32`.
-2. Find the pair's row (`565-566_ctrl-TEM_Leveled_map-TEM_Leveled.stos`). The ZNCC column scores how well each pair
-   matches; low scores are tinted magenta and are the first to check.
+2. Find the pair's row (`565-566_ctrl-TEM_Leveled_map-TEM_Leveled.stos`). The Quality column scores how well each
+   pair matches (ZNCC); low scores are tinted magenta and are the first to check.
 3. Double-click the row. Pyre opens the Source (mapped section), Target (control section) and Composite (both)
    windows.
 
@@ -50,7 +54,19 @@ Rows marked `[Manual]` already have a hand fix.
 ## 2. Look at the pair
 
 In the Composite window, zoom with the mouse wheel, pan with a right-drag or W, A, S, D. Press **M** to match the
-Source and Target windows to the Composite view, and **L** to show or hide the grid lines.
+Source and Target windows to the Composite view, and **L** to show or hide the mesh lines.
+
+If an image looks nearly black or washed out, set its contrast: **View → Contrast…** opens the Contrast Adjustment
+window, with a Source and a Target tab. **Auto** clips the darkest and brightest 0.5% of the tissue pixels (the black
+masked border is left out) and sets the gamma; **Reset** goes back to Min 0, Max 255, gamma 1. The contrast changes
+what you see and what **Space** aligns on; it is not written into the `.stos` file.
+
+Pyre remembers the contrast of each image file. A noise-crushed (`Quantized`) image you have not adjusted opens at
+Auto, any other at Min 0, Max 255, gamma 1. The saved contrast is stamped with the file's modification time and size,
+and for a crushed image its noise step. When Nornir rebuilds the image at the same path (a re-import, a re-crush),
+the stamp no longer matches, so Pyre drops your old setting and opens the image at Auto (or Min 0, Max 255) again;
+set it again by hand if you need to. The contrasts are kept in the installed Pyre's settings file,
+`%APPDATA%\Nornir\Pyre\settings.json`.
 
 The Composite window draws the mapped section (Source) in magenta over the control section (Target) in green. Where
 they are in register the overlay is gray and each membrane appears once. Where they are not, each membrane appears
@@ -88,7 +104,9 @@ For a pair that is close but wrong in places, keep (or convert to) a grid or mes
 - **Esc** cancels running alignments. **Ctrl+Z** undoes; **Ctrl+Y** (or **Ctrl+X**) redoes. **Tab** cycles the view mode in the current window.
 
 Zoom in until you can see single membranes, then move the points nearest to where they appear twice. A selected
-point is drawn blue with a white centre.
+point is drawn with a blue ring, the others with a yellow one. If yellow points are hard to tell from the green
+image, turn on **Registration → Transform Settings… → Point / Mesh → Colour-blind display** (white points, selected
+ones black, white mesh lines).
 
 ```{figure} ../_static/figures/pyre-correction/02-move-points.jpg
 :alt: Pyre's Composite window zoomed in on one grid cell after the rough pose is right. One control point is selected and has been moved into place; around the three corners not yet moved, membranes still appear twice, in magenta and green, offset from each other.
@@ -165,6 +183,7 @@ This needs Pyre 1.8.16 or later. More: [Answer volume review questions](answer-r
 | `The STOS file does not exist or cannot be reached:` | A `pyre://open` link or a double-clicked file names a path this PC cannot reach. | Map the drive or use the network path. |
 | `Download failed (HTTP 404):` | A review link's file is no longer on the review site. | Reload the review page and open it again. |
 | `The review site refused the .stos (HTTP ...)` | The review question was answered or closed. | Reload the review page. |
+| One image nearly black or washed out; the other looks normal | Its contrast does not suit it. | **View → Contrast…**, that image's tab, **Auto** (step 2). |
 | Blank or black windows | Graphics driver. | Update the driver ([Installing Pyre on Windows](https://nornir.github.io/packages/pyre_install.html), troubleshooting). |
 
 Pyre's session logs are in `%LOCALAPPDATA%\Nornir\Pyre\logs`; send that folder, zipped, with a problem report.
