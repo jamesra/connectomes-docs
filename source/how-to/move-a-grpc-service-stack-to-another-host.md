@@ -89,7 +89,10 @@ The run env holds the SQL login. Copy files; never print them, paste them into c
    file, `Run/_host/secrets/secrets.env`, not the stack's own `secrets/secrets.env` or run env:
 
    ```bash
-   ssh <old-ssh> "grep -l '^VIKING_ANNOTATION_CLIENT_SECRET=' /srv/docker/Run/_host/secrets/secrets.env /srv/docker/Run/viking-annotation/secrets/secrets.env /srv/docker/Run/viking-annotation/viking-annotation.run.env"
+   ssh <old-ssh> "grep -l '^VIKING_ANNOTATION_CLIENT_SECRET=' \
+     /srv/docker/Run/_host/secrets/secrets.env \
+     /srv/docker/Run/viking-annotation/secrets/secrets.env \
+     /srv/docker/Run/viking-annotation/viking-annotation.run.env"
    ```
 
    For corrections, the key is `VIKING_CORRECTIONS_CLIENT_SECRET` and the folder `viking-corrections`.
@@ -97,7 +100,8 @@ The run env holds the SQL login. Copy files; never print them, paste them into c
 4. The proxy's current upstream key for the name, on the web host:
 
    ```bash
-   grep -E '^VIKING_UPSTREAM_(ANNOTATION|CORRECTIONS)=' /srv/docker/Run/viking-proxy/viking-proxy.run.env
+   grep -E '^VIKING_UPSTREAM_(ANNOTATION|CORRECTIONS)=' \
+     /srv/docker/Run/viking-proxy/viking-proxy.run.env
    ```
 
    No line means the default: the web host itself (`host.docker.internal:5011` or `:41443`). Write the line, or its
@@ -123,7 +127,8 @@ The run env holds the SQL login. Copy files; never print them, paste them into c
 
    ```bash
    scp -3 -rp <old-ssh>:/srv/docker/Run/<stack> <new-ssh>:/srv/docker/Run/
-   ssh <new-ssh> "chmod 700 /srv/docker/Run/<stack>/secrets; find /srv/docker/Run/<stack> -type f -exec chmod 600 {} +"
+   ssh <new-ssh> "chmod 700 /srv/docker/Run/<stack>/secrets; \
+     find /srv/docker/Run/<stack> -type f -exec chmod 600 {} +"
    ```
 
    Add the target's `SshOptions` (for example `-P 2222` for scp) when it has any.
@@ -149,8 +154,10 @@ These keys come from `host.env`, not the run env, and must name the same domain,
 hosts. They hold names, not secrets, so print them on each host and compare:
 
 ```bash
-ssh <old-ssh> "grep -E '^(VIKING_DOMAIN|TLS_CERT_NAME|VIKING_HOSTNAME_[A-Z_]+|VIKING_IDENTITY_URL|VIKING_IDENTITY_API_URL|VIKING_CORRECTIONS_DIR|TLS_KEY_GID)=' /srv/docker/Run/_host/host.env"
-ssh <new-ssh> "grep -E '^(VIKING_DOMAIN|TLS_CERT_NAME|VIKING_HOSTNAME_[A-Z_]+|VIKING_IDENTITY_URL|VIKING_IDENTITY_API_URL|VIKING_CORRECTIONS_DIR|TLS_KEY_GID)=' /srv/docker/Run/_host/host.env"
+pat='^(VIKING_DOMAIN|TLS_CERT_NAME|VIKING_HOSTNAME_[A-Z_]+|VIKING_IDENTITY_URL|'
+pat="$pat"'VIKING_IDENTITY_API_URL|VIKING_CORRECTIONS_DIR|TLS_KEY_GID)='
+ssh <old-ssh> "grep -E '$pat' /srv/docker/Run/_host/host.env"
+ssh <new-ssh> "grep -E '$pat' /srv/docker/Run/_host/host.env"
 ```
 
 Copy any line the new host lacks or has differently, except `VIKING_CORRECTIONS_DIR`: that one is a path on the
@@ -170,7 +177,8 @@ maps lets it serve at once instead of rebuilding every volume first:
 
 ```bash
 ssh <new-ssh> "mkdir -p /srv/docker/Data/viking-corrections"
-scp -3 -rp <old-ssh>:/srv/docker/Data/viking-corrections/corrections <new-ssh>:/srv/docker/Data/viking-corrections/
+scp -3 -rp <old-ssh>:/srv/docker/Data/viking-corrections/corrections \
+  <new-ssh>:/srv/docker/Data/viking-corrections/
 ```
 
 If `VIKING_CORRECTIONS_DIR` is set on either host, use `<that dir>/corrections` instead. Leave `cache` behind: the
@@ -232,7 +240,8 @@ Ask the running proxy to open the public name at the new host's port. This prove
 and the certificate together, without changing the proxy. On the web host:
 
 ```bash
-stack.ps1 viking-proxy exec -- curl -s -o /dev/null -w '%{http_code} %{errormsg}\n' --connect-to <name>:443:<new host>:5011 https://<name>/
+stack.ps1 viking-proxy exec -- curl -s -o /dev/null -w '%{http_code} %{errormsg}\n' `
+  --connect-to <name>:443:<new host>:5011 https://<name>/
 ```
 
 `<name>` is the public name (`annotation.<domain>`), `<new host>` the name or address the proxy will use for the new
@@ -246,7 +255,8 @@ At the announced time, on the web host:
 1. Back up the proxy's run env:
 
    ```bash
-   cp /srv/docker/Run/viking-proxy/viking-proxy.run.env /srv/docker/Run/viking-proxy/viking-proxy.run.env.bak-$(date +%Y%m%d-%H%M%S)
+   cp /srv/docker/Run/viking-proxy/viking-proxy.run.env \
+     /srv/docker/Run/viking-proxy/viking-proxy.run.env.bak-$(date +%Y%m%d-%H%M%S)
    ```
 
 2. In `/srv/docker/Run/viking-proxy/viking-proxy.run.env`, set the upstream to the new host:
@@ -268,7 +278,8 @@ At the announced time, on the web host:
 1. The name answers through the proxy:
 
    ```bash
-   stack.ps1 viking-proxy exec -- curl -s -o /dev/null -w '%{http_code} %{errormsg}\n' --resolve <name>:443:127.0.0.1 https://<name>/
+   stack.ps1 viking-proxy exec -- curl -s -o /dev/null -w '%{http_code} %{errormsg}\n' `
+     --resolve <name>:443:127.0.0.1 https://<name>/
    ```
 
 2. The proxy reaches the new upstream. On the dev box:

@@ -66,7 +66,8 @@ grant and group assignment on a connectome; going back needs the backup.
    A trailing `-dirty` means `Servers` had uncommitted edits at the build.
 
    ```powershell
-   docker image inspect identity-all-services:latest --format '{{index .Config.Labels "org.opencontainers.image.revision"}}'
+   docker image inspect identity-all-services:latest `
+     --format '{{index .Config.Labels "org.opencontainers.image.revision"}}'
    ```
 
    An image built before the label was set (before 2026-12-06) prints nothing. Use its build time:
@@ -87,7 +88,9 @@ grant and group assignment on a connectome; going back needs the backup.
 3. List the new migrations:
 
    ```powershell
-   git -C D:\src\git\Viking log --oneline <old>..HEAD -- Servers/Identity.DataContext/Migrations Servers/IdentityServer/IdentityServerStandalone/Data/Migrations
+   git -C D:\src\git\Viking log --oneline <old>..HEAD -- `
+     Servers/Identity.DataContext/Migrations `
+     Servers/IdentityServer/IdentityServerStandalone/Data/Migrations
    ```
 
    No output (and no uncommitted migration in step 2): the schema does not change, and a rollback is only the image
@@ -119,8 +122,16 @@ Take all of these from the same moment, right before the update:
    ```powershell
    $stamp = Get-Date -Format yyyyMMdd-HHmm
    $out = '<encrypted folder>'
-   Compress-Archive -DestinationPath "$out\identity-$stamp.zip" -Path D:\src\git\Viking\Servers\IdentityServer\DataProtectionKeys, D:\Docker\Builds\IdentityServer\.env.All, D:\Docker\Builds\IdentityServer\.env.All.Production, D:\Docker\Builds\IdentityServer\.env.All.Docker, D:\Docker\mounted-configs\IdentityServer\secrets.json, D:\Docker\mounted-configs\IdentityServer\Duende_License.key
-   docker run --rm --entrypoint tar -v identityserver_identity-letsencrypt:/le:ro -v "${out}:/out" identity-certbot-renewer:latest -czf "/out/identity-letsencrypt-$stamp.tgz" -C /le .
+   Compress-Archive -DestinationPath "$out\identity-$stamp.zip" -Path `
+     D:\src\git\Viking\Servers\IdentityServer\DataProtectionKeys, `
+     D:\Docker\Builds\IdentityServer\.env.All, `
+     D:\Docker\Builds\IdentityServer\.env.All.Production, `
+     D:\Docker\Builds\IdentityServer\.env.All.Docker, `
+     D:\Docker\mounted-configs\IdentityServer\secrets.json, `
+     D:\Docker\mounted-configs\IdentityServer\Duende_License.key
+   docker run --rm --entrypoint tar -v identityserver_identity-letsencrypt:/le:ro `
+     -v "${out}:/out" identity-certbot-renewer:latest `
+     -czf "/out/identity-letsencrypt-$stamp.tgz" -C /le .
    ```
 
    The second command reads the certificate volume read-only in a throwaway container from the renewer's image; the
@@ -141,8 +152,13 @@ unresolved name. Compare the names only, never the values:
 
 % check: skip runs on the dev box
 ```powershell
-$used = Select-String -Path D:\src\git\Viking\Servers\IdentityServer\IdentityServerStandalone\appsettings*.json -Pattern '\$\{(\w+)\}' -AllMatches | ForEach-Object { $_.Matches.Groups | Where-Object Name -eq 1 } | ForEach-Object Value | Sort-Object -Unique
-$have = Select-String -Path D:\Docker\Builds\IdentityServer\.env.All, D:\Docker\Builds\IdentityServer\.env.All.Docker -Pattern '^(\w+)=' | ForEach-Object { $_.Matches[0].Groups[1].Value }
+$used = Select-String -Pattern '\$\{(\w+)\}' -AllMatches `
+    -Path D:\src\git\Viking\Servers\IdentityServer\IdentityServerStandalone\appsettings*.json |
+  ForEach-Object { $_.Matches.Groups | Where-Object Name -eq 1 } |
+  ForEach-Object Value | Sort-Object -Unique
+$have = Select-String -Pattern '^(\w+)=' -Path D:\Docker\Builds\IdentityServer\.env.All,
+    D:\Docker\Builds\IdentityServer\.env.All.Docker |
+  ForEach-Object { $_.Matches[0].Groups[1].Value }
 $used | Where-Object { $_ -notin $have }
 ```
 
@@ -162,8 +178,11 @@ $env:DUENDE_KEY_PATH = 'D:\Docker\mounted-configs\IdentityServer\Duende_License.
 $env:IDENTITY_BUILD_CONTEXT = 'D:/src/git/Viking/Servers'
 Set-Location D:\src\git\Viking\Servers
 # The image's revision label: the Viking commit, "-dirty" when Servers has local edits.
-$env:SOURCE_REVISION = (git rev-parse --short HEAD) + $(if (git status --porcelain -- .) { '-dirty' } else { '' })
-$a = '-f', "$d\docker-compose.legacy.yml", '--env-file', "$d\.env.All", '--env-file', "$d\.env.All.Production", '--env-file', "$d\.env.All.Docker"
+$env:SOURCE_REVISION = (git rev-parse --short HEAD) +
+  $(if (git status --porcelain -- .) { '-dirty' } else { '' })
+$a = '-f', "$d\docker-compose.legacy.yml",
+  '--env-file', "$d\.env.All", '--env-file', "$d\.env.All.Production",
+  '--env-file', "$d\.env.All.Docker"
 $log = "$d\_deploy-$(Get-Date -Format yyyyMMdd)-<topic>.log"
 docker-compose @a build --pull *> $log
 docker-compose @a up -d *>> $log

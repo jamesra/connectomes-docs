@@ -87,7 +87,8 @@ Users stay signed in only if everything that ties tokens and cookies together mo
 3. The proxy's Identity upstreams, on the web host:
 
    ```bash
-   grep -E '^VIKING_UPSTREAM_IDENTITY(_MANAGEMENT|_WEBAPI)?=' /srv/docker/Run/viking-proxy/viking-proxy.run.env
+   grep -E '^VIKING_UPSTREAM_IDENTITY(_MANAGEMENT|_WEBAPI)?=' \
+     /srv/docker/Run/viking-proxy/viking-proxy.run.env
    ```
 
    No line means the default: the web host itself (`host.docker.internal:5001`, `:4001`, `:6001`). Write the lines,
@@ -111,7 +112,8 @@ Users stay signed in only if everything that ties tokens and cookies together mo
 
    ```bash
    scp -3 -rp <old-ssh>:/srv/docker/Run/viking-identity <new-ssh>:/srv/docker/Run/
-   ssh <new-ssh> "chmod 700 /srv/docker/Run/viking-identity/secrets; find /srv/docker/Run/viking-identity -type f -exec chmod 600 {} +"
+   ssh <new-ssh> "chmod 700 /srv/docker/Run/viking-identity/secrets; \
+     find /srv/docker/Run/viking-identity -type f -exec chmod 600 {} +"
    ```
 
 2. Every shared client secret the old host has, into the new host's `Run/_host/secrets/secrets.env`, one key at a
@@ -143,8 +145,10 @@ Users stay signed in only if everything that ties tokens and cookies together mo
 1. The names and URLs, printed on both hosts (they hold no secrets):
 
    ```bash
-   ssh <old-ssh> "grep -E '^(VIKING_DOMAIN|VIKING_HOSTNAME_IDENTITY|TLS_CERT_NAME|TLS_KEY_GID|VIKING_IDENTITY_URL|VIKING_IDENTITY_API_URL)=' /srv/docker/Run/_host/host.env"
-   ssh <new-ssh> "grep -E '^(VIKING_DOMAIN|VIKING_HOSTNAME_IDENTITY|TLS_CERT_NAME|TLS_KEY_GID|VIKING_IDENTITY_URL|VIKING_IDENTITY_API_URL)=' /srv/docker/Run/_host/host.env"
+   pat='^(VIKING_DOMAIN|VIKING_HOSTNAME_IDENTITY|TLS_CERT_NAME|TLS_KEY_GID|'
+   pat="$pat"'VIKING_IDENTITY_URL|VIKING_IDENTITY_API_URL)='
+   ssh <old-ssh> "grep -E '$pat' /srv/docker/Run/_host/host.env"
+   ssh <new-ssh> "grep -E '$pat' /srv/docker/Run/_host/host.env"
    ```
 
    Copy any line the new host lacks or has differently. A different `VIKING_IDENTITY_URL` makes the new copy issue
@@ -177,8 +181,10 @@ The `cert <name> issued by '...', expires <date> (<n> days)` line must show `[OK
 certificate the old copy runs with; the two fingerprints must be identical:
 
 ```bash
-ssh <old-ssh> "openssl x509 -noout -fingerprint -sha1 -in /srv/docker/Certs/<cert name>/fullchain.pem"
-ssh <new-ssh> "openssl x509 -noout -fingerprint -sha1 -in /srv/docker/Certs/<cert name>/fullchain.pem"
+ssh <old-ssh> \
+  "openssl x509 -noout -fingerprint -sha1 -in /srv/docker/Certs/<cert name>/fullchain.pem"
+ssh <new-ssh> \
+  "openssl x509 -noout -fingerprint -sha1 -in /srv/docker/Certs/<cert name>/fullchain.pem"
 ```
 
 If they differ, one host missed a push after a renewal: push the web host's current certificate to the host that
@@ -209,7 +215,9 @@ Copy the key ring as late as possible, so it holds every key the old copy made.
 
    ```bash
    scp -3 <old-ssh>:identity-keys.tgz <new-ssh>:identity-keys.tgz
-   ssh <new-ssh> "sudo mkdir -p /srv/docker/Data/viking-identity && sudo tar -xzpf ~/identity-keys.tgz -C /srv/docker/Data/viking-identity && rm ~/identity-keys.tgz"
+   ssh <new-ssh> "sudo mkdir -p /srv/docker/Data/viking-identity && \
+     sudo tar -xzpf ~/identity-keys.tgz -C /srv/docker/Data/viking-identity && \
+     rm ~/identity-keys.tgz"
    ssh <old-ssh> "rm ~/identity-keys.tgz"
    ```
 
@@ -218,7 +226,9 @@ Copy the key ring as late as possible, so it holds every key the old copy made.
 
    ```powershell
    stack.ps1 viking-identity up -Target <new>
-   stack.ps1 viking-identity logs -Target <new> -Tail 300 | Select-String 'SQL Server is ready|Timed out|Data Protection configured|Deleting IdentityServer signing key|unreadable IdentityServer signing key|Duende license'
+   stack.ps1 viking-identity logs -Target <new> -Tail 300 |
+     Select-String ('SQL Server is ready|Timed out|Data Protection configured|' +
+       'Deleting IdentityServer signing key|unreadable IdentityServer signing key|Duende license')
    ```
 
    | Line | Means |
@@ -239,7 +249,9 @@ Copy the key ring as late as possible, so it holds every key the old copy made.
 1. Before switching, ask the running proxy to reach the new copy under the public name. On the web host:
 
    ```bash
-   stack.ps1 viking-proxy exec -- curl -s -o /dev/null -w '%{http_code} %{errormsg}\n' --connect-to <identity name>:443:<new host>:5001 https://<identity name>/.well-known/openid-configuration
+   stack.ps1 viking-proxy exec -- curl -s -o /dev/null -w '%{http_code} %{errormsg}\n' `
+     --connect-to <identity name>:443:<new host>:5001 `
+     https://<identity name>/.well-known/openid-configuration
    ```
 
    `200` means the port, the firewall and the certificate work. Repeat with `:6001` and `https://<identity name>/health`
@@ -247,7 +259,8 @@ Copy the key ring as late as possible, so it holds every key the old copy made.
 2. Back up the proxy's run env:
 
    ```bash
-   cp /srv/docker/Run/viking-proxy/viking-proxy.run.env /srv/docker/Run/viking-proxy/viking-proxy.run.env.bak-$(date +%Y%m%d-%H%M%S)
+   cp /srv/docker/Run/viking-proxy/viking-proxy.run.env \
+     /srv/docker/Run/viking-proxy/viking-proxy.run.env.bak-$(date +%Y%m%d-%H%M%S)
    ```
 
 3. In `/srv/docker/Run/viking-proxy/viking-proxy.run.env`, set all three upstreams (`host:port`, never a URL):

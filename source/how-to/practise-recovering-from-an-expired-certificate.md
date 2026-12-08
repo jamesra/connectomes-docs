@@ -27,36 +27,55 @@ without a challenge, so this practises the order, not your DNS or port 80.
    python3 - <<'EOF'
    import json
    c = json.load(open('pebble/test/config/pebble-config.json'))
-   c['pebble']['profiles'] = {'default': {'description': '4 minutes', 'validityPeriod': 240}}
+   c['pebble']['profiles'] = {
+       'default': {'description': '4 minutes', 'validityPeriod': 240}}
    json.dump(c, open('pebble.json', 'w'))
    EOF
-   printf 'server { listen 443 ssl; ssl_certificate /c/fullchain.pem; ssl_certificate_key /c/privkey.pem; return 200; }\n' > site.conf
+   cat > site.conf <<'EOF'
+   server {
+     listen 443 ssl;
+     ssl_certificate /c/fullchain.pem;
+     ssl_certificate_key /c/privkey.pem;
+     return 200;
+   }
+   EOF
    docker build -q -t practice-viking-certs <Viking checkout>/Servers/certbot
-   docker network create --subnet 10.213.250.0/24 practice-net   # a /24 no other network uses (docker network inspect)
+   # the subnet must be a /24 no other network uses (docker network inspect)
+   docker network create --subnet 10.213.250.0/24 practice-net
    docker run -d --name practice-pebble --network practice-net -e PEBBLE_VA_ALWAYS_VALID=1 \
-     -v "$PWD/pebble.json:/test/config/c.json:ro" ghcr.io/letsencrypt/pebble:latest -config /test/config/c.json
+     -v "$PWD/pebble.json:/test/config/c.json:ro" \
+     ghcr.io/letsencrypt/pebble:latest -config /test/config/c.json
    ```
 
 2. Define the web host's renewer, the push and the outside check:
 
    % check: skip needs Docker
    ```bash
-   ip() { docker inspect -f '{{(index .NetworkSettings.Networks "practice-net").IPAddress}}' "$1"; }
+   ip() {
+     docker inspect -f '{{(index .NetworkSettings.Networks "practice-net").IPAddress}}' "$1"
+   }
    renew() {  # renew [address to use for the authority]
      docker run --rm --network practice-net --add-host "pebble:${1:-$(ip practice-pebble)}" \
        -e TLS_MODE=letsencrypt -e TLS_CERT_NAME=example.org \
        -e TLS_HOSTNAMES=identity.example.org,segmentation.example.org \
        -e TLS_ACME_SERVER=https://pebble:14000/dir -e TLS_EMAIL=ops@example.org \
-       -e REQUESTS_CA_BUNDLE=/pebble/test/certs/pebble.minica.pem -e TLS_RELOAD_LABEL=practice-web \
-       -v "$PWD/pebble:/pebble:ro" -v "$PWD/web/certs:/certs" -v "$PWD/web/webroot:/var/www/certbot" \
-       -v practice-le:/etc/letsencrypt -v /var/run/docker.sock:/var/run/docker.sock practice-viking-certs --once
+       -e REQUESTS_CA_BUNDLE=/pebble/test/certs/pebble.minica.pem \
+       -e TLS_RELOAD_LABEL=practice-web \
+       -v "$PWD/pebble:/pebble:ro" -v "$PWD/web/certs:/certs" \
+       -v "$PWD/web/webroot:/var/www/certbot" \
+       -v practice-le:/etc/letsencrypt -v /var/run/docker.sock:/var/run/docker.sock \
+       practice-viking-certs --once
    }
-   push() { cp -p --remove-destination web/certs/example.org/* web/certs/example.org/.renewed-at compute/certs/example.org/; }
+   push() {
+     cp -p --remove-destination web/certs/example.org/* web/certs/example.org/.renewed-at \
+       compute/certs/example.org/
+   }
    served() {
      for h in web compute; do
        printf '%-8s ' $h
        docker run --rm --network practice-net --entrypoint sh alpine/openssl -c \
-         "openssl s_client -connect practice-$h:443 </dev/null 2>/dev/null | openssl x509 -noout -enddate -fingerprint -sha256" | tr '\n' ' '
+         "openssl s_client -connect practice-$h:443 </dev/null 2>/dev/null \
+          | openssl x509 -noout -enddate -fingerprint -sha256" | tr '\n' ' '
        echo
      done
    }
@@ -74,11 +93,13 @@ without a challenge, so this practises the order, not your DNS or port 80.
    renew; push
    for h in web compute; do
      docker run -d --name practice-$h --network practice-net --label practice-$h=true \
-       -v "$PWD/$h/certs/example.org:/c:ro" -v "$PWD/site.conf:/etc/nginx/conf.d/default.conf:ro" nginx:stable-alpine
+       -v "$PWD/$h/certs/example.org:/c:ro" \
+       -v "$PWD/site.conf:/etc/nginx/conf.d/default.conf:ro" nginx:stable-alpine
    done
    docker run -d --name practice-compute-certs -e TLS_MODE=manual -e TLS_CERT_NAME=example.org \
      -e TLS_MANUAL_POLL_SECONDS=20 -e TLS_RELOAD_LABEL=practice-compute \
-     -v "$PWD/compute/certs:/certs" -v /var/run/docker.sock:/var/run/docker.sock practice-viking-certs
+     -v "$PWD/compute/certs:/certs" -v /var/run/docker.sock:/var/run/docker.sock \
+     practice-viking-certs
    served
    ```
 

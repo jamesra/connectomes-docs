@@ -99,20 +99,31 @@ Every running container's `oom_kill` count, on the dev box:
 
 % check: skip runs on the dev box
 ```powershell
-docker ps --format '{{.Names}}' | Sort-Object | ForEach-Object { $e = docker exec $_ cat /sys/fs/cgroup/memory.events 2>&1 | Select-String '^oom_kill ' ; '{0,-45} {1}' -f $_, $(if ($e) { $e.Line } else { 'no answer' }) }
+docker ps --format '{{.Names}}' | Sort-Object | ForEach-Object {
+  $e = docker exec $_ cat /sys/fs/cgroup/memory.events 2>&1 | Select-String '^oom_kill '
+  '{0,-45} {1}' -f $_, $(if ($e) { $e.Line } else { 'no answer' })
+}
 ```
 
 On a Linux host:
 
 ```bash
-for c in $(docker ps --format '{{.Names}}'); do printf '%-45s %s\n' "$c" "$(docker exec "$c" grep '^oom_kill ' /sys/fs/cgroup/memory.events 2>/dev/null || echo 'no answer')"; done
+for c in $(docker ps --format '{{.Names}}'); do
+  printf '%-45s %s\n' "$c" \
+    "$(docker exec "$c" grep '^oom_kill ' /sys/fs/cgroup/memory.events 2>/dev/null \
+      || echo 'no answer')"
+done
 ```
 
 On the dev box on 2026-12-07 every running container answered `oom_kill 0`. And Docker's own record:
 
 % check: skip runs on a host with Docker
 ```powershell
-docker ps -a --format '{{.Names}}' | ForEach-Object { docker inspect $_ --format '{{.Name}} status={{.State.Status}} exit={{.State.ExitCode}} oom={{.State.OOMKilled}} restarts={{.RestartCount}} started={{.State.StartedAt}}' }
+docker ps -a --format '{{.Names}}' | ForEach-Object {
+  $f = '{{.Name}} status={{.State.Status}} exit={{.State.ExitCode}} oom={{.State.OOMKilled}}' +
+    ' restarts={{.RestartCount}} started={{.State.StartedAt}}'
+  docker inspect $_ --format $f
+}
 ```
 
 | You see | Means |
