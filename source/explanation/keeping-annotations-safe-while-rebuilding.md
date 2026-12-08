@@ -56,7 +56,7 @@ translate refinement log `Skipping locked transform <path>` and keep the file, a
 re-import keeps a locked `Stage` placement too, and says so (`Stage transform is locked, keeping <path>`). Images
 and tiles are still rebuilt *from* the locked mosaic, so contrast and tile fixes still reach the section.
 
-- Lock or unlock: `nornir-build SetMosaicLock "$VOL" -Locked 1 -Sections 512 -Transforms "Grid|Translated"`.
+- Lock or unlock: `nornir-build SetMosaicLock "$VOL" -Locked 1 -Sections 512 -Transforms "Grid|Translated_Prune"`.
   `SetTransformLock` does the same with a default of every transform. `SetFilterLock` keeps a filter's folder and
   contrast; the images inside it are still rebuilt when the mosaic they come from changes.
 - `Prune` and `Mosaic` skip locked transforms, also a locked mosaic that has no `Compressed` mark (an adopted Viking

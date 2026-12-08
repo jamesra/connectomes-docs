@@ -40,14 +40,14 @@ Each sets or clears `Locked="1"` on elements in the sections' {term}`VolumeData.
 | `SetFilterLock` | {term}`Filter <filter>`s of the channel | `-Locked 0\|1` (required), `-Sections` (required), `-Filters <regex>` (default all), `-Channels <regex>` (default all) |
 
 ```bash
-nornir-build SetMosaicLock "$VOL" -Locked 1 -Sections 512 -Transforms "Grid|Translated"
+nornir-build SetMosaicLock "$VOL" -Locked 1 -Sections 512 -Transforms "Grid|Translated_Prune"
 nornir-build SetTransformLock "$VOL" -Locked 1 -Sections 100-140
 nornir-build SetFilterLock "$VOL" -Locked 0 -Sections 512 -Filters Leveled
 ```
 
 - `-Sections` takes `1,3,5-7`.
-- A regular expression matches from the start of the name: `Translated` matches `Translated_Prune`, and `Grid`
-  matches `Grid`. A section's mosaics are `Stage`, `Prune`, `Translated_Prune` and `Grid`.
+- A transform pattern is a regular expression matched against the whole name: `Grid` matches `Grid` only, not a
+  trial named `GridTrial`, and `Translated.*` matches `Translated_Prune`. A section's mosaics are `Stage`, `Prune`, `Translated_Prune` and `Grid`.
 - The flag is `-Transforms` on `SetMosaicLock` and `-Transform` on `SetTransformLock`.
 - **Neither `SetMosaicLock` nor `SetTransformLock` checks the transforms**: both lock whatever is there.
 - None of them reaches the {term}`slice-to-slice transform`s in a block's StosGroups.

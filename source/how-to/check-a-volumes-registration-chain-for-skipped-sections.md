@@ -206,6 +206,8 @@ Whether a section should be on the damaged list is the operator's call; this che
 
 How a tracer sees and crosses these sections in Viking is on
 [Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md).
+To list cells' open ends where the chain steps over sections, see
+[Find open ends next to a missing or damaged section](find-open-ends-next-to-a-missing-or-damaged-section.md).
 
 ## Troubleshooting
 

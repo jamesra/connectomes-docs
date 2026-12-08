@@ -74,8 +74,8 @@ StosGroups only change the registration; annotations then need **Update Volume P
    ([Re-run a build after a change](re-run-a-build-after-a-change.md), "What depends on what"): images, tiles, and the section's
    pairs when its images change.
 
-`-Sections` takes `1,3,5-7`; `-Transform` is a regular expression matched from the start of the name (`Translated`
-matches `Translated_Prune`); `-Channels` limits the channels (default all).
+`-Sections` takes `1,3,5-7`; `-Transform` is a regular expression matched against the whole name (`Grid` removes `Grid`
+only; `Translated.*` matches `Translated_Prune`); `-Channels` limits the channels (default all).
 
 ### Risks
 

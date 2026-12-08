@@ -9,6 +9,8 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tilegains.py (TileGains: a gain-first filter is left alone, 'was gain-corrected at import; its gains are diagnostic and are not applied again')"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (ImportMRC -CropTo, -CrushK; TileGains)"
   - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), CPU, MQTT off, on a copy under a scratch folder: nornir-testdata PlatformRaw/MRC/SmallMouse section 2 (16 frames of 4096 x 4096): ImportMRC -CropTo 4080 and TEMBuild; the script below; frame 5 of the copied .mrc multiplied by 0.8 (a stand-in for a dimmer recapture); ImportMRC again ('Tile gains changed', tile 5 gain 0.809); TEMBuild (exit 0; Translated and Grid mosaics unchanged by md5, assembled images remade); Stage.mosaic missing after that import, back after a second ImportMRC; the .mrc touched and imported again (same GainsChecksum, nothing crushed again, Stage.mosaic removed again). The test data are not tissue from an example volume"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py (9deb20a: ReadStageMosaic, KeepPreviousStageMosaic: a rewrite with the same placement keeps the old bytes and checksum)"
+  - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.40, CPU, MQTT off, SmallMouse section 2 copy: touch the .mrc, ImportMRC again with the same -CropTo: 'Removing outdated file: .../Stage.mosaic', the new Stage.mosaic byte-identical with the same recorded checksum, still there after the run"
   - "Not rehearsed: a locked filter, a -NoCrush import, an .idoc capture, a crushed filter imported without gain correction"
 ---
 
@@ -157,7 +159,8 @@ The gains change only when what the solve reads changes:
 - a Nornir release changed how gains are solved.
 
 Copying the capture, or touching its files, solves the gains again but gives the same checksum, and nothing is
-crushed again (an `.mrc` newer than `Stage.mosaic` has another effect: see Troubleshooting).
+crushed again. An `.mrc` newer than `Stage.mosaic` has `Stage.mosaic` written again; when the tiles sit where they
+did, the file keeps its bytes and the mosaics built on it stay valid.
 
 What to do:
 
@@ -182,9 +185,7 @@ What to do:
 ## 5. Check after a re-crush
 
 1. `GainsChecksum` is the new value (step 1), and `tile_gains_report.py` shows the gains you expect.
-2. `Stage.mosaic` is still in the section's channel folder. If it is not, run the same import again; it is made again
-   (Troubleshooting).
-3. `TEMBuild` and `TEMAlign` have run, and the section looks even in `MosaicReport.html`: no tile brighter or darker
+2. `TEMBuild` and `TEMAlign` have run, and the section looks even in `MosaicReport.html`: no tile brighter or darker
    than its neighbours.
 
 ## Troubleshooting
@@ -193,7 +194,6 @@ What to do:
 |---|---|---|
 | `Tile gains changed (...): the section is crushed again` on a section you did not touch | The capture's files changed, or the import settings differ from the first import. | Step 4, item 2. |
 | `Locked filter keeps tiles made with other gains (...)` | The filter is locked; its tiles stay as they were. | Intended. Unlock it and import again to re-crush. |
-| `Stage.mosaic` missing after a re-import of an `.mrc` newer than it (changed, touched, or copied without its file times); `Validate: <path>/Stage.mosaic`, `--- File checksum does not match meta-data` in the import log | The import wrote a new `Stage.mosaic` for the newer `.mrc`, and its own check then removed it. | Run the same `nornir-build ImportMRC` again: it writes `Stage.mosaic` and keeps it. Then `TEMBuild`. |
 | `<n> tiles too dim to correct` | Those tiles had essentially no beam. | Recapture, or treat them as missing tissue. |
 | A tile still looks darker or brighter in the assembled image | Its gain was not corrected (`not corrected` in the script), or its overlaps were rejected or without tissue. | Check its line in the script and the import log; recapture if it holds tissue you need. |
 | `TileGains: <path> was gain-corrected at import; its gains are diagnostic and are not applied again` | `TileGains` was run on a gain-first filter. | Nothing: the tiles are already corrected. |

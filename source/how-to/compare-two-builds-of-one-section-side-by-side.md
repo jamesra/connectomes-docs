@@ -2,6 +2,7 @@
 page-kind: how-to
 sources:
   - "nornir:nornir-imageregistration/nornir_imageregistration/mosaic_tileset.py (CreateFromMosaic: image_to_source_space_scale, a missing tile logged as 'Missing tile: <path>' and left out; TargetBoundingBox; TranslateTargetSpace; AssembleImage(FixedRegion, target_space_scale) returns the image and the mask of covered pixels)"
+  - "nornir:nornir-imageregistration/nornir_imageregistration/assemble_tiles.py (22eb543: TilesToImageParallel re-raises the spawn bootstrapping RuntimeError with a message naming the __main__ guard); rehearsed 2026-12-07 on prod-1.7.40: a script assembling a Grid mosaic without the guard printed both RuntimeErrors and hung until killed"
   - "nornir:nornir-imageregistration/nornir_imageregistration/tile.py (MappedBoundingBox, Transform)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/spatial/rectangle.py (Rectangle.Union, Center)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/scripts/nornir_assemble.py (each image starts at its own mosaic's corner: TranslateToZeroOrigin)"
@@ -186,6 +187,6 @@ A tile that moved that far carries annotations that must be moved before B repla
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | `The two mosaics share no tile; they are not builds of the same capture` | The two `.mosaic` files name different tile files. | Check `S`, `TA` and `TB`. |
-| `RuntimeError: An attempt has been made to start a new process before the current process has finished its bootstrapping phase.` | The script's code was pasted without its last two lines: assembling starts worker processes, which load the script again. | Save the whole script, including `if __name__ == "__main__":`. |
+| ``RuntimeError: Assembling more than one tile starts a process pool, and on spawn platforms (Windows, macOS) each worker re-imports the calling script. Put the script's top-level code under `if __name__ == "__main__":` so the workers do not run it again.``, after `RuntimeError: An attempt has been made to start a new process before the current process has finished its bootstrapping phase.` | The script's code was pasted without its last two lines: assembling starts worker processes, which load the script again. This happens in the build appliance too. The script then hangs: stop it with Ctrl+C. | Save the whole script, including `if __name__ == "__main__":`. |
 | `Missing tile: <path>` in the output | The tile folder lacks a tile the mosaic names: the wrong level or filter, or a damaged pyramid. | Use a level both pyramids have (step 1); [Repair a missing or damaged pyramid tile](repair-a-missing-or-damaged-pyramid-tile.md). |
 | `ls: cannot access '.../Grid_*.mosaic'` | The section was not built with `TEMBuild` in that volume, or the path is wrong. | Run `TEMBuild` on the copy, or fix `A` and `B`. |

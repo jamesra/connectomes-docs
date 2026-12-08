@@ -3,6 +3,9 @@ page-kind: reference
 sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/idoc.py (284f4c9: NoTilesToImportError, the exit-1 summary)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/serialem_utils.py (284f4c9: remove_spaces_from_dirname, GetPathsWithoutSpaces)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/mrc.py (BuildScriptSummary; _clean_if_crop_border_changed, f8be529; the locked-filter crop line in ToMosaic; 'Section <n> is in FlipList.txt: Stage Y is not inverted', 3f25721)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/xcontainerelementwrapper.py ('Removing link to <path>: the folder no longer exists')"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/stosmap.py (94fe263: AddToStosMap warns on a control in NonStosSectionNumbers)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/stos_brute_pairs.py"
@@ -40,6 +43,11 @@ grep -nE 'ERROR|WARNING|Traceback' <log file>
 | `NornirUserException: Cannot rename '<folder>' to remove spaces: '<new folder>' already exists. Rename or remove one of the two folders, then import again.` | The name without spaces is taken; neither folder was touched. | Rename or remove one of the two, then import again. |
 | `Warning: could not rename '<folder>' to '<new folder>' to remove spaces (read-only source?); importing from '<folder>': <reason>` | The capture is read-only, or the rename failed. | Nothing: the import reads the folder where it is. |
 | `NoTilesToImportError: None of the <n> tiles named by <idoc> are readable images in <folder>, so the section imports no tiles. Do the file name extensions match?`, then at the end `NornirUserException: <k> idocs imported no tiles: none of the tiles they name are readable on disk: <idocs>` and exit code 1 | None of the tiles an `.idoc` names is a readable image in its folder. The other sections are imported first; the run then fails naming these idocs. | Check the tile file names and extensions against the `.idoc` (upper or lower case counts on Linux), copy the tiles in, then import again. |
+| `Tiles in Quantized: build with TEMBuild.`, `Tiles in Raw8: build with TEMBuildLegacy.` | The last lines of `ImportMRC`: one per filter it wrote, naming the script that builds it. | Run that script ([Import from DM4, MRC or a plain image folder](../how-to/import-from-dm4-mrc-or-a-plain-image-folder.md)). |
+| `Section <n>: re-exporting the tiles and Stage.mosaic because the crop border changed from <a> to <b>` | `ImportMRC` ran with another `-CropTo` than the section's tiles were cut with. Its tiles and stage mosaic are written again, and everything built on them is out of date. | `TEMBuild` (or `TEMBuildLegacy` for `Raw8`), then `TEMAlign`. On an annotated volume, read [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md) first. |
+| `Locked filter keeps tiles exported with a crop border of <a>, not <b>: <path>`, then `Section <n>: the locked filter keeps tiles exported with a crop border of <a>, not <b>` in the errors file | As above, but the section's filter is locked, so its tiles and stage mosaic stay as they were. | Nothing, if the section must keep its tiles; otherwise unlock the filter and import again. |
+| `Section <n> is in FlipList.txt: Stage Y is not inverted` | `ImportMRC` places that section's tiles with the stage's Y axis as it is. It takes effect when the section's `Stage.mosaic` is written. | Nothing, if the section is meant to be in `FlipList.txt` ([Import from DM4, MRC or a plain image folder](../how-to/import-from-dm4-mrc-or-a-plain-image-folder.md)). |
+| `Removing link to <path>: the folder no longer exists (...)` | A folder that `VolumeData.xml` names (a filter, for example) was deleted; the entry is removed. | Nothing, if you deleted it. Otherwise restore it from a backup ([Back up and restore a section](../how-to/back-up-and-restore-a-section.md)). |
 
 ## Mosaic and assemble
 
@@ -68,6 +76,7 @@ grep -nE 'ERROR|WARNING|Traceback' <log file>
 | `Refine output exists but is stale (<reason>): <path>` | The pair's input changed; it is refined again. | Nothing. |
 | `<n> of <m> slices produced no refined transform in <group>. Those pairs were left out of the group; ...` | Refine failed for those pairs. | Read the errors above it; re-run the refine after fixing them. |
 | `Mappings for control section <n> removed due to existence in NonStosSectionNumbers element` | Pairs to a section marked damaged were dropped. | Nothing ([Handle damaged sections](../how-to/handle-damaged-and-missing-sections.md)). |
+| `Control section <c> is in block <block>'s NonStosSectionNumbers (a damaged section that cannot be a control). The mapping <m> -> <c> is added to stos map <map>, but the next TEMAlign will remove it.` | `AddToStosMap` was given a damaged section as control. The pair is added, but does not last. | Choose another control, or mark the section undamaged first ([Edit a StosMap](../how-to/edit-a-stosmap.md)). |
 
 ## Volume
 
@@ -77,7 +86,7 @@ grep -nE 'ERROR|WARNING|Traceback' <log file>
 | `<section>: Could not find <c> -> <center> .stos transform (an earlier hop failed)` | Follows the message above for every section beyond the missing link. | Fix the first one. |
 | `... ORIENTATION_SIGN_FLIP` | Blending a section's transform toward a rigid fit flipped its orientation. | Look at that section in the volume. |
 | `NornirUserException: ExportImages: section <n>, channel <channel>, filter <filter> has no downsample <d> image and it cannot be made from a finer one (assembled downsamples: <list>). Assemble that level first or export an assembled one. <path>` (Nornir 1.7.38 and later) | `ExportImages` was asked for a level that filter was never assembled at. Exit 1. | Assemble that level first ([Export the registered sections as an image stack](../how-to/export-the-registered-sections-as-an-image-stack.md)), or export a listed downsample. |
-| `Unable to find or generate image to be copied: <path>` (1.7.38 and later) | A filter matched by `-Filters` was never assembled (for example `Raw8`); it is skipped. | Nothing, or narrow `-Filters`. |
+| `Unable to find or generate image to be copied: <path>` | A filter matched by `-Filters` was never assembled (for example `Raw8`); it is skipped. | Nothing, or narrow `-Filters`. |
 | `MosaicReport: image missing, showing a placeholder: <path>` | The image files of an assembled image the report shows were deleted (for example `rm TEM/<sec>/Registered_TEM/Leveled/Images/*/*.png`) while its entry in the volume's metadata stayed. The report shows a placeholder cell for it. When the whole `Images` folder was deleted, the entry goes too: the report has no cell for that image and logs no line. | Run `TEMAlign` (registered images) or `TEMBuild` (section images) to make it again. |
 
 ## GPU

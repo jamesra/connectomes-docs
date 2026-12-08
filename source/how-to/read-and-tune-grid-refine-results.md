@@ -2,7 +2,9 @@
 page-kind: how-to
 sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (Mosaic: -RegistrationDownsample 4, -OutputTransform Grid, -RefineIterations 10, -Threshold 0.25, -CellArea 128, -MeshSize 8, passed to GridTransform as it, Threshold, Cell, MeshWidth and MeshHeight; RemoveTransform -Transform is a regular expression, -IgnoreLock; SetMosaicLock -Transforms)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (GridTransform: output file named from the settings, e.g. Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic; 'Skipping mosaic grid refine; <reason>: <path>'; 'Skipping locked transform <path>'; the INFO line 'RefineGridMosaic completed <n> pass(es), converged=<bool>, last mean displacement=<g>, max=<g>')"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (GridTransform: output file named from the settings, e.g. Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic; 'Skipping mosaic grid refine; <reason>: <path>'; 'Skipping locked transform <path>'; 4001a09: prettyoutput.Log 'Section <n>: RefineGridMosaic completed <n> pass(es), converged=<bool>, last mean displacement=<g>, max=<g>: <mosaic path>')"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py and config/Pipelines.xml (271677b: RequireMatch FullMatch for SetMosaicLock, SetTransformLock, RemoveTransform, ForceUpdateInputTransform)"
+  - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.40, CPU, MQTT off, RC2_4Square sections 695 and 696: TEMImport, TEMBuild (the two log lines in step 1); nornir-build Mosaic -OutputTransform TrialCell512 -CellArea 512 without -debug (the line on the console, not in the log file); SetMosaicLock -Transforms Grid locked Grid only, not TrialCell512 or GridTrial"
   - "nornir:nornir-imageregistration/nornir_imageregistration/local_distortion_correction.py (_refine_tileset: per pass, a phase-correlation shift at every grid point against each overlapping neighbour, median filter, gap fill and blur, then added to the grid; the pass's mean of |sx| and |sy| over every grid point in full-resolution pixels; converged when that mean is at or below the threshold; stops early when a pass does not lower it; the max is reported only; MosaicRefinementDiagnostics; _resolve_mesh_shape_and_cell_size)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/assemble_tiles.py (TilesToImage: the mask is True where a tile covers the pixel)"
   - "nornir:nornir-imageregistration/pyproject.toml (nornir-assemble) and nornir_imageregistration/scripts/nornir_assemble.py (-input, -output, -scale, -tilepath)"
@@ -44,21 +46,22 @@ Translate's layout and corrects a few pixels, not a misplaced tile.
 
 ## 1. Read what grid refine reported
 
-Grid refine writes one line per section to the log of the run that refined it. This prints each line with the section
-it belongs to:
+Grid refine writes one line per section, naming the section and the mosaic it wrote, to the log of the run that
+refined it:
 
 ```bash
-awk '/\/TEM\/[0-9]+\//{match($0,/\/TEM\/[0-9]+\//); s=substr($0,RSTART+5,RLENGTH-6)} /RefineGridMosaic completed/{sub(/.*RefineGridMosaic completed /,""); print s, $0}' "$VOL"/logs/log-*.txt
+grep -h 'RefineGridMosaic completed' "$VOL"/logs/log-*.txt
 ```
 
 ```text
-0695 6 pass(es), converged=True, last mean displacement=0.190456, max=6.00025
-0696 5 pass(es), converged=True, last mean displacement=0.188827, max=2.79364
+INFO - root - Section 695: RefineGridMosaic completed 6 pass(es), converged=True, last mean displacement=0.190456, max=6.00025: /data/volume/TEM/0695/TEM/Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic
+INFO - root - Section 696: RefineGridMosaic completed 5 pass(es), converged=True, last mean displacement=0.188827, max=2.79364: /data/volume/TEM/0696/TEM/Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic
 ```
 
 A run that did not refine a section (nothing changed) logs `Skipping mosaic grid refine; existing output matches
 input transform: <path>` instead, so look in the log of the run that built the section. A `nornir-build Mosaic` you
-run yourself logs the line only with `-debug` before the pipeline name; `TEMBuild` always passes it.
+run yourself prints the line on the console; its log file has it only with `-debug` before the pipeline name.
+`TEMBuild` always passes `-debug`.
 
 In each pass, every grid point is moved by the offset measured against each overlapping neighbour. The numbers are
 in full-resolution pixels:
@@ -144,8 +147,9 @@ whose score falls after refine is a seam that refine made worse; look at it as i
 
 ## 4. Try other settings on one section
 
-Refine the section again into a trial mosaic, named so that it starts with `Trial`. Don't start the name with `Grid`:
-`-Transform Grid` and `-Transforms Grid` are regular expressions that match every name beginning with `Grid`.
+Refine the section again into a trial mosaic with a name of its own, here `TrialCell512`. `-Transform` and
+`-Transforms` (`RemoveTransform`, `SetMosaicLock`) are regular expressions matched against the whole name: `Grid`
+selects the section's `Grid` and not a trial named `GridTrial`; `Grid.*` selects both.
 
 ```bash
 nornir-build -debug Mosaic "$VOL" -Sections $S -Channels TEM -InputFilter Quantized -InputTransform Prune -OutputTransform TrialCell512 -CellArea 512
@@ -183,7 +187,7 @@ your own volume first.
 Remove every trial mosaic of the section before the next `TEMBuild`:
 
 ```bash
-nornir-build RemoveTransform "$VOL" -Sections $S -Transform Trial
+nornir-build RemoveTransform "$VOL" -Sections $S -Transform 'Trial.*'
 ```
 
 A trial left in the volume is listed in `Mosaic.VikingXML` the next time `CreateVikingXML` runs (the last step of
@@ -201,8 +205,8 @@ scores of steps 1 and 3 to the Nornir owner instead.
 
 | What you see | Cause | Fix |
 |---|---|---|
-| No `RefineGridMosaic completed` line for a section | That run did not refine it (`Skipping mosaic grid refine ...`), or `nornir-build` ran without `-debug`. | Look in the log of the run that built the section, or add `-debug` before the pipeline name. |
+| No `RefineGridMosaic completed` line for a section in the log file | That run did not refine it (`Skipping mosaic grid refine ...`), or `nornir-build` ran without `-debug` (the line was on the console only). | Look in the log of the run that built the section, or add `-debug` before the pipeline name. |
 | `Skipping locked transform <path>` | The section's `Grid` is locked. | Expected on a locked section; see [Lock and unlock a mosaic or section by hand](lock-and-unlock-a-mosaic-or-section.md). |
-| `Node Locked. Ignoring: <path>` from `RemoveTransform` | The trial was locked, for example by `SetMosaicLock -Transforms Grid` while its name started with `Grid`. | `RemoveTransform` with `-IgnoreLock`, giving only the trial's name. |
+| `Node Locked. Ignoring: <path>` from `RemoveTransform` | The trial is locked, for example by `SetMosaicLock -Transforms 'Grid.*'`. | `RemoveTransform` with `-IgnoreLock`, giving only the trial's name. |
 | Two `Grid` transforms for one section in `VolumeData.xml` or `Mosaic.VikingXML` | `Mosaic -OutputTransform Grid` ran with other settings. | `RemoveTransform -Sections <S> -Transform Grid`, then `TEMBuild`. The section's mosaic is rebuilt: on an annotated section, read the explanation linked above first. |
 | A pair of neighbouring tiles is missing from the seam scores | The two tiles overlap only at a corner, or one was pruned. | Nothing to fix. |

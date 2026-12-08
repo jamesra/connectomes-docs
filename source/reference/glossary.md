@@ -179,8 +179,8 @@ damaged section
   Also called: bad section.
 
 DefaultStosGroup
-  An attribute of the `<Volume>` element in the {term}`VikingXML` that names the {term}`StosGroup` Viking opens with
-  (needs Viking 1.2.157 or later). Without it, or if that group does not load, Viking uses the first group in the
+  An attribute of the `<Volume>` element in the {term}`VikingXML` that names the {term}`StosGroup` Viking opens with.
+  Without it, or if that group does not load, Viking uses the first group in the
   file. `CreateVikingXML` writes none, but keeps a hand-added one and lists that group first; otherwise groups are in
   `-StosGroup` order. See
   [Choose the volume transform](../how-to/choose-the-volume-transform.md).

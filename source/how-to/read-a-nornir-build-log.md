@@ -5,7 +5,7 @@ sources:
   - nornir:nornir-shared/nornir_shared/prettyoutput.py (Log writes to the root logger)
   - nornir:nornir-buildmanager/nornir_buildmanager/build.py (InitLogging, -debug, -verbose, _AppendTimingOutput)
   - nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (stage exceptions, StageTimings.json, NORNIR_LOG_PIPELINE_PROGRESS)
-  - nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (RefineGridMosaic line)
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/registration.py (RefineGridMosaic line: 'Section <n>: ... : <mosaic path>' through prettyoutput.Log, 4001a09; seen in a prod-1.7.40 TEMBuild log of RC2_4Square 695, 2026-12-07)"
   - nornir:nornir-buildmanager/nornir_buildmanager/importers/idoc.py (Crushing section line)
   - nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (Tile pyramid level line)
   - nornir:nornir-imageregistration/nornir_imageregistration/files/mosaicfile.py (Error in ... on or above line)
@@ -117,7 +117,7 @@ The lines of a `-debug` run, from the tutorial build:
 | `INFO - nornir_shared.misc - Command line: ... -debug -computational_library numpy /data/volume Prune ... --then Mosaic ...` | First line of every session: the exact command. `-computational_library` says whether it ran on the GPU (`cupy`) or the CPU (`numpy`). Without `-debug` this line is a `WARNING`, so it is still there. |
 | `INFO - PipelineManager -  <Pipeline Name="Prune" ...>` and the pipeline's XML | A pipeline of the chain starts. Its arguments follow. |
 | `INFO - root - Crushing section 695: sigma 79.7 counts, step 199, offset 0, 8-bit codes` | Import measured the camera noise of the section (sigma) and stores intensities in steps of `step` counts (here 2.5 sigma, the `-CrushK` default), so differences smaller than the noise are not kept. |
-| `INFO - PipelineManager.registration.GridTransform - RefineGridMosaic completed 6 pass(es), converged=True, last mean displacement=0.190456, max=6.00025` | Mosaic refinement of one section. `converged=False` means it stopped while tiles were still moving, at the pass limit or because a pass no longer improved: check that section in the [mosaic report](read-the-mosaic-report.md). |
+| `INFO - root - Section 695: RefineGridMosaic completed 6 pass(es), converged=True, last mean displacement=0.190456, max=6.00025: <volume>/TEM/0695/TEM/Grid_Cel128_Mes8_Mes8_Thr0.25_it10_sp4.mosaic` | Mosaic refinement of one section, ending with the mosaic it wrote. Printed on the console without `-debug` too. `converged=False` means it stopped while tiles were still moving, at the pass limit or because a pass no longer improved: check that section in the [mosaic report](read-the-mosaic-report.md). |
 | `INFO - PipelineManager.tile.AssembleTransform - Tile pyramid level <path>/016 has 0 of 4 tiles; building it from the existing levels` | Assemble makes the downsampled tiles it needs. Routine. |
 | `INFO - root - Prune :  0 days 00:00:08.352` | A pipeline finished, with its run time (also in `Timing.txt`). |
 | `INFO - XElementWrapper - Writing VolumeData.xml under <path>`, `DEBUG - XElementWrapper - Skipping VolumeData.xml under <path> (no dirty flags ...)` | Metadata saves. Routine; most of a `-debug` log. |

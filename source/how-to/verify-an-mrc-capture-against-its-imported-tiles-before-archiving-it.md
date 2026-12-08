@@ -41,7 +41,7 @@ by the same factor. Both can only be repaired from the raw stack.
 | Header: pixel size (cell size over grid size, in Å) | `UnitsPerPixel` of `Scale/X` in the channel's `VolumeData.xml`, in nm. |
 | (written by the import) | `.mrc_export_complete.json` beside the tiles: the frame count, the stack's file name and the border cropped. It is written only after every tile of the section was exported. |
 
-The filter is `Quantized` for a crushed import, `Raw16` for `-NoCrush`, and `Raw8` for an 8-bit stack. Import also
+The filter is `Quantized` for a crushed import, and `Raw8` for `-NoCrush` and for an 8-bit stack. Import also
 writes into the capture: a `ContrastOverrides.txt` at the top when there is none, and `Histogram-<n>.gains.json` and
 `Histogram-<n>.noise.json` beside each stack unless `NORNIR_IMPORT_CACHE_PATH` sends those elsewhere
 ([Keep import caches off an archived capture](keep-import-caches-off-an-archived-capture.md)). They do no harm in the

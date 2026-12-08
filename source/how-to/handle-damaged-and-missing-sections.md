@@ -143,7 +143,9 @@ volume must be rebuilt.
 
 - **Edit a map by hand:** `AddToStosMap` and `RemoveFromStosMap` (`-Block`, `-Name`, `-ControlSection`,
   `-MappedSection`) add or remove one pair. `AlignSections` rewrites `PotentialRegistrationChain` from the section
-  list, so prefer marking sections damaged.
+  list, so prefer marking sections damaged. `AddToStosMap` with a damaged section as control adds the pair but warns
+  `Control section <c> is in block TEM's NonStosSectionNumbers (a damaged section that cannot be a control). ...`:
+  the next `TEMAlign` removes it ([Edit a StosMap](edit-a-stosmap.md)).
 - **How the repairs are done:** mosaic repair and pair repair have their own procedures in the Nornir repository
   (`.cursor/skills/rescue-damaged-section` and `.cursor/skills/repair-section-registration`), used by the build
   sessions and the [review site](answer-review-questions.md).

@@ -105,9 +105,8 @@ no file left is left out of the VikingXML altogether, and the dropped-group warn
 Viking downloads the VikingXML and every group zip each time it opens the volume. It replaces a cached `.stos`
 whenever the zip's copy has different contents, older or newer, and stamps the replaced file with the current time so
 that the transforms Viking derives from it are rebuilt too
-([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)). This needs Viking
-1.2.157 or later (VikingAU built from Viking dev after 2026-12-06); an older Viking replaces a cached `.stos` only
-with a newer one.
+([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)). A Viking older than
+1.2.157, or a VikingAU built before 2026-12-06, replaces a cached `.stos` only with a newer one.
 
 ```{mermaid}
 flowchart TB
@@ -120,16 +119,16 @@ flowchart TB
 
 A registration that moves forward in time, the usual case (a re-run `TEMAlign`, a pair fixed in Pyre), passes both
 steps: annotators get it the next time they open the volume. A registration that moves back in time, a restore,
-passes the first step at the next `CreateVikingXML`. Once the zip holds the restored files, Viking 1.2.157 and later
-load them at the next open; an older Viking keeps its newer cached copies until the cache is cleared, and nothing
-reports it: cells only sit in a frame that the stored volume positions and the correction set do not match. The
-fixes:
+passes the first step at the next `CreateVikingXML`. Once the zip holds the restored files, Viking loads them at the
+next open. A Viking older than 1.2.157 keeps its newer cached copies until the cache is cleared, and nothing reports
+it: cells only sit in a frame that the stored volume positions and the correction set do not match. The fixes:
 
 - **On the server:** restore the group zip together with its `.stos` files
   ([Back up and roll back a whole volume](../how-to/back-up-and-roll-back-a-volume.md)), or run the same
   `CreateVikingXML` again. Then check what the server serves:
   [Check that a restored registration reached the server](../how-to/check-that-a-restored-registration-reached-the-server.md).
-- **On each annotator's computer** running Viking before 1.2.157: clear the transform cache:
+- **On each annotator's computer** whose Viking is older than 1.2.157 (**Help → Version Info**): clear the transform
+  cache:
   [Check that annotators' Viking caches match the server](../how-to/check-annotators-viking-caches-after-a-registration-change.md).
 
 Zip member times carry no time zone. Nornir stores each `.stos` file's clock time in the build host's zone (UTC in

@@ -51,15 +51,15 @@ is the one Viking's images are assembled from. The [mosaic report](read-the-mosa
 Lock `Translated_Prune` and `Grid` of every section that has annotations:
 
 ```bash
-nornir-build SetMosaicLock "$VOL" -Locked 1 -Sections 1-9999 -Transforms "Grid|Translated"
+nornir-build SetMosaicLock "$VOL" -Locked 1 -Sections 1-9999 -Transforms "Grid|Translated_Prune"
 ```
 
 - A range past the last section is fine; sections that do not exist are skipped. For one section: `-Sections 512`.
-- `-Transforms` is a regular expression matched from the start of the name: `Translated` matches
-  `Translated_Prune`.
+- `-Transforms` is a regular expression matched against the whole name: `Grid` matches `Grid` only, not a trial
+  named `GridTrial`; `Translated.*` matches `Translated_Prune`.
 - Lock **before** you change a setting. Run step 1 again to check.
 - `SetMosaicLock` locks whatever is there, without validating it. So does
-  `nornir-build SetTransformLock "$VOL" -Locked 1 -Sections 512 -Transform "Grid|Translated"`.
+  `nornir-build SetTransformLock "$VOL" -Locked 1 -Sections 512 -Transform "Grid|Translated_Prune"`.
 
 ## 3. Lock the filters too, to keep the contrast
 
@@ -95,7 +95,7 @@ byte the same.
 Unlock only the section you mean to rebuild:
 
 ```bash
-nornir-build SetMosaicLock "$VOL" -Locked 0 -Sections 512 -Transforms "Grid|Translated"
+nornir-build SetMosaicLock "$VOL" -Locked 0 -Sections 512 -Transforms "Grid|Translated_Prune"
 nornir-build SetFilterLock "$VOL" -Locked 0 -Sections 512
 ```
 

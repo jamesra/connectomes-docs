@@ -228,6 +228,8 @@ For people who trace cells, synapses and gap junctions in Viking.
   a read-only list of every link whose two halves lead up to the same cell, at any depth, and which page decides each.
 - [Find gaps inside a structure's run of sections](../how-to/find-gaps-inside-a-structures-run-of-sections.md):
   a read-only script that lists good sections a cell or synapse half skips, and how to tell them from damaged sections.
+- [Find open ends next to a missing or damaged section](../how-to/find-open-ends-next-to-a-missing-or-damaged-section.md):
+  a read-only list of cells' open ends where the registration chain steps over sections, grouped by what each needs.
 - [Find synapse halves that sit outside their cell's sections](../how-to/find-synapse-halves-that-sit-outside-their-cells-sections.md):
   child structures on sections where their cell has none, or far to the side; stray location, wrong parent or unfinished cell, and the fix.
 - [List a volume's untraced sections](../how-to/list-a-volumes-untraced-sections.md):

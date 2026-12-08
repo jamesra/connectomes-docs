@@ -4,7 +4,8 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (ImportMRC: -CrushK default 2.5, -CropTo default 0, -NoCrush; ImportIDoc: -CrushK, no -CropTo)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/noise_crush.py (estimate_noise_sigma: Haar HH subband of the centre 2048 pixels, MAD / 0.6745; section_sigma: median of the sampled tiles; make_crush_params: step = max(1, round(k * sigma)), offset 0 for unsigned data, 8 bits when the largest code fits, else 16-bit storage; crush: floor((count - offset) / step); uncrush: the middle of the step)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/shared.py (GetSectionNoise: up to 16 tiles spread over the section, gain-corrected, cached in Histogram-<n>.noise.json; 'sampled tiles have no measurable noise' message; CropToForImport and CropBorderForFrame and their error messages; ResolveCrushMode: 'Crush mismatch: crush step <a> -> <b>' cleans the filter)"
-  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/mrc.py (ToMosaic: 'Crushing section <n>: sigma ... counts, step ..., offset ..., <b>-bit codes'; crop_tile; CreateMosaic: the cropped tile's origin moves by the border; the noise and gains are measured on cropped tiles; a change of crop changes the gains variant and the section is crushed again; 'tiles were exported with a crop border of <a>, not <b>; they are kept as they are')"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/importers/mrc.py (ToMosaic: 'Crushing section <n>: sigma ... counts, step ..., offset ..., <b>-bit codes'; crop_tile; CreateMosaic: the cropped tile's origin moves by the border; the noise and gains are measured on cropped tiles; a change of crop changes the gains variant; _clean_if_crop_border_changed (f8be529): 'Section <n>: re-exporting the tiles and Stage.mosaic because the crop border changed from <a> to <b>' for the filter the import writes (Quantized, or Raw8 with -NoCrush), 'Locked filter keeps tiles exported with a crop border of <a>, not <b>: <path>')"
+  - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.40, CPU, MQTT off, on a copy of SmallMouse section 2: ImportMRC, then again with -CropTo 4080 ('re-exporting ... from 0 to 8', tiles 4080 x 4080 after), and with the Quantized filter locked and another -CropTo"
   - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), CPU, MQTT off, on copies under a scratch folder: nornir-testdata PlatformRaw/MRC/SmallMouse (sections 1 and 2, 16 frames of 4096 x 4096, mode 1, 2.176 nm). The script below on both stacks; ImportMRC with -CrushK 1, 1.5, 2.5 and 4 (section 1 level-1 sizes measured with du); ImportMRC with and without -CropTo 4080, each followed by TEMBuild (exit 0 both), median overlap NCC read from Translated_Prune_TranslateReport.json; a re-import with another -CrushK ('Crush mismatch') and with -CropTo added ('Tile gains changed ...: the section is crushed again', tiles 4080 x 4080 after). The test data are not tissue from an example volume"
   - "Not rehearsed: a -NoCrush import whose -CropTo is changed, a camera with a non-square frame, an .idoc capture"
 ---
@@ -291,9 +292,11 @@ Changing a setting after the import:
 
 - **`-CrushK`:** import again with the new value. Each section whose step changes is stored again; the log says
   `Crush mismatch: crush step 371 -> 232, ...`. A locked filter keeps its step.
-- **`-CropTo`:** import again with the new value. A crushed section is stored again; the log says
-  `Tile gains changed (...): the section is crushed again`. A `-NoCrush` section keeps its tiles and the log says
-  `tiles were exported with a crop border of 0, not 8; they are kept as they are`: delete its `Raw16` filter first.
+- **`-CropTo`:** import again with the new value. Each section cut with another border is exported again, its tiles
+  and its `Stage.mosaic`; the log says
+  `Section 2: re-exporting the tiles and Stage.mosaic because the crop border changed from 0 to 8`. This holds for
+  `Quantized` and for `-NoCrush` (`Raw8`) sections. A locked filter keeps its tiles, with the warning
+  `Locked filter keeps tiles exported with a crop border of 0, not 8: <path>`.
 
 Then rebuild everything built from those sections ([Re-run a build after a change](re-run-a-build-after-a-change.md)).
 On an annotated volume, read
