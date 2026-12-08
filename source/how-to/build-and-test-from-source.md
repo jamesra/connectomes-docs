@@ -25,6 +25,10 @@ sources:
   - Sam2Trainer:annotation-gallery/README.md (Tests)
   - Sam2Trainer:annotation-gallery/Dockerfile
   - connectomes-deploy:README.md
+  - nornir:nornir-pools/pyproject.toml (threadpoolctl)
+  - nornir:nornir-buildmanager/tests/pipeline/setup_pipeline.py (TESTOUTPUTPATH required)
+  - nornir:nornir-buildmanager/nornir_buildmanager/importers/serialem_utils.py (NORNIR_IMPORT_CACHE_PATH)
+  - "Walked the Nornir section 2026-12-08 on a fresh clone of nornir dev a2a48c9 in a Windows Python 3.14 venv: the pyre_development install order left out pytest and threadpoolctl; the bash form of step 3 fails in PowerShell; tests/pipeline took 44 min (163 passed, 2 failed); without NORNIR_IMPORT_CACHE_PATH it rewrote a .pickle in the test data"
 ---
 
 # Build and test the tools from source
@@ -133,17 +137,37 @@ Every `nornir-*` package (and `dm4`) is a git submodule of the umbrella reposito
 
 2. Set up Python. On Windows with a display (for Pyre), make a virtual environment and install the packages
    editable, in the order in Nornir's [Pyre development](https://github.com/jamesra/nornir/blob/dev/docs/development/pyre_development.rst)
-   page. On Linux or in Docker, use the [Nornir programmer shell](nornir-programmer-shell.md), which installs them
+   page. That list installs no test tools; add them in the same environment:
+
+   ```powershell
+   pip install pytest threadpoolctl
+   ```
+
+   On Linux or in Docker, use the [Nornir programmer shell](nornir-programmer-shell.md), which installs everything
    for you.
 
-3. Run the tests for the package you changed, from the umbrella root, with `NORNIR_HEADLESS=1`:
+3. Run the tests for the package you changed, from the umbrella root, with `NORNIR_HEADLESS=1`. In PowerShell:
+
+   ```powershell
+   $env:NORNIR_HEADLESS = '1'
+   $env:TESTINPUTPATH = 'D:\nornir-testdata'
+   $env:TESTOUTPUTPATH = 'D:\nornir-test-output'
+   $env:NORNIR_IMPORT_CACHE_PATH = 'D:\nornir-test-output\ImportCache'
+   python -m pytest nornir-buildmanager/tests/pipeline -m "not graphical and not slow and not gpu and not needs_data" -q
+   ```
+
+   `tests/pipeline` builds small volumes end to end and takes most of an hour on a CPU. While you work, name only
+   the test files next to your change; run the whole folder before you push.
+
+   In the programmer shell `NORNIR_HEADLESS` is already set:
 
    ```bash
-   NORNIR_HEADLESS=1 python -m pytest nornir-buildmanager/tests/pipeline -m "not graphical and not slow and not gpu and not needs_data" -q
+   python -m pytest nornir-buildmanager/tests/pipeline -m "not graphical and not slow and not gpu and not needs_data" -q
    ```
 
    Tests that build volumes read the test data from `TESTINPUTPATH` and write to `TESTOUTPUTPATH` (never the
-   checkout). CI runs a fixed list from `.github/workflows/unit-tests.yml`; run that list too when you change
+   checkout); without `TESTOUTPUTPATH` they fail. Without `NORNIR_IMPORT_CACHE_PATH`, imports write their parse
+   caches (`*.pickle`) into the test data folders. The programmer shell sets all three. CI runs a fixed list from `.github/workflows/unit-tests.yml`; run that list too when you change
    `nornir-shared`, `nornir-pools` or `nornir-imageregistration`.
 
 4. Commit inside the package, then the new pointer in the umbrella; push packages first:

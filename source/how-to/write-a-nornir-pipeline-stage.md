@@ -21,6 +21,7 @@ sources:
   - nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh (Leveled assembled levels 16 and 32)
   - nornir:nornir-docker/compose.cursor-dev.yaml (/nornir-testdata read-only, /tmp/nornir-test-output)
   - nornir:nornir-docker/cursor-dev-entry.sh (TEM scripts on PATH in the programmer shell)
+  - "Walked again 2026-12-08 on a fresh clone of nornir dev a2a48c9 in nornir:dev-cursor-base, CPU, same InvertAssembled example: 'function not found' before the __init__.py import, 17 passed after; TEMImport 19 s and TEMBuild 89 s on a copy of RC2_4Square section 695; rerun byte-identical, changed input rebuilt, TEMBuild kept the filter, -InputFilter Levelled exit 1; the ImageSet attributes are in Inverted/Images/VolumeData.xml"
   - "Walked 2026-12-08 on a git-archive copy of nornir dev at release 1.7.42 (dd577b8 and its submodule commits) in nornir:dev-cursor-base, CPU, with an example pipeline InvertAssembled (Leveled level 16 -> Inverted) in a new module operations/example.py: before the __init__.py import, test_pipelines_xml_importable_stages.py failed with 'function not found'; after it, 4 pipeline tests + that file passed; on a fresh copy of nornir-testdata PlatformRaw/IDOC/RC2_4Square section 695, TEMImport and TEMBuild exit 0 (77 s), the stage wrote Inverted/Images/016, a rerun left it byte-identical with the same time, a changed Leveled image rebuilt it (input + output = 255 everywhere), TEMBuild again kept the Inverted filter; -InputFilter Levelled exited 0 with a warning, and exit 1 with the 'matched nothing in any section' message once the Select had Required=\"Any\"; two different 16x16 PNGs had the same size (74 bytes), so a size checksum missed the change"
 ---
 
@@ -69,7 +70,7 @@ the output filter once, then handles each assembled level:
         <RequireSetMembership Attribute="Number" List="#Sections"/>
         <Iterate VariableName="ChannelNode" XPath="Channel">
             <RequireMatch Attribute="Name" RegEx="#ChannelsRegEx"/>
-            <Select VariableName="FilterNode" XPath="Filter[@Name='#InputFilter']"/>
+            <Select VariableName="FilterNode" XPath="Filter[@Name='#InputFilter']" Required="Any"/>
             <PythonCall Function="tile.PrepareAssembledContrastFilter" InputFilter="#FilterNode"
                         OutputFilterName="#OutputFilter"/>
             <Iterate VariableName="LevelNode" Root="FilterNode" XPath="ImageSet/Level">
@@ -143,7 +144,8 @@ TEM/0695/TEM/Inverted/Images/016/0695_TEM_Inverted.png    output: a new filter I
 
 Get or create the output with `channel_node.GetOrCreateFilter(name)`, then
 `output_filter.Imageset.GetOrCreateImage(downsample, output_filter.DefaultImageName('.png'), GenerateData=False)`.
-The output filter's `VolumeData.xml` then records what the image was built from:
+The image set's own `VolumeData.xml` (`Inverted/Images/VolumeData.xml`; the filter's file only links to it) then
+records what the image was built from:
 
 % check: skip VolumeData.xml written by an example stage on a test volume
 

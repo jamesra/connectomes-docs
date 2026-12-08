@@ -12,6 +12,7 @@ sources:
   - nornir:nornir-imageregistration/.github/workflows/python-app.yml (dependencies installed from GitHub branch tips)
   - nornir:nornir-buildmanager/.github/workflows/python-app.yml (dependencies installed from GitHub branch tips)
   - nornir:nornir-pyre/.github/workflows/python-app.yml (Ubuntu only, offscreen Qt)
+  - "Rehearsed 2026-12-08 on a fresh clone of nornir dev a2a48c9 with push --dry-run only: steps 1 to 4 as written from PowerShell; step 5 with the packages not pushed refused with 'The following submodule paths contain changes that can not be found on any remote'; .gitmodules branches and workflow triggers match the tables"
   - "Checked 2026-12-06 (read-only): each submodule's checked-out branch and origin URL; gh run list for jamesra/nornir, nornir-imageregistration, nornir-buildmanager, nornir-shared"
 ---
 

@@ -13,7 +13,7 @@ sources:
   - nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (Stage implementation not found)
   - nornir:nornir-buildmanager/tests/operations/test_autolevel_assembled.py
   - nornir:nornir-buildmanager/tests/pipeline/test_pipelines_xml_importable_stages.py
-  - "Walked through on a fresh clone of Nornir dev at ee11c8d (nornir-buildmanager 0916e1c), image nornir:dev-cursor-base, Docker Desktop on Windows 11, 2026-12-06"
+  - "Walked through on a fresh clone of Nornir dev at a2a48c9 (nornir-buildmanager 21562bb), image nornir:dev-cursor-base, Docker Desktop on Windows 11, 2026-12-08: 17 passed, 7 failed with the misspelt name, 17 passed after; the clone listed the Pyre installer as modified until git lfs pull"
 ---
 
 # Your first change to Nornir: from clone to a tested pipeline change
@@ -51,7 +51,8 @@ work in, so throwing the change away cannot touch other work.
    ```
 
 You should see no output from `git status --short`, and every line of `git submodule status` should start with a
-space (not `+` or `-`).
+space (not `+` or `-`). If `git status --short` lists `docs/_static/downloads/Pyre-<version>-Setup.exe`, see
+[Troubleshooting](#troubleshooting).
 
 Before a real change, read the repository's `AGENTS.md`: it indexes the coding rules. The one that matters most for
 a pipeline change is `Self-updating-pipelines` (a volume is rebuilt by re-running pipelines, never by deleting

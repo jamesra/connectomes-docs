@@ -10,6 +10,7 @@ sources:
   - nornir:docs/deployment/debugging.rst (debugpy on the build appliance)
   - nornir:nornir-buildmanager/nornir_buildmanager/build.py (-debug)
   - nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (-debug does not catch stage exceptions)
+  - "Walked 2026-12-08 in the programmer shell of a fresh clone (nornir dev a2a48c9, local nornir:dev-cursor-base without py-spy, so pip install py-spy): py-spy 0.4.4 dump, dump --native, record --pid and record from start, pdb -p, debugpy waiting for a client, cProfile and pstats, gdb from apt (py-bt fails as shown), strace present"
   - "Checked 2026-12-06 in throwaway containers: nornir:dev-cursor-base (image of 2026-11-02, Python 3.14.6) for py-spy, pdb -p, gdb 13.1 and debugpy 1.8.22; nornir:prod 1.7.35 (py-spy 0.4.4) for py-spy dump and record on a TEMBuild of the tutorial capture"
 ---
 
@@ -195,7 +196,7 @@ gdb -p <pid> -batch -ex "thread apply all bt 20"
 ```
 
 gdb prints C frames only; its `py-bt` command fails on this image's Python
-(`Python Exception <class 'gdb.MemoryError'>: Cannot access memory at address 0x0`), so take the Python stack from
+(`Error occurred in Python: Cannot access memory at address 0x0`), so take the Python stack from
 `py-spy dump`. `strace -p <pid>` (in the image) shows which system call a process is blocked in, for example a read
 from a NAS share that stopped answering.
 

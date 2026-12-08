@@ -10,6 +10,7 @@ sources:
   - nornir:nornir-docker/dev/example.compose.net-mounts.override.yaml
   - nornir:.devcontainer/devcontainer.json
   - connectomes-deploy:Initialize-DockerHost.ps1
+  - "Walked 2026-12-08 from a fresh clone with run-cursor-dev.ps1 (what stack.ps1 nornir-dev shell runs): the existing nornir:dev-cursor-base was used, the entry fetched and installed 5 packages editable; NAS override added only when NORNIR_DOCKER_USER_ROOT is set; the bare headless pytest stopped with 101 collection errors in nornir-pyre (no PyQt6, no dependency_injector), --ignore=nornir-pyre did not help, naming the five packages ran (468 passed, 3 failed when stopped after 8 min)"
   - "Checked 2026-12-07: Initialize-DockerHost.ps1 -Role dev -NornirRepoRoot on a scratch root writes stack.ps1, and that launcher's list shows nornir-dev"
 ---
 
@@ -80,11 +81,15 @@ Inside:
 | `NORNIR_HEADLESS=1` | No display; Qt and OpenGL tests are skipped |
 | `NORNIR_LOG_ROOT` | `/workspace/.nornir-logs` |
 
-Run the headless tests:
+Run the headless tests. Name the packages: the image has no PyQt6, so collecting `nornir-pyre` fails with
+`ModuleNotFoundError: No module named 'PyQt6'` before any test runs.
 
 ```bash
-pytest -m "not graphical and not slow and not gpu and not needs_data"
+pytest -m "not graphical and not slow and not gpu and not needs_data" nornir-buildmanager/tests nornir-imageregistration nornir-pools nornir-shared nornir-volumecontroller
 ```
+
+`--ignore=nornir-pyre` does not help: `nornir-pyre` is in `testpaths` in `pytest.ini`. Pyre's own tests run on Windows
+([Build and test the tools from source](build-and-test-from-source.md), section Nornir).
 
 ## Use it from an editor
 
@@ -99,6 +104,7 @@ pytest -m "not graphical and not slow and not gpu and not needs_data"
 |---|---|---|
 | `D:\Docker\stack.ps1` is not recognized, or `Not found: ...\stack.ps1 (set DEPLOY_REPO_ROOT_HOST in Run/_host/host.env)` | The host layout was never set up, or `host.env` names no connectomes-deploy checkout. | Before you start. |
 | `Missing host test data configuration. Do one of: ...` | `nornir-docker/.env` is missing. | Step 1. |
+| `Interrupted: 101 errors during collection`, each `No module named 'PyQt6'` or `'dependency_injector'` under `nornir-pyre/tests` | The test run included `nornir-pyre`, which needs Qt. | Name the packages (step 3). |
 | `NORNIR_TESTDATA_HOST in nornir-docker/.env still looks like the placeholder.` | Step 2 not done. | Step 2. |
 | Settings in `Run\nornir-dev\.env` are ignored | `nornir-docker\.env` is a stale copy, not the hard link. | Delete it and repeat step 1. |
 | `distro-services/*.sock` errors with a `\\wsl.localhost` path | Wrong distro name or case. | Use the exact name from `wsl -l -v` (or `\\wsl$\...`). |
@@ -114,6 +120,8 @@ pytest -m "not graphical and not slow and not gpu and not needs_data"
 - **Pull and reset submodules on start:** `NORNIR_SYNC_REMOTE=1` pulls the branch; `NORNIR_SUBMODULE_UPDATE=1` checks
   out the submodule commits the parent records (after a pointer bump).
 - **NAS shares in the shell:** copy `nornir-docker/dev/example.compose.net-mounts.override.yaml` to
-  `D:\Docker\Run\nornir-net-mounts\compose.net-mounts.override.yaml`; `run-cursor-dev.ps1` adds it. The shares are
-  set up as for the appliance ({ref}`appliance-nas-shares`).
+  `D:\Docker\Run\nornir-net-mounts\compose.net-mounts.override.yaml` (or `D:\Docker\Run\nornir-dev\`).
+  `run-cursor-dev.ps1` adds it when `NORNIR_DOCKER_USER_ROOT` names `D:\Docker`; `stack.ps1` sets that for you. The
+  override gives the container `SYS_ADMIN` to mount the shares, so every shell started that way mounts them, also from
+  a throwaway clone. The shares are set up as for the appliance ({ref}`appliance-nas-shares`).
 - **Raw compose:** `docker compose -f nornir-docker/compose.cursor-dev.yaml run --rm cursor-dev`.
