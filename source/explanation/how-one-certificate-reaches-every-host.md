@@ -95,10 +95,9 @@ that would cut every name it routes.
 | Compute host | The segmentation model servers | The compute host's own `viking-certs` (`TLS_MODE=manual`): it sees the files `stack.ps1 certs push` copied at its next poll (every 5 minutes) and restarts them. When no `viking-certs` runs there, the push runs `certs reload` itself. | Within 5 minutes after someone runs the push |
 | IIS host | `websvc`: WCF annotation, OData, export, tiles | `certs push` runs `certs install-iis` there: it imports `cert.pfx` and points the `websvc` https binding at it | Only after someone runs the push; the WCF annotation server may also need its serial number changed ([Install and renew the IIS certificate](../how-to/install-and-renew-the-iis-certificate.md)) |
 
-A `viking-proxy` container created before Viking `bdb2cdb09` still carries the label, so `viking-certs` restarts it at
-each renewal, cutting every name for a few seconds. That is the case on the Pitt web host until its Viking checkout is
-updated and `stack.ps1 viking-proxy up` recreates the proxy there; `docker inspect viking-proxy` shows whether the label
-is still on it.
+If `docker inspect viking-proxy` shows the label on the running proxy, `viking-certs` restarts it at each renewal,
+cutting every name for a few seconds; `stack.ps1 viking-proxy up` from a current Viking checkout recreates it without
+the label.
 
 The proxy decrypts only the Identity name and its own landing page. Every other name passes through it encrypted,
 so each service sends its own copy of the certificate: that is why each copy must be renewed.

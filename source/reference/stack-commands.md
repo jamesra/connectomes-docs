@@ -82,9 +82,13 @@ Sam2Trainer repository; the proxy routes those names to port 8442 on the web hos
 | `model` | Stacks with a models table (`viking-segmentation`): `model <prefix> <file>` adds or changes a row of `Run/<stack>/models.json` and starts that server; `model <prefix>` recreates it; `model` alone recreates every row; `model -Remove <prefix>` deletes it. | not supported |
 
 Before `restart`, `rebuild` and `down`, a compose stack's console logs are saved to
-`Logs/<stack>/<stack>-before-<action>-<time>.log` (the newest 20 are kept), from connectomes-deploy `1497a50`.
+`Logs/<stack>/<stack>-before-<action>-<time>.log` (the newest 20 are kept).
 
-- `-Service` defaults to the registry's `DefaultService`.
+- `exec` and `shell` use `-Service`, else the registry's `DefaultService`, else the stack's only service; a stack with
+  several services and no `DefaultService` stops and names them. `logs` without `-Service` shows every service.
+- `up`, `restart` and `rebuild` with `-Service` act on that one service only (`--no-deps`; `rebuild` builds only it);
+  the rest of the stack is untouched. Use it after a sidecar's bind-mounted script changed on disk: `docker restart`
+  keeps the old file.
 - `up`, `restart`, `rebuild` and `config` first check the stack's required keys and secret files, and stop with the
   list of what is missing.
 - `model` writes `Run/<stack>/compose.generated.yaml`, merged after the compose files on every later action.
@@ -101,8 +105,8 @@ Before `restart`, `rebuild` and `down`, a compose stack's console logs are saved
 | `certs status` | Installed certificate: key match, issuer, days left, intermediates, names covered, last renewal. |
 | `certs letsencrypt` | One-off `viking-certs` issue by HTTP-01 (needs port 80 open to the web host and `viking-proxy` up), then starts the renewer. |
 | `certs acme-eab` | The same against `TLS_ACME_SERVER` with External Account Binding. |
-| `certs manual -Cert <pem> -Key <pem> [-Chain <pem>] [-PfxPassword <pw>] [-Force]` | Checks that key and certificate match, that it is valid now and covers every name (or `TLS_HOSTNAMES`), then writes `Certs/<name>/` (old files kept in `previous-<stamp>/`) and restarts containers labelled `viking.tls-reload=true`. Refuses a certificate that expires sooner than the installed one unless `-Force`. |
-| `certs push [-From <target>] [-Target <name>]` | Copies `Certs/<name>/` to the given targets, or to every target with `CertPush = $true`, then reloads TLS there: `certs install-iis` on Windows; on Linux `certs reload`, unless a `viking-certs` runs there, which restarts the TLS containers itself within about 5 minutes. `-From` fetches the certificate from that target first, so it runs from the dev box. |
+| `certs manual -Cert <pem> -Key <pem> [-Chain <pem>] [-PfxPassword <pw>] [-Force]` | Checks that key and certificate match, that it is valid now and covers every name (or `TLS_HOSTNAMES`), then writes `Certs/<name>/` (old files kept in `previous-<stamp>/`) and restarts the containers labelled `viking.tls-reload=true` that mount that folder. On a Windows host it only lists them; run `certs reload` yourself. Refuses a certificate that expires sooner than the installed one unless `-Force`. |
+| `certs push [-From <target>] [-Target <name>]` | Copies `Certs/<name>/` to the given targets, or to every target with `CertPush = $true`, then reloads TLS there: `certs install-iis` on Windows; on Linux `certs reload`, unless a `viking-certs` runs there, which restarts the TLS containers itself within about 5 minutes. `-From` fetches the certificate from that target first, so it runs from the dev box; unless this machine already holds that certificate, the copy goes through a temporary folder that is deleted afterwards, so no private key stays here. |
 | `certs reload` | Restarts running containers labelled `viking.tls-reload=true`. |
 | `certs install-iis` | On the IIS host: imports `Certs/<name>/cert.pfx` and binds it to `VIKING_HOSTNAME_WEBSVC`. |
 | `tunnel -Target <name>` | `ssh -N` with one `-L` forward per entry in that target's `Tunnels` ([Ports and remote access](ports-and-remote-access.md)). |
@@ -112,14 +116,15 @@ Before `restart`, `rebuild` and `down`, a compose stack's console logs are saved
 
 | Option | Meaning |
 |---|---|
-| `-Target <name>`, `-Target a,b`, `-Target all` | Run the same arguments on each target over SSH (`pwsh -File <Root>/stack.ps1 ...`). The target uses its own layout and files; nothing from this machine's `Run/` is sent. `shell`, `exec` and `logs -Follow` get a TTY. `tunnel` and `certs push` run here instead. |
+| `-Target <name>`, `-Target a,b`, `-Target all` | Run the same arguments on each target over SSH (`pwsh <Root>/stack.ps1 ...`; arguments after `--` reach the remote command unchanged). The target uses its own layout and files; nothing from this machine's `Run/` is sent. `shell`, `exec` and `logs -Follow` get a TTY. `tunnel` and `certs push` run here instead. |
 | `-Sync` | With `-Target`: for each checkout in the target's `Repos`, stop unless the local branch is pushed (HEAD equals its upstream) and warn about uncommitted changes; then `git pull --ff-only` and `git submodule update --recursive` on the target. Submodules not yet initialized there are not added. |
 | `-Images build` | Default: the target builds its images. |
 | `-Images ghcr` | Before `up`, `restart` or `rebuild`, run `pull` on the target (it must be logged in to GHCR). Use `up`, not `rebuild`, since `rebuild` builds again. |
 | `-Images load` | `docker save` each image here and `docker load` it on the target, for hosts that cannot reach the registry. Images missing here are skipped with a warning. |
 | `-Profile` | Extra compose profiles. |
-| `-Service`, `-Follow`, `-Tail` | For `exec`, `shell`, `logs` (`-Tail` default 200). |
-| `-Days`, `-Force` | For `prune`; `-Force` also for `certs manual`. |
+| `-Service` | For `exec`, `shell`, `logs`; with `up`, `restart`, `rebuild`: that service only. |
+| `-Follow`, `-Tail` | For `logs` (`-Tail` default 200). |
+| `-Days`, `-Force` | For `prune`; `-Force` also for `certs manual`, and passed on to the `model` script (needed for a change that re-issues the certificate). |
 | `-Root` | Another layout root on this machine; refused together with `-Target`. |
 
 ## Exit codes

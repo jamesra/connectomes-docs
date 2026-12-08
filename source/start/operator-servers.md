@@ -34,6 +34,8 @@ For people who run the hosts and services that publish volumes to Viking. Buildi
   or `-Profile`, and `down -Profile` to remove a profile's containers (for example `local-sql`).
 - [Rehearse a stack change on a scratch layout](../how-to/rehearse-a-stack-change-on-a-scratch-layout.md): `config`
   and `doctor` with `-Root` on a copy, or up/down on a throwaway stack; on the host itself, never with `-Target`.
+- [Check what stack.ps1 up would change on a host](../how-to/check-what-stack-ps1-up-would-change-on-a-host.md):
+  the code -Sync brings, settings changed since the container started, moved tags, orphans; up, rebuild or nothing. Read-only.
 - [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md): record the
   exact image each host runs.
 - [Roll back an image](../how-to/roll-back-an-image.md): when an update goes wrong.

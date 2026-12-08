@@ -122,8 +122,8 @@ Run these on the web host (the host whose `viking-certs` issues, `TLS_MODE` not 
    ```
 
    The `Restarting` lines name every labelled container on the web host, Identity among them. `viking-proxy` is not
-   restarted: it reads the new files at the next connection (a proxy created before Viking `bdb2cdb09` still carries
-   the label and is listed until `stack.ps1 viking-proxy up` recreates it). If the
+   restarted: it reads the new files at the next connection (if it is listed, the running proxy still carries
+   the label: `stack.ps1 viking-proxy up` recreates it without). If the
    `names=` list in the first line lacks your name, the file name does not end in `.names` or the name is under a
    wildcard already in the list.
 

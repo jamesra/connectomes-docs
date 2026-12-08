@@ -57,11 +57,10 @@ The example moves row `v7` from `published` to `backend`; other moves differ onl
 3. **Pin every row.** A row without `"network"` follows `VIKING_BACKEND_NETWORK`. If you set that for the first time
    for this move, every unpinned row turns into `backend` at the next `model` run, and its map line changes while its
    container stays published. Add `"network": "published"` to each row that should stay.
-4. **No proxy restart in the next hour.** A restart loads the map from step 4 early. A renewal no longer restarts
-   `viking-proxy` (it reads the new certificate at the next connection), but a proxy created before Viking
-   `bdb2cdb09` still carries `viking.tls-reload`, and `viking-certs` restarts it at a renewal until
-   `stack.ps1 viking-proxy up` recreates it. If `docker inspect viking-proxy` still shows that label, look at the last
-   renewal line: `stack.ps1 viking-certs logs -Tail 500`.
+4. **No proxy restart in the next hour.** A restart loads the map from step 4 early. A renewal does not restart
+   `viking-proxy` (it reads the new certificate at the next connection), unless the proxy container carries the
+   `viking.tls-reload` label. If `docker inspect viking-proxy` shows that label, `stack.ps1 viking-proxy up` recreates
+   it without the label; until then, look at the last renewal line: `stack.ps1 viking-certs logs -Tail 500`.
 
 (move-model-steps)=
 

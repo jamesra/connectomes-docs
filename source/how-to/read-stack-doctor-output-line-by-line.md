@@ -142,15 +142,16 @@ Then one line per public name in the certificate list (wildcards skipped):
 
 ## 8. Proxy upstreams (web host)
 
-For each address the proxy forwards to, the doctor opens a TCP connection for at most 3 seconds. With the macvlan
-overlay, and for `127.0.0.1` or `host.docker.internal`, it opens it from inside the running proxy container, because
-that is where nginx connects from.
+For each address the proxy forwards to, the doctor opens a TCP connection for at most 3 seconds. When a proxy
+container is running, it opens it from inside that container, because that is where nginx connects from; with no
+proxy running, it opens it from the host and skips container names, which resolve only inside Docker.
 
 | Line | Cause | Fix |
 |---|---|---|
 | `[OK  ] [viking-proxy] upstream <host>:<port> reachable` (`from <container>` when probed inside) | Something listens there. | Nothing. It doesn't prove the service is healthy: `stack.ps1 <stack> status`. |
 | `[WARN] [viking-proxy] upstream <host>:<port> did not answer within 3 s ...` | The service or its host is down, or a network ACL blocks the web host. | `stack.ps1 <stack> status -Target <host>` for that service; then [Route a name through the web host's proxy](route-a-name-through-the-web-hosts-proxy.md). |
 | `[WARN] [viking-proxy] neither VIKING_IIS_HOST nor VIKING_UPSTREAM_WEBSVC is set: websvc falls back to the proxy itself and loops ...` (also `DEFAULT`) | No IIS host is set, so those names would point back at the proxy. | Set the upstream the line names. The web host's default upstream must be a live listener for the load balancer's health checks: [Route a name through the web host's proxy](route-a-name-through-the-web-hosts-proxy.md). |
+| `[WARN] [viking-proxy] upstream <name>:<port> is a container name; start viking-proxy to probe it` | The upstream is a container on the backend network (for example `segmentation-<prefix>:443`) and the proxy is stopped. | Start the proxy, then run the doctor again. |
 | `[WARN] [viking-proxy] macvlan overlay on, but no running proxy container to probe upstreams from` | The proxy is stopped, so the doctor can't test from its address. | Start the proxy, then run the doctor again ([Give the proxy and Identity their own address on the public VLAN](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md)). |
 
 An upstream on port 9 (`127.0.0.1:9`, a deliberate "refuse") is not probed and prints nothing.
