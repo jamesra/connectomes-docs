@@ -37,7 +37,10 @@ CLIPS_DIR = HERE / "clips"
 DEFAULT_OUT = Path(r"D:\Docker\Data\connectomes-docs\media\viking-clips")
 SCRIPT_REL = "media/scripts/viking_clips/runner.py"
 DATA = "RC1 public volume, anonymous access (Viking --demo --record)"
-OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment", "ui", "pen", "resegment", "autopoly", "transform"}
+OPS = {"open", "section", "pan", "zoom", "hold", "caption", "overlays", "channel", "contrast", "segment", "ui", "pen", "resegment", "autopoly", "transform",
+       "drag", "click", "wheel", "menu"}
+#: Mouse and menu steps (Viking-Net4.8 91034b3c or later).
+MOUSE_OPS = {"drag", "click", "wheel", "menu"}
 #: ui dialogs (Viking-Net4.8 6fbaa5a4 or later).
 UI_DIALOGS = ("goto_location", "goto_structure", "goto_location_id")
 # overlays, channel and contrast need a build from Viking-Net4.8 5fb8fef3 or later (still FileVersion 1.2.157); an
@@ -136,6 +139,10 @@ def frames_rendered(spec: dict[str, Any]) -> int:
             n += int(step.get("grow_frames") or 1) + TIMEOUT_PER_SEGMENT_SECONDS // TIMEOUT_PER_FRAME_SECONDS
         elif op == "pen":
             n += int(step["frames"]) + 2
+        elif op in ("drag", "wheel"):
+            n += int(step["frames"]) + 1
+        elif op in ("click", "menu"):
+            n += 2
     return n
 
 
@@ -262,6 +269,45 @@ def check_new_op(step: dict[str, Any]) -> str:
             if not isinstance(step.get("accept_hold"), int) or step["accept_hold"] < 1:
                 return "'accept' needs 'accept_hold' (frames)"
         return check_service_fields(step)
+    if op in MOUSE_OPS:
+        return check_mouse_op(step)
+    return ""
+
+
+def check_mouse_op(step: dict[str, Any]) -> str:
+    """drag, click, wheel, menu (Viking-Net4.8 91034b3c or later): "" when the fields are valid, else the problem."""
+    op = step["op"]
+
+    def is_point(v: Any) -> bool:
+        return isinstance(v, list) and len(v) == 2 and all(
+            isinstance(c, (int, float)) and not isinstance(c, bool) for c in v)
+
+    def positive(key: str) -> bool:
+        return isinstance(step.get(key), int) and not isinstance(step[key], bool) and step[key] >= 1
+
+    for key in {"drag": ("from", "to"), "click": ("at",), "wheel": ("at",), "menu": ()}[op]:
+        if not is_point(step.get(key)):
+            return f"'{key}' must be [x, y] in volume pixels"
+    for key in {"drag": ("frames", "hold"), "click": ("hold",), "wheel": ("frames", "hold"), "menu": ("hold",)}[op]:
+        if not positive(key):
+            return f"'{key}' must be a positive whole number"
+    if op in ("drag", "click") and step.get("button") not in (None, "left", "right", "middle"):
+        return "'button' must be left, right or middle"
+    mods = step.get("modifiers")
+    if op != "menu" and mods is not None and (
+            not isinstance(mods, list) or any(m not in ("shift", "ctrl", "control", "alt") for m in mods)):
+        return "'modifiers' must be a list of shift, ctrl, alt"
+    if op == "click" and step.get("double") is not None and not isinstance(step["double"], bool):
+        return "'double' must be true or false"
+    if op == "wheel" and (not isinstance(step.get("delta"), int) or isinstance(step["delta"], bool) or step["delta"] == 0):
+        return "'delta' must be a whole number of wheel notches, not 0"
+    if op == "menu":
+        if not isinstance(step.get("choose"), str) or not step["choose"].strip():
+            return "'choose' must be the item's caption ('Change Shape > Circle' for a submenu item)"
+        if step.get("keep") is not None and not isinstance(step["keep"], bool):
+            return "'keep' must be true or false"
+        if step.get("keep") and not positive("keep_hold"):
+            return "'keep' needs 'keep_hold' (frames)"
     return ""
 
 
