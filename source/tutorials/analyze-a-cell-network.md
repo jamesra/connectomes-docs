@@ -229,7 +229,8 @@ PartnerCellID PartnerCellLabel
 There are more ribbon synapse links (219) than ribbon synapses on cell 180 (170 in the summary) because one ribbon
 can feed two partners, a dyad, and then counts once for each. Links from cell 180 to itself are left out.
 
-Cell 6169 is the AII amacrine cell you met in Viking, with 13 gap junctions to cell 180. Two other AII cells follow.
+Cell 6169 is the AII amacrine cell you met in Viking, with 13 gap junctions to cell 180. Another AII cell, 3679,
+has 4, and a third outside the top ten has 2 (step 6 adds them up).
 That matches what Sigulinsky et al. found across the CBb6 class in RC1: CBb6 cells couple with AII amacrine cells
 by gap junctions, also contact them with chemical synapses, and rarely couple with other bipolar cells
 ([Sigulinsky et al. 2020](https://doi.org/10.1523/JNEUROSCI.1810-19.2020)).
@@ -335,6 +336,8 @@ with pandas, counted its synapses per partner from the OData links, and drew its
 
 ## Where next
 
+- [Statistics across cells and tracing bias](../explanation/statistics-across-cells-and-tracing-bias.md): what
+  changes when you go from one cell to a whole class.
 - [Export annotations](../how-to/export-annotations.md): the other export formats ({term}`TLP`, DOT) and the OData tables.
 - [Structure types and links](../reference/structure-types-and-links.md): how synapses and links are stored.
 - [Glossary](../reference/glossary.md): the terms used on this page.

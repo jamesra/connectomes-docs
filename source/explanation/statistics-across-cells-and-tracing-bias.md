@@ -58,7 +58,8 @@ only makes a biased number look more precise.
 ## Worked example: rod bipolar ribbon density in RC1
 
 [Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md) counts the ribbon
-synapses on every RC1 cell labelled `RodBC`, on the cable of its axon terminal (IPL depth 0.6 to 1.2). Cells with
+synapses on every RC1 cell labelled `RodBC` (rod bipolar cell), on the cable of its axon terminal
+({term}`IPL depth` 0.6 to 1.2). Cells with
 similar terminal cable, about 50 to 150 µm, fall into two groups: one with about 15 to 40 ribbons, and one with fewer
 than 10, many with none. A rod bipolar terminal of that size makes many ribbon synapses, so the lower group is a
 group whose ribbons were not annotated, not a group of cells without ribbons.
@@ -102,6 +103,9 @@ Decide which cells go in before you compute the measure, from evidence about the
    type, a review tag) and by eye on a sample.
 3. **Class.** The label is a narrow class, not a broad one or a guess with `?`, and the cell looks like its class
    in Viking.
+
+[Check that a class is complete before population statistics](../how-to/check-that-a-class-is-complete-before-population-statistics.md)
+runs the extent and label checks for one class and writes one row per cell.
 
 Then report the rule, how many cells it kept and dropped and for what reason, the per-cell values (as a table or
 a plot with one point per cell), and the date of the query

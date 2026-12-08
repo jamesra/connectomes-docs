@@ -23,29 +23,32 @@ flowchart TB
 
 ## Why the steps exist
 
-**Sections and tiles.** A synapse or gap junction is tens of nanometres across, so it is only visible at electron
-microscope resolution, about 2 nm per pixel (2.18 nm on RC1). At that resolution one section of a 250 µm wide
-retinal sample needs many overlapping image tiles, and one cell spans many tiles and many sections.
+**Sections and tiles.** A {term}`synapse` or {term}`gap junction` is tens of nanometres across, so it is only visible
+at electron microscope ({term}`TEM`) resolution, about 2 nm per pixel (2.18 nm on RC1). At that resolution one
+{term}`section` of a 250 µm wide retinal sample needs many overlapping image {term}`tile`s, and one cell spans many
+tiles and many sections.
 
-**Molecular markers.** Some sections are imaged with a light microscope after small-molecule probes
-(computational molecular phenotyping, CMP). Cells can then be classified by their molecular signature as well as by
-shape.
+**Molecular markers.** Some sections are labelled with antibodies against small molecules such as GABA and glycine,
+and imaged with a light microscope ({term}`computational molecular phenotyping`, CMP). Cells can then be
+classified by their molecular signature as well as by shape.
 
 **Mosaics (Nornir).** Nornir places each section's tiles so that their overlaps agree, and blends them into one
-mosaic. A misplaced tile breaks a membrane or duplicates a structure, and a tracer could then follow a cell into
-its neighbour.
+{term}`mosaic`. A misplaced tile breaks a membrane or duplicates a structure, and a tracer could then follow a cell
+into its neighbour.
 
 **Section registration (Nornir).** Cutting and imaging stretch and fold each section differently. Nornir registers
-each section to its neighbour (slice-to-slice transforms, `.stos` files), then maps every section into one volume.
+each section to its neighbour ({term}`slice-to-slice transform`s, `.stos` files), then maps every section into one
+{term}`volume`.
 A neurite is followed from section to section, so a registration error here becomes a wrong connection in the
 circuit. That is why registration accuracy comes before speed.
 
 **Tracing (Viking).** Annotators open the volume in Viking and mark each cell's outline section by section, plus the
 synapses and gap junctions between cells. Several annotators work on the same volume at once through shared
-annotation servers. SAM2 segmentation proposes outlines to speed this up; a person accepts or corrects each one.
+annotation servers. {term}`SAM2` segmentation proposes outlines to speed this up; a person accepts or corrects each
+one.
 
-**Export.** Annotations leave Viking in common formats (OData queries, files) for morphology, network and modelling
-analyses.
+**Export.** Annotations leave Viking in common formats ({term}`OData` queries, files) for morphology, network and
+modelling analyses.
 
 ## Scale
 
@@ -53,6 +56,9 @@ RC1, the first retinal connectome, is a cylinder of rabbit retina about 250 µm 
 total 16.5 TB at about 2 nm per pixel. See [Example volumes](../reference/example-volumes.md) for the publications.
 
 ## Where to go next
+
+If you came from [Start here: scientist](../start/scientist.md), go on to
+[Your first Viking session: cell 180 in RC1](../tutorials/first-viking-session.md).
 
 | Step | Documentation |
 |---|---|

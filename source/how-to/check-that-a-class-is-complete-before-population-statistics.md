@@ -54,7 +54,8 @@ biology you are measuring.
 
 ## The checklist
 
-Work down the list. Each line of the printout is one check; the last column says where the check is explained.
+Work down the list. Each numbered line of the printout is the check with the same number below; the last column
+links the page that explains it.
 
 | # | Check | Columns in the CSV | Fails when | Read more |
 |---|---|---|---|---|
@@ -102,8 +103,8 @@ What the RC1 AII amacrine cells showed (2026-12-06):
 3. **Mosaic gaps:** 8 % of the volume, mostly at the margins. The class was searched everywhere.
 4. **Inner stop:** 24 cells stop at section 305. Their tracing reaches IPL depth 0.84 to 1.12 under the soma, so the
    AII arbor, which lies in the IPL, is there; for an AII cell the stop removes nothing.
-5. **Top and bottom:** 12 somata are cut by section 1, most of them in the left half of the volume, where the INL side of the IPL
-   comes close to the top. 14 cells reach section 1.
+5. **Top and bottom:** 12 somata are cut by section 1, most of them in the left half of the volume, where the {term}`INL` side of the
+   {term}`IPL` comes close to the top. 14 cells reach section 1.
 6. **Lateral edge:** one soma lies outside the hull of the Off Edge marks; 12 cells come within 5 µm of the edge.
 
 So for AII amacrine cells the mosaic measures can use all 39 somata, a soma size can use 26, and a per-cell count of

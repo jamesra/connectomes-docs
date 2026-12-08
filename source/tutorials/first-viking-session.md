@@ -228,6 +228,8 @@ cell body to a chemical synapse and an electrical synapse, each linked to a part
 
 ## Where next
 
+- [Analyse cell 180's connections in Python](analyze-a-cell-network.md): every synapse and partner of cell 180 at
+  once, without Viking.
 - [Find a cell by its number](../how-to/find-a-cell.md): Goto Location (F12) and a cell's details without moving.
 - [Structure types and links](../reference/structure-types-and-links.md): what parent, child and link mean, and how
   links are made.
