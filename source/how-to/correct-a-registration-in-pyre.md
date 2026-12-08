@@ -15,6 +15,8 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/volumemanager/stosgroupnode.py"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh"
+  - "nornir:nornir-pyre/pyre/stos_manual_paths.py (find_volume_root: nearest VolumeData.xml; Automatic rows)"
+  - "Local walk 2026-12-08: nornir-pyre 9c68e06 (the 1.7.43 pin) from source on Windows, real key presses, on a volume built with ghcr.io/jamesra/nornir:prod-1.7.43 from a fresh copy of RC2_4Square sections 691, 693-696; Grid32 listed a _Blob_ row per pair, the save into Grid32\\Manual asked Save STOS to another volume?, and the refine re-run logged Copy manual override stos file to output"
 ---
 
 # Correct a registration in Pyre
@@ -41,10 +43,12 @@ section to section, so a wrong pair becomes a wrong connection. Background:
 
 ## 1. Open the pair from its group folder
 
-1. In Pyre, choose **File → Open STOS Folder Browser…** and open the volume's `Grid32` folder, for example
-   `Y:\Volumes\MyVolume\TEM\Grid32`.
+1. In Pyre, choose **File → Open STOS Folder Browser…**. In the **Stos Directory** window, click **Open Folder…**
+   and choose the volume's `Grid32` folder, for example `Y:\Volumes\MyVolume\TEM\Grid32`.
 2. Find the pair's row (`565-566_ctrl-TEM_Leveled_map-TEM_Leveled.stos`). The Quality column scores how well each
-   pair matches (ZNCC); low scores are tinted magenta and are the first to check.
+   pair matches (ZNCC); low scores are tinted magenta and are the first to check. Each pair also has a row ending
+   `_Blob_map-TEM_Blob.stos`, with no score: the refine's starting pose from the group's `Automatic` folder. Open
+   the `Leveled` row.
 3. Double-click the row. Pyre opens the Source (mapped section), Target (control section) and Composite (both)
    windows.
 
@@ -148,6 +152,10 @@ Every binding: **Help → Mouse and Keyboard Controls** (F1) in Pyre.
    folder (`Grid32\Manual`) with the pair's file name.
 2. Keep that folder and name. Nornir uses a file in `Manual` only when its name is the same as the pair's file in the
    group folder.
+3. Pyre then asks `Save STOS to another volume?`, even for a pair opened from this volume. Read the paths it lists:
+   when **Saving to volume** is this volume's group folder (`...\TEM\Grid32`) and every image is in this volume's
+   section folders (`...\TEM\0565\...`), click **Save anyway**. When an image is in another volume, click
+   **Cancel**.
 
 A file in `Grid32\Manual` replaces that pair's `Grid32` result; the second refine then refines it at downsample 16.
 
@@ -179,7 +187,8 @@ This needs Pyre 1.8.16 or later. More: [Answer volume review questions](answer-r
 | The fix is ignored; no `Copy manual override stos file to output` line in the log | The file is not in the group's `Manual` folder, or its name differs from the pair's file. | Save it again as step 5. |
 | `Manual override <path> is ignored: StosGroup <group> uses Manual/<file name> for section pair <pair>` | The file in `Manual` is for the right pair but has another name (for example a filter or channel name from before a rename), so Nornir does not use it. The warning appears once per file per run. | Rename the file to the name in the message, or save the fix again as step 5. |
 | An older hand fix wins over a new one | A file in `Grid32\Manual` always wins. | Replace that file with the new fix. |
-| `Save STOS to another volume?` | The pair's images belong to a different volume than the folder you are saving to. | Cancel, and open the pair from this volume's group folder. |
+| `Save STOS to another volume?` | Pyre asks on every save into a volume's group folder; it is a real problem only when an image path it lists is in another volume. | Images all in this volume: **Save anyway** (step 5). An image in another volume: **Cancel**, and open the pair from this volume's group folder. |
+| `STOS not found`: `No auto STOS file exists for <mapped>-<control>_ctrl-TEM_Blob_map-TEM_Blob.stos.` | You opened or stepped onto a `_Blob_` row: the refine's starting pose in `Automatic`, which opens only with **File Source** set to **Input**. | **OK**, then open the pair's `Leveled` row. |
 | `The STOS file does not exist or cannot be reached:` | A `pyre://open` link or a double-clicked file names a path this PC cannot reach. | Map the drive or use the network path. |
 | `Download failed (HTTP 404):` | A review link's file is no longer on the review site. | Reload the review page and open it again. |
 | `The review site refused the .stos (HTTP ...)` | The review question was answered or closed. | Reload the review page. |
