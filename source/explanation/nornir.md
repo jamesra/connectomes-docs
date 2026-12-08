@@ -39,12 +39,18 @@ Everything is written into the volume folder and listed in {term}`VolumeData.xml
 {term}`block`, section, {term}`channel`, {term}`filter`):
 
 - **Tiles** in filters: `Quantized` ({term}`crushed` imports) or `Raw8` (legacy imports). `Leveled` (contrast set)
-  holds the assembled images of a crushed section, and the tiles too for a legacy one.
+  holds the assembled images of a crushed section, and the tiles too for a legacy one. Its display range is set once
+  per section, so a structure has the same gray in every tile, and registration reads these images.
 - **Mosaic transforms** (`.mosaic`), one per stage of placement: `Stage` (where the microscope put each tile),
   `Prune` (featureless tiles removed), then the translated and grid-refined layouts.
+  A tile placed wrongly breaks a membrane or shows it twice. `Prune` keeps tiles of bare resin or folds from pulling
+  their neighbours out of place; a cutoff set too high drops real tissue and leaves a hole in a traced process
+  ([why](nornir-tem-pipeline.md#prune)).
 - **Assembled images** of each section at several {term}`downsample` levels, with masks of where tissue is.
 - **{term}`Slice-to-slice transforms <slice-to-slice transform>`** (`.stos` files), one per pair of neighbouring
-  sections, in {term}`StosGroup` folders such as `StosBrute64`, `Grid32` and `Grid16`.
+  sections, in {term}`StosGroup` folders such as `StosBrute64`, `Grid32` and `Grid16`. A neurite is followed from
+  section to section, so a misregistered section breaks a process there, and the offset a `.stos` leaves decides
+  whether a tracer stays on the same cell.
 - **{term}`Slice-to-volume transforms <slice-to-volume transform>`** that map every section into the volume.
 - **{term}`VikingXML` files** (`Mosaic.VikingXML`, `SliceToVolume.VikingXML`) that Viking opens.
 - **Reports**: a {term}`mosaic report` web page per build, overlay pictures of each section pair, and per mosaic a Translate
