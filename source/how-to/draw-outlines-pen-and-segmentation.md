@@ -50,12 +50,12 @@ While Pen Mode is on, a left-drag with the mouse draws a pen stroke, and the con
 
 ## Draw a new outline with the pen
 
-1. Press **F6** and check that the {term}`structure type` you want is among your favorites. The pen offers only
-   favorite types.
+1. Press **F6** and check that the {term}`structure type` you want is among your favourites. The pen offers only
+   favourite types.
 2. Turn Pen Mode on.
 3. Draw a closed loop around the cell, on empty image: end the stroke across its own start so that it crosses
    itself.
-4. Release. Choice buttons appear in a column on the right, one per favorite type, plus **Linked location** when
+4. Release. Choice buttons appear in a column on the right, one per favourite type, plus **Linked location** when
    the stroke crosses the arrow of a location on the adjacent section (a circle's or an outline's). See "Continue onto the next section" in
    [Trace a cell and its connections](trace-a-cell-and-its-connections.md).
 5. Click the button of the type. To leave without saving, press **Esc** or click the red **X**.
@@ -75,7 +75,7 @@ A loop around a neurite, then the type (10 s, captioned, no sound):
 
 Text version: a round neurite in RC1 section 181 that has no annotation. A thin orange pen stroke is drawn as a loop
 along its membrane and ends past its start. When the pen lifts, round buttons appear on the right in two columns: the
-favorite structure types (Cell, Gap Junction, Conventional, Postsynapse, Ribbon Synapse, Adherens), **New structure**,
+favourite structure types (Cell, Gap Junction, Conventional, Postsynapse, Ribbon Synapse, Adherens), **New structure**,
 **Replace boundary** (the loop touches the outline of the Müller cell below) and **Cancel**. The **Cell** button lights
 up and the new outline is previewed, filled. The recording saves nothing.
 
@@ -140,7 +140,7 @@ Proposals for the circles in view (8 s, captioned, no sound):
 
 Text version: RC1 section 181 with its annotations shown. Several cells are marked only by circles (C 40602, C 6169, C
 10720, C 10625). Then a thin outline appears around each of these circles, along the cell's membrane and in the cell's
-colour, with a gray eye, a green check and a red X inside it. The recording saves nothing.
+colour, with a grey eye, a green check and a red X inside it. The recording saves nothing.
 
 ### A proposal you guide with a paintbrush
 
@@ -181,7 +181,7 @@ For an automatic proposal:
 1. To accept, click the green circle with the check inside the proposal. After a short pause it shows **?**; click
    the **?** within 2 seconds.
 2. To reject, do the same on the red square with the **X**. The proposal stays hidden until the circle changes.
-3. To hide it for a while (to reach what is under it), click the gray eye once, or press **Del** over it. **Insert**
+3. To hide it for a while (to reach what is under it), click the grey eye once, or press **Del** over it. **Insert**
    brings it back.
 4. Instead of the buttons: right double-click the circle and choose **Accept segmentation** (the first item), or
    double-click the proposal's outline. Right double-click the outline for **Accept polygonalization**,
@@ -205,7 +205,7 @@ A proposal, then the outline it saves when accepted (8 s, captioned, no sound; t
 ```
 
 Text version: RC1 section 181, close in on cell C 172, marked by a circle. Proposed outlines appear around C 172 and its
-neighbors' circles, each with a check, an X and an eye. Then the proposal of C 172 is replaced by the filled outline
+neighbours' circles, each with a check, an X and an eye. Then the proposal of C 172 is replaced by the filled outline
 that accepting it saves; the other proposals stay. The recording saves nothing.
 
 An accepted outline merges with any polygon of the same structure that it overlaps on that section. A polygon drawn by

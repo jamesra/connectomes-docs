@@ -11,15 +11,15 @@ For people who trace cells, synapses and gap junctions in Viking.
 1. [Install Viking](../how-to/install-viking.md): download and install the Viking client.
 2. [Your first Viking session](../tutorials/first-viking-session.md): open RC1 without an account and follow one
    cell to its synapses.
-3. [From tissue to circuit](../explanation/tissue-to-circuit.md): what you are tracing and why.
-4. [Recognise structures in the tissue](../explanation/recognise-structures.md): what each structure type looks like
+3. [Connect to a volume](../how-to/connect-to-a-volume.md): sign in with your account and open a volume.
+4. [From tissue to circuit](../explanation/tissue-to-circuit.md): what you are tracing and why.
+5. [Recognise structures in the tissue](../explanation/recognise-structures.md): what each structure type looks like
    and what you mark.
-5. [Connect to a volume](../how-to/connect-to-a-volume.md): sign in with your account and open a volume.
 6. [Read a volume's structure types before you start](../how-to/read-a-volumes-structure-types-before-you-start.md):
    each type's meaning, parent, link rules and key on your volume.
-7. [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation.
-8. [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): follow a cell through the
+7. [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md): follow a cell through the
    sections, mark its synapses and gap junctions, link them, and fix mistakes.
+8. [Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md): Pen Mode and segmentation, instead of circles.
 
 ## Trace harder cases
 

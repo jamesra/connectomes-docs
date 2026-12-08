@@ -30,7 +30,11 @@ Install the Viking client on a Windows PC, so you can view and trace a volume.
 2. Run it. It installs for your Windows account only, so you need no administrator rights, and it adds **Viking** to
    the Start menu.
 3. Viking starts and shows the **Viking Login** window. Continue with
-   [Connect to a volume and log in](connect-to-a-volume.md).
+   [Connect to a volume and log in](connect-to-a-volume.md), or, without an account, with
+   [Your first Viking session](../tutorials/first-viking-session.md).
+
+The first time each version starts, a **What's new in Viking** window lists that version's changes over the main
+window. Close it to go on; **Help → Change Log** shows it again.
 
 Viking checks for a new version each time it starts. When there is one, an **Update Available** dialog asks whether
 to install it now; **Yes** downloads it, closes Viking and restarts it on the new version.

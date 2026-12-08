@@ -48,7 +48,8 @@ You need an account to annotate. Ask in the lab's Slack for one, or for a passwo
    "(default)") and click **Continue**.
 5. On **Select Segmentation Service**, pick a service and click **Select**, or click **None** to work without
    segmentation. You can change it later with **Annotation → Select Segmentation Service…**.
-6. A small window shows the download of the volume's section transforms, then the main window opens.
+6. A small window shows the download of the volume's section transforms, then the main window opens. On the first
+   start of a new Viking version a **What's new in Viking** window opens over it; close it.
 
 ### What you'll see
 
@@ -79,7 +80,7 @@ Press + and - (or the mouse's back and forward buttons) to move between sections
 ```
 
 Text version: Viking steps up through seven serial sections of RC1, one per second, at the same place. The section
-number on the left counts up. Cell 180 is outlined on some sections; on the others a ring marks where it continues,
+number on the left counts up. Cell 180 is drawn on some sections; on the others a smaller circle marks where it continues,
 and the neighbouring cells change shape from section to section.
 
 ## Open a volume from its address (custom endpoint)

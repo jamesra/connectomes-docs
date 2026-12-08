@@ -7,7 +7,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Pen/ActionSelectionCanvasControl.cs (LabelFor)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/Pen/PenInteractionLogExtensions.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/Pen/AnnotationOverlayPenFreeDrawCommandV2.cs (PossibleActions)
-  - Viking-Net4.8:VikingChangelog.md (1.2.157, not yet released)
+  - Viking-Net4.8:VikingChangelog.md (1.2.157)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Actions/CreateStructureAction.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/PlaceOpenCurveCommand.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/ResizeCircleCommand.cs

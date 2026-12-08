@@ -30,7 +30,7 @@ You can do this before your account has annotation rights: reading changes nothi
 2. Open the **Structure Types** tab in the panel on the left. Each type sits under its parent type: a type under
    **Cell** is a child of a cell, and a type at the top level (no parent type) is saved without a parent, like a
    cell or a [boundary marker](../explanation/boundary-markers.md).
-3. Press **F7** (Structure Type Management). Click a type in the tree on the left. The **General** tab shows:
+3. Press **F7**: the **Structure Type Manager** window opens. Click a type in the tree on the left. The **General** tab shows:
 
    | Field | What it tells you |
    | --- | --- |
