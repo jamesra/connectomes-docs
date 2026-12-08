@@ -116,8 +116,9 @@ On a volume of two sections the two maps hold the same pair, so a wrong pairing 
 volume `-StosGroup SliceToVolume1 -StosMap FinalStosMap` wrote a valid file with exit code 0. Test a publishing
 command on a volume of at least three sections on each side of the center.
 
-A map name the volume does not have is a different failure: no group is written and there is no message
-([Re-publish one StosGroup](../how-to/re-publish-one-stosgroup-after-hand-edits.md), troubleshooting).
+A map or group name the volume does not have is a different failure: `CreateVikingXML` stops before writing
+anything, with `CreateVikingXML: StosMap '<map>' is not in the volume; existing StosMaps: ...` (or the same for a
+StosGroup) ([Re-publish one StosGroup](../how-to/re-publish-one-stosgroup-after-hand-edits.md), troubleshooting).
 
 ## When the two maps drift apart
 

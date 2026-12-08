@@ -34,8 +34,8 @@ on the images.
 ```{mermaid}
 flowchart TB
     accTitle: Three levels of the TEM build
-    accDescr: Each section is imported, pruned, made into a mosaic and assembled. Then each pair of sections gets a blob filter, brute force and grid refine. Last, the whole volume gets slice-to-volume.
-    T["Each section:<br/>import, prune,<br/>mosaic, assemble"] --> S["Each pair of sections:<br/>blob filter, brute force,<br/>grid refine"]
+    accDescr: Each section is imported, pruned, made into a mosaic, assembled and blob filtered. Then each pair of sections gets brute force and grid refine. Last, the whole volume gets slice-to-volume.
+    T["Each section:<br/>import, prune, mosaic,<br/>assemble, blob filter"] --> S["Each pair of sections:<br/>brute force,<br/>grid refine"]
     S --> V["Whole volume:<br/>slice-to-volume"]
 ```
 
@@ -73,7 +73,9 @@ test data.
 in an `.idoc` file. `ImportIDoc` (the `TEMImport` script) copies the tiles into the volume and starts a
 {term}`mosaic` that places every tile at its recorded stage position. Tiles deeper than 8 bits are stored as
 "crushed" 8-bit codes, in steps of the detector's own noise, so that little real signal is lost; legacy imports
-stretch the contrast to 8 bits instead.
+stretch the contrast to 8 bits instead. Before a tile is crushed, the import divides it by its brightness gain: one
+number per tile, solved from how much brighter or darker it is than its neighbours where they overlap at their stage
+positions. This evens out beam drift between tiles, so the same structure has the same gray across a seam.
 
 The stage positions are not exact, so the tiles do not yet line up where they overlap.
 
@@ -179,8 +181,10 @@ The assembled mosaic (left) and its {term}`blob filter` (right). Nornir test dat
 ## Slice-to-slice: brute force
 
 Each section lies on the grid at its own angle, so neighbouring sections can be rotated by any amount against each
-other. `AlignSections` tries a range of rotations of each section against its neighbour, on the blob images, and keeps
-the rotation and shift that match best. `SelectBestRegistrationChain` then picks which neighbour each section is
+other. `AlignSections` estimates the rotation of each section against its neighbour from the blob images (a
+log-polar transform turns rotation and scale into shifts that one correlation finds), scores angles one at a time
+around that estimate when it is unsure, also tries the section flipped, and keeps the rotation and shift that match
+best ([Alignment theory](alignment-theory.md) has the details). `SelectBestRegistrationChain` then picks which neighbour each section is
 registered to. The result is a {term}`slice-to-slice transform` (`.stos` file) per pair.
 
 This is the stage most likely to go wrong, for example on a torn or folded section. A wrong pair is fixed by hand in

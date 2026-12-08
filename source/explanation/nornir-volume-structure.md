@@ -98,7 +98,7 @@ Volume (the volume folder)
 `Registered_TEM` is a second channel that `TEMAlign` writes: each section's `Leveled` images assembled through its
 `ChannelToVolume` transform at downsample 32, so all sections line up. `ExportImages` copies them to the volume's
 `Registered` folder, a quick aligned stack to look through outside Viking. Viking does not need it: it draws the
-original tiles through the transforms.
+imported tiles through the transforms.
 
 ## How a viewer uses the pyramid levels
 
@@ -121,7 +121,8 @@ view drawn from only those tiles. The counts above each row are read from the bu
 
 ## Why the layout is this way
 
-- **The captured tiles are never changed.** Contrast, blob and mask images are new filters beside them, and every
+- **The imported tiles are never changed.** The import stores each captured tile once, in 8 bits; contrast, blob
+  and mask images are new filters beside them, and every
   placement is a {term}`transform` file. A bad placement is fixed by rebuilding a transform, not by re-imaging.
 - **Each step records its inputs.** Every folder down to the filter (and the tile pyramid and image set) has its own
   {term}`VolumeData.xml`, which lists what the folder holds and the checksum of the transform or settings each

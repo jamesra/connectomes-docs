@@ -66,8 +66,9 @@ For each section's transform:
 
 `TEMAlign` runs it with `-min_blend 0.005 -max_blend 0.05 -travel_limit 512 -reblend_iterations 8
 -reblend_tolerance 0.5`. So each point moves at most 5% of its remaining distance per pass, and points that already lie
-near the rigid fit barely move. `-reblend_tolerance` is in the group's own pixels, so at downsample 16 these settings
-usually stop after one pass. Measured effects of each option: [What LinearizeVolume's settings do](linearizevolume-settings.md).
+near the rigid fit barely move. `TEMAlign` runs it on the full-resolution group (`SliceToVolume1`).
+`-reblend_tolerance` is in the group's own pixels, so on a downsample 16 group the same settings usually stop after
+one pass. Measured effects of each option: [What LinearizeVolume's settings do](linearizevolume-settings.md).
 
 On the tutorial volume (two sections), the two groups place the points of section 696 a median 18 and at most 42
 full-resolution pixels apart (at most about 90 nm at 2.176 nm per pixel), and some points not at all: a local
