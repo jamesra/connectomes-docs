@@ -9,6 +9,7 @@ sources:
   - "Viking:Servers/AnnotationDatabase/dbo/Stored Procedures/MergeStructures.sql (BEGIN/END MERGE FROM markers)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (the Done tag on F8)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures of type Cell with Label, Notes, Tags; Locations grouped by cell; Structures grouped by Verified and Confidence; 2026-12-06)"
+  - "Papers:23042441 (Lauritzen et al. 2013, CBa/CBb naming by sublamina), 25237297 (Marc et al. 2014, AII glycinergic, rod bipolar ribbons onto AII)"
 ---
 
 # Which labels to trust
@@ -64,14 +65,18 @@ The squares between two narrow classes are the same whether the broad labels hav
 Which labels are broad depends on the volume and the question. In RC1, `AC`, `GC`, `CB` and `BC` name only a cell
 family, `yAC` (GABAergic) and `GAC` (glycinergic) only a transmitter
 ([Export molecular (CMP) channel intensities per cell](../how-to/export-cmp-channel-intensities-per-cell.md)).
-`CBa` and `CBb` name only OFF or ON, so they are broad for a question about cone bipolar types.
+`CBa` and `CBb` name only OFF or ON (the lab's naming: an OFF cone bipolar cell arborizing mainly in sublamina 1 is
+`CBa1`, an ON one in sublamina 5 `CBb5`; Lauritzen et al. 2013,
+[PMID 23042441](https://pubmed.ncbi.nlm.nih.gov/23042441/)), so they are broad for a question about cone bipolar
+types.
 [Check generic labels in a connectivity matrix](../how-to/check-generic-labels-in-a-connectivity-matrix.md) measures
 how much each number moves.
 
 A pathway share (of a rod bipolar cell's outputs, the share onto AII cells) has the same blind spot. A partner with
 another class's label is known not to be the pathway's class and is left out of the share, but a broad label is a
 class label too: a cell labelled only `BC` could be a rod bipolar cell, and one labelled `AC` or `GAC` could be an
-AII cell, which is glycinergic. Counting such cells as another class makes the share look more complete than it may
+AII cell, which is glycinergic and receives rod bipolar cell ribbons (Marc et al. 2014,
+[PMID 25237297](https://pubmed.ncbi.nlm.nih.gov/25237297/)). Counting such cells as another class makes the share look more complete than it may
 be. `yAC` cannot hide an AII cell: in RC1 it marks GABAergic amacrine cells, which rank high on GABA and low on
 glycine. [Check how generic labels move a pathway share](../how-to/check-how-generic-labels-move-a-pathway-share.md)
 measures it.

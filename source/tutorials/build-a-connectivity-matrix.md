@@ -8,6 +8,8 @@ sources:
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/StructureLink.sql"
   - "Viking:Servers/ConnectomeODataV4/Controllers/StructureLinksController.cs"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (all Structures ID/ParentID/TypeID/Label, all StructureLinks, StructureTypes; link type pairs counted 2026-12-06)"
+  - "Papers:25237297 (Marc et al. 2014, AII cells: rod bipolar input, synapses onto OFF cone bipolar cells, gap junctions with ON but never OFF cone bipolar cells), 32332119 (Sigulinsky et al. 2020, CBb3 never couples with AII cells, half of CBb4 cells do not)"
+  - "RC1 OData:GAC Aii row of the gap junction matrix (no CBb3, CBb4 7; 2026-12-08)"
 ---
 
 # Build a class-by-class connectivity matrix for RC1
@@ -97,7 +99,7 @@ RC1's synapse matrix with the linked share of each class's outputs (right) and i
 Start with a pathway you know. {term}`Rod bipolar cells <rod bipolar cell>` (`RodBC`) drive
 {term}`AII amacrine cells <AII amacrine cell>` (`GAC Aii`) through ribbon synapses, and AII cells in turn make
 {term}`conventional synapses <conventional synapse>` onto {term}`OFF cone bipolar cells <OFF cone bipolar cell>`
-(`CBa` and its subclasses).
+(`CBa` and its subclasses) (Marc et al. 2014, [PMID 25237297](https://pubmed.ncbi.nlm.nih.gov/25237297/)).
 Find the `RodBC` row and the `GAC Aii` column, then the `GAC Aii` row. Then look at the last two columns:
 `(no label)` and `(other labels)` hold many links for most classes. Each of those is a traced partner whose class
 nobody has decided; the narrow-class columns are a lower bound.
@@ -144,8 +146,11 @@ and a junction within a class twice on the diagonal. Print the AII row:
 print(gap.loc["GAC Aii"][gap.loc["GAC Aii"] > 0])
 ```
 
-AII cells are coupled to each other and to {term}`ON cone bipolar cells <ON cone bipolar cell>` (the `CBb` classes); the OFF classes (`CBa`) should
-not appear in this row.
+AII cells are coupled to each other and to most {term}`ON cone bipolar <ON cone bipolar cell>` classes (`CBb…`),
+never to the OFF classes (`CBa`) (Marc et al. 2014, [PMID 25237297](https://pubmed.ncbi.nlm.nih.gov/25237297/)), so
+`CBa` should not appear in this row. Not every ON class couples with AII cells: `CBb3` cells never do, and only some
+`CBb4` cells do (Sigulinsky et al. 2020, [PMID 32332119](https://pubmed.ncbi.nlm.nih.gov/32332119/)), so expect
+`CBb3` to be missing from the row and `CBb4` to be small.
 
 ## What the script does
 

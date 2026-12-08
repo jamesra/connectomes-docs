@@ -1,5 +1,7 @@
 ---
 page-kind: explanation
+sources:
+  - "Papers:21311605 (Anderson et al. 2011, Mol Vis: RC1 is a 0.25 mm column, 16.5 TB, 2.18 nm per pixel; 'our first retinal connectome')"
 ---
 
 # From tissue to circuit
@@ -52,8 +54,9 @@ modelling analyses.
 
 ## Scale
 
-RC1, the first retinal connectome, is a cylinder of rabbit retina about 250 µm across and 33 µm deep. Its images
-total 16.5 TB at about 2 nm per pixel. See [Example volumes](../reference/example-volumes.md) for the publications.
+RC1, the lab's first retinal connectome, is a cylinder of rabbit retina about 250 µm across and 33 µm deep. Its images
+total 16.5 TB at about 2 nm per pixel (Anderson et al. 2011,
+[PMID 21311605](https://pubmed.ncbi.nlm.nih.gov/21311605/)). See [Example volumes](../reference/example-volumes.md) for the publications.
 
 ## Where to go next
 

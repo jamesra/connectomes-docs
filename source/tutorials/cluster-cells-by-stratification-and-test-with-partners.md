@@ -7,6 +7,7 @@ sources:
   - connectomes-docs:media/scripts/ipl_depth.py, synapse_density.py, cell_skeleton.py (used by stratification.py)
   - connectomes-docs:source/explanation/clustering-cells-into-types-and-circularity.md
   - "scikit-learn 1.9 (KMeans: n_init, random_state, predict)"
+  - "Papers:32332119 (Sigulinsky et al. 2020: CBb3/3n/4/4w co-stratify in stratum 3 to upper 4, CBb5 in 4, CBb6 in 4-5; CBb3 never couples with AII cells, 3 of 6 CBb4 cells do not)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); IPL boundary markers; every cell labelled CBb3, CBb4, CBb5 and CBb6: Locations, LocationLinks, child Structures, NetworkLinks(IDs=[...],Hops=0); label counts of CB and CBb; 2026-12-06; tutorial rerun 2026-12-08)"
 ---
 
@@ -205,6 +206,11 @@ why that comparison is not a test.
    CBb6 cells. This is **not** a test of the clusters, or of the labels: annotators may have told these classes
    apart partly by where they stratify, so agreement can be the same evidence seen twice. It says only that the
    clusters and the labels are consistent.
+
+   Both results agree with the published classes: CBb3 and CBb4 cells co-stratify high in the ON layer and CBb5 and
+   CBb6 cells deeper, and CBb3 cells never couple with AII cells while only some CBb4 cells do (Sigulinsky et al. 2020,
+   [PMID 32332119](https://pubmed.ncbi.nlm.nih.gov/32332119/)). That paper used the same volume and largely the same
+   labels, so the agreement is expected, not independent evidence.
 
 ## Write it up as a hypothesis
 

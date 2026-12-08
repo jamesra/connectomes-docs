@@ -20,6 +20,7 @@ sources:
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ Structures(180, 847, 11942), StructureLinks, Locations"
   - "connectomes-docs:media/scripts/viking_clips/clips/*.yaml"
+  - "Papers:27447117 (Lauritzen et al. 2019, CBb6 cells drive AI amacrine cells)"
 ---
 
 # Your first Viking session: cell 180 in RC1
@@ -169,7 +170,8 @@ You should see, at the edge of cell 180:
 - a small green label **R 847**: the ribbon synapse, the release site of cell 180. A {term}`ribbon synapse` holds
   vesicles of transmitter (glutamate) on a dark ribbon;
 - two brown curved lines labelled **PSD**: the postsynaptic densities on the two cells that receive this synapse,
-  cell 94622 and cell 5303 (class "yAC Ai", an amacrine cell);
+  cell 94622 and cell 5303 (class "yAC Ai", an amacrine cell of the rod pathway that CBb6 cells also drive;
+  [Lauritzen et al. 2019](https://pubmed.ncbi.nlm.nih.gov/27447117/));
 - faint white lines from R 847 to each PSD: the {term}`structure link`s. Each link records "cell 180 signals to this
   cell here". One ribbon feeding two partners like this is called a dyad.
 

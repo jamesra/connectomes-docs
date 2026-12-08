@@ -6,6 +6,7 @@ sources:
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures, Locations, StructureLinks, StructureTypes; children of cell 180; 2026-12-06)"
   - "Viking-Net4.8:ab14ad1c (record mode, Release build)"
   - "Papers:32332119.pdf (Sigulinsky et al. 2020, J Neurosci: inhibitory AC input to ON CBC terminals; gap junction and adherens appearance; oblique gap junctions look like adherens)"
+  - "Papers:21045860 (Matthews and Fuchs 2010, Nat Rev Neurosci: ribbon synapses encode graded signals with sustained release)"
 ---
 
 # Recognise structures in the tissue
@@ -46,8 +47,9 @@ across, so annotators check the sections above and below before deciding.
 
 Ribbon synapse 6060 on cell 180, section 250 (location 466091). Look for the dark bar standing on the membrane with
 small round vesicles tethered around it, and two partner processes across the cleft (a dyad). A
-{term}`ribbon synapse` is the output of a bipolar cell or photoreceptor: it releases glutamate continuously, so each
-ribbon marks where cell 180 drives its partners, here ganglion cell 31024 and cell 90753.
+{term}`ribbon synapse` is the output of a bipolar cell or photoreceptor: it releases glutamate in graded amounts,
+sustained for as long as the cell is depolarized (Matthews and Fuchs 2010,
+[PMID 21045860](https://pubmed.ncbi.nlm.nih.gov/21045860/)), so each ribbon marks where cell 180 drives its partners, here ganglion cell 31024 and cell 90753.
 
 ## Postsynapse
 

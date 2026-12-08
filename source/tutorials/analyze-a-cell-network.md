@@ -7,7 +7,8 @@ sources:
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ Structures(180)/Children, StructureSpatialCaches, StructureTypes"
   - connectomes-docs:media/scripts/cell_network_json.py
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ Structures(180)/Children with links (Gap Junction and Ribbon cluster children; 2026-12-08)"
-  - "Papers:27447117 (Lauritzen et al. 2019, AI γACs), 30487737 (Marc et al. 2018, ON GCs and ON γ+ ACs)"
+  - "Papers:32332119 (Sigulinsky et al. 2020, CBb6 couples with AII cells, rejects in-class coupling, rarely couples with CBb5 or CBb3n)"
+  - "Papers:27447117 (Lauritzen et al. 2019, AI γACs; CBb6 drives AI and AII cells), 30487737 (Marc et al. 2018, ON GCs and ON γ+ ACs)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ Structures(410)/Children, Structures, Locations"
 ---
 
@@ -135,8 +136,8 @@ The classes are the labels annotators gave each cell. In the lab's naming, AC is
 glycine-positive amacrine cell and yAC a GABA-positive one (γAC, typed with a y)
 ([Lauritzen et al. 2013](https://doi.org/10.1002/cne.23244)); GC is a ganglion cell, "GAC Aii" the AII amacrine cell
 and "yAC SAC" a starburst amacrine cell. "yAC Ai" is an AI amacrine cell, a GABAergic amacrine cell that receives
-rod bipolar cell ribbons and synapses back onto them (the cell called A17 in cat; Lauritzen et al. 2019,
-[PMID 27447117](https://pubmed.ncbi.nlm.nih.gov/27447117/)). ON after a class means its processes lie in the
+rod bipolar cell ribbons and synapses back onto them (the cell called A17 in cat); CBb6 cells such as cell 180 drive
+AI cells too (Lauritzen et al. 2019, [PMID 27447117](https://pubmed.ncbi.nlm.nih.gov/27447117/)). ON after a class means its processes lie in the
 inner, ON part of the {term}`IPL` ({term}`IPL depth`), where ON cone bipolar cells drive it: "GC ON" is an ON
 ganglion cell and "yAC ON" an ON GABAergic amacrine cell (Marc et al. 2018,
 [PMID 30487737](https://pubmed.ncbi.nlm.nih.gov/30487737/)). The {term}`label` entry in the glossary says how labels
@@ -252,8 +253,9 @@ can feed two partners, a dyad, and then counts once for each. Links from cell 18
 Cell 6169 is the AII amacrine cell you met in Viking, with 13 gap junctions to cell 180. Another AII cell, 3679,
 has 4, and a third outside the top ten has 2 (step 6 adds them up).
 That matches what Sigulinsky et al. found across the CBb6 class in RC1: CBb6 cells couple with AII amacrine cells
-by gap junctions, also contact them with chemical synapses, and rarely couple with other bipolar cells
-([Sigulinsky et al. 2020](https://doi.org/10.1523/JNEUROSCI.1810-19.2020)).
+by gap junctions, never with each other, and rarely with other bipolar cells
+([Sigulinsky et al. 2020](https://doi.org/10.1523/JNEUROSCI.1810-19.2020)); they also drive AII cells through ribbon
+synapses (Lauritzen et al. 2019, [PMID 27447117](https://pubmed.ncbi.nlm.nih.gov/27447117/)).
 
 `synapses_per_partner` is one pandas cross-tabulation:
 

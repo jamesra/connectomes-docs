@@ -12,6 +12,7 @@ sources:
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (every cell labelled RodBC, CBa2, CBb5, GAC Aii, yAC Ai and cell 5838: Locations, LocationLinks, child Structures, NetworkLinks(IDs=[...],Hops=0), StructureSpatialCaches; label counts; 2026-12-06)"
   - "Papers:9852595 (Vaney, Nelson and Pow 1998, J Neurosci 18: 10594-10602: glycine in ON cone bipolar cells through gap junctions with AII amacrine cells)"
   - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision: CMP in RC1)"
+  - "Papers:25237297 (Marc et al. 2014, AII partners), 32332119 (Sigulinsky et al. 2020, CBb5 coupling with AII and ON cone bipolar cells), 27447117 (Lauritzen et al., AI cells and rod bipolar cells)"
 ---
 
 # Type an unlabelled cell from CMP, stratification and partners together
@@ -42,6 +43,8 @@ separates differently:
 | `GAC Aii` | AII amacrine cells (glycinergic) | High glycine | Across the IPL | Rod bipolar input, gap junctions with cone bipolar cells |
 | `yAC Ai` | AI amacrine cells (GABAergic) | High GABA | Deep | Input from and output to rod bipolar cells |
 
+The partner column follows the RC1 papers: rod bipolar cells to AII cells, and AII cells to OFF cone bipolar cells
+(Marc et al. 2014); `CBb5` coupling (Sigulinsky et al. 2020); AI cells (Lauritzen et al. 2016). See References.
 [Which labels to trust](../explanation/which-labels-to-trust.md) explains RC1's labels.
 
 1. Make a folder and open a terminal in it. Install the packages:
@@ -326,3 +329,8 @@ them.
 - Anderson JR, Jones BW, Watt CB, et al. (2011) Exploring the retinal connectome. *Molecular Vision* 17: 355-379.
 - Lauritzen JS, Sigulinsky CL, Anderson JR, et al. (2016) Rod-cone crossover connectome of mammalian bipolar
   cells. *Journal of Comparative Neurology*. [doi:10.1002/cne.24084](https://doi.org/10.1002/cne.24084).
+- Marc RE, Anderson JR, Jones BW, et al. (2014) The AII amacrine cell connectome: a dense network hub. *Frontiers in
+  Neural Circuits* 8: 104. [PMID 25237297](https://pubmed.ncbi.nlm.nih.gov/25237297/).
+- Sigulinsky CL, Anderson JR, Kerzner E, et al. (2020) Network architecture of gap junctional coupling among parallel
+  processing channels in the mammalian retina. *Journal of Neuroscience* 40(23): 4483-4511.
+  [PMID 32332119](https://pubmed.ncbi.nlm.nih.gov/32332119/).
