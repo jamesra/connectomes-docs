@@ -174,7 +174,7 @@ py-spy record --pid <pid> --subprocesses --rate 20 --duration 30 -o /tmp/nornir-
 
 `/tmp/nornir-test-output` is `D:\nornir-test-output` on Windows (`NORNIR_TESTOUTPUT_HOST`): open the `.svg` in a
 browser. Each bar is a function; its width is the share of samples it was on the stack. For a zoomable view, add
-`--format speedscope` and open the file at <https://www.speedscope.app/> (the file stays in your browser).
+`--format speedscope` and open the file in [the speedscope viewer](https://www.speedscope.app/) (the file stays in your browser).
 
 - `--subprocesses` follows the pool workers, where most stages do their work. Without it you see only the main
   process waiting.

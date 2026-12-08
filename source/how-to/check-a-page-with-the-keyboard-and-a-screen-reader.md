@@ -48,7 +48,7 @@ On Windows, use one of:
 
 - **Narrator** (built in): Windows logo key + Ctrl + Enter starts and stops it. Its key, written *Narrator* below, is
   Caps Lock or Insert. In Edge it starts in scan mode (Caps Lock + Space switches it).
-- **NVDA** (free, from <https://www.nvaccess.org/>): Ctrl + Alt + N starts it. Its key, written *NVDA* below, is
+- **NVDA** (free, from [the NV Access site](https://www.nvaccess.org/)): Ctrl + Alt + N starts it. Its key, written *NVDA* below, is
   Insert. It reads a web page in browse mode (NVDA + Space switches it).
 
 | To | Narrator | NVDA |

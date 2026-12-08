@@ -38,7 +38,7 @@ database).
 | Major (7 to 8) | Package versions, the .NET version, and Duende's interfaces. | 8.0 needs .NET 10 and EF Core 10, and adds a `CancellationToken` to the store and validator interfaces Identity implements (`IClientStore`, `IResourceStore`, `IExtensionGrantValidator`, `ICustomTokenRequestValidator`, `ISigningKeyStore`, `IKeyManager`). |
 
 Read Duende's release notes and, for a major, its upgrade guide for the target version
-(<https://docs.duendesoftware.com/identityserver/upgrades/>) before you start. They list schema and data changes
+([Duende's IdentityServer upgrade guides](https://docs.duendesoftware.com/identityserver/upgrades/)) before you start. They list schema and data changes
 that the generated migration does not show.
 
 ## 1. Find every Duende package

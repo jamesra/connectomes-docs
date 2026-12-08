@@ -16,7 +16,7 @@ Rules (James Anderson, 2026-12-05):
   Sam2Trainer `docs/decisions/`. Component-level architecture pages stay in each repo; context and container pages
   are on this site.
 
-Sites: **umbrella** = this site; **Nornir** = <https://nornir.github.io/> (source `nornir/docs`, branch `dev`);
+Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.github.io/) (source `nornir/docs`, branch `dev`);
 **Viking** = `Viking/Documentation/source` on branch `dev` (its published copy, the `gh-pages` branch, dates from 2016).
 **umbrella (pulled from ...)** = written in the Viking repo on that branch, next to the code, and copied into
 [Viking reference](viking/index.md) when this site is built (`scripts/pull_reference.py`); edit it in the Viking repo.

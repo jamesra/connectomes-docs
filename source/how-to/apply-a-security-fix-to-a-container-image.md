@@ -29,7 +29,7 @@ Commands run on the [dev box](../reference/host-layout.md#dev-box) in PowerShell
 ## 1. Read the advisory
 
 Note the affected software, the vulnerable versions and the fixed ("not vulnerable") versions. For nginx they are in
-the "Not vulnerable" column of <https://nginx.org/en/security_advisories.html>.
+the "Not vulnerable" column of [the nginx security advisories page](https://nginx.org/en/security_advisories.html).
 
 ## 2. Check what the container runs now
 
