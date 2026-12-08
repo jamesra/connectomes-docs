@@ -93,6 +93,8 @@ wrong introspection pair.
 | WCF annotation service (production Viking) | Every call's token, of either kind, is sent to Identity's introspection endpoint; the code keeps no cache | Same |
 | Review site's API | JWTs with audience `review-kit-api`, checked against the issuer's keys | Not used: the `review-kit-api` resource has no secret, so it cannot introspect |
 
+On the WCF annotation service, a missing, expired or revoked token is treated like no token: the caller can read (anonymous Read role) but not write.
+
 The segmentation and section-correction services appear in the client table, not here as checkers of these
 tokens: they sign in as their own clients and call the Permissions API with the reference token they get, to learn
 which annotation contexts they serve.
@@ -132,5 +134,5 @@ refuses reference tokens until it holds the new value, while JWT checks carry on
 ## The test stack
 
 The {term}`test stack` runs its own throwaway Identity. Its gRPC annotation service introspects as a
-`grpc-annotation` client that holds the `Viking.Annotation` scope and has a fixed test secret. Nothing above about
+`grpc-annotation` client that holds the `Viking.Annotation` scope and has a fixed test secret. The test Identity serves HTTPS with a self-signed certificate, which the test stack trusts; it does not fetch Identity's metadata over HTTP. Nothing above about
 copying Identity's API secret applies to it ([Run the servers locally](../how-to/run-the-servers-locally.md)).
