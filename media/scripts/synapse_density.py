@@ -68,6 +68,9 @@ class CellSkeleton:
     pieces: np.ndarray  # centres (k, 3, µm) of the locations on unlinked pieces
     pieces_radius: np.ndarray  # their radii, µm
     edges: list[tuple[int, int]] = field(default_factory=list)  # (child, parent) location IDs, one per segment
+    z: dict[int, int] = field(default_factory=dict)  # location ID: section number, every location of the cell
+    type_code: dict[int, int] = field(default_factory=dict)  # location ID: TypeCode (shape; LocationType.cs)
+    off_edge: dict[int, bool] = field(default_factory=dict)  # location ID: OffEdge mark
 
     @property
     def length(self) -> np.ndarray:
@@ -129,8 +132,27 @@ def load_skeleton(cell: int, scale: tuple[float, float], trim_um: float) -> Cell
         locations=len(locations), left_out=len(left_out), tips=len(tips), unmarked_tips=len(unmarked),
         pieces=np.array([[locations[i]["VolumeX"] * xy_nm, locations[i]["VolumeY"] * xy_nm, locations[i]["Z"] * z_nm]
                          for i in left_out]).reshape(-1, 3) / 1000,
-        pieces_radius=np.array([radius_px[i] * xy_nm / 1000 for i in left_out]), edges=edges)
+        pieces_radius=np.array([radius_px[i] * xy_nm / 1000 for i in left_out]), edges=edges,
+        z={i: loc["Z"] for i, loc in locations.items()}, type_code={i: loc["TypeCode"] for i, loc in locations.items()},
+        off_edge={i: bool(loc["OffEdge"]) for i, loc in locations.items()})
 # [/skeleton]
+
+
+def surface_nearest(points: np.ndarray, a: np.ndarray, b: np.ndarray, radius_a: np.ndarray,
+                    radius_b: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """For each point, the segment whose surface is nearest, where on it, and how far outside its surface.
+
+    Segments run from ``a`` to ``b`` (n, 3); the radius changes linearly from ``radius_a`` to ``radius_b``. Returns
+    (segment index, t from 0 at ``a`` to 1 at ``b`` of the point's foot on that segment's axis, distance from that
+    foot minus the radius there), one each per point. All in the units of the inputs.
+    """
+    ab = b - a
+    t = np.clip(((points[:, None, :] - a[None]) * ab[None]).sum(axis=2) / np.maximum((ab**2).sum(axis=1), 1e-12), 0, 1)
+    distance = np.linalg.norm(points[:, None, :] - (a[None] + t[..., None] * ab[None]), axis=2)
+    gap = distance - ((1 - t) * radius_a[None] + t * radius_b[None])
+    nearest = gap.argmin(axis=1)
+    rows = np.arange(len(points))
+    return nearest, t[rows, nearest], gap[rows, nearest]
 
 
 # [place]

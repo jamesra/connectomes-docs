@@ -7,7 +7,8 @@ Writes two files into the output folder:
 
 ``<volume>_cell<ID>.swc``
     Columns ``n T x y z R P``: row number, SWC type, position and radius in nm, parent row (-1 for the root).
-    The header lines (``#``) record the source, the scale and what was left out.
+    The header lines (``#``) record the source, the scale and what was left out. The line
+    ``# scale_nm: xy=<nm per pixel> z=<nm per section>`` gives the scale to programs (``swc_scale``).
 ``<volume>_cell<ID>_nodes.csv``
     One row per SWC row: the Viking location ID, section, shape type and end marks, so a row can be found in
     Viking again.
@@ -216,7 +217,8 @@ def check_swc(rows: list[tuple[int, int, float, float, float, float, int]]) -> N
 
 
 # [simulator]
-def soma_merged(rows: list[tuple], root: int = 1, soma: bool = True) -> tuple[list[tuple], list[int], float]:
+def soma_merged(rows: list[tuple], root: int = 1,
+                soma: bool = True) -> tuple[list[tuple], list[int], float, dict[int, int]]:
     """SWC rows for a simulator: rooted at row ``root``, the soma merged into it, rows depth first.
 
     The soma is the rows within the root's radius of the root, reached from it through such rows (the rule of
@@ -225,8 +227,9 @@ def soma_merged(rows: list[tuple], root: int = 1, soma: bool = True) -> tuple[li
     row starts at the root. Depth first, each unbranched run of rows is consecutive, which NEURON makes one section.
     With ``soma=False`` (the soma is not in the volume) nothing is merged and the root is type 0.
 
-    Returns (rows, the numbers of the input rows merged, the root sphere's area 4 pi R^2 in the rows' units squared).
-    Other rows keep their position, radius and type; a type-1 row that is not the new root becomes type 0.
+    Returns (rows, the numbers of the input rows merged, the root sphere's area 4 pi R^2 in the rows' units squared,
+    the new row number of each input row that was not merged). Other rows keep their position, radius and type; a
+    type-1 row that is not the new root becomes type 0.
     """
     by_n = {row[0]: row for row in rows}
     neighbours: dict[int, list[int]] = {n: [] for n in by_n}
@@ -254,8 +257,17 @@ def soma_merged(rows: list[tuple], root: int = 1, soma: bool = True) -> tuple[li
         out.append((number[n], t, x, y, z, r, up))
         nxt = sorted({m for g in (soma_rows if n == root else [n]) for m in neighbours[g]} - merged - number.keys())
         stack.extend((m, number[n]) for m in reversed(nxt))
-    return out, sorted(merged), 4 * math.pi * radius ** 2
+    return out, sorted(merged), 4 * math.pi * radius ** 2, number
 # [/simulator]
+
+
+def swc_scale(swc: str | Path) -> tuple[float, float]:
+    """(nm per pixel in X and Y, nm per section in Z) from the ``# scale_nm:`` line of an SWC file this script wrote."""
+    for line in Path(swc).read_text().splitlines():
+        if line.startswith("# scale_nm: "):
+            xy, z = (part.split("=", 1)[1] for part in line[len("# scale_nm: "):].split())
+            return float(xy), float(z)
+    raise ValueError(f"{swc} has no '# scale_nm:' line; export it again with cell_skeleton.py")
 
 
 # [skeleton]
@@ -290,6 +302,7 @@ def cell_skeleton(cell: int, out_dir: Path, volume: str = "RC1") -> Path:
     header = [
         f"Cell {cell} ({structure['Label'] or 'no label'}) of volume {volume}, from {odata}/ on {date.today()}",
         f"Positions are VolumeX, VolumeY (volume space) x {xy_nm} nm and section number Z x {z_nm} nm (Scale()).",
+        f"scale_nm: xy={xy_nm} z={z_nm}",
         "Units: nanometres. Divide x, y, z and R by 1000 for micrometres (NEURON expects micrometres).",
         "One row per Viking location; parents are linked by location links; R is the volume-space radius.",
         f"Points with no drawn size: {sized_from_neighbours}; each takes the mean R of its nearest sized neighbours.",

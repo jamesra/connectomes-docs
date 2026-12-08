@@ -36,7 +36,7 @@ import pandas as pd
 
 from cell_skeleton import volume_radius_px
 from compare_cell_class import CONTACTS, chunks, class_cells, get_all, label_stem
-from synapse_density import MAX_GAP_UM, CellSkeleton, load_skeleton
+from synapse_density import MAX_GAP_UM, CellSkeleton, load_skeleton, surface_nearest
 
 STATUSES = ["on the cable", "on an unlinked piece", "off the cell"]
 
@@ -45,12 +45,7 @@ def to_segments(points: np.ndarray, skeleton: CellSkeleton) -> np.ndarray:
     """Distance (µm) from each point to the surface of the nearest segment of the linked cable; inf if it has none."""
     if len(skeleton.a) == 0:
         return np.full(len(points), np.inf)
-    ab = skeleton.b - skeleton.a
-    t = np.clip(((points[:, None, :] - skeleton.a[None]) * ab[None]).sum(axis=2)
-                / np.maximum((ab**2).sum(axis=1), 1e-12), 0, 1)
-    distance = np.linalg.norm(points[:, None, :] - (skeleton.a[None] + t[..., None] * ab[None]), axis=2)
-    radius = (1 - t) * skeleton.radius_a[None] + t * skeleton.radius_b[None]
-    return (distance - radius).min(axis=1)
+    return surface_nearest(points, skeleton.a, skeleton.b, skeleton.radius_a, skeleton.radius_b)[2]
 
 
 # [check]

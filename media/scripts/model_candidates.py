@@ -116,7 +116,7 @@ def write_um(cell: int, labelled: Path, out: Path) -> Path:
     header = [line for line in lines if line.startswith("#")]
     rows = [(int(n), int(t), *(float(v) / 1000 for v in (x, y, z, r)), int(p))
             for n, t, x, y, z, r, p in (line.split(" ") for line in lines if line and not line.startswith("#"))]
-    rows, merged, area = soma_merged(rows)
+    rows, merged, area, _ = soma_merged(rows)
     path = out / f"rc1_cell{cell}_model_um.swc"
     with path.open("w", newline="\n") as f:
         f.writelines(line + "\n" for line in header[:-1] if not line.startswith("# Units:"))
