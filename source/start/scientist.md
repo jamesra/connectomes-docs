@@ -139,6 +139,9 @@ not need to program.
 - [Find where synapses sit along a process](../how-to/find-where-synapses-sit-along-a-process-thick-or-thin-stretches.md):
   calibre at each synapse and gap junction ranked against the same cell's cable at the same IPL depth; circles only,
   forks checked.
+- [Measure branch angles and taper](../how-to/measure-branch-angles-and-taper-across-a-class.md): 3D angle at each
+  fork and calibre from parent to daughters (Rall's 3/2 rule as one use); forks near the soma or the volume's edge
+  left out, and what 70 nm sections and hand-drawn circles can resolve.
 - [Measure dendritic field coverage and tiling](../how-to/measure-dendritic-field-coverage-and-tiling.md): overlap and
   {term}`coverage factor` for one class.
 - [Measure a class's mosaic](../how-to/measure-a-class-mosaic-regularity-and-density.md): soma density, regularity
