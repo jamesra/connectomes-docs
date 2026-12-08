@@ -5,6 +5,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/stosgroup_workers.py (min_blend 1 writes the rigid fit at the input's control points; 0bff19f, release 1.7.35)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume, 2026-12-06: -no_rotation is an unrecognized argument; -min_blend 1 at downsample 16 wrote a 2 x 2 GridTransform"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/block.py (LinearBlendStosGroup: travel_limit divided by the group's downsample; output rebuilt when the blend settings differ, _linear_blend_params_matched)"
+  - "nornir:nornir-buildmanager at ad7a94e (resolve_effective_max_blend, DEFAULT_MAX_BLEND_WEIGHT = 0.9: the cap when -max_blend is not given)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/utils.py (_travel_blend_weights: min + (1 - min) * smoothstep(d / travel_limit), capped at max_blend; BlendTransformsIterativelyWithParams: stop when movement < reblend_tolerance)"
   - "nornir:nornir-imageregistration/nornir_imageregistration/transforms/converters.py (line 493: Ignore rotation is no longer supported for control points)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (LinearizeVolume -min_blend 0.005 -max_blend 0.05 -travel_limit 512 -reblend_iterations 8 -reblend_tolerance 0.5)"
@@ -30,7 +31,8 @@ point from where the rigid fit would. It then moves the point toward the rigid f
 
 - `w` starts at `-min_blend` for a point on the rigid fit, and rises along a smooth S-curve toward 1 as `d` nears
   `-travel_limit` (full-resolution pixels);
-- `w` never exceeds `-max_blend`.
+- `w` never exceeds `-max_blend`. Without `-max_blend` the cap is `-min_blend` when `-min_blend` is given without
+  `-travel_limit`, and 0.9 otherwise.
 
 It repeats this up to `-reblend_iterations` times, fitting the rigid transform again each pass, and stops early once
 no point moved more than `-reblend_tolerance` pixels in a pass.
