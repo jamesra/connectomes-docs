@@ -16,7 +16,7 @@ For people who change Nornir, Viking or the servers, and for agents working in t
    one help line.
 5. [Your first change to Nornir](../tutorials/your-first-change-to-nornir.md): a pipeline help change, its tests
    in the programmer shell, reverted.
-6. [Run the servers locally](../how-to/run-the-servers-locally.md): a local stack to test against.
+6. [Run the servers locally for development](../how-to/run-the-servers-locally.md): a local stack to test against.
 7. [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md): protos, database schema, OData,
    client mirror.
 8. [From a commit to a running service](../explanation/from-a-commit-to-a-running-service.md): what carries each kind
@@ -75,8 +75,8 @@ For people who change Nornir, Viking or the servers, and for agents working in t
   a new type or field must go.
 - [Add a gRPC call end to end](../how-to/add-a-grpc-call.md): proto, server and client.
 - [Run client code against the local test stack](../how-to/run-client-code-against-the-local-test-stack.md): point
-  a client at your local servers.
-- [Run the WCF annotation server locally](../how-to/run-the-wcf-annotation-server-locally.md): a Debug build in
+  a gRPC client (`dev`) at your local servers.
+- [Run the WCF annotation server against a local SQL Server](../how-to/run-the-wcf-annotation-server-locally.md): a Debug build in
   IIS Express on the local test database.
 - [Debug the IIS services](../how-to/debug-the-iis-services.md): run and debug the export and OData services.
 - [Release a Viking client build](../how-to/release-a-viking-client-build.md): Viking Test first, then the signed

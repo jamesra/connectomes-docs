@@ -54,7 +54,7 @@ The first six are in `Clients/Viking/VikingCoreTests`, the last three in `Client
 `dev` has none of the help bar code (`HelpEntry`, `KeyBinding`), so the help checks exist only on `Net4.8`, where new
 UI work starts. `VikingCoreTests` targets `net48` on `Net4.8` and `net48;net10.0-windows` on `dev`.
 
-They run with the client tests ([Build and test the Viking client](../how-to/build-and-test-from-source.md#viking-client-net48)).
+They run with the client tests ([Build and test the tools from source: Viking client](../how-to/build-and-test-from-source.md#viking-client-net48)).
 To run only the repository checks in a `Net4.8` checkout:
 
 % check: skip needs a Viking Net4.8 checkout and Windows

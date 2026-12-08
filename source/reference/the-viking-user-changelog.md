@@ -51,7 +51,8 @@ This site shows the `Net4.8` file as the [change log](viking/client/changelog.md
   build, and which test builds were folded into which release.
 - One `## <version> — <date or "not yet released">` heading per version, newest first. When a version ships, the date
   is followed by its channel: `(Viking Test, unsigned)` or `(release)`.
-- Under each heading, a bulleted list.
+- Under each heading, a bulleted list. A folded release section may group its bullets under `###` subheadings named
+  for what an annotator does (for example `### Tracing`).
 
 ## Writing a bullet
 
@@ -110,7 +111,7 @@ When to fold, in the order of the release steps: [Release a Viking client build]
 ## `ChangelogTests`
 
 In `Clients/Viking/VikingCoreTests/ChangelogTests.cs` on both branches; they run with the client tests
-([Build and test the Viking client](../how-to/build-and-test-from-source.md#viking-client-net48)). To run only these:
+([Build and test the tools from source: Viking client](../how-to/build-and-test-from-source.md#viking-client-net48)). To run only these:
 
 % check: skip needs a Viking Net4.8 checkout and Windows
 ```powershell

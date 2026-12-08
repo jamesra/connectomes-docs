@@ -93,7 +93,7 @@ Needs Windows, the .NET 10 SDK (`global.json` asks for 10.0.100) and the .NET Fr
    git clone -c core.longpaths=true --recurse-submodules -b Net4.8 https://github.com/jamesra/Viking.git Viking-Net4.8
    ```
 
-2. Build the client. Close any running `Viking.exe` first; it locks the Debug output.
+2. Build the client. Close any `Viking.exe` you started from this checkout first; it locks the build output.
 
    ```powershell
    dotnet build Viking-Net4.8/Clients/Viking/Viking/Viking.csproj -c Release
@@ -185,6 +185,7 @@ The trainer and the segmentation server need an NVIDIA GPU for training and serv
 |---|---|---|
 | `A compatible .NET SDK was not found` | The SDK in `global.json` is not installed (10.0 for both branches). | Install that SDK. |
 | `CS0518 ... IsExternalInit` | `init` or `record` used in a `net48` or `netstandard2.0` project. | Use ordinary properties and classes in those projects; build every target framework. |
+| A `net48` test run stops printing and never ends; a window `Assertion Failed: Abort=Quit, Retry=Debug, Ignore=Continue` is open | A `Debug.Assert` failed in a Debug build. On `net48` it opens a dialog and waits; on `net9.0` the same test fails instead. | Read the assert in the dialog and report it to the code's owner. **Ignore** lets the run go on; `-c Release` leaves the asserts out. |
 | File locked during build (`MSB3027`, `MSB3021`) | A running `Viking.exe` holds the Debug output. | Close Viking and build again. |
 | `+` in `git submodule status` | A Nornir or `gRPC_Protos` pointer differs from the recorded commit. | Commit the pointer in the parent repository (step 4 above), or `git submodule update --init` to go back. |
 | `Filename too long` and `fatal: unable to checkout working tree` during the `Net4.8` clone | Some WCF client paths pass Windows' 260-character limit. | Clone with `-c core.longpaths=true` (step 1), or set `git config --global core.longpaths true`. |

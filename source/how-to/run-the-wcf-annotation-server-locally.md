@@ -11,6 +11,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/Global.cs
   - Viking:Servers/GrpcAnnotationService/scripts/Start-AnnotationTestStack.ps1
   - Viking:.cursor/skills/deploy-iis-services/SKILL.md
+  - "Steps 2 to 6 walked through on a fresh clone of Net4.8 at e50157dd5, 2026-12-08 (step 1 skipped; the service page needs no database)"
 ---
 
 # Run the WCF annotation server against a local SQL Server
@@ -59,7 +60,8 @@ Viking/Servers/GrpcAnnotationService/scripts/Start-AnnotationTestStack.ps1
 It runs the container `viking-annotation-sql` on `localhost,1433` with the database `AnnotationTest`, which has the
 same schema (`DBVersion` steps) as a volume's annotation database
 ([Run the servers locally, step 1](run-the-servers-locally.md)). Its `sa` password is in
-`D:\Docker\Builds\AnnotationSql\.env`.
+`Builds\AnnotationSql\.env` under the script's `-DockerRoot` (default `D:\Docker`, or `NORNIR_DOCKER_USER_ROOT` when
+set); change the path in step 4 if yours differs.
 
 ## 2. Build the Debug configuration
 

@@ -58,7 +58,7 @@ Both scripts print their full help with `-Help`. Each does one half of the job:
    `AssemblyVersion` by hand before packing; installed clients update only to a higher version.
 4. Update `VikingChangelog.md` so its newest heading is the version in `Viking.csproj` and its bullets cover the
    changes ([The Viking user changelog](../reference/the-viking-user-changelog.md) has the rules and the tests).
-5. Run the client tests ([Build and test the Viking client](build-and-test-from-source.md#viking-client-net48)),
+5. Run the client tests ([Build and test the tools from source: Viking client](build-and-test-from-source.md#viking-client-net48)),
    then commit the version and changelog together.
 
 To see what each feed serves now, read its `releases.win.json` (sort the versions numerically):
