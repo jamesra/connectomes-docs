@@ -2,7 +2,8 @@
 page-kind: how-to
 sources:
   - connectomes-docs:source/conf.py (sphinxcontrib.mermaid; mermaid_init_config with deterministicIds)
-  - connectomes-docs:source/_static/site.css (every diagram drawn at most 28rem wide; edge-label colours)
+  - connectomes-docs:source/_static/site.css (diagram height follows its width; diagrams in the prose measure, 43em; edge-label colours)
+  - connectomes-docs:source/_static/mermaid-natural-size.js (each diagram drawn at most its natural width)
   - connectomes-docs:CLAUDE.md (diagrams top to bottom, short labels; screenshots at 768, 1024 and 1280 before publishing)
   - connectomes-docs:.cursor/skills/docs-improve-loop/gates.md (Readable gate: text in a figure at least body size at 768 px)
   - "sphinxcontrib-mermaid 2.1.1 (mermaid_version 11.12.1 from cdn.jsdelivr.net; light or dark Mermaid theme from the page's colour scheme; full-screen button)"
@@ -19,9 +20,10 @@ page unchanged, and Mermaid draws it in the reader's browser. Two things follow:
 
 - **The build doesn't check a diagram.** `sphinx -W` passes a diagram with a syntax error; you only see the error
   in a browser (step 3).
-- **The site's style sets the size.** `site.css` draws every diagram 28rem (448 px) wide in the text column, at
-  every screen width from 768 px up, and narrower on a phone. A diagram whose natural width is more than 448 px is
-  shrunk, and so is its text. Keep it narrow and tall: that is why diagrams here go top to bottom.
+- **A diagram is drawn at its natural size.** Mermaid draws box text at the body text size, and the site shows each
+  diagram no wider than Mermaid drew it, centred in the text column (688 px wide at 768 and 1024 px, narrower on a
+  phone). A diagram wider than the column is shrunk to fit, and so is its text. Keep it narrow and tall: that is
+  why diagrams here go top to bottom.
 
 Pictures of tissue are not diagrams: they are scripted figures from an example volume
 ([Add or replace a scripted figure on this site](add-or-replace-a-scripted-figure-on-this-site.md)).
@@ -58,7 +60,7 @@ flowchart TB
 | ` ```{mermaid} `, not ` ```mermaid ` | Without the braces it is a code listing, and the build fails: `WARNING: Pygments lexer name 'mermaid' is not known`. |
 | `flowchart TB` | Each step goes below the last, so the diagram stays narrow. `LR` puts every box in one row and the text shrinks. |
 | Labels of one to three words; `<br/>` to break a longer one | The box is as wide as its longest line. |
-| At most three boxes side by side | Three short boxes fit in 448 px at full text size (step 4). |
+| At most three boxes side by side | Three short boxes fit a phone screen, and the text column at full text size (step 4). |
 | Labels in quotes: `nas[("Lab NAS<br/>volumes")]`, `-->\|"tiles"\|` | Punctuation such as `.`, `(` and `/` in an unquoted label is a syntax error. |
 | Short node ids (`mic`, `nas`) | Only Mermaid reads them. They needn't differ between diagrams on one page: `conf.py` turns on `deterministicIds`, so each diagram gets its own id (`mermaid-0`, `mermaid-1`, ...). |
 | No `classDef`, `style` or `%%{init}%%` | Mermaid draws in its light or dark theme to match the page; a fixed colour or theme reads in only one of them. `site.css` already sets the edge-label colours. |
@@ -102,13 +104,12 @@ One line per diagram:
 | Field | Meaning | Must be |
 |---|---|---|
 | `title` | The `accTitle` | Not `(no accTitle)` |
-| `naturalWidth` | How wide Mermaid drew the diagram, in px | 448 or less |
-| `shownWidth` | How wide it is on the page, in px | 448 at 768 px and wider |
-| `labelPx` | The size the box text is shown at, in px | 16 or more (the body text size) |
+| `naturalWidth` | How wide Mermaid drew the diagram, in px | 688 or less (the text column at 768 px) |
+| `shownWidth` | How wide it is on the page, in px | The same as `naturalWidth` at 768 px and wider |
+| `labelPx` | The size the box text is shown at, in px | 16 (the body text size) |
 
-`labelPx` is 16 × `shownWidth` / `naturalWidth`. A `naturalWidth` of 536 gives 13.4 px at 768 px, smaller than the
-body text: make the diagram narrower (Fixes, below). A diagram much narrower than 448 px is enlarged instead, up to
-about 40 px text; that is the site's style, not your diagram.
+`labelPx` is 16 × `shownWidth` / `naturalWidth`. It is 16 when the diagram fits the column. Under 16, the diagram
+was wider than the column and was shrunk: make it narrower (Fixes, below).
 
 ## 5. Screenshot it at every width
 
@@ -138,7 +139,7 @@ boxes, labels and arrows must all be visible on the dark background.
 | Boxes all in one row | `flowchart LR` or `graph LR` | Use `flowchart TB`. |
 | The diagram is a blank space | The browser could not load Mermaid from `cdn.jsdelivr.net`, or the screenshot was taken too early | Check the internet connection; raise `--virtual-time-budget`. |
 | A box or arrow can't be seen in dark mode | A `style` or `classDef` colour | Remove it. |
-| Text in a short diagram looks very large | The site's style enlarges every diagram to 448 px | Nothing on the page. Tell the site's owner (Docs); don't patch `site.css` in a page change. |
+| A short diagram fills the text column and its text looks very large | The browser did not load `_static/mermaid-natural-size.js` | Rebuild, then reload the page; the Console names the file if it failed. Tell the site's owner (Docs) if it still fails; don't patch it in a page change. |
 
 ## Before you push
 

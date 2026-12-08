@@ -1,15 +1,32 @@
 /* sphinxcontrib-mermaid fixes every diagram at height 500px, which shrinks a tall diagram's text until it can't be
-   read. Let the height follow the width instead, capped so a short diagram is not blown up. Draw diagrams
-   top-to-bottom so they fit a phone. */
+   read. Let the height follow the width instead. _static/mermaid-natural-size.js caps each diagram at its natural
+   width, so a short diagram is not blown up. Draw diagrams top-to-bottom so they fit a phone. */
 body pre.mermaid > svg {  /* body: outranks the rule the extension injects at run time */
     height: auto !important;
     width: 100% !important;
-    max-width: 28rem !important;
 }
 
 /* Tables: long inline code (paths, messages, variable names) may break anywhere, so a table fits the text column
    instead of hiding its last column behind a horizontal scroll bar. */
 article table.docutils code.literal { overflow-wrap: anywhere; }
+
+/* Quoted logs and program output (```text blocks) wrap, so a long log line is read without scrolling sideways.
+   Command blocks (console, bash, powershell) keep one line per command and scroll. */
+article[role=main] .highlight-text pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Phone: a table wider than the screen shows a shadow on the side that scrolls. The covers move with the table
+   (local), the shadows stay on the box edges (scroll). */
+@media (max-width: 40em) {
+    article .table-wrapper {
+        --cnx-shadow: color-mix(in srgb, var(--color-foreground-primary) 55%, transparent);
+        background:
+            linear-gradient(to right, var(--color-background-primary) 30%, transparent) left / 2.5em 100% no-repeat local,
+            linear-gradient(to left, var(--color-background-primary) 30%, transparent) right / 2.5em 100% no-repeat local,
+            radial-gradient(farthest-side at 0 50%, var(--cnx-shadow), transparent) left / 1.25em 100% no-repeat scroll,
+            radial-gradient(farthest-side at 100% 50%, var(--cnx-shadow), transparent) right / 1.25em 100% no-repeat scroll;
+        background-color: var(--color-background-primary);
+    }
+}
 
 /* Version stamp under the title and the report-a-problem link (templates/page.html, _ext/checked.py). */
 .checked-stamp { color: var(--color-foreground-secondary); font-size: 0.875rem; margin-top: -0.5rem; }

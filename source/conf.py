@@ -40,6 +40,8 @@ templates_path = ["_templates"]
 html_favicon = "_static/favicon.ico"
 html_baseurl = "https://connectomes.pitt.edu/"
 html_css_files = ["site.css"]
+# Each diagram drawn at most its natural width (_static/mermaid-natural-size.js).
+html_js_files = ["mermaid-natural-size.js"]
 # The site mark (also the favicon; media/scripts/site_icons.py) beside the name in the sidebar
 # (templates/sidebar/brand.html).
 html_logo = "_static/site-mark.png"

@@ -21,7 +21,7 @@ Viking server stack, on this machine or on a remote host.
 For the everyday tasks in order, see [Deploy and update stacks](../how-to/deploy-and-update-stacks.md).
 `Get-Help <root>/stack.ps1 -Full` prints the script's own help.
 
-```text
+```none
 stack.ps1 [<stack>|all|<tool>] [<action>] [-Target <name>|all] [-Sync] [-Images build|ghcr|load]
           [-Profile <p>[,<p>]] [-Service <svc>] [-Follow] [-Tail <n>]
           [-Since <time>] [-Until <time>] [-Render] [-Force] [-Days <n>] [-From <target>]
