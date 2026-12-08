@@ -16,6 +16,7 @@ extensions = [
     "pagekind",
     "checked",
     "wlwcheck",
+    "titlesort",
     # Viking's pulled reference pages (scripts/pull_reference.py) use the HTTP domain (.. http:get::).
     "sphinxcontrib.httpdomain",
     "sphinx_sitemap",
