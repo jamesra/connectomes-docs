@@ -29,6 +29,8 @@ body pre.mermaid > svg {  /* body: outranks the rule the extension injects at ru
 /* Tables: long inline code (paths, messages, variable names) may break anywhere, so a table fits the text column
    instead of hiding its last column behind a horizontal scroll bar. */
 article table.docutils code.literal { overflow-wrap: anywhere; }
+/* Phone: a field name in a table's first column stays whole (ParentID, not Parent/ID); the table scrolls instead. */
+@media (max-width: 40em) { article table.docutils td:first-child code.literal { overflow-wrap: break-word; } }
 
 /* Quoted logs and program output (```text blocks) wrap, so a long log line is read without scrolling sideways.
    Command blocks (console, bash, powershell) keep one line per command and scroll. */
@@ -59,7 +61,8 @@ article[role=main] .highlight-text pre { white-space: pre-wrap; overflow-wrap: a
 /* Mermaid edge labels: mermaid's own label colours are 4.43:1 in dark mode (WCAG AA needs 4.5:1). Use the theme's text on
    the page background in light and dark. */
 .mermaid .edgeLabel, .mermaid .edgeLabel p, .mermaid .edgeLabel span { color: var(--color-foreground-primary) !important; }
-.mermaid .edgeLabel, .mermaid .edgeLabel .labelBkg { background-color: transparent !important; }
+.mermaid .edgeLabel, .mermaid .edgeLabel p, .mermaid .edgeLabel span, .mermaid .edgeLabel .labelBkg { background-color: var(--color-background-primary) !important; }
+.mermaid .edgeLabel rect { fill: var(--color-background-primary) !important; opacity: 1 !important; }  /* mermaid's grey label box */
 
 /* Download button (index.md, how-to/install-viking.md). Theme colours keep it readable in light and dark mode. */
 a.download-button { display: inline-block; padding: 0.6rem 1.2rem; border-radius: 0.4rem; font-weight: 600;
