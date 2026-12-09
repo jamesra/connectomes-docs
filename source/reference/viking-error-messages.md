@@ -1,6 +1,7 @@
 ---
 page-kind: reference
 sources:
+  - "viking-net48:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs at 42aea291e"
   - Viking-Net4.8:Clients/Viking/**/*.cs
   - Viking-Net4.8:Clients/Viking.UI.WPF/**/*.cs
   - Viking-Net4.8:Clients/VolumeModel/*.cs
@@ -119,7 +120,7 @@ Exporting annotations is a separate tool, not part of the client: see
 | **Error** dialog: `There is no section # {Z} in the volume.` | The section number is outside the volume. | Use a number that exists. |
 | **Screen capture** dialog: `Could not save the screenshot: {reason}` | See [Make figures from a volume](../how-to/capture-images-and-frames.md), Troubleshooting. | |
 | **No section selected** dialog: `Please select a section or press cancel.` | OK pressed with no section chosen. | Pick a section. |
-| **Contrast** dialog: `The channel on screen is not a crushed channel that Viking can adjust.` | See [View molecular channels](../how-to/view-molecular-channels.md#molecular-channels-troubleshooting). | |
+| **Contrast** dialog: `The channel on screen is not a quantized channel that Viking can adjust. Pick a quantized channel under Section → Channel, then try again.` | See [View molecular channels](../how-to/view-molecular-channels.md#molecular-channels-troubleshooting). | |
 | Status line: `Image cache could not be fully cleared.`, with the dialog **Exception clearing cache**: `An exception occurred deleting the cache at {path} ... You may continue to use Viking` | A cache file was in use. | Close other Viking windows, then clear it again; or delete the folder named in the dialog. |
 
 ## Settings, bookmarks and graphics

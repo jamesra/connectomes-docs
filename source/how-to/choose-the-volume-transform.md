@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs at 42aea291e"
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (menuVolume_DropDownOpening, OnVolumeTransformClicked, OnVolumeTransformChanged, CancelCommandOnTransformChange)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs (Volume menu, Transform item)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs (menuStrip: Edit, Volume, Section, Commands, merged into the main menu bar)
@@ -36,7 +37,7 @@ which one the annotation context was set up for.
 
 ## Switch the transform
 
-1. In the menu bar of Viking's main window, choose **Volume → Transform**. **None** is always first; the active transform is ticked (nothing is ticked while **None** is active).
+1. In the menu bar of Viking's main window, choose **Volume → Transform**. **None** is always first; the active transform is ticked, and **None** is ticked when no transform is active.
 2. Choose another name. The view redraws with the new placement.
 
 Switching ends a command you are in the middle of, as **Esc** would, because its points were placed under the old

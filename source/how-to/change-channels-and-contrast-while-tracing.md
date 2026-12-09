@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs at 42aea291e"
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (KeyTable, SetOverlayVisiblity, AdjustCrushContrast, CrushDisplayWindowFor)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/State.cs (CrushContrast, MinCrushContrast, MaxCrushContrast)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/CrushContrastStore.cs (Get converts a window saved under other crush settings, else Auto)
@@ -66,7 +67,7 @@ Write what you saw in the cell's notes or tags, so the next annotator doesn't re
 | What you see | Cause | What to do |
 |---|---|---|
 | **Ctrl+Shift+=** changes nothing | The section's image is not quantized, or a CMP channel is on screen | Choose **Section → Channel → TEM.Quantized**; on volumes without quantized images, the keys have no effect |
-| **Section → Contrast...** is greyed out | The channel on screen is not a quantized one Viking can adjust (a CMP channel, for example) | Choose **Section → Channel → TEM.Quantized** first |
+| **Section → Contrast (needs a quantized channel)** is greyed out; if you reach it anyway, a box says "The channel on screen is not a quantized channel that Viking can adjust. Pick a quantized channel under Section → Channel, then try again." | The channel on screen is not a quantized one Viking can adjust (a CMP channel, for example) | Choose **Section → Channel → TEM.Quantized**, then try again |
 | The image is too bright or dark after restarting Viking | A **Section → Contrast...** setting is saved for that section | Open **Section → Contrast...** and click **Auto** |
 | **Backspace** goes somewhere else | It returns to the location you placed last, not the one you looked at | Use **Ctrl+C** before you leave and **Ctrl+G** to come back ([Share a location](share-a-location.md)) |
 | Other contrast problems | | [View the molecular channels](view-molecular-channels.md#molecular-channels-troubleshooting) |

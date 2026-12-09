@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs at 42aea291e"
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/CrushContrastWindow.xaml*
@@ -145,8 +146,8 @@ their own. A set with a single channel draws that channel.
 | What you see | Why | What to do |
 |--------------|-----|------------|
 | The section is grey | Only the sections in the table above carry channels | Go to one of them |
-| **Section → Contrast...** is greyed out | The channel on screen is a CMP channel, not the TEM image | Choose **Section → Channel → TEM.Quantized** |
-| A box titled **Contrast**: "The channel on screen is not a crushed channel that Viking can adjust." | Same as above | Same as above |
+| **Section → Contrast (needs a quantized channel)** is greyed out | The channel on screen is a CMP channel, not the TEM image | Choose **Section → Channel → TEM.Quantized** |
+| A box titled **Contrast**: "The channel on screen is not a quantized channel that Viking can adjust. Pick a quantized channel under Section → Channel, then try again." | Same as above | Same as above |
 | The contrast window shows "No histogram in the VikingXML" | The volume file has no histogram for this section | Set the points by eye; the sliders still work |
 | The colour is blocky when you zoom in | The CMP images stop at downsample 32 (70 nm per pixel) | Zoom out to a magnification of 15 or more to read the colour |
 | Your colour change came back after a restart | **Multi-channel** sets are saved on this computer | Choose **Greyscale** on the **Channels** tab, then restart |

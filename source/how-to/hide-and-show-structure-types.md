@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/WebAnnotation/UI/StructureTypesTree.cs at 42aea291e"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/HiddenStructureTypes.cs (HiddenStructureTypeSet: Toggle, SetSubtreeHidden, StateOf Visible/Hidden/Mixed; kept in memory for the session only; ExcludeLocations, ExcludeHits, ExcludeLocationLinks, ExcludeStructureLinks)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/StructureTypesTree.cs (EyeColumnWidth, DrawEye: open, struck through and grey, half-filled pupil; TryToggleEye: left click in the eye column only)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (hidden types filtered from the locations drawn on this and adjacent sections, location links, structure links and every hit test)"
@@ -24,7 +25,8 @@ no change, and every type shows again when Viking restarts.
    parent type; in RC1 most sit under **Cell**.
 2. Find the type. Expand its parent if you need to.
 3. Click the eye at the right edge of its row. The eye turns grey and is struck through, and the type's annotations
-   leave the view at once.
+   leave the view at once. Hold the pointer on the eye for its tooltip: **Hide this type and the types under it**
+   when the type is shown, **Show this type and the types under it** when it is hidden.
 
 What leaves the view:
 

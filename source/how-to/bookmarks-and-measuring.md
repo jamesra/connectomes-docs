@@ -1,6 +1,8 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking/LocalBookmarks/FolderUIObj.cs at 42aea291e"
+  - "viking-net48:Clients/Viking/MeasurementExtension/MeasurementMenu.cs at 42aea291e"
   - Viking-Net4.8:Clients/Viking/LocalBookmarks/Global.cs (BookmarkPath, Save, Undo, RecursivelyUpdateVolumePositions, TargetFolderForNewBookmark)
   - Viking-Net4.8:Clients/Viking/LocalBookmarks/BookmarkMenu.cs
   - Viking-Net4.8:Clients/Viking/LocalBookmarks/CreateBookmarkCommand.cs
@@ -64,7 +66,7 @@ The star is drawn on that section only, with the bookmark's name beside it.
 ### Organise them in folders
 
 - **New folder:** right-click empty space and choose **New Folder**, or right-click a folder and choose
-  **New Folder...**.
+  **New Folder**.
 - **Move:** drag a bookmark or folder onto another folder.
 - **Colour and shape:** right-click a folder, **Properties...**. **Color:** and **Shape:** (**Star**, **Arrow**,
   **Ring**, or **Inherit**) set how its bookmarks are drawn. **Inherit**, and a folder with no colour, take the
@@ -75,8 +77,9 @@ Use a folder per task, for example one for the spots you want a reviewer to look
 
 ### Delete and undo
 
-1. Right-click a bookmark or folder and choose **Delete**. It goes at once, without asking; a folder goes with
-   everything in it.
+1. Right-click a bookmark or folder and choose **Delete**. A bookmark and an empty folder go at once. A folder with
+   something in it asks `Delete the folder "X" and the N bookmarks and M folders in it?` and names **Bookmarks →
+   Undo Bookmark Change**; the default answer is **No**. On **Yes** the folder goes with everything in it.
 2. To bring it back: **Bookmarks → Undo Bookmark Change**. It undoes one change to your own bookmarks. Choosing it
    again redoes that change.
 
@@ -112,8 +115,8 @@ the number with it.
 
 ### Show or hide the viewer's scale bar
 
-**Measurement → Show Scale Bar** turns the bar at the lower right of the viewer on or off. It is on at first, and
-Viking remembers your choice. The bar uses the scale above, so it is not drawn when the volume gives no scale and you
+**Measurement → Show Scale Bar** turns the bar at the lower right of the viewer on or off. The item has a check mark
+while the bar is shown; the bar is on at first, and Viking remembers your choice. The bar uses the scale above, so it is not drawn when the volume gives no scale and you
 have not set one. It does not change what a capture draws: figures have their own check boxes
 ([Make figures from a volume](capture-images-and-frames.md#add-a-scale-bar)).
 
