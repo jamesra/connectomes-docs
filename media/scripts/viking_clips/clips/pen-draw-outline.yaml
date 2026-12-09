@@ -1,6 +1,6 @@
 # Pen Mode: draw a new outline. A round neurite profile with no annotation on RC1 section 181, beside Muller cell
 # C 8887 (location 1467207 opens near it). Position: volume (57647, 58480), found from a probe opened at the OData
-# VolumeX/Y of 1467207 and phase-correlated against Goto Location (RC1 OData VolumeX/Y can be stale; the stroke is in
+# VolumeX/Y of 1467207 and phase-correlated against Go to Location ID (RC1 OData VolumeX/Y can be stale; the stroke is in
 # the probe's frame, not in OData coordinates). The loop is an ellipse on the profile's membrane and ends past its
 # start so it crosses itself. The structure-type buttons are the recording user's favourites (here generic types:
 # Cell, Gap Junction, Conventional, Postsynapse, Ribbon Synapse, Adherens). Nothing is saved.

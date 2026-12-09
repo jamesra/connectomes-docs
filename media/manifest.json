@@ -741,68 +741,68 @@
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/find-a-cell.yaml",
-          "sha256": "c20020f62ddc7daa4634b8c38b24df1de94a8db460209b8cd9c01252b5aabc8a"
+          "sha256": "4133988ef1671c200191445c2f9fc875a14f4f674a5ff2cfbf000067804cdbd9"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "e1bfaf09c43ab3c267f857c32cf5a2c2449223147b5c9b88a56865646ee8b0a4",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "25c9d5347f476e58dc3a5db3a92ce331d48b30958d6b7c41f84cab80a8d5672d",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/find-a-cell.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/find-a-cell.yaml",
-          "sha256": "c20020f62ddc7daa4634b8c38b24df1de94a8db460209b8cd9c01252b5aabc8a"
+          "sha256": "4133988ef1671c200191445c2f9fc875a14f4f674a5ff2cfbf000067804cdbd9"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "d773f931e030cf70d4e96af78f021308c608c77c23bf42f1d0fde8221b90ce2c",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "6f9b539d870e1e7f06d2f72f6c9697280f8089a2e1bdce2e053ced0e18453fc2",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/find-a-cell-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/find-a-cell.yaml",
-          "sha256": "c20020f62ddc7daa4634b8c38b24df1de94a8db460209b8cd9c01252b5aabc8a"
+          "sha256": "4133988ef1671c200191445c2f9fc875a14f4f674a5ff2cfbf000067804cdbd9"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "1d379e6cf47cac29133abc00a1f766ebdfed0995bba3853e59713e500dcba725",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "5464926392eeb3d2b5c4e4e1a920cc269bd31fe1934358b512130775890fc81e",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/find-a-cell.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/find-a-cell.yaml",
-          "sha256": "c20020f62ddc7daa4634b8c38b24df1de94a8db460209b8cd9c01252b5aabc8a"
+          "sha256": "4133988ef1671c200191445c2f9fc875a14f4f674a5ff2cfbf000067804cdbd9"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "output_sha256": "aa4c7eb62676c9a7794212accaf885a9e46936f5af93b6029f8d189b6d29635b",
-      "release_tag": "media-2026-12-09q"
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "release_tag": "media-2026-12-10f"
     },
     "landing/banner.jpg": {
       "script": "media/scripts/landing_images.py",
@@ -1135,68 +1135,68 @@
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/go-to-a-position.yaml",
-          "sha256": "c9d39f05ef885a64f9df73906f6b441f5bef25199dee9d1d5728895c626287b3"
+          "sha256": "fe2f30e6814c2e77b502cee155477caea473b30d470a5b841a9582f79a38b7d5"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "78bafe39ea42c687ae685e7034c71615110357d93a2204e11d8e2490feb45c80",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "cbe5b771581ee4c9af1b7b50799666b4b2fa7f287b7571678c1e6eb23d203fe8",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/go-to-a-position.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/go-to-a-position.yaml",
-          "sha256": "c9d39f05ef885a64f9df73906f6b441f5bef25199dee9d1d5728895c626287b3"
+          "sha256": "fe2f30e6814c2e77b502cee155477caea473b30d470a5b841a9582f79a38b7d5"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "3a17bac489127daeb72d71c5e691f7cb8d9b1f1dfa96c8025968d319c62ebe94",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "a6314973468b4e97e1e9c99e8f5fe7e1a8ed365b64ebf4e1f5369025ef63c2af",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/go-to-a-position-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/go-to-a-position.yaml",
-          "sha256": "c9d39f05ef885a64f9df73906f6b441f5bef25199dee9d1d5728895c626287b3"
+          "sha256": "fe2f30e6814c2e77b502cee155477caea473b30d470a5b841a9582f79a38b7d5"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "c46aa12b319cb185eab55a5ee42859d9b2c531cad32ff9daf82f84afbf1ea271",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "043c7f6af9d73e01799e2a73714e043e0bd12effcbf0b19d6283194a8814771c",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/go-to-a-position.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/go-to-a-position.yaml",
-          "sha256": "c9d39f05ef885a64f9df73906f6b441f5bef25199dee9d1d5728895c626287b3"
+          "sha256": "fe2f30e6814c2e77b502cee155477caea473b30d470a5b841a9582f79a38b7d5"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "db89d8a5436d6785d8940fd21e08af2b7416388be90fac616e0a622c4f6cd9d8",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "7a24c254c0d19359dfa50a9eefdb9314b07128627ead60b0c399ff1380d1766e",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/hide-overlays.webm": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -1271,68 +1271,68 @@
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/synapse-dyad.yaml",
-          "sha256": "1eccf1671a253bc557712ed2cdb12c1d45af80063230f0ec4255ba289c1fca0b"
+          "sha256": "8b2794ef46506ef96f7e63b7a53940a5ab661ddd6bb2fa933f51d43014f10f65"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "cd10b130a488f8c115852510c776490a0eebc2a07ed8561a4a069859d73bf17e",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "058d953b1042852c6ac6451f418013c9df266fc6a625d92d6fc85798a5afbb06",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/synapse-dyad.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/synapse-dyad.yaml",
-          "sha256": "1eccf1671a253bc557712ed2cdb12c1d45af80063230f0ec4255ba289c1fca0b"
+          "sha256": "8b2794ef46506ef96f7e63b7a53940a5ab661ddd6bb2fa933f51d43014f10f65"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "351a5eaa6b52473c3daf7c11cde342670ee8c480a96268cbd71216c1adc0f93a",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "b46ea9278c86bfdf2abc0b45aa446555304c7ca20a3cd183b1209f1d1452d739",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/synapse-dyad-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/synapse-dyad.yaml",
-          "sha256": "1eccf1671a253bc557712ed2cdb12c1d45af80063230f0ec4255ba289c1fca0b"
+          "sha256": "8b2794ef46506ef96f7e63b7a53940a5ab661ddd6bb2fa933f51d43014f10f65"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "24a7eefafcbae4e318a6ecf539278342c58db57e955d58338bd8d2cef85779fe",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "772e1228efd65a41aa9b26c00e9bd340af4e613c9594ae598b887723c1ca1913",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/synapse-dyad.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/synapse-dyad.yaml",
-          "sha256": "1eccf1671a253bc557712ed2cdb12c1d45af80063230f0ec4255ba289c1fca0b"
+          "sha256": "8b2794ef46506ef96f7e63b7a53940a5ab661ddd6bb2fa933f51d43014f10f65"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "01ecf21e1ce404fe9693fc91da37044ecce9c8ad1e88b7851a9dde981f4e8852",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "a4b2a3712588b30e7ca3b4e5d05f5c8f5ac3a0f774ac8997195e542f5badaab0",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/gap-junction-sections.webm": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -2201,68 +2201,68 @@
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/go-to-location-id.yaml",
-          "sha256": "f743e1cad8155fce5230a49fe92515b1399538078c5b09b28ae13f7f45a349ae"
+          "sha256": "8247b5f0c6d0f2d1489b5fe9491b88476d11ec6e3da395c68448036deb6c67fe"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "1d9ddf9d04cd623c8371d77b56c83af3d6613dfd290bd456114165e8b3e30008",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "8755ad37b469ca533ec0b44340b9e0bb4b7a55db608dd1d57a9f6982931ec1c0",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/go-to-location-id.mp4": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/go-to-location-id.yaml",
-          "sha256": "f743e1cad8155fce5230a49fe92515b1399538078c5b09b28ae13f7f45a349ae"
+          "sha256": "8247b5f0c6d0f2d1489b5fe9491b88476d11ec6e3da395c68448036deb6c67fe"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "7dc6df8caa86776d17e9916dd425c43b70130449eb9a055b3b92624db99e71b3",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "1bf29c715cba0a96b80ab6f198386df207f3e1de7e42963654c4542c4350a54e",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/go-to-location-id-still.png": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/go-to-location-id.yaml",
-          "sha256": "f743e1cad8155fce5230a49fe92515b1399538078c5b09b28ae13f7f45a349ae"
+          "sha256": "8247b5f0c6d0f2d1489b5fe9491b88476d11ec6e3da395c68448036deb6c67fe"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
+      "output_sha256": "386cf0107b7f5bcff1d1bb33bac49a66ed4c80f8e6ca93be77d8081276b4340c",
       "data": "RC1 public volume, anonymous access (Viking --demo --record)",
-      "output_sha256": "d74c118938bdbe1823f68717964dbf3961ba7bae73d56dc71106c5bf10954d46",
-      "release_tag": "media-2026-12-09q"
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/go-to-location-id.vtt": {
       "script": "media/scripts/viking_clips/runner.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/viking_clips/clips/go-to-location-id.yaml",
-          "sha256": "f743e1cad8155fce5230a49fe92515b1399538078c5b09b28ae13f7f45a349ae"
+          "sha256": "8247b5f0c6d0f2d1489b5fe9491b88476d11ec6e3da395c68448036deb6c67fe"
         },
         {
-          "path": "<Viking release build>/e52c6cce/Viking.exe",
-          "version": "1.2.157.0",
-          "commit": "e52c6cce"
+          "path": "<Viking release build>/a3eaf8a9/Viking.exe",
+          "version": "1.2.159.0",
+          "commit": "a3eaf8a9"
         }
       ],
-      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
       "output_sha256": "0360c37159935697d75420e1a1416a246c02be901622ce250c37d74c0415da52",
-      "release_tag": "media-2026-12-09q"
+      "data": "RC1 public volume, anonymous access (Viking --demo --record)",
+      "release_tag": "media-2026-12-10f"
     },
     "viking-clips/why-registration-matters.webm": {
       "script": "media/scripts/before_after.py",

@@ -1,4 +1,4 @@
-# Open a position someone shared (Ctrl+C text pasted into Ctrl+G): the Go to location box is filled in, then the view
+# Open a position someone shared (Ctrl+C text pasted into Ctrl+G): the Go to X, Y, Z box is filled in, then the view
 # moves to that section, place and zoom.
 # Start: section 100, another part of RC1, downsample 16. Target: X 62890 Y 49338 Z 185 DS 1, ribbon synapse 847
 # (location 22544, public OData 2026-12-06), where tissue fills the view.
@@ -11,7 +11,7 @@ width: 1280
 height: 720
 poster_frame: 90
 alt: >-
-  Viking showing labelled cell bodies on section 100 of RC1, zoomed out. The Go to location box opens with the four
+  Viking showing labelled cell bodies on section 100 of RC1, zoomed out. The Go to X, Y, Z box opens with the four
   numbers 62890, 49338, 185 and 1 typed in, then the view jumps to section 185, close in on a ribbon synapse.
 steps:
   - {op: open, x: 50000, y: 70000, z: 100, ds: 16}
@@ -19,6 +19,6 @@ steps:
   - {op: hold, frames: 24}
   - {op: caption, text: "Ctrl+G, then paste the position: X, Y, Z and downsample"}
   - {op: ui, dialog: goto_location, text: "62890, 49338, 185, 1", type_frames: 48, hold: 24}
-  - {op: caption, text: "Go!: same section, place and zoom as the sender"}
+  - {op: caption, text: "Go: same section, place and zoom as the sender"}
   - {op: open, x: 62890, y: 49338, z: 185, ds: 1}
   - {op: hold, frames: 72}

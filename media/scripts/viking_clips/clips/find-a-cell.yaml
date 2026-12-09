@@ -1,4 +1,4 @@
-# Go to a structure: F11 opens the Enter Structure ID box; Goto Structure goes to the structure's location nearest the
+# Go to a structure: F11 opens the Go to Structure ID box; Go to Structure ID goes to the structure's location nearest the
 # last click. The clip types 180 into the box, then opens that location (5520, structure 180) directly.
 # 24 fps: 24 + 48 + 48 + 96 + 24 = 240 frames, 10 s. Needs Viking-Net4.8 6fbaa5a4 (ui op).
 name: find-a-cell
@@ -9,7 +9,7 @@ width: 1280
 height: 720
 poster_frame: 70
 alt: >-
-  Viking in another part of RC1 with the Enter Structure ID box open at the top right and 180 typed in, then jumping to
+  Viking in another part of RC1 with the Go to Structure ID box open at the top right and 180 typed in, then jumping to
   cell 180 and panning right to its neighbour, cell 179.
 steps:
   - {op: open, x: 50000, y: 51000, z: 3, ds: 16}
