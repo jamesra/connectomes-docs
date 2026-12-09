@@ -143,7 +143,7 @@ nothing.
 For each pair, go to one of the locations (**F12**) and look. If both trace the same process, keep the trace that
 continues furthest, and delete the other one's locations back to the branch point. Synapse halves are child
 structures of the cell, not of its locations, so they stay; step 5 finds a synapse that both of you placed. If the two are different processes that touch, leave them. The check compares centres and sizes only, so it can
-miss a duplicate drawn small and off-centre; stepping through the branch points with **+** and **-** finds those.
+miss a duplicate drawn small and off-centre; stepping through the branch points with **=** and **-** finds those.
 
 ## Troubleshooting
 

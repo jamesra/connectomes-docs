@@ -68,7 +68,7 @@ From the volume's type notes, or from whoever leads its annotation, find out:
 ## 2. Find the axon at the soma
 
 1. Trace the soma first ([Trace a cell and its connections](trace-a-cell-and-its-connections.md)).
-2. Step through the soma's sections (**+**, **-**) and look for one process that leaves on the side away from the
+2. Step through the soma's sections (**=**, **-**) and look for one process that leaves on the side away from the
    IPL, or from the base of a primary dendrite, and thins to an even width.
 3. Follow it a few sections. No ribosomes after the first stretch, no synapses, heading for the inner surface: that is
    the axon. A cell with no such process may be a displaced amacrine cell

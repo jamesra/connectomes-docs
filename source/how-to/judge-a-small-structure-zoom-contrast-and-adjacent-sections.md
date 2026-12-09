@@ -103,7 +103,7 @@ What the steps tell you:
 | Opens onto the cell membrane on one section, closed on the next | A pit at the membrane (caveola, coated pit) | [Recognise organelles in the tissue](../explanation/recognise-organelles.md) |
 | Is a dark band along a membrane for several sections, with vesicles behind it | A synapse | [Trace a synapse that spans several sections](trace-a-synapse-that-spans-several-sections.md) |
 
-**Plus** and **Minus** skip section numbers the volume doesn't have, so check which section you are on.
+**=** and **Minus** skip section numbers the volume doesn't have, so check which section you are on.
 When a neighbour is damaged or missing, judge from the next good one
 ([Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md)).
 

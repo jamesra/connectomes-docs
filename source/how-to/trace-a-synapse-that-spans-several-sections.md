@@ -63,7 +63,7 @@ ribbon's line on section 250, where all three halves are present. Its record in 
 
 Start with the half on the first section where the density shows; the line you placed last is that half's line.
 
-1. Press **+** (or **-**) to the next section. The line on the section you left now shows as a circle with an
+1. Press **=** (or **-**) to the next section. The line on the section you left now shows as a circle with an
    arrow, in the half's colour.
 2. Put the mouse on the middle of the density on this section and press **Enter** (or **F3**). A copy of the line
    you placed last appears, centred on the pointer, with the same shape, length and width.
@@ -191,7 +191,7 @@ see [Find and fix common tracing mistakes](find-and-fix-common-tracing-mistakes.
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
 | **Enter** places a circle, not a line | The location you placed last is a cell's circle. | Press **Esc**, then drag from the half's arrow circle instead. |
-| **Enter** does nothing | The location you placed last is on this section, or you have placed none in this session. | Press **+** or **-** first, or drag from the half's arrow circle. |
+| **Enter** does nothing | The location you placed last is on this section, or you have placed none in this session. | Press **=** or **-** first, or drag from the half's arrow circle. |
 | `The new linked location must be on a different section.  Location links cannot be linked on the same section.` | The copy was started on the section of the line it continues. | Go to the next section first. |
 | A drag on the placed line draws a link line instead of moving it | The drag started off a control point. | Press **Esc**. Drag a point, or **Shift** + drag a point to move the whole line. |
 | **Ctrl** + click on a point removes nothing | The line has only two points. | Add a point first, or draw the line again with the pen. |

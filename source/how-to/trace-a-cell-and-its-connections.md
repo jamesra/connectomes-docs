@@ -65,7 +65,7 @@ process there. A circle records only a centre and a radius.
 
 ## Continue onto the next section
 
-1. Press **+** (up) or **-** (down) to move to the next section. The cell's location on the section you left shows as
+1. Press **=** (up) or **-** (down) to move to the next section. The cell's location on the section you left shows as
    a circle with an arrow.
 2. In Pen Mode, draw a closed loop round the cell's profile, ending across its own start, and draw it through the
    arrow: start the stroke on the arrow, or let the loop run over it. A loop that only encloses the arrow offers

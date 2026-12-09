@@ -133,6 +133,8 @@ child locations farthest from the cell:
 
 ### Read the output
 
+The distances use volume positions. On RC1 the stored volume positions are stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); check the sections this depends on before trusting distances across sections.
+
 | Line | Looks wrong when | What to do |
 | --- | --- | --- |
 | `label: (none)` | Always, for a cell you call finished. | Set the label ([Label, tag and add notes](label-tag-and-note-a-structure.md)). An analysis counts a cell with no label as unclassified. |

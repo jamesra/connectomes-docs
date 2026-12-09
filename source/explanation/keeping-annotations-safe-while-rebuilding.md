@@ -105,7 +105,8 @@ Two rules follow from moving by tile:
 
 Run one pipeline at a time on a volume, from one host. Each `VolumeData.xml` save is atomic, but saves are not locked
 across processes: two pipelines that load the same file and save it both keep only the last writer's changes. On a
-CIFS share the second pipeline can also fail with `BlockingIOError` and still exit 0, so the failure is easy to miss.
+CIFS share the second pipeline can also fail with `BlockingIOError` (or log `write lock <path> still held by another
+writer after <n> s`, a `WriteLockTimeout`) and still exit 0, so the failure is easy to miss.
 Queue the runs instead (`--then` chains them in one process).
 
 ## Afterwards: refresh the volume positions

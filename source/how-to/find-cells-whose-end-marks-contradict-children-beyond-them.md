@@ -261,7 +261,7 @@ Changing the mark or the child changes another annotator's cell: check who is wo
 ([Work alongside other annotators](work-alongside-other-annotators.md)).
 
 1. Press **F12**, type the `end_location` number and press **Enter**. Look at the tip on this section and on the
-   sections it points to (**+** and **-** step one section).
+   sections it points to (**=** and **-** step one section).
 2. Press **F12** again and go to the child's location from `child_list`. Check which process it sits on.
 3. Decide, and fix:
 

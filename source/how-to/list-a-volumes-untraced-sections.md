@@ -168,7 +168,7 @@ work list: untraced-sections.csv
 
 For each listed section:
 
-1. In Viking, open the **Sections** tab in the panel on the left and go to the section, or step to it with **+** and
+1. In Viking, open the **Sections** tab in the panel on the left and go to the section, or step to it with **=** and
    **-**.
 2. Zoom out until you see the whole section, then step to the sections either side and back.
 3. Find the row that matches:

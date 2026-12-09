@@ -62,7 +62,7 @@ nuclei ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).
 
 1. Start from the soma if you can: it decides more surely than any process. Look for the small dark nucleus with
    clumped chromatin and the thin rim of cytoplasm.
-2. Step up and down with **+** and **-** through the soma. A microglial soma is small and irregular, and processes
+2. Step up and down with **=** and **-** through the soma. A microglial soma is small and irregular, and processes
    leave it in several directions.
 3. Starting from a process instead: follow it back to a soma before you decide. A thin process with no vesicle cloud
    and no glycogen or filaments, ending in fine tips, is a candidate.

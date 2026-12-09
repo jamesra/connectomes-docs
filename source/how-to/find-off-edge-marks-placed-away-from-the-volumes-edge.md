@@ -223,7 +223,7 @@ changes another annotator's cell: check who is working on it first
 ([Work alongside other annotators](work-alongside-other-annotators.md)).
 
 1. Press **F12**, type the `location` number and press **Enter**. Look at the process on this section, and step two
-   or three sections each way with **+** and **-**.
+   or three sections each way with **=** and **-**.
 2. Zoom out (**PgDn**) to see where the section's edge is, and whether the section is torn, folded or has a black
    patch of missing tiles there.
 3. Decide, and fix:

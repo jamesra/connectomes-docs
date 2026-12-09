@@ -30,7 +30,7 @@ them; the yellow ticks point at the same place on every section.
 
 ## 1. Step through the sections
 
-1. Put the pointer on the dark stretch and step two or three sections each way with **Plus** and **Minus**, and back.
+1. Put the pointer on the dark stretch and step two or three sections each way with **=** and **Minus**, and back.
 2. Hold **Space** on each section, so the annotations don't cover the membrane.
 3. Zoom out once (mouse wheel towards you) and look at how far the dark band reaches.
 

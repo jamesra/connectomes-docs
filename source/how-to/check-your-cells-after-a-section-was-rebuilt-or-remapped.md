@@ -64,7 +64,7 @@ the wrong tissue.
 
 1. Go to each cell you traced through the section (**F11**, [Find a cell](find-a-cell.md)), then to its location on
    the section.
-2. Step to the sections above and below (**+**, **-**) and back. The outline should sit on the same process in all
+2. Step to the sections above and below (**=**, **-**) and back. The outline should sit on the same process in all
    three, as it did before.
 3. Open the cell's **Properties** (right double-click a location, **Properties**), **Locations** tab, and sort by
    **Modified (UTC)**. The rows for that section show the time of the move and the operator's name: that is the

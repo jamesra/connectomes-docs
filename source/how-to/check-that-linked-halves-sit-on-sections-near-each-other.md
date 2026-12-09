@@ -221,6 +221,8 @@ Halves and links another annotator made are theirs to change unless you are sure
 
 ## 3. Check the volume
 
+On RC1 the stored volume positions are stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); check the sections this depends on before trusting distances across sections.
+
 Run the script again. A pair whose halves now share a section is gone from the list; a pair you decided to keep
 stays, with your note on it.
 

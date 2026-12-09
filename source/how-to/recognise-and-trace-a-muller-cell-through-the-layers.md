@@ -104,7 +104,7 @@ Write the choice in the cell's notes when you start it, so the next person knows
 
 ## 2. Find and draw the soma
 
-1. In the INL, look for an irregular profile wedged between neuronal somata, with glial contents. Step up and down a few sections (**+**, **-**): a Müller soma sends thin flanges between its neighbours
+1. In the INL, look for an irregular profile wedged between neuronal somata, with glial contents. Step up and down a few sections (**=**, **-**): a Müller soma sends thin flanges between its neighbours
    on every section, where a neuronal soma stays round.
 2. Make one structure of the volume's type for it, with its label
    ([Trace a cell and its connections](trace-a-cell-and-its-connections.md)).

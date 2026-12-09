@@ -144,7 +144,7 @@ a tag saved without one says `no name stored`.
 
 Look at the contact on every section where the two halves face each other, not only the one in the message.
 
-1. Step through the sections of both halves with **Plus** and **Minus**, one section at a time, and one section
+1. Step through the sections of both halves with **=** and **Minus**, one section at a time, and one section
    beyond each end.
 2. On each section, check three things:
    - your half lies on your cell's membrane, on the process you traced there;

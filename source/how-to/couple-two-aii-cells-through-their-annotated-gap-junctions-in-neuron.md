@@ -333,6 +333,7 @@ How to read it:
 
 ## Limits
 
+- **RC1 volume positions are stale.** Positions from `VolumeX` and `VolumeY` are off on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`): check the sections you depend on before trusting distances across sections.
 - **Only linked, annotated junctions are coupled.** A junction whose partner half was never annotated, or whose two
   halves were never linked, has no partner and is not in the table; cells 514 and 2610 had no unlinked gap junctions
   on 2026-12-08. [Find your cell's unlinked synapse halves](find-your-cells-unlinked-synapse-halves-across-the-volume.md)

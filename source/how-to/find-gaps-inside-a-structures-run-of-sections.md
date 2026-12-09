@@ -219,7 +219,7 @@ type names are RC1's; your volume prints its own.
 
 Start with the sections at the top of `sections with the most gaps`, then go through the rest.
 
-1. Press **F12**, enter `location`, and press **+** (or **-**) to the skipped section.
+1. Press **F12**, enter `location`, and press **=** (or **-**) to the skipped section.
 2. Look where the structure should be, and compare with the sections either side
    ([Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md),
    "See a damaged section"):

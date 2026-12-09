@@ -198,7 +198,7 @@ The list says where to look. The tissue decides. Take one cell at a time, so tha
    ([Label, tag and add notes](label-tag-and-note-a-structure.md)). Look for the location number, a pasted
    position, or words such as "possible merge".
 2. In Viking, press **F12**, type the location number and press **Enter**. Viking centres on it.
-3. Step through the sections around it with **+** and **-**, one section at a time, at least two sections beyond
+3. Step through the sections around it with **=** and **-**, one section at a time, at least two sections beyond
    each section in `links to`. Don't use **Shift+=** for this: it skips ten sections.
 4. Follow the membrane and the contents from section to section
    ([Tell a crossing or touching process from a branch](tell-a-crossing-or-touching-process-from-a-branch.md),

@@ -180,9 +180,9 @@ where the location really is; the script's µm are from stored positions.
    there is room. Right double-click the line just outside the location's circle. The menu shows
    **Go to partner** with the far location's number, **Delete Link** and **Split structure**.
 3. Choose **Go to partner**. Viking pans to the far end on the same section, at the same zoom. Step to the far
-   location's own section with **+** or **-** and look at what it sits on: another cell's profile, empty space, a
+   location's own section with **=** or **-** and look at what it sits on: another cell's profile, empty space, a
    membrane, or the cell itself (a branch you did not expect).
-4. Go back with **F12** and the first number, and step with **+** and **-** across the sections the link spans.
+4. Go back with **F12** and the first number, and step with **=** and **-** across the sections the link spans.
    Follow the cell's own process: does it run straight past, as the detour note says?
 
 A link across many sections (cell 17527's runs 170 sections) may not be drawn at all: Viking draws a link on a

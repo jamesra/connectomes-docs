@@ -60,7 +60,7 @@ other types.
    ([Place a structure type that has no key](place-a-structure-type-that-has-no-key.md#change-the-shape)).
 4. **Go on along the border on this section**, one marker about every 10 µm (the scale bar at the bottom right
    helps). Place more where the border bends.
-5. **Step through the stack** with **+** and **-** and repeat on sections every few sections, so that the markers,
+5. **Step through the stack** with **=** and **-** and repeat on sections every few sections, so that the markers,
    seen from above, cover the whole area without holes. In RC1 the border's line moves across the section from one
    section to the next, so markers on a new section fill in new ground.
 6. **Mark the other border the same way**, over the same area. A depth needs a surface on both sides.

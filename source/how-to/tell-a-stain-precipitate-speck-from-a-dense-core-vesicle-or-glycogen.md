@@ -64,7 +64,7 @@ surface only. Tissue continues: a vesicle or a glycogen-rich profile shows again
 
 ## 2. Step through the adjacent sections
 
-1. Press **+** and **-** one section at a time, two sections each way. Never **Shift+=** here: a vesicle may show
+1. Press **=** and **-** one section at a time, two sections each way. Never **Shift+=** here: a vesicle may show
    on one or two sections only.
 2. On each section, look at the same place in the same process:
 
@@ -121,4 +121,4 @@ contact, shown as an example, not a rule.
 | Many black specks of different sizes over a patch, with haze | Dirt or precipitate over that part of the section | Trace from the neighbours ([Recognise damaged and missing sections](recognise-damaged-and-missing-sections-while-tracing.md)). |
 | A "glycogen" profile in a cell you traced as a neuron | Precipitate specks, or a glial process joined to the cell by a wrong link | Step through the sections (step 2); if the granules repeat, check the link ([Tell a crossing or touching process from a branch](tell-a-crossing-or-touching-process-from-a-branch.md)). |
 | Dark granules, and you can't tell glycogen from ribosomes | Both are small dark particles | Ribosomes sit on endoplasmic reticulum or in small spirals; glycogen lies free. |
-| **+** skips a section number | The volume has no section with that number | Nothing; read the section it stepped to. |
+| **=** skips a section number | The volume has no section with that number | Nothing; read the section it stepped to. |

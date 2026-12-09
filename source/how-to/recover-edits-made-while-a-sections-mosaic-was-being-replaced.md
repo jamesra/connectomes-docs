@@ -49,7 +49,7 @@ the window or from a Viking that stayed open through it are the ones to check.
 1. Close Viking and open the volume again. If the tissue on the section still looks like the old one, clear the image
    cache ([Clear Viking's image cache](clear-vikings-image-cache.md)).
 2. Go to the section. An edit saved against the old mosaic shows as one of these:
-   - an outline beside its process, while the same process on the sections above and below (**+**, **-**) is
+   - an outline beside its process, while the same process on the sections above and below (**=**, **-**) is
      outlined correctly;
    - several outlines from one sitting all offset in the same direction by the same amount;
    - a synapse or gap junction half lying across cytoplasm or on another cell's membrane.

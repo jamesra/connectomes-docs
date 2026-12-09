@@ -27,7 +27,7 @@ class](find-the-partner-classes-of-a-cell-class.md)), check whether they change 
 The **edge** is the convex hull of every location annotators marked **Off Edge**
 ([Choose Off Edge or Untraceable](choose-off-edge-or-untraceable.md)), in volume coordinates (`VolumeX`, `VolumeY`).
 Marks where a process leaves through the first or last section lie inside the hull and do not move it. On
-2026-12-06 the hull was 249 µm across (as a circle of the same area), in line with the paper's figure.
+2026-12-06 the hull was 249 µm across (as a circle of the same area), in line with the paper's figure. On RC1 the stored volume positions are stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); check the sections this depends on before trusting distances across sections.
 
 For every cell of the class, one row:
 

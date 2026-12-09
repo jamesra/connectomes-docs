@@ -49,7 +49,7 @@ large aggregates of organised smooth endoplasmic reticulum
 
 ## 2. Follow it before you decide
 
-1. Step up and down with **+** and **-** for several sections. A neuronal process keeps its contents; a glial
+1. Step up and down with **=** and **-** for several sections. A neuronal process keeps its contents; a glial
    process changes shape and may open into a sheet.
 2. Follow it to a larger profile. Where it joins a soma, the soma decides: glial somata have their own look in each
    tissue (for example, Müller cell somata in the inner nuclear layer of the retina, the small dark nucleus of a

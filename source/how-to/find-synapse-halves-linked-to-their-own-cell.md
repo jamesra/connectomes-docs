@@ -194,7 +194,7 @@ script still looks for them.
 
 ## 2. Decide what each one means
 
-Look at each link in Viking: press **F12**, enter the location, and step one section at a time (**+**, **-**) across
+Look at each link in Viking: press **F12**, enter the location, and step one section at a time (**=**, **-**) across
 both halves' sections and two or three past them. Then find the row that matches:
 
 | What you find | What it usually means | Where to decide and fix it |

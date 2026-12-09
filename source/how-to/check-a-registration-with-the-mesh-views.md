@@ -67,7 +67,7 @@ differently; the one the volume is built from is the default.
 
 ### Keep a different mosaic on each section
 
-By default the mosaic you choose follows you: step to another section (**+**, **-**) and Viking draws that
+By default the mosaic you choose follows you: step to another section (**=**, **-**) and Viking draws that
 section with the same mosaic. Choose **Section → Section Specific Transforms** to change this: each section then
 keeps the mosaic you last chose for it, and a section you have not changed shows its default. Use it to keep one
 section on **Translated_Stage** while its neighbours stay on **Grid**.

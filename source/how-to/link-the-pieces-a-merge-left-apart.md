@@ -234,7 +234,7 @@ nearest somewhere in the middle; link where the process really continues, usuall
 ## Make each link in Viking
 
 1. Press **F12**, type the first location number and press **Enter**. Viking centres on it.
-2. Look at the proposal in the tissue. Step with **+** and **-** across the sections between, if any.
+2. Look at the proposal in the tissue. Step with **=** and **-** across the sections between, if any.
 3. Link, depending on what you see:
 
    | What you see | What to do |

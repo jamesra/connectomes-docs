@@ -59,7 +59,7 @@ cluster is not enough to call it an endosome: look for the cues in the table on 
 1. Zoom past your tracing zoom, hold **Space** to hide the annotations, and brighten the section one or two steps if
    the edges are faint: a coat is grey, and grey edges stand out on a paler background
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
-2. Step one section at a time (**+**, **-**) two or three sections each way. Never **Shift+=** here: a coated
+2. Step one section at a time (**=**, **-**) two or three sections each way. Never **Shift+=** here: a coated
    vesicle may show on one section only.
 3. On each section note: how many profiles, their size against the vesicles around them, whether one has a coat,
    whether it opens to the membrane, and whether there is a density on the other cell.

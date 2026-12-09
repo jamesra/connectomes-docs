@@ -60,7 +60,7 @@ Look across the membrane from the half, at the profile on the other side of the 
 | --- | --- |
 | A circle or outline with a number | The partner is traced here. Add its half and the link: steps 2 to 4 below, with that cell as parent. |
 | No annotation, but a circle with an arrow | The partner is traced on the next section. Drag from the arrow into the profile to place its location here, then steps 2 to 4. |
-| Nothing | Press **+** and **-** a few sections each way, following the profile. If a number appears, that cell is the partner: trace it back to the synapse from there. If none appears, start a new cell (step 1). |
+| Nothing | Press **=** and **-** a few sections each way, following the profile. If a number appears, that cell is the partner: trace it back to the synapse from there. If none appears, start a new cell (step 1). |
 
 Starting a new cell on a process that is already traced elsewhere makes one cell under two numbers; it is fixed by a
 merge, which needs Review rights ([Split or merge a cell](split-or-merge-a-cell.md)).
@@ -112,7 +112,7 @@ will continue pulses; check it before you press.
 1. Go to a section next to the cell's first location.
 2. Drag from the cell's arrow circle into its profile and release. Viking places a circle there, linked to the cell,
    and that circle is now the location you placed last.
-3. Go on with **+** or **-** and **Enter** as usual ([Trace a cell and its connections](trace-a-cell-and-its-connections.md)).
+3. Go on with **=** or **-** and **Enter** as usual ([Trace a cell and its connections](trace-a-cell-and-its-connections.md)).
 4. Claim the cell: mouse on a location, **F4** for `In Progress` (on RC1: no key, {ref}`RC1's keys <rc1-keys>`), and write in the **Notes** tab which synapse you
    started it from, for example "started from ribbon 31273 of cell 180"
    ([Pick a cell to trace and hand it on](pick-a-cell-and-hand-it-on.md)).

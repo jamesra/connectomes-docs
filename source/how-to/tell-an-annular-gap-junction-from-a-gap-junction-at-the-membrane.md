@@ -54,7 +54,7 @@ the volume's convention says; in the RC1 example they have a type of their own (
    single membrane. A single thin membrane round a pale or grey interior is a vesicle, endosome or multivesicular
    body ([Tell a coated vesicle or endosome from a synaptic vesicle](tell-a-coated-vesicle-or-endosome-from-a-synaptic-vesicle-near-the-membrane.md)).
    A double membrane with folds (cristae) across the inside is a mitochondrion.
-3. Step one section at a time each way with **+** and **-**, to where the ring disappears on both sides.
+3. Step one section at a time each way with **=** and **-**, to where the ring disappears on both sides.
 4. On each section, ask whether the ring or the band touches the cell's plasma membrane, and whether the profile
    inside it continues into a cell outside.
 
@@ -120,7 +120,7 @@ annotators place them under the cell, draw them almost all as circles, and never
 ([Structure types and links](../reference/structure-types-and-links.md)). These are RC1's choices, not a rule.
 
 Annular Gap Junction 123711 is on AII amacrine cell 5464, sections 192 to 194. Press **F12** (**Go to Location ID**) and
-enter `1260750` to see it on section 192, then step **+** to see the ring close.
+enter `1260750` to see it on section 192, then step **=** to see the ring close.
 
 % check: odata Structures(123711)?$select=ID,TypeID,ParentID
 ```json

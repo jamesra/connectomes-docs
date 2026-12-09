@@ -207,7 +207,7 @@ location. Cilium 21416 sticks out of the cell by nature, so its locations are li
 ## Decide and fix each one
 
 1. In Viking, press **F12**, type the location number and press **Enter**. Viking centres on the child location.
-2. Step one section up and down with **+** and **-**, and look at whose membrane the child lies on.
+2. Step one section up and down with **=** and **-**, and look at whose membrane the child lies on.
 3. Fix it:
 
    | What you see in Viking | Fix |

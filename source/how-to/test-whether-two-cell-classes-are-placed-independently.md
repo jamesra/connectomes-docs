@@ -170,7 +170,8 @@ mosaic of its own, the spacing supports two types.
 - **Somata seen en face.** Positions are `VolumeX` and `VolumeY`; depth is ignored. Somata in different tiers of
   the inner nuclear layer can lie above each other en face, so two classes can be closer en face than their somata
   could be in one layer. Two classes in one tier cannot overlap at all, and that alone gives a small empty zone of
-  about one soma diameter that is not an interaction.
+  about one soma diameter that is not an interaction. On RC1 the stored volume positions are stale on some sections
+  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 - **Shifts of 20 to 80 µm.** Shorter shifts keep part of the relation they should break; longer ones leave too
   little of the region in common. A dependence that reaches further than 20 µm is partly kept by the shortest
   shifts, which makes the test conservative.

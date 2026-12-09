@@ -39,7 +39,7 @@ the two readable sections on either side. To list the cells whose tracing stops 
 
 1. Look at the column of section numbers on the left edge of the view. A number the volume does not have is drawn in
    **red** with a line through it (in a registered volume such as RC1).
-2. Press **+** or **-**. Viking steps over missing numbers: in RC1, **+** on section 100 goes to 103, because 101 and
+2. Press **=** or **-**. Viking steps over missing numbers: in RC1, **=** on section 100 goes to 103, because 101 and
    102 are missing.
 3. To see every section the volume has, open the **Sections** tab in the panel on the left. Missing numbers are not
    listed.
@@ -54,7 +54,7 @@ pen you can tap a number in the column to go to that section ([Set up a pen tabl
 
 ## See damage on a section
 
-Viking does not mark damage; you see it in the image. Step back and forth (**-**, **+**) and compare with the
+Viking does not mark damage; you see it in the image. Step back and forth (**-**, **=**) and compare with the
 neighbours. The same section can be unreadable in one place and fine a few micrometres away:
 
 | What you see | What it is | Can you trace through it? |
@@ -114,7 +114,7 @@ section" below. Don't end a cell or a process at the square's edge.
 ## Carry a cell across a damaged section
 
 1. Place the cell's location on the last good section (as on any section). It is now the location you placed last.
-2. Press **+** (or **-**) until you reach the next good section.
+2. Press **=** (or **-**) until you reach the next good section.
 3. Put the mouse on the cell and press **Enter** (or **F3**). A circle follows the mouse; click to place it.
    Viking links it to the location you placed last, on any section.
 4. To go back to that location, press **Backspace**.
@@ -187,11 +187,11 @@ volume, change `volume_xml` to the address under **Selected URL:** when you open
 
 | Symptom | Cause | What to do |
 | --- | --- | --- |
-| **+** jumps more than one section number | The numbers in between are missing. | Nothing; they are red in the number column. |
-| **Shift** with **+** lands fewer than ten sections on | It moves ten section numbers, and some are missing. | Nothing. |
+| **=** jumps more than one section number | The numbers in between are missing. | Nothing; they are red in the number column. |
+| **Shift** with **=** lands fewer than ten sections on | It moves ten section numbers, and some are missing. | Nothing. |
 | **Enter** places nothing | You have placed no location in this session, or you are on the section of the one you placed last. | Place the cell's location on the last good section first, then step on. |
 | **Enter** links to the wrong location | It links to the location you *placed* last; moving or reshaping one does not count. | Delete the wrong link (right or middle double-click it, **Delete Link**). If the cell's location on the last good section was placed earlier, there is no direct way to link across; tell your lab lead. |
-| No numbers are red although **+** skips numbers | The volume has no registration (a plain image stack), so Viking does not colour missing numbers. | Use the **Sections** tab. |
+| No numbers are red although **=** skips numbers | The volume has no registration (a plain image stack), so Viking does not colour missing numbers. | Use the **Sections** tab. |
 | The cell's last location shows no arrow on the next good section | A damaged section that exists lies between them; arrows show only the adjacent section. | Use **Enter** (step 3 above). |
 
 ## How these images were made

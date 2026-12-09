@@ -288,6 +288,7 @@ the cell class and say where they came from. One annotated contact becomes one p
 
 ## Limits
 
+- **RC1 volume positions are stale.** Positions from `VolumeX` and `VolumeY` are off on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`): check the sections you depend on before trusting distances across sections.
 - **Position error is small next to a section, and smaller than a segment.** On cell 514 a placed contact sits
   within 0.2 µm of the drawn membrane (median −0.02 µm) and spans 0.2 to 0.3 µm of it; its section is about 3 to
   4 µm long. NEURON puts a point process at the centre of its segment: the {term}`d_lambda rule` gave segments of median

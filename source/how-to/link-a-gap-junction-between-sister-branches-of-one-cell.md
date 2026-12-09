@@ -41,7 +41,7 @@ Look for a profile of another cell inside a loop the branches make; if there is 
 
 ## 2. Make sure both sides are the same cell
 
-1. Step one section at a time (**+**, **-**) from the contact along each branch, and follow it to where it joins the
+1. Step one section at a time (**=**, **-**) from the contact along each branch, and follow it to where it joins the
    cell: a {term}`branch point` or the soma. Never **Shift+=** here.
 2. **Both branches reach the cell through membrane you can follow:** sister branches. Go on to step 3.
 3. **One branch reaches another soma or another traced cell:** two cells. Trace it as a gap junction between cells

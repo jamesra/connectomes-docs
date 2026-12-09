@@ -67,7 +67,7 @@ in the knife. A membrane is there on the neighbours too, but moves a little and 
    parallel straight pale lines on one section are knife marks. Evenly spaced bands across the section are chatter.
 2. Zoom in where the line meets your process. Look for an organelle, a nucleus or a vesicle cloud that it runs
    straight through.
-3. Step one section each way with **Plus** and **Minus**, and back. Look at your process where the line was.
+3. Step one section each way with **=** and **Minus**, and back. Look at your process where the line was.
 4. Decide, and draw:
 
    | You see | What to draw on this section |

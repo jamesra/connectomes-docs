@@ -77,7 +77,7 @@ section 165: the same process is two separate profiles, one outline on each (201
 
 1. Trace the cell up to the last section where the process is one profile, and draw its outline there (the branch
    point).
-2. Press **+** (or **-**) to the next section. The branch point shows as a circle with an arrow, between or over
+2. Press **=** (or **-**) to the next section. The branch point shows as a circle with an arrow, between or over
    the two new profiles.
 3. Turn Pen Mode on (`*`). Start a stroke on the branch point's arrow, run it out to the first branch's membrane,
    follow the membrane all the way round, and end past where you joined it. Click **Linked location**. The outline
@@ -130,7 +130,7 @@ is linked to the one on the next section.
 1. On the first section where the process runs along the section, zoom out until the whole profile is in view.
 2. In Pen Mode, draw one loop along the profile's membrane, all the way round, through the arrow of the cell's
    location on the section before, and end past the start. Click **Linked location**.
-3. Press **+** (or **-**) to the next section and do the same: one outline round the whole profile, drawn through
+3. Press **=** (or **-**) to the next section and do the same: one outline round the whole profile, drawn through
    the arrow of the outline you just made.
 4. Repeat until the process turns through the sections again, then go on section by section as usual.
 

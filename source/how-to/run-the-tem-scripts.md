@@ -221,7 +221,7 @@ in your copy against the import.
 | `-stop-after <a> (step n) comes before -start-at <b> (step m)` | The range is backwards. | Swap them. |
 | `-CameraBpp 14 is not allowed with crush imports; it is only valid with -NoCrush. Crushed codes come from the measured noise and the raw counts, so a camera bit depth is unnecessary when crushing.` | `-CameraBpp` without `-NoCrush`; crushing never uses it. | Leave `-CameraBpp` out, or add `-NoCrush`. |
 | `Read-only file system` | The volume's share was offline when the appliance started. | [Run the build appliance](run-the-build-appliance.md), troubleshooting. |
-| `BlockingIOError` | Two pipelines ran on one volume at once. | Run one script per volume at a time. |
+| `write lock <path> still held by another writer after <n> s` (`WriteLockTimeout`), or `BlockingIOError` on a CIFS share | Two pipelines ran on one volume at once. | Run one script per volume at a time ([Nornir build messages](../reference/nornir-build-messages.md)). |
 | `Image: nornir:prod (GPU=False)` and a slow build on a GPU host | The appliance started without the GPU. | [Run the build appliance](run-the-build-appliance.md), troubleshooting. |
 
 ## Less common

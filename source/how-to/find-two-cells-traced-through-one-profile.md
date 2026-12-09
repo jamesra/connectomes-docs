@@ -208,7 +208,7 @@ The list is of places to look at, not of mistakes. The two examples show the two
 ## Decide and fix each one
 
 1. In Viking, press **F12**, type a location number from the line and press **Enter**. Viking centres on it.
-2. Look at the membranes, and step up and down with **+** and **-** across the sections the line names.
+2. Look at the membranes, and step up and down with **=** and **-** across the sections the line names.
 3. Fix it:
 
    | What you see in Viking | Fix |

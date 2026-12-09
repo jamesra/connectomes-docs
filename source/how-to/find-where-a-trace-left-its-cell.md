@@ -212,7 +212,7 @@ large ratio for a short step; the µm value says how far the trace really moved.
 ## Check and fix each one
 
 1. In Viking, press **F12**, type the first location number and press **Enter**. Viking centres on it.
-2. Step to the other section with **+** or **-**, and back, watching the process. Look at the membranes: does the
+2. Step to the other section with **=** or **-**, and back, watching the process. Look at the membranes: does the
    process at the second location continue the one at the first?
 3. Fix it:
 

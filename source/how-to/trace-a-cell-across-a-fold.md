@@ -57,7 +57,7 @@ showing their shift against the neighbours; data from the script below. -->
 ## Follow a process past the fold
 
 Work with outlines ([Draw outlines](draw-outlines-pen-and-segmentation.md)). Before you place anything on the folded
-section, step to it and back (**-**, **+**) a few times and find the band and both of its edges.
+section, step to it and back (**-**, **=**) a few times and find the band and both of its edges.
 
 1. On the last section before the fold, place the cell's outline as usual.
 2. On the section above or below, look at your process and its neighbours on both sides of where the band lies on the

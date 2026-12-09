@@ -77,7 +77,7 @@ cell 115 on sections 58 to 63; press **F12** (**Go to Location ID**) and enter `
 ## 1. Find the soma's extent
 
 1. Find the nucleus, and the cell's membrane round it.
-2. Step down with **-** until the cell has narrowed into its processes, then up with **+** past the other end. The
+2. Step down with **-** until the cell has narrowed into its processes, then up with **=** past the other end. The
    soma starts and ends there, not where the nucleus does.
 3. Note the processes that leave the soma on each section: each is a branch you follow later.
 

@@ -143,8 +143,8 @@ Cell 173511 has none: its two circles per section are two branches.
 
 ## 5. Work through the sections
 
-1. Outline both branches on 121, then press **+** to step to 122 and outline both again.
-2. Do the same on 123. Press **+** twice: the cell has no location on 124, so go on to 125.
+1. Outline both branches on 121, then press **=** to step to 122 and outline both again.
+2. Do the same on 123. Press **=** twice: the cell has no location on 124, so go on to 125.
 3. On 125, the narrow branch's circle is small (about 100 nm in radius). If no proposal comes, draw the loop.
 4. Step over 126-130: they are outlined already. Look at how the two branches join on 126.
 5. Outline 131, 132, 133 and 134.

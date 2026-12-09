@@ -56,7 +56,7 @@ ribbon material that is not a release site
 | Base at the membrane | One continuous density along the membrane under it | Two densities, with plain membrane between |
 | Partners | The same partners throughout | Often the same partners too: a long postsynaptic density can face several ribbons, so this does not decide |
 
-A damaged or missing section in the run is not a gap: **Plus** and **Minus** skip section numbers the volume lacks,
+A damaged or missing section in the run is not a gap: **=** and **Minus** skip section numbers the volume lacks,
 and a damaged section may hide the ribbon
 ([Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md)).
 
@@ -66,7 +66,7 @@ and a damaged section may hide the ribbon
 
 1. Zoom to full resolution and hold **Space** to hide the annotations while you look
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
-2. Step one section at a time (**+**, **-**) from the first section where ribbon material shows to one past the last.
+2. Step one section at a time (**=**, **-**) from the first section where ribbon material shows to one past the last.
    Never **Shift+=** here: it jumps over the sections that decide the question.
 3. On each section note where the ribbon touches the membrane, if it does, and which processes face it.
 4. Compare with the two tables above.

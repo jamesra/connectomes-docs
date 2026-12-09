@@ -158,7 +158,7 @@ still lists are left out here. What each part of a line tells you:
 | --- | --- |
 | `down`, `up` | The end points away from the location it is linked to: `up` means towards higher section numbers. |
 | `out of the volume` | The end is on the volume's first or last section and points out of it. |
-| `next section 103 (2 missing between)` | The volume has no sections 101 and 102; **+** steps straight from 100 to 103. |
+| `next section 103 (2 missing between)` | The volume has no sections 101 and 102; **=** steps straight from 100 to 103. |
 | `µm from the edge of the imaged area` | How far the location's rim is from the edge of the section's tiles, in its own mosaic. Close to the edge, the process may leave the volume sideways; far inside, it can't. |
 | `child structures past it` | Synapse or gap junction halves of the cell within 10 sections past the end and 5 µm to the side: the process probably goes on to them ([Find cells whose end marks contradict children beyond them](../how-to/find-cells-whose-end-marks-contradict-children-beyond-them.md)). |
 
@@ -190,7 +190,7 @@ can leave the volume sideways, so **Off Edge** is possible; it is right only if 
 
 1. Press **F12**, type `130970`, **Enter**. Zoom out (**PgDn**) until you see the black area beyond the tiles, then
    back in.
-2. Press **+** to step to section 90, and on to the next two or three sections. Follow the branch towards the edge.
+2. Press **=** to step to section 90, and on to the next two or three sections. Follow the branch towards the edge.
 3. Decide:
 
    | What you see | What to do |
@@ -213,7 +213,7 @@ The thinnest branch (radius 0.04 µm) stops on section 100, and the volume
 has no sections 101 and 102. A missing section is not a reason to stop
 ([Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md)).
 
-1. Press **F12**, type `204867`, **Enter**. Press **+**: Viking goes to section 103. The arrow circle of the end
+1. Press **F12**, type `204867`, **Enter**. Press **=**: Viking goes to section 103. The arrow circle of the end
    shows there, because Viking shows the nearest section that exists as the adjacent one.
 2. Look for the branch near the arrow circle. Two sections were lost, so it can have moved a little or branched.
 3. Decide:

@@ -60,7 +60,7 @@ processes. The adjacent sections settle it.
 1. Zoom out once or twice and follow the line. If it runs into a fold's band, or straight across several processes,
    suspect a crease.
 2. Zoom in on the place where it meets your process. Look for a membrane or an organelle that the line cuts through.
-3. Step one section each way with **Plus** and **Minus**, and back. Look at your process where the line was.
+3. Step one section each way with **=** and **Minus**, and back. Look at your process where the line was.
 4. Decide, and draw:
 
    | You see | What to draw on this section |

@@ -52,7 +52,7 @@ with a pinched rim (a gap junction), on the section or its neighbours. A patch w
 
 1. Zoom to full resolution and hold **Space** to hide the annotations while you look
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
-2. Step one section at a time (**+**, **-**) through every section where the patch shows, and two beyond each end.
+2. Step one section at a time (**=**, **-**) through every section where the patch shows, and two beyond each end.
    Never **Shift+=** here: it jumps over the sections that decide the question.
 3. On each section note where the two cells' membranes are sharp, where they are grey, and on which side vesicles
    gather.
@@ -60,7 +60,7 @@ with a pinched rim (a gap junction), on the section or its neighbours. A patch w
    only tell you how far it reaches.
 
 Raising the contrast does not turn a slab into a line; judge at the default contrast. A damaged or missing section in
-the run is not an end: **Plus** and **Minus** skip section numbers the volume lacks
+the run is not an end: **=** and **Minus** skip section numbers the volume lacks
 ([Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md)).
 
 ## 2. Decide which side is which

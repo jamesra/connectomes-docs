@@ -180,7 +180,7 @@ one density may be two structures two sections apart, as 3171 and 3172 may be.
 
 ## Decide what each pair is
 
-Go to the location and step through every section the two halves cover with **+** and **-**. What each half marks
+Go to the location and step through every section the two halves cover with **=** and **-**. What each half marks
 is in [Recognise structures in the tissue](../explanation/recognise-structures.md).
 
 | What you see | What it is | What to do |

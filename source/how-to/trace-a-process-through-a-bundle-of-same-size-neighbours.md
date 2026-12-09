@@ -41,7 +41,7 @@ The method is the same for both. Which way a bundle runs relative to the section
 
 ## 2. Step through one section at a time
 
-1. Zoom to full resolution (**PgUp**) and step one section (**+** or **-**). Never **Shift+=** inside a bundle:
+1. Zoom in (**PgUp**, one step per press) to full resolution and step one section (**=** or **-**). Never **Shift+=** inside a bundle:
    **Enter** after it makes one link across all ten sections, past every place the trace could have changed process.
 2. Find your last location's arrow circle: Viking draws the location from the adjacent section as a circle with an
    arrow, in the cell's colour, at half its size by default (**Adjacent Section Radius**,

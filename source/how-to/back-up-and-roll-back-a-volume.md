@@ -163,4 +163,4 @@ without moving the annotations back leaves those annotations on the wrong tissue
 | After the rollback `TEMBuild` rebuilds sections you did not change | Files were copied without their times (`rsync` without `-a`, `cp` without `-p`). | Restore again with `rsync -a`. |
 | `TEMAlign` applies a correction you did not expect | A `Manual/` `.stos` made after the backup was left in place. | Step 2; move it to the orphans folder. |
 | Annotations sit off the tissue after the rollback | They were moved for the new mosaics and not moved back. | Move them back ([Replace a section's mosaic](replace-a-section-mosaic.md), Undo), then check a few in Viking. |
-| `BlockingIOError` | A pipeline ran on the volume during the restore. | Wait for it to end, then restore again. |
+| `write lock <path> still held by another writer after <n> s` (`WriteLockTimeout`), or `BlockingIOError` on a CIFS share | A pipeline ran on the volume during the restore. | Wait for it to end, then restore again ([Nornir build messages](../reference/nornir-build-messages.md)). |

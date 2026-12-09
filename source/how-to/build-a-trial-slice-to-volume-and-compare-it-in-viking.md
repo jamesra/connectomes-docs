@@ -126,7 +126,7 @@ Viking where the moves are largest.
 3. Go to a place you know, e.g. a cell body or a process that crosses many sections.
 4. Choose **Volume → Transform → TrialS2V1**, then **SliceToVolume1**, and back. The view redraws in place
    ([Choose the volume transform](choose-the-volume-transform.md)).
-5. Under each transform, step through the sections with **+** and **-**. Under the better one, membranes continue
+5. Under each transform, step through the sections with **=** and **-**. Under the better one, membranes continue
    from section to section and a process stays put; under the worse one it jumps sideways or doubles.
 
 Without an annotation context, Viking shows only the images, so nobody's annotations are at stake. When done:

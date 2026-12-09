@@ -55,7 +55,7 @@ itself is rare, and you see it only after following both processes back.
 When the arrow circle of your last location sits over two profiles, or over one profile wider than your process,
 place nothing yet. One wrong link carries the rest of another cell into yours.
 
-1. Zoom to full resolution (**PgUp**).
+1. Zoom in (**PgUp**, one step per press) to full resolution.
 2. Hold **Space** to hide the annotations and see the membranes under them. Let go to bring them back.
 3. Brighten or darken the image (**Ctrl+Shift+=**, **Ctrl+Shift+Minus**; **Ctrl+Shift+0** resets) until the
    membranes stand out
@@ -66,7 +66,7 @@ place nothing yet. One wrong link carries the rest of another cell into yours.
 
 1. Step back one section at a time (**-**), three to five sections, without placing anything. Count the profiles and
    note their width, course and contents.
-2. Step forward one section at a time (**+**) the same distance past the meeting section. Never **Shift+=** here:
+2. Step forward one section at a time (**=**) the same distance past the meeting section. Never **Shift+=** here:
    it jumps over the sections that decide the question.
 3. Find the section where the contact is cut most nearly straight across, so the membrane between the profiles is a
    sharp line. One such section is enough to see a membrane.

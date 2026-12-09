@@ -180,4 +180,4 @@ its tiles; after `ForceUpdateInputTransform` it cleaned nothing.
 | `Stos group Grid1 with downsample 1 does not exist in block TEM` | `-Downsample` was left out, or the group name is wrong. | Add `-Downsample 16` (or 32, 64); the message lists the groups. |
 | No `Removing` line; nothing removed | `-Sections` or `-Transform` matched nothing. | Check the names: `ls "$VOL/TEM/0696/TEM/"*.mosaic`. |
 | A re-run pair or group comes back unchanged | A file in that group's `Manual` folder. | Move it aside ([Protect a slice-to-slice pair](protect-a-slice-to-slice-pair.md)). |
-| `BlockingIOError` | Another pipeline is running on the volume. | Run one at a time. |
+| `write lock <path> still held by another writer after <n> s` (`WriteLockTimeout`), or `BlockingIOError` on a CIFS share | Another pipeline is running on the volume. | Run one at a time ([Nornir build messages](../reference/nornir-build-messages.md)). |

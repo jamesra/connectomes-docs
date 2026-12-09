@@ -138,7 +138,7 @@ overlap can still be told apart by their partners or their molecular signature
   ([Get a cell's skeleton](get-a-cell-skeleton.md)).
 - **Positions are registered, not corrected.** The script reads `VolumeX`, `VolumeY` and `Z` from OData
   ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)); a correction moves
-  locations in X and Y only, so it changes depths very little.
+  locations in X and Y only, so it changes depths very little. On RC1 the stored volume positions are stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); check the sections this depends on before trusting distances across sections.
 - **RC1 only.** The IPL borders are marked only in RC1.
 
 ## Troubleshooting

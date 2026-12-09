@@ -209,7 +209,7 @@ Every structure, with these columns and an empty `outcome` column, is in `mispla
 ## 2. Fix each one in Viking
 
 1. Press **F12**, type the location number and press **Enter**. Viking centres on the child.
-2. Step one section up and down with **+** and **-**, and decide from the tissue what the child is and which cell it
+2. Step one section up and down with **=** and **-**, and decide from the tissue what the child is and which cell it
    belongs to ([Recognise structures in the tissue](../explanation/recognise-structures.md)). To see the tissue under
    a line, point at it and press **Del**: that hides it for a while and deletes nothing; **Insert** over the spot
    brings it back.

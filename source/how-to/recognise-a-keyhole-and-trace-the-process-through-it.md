@@ -61,7 +61,7 @@ case where the loop traps a process.
 
 1. Zoom to full resolution and hold **Space** to hide the annotations while you look
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
-2. Step one section at a time (**+**, **-**) from where the tendril first shows to a few sections past where the
+2. Step one section at a time (**=**, **-**) from where the tendril first shows to a few sections past where the
    small profile leaves the ring. Never **Shift+=** here: the ring may be closed on one or two sections only.
 3. On each section note: is the ring closed or open, where is the dark contact, and where is the small profile.
 4. Follow the small profile out of the ring both ways until it reaches a swelling or a larger process you can name.

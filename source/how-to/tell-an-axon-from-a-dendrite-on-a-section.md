@@ -65,7 +65,7 @@ Where the rule breaks, in the retina for example:
 
 1. Find the cues in the table on this section: width, ribosomes, vesicles, the cytoskeleton, and any synapse on its
    membrane.
-2. Step up and down with **+** and **-** for several sections. A single section can mislead: a dendrite between two
+2. Step up and down with **=** and **-** for several sections. A single section can mislead: a dendrite between two
    branch points can look even, and an axon can be cut at a swelling.
 3. Note which side of each synapse the process is on. Many presynaptic sites and no postsynaptic ones point to an
    axon; the reverse to a dendrite. Both on one process: see the exceptions above.

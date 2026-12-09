@@ -150,7 +150,7 @@ The type names and labels are RC1's; on another volume the script prints that vo
 For each fragment in the list:
 
 1. In Viking, press **F12**, type the location number and press **Enter**. Viking centres on that half.
-2. Find the cleft between the two halves. Step one section at a time with **+** and **-** across the halves'
+2. Find the cleft between the two halves. Step one section at a time with **=** and **-** across the halves'
    sections and two or three beyond. Don't use **Shift+=** here: it skips ten sections.
 3. Find the fragment's own profile. Its circles or outlines sit on one process; follow them on the sections with no
    synapse, where only that process is under them. If the fragment's circle covers both sides of the cleft, point at

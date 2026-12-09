@@ -58,7 +58,7 @@ profiles side by side are therefore not two bipolar terminals until each shows a
 
 1. Zoom to full resolution and hold **Space** to hide the annotations while you look
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
-2. Step one section at a time (**+**, **-**) from the first section where the swelling shows to one past the last.
+2. Step one section at a time (**=**, **-**) from the first section where the swelling shows to one past the last.
    Never **Shift+=** here: it jumps over the sections where a ribbon may be.
 3. On each section look for a ribbon at the membrane. A ribbon cut at a slant may float in the cytoplasm or lie flat
    as a grey patch ([Tell a ribbon synapse from a ribbon cut obliquely across sections](tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.md)).

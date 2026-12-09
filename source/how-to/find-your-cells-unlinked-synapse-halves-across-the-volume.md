@@ -158,7 +158,7 @@ The type names are RC1's; your volume's list decides what each type is and which
 
 ## Decide what each half is
 
-Go to the half and look across the membrane, on its section and the sections above and below (**+**, **-**).
+Go to the half and look across the membrane, on its section and the sections above and below (**=**, **-**).
 
 | What you find | What to do |
 |---|---|

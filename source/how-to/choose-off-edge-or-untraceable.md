@@ -29,7 +29,7 @@ direction or after the section is repaired, so it is unfinished work, not a cut 
 
 ## Decide
 
-Go to the last location you could place, and step two or three sections each way (**+**, **-**) around it.
+Go to the last location you could place, and step two or three sections each way (**=**, **-**) around it.
 
 | What you see where the process should go on | Mark |
 | --- | --- |
@@ -49,7 +49,7 @@ Check before you mark Off Edge:
 2. **Does it go back in?** Near the edge a process can run out of the image on one section and back in on the next.
    Follow it on the neighbouring sections first; mark Off Edge only where it does not come back.
 3. **Is it the last section?** Viking steps over missing section numbers, so the last section you can reach with
-   **+** is the end of the volume only if no higher number exists. The **Sections** tab lists them.
+   **=** is the end of the volume only if no higher number exists. The **Sections** tab lists them.
 
 Check before you mark Untraceable:
 

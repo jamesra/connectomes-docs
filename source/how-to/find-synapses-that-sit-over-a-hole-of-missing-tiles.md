@@ -174,7 +174,7 @@ check who is working on it first ([Work alongside other annotators](work-alongsi
 1. Press **F12**, type the `location` number and press **Enter**. Zoom out (**PgDn**) until you see the black patch
    and the tiles round it.
 2. Decide what the gap is: a hole in the tissue, or tissue cut off at a straight tile edge (above).
-3. Step to the sections in `also_on` with **+** and **-**, and look at the contact there.
+3. Step to the sections in `also_on` with **=** and **-**, and look at the contact there.
 4. Decide, and write what you did in the `outcome` column. Delete only locations you drew yourself. An annotator
    may have placed a location in a hole on purpose, to carry a structure across it; for someone else's location,
    tag it **Questionable** (**Shift+Q**) with a note and tell the cell's annotator instead.

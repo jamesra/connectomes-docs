@@ -174,7 +174,8 @@ for "regular" (Keeley, Eglen and Reese 2020).
   bottom of the volume, the circle can be in the wrong place or too small. The position matters here, not the size.
 - **Somata seen en face.** Positions are `VolumeX` and `VolumeY`; RC1's sections run parallel to the retinal layers,
   so depth is ignored. Positions follow the current registration ([Corrected positions in
-  exports](../explanation/corrected-positions-in-exports.md)).
+  exports](../explanation/corrected-positions-in-exports.md)). On RC1 the stored volume positions are stale on some
+  sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 - **The constrained baseline uses one diameter**, the median of the class's widest circles, for every random soma.
   Keeley and Reese (2018) drew each simulated soma's size from the measured distribution; with a narrow size range
   the two agree closely.

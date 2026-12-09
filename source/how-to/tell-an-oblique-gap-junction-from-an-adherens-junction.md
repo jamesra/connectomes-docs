@@ -27,7 +27,7 @@ two halves is in [Trace a gap-junction partner from start to finish](trace-a-gap
 
 ## 1. Find a section that cuts the contact straight across
 
-1. Put the pointer on the contact and step through every section where it shows with **Plus** and **Minus**, and one
+1. Put the pointer on the contact and step through every section where it shows with **=** and **Minus**, and one
    section beyond each end.
 2. Hold **Space** on each section, so the annotations don't cover the membranes.
 3. On each section, look at the two membranes just beside the contact. Where both are thin, sharp lines, the section

@@ -53,7 +53,7 @@ micrometres across.
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
 2. The axon's membrane is the innermost membrane: inside the inner tongue and the periaxonal space, never on the
    dark layers.
-3. Step up and down with **+** and **-**. The axon keeps its contents and roughly its size from section to section;
+3. Step up and down with **=** and **-**. The axon keeps its contents and roughly its size from section to section;
    the inner and outer tongues move round the ring.
 
 ## 2. Trace the axon inside the sheath

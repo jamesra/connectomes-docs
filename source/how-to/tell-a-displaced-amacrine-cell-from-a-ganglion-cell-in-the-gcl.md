@@ -71,7 +71,7 @@ From the volume's type notes, or from whoever leads its annotation, find out:
 ## 2. Look for the axon
 
 1. Trace the soma first ([Trace a cell and its connections](trace-a-cell-and-its-connections.md)).
-2. Step through the soma's sections (**+**, **-**) and look for one process on the side away from the IPL, or from
+2. Step through the soma's sections (**=**, **-**) and look for one process on the side away from the IPL, or from
    the base of a primary dendrite, that thins to an even width with no synapses.
 3. Follow it as in
    [Trace a ganglion cell axon to the edge of the volume](trace-a-ganglion-cell-axon-to-the-edge-of-the-volume.md).

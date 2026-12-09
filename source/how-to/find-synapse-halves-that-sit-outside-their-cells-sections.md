@@ -229,7 +229,7 @@ for your notes.
 
 ## 2. Decide what each one means
 
-In Viking, press **F12**, enter the location, and press **Enter**. Step one section at a time (**+**, **-**) across
+In Viking, press **F12**, enter the location, and press **Enter**. Step one section at a time (**=**, **-**) across
 the child's sections and to the parent's nearest location. Then find the row that matches:
 
 | `sections off` | What you see in Viking | What it is | Fix |

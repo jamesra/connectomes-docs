@@ -57,7 +57,7 @@ changes it. Place a new half of the right type and delete the old one.
 2. **Place the new half on its first section.** Put the mouse on the membrane, press the key of the right type
    ([Keyboard shortcuts](../reference/viking/client/shortcuts.md)), for example **R** for Ribbon Synapse or **S** for
    Conventional. Click points along the density, double-click the last one, and click the cell as parent.
-3. **Continue it on the old half's other sections.** Press **+** (or **-**), put the mouse on the density and press
+3. **Continue it on the old half's other sections.** Press **=** (or **-**), put the mouse on the density and press
    **Enter**. While the copy follows the mouse, hold **Ctrl** with the pointer on the old half's line: the copy takes
    that line's shape. Click to place it. Repeat on each section
    ([Trace a synapse that spans several sections](trace-a-synapse-that-spans-several-sections.md)).

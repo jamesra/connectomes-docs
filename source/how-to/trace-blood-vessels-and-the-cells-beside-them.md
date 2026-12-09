@@ -65,7 +65,7 @@ Before you start, find out from the volume's type notes, or from whoever leads i
 
 1. Look for a round or oval space lined by a thin sheet, with a nucleus bulging into it or a dark red blood cell
    inside.
-2. Step up and down with **+** and **-**. A vessel cut across stays round and keeps its size; one running along the
+2. Step up and down with **=** and **-**. A vessel cut across stays round and keeps its size; one running along the
    section shows as a long channel, and its next part is on the sections above or below
    ([Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)).
 3. Where it branches, follow both branches.

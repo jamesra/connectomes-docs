@@ -119,7 +119,7 @@ or more means the link joins halves at two different places. `nan` means the hal
 
 For each line:
 
-1. Press **F12**, enter the location number, and step one section at a time (**+**, **-**) across the sections the
+1. Press **F12**, enter the location number, and step one section at a time (**=**, **-**) across the sections the
    line gives, and two or three past them. Never **Shift+=** here.
 2. Look inside the loop the two branches make. A profile of another cell inside it, continuing out of the ring:
    a keyhole. Check it as in

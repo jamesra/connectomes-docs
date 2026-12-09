@@ -249,7 +249,7 @@ pattern to check, not as a decided merge.
 The script finds candidates; the tissue decides.
 
 1. Press **F12**, type the fragment's location from the **nearest pair** line, and press **Enter**.
-2. Step one section at a time with **+** and **-** (not **Shift+=**, which skips ten) from the fragment into the
+2. Step one section at a time with **=** and **-** (not **Shift+=**, which skips ten) from the fragment into the
    cell and two or three sections beyond.
 3. On each section, check that the two profiles are one process: same membrane, same contents, no second profile
    alongside ([Tell a crossing or touching process from a branch](tell-a-crossing-or-touching-process-from-a-branch.md)).

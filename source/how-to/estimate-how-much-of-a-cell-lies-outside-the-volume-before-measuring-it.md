@@ -33,7 +33,7 @@ The method is general; RC1 is the example.
 | Edge | Where it is | How you see it in Viking |
 | --- | --- | --- |
 | Sides (lateral edge) | Where the imaged tissue stops on each section | Zoom out (**PgDn**): beyond the edge the view is empty on this section and on the sections around it |
-| First and last section | The lowest and highest section numbers imaged by electron microscopy | The **Sections** tab lists them; **+** and **-** stop there |
+| First and last section | The lowest and highest section numbers imaged by electron microscopy | The **Sections** tab lists them; **=** and **-** stop there |
 | Holes inside | Missing tiles or a damaged section | A black area with straight sides, or one bad section, with tissue again on the next: not an edge ([Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md)) |
 
 A volume may also hold sections imaged only by light microscopy (molecular channels). They don't count as an end for

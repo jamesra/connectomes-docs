@@ -201,7 +201,7 @@ left at the size of a larger location it continued.
 ## Check and fix each one
 
 1. In Viking, press **F12**, type the location number and press **Enter**. Viking centres on it.
-2. Look at the membrane around the circle. Step up and down with **+** and **-** to see the process on the
+2. Look at the membrane around the circle. Step up and down with **=** and **-** to see the process on the
    neighbouring sections, and compare its size there.
 3. Fix it:
 

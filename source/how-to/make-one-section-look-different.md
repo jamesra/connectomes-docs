@@ -41,7 +41,7 @@ Use this to compare a seam on another mosaic while its neighbours stay on the on
 1. Go to the section, for example RC1 section 184 (**Commands → Go to X, Y, Z**, **Z:** `184`, **Go**).
 2. Choose **Section → Section Specific Transforms** so it is ticked.
 3. Choose **Section → Channel → TEM.Quantized.Pyramid → Translated_Stage**.
-4. Step to another section with **+** or **-**: it stays on its own mosaic (**Grid** on RC1). Step back to 184:
+4. Step to another section with **=** or **-**: it stays on its own mosaic (**Grid** on RC1). Step back to 184:
    it is still on **Translated_Stage**.
 5. When you are done, choose **Grid** again on 184, then untick **Section → Section Specific Transforms**.
 

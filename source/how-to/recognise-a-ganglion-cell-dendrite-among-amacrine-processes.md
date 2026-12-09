@@ -58,7 +58,7 @@ dendrites in general: {ref}`Tell an axon from a dendrite on a section <axon-dend
 
 1. Zoom to full resolution and hold **Space** to hide the annotations while you look
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
-2. Step one section at a time (**+**, **-**) along the process for as many sections as it takes to pass several
+2. Step one section at a time (**=**, **-**) along the process for as many sections as it takes to pass several
    contacts. Never **Shift+=** while you read: it jumps over the sections where a vesicle cloud shows.
 3. At each contact decide which side holds the vesicles or the ribbon
    ([Tell a conventional synapse from an oblique membrane cut or a fold](tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md)).

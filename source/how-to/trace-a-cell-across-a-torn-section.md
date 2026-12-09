@@ -62,7 +62,7 @@ After a rebuild:
 ## Follow a process across the tear
 
 Work with outlines ([Draw outlines](draw-outlines-pen-and-segmentation.md)). Before you place anything on the torn
-section, step to it and back (**-**, **+**) a few times and find the tear: a white band, often crossing the whole
+section, step to it and back (**-**, **=**) a few times and find the tear: a white band, often crossing the whole
 section, with tissue on both sides.
 
 1. On the last section before the tear, place the cell's outline as usual.

@@ -207,6 +207,7 @@ The membrane values are placeholders, not measurements: electron microscopy give
 - **Section and volume edges.** Depth comes in 70 nm steps. A process marked `OffEdge` in the nodes table continues
   outside the volume, and the model ends it there, sealed: its membrane beyond the edge is missing
   ([Estimate how much of a cell lies outside the volume](estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md)).
+- **RC1 volume positions are stale.** Positions from `VolumeX` and `VolumeY` are off on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`): check the sections you depend on before trusting distances across sections.
 - **Positions are registered, not corrected** ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)).
 - **Record the export.** Keep the date, the cell, the soma area you used and the membrane values with the model
   ([Make an analysis reproducible](make-an-analysis-reproducible.md)); the cell changes as annotators trace.

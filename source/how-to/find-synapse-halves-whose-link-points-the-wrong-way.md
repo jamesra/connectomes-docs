@@ -205,7 +205,7 @@ disagreements; raise it to see only the clearest.
 ## Decide and fix each link
 
 1. In Viking, press **F12**, type the location number and press **Enter**. Viking centres on the source half.
-2. Look at both halves on this section and the ones above and below (**+**, **-**). Decide which side releases:
+2. Look at both halves on this section and the ones above and below (**=**, **-**). Decide which side releases:
    vesicles clustered at the membrane, a ribbon, a presynaptic density
    ([Recognise structures in the tissue](../explanation/recognise-structures.md)).
 3. Right double-click the link line between the two halves (a middle double-click does the same), and fix it:

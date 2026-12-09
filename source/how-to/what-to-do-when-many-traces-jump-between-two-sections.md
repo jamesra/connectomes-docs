@@ -167,7 +167,7 @@ at 249; 250 and 251 were not. The links step by up to several µm toward the edg
 
 1. Press **F12**, type the first location number of a square's example and press **Enter**. Or press **Ctrl+G** and
    type the square's X and Y and the lower section.
-2. Step between the two sections with **+** and **-**, and watch the tissue, not the annotations.
+2. Step between the two sections with **=** and **-**, and watch the tissue, not the annotations.
 3. Step across the pairs on either side as well, at the same place.
 4. Note the **Corrections:** item in the status bar, and the transform ticked under **Volume → Transform**.
 

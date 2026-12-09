@@ -243,7 +243,7 @@ Work down `open-ends-at-holes.csv` from the top. Settling an end changes a cell:
 working on it first ([Work alongside other annotators](work-alongside-other-annotators.md)).
 
 1. Press **F12**, type the `location` number and press **Enter**.
-2. Step towards the hole with **+** or **-** (the way `points` says). Zoom out (**PgDn**) until you see the black
+2. Step towards the hole with **=** or **-** (the way `points` says). Zoom out (**PgDn**) until you see the black
    patch and the tissue round it, and decide which kind of gap it is ("Tell a hole in the tissue from missing
    tissue" above).
 3. Step on past the hole, one section at a time, and look for the process near where it went in.

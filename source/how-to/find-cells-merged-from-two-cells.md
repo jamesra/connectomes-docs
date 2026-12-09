@@ -197,7 +197,7 @@ What the numbers are:
 ## 2. Look at each sign in Viking
 
 1. For a soma group or a calibre jump: press **F12**, enter the location number, and step one section at a time
-   (**+**, **-**) across the sections the line gives. Never **Shift+=** here.
+   (**=**, **-**) across the sections the line gives. Never **Shift+=** here.
 2. For two somata: look at each for a nucleus. Then follow the cell from one soma towards the other, one section at
    a time. Somewhere on the way the trace crosses from one cell to the other: a link whose two locations sit on
    different profiles, across a membrane, a gap junction or a synapse

@@ -43,7 +43,7 @@ A right double-click opens the menu of the annotation under the pointer; a middl
 
 ## Find where the trace went wrong
 
-1. Go to the cell ([Find a cell](find-a-cell.md)) and step through the sections with **+** and **-** along the
+1. Go to the cell ([Find a cell](find-a-cell.md)) and step through the sections with **=** and **-** along the
    doubtful stretch.
 2. Find the first location that is not on the cell: the circle or outline lies across a membrane, or in a profile
    that does not continue from the one below.

@@ -184,7 +184,8 @@ two labels are two mosaics, as for `CBb3` and `CBb3n`; for sparse classes it oft
   RC1, where the volume cuts some of them. The position of the widest circle is still close; see
   [Check how truncation at the top and bottom of the volume biases per-cell measures](check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md).
 - **En face only.** Positions are `VolumeX` and `VolumeY`, following the current registration
-  ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)).
+  ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)). On RC1 the stored volume
+  positions are stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 - **One exclusion distance for the random patterns:** the label's median soma diameter.
 - **Two labels, not every split.** The test says whether the annotators' division gives two mosaics; it cannot
   find a better division.

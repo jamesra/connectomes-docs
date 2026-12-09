@@ -61,7 +61,7 @@ stutters while tiles arrive.
 
 | Setting | Default | Range | What it changes |
 |---|---|---|---|
-| **Load textures for adjacent sections when changing section** | On | On, off | Preloads the images of the sections above and below while Viking is idle, so **+** and **-** show images sooner. Turn off on a computer with a slow processor or little graphics memory. Annotations on adjacent sections load either way. |
+| **Load textures for adjacent sections when changing section** | On | On, off | Preloads the images of the sections above and below while Viking is idle, so **=** and **-** show images sooner. Turn off on a computer with a slow processor or little graphics memory. Annotations on adjacent sections load either way. |
 | **Image Loading Window (ms)** | 30 | 5 to 200 | How long Viking spends adding loaded images each frame. Shorter keeps the view responsive; longer fills the screen sooner. |
 | **Min images loaded per window** | 3 | 1 to 100 | Images added each frame even when the window is used up. Slow processors may load faster with more. |
 | **Update loading priorities (ms)** | 500 | 200 to 10000 | How often Viking re-sorts the queue so the tiles on screen load first. Too often slows the view; too rarely delays the tiles you look at after moving. |

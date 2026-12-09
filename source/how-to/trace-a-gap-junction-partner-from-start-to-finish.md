@@ -51,7 +51,7 @@ Each pair has one two-way link, and each half has one line on every section of i
 
 ## 1. Make sure it is a gap junction
 
-Step through the sections of the contact (**+**, **-**). Where the junction is cut straight across, the two membranes
+Step through the sections of the contact (**=**, **-**). Where the junction is cut straight across, the two membranes
 pinch together into one thin dark band with no space between the cells. Cut at a slant, a gap junction looks like an
 adherens junction, so call it a gap junction only where at least one section shows it cut straight across
 ([Recognise structures in the tissue](../explanation/recognise-structures.md), "Gap junction" and "Adherens";
@@ -71,7 +71,7 @@ the partner already traced?" and "Start the partner and link it", step 1.
 1. On the first section of the junction, put the mouse at one end of it and press **G** (**Annotate Gap Junction**).
 2. Click points along your cell's membrane at the junction; double-click the last one.
 3. When the line labelled "Select Parent Structure" follows the mouse, click your cell.
-4. Press **+** to the next section, put the mouse on the junction and press **Enter**. Fit the copy (left drag moves,
+4. Press **=** to the next section, put the mouse on the junction and press **Enter**. Fit the copy (left drag moves,
    right drag turns, the wheel changes the length) and release to place it
    ([Trace a synapse that spans several sections](trace-a-synapse-that-spans-several-sections.md), "Continue a half
    onto the next section").

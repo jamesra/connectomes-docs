@@ -41,7 +41,7 @@ The steps are general; how a volume divides and labels work belongs to the volum
 
 Viking links each new location to the one you placed last. Using that well is most of the speed.
 
-1. On the next section, put the mouse on the process and press **Enter** (or **F3**). Step on with **+** or **-**,
+1. On the next section, put the mouse on the process and press **Enter** (or **F3**). Step on with **=** or **-**,
    and repeat ([Trace a cell and its connections](trace-a-cell-and-its-connections.md)).
 2. Step **one section at a time** while you place locations. After **Shift+=**, **Enter** links across all ten
    sections at once: one long link that passes any branch, synapse or neighbour on the sections between. Look ahead
@@ -63,6 +63,8 @@ Viking links each new location to the one you placed last. Using that well is mo
 | See the membrane under your circles | Hold **Space** (annotations hidden while held) |
 | See only the annotations, to find the trace's direction | Hold **Ctrl+Space** |
 | Reach a small location under a large outline | **Del** over the outline hides it for a while; **Insert** brings it back. Nothing is deleted. |
+
+Every key is in the [keyboard shortcuts](../reference/viking/client/shortcuts.md).
 
 Zoom out to see where the process goes; zoom in to full resolution before each location. On long thin stretches,
 check before each new location that the profile has the same neighbours as on the last section; that is how a trace

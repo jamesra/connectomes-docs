@@ -277,7 +277,7 @@ and `lies on` use positions on one section, which are not affected.
 ## 2. Decide each one from the tissue
 
 1. In Viking, press **F12**, type the island's location number and press **Enter**. Viking centres on it.
-2. Step with **+** and **-**, one section at a time, to the nearest location the script named and one section
+2. Step with **=** and **-**, one section at a time, to the nearest location the script named and one section
    beyond. Don't use **Shift+=**: it skips ten sections.
 3. Follow the membrane and the contents
    ([Tell a crossing or touching process from a branch](tell-a-crossing-or-touching-process-from-a-branch.md)).

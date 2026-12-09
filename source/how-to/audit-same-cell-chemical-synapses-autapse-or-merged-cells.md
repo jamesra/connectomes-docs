@@ -143,7 +143,7 @@ How to read each pair of lines:
 
 For each pair of lines:
 
-1. Press **F12**, enter the location number, and step one section at a time (**+**, **-**) across the sections the
+1. Press **F12**, enter the location number, and step one section at a time (**=**, **-**) across the sections the
    line gives, and two or three past them. Never **Shift+=** here: you would skip the sections that decide it.
 2. Find the cleft between the two halves. Check that the presynaptic half has vesicles behind it (and a ribbon, for
    a ribbon synapse) and the postsynaptic half a density, on more than one section

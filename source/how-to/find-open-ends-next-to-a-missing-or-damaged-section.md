@@ -285,7 +285,7 @@ Changing an end changes another annotator's cell: check who is working on it fir
 
    | Group | What to do |
    | --- | --- |
-   | `carry across` | Press **+** or **-** towards `carry_to`. Across missing numbers, Viking steps straight over them. On each section the volume has, the end's arrow circle shows where to look: if the process can be seen there, continue onto it as on any section ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Continue onto the next section"), and so on to `carry_to`. Trace on to the branch's real end and mark it. |
+   | `carry across` | Press **=** or **-** towards `carry_to`. Across missing numbers, Viking steps straight over them. On each section the volume has, the end's arrow circle shows where to look: if the process can be seen there, continue onto it as on any section ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Continue onto the next section"), and so on to `carry_to`. Trace on to the branch's real end and mark it. |
    | `link to the location across` | Go to `nearest` (**F12**) and check it is the same process. If it is, link the two ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Link locations"). |
    | `crossed beside it` | Look at both locations on this section. Two profiles of one branching process: carry this one across as a branch ([Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md)). The same profile drawn twice: delete this location. |
    | `no link` | Settle it as an island ([Find unlinked location islands inside a cell](find-unlinked-location-islands-inside-a-cell.md)). |

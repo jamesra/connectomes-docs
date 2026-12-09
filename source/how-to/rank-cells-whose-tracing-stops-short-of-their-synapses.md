@@ -201,7 +201,7 @@ reaches farthest past that end:
    ([Pick a cell to trace and hand it on](pick-a-cell-and-hand-it-on.md)). To share a long list, give each person
    whole cells, not ends of one cell.
 4. In Viking, press **F11** and enter the farthest child's number to go to it; step back towards the cell's end one
-   section at a time (**+**, **-**). [Trace a wide-field process across many sections efficiently](trace-a-wide-field-process-across-many-sections-efficiently.md)
+   section at a time (**=**, **-**). [Trace a wide-field process across many sections efficiently](trace-a-wide-field-process-across-many-sections-efficiently.md)
    helps when the reach is long.
 5. Write what you did in the `outcome` column, and run the script again: a cell traced as far as its children drops
    off the list.

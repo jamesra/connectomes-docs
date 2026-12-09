@@ -23,7 +23,7 @@ exact position lets the operator fix the registration and check the links that c
 
 ## Decide what you are reporting
 
-Compare the section with the ones above and below (**-**, **+**). The signs of folds, tears and missing images are
+Compare the section with the ones above and below (**-**, **=**). The signs of folds, tears and missing images are
 in [Recognise damaged and missing sections while tracing](recognise-damaged-and-missing-sections-while-tracing.md).
 
 | What you see | Report it as |
@@ -41,7 +41,7 @@ lines up with a tile edge is a tile error. Choose it again to turn it off.
 1. Go to the section and point the mouse at the middle of the problem.
 2. Press **Ctrl+C**. Viking copies the position, for example `X: 64047.3	Y: 51000.9	Z: 3	DS: 2.00`. Paste it into
    your message. [Share a location](share-a-location.md) explains the numbers.
-3. For a registration error, also step to the neighbouring section on the side of the jump (**+** or **-**), point at
+3. For a registration error, also step to the neighbouring section on the side of the jump (**=** or **-**), point at
    the same structure there and press **Ctrl+C** again. The two positions show the operator how far it moved.
 4. If a traced structure crosses the problem, copy the location number of one of its locations on the bad section, as
    in [Share a location](share-a-location.md) ("Share a location number"). A location number stays with the

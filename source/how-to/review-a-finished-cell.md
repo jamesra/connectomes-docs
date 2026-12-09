@@ -54,7 +54,7 @@ otherwise. A middle double-click opens the same menu (on a pen, a side button se
 | 4 | No unexplained jumps between sections | Review script below, links by sections skipped | Every long jump crosses damaged or missing sections, or the cell is not visible on the sections skipped. |
 | 5 | Synapses and gap junctions are linked | **Child Structures** tab, sort by **Num Links** | Every synapse or gap junction half with `0` is one whose partner cell is not traced yet, and the notes say so. |
 | 6 | Each child is on the right cell and of the right type | **Child Structures** tab, sort by **Type**; double-click rows to look | Each child sits on this cell's membrane and its type matches what you see ([Recognise structures](../explanation/recognise-structures.md)). |
-| 7 | No outline overlaps another cell's | Step through the sections with **+** and **-** | No checkerboard areas on the cell. |
+| 7 | No outline overlaps another cell's | Step through the sections with **=** and **-** | No checkerboard areas on the cell. |
 | 8 | Doubtful spots are resolved | Locations tagged `Questionable` (review script), the notes | Each one is fixed, or the reason it stays is in the notes. |
 | 9 | Links point the right way | Link-check script ([Find and fix common tracing mistakes](find-and-fix-common-tracing-mistakes.md), "Check a cell's links with a script") | It prints no link. |
 | 10 | No synapse is annotated twice | Duplicate-halves script ([Find and clean up duplicate synapse halves](find-and-clean-up-duplicate-synapse-halves.md), "List the candidates for one cell") | Every pair it lists is removed, merged, or explained in the notes. |

@@ -142,6 +142,6 @@ images differ byte for byte between any two builds while their pixels are the sa
 | The run is killed again at the same stage | Out of memory. | Lower that stage's workers ([Size a build host's memory and concurrency](size-a-build-hosts-memory-and-concurrency.md)). |
 | `Cannot read <path>/VolumeData.xml (...). Its link is kept and the container is skipped; anything that needs it stops until it is repaired: restore it from VolumeData.xml.backup.xml in the same folder, or fix it by hand.` | The file was damaged outside Nornir (a full disk, a copy that stopped). | Copy `VolumeData.xml.backup.xml` over it, then run again ([Repair a volume's VolumeData.xml](repair-a-volumes-volumedata-xml.md)). |
 | `write lock <path>/VolumeData.db.lock still held by another writer after <n> s` | Another run is writing the volume. | Find it (step 1) and let it finish. |
-| `BlockingIOError` | Another run is writing the volume. | As above. |
+| `BlockingIOError` on a CIFS share | Another run is writing the volume. | As above ([Nornir build messages](../reference/nornir-build-messages.md)). |
 | `StageTimings.json at <path> is unusable (<reason>); kept as <path>.unreadable-<time>, starting a fresh timing log` | The run was killed while it wrote its timing log. | Nothing. The old file is kept under the name in the message. |
 | Annotations sit off the tissue after the resumed run | A mosaic of an annotated section was rebuilt, as it would have been without the kill. | [Replace a section's mosaic](replace-a-section-mosaic.md). |

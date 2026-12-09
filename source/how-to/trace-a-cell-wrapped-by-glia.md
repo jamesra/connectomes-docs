@@ -34,7 +34,7 @@ used below only as an example.
 1. Zoom in until you see two membranes where the neuron meets the glia: the neuron's plasma membrane, and the glial
    membrane just outside it, with the glial cytoplasm beyond
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
-2. Step up and down with **+** and **-**. The neuron's profile keeps its contents (vesicles, mitochondria,
+2. Step up and down with **=** and **-**. The neuron's profile keeps its contents (vesicles, mitochondria,
    microtubules) from section to section; the glial rim changes thickness and often has none of them.
 3. Where an axon has a myelin sheath (in volumes of tissue that has myelin), the sheath is glia. The axon's
    membrane is the innermost one, inside the sheath.

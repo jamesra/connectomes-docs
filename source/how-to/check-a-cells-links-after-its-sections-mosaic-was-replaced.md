@@ -228,7 +228,7 @@ The first location listed belongs to cell 382:
 Close Viking and open the volume again first, so that it reads the new mosaic.
 
 1. Press **F12**, type the `location` number and press **Enter**.
-2. For `link apart`: step to the `linked_section` with **+** or **-**, and back. Ask whether both shapes sit on the
+2. For `link apart`: step to the `linked_section` with **=** or **-**, and back. Ask whether both shapes sit on the
    same process.
 3. For `off the tiles`: zoom out (**PgDn**) until you see the black area with no tiles, and whether the shape lies
    in it.

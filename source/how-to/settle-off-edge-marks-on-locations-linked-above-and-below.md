@@ -207,7 +207,7 @@ changes another annotator's cell: check who is working on it first
 
 1. Press **F12**, type the `location` number and press **Enter**. Zoom out (**PgDn**) until you see the edge of the
    tiles, then back in.
-2. Step two or three sections each way with **+** and **-**, and follow the process.
+2. Step two or three sections each way with **=** and **-**, and follow the process.
 3. Decide, and fix:
 
    | What you see | What to do |

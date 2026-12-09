@@ -109,7 +109,7 @@ From the volume's type notes, or from whoever leads its annotation, find out:
 ## 3. Follow the axon down
 
 1. Find the axon where it leaves the soma's inner end, towards the IPL.
-2. Step one section at a time (**+** or **-**), one location on each. Not **Shift+=**: **Enter** after it makes
+2. Step one section at a time (**=** or **-**), one location on each. Not **Shift+=**: **Enter** after it makes
    one link across ten sections.
 3. Keep your axon among same-size neighbours by its position and by landmarks
    ([Trace a process through a bundle of same-size neighbours](trace-a-process-through-a-bundle-of-same-size-neighbours.md)).

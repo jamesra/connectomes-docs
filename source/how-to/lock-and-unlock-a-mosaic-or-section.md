@@ -113,4 +113,4 @@ it.
 | `Could not delete resource with locked flag set: <path>` | A stage wanted to replace a locked mosaic or filter; it was kept. | Expected. |
 | A section's contrast went back to the default after `SetPruneCutoff` | `SetPruneCutoff` unlocked its filters. | Lock the filter again (step 3) and rebuild. |
 | A locked mosaic was rebuilt | Its file was missing from disk, which unlocks it. | Restore the section from its backup ([Back up and restore one section](back-up-and-restore-a-section.md)). |
-| `BlockingIOError` | Another pipeline is running on the volume. | Wait for it to end; run the lock again. |
+| `write lock <path> still held by another writer after <n> s` (`WriteLockTimeout`), or `BlockingIOError` on a CIFS share | Another pipeline is running on the volume. | Wait for it to end; run the lock again ([Nornir build messages](../reference/nornir-build-messages.md)). |

@@ -44,7 +44,7 @@ All four must hold. One that fails is a reason to step through the sections agai
 
 1. Zoom in on the profile at full resolution
    ([Judge a small structure](judge-a-small-structure-zoom-contrast-and-adjacent-sections.md)).
-2. Step with **+** and **-** until the nucleus shows. A soma cut near its top or bottom shows cytoplasm only; the
+2. Step with **=** and **-** until the nucleus shows. A soma cut near its top or bottom shows cytoplasm only; the
    nucleus appears a few sections further in.
 3. On each section through the nucleus, follow the plasma membrane all the way round. Where two somata press
    together, the line between them is two membranes (or a thin glial sheet). If that line runs between your profile
@@ -67,7 +67,7 @@ All four must hold. One that fails is a reason to step through the sections agai
 ## 3. Find the sections it spans
 
 1. From the widest section, step down with **-** one section at a time until the profile has narrowed into its
-   processes; then up with **+** past the other end. Note the first and last section.
+   processes; then up with **=** past the other end. Note the first and last section.
 2. Roughly, a soma about as tall as it is wide spans its width divided by the section thickness. The thickness is in
    the volume's scale (`Scale()` in the volume's OData service). A soma that spans far fewer sections than that is
    either flattened, cut by the end of the volume, or not a soma.

@@ -278,7 +278,7 @@ Open `fragment-pairs.csv` in a spreadsheet and go down the ranks. For each pair:
    ({ref}`Merge a fragment into its cell, step 2 <merge-fragment>`). It reads both records, every link that would
    change, and the shared partners that would make the merge fail. This list doesn't.
 3. **Look in Viking.** Press **F12**, type the fragment's location from `fragment_location` and press **Enter**.
-   Step one section at a time with **+** and **-** across the sections of the line and two or three beyond. Don't
+   Step one section at a time with **=** and **-** across the sections of the line and two or three beyond. Don't
    use **Shift+=** here: it skips ten sections. Where an annotation hides the profile, point at it and press
    **Del** to hide it for a while (nothing is deleted; **Insert** brings it back).
 4. **Decide**, and write it in the `outcome` column:
