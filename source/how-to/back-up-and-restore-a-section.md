@@ -54,12 +54,13 @@ done
 du -sh "$B"
 ```
 
-On a test section with four tiles this copied 44 files (1.9 MB) of a 47 MB channel folder.
+The backup is a few megabytes; `du -sh` prints its size. `Quantized` holds a crushed section's prune cutoff and
+display range, so it is in the list.
 
 % check: skip-inline backup_section.sh is in the Nornir umbrella repo's .cursor/skills, which the checker does not search
 Keep a note beside the backup of what you are about to change. Nornir's rescue tools have the same copy as
-`backup_section.sh` (in `.cursor/skills/rescue-damaged-section/scripts` of the Nornir repository); it leaves out
-`Quantized`, which holds a crushed section's prune cutoff and display range, so add that folder by hand.
+`backup_section.sh` (in `.cursor/skills/rescue-damaged-section/scripts` of the Nornir repository): it also refuses to
+overwrite an existing backup and compares every copied file's size with its source.
 
 Every save of a `VolumeData.xml` also keeps the previous file as `VolumeData.xml.backup.xml` beside it. That is one
 step of undo for the metadata only, and the next save replaces it: it is not a backup.
@@ -93,8 +94,7 @@ mosaic install ([Replace a section's mosaic](replace-a-section-mosaic.md)), then
    TEMBuild "$VOL"
    ```
 
-   On the test section the restored mosaics and `Leveled` images were byte-for-byte the originals, and the run
-   rebuilt nothing.
+   The restored mosaics and images are the originals with their times, so the run should rebuild nothing.
 
 4. If `TEMAlign` ran after the change, the section's pairs were rebuilt from the changed images. They are now out of
    date again and are rebuilt on the next run: `TEMAlign` as in
@@ -114,10 +114,18 @@ A mosaic install changes two things: the mosaic files, and the annotations moved
 
 Restoring the files without moving the annotations back leaves every annotation of the section on the wrong tissue.
 
+## What this means for the tissue, and what it cannot show
+
+The backup puts the section's mosaic, and so the place every tile sits in the section, back where the annotators
+traced their cells. It cannot show whether the old or the new mosaic is the more faithful one: that is judged from the
+images ([Replace a section's mosaic](replace-a-section-mosaic.md)). It also holds no annotations; an annotation database
+is backed up separately ([Back up the server data](back-up-the-server-data.md)). Tile images are not copied, so
+if a change damaged tiles, this backup cannot bring them back.
+
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
 |---|---|---|
 | After the restore, `TEMBuild` rebuilds the section's mosaics | A file was copied without its time (`cp` without `-p`), or a filter folder was missed. | Copy again from the backup with `cp -rp`; check `Quantized` (or `Raw8`) was in the backup. |
 | Annotations sit off the tissue after the restore | The annotations were moved for the new mosaic and not moved back. | Undo the move (above), then check a few locations in Viking. |
-| `BlockingIOError` | A pipeline ran on the volume during the restore. | Wait for it to end, then restore again. |
+| `write lock <path> still held by another writer after <n> s` (`WriteLockTimeout`), or `BlockingIOError` on a CIFS share | A pipeline ran on the volume during the restore. | Wait for it to end, then restore again ([Nornir build messages](../reference/nornir-build-messages.md)). |

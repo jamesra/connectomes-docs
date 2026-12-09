@@ -136,6 +136,27 @@ to the rest. On cell 518 those pieces carry part of the axon terminal; until an 
 describes the linked part only. [Get a cell's skeleton](get-a-cell-skeleton.md) lists each piece with a location ID
 to open in Viking.
 
+## What the result means for the circuit, and what it cannot show
+
+A rod bipolar cell passes the rod signal to AII and other amacrine cells through ribbon synapses on its axon terminal
+near the ganglion cell layer, each ribbon facing the paired postsynaptic processes (the `Postsynapse` columns).
+Cell 518 is the cell followed in that way in Anderson et al. 2011
+([PMID 21311605](https://pubmed.ncbi.nlm.nih.gov/21311605/)). A ribbon density per µm of terminal cable is the
+cell's output sites per unit of process: it lets you compare how densely different rod bipolar cells are wired to
+their targets, and say whether a cell was traced and annotated well enough to be in that comparison. The depth table
+shows that the sites of cell 518 lie in the inner IPL, where the paper places the rod bipolar terminals.
+
+It does not show:
+
+- **How much signal a cell sends.** A ribbon count is not a release rate; the sites differ in size, and the density
+  says nothing about which partners they reach (use the links for that).
+- **Anything about a cell whose contacts were not annotated.** Cell 10632 has the cable of a terminal and almost no
+  ribbons: that measures the annotation, not the cell.
+- **Positions across sections exactly.** The cable length and the depth use `VolumeX`, `VolumeY` and Z, which carry
+  RC1's stale volume positions ({ref}`RC1 volume positions <rc1-volume-positions-stale>`): a segment between two
+  sections on an affected stretch is a little longer or shorter than the tissue's, and a contact's depth can shift
+  by a fraction of a bin.
+
 ## Limits
 
 - **Cable length is an upper estimate.** Each section's shape is placed by hand, so the path zig-zags a little

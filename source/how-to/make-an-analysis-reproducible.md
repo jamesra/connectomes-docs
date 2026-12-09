@@ -172,6 +172,19 @@ threshold move between their own row and `(other labels)`.
 - If you traced or captured figures in Viking, the Viking version from the window title: the snapshot cannot record
   it.
 
+## What a snapshot means for the tissue, and what it cannot show
+
+A snapshot freezes the annotators' tracing at one moment: which structures exist, what type and label each has, and
+which are linked. Rebuilding a connectivity matrix from it gives the same circuit description every time, so a
+difference between two dates is a change in tracing or labelling, not in the analysis. It cannot show that the
+tracing is right: a snapshot of a wrong link reproduces the wrong link, and the matrix counts annotated contacts
+only, so a class traced less completely than another looks less connected. Check completeness with the coverage table
+before you read a difference as biology.
+
+If your own analysis records positions (`VolumeX`, `VolumeY`, `VolumeShape`) into a snapshot, it freezes RC1's stale
+volume positions too ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); note the date and which sections the
+numbers depend on, and rerun after the positions are refreshed. The matrix snapshot holds no positions.
+
 ## Limits
 
 - **A snapshot holds what was queried.** The matrix snapshot has IDs, types, labels and links, not shapes or

@@ -20,8 +20,10 @@ on, and when to turn it off.
 
 ## The problem corrections solve
 
-Nornir registers each section to its neighbours from the images alone
-([Alignment theory](alignment-theory.md)). After registration a neurite can still sit a little to one side on one
+Nornir registers each section to its neighbours from the images alone, with the automated slice-to-slice registration
+described in Anderson et al. 2009 ([PMID 19855814](https://pubmed.ncbi.nlm.nih.gov/19855814/),
+[doi:10.1371/journal.pbio.1000074](https://doi.org/10.1371/journal.pbio.1000074);
+[Alignment theory](alignment-theory.md)). After registration a neurite can still sit a little to one side on one
 section and swing back on the next. Followed through many sections, a straight process looks like it jogs. While you
 trace, that jog makes it harder to tell which profile on the next section is the same neurite.
 
@@ -81,9 +83,19 @@ Turn them off, look, then turn them back on, when:
   shifted differently by up to the size of the offset. Share positions with **Ctrl+C**
   ([Share a location](../how-to/share-a-location.md)) rather than by pointing at a picture.
 
+## What a correction means for the tissue, and what it cannot show
+
+A correction moves the picture so that a process you follow keeps its place from section to section. It is an
+estimate of leftover registration error pooled over many traced cells, applied as one shift per view. It does not
+measure the tissue: it assumes processes run smoothly, so a neurite that really bends sharply on one section can pull
+the estimate, and where few cells are traced the map is empty. A torn or folded section is fitted separately and a
+smooth map still cannot follow the edge of a tear, so such a section stays rougher than its neighbours. Because
+corrections change only the view, saved and exported positions stay in the registered volume. Judge any suspect
+alignment with corrections off.
+
 ## How fresh the map is
 
-The service rebuilds a volume's maps on its own after annotations or registrations change, once editing has paused
-for a while, and once a week in full. A cell you traced this morning usually has no effect on the map until the next
+The service checks daily and rebuilds a volume's maps on its own after annotations or registrations change, once
+editing has paused for a while, and once a week in full. A cell you traced this morning usually has no effect on the map until the next
 rebuild. Operators can check build times and rebuild by hand:
 [Operate the section-correction service](../how-to/operate-the-section-correction-service.md).

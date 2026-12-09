@@ -59,7 +59,14 @@ then one row per section:
 VikingXML groups: SliceToVolume1, SliceToVolumeLinear1; expected frame: SliceToVolume1
     Z locations       SliceToVolume1 SliceToVolumeLinear1   none  median px to SliceToVolume1
     1      1142                 1142                    0      0  0.0
+    2      1140                 1140                    0      0  0.0
+    3      1130                 1130                    0      0  0.0
+Totals: SliceToVolume1 3412, SliceToVolumeLinear1 0, none 0, no transform 0
+Locations not in SliceToVolume1: 0
 ```
+
+These are RC1's first three sections, whose stored positions are current. Later sections of RC1 are not
+({ref}`RC1 volume positions <rc1-volume-positions-stale>`): run step 3 to see them under `none`.
 
 | Column | Means |
 |---|---|
@@ -92,6 +99,16 @@ positions compared, `LastModified`, the `Frame` it matched (or `none`), and its 
 | A few locations under another group or `none` on an otherwise current section, recently modified | Saved from a Viking whose default was another group (an older Viking, or saved before the VikingXML changed) | Update volume positions for that section |
 | A handful of locations on a stale section counted under another group, a few pixels from it | Coincidence: the old frame happens to lie near that group there | None; read the section's median |
 | `no group has a transform for this section` | The section is not in any group of the VikingXML (a damaged or missing section) | None; Viking cannot place it either ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)) |
+
+## What the result means for the tissue, and what it cannot show
+
+A location outside the expected frame is a measurement problem, not a tissue finding: the cell is where the
+annotator drew it, on the mosaic, and Viking shows it correctly. What is wrong is the copy that analyses read, so
+lengths across sections, angles, distances between contacts on different sections and depths in a layer come out
+too large or too small for the affected sections. The check cannot say whether a registration itself is good (a
+volume can be perfectly in one frame and still be misaligned; see [Alignment theory](../explanation/alignment-theory.md)),
+nor how far a stale position is from the true tissue, only how far from the current registration. Within one
+section, distances are unaffected.
 
 Lines and outlines are compared by the first vertex of their shape (`MosaicShape`, `VolumeShape`), points and
 circles by `X`, `Y`; both are exact when the copy is current. Only grid `.stos` files are read, the kind Nornir

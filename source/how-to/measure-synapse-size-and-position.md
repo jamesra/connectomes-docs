@@ -8,6 +8,7 @@ sources:
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (UpdateStructureSpatialCache trigger)"
   - "Viking:Servers/AnnotationDatabase/dbo/Functions/ufnStructureArea.sql"
   - "Viking:AnnotationInterfaces/LocationType.cs (TypeCode: 0 point, 1 circle, 3 polyline, 5 open curve)"
+  - "PubMed:1460111 (Strettoi, Raviola and Dacheux 1992, J Comp Neurol: AII amacrine cell synapses, rabbit)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures labelled GAC Aii and their contact children, StructureSpatialCaches Area/MinZ/MaxZ, Locations TypeCode/VolumeX/VolumeY/Z, Scale(); Area checked against line length x 2.176 x 70 for synapses 844-855; 2026-12-06)"
 ---
 
@@ -18,8 +19,13 @@ then compare the contact types: where each sits in the IPL, and how large it is.
 service; no account and no Viking.
 
 Depth is the one from [Place cells by depth in the retina](place-cells-by-depth-in-the-retina.md) (0 at the border
-with the inner nuclear layer, 1 at the border with the ganglion cell layer). Area is the one the server keeps for
-every structure; [Annotation records](../reference/annotation-records.md) defines it.
+with the {term}`inner nuclear layer`, 1 at the border with the {term}`ganglion cell layer`). Area is the one the
+server keeps for every structure; [Annotation records](../reference/annotation-records.md) defines it.
+
+The depth is computed from each contact's `VolumeX`, `VolumeY` and Z, so it carries RC1's stale volume positions
+({ref}`RC1 volume positions <rc1-volume-positions-stale>`): a contact on an affected section can sit a few µm off
+in the plane, which moves its depth by a fraction of a bin. The area is computed from the mosaic-space lengths of
+its lines and is not affected.
 
 ## Measure the contacts of a class
 
@@ -64,11 +70,26 @@ The contacts of RC1's AII amacrine cells by IPL depth, from `synapse_size_depth.
 | `Area P25`, `Area median`, `Area P75` | The area's quartiles, in µm². |
 | `Depth P10`, `Depth median`, `Depth P90` | IPL depth of the contacts: the middle 80 % lies between P10 and P90. |
 
-In the AII example, conventional synapses (AII outputs onto OFF cone bipolar cells) sit in the outer IPL and gap
-junctions (with ON cone bipolar cells and other AII cells) in the inner IPL, as the lobular and arboreal dendrites
-of the AII cell are described in the literature ([Webvision](https://www.webvision.pitt.edu/)). A contact type at a
-depth where the class has no dendrites, or a handful of contacts of a type the class should not make (a ribbon
-synapse on an amacrine cell), is worth opening in Viking before you count it.
+## What the result means for the circuit, and what it cannot show
+
+In the AII example, conventional synapses (the AII cell's output onto cone bipolar cell axon terminals) sit in the
+outer IPL. Postsynaptic sites (its inputs) and gap junctions (with cone bipolar cell axon terminals and other AII
+cells) sit in the inner IPL, where rod bipolar cells end. This is the arrangement that serial-section reconstructions
+of rabbit AII cells describe (Strettoi, Raviola and Dacheux 1992, *J Comp Neurol* 325: 152-168,
+[PMID 1460111](https://pubmed.ncbi.nlm.nih.gov/1460111/),
+[doi:10.1002/cne.903250203](https://doi.org/10.1002/cne.903250203)): the measurement recovers the layered wiring
+of the rod pathway from RC1's annotations. A contact type at a depth where the class has no dendrites, or a handful
+of contacts of a type the class should not make (a ribbon synapse on an amacrine cell, as the one in the example),
+is worth opening in Viking before you count it.
+
+The numbers do not show:
+
+- **Strength.** Area is the size of the drawn contact, not its conductance or release; a larger gap junction or
+  postsynaptic density is only a plausible sign of a stronger connection.
+- **Partners.** The table counts contacts on the class's cells. Which cells sit on the other side is in the links
+  ([Find the partner classes of a cell class](find-the-partner-classes-of-a-cell-class.md)).
+- **Completeness.** Only annotated contacts count; a class traced to different extents gives different totals
+  (see the per-cell advice below).
 
 ## Read the CSV
 
@@ -90,7 +111,7 @@ Statistics across cells should start from one value per cell (for example the me
 ## How the area is measured, and its limits
 
 Annotators draw a synapse or gap junction as a line along the contact on each section it crosses. The server sums
-the lengths of those lines and multiplies by the section thickness, so the area is the contact's surface, sampled
+the lengths of those lines (in the section's mosaic space, scaled to nm) and multiplies by the section thickness, so the area is the contact's surface, sampled
 one section at a time. Three things follow:
 
 - **Circles and points have no length.** For a contact drawn as a circle the server's sum is the circumference, and
