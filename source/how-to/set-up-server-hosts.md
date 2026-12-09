@@ -248,8 +248,7 @@ Fix every `[FAIL]` line. Certificate lines fail until step 6, and DNS lines warn
 
 ## 7. Start the compute host
 
-One command starts the four stacks in `NORNIR_DOCKER_HOST_STACKS` order. `-Role compute` lists the dashboard first,
-so the build container joins its network:
+One command starts the four stacks in `NORNIR_DOCKER_HOST_STACKS` order:
 
 ```powershell
 stack.ps1 all up -Target compute

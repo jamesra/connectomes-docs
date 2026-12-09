@@ -189,7 +189,7 @@ must show `[<stack>] configuration complete`.
    stack.ps1 viking-segmentation build -Target <new> -Sync
    ```
 
-3. **Start them**, the dashboard first so the build container joins its network:
+3. **Start them** (any order):
 
    ```powershell
    stack.ps1 nornir-dashboard up -Target <new>

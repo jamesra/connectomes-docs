@@ -5,6 +5,7 @@ sources:
   - "connectomes-deploy:stacks/viking-proxy/compose.backend.yaml (backend network external: true)"
   - "connectomes-deploy:stacks/viking-proxy/compose.macvlan.yaml, stacks/viking-segmentation/compose.macvlan.yaml (macvlan ipam subnet = the VLAN's own subnet)"
   - "connectomes-deploy:bootstrap-ubuntu.sh at 282a155 (daemon.json: log options and default-address-pools merged with jq, only when not already set; Docker restarted only when no container runs)"
+  - "nornir:nornir-docker/NornirDockerRun.ps1 at 05d6bd1 (Confirm-NornirDockerNetwork: docker network create <NORNIR_MQTT_NETWORK, default nornir-dashboard_default> with no --subnet, only when missing)"
   - "Viking:Servers/IdentityServer/docker-compose.yml (identity-network: driver bridge, no subnet)"
   - "Docker documentation: docker network create --subnet; compose networks.<name>.ipam.config.subnet; default address pools 172.17.0.0/16 to 172.31.0.0/16, then 192.168.0.0/16 in /20 blocks"
   - "Dev box, 2026-12-07, read-only: the docker network inspect listing in step 1; docker compose config of a throwaway compose file with ipam subnets on default and a named network (nothing created)."
@@ -111,6 +112,10 @@ docker network create --subnet 10.<a>.<b>.0/24 <network name>
 [Run the proxy and segmentation on one host over the backend network](run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.md)):
 `stack.ps1` creates it with `docker network create <name>` and no subnet, but only when it is missing. Create it by
 hand with `--subnet` first, before the first `up` that uses it; `stack.ps1` then leaves it alone.
+
+**The build network that the Nornir launcher creates** (`nornir-dashboard_default`, or `NORNIR_MQTT_NETWORK`): the
+`nornir-build` launcher creates it the same way, with no subnet and only when it is missing, and the dashboard joins
+it. Create it by hand with `--subnet` before the first `nornir-build` or `nornir-dashboard` `up`.
 
 (docker-network-subnet-verify)=
 

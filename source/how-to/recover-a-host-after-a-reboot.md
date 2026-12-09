@@ -79,7 +79,7 @@ that is still down then leaves an empty, read-only folder in its place.
 
 ## 3. Start the build appliance
 
-Start the dashboard first, so the build container joins its network and reports to it:
+Start the dashboard and the build container, in either order:
 
 ```powershell
 stack.ps1 nornir-dashboard up -Target compute
