@@ -4,9 +4,10 @@ sources:
   - "Sam2Trainer:annotation-gallery/README.md"
   - "Sam2Trainer:annotation-gallery/server.py (review actions, refresh-location, error replies)"
   - "Sam2Trainer:annotation-gallery/score.py"
-  - "Sam2Trainer:annotation-gallery/static/index.html"
+  - "Sam2Trainer:annotation-gallery/static/index.html (the Colour-blind checkbox)"
   - "Sam2Trainer:annotation-gallery/static/app.js (keyboard, viewer, Viking links)"
-  - "Sam2Trainer:README.md (Gallery hostnames, certificate and access; Validation: Approved masks)"
+  - "Sam2Trainer:README.md (Gallery hostnames, certificate and access; Validation: Approved masks; manifest.jsonl questionableIds)"
+  - "Sam2Trainer:sam2_segmentation_trainer/data/manifest.py (_index_manifest: questionableIds skipped)"
   - "Sam2Trainer:sam2_segmentation_trainer/config/em_finetune.yaml (data.approved_path, data.approved_weight)"
   - "Sam2Trainer:docs/validation_sets.md (Gold set)"
   - "Sam2Trainer:SegmentationServer/README.md (manual_trace)"
@@ -51,9 +52,12 @@ There are TEM and SEM galleries, one per imaging type.
    | **Esc** | Close the viewer |
 
    On the grid, the card's own **Approve** and **Reject** buttons do the same, and holding **Space** hides every mask.
-5. Approve a mask whose outline follows the cell's membrane and covers the whole cell profile in that crop. Reject one
+5. If the red neighbour masks and the yellow overlap look alike to you, tick **Colour-blind** (in the same controls as
+   **Hue** and **Visibility**). Neighbours turn orange and the overlap with the target is striped orange and yellow,
+   so it reads by texture; the browser remembers the choice.
+6. Approve a mask whose outline follows the cell's membrane and covers the whole cell profile in that crop. Reject one
    that covers the wrong cell, merges two cells, misses a large part of the cell, or is drawn over damaged tissue.
-6. To see the cell in context, click its `#<location id>` link on the card. Viking opens at that location.
+7. To see the cell in context, click its `#<location id>` link on the card. Viking opens at that location.
 
 ## What each action changes
 
@@ -63,6 +67,11 @@ There are TEM and SEM galleries, one per imaging type.
 | **Reject** | The mask is moved to `ignored/` and left out of training. A run that is going drops it at its next epoch. The mask also stops counting as a neighbour for the other cards in its crop. | Nothing |
 | **Undo reject** (tick **Rejected** under **View**, then the **+** button on the card) | Back in training | Nothing |
 | **Refresh mask** (arrow button) | Redraws this location's masks from the annotation database, then scores the model on it | Nothing |
+
+Locations that carry Viking's **Questionable** tag (any value) are listed in the crop's `questionableIds`, and the
+trainer leaves them out without anyone rejecting them; their cards still show. Remove the tag in Viking
+([Label, tag and add notes](label-tag-and-note-a-structure.md)) and the location trains again after the next
+`-Update` export ([Export a training set](export-a-training-set.md)).
 
 A trace that is wrong in the database stays wrong in the next export. Fix it in Viking
 ([Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md)), then press **Refresh mask** on its card, or

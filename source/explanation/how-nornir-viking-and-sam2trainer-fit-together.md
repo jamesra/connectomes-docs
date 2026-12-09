@@ -12,6 +12,7 @@ sources:
   - Sam2Trainer:pyproject.toml (project.scripts)
   - Sam2Trainer:docs/model_manifest.md
   - Sam2Trainer:sam2_segmentation_trainer/data/projection.py
+  - Sam2Trainer:sam2_segmentation_trainer/data/manifest.py (questionableIds)
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/location_source.py
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/viking_volume.py
 ---
@@ -91,6 +92,9 @@ commit. The order of the steps is on [Make a change that spans repositories](../
 - **Find the artefact first.** If your change alters what a file or message holds, every reader in its row must agree
   before the writer ships it. Search all checkouts for the name you change, as
   [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md) says.
+- **A Questionable tag keeps a trace out of training.** `ExportTrainingData` writes each crop's Questionable-tagged
+  location ids to `manifest.jsonl`, and the trainer skips them. The tag is the only per-annotation switch in
+  Viking; the gallery's reject is the other, and it does not touch the annotation.
 - **Annotations are the slowest thing to fix.** Volume files can be rebuilt and models retrained, but an annotation
   saved against a wrong transform stays wrong until someone finds it. Changes to the volume files follow
   [Keeping annotations safe while rebuilding](keeping-annotations-safe-while-rebuilding.md).

@@ -8,7 +8,9 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/build.py (_DEFAULT_OUTPUT_FOLDER)"
   - "nornir:nornir-buildmanager/annotation_crops/crush_display.py"
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh (AssembleTiles -Filters Quantized)"
-  - "nornir:.cursor/skills/segmentation-training-export/SKILL.md"
+  - "nornir:.cursor/skills/segmentation-training-export/SKILL.md (manifest.jsonl questionableIds)"
+  - "nornir:nornir-buildmanager/nornir_buildmanager/operations/segmentationtraining/records.py (LocationRecord.questionable)"
+  - "Sam2Trainer:sam2_segmentation_trainer/data/manifest.py (_index_manifest skips questionableIds)"
   - "nornir:.cursor/rules/Training-set-naming.mdc"
   - "Tutorial build D:/Docker/Data/connectomes-docs/nornir-tutorial-1732/volume (Tileset only under Quantized; 2026-12-06)"
 ---
@@ -61,7 +63,11 @@ does, and names the filter to pass. The last step writes `training_set.json`; a 
 ## 2. Check the export
 
 1. `training_set.json` in `$VOL/AnnotationCrops` names the set you asked for (`"set_version": "v5"`).
-2. `manifest.jsonl` has one line per crop; `images/` and `masks/` hold the PNGs.
+2. `manifest.jsonl` has one line per crop; `images/` and `masks/` hold the PNGs. A row's `questionableIds` (left out
+   when empty) lists its locations that carry Viking's **Questionable** tag, whatever its value. Their crops and masks
+   are exported, but training, validation and the card scorer all skip them, so a trace the annotator doubted neither
+   teaches nor grades the model. Removing the
+   tag in Viking returns the location to training at the next `-Update` export.
 3. Look at the masks before anyone trains on them:
    [Review masks in the segmentation gallery](review-masks-in-the-segmentation-gallery.md). Masks rejected there are
    moved to `ignored/` on the next export run.
