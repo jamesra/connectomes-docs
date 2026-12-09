@@ -31,6 +31,8 @@ body pre.mermaid > svg {  /* body: outranks the rule the extension injects at ru
 article table.docutils code.literal { overflow-wrap: anywhere; }
 /* Phone: a field name in a table's first column stays whole (ParentID, not Parent/ID); the table scrolls instead. */
 @media (max-width: 40em) { article table.docutils td:first-child code.literal { overflow-wrap: break-word; } }
+/* iPad and desktop: a first-column name (nornir-build, viking-annotation) stays on one line. */
+@media (min-width: 48em) { article table.docutils td:first-child code.literal { overflow-wrap: normal; white-space: nowrap; } }
 
 /* Quoted logs and program output (```text blocks) wrap, so a long log line is read without scrolling sideways.
    Command blocks (console, bash, powershell) keep one line per command and scroll. */
