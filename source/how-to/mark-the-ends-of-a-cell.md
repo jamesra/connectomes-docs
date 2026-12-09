@@ -3,6 +3,8 @@ page-kind: how-to
 sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (_AddTerminalOffEdgeMenus, ContextMenu_OnTerminal, ContextMenu_OnOffEdge)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/View/Location_ContextMenuView.cs
+  - viking-net48:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs at 6f2b4887a
+  - viking-net48:Clients/Viking/WebAnnotation/ViewModel/Structure.cs at 6f2b4887a
   - Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Structure.cs (ContextMenu_AddUnverifiedBranchTerminals)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/ToggleLocationIsTerminalCommand.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/ToggleTagCommand.cs
@@ -35,6 +37,20 @@ unmarked end means "not finished": the cell may be longer, and may make synapses
 
 A right double-click on a location opens its menu. A middle double-click does the same (on a pen, a side button set to
 **Middle Click**: [Set up a pen tablet](set-up-a-pen-tablet.md)).
+
+The same menu opens on the image and from the structure's location list. Lines separate its groups, in this order:
+
+1. **Properties**, **Copy Location ID**
+2. **Change Parent** (or **Remove Parent**), **Links**
+3. **Terminal**, **Off Edge**, **Unmarked process terminals**
+4. **Change Shape**, **Simplify Shape**, **Random Color**
+5. **Export**, **Open in SBFSEM-tools**
+6. **Delete**
+
+**Accept segmentation** stays at the top when a proposal is offered. **Links** appears only when the location has
+links ([Delete a location or a link](move-or-delete-an-annotation-another-annotator-made.md)). The structure's own menu
+has **Properties**; **New Color** (cells only); **Export Morphology To Tulip** and **Open in SBFSEM-tools**; and
+**Delete**.
 
 | The process | Mark | How |
 | --- | --- | --- |

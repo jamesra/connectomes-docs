@@ -16,6 +16,8 @@ sources:
   - Viking-Net4.8:Servers/AnnotationService/AnnotationService/Service/Types/LocationExtensions.cs (Sync sets Username)
   - Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (Location_delete trigger)
   - Viking-Net4.8:VikingChangelog.md (1.2.142, 1.2.157)
+  - viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a
+  - viking-net48:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs at 6f2b4887a
 ---
 
 # Move or delete an annotation another annotator made
@@ -107,8 +109,14 @@ not ask first: the delete is saved at once, and Viking does not keep them.
 | To delete | Do this | What else goes |
 | --- | --- | --- |
 | A location | Right double-click it, **Delete**. | Its location links. If it was the structure's last location, the structure too, unless the structure has child structures. |
-| A location link | Right double-click the line, or the arrow inside a location, **Delete Link**. | Nothing. |
+| A location link | Right double-click a location the link joins, point at **Links**, choose the partner's row, then **Delete Link**. | Nothing. |
 | A structure link | Right double-click the link, **Delete**. | Nothing; both halves stay. |
+
+A location with links has a **Links (section: location)** submenu. It has one row per linked location, labelled `<section>: <ID>` and sorted by section, then ID. Each row has **Go to** and **Delete Link**. A partner Viking cannot read shows as `?: <ID>` with **Go to** greyed out; **Delete Link** still works.
+
+Example, RC1: right double-click location 883595 on section 0, point at **Links**, then at `170: 883594`, and choose **Delete Link**. The submenu also lists links to far sections, which Viking never draws.
+
+Less common: right double-click the link's line, or the arrow inside a location, and choose **Delete Link**.
 
 Deleting a structure's last location deletes the structure too; a structure that still has child structures (a
 cell with synapses, for example) is kept, with its children and no locations. Viking runs the same check as in

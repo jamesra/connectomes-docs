@@ -10,6 +10,7 @@ sources:
   - "Viking:Documentation/source/server/viking_volume_xml.rst"
   - "Viking:Documentation/source/developerdocs/grpc/shared-types.rst"
   - "Viking:Documentation/source/methods/viking-methods-paper.md"
+  - "viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a"
   - "Viking:Documentation/source/Client/useage.rst"
   - "Viking:AnnotationVizLib/AttributeMapping/*.cs"
   - "Viking:Clients/VikingAU/Program.cs (update-positions)"
@@ -497,7 +498,8 @@ parent structure
   [Child structures](../explanation/annotation-conventions.md#child-structures).
 
 Delete Link
-  The item on a {term}`location link`'s menu that removes only that link; the locations stay. It cuts the last link
+  The item that removes only one {term}`location link`; the locations stay. It is on each row of a location's **Links**
+  submenu, and on the link line's own menu. It cuts the last link
   between two parts of a cell before a split. See [Fix a cell traced into its
   neighbour](../how-to/split-or-merge-a-cell.md).
 
