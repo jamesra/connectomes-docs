@@ -35,7 +35,7 @@ then does is [Train a segmentation model](train-a-segmentation-model.md).
   credentials, so the OData service must answer without a sign-in.
 - The set number. A set is `v<SET>`, and a revision of it `v<SET>.<REVISION>` (`v4`, `v4.1`):
   - **Same creation rules, newer annotations:** a revision (`v4.1`).
-  - **Any creation rule changed** (`-Downsample`, `-Exporter`, `-Pad`, `-MaxTexture`, `-MinProcessPixels`,
+  - **Any creation rule changed** (`-Downsample`, `-Exporter`, `-Pad`, `-MaxTexture`,
     `-IncludeOffEdge`, `-Channels`, `-Filters`, `-StructureTypeId`, `-ODataFilter`): a new set number (`v5`).
   - A published set is never overwritten. Set numbers and model numbers are separate: set `v4` has nothing to do
     with model `v4.1`.
