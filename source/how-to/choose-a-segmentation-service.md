@@ -1,6 +1,7 @@
 ---
 page-kind: how-to
 sources:
+  - "viking-net48:Clients/Viking.UI.WPF/Controls/SegmentationServiceSelectionControl.xaml at c5829f385"
   - "viking-net48:Clients/Viking/WebAnnotation/SegmentationServiceHealth.cs at 1a5191e21"
   - Viking-Net4.8:Clients/Viking.UI.WPF/Controls/SegmentationServiceSelectionControl.xaml
   - Viking-Net4.8:Clients/Viking.UI.WPF/SegmentationServiceSelectionWindow.xaml
@@ -26,7 +27,8 @@ A segmentation service is a server running a {term}`SAM2` model that proposes ce
 ([Get and accept a segmentation proposal](get-and-accept-a-segmentation-proposal.md)). Each service runs one model. Different models give different
 outlines from the same circle, so the model you choose decides the outlines you accept into the database
 ([Automatic segmentation](../explanation/automatic-segmentation.md)). Segmentation is optional: Viking traces without
-it.
+it. Under its title the dialog says: "Optional: a segmentation service outlines cells for you. Choose None to view and
+annotate by hand."
 
 ## Open the dialog
 

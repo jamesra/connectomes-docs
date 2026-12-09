@@ -9,6 +9,7 @@ sources:
   - Viking-Net4.8:Clients/Viking.UI.WPF/ViewModels/*.cs
   - Viking-Net4.8:Clients/WCFTokenInjector/TokenErrorHelper.cs
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/UserCredentialsControl.cs (sign-in POST validates the server certificate)
+  - "viking-net48:Clients/Viking.UI.WPF/ViewModels/VolumeSelectionViewModel.cs at c5829f385"
   - Viking-Net4.8:Clients/Common/VolumeUrls.cs
   - Viking-Net4.8:Clients/Viking/NGVV/VikingApplicationContext.cs
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/VikingMain.Designer.cs
@@ -51,7 +52,7 @@ You need an account to annotate. Ask in the lab's Slack for one, or for a passwo
 4. If the **Select Annotation Server** page appears, pick the server you were told to use (the default is marked
    "(default)") and click **Continue**.
 5. On **Select Segmentation Service**, pick a service and click **Select**, or click **None** to work without
-   segmentation. You can change it later with **Annotation → Select Segmentation Service…**.
+   segmentation (the page says: "Optional: a segmentation service outlines cells for you. Choose None to view and annotate by hand."). You can change it later with **Annotation → Select Segmentation Service…**.
 6. A small window shows the download of the volume's section {term}`transform`s, then the main window opens on one
    whole section. On the first start of a new Viking version a **Viking Change Log: what's new in <version>** window opens over it; close it.
 
@@ -91,8 +92,8 @@ and the neighbouring cells change shape from section to section.
 
 Use this for a volume that is not in **Available Volumes**, for example a test copy or a volume on another server.
 
-1. On **Select Volume**, open **Advanced: Enter Volume URL Manually**. It opens by itself when the volume list could not
-   be loaded.
+1. On **Select Volume**, open **Advanced: Enter Volume URL Manually**. It opens by itself when you are not signed in (anonymous) or when the
+   volume list could not be loaded.
 2. Paste the address into **Volume URL:**. It must point to the volume's {term}`VikingXML` file, for example
    `https://<server>/<volume>/volume.vikingxml`. If the last part of the address has no dot, such as
    `https://<server>/<volume>` or `https://<server>/RC1.v2/`, Viking adds `/volume.vikingxml` for you. If the last part has

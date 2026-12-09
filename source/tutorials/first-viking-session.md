@@ -1,6 +1,9 @@
 ---
 page-kind: tutorial
 sources:
+  - "viking-net48:Clients/WebAnnotationWPFControls/Forms/GoToActionForm.xaml.cs at c5829f385"
+  - "viking-net48:Clients/Viking.UI.WPF/Controls/SegmentationServiceSelectionControl.xaml at c5829f385"
+  - "viking-net48:Clients/Viking.UI.WPF/ViewModels/VolumeSelectionViewModel.cs at c5829f385"
   - "viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21"
   - "viking-net48:Clients/Viking/Viking.UI.WPF/Forms/FindStructureNumberForm.xaml at 1a5191e21"
   - Viking-Net4.8:Clients/Viking.UI.WPF/Controls/LoginControl.xaml
@@ -51,10 +54,11 @@ annotate, so nothing you do in this tutorial changes the data.
 1. Under **Available Volumes**, click the arrow beside **Jones Lab** to open it.
 2. Click **RC1**. Under **Selected URL:** you should see an address ending in `SliceToVolume.VikingXML`, and below it
    the description "The original Rabbit Retinal Connectome, Control Animal...".
-3. Ignore **Advanced: Enter Volume URL Manually** below the list; it matters only when the list can't be loaded.
+3. Ignore **Advanced: Enter Volume URL Manually** below the list. It is open because you are anonymous; you need it only
+   to open a volume that is not in the list.
 4. Click **Select**. Viking checks the volume and asks Identity for your access, which takes a few seconds.
-5. On **Select Segmentation Service**, click **None**. Segmentation is automatic outlining of cells to speed up
-   tracing; you don't need it to look at cells, and **None** changes nothing in the data.
+5. On **Select Segmentation Service**, click **None**. The page says: "Optional: a segmentation service outlines cells
+   for you. Choose None to view and annotate by hand." **None** changes nothing in the data.
 
 A small window shows the volume loading, then the main window opens, titled "RC1 — Viking" and the version. On the
 first start of a new Viking version a **Viking Change Log: what's new in** *version* window opens over it; close it.
@@ -176,7 +180,7 @@ Leave **Delete Link** alone: it edits the tracing (an anonymous session can't).
 Cell 180's cell body starts on section 1. Its axon (the long fibre that carries the cell's output) runs on through the sections into the {term}`inner plexiform layer`,
 where it makes synapses.
 
-1. Press **F11** to bring the **Enter Structure ID** box forward, press **Ctrl+A** to select the old number, type
+1. Press **F11** to bring the **Enter Structure ID** box forward, type
    `847` and press Enter (**Go**). Structure 847 is a ribbon synapse on cell 180.
 2. Viking opens section 185 and zooms in very close. Roll the mouse wheel towards you until you can read the labels
    "C 180" and "CBb6" again.
@@ -212,7 +216,7 @@ drives cells 94622 and 5303. That chain of links, for every cell, is the circuit
 
 ## 8. Find a gap junction
 
-1. Press **F11**, press **Ctrl+A** in the box, type `11942` and press Enter (**Go**). Structure 11942 is a gap
+1. Press **F11**, type `11942` and press Enter (**Go**). Structure 11942 is a gap
    junction on cell 180.
 2. Viking opens one of sections 255 to 259 and zooms in. Labels on small structures such as gap junctions show only
    close up: if you can't read them, roll the mouse wheel away from you to zoom in.
