@@ -134,7 +134,7 @@ from step 2 to the end, in one window; its step 1 list is the one you made in st
 ## 6. Start the services and check (changes IIS and services; untested)
 
 1. Start the pools that IIS stopped (`Start-WebAppPool <pool>`) and the services that failed (`Start-Service <name>`);
-   on a Linux host, `stack nornir-build restart` remounts the shares.
+   on a Linux host, `stack.ps1 nornir-build restart -Target compute` remounts the shares.
 2. Step 6 of [Change an IIS pool account's password](change-an-iis-pool-accounts-password.md): every pool `Started`,
    every volume answers, one small save from Viking.
 3. An hour later, run step 2's `Get-ADUser` again: `LockedOut` is `False` and `BadLogonCount` has not grown.

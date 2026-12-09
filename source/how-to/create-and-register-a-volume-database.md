@@ -73,16 +73,18 @@ Check the name is free (in SQL, read-only): `SELECT DB_ID(N'<name>');` returns `
 
 ## 3. Check the two standard logins (read-only)
 
-The script creates two SQL logins, `security` and `Matlab`, if they do not exist, with passwords written in the
-script itself, which is public on GitHub. Check first:
+The script creates two SQL logins, `security` and `Matlab`, if they do not exist. Their passwords are the sqlcmd
+variables `SECURITY_LOGIN_PASSWORD` and `MATLAB_LOGIN_PASSWORD`, with no default. Check first:
 
 % check: skip needs the SQL Server
 ```sql
 SELECT name, is_disabled FROM sys.sql_logins WHERE name IN (N'security', N'Matlab');
 ```
 
-Two rows: they exist and the script leaves them alone. Fewer: create the missing ones yourself with your own
-passwords before step 4, or delete their `CREATE LOGIN` blocks (near the top, under `USE [master]`) from your copy.
+Two rows: they exist, the script leaves them alone and needs no passwords. Fewer: step 4 must give a password for
+each missing login. Never put a password in the script or commit one. The database owner says whether anything signs
+in as these logins; the test script (`Reset-AnnotationTestDatabase.ps1`) gives them fresh random passwords it never
+keeps, because nothing logs in with them there.
 
 ## 4. Make a copy of the script for this database and run it
 
@@ -104,9 +106,10 @@ Run it with the scale from step 1 (Windows authentication shown; use `-U` for a 
 sqlcmd -S <sql server> -E -I -i "$env:TEMP\Create-$name.sql" -v XY_SCALE_NM=<xy> Z_SCALE_NM=<z> -o "$env:TEMP\Create-$name.log"
 ```
 
-`-I` is needed (the script uses quoted identifiers). It runs every schema step (`DBVersion`) in order and takes a
-few minutes. In SQL Server Management Studio instead: open the copy, turn on **Query > SQLCMD Mode**, and put
-`:setvar XY_SCALE_NM <xy>` and `:setvar Z_SCALE_NM <z>` as the first two lines.
+If step 3 found a login missing, add `SECURITY_LOGIN_PASSWORD="<password>" MATLAB_LOGIN_PASSWORD="<password>"` to the
+`-v` list (each must meet the server's password policy). `-I` is needed (the script uses quoted identifiers). It
+runs every schema step (`DBVersion`) in order and takes a few minutes. In SQL Server Management Studio instead: open
+the copy, turn on **Query > SQLCMD Mode**, and put one `:setvar <name> <value>` line per variable at the top.
 
 Delete the copy and the log when step 5 passes.
 
@@ -196,7 +199,8 @@ disagree with those Viking computes from the database: fix the IIS settings, nev
 | Message | Cause | Fix |
 |---|---|---|
 | `'XY_SCALE_NM' scripting variable not defined.` then `A new database needs sqlcmd variables XY_SCALE_NM and Z_SCALE_NM (positive numbers in nm; sqlcmd -v or :setvar). Nothing was run.` | `-v` missing or misspelt (or SSMS not in SQLCMD Mode). | Step 4 with both variables. Nothing was created. |
-| `Database '<name>' already exists. Choose a different database name.` | The name is taken. | Pick another name (step 2). Running the script on an existing database upgrades it instead; that is the database owner's schema step, not this page. |
+| `Set the sqlcmd variables SECURITY_LOGIN_PASSWORD and MATLAB_LOGIN_PASSWORD (sqlcmd -v, or :setvar in SQLCMD mode). Nothing was run.` | One of the two logins is missing and its password variable is not set. | Step 4 with both password variables. Nothing was created. |
+| The script finishes without error but `db_version` (step 5) is the old value, or the database was not created | The name already exists, so the script upgraded that database instead of creating a new one. | Pick another name (step 2); upgrading an existing database is the database owner's schema step, not this page. |
 | `Directory lookup for the file "<path>" failed with the operating system error ...` | The data folder is wrong, or the SQL Server service account cannot write there. | Fix `$folder` (with its trailing backslash) or the folder's rights; drop the half-made database, then step 4 again. |
 | `This instance of SQL Server is the <edition>. Change data capture is only available in the Enterprise, Developer, Enterprise Evaluation, and Standard editions.` | Express or Web edition. | Use an edition with change data capture. |
 | `Password validation failed. The password does not meet the operating system policy requirements because it is not complex enough.` | The script's `CREATE LOGIN` for `security` or `Matlab` (step 3). | Create those logins first with your own passwords. The rest of the script still runs; check step 5. |
