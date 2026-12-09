@@ -3,7 +3,7 @@ page-kind: how-to
 sources:
   - "James Anderson, review answers 2026-12-07 (structure definitions belong to each lab or project; this site shows them only as examples)"
   - "Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/StructureTypeManagementForm.xaml (F7 window: type tree, Type ID, General tab with Code, Color, Name, Parent Type, Notes; Link Rules tab with Input, Output, Bidirectional; Apply and Revert)"
-  - "Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/StructureTypeManagerClosePrompt.cs (closing with unapplied changes asks; No keeps them pending until the next Apply)"
+  - "Viking-Net4.8:Clients/WebAnnotationWPFControls/Forms/StructureTypeManagerClosePrompt.cs at 1c43f664f (Apply asks first; closing with unapplied changes asks, No discards them; discard failure message; read-only note under the type tree: types need annotate access, link rules need review access)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (F1 help list, F6 favourites, F7 structure type management)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/StructureTypesTree.cs (Structure Types tab: types nested under their parent type)"
   - "Viking-Net4.8:VikingChangelog.md (1.2.142: Close became Revert and closing asks; 1.2.147: help list shows every hotkey, and keys that cannot work)"
@@ -44,9 +44,11 @@ You can do this before your account has annotation rights: reading changes nothi
    this volume records as allowed sources, targets and two-way partners. On the volumes in use these lists are a
    record of intent, not a check, and they may be empty (RC1's are)
    ({ref}`Structure types and links, "Which types may link" <which-types-may-link>`).
-5. **Change nothing.** The type list is shared by everyone on the volume, and **Apply** saves to it. If you typed in
-   a field by accident, click **Revert** before you close the window. If closing asks to save changes, click **Yes**
-   only if you meant them; **No** keeps them pending, and the next **Apply** saves them.
+5. **Change nothing.** The type list is shared by everyone on the volume. **Apply** asks first ("Save changes to ...?
+   The structure type list is shared: this changes it for everyone annotating RC1.") and saves only on **Yes**. If you
+   typed in a field by accident, click **Revert**, or close the window and answer **No**: that discards the changes.
+   Without annotate access the type fields are read-only, and without review access the link rules are; a grey line
+   under the type tree says which.
 6. Press **F1** in the viewer. The help list shows the keys this volume's settings file binds, which type each one
    places, and keys that cannot work because another action has them
    ([How a volume's settings file is served](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md)).
@@ -109,5 +111,7 @@ One line per type: ID, name, code, parent type (`-` for none) and the start of i
 | A type named on this site is not in the list | Each volume has its own types. | Ask whoever leads the annotation which type the volume uses instead. |
 | **Notes** is empty | Many types have no notes. | Ask whoever leads the annotation of the volume. |
 | A key from this site places a different type, or nothing | The volume's settings file binds other keys. | Press **F1** for this volume's keys. |
-| "You have unsaved changes to ..." when closing **F7** | A field was changed and not applied. | Click **No**, press **F7** again, select each type you changed and click **Revert**; or **Yes** only if you meant the change. |
+| "You have unsaved changes to ..." when closing **F7** | A field was changed and not applied. | Click **No** to discard the changes; **Yes** only if you meant them. |
+| "... could not be discarded because the server could not be reached." and the window stays open | Viking lost its connection while discarding. | Check the connection, then close the window again and answer **No**. |
+| "Structure types are read-only: changing them needs annotate access." (or "Link rules are read-only: ... review access") under the type tree | Your account lacks that access on this volume. | Nothing, if you only read the types. To change them, ask the volume's administrator. |
 | The OData address answers 404 or asks for a login | The volume has no public OData service, or it is elsewhere. | Ask the volume's operators for the address, or use **F7**. |
