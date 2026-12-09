@@ -14,6 +14,7 @@ sources:
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (LocationLinks of cell 180: 5689-5690 sections 100-103, 5821-5825 sections 204-207; 2026-12-06)"
   - "connectomes-docs:media/scripts/damaged_section_figures.py (fold on 253, tear on 257, dirt on 261, no image on 86: views fitted from OData circles, Viking's Auto contrast)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structure 92521 Notes: section 261 blown, cannot recapture; 2026-12-06)"
+  - "viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a"
 ---
 
 # Recognise damaged and missing sections while tracing
@@ -190,7 +191,7 @@ volume, change `volume_xml` to the address under **Selected URL:** when you open
 | **=** jumps more than one section number | The numbers in between are missing. | Nothing; they are red in the number column. |
 | **Shift** with **=** lands fewer than ten sections on | It moves ten section numbers, and some are missing. | Nothing. |
 | **Enter** places nothing | You have placed no location in this session, or you are on the section of the one you placed last. | Place the cell's location on the last good section first, then step on. |
-| **Enter** links to the wrong location | It links to the location you *placed* last; moving or reshaping one does not count. | Delete the wrong link (right or middle double-click it, **Delete Link**). If the cell's location on the last good section was placed earlier, there is no direct way to link across; tell your lab lead. |
+| **Enter** links to the wrong location | It links to the location you *placed* last; moving or reshaping one does not count. | Delete the wrong link (right or middle double-click a location it joins, **Links**, the partner's row, **Delete Link**). If the cell's location on the last good section was placed earlier, there is no direct way to link across; tell your lab lead. |
 | No numbers are red although **=** skips numbers | The volume has no registration (a plain image stack), so Viking does not colour missing numbers. | Use the **Sections** tab. |
 | The cell's last location shows no arrow on the next good section | A damaged section that exists lies between them; arrows show only the adjacent section. | Use **Enter** (step 3 above). |
 

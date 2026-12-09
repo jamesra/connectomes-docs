@@ -15,6 +15,7 @@ sources:
   - Viking-Net4.8:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql (MergeStructures, DBVersion 66; SplitStructure and SplitStructureAtLocationLink, DBVersion 67)
   - Viking-Net4.8:VikingChangelog.md (1.2.157: Change Parent..., Merge Structures names shared links)
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures with Notes containing 'BEGIN MERGE FROM', e.g. 168; 2026-12-06)"
+  - "viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a"
 ---
 
 # Fix a cell traced into its neighbour, or join two pieces of one cell
@@ -58,8 +59,8 @@ A right double-click opens the menu of the annotation under the pointer; a middl
 ## Split the cell
 
 1. Check that the wrong part joins the cell only through that one link. If it rejoins the cell anywhere else, for
-   example because tracing came back to the right cell later, right double-click the other link and choose
-   **Delete Link** first. Don't delete the link you split at: the split needs it. If you miss one, Viking removes
+   example because tracing came back to the right cell later, right double-click a location the other link joins, point at **Links**, choose the partner's row and then
+   **Delete Link** first ([how](move-or-delete-an-annotation-another-annotator-made.md)). Don't delete the link you split at: the split needs it. If you miss one, Viking removes
    only the link you chose, leaves the cell as it is, and lists the other chain of links (**Link removed, structure
    not split**). Split at the link on that chain that should not be there.
 2. Right double-click the link between the last right location and the first wrong one (its line, or the arrow inside
@@ -141,7 +142,7 @@ The **Split error** and **Merge error** dialogs end with `Server's reason: {text
 | --- | --- | --- |
 | **Link removed, structure not split**: `The link between locations #{keep} and #{split} was removed, but the structure was not split. The two locations are still joined by another chain of {n} locations, ...` | The two ends of the link still join through the locations listed. Viking removed only the link you chose. | Right-click the link on that chain that should not be there and choose **Split structure**. |
 | **Split error**: `Nothing was changed. The structure was not split, and the link between locations #{keep} and #{split} could not be removed. ...` | Another chain joins the two ends, and the link could not be deleted on the server. | Check that you are connected, then try again. |
-| **Split error**, reason `The split structure is connected to the entire keep cell.  Break a location link to create two subgraphs and try again` | The split part still joins the cell through another link. | Delete that other link (**Delete Link**), then split again. |
+| **Split error**, reason `The split structure is connected to the entire keep cell.  Break a location link to create two subgraphs and try again` | The split part still joins the cell through another link. | Delete that other link (**Links**, the partner's row, **Delete Link**), then split again. |
 | **Split error** or **Merge error** with any other reason, right after you click | Most often no Review rights on this volume. <!-- not checked: the server's reason text for a missing role --> | Ask a reviewer; see the top of this page. |
 | `Location IDs must be from the same structure. Structure {A} not equal to {B}` in **Split Structures** | The two locations belong to different structures. | Right double-click a link of the cell you want to split. |
 | `Location ID's must not be equal` or `No Location found` | A box holds the same number twice, or a number that is not a location. | Open the window from the link's menu so both boxes are filled. |

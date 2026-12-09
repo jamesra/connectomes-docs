@@ -10,6 +10,7 @@ sources:
   - "connectomes-docs:source/reference/viking/client/shortcuts.md (Space hides annotations while held; Ctrl+Space shows only annotations)"
   - "connectomes-docs:source/how-to/trace-across-a-branch-point-and-a-tangential-process.md, split-one-cells-tracing-between-two-annotators-by-branch.md, hand-a-half-traced-cell-to-another-annotator.md, resume-your-own-cell-after-weeks-away.md, mark-the-ends-of-a-cell.md, bookmarks-and-measuring.md, pick-a-cell-and-hand-it-on.md, find-which-of-your-edits-did-not-save.md (linked, not repeated)"
   - "connectomes-docs:source/how-to/recognise-and-trace-an-amacrine-cell.md (wide-field and narrow-field cells)"
+  - "viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a"
 ---
 
 # Trace a wide-field process across many sections efficiently
@@ -127,7 +128,7 @@ Speed mistakes on long processes show as links that skip sections and traces tha
 1. Run the branch-point check, which names any link that jumps more than two sections
    ([Check your work](trace-across-a-branch-point-and-a-tangential-process.md)).
 2. Run [Find where a trace left its cell](find-where-a-trace-left-its-cell.md) for sideways jumps.
-3. Fix a wrong link: right double-click it, **Delete Link**, and place the location again with a drag. To remove a
+3. Fix a wrong link: right double-click a location it joins, **Links**, the partner's row, **Delete Link** ([how](move-or-delete-an-annotation-another-annotator-made.md)), and place the location again with a drag. To remove a
    location, right double-click it and choose **Delete**; Delete removes its links and does not link its neighbours
    to each other, so link the locations on either side by hand.
 

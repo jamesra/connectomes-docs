@@ -11,6 +11,7 @@ sources:
   - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); Structures(476) and (410) Locations with Radius and MosaicShape, Structures(n)/LocationLinks, same-cell StructureLinks; script run on cells 476, 410 and 64939, 2026-12-07)"
   - "Papers:24016532.pdf (Marc et al. 2013, Prog Retin Eye Res 37:141-162: AII amacrine cells couple strongly to other AII cells and form no keyholes)"
+  - "viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a"
 ---
 
 # Find cells merged from two cells
@@ -219,8 +220,8 @@ side of it: right double-click a location; its menu shows **Copy Location ID: {I
 
 1. Split at that link ([Split or merge a cell](split-or-merge-a-cell.md#split-cell)). This needs Review rights;
    without them, write the location numbers and what should happen in the cell's notes, tag it **Needs Work** and
-   ask a reviewer. If the two parts are joined at more than one place, delete the other links first (**Delete
-   Link**), as that page says.
+   ask a reviewer. If the two parts are joined at more than one place, delete the other links first (**Links**, the partner's
+   row, **Delete Link**), as that page says.
 2. The split-off part gets a new number and a copy of the cell's label, tags and notes. Correct its label, and
    remove what belongs to the other cell ([Label, tag and add notes](label-tag-and-note-a-structure.md)).
 3. Check each child structure is on the part whose membrane it lies on, and move the ones that are not

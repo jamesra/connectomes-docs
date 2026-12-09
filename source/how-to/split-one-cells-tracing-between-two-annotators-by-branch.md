@@ -11,6 +11,7 @@ sources:
   - "connectomes-docs:source/how-to/review-a-finished-cell.md (pieces check; linked)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180|476|5600|6115)/Locations X, Y, Z, Radius and /LocationLinks: overlapping same-section locations, 2 pairs on 476, none on the others; 2026-12-07)"
   - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
+  - "viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a"
 ---
 
 # Split one cell's tracing between two annotators by branch
@@ -151,7 +152,7 @@ miss a duplicate drawn small and off-centre; stepping through the branch points 
 | --- | --- | --- |
 | **F4** removed the owner's `In Progress` tag | A cell has one `In Progress` tag; the key toggles it, whoever set it. | Press **F4** again only if the owner agrees; the second annotator's claim lives in the notes. |
 | The plan in the notes disappeared | Someone saved the notes from an older copy. | Reopen the volume, paste the plan back, and agree that each person reopens before editing the notes. |
-| A new location links to a location on the other annotator's branch | You dragged from their location's arrow. | Delete the link (right double-click it, **Delete Link**) and the location; start again from your branch. |
+| A new location links to a location on the other annotator's branch | You dragged from their location's arrow. | Delete the link (right double-click your new location, **Links**, the other annotator's row, **Delete Link**) and the location; start again from your branch. |
 | `pieces` is 2 or more after both finished | A branch was started without a link to the cell. | Link it to the cell on the neighbouring section ([Review a finished cell](review-a-finished-cell.md), check 3). |
 | The same process has two numbers | One branch was traced as a new structure. | Ask a reviewer to merge it ([Split or merge a cell](split-or-merge-a-cell.md)). |
 | The script stops with `KeyError: 'value'` | The OData service answered with an error (a wrong volume name or cell number). | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error. |

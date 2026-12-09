@@ -18,6 +18,7 @@ sources:
   - "connectomes-docs:source/how-to/find-and-fix-common-tracing-mistakes.md and find-and-clean-up-duplicate-synapse-halves.md (their scripts, linked as steps 9 and 10)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180)/Locations, /LocationLinks, /Children with SourceOfLinks and TargetOfLinks, StructureTypes; 2026-12-06)"
   - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
+  - "viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a"
 ---
 
 # Review a finished cell
@@ -84,7 +85,7 @@ For each piece and each long jump:
 
 1. Type the location number into **Annotation → Go to Location ID** (**F12**).
 2. Step through the sections the jump crosses. If the cell is visible there, the tracing missed it.
-3. To fill a jump: right double-click the link, **Delete Link**; continue the cell from one end across the skipped sections;
+3. To fill a jump: right double-click a location the link joins, **Links**, the partner's row, **Delete Link** (**Go to** on that row jumps to the partner; [how](move-or-delete-an-annotation-another-annotator-made.md)); continue the cell from one end across the skipped sections;
    then link the last new location to the other end
    ([Link locations](trace-a-cell-and-its-connections.md)).
 4. To join a piece: link its nearest location to the main piece the same way.

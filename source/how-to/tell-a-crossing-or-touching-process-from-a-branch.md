@@ -10,6 +10,7 @@ sources:
   - "connectomes-docs:source/how-to/trace-across-a-branch-point-and-a-tangential-process.md, judge-a-small-structure-zoom-contrast-and-adjacent-sections.md, trace-a-process-through-a-bundle-of-same-size-neighbours.md, find-two-cells-traced-through-one-profile.md, find-where-a-trace-left-its-cell.md, split-or-merge-a-cell.md, tell-glial-from-neuronal-profiles-by-their-contents.md (linked, not repeated)"
   - "connectomes-docs:source/reference/glossary.md (oblique cut, branch point)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureTypes(229) 'Touch', code Y, child of Cell, empty Notes; most of its structures have a structure link; checked 2026-12-07)"
+  - "viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a"
 ---
 
 # Tell a crossing or touching process from a branch
@@ -106,8 +107,8 @@ place nothing yet. One wrong link carries the rest of another cell into yours.
 1. Run [Find two cells traced through one profile](find-two-cells-traced-through-one-profile.md) and
    [Find where a trace left its cell](find-where-a-trace-left-its-cell.md). A crossing linked as a branch shows in
    one or both.
-2. **A crossing linked into your cell:** if only a few locations went wrong, right double-click the wrong link and
-   choose **Delete Link**, then delete the wrong locations (right double-click, **Delete**). Delete removes a
+2. **A crossing linked into your cell:** if only a few locations went wrong, right double-click a location the wrong link joins, point at
+   **Links**, choose the wrong partner's row and then **Delete Link**, then delete the wrong locations (right double-click, **Delete**). Delete removes a
    location's links and does not link its neighbours, so link the right locations by hand. If the trace went on in
    the other process for many sections, split the cell at the wrong link
    ([Split or merge a cell](split-or-merge-a-cell.md)).

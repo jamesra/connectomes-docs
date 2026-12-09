@@ -15,6 +15,7 @@ sources:
   - "connectomes-docs:source/explanation/annotation-conventions.md (Hopscotch in older circle-traced cells)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); Structures(284), (17527), (7279) Locations and LocationLinks; Locations(62790), (72834), (62791), (883594), (883595) with links; Locations on section 108 near cell 284; every cell labelled GAC Aii; read-only, 2026-12-07)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (sections 0 and 105 to 109 present)"
+  - "viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a"
 ---
 
 # Find and fix a link to a location far away
@@ -176,25 +177,26 @@ where the location really is; the script's µm are from stored positions.
 
 1. Press **F12**, type the location number on the cell's side (for cell 284, `62790`) and press **Enter**. Viking
    centres on it.
-2. Look for the link: a line from the location that runs off the screen, with the partner's number at its end when
-   there is room. Right double-click the line just outside the location's circle. The menu shows
-   **Go to partner** with the far location's number, **Delete Link** and **Split structure**.
-3. Choose **Go to partner**. Viking pans to the far end on the same section, at the same zoom. Step to the far
-   location's own section with **=** or **-** and look at what it sits on: another cell's profile, empty space, a
-   membrane, or the cell itself (a branch you did not expect).
+2. Right double-click the location and point at **Links**. The submenu has one row per linked location, labelled
+   `<section>: <ID>`, so a row for a far section is the long link ([Links submenu](move-or-delete-an-annotation-another-annotator-made.md)).
+3. Choose that row, then **Go to**. Viking jumps to the far location on its own section, which is reached even when
+   no line is drawn to it. Look at what it sits on: another cell's profile, empty space, a membrane, or the cell
+   itself (a branch you did not expect). A long link that is drawn also has a line you can right double-click, with
+   **Go to partner**, **Delete Link** and **Split structure**.
 4. Go back with **F12** and the first number, and step with **=** and **-** across the sections the link spans.
    Follow the cell's own process: does it run straight past, as the detour note says?
 
 A link across many sections (cell 17527's runs 170 sections) may not be drawn at all: Viking draws a link on a
 section only when the locations at both ends are loaded, which for the section on screen are its own and those of
-the sections above and below. Go to the far location instead (**F12**, `883595`) and work from there.
+the sections above and below. The **Links** submenu lists it anyway: choose its row, then **Go to**. (Or go to the
+far location with **F12**, `883595`.)
 
 ## 3. Unlink and relink
 
 | What you see in Viking | What to do |
 | --- | --- |
 | The far location is a stray: on empty space, on a membrane, or on another cell's profile, and the cell runs straight past (a detour, or a piece of 1) | Go to the stray location, right double-click it and choose **Delete**. That removes the location and all its links, and relinks nothing. If the detour note said `not linked to each other`, trace the cell's own profile on that section ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Continue onto the next section") and link it to the locations on both sides ("Link locations"). |
-| The far location is real tissue of this cell, another branch, but linked to the wrong location | Right double-click the long link and choose **Delete Link**. Then link each end to its own neighbour on the next section. Where the sections between are damaged or blank, set **Reference Above** or **Reference Below** as in [Link the pieces a merge left apart](link-the-pieces-a-merge-left-apart.md), "Make each link in Viking". |
+| The far location is real tissue of this cell, another branch, but linked to the wrong location | Right double-click a location the link joins, point at **Links**, choose the far partner's row and then **Delete Link**. Then link each end to its own neighbour on the next section. Where the sections between are damaged or blank, set **Reference Above** or **Reference Below** as in [Link the pieces a merge left apart](link-the-pieces-a-merge-left-apart.md), "Make each link in Viking". |
 | The far location starts a run of locations on another cell, so the long link joins two cells | Don't delete those locations: they are someone's tracing. Split the cell at the long link: right double-click it and choose **Split structure** ([Fix a cell traced into its neighbour](split-or-merge-a-cell.md)). Splitting needs Review rights; without them, write the two location numbers in the cell's notes and ask a reviewer. |
 | Many long links into one section, all the same way | The section, not the tracing, moved: its mosaic was replaced, or its stored positions are out of date. Don't change the links: [Check a cell's links after its section's mosaic was replaced](check-a-cells-links-after-its-sections-mosaic-was-replaced.md) and [What to do when many traces jump between two sections](what-to-do-when-many-traces-jump-between-two-sections.md). |
 | You can't tell | Put the mouse on the far location and press **Shift+Q** to tag it **Questionable**, and write both location numbers and your doubt in the cell's notes ([Unknown, Questionable or a note](use-unknown-structure-the-questionable-tag-or-a-note.md)). |

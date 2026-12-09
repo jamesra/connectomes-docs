@@ -19,6 +19,7 @@ sources:
   - "connectomes-docs:source/reference/viking/client/VikingUsage_MarshakLab2014.pdf (pages 9, 11, 16, 18)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(410)/Locations and /LocationLinks; Locations(201775, 201776, 201777, 201778, 315619, 315620, 315621, 315622); Scale(); 2026-12-07)"
   - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
+  - "viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a"
 ---
 
 # Trace across a branch point and a tangential process
@@ -221,7 +222,7 @@ For the whole cell (pieces, long jumps, unlinked children), use the script in
 | The branch point's arrow is gone after the first branch | The first branch's outline overlaps the branch point, so the branch point shows only as a link marker inside it. | Pen Mode off, drag from that marker to the second branch (step 4 above). |
 | `Cannot link: both annotations belong to one structure on one section; link them across sections` | You dragged between two locations of the cell on one section. | Link each to a location on a neighbouring section. If both cover one continuous profile, replace them with one outline. |
 | **Link refused**: `No link was made: these annotations are already linked.` | The two locations are linked already. | Nothing to do. |
-| A long link line runs across the view from a branch you are not on | **Enter** linked the new location to the end of another branch. | Right double-click the link, **Delete Link**; draw the location again through the right arrow. |
+| A long link line runs across the view from a branch you are not on | **Enter** linked the new location to the end of another branch. | Right double-click a location the link joins, **Links**, the other branch's row, **Delete Link** ([how](move-or-delete-an-annotation-another-annotator-made.md)); draw the location again through the right arrow. |
 | A branch tip stays orange after you continued it | The continuation was linked elsewhere, so the tip still has one link. | Check the new location's links; link it to the tip ([Link locations](trace-a-cell-and-its-connections.md)). |
 | No arrow circle for the branch point on the next section | The branch point has an end mark (Terminal, Off Edge, Untraceable or Varicosity Cap), so Viking offers nothing to continue. | Remove the mark ([Mark the ends of a cell](mark-the-ends-of-a-cell.md)). |
 

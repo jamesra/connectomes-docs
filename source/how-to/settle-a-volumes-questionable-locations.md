@@ -9,6 +9,7 @@ sources:
   - "connectomes-docs:source/how-to/use-unknown-structure-the-questionable-tag-or-a-note.md (when to tag; contains(Tags,...) fails, so read every tagged location; linked, not repeated)"
   - "connectomes-docs:source/how-to/settle-a-doubtful-cell-and-relabel-it.md, merge-a-fragment-into-its-cell.md, split-or-merge-a-cell.md, trace-a-cell-and-its-connections.md (fixes; linked)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; Locations with Tags ne null, expanded with Parent and LocationLinksA/B; Locations by Z, X and Y around each tagged location; Structures of the tagged cells with Notes; script run 2026-12-07)"
+  - "viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a"
 ---
 
 (settle-questionable)=
@@ -227,7 +228,7 @@ label under the structure loses its `Questionable` line. If your volume binds an
 **Fix the trace.** Delete the wrong link or location, then link the right ones
 ([Trace a cell and its connections](trace-a-cell-and-its-connections.md), "Fix mistakes" and "Link locations"):
 
-- A wrong link: right double-click the link's line, **Delete Link**.
+- A wrong link: right double-click a location the link joins, **Links**, the partner's row, **Delete Link** ([how](move-or-delete-an-annotation-another-annotator-made.md)).
 - A wrong location: right double-click it, **Delete**. Delete removes the location, its tag and its links, and does
   not relink its neighbours: link the locations on either side yourself, section to section. Don't press **Enter**
   after **Shift+=** to do it: that makes one link across ten sections.
