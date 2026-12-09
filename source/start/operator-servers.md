@@ -25,12 +25,11 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 
 ## Set up hosts
 
-- [Architecture](../explanation/architecture/index.md): what runs where.
-- [Host layout](../reference/host-layout.md): the folders on a host.
+Architecture, host layout, a new operator machine and the server hosts are under Read these first; backups are under
+Then, day to day.
+
 - [Ports and remote access](../reference/ports-and-remote-access.md): the ports each service uses, and where to ask for the firewall request.
 - [Set up accounts and tokens](../how-to/accounts-and-tokens.md): the requests that take time, and the secrets.
-- [Set up the server hosts](../how-to/set-up-server-hosts.md): bare OS to running stacks.
-- [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md): the machine you deploy from with `-Target`; checkouts, {term}`targets file`, your own SSH key.
 - [Set up the operator machine's targets file](../how-to/set-up-the-operator-machines-targets-file.md): one entry per host, each field read from the host.
 - [Rehearse an operator machine's first deploy against one host](../how-to/rehearse-an-operator-machines-first-deploy-against-one-host.md): every read-only check before the first `up`.
 - [Add a new host to the deployment](../how-to/add-a-new-host-to-the-deployment.md): layout, {term}`host.env`, secrets, targets entry, certificate push, first stack.
@@ -40,14 +39,12 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 - [Run the web host's proxy behind a TLS-terminating load balancer](../how-to/run-the-web-hosts-proxy-behind-a-tls-terminating-load-balancer.md): PROXY_HTTP_REDIRECT=off and the balancer's health checks.
 - [Run the proxy and segmentation on one host over the backend network](../how-to/run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.md): `VIKING_BACKEND_NETWORK` and `compose.backend.yaml`.
 - [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md): the order to bring up a new {term}`IIS host`.
-- [Back up the server data](../how-to/back-up-the-server-data.md): what to back up and how.
 - [Back up the annotation transaction log and set a schedule](../how-to/back-up-the-annotation-transaction-log.md): full and log backups, restore to a point in time.
 
 ## Deploy and update
 
 ### Stacks
 
-- [Deploy and update stacks](../how-to/deploy-and-update-stacks.md): roll out a change.
 - [Rehearse a stack change on a scratch layout](../how-to/rehearse-a-stack-change-on-a-scratch-layout.md): `config` and `doctor` with `-Root` on a copy, never with `-Target`.
 - [Check what `stack.ps1 <stack> up` would change on a host](../how-to/check-what-stack-ps1-up-would-change-on-a-host.md): code, settings, moved tags and orphans; read-only.
 - [Turn a compose profile on or off safely](../how-to/turn-a-compose-profile-on-or-off-safely.md): `STACK_PROFILES`, `-Profile` and `down -Profile`.
@@ -55,7 +52,6 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 - [Find where a stack's setting or secret is set](../how-to/find-where-a-stacks-setting-or-secret-is-set.md): which env file wins, without printing values.
 - [Undo a bad run-env or host.env change on one stack](../how-to/undo-a-bad-run-env-or-host-env-change-on-one-stack.md): find the change, rehearse, put it back, `up`, check.
 - [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md): record the exact image each host runs.
-- [Update a stack after a floating-tag pull and confirm the container moved](../how-to/update-a-stack-after-a-floating-tag-pull.md): pull, recreate, prove by digest.
 - [Roll back an image](../how-to/roll-back-an-image.md): when an update goes wrong.
 - [Patch the OS, Docker or the NVIDIA driver on a host](../how-to/patch-a-host.md): update the host under the containers.
 - [Route a name through the web host's proxy](../how-to/route-a-name-through-the-web-hosts-proxy.md): VIKING_UPSTREAM_* keys, models.d files, checks, reload or restart.
@@ -100,20 +96,6 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 - [Check or change the test SQL Server's memory cap](../how-to/check-or-change-the-test-sql-servers-memory-cap.md): confirm the cap, recreate to apply it.
 - [Check, restart and restore the review site](../how-to/check-restart-and-restore-the-review-site.md): restart without losing an answer; restore from the snapshot.
 
-## Publish and retire volumes
-
-- [Create and register a new volume database](../how-to/create-and-register-a-volume-database.md): the database a volume needs before it is published.
-- [Check a volume's annotation schema version before publishing it](../how-to/check-a-volumes-annotation-schema-version-before-publishing-it.md): the read-only {term}`DBVersion step` comparison.
-- [Add a volume to the services](../how-to/add-a-volume-to-the-services.md): publish a volume.
-- [Serve a volume over HTTPS with the headers Viking and the segmentation server need](../how-to/serve-a-volume-over-https-for-viking-and-the-segmentation-server.md): a static web server Viking and the segmentation server can read.
-- [Set up a gRPC annotation service for a new or WCF-only volume](../how-to/set-up-a-grpc-annotation-service-for-a-new-volume.md): env file, port, Identity pair, `-WhatIf` first.
-- [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md): VikingXML, Registration, correction set, positions and export, in order.
-- [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md): clean up after a transform switch.
-- [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md): change where a volume's images are served from.
-- [Retire a volume](../how-to/retire-a-volume.md): take a volume out of service and archive its database.
-- [Retire a volume's IIS applications and pools](../how-to/retire-a-volumes-iis-applications-and-pools.md): remove its applications and the pools only it used.
-- [Bring a retired volume back as a read-only public volume](../how-to/bring-a-retired-volume-back-read-only.md): a view-only volume.
-
 ## Check daily
 
 - [Check the services each day](../how-to/check-the-services-each-day.md): the daily health check.
@@ -128,6 +110,20 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 - [Test a restore](../how-to/test-a-restore.md): prove the backups work.
 - [Keep one calendar of every expiring token, licence and certificate](../how-to/keep-one-calendar-of-every-expiring-token-licence-and-certificate.md): every end date and who renews it.
 
+## Publish and retire volumes
+
+- [Create and register a new volume database](../how-to/create-and-register-a-volume-database.md): the database a volume needs before it is published.
+- [Check a volume's annotation schema version before publishing it](../how-to/check-a-volumes-annotation-schema-version-before-publishing-it.md): the read-only {term}`DBVersion step` comparison.
+- [Add a volume to the services](../how-to/add-a-volume-to-the-services.md): publish a volume.
+- [Serve a volume over HTTPS with the headers Viking and the segmentation server need](../how-to/serve-a-volume-over-https-for-viking-and-the-segmentation-server.md): a static web server Viking and the segmentation server can read.
+- [Set up a gRPC annotation service for a new or WCF-only volume](../how-to/set-up-a-grpc-annotation-service-for-a-new-volume.md): env file, port, Identity pair, `-WhatIf` first.
+- [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md): VikingXML, Registration, correction set, positions and export, in order.
+- [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md): clean up after a transform switch.
+- [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md): change where a volume's images are served from.
+- [Retire a volume](../how-to/retire-a-volume.md): take a volume out of service and archive its database.
+- [Retire a volume's IIS applications and pools](../how-to/retire-a-volumes-iis-applications-and-pools.md): remove its applications and the pools only it used.
+- [Bring a retired volume back as a read-only public volume](../how-to/bring-a-retired-volume-back-read-only.md): a view-only volume.
+
 ## Fix problems
 
 ### Find the cause
@@ -141,7 +137,6 @@ Building the volumes themselves is on [Start here: build volumes with Nornir](op
 - [Read `stack.ps1` config and up refusals](../how-to/read-stack-ps1-config-and-up-refusals.md): every "not configured" line, stop and warning, with the fix.
 - [Read `stack.ps1 -Target` SSH failures](../how-to/read-stack-ps1-target-ssh-failures.md): SSH, the host's pwsh or launcher, or -Sync.
 - [Find and read a stack's saved before-action console logs](../how-to/find-and-read-a-stacks-saved-before-action-console-logs.md): when they are saved and what to look for.
-- [Read a container's logs and find why it restarted](../how-to/read-a-containers-logs-and-find-why-it-restarted.md): restart count, exit code, out-of-memory; read-only.
 - [Read health-check output and fix an unhealthy container](../how-to/read-health-check-output-and-fix-an-unhealthy-container.md): why a container shows (unhealthy).
 - [What a Docker health check tells you](../explanation/what-a-docker-health-check-tells-you.md): the states, the timers, what each of our checks tests, and how it differs from `stack.ps1`'s health line.
 - [Read the proxy's logs for one name](../how-to/read-the-proxys-logs-for-one-name.md): a refused, unresolved or misrouted upstream, or a down service.

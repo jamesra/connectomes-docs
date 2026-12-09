@@ -44,6 +44,7 @@ agent working in the repositories.
 - [Add an EF Core migration to Identity and test it locally](../how-to/add-an-identity-migration.md): change its database schema.
 - [Upgrade Duende IdentityServer and migrate the grants database](../how-to/upgrade-duende-identityserver.md): move to a new IdentityServer release.
 - [Write a decision record](../how-to/write-a-decision-record.md): record why a choice was made, in the repository it is about.
+- [Viking server decision records](../reference/viking/server/decisions/index.md): the choices already recorded for the Viking servers.
 
 ## Run the servers locally
 

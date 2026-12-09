@@ -273,8 +273,8 @@ says which of these to run; each tests one cause of a wrong count.
   coupled {term}`ON cone bipolar cells <ON cone bipolar cell>`.
 - [Test the gap-junction coupling matrix](../how-to/test-the-gap-junction-coupling-matrix.md): each class pair read
   from both classes, false discovery rate controlled.
-- [Check how a result moves when doubtful cells are counted: the coupling matrix](../how-to/check-how-a-result-moves-when-doubtful-cells-are-counted.md#doubtful-cells-coupling-matrix):
-  robust at the default 5-link rule, not below it.
+- [Check the gap-junction coupling matrix with doubtful cells counted](../how-to/check-the-gap-junction-coupling-matrix-with-doubtful-cells-counted.md):
+  run the coupling-matrix tests twice and see whether any discovery changes.
 - [Compute gap-junction coupling density per µm of cable, matched on extent](../how-to/compute-gap-junction-coupling-density-per-um-of-cable-matched-on-extent.md):
   CBb5 and CBb6, self gap junctions left out.
 - [Plot AII coupling density against tracing extent, per cell](../how-to/plot-aii-coupling-density-against-tracing-extent-per-cell.md):

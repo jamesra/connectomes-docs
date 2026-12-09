@@ -124,6 +124,27 @@ order you meet the work; an unfamiliar word ({term}`structure`, {term}`location`
 - [Mark contacts that carry no signal](../how-to/mark-contacts-that-carry-no-signal.md)
 - [Start a partner cell from an unlinked synapse half](../how-to/start-a-partner-cell-from-an-unlinked-synapse-half.md)
 
+## Check and finish a cell in Viking
+
+### Ends, labels and tags
+
+- [Mark the ends of a cell and find unfinished branches](../how-to/mark-the-ends-of-a-cell.md): place {term}`end marks <end mark>`.
+- [Choose Off Edge or Untraceable at the end of a process](../how-to/choose-off-edge-or-untraceable.md): {term}`Off Edge` and {term}`Untraceable`.
+- [Settle one cell's unmarked ends: cell 260 in RC1](../tutorials/settle-one-cells-unmarked-ends.md)
+- [Label, tag and add notes to a cell](../how-to/label-tag-and-note-a-structure.md)
+- [When to use Unknown Structure, the Questionable tag or a note, and how reviewers find them](../how-to/use-unknown-structure-the-questionable-tag-or-a-note.md)
+- [Record a cell's class when the soma is outside the volume or the class is uncertain](../how-to/record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md)
+- [List the structures of a type, or a cell's children](../how-to/list-structures-by-type.md): a cell's {term}`child structures <child structure>` are its synapses and organelles.
+
+### Fix mistakes and lost edits
+
+- [Find and fix common tracing mistakes](../how-to/find-and-fix-common-tracing-mistakes.md)
+- [Fix a cell traced into its neighbour, or join two pieces of one cell](../how-to/split-or-merge-a-cell.md)
+- [Fix a synapse half on the wrong cell or of the wrong type](../how-to/fix-a-synapse-half-on-the-wrong-cell-or-type.md)
+- [Merge a fragment into its cell](../how-to/merge-a-fragment-into-its-cell.md)
+- [Undo an edit or get back a deleted annotation](../how-to/undo-an-edit-or-get-back-a-deleted-annotation.md)
+- [Find which of your edits did not save](../how-to/find-which-of-your-edits-did-not-save.md)
+
 ## When a section looks wrong
 
 ### Damaged sections
@@ -154,27 +175,6 @@ order you meet the work; an unfamiliar word ({term}`structure`, {term}`location`
 - [Check your cells after a section was rebuilt or remapped](../how-to/check-your-cells-after-a-section-was-rebuilt-or-remapped.md)
 - [Check a cell's links after its section's mosaic was replaced](../how-to/check-a-cells-links-after-its-sections-mosaic-was-replaced.md): a {term}`mosaic` is one section's tiles joined into one image.
 - [Recover edits made while a section's mosaic was being replaced](../how-to/recover-edits-made-while-a-sections-mosaic-was-being-replaced.md)
-
-## Check and finish a cell in Viking
-
-### Ends, labels and tags
-
-- [Mark the ends of a cell and find unfinished branches](../how-to/mark-the-ends-of-a-cell.md): place {term}`end marks <end mark>`.
-- [Choose Off Edge or Untraceable at the end of a process](../how-to/choose-off-edge-or-untraceable.md): {term}`Off Edge` and {term}`Untraceable`.
-- [Settle one cell's unmarked ends: cell 260 in RC1](../tutorials/settle-one-cells-unmarked-ends.md)
-- [Label, tag and add notes to a cell](../how-to/label-tag-and-note-a-structure.md)
-- [When to use Unknown Structure, the Questionable tag or a note, and how reviewers find them](../how-to/use-unknown-structure-the-questionable-tag-or-a-note.md)
-- [Record a cell's class when the soma is outside the volume or the class is uncertain](../how-to/record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md)
-- [List the structures of a type, or a cell's children](../how-to/list-structures-by-type.md): a cell's {term}`child structures <child structure>` are its synapses and organelles.
-
-### Fix mistakes and lost edits
-
-- [Find and fix common tracing mistakes](../how-to/find-and-fix-common-tracing-mistakes.md)
-- [Fix a cell traced into its neighbour, or join two pieces of one cell](../how-to/split-or-merge-a-cell.md)
-- [Fix a synapse half on the wrong cell or of the wrong type](../how-to/fix-a-synapse-half-on-the-wrong-cell-or-type.md)
-- [Merge a fragment into its cell](../how-to/merge-a-fragment-into-its-cell.md)
-- [Undo an edit or get back a deleted annotation](../how-to/undo-an-edit-or-get-back-a-deleted-annotation.md)
-- [Find which of your edits did not save](../how-to/find-which-of-your-edits-did-not-save.md)
 
 ## Check a cell with a read-only script
 
