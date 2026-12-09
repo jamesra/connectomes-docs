@@ -5,7 +5,9 @@ sources:
   - nornir:AGENTS.md
   - nornir:.cursor/rules/Line-endings-and-encoding.mdc
   - nornir:.cursor/rules/Monorepo-submodule-changes.mdc
-  - nornir:nornir-docker/run-cursor-dev.ps1
+  - nornir:nornir-docker/run-cursor-dev.ps1 (nornir-docker 23cdd6b: placeholder check ignores commented lines)
+  - nornir:nornir-docker/dev/example.cursor-dev.run.env (nornir-docker 23cdd6b, umbrella 87a3183)
+  - nornir:.gitattributes (docs/_static/downloads/*.exe stored with Git LFS)
   - nornir:nornir-docker/compose.cursor-dev.yaml
   - nornir:nornir-docker/cursor-dev-entry.sh (nornir-docker 3c656c8: core.autocrlf=true on a drvfs-mounted Windows checkout)
   - nornir:nornir-docker/dev-stacks.psd1
@@ -40,10 +42,16 @@ work in, so throwing the change away cannot touch other work.
    detached):
 
    ```powershell
+   git lfs install
    git clone --recurse-submodules -b dev https://github.com/jamesra/nornir.git nornir
    cd nornir
+   git lfs pull
    git submodule foreach 'git checkout "$(git config -f "$toplevel/.gitmodules" submodule.$name.branch)"'
    ```
+
+   `git lfs install` is needed once per machine. `git lfs pull` downloads the files Git LFS stores: the {term}`Pyre`
+   installer under `docs/_static/downloads/` (about 140 MB). Without it git lists that file as modified in a fresh
+   clone.
 
 3. Check that the tree is clean:
 
@@ -53,8 +61,7 @@ work in, so throwing the change away cannot touch other work.
    ```
 
 You should see no output from `git status --short`, and every line of `git submodule status` should start with a
-space (not `+` or `-`). If `git status --short` lists `docs/_static/downloads/Pyre-<version>-Setup.exe`, see
-[Troubleshooting](#troubleshooting).
+space (not `+` or `-`).
 
 Before a real change, read the repository's `AGENTS.md`: it indexes the coding rules. The one that matters most for
 a pipeline change is `Self-updating-pipelines` (a volume is rebuilt by re-running pipelines, never by deleting
@@ -65,14 +72,21 @@ derived files by hand).
 The shell is a Linux container with Python, the test tools and a GPU. It mounts the checkout it is started from at
 `/workspace`, so start it from your clone, not with `stack.ps1` (which uses your usual checkout).
 
-1. Give the clone your settings file. From the clone's root in PowerShell:
+1. Give the clone a settings file made from the template Nornir ships. From the clone's root in PowerShell:
 
    ```powershell
-   Copy-Item D:\Docker\Run\nornir-dev\.env nornir-docker\.env
+   Copy-Item nornir-docker\dev\example.cursor-dev.run.env nornir-docker\.env
    ```
 
-   Use the folder where you made the file in
-   [Start the Nornir programmer shell](../how-to/nornir-programmer-shell.md), step 1.
+   Open `nornir-docker\.env` and set two things:
+
+   - **Test data:** `NORNIR_TESTDATA_HOST` is the folder the shell reads test data from. Point it at any empty folder
+     that exists (see above); tests that need the test corpus skip.
+   - **Test output:** `NORNIR_TESTOUTPUT_HOST` is the folder tests write results to. The default is
+     `D:/nornir-test-output`; create that folder, or remove the leading `#` on that line and give another one.
+
+   The template holds no token, and its network and data mounts are commented out, so it works as it stands once
+   those two are set. You do not need your own machine's settings file here.
 
 2. Start the shell:
 
@@ -151,7 +165,7 @@ has uncommitted changes).
 Your clone has Windows line endings on disk, and git on Windows (`core.autocrlf=true`) knows that. The shell's start
 script sets the same `core.autocrlf=true` when it mounts a Windows checkout; if it can't, it prints a warning, and
 `git status` in the shell then lists hundreds of files as modified although nothing changed. Git LFS files (the {term}`Pyre` installer under `docs/_static/downloads/`) show as modified in
-the shell either way, because the image has no `git-lfs`. Run git from Windows. If you must use git in the shell,
+the shell, because the image has no `git-lfs`. Run git from Windows. If you must use git in the shell,
 [Get commits out of a Nornir dev container](../how-to/get-commits-out-of-a-nornir-dev-container.md) says how; the
 full rule is Nornir's
 [Line endings and encoding](https://github.com/jamesra/nornir/blob/dev/.cursor/rules/Line-endings-and-encoding.mdc).
@@ -195,8 +209,7 @@ The full list of pipeline error messages and their fixes is in
 
 3. When you no longer need the clone, delete its folder.
 
-You should see no output from `git status --short` (apart from the Pyre installer line, if you have not run
-`git lfs pull`), and no `+` in `git submodule status`. The copied settings file
+You should see no output from `git status --short` and no `+` in `git submodule status`. The copied settings file
 `nornir-docker\.env` is ignored by git, so it does not show.
 
 ## What you did, and what a real change adds
@@ -222,9 +235,8 @@ a stage of your own.
 | What you see | Cause | Fix |
 |---|---|---|
 | `Missing host test data configuration. Do one of: ...` | The clone has no `nornir-docker\.env`. | Step 2.1. |
-| `git status --short` right after the clone shows ` M docs/_static/downloads/Pyre-<version>-Setup.exe` | Git LFS did not download the Pyre installer during the clone. | `git lfs pull` in the clone (about 140 MB), or ignore it; it does not affect the tests. |
+| `git status --short` right after the clone shows ` M docs/_static/downloads/Pyre-<version>-Setup.exe` | Git LFS has not downloaded the Pyre installer. | `git lfs install` once per machine, then `git lfs pull` in the clone (step 1). |
 | `git status` in the shell lists hundreds of modified files | Git in Linux sees Windows line endings as changes. | Run git from Windows (step 5). |
-| `WARNING: NORNIR_TESTDATA_HOST in nornir-docker/.env still looks like the placeholder` although you set it | The settings file's comment lines still contain the example path `/home/youruser/nornir-testdata`; the check reads the whole file, comments included. | Ignore it when your own `NORNIR_TESTDATA_HOST=` line is set, or delete the commented example lines. |
 | `Found orphan containers (...) for this project` | Compose found containers from other stacks started from a `nornir-docker` folder. | Harmless; ignore it. |
 | `+` before `nornir-buildmanager` in `git submodule status` | The submodule is on a different commit from the one the umbrella records. | In a throwaway clone, `git submodule update --init` puts it back. |
 | Tracebacks with `D:\...` paths inside Linux | Old `__pycache__` folders written by Windows Python. | Delete the `__pycache__` folders. |
