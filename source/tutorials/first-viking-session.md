@@ -51,14 +51,14 @@ annotate, so nothing you do in this tutorial changes the data.
 1. Under **Available Volumes**, click the arrow beside **Jones Lab** to open it.
 2. Click **RC1**. Under **Selected URL:** you should see an address ending in `SliceToVolume.VikingXML`, and below it
    the description "The original Rabbit Retinal Connectome, Control Animal...".
-3. The **Advanced: Enter Volume URL Manually** section is open for anonymous sessions. Leave its **Volume URL:** box
-   empty.
-4. Click **Select**.
-5. On **Select Segmentation Service**, click **None**. You don't need segmentation to look at cells.
+3. Ignore **Advanced: Enter Volume URL Manually** below the list; it matters only when the list can't be loaded.
+4. Click **Select**. Viking checks the volume and asks Identity for your access, which takes a few seconds.
+5. On **Select Segmentation Service**, click **None**. Segmentation is automatic outlining of cells to speed up
+   tracing; you don't need it to look at cells, and **None** changes nothing in the data.
 
-A small window shows the section transforms downloading, then the main window opens. On the first start of a new
-Viking version a **Viking Change Log: what's new in** *version* window opens over it; close it. You should see one whole
-section, section 1, filled with round cell bodies. Section 1 is in colour: its colours come from small-molecule
+A small window shows the volume loading, then the main window opens, titled "RC1 — Viking" and the version. On the
+first start of a new Viking version a **Viking Change Log: what's new in** *version* window opens over it; close it.
+You should see one whole section, section 1, filled with round cell bodies. Section 1 is in colour: its colours come from small-molecule
 markers imaged on that section ({term}`CMP`). Most cell bodies carry a coloured disc with a label such as "C 180".
 
 If a step fails, look up the message under "If it doesn't work" in
@@ -70,7 +70,11 @@ If a step fails, look up the message under "If it doesn't work" in
 2. Hold the right mouse button and drag to move the view. A right double-click on a coloured disc opens its menu
    instead (press Esc to close it); a middle double-click does the same.
 3. The arrow keys also move the view, a quarter of the screen per press.
-4. Zoom in on one cell body until the scale bar at the bottom right reads 1 µm or less.
+4. Zoom in on one cell body until the scale bar at the bottom right reads 1 µm or less. (If there is no scale bar,
+   tick **Measurement → Show Scale Bar**.)
+
+If you forget a key, **Help → Command Help Window** lists the keys and mouse actions that work right now. None of
+this moves or changes any annotation.
 
 You should see the cell's membrane as a dark line around it, and the grainy texture of its nucleus. Hold the
 space bar to hide the coloured discs and see only the tissue; let go to bring them back.
@@ -119,10 +123,12 @@ Stop on any section below 20.
 
 ## 5. Go to cell 180
 
-1. Click once on the image. Viking will go to the part of the cell nearest this click.
+1. Click once on the image. Viking goes to the location of the structure nearest this click, so the jump lands on
+   the part of the cell closest to where you are.
 2. Press **F11** (or choose **Annotation → Go to Structure ID**). The **Enter Structure ID** box opens at the top right
    of the view.
-3. Type `180` and press Enter (**Go**). The view jumps and the box stays open.
+3. Type `180` and press Enter (the **Go** button). The view jumps. The box stays open and keeps the number 180; the
+   **OK** button would jump and close it.
 
 You should see the view jump to cell 180's cell body and zoom in on it (9.5 s):
 
@@ -160,12 +166,18 @@ and inside the disc for cell 180:
 Press **+** and **-** a few times here: the disc for cell 180 changes size and position as the slice moves through the
 cell body.
 
+To see where one outline continues, right double-click its disc (Esc closes the menu). The menu is in groups; the
+**Links (section: location)** submenu lists every outline this one is linked to as "section: location number", lowest
+section first, including links to sections far away that Viking never draws. **Go to** in that submenu jumps there.
+Leave **Delete Link** alone: it edits the tracing (an anonymous session can't).
+
 ## 7. Follow cell 180 to a synapse
 
 Cell 180's cell body starts on section 1. Its axon (the long fibre that carries the cell's output) runs on through the sections into the {term}`inner plexiform layer`,
 where it makes synapses.
 
-1. Press **F11**, type `847` and press Enter (**Go**). Structure 847 is a ribbon synapse on cell 180.
+1. Press **F11** to bring the **Enter Structure ID** box forward, press **Ctrl+A** to select the old number, type
+   `847` and press Enter (**Go**). Structure 847 is a ribbon synapse on cell 180.
 2. Viking opens section 185 and zooms in very close. Roll the mouse wheel towards you until you can read the labels
    "C 180" and "CBb6" again.
 
@@ -200,7 +212,8 @@ drives cells 94622 and 5303. That chain of links, for every cell, is the circuit
 
 ## 8. Find a gap junction
 
-1. Press **F11**, type `11942` and press Enter (**Go**). Structure 11942 is a gap junction on cell 180.
+1. Press **F11**, press **Ctrl+A** in the box, type `11942` and press Enter (**Go**). Structure 11942 is a gap
+   junction on cell 180.
 2. Viking opens one of sections 255 to 259 and zooms in. Labels on small structures such as gap junctions show only
    close up: if you can't read them, roll the mouse wheel away from you to zoom in.
 
