@@ -1,13 +1,13 @@
 ---
 page-kind: how-to
 sources:
-  - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh (the chain and options copied below)"
+  - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh, TEMBuild.sh, TEMBuildQuantized.cmd, _nornir_tem_common.sh split_sections_args (-Sections passed to every step; CreateVikingXML and MosaicReport accept it and cover the whole volume; buildmanager 091a5f2, first released in nornir 1.7.50)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh"
   - "nornir:nornir-buildmanager/nornir_buildmanager/build.py (ExecuteChain: each --then segment is parsed with its own pipeline's options; 'unknown pipeline in chain segment')"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (-Sections on Prune, Mosaic, Assemble, AdjustAssembledContrast, AssembleTiles, CreateBlobFilter; none on CreateVikingXML, MosaicReport, AlignSections, RefineSectionAlignment, SliceToVolume, MosaicToVolume)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (_WriteStageTimings)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/tile.py (AssembleTiles: 'Input Transform was created after the existing optimized tileset')"
-  - "Rehearsal 2026-12-07, image nornir:prod-1.7.38, CPU, a copy of the two-section Nornir tutorial volume (RC2 sections 695 and 696): TEMBuild; RemoveTransform -Sections 696 -Transform Grid, then the chain below with -Sections 696 (StageTimings.json and file times: nothing of section 695 rewritten except its VolumeData.xml); a nonexistent -Sections 9999 (exit 0, no stage); ComputeCodeHistograms -Sections 696 -Force, AdjustAssembledContrast -Sections 696, then TEMAlign (695's Blob reused, the 696-695 pair recomputed, every section's volume images rebuilt); the parse errors quoted below"
+  - "Rehearsal 2026-12-07, image nornir:prod-1.7.38, CPU, a copy of the two-section Nornir tutorial volume (RC2 sections 695 and 696): TEMBuild; RemoveTransform -Sections 696 -Transform Grid, then the Mosaic-to-CreateVikingXML chain with -Sections 696 on each step (StageTimings.json and file times: nothing of section 695 rewritten except its VolumeData.xml); a nonexistent -Sections 9999 (exit 0, no stage); ComputeCodeHistograms -Sections 696 -Force, AdjustAssembledContrast -Sections 696, then TEMAlign (695's Blob reused, the 696-695 pair recomputed, every section's volume images rebuilt)"
 ---
 
 # Re-run one stage for one section
@@ -54,30 +54,20 @@ Pick the first step your change affects; you run it and every step after it.
 
 ## 2. Run those steps for the section
 
-Copy each step from the script unchanged and add `-Sections` to each one that takes it. Each step after `--then`
-is parsed on its own, so every step needs its own `-Sections`. For section 696, starting at `Mosaic`:
+Run the build script with `-Sections` and `-start-at`. For section 696, starting at `Mosaic`:
 
 ```bash
 START=$(date -u '+%F %T')
-nornir-build \
-  Mosaic "$VOL" -InputFilter Quantized -RegistrationDownsample 4 -InputTransform Prune -OutputTransform Grid -Channels TEM -Sections 696 \
-  --then Assemble -Channels TEM -Filters Quantized -Downsample 16,32 -NoInterlace -Transform Grid -Sections 696 \
-  --then AdjustAssembledContrast -InputFilter Quantized -OutputFilter Leveled -Downsample 16,32 -Channels TEM -Sections 696 \
-  --then AssembleTiles -Filters Quantized -Transform Grid -Channels TEM -Shape 512,512 -Sections 696 \
-  --then BuildTilePyramids -Channels TEM -Filters Quantized -Downsample 32 -Sections 696 \
-  --then CreateVikingXML -OutputFile Mosaic
+TEMBuild "$VOL" -Sections 696 -start-at Mosaic
 ```
 
-- `Assemble` and `AssembleTiles` write the section's flat images and the tiles Viking pages through, so annotators
-  see the new tile placement; `BuildTilePyramids` makes the coarser tile level (32) from them, as the script does
-  before `CreateVikingXML`. Leave it out and the next `TEMAlign` adds that level and rewrites `Mosaic.VikingXML`.
-- Keep the script's options. With the same options the result is the one the full script would make, and its next
-  run reuses it.
-- `CreateVikingXML` and `MosaicReport` take no `-Sections`: they cover the whole volume. `CreateVikingXML` rewrites
-  `Mosaic.VikingXML` so Viking lists the section's new mosaic. Leave `MosaicReport` out, or run it last to refresh the
+- The script passes `-Sections` to every step it runs, with the script's own options, so the result is the one the
+  full script would make and its next run reuses it.
+- `CreateVikingXML` and `MosaicReport` accept `-Sections` and still cover the whole volume: `CreateVikingXML`
+  rewrites `Mosaic.VikingXML` so Viking lists the section's new mosaic, and `MosaicReport` refreshes the
   [mosaic report](read-the-mosaic-report.md).
-- If the script has steps between these (your copy may), keep them in the same order.
-- One step alone works the same way:
+- `TEMBuild.cmd` on Windows takes `-Sections` the same way; quote a list with commas there: `-Sections "690-697,701"`.
+- One step alone: copy it from the script with its options and add `-Sections`, e.g.
   `nornir-build Assemble "$VOL" -Channels TEM -Filters Quantized -Downsample 16,32 -NoInterlace -Transform Grid -Sections 696`.
 
 ## 3. Check that only the section changed
@@ -115,10 +105,8 @@ Annotators who opened the volume before have the old images cached:
 
 | Message | Cause | Fix |
 |---|---|---|
-| `Buildscript: error: unrecognized arguments: -Sections 696` | A step that covers the whole volume (`CreateVikingXML`, `MosaicReport`, and `TEMAlign`'s pair and volume steps) was given `-Sections`. | Remove `-Sections` from that step. Nothing ran: every step is checked first. |
-| `Buildscript: error: unknown pipeline in chain segment: Asemble` | A typo in a step name. | Copy the name from the script. |
 | The run ends at once with exit 0, and step 3 lists nothing | No section has the number you gave. | `ls "$VOL/TEM"`: section folders are four-digit numbers (`0696`); pass the number (`696`). |
-| Other sections are listed in step 3 | A step without `-Sections` ran over the whole volume. | Check every step of the command for its `-Sections`. |
+| Other sections are listed in step 3 | `-Sections` was missing, or a hand-run step lacked it. | Add `-Sections` to the command, and to each step you ran by hand. |
 
 ## Less common
 
