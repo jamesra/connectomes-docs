@@ -100,14 +100,38 @@ A wake is a writer's completion, a merge-queue exit, a message, or the fallback 
 
 ## Writer prompt
 
-`Agent`, `subagent_type: "general-purpose"`, `model: "opus"`, `run_in_background: true`. Prompt (short; the brief
-holds the rules):
+`Agent`, `subagent_type: "general-purpose"`, `model` per Model routing, `run_in_background: true`. Prompt (short;
+the brief holds the rules):
 
 ```text
 Docs writer, round <N>: <reader group | freshness audit of <area> since <sha> | media job: <what>, release tag <tag>>.
 Brief: <scratchpad>\topic-brief.md. Skill folder: D:\src\git\connectomes-docs\.cursor\skills\docs-improve-loop.
 <Topics to take or skip this round, from earlier reports' "next 3".> Do not commit or stage.
 ```
+
+## Model routing
+
+The loop runs for days, so each job gets the cheapest model likely to pass the gates the first time (user,
+2026-12-10). Pass it as the Agent tool's `model` (`haiku`, `sonnet`, `opus`).
+
+| Job (categories.md) | `model` |
+|---------------------|---------|
+| Broken (1): a failing build, a dead link, a stale deploy | `sonnet` |
+| Freshness (2): pages against a known code diff, reference pages, `sources:` and dates | `sonnet` |
+| Move (3): an old-site page onto the umbrella with light rewording | `sonnet` |
+| Media (5): re-rendering a figure or movie from an existing script, or fixing that script | `sonnet` |
+| Backlog (4) and Usability (6): a new explanation, tutorial or how-to page; restructuring a section; anything that explains the science or chooses what a reader needs | `opus` |
+| Media (5): a new figure, animation or movie script | `opus` |
+| Audit (7) | `opus` |
+| A report that only formats ledger data | `haiku` |
+
+- Move a job up to `opus` when it spans more than one repo's code, touches the C4 architecture pages, or an earlier
+  `sonnet` attempt at it went back to a writer (main-session.md "Review a writer's report").
+- Record the model in the job's `commits` ledger entry (`model`). At each weekly audit, count the `sonnet` jobs that
+  went back for rework by job type; a type that went back twice moves to `opus` in this table, and an `opus` type
+  that merged clean ten times in a row is tried on `sonnet`. Say the change in the audit report.
+- If an Agent call rejects a model, retry once with `opus` and log it in `modelSubstitutions`.
+- The main session can run on `sonnet`: it schedules, reviews against gates.md and merges, and writes no pages.
 
 ## Steering
 
