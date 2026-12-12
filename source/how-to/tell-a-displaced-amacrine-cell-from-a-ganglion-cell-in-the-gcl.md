@@ -5,7 +5,6 @@ sources:
   - "connectomes-docs:source/how-to/tell-an-axon-from-a-dendrite-on-a-section.md, choose-the-type-of-a-synapse-without-a-ribbon.md, view-molecular-channels.md, export-cmp-channel-intensities-per-cell.md, measure-soma-size-per-class.md, match-an-unlabelled-cell-to-a-class.md, use-unknown-structure-the-questionable-tag-or-a-note.md (linked, not repeated)"
   - "Viking:AnnotationInterfaces/LocationType.cs (TypeCode 1 is a circle); Viking stores no axon or cell-class field on a structure: the class is the volume's label"
   - "connectomes-docs:source/how-to/bookmarks-and-measuring.md (RC1 scale 2.176 nm per pixel)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(5117) 'yAC SAC': locations on sections 201 to 371, largest circle Locations(69212) on section 366, radius 2656.685 px; children 1 Conventional (34), 78 Postsynapse (35), 1 Gap Junction (28). Structures(5118) 'GC': largest circle Locations(69326) on section 371, radius 4123.548 px; children 0 Conventional, 136 Postsynapse, 3 Gap Junction; checked 2026-12-07)"
   - "PubMed:11784786 (Marc and Jones 2002, J Neurosci 22:413-427: rabbit GCL; ganglion cells are two-thirds to three-quarters of its cells; metabolic signatures tell ganglion from amacrine cells; some ganglion cells are coupled to GABAergic or glycinergic amacrine cells)"
   - "PubMed:22416289 (Masland 2012, Vis Neurosci 29:3-9: amacrine cell types, field sizes and strata)"
@@ -132,8 +131,7 @@ volume's. Counts grow as annotators trace.
 {"ID": 69326, "ParentID": 5118, "Z": 371, "Radius": 4123.548, "TypeCode": 1}
 ```
 
-Diameters here use the radius in the section's own mosaic, not volume positions; volume positions on RC1 are stale
-at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+Diameters here use the radius in the section's own mosaic, not volume positions.
 
 <!-- media wanted: RC1 sections near 366-371 with the soma of cell 5117 and of cell 5118 side by side at the same scale, and one output synapse on a 5117 process; captioned still at 1280 px, made like the structure gallery (media/scripts/structure_gallery.py). -->
 

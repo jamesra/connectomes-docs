@@ -6,6 +6,7 @@ sources:
   - "connectomes-docs:media/scripts/ipl_depth.py (load_ipl, IPL.depth: 0 at the INL-IPL Boundary surface, 1 at the IPL-GCL Boundary surface)"
   - "connectomes-docs:media/scripts/partner_classes.py (partner_links)"
   - "connectomes-docs:media/scripts/compare_cell_class.py (CONTACTS, class_cells: exact label match)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: aii_gap_junction_depths.py with --partner CBb3n CBb4w CBb5 CBb6 \"GAC Aii\" --pair CBb3n CBb6 --figure"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); INL-IPL and IPL-GCL Boundary markers; every cell labelled GAC Aii, CBb3n, CBb4w, CBb5 and CBb6, their child Structures and Locations, NetworkLinks(IDs=[...],Hops=0); 2026-12-07)"
 ---
 
@@ -77,13 +78,13 @@ median over cells). From
 
 Text version: A strip plot. IPL depth runs down the page from 0.3 at the top to 1.0 (the GCL border, dashed line) at the bottom; a dotted line at 0.5 is marked OFF / ON. There are five columns of points, one point per AII cell, with a black bar at each column's median. Blue circles: CBb3n, median about 0.64, points from about 0.55 to 0.73 with one at 0.43; CBb4w, median about 0.63, points 0.52 to 0.72; CBb5, median about 0.76, points 0.70 to 0.83; CBb6, median about 0.83, points 0.74 to 0.93 with two near 0.6. Orange squares, other AII cells: median about 0.90, points 0.77 to 1.0. The medians step deeper from left to right except that CBb3n and CBb4w are at the same depth.
 
-On 2026-12-07 the script printed:
+On 2026-12-12 the script printed:
 
 | Partner class | AII cells | Gap junctions | Median depth | 10th to 90th percentile |
 |---|---|---|---|---|
 | `CBb3n` | 41 | 436 | 0.64 | 0.57 to 0.71 |
 | `CBb4w` | 30 | 111 | 0.63 | 0.56 to 0.70 |
-| `CBb5` | 30 | 191 | 0.76 | 0.70 to 0.79 |
+| `CBb5` | 30 | 191 | 0.76 | 0.70 to 0.80 |
 | `CBb6` | 28 | 210 | 0.83 | 0.74 to 0.89 |
 | other AII cells | 34 | 421 | 0.90 | 0.82 to 0.94 |
 
@@ -101,11 +102,11 @@ The depths are of AII cells, not of gap junctions: each AII cell gives one media
 
 Two classes' depths could differ only because different AII cells (traced in different parts of the IPL) couple to
 them. Comparing within each AII cell coupled to both removes that. The run in step 1 prints it for `--pair CBb3n
-CBb6`; on 2026-12-07:
+CBb6`; on 2026-12-12:
 
 | AII cells coupled to both | `CBb6` deeper | Median difference (`CBb6` minus `CBb3n`) | 25th to 75th percentile | p (sign test) |
 |---|---|---|---|---|
-| 27 | 27 | 0.20 | 0.16 to 0.23 | 1.5e-08 |
+| 27 | 27 | 0.19 | 0.16 to 0.23 | 1.5e-08 |
 
 In every one of the 27 AII cells, the gap junctions with `CBb6` cells lay deeper than those with `CBb3n` cells, by
 about a fifth of the IPL. For other pairs, start `python` in the folder and paste (with the step 1 try, only
@@ -124,7 +125,7 @@ for first, second in (("CBb3n", "CBb4w"), ("CBb5", "CBb6"), ("CBb6", "GAC Aii"))
               f"median {difference.median():.3f}")
 ```
 
-On 2026-12-07: `CBb4w` against `CBb3n`, 16 of 29 deeper, median 0.01 (no difference); `CBb6` against `CBb5`, 21
+On 2026-12-12: `CBb4w` against `CBb3n`, 16 of 29 deeper, median 0.01 (no difference); `CBb6` against `CBb5`, 21
 of 23 deeper, median 0.08; other AII cells against `CBb6`, 19 of 23 deeper, median 0.06. With `--pair` the script
 gives the sign test for any one pair; if you test several pairs, correct for it
 ([Test many class pairs at once](test-many-class-pairs-at-once.md)).
@@ -142,9 +143,8 @@ gives the sign test for any one pair; if you test several pairs, correct for it
   ([Clustering cells into types, and why it can be circular](../explanation/clustering-cells-into-types-and-circularity.md)).
 - **A median per AII cell hides the spread on that cell.** For the depth of every gap junction, read the
   `IPLDepth` column of the `rc1_GAC_Aii_<partner>_contacts.csv` files.
-- **Depth comes from volume positions**, which are stale for RC1 at the moment
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`). A shift in one region moves all classes there alike,
-  so the within-cell comparison is less affected than the class medians; re-run after the refresh
+- **Depth comes from volume positions.** A shift in one region moves all classes there alike, so the within-cell
+  comparison is less affected than the class medians; re-run after a volume-position update
   ([Re-run an analysis after the volume positions are refreshed](re-run-an-analysis-after-the-volume-positions-are-refreshed.md)).
 - **RC1 only:** the IPL borders are marked with {term}`boundary marker`s only in RC1.
 

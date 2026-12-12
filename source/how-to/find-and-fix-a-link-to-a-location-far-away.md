@@ -28,7 +28,7 @@ A process moves sideways by about its own width, or less, from one section to th
 cell. Viking shows the cell as it should be, so it is easy to miss, but every measure built on the links takes the
 detour. The {term}`skeleton` gains a spike across the volume, the {term}`cable length` grows by twice the distance,
 and a field size or a stratification profile takes in tissue the cell never reaches. On RC1 (2026-12-07), the two
-links of one stray location of cell 284 make up 250 µm of the 1,065 µm summed over all its links.
+links of one stray location of cell 284 make up 243 µm of the 777 µm summed over all its links.
 
 Shorter mistakes have their own pages:
 
@@ -51,8 +51,8 @@ point to the fix:
 - **deleting this link splits the cell**: no other path of links joins its two ends, and how many locations each
   side keeps. A side of 1 is a single stray location.
 
-The distances use the stored volume positions. On a volume where those are stale by a few µm (RC1:
-{ref}`RC1 volume positions <rc1-volume-positions-stale>`), keep `longest_um` well above that; 20 µm is.
+The distances use the stored volume positions. Keep `longest_um` well above the sideways step of a process
+between two sections; 20 µm is.
 
 ## 1. Run the script
 
@@ -133,16 +133,16 @@ It reads the volume's public {term}`OData` service. It needs no account and no V
 
    It takes a second or two per cell.
 
-Example on RC1, checked 2026-12-07:
+Example on RC1, checked 2026-12-12:
 
 ```text
 cell 284: 1747 links, 3 linked piece(s), 2 longer than 20 µm
-  location 62790 (section 107) to 72834 (section 108): 125.2 µm apart, 1 section(s) up
+  location 62790 (section 107) to 72834 (section 108): 121.5 µm apart, 1 section(s) up
     72834 is a detour: the two locations it links, 62790 and 62791, are 0.2 µm apart and linked to each other too
-  location 72834 (section 108) to 62791 (section 109): 125.1 µm apart, 1 section(s) up
+  location 72834 (section 108) to 62791 (section 109): 121.4 µm apart, 1 section(s) up
     72834 is a detour: the two locations it links, 62790 and 62791, are 0.2 µm apart and linked to each other too
 cell 17527: 348 links, 1 linked piece(s), 1 longer than 20 µm
-  location 883595 (section 0) to 883594 (section 170): 96.4 µm apart, 170 section(s) up
+  location 883595 (section 0) to 883594 (section 170): 88.4 µm apart, 170 section(s) up
     deleting this link splits the cell: 883595 stays in a piece of 1 location(s), 883594 in a piece of 348
 ```
 
@@ -156,8 +156,8 @@ for cell in cells:
     check(cell)
 ```
 
-On those 82 cells (65,841 links, 2026-12-07) half the links are shorter than 0.15 µm and 99 % shorter than 3.9 µm.
-Only the three links above are longer than 20 µm; the next longest is 18.9 µm.
+On those 82 cells (65,841 links, 2026-12-12) half the links are shorter than 0.13 µm and 99 % shorter than 3.3 µm.
+Only the three links above are longer than 20 µm; the next longest is 18.7 µm.
 
 ### Read the output
 
@@ -220,8 +220,8 @@ sections along a process that runs in the section plane
 
 - **One cell at a time, its own links.** A long {term}`structure link` between a synapse and its partner is not a
   location link and is not checked.
-- **`longest_um` is a choice.** Lower it to 10 to see more; below that, short steps of a tangential process and
-  stale positions start to show, and [Find where a trace left its cell](find-where-a-trace-left-its-cell.md) judges
+- **`longest_um` is a choice.** Lower it to 10 to see more; below that, short steps of a tangential process
+  start to show, and [Find where a trace left its cell](find-where-a-trace-left-its-cell.md) judges
   those better.
 - **Sideways only.** A link across many sections whose ends sit one above the other is not listed; those are in
   [Review a finished cell](review-a-finished-cell.md).

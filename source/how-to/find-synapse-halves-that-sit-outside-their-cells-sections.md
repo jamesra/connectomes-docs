@@ -8,6 +8,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (StepNSections, SectionExistsInVolume: Viking steps over section numbers the volume does not have)"
   - "connectomes-docs:source/how-to/find-child-structures-on-the-wrong-cell.md, check-that-a-cells-synapses-and-gap-junctions-lie-on-its-cable.md, find-gaps-inside-a-structures-run-of-sections.md, find-structures-with-no-locations-or-with-locations-on-a-missing-section.md (linked, not repeated)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (Section Number list)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: this page's script for the whole volume"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; Structures ID, TypeID, ParentID; Locations grouped by ParentID and Z with min ID, min and max VolumeX and VolumeY, max Radius; Structures(73709), (64823) Locations and links; Locations(1195682); script run 2026-12-07)"
 ---
 
@@ -186,7 +187,7 @@ and it changes nothing.
 
 It takes about a minute and a half for all of RC1, and a few seconds with `cells` set.
 
-Example on RC1 for the whole volume, checked 2026-12-07 (shortened):
+Example on RC1 for the whole volume, checked 2026-12-12 (shortened):
 
 ```text
 beyond the parent's ends: 480
@@ -194,8 +195,8 @@ beyond the parent's ends: 480
   Conventional 148391 (sections 167-171) on Cell 148374 (sections 103-120): 4 of 4 sections off; section 171, nearest parent location 50 sections away; location 1355504
   ...
 inside the parent's run: 0
-far sideways: 260
-  Postsynapse 73709 (sections 266-293) on Cell 68539 (sections 197-303): 1 of 4 sections off; section 293, 135.5 µm from the parent's locations on this section; location 1195682
+far sideways: 263
+  Postsynapse 73709 (sections 266-293) on Cell 68539 (sections 197-303): 1 of 4 sections off; section 293, 138.6 µm from the parent's locations on this section; location 1195682
   ...
 parent has no locations: 8
   Postsynapse 60359 (sections 216) on Cell 60358 (sections none): 1 of 1 sections off; section 216, the parent has no locations at all; location 789452
@@ -259,7 +260,6 @@ Run the script again when you are done: a child you fixed is gone from the list.
 | --- | --- | --- |
 | A boundary marker type fills the list | Its type number is not in `skip_types` | Add it. |
 | Many children of one cell listed `beyond the parent's ends`, a few sections past the same end | The cell's tracing stops short of its synapses there | Trace the cell on; the children then drop off the list. |
-| Many `far sideways` lines on one section, all a few micrometres off | The section's stored volume positions do not match its registration | Judge from the tissue in Viking. On RC1 see {ref}`RC1 volume positions <rc1-volume-positions-stale>`. |
 | A child you fixed is still listed | The change did not save, or the script read the volume first | Run it again; if it stays, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |
 | The script stops with `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name in `odata` | Open the `odata` URL with `/StructureTypes?$top=1` in a browser and read the error. |
 | The script stops with a `requests` error on `volume_xml` | The volume address is wrong or not public | Open the volume in Viking and copy the address under **Selected URL:**. |

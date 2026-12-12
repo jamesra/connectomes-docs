@@ -173,8 +173,7 @@ each defensible cut, and say what would settle it (more terminals drawn or linke
 - **The measure here is divergence**, where all three rules apply to the same cell. For convergence onto AII cells
   the fragment and linking cuts apply to the AII cell, and the ribbon cut to its partners; sweep those on the
   fragment cut page.
-- **Counts don't use volume positions**, so RC1's stale positions
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect this page.
+- **Counts don't use volume positions**, so this page does not depend on them.
 
 ## Troubleshooting
 

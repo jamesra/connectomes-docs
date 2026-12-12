@@ -8,7 +8,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/TemporarilyHiddenAnnotations.cs and UI/AnnotationOverlay.cs (Del hides the annotation under the mouse for a while, Insert brings it back; F12 and Ctrl+G clear the last edited location; Backspace keeps it)"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Command/Command.cs (Plus and Minus step one section, Shift+Plus ten)"
   - "connectomes-docs:source/how-to/split-or-merge-a-cell.md, find-where-a-trace-left-its-cell.md, find-two-cells-traced-through-one-profile.md, audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md, audit-same-cell-chemical-synapses-autapse-or-merged-cells.md, check-a-cell-after-someone-else-merged-or-split-it.md, render-a-cell-in-3d.md, measure-a-cells-stratification-profile.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); Structures(476) and (410) Locations with Radius and MosaicShape, Structures(n)/LocationLinks, same-cell StructureLinks; script run on cells 476, 410 and 64939, 2026-12-07)"
   - "Papers:24016532.pdf (Marc et al. 2013, Prog Retin Eye Res 37:141-162: AII amacrine cells couple strongly to other AII cells and form no keyholes)"
   - "viking-net48:Clients/Viking/WebAnnotation/ViewModel/LocationLinksMenu.cs at 6f2b4887a"
@@ -258,9 +257,6 @@ and its outline can be as large as a soma's. These were the data on 2026-12-07.
 ```json
 {"ID": 476, "Label": "GAC Aii"}
 ```
-
-Compare positions in Viking, not from exported volume positions, unless they are current; on RC1 they are stale at
-the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 ## Troubleshooting
 

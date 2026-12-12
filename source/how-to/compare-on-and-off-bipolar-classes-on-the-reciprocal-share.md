@@ -11,6 +11,7 @@ sources:
   - connectomes-docs:source/how-to/find-reciprocal-synapses-at-a-ribbon.md (the 1 µm rule)
   - connectomes-docs:source/how-to/measure-linking-completeness-per-class-before-a-partner-analysis.md (inclusion rules)
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; Structures and StructureLinks of the whole volume; Locations of the ribbon halves and linked conventional inputs of every cell labelled CBa… or CBb…; 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: the page's three code blocks, in order"
 ---
 
 (on-off-reciprocal)=
@@ -20,16 +21,16 @@ Compare the share of ribbon release sites with a {term}`reciprocal synapse` betw
 {term}`bipolar cell`s in RC1, with each cell as one sample, and check how far the answer is set by linking. In RC1
 `CBa` labels are OFF and `CBb` labels ON cone bipolar cells. No account and no Viking.
 
-The short answer on 2026-12-07: **RC1 has too few linked OFF cells for a firm comparison.** 15 OFF cells have 10 or
+The short answer on 2026-12-12: **RC1 has too few linked OFF cells for a firm comparison.** 15 OFF cells have 10 or
 more linked release sites, none passes the 50 % linking rule, and the 95 % interval of the difference runs from OFF
-25 points higher to 7 points lower. This page gives the method, the numbers that show the limit, and the checks to
+25 points higher to 8 points lower. This page gives the method, the numbers that show the limit, and the checks to
 repeat when more OFF cells are linked.
 
 It builds on two pages; read them first, they are not repeated here:
 
 - [Find reciprocal synapses at a ribbon](find-reciprocal-synapses-at-a-ribbon.md): what counts as reciprocal (a
   partner's linked conventional synapse back onto the same cell within 1 µm of the ribbon), the chance control, and
-  why stale volume positions barely move a 1 µm rule.
+  why a small volume-position error barely moves a 1 µm rule.
 - [Measure linking completeness per class](measure-linking-completeness-per-class-before-a-partner-analysis.md): why
   a partner result follows linking, and the inclusion rules.
 
@@ -104,7 +105,7 @@ print(cells.groupby("Group").agg(Labels=("Label", "nunique"), Cells=("Cell", "si
                                  LinkedSites=("LinkedSites", "sum"), Returns=("Returns", "sum")))
 ```
 
-On 2026-12-07, 10 OFF labels and 8 ON labels: 197 OFF cells with 673 linked sites, 174 ON cells with 4863.
+On 2026-12-12, 10 OFF labels and 8 ON labels: 197 OFF cells with 673 linked sites, 174 ON cells with 4863.
 
 (on-off-reciprocal-count)=
 ## 2. Count the cells you can use
@@ -128,7 +129,7 @@ print(off[["Cell", "Label", "Locations", "LinkedSites", "Returns", "Reciprocal %
       .to_string(index=False))
 ```
 
-On 2026-12-07:
+On 2026-12-12:
 
 ```text
            a linked site  10+ linked sites  and 5+ returns  and 50 %+ linked
@@ -178,17 +179,17 @@ print(f"\nON cells linked no more than the most linked OFF cell ({off['RibbonHal
 print(compare(matched, off, ["Reciprocal %"], ("ON", "OFF"))[show].to_string())
 ```
 
-On 2026-12-07 (the `Measure` header line is left out):
+On 2026-12-12 (the `Measure` header line is left out):
 
 ```text
 Result:
               ON cells  OFF cells  ON median  OFF median Difference 95% CI  Cliff's delta   Delta 95% CI  p (permutation)
-Reciprocal %        96         15       16.7        28.6      -24.7 to 7.4           -0.3  -0.67 to 0.09           0.0043
+Reciprocal %        96         15       16.7        28.6      -24.6 to 7.55         -0.29  -0.66 to 0.10           0.0076
 
 Returns at the ribbon (5+ returns):
                   ON cells  OFF cells  ON median  OFF median Difference 95% CI  Cliff's delta   Delta 95% CI  p (permutation)
-AtRibbon %              57          8       75.0      70.833        -5 to 23.8           0.23  -0.16 to 0.60           0.5383
-ChanceAtRibbon %        57          8        0.0       0.000        -12.5 to 0          -0.15  -0.47 to 0.11           1.0000
+AtRibbon %              57          8       76.087      70.833     -4.17 to 24.2           0.27  -0.12 to 0.62           0.3519
+ChanceAtRibbon %        57          8        0.0       0.000        -12.5 to 0          -0.15  -0.48 to 0.11           1.0000
 
 Controls:
                       ON cells  OFF cells  ON median  OFF median Difference 95% CI  Cliff's delta   Delta 95% CI  p (permutation)
@@ -201,7 +202,7 @@ ON (CBb): rank correlation of Reciprocal % with InputsLinked % 0.38
 
 ON cells linked no more than the most linked OFF cell (38 % of ribbons):
               ON cells  OFF cells  ON median  OFF median Difference 95% CI  Cliff's delta   Delta 95% CI  p (permutation)
-Reciprocal %        57         15       15.0        28.6      -26.9 to 6.7          -0.35  -0.70 to 0.02           0.0179
+Reciprocal %        57         15       15.0        28.6      -26.9 to 6.7          -0.33  -0.68 to 0.04           0.0274
 ```
 
 ```{figure} ../_static/figures/reciprocal-ribbons/rc1_reciprocal_linking.png
@@ -218,11 +219,11 @@ Text version: Two scatter plots side by side with a shared vertical axis, the re
 How to read it:
 
 - **The 1 µm rule holds for OFF cells too.** Of the partners that synapse back onto an OFF cell, a median 71 %
-  do so within 1 µm of the ribbon, against 0 % for random inputs on the same cell; for ON cells 75 % against 0 %.
+  do so within 1 µm of the ribbon, against 0 % for random inputs on the same cell; for ON cells 76 % against 0 %.
   Where a return is found, it is local feedback in both groups, and the groups don't differ clearly.
 - **The OFF share is higher, but not settled.** OFF cells have a median `Reciprocal %` of 29 against 17 for ON.
-  The permutation test gives p = 0.004, but the 95 % intervals of the difference (-25 to +7 points) and of Cliff's
-  delta (-0.67 to 0.09) include no difference. With 15 OFF cells, several with 0 to 2 returns, the median moves a
+  The permutation test gives p = 0.008, but the 95 % intervals of the difference (-25 to +8 points) and of Cliff's
+  delta (-0.66 to 0.10) include no difference. With 15 OFF cells, several with 0 to 2 returns, the median moves a
   lot with which cells are in the sample. Report the intervals, not only the p-value.
 - **The OFF share follows linking.** On OFF cells `Reciprocal %` rises with the share of inputs linked (rank
   correlation 0.76; 0.38 on ON cells). Matching ON cells to the OFF cells' linking range leaves the difference as it

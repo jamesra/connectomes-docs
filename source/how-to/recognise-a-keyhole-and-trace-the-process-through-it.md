@@ -8,7 +8,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Delete on the right double-click menu removes the location and its links; neighbours are not relinked)"
   - "Viking-Net4.8:.cursor/rules/cell-boundaries-never-overlap.mdc (outlines of two cells never overlap on a section; existing outlines win)"
   - "connectomes-docs:source/how-to/trace-a-gap-junction-partner-from-start-to-finish.md, trace-a-cell-wrapped-by-glia.md, trace-a-varicosity-and-a-rapidly-narrowing-process.md, tell-a-crossing-or-touching-process-from-a-branch.md, recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md, tell-an-oblique-gap-junction-from-an-adherens-junction.md, judge-a-small-structure-zoom-contrast-and-adjacent-sections.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(5729) Label CBb4w, Notes mark a keyhole near section 268; Gap Junction 64474 linked to Gap Junction 64473, both on cell 5729, sections 265 to 267, Locations(828194) on 267; AC 112727, one location per section 267 to 274, radius growing from about 24 to 100 px, child Conventional 112728, Locations(1173035) on 267; Structures(6162) Label CBb4, keyhole in its Notes, self gap junction 120749/120750 on section 268; no RC1 structure type for a keyhole; checked 2026-12-07)"
   - "Papers:24016532.pdf (Marc et al. 2013, Prog Retin Eye Res 37:141-162, section 3.11.4, Fig. 17D and 18D: keyholes, a cone bipolar terminal tendril that curls back and makes a gap junction with its own terminal, trapping an amacrine process 30 to 60 nm across; no empty keyholes found; AII amacrine cells never form them)"
   - "Papers:32332119.pdf (Sigulinsky et al. 2020, J Neurosci 40:4483-4511: self gap junctions between sister branches of one cell; frequent in CBb4 and CBb4w)"
@@ -127,8 +126,7 @@ that habit are RC1's, not a rule ([Which labels to trust](../explanation/which-l
 {"ID": 1173035, "ParentID": 112727, "Z": 267}
 ```
 
-Compare positions in Viking, not from exported volume positions, unless they are current; on RC1 they are stale at
-the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+Compare positions across sections with volume positions; use mosaic `X` and `Y` only within one section.
 
 ## 5. Fix a keyhole traced wrong
 

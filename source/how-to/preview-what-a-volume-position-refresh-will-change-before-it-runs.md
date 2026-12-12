@@ -11,6 +11,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/VolumePositionUpdateJob.cs (the refresh: VolumeShape rewritten under the default transform, saved when it moved more than half a pixel)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (RodBC, yAC Ai chains and their synapses' Locations; cells 6909, 344, 446 with their Locations and LocationLinks; 2026-12-07)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (SliceToVolume1 .stos files, 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: this page's steps 2 to 4 (find_motif RodBC, yAC Ai, RodBC with and without CurrentPositions; morphometrics.run on cells 6909, 344, 446)"
 ---
 
 (preview-refresh)=
@@ -28,8 +29,8 @@ your result depends on it: whether to wait for the refresh, or to publish now wi
 After the refresh, [Re-run an analysis after the volume positions are refreshed](re-run-an-analysis-after-the-volume-positions-are-refreshed.md)
 measures the real change.
 
-RC1's positions are stale now ({ref}`RC1 volume positions <rc1-volume-positions-stale>`), so on RC1 the preview
-shows a real difference.
+On RC1 the stored positions equal the mapped ones, so the preview prints no difference; the examples below show
+that output and how to read it.
 
 (preview-refresh-what)=
 ## What the preview does
@@ -117,22 +118,21 @@ print("sections whose locations move most (median um):",
       {z: round(um, 1) for z, um in current.by_section().items() if um > 1.5})
 ```
 
-On RC1 on 2026-12-07 the two runs printed:
+On RC1 on 2026-12-12 the two runs printed:
 
 ```text
 stored positions: 872 chains, 174 loops, 255 synapses
 mapped positions: 872 chains, 174 loops, 255 synapses
-2247 locations mapped through SliceToVolume1: stored positions a median 0.48 um from the mapped ones, 1.98 um at the 90th percentile, largest 6.63 um; 5% more than 3 um; 15 kept at their stored position
-Return_um: median 0.79 -> 0.79 um; under 2 um 226 -> 228; 65 of 255 synapses moved more than 0.1 um, largest 1.04 um
-Onward_um: median 26.38 -> 27.33 um; under 2 um 1 -> 1; 141 of 255 synapses moved more than 0.1 um, largest 3.73 um
-sections whose locations move most (median um): {170: 2.1, 171: 3.8, 172: 1.9, 174: 1.9, 175: 2.7, 184: 2.8, 185: 2.0, 200: 2.2, 201: 2.1, 209: 2.2, 222: 2.5}
+2247 locations mapped through SliceToVolume1: stored positions a median 0.00 um from the mapped ones, 0.00 um at the 90th percentile, largest 0.00 um; 0% more than 3 um; 15 kept at their stored position
+Return_um: median 0.78 -> 0.78 um; under 2 um 228 -> 228; 0 of 255 synapses moved more than 0.1 um, largest 0.00 um
+Onward_um: median 27.34 -> 27.34 um; under 2 um 2 -> 2; 0 of 255 synapses moved more than 0.1 um, largest 0.00 um
+sections whose locations move most (median um): {}
 ```
 
-So for the loops: the chains and loop counts cannot move (they read links, not positions). The local return synapses
-stay local: their median distance is the same, and two more fall under 2 µm. The onward distances, measured across
-many sections, grow by about 1 µm at the median. The conclusion of
-[Find reciprocal and serial motifs](find-reciprocal-and-serial-motifs.md) holds; quote the onward distances after
-the refresh.
+So for the loops nothing moves: the chains and loop counts read links, not positions, and every distance is the same
+in both runs. The conclusion of [Find reciprocal and serial motifs](find-reciprocal-and-serial-motifs.md) holds on the
+stored positions. On a volume whose stored positions differ, the distances measured across many sections are the ones
+that change, and the `sections whose locations move most` line names the sections.
 
 (preview-refresh-patch)=
 ## 4. Preview a script that takes no `fetch` argument
@@ -140,9 +140,8 @@ the refresh.
 Most scripts read OData through `get_all` from `compare_cell_class.py`. `current.patch(...)` makes the modules you
 name read mapped positions until `current.unpatch()`. Name every module that reads locations; each one imported its
 own `get_all`. This example measures three cells' cable with
-[Measure morphometrics across a class](measure-morphometrics-across-a-class.md); they are the `CBb3n` cells whose
-cable changed most in the ribbon preview
-({ref}`Compare ribbon counts per terminal <ribbons-per-terminal-positions>`). It takes about half a minute:
+[Measure morphometrics across a class](measure-morphometrics-across-a-class.md); they are `CBb3n` cells from
+[Compare ribbon counts per terminal](compare-ribbon-counts-per-terminal-between-two-classes.md). It takes about half a minute:
 
 % check: run
 ```python
@@ -164,21 +163,21 @@ print(pd.concat({"stored": stored[columns], "mapped": mapped[columns]}, axis=1).
 print(current.summary())
 ```
 
-On RC1 on 2026-12-07, after the progress lines:
+On RC1 on 2026-12-12, after the progress lines:
 
 ```text
        stored                                 mapped
      Cable_um BranchPoints FieldDiameter_um Cable_um BranchPoints FieldDiameter_um
 Cell
-6909   1625.4           70             32.1    271.2           17             28.5
-344    1037.1           29             30.6    280.0           10             25.8
-446     533.2           16             18.6    149.5            6             15.7
-2565 locations mapped through SliceToVolume1: stored positions a median 2.88 um from the mapped ones, 6.03 um at the 90th percentile, largest 13.36 um; 46% more than 3 um; 6 kept at their stored position
+6909    269.9           17             28.5    269.9           17             28.5
+344     273.7           10             25.8    273.7           10             25.8
+446     146.2            6             15.7    146.2            6             15.7
+2565 locations mapped through SliceToVolume1: stored positions a median 0.00 um from the mapped ones, 0.00 um at the 90th percentile, largest 0.00 um; 0% more than 3 um; 6 kept at their stored position
 ```
 
-These cells are the worst case: their stored positions are far off on many sections, and differently on neighbouring
-sections, so the stored skeleton zigzags. Each zigzag adds cable, and turns short side branches into branches long
-enough to count. Cable, branch points and Sholl counts of such cells are wrong until the refresh.
+The two runs agree on every cell. Where stored positions are off by different amounts on neighbouring sections, the
+stored skeleton zigzags: each zigzag adds cable, and turns short side branches into branches long enough to count, so
+the cable, branch points and Sholl counts of such a cell differ between the runs.
 
 (preview-refresh-read)=
 ## 5. Read the preview
@@ -188,7 +187,7 @@ enough to count. Cable, branch points and Sholl counts of such cells are wrong u
 | Counts, chains, partner lists the same; distances changed a little | The refresh changes the numbers, not the conclusion | Publish with both dates and the size of the change, or wait for the refresh |
 | A measured number moves by more than the precision you report it at | The result depends on the refresh | Wait for the refresh, then [re-run](re-run-an-analysis-after-the-volume-positions-are-refreshed.md) |
 | A few cells change far more than the rest (cable several times as long) | Their stored positions jog between sections | Leave them out until the refresh, or measure them on mapped positions and say so |
-| Sections with a large median in `by_section()` | The registration of those sections changed most | Check one in Viking; a section whose own registration is poor (RC1 section 222) stays suspect after the refresh |
+| Sections with a large median in `by_section()` | The registration of those sections changed most | Check one in Viking |
 | `kept at their stored position` is large | Many locations sit on sections with no transform, or outside the `.stos` grid | Check those sections with [Check that an annotated volume's positions are all in one frame](check-that-an-annotated-volumes-positions-are-in-one-frame.md) |
 | `stored positions a median 0.00 um` | The positions are current | Nothing to preview; the refresh would change nothing |
 
@@ -207,8 +206,8 @@ with the result ([Make an analysis reproducible](make-an-analysis-reproducible.m
   Locations expanded inside another query (`$expand=Locations`) and positions in a file exported earlier are not.
 - **Only modules you patch.** A function that read `get_all` as a default argument at import (`fetch=get_all`) keeps
   the original; pass `fetch=current.get_all` to it instead.
-- **The current registration can be wrong too.** The preview shows what the refresh will write, not that it is right
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`, section 222).
+- **The current registration can be wrong too.** The preview shows what the refresh will write, not that it is right;
+  check a section in Viking.
 
 (preview-refresh-troubleshooting)=
 ## Troubleshooting

@@ -6,10 +6,9 @@ sources:
   - connectomes-docs:media/scripts/ipl_depth.py (IPL depth of each segment)
   - connectomes-docs:media/scripts/class_stats.py (permutation test, Cliff's delta, Holm)
   - connectomes-docs:media/scripts/compare_cell_class.py (class_cells, CONTACTS)
-  - connectomes-docs:media/scripts/volume_frame_check.py (the mapping used for the stale-position check)
   - connectomes-docs:source/how-to/find-and-clean-up-duplicate-synapse-halves.md (300 nm rule for two halves at one site)
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureTypes 73, 227, 265, 266; every cell labelled CBb3, CBb3n, CBb5 and CBb6 with Locations, LocationLinks, child structures and NetworkLinks; INL-IPL and IPL-GCL boundary markers; 2026-12-07)"
-  - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (SliceToVolume1 .stos files, mapped for the stale-position check, 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: ribbons_per_terminal.py --label CBb3 --label CBb3n --label CBb5 --label CBb6 --figure, then the step 3 comparison"
 ---
 
 (ribbons-per-terminal)=
@@ -125,19 +124,19 @@ Look at the per-group numbers at the other distances too: replace `SitesPerGroup
 
 Ribbon release sites per axon terminal (left) and per 2 µm group of ribbons (right) for RC1 `CBb3`, `CBb3n`,
 `CBb5` and `CBb6` cells with at least 100 µm of terminal cable and 10 postsynaptic sites on it, from
-`ribbons_per_terminal.py --figure` (RC1 OData, 2026-12-07).
+`ribbons_per_terminal.py --figure` (RC1 OData, 2026-12-12).
 ```
 
-Text version: Two dot plots side by side, one dot per RC1 cell with a black bar at each label's median. Left, ribbon release sites per terminal, on a vertical axis from 0 to about 220: CBb3 (blue circles) spread from about 30 to 205 with a median near 78; CBb3n (orange squares) from about 10 to 110 with a median near 49; CBb5 (green triangles) from about 30 to 220 with a median near 106; CBb6 (pink diamonds) from about 45 to 185 with a median near 111. Right, release sites per 2 micrometre group, from 0 to 4: CBb3 from about 1.35 to 3.0, median 1.85; CBb3n tightly between 1.0 and 2.0, median 1.48; CBb5 from about 1.35 to 3.0, median 2.08; CBb6 from 1.5 to 3.9, median 2.62.
+Text version: Two dot plots side by side, one dot per RC1 cell with a black bar at each label's median. Left, ribbon release sites per terminal, on a vertical axis from 0 to about 220: CBb3 (blue circles) spread from about 30 to 205 with a median near 78; CBb3n (orange squares) from about 10 to 110 with a median near 53; CBb5 (green triangles) from about 30 to 220 with a median near 106; CBb6 (pink diamonds) from about 45 to 190 with a median near 112. Right, release sites per 2 micrometre group, from 0 to 5.5: CBb3 from about 1.5 to 3.0, median 2.0; CBb3n tightly between 1.1 and 2.0, median 1.6; CBb5 from about 1.5 to 3.2, median 2.5; CBb6 from 1.6 to 5.7, median 3.4.
 
-On 2026-12-07 (23 `CBb3` and 43 `CBb3n` cells; 23 `CBb5` and 15 `CBb6`):
+On 2026-12-12 (23 `CBb3` and 42 `CBb3n` cells; 23 `CBb5` and 15 `CBb6`):
 
 | Measure | `CBb3` against `CBb3n` | `CBb5` against `CBb6` (trusted) |
 |---|---|---|
-| Release sites per terminal | 78 and 49; Cliff's delta 0.50 (0.23 to 0.74), Holm p = 0.01 | 106 and 111; delta -0.04 (-0.41 to 0.32), p = 0.80 |
-| Release sites per µm of terminal cable | 0.22 and 0.19; delta 0.32 (0.02 to 0.58), Holm p = 0.36 | 0.25 and 0.42; delta -0.47 (-0.78 to -0.12), Holm p = 0.05 |
-| Release sites per 2 µm group | 1.85 and 1.48; delta 0.63 (0.40 to 0.83), Holm p = 0.0004 | 2.08 and 2.62; delta -0.57 (-0.86 to -0.23), Holm p = 0.02 |
-| Terminal cable (µm) | 350 and 289; delta 0.38 (0.09 to 0.63), Holm p = 0.06 | 399 and 298; delta 0.50 (0.16 to 0.79), Holm p = 0.07 |
+| Release sites per terminal | 78 and 53; Cliff's delta 0.48 (0.21 to 0.73), Holm p = 0.02 | 106 and 112; delta -0.04 (-0.41 to 0.32), p = 0.80 |
+| Release sites per µm of terminal cable | 0.26 and 0.21; delta 0.39 (0.09 to 0.64), Holm p = 0.07 | 0.34 and 0.50; delta -0.56 (-0.86 to -0.20), Holm p = 0.003 |
+| Release sites per 2 µm group | 2.00 and 1.61; delta 0.71 (0.50 to 0.88), Holm p = 0.0004 | 2.50 and 3.38; delta -0.75 (-0.97 to -0.46), Holm p = 0.0004 |
+| Terminal cable (µm) | 321 and 249; delta 0.52 (0.25 to 0.76), Holm p = 0.002 | 312 and 252; delta 0.34 (-0.01 to 0.66), Holm p = 0.21 |
 
 How to read it:
 
@@ -159,30 +158,6 @@ Write the result up with the date, the rule and the cells
 ([Make an analysis reproducible](make-an-analysis-reproducible.md)), and, for a class split, add it as a row of the
 evidence table ([Bring the evidence for a class split together](bring-the-evidence-for-a-class-split-together.md)).
 
-(ribbons-per-terminal-positions)=
-## RC1's volume positions are stale: what it does to these numbers
-
-RC1's `VolumeX` and `VolumeY` are currently stale against the 2026-12-03 registration
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`). The script places ribbons, measures cable and finds
-groups in volume space, so it reads them. To see how much they matter, every location of the four labels and of the
-IPL boundary markers was mapped from its mosaic position through the current registration (as
-`volume_frame_check.py` maps them) and the counts run again (2026-12-07). The stored positions were a median 0.6 µm
-from the mapped ones, 3 µm at the 90th percentile.
-
-| Measure | Reads | Effect |
-|---|---|---|
-| `Ribbons`, `RibbonSites` | Which segment each ribbon is nearest, and its IPL depth | Changed in 8 to 15 cells per label, by at most 11 sites. The comparisons did not change (delta 0.50 and -0.02). |
-| `Cable_um` | The length of every link between sections | Large for single cells: stale sections make the skeleton jog sideways where they meet. One `CBb3n` cell went from 1590 to 235 µm of terminal cable. The class medians fell by 3 to 19 %. |
-| `Sites /um` | Cable | `CBb5` against `CBb6`: delta -0.47 became -0.52. `CBb3` against `CBb3n`: 0.32 became 0.38. |
-| `Groups_<d>um`, `SitesPerGroup_<d>um` | Path lengths along the cable | Groups changed in most cells, by a median of 1 to 4. Per-group deltas moved by up to 0.11 (-0.57 became -0.68). |
-| `Postsynapses` | As `Ribbons` | Up to 19 sites on one cell, most cells a few or none. |
-
-So ribbon counts per terminal hold; anything per µm of cable or per group is a number to compute again after the
-refresh ([Re-run an analysis after the volume positions are refreshed](re-run-an-analysis-after-the-volume-positions-are-refreshed.md)).
-The mapping is a preview, not the refresh: on section 222 the current registration puts locations a median 2.3 µm
-from their stored positions while its neighbours move under 1 µm, so some cells came out with new jogs there. The
-inclusion rule reads `Cable_um` and `Postsynapses` too: it swapped two cells in and out of `CBb3n` and of `CBb6`.
-
 (ribbons-per-terminal-limits)=
 ## Limits
 
@@ -203,4 +178,4 @@ inclusion rule reads `Cable_um` and `Postsynapses` too: it swapped two cells in 
 | `ModuleNotFoundError: No module named 'synapse_density'` | A shared script is not in the folder | Download all six scripts into one folder (step 1) |
 | `ValueError: <measure>: 1 and 15 cells; need at least 2 per class` | The rule left too few cells in a class | Check the rule; a class this small cannot be tested |
 | `requests.exceptions.ReadTimeout` | The OData service was slow | Run the command again |
-| A cell with much more cable than the others of its class | Stale volume positions, or a mislabelled cell | Check its positions ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)) and look at it in Viking |
+| A cell with much more cable than the others of its class | Volume positions that are out of date, or a mislabelled cell | Check its positions ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)) and look at it in Viking |

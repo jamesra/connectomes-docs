@@ -163,8 +163,6 @@ when its arbor is traced. Don't divide convergence by locations; compare within 
   not only its number.
 - **Labels are annotators' labels** ([Which labels to trust](../explanation/which-labels-to-trust.md)). Cells
   labelled `GAC Aii?` or `RodBC?` are left out.
-- **Locations don't depend on volume positions**, so this page is not affected by the stale RC1 positions
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 Record the date and the classes you queried ([Make an analysis reproducible](make-an-analysis-reproducible.md)).
 

@@ -10,6 +10,7 @@ sources:
   - "connectomes-docs:source/how-to/find-and-clean-up-duplicate-synapse-halves.md (one synapse split into two structures; linked)"
   - "connectomes-docs:source/how-to/find-structures-with-no-locations-or-with-locations-on-a-missing-section.md (halves with no locations; linked)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; Locations grouped by ParentID with min and max Z; StructureLinks; Structures with ID in a list, Locations expanded; Structures(23231); script run 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: the page's script (far-links.csv: 194 links listed, every sideways gap under 1 µm)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (Section Number list)"
 ---
 
@@ -147,17 +148,17 @@ and it changes nothing.
 
 It takes about 30 seconds on RC1.
 
-Example on RC1, checked 2026-12-07 (shortened):
+Example on RC1, checked 2026-12-12 (shortened):
 
 ```text
-structure links: 33359
+structure links: 33363
 halves with no section in common, by sections apart: 1: 1317, 2: 183, 3: 9, 4: 1, 5: 1
 links with a half that has no locations: 5
 
 listed (more than 1 sections apart): 194
-  5 apart: Ribbon Synapse 23231 (cell 6156, sections 265-266) -> Postsynapse 23233 (cell 5117, sections 271-272); 0.3 µm sideways; location 1319395, partner 384426
+  5 apart: Ribbon Synapse 23231 (cell 6156, sections 265-266) -> Postsynapse 23233 (cell 5117, sections 271-272); 0.1 µm sideways; location 1319395, partner 384426
   4 apart: Ribbon Synapse 102812 (cell 483, sections 250) -> Postsynapse 102818 (cell 70610, sections 254-255); 0.0 µm sideways; location 1114135, partner 1114153
-  3 apart: Conventional 22740 (cell 5377, sections 181-182) -> Postsynapse 22741 (cell 161, sections 177-178); 0.4 µm sideways; location 376186, partner 988028
+  3 apart: Conventional 22740 (cell 5377, sections 181-182) -> Postsynapse 22741 (cell 161, sections 177-178); 0.5 µm sideways; location 376186, partner 988028
   ...
 
 work list: far-links.csv
@@ -220,8 +221,6 @@ Halves and links another annotator made are theirs to change unless you are sure
 ([Move or delete an annotation another annotator made](move-or-delete-an-annotation-another-annotator-made.md)).
 
 ## 3. Check the volume
-
-On RC1 the stored volume positions are stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); check the sections this depends on before trusting distances across sections.
 
 Run the script again. A pair whose halves now share a section is gone from the list; a pair you decided to keep
 stays, with your note on it.

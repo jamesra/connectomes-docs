@@ -7,7 +7,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Delete on the right double-click menu removes the location and its links; neighbours are not relinked)"
   - "Viking:AnnotationInterfaces/LocationType.cs; Viking stores no axon, dendrite or cell-class field on a structure: the class is the volume's label"
   - "connectomes-docs:source/how-to/recognise-and-trace-an-amacrine-cell.md, tell-an-axon-from-a-dendrite-on-a-section.md, tell-a-displaced-amacrine-cell-from-a-ganglion-cell-in-the-gcl.md, trace-a-ganglion-cell-axon-to-the-edge-of-the-volume.md, tell-an-amacrine-varicosity-from-a-bipolar-cell-terminal-in-the-ipl.md, tell-a-crossing-or-touching-process-from-a-branch.md, trace-a-dyad-or-triad.md, view-molecular-channels.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(5150) Label 'GC', children 125 Postsynapse (35), 13 Gap Junction (28), 2 Adherens (85), 2 Conventional (34): 131207 on section 132 and 131208 on section 129, one location each, unlinked; Postsynapse 5172 on 5150, sections 128 to 134, Locations(70251) on 132, linked from Conventional 1304 on cell 514 'GAC Aii'; checked 2026-12-07)"
   - "Papers:21311605.pdf (Anderson et al. 2011, Mol Vis: certain OFF ganglion cell dendrites, e.g. cell 5150, collect numerous large AII amacrine synapses; Fig. 18: a ganglion cell dendrite apposed over many sections to an amacrine process with no synapse)"
   - "PubMed:4382694 (Dowling and Boycott 1966, Proc R Soc Lond B 166:80-111: ganglion cell dendrites are postsynaptic to bipolar ribbons, as one partner of a dyad, and to amacrine processes; amacrine processes are both pre- and postsynaptic)"
@@ -126,8 +125,7 @@ outputs. Those labels and types are RC1's, not a rule
 {"ID": 5150, "TypeID": 1, "Label": "GC"}
 ```
 
-Compare depths and distances in Viking, not from exported volume positions, unless they are current; on RC1 they are
-stale at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+Compare depths and distances across sections with volume positions; use mosaic `X` and `Y` only within one section.
 
 ## 5. Fix a process on the wrong cell
 

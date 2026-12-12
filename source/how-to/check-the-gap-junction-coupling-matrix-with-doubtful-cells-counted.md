@@ -160,8 +160,7 @@ For the coupling matrix:
 3. **Check the sign too.** On 2026-12-07 no discovery changed direction in either comparison; one that does is not
    robust whatever its q.
 
-RC1's labels and links change as annotators work; these were the data on 2026-12-07. Neither run reads positions,
-so RC1's stale volume positions ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect it.
+RC1's labels and links change as annotators work; these were the data on 2026-12-07.
 
 ## Troubleshooting
 

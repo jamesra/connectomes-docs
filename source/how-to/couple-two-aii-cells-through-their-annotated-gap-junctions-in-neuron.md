@@ -9,6 +9,7 @@ sources:
   - connectomes-docs:source/how-to/place-a-cells-synapses-as-inputs-in-a-neuron-model.md (the same section mapping and placement rule)
   - "NEURON 9.0.2 (Import3d_GUI.instantiate(obj) into a Python object: obj.soma, obj.dend_0, obj.all, names from obj.__str__; LinearMechanism rows for membrane potentials in mA/cm2, so a conductance is divided by its segment's area, checked against G/(G + g_in) on two single-compartment cells of different size; a segment at x 0 or 1 has no area; no compiler in python:3.13-slim, so no NMODL gap mechanism without one); run on Linux in python:3.13-slim, 2026-12-08"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures labelled GAC Aii, their child Structures and NetworkLinks(IDs=[...],Hops=0); Structures(514) and (2610), their Locations and LocationLinks; Locations of the 33 linked Gap Junction halves between them; 2026-12-08)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: the two cells exported with cell_skeleton.py, the placement block and the NEURON block of this page (NEURON in python:3.13-slim); distances along the cable from NEURON h.distance"
   - "Veruki ML, Hartveit E (2002). AII (rod) amacrine cells form a network of electrically coupled interneurons in the mammalian retina. Neuron 33:935-946 (PMID 11906699): rat slices, paired recordings, about 700 pS"
   - "Veruki ML, Oltedal L, Hartveit E (2008). Electrical synapses between AII amacrine cells: dynamic range and functional consequences of variation in junctional conductance. J Neurophysiol 100:3305-3322 (PMID 18922943): about 500 pS rising to about 3000 pS"
   - "Zandt BJ, Veruki ML, Hartveit E (2018). Electrotonic signal processing in AII amacrine cells: compartmental models and passive membrane properties for a gap junction-coupled retinal neuron. Brain Struct Funct 223:3383-3410 (PMID 29948192): Cm 0.91 uF/cm2, Ri 198 ohm cm, Rm 30 kohm cm2, rat, about 25 C"
@@ -64,7 +65,7 @@ its checks, or the model misses membrane and junctions.
    print(aii.drop_duplicates("Halves").groupby("Cells").size().sort_values(ascending=False).head(5))
    ```
 
-   On 2026-12-08 it gave:
+   On 2026-12-12 it gave:
 
    % check: skip output of the block above, shown for reading; the live numbers change as annotators work
    ```text
@@ -159,14 +160,14 @@ gj.loc[gj.index.isin(halves), "Partner"] = "this pair"
 print(gj.groupby(["Partner", "ParentID"]).size().unstack(fill_value=0).sort_values(first, ascending=False))
 ```
 
-It writes `rc1_gap_junctions_514_2610.csv`, one row per junction. On 2026-12-08 it gave:
+It writes `rc1_gap_junctions_514_2610.csv`, one row per junction. On 2026-12-12 it gave:
 
 % check: skip output of the block above, shown for reading; the live numbers change as annotators work
 ```text
 33 linked gap junctions; placed at both ends: 33; each half in one junction: True
      Apart_um  Gap_um514  Gap_um2610
-50%      0.01     -0.040      -0.045
-max      0.04      0.077       0.165
+50%      0.01     -0.040      -0.043
+max      0.04      0.044       0.129
 on a soma: {514: 0, 2610: 0}
 Empty DataFrame
 Columns: [Half514, Half2610, Section514, X514, Gap_um514, SectionL_um514, Section2610, X2610, Gap_um2610, SectionL_um2610, Apart_um, Placed]
@@ -218,7 +219,7 @@ python
 
 Paste:
 
-% check: skip NEURON's pip package has no Windows build; run on Linux (python:3.13-slim, NEURON 9.0.2) on 2026-12-08
+% check: skip NEURON's pip package has no Windows build; run on Linux (python:3.13-slim, NEURON 9.0.2) on 2026-12-12
 ```python
 import pandas as pd
 from neuron import h
@@ -286,7 +287,7 @@ print(f"{len(ends)} junctions; coupling coefficient soma to soma")
 print(pd.DataFrame(rows).pivot(index="Total_nS", columns="Junctions at").round(3))
 ```
 
-On 2026-12-08 it gave (about 25 seconds):
+On 2026-12-12 it gave (about 25 seconds):
 
 % check: skip output of the block above, run on Linux
 ```text
@@ -296,12 +297,12 @@ cell 2610: 479 sections; section lengths agree with the mapping to 0.000 um
              CC 514->2610            CC 2610->514
 Junctions at    annotated both somas    annotated both somas
 Total_nS
-0.25                0.127      0.131        0.120      0.124
-0.50                0.224      0.232        0.212      0.220
-1.00                0.361      0.376        0.345      0.361
-2.00                0.521      0.547        0.502      0.530
-4.00                0.668      0.707        0.649      0.693
-8.00                0.779      0.828        0.761      0.819
+0.25                0.156      0.160        0.126      0.130
+0.50                0.267      0.275        0.222      0.229
+1.00                0.417      0.432        0.357      0.373
+2.00                0.579      0.603        0.515      0.544
+4.00                0.718      0.753        0.661      0.704
+8.00                0.817      0.859        0.771      0.826
 ```
 
 <!-- media wanted: line plot of the table above, coupling coefficient (y) against total junction conductance (x, log
@@ -317,8 +318,8 @@ How to read it:
   the smaller cell.
 - **`annotated` against `both somas`** is the effect of where the junctions are. `both somas` puts the same total
   conductance between the two somas. With these passive placeholders the annotated junctions give a coefficient up to
-  about 6 % lower: the cells are electrically compact at `Rm` 20 kΩ cm², and the junctions are on dendrites 28 to
-  81 µm along the cable from the somas (median about 50 µm on both cells). A higher `Ra`, a lower `Rm` or a signal that changes faster makes the
+  about 7 % lower: the cells are electrically compact at `Rm` 20 kΩ cm², and the junctions are on dendrites 28 to
+  64 µm along the cable from the somas (median about 48 µm on cell 514 and 41 µm on 2610). A higher `Ra`, a lower `Rm` or a signal that changes faster makes the
   difference larger.
 - **The conductances are placeholders.** Paired recordings from rat AII cells measured about 0.7 nS between two cells
   ([Veruki and Hartveit 2002](https://doi.org/10.1016/s0896-6273(02)00609-8), PMID 11906699), rising from about
@@ -333,7 +334,6 @@ How to read it:
 
 ## Limits
 
-- **RC1 volume positions are stale.** Positions from `VolumeX` and `VolumeY` are off on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`): check the sections you depend on before trusting distances across sections.
 - **Only linked, annotated junctions are coupled.** A junction whose partner half was never annotated, or whose two
   halves were never linked, has no partner and is not in the table; cells 514 and 2610 had no unlinked gap junctions
   on 2026-12-08. [Find your cell's unlinked synapse halves](find-your-cells-unlinked-synapse-halves-across-the-volume.md)

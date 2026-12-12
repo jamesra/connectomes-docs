@@ -7,7 +7,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Delete on the right double-click menu removes the location and its links; neighbours are not relinked)"
   - "Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasureCommand.cs (Measurement, Measure Line)"
   - "connectomes-docs:source/how-to/choose-the-type-of-a-synapse-without-a-ribbon.md, tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.md, tell-a-cistern-contact-from-a-conventional-synapse-across-sections.md, trace-a-dyad-or-triad.md, trace-a-synapse-that-spans-several-sections.md, bookmarks-and-measuring.md, fix-a-synapse-half-on-the-wrong-cell-or-type.md, find-and-clean-up-duplicate-synapse-halves.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Postsynapse 55133 on AC 55132, sections 228 to 231, Locations(745116) on 229, note: confirmed to a ribbon on an adjacent section; linked from Ribbon Synapse 113066 on cell 5284 'CBb3n', sections 227 and 228; BC Conventional Synapse 16141 on cell 5283 'CBbwf' and its Postsynapse 80406, StructureSpatialCaches MinZ 280, MaxZ 286, line lengths up to about 560 nm, Locations(934363) on 282; BC Conventional Synapse 55925 note: confirmed by re-imaging with a tilt series; checked 2026-12-07)"
   - "Papers:24016532.pdf (Marc et al. 2013, Prog Retin Eye Res 37:141-162, section 3.11.3 and Fig. 17C, 18C: BC conventional synapses lack ribbons, have vesicles docked at the membrane and very large PSDs over 300 nm, where nearby ribbon partners' PSDs are usually under 200 nm; made by cone bipolar cells)"
   - "Papers:23042441.pdf (Lauritzen et al. 2013, J Comp Neurol 521:977-1000: CBa and CBb terminals, never rod bipolar cells, make contacts lacking ribbons, in terminals with many ribbons elsewhere)"
@@ -136,8 +135,7 @@ lines up to about 560 nm: **F12**, `934363` (section 282). Those types and label
 {"ID": 934363, "ParentID": 80406, "Z": 282}
 ```
 
-Compare positions in Viking, not from exported volume positions, unless they are current; on RC1 they are stale at
-the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+Compare positions within a section in mosaic space (X, Y) in Viking; compare positions across sections with volume positions.
 
 ## 5. Fix a synapse of the wrong kind
 

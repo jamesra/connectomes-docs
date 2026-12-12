@@ -9,7 +9,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (SectionExistsInVolume: Viking steps over section numbers the volume does not have)"
   - "connectomes-docs:source/how-to/mark-the-ends-of-a-cell.md, choose-off-edge-or-untraceable.md (the marks; linked, not repeated)"
   - "connectomes-docs:source/how-to/find-synapse-halves-that-sit-outside-their-cells-sections.md, rank-cells-whose-tracing-stops-short-of-their-synapses.md (whole-run checks; near = 1; linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (Section Number list)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; Locations with Terminal or OffEdge on cells, with LocationLinksA/B expanded to the linked location's Z; Locations grouped by ParentID and Z with min and max VolumeX, VolumeY and max Radius; Locations filtered on Parent/ParentID and Parent/Parent/ParentID in (...); Structures(514), (410), (29277); script run 2026-12-07 on three cells and on the whole volume)"
 ---
@@ -59,9 +58,7 @@ sections only ([Boundary markers](../explanation/boundary-markers.md) says how t
 of the cell traced as children that stick out of it, such as a cilium. On RC1 these are 224 and 235 (boundary
 markers) and 183 (Cilium). Check one listed end of a type before you add the type.
 
-The script reads the stored volume positions. On a volume whose positions are stale (RC1:
-{ref}`RC1 volume positions <rc1-volume-positions-stale>`) a child can shift a few µm; `reach_um` covers most of it,
-and the step in Viking decides.
+The script reads the stored volume positions; the step in Viking decides.
 
 **Untraceable** and **Varicosity Cap** are tags, not marks, and are not read here.
 
@@ -287,6 +284,6 @@ To choose between **Off Edge** and **Untraceable** at the new end, see
 | A cell you asked for is missing from the list | None of its marked ends has children past it, or its marks are on locations linked both above and below | Nothing to settle. For ends with no mark at all, use {ref}`Unmarked process terminals <find-unfinished-branches>`. |
 | `marked ends: 0` | The cells carry no **Terminal** or **Off Edge** mark, or the numbers are not cells | Give the numbers of cells (structures with no parent), not of synapses. |
 | Every end of one cell is listed with the same child | The child is a part of the cell, such as a cilium, or a boundary marker | Add its type to `skip_types`. |
-| The child in Viking sits right on the cell, not past the end | The cell has a location there that the box missed, or the stored volume positions are stale | Check the location in Viking; on a volume with stale positions, ask for a refresh ([Update volume positions](update-volume-positions.md)). |
+| The child in Viking sits right on the cell, not past the end | The cell has a location there that the box missed | Check the location in Viking. |
 | The script stops with `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name in `odata` | Open the `odata` URL with `/StructureTypes?$top=1` in a browser and read the error. |
 | The script stops with a `requests` error on `volume_xml` | The volume address is wrong or not public | Open the volume in Viking and copy the address under **Selected URL:**. |

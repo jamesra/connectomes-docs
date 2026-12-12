@@ -12,7 +12,6 @@ sources:
   - "Viking-Net4.8:AnnotationInterfaces/ILocationReadOnly.cs (LocationType: circles are CURVEPOLYGON (CIRCULARSTRING ...) in the shape text)"
   - "Viking:AnnotationVizLibODataClient/ODataNeuronFactory.cs (an edge from each link's source parent to its target parent, also when both are one cell)"
   - "connectomes-docs:source/how-to/audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md, split-or-merge-a-cell.md, fix-a-synapse-half-on-the-wrong-cell-or-type.md, find-synapse-halves-whose-link-points-the-wrong-way.md, find-cells-merged-from-two-cells.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureLinks filtered on Source/ParentID eq Target/ParentID and (Bidirectional eq false or Source/TypeID ne Target/TypeID); StructureLinks $apply groupby Source/TypeID, Target/TypeID; Structures(64939) CBb4: Conventional 69440 to Postsynapse 69419 sections 286-287, Ribbon Synapse 69707 to Postsynapse 69715 sections 284-286; Structures(169678) Postsynapse 169687 to Conventional 169686; Structures(4876) Ribbon Synapse 131361 to Conventional 44420; Locations 873249, 875820, 1437835; script run 2026-12-07)"
   - "Van der Loos H, Glaser EM (1972). Autapses in neocortex cerebri: synapses between a pyramidal cell's axon and its own dendrites. Brain Res 48:355-360"
 ---
@@ -236,9 +235,6 @@ the patterns, not a rule for your volume.
 
 These were the data on 2026-12-07; someone may have fixed them since. This page decides none of them; the sections
 do.
-
-Compare positions in Viking, not from exported volume positions, unless they are current; on RC1 they are stale at
-the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 ## Troubleshooting
 

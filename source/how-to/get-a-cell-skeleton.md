@@ -127,7 +127,7 @@ print(len(um), "rows; root at", um[0][2:5], "um, radius", um[0][5], "um")
 - **Depth is quantized.** `z` is the section number × 70 nm; a process running in the section plane gets no depth
   between sections.
 - **Positions follow the current registration.** They are the volume-space cache; after a re-registration they move
-  with the tissue once the cache is refreshed. RC1's cache is stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+  with the tissue once the cache is refreshed.
 
 ## Meshes
 

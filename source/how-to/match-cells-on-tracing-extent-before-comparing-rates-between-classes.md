@@ -6,6 +6,7 @@ sources:
   - "connectomes-docs:media/scripts/class_stats.py (compare: medians, Cliff's delta and permutation p with cells as samples; stratified_test: permutation within bands of extent)"
   - "connectomes-docs:media/scripts/morphometrics.py (Cable_um per cell, from volume positions; output rc1_<label>_morphometrics.csv, the label written by label_stem: spaces as underscores)"
   - "connectomes-docs:source/explanation/statistics-across-cells-and-tracing-bias.md (why extent biases counts; linked, not repeated)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: morphometrics.py for GAC Aii and CBb3n, and the page's cable match (steps 2 and 3 read no positions and were not re-run)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (all Structures and StructureLinks; Locations per cell and StructureSpatialCaches for GAC Aii and CBb3n cells with 10 or more gap junction halves; 2026-12-07)"
 ---
 
@@ -158,13 +159,12 @@ print(pd.crosstab(pd.qcut(c["GapHalves"], 3), [c["Class"], c["GapSame"] > 0]))
    needs no bands.
 
 The labels are RC1's ([Which labels to trust](../explanation/which-labels-to-trust.md)); these were the data on
-2026-12-07. Gap junction halves and locations read no positions, so RC1's stale volume positions
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect steps 2 and 3.
+2026-12-07. Gap junction halves and locations read no positions.
 
 ## Match on cable instead
 
 Cable needs the skeletons from `morphometrics.py` (about a minute per class of 50 cells), and is computed from the
-volume positions, which are stale for RC1 at the moment: refresh them, or treat cable as approximate. Download
+volume positions. Download
 {download}`morphometrics.py <../../media/scripts/morphometrics.py>`,
 {download}`cell_skeleton.py <../../media/scripts/cell_skeleton.py>`,
 {download}`synapse_density.py <../../media/scripts/synapse_density.py>`,
@@ -190,8 +190,8 @@ for measure, scale in (("Any", 100), ("GapSame %", 1)):
     print(f"{measure}: {scale * d:.1f} points matched on cable (p = {p:.3f}), {len(c)} cells")
 ```
 
-On 2026-12-07 matching on cable gave -18.4 points for "has any" (p = 0.13) and -1.4 points for the mean rate
-(p = 0.08): the same direction as the other two measures, with wider uncertainty. How cable is measured, and how to
+On 2026-12-12 matching on cable gave -18.3 points for "has any" (p = 0.21) and -1.4 points for the mean rate
+(p = 0.085): the same direction as the other two measures, with wider uncertainty. How cable is measured, and how to
 check each cell's root, is on [Measure morphometrics across a class](measure-morphometrics-across-a-class.md).
 
 ## Troubleshooting

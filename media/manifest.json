@@ -2965,9 +2965,9 @@
           "sha256": "3b23b6fcdcb0a48877a043a00f6b169d0a364dd12946b1aa5a272f04ce325fd5"
         }
       ],
-      "output_sha256": "a4c3a751541bcafd1650396663e85b3e6f173a1e6692fc76f0463bacdd3ffa51",
+      "output_sha256": "edb1cc5682b510f61a057eadd2e546b25b9beef167282ca4ddbefdfecaf85dd2",
       "data": "RC1 public OData, cells labelled GAC Aii, 2026-12-06 (python synapse_size_depth.py --label \"GAC Aii\" --figure)",
-      "release_tag": "media-2026-12-07b"
+      "release_tag": "media-2026-12-12a"
     },
     "connectivity/rc1_chemical_matrix.png": {
       "script": "media/scripts/connectivity_matrix.py",
@@ -3065,9 +3065,9 @@
           "sha256": "85898eb93365f4bab250bca4b2a38bf5169ef4113a98033728a0dcec3e873b5b"
         }
       ],
-      "output_sha256": "0ab3c36cafffdd4c3249cd1ede65a907fea59da627a62de97d8c5154bf48dbf3",
+      "output_sha256": "0c9b300ac7c45b5cdf242faa6f35644471ea731438681a8106375812d37176ed",
       "data": "RC1 public OData, every cell labelled RodBC, 2026-12-06 (python synapse_density.py --label RodBC --depth-range 0.6 1.2 --figure)",
-      "release_tag": "media-2026-12-07e"
+      "release_tag": "media-2026-12-12a"
     },
     "motifs/rc1_motif_RodBC_yACAi_RodBC_distance.png": {
       "script": "media/scripts/motifs.py",
@@ -3285,9 +3285,9 @@
           "sha256": "dcc04ce815f616379ce222354f52acb53b4e2917c7714bb4cc4ae72976faec2d"
         }
       ],
-      "output_sha256": "036d06275d70dc924e489b1f5fe14726e675451b30f161de786d907cb5359d95",
+      "output_sha256": "ed7f0ff891ac4b68b81b75dad377a81e9d37d581647e425eb4f3ba122f839c3e",
       "data": "RC1 public OData, every cell labelled CBb3, CBb4, CBb5 and CBb6: Locations, LocationLinks; INL-IPL and IPL-GCL Boundary markers; 2026-12-06 (python stratification.py --label CBb3 --label CBb4 --label CBb5 --label CBb6 --figure)",
-      "release_tag": "media-2026-12-07j"
+      "release_tag": "media-2026-12-12a"
     },
     "synapse-strata/rc1_CBb6_GAC_Aii_synapse_strata.png": {
       "script": "media/scripts/synapse_strata.py",
@@ -4309,9 +4309,9 @@
           "sha256": "689f1d02ddb51b03d9a9149f322611216353a68d89c99d167b8d8de0a4af4523"
         }
       ],
-      "output_sha256": "4be19b4b97188bc02ce8f758f3c96a1b1c4b92fb6f7568f95757edc6fb5cd9a6",
+      "output_sha256": "dc45fce888c30883ea8326abafb328399d194f460c2c8eeb317e2f7ef26641de",
       "data": "RC1 public OData, every Location with OffEdge true, and Locations, child Structures, NetworkLinks and StructureSpatialCaches of every cell labelled GAC Aii and of their partners, 2026-12-06 (python edge_effects.py --label \"GAC Aii\" --figure)",
-      "release_tag": "media-2026-12-07v"
+      "release_tag": "media-2026-12-12a"
     },
     "damaged-sections/fold.jpg": {
       "script": "media/scripts/damaged_section_figures.py",
@@ -4881,9 +4881,9 @@
           "sha256": "c08f8f1e4cd02dc0acd4fc2f2460c3820339969ac0ab9d14aef4d95b9ca02b0a"
         }
       ],
-      "output_sha256": "aff8bc364d2d17b4a7a63f28efe7617cdabab6068e863c4f5034734a14e059a9",
+      "output_sha256": "47d7e386d61293fdcaa5847261cec0ee5b3475827f8df017abb1f1a44a9e1551",
       "data": "RC1 public OData, Scale(), every Location with OffEdge true, Structures and Locations of every cell labelled exactly GAC Aii, 2026-12-06 (python mosaic_regularity.py --label \"GAC Aii\" --figure; 1000 random patterns per baseline, seed 1)",
-      "release_tag": "media-2026-12-07y"
+      "release_tag": "media-2026-12-12a"
     },
     "mosaic-regularity/rc1_RodBC_mosaic.png": {
       "script": "media/scripts/mosaic_regularity.py",
@@ -4917,9 +4917,9 @@
           "sha256": "e1e43f83b517c2b6bd6732bbb04bc367028f4ca1c0373f4e7a994a8d7ff49fdb"
         }
       ],
-      "output_sha256": "e5dc723018ccd27ddff313c7071eff404991d93239f2e0eda832d5509c252177",
+      "output_sha256": "7d02e41bcd74d32199c67e39853be58743f8b0161c85986eaec51445376d9a84",
       "data": "RC1 public OData, Scale(), every Location with OffEdge true, Structures and Locations of every cell labelled exactly RodBC, 2026-12-06 (python mosaic_regularity.py --label RodBC --figure; 1000 random patterns per baseline, seed 1)",
-      "release_tag": "media-2026-12-07y"
+      "release_tag": "media-2026-12-12a"
     },
     "z-truncation/rc1_RodBC_z.png": {
       "script": "media/scripts/z_truncation.py",
@@ -5549,9 +5549,9 @@
           "sha256": "1331bce263d85cda149764fae77e458fa08031ea55a5c8923d4db2d87907acf4"
         }
       ],
-      "output_sha256": "00e511e130142cc2fe965d6e2a7810596bc47b17df9b0d70fdbd01a74ea74c53",
+      "output_sha256": "3b8b69c2c1badf633a535e9f36023bbdc8662834d44beacec9e333c0e23abb0f",
       "data": "RC1 public OData, Scale(), Off Edge Locations, Structures and Locations of cells labelled CBb3 and CBb3n, 2026-12-07 (python class_tiling.py --a CBb3 --b CBb3n --out . --figure)",
-      "release_tag": "media-2026-12-08r"
+      "release_tag": "media-2026-12-12a"
     },
     "class-independence/rc1_GAC_Aii_x_CBb5_cross.png": {
       "script": "media/scripts/class_independence.py",
@@ -5594,8 +5594,8 @@
         }
       ],
       "data": "RC1 public OData, Scale(), every Location with OffEdge true, Structures and Locations of every cell labelled exactly GAC Aii and CBb5, 2026-12-07 (python class_independence.py --a \"GAC Aii\" --b CBb5 --figure; 1000 random shifts of 20 to 80 um, seed 1)",
-      "output_sha256": "d458f6e3d50c24b781bed99121bd4c662ce510af0fc96baf780a38ec37507138",
-      "release_tag": "media-2026-12-08s"
+      "output_sha256": "8518b85e412322caf7f0298fca570c1b271e166cd0dd7e6a23c66d7b85bf1bcc",
+      "release_tag": "media-2026-12-12a"
     },
     "stratification-test/rc1_CBb3_vs_CBb3n_strata_test.png": {
       "script": "media/scripts/stratification_test.py",
@@ -5626,8 +5626,8 @@
         }
       ],
       "data": "RC1 public OData, Scale(), INL-IPL and IPL-GCL Boundary markers, Structures, Locations and LocationLinks of every cell labelled exactly CBb3 and CBb3n, 2026-12-07 (python stratification_test.py --a CBb3 --b CBb3n --figure; 10,000 relabellings, seed 1)",
-      "output_sha256": "afb038483be0d54519b05afcca09c561db4056ae53d6ed7fd921530b4edc790d",
-      "release_tag": "media-2026-12-08s"
+      "output_sha256": "54425cc36951d783a7a9c245dd77654e3015d8f633d7cfec84876cdd13ebb39b",
+      "release_tag": "media-2026-12-12a"
     },
     "field-overlap/rc1_CBb3_x_CBb3n_fields.png": {
       "script": "media/scripts/field_overlap_test.py",
@@ -5666,8 +5666,8 @@
         }
       ],
       "data": "RC1 public OData, Scale(), INL-IPL and IPL-GCL Boundary markers, Locations and LocationLinks of every cell labelled exactly CBb3 and CBb3n, 2026-12-07 (python morphometrics.py --label CBb3 --depth-range 0 1.2; the same for CBb3n; python field_overlap_test.py --a CBb3 --b CBb3n --figure; 1000 shifts, seed 1)",
-      "output_sha256": "464a9fa1744533e3821db3db08680c682e424c6a6185c6aabbda205e51f29adc",
-      "release_tag": "media-2026-12-08t"
+      "output_sha256": "6bb7c1c0d03b2c447e0a8403ca5e63c69f7a3a7ecc03054c5bb66b6e8d001c0f",
+      "release_tag": "media-2026-12-12a"
     },
     "ribbons-per-terminal/rc1_ribbons_per_terminal.png": {
       "script": "media/scripts/ribbons_per_terminal.py",
@@ -5694,8 +5694,8 @@
         }
       ],
       "data": "RC1 public OData, Scale(), StructureTypes, INL-IPL and IPL-GCL Boundary markers, Locations, LocationLinks, child structures and NetworkLinks of every cell labelled exactly CBb3, CBb3n, CBb5 and CBb6, 2026-12-07 (python ribbons_per_terminal.py --label CBb3 --label CBb3n --label CBb5 --label CBb6 --figure; cells with Cable_um >= 100 and Postsynapses >= 10; jitter seed 1)",
-      "output_sha256": "f79a9b4169b61e5f112c57cac6c74e61ff585156fdd635ff2c6675000839a0ac",
-      "release_tag": "media-2026-12-08u"
+      "output_sha256": "c1ba79ed091032fe889ebf38be8971d2eac3fc8d1314b3541fee6925ab5a76a2",
+      "release_tag": "media-2026-12-12a"
     },
     "ribbon-partners/rc1_ribbon_partners.png": {
       "script": "media/scripts/ribbon_partners.py",
@@ -5798,8 +5798,8 @@
         }
       ],
       "data": "RC1 public OData, Scale(), StructureTypes, Structures and StructureLinks of the whole volume, Locations of the ribbon halves of cells labelled exactly CBb3, CBb3n, CBb5 and CBb6 and of their linked conventional inputs, 2026-12-07 (python reciprocal_ribbons.py --label CBb3 --label CBb3n --label CBb5 --label CBb6 --figure; --near 1)",
-      "output_sha256": "5779963b3333e01ea8f2bfe12407d77ed5fe2dbcfc32a4010e206bb33d6e43cd",
-      "release_tag": "media-2026-12-09w"
+      "output_sha256": "52600dc199d7af3bca3d4af0a7cc88e101296dbb5c3c53e882d1f4bc338e9030",
+      "release_tag": "media-2026-12-12a"
     },
     "partner-fragments/rc1_ribbon_partner_sizes.png": {
       "script": "media/scripts/partner_fragments.py",
@@ -5830,8 +5830,8 @@
         }
       ],
       "data": "RC1 public OData, Scale(), StructureTypes, Structures and StructureLinks of the whole volume, Locations with LocationLinksA of every partner cell of the ribbons of cells labelled exactly CBb3, CBb3n, CBb5 and CBb6, 2026-12-07 (python partner_fragments.py --label CBb3 --label CBb3n --label CBb5 --label CBb6 --figure; --min-sections 20)",
-      "output_sha256": "dcde7693304cb7e0c784487e4c3a170bf6b488d2b2c3895055327ee6f7bd4abc",
-      "release_tag": "media-2026-12-09w"
+      "output_sha256": "eb1ec382e3992f53e04eedb45bafc186e1f4f17c4a996df0958036ce28d362fc",
+      "release_tag": "media-2026-12-12a"
     },
     "reciprocal-ribbons/rc1_reciprocal_linking.png": {
       "script": "media/scripts/reciprocal_linking_scatter.py",
@@ -5866,8 +5866,8 @@
         }
       ],
       "data": "RC1 public OData, Scale(), StructureTypes, Structures and StructureLinks of the whole volume, Locations of the ribbon halves and linked conventional inputs of every cell labelled CBa\u2026 or CBb\u2026 (labels with ? left out), 2026-12-07 (python reciprocal_linking_scatter.py --out . --figure; --near 1; 198 OFF and 174 ON cells with a linked release site)",
-      "output_sha256": "7aca0cdf0901a4bb2548fa20434f519ca156c875e42fd1ec733eaae242cdeec6",
-      "release_tag": "media-2026-12-08z"
+      "output_sha256": "63ad2bf7a1b01e8c7fedf024629794425788c959207e36bf14898db519370dbe",
+      "release_tag": "media-2026-12-12a"
     },
     "same-cell-contacts/rc1_same_cell_contacts.png": {
       "script": "media/scripts/same_cell_contacts.py",
@@ -5970,8 +5970,8 @@
         }
       ],
       "data": "RC1 public OData, every cell labelled GAC Aii: Locations, LocationLinks, child structures and their Locations; all Structures and StructureLinks; 2026-12-07; cells with 100 um of cable or more, self gap junctions left out (python gap_junction_density.py --label \"GAC Aii\" --partner \"GAC Aii\"; python aii_coupling_extent_figure.py --table rc1_GAC_Aii_gj_density.csv --figure)",
-      "output_sha256": "7534d0561ac02d0a5fbf91ba940fec106f0fd079c54b9f15caa71f13fee2ad33",
-      "release_tag": "media-2026-12-09f"
+      "output_sha256": "4349ceff36ed663c51d6f1e47cbe740d6dc32de142b29be42ede6fa8afd5b4ad",
+      "release_tag": "media-2026-12-12a"
     },
     "aii-gj-depths/rc1_aii_gj_depths.png": {
       "script": "media/scripts/aii_gap_junction_depths.py",
@@ -5998,8 +5998,8 @@
         }
       ],
       "data": "RC1 public OData, Scale(), INL-IPL and IPL-GCL Boundary markers, every cell labelled GAC Aii, CBb3n, CBb4w, CBb5 and CBb6 with child Structures, Locations and NetworkLinks, 2026-12-07 (python aii_gap_junction_depths.py --partner CBb3n --partner CBb4w --partner CBb5 --partner CBb6 --partner \"GAC Aii\" --pair CBb3n CBb6 --figure)",
-      "output_sha256": "aa568ea294c13292de8bcd9f75b914b57d229008c395aa5044da620c90eee34c",
-      "release_tag": "media-2026-12-09f"
+      "output_sha256": "f1f4c81b3c9d5b3c3cbaffea27bda2dcb346be5b4a5b7ce0c4a91c5e1d1959f4",
+      "release_tag": "media-2026-12-12a"
     },
     "viking-clips/narrowing-process.webm": {
       "script": "media/scripts/viking_clips/runner.py",
@@ -6078,8 +6078,8 @@
         }
       ],
       "data": "RC1 public OData, every cell labelled GAC Aii: child Structures, NetworkLinks(IDs=[...],Hops=0), partner Structures and their Locations; INL-IPL and IPL-GCL Boundary markers; 2026-12-07 (python aii_input_coupling_depths.py --out . --figure)",
-      "output_sha256": "96c91c6553a2f0e282c6859e5e4a02db55a1ac7b2023684891e29813f2b8fa85",
-      "release_tag": "media-2026-12-09h"
+      "output_sha256": "206e572477918552bb8d491741d7417a3a4a34a79844f3f55af32c437da5672d",
+      "release_tag": "media-2026-12-12a"
     },
     "aii-partner-tradeoff/rc1_aii_partner_tradeoff.png": {
       "script": "media/scripts/aii_partner_tradeoff.py",

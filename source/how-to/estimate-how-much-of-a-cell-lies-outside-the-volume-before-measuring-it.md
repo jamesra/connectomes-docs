@@ -7,7 +7,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/MeasurementExtension/MeasureCommand.cs (Measure Line)"
   - "connectomes-docs:media/scripts/z_truncation.py (volume_ends: first and last section with a TEM tileset; widest shape with an area as the soma; soma cut when the nearer end is closer than its radius)"
   - "connectomes-docs:source/how-to/choose-off-edge-or-untraceable.md, check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md, check-for-edge-effects-by-distance-from-the-volume-edge.md, trace-a-ganglion-cell-axon-to-the-edge-of-the-volume.md, bookmarks-and-measuring.md, measure-morphometrics-across-a-class.md, check-a-cells-volume-positions-are-current-before-an-analysis.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (electron-microscopy sections 1 to 371; checked 2026-12-07)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); Locations with OffEdge true: none above section 319, none on 371, three on section 1, e.g. Locations(72830) of cell 5294; Structures(5294) 'yAC' sections 1 to 305; Structures(5107) 'GC' sections 79 to 371, two locations on 371, none marked; checked 2026-12-07)"
 ---
@@ -176,10 +175,9 @@ Get *R* from cells of the same class that are not cut
 volume can't be estimated this way: the traced part is a fragment, and only its class (if known) says how large the
 rest is.
 
-Don't compute *d* from the stored volume positions unless they are current
-([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
-On RC1 they are stale at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); measure on the
-section in Viking instead.
+Compute *d* from the stored volume positions only if they are current
+([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md));
+otherwise measure on the section in Viking.
 
 ## 4. Decide and record
 

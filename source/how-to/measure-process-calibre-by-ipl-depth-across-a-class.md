@@ -5,6 +5,7 @@ sources:
   - "connectomes-docs:media/scripts/ipl_depth.py (load_ipl, IPL.depth, volume_scale)"
   - "connectomes-docs:media/scripts/compare_cell_class.py (class_cells: exact label match)"
   - "connectomes-docs:media/scripts/z_truncation.py (MIN_SOMA_UM = 2.0, the soma rule reused here)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: this page's steps 3 to 5 over every GAC Aii and RodBC cell (tables redrawn)"
   - "Viking:AnnotationInterfaces/LocationType.cs (TypeCode: 0 point, 1 circle, 3 polyline, 4 polygon, 6 curve polygon)"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (Radius: sqrt(area / pi) for a shape with an area, half the length for a line)"
   - "connectomes-docs:source/explanation/annotation-conventions.md (a disc stays inside the plasma membrane; one outline round each whole profile)"
@@ -136,38 +137,38 @@ A circle measures about a slanted process's true diameter; an outline measures t
 
 ## Read the result
 
-What RC1 showed (2026-12-07), soma locations and locations outside the IPL left out:
+What RC1 showed (2026-12-12), soma locations and locations outside the IPL left out:
 
 | Class | Shape | Cells | Locations | Median diameter |
 |---|---|---|---|---|
-| `GAC Aii` | circle | 73 | 51,761 | 0.73 µm |
-| `GAC Aii` | outline | 14 | 1,927 | 1.18 µm |
-| `RodBC` | circle | 119 | 37,423 | 0.92 µm |
-| `RodBC` | outline | 14 | 46 | 1.27 µm |
+| `GAC Aii` | circle | 73 | 51,871 | 0.72 µm |
+| `GAC Aii` | outline | 14 | 1,928 | 1.17 µm |
+| `RodBC` | circle | 119 | 37,402 | 0.91 µm |
+| `RodBC` | outline | 14 | 47 | 1.27 µm |
 
 Circle diameter per cell, median (quartiles across cells):
 
 | IPL depth | `GAC Aii` cells | `GAC Aii` | `RodBC` cells | `RodBC` |
 |---|---|---|---|---|
-| 0-0.2 | 40 | 0.99 µm (0.72 to 1.23) | 103 | 0.84 µm (0.79 to 0.91) |
-| 0.2-0.4 | 51 | 1.15 µm (0.90 to 1.36) | 105 | 0.82 µm (0.77 to 0.91) |
-| 0.4-0.6 | 51 | 0.92 µm (0.66 to 1.19) | 109 | 0.89 µm (0.81 to 1.01) |
-| 0.6-0.8 | 42 | 0.72 µm (0.56 to 0.82) | 107 | 0.91 µm (0.79 to 1.08) |
-| 0.8-1 | 42 | 0.71 µm (0.63 to 0.81) | 107 | 1.19 µm (1.04 to 1.35) |
+| 0-0.2 | 39 | 0.97 µm (0.70 to 1.20) | 103 | 0.83 µm (0.78 to 0.90) |
+| 0.2-0.4 | 50 | 1.11 µm (0.91 to 1.35) | 105 | 0.81 µm (0.76 to 0.89) |
+| 0.4-0.6 | 51 | 0.94 µm (0.65 to 1.22) | 109 | 0.88 µm (0.79 to 0.99) |
+| 0.6-0.8 | 44 | 0.71 µm (0.53 to 0.82) | 108 | 0.90 µm (0.78 to 1.07) |
+| 0.8-1 | 42 | 0.72 µm (0.64 to 0.80) | 107 | 1.20 µm (1.05 to 1.35) |
 
 - **The profiles follow the anatomy.** AII processes are thickest in the OFF half (the lobular appendages) and thin
   in the ON half (the arboreal dendrites). A rod bipolar axon keeps about 0.85 µm down the IPL and widens near the
   GCL border, where its terminal swellings lie. Read a profile that does not fit the class's known shape as a
   tracing or labelling question before a biological one.
-- **Circles do not move with tilt; outlines do.** Across all AII circles the median is 0.74, 0.74 and 0.72 µm for
+- **Circles do not move with tilt; outlines do.** Across all AII circles the median is 0.72, 0.73 and 0.72 µm for
   links at 0-30°, 30-60° and 60-90°. Where a circle and an outline sit on linked neighbours of the same process, the
-  outline was wider by a median factor of 1.40 (23 pairs), 1.55 (85) and 2.56 (299) in those tilt bands on AII
-  cells, and 1.25 to 1.37 on rod bipolar cells (43 pairs in all). Even the 0-30° factor is above what a slant alone
+  outline was wider by a median factor of 1.41 (31 pairs), 1.54 (91) and 2.79 (284) in those tilt bands on AII
+  cells, and 1.24 to 1.47 on rod bipolar cells (45 pairs in all). Even the 0-30° factor is above what a slant alone
   gives, so outlines also go round forks and swellings. Use circles for calibre; report outlines apart, never pooled
   with circles.
-- **Most cable runs at a slant.** Over half of the AII links (55 %) and about half of the rod bipolar links (49 %)
+- **Much cable runs at a slant.** Close to half of the AII links (48 %) and 42 % of the rod bipolar links
   run more than 60° from the section axis. An outline's equal-area diameter is not a calibre on such processes.
-- **Very thin circles are worth a look.** 397 circles were under 0.1 µm across, on 60 cells. Some are runs on
+- **Very thin circles are worth a look.** 399 circles were under 0.1 µm across, on 57 cells. Some are runs on
   consecutive sections of one process (AII cell 223, sections 208 to 211, about 0.09 µm), which fits a real fine process;
   a lone one between larger neighbours is more likely a slip of the mouse. Open a few with
   [Find a cell](find-a-cell.md) before you trust axial resistances built on them.
@@ -193,8 +194,7 @@ Circle diameter per cell, median (quartiles across cells):
 - **Tilt comes from the link to the parent location.** At a fork or a long tangential outline the centre moves, so
   a tilt can be large for that reason alone.
 - **Depth uses registered positions**, not corrected ones
-  ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)); RC1's stored volume positions
-  are currently stale ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+  ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)).
 - **Tissue processing** shrinks and compresses tissue. Compare calibres within RC1; compare with live-cell or
   light-microscopy values with care.
 - **Fragments count.** Cells with no soma in the volume still add their processes; leave them out with

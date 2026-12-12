@@ -99,10 +99,8 @@ has hundreds of ribbons and would outweigh a fragment. How far each cell was tra
 - **Positions** are `VolumeX`, `VolumeY` and `Z`, scaled to µm with the volume's `Scale()`. `X` and `Y` are in
   each section's own mosaic and can't be compared across sections
   ([How annotations are stored](../explanation/annotation-data-model.md#mosaic-space-and-volume-space)).
-  RC1's stored volume positions are currently stale ({ref}`RC1 volume positions <rc1-volume-positions-stale>`):
-  a depth is a fraction between two borders measured with the same positions, so a shift of a few µm moves it by about
-  that share of the IPL thickness (15.8 µm in the example above). Read it as a position in the layer, not as a distance
-  you can compare across sections without checking them.
+  A depth is a fraction between two borders measured with the same positions, so an error of a few µm moves it by
+  about that share of the IPL thickness (15.8 µm in the example above). Read it as a position in the layer.
 - **Each surface** is a quadratic trend in X and Y, bent toward nearby markers (a Gaussian weighting `SMOOTH_UM` wide; the script's comment says how it was chosen),
   so it follows the local shape of the border without passing through every marker's hand-placement scatter.
 - **Depth is measured along Z** at the annotation's own X and Y. Where the layers are tilted against the sections,

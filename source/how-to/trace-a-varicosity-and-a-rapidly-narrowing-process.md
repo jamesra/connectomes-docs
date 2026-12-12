@@ -137,7 +137,7 @@ and drag. Further in, a drag makes a link, and in the middle it moves the circle
 
 The script prints the sections, radii and steps along an unbranched stretch of a cell, starting at one location and
 going away from a neighbour of it. A varicosity should show the radius rising and falling with no skipped section in
-the middle. It reads the volume's public OData service, needs no account, and changes nothing. Steps between sections use volume positions, and on RC1 they are stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`): check the sections this depends on before trusting distances across sections.
+the middle. It reads the volume's public OData service, needs no account, and changes nothing. Steps between sections use volume positions: check they are current for the sections this depends on before trusting distances across sections ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
 
 1. Install the one package it needs:
 

@@ -54,7 +54,6 @@ Positions are **registered**, not corrected, on RC1 today: `viewLayout` equals O
 2.176 nm (checked on cell 180, 2026-12-06). `LocationInViking` is the stored position, where Viking shows the
 annotation. Registered or corrected, and which you need for lengths and 3D
 renderings, is explained in [Corrected positions in exports](../explanation/corrected-positions-in-exports.md).
-RC1's stored volume positions are stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 ## TLP file
 

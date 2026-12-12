@@ -6,6 +6,7 @@ sources:
   - connectomes-docs:media/scripts/edge_effects.py (volume_edge, distance_inside, nm_per_px)
   - connectomes-docs:media/scripts/morphometrics.py (polygon_area)
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); every Location with OffEdge true; Structures and Locations of every cell labelled GAC Aii, CBb5, CBb3 and CBb3n; 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: class_independence.py --a 'GAC Aii' --b CBb5 --figure; --a CBb3 --b CBb3n; the AII halves control on this page"
   - "PubMed:10688875 (Rockhill, Euler and Masland 2000), 14556292 (Eglen et al. 2003), 2049333 (Rodieck 1991)"
   - "Lotwick HW, Silverman BW (1982) J R Stat Soc B 44: 406-413 (random shift test)"
 ---
@@ -95,19 +96,19 @@ two mosaics look related. The shift keeps both mosaics as they are.
 
 RC1 AII amacrine and `CBb5` somata (top), the density of `CBb5` somata around AII somata (middle) and the cross
 nearest-neighbour distances (bottom), each against random shifts of the `CBb5` pattern, from
-`class_independence.py --a "GAC Aii" --b CBb5 --figure` (RC1 OData, 2026-12-07).
+`class_independence.py --a "GAC Aii" --b CBb5 --figure` (RC1 OData, 2026-12-12).
 ```
 
-Text version: Three panels, one above the other. Top, a map of the RC1 volume about 250 micrometres across with its edge as a dashed polygon, 39 dark blue circles for AII amacrine somata and 20 orange triangles for CBb5 somata, both spread evenly and mixed with no visible pattern between them. Middle, the density of CBb5 somata around AII somata in 5 micrometre rings from 0 to 60 micrometres, as a ratio of the mean density: an orange step line between about 0.8 and 1.6, inside a grey band for 95 percent of random shifts that is widest near 0 (0 to 3.4) and narrows to about 0.6 to 1.5 at 60 micrometres; a dashed line marks 1. Bottom, two rows: AII to nearest CBb5 at 17.8 micrometres and CBb5 to nearest AII at 14.5, each an orange diamond inside a grey bar for 95 percent of random shifts, near the bar's median tick.
+Text version: Three panels, one above the other. Top, a map of the RC1 volume about 250 micrometres across with its edge as a dashed polygon, 39 dark blue circles for AII amacrine somata and 20 orange triangles for CBb5 somata, both spread evenly and mixed with no visible pattern between them. Middle, the density of CBb5 somata around AII somata in 5 micrometre rings from 0 to 60 micrometres, as a ratio of the mean density: an orange step line between about 0.8 and 1.6, inside a grey band for 95 percent of random shifts that is widest near 0 (0 to 3.6) and narrows to about 0.6 to 1.5 at 60 micrometres; a dashed line marks 1. Bottom, two rows: AII to nearest CBb5 at 17.8 micrometres and CBb5 to nearest AII at 14.6, each an orange diamond inside a grey bar for 95 percent of random shifts, near the bar's median tick.
 
-What RC1 gave (2026-12-07):
+What RC1 gave (2026-12-12):
 
 | | AII to `CBb5` | `CBb5` to AII |
 |---|---|---|
 | Somata (cells left out with no soma) | 39 (35) | 20 (5) |
-| Mean cross nearest-neighbour distance | 17.8 µm | 14.5 µm |
-| Random shifts: median (95 %) | 17.0 µm (14.0 to 20.0) | 13.4 µm (10.1 to 16.7) |
-| p | 0.62 | 0.51 |
+| Mean cross nearest-neighbour distance | 17.8 µm | 14.6 µm |
+| Random shifts: median (95 %) | 16.8 µm (13.7 to 19.8) | 13.4 µm (10.0 to 16.6) |
+| p | 0.57 | 0.47 |
 
 - **Placed independently.** Neither distance differs from the shifts, and every ring of the cross profile lies
   inside the shifts' band. AII cells and `CBb5` cells are coupled by gap junctions
@@ -138,8 +139,8 @@ print("cross NND", observed[:2].round(1), "p", p[:2].round(3))
 print("rings 0-25 um:", observed[2:7].round(2), "p", p[2:7].round(3))
 ```
 
-On 2026-12-07 the halves of 19 and 20 somata had no soma of the other half within 15 µm, mean cross
-nearest-neighbour distances of 33.9 and 32.4 µm, and p = 0.04 and 0.02: the test sees the shared mosaic, but only
+On 2026-12-12 the halves of 19 and 20 somata had no soma of the other half within 15 µm, mean cross
+nearest-neighbour distances of 33.9 and 32.3 µm, and p = 0.05 and 0.02: the test sees the shared mosaic, but only
 just: one mosaic split in two, the strongest dependence there is between two sets of somata, gives a p near 0.03
 with RC1's few dozen somata, and single rings say less still (p 0.1 to 1). "Independent" in RC1 means "no
 dependence this small sample can see".
@@ -147,8 +148,8 @@ dependence this small sample can see".
 (independence-split)=
 ## Use it as split evidence
 
-`--a CBb3 --b CBb3n` gave, on 2026-12-07, 20 and 37 somata, mean cross nearest-neighbour distances of 13.7 µm
-(shifts: median 12.9, p = 0.61) and 17.3 µm (median 17.1, p = 0.90), and no ring outside the shifts' band. Halves
+`--a CBb3 --b CBb3n` gave, on 2026-12-12, 20 and 37 somata, mean cross nearest-neighbour distances of 13.7 µm
+(shifts: median 12.9, p = 0.59) and 17.3 µm (median 17.0, p = 0.84), and no ring outside the shifts' band. Halves
 of one mosaic keep apart (above); these two labels do not. With
 [Test whether a class tiles the retina](test-whether-a-class-tiles-the-retina.md), where each label is a regular
 mosaic of its own, the spacing supports two types.
@@ -170,8 +171,7 @@ mosaic of its own, the spacing supports two types.
 - **Somata seen en face.** Positions are `VolumeX` and `VolumeY`; depth is ignored. Somata in different tiers of
   the inner nuclear layer can lie above each other en face, so two classes can be closer en face than their somata
   could be in one layer. Two classes in one tier cannot overlap at all, and that alone gives a small empty zone of
-  about one soma diameter that is not an interaction. On RC1 the stored volume positions are stale on some sections
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+  about one soma diameter that is not an interaction.
 - **Shifts of 20 to 80 µm.** Shorter shifts keep part of the relation they should break; longer ones leave too
   little of the region in common. A dependence that reaches further than 20 µm is partly kept by the shortest
   shifts, which makes the test conservative.

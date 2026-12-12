@@ -86,8 +86,7 @@ example.
 
 The rate counts only linked self gap junctions. A self contact drawn as two unlinked halves looks like two unlinked
 gap junctions, so read the rate beside the class's `Gap junctions Linked %` in
-[Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md). The check reads no positions, so RC1's
-stale volume positions ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect it.
+[Build a connectivity matrix](../tutorials/build-a-connectivity-matrix.md). The check reads no positions.
 
 ## 2. Read the table against the expectation
 

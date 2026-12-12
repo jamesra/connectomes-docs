@@ -104,8 +104,7 @@ locations of their own, and lists each half's sections and a location to jump to
    print(f"fragments holding both halves of a link with a direction: {found}")
    ```
 
-It takes about 20 seconds for all of RC1. It reads no volume positions, so RC1's stale positions don't affect it
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+It takes about 20 seconds for all of RC1. It reads no volume positions.
 
 Example on RC1, checked 2026-12-07 (shortened):
 

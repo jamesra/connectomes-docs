@@ -7,6 +7,7 @@ sources:
   - connectomes-docs:media/scripts/morphometrics.py (polygon_area)
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (OffEdge, Radius)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); every Location with OffEdge true; Structures and Locations of every cell labelled GAC Aii and RodBC; 2026-12-06)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: mosaic_regularity.py --label \"GAC Aii\" and --label RodBC with --figure"
   - "PubMed:26058 (Wässle and Riemann 1978), 2049333 (Rodieck 1991), 8730986 (Cook 1996), 29905123 (Keeley and Reese 2018), 32026463 (Keeley, Eglen and Reese 2020), 1955580 (Vaney, Gynther and Young 1991)"
 ---
 
@@ -99,40 +100,40 @@ about half the cells are missing (Cook 1996). Before you report a number, check 
 
 RC1 AII amacrine somata: map (top), density recovery profile (middle), and their regularity index against random
 patterns in the same region (bottom), from `mosaic_regularity.py --label "GAC Aii" --figure` (RC1 OData,
-2026-12-06).
+2026-12-12).
 ```
 
-Text version: Three panels, one above the other. Top, a map of the RC1 volume, about 260 micrometres across, its edge drawn as a dashed polygon, with 39 orange dots for AII amacrine somata spread evenly across it, about 25 micrometres apart; filled dots in the middle are reference somata, hollow dots near the edge are not. Middle, the density recovery profile as bars in 5 micrometre rings from 0 to 60 micrometres: no somata closer than 15 micrometres, about 300 per square millimetre at 15 to 20, then bars around 600 to 800 with one at 1400, near a black line for the mean density of 801; a dashed orange line marks the effective radius at 20.8 micrometres. Bottom, histograms of the regularity index of random patterns: unconstrained ones peak near 1.9, ones with somata at least 9.4 micrometres apart peak near 2.8 and end before 5; an orange line for the AII somata stands alone at 6.27.
+Text version: Three panels, one above the other. Top, a map of the RC1 volume, about 260 micrometres across, its edge drawn as a dashed polygon, with 39 orange dots for AII amacrine somata spread evenly across it, about 25 micrometres apart; filled dots in the middle are reference somata, hollow dots near the edge are not. Middle, the density recovery profile as bars in 5 micrometre rings from 0 to 60 micrometres: no somata closer than 15 micrometres, about 400 per square millimetre at 15 to 20, then bars around 600 to 800 with one at 1400, near a black line for the mean density of 818; a dashed orange line marks the effective radius at 21.3 micrometres. Bottom, histograms of the regularity index of random patterns: unconstrained ones peak near 1.9, ones with somata at least 9.4 micrometres apart peak near 2.6 and nearly all end before 5; an orange line for the AII somata stands alone at 6.21.
 
-What the RC1 AII amacrine cells showed (2026-12-06):
+What the RC1 AII amacrine cells showed (2026-12-12):
 
 - **Found everywhere.** 39 somata cover the region; 8 % of it is further than the median nearest-neighbour distance
   (24 µm) from every soma. The profile levels off at the mean density. 35 cells labelled `GAC Aii` have no soma;
-  30 of them have under 100 locations, and 26 lie within 20 µm of an AII soma. The five larger ones are worth
+  30 of them have under 100 locations, and 24 lie within 20 µm of an AII soma. The five larger ones are worth
   opening in Viking before you publish.
-- **Density** 801 somata per mm², within the range Vaney et al. (1991) give for rabbit AII cells (400 to 500 at the
+- **Density** 818 somata per mm², within the range Vaney et al. (1991) give for rabbit AII cells (400 to 500 at the
   superior margin, 2,500 to 3,000 on the visual streak).
-- **Regular.** The index is 6.27 over 28 reference somata. Random patterns in the same region give a median of
-  1.91 (none of 1000 reaches 6.27); random patterns with somata at least one soma diameter (9.4 µm) apart give a
-  median of 2.79, and none reaches it either.
-- **An empty zone of about 21 µm.** No soma has another within 15 µm. The effective radius is 20.8 µm and the
-  packing factor 0.30 (maximal radius 38.0 µm).
+- **Regular.** The index is 6.21 over 28 reference somata. Random patterns in the same region give a median of
+  1.92 (none of 1000 reaches 6.21); random patterns with somata at least one soma diameter (9.4 µm) apart give a
+  median of 2.81, and none reaches it either.
+- **An empty zone of about 21 µm.** No soma has another within 15 µm. The effective radius is 21.3 µm and the
+  packing factor 0.32 (maximal radius 37.6 µm).
 - **Not what the mouse shows.** Mouse AII somata are no more regular than random somata of their size (Keeley and
   Reese 2018). One field from one rabbit retina cannot say whether species, place in the retina or how the cells
   were found explains the difference; say that when you report it.
 
 Rod bipolar cells (`--label RodBC`) show what an incompletely searched class looks like. The 69 somata fill only
-the middle of the volume: 45 % of the region is further than the median nearest-neighbour distance (14 µm) from
-every soma, and the profile levels off near 1,800 to 2,000 per mm², well above the 1,417 the whole region gives.
-Their index (3.15; 2.5 % of the size-constrained random patterns reach it) and packing factor (0.08) describe the
+the middle of the volume: 44 % of the region is further than the median nearest-neighbour distance (14 µm) from
+every soma, and the profile levels off near 1,700 to 2,100 per mm², well above the 1,448 the whole region gives.
+Their index (3.23; 1 % of the size-constrained random patterns reach it) and packing factor (0.09) describe the
 rod bipolar cells someone traced, not the rod bipolar mosaic. To measure them you would first have to find every soma in a part of the volume, then measure in that part.
 
 ```{figure} ../_static/figures/mosaic-regularity/rc1_RodBC_mosaic.png
-:alt: The same three panels for RC1 rod bipolar cells. Top, 69 orange dots crowded in the middle and lower part of the volume, with wide empty margins at the left, top and right inside the dashed edge. Middle, the density recovery profile: no somata within 5 micrometres, about 750 per square millimetre at 5 to 10, then bars between about 1,700 and 2,500, all above the black mean-density line at 1,417. Bottom, the random-pattern histograms with the rod bipolar line at 3.15, just beyond most constrained random patterns.
+:alt: The same three panels for RC1 rod bipolar cells. Top, 69 orange dots crowded in the middle and lower part of the volume, with wide empty margins at the left, top and right inside the dashed edge. Middle, the density recovery profile: no somata within 5 micrometres, about 870 per square millimetre at 5 to 10 and 1,270 at 10 to 15, then bars between about 1,700 and 2,600, all above the black mean-density line at 1,448. Bottom, the random-pattern histograms with the rod bipolar line at 3.23, just beyond most constrained random patterns.
 :width: 90%
 
 RC1 rod bipolar somata, from `mosaic_regularity.py --label RodBC --figure`: the profile's plateau above the mean
-line shows the class was not searched across the whole volume (RC1 OData, 2026-12-06).
+line shows the class was not searched across the whole volume (RC1 OData, 2026-12-12).
 ```
 
 ## Use it in Python
@@ -174,8 +175,7 @@ for "regular" (Keeley, Eglen and Reese 2020).
   bottom of the volume, the circle can be in the wrong place or too small. The position matters here, not the size.
 - **Somata seen en face.** Positions are `VolumeX` and `VolumeY`; RC1's sections run parallel to the retinal layers,
   so depth is ignored. Positions follow the current registration ([Corrected positions in
-  exports](../explanation/corrected-positions-in-exports.md)). On RC1 the stored volume positions are stale on some
-  sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+  exports](../explanation/corrected-positions-in-exports.md)).
 - **The constrained baseline uses one diameter**, the median of the class's widest circles, for every random soma.
   Keeley and Reese (2018) drew each simulated soma's size from the measured distribution; with a narrow size range
   the two agree closely.

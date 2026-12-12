@@ -10,6 +10,7 @@ sources:
   - connectomes-docs:source/explanation/clustering-cells-into-types-and-circularity.md
   - "RC1 tiles:https://storage2.connectomes.pitt.edu/RC1_Crush/ (GABA and glycine Tilesets of the CMP sections; 2026-12-06)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (every cell labelled RodBC, CBa2, CBb5, GAC Aii, yAC Ai and cell 5838: Locations, LocationLinks, child Structures, NetworkLinks(IDs=[...],Hops=0), StructureSpatialCaches; label counts; 2026-12-06)"
+  - "Rehearsal 2026-12-12, RC1 OData and public tiles: steps 3 to 10 run in one session with cmp_intensity.py's end sections (section 0 at section-1 soma positions); 158 cells with a GABA or glycine sample, 113 tested in step 9"
   - "Papers:9852595 (Vaney, Nelson and Pow 1998, J Neurosci 18: 10594-10602: glycine in ON cone bipolar cells through gap junctions with AII amacrine cells)"
   - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision: CMP in RC1)"
   - "Papers:25237297 (Marc et al. 2014, AII partners), 32332119 (Sigulinsky et al. 2020, CBb5 coupling with AII and ON cone bipolar cells), 27447117 (Lauritzen et al., AI cells and rod bipolar cells)"
@@ -105,6 +106,8 @@ the candidate classes; step 9 uses that.
 
    The script samples the channel images at each soma location's `X` and `Y`. The CMP tiles are in each section's
    mosaic space, the space of `X` and `Y`; `VolumeX` and `VolumeY` would land a median 15 µm away on some sections.
+   The first CMP section (0) has no soma locations of its own: a cell whose soma reaches section 1 is sampled there
+   at its section-1 location, and its GABA and glycine on section 0 enter the median with the other sections.
 
 5. **Stratification.** The centroid, 10th and 90th percentile IPL depth of each cell's cable, as in [Measure a cell's
    stratification profile](../how-to/measure-a-cells-stratification-profile.md). Cells with fewer than 100 locations
@@ -203,20 +206,20 @@ the candidate classes; step 9 uses that.
    print(evidence(UNKNOWN, known).round(3))
    ```
 
-   On 2026-12-06 it printed:
+   On 2026-12-12 it printed:
 
    ```text
                    RodBC   CBa2   CBb5  GAC Aii  yAC Ai
-   CMP             0.029  0.053  0.417    0.906   0.077
-   Stratification  0.130  0.048  0.875    0.091   0.424
+   CMP             0.015  0.105  0.850    0.516   0.077
+   Stratification  0.078  0.050  0.833    0.070   0.439
    Partners        0.067  0.417  0.920    0.049   0.019
-   Combined        0.000  0.001  0.335    0.004   0.001
+   Combined        0.000  0.002  0.652    0.002   0.001
    ```
 
-   Read it row by row. The molecular signature alone points to an AII amacrine cell: the soma is rich in glycine.
-   Stratification rules that out (AII cells spread across the IPL; this cell's cable sits in the middle of the ON
-   layer), and so do the partners. `CBb5` is the only class that no kind of evidence rejects, and its combined score
-   is a hundred times the next. Only now look at the label:
+   Read it row by row. The soma is rich in glycine (84 on section 0, 78 on section 30), and the molecular signature
+   fits `CBb5` and, less well, an AII amacrine cell. Stratification rules out an AII cell (AII cells spread across the
+   IPL; this cell's cable sits in the middle of the ON layer), and so do the partners. `CBb5` is the only class that
+   no kind of evidence rejects, and its combined score is over a hundred times the next. Only now look at the label:
 
    % check: run
    ```python
@@ -249,10 +252,11 @@ method picks the annotators' label: a leave-one-out test.
    print(pd.crosstab(test["Label"], test["Combined"]))
    ```
 
-   On 2026-12-06, over 84 cells, the molecular signature alone picked the annotators' label for about two thirds
-   of them, stratification alone for under 60 %, partners alone for about 80 %, and the three together for about
-   95 %. Each kind fails differently: CMP takes most `CBb5` cells for AII cells (the glycine); stratification
-   confuses the classes deep in the IPL (most AI cells read as AII cells); partners send some cells of every class
+   On 2026-12-12, over 113 cells, the molecular signature alone picked the annotators' label for 77 % of them,
+   stratification alone for 56 %, partners alone for 81 %, and the three together for 92 %. Each kind fails
+   differently: CMP reads some AII cells (6 of 36) and rod bipolar cells (6 of 33) as `CBa2`, the classes with
+   low signal on both channels; stratification confuses the classes deep in the IPL (13 of 15 AI cells read as AII
+   cells); partners send some cells of every class
    to `CBa2`, the class whose partners are the most mixed. The rows of the table are the annotators' labels, the
    columns the method's choice; the few cells off the diagonal are the ones to open in Viking ([Find a
    cell](../how-to/find-a-cell.md)).
@@ -278,8 +282,8 @@ method picks the annotators' label: a leave-one-out test.
     print(evidence(OUTSIDE, labels).round(3))
     ```
 
-    On 2026-12-06 the method named `GAC Aii`, with a combined score of about 0.12: higher than the score of half the
-    cells it typed correctly in step 9. A low score does not warn you reliably that the right class is missing.
+    On 2026-12-12 the method named `GAC Aii`, with a combined score of about 0.11: higher than the score of 62 % of
+    the cells it typed correctly in step 9. A low score does not warn you reliably that the right class is missing.
     The method always answers with one of the classes you gave it.
 
 So the candidate list decides what the method can find. For a cell with only a broad label, make the list every

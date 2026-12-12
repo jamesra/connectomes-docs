@@ -171,8 +171,7 @@ print(sum(1 for _ in h.allsec()), "sections")
 - **Positions are registered, not corrected.** They are `VolumeX`, `VolumeY` and the section number from OData, the
   position of each annotation in the current registration. A section-correction map can shift locations by a small
   amount in X and Y; [Corrected positions in exports](../explanation/corrected-positions-in-exports.md) says which
-  exports apply it and when the difference matters. On RC1 the stored volume positions are also stale on some
-  sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+  exports apply it and when the difference matters.
 - **Depth comes in steps of one section** (70 nm on RC1, from `Scale()`).
 - **Radii are as drawn.** A circle's radius is the largest circle that fits in the process on that section, so a
   NEURON diameter of `2R` is a lower estimate where the process is oval. A point annotation has no size; the script

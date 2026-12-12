@@ -11,7 +11,7 @@ sources:
   - "connectomes-docs:source/how-to/check-a-cell-after-someone-else-merged-or-split-it.md (what a merge changes; linked)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); Structures(168) and (13858): Notes, Locations, LocationLinks; script run 2026-12-07)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (Section Number list)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale: volume positions stale, mosaic X, Y correct)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: this page's script with cells = [168, 13858]"
 ---
 
 # Link the pieces a merge left apart
@@ -97,7 +97,7 @@ Viking, and it changes nothing.
 
    def gap(a, b):
        """Edge-to-edge distance between two locations' circles, in volume pixels, in 3D. On one section it uses the
-       mosaic positions (X, Y), which are always current; across sections only the volume positions share a frame."""
+       mosaic positions (X, Y); across sections only the volume positions share a frame."""
        x, y = ("X", "Y") if a["Z"] == b["Z"] else ("VolumeX", "VolumeY")
        xy = ((a[x] - b[x]) ** 2 + (a[y] - b[y]) ** 2) ** 0.5 - a["Radius"] - b["Radius"]
        dz = (a["Z"] - b["Z"]) * section_px
@@ -188,7 +188,7 @@ Viking, and it changes nothing.
 
 It takes a few seconds for a few cells.
 
-Example on RC1 with `cells = [168, 13858]`, checked 2026-12-07. Cell 168 had three numbers merged into it; the
+Example on RC1 with `cells = [168, 13858]`, checked 2026-12-12. Cell 168 had three numbers merged into it; the
 start of the output:
 
 ```text
@@ -203,8 +203,8 @@ cell 168: 1412 locations in 5 piece(s); merged into it: 89165, 92738, 125596
   links to add, shortest first:
     piece 1 to piece 3: location 1041632 (an end) on section 239 to location 523820 (an end) on section 240, 0.1 µm apart; neighbouring sections
     piece 3 to piece 5: location 523839 (an end) on section 254 to location 523836 (an end) on section 252, 0.1 µm apart; sections between: 253
-    piece 1 to piece 2: location 2668 on section 277 to location 1268864 (an end) on section 275, 0.4 µm apart; neighbouring sections
-    piece 1 to piece 4: location 1042084 (an end) on section 256 to location 1029841 on section 249, 1.0 µm apart; sections between: 250, 251, 252, 253, 254, 255
+    piece 1 to piece 4: location 712704 (an end) on section 258 to location 712706 (an end) on section 256, 0.2 µm apart; sections between: 257
+    piece 1 to piece 2: location 2668 on section 277 to location 1268864 (an end) on section 275, 0.3 µm apart; neighbouring sections
 ```
 
 ### Read the output
@@ -222,11 +222,8 @@ cell 168: 1412 locations in 5 piece(s); merged into it: 89165, 92738, 125596
 - **overlap ... traced twice there**: both pieces cover the same profile on some sections.
 
 Distances between two sections come from the stored volume positions, the only positions that put two sections in
-one frame. Where a volume's positions are out of date, a distance can be off by a few µm and a different pair can
-come out nearest; on RC1 they are stale at the moment
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`), so read each distance as a guide and judge the link in
-the tissue. The overlap check compares locations on one section with their mosaic positions, which are always
-current.
+one frame. Read each distance as a guide and judge the link in the tissue. The overlap check compares locations on
+one section with their mosaic positions.
 
 The links are proposals by distance. Two pieces can run side by side as two branches of the cell and still be
 nearest somewhere in the middle; link where the process really continues, usually at an end.

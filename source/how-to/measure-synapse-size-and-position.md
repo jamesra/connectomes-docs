@@ -4,6 +4,7 @@ sources:
   - connectomes-docs:media/scripts/synapse_size_depth.py
   - connectomes-docs:media/scripts/ipl_depth.py
   - connectomes-docs:media/scripts/compare_cell_class.py
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: synapse_size_depth.py --label \"GAC Aii\" --figure (figure and table redrawn)"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/StructureSpatialCache.sql"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (UpdateStructureSpatialCache trigger)"
   - "Viking:Servers/AnnotationDatabase/dbo/Functions/ufnStructureArea.sql"
@@ -22,10 +23,8 @@ Depth is the one from [Place cells by depth in the retina](place-cells-by-depth-
 with the {term}`inner nuclear layer`, 1 at the border with the {term}`ganglion cell layer`). Area is the one the
 server keeps for every structure; [Annotation records](../reference/annotation-records.md) defines it.
 
-The depth is computed from each contact's `VolumeX`, `VolumeY` and Z, so it carries RC1's stale volume positions
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`): a contact on an affected section can sit a few µm off
-in the plane, which moves its depth by a fraction of a bin. The area is computed from the mosaic-space lengths of
-its lines and is not affected.
+The depth is computed from each contact's `VolumeX`, `VolumeY` and Z. The area is computed from the mosaic-space
+lengths of its lines and does not use them.
 
 ## Measure the contacts of a class
 
@@ -58,7 +57,7 @@ Any label works; the labels and how many cells carry each are under "Find cells"
 :width: 100%
 
 The contacts of RC1's AII amacrine cells by IPL depth, from `synapse_size_depth.py --label "GAC Aii" --figure`
-(RC1 OData, 2026-12-06). Contact types with fewer than 10 contacts get no panel; they are still in the table.
+(RC1 OData, 2026-12-12). Contact types with fewer than 10 contacts get no panel; they are still in the table.
 ```
 
 ## Read the table

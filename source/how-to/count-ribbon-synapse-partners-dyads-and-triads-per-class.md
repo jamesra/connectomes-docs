@@ -38,8 +38,7 @@ partners linked looks like a single partner. Step 2 shows how strongly that driv
 
 Only links to a postsynaptic half on another cell count. A link to glia (RC1: Glial Adjacency) is not a partner
 ([Mark contacts that carry no signal](mark-contacts-that-carry-no-signal.md)), and neither is a link from a cell to
-itself. Partner counts read no positions, so RC1's stale volume positions
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`) do not affect them.
+itself. Partner counts read no positions.
 
 (ribbon-partners-steps)=
 ## 1. Count the partners

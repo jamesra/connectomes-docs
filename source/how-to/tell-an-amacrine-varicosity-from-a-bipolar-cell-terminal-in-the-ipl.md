@@ -6,7 +6,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/TemporarilyHiddenAnnotations.cs and UI/AnnotationOverlay.cs (Del hides the annotation under the mouse for a while, Insert brings it back; nothing is deleted; GoToLocation: F12 and Ctrl+G clear the last edited location; Backspace keeps it)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Delete on the right double-click menu removes the location and its links; neighbours are not relinked)"
   - "connectomes-docs:source/how-to/recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.md, recognise-and-trace-an-amacrine-cell.md, tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.md, mark-ribbon-clusters-and-loops.md, choose-the-type-of-a-synapse-without-a-ribbon.md, trace-a-dyad-or-triad.md, trace-a-varicosity-and-a-rapidly-narrowing-process.md, tell-an-axon-from-a-dendrite-on-a-section.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(2610) Label GAC Aii; Structures(2627) type Conventional on 2610, Locations on sections 96 to 99, Locations(36783) on 97, linked to Postsynapse 40395 on Structures(8485) Label CBa1; Structures(6060) Ribbon Synapse on cell 180, Locations(466091) on 250; checked 2026-12-07)"
   - "Papers:21311605.pdf (Anderson et al. 2011, Mol Vis: amacrine intervaricosity neurites can be under 100 nm across)"
   - "PubMed:4382694 (Dowling and Boycott 1966, Proc R Soc Lond B 166:80-111: ribbons in bipolar terminals; amacrine processes make conventional synapses; dyads and reciprocal synapses)"
@@ -114,8 +113,7 @@ labels and types are RC1's, not a rule ([Which labels to trust](../explanation/w
 {"ID": 8485, "TypeID": 1, "Label": "CBa1"}
 ```
 
-Compare depths and distances in Viking, not from exported volume positions, unless they are current; on RC1 they are
-stale at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+Compare depths and distances across sections with volume positions; within a section use mosaic X, Y.
 
 ## 4. Fix a profile on the wrong cell
 

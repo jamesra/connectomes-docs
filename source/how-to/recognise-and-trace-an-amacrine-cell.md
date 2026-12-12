@@ -8,7 +8,6 @@ sources:
   - "Viking:AnnotationInterfaces/LocationType.cs; Viking stores no axon, dendrite or field-size field on a location or structure"
   - "connectomes-docs:source/how-to/tell-an-axon-from-a-dendrite-on-a-section.md, choose-the-type-of-a-synapse-without-a-ribbon.md, trace-a-dyad-or-triad.md, find-reciprocal-and-serial-motifs.md, recognise-and-trace-a-horizontal-cell.md (linked, not repeated)"
   - "connectomes-docs:source/how-to/check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md (RC1 sections 1 to 371, INL to GCL)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures of type Cell labelled GAC and yAC; Structures(223) 'GAC Aii' with children of types Conventional 34, Postsynapse 35 and Gap Junction 28; checked 2026-12-07)"
   - "PubMed:9620701 (MacNeil and Masland 1998, Neuron 20:971-982: rabbit amacrine cells: four known types and at least 22 others of very different field size and stratification)"
   - "PubMed:22416289 (Masland 2012, Vis Neurosci 29:3-9: narrow-field and wide-field amacrine cells, their sizes, strata and tasks)"
@@ -175,7 +174,6 @@ placed last in this session and keeps it.
 
 Field size, IPL depth and the distances between synapses use volume positions; check they are current before you
 measure ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
-On RC1 they are stale at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 ## Troubleshooting
 

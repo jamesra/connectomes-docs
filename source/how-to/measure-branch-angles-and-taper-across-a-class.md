@@ -11,6 +11,7 @@ sources:
   - "connectomes-docs:source/how-to/measure-process-calibre-by-ipl-depth-across-a-class.md (circles and outlines kept apart; the soma rule)"
   - "Viking:AnnotationInterfaces/LocationType.cs (TypeCode: 0 point, 1 circle, 3 polyline, 4 polygon, 6 curve polygon)"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (OffEdge; Radius)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: steps 3 to 6 of this page for GAC Aii and RodBC"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); every OffEdge location; boundary markers; Structures, Locations and LocationLinks of every cell labelled GAC Aii and RodBC; 2026-12-07)"
   - "PubMed:14435979 (Rall 1959, Exp Neurol 1:491-527: the 3/2 power rule for an equivalent cylinder)"
   - "PubMed:4715583 (Rall and Rinzel 1973, Biophys J 13:648-687: branch input resistance under the equivalent-cylinder constraint)"
@@ -327,18 +328,18 @@ drawn as an outline keeps its angle: the outline's centre is the fork's position
 
 ## Read the result
 
-What RC1 showed (2026-12-07):
+What RC1 showed (2026-12-12):
 
 | | `GAC Aii` | `RodBC` |
 |---|---|---|
-| Cells with forks | 45 | 107 |
-| Forks | 1,193 | 604 |
-| On cells rooted at a soma | 1,164 | 287 |
-| Near the soma | 137 | 2 |
-| At the volume's edge | 11 | 0 |
-| Three or more daughters | 44 | 17 |
-| Angles counted (cells) | 982 (37) | 278 (55) |
-| Taper counted | 541 of 1,020 | 112 of 285 |
+| Cells with forks | 44 | 105 |
+| Forks | 1,100 | 557 |
+| On cells rooted at a soma | 1,072 | 257 |
+| Near the soma | 131 | 2 |
+| At the volume's edge | 8 | 3 |
+| Three or more daughters | 42 | 17 |
+| Angles counted (cells) | 899 (36) | 248 (54) |
+| Taper counted | 507 of 935 | 117 of 254 |
 
 Most rod bipolar cells in RC1 are traced without their soma, so fewer than half their forks count.
 
@@ -346,44 +347,44 @@ Most rod bipolar cells in RC1 are traced without their soma, so fewer than half 
 
 | Class | Cells | Median angle |
 |---|---|---|
-| `GAC Aii` | 33 | 98° (91 to 103) |
-| `RodBC` | 29 | 101° (80 to 118) |
+| `GAC Aii` | 32 | 101° (96 to 107) |
+| `RodBC` | 25 | 113° (86 to 119) |
 
-- **Wide, near right angles.** Both classes branch at about 100°. With the taper below (the larger daughter keeps
+- **Wide, near right angles.** AII cells branch at about 100° and rod bipolar cells at about 110°. With the taper below (the larger daughter keeps
   the parent's calibre), that fits a side branch leaving a process that carries on more often than one process
   splitting in two.
-- **Cells differ more than the measurement does.** The rod bipolar quartiles span almost 40°, ten times the angle
+- **Cells differ more than the measurement does.** The rod bipolar quartiles span over 30°, about ten times the angle
   spread from placement.
 
 **Taper.** Medians across counted forks:
 
 | Class | Forks | Parent | `D1` | `D2` | `Taper1` | `Taper2` | `Rall` |
 |---|---|---|---|---|---|---|---|
-| `GAC Aii` | 541 | 0.91 µm | 0.78 µm | 0.47 µm | 0.88 | 0.53 | 1.27 |
-| `RodBC` | 112 | 1.00 µm | 1.00 µm | 0.67 µm | 0.99 | 0.68 | 1.53 |
+| `GAC Aii` | 507 | 0.91 µm | 0.78 µm | 0.47 µm | 0.85 | 0.52 | 1.27 |
+| `RodBC` | 117 | 1.01 µm | 0.99 µm | 0.72 µm | 0.94 | 0.65 | 1.56 |
 
 | Class | 90 % interval above 1 | below 1 | includes 1 |
 |---|---|---|---|
-| `GAC Aii` | 46 % | 21 % | 33 % |
-| `RodBC` | 69 % | 13 % | 18 % |
+| `GAC Aii` | 46 % | 23 % | 31 % |
+| `RodBC` | 66 % | 13 % | 21 % |
 
-- **The forks do not follow Rall's rule.** The larger daughter keeps most of the parent's calibre (0.88 and 0.99 of
-  it), and at 40 % of AII forks and 47 % of rod bipolar forks it is as thick as the parent or thicker. Any side
-  branch then puts `Rall` above 1. Per cell, the AII median is 1.20 (quartiles 1.01 to 1.34, 25 cells with at least
+- **The forks do not follow Rall's rule.** The larger daughter keeps most of the parent's calibre (0.85 and 0.94 of
+  it), and at 41 % of AII forks and 45 % of rod bipolar forks it is as thick as the parent or thicker. Any side
+  branch then puts `Rall` above 1. Per cell, the AII median is 1.30 (quartiles 0.93 to 1.42, 24 cells with at least
   5 counted forks); only 4 rod bipolar cells have that many.
 - **Not only the circles.** Resampling the circles leaves the interval above 1 at about half the AII forks and two
   thirds of the rod bipolar forks, so the equivalent-cylinder reduction does not hold for these cells.
-- **It changes with depth.** AII forks in the OFF half of the IPL (175) have a median `Rall` of 1.61; in the ON half
-  (366), 1.23. The OFF forks carry the thick lobular appendages (Strettoi et al. 1992), and a swelling within 3 µm of
+- **It changes with depth.** AII forks in the OFF half of the IPL (158) have a median `Rall` of 1.57; in the ON half
+  (349), 1.22. The OFF forks carry the thick lobular appendages (Strettoi et al. 1992), and a swelling within 3 µm of
   a fork raises a daughter's median. Rod bipolar forks lie almost all in the ON half, at the axon terminal's swellings.
 
 **What to open in Viking.** Step 6 lists two kinds of fork that are more likely tracing than anatomy:
 
-- **Daughters that end side by side** (28 forks, within 0.5 µm of each other 2 µm out; all but one at angles under 12°). In the
+- **Daughters that end side by side** (22 forks, within 0.5 µm of each other 2 µm out; all at angles under 12°). In the
   examples one process running along the section was linked to a location on the section above and another on the
   section below, so the skeleton shows a fork where the process is one. Check them with
   [Trace across a branch point and a tangential process](trace-across-a-branch-point-and-a-tangential-process.md).
-- **A link over 10 µm** between two sections (3 forks). Such a link usually joins the wrong location; open it with
+- **A link over 10 µm** between two sections (2 forks). Such a link usually joins the wrong location; open it with
   [Find a cell](find-a-cell.md).
 
 ### What 70 nm sections and hand-drawn circles can resolve
@@ -391,19 +392,19 @@ Most rod bipolar cells in RC1 are traced without their soma, so fewer than half 
 RC1's sections are 70 nm thick and its pixels 2.18 nm (Anderson et al. 2011), but neither is the limit here. Step 6
 measures the limits:
 
-- **Centre placement.** Along runs of three circles on consecutive sections, the middle centre scatters about 65 nm
+- **Centre placement.** Along runs of three circles on consecutive sections, the middle centre scatters about 53 nm
   per section in X and Y from the line through the other two. That includes placement, registration and any real
   bend, so it is an upper limit. In Z a location sits anywhere within its 70 nm section (± 35 nm).
-- **Angle.** That scatter moves a fork's angle by a median of 3° when both daughters run near the section plane, 4°
-  when they slant, and 6° when a daughter runs within 30° of the Z axis (short in X and Y, so it turns further).
+- **Angle.** That scatter moves a fork's angle by a median of 2° when both daughters run near the section plane, 3°
+  when they slant, and 4° when a daughter runs within 30° of the Z axis (short in X and Y, so it turns further).
   Read class differences of a few degrees as noise.
 - **The section plane hides some forks.** At 85 % of counted forks a link within the first 2 µm moves more than 1 µm
   in X and Y: the process runs inside one section, shown as one profile. Where along that run the fork lies, and any
   bend within the section, are not recorded; the chord follows the link.
 - **Z scale.** Sections 10 % thinner or thicker than `Scale()` says (cutting compression, shrinkage) move angles by a
-  median of 1°, and by under 3° at 90 % of forks.
-- **Projection.** Without Z, as one section or a flat drawing shows it, the angle differs from 3D by a median of 7°,
-  and by more than 20° at a quarter of the forks.
+  median of 1°, and by under 3.5° at 90 % of forks.
+- **Projection.** Without Z, as one section or a flat drawing shows it, the angle differs from 3D by a median of 8°,
+  and by more than 20° at 28 % of the forks.
 - **Calibre.** Circles on neighbouring sections of one process differ by about 0.02 µm at 0.16 µm across (13 %) and
   0.11 µm at 1.9 µm across (6 %). The 3/2 power makes a 13 % error in a thin daughter about 20 % in `Rall`. Look at
   circles under 0.1 µm across in Viking first
@@ -432,8 +433,7 @@ measures the limits:
 - **Swellings are in the window.** The calibre is a median over 0.5 to 3 µm; a varicosity or appendage there raises
   it. Shorten `WINDOW_UM` in step 3 to look closer to the fork, at the cost of fewer circles.
 - **Depth uses registered positions**, not corrected ones
-  ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)); RC1's stored volume positions
-  are currently stale ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+  ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)).
 - **Tissue processing** shrinks and compresses tissue, and not by the same amount in X, Y and Z. Compare angles and
   calibres within RC1; step 4 shows how far a wrong Z scale moves the angles.
 

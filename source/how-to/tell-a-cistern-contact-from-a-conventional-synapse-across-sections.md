@@ -6,7 +6,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/TemporarilyHiddenAnnotations.cs and UI/AnnotationOverlay.cs (Del hides the annotation under the mouse for a while, Insert brings it back; nothing is deleted; GoToLocation: F12 and Ctrl+G clear the last edited location; Backspace keeps it)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Delete on the right double-click menu removes the location and its links; neighbours are not relinked)"
   - "connectomes-docs:source/how-to/choose-the-type-of-a-synapse-without-a-ribbon.md, tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md, tell-a-synapse-or-gap-junction-cut-flat-from-a-membrane-cut-at-a-slant.md, trace-a-synapse-that-spans-several-sections.md, judge-a-small-structure-zoom-contrast-and-adjacent-sections.md, mark-contacts-that-carry-no-signal.md, fix-a-synapse-half-on-the-wrong-cell-or-type.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(24053) Cistern Pre (181) on cell 5283 'CBbwf', Locations on sections 68 to 71, Locations(395120) on 70, one-way link to Cistern Post 24134 (182) on cell 20537 'yAC', sections 68 to 71; Structures(16141) BC Conventional Synapse (189) on cell 5283, sections 280 to 286, Locations(299565) on 282, linked to Postsynapse 80406 on cell 68463 'AC'; StructureTypes 181 and 182 have empty Notes; Cistern Pre 45499, 45505, 45506 noted as ambiguous densities associated with ER; checked 2026-12-07)"
   - "Papers:24016532.pdf (Marc et al. 2013, Prog Retin Eye Res 37:141-162, sections 3.11.1-3.11.3, Fig. 17-18: a single cistern of smooth ER, a cleft of about 20 nm with periodic densities, a post-cisternal density like a PSD; Müller processes withdrawn; polarity not proven; RER contacts with 1-3 flattened cisterns capped by RER)"
   - "Papers:21311605.pdf (Anderson et al. 2011, Mol Vis: cistern contacts on ON cone bipolar cell axons: Müller cell processes withdrawn, a single cistern next to the membrane, a postcistern density like an excitatory PSD)"
@@ -129,8 +128,7 @@ types, keys and labels are RC1's, not a rule ([Which labels to trust](../explana
 {"ID": 299565, "ParentID": 16141, "Z": 282}
 ```
 
-Compare positions in Viking, not from exported volume positions, unless they are current; on RC1 they are stale at
-the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+Compare positions within a section in mosaic space (X, Y) in Viking; compare positions across sections with volume positions.
 
 ## 4. Fix a contact of the wrong kind
 

@@ -5,7 +5,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Delete removes the location and its links; neighbours are not relinked)"
   - "connectomes-docs:source/how-to/label-tag-and-note-a-structure.md (location tags only by hotkey; Ctrl+C position into notes; linked)"
   - "connectomes-docs:source/how-to/trace-a-cell-wrapped-by-glia.md (drawing the glial cell with holes; overlap checks; linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureTypes: no type for myelin or nodes; type 237 axon, child of Cell; Structures: no label or note containing 'myel' or 'node'; checked 2026-12-07)"
   - "Papers:21311605.pdf (Anderson et al. 2011, Mol Vis: RC1 70 nm sections)"
   - "Peters A, Palay SL, Webster HdeF (1991) The Fine Structure of the Nervous System, 3rd ed., Oxford University Press (myelin, nodes, paranodes, axon initial segment in TEM)"
@@ -117,12 +116,11 @@ with the volume's types for contacts that carry no signal
 
 ## 5. Measure along the axon
 
-- **Diameter:** measure the axon on one section, inside the sheath. One section's own (mosaic) positions are
-  correct even when volume positions are not.
+- **Diameter:** measure the axon on one section, inside the sheath. Use the section's own (mosaic) positions
+  for it.
 - **Internode length, distance between nodes, distance along the axon:** these cross sections and use volume
   positions ([Measure distance along the cable](measure-distance-along-the-cable.md)). Check they are current first
   ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
-  On RC1 they are stale at the moment, by up to about 1 µm ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 ## 6. Fix a trace that ran onto the sheath
 

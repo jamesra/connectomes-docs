@@ -11,7 +11,6 @@ sources:
   - "connectomes-docs:source/reference/network-export-fields.md (IsLoop)"
   - "connectomes-docs:media/scripts/connectivity_matrix.py (links with PreCell equal to PostCell are dropped), partner_classes.py (Same-cell links column), gap_junction_halves.py (same cell check)"
   - "connectomes-docs:source/how-to/recognise-a-keyhole-and-trace-the-process-through-it.md, trace-a-gap-junction-partner-from-start-to-finish.md, check-that-both-halves-of-a-gap-junction-agree.md, tell-a-crossing-or-touching-process-from-a-branch.md, tell-an-oblique-gap-junction-from-an-adherens-junction.md, split-or-merge-a-cell.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(593) Label CBb5; Gap Junction 63044 linked two-way to Gap Junction 63043, both on cell 593, sections 233 to 235, Locations(816542) on 234; StructureLinks filtered on Source/ParentID eq Target/ParentID; checked 2026-12-07)"
   - "Papers:32332119.pdf (Sigulinsky et al. 2020, J Neurosci 40:4483-4511: self gap junctions between processes of one neuron, 'sister' branches, e.g. CBb5 593; worth telling apart because they may add little to lateral spread of signals between cells; frequent in CBb4 and CBb4w, rare in other ON cone bipolar classes; counted separately in Fig. 11)"
 ---
@@ -94,9 +93,6 @@ from 232 to 236. The label is RC1's ([Which labels to trust](../explanation/whic
 
 The same-cell links of one cell, from RC1's OData service:
 [`StructureLinks?$filter=Source/ParentID eq 593 and Target/ParentID eq 593`](https://websvc.codepharm.net/RC1/OData/StructureLinks?$filter=Source/ParentID%20eq%20593%20and%20Target/ParentID%20eq%20593&$select=SourceID,TargetID,Bidirectional).
-
-Compare positions in Viking, not from exported volume positions, unless they are current; on RC1 they are stale at
-the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 (sister-branch-links-in-analyses)=
 ## 6. Leave them out of counts between cells

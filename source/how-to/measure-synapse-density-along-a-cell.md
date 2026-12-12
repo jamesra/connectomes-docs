@@ -7,6 +7,7 @@ sources:
   - connectomes-docs:media/scripts/compare_cell_class.py
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (Terminal, OffEdge)"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/LocationLink.sql"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: synapse_density.py --cell 518 --cell 10632 --depth, and --label RodBC --depth-range 0.6 1.2 --figure (figure redrawn)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures labelled RodBC, cells 518 and 10632: Locations, LocationLinks, child Structures and their Locations, NetworkLinks(IDs=[...],Hops=0); INL-IPL and IPL-GCL boundary markers; 2026-12-06)"
   - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision: rod bipolar cell 518)"
 ---
@@ -100,7 +101,7 @@ print(terminal)
 
 From the command line, `--depth-range 0.6 1.2` does the same for the density table.
 
-**Check that the contacts were annotated.** Both cells have similar terminal cable, but cell 10632 has almost no
+**Check that the contacts were annotated.** Both cells have a terminal's worth of cable, but cell 10632 has almost no
 ribbons on it. That is not biology: its terminal was traced for shape and its synapses were never marked. The
 density of such a cell is not a low density, it is a missing measurement. Run the whole class and look for the
 cells that fall away from the rest:
@@ -111,11 +112,11 @@ python synapse_density.py --label RodBC --depth-range 0.6 1.2 --out . --figure
 ```
 
 ```{figure} ../_static/figures/synapse-density/rc1_RodBC_density.png
-:alt: A scatter plot with one hollow circle per RC1 rod bipolar cell. The horizontal axis is the traced cable between IPL depths 0.6 and 1.2 in micrometres, from 0 to about 450; the vertical axis is the number of ribbon synapses on that cable, from 0 to about 40. The circles form two groups over the same range of cable, about 50 to 150 micrometres: an upper group with roughly 15 to 40 ribbons, and a lower group along the bottom with fewer than 10, many with none. A few cells with long cable and few ribbons sit to the right.
+:alt: A scatter plot with one hollow circle per RC1 rod bipolar cell. The horizontal axis is the traced cable between IPL depths 0.6 and 1.2 in micrometres, from 0 to about 210; the vertical axis is the number of ribbon synapses on that cable, from 0 to about 40. The circles form two groups over the same range of cable, about 50 to 125 micrometres: an upper group with roughly 15 to 40 ribbons, and a lower group along the bottom with fewer than 10, many with none. A few cells with longer cable and few ribbons sit to the right.
 :width: 90%
 
 Ribbon synapses against traced terminal cable for every RC1 cell labelled `RodBC`, from
-`synapse_density.py --label RodBC --depth-range 0.6 1.2 --figure` (RC1 OData, 2026-12-06).
+`synapse_density.py --label RodBC --depth-range 0.6 1.2 --figure` (RC1 OData, 2026-12-12).
 ```
 
 Cells in the lower group have the cable of a rod bipolar terminal and few or no ribbons. Open two or three in
@@ -152,10 +153,6 @@ It does not show:
   says nothing about which partners they reach (use the links for that).
 - **Anything about a cell whose contacts were not annotated.** Cell 10632 has the cable of a terminal and almost no
   ribbons: that measures the annotation, not the cell.
-- **Positions across sections exactly.** The cable length and the depth use `VolumeX`, `VolumeY` and Z, which carry
-  RC1's stale volume positions ({ref}`RC1 volume positions <rc1-volume-positions-stale>`): a segment between two
-  sections on an affected stretch is a little longer or shorter than the tissue's, and a contact's depth can shift
-  by a fraction of a bin.
 
 ## Limits
 

@@ -66,8 +66,7 @@ zero everywhere. So the screen is not "which class is above its expected rate" b
 | `Median cell %` | The median of the per-cell rates, over cells with 10 or more halves. |
 
 A label carried by fewer than 15 cells is counted in `(other labels)`; `--min-cells 1` makes every label its own
-class. The script reads no positions, so RC1's stale volume positions
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect it.
+class. The script reads no positions.
 
 ## 2. Read the table
 

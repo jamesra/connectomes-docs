@@ -4,9 +4,8 @@ sources:
   - connectomes-docs:media/scripts/partner_fragments.py (this page's script)
   - "connectomes-docs:media/scripts/connectivity_matrix.py (matrix_links: linked contacts oriented pre to post; children by type)"
   - "connectomes-docs:media/scripts/dyad_composition.py (group: amacrine, ganglion, bipolar, other, unlabelled from RC1's label prefixes)"
-  - "connectomes-docs:media/scripts/preview_refresh.py (CurrentPositions, used once to measure what stale positions do to cable)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; Structures and StructureLinks of the whole volume; Locations with LocationLinksA of every partner cell of the ribbons of cells labelled CBb3, CBb3n, CBb5 and CBb6; 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: partner_fragments.py --label CBb3 --label CBb3n --label CBb5 --label CBb6 --figure, and the step 2 script"
 ---
 
 (partner-fragments)=
@@ -73,21 +72,21 @@ cells, [Measure convergence and divergence of a pathway](measure-convergence-and
 
 It writes `rc1_ribbon_partner_sizes.csv` (one row per partner, the columns above) and
 `rc1_ribbon_partner_fragments.csv` (one row per bipolar label and partner group), and prints the unlabelled,
-amacrine, ganglion and all-partner rows of the second. On 2026-12-07:
+amacrine, ganglion and all-partner rows of the second. On 2026-12-12:
 
 | Label | Partners | Unlabelled: fragments | Unlabelled: median sections, cable | Amacrine: fragments | Ganglion: fragments | All: fragments | Ribbon links onto fragments |
 |---|---|---|---|---|---|---|---|
-| `CBb3` | 693 | 365 of 408 (89 %) | 8, 1.1 µm | 47 % | 0 of 28 | 70 % | 55 % |
-| `CBb3n` | 890 | 536 of 616 (87 %) | 9, 1.2 µm | 39 % | 2 of 25 | 71 % | 56 % |
-| `CBb5` | 1585 | 1077 of 1154 (93 %) | 4, 0.5 µm | 41 % | 1 of 31 | 78 % | 62 % |
-| `CBb6` | 428 | 178 of 246 (72 %) | 12, 1.8 µm | 17 % | 0 of 25 | 48 % | 28 % |
+| `CBb3` | 693 | 365 of 408 (89 %) | 8, 1.0 µm | 47 % | 0 of 28 | 70 % | 55 % |
+| `CBb3n` | 890 | 536 of 616 (87 %) | 9, 1.0 µm | 39 % | 2 of 25 | 71 % | 56 % |
+| `CBb5` | 1585 | 1077 of 1154 (93 %) | 4, 0.4 µm | 41 % | 1 of 31 | 78 % | 62 % |
+| `CBb6` | 428 | 178 of 246 (72 %) | 12, 1.6 µm | 17 % | 0 of 25 | 48 % | 28 % |
 
 ```{figure} ../_static/figures/partner-fragments/rc1_ribbon_partner_sizes.png
 :alt: Two cumulative plots, one above the other, of ribbon partner cells by group: unlabelled (solid black, circles), amacrine (dashed orange, squares) and ganglion (dash-dot blue, triangles). Top, sections spanned on a log axis with a dotted line at 20 sections; bottom, cable length on a log axis. Unlabelled partners are the smallest, ganglion partners the largest. Numbers in the text version below.
 :width: 90%
 
 Partner cells of RC1's ON cone bipolar ribbons by sections spanned (top) and cable (bottom), unlabelled against
-labelled amacrine and ganglion partners, from `partner_fragments.py --figure` (RC1 OData, 2026-12-07). Dotted line:
+labelled amacrine and ganglion partners, from `partner_fragments.py --figure` (RC1 OData, 2026-12-12). Dotted line:
 the 20-section fragment rule.
 ```
 
@@ -139,13 +138,13 @@ print(unlabelled[~unlabelled["Fragment"]].sort_values("RibbonLinks", ascending=F
       [["Cell", "RibbonLinks", "BipolarCells", "Locations", "Sections", "Cable_um", "ConventionalOut"]].head().to_string(index=False))
 ```
 
-On 2026-12-07:
+On 2026-12-12:
 
 ```text
 Commonest partner labels, with how many are fragments:
             Partners  Fragments  MedianSections
 Label
-(no label)      2365       2137             7.0
+(no label)      2380       2139             7.0
 AC               809        400            20.0
 yAC               63          3           127.0
 GC                59          3            90.0
@@ -166,11 +165,11 @@ True     1% of 2546
 Unlabelled fragments that make a conventional synapse: 177 of 2139
 Unlabelled partners that are not fragments: 241; the five with most ribbon links:
   Cell  RibbonLinks  BipolarCells  Locations  Sections  Cable_um  ConventionalOut
-169914           17             2        230        91     83.36                0
- 71351           11             4        417        55    198.60                1
- 46823           11             2        310        51     95.45                0
- 88082           10             2        216        56     86.09                0
- 90217            7             3       1127       318    558.84                0
+169914           17             2        230        91     78.02                0
+ 71351           11             4        417        55    168.20                1
+ 46823           11             2        310        51     89.88                0
+ 88082           10             2        216        56     78.59                0
+ 90217            7             3       1127       318    529.01                0
 ```
 
 The `AC` row is a broad-class label ("an amacrine cell", type not named; see [Which labels to trust](../explanation/which-labels-to-trust.md)), an example of a generic label that sits on
@@ -200,21 +199,11 @@ merge it into the cell it joins ([Split or merge a cell](split-or-merge-a-cell.m
 [Link the pieces a merge left apart](link-the-pieces-a-merge-left-apart.md)). Write the fragment rule and the date
 into the methods ([Make an analysis reproducible](make-an-analysis-reproducible.md)).
 
-(partner-fragments-stale)=
-## Stale volume positions
-
-`Locations`, `Sections`, `ConventionalOut` and the fragment rule read no positions, so RC1's stale volume positions
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`) do not change them. `Cable_um` adds the 3D steps between
-shapes from the stored volume positions, so a section whose positions are off adds a jog where the cell crosses it.
-Mapped through the current registration on 2026-12-07, the partners' cable changed by a median of 4 to 6 % per
-group (unlabelled: median 0.89 µm stored, 0.76 µm current). That does not move a partner across the line between a
-micrometre-long piece and a cell with hundreds of micrometres of cable, but don't report cable lengths of single
-partners from stale positions; see
-[Re-run an analysis after the volume positions are refreshed](re-run-an-analysis-after-the-volume-positions-are-refreshed.md).
-
 (partner-fragments-limits)=
 ## Limits
 
+- **Only `Cable_um` reads positions.** `Locations`, `Sections`, `ConventionalOut` and the fragment rule are counts;
+  `Cable_um` adds the 3D steps between shapes from the stored volume positions.
 - **Sections spanned is a proxy.** A process running sideways in one stratum can span few sections and still be
   long; check `Cable_um` and `Locations` beside `Sections` for partners near the rule.
 - **Not a fragment is not complete.** A partner over the rule may still be a large piece of a cell never joined to

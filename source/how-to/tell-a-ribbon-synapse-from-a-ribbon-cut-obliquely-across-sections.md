@@ -8,7 +8,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/NGVV/Util/SectionStepper.cs (Plus and Minus skip section numbers the volume lacks)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Delete on the right double-click menu removes the location and its links; neighbours are not relinked)"
   - "connectomes-docs:source/how-to/trace-a-synapse-that-spans-several-sections.md, find-and-clean-up-duplicate-synapse-halves.md, mark-ribbon-clusters-and-loops.md, trace-a-dyad-or-triad.md, tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md, judge-a-small-structure-zoom-contrast-and-adjacent-sections.md, recognise-damaged-and-missing-sections-while-tracing.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(6060), Ribbon Synapse on cell 180, lines on sections 248 to 252, Locations(466091) on 250; Structures(125188) lines on 248 and 249, Locations(1267256) on 248; Structures(125190) lines on 250 and 251, Locations(1267259) on 250; both Ribbon Synapse on cell 595; checked 2026-12-07)"
   - "PubMed:21045860 (Matthews and Fuchs 2010, Nat Rev Neurosci 11:812-822: the ribbon extends into the cytoplasm at the active zone and tethers a pool of vesicles)"
 ---
@@ -124,8 +123,7 @@ the tables.
 {"ID": 1267259, "ParentID": 125190, "Z": 250}
 ```
 
-Compare positions in Viking, not from exported volume positions, unless they are current; on RC1 they are stale at
-the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+Compare positions within a section in mosaic space (X, Y) in Viking; compare positions across sections with volume positions.
 
 ## 5. Fix a ribbon counted twice
 

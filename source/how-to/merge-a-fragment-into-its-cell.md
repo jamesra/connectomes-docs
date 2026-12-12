@@ -11,6 +11,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Command/Command.cs (Plus and Minus step one section, Shift+Plus ten)"
   - "connectomes-docs:source/how-to/split-or-merge-a-cell.md, check-a-cell-after-someone-else-merged-or-split-it.md, link-the-pieces-a-merge-left-apart.md, find-fragments-that-carry-both-halves-of-one-synapse.md, find-two-cells-traced-through-one-profile.md, check-whether-unlabelled-partners-are-fragments.md (linked, not repeated)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; Structures(114564), (108045), (62842), (62835) with Locations, LocationLinks, children and StructureLinks; Structures(5531) Label; script run 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: the page's script on fragment 114564 into cell 108045 and on fragment 62842 into cell 62835 (output unchanged)"
 ---
 
 (merge-fragment)=
@@ -222,8 +223,7 @@ pattern to check, not as a decided merge.
   the same stretch of process. After the merge the cell would have two locations on each such section; remove the
   fragment's copies first (step 4).
 - **nearest pair**: the two locations, one of each, that lie nearest on different sections, edge to edge. This is
-  where you link the two after the merge. It uses volume positions, which can be a few µm off on RC1
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); look in Viking before you trust a small distance.
+  where you link the two after the merge. It uses volume positions; look in Viking before you trust a small distance.
 - **no cell location within ... µm**: the fragment doesn't reach the cell. Either a stretch between them is
   untraced, or the fragment is another process. In the RC1 list of doubtful labels, fragment 62842 (1 location,
   section 209) and cell 62835 share the label `GC DS?`, but their nearest locations are about 32 µm apart: the

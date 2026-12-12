@@ -178,8 +178,6 @@ slopes, rather than one number. When the two methods disagree, report both and t
   ([Measure linking completeness per class before a partner analysis](measure-linking-completeness-per-class-before-a-partner-analysis.md)).
 - **The whole-cell cut is 100 sections**; check the result does not depend on it with
   [Report a result under every combination of inclusion rules](report-a-result-under-every-combination-of-inclusion-rules.md).
-- **Counts don't use volume positions**, so RC1's stale positions
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect this page.
 
 Record the date, the model, the quantile, the seed and the number of resamples
 ([Make an analysis reproducible](make-an-analysis-reproducible.md)).

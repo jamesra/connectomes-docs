@@ -2,12 +2,13 @@
 page-kind: how-to
 sources:
   - "connectomes-docs:media/scripts/synapse_density.py (--label, --depth-range; per cell and scope: Cable_um, Locations, contacts of each type on the counted cable and per µm; the largest linked piece, in volume space)"
-  - "connectomes-docs:media/scripts/morphometrics.py (Cable_um from the same skeleton and --depth-range; cell 180 gives 335.5 µm in both scripts, 2026-12-07)"
+  - "connectomes-docs:media/scripts/morphometrics.py (Cable_um from the same skeleton and --depth-range; cell 180 gives 283.5 µm in both scripts, 2026-12-12)"
   - "connectomes-docs:media/scripts/class_stats.py (compare: medians, Cliff's delta and permutation p with cells as samples; stratified_test: permutation within bands of extent)"
   - "connectomes-docs:media/scripts/compare_cell_class.py (class_cells: exact label match, so a doubtful label is not in the class)"
   - "connectomes-docs:source/how-to/match-cells-on-tracing-extent-before-comparing-rates-between-classes.md (explains the stratified permutation test; linked, not repeated)"
   - "connectomes-docs:source/how-to/measure-synapse-density-along-a-cell.md (what the density script does and its controls; linked, not repeated)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (every cell labelled CBb5 and CBb6: Locations, LocationLinks, child structures and their Locations, NetworkLinks; INL-IPL and IPL-GCL boundary markers; 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: synapse_density.py --label CBb5 and --label CBb6 with --depth-range 0.6 1.2, then the step 2 to 4 code"
 ---
 
 # Compute a synapse density per µm of cable, matched on tracing extent
@@ -48,7 +49,7 @@ This page computes the density per cell, compares the classes, then repeats the 
 
 4. Run both classes. Each takes one to two minutes:
 
-   % check: skip takes about 4 minutes for the two classes; run by hand on 2026-12-07
+   % check: skip takes about 4 minutes for the two classes; run by hand on 2026-12-12
    ```console
    python synapse_density.py --label CBb5 --depth-range 0.6 1.2 --out .
    python synapse_density.py --label CBb6 --depth-range 0.6 1.2 --out .
@@ -80,9 +81,9 @@ cells = cells[cells["Cable_um"] >= 20]  # too little terminal cable for a densit
 print(cells.sort_values("Ribbons /um")[["Class", "Cable_um", "Ribbon Synapse", "Ribbons /um"]].head(5))
 ```
 
-On 2026-12-07 two `CBb5` cells stood apart: cell 268 with 2 ribbons on 369 µm of terminal cable, and cell 353 with
-15 on 451 µm, against a class median of about 0.26 per µm. A terminal with hundreds of µm of cable and almost no
-ribbons was traced for its shape, and its synapses were not marked: it is a missing measurement, not a low density
+On 2026-12-12 two `CBb5` cells stood apart: cell 268 with 2 ribbons on 85 µm of terminal cable, and cell 353 with
+15 on 77 µm, against a class median of about 0.37 per µm. A terminal with cable and almost no ribbons may have been
+traced for its shape, with its synapses not marked: it is a missing measurement, not a low density
 ([Measure synapse density along a cell](measure-synapse-density-along-a-cell.md), "Check that the contacts were
 annotated"). Open such cells in Viking, and leave out those whose ribbons are visible but not annotated. Name them in
 your methods. The numbers below leave these two out:
@@ -109,18 +110,18 @@ print(compare(a, b, ["Ribbons /um", "Cable_um", "Locations"], (a_name, b_name))[
 print(cells.groupby("Class").apply(lambda g: g["Locations"].rank().corr(g["Ribbons /um"].rank())).round(2))  # Spearman
 ```
 
-On 2026-12-07 (23 `CBb5` and 17 `CBb6` cells):
+On 2026-12-12 (23 `CBb5` and 16 `CBb6` cells):
 
 | Measure | `CBb5` median | `CBb6` median | Cliff's delta (95 % CI) | p |
 | --- | --- | --- | --- | --- |
-| Ribbons per µm of terminal cable | 0.27 | 0.48 | -0.61 (-0.86 to -0.29) | 0.002 |
-| Terminal cable (µm) | 339 | 251 | 0.49 (0.17 to 0.77) | 0.01 |
-| Locations on the cell | 1424 | 1034 | 0.43 (0.09 to 0.73) | 0.04 |
+| Ribbons per µm of terminal cable | 0.37 | 0.61 | -0.73 (-0.97 to -0.41) | 0.0001 |
+| Terminal cable (µm) | 267 | 221 | 0.36 (0.02 to 0.68) | 0.20 |
+| Locations on the cell | 1424 | 1057 | 0.40 (0.05 to 0.72) | 0.04 |
 
-`CBb6` cells carry nearly twice as many ribbons per µm. But the classes also differ in extent: the `CBb5` cells have
-more terminal cable and more locations. And within `CBb5`, density rises with the number of locations (Spearman's
-rank correlation 0.63; 0.20 in `CBb6`): the less-traced `CBb5` cells have fewer ribbons marked per µm. Both are
-reasons to compare at equal extent.
+`CBb6` cells carry more than 1.6 times as many ribbons per µm. The `CBb5` cells also have more locations, and more
+terminal cable at the median, though the cable difference is not significant with these cells. And within `CBb5`,
+density rises with the number of locations (Spearman's rank correlation 0.61; -0.12 in `CBb6`): the less-traced
+`CBb5` cells have fewer ribbons marked per µm. That is a reason to compare at equal extent.
 
 ## 4. Compare within bands of extent
 
@@ -141,32 +142,32 @@ print(pd.crosstab(pd.qcut(cells["Cable_um"], 3), cells["Class"]))
 print(cells.groupby([pd.qcut(cells["Cable_um"], 3), "Class"])["Ribbons /um"].median().unstack().round(2))
 ```
 
-On 2026-12-07 (`CBb5` minus `CBb6`, mean of the per-cell densities):
+On 2026-12-12 (`CBb5` minus `CBb6`, mean of the per-cell densities):
 
 | Comparison | Difference (ribbons per µm) | p |
 | --- | --- | --- |
-| Unmatched | -0.17 | 0.0003 |
-| Matched on terminal cable (3 bands) | -0.20 | 0.001 |
-| Matched on locations (3 bands) | -0.21 | 0.0002 |
+| Unmatched | -0.22 | 0.0001 |
+| Matched on terminal cable (3 bands) | -0.24 | 0.0001 |
+| Matched on locations (3 bands) | -0.24 | 0.0001 |
 
 | Terminal cable band (µm) | `CBb5` cells | `CBb6` cells | `CBb5` median per µm | `CBb6` median per µm |
 | --- | --- | --- | --- | --- |
-| 35 to 251 | 5 | 9 | 0.26 | 0.44 |
-| 251 to 336 | 6 | 7 | 0.29 | 0.53 |
-| 336 to 735 | 12 | 1 | 0.27 | 0.51 |
+| 34 to 187 | 6 | 7 | 0.29 | 0.65 |
+| 187 to 279 | 7 | 6 | 0.37 | 0.54 |
+| 279 to 473 | 10 | 3 | 0.42 | 0.67 |
 
 ## 5. Read it
 
 1. **The difference holds at equal extent.** In every band `CBb6` cells have more ribbons per µm, and matching on
    either measure makes the difference a little larger, not smaller. The less-traced `CBb5` cells pulled their class
    down a little in the unmatched comparison; they did not create the difference.
-2. **Check the bands.** The longest-cable band holds 12 `CBb5` cells and one `CBb6` cell, so it carries little
+2. **Check the bands.** The longest-cable band holds 10 `CBb5` cells and 3 `CBb6` cells, so it carries little
    weight. A band with cells of one class only adds nothing (`stratified_test` skips it). With few cells use
-   `strata=2`; on these data it gave -0.18 (cable) and -0.20 (locations).
+   `strata=2`; on these data it gave -0.25 (cable) and -0.23 (locations).
 3. **Cells, not synapses, are the samples.** The test shuffles cells, so a long cell with many ribbons counts once.
-   The pooled density (all ribbons over all cable: 0.31 and 0.49 per µm) weighs long cells more; which to report is
+   The pooled density (all ribbons over all cable: 0.39 and 0.59 per µm) weighs long cells more; which to report is
    on [Report a pooled share or a median of cells](choose-a-pooled-share-or-a-median-of-cells.md).
-4. **Look at the trimmed scope too.** Without the cable within 2 µm of an unmarked tip, the medians were 0.22 and 0.39
+4. **Look at the trimmed scope too.** Without the cable within 2 µm of an unmarked tip, the medians were 0.30 and 0.50
    per µm: lower in both classes, same difference. `trimmed` rows are in the same tables
    ([Measure synapse density along a cell](measure-synapse-density-along-a-cell.md), "Compare `all` with
    `trimmed`").
@@ -174,12 +175,9 @@ On 2026-12-07 (`CBb5` minus `CBb6`, mean of the per-cell densities):
    missed some, and a ribbon synapse is one release site whatever its number of partners
    ([Count ribbon synapse partners](count-ribbon-synapse-partners-dyads-and-triads-per-class.md)).
 
-Cable, and the IPL depth that picks the range, come from volume positions, which are stale for RC1 at the moment
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`). Half of the locations are off by 0.6 µm or less, so cable
-changes little, but treat the numbers as approximate until the positions are refreshed, and re-run then
-([Re-run an analysis after the volume positions are refreshed](re-run-an-analysis-after-the-volume-positions-are-refreshed.md)).
-Locations don't depend on positions, which is one reason to match on them as well as on cable. The labels are RC1's
-([Which labels to trust](../explanation/which-labels-to-trust.md)); these were the data on 2026-12-07.
+Cable, and the IPL depth that picks the range, come from volume positions; locations don't, which is one reason to
+match on them as well as on cable. The labels are RC1's
+([Which labels to trust](../explanation/which-labels-to-trust.md)); these were the data on 2026-12-12.
 
 <!-- media wanted: one scatter per class of ribbons per µm against terminal cable, CBb5 and CBb6 in Okabe-Ito colours with different markers, band edges as vertical lines; from the two density tables. -->
 

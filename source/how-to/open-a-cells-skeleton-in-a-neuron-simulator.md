@@ -8,6 +8,7 @@ sources:
   - "NeuroM 4.0.6 and MorphIO 3.5.1 (load_morphology, check.morphology_checks, back_tracking_segments, features total_length, total_area, soma_surface_area); wheels for Windows, Linux and macOS"
   - "NEURON 9.0.2 (Import3d_SWC_read, Import3d_GUI.instantiate, lambda_f, IClamp); PyPI wheels for Linux and macOS only; run on Linux, Python 3.13, 2026-12-07"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); Structures(514), its Locations and LocationLinks; 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: cell_skeleton.py --cell 514 and this page's soma, NeuroM check and measure blocks"
 ---
 
 # Open a cell's skeleton in a neuron simulator
@@ -40,7 +41,7 @@ to decide which cells are worth modelling, [Choose cells for a compartmental mod
    ```
 
    It writes `rc1_cell514.swc` and `rc1_cell514_nodes.csv`, and prints the cable length and what it left out.
-4. Check that the root (row 1) is in the soma. On 2026-12-07 cell 514's root was a circle of radius 4.76 µm on
+4. Check that the root (row 1) is in the soma. On 2026-12-12 cell 514's root was a circle of radius 4.76 µm on
    section 39, a soma; processes are under about 1 µm. If your cell's root is small, or inside the IPL, follow
    "Check the roots" in [Export a class's skeletons](export-a-class-of-skeletons-to-navis-or-neuron.md)
    first: the steps below treat the root as the soma.
@@ -83,7 +84,7 @@ with open(f"rc1_cell{cell}_sim_um.swc", "w", newline="\n") as f:
 print(f"wrote rc1_cell{cell}_sim_um.swc: {len(sim)} rows in um, soma = row 1")
 ```
 
-On 2026-12-07 cell 514's soma had 93 rows, sections 1 to 104. The simulator now sees it as one sphere of the
+On 2026-12-12 cell 514's soma had 93 rows, sections 1 to 104. The simulator now sees it as one sphere of the
 widest circle's radius, 285 µm² of membrane; the circles' circumferences times the section thickness add up to
 161 µm². Neither is the soma's true area: the circles are drawn inside the membrane, and a soma is not a sphere.
 Report which one your model uses.
@@ -120,10 +121,10 @@ for name in ["has_nonzero_soma_radius", "has_all_nonzero_neurite_radii", "has_al
     print(f"{name:34} {'pass' if result.status else 'FAIL'} {len(result.info or [])}")
 ```
 
-On 2026-12-07 cell 514 passed every check but two, and neither is a fault:
+On 2026-12-12 cell 514 passed every check but two, and neither is a fault:
 
-- **`has_no_back_tracking`** fails at over a thousand segments. A process traced on every 70 nm section has
-  segments shorter than its own radius (65 % of cell 514's), so each segment lies inside its neighbour's cylinder,
+- **`has_no_back_tracking`** fails at 963 segments. A process traced on every 70 nm section has
+  segments shorter than the radius of their thinner end (66 % of cell 514's), so each segment lies inside its neighbour's cylinder,
   which is what NeuroM calls back-tracking. It was written for light-microscope tracings with sparse points.
 - **`has_no_narrow_start`** fails at one process whose first row is thinner than its second: a process that
   widens just after it leaves the soma.
@@ -143,7 +144,7 @@ print("tips:                     ", nm.get("number_of_leaves", morph))
 print("longest path (um):        ", round(max(nm.get("section_path_distances", morph)), 1))
 ```
 
-On 2026-12-07 cell 514 had 6 processes leaving the soma, 1266 µm of cable outside the soma, 3273 µm² of process
+On 2026-12-12 cell 514 had 6 processes leaving the soma, 1181 µm of cable outside the soma, 3088 µm² of process
 membrane, 286 branch points and 310 tips. NeuroM counts every fork, however short its spur; for branch counts that
 ignore spurs and for Sholl analysis use [Measure morphometrics across a class](measure-morphometrics-across-a-class.md).
 
@@ -153,7 +154,7 @@ ignore spurs and for Sholl analysis use [Measure morphometrics across a class](m
 with the installer from its website, or run this in WSL. Install it with `python -m pip install neuron`, start
 `python` in the folder and paste:
 
-% check: skip NEURON's pip package has no Windows build; run on Linux (Python 3.13, NEURON 9.0.2) on 2026-12-07
+% check: skip NEURON's pip package has no Windows build; run on Linux (Python 3.13, NEURON 9.0.2) on 2026-12-12
 ```python
 from neuron import h
 
@@ -183,10 +184,10 @@ tau = next(t[i] for i in range(len(t)) if v[i] <= -65 + 0.632 * dv) - clamp.dela
 print(f"input resistance at the soma: {dv / clamp.amp:.0f} MOhm; time constant {tau:.1f} ms")
 ```
 
-It injects −10 pA into the soma for 400 ms and reads the steady voltage change. On 2026-12-07 cell 514 gave 606
-sections, 3558 µm² of membrane (NeuroM's process and soma areas together) and an {term}`input resistance` of 565 MΩ; the
+It injects −10 pA into the soma for 400 ms and reads the steady voltage change. On 2026-12-12 cell 514 gave 606
+sections, 3373 µm² of membrane (NeuroM's process and soma areas together) and an {term}`input resistance` of 595 MΩ; the
 time constant is 20 ms, `Rm × Cm`, as it must be for a passive cell. Loading the micrometre file without merging the
-soma gave 4626 µm² and 434 MΩ: the double-counted soma alone moves the result by a quarter.
+soma gave 4403 µm² and 456 MΩ: the double-counted soma alone moves the result by a quarter.
 
 The membrane values are placeholders, not measurements: electron microscopy gives the shape and the synapses, not
 `Rm`, `Ra` or channel densities. Take them from physiology of the cell class, and say where they came from.
@@ -207,7 +208,6 @@ The membrane values are placeholders, not measurements: electron microscopy give
 - **Section and volume edges.** Depth comes in 70 nm steps. A process marked `OffEdge` in the nodes table continues
   outside the volume, and the model ends it there, sealed: its membrane beyond the edge is missing
   ([Estimate how much of a cell lies outside the volume](estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md)).
-- **RC1 volume positions are stale.** Positions from `VolumeX` and `VolumeY` are off on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`): check the sections you depend on before trusting distances across sections.
 - **Positions are registered, not corrected** ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)).
 - **Record the export.** Keep the date, the cell, the soma area you used and the membrane values with the model
   ([Make an analysis reproducible](make-an-analysis-reproducible.md)); the cell changes as annotators trace.

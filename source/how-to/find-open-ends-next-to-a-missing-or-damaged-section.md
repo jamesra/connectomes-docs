@@ -9,10 +9,10 @@ sources:
   - "connectomes-docs:source/how-to/recognise-damaged-and-missing-sections-while-tracing.md, list-a-volumes-untraced-sections.md, find-gaps-inside-a-structures-run-of-sections.md, find-unlinked-location-islands-inside-a-cell.md, choose-off-edge-or-untraceable.md, trace-across-a-branch-point-and-a-tangential-process.md (linked, not repeated)"
   - "connectomes-docs:source/tutorials/settle-one-cells-unmarked-ends.md (one cell's ends, including one before missing sections; linked)"
   - "connectomes-docs:source/explanation/how-stosmaps-pick-the-pairs-each-vikingxml-lists.md (FinalStosMap is a chain; Grid32.VikingXML lists its pairs; linked)"
-  - "RC1 chain VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/Grid32.VikingXML (stos controlSection, mappedSection: 223 onto 219, 222 onto 221, nothing onto 222; 2026-12-07)"
-  - "RC1 StosMap entry 223 -> 219, operator's note via Dispatcher, 2026-12-07 (a huge hole in 222; 221 introduces warp)"
+  - "RC1 chain VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/Grid32.VikingXML (stos controlSection, mappedSection: 223 onto 219; 2026-12-07)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (section numbers)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; Locations of top-level structures with fewer than two links on sections 219 to 223, and their structures' locations across; script run 2026-12-07, and with spans = None on the whole volume)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: the page's script with spans = [(219, 223)]"
 ---
 
 # Find open ends next to a missing or damaged section
@@ -42,8 +42,7 @@ Damage comes in degrees. A small tear or fold leaves the section in the chain; a
 bend its neighbours' registration, can make it a leaf. So a leaf is not always unreadable, and a section in the chain
 can still be damaged in places. The step in Viking decides what can be traced.
 
-An example from RC1: the chain registers section 223 onto 219. The operator's note on that entry says 222 has a huge
-hole and 221 introduces warp. Section 222 is registered onto 221, and nothing is registered onto 222: it is a leaf.
+An example from RC1: the chain registers section 223 onto 219, stepping over the sections between them.
 
 Traces across such a stretch may need more care: the tissue on the sections in between can be torn, folded, warped
 or missing, and a process can move further between the span's two end sections than between neighbours. What to look for:
@@ -249,12 +248,12 @@ One span takes under a minute on RC1; `spans = None` takes several minutes.
 Example on RC1, sections 219 to 223, checked 2026-12-07:
 
 ```text
-open ends: 2747; carry across: 1284, link to the location across: 81, crossed beside it: 1320, no link: 61, tagged Untraceable: 1
+open ends: 2747; carry across: 1279, link to the location across: 81, crossed beside it: 1325, no link: 61, tagged Untraceable: 1
   location 478077 (Cell 341), section 219: carry across; carry to 223
   location 323443 (Cell 573), section 219: carry across; carry to 223
-  location 1241506 (Cell 309), section 219: link to the location across; carry to 223; location 1241441 on 220 is 1.3 µm away
-  location 121029 (Cell 483), section 219: link to the location across; carry to 223; location 121035 on 221 is 0.1 µm away
-  location 508219 (Cell 142), section 219: crossed beside it; carry to 223; location 1269973 on 221 is 1.9 µm away
+  location 1241506 (Cell 309), section 219: link to the location across; carry to 223; location 1241441 on 220 is 1.4 µm away
+  location 121029 (Cell 483), section 219: link to the location across; carry to 223; location 121035 on 221 is 0.0 µm away
+  location 508219 (Cell 142), section 219: crossed beside it; carry to 223; location 703362 on 220 is 2.0 µm away
   location 1182908 (Cell 142), section 219: crossed beside it; carry to 223; location 142387 on 220 is 4.0 µm away
 work list: open-ends.csv
 ```
@@ -262,7 +261,7 @@ work list: open-ends.csv
 The type names (`Cell`) are RC1's; your volume prints its own. Many of these ends lie on sections inside the span
 that can be traced, and some are ordinary open ends that have nothing to do with the step: the list is where to look,
 and the step in Viking decides. The fourth end above, for example, is cell 483's location 121029 on section 219, with
-another of its locations 0.1 µm away on 221:
+another of its locations 0.0 µm away on 221:
 
 % check: odata Locations(121029)?$select=ID,ParentID
 ```json
@@ -317,9 +316,9 @@ as open ends or as `crossed beside it`. Redraw such a stretch with an outline ro
 
 ## Limits
 
-- **Volume positions.** "Nearest" is measured in volume positions (`VolumeX`, `VolumeY`), a cache that can be out of
-  date after a registration change ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
-  On stale positions the groups are less reliable; the step in Viking decides.
+- **Volume positions.** "Nearest" is measured in volume positions (`VolumeX`, `VolumeY`), a cache that is out of
+  date after a registration change until positions are refreshed ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
+  The groups follow those positions; the step in Viking decides.
 - **The chain shows only the steps.** A section damaged in part but still in the chain is not a span to the script,
   and an end stopped at such a tear is an ordinary open end
   ([Settle one cell's unmarked ends](../tutorials/settle-one-cells-unmarked-ends.md)). Give such sections as a span

@@ -187,8 +187,6 @@ Follow the report steps of the
 - **Matching on extent is a different control.**
   [Count rod bipolar to AII convergence and divergence, per AII cell, matched on extent](count-rod-bipolar-to-aii-convergence-and-divergence-per-aii-cell-matched-on-extent.md)
   compares cells within bands of tracing extent instead of leaving them out.
-- **Counts don't use volume positions**, so RC1's stale positions
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect this page.
 
 ## Troubleshooting
 

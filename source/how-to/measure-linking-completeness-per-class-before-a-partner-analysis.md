@@ -45,9 +45,6 @@ postsynaptic half, or between two gap junction halves, on two different cells. T
 structure. A ribbon drawn as two presynaptic halves counts twice here; [Count ribbon synapse partners](count-ribbon-synapse-partners-dyads-and-triads-per-class.md)
 merges those into release sites, so its `Linked %` is per site and differs a little from `RibbonLinked %`.
 
-Linking completeness reads no positions, so RC1's stale volume positions
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`) do not affect it.
-
 (linking-completeness-steps)=
 ## 1. Measure it
 

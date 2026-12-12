@@ -6,6 +6,7 @@ sources:
   - connectomes-docs:media/scripts/edge_effects.py (volume_edge, distance_inside, nm_per_px)
   - connectomes-docs:media/scripts/morphometrics.py (polygon_area)
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); every Location with OffEdge true; Structures and Locations of every cell labelled CBb3, CBb3n, CBb5 and CBb6; 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: class_tiling.py --a CBb3 --b CBb3n --figure; class_tiling.py --a CBb6; the CBb5 against CBb6 split test on this page"
   - "PubMed:26058 (Wässle and Riemann 1978), 10688875 (Rockhill, Euler and Masland 2000), 12722109 (Raven et al. 2003), 8730986 (Cook 1996), 32026463 (Keeley, Eglen and Reese 2020)"
 ---
 
@@ -93,32 +94,32 @@ random patterns and splits; `--min-soma-um` the smallest soma radius.
 
 RC1 `CBb3` and `CBb3n` somata with their Voronoi domains (top; shaded domains lie wholly inside the volume), and
 the two labels' mean regularity index against random splits of the same somata (bottom), from
-`class_tiling.py --a CBb3 --b CBb3n --figure` (RC1 OData, 2026-12-07).
+`class_tiling.py --a CBb3 --b CBb3n --figure` (RC1 OData, 2026-12-12).
 ```
 
-Text version: the maps are about 250 micrometres across. CBb3 has 20 somata, with 9 whole domains shaded light blue; CBb3n has 37, closer together, with 21 whole domains shaded light orange. The histogram is of the mean nearest-neighbour regularity index of 1000 random splits of the 57 somata into groups of 20 and 37, from about 1.9 to 5.2 with its peak near 2.7; the orange line is at 5.35.
+Text version: the maps are about 250 micrometres across. CBb3 has 20 somata, with 9 whole domains shaded light blue; CBb3n has 37, closer together, with 21 whole domains shaded light orange. The histogram is of the mean nearest-neighbour regularity index of 1000 random splits of the 57 somata into groups of 20 and 37, from about 1.9 to 5.2 with its peak near 2.7; the orange line is at 5.40.
 
-What RC1 gave (2026-12-07):
+What RC1 gave (2026-12-12):
 
 | | `CBb3` | `CBb3n` |
 |---|---|---|
 | Somata (cells left out with no soma) | 20 (9) | 37 (10) |
-| Nearest-neighbour index (reference somata) | 5.80 (14) | 4.90 (29) |
-| Random patterns as regular or more | 0.6 % | 0.2 % |
-| Voronoi index (whole domains) | 5.01 (9) | 4.33 (21) |
-| Random patterns as regular or more | 2.8 % | 0.1 % |
+| Nearest-neighbour index (reference somata) | 5.81 (14) | 4.98 (29) |
+| Random patterns as regular or more | 0.6 % | 0.0 % |
+| Voronoi index (whole domains) | 5.04 (9) | 4.36 (21) |
+| Random patterns as regular or more | 1.5 % | 0.0 % |
 
 | Split test | Value |
 |---|---|
-| Both labels pooled: nearest-neighbour index | 2.87 |
-| Mean of the two labels' indices | 5.35 |
+| Both labels pooled: nearest-neighbour index | 2.88 |
+| Mean of the two labels' indices | 5.40 |
 | Random splits of the same 57 somata: median, 95th percentile | 2.68, 3.51 |
-| Random splits reaching 5.35 | none of 1000 (p = 0.001, the smallest possible) |
+| Random splits reaching 5.40 | none of 1000 (p = 0.001, the smallest possible) |
 
 - **Each label is a mosaic.** Both labels' somata are far more regular than random somata of their size, by both
   indices.
-- **Two mosaics, not one.** Pooled, the 57 somata are much less regular (2.87) than either label alone. Random halves of them score
-  about 2.7; the two labels score 5.35. A random division of one type cannot produce two mosaics this regular, so
+- **Two mosaics, not one.** Pooled, the 57 somata are much less regular (2.88) than either label alone. Random halves of them score
+  about 2.7; the two labels score 5.40. A random division of one type cannot produce two mosaics this regular, so
   the spacing supports `CBb3` and `CBb3n` being two types. It agrees with the partners
   ([Check whether splitting a cell class is supported](check-whether-splitting-a-cell-class-is-supported.md)), and
   is a different kind of evidence.
@@ -151,10 +152,10 @@ observed, null = split_test(a, b, edge)
 print(len(a), "and", len(b), "somata; mean index", round(observed, 2), "; random splits reaching it:", (null >= observed).mean())
 ```
 
-On 2026-12-07 this gave 20 `CBb5` and 12 `CBb6` somata, a mean index of 3.59, and 7 % of random splits reaching
+On 2026-12-12 this gave 20 `CBb5` and 12 `CBb6` somata, a mean index of 3.37, and 12 % of random splits reaching
 it: not significant, although `CBb5` and `CBb6` differ in their partners
 ([Compare two cell classes' partner distributions](compare-two-cell-classes-partner-distributions.md)). `CBb6` has
-6 reference somata and 3 whole Voronoi domains, too few for its index to mean much. In RC1 the test can show that
+5 reference somata and 3 whole Voronoi domains, too few for its index to mean much. In RC1 the test can show that
 two labels are two mosaics, as for `CBb3` and `CBb3n`; for sparse classes it often cannot show that they are not.
 
 (tiles-evidence)=
@@ -184,8 +185,7 @@ two labels are two mosaics, as for `CBb3` and `CBb3n`; for sparse classes it oft
   RC1, where the volume cuts some of them. The position of the widest circle is still close; see
   [Check how truncation at the top and bottom of the volume biases per-cell measures](check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md).
 - **En face only.** Positions are `VolumeX` and `VolumeY`, following the current registration
-  ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)). On RC1 the stored volume
-  positions are stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+  ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)).
 - **One exclusion distance for the random patterns:** the label's median soma diameter.
 - **Two labels, not every split.** The test says whether the annotators' division gives two mosaics; it cannot
   find a better division.

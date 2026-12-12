@@ -5,6 +5,7 @@ sources:
   - connectomes-docs:media/scripts/reciprocal_ribbons.py (reciprocal_partners, per_cell, NEAR_UM, MIN_LINKED_SITES)
   - "connectomes-docs:media/scripts/connectivity_matrix.py (matrix_links: Counted; cell-to-itself links left out)"
   - connectomes-docs:media/scripts/colorblind_check.py
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: reciprocal_linking_scatter.py --out . --figure (figure and table redrawn)"
   - connectomes-docs:source/how-to/compare-on-and-off-bipolar-classes-on-the-reciprocal-share.md
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; Structures and StructureLinks of the whole volume; Locations of the ribbon halves and linked conventional inputs of every cell labelled CBa… or CBb…; 2026-12-07)"
 ---
@@ -19,9 +20,6 @@ plot shows at a glance whether a cell's value is set by its circuit or by its mi
 What counts as reciprocal, and why linking biases it, is on
 [Compare ON and OFF bipolar classes on the reciprocal share](compare-on-and-off-bipolar-classes-on-the-reciprocal-share.md);
 this page draws the cells that comparison uses, and is not a test.
-
-RC1's stored volume positions are stale ({ref}`RC1 volume positions <rc1-volume-positions-stale>`). The 1 µm rule
-compares shapes a few sections apart, so it barely moves; the reciprocal page explains why.
 
 (reciprocal-linking-scatter-steps)=
 ## Steps
@@ -48,12 +46,12 @@ compares shapes a few sections apart, so it barely moves; the reciprocal page ex
    ```
 
    It writes `rc1_on_off_reciprocal_linking.csv` (one row per cell with a linked release site) and
-   `rc1_reciprocal_linking.png`, and prints one line per group. On 2026-12-07:
+   `rc1_reciprocal_linking.png`, and prints one line per group. On 2026-12-12:
 
    ```text
               Cells  Cells (10+ linked sites)  rho with InputsLinked %  rho with RibbonHalvesLinked %
    OFF (CBa)    198                        15                     0.76                           0.27
-   ON (CBb)     174                        96                     0.38                           0.12
+   ON (CBb)     174                        96                     0.38                           0.11
    ```
 
    `rho` is the rank (Spearman) correlation of `Reciprocal %` with each linking share, over the cells with 10 or
@@ -71,7 +69,7 @@ compares shapes a few sections apart, so it barely moves; the reciprocal page ex
 :width: 100%
 
 Reciprocal share against inputs linked (left) and ribbon halves linked (right), one point per RC1 cone bipolar
-cell, from `reciprocal_linking_scatter.py --figure` (RC1 OData, 2026-12-07).
+cell, from `reciprocal_linking_scatter.py --figure` (RC1 OData, 2026-12-12).
 ```
 
 Text version: Two scatter plots side by side with a shared vertical axis, the reciprocal share of each RC1 cone bipolar cell's linked release sites from 0 to 100 per cent. The left plot's horizontal axis is the share of the cell's inputs that are linked, the right plot's the share of its ribbon halves that are linked, both 0 to 100 per cent. OFF cells (CBa labels) are orange squares and ON cells (CBb labels) blue circles; cells with 10 or more linked sites are filled and outlined in black, cells with fewer are small and hollow. The hollow points lie mostly on the rows at 0, 33, 50 and 100 per cent. The 15 filled orange squares sit between 7 and 42 per cent of inputs linked and rise from about 0 to 60 per cent reciprocal as more inputs are linked. The filled blue circles form two groups on the left plot, one between 0 and 35 per cent of inputs linked with reciprocal shares from 0 to 50 per cent, and one between 55 and 100 per cent with shares mostly from 10 to 40 per cent.

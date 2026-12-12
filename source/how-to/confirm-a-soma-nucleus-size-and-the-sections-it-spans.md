@@ -8,7 +8,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Delete on the right double-click menu removes the location and its links; neighbours are not relinked; Off Edge on the same menu)"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (Radius: circle radius, or sqrt(area / pi) of an outline)"
   - "connectomes-docs:source/how-to/recognise-a-somas-nucleus-and-organelles.md, measure-soma-size-per-class.md, estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md, choose-off-edge-or-untraceable.md, find-cells-merged-from-two-cells.md, tell-a-displaced-amacrine-cell-from-a-ganglion-cell-in-the-gcl.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures with TypeID 1 and their Tags: Soma tag values 1.0 on most, 0 on a few, some of whose notes say the cell leaves the west edge; Structures(177) Tags Soma 1.0 only; Structures(17527) notes say no soma, off the west edge; checked 2026-12-07)"
 ---
 
@@ -79,8 +78,7 @@ All four must hold. One that fails is a reason to step through the sections agai
 
 Soma heights and volumes across sections use volume positions; check they are current first
 ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
-On RC1 they are stale at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`). Widths on one
-section are sound.
+Widths on one section are sound.
 
 ## 4. Record the soma
 

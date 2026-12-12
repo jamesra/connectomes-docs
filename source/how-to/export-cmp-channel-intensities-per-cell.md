@@ -12,6 +12,8 @@ sources:
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Locations X, Y, VolumeX, VolumeY, Z, Radius of labelled cells on the CMP sections; Scale(); 2026-12-06)"
   - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision: CMP sections every 30 sections and capstones; display processing; isodata and K-means classes)"
   - "Papers:27447117.pdf (Lauritzen et al. 2016, J Comp Neurol: every RC1 neuron with a soma classified by its molecular signature)"
+  - "RC1 slice-to-volume transforms:https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/SliceToVolume1/ (370-1_ctrl-TEM_Quantized_map-TEM_Quantized.stos and 371-1_ctrl-TEM_Quantized_map-TEM_Quantized.stos are grid transforms; section 0 has no .stos entry in the VikingXML; 2026-12-12)"
+  - "Rehearsal 2026-12-12, RC1 OData and public tiles: cmp_intensity.py on the CBb3, CBb3n, CBb5 and CBb6 cells; section 0 sampled at 648 section-1 soma positions, mean GABA and glycine intensity peaks at zero offset (GABA 29.5, 5 µm away 21.5; glycine 57.0, 43.7); 371 sampled at 34 section-370 positions carried through both .stos, peak within 1.4 µm of zero, uncarried positions peak 7 µm away"
 ---
 
 # Export molecular (CMP) channel intensities per cell
@@ -30,7 +32,9 @@ several of these sections, so most cells with a soma in the volume can be sample
 
 For every cell, on every CMP section its soma crosses, the script:
 
-1. takes the cell's largest location on that section (its soma profile), if its radius is at least 2 µm;
+1. takes the cell's largest location on that section (its soma profile), if its radius is at least 2 µm; on the
+   volume's first and last section, a cell with no such location is sampled at its largest location on the
+   neighbouring section ({ref}`end sections <cmp-end-sections>`);
 2. reads the channel's tiles under a disc of 0.6 times that radius around the location's centre: the core of the
    soma, away from its membrane and from the blur of the optical image (one pixel is about 70 nm);
 3. averages those pixels (`Mean`, 0 to 255) and ranks the mean against every tissue pixel of the same section and
@@ -66,16 +70,19 @@ below.
    and writes `rc1_cmp_samples.csv` (one row per cell, section and channel) and `rc1_cmp_cells.csv` (one row per
    cell, the median percentile of each channel over its sections).
 
-On 2026-12-06 the AII cells ranked about 75 on glycine (section 30) and about 30 on GABA (sections 58 and 61); the
+On 2026-12-12 the AII cells ranked 74 and 78 on glycine on section 30 and about 30 on GABA (sections 58 and 61); the
 GABAergic amacrine cells (`yAC`) about 90 on GABA; the rod bipolar cells below 40 on both. That is the textbook
 signature of each class: AII cells are glycinergic, `yAC` cells GABAergic, bipolar cells carry glutamate
-([Webvision](https://www.webvision.pitt.edu/)).
+([Webvision](https://www.webvision.pitt.edu/)). The two AII cells rank 24 and 25 on glycine on section 0, so their
+median over sections is about 50: compare cells on the same sections, or use `rc1_cmp_samples.csv` to read one
+section.
 
-For a whole class, give its label instead (repeat `--label` for several) and add `--figure`:
+For a whole class, give its label instead (repeat `--label` for several) and add `--figure`. The figure below leaves
+the end sections out with `--no-end-caps`; without it the glutamate and glutamine channels (section 0) are drawn too:
 
 % check: skip runs for about 15 minutes over about 1,200 cells; the figure below shows its output
 ```console
-python cmp_intensity.py --label "GAC Aii" --label RodBC --label yAC --label "yAC Ai" --label GAC --label CBa --label GC --out . --figure
+python cmp_intensity.py --label "GAC Aii" --label RodBC --label yAC --label "yAC Ai" --label GAC --label CBa --label GC --out . --figure --no-end-caps
 ```
 
 ```{figure} ../_static/figures/cmp-intensity/rc1_cmp_cells.png
@@ -84,7 +91,7 @@ python cmp_intensity.py --label "GAC Aii" --label RodBC --label yAC --label "yAC
 
 The soma percentile of each sampled cell, per channel and label, from
 `cmp_intensity.py --label "GAC Aii" --label RodBC --label yAC --label "yAC Ai" --label GAC --label CBa --label GC
---figure` (RC1 tiles and OData, 2026-12-06). Channels sampled on only one class (glutamate, glutamine, aspartate:
+--figure --no-end-caps` (RC1 tiles and OData, 2026-12-06). Channels sampled on only one class (glutamate, glutamine, aspartate:
 ganglion cells on section 371) are in the table, not drawn.
 ```
 
@@ -107,6 +114,7 @@ cell labelled `Cba`; the script leaves that cell out. Add `--label Cba` to take 
 | `Cell` | Cell ID, as in Viking ([Find a cell](find-a-cell.md)) |
 | `Location` | The soma location sampled; open it in Viking to see the circle that was used |
 | `Section` | The CMP section |
+| `PositionSection` | The section the sampled location is on: `Section` itself, or for an end section the neighbouring section whose location was carried over ({ref}`end sections <cmp-end-sections>`) |
 | `Channel` | The molecule: `GABA`, `Glycine`, `Glutamate`, `Glutamine`, `Taurine`, `Aspartate`, or `AGB` (an activity marker: it enters neurons through open channels) |
 | `Radius_um` | Radius of the soma location |
 | `Pixels` | Pixels averaged (about 70 nm each) |
@@ -128,8 +136,8 @@ samples = cmp_samples([476, 115])
 print(samples[["Cell", "Section", "Channel", "Percentile"]])
 ```
 
-`cmp_samples(cells, min_radius_um=2.0, core=0.6)` returns the samples table. `--min-radius` and `--core` set the
-same two numbers on the command line.
+`cmp_samples(cells, min_radius_um=2.0, core=0.6, use_end_caps=True)` returns the samples table. `--min-radius`,
+`--core` and `--no-end-caps` set the same three on the command line.
 
 ## How the sampling finds the soma
 
@@ -149,12 +157,40 @@ away). Checked on 2026-12-06 by correlating the soma positions of GABAergic and 
 glycine and AGB images of sections 184, 30 and 90: the match peaked at zero offset in mosaic coordinates and was
 absent in volume coordinates.
 
+(cmp-end-sections)=
+## End sections
+
+RC1's first and last sections (0 and 371) are CMP sections with all the capstone channels, including glutamate and
+glutamine. Section 0 has no electron micrograph and almost no soma locations of its own; section 371 has few. They
+are registered to the volume like the other sections, so the section next to each (1 and 370) shows the same tissue
+70 nm away. A cell with no soma location of its own on an end section is therefore sampled there at its largest soma
+location on the neighbouring section, as long as that is at least `--min-radius`. Volumes with CMP sections at their
+start and stop follow the same convention; `--no-end-caps` turns it off. The percentile is still the rank within the
+end section and channel.
+
+| End section | Neighbour | Position used |
+|---|---|---|
+| 0 | 1 | The neighbour's `X` and `Y` as they are: the volume file has no `.stos` for section 0, and its mosaic is the neighbour's |
+| 371 | 370 | The neighbour's `X` and `Y` carried through the volume into section 371's own mosaic: forward through `370-1_ctrl-TEM_Quantized_map-TEM_Quantized.stos`, then back through the inverse of `371-1_ctrl-TEM_Quantized_map-TEM_Quantized.stos` |
+
+The radius is the neighbour location's, unchanged. Section 371 needs the carry: left as they are, section 370's
+positions fall a median 7 µm from the same tissue.
+
+Checked on 2026-12-12 without Viking, by shifting every neighbour soma position by a small offset and averaging the
+channel image under it (the disc of 0.6 times the radius). On section 0, with 648 section-1 somata of at least 2 µm:
+the mean peaked at zero offset in GABA (29.5 at zero, 21.5 on a ring 5 µm away) and in glycine (57.0, 43.7). On
+section 371, with the 34 section-370 somata carried as above: the peak lay within 1.4 µm of zero in GABA, glycine and
+AGB, while the uncarried positions peaked about 7 µm away.
+
 ## What you cannot get from the public data
 
-- **Glutamate, glutamine and aspartate in the inner nuclear layer.** These channels exist only on the capstone
-  sections. Section 0 (all six channels) is an optical section with no electron micrograph and almost no annotations; Viking shows it over section 1 by warping it through section 0's own transform, which the script does
-  not reproduce. Section 371 is in the ganglion cell layer. So bipolar and amacrine cell somata have GABA, glycine,
-  AGB and taurine only.
+- **Glutamate, glutamine and aspartate only where a soma reaches an end section.** These channels exist only on the
+  end sections: section 0 has glutamate and glutamine (and GABA, glycine, taurine, AGB), section 371 also aspartate.
+  A cell gets them if its soma has a location of at least `--min-radius` on section 1 (for section 0) or on
+  section 370 (for section 371). Bipolar and amacrine cells whose somata reach section 1 have glutamate and
+  glutamine from section 0; section 371 is in the ganglion cell layer, where they have no soma, so they have no
+  aspartate. A cell whose soma does not reach section 1 has GABA, glycine, AGB and taurine only, from the middle CMP sections. Each end channel is one image, so
+  a cell has one value per end channel, not a median over several sections.
 - **Processes.** The CMP sections in the middle of the volume (152 to 277) cross the inner plexiform layer: mostly
   processes, few somata. Their
   profiles are a few pixels wide at 70 nm per pixel, so a mean over them mixes in the neighbours. The script skips
@@ -164,12 +200,14 @@ absent in volume coordinates.
   Anderson et al. 2011; Lauritzen et al. 2016) are not public; the paper says the raw optical data are available
   on request.
 - **Cells whose soma is outside the volume or not drawn.** A cell needs a location of at least `--min-radius` on a
-  CMP section. A cell whose soma lies above the first section or below the last has none.
+  CMP section, or on section 1 or 370 for an end section. A cell whose soma lies above the first section or below
+  the last has none.
 
 ## Limits
 
 - **Registration.** In the check above the channel images matched the annotations to within about 300 nm, far
-  below a soma's radius. The 0.6 core keeps the disc inside the soma.
+  below a soma's radius. The 0.6 core keeps the disc inside the soma. On the end sections the position comes from a
+  neighbour 70 nm away, and the check above bounds its offset to about 1.4 µm or less.
 - **Outlines are treated as circles.** A soma drawn as an outline is sampled with a disc of the radius of a circle
   of the same area, around its centre. For a strongly non-round soma, check the `Location` in Viking.
 - **Type evidence, not a type.** A channel ranks a cell; it does not label it. Combine it with shape and partners,

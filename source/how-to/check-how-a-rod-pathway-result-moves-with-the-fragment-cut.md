@@ -156,8 +156,6 @@ but it still does not depend on the fragment cut.
 - **A cut does not merge fragments.** It only leaves them out. To join them to their cells, see
   [Find fragments to merge across a volume](find-fragments-to-merge-across-a-volume.md).
 - **Only linked synapses count**; every count is a lower bound.
-- **Span doesn't use volume positions**, so RC1's stale positions
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect this page.
 
 Record the date, the cut, the flat range and the terminal cut
 ([Make an analysis reproducible](make-an-analysis-reproducible.md)).

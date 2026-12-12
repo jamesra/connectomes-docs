@@ -9,6 +9,7 @@ sources:
   - "connectomes-docs:media/scripts/compare_cell_class.py (class_cells: exact label match, so a doubtful label is not in the class)"
   - "connectomes-docs:source/how-to/compute-a-synapse-density-per-um-of-cable-matched-on-tracing-extent.md (the same method for synapses; linked, not repeated)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (every cell labelled CBb5, CBb6 and GAC Aii: Locations, LocationLinks, child structures and their Locations; all Structures and StructureLinks; INL-IPL and IPL-GCL boundary markers; 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: gap_junction_density.py --label CBb5 and --label CBb6 with --depth-range 0.6 1.2 --partner \"GAC Aii\", --label \"GAC Aii\" --partner \"GAC Aii\", then the step 2 to 5 code"
 ---
 
 # Compute gap-junction coupling density per µm of cable, matched on extent
@@ -58,7 +59,7 @@ read it first. What changes for gap junctions:
 
 4. Run both bipolar classes, about three minutes each:
 
-   % check: skip takes about six minutes for the two classes; run by hand on 2026-12-07
+   % check: skip takes about six minutes for the two classes; run by hand on 2026-12-12
    ```console
    python gap_junction_density.py --label CBb5 --depth-range 0.6 1.2 --partner "GAC Aii" --out .
    python gap_junction_density.py --label CBb6 --depth-range 0.6 1.2 --partner "GAC Aii" --out .
@@ -86,9 +87,9 @@ cells = cells[cells["Cable_um"] >= 20]  # too little terminal cable for a densit
 print(cells.sort_values("GapJunctions /um")[["Class", "Cable_um", "GapJunctions", "SelfGJ", "To GAC Aii"]].head(5))
 ```
 
-On 2026-12-07 the lowest were cell 353 (`CBb5`, no gap junction on 451 µm of terminal cable), cell 268 (`CBb5`, 3 on
-369 µm) and cell 276 (`CBb6`, 2 on 251 µm), against about 6 per 100 µm in both classes. Cells 268 and 353 are the
-two whose ribbons were not annotated either
+On 2026-12-12 the lowest were cell 353 (`CBb5`, no gap junction on 77 µm of terminal cable), cell 276 (`CBb6`, 2 on
+99 µm), cell 80755 (`CBb5`, 1 on 34 µm) and cell 268 (`CBb5`, 3 on 85 µm), against about 7 per 100 µm in both
+classes. Cells 268 and 353 are the two whose ribbons were not annotated either
 ([Compute a synapse density](compute-a-synapse-density-per-um-of-cable-matched-on-tracing-extent.md), step 2):
 traced for their shape, contacts not marked. Open such cells in Viking, leave out those whose contacts are visible
 but not annotated, and name them in your methods. The numbers below leave out 268 and 353 and keep 276:
@@ -116,20 +117,20 @@ for measure in ("GapJunctions /um", "To GAC Aii /um"):  # Spearman's rank correl
     print(measure, cells.groupby("Class").apply(lambda g: g["Locations"].rank().corr(g[measure].rank())).round(2).to_dict())
 ```
 
-On 2026-12-07 (23 `CBb5` and 17 `CBb6` cells):
+On 2026-12-12 (23 `CBb5` and 16 `CBb6` cells):
 
 | Measure | `CBb5` median | `CBb6` median | Cliff's delta (95 % CI) | p |
 | --- | --- | --- | --- | --- |
-| Gap junctions per µm of terminal cable | 0.058 | 0.057 | 0.01 (-0.37 to 0.38) | 0.87 |
-| Gap junctions with AII cells per µm | 0.020 | 0.036 | -0.62 (-0.90 to -0.29) | 0.001 |
-| Linked % | 87 | 100 | -0.14 (-0.48 to 0.21) | 0.33 |
-| Terminal cable (µm) | 339 | 251 | 0.49 (0.17 to 0.77) | 0.01 |
-| Locations on the cell | 1424 | 1034 | 0.43 (0.09 to 0.74) | 0.04 |
+| Gap junctions per µm of terminal cable | 0.072 | 0.070 | 0.07 (-0.30 to 0.43) | 0.87 |
+| Gap junctions with AII cells per µm | 0.023 | 0.048 | -0.71 (-0.95 to -0.42) | 0.0001 |
+| Linked % | 87 | 100 | -0.14 (-0.48 to 0.20) | 0.33 |
+| Terminal cable (µm) | 267 | 221 | 0.36 (0.01 to 0.67) | 0.20 |
+| Locations on the cell | 1424 | 1057 | 0.40 (0.08 to 0.72) | 0.04 |
 
-Both classes make about one gap junction per 17 µm of terminal cable, but `CBb6` cells make nearly twice as many
-with AII cells per µm. The classes differ in extent too (the `CBb5` cells have more cable and more locations), and
-within each class the AII density rises with the number of locations (Spearman 0.59 in `CBb5`, 0.37 in `CBb6`).
-Both are reasons to compare at equal extent.
+Both classes make about one gap junction per 14 µm of terminal cable, but `CBb6` cells make about twice as many
+with AII cells per µm. The `CBb5` cells also have more locations (and more cable at the median, though that
+difference is not significant), and within each class the AII density rises with the number of locations
+(Spearman 0.61 in `CBb5`, 0.31 in `CBb6`). That is a reason to compare at equal extent.
 
 ## 4. Compare within bands of extent
 
@@ -148,26 +149,26 @@ for measure in ("GapJunctions /um", "To GAC Aii /um"):
 print(pd.crosstab(pd.qcut(cells["Locations"], 3), cells["Class"]))
 ```
 
-On 2026-12-07 (`CBb5` minus `CBb6`, mean of the per-cell densities, per 100 µm):
+On 2026-12-12 (`CBb5` minus `CBb6`, mean of the per-cell densities, per 100 µm):
 
 | Comparison | All gap junctions | p | With AII cells | p |
 | --- | --- | --- | --- | --- |
-| Unmatched | 0.2 | 0.79 | -2.3 | 0.0002 |
-| Matched on terminal cable (3 bands) | 0.6 | 0.51 | -1.9 | 0.006 |
-| Matched on locations (3 bands) | -0.3 | 0.72 | -3.0 | 0.0001 |
+| Unmatched | 0.7 | 0.51 | -2.8 | 0.0001 |
+| Matched on terminal cable (3 bands) | 0.8 | 0.44 | -2.9 | 0.0003 |
+| Matched on locations (3 bands) | 0.6 | 0.59 | -3.3 | 0.0001 |
 
 | Locations band | `CBb5` cells | `CBb6` cells | `CBb5` with AII, median per 100 µm | `CBb6` with AII, median per 100 µm |
 | --- | --- | --- | --- | --- |
-| 128 to 1034 | 5 | 9 | 0.7 | 3.6 |
-| 1034 to 1450 | 8 | 5 | 1.7 | 2.9 |
-| 1450 to 2295 | 10 | 3 | 2.7 | 6.3 |
+| 128 to 1065 | 5 | 8 | 0.8 | 4.1 |
+| 1065 to 1473 | 8 | 5 | 2.2 | 3.2 |
+| 1473 to 2295 | 10 | 3 | 3.0 | 7.1 |
 
 ## 5. AII cells: density follows extent
 
 Run the AII class without a depth range (its gap junctions lie on its arboreal dendrites, but the whole cell is the
 unit here); it takes about four minutes:
 
-% check: skip takes about four minutes for 74 cells; run by hand on 2026-12-07
+% check: skip takes about four minutes for 74 cells; run by hand on 2026-12-12
 ```console
 python gap_junction_density.py --label "GAC Aii" --partner "GAC Aii" --out .
 ```
@@ -182,14 +183,14 @@ print(aii["Locations"].rank().corr(aii["GapJunctions /um"].rank()).round(2))  # 
 print(aii.groupby(pd.qcut(aii["Locations"], 3))[["GapJunctions /um", "To GAC Aii /um", "Linked %"]].median())
 ```
 
-On 2026-12-07, 41 of the 74 AII cells had 100 µm of cable or more. Their density rose steeply with extent
-(Spearman 0.76):
+On 2026-12-12, 39 of the 74 AII cells had 100 µm of cable or more. Their density rose steeply with extent
+(Spearman 0.77):
 
 | Locations band | Cells | Gap junctions per 100 µm | With other AII cells per 100 µm | Linked % |
 | --- | --- | --- | --- | --- |
-| 111 to 833 | 14 | 3.7 | 0.0 | 86 |
-| 833 to 1896 | 13 | 5.6 | 0.5 | 93 |
-| 1896 to 4837 | 14 | 9.4 | 5.4 | 98 |
+| 213 to 956 | 13 | 4.7 | 0.0 | 88 |
+| 956 to 1927 | 13 | 6.4 | 0.7 | 96 |
+| 1927 to 4837 | 13 | 10.7 | 5.7 | 98 |
 
 A less-traced AII cell is mostly cable whose gap junctions nobody marked yet, and its AII neighbours are often
 untraced, so the AII-to-AII density is 0 in the lowest band. For AII cells a density is a property of the tracing
@@ -207,23 +208,21 @@ say so. Whether a class's cells were traced evenly is on
 2. **Check the bands.** The top locations band holds 10 `CBb5` cells and 3 `CBb6` cells, so it carries little
    weight. A band with cells of one class only adds nothing. With few cells use `strata=2`.
 3. **Read linking beside the AII density.** `To GAC Aii /um` counts only linked gap junctions. Among cells with 75 %
-   or more of their gap junctions linked (17 and 13 cells), the AII medians were 2.0 and 5.1 per 100 µm: the
+   or more of their gap junctions linked (17 and 13 cells), the AII medians were 2.4 and 5.7 per 100 µm: the
    difference grows, so unlinked gap junctions hid some of it rather than making it.
-4. **Look at the trimmed scope too.** Without the cable within 2 µm of an unmarked tip the AII medians were 0.6
-   and 2.3 per 100 µm: lower, same direction.
+4. **Look at the trimmed scope too.** Without the cable within 2 µm of an unmarked tip the AII medians were 0.0
+   and 1.8 per 100 µm: lower, same direction.
 5. **Cells, not gap junctions, are the samples.** The pooled density (all gap junctions with AII cells over all
-   cable: 2.0 and 4.5 per 100 µm) weighs long cells more
+   cable: 2.6 and 5.4 per 100 µm) weighs long cells more
    ([Report a pooled share or a median of cells](choose-a-pooled-share-or-a-median-of-cells.md)).
 6. **What it doesn't say.** A gap junction in Viking is one annotated contact, not a size or a conductance; a
    density is a lower bound wherever annotators missed some. Self gap junctions are left out, not lost: `CBb5`
    cells had 54 and `CBb6` cells 8 on the counted cable. To check them, see
    [Use self gap junctions per class as a tracing-quality check](use-self-gap-junctions-per-class-as-a-tracing-quality-check.md).
 
-Cable, and the IPL depth that picks the range, come from volume positions, which are stale for RC1 at the moment
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`): treat the numbers as approximate and re-run after the
-refresh ([Re-run an analysis after the volume positions are refreshed](re-run-an-analysis-after-the-volume-positions-are-refreshed.md)).
-Locations don't depend on positions, which is one reason to match on them as well as on cable. The labels are RC1's
-([Which labels to trust](../explanation/which-labels-to-trust.md)); these were the data on 2026-12-07.
+Cable, and the IPL depth that picks the range, come from volume positions; locations don't, which is one reason to
+match on them as well as on cable. The labels are RC1's
+([Which labels to trust](../explanation/which-labels-to-trust.md)); these were the data on 2026-12-12.
 
 <!-- media wanted: per-cell scatter of gap junctions with AII cells per µm against locations, CBb5 and CBb6 in Okabe-Ito colours with different markers, tercile edges as vertical lines; and the AII cells' density against locations. From the three gj_density tables. -->
 

@@ -6,7 +6,6 @@ sources:
   - "Viking-Net4.8:Servers/AnnotationService/AnnotationService/Service/Types/LocationExtensions.cs (Sync: Username kept when only the volume shape changes, so a position refresh keeps Last Editor)"
   - "connectomes-docs:source/how-to/check-your-cells-after-a-section-was-rebuilt-or-remapped.md (a remap saves moved locations under the operator's name)"
   - "connectomes-docs:source/how-to/trace-a-cell-wrapped-by-glia.md, tell-glial-from-neuronal-profiles-by-their-contents.md, mark-contacts-that-carry-no-signal.md (glia, outlines with holes, contact types; linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureTypes 3 Vessel and 254 Vessel Adjacency, parent Vessel, both with empty notes; no structures of type 3 or 254; no Cell label or note naming vessels, endothelium or pericytes; checked 2026-12-07)"
   - "Peters A, Palay SL, Webster HdeF (1991) The Fine Structure of the Nervous System, 3rd ed., Oxford University Press (capillary endothelium, basal lamina, pericytes, perivascular glial endfeet)"
 ---
@@ -120,12 +119,11 @@ Only if your volume traces them (step 1):
 
 ## 7. Measure a vessel
 
-- **Diameter:** measure on one section, at a place where the vessel is cut straight across. One section's own
-  (mosaic) positions are correct even when volume positions are not.
+- **Diameter:** measure on one section, at a place where the vessel is cut straight across. Use the section's own
+  (mosaic) positions for it.
 - **Length, and distance from a vessel to a cell on other sections:** these use volume positions
   ([Measure distance along the cable](measure-distance-along-the-cable.md)). Check they are current first
   ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
-  On RC1 they are stale at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 ## 8. Fix a trace that ran into the vessel wall
 

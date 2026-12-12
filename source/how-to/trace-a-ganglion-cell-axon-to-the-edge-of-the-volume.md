@@ -8,7 +8,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (GoToLocation: F12 and Ctrl+G clear the last edited location; ReturnToLastEditedLocation: Backspace keeps it)"
   - "connectomes-docs:source/how-to/choose-off-edge-or-untraceable.md, mark-the-ends-of-a-cell.md, tell-an-axon-from-a-dendrite-on-a-section.md, trace-a-myelinated-axon-and-its-nodes.md, check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md (linked, not repeated)"
   - "connectomes-docs:source/reference/morphology-export-fields.md and annotation-records.md (OffEdge field)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (last section 371; checked 2026-12-07)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Locations(785703): soma of ganglion cell 5107 on section 371, OffEdge false; no Location with OffEdge true above section 360; checked 2026-12-07)"
   - "Peters A, Palay SL, Webster HdeF (1991) The Fine Structure of the Nervous System, 3rd ed., Oxford University Press (axon initial segment: dense undercoat, fascicles of microtubules, no ribosomes beyond it)"
@@ -136,7 +135,6 @@ After a jump (**F12**, **Ctrl+G**), [Where Enter and F3 continue from](../refere
 
 Axon length and direction use volume positions; check they are current before you measure
 ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
-On RC1 they are stale at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 ## Troubleshooting
 

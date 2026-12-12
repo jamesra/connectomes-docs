@@ -7,6 +7,7 @@ sources:
   - connectomes-docs:media/scripts/morphometrics.py (convex_hull, polygon_area)
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (OffEdge)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (every Location with OffEdge true; Scale(); Locations, child Structures, NetworkLinks and StructureSpatialCaches of every cell labelled GAC Aii and of their partners; 2026-12-06)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: edge_effects.py --label \"GAC Aii\" --figure, and with --partner RodBC"
   - "Papers:21311605.pdf (Anderson et al. 2011, Molecular Vision: RC1 is a column about 250 µm across)"
 ---
 
@@ -27,7 +28,7 @@ class](find-the-partner-classes-of-a-cell-class.md)), check whether they change 
 The **edge** is the convex hull of every location annotators marked **Off Edge**
 ([Choose Off Edge or Untraceable](choose-off-edge-or-untraceable.md)), in volume coordinates (`VolumeX`, `VolumeY`).
 Marks where a process leaves through the first or last section lie inside the hull and do not move it. On
-2026-12-06 the hull was 249 µm across (as a circle of the same area), in line with the paper's figure. On RC1 the stored volume positions are stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); check the sections this depends on before trusting distances across sections.
+2026-12-12 the hull was 246 µm across (as a circle of the same area), in line with the paper's figure.
 
 For every cell of the class, one row:
 
@@ -98,24 +99,24 @@ Compare the bands column by column. The pattern tells you the cause:
 :width: 90%
 
 Partners (top) and contacts (bottom) of each whole AII amacrine cell against its soma's distance from the volume's
-lateral edge, from `edge_effects.py --label "GAC Aii" --figure` (RC1 OData, 2026-12-06).
+lateral edge, from `edge_effects.py --label "GAC Aii" --figure` (RC1 OData, 2026-12-12).
 ```
 
 Text version: Two scatter plots, one above the other, sharing a horizontal axis of soma distance from the volume's lateral edge, from 0 to about 110 micrometres, with light vertical lines every 20 micrometres. One point per whole AII amacrine cell; filled orange squares have 70 percent or more of their contacts linked, hollow grey circles less. Top, partners per cell on a log axis: cells within 40 micrometres of the edge mostly have 1 to 30 partners, cells further in mostly 15 to 60, and four well-linked cells between 50 and 90 micrometres have about 250 to 350. Bottom, contacts per cell on a log axis, with the same shape: under 100 for most cells near the edge, 50 to 700 further in.
 
-What the RC1 example showed (2026-12-06), for the 40 whole AII cells:
+What the RC1 example showed (2026-12-12), for the 40 whole AII cells:
 
-- **Partners fall near the edge.** The median was 8 to 11 partners within 40 µm of the edge, and 31 to 64 further
+- **Partners fall near the edge.** The median was 11 to 11.5 partners within 40 µm of the edge, and 27 to 63 further
   in.
-- **So do contacts, by as much.** The median AII cell within 40 µm of the edge had 33 to 42 contacts annotated;
-  further in, 155 to 410. `Partners per linked contact` stayed between 0.35 and 0.48 in every band, and the share of
+- **So do contacts, by as much.** The median AII cell within 40 µm of the edge had 40 to 41.5 contacts annotated;
+  further in, 122 to 332. `Partners per linked contact` stayed between 0.38 and 0.54 in every band, and the share of
   partners that were fragments did not rise near the edge.
-- **Read it as tracing, mostly.** An edge can cut off part of an arbor, and 57 % of the cells in the first band
-  reach within 5 µm of it, but losing part of an arbor cannot explain a tenfold drop in contacts. The cells that
+- **Read it as tracing, mostly.** An edge can cut off part of an arbor, and 3 of the 10 cells in the first band
+  reach within 5 µm of it, but losing part of an arbor cannot explain an eightfold drop in contacts. The cells that
   were annotated most completely lie in the middle of the volume. The partner counts of AII cells near the edge are
   low because those cells were annotated less, so a class median mixes the two groups.
-- **Rod bipolar partners** (`--partner RodBC`) show the same pattern: a median of 1 to 3 within 40 µm, 5 to 8.5
-  further in, at the same rate per linked contact.
+- **Rod bipolar partners** (`--partner RodBC`) show the same pattern: a median of 1 to 2.5 within 40 µm, 5 to 7
+  further in, at a similar rate per linked contact (0.03 to 0.07).
 
 For AII cells, then, compare cells at similar distances, or use rates per contact, and report the band of every
 cell you keep. The same pattern may not hold for another class: run the check for the class you report.

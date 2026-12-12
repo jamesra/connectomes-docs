@@ -166,8 +166,6 @@ Report the rule, the cut and how many cells it kept. If a conclusion holds only 
 - **Only linked synapses count**, as on the convergence page. Every divergence is a lower bound.
 - **Labels are annotators' labels** ([Which labels to trust](../explanation/which-labels-to-trust.md)). Cells
   labelled `RodBC?` are left out.
-- **Counts don't depend on volume positions**, so the stale RC1 positions
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) do not change this page.
 
 Record the date, the rule and the cut ([Make an analysis reproducible](make-an-analysis-reproducible.md)).
 

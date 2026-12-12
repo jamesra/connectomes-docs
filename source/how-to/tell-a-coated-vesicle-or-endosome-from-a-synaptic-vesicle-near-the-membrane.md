@@ -7,7 +7,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Delete on the right double-click menu removes the location and its links; neighbours are not relinked)"
   - "Viking:AnnotationVizLibODataClient/ODataNeuronFactory.cs (network edges come only from structure links)"
   - "connectomes-docs:source/explanation/recognise-organelles.md (caveola, coated pit gallery), recognise-structures.md, source/how-to/mark-organelles-and-markers.md, judge-a-small-structure-zoom-contrast-and-adjacent-sections.md, tell-a-dense-core-vesicle-or-multivesicular-body-from-a-vesicle-cluster-at-a-release-site.md, tell-a-cistern-contact-from-a-conventional-synapse-across-sections.md, tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md, use-unknown-structure-the-questionable-tag-or-a-note.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureTypes 220 Endocytosis, 247 Caveola, 262 Coated Pits with Notes, 263 GJ Endo with parent type Gap Junction and Notes 'use for scar and bud stages'; Structure 17469 Endocytosis on cell 6153, Locations(313498) on section 236; checked 2026-12-07)"
   - "PubMed:4348786 (Heuser and Reese 1973, J Cell Biol 57:315-344: coated vesicles retrieve vesicle membrane at regions away from release sites; retrieved membrane appears as irregular cisternae inside the terminal, which later give new synaptic vesicles)"
   - "PubMed:14761649 (Holt et al. 2004, Curr Biol 14:173-183: at the retinal bipolar cell ribbon terminal most retrieved membrane is taken up into cisternae that pinch off from the surface)"
@@ -98,8 +97,7 @@ and step from 234 to 238.
 {"ID": 313498, "ParentID": 17469, "Z": 236}
 ```
 
-Compare positions in Viking, not from exported volume positions, unless they are current; on RC1 they are stale at
-the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+Compare positions within a section in mosaic space (X, Y) in Viking; compare positions across sections with volume positions.
 
 ## 3. Fix one marked wrong
 

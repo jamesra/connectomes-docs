@@ -160,9 +160,8 @@ without a `fetch` argument goes to the live service.
   link the earlier query did not see. The analysis ignores links whose ends it cannot place.
 - **The rows are the annotators' work on that date.** A later deposit gives other numbers as tracing goes on; compare
   two with `odata_snapshot.py compare` ([Make an analysis reproducible](make-an-analysis-reproducible.md), step 5).
-- **The deposit holds what the analysis read.** No shapes or volume positions are in this one, so RC1's stale
-  positions ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't touch it. An analysis that reads
-  positions records them the same way and states when they were last refreshed.
+- **The deposit holds what the analysis read.** No shapes or volume positions are in this one. An analysis that
+  reads positions records them the same way and states when they were last refreshed.
 
 ## Troubleshooting
 

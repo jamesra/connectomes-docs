@@ -147,8 +147,7 @@ several sections, and writes the same list to `questionable.csv` for you to work
    ```
 
 It reads only tagged locations and the cells around them, so it takes under a minute on RC1. It uses
-{term}`mosaic space` positions on each location's own section and no volume positions, so RC1's stale positions don't
-affect it ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+{term}`mosaic space` positions on each location's own section and no volume positions.
 
 Example on RC1, checked 2026-12-07 (shortened):
 

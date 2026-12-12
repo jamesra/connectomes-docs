@@ -8,6 +8,7 @@ sources:
   - "connectomes-docs:media/scripts/ipl_depth.py (load_ipl, IPL.depth: 0 at the INL-IPL Boundary surface, 1 at the IPL-GCL Boundary surface)"
   - "connectomes-docs:media/scripts/compare_cell_class.py (class_cells, doubtful)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); INL-IPL and IPL-GCL Boundary markers; every cell labelled GAC Aii, its child Structures, NetworkLinks(IDs=[...],Hops=0), partner Structures and Locations; 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: aii_input_coupling_depths.py --out . --figure, then the step 3 snippet"
 ---
 
 # Compare where AII cells get bipolar input with where they couple
@@ -76,20 +77,20 @@ how many links that leaves out. It writes:
 
 Median IPL depth of each RC1 AII cell's linked ribbon inputs (triangles) and gap junctions (circles, squares) per
 group; one point per AII cell, bar: median over cells. From `aii_input_coupling_depths.py --figure` (RC1 OData,
-2026-12-07).
+2026-12-12).
 ```
 
 Text version: A strip plot. IPL depth runs down the page from 0 (INL border, dashed line) at the top to 1 (GCL border, dashed line) at the bottom; a dotted line at 0.5 is marked OFF / ON. Five columns, one point per AII cell and a black bar at each column's median. Green triangles for ribbon input: OFF cone bipolar input, median about 0.32, points 0.17 to 0.47; ON cone bipolar input, few points, median about 0.83, points 0.5 to 0.94; rod bipolar input, median about 0.85, most points 0.8 to 0.93 with a few between 0.4 and 0.7. Blue circles: ON cone bipolar gap junctions, median about 0.69, points 0.58 to 0.82 with one at 0.43 and one at 0.9. Orange squares: gap junctions with other AII cells, median about 0.88, points 0.7 to 0.98 with one at 0.29.
 
-On 2026-12-07 the script printed:
+On 2026-12-12 the script printed:
 
 | Group | AII cells | Contacts | Median depth | 10th to 90th percentile |
 |---|---|---|---|---|
-| OFF cone bipolar input | 30 | 148 | 0.32 | 0.19 to 0.39 |
-| ON cone bipolar input | 16 | 34 | 0.83 | 0.66 to 0.94 |
-| rod bipolar input | 39 | 955 | 0.85 | 0.66 to 0.90 |
-| ON cone bipolar gap junction | 45 | 1016 | 0.69 | 0.61 to 0.76 |
-| AII gap junction | 39 | 842 | 0.88 | 0.78 to 0.93 |
+| OFF cone bipolar input | 30 | 148 | 0.32 | 0.19 to 0.40 |
+| ON cone bipolar input | 16 | 34 | 0.83 | 0.67 to 0.94 |
+| rod bipolar input | 39 | 956 | 0.85 | 0.66 to 0.90 |
+| ON cone bipolar gap junction | 45 | 1016 | 0.69 | 0.60 to 0.76 |
+| AII gap junction | 39 | 842 | 0.88 | 0.77 to 0.93 |
 
 The depths are of AII cells: each cell gives one median per group. A gap junction between two AII cells is counted
 on both cells.
@@ -100,7 +101,7 @@ And, within each AII cell that has both groups (difference: second minus first):
 |---|---|---|---|---|---|---|
 | ON cone bipolar gap junction | rod bipolar input | 34 | 28 | 0.14 | 0.08 to 0.19 | 0.0002 |
 | OFF cone bipolar input | ON cone bipolar gap junction | 26 | 26 | 0.36 | 0.31 to 0.41 | 3e-08 |
-| rod bipolar input | AII gap junction | 33 | 25 | 0.02 | 0.00 to 0.05 | 0.005 |
+| rod bipolar input | AII gap junction | 33 | 26 | 0.02 | 0.00 to 0.05 | 0.001 |
 
 1. **OFF cone bipolar input and ON cone bipolar coupling are in different halves.** In all 26 cells with both, the
    OFF cone bipolar ribbons sit about a third of the IPL above the ON cone bipolar gap junctions: on the
@@ -113,7 +114,7 @@ And, within each AII cell that has both groups (difference: second minus first):
    rod signal enters the AII cell near the ganglion cell border and leaves to ON cone bipolar cells higher up.
 3. **Rod bipolar input and AII-to-AII coupling share a depth.** The median difference is 0.02 of the IPL, smaller
    than the spread of either group on one cell. The sign test is below 0.05, but read it as "the same stratum":
-   a difference this small is within the error of the boundary surfaces and the stale positions (step 4).
+   a difference this small is within the error of the boundary surfaces.
 4. **ON cone bipolar ribbon input onto AII cells is rare.** 34 linked contacts on 16 cells, most from `CBb6`. Open
    some in Viking ([Find a cell](find-a-cell.md)) before you report them: a rare contact type is where a wrong
    type or a wrong link shows up first.
@@ -133,7 +134,7 @@ both["difference"] = both["rod bipolar input"] - both["ON cone bipolar gap junct
 print(both.sort_values("difference").head(6).round(2))
 ```
 
-On 2026-12-07 one cell, 7279, had its rod bipolar input at a median depth of 0.39, in the OFF half, 0.28 above its
+On 2026-12-12 one cell, 7279, had its rod bipolar input at a median depth of 0.39, in the OFF half, 0.28 above its
 gap junctions; the next five were within 0.05. In Viking, check that cell's inputs from `RodBC` cells: are they
 ribbon synapses on the AII cell, is the partner a rod bipolar cell, and are the Z positions right? The
 `rc1_aii_input_coupling_contacts.csv` file lists every contact with its `PartnerCell` and position.
@@ -151,9 +152,9 @@ python aii_input_coupling_depths.py --pair "rod bipolar input" "ON cone bipolar 
 - **Only linked contacts have a partner label.** An AII postsynapse whose bipolar half was never linked is in no
   group. If annotators linked inputs in one stratum more than in another, the groups show that too; measure
   [linking completeness](measure-linking-completeness-per-class-before-a-partner-analysis.md) first.
-- **Contacts outside the IPL are left out of the medians.** On 2026-12-07, 26 rod bipolar inputs and 28 AII gap
+- **Contacts outside the IPL are left out of the medians.** On 2026-12-12, 25 rod bipolar inputs and 28 AII gap
   junctions had a depth just past the GCL border (above 1). They are in the contacts file with their `IPLDepth`;
-  a shift of the boundary surface or a stale position puts them there.
+  a shift of the boundary surface or of a position puts them there.
 - **The labels define the groups.** `RodBC`, `CBa…` and `CBb…` are RC1's labels; cells labelled `CB` (ON or OFF
   unknown) or with a `?` are left out ([Which labels to trust](../explanation/which-labels-to-trust.md)). If a
   bipolar class was named partly from where its terminals end, its depth partly restates the label
@@ -162,10 +163,6 @@ python aii_input_coupling_depths.py --pair "rod bipolar input" "ON cone bipolar 
   contacts file.
 - **A contact is a count, not a strength.** The depth says where the contacts are, not how much current flows
   there; ribbon size and gap-junction area are not in this measure.
-- **Depth comes from volume positions**, which are stale for RC1 at the moment
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`). A shift in one region moves both groups of a cell
-  alike, so the within-cell differences are less affected than the medians; re-run after the refresh
-  ([Re-run an analysis after the volume positions are refreshed](re-run-an-analysis-after-the-volume-positions-are-refreshed.md)).
 - **RC1 only:** the IPL borders are marked with {term}`boundary marker`s only in RC1.
 
 ## Troubleshooting

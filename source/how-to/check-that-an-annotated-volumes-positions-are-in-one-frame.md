@@ -7,6 +7,7 @@ sources:
   - "Viking:SqlGeometryAnnotationExtensions/VolumeCache.cs (VolumeShape, VolumeX, VolumeY written through the default transform at every save)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/VolumePositionUpdateLauncher.cs (refresh through DefaultVolumeTransform)"
   - "RC1 OData Locations: X, Y are 0 for lines (TypeCode 5); a closed curve's first MosaicShape vertex maps exactly onto its first VolumeShape vertex; a closed curve's X, Y is 5 to 55 px from the mapped centre even on current sections (checked 2026-12-06)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: volume_frame_check.py --volume RC1 --sections 1-3"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (SliceToVolume1 and SliceToVolumeLinear1, grid .stos, readable without an account)"
 ---
 
@@ -65,8 +66,7 @@ Totals: SliceToVolume1 3412, SliceToVolumeLinear1 0, none 0, no transform 0
 Locations not in SliceToVolume1: 0
 ```
 
-These are RC1's first three sections, whose stored positions are current. Later sections of RC1 are not
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`): run step 3 to see them under `none`.
+These are RC1's first three sections, whose stored positions are all in the expected frame.
 
 | Column | Means |
 |---|---|

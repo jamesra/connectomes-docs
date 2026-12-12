@@ -27,8 +27,7 @@ In this order; the rest of the page is a catalogue to come back to.
 
 ### How the volume was made
 
-- [Example volumes](../reference/example-volumes.md): the volumes the documentation uses. RC1's stored
-  {term}`volume space` positions are currently stale ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+- [Example volumes](../reference/example-volumes.md): the volumes the documentation uses.
 - [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md): each step from raw {term}`tiles <tile>` to
   an aligned {term}`volume`.
 - [Alignment theory](../explanation/alignment-theory.md): how a leftover alignment error looks when you trace.

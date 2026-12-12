@@ -148,8 +148,7 @@ were traced. To test with extent held equal, compare cells only within bands of 
    classes as biology, audit a few cells of the higher one
    ([Use self gap junctions per class as a tracing-quality check](use-self-gap-junctions-per-class-as-a-tracing-quality-check.md)).
 5. **The labels are RC1's** ([Which labels to trust](../explanation/which-labels-to-trust.md)). These were the data
-   on 2026-12-07; someone may have changed them since. The tests read no positions, so RC1's stale volume positions
-   ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect them.
+   on 2026-12-07; someone may have changed them since.
 
 ## Troubleshooting
 

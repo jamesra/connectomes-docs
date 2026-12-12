@@ -150,8 +150,7 @@ wider interval, because there are fewer cells. Name the cut in your methods.
 - **Cells with few locations are left out** (`--min-locations`, 300 by default): on a barely traced cell both
   counts are 0, and many tied zeros say nothing about a trade-off. Re-run with another cut; if the answer changes
   sign, don't report it.
-- **Locations don't depend on volume positions**, so this test is not affected by the stale RC1 positions
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+- **Locations don't depend on volume positions**, so this test does not read them.
 
 ## Troubleshooting
 

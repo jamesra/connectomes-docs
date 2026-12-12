@@ -7,6 +7,7 @@ sources:
   - "connectomes-docs:media/scripts/compare_cell_class.py (class_cells: exact label match; get_all; CONTACTS)"
   - "connectomes-docs:source/how-to/measure-process-calibre-by-ipl-depth-across-a-class.md (circles and outlines kept apart; the soma rule, 2 µm and 1.5 soma radii)"
   - "Viking:AnnotationInterfaces/LocationType.cs (TypeCode: 0 point, 1 circle, 3 polyline, 4 polygon, 6 curve polygon)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: steps 3 to 5 of this page for GAC Aii and for RodBC"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; boundary markers; every cell labelled GAC Aii and RodBC: Locations, LocationLinks, child Structures of the contact types and their Locations; 2026-12-07)"
   - "PubMed:1460111 (Strettoi, Raviola and Dacheux 1992, J Comp Neurol 325:152-168: AII lobular appendages in sublamina a make the chemical output onto cone bipolar axon endings; gap junctions with cone bipolar arborizations in S3-S4 and with other AII cells in S5; rod bipolar input in S5)"
   - "PubMed:2351763 (Strettoi, Dacheux and Raviola 1990, J Comp Neurol 295:449-466: rod bipolar output mainly onto AII and indoleamine-accumulating amacrine cells; dominant input from reciprocal amacrine synapses)"
@@ -183,33 +184,34 @@ How often contacts sit on an outline is reported apart.
 
 ## Read the result
 
-What RC1 showed for `GAC Aii` (2026-12-07): 74 cells, 6,133 contacts within 1 µm of the skeleton.
+What RC1 showed for `GAC Aii` (2026-12-12): 74 cells, 6,131 contacts within 1 µm of the skeleton.
 
 | Contact | Cells | Contacts | Median diameter | `RankInIPL` | `RankInBand` | Cells above / below 0.5 | p |
 |---|---|---|---|---|---|---|---|
-| `Conventional` (output) | 38 | 866 | 1.28 µm | 0.78 | 0.59 | 28 / 10 | 0.005 |
-| `Gap Junction` | 37 | 1,725 | 0.62 µm | 0.40 | 0.43 | 9 / 28 | 0.003 |
-| `Postsynapse` (input) | 38 | 2,783 | 0.68 µm | 0.45 | 0.48 | 16 / 22 | 0.42 |
+| `Conventional` (output) | 37 | 860 | 1.24 µm | 0.74 | 0.61 | 28 / 9 | 0.003 |
+| `Gap Junction` | 37 | 1,721 | 0.62 µm | 0.41 | 0.45 | 8 / 29 | 0.001 |
+| `Postsynapse` (input) | 38 | 2,777 | 0.68 µm | 0.46 | 0.49 | 17 / 21 | 0.63 |
 
 - **The depth control removes most of the output effect.** Over the whole IPL, an AII's conventional synapses sit on cable
-  thicker than 78 % of the cell's cable: they are in the OFF layers, where the lobular appendages are. Within the
-  same tenth of the IPL the rank falls to 0.59. The output still sits on the thicker stretches there, on 28 of 38
+  thicker than 74 % of the cell's cable: they are in the OFF layers, where the lobular appendages are. Within the
+  same tenth of the IPL the rank falls to 0.61. The output still sits on the thicker stretches there, on 28 of 37
   cells, so the lobules carry it, but most of the raw difference was depth.
-- **Gap junctions sit on thinner stretches** than the cable around them, on 28 of 37 cells. That fits the thin
+- **Gap junctions sit on thinner stretches** than the cable around them, on 29 of 37 cells. That fits the thin
   arboreal dendrites of the ON layers carrying the coupling.
-- **Input shows no preference** at its depth (0.48; 16 above, 22 below).
-- **Forks do not explain it.** With every fork left out the ranks are 0.58 (p 0.020), 0.44 (p 0.008) and 0.50
-  (p 0.87). Three contact types were tested, so multiply p by 3 to keep 0.05 across them; the two effects stay
-  below it.
-- **Outlines.** 4.8 % of the IPL cable is drawn as outlines; 5.2 % of conventional synapses, 4.2 % of gap junctions
+- **Input shows no preference** at its depth (0.49; 17 above, 21 below).
+- **Forks do not explain the output effect.** With every fork left out the ranks are 0.60 (p 0.001), 0.45 (p 0.099)
+  and 0.50 (p 0.87). Three contact types were tested, so multiply p by 3 to keep 0.05 across them; the output effect
+  stays below it. The gap junction effect does not: with forks left out it is 24 of 37 cells below 0.5, short of
+  significance, so forks carry part of it.
+- **Outlines.** 4.8 % of the IPL cable is drawn as outlines; 5.2 % of conventional synapses, 4.3 % of gap junctions
   and 7.4 % of postsynapses sit on an outline. Those contacts are left out of the ranks, not ranked against circles.
 - **A contact type that should not be there** points to a labelling slip. One `Ribbon Synapse` (structure 36084) is a
   child of AII cell 7860; AII cells make no ribbon synapses (Strettoi et al. 1992). Fix it with
   [Fix a synapse half on the wrong cell or of the wrong type](fix-a-synapse-half-on-the-wrong-cell-or-type.md).
 
-To run another class, change the label in step 3 and the file name in step 4. `RodBC` (2026-12-07, 121 cells):
-ribbon synapses (output) rank 0.69 over the IPL and 0.62 within the band (56 of 65 cells above 0.5), and
-postsynapses (input) 0.61 and 0.60 (55 of 77). Both lie on the axon's thicker stretches at their depth, which fits reciprocal amacrine input sitting beside the
+To run another class, change the label in step 3 and the file name in step 4. `RodBC` (2026-12-12, 121 cells):
+ribbon synapses (output) rank 0.69 over the IPL and 0.61 within the band (53 of 65 cells above 0.5), and
+postsynapses (input) 0.62 and 0.57 (56 of 77). Both lie on the axon's thicker stretches at their depth, which fits reciprocal amacrine input sitting beside the
 ribbon output (Strettoi et al. 1990).
 
 ## Use it
@@ -234,8 +236,7 @@ ribbon output (Strettoi et al. 1990).
 - **Run [Check that a cell's synapses and gap junctions lie on its traced cable](check-that-a-cells-synapses-and-gap-junctions-lie-on-its-cable.md)
   first.** Contacts off the cell or on unlinked pieces are left out here without a list.
 - **Depth uses registered positions**, not corrected ones
-  ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)); RC1's stored volume positions
-  are currently stale ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+  ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)).
 - **Tissue processing** shrinks tissue; compare calibres within RC1.
 
 ## Troubleshooting

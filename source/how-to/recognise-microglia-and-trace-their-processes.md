@@ -7,7 +7,6 @@ sources:
   - "connectomes-docs:source/how-to/check-your-cells-after-a-section-was-rebuilt-or-remapped.md (a remap saves moved locations under the operator's name)"
   - "connectomes-docs:source/how-to/tell-glial-from-neuronal-profiles-by-their-contents.md, trace-a-cell-wrapped-by-glia.md, mark-contacts-that-carry-no-signal.md (glial cues, outlines with holes, contact types; linked, not repeated)"
   - "connectomes-docs:source/how-to/measure-soma-volume-and-how-much-circles-inflate-it.md (microglial somata and circles; linked)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures of type Cell labelled uG and uG?; 5016 and 18999 traced mostly with outlines; Locations(331544) of 18999 on section 306; child structure types of each; checked 2026-12-07)"
   - "Papers:24016532.pdf (Marc et al. 2013, Prog Retin Eye Res: microglia in RC1, cell 5016)"
   - "Peters A, Palay SL, Webster HdeF (1991) The Fine Structure of the Nervous System, 3rd ed., Oxford University Press (microglia: small dense nucleus with clumped chromatin, long ER cisternae, lysosomes and inclusions, thin branched processes)"
@@ -163,7 +162,6 @@ the location you placed last in this session and keeps it.
 Distances along a microglial process, or from it to a synapse on another section, use volume positions; check they
 are current first
 ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
-On RC1 they are stale at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 ## Troubleshooting
 

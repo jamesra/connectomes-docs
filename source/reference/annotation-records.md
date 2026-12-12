@@ -63,7 +63,7 @@ Examples are RC1 records: cell 180 (a CBb6 bipolar cell) and its ribbon synapse 
 | `MosaicShape` | The shape in {term}`mosaic space` of section `Z`, as [well-known text (WKT)](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry). This is the stored annotation. |
 | `VolumeShape` | The same shape in {term}`volume space`, computed from `MosaicShape` (a cache; see [Mosaic space and volume space](../explanation/annotation-data-model.md#mosaic-space-and-volume-space)). |
 | `X`, `Y` | Centre of `MosaicShape`. **0 for lines** (types 3, 5, 7): use the shape itself. |
-| `VolumeX`, `VolumeY` | Centre of `VolumeShape`; for lines, the centre of its bounding box. A cache of the mosaic position mapped to the volume; on RC1 currently {ref}`stale <rc1-volume-positions-stale>`. |
+| `VolumeX`, `VolumeY` | Centre of `VolumeShape`; for lines, the centre of its bounding box. A cache of the mosaic position mapped to the volume. |
 | `Radius` | In mosaic pixels. A circle's radius; for a polygon, the radius of a circle of the same area; for a line, half its length; 0 for a point. |
 | `Width` | Line width in mosaic pixels for types 3, 5 and 7; empty for the others. |
 | `Terminal` | An annotator marked this as the end of the process. |

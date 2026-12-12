@@ -40,8 +40,7 @@ Two scripts on this site call something a release site, and they merge ribbons d
 | `RibbonSites` | `ribbons_per_terminal.py` ([Compare ribbon counts per terminal](compare-ribbon-counts-per-terminal-between-two-classes.md)) | their lines lie within 0.3 µm of each other on a shared section (by position) |
 | `RibbonSites`, `Site` | `ribbon_partners.py`, and this page's `dyad_composition.py` | they are on the same cell and linked to the same postsynaptic half (by link) |
 
-This page uses the second, so its sites do not read positions, and RC1's stale volume positions
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`) do not affect them. A ribbon drawn as two halves, each
+This page uses the second, so its sites do not read positions. A ribbon drawn as two halves, each
 linked to a different partner, stays two sites with one partner each (see Limits).
 
 Each partner cell's label is put in a broad group by its prefix, in `GROUPS` at the top of the script. For RC1:

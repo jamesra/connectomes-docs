@@ -186,8 +186,6 @@ Here every match agrees: no significant difference once extent is held equal, ag
   The cells file has `Linked %` to check that the classes are linked alike.
 - **The whole-cell cut is 100 sections.** [Check how a rod pathway result moves with the fragment cut](check-how-a-rod-pathway-result-moves-with-the-fragment-cut.md)
   shows how to check that the result does not depend on it (`--min-sections`).
-- **Counts don't use volume positions**, so RC1's stale positions
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect this page.
 
 Record the date, the number of bands, the weight, the seed and the number of shuffles
 ([Make an analysis reproducible](make-an-analysis-reproducible.md)).

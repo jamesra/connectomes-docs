@@ -13,10 +13,26 @@ section and channel (``Percentile``). The images were contrast-stretched and sha
 section (Anderson et al. 2011), so the raw 0-255 ``Mean`` is not comparable across sections or channels; the
 percentile is a rank within one section and channel, not a concentration.
 
+End caps. The first and the last section of RC1 (0 and 371) are CMP sections that carry few or no soma locations
+of their own. They are registered to the volume like every other section, so the neighbouring electron microscope
+section (1 for section 0, 370 for section 371) shows the same tissue 70 nm away. By default, a cell that has no soma
+profile on an end section is sampled there at the position of its largest soma profile on that neighbour, carried into
+the end section's own mosaic space: neighbour mosaic -> volume (the neighbour's slice-to-volume ``.stos``) -> end
+section mosaic (the inverse of the end section's ``.stos``). Section 0 has no ``.stos`` in RC1's volume file; its
+mosaic is used as it is, which the soma positions confirm (the mean channel intensity under all section-1 somata peaks
+at zero offset). Section 371 is registered by a grid transform (``371-1_ctrl...stos``, as section 370 is): its mosaic
+is rotated by about 180 degrees and shifted against the reference section, and a section-370 position taken as it
+is lands a median 7 µm from the same tissue on section 371 (the mean intensity under uncarried positions peaks about
+7 µm from zero offset), so it goes through both transforms. The radius is the neighbour location's, as it
+is. The percentile is still the rank within the end section and channel. ``--no-end-caps`` samples each section only
+at the cell's own locations on it. In ``rc1_cmp_samples.csv`` the column ``PositionSection`` is the section whose
+location was used. A volume with CMP sections at its start and stop follows the same convention.
+
 Usage::
 
     python cmp_intensity.py --cells 476 5107 6115 --out .
     python cmp_intensity.py --label "GAC Aii" --label RodBC --out . --figure
+    python cmp_intensity.py --label CBb3 --label CBb3n --out . --no-end-caps
 
 writes ``rc1_cmp_samples.csv`` (one row per cell, section and channel) and ``rc1_cmp_cells.csv`` (one row per cell,
 the median percentile of each channel over its sections) and, with ``--figure``, ``rc1_cmp_cells.png``. Needs
@@ -40,6 +56,8 @@ from PIL import Image
 from compare_cell_class import TIMEOUT_SECONDS, chunks, class_cells, get_all
 
 VIKINGXML = "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML"
+#: How many Newton steps invert a section's grid transform (it is piecewise affine, so a few are exact).
+INVERSE_STEPS = 20
 #: Tile pyramid level sampled (downsample 32: one pixel is 32 mosaic pixels, about 70 nm; the finest level the
 #: CMP images have on every section).
 LEVEL = 32
@@ -74,6 +92,84 @@ def cmp_sections(url: str = VIKINGXML) -> tuple[str, dict[int, dict[str, str]]]:
             sections[int(section.get("Number"))] = channels
     return base, sections
 # [/channels]
+
+
+# [transforms]
+class Grid:
+    """A grid ``.stos``: a regular lattice over a section's mosaic, each node paired with its volume position.
+
+    Two triangles per lattice cell, as Viking builds them. ``forward`` maps mosaic -> volume; ``inverse`` maps back.
+    """
+
+    def __init__(self, text: str, spacing: float):
+        parts = text.splitlines()[6].split()
+        if parts[0].lower() != "gridtransform_double_2_2":
+            raise ValueError(f"not a grid transform: {parts[0]}")
+        values: dict[str, list[float]] = {}
+        i = 1
+        while i + 1 < len(parts):
+            n = int(float(parts[i + 1]))
+            values[parts[i]] = [float(v) for v in parts[i + 2: i + 2 + n]]
+            i += 2 + n
+        fp = values["fp"]
+        self.w, self.h = int(round(fp[2])) + 1, int(round(fp[1])) + 1
+        self.width, self.height = fp[5] * spacing, fp[6] * spacing
+        self.control = np.array(values["vp"]).reshape(-1, 2) * spacing
+
+    def forward(self, pts: np.ndarray) -> np.ndarray:
+        fx = pts[:, 0] / self.width * (self.w - 1)
+        fy = pts[:, 1] / self.height * (self.h - 1)
+        ix = np.clip(np.floor(fx).astype(int), 0, self.w - 2)
+        iy = np.clip(np.floor(fy).astype(int), 0, self.h - 2)
+        tx, ty = (fx - ix)[:, None], (fy - iy)[:, None]
+        c = self.control
+        bl, br = c[ix + iy * self.w], c[ix + 1 + iy * self.w]
+        tl, tr = c[ix + (iy + 1) * self.w], c[ix + 1 + (iy + 1) * self.w]
+        return np.where((tx + ty) <= 1.0, bl + tx * (br - bl) + ty * (tl - bl),
+                        tr + (1 - tx) * (tl - tr) + (1 - ty) * (br - tr))
+
+    def inverse(self, volume: np.ndarray) -> np.ndarray:
+        """Mosaic position of each volume position (Newton's method; the transform can rotate by 180 degrees)."""
+        m = volume.copy()
+        for _ in range(INVERSE_STEPS):
+            f = self.forward(m)
+            a, b = self.forward(m + [1.0, 0.0]) - f, self.forward(m + [0.0, 1.0]) - f
+            det = a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]
+            r = volume - f
+            m = m + np.stack([(r[:, 0] * b[:, 1] - r[:, 1] * b[:, 0]) / det,
+                              (a[:, 0] * r[:, 1] - a[:, 1] * r[:, 0]) / det], axis=1)
+        return m
+
+
+def volume_transforms(sections: set[int], url: str = VIKINGXML) -> dict[int, Grid | None]:
+    """The given sections' mosaic -> volume transforms in the volume's default ``StosGroup``.
+
+    A section without a ``.stos`` (the reference section, and RC1's section 0) is left out: its mosaic is its volume
+    space.
+    """
+    volume = ET.fromstring(requests.get(url, timeout=TIMEOUT_SECONDS).content)
+    base = volume.get("path").rstrip("/")
+    groups = list(volume.iter("StosGroup"))
+    group = next((g for g in groups if g.get("Name") == volume.get("DefaultStosGroup")), groups[0])
+    folder = f"{base}/{group.get('zip').removesuffix('.zip')}"
+    result: dict[int, Grid | None] = {}
+    for stos in group.iter("stos"):
+        if int(stos.get("mappedSection")) not in sections:
+            continue
+        reply = requests.get(f"{folder}/{stos.get('path')}", timeout=TIMEOUT_SECONDS)
+        reply.raise_for_status()
+        result[int(stos.get("mappedSection"))] = Grid(reply.text, float(stos.get("pixelspacing", 1)))
+    return result
+
+
+def carry(points: np.ndarray, source: int, target: int, transforms: dict[int, Grid | None]) -> np.ndarray:
+    """Mosaic positions on section ``source`` as mosaic positions on section ``target``, through the volume."""
+    if transforms.get(source) is not None:
+        points = transforms[source].forward(points)
+    if transforms.get(target) is not None:
+        points = transforms[target].inverse(points)
+    return points
+# [/transforms]
 
 
 @lru_cache(maxsize=4096)
@@ -143,12 +239,52 @@ def soma_profiles(cells: list[int], sections: list[int], min_radius_px: float) -
 # [/cells]
 
 
+# [endcaps]
+def end_caps(profiles: pd.DataFrame, sections: dict[int, dict[str, str]], cells: list[int], min_radius_px: float,
+             url: str = VIKINGXML) -> pd.DataFrame:
+    """Soma profiles for the volume's end CMP sections, taken from the neighbouring section.
+
+    For the first and the last section of the volume, when it is a CMP section: every cell without a profile of its
+    own there gets its largest profile on the neighbouring section (the second and the second to last), carried
+    into the end section's mosaic space. ``Section`` is the CMP section, ``PositionSection`` the neighbour.
+    """
+    volume = ET.fromstring(requests.get(url, timeout=TIMEOUT_SECONDS).content)
+    numbers = sorted(int(s.get("Number")) for s in volume.iter("Section"))
+    neighbours = {end: near for end, near in ((numbers[0], numbers[1]), (numbers[-1], numbers[-2]))
+                  if end in sections}
+    if not neighbours:
+        return profiles.iloc[0:0]
+    transforms = volume_transforms(set(neighbours) | set(neighbours.values()), url)
+    found = soma_profiles(cells, sorted(set(neighbours.values())), min_radius_px)
+    rows = []
+    for end, near in neighbours.items():
+        own = set(profiles.loc[profiles["Section"] == end, "Cell"])
+        use = found[(found["Section"] == near) & ~found["Cell"].isin(own)].copy()
+        if use.empty:
+            continue
+        use[["X", "Y"]] = carry(use[["X", "Y"]].to_numpy(float), near, end, transforms)
+        use["PositionSection"] = near
+        use["Section"] = end
+        rows.append(use)
+    return pd.concat(rows) if rows else profiles.iloc[0:0]
+# [/endcaps]
+
+
 # [measure]
-def cmp_samples(cells: list[int], min_radius_um: float = MIN_RADIUS_UM, core: float = CORE) -> pd.DataFrame:
-    """One row per cell, CMP section and channel: the soma core's mean grey value and its percentile in the section."""
+def cmp_samples(cells: list[int], min_radius_um: float = MIN_RADIUS_UM, core: float = CORE,
+                use_end_caps: bool = True) -> pd.DataFrame:
+    """One row per cell, CMP section and channel: the soma core's mean grey value and its percentile in the section.
+
+    With ``use_end_caps`` (the default), a cell without a soma profile on the volume's first or last section, when
+    that is a CMP section, is sampled there at its largest profile on the neighbouring section (see the module text).
+    """
     nm_per_px = get_all("Scale()")[0]["X"]["Value"]
     _, sections = cmp_sections()
-    profiles = soma_profiles(cells, sorted(sections), min_radius_um * 1000 / nm_per_px)
+    min_radius_px = min_radius_um * 1000 / nm_per_px
+    profiles = soma_profiles(cells, sorted(sections), min_radius_px)
+    profiles["PositionSection"] = profiles["Section"]
+    if use_end_caps:
+        profiles = pd.concat([profiles, end_caps(profiles, sections, cells, min_radius_px)])
     rows = []
     for loc in profiles.itertuples():
         for channel, folder in sorted(sections[loc.Section].items()):
@@ -157,12 +293,13 @@ def cmp_samples(cells: list[int], min_radius_um: float = MIN_RADIUS_UM, core: fl
                 continue
             mean = float(values.mean())
             ref = reference(folder)
-            rows.append({"Cell": loc.Cell, "Location": loc.Location, "Section": loc.Section, "Channel": channel,
+            rows.append({"Cell": loc.Cell, "Location": loc.Location, "Section": loc.Section,
+                         "PositionSection": loc.PositionSection, "Channel": channel,
                          "Radius_um": round(loc.Radius * nm_per_px / 1000, 2), "Pixels": int(values.size),
                          "Mean": round(mean, 1),
                          "Percentile": round(100 * np.searchsorted(ref, mean) / ref.size, 1)})
-    return pd.DataFrame(rows, columns=["Cell", "Location", "Section", "Channel", "Radius_um", "Pixels", "Mean",
-                                       "Percentile"])
+    return pd.DataFrame(rows, columns=["Cell", "Location", "Section", "PositionSection", "Channel", "Radius_um",
+                                       "Pixels", "Mean", "Percentile"])
 # [/measure]
 
 
@@ -216,6 +353,8 @@ def main() -> None:
                         help=f"smallest soma radius sampled, µm (default {MIN_RADIUS_UM:g})")
     parser.add_argument("--core", type=float, default=CORE,
                         help=f"share of the radius sampled around the centre (default {CORE:g})")
+    parser.add_argument("--no-end-caps", action="store_true",
+                        help="do not sample the first and last section at the neighbouring section's soma positions")
     parser.add_argument("--out", type=Path, default=Path("."), help="output folder (default: current folder)")
     parser.add_argument("--figure", action="store_true", help="also draw the cells by label (needs matplotlib)")
     args = parser.parse_args()
@@ -230,7 +369,7 @@ def main() -> None:
     if labels.empty:
         parser.error("give --cells or --label")
     labels = labels[~labels.index.duplicated()]
-    samples = cmp_samples(labels.index.tolist(), args.min_radius, args.core)
+    samples = cmp_samples(labels.index.tolist(), args.min_radius, args.core, not args.no_end_caps)
     if samples.empty:
         raise SystemExit(f"none of the {len(labels)} cells has a soma profile of radius >= {args.min_radius:g} µm "
                          "on a CMP section")

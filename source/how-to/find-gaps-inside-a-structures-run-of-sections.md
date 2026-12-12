@@ -195,7 +195,7 @@ sections with the most gaps (structures skipping each): 253: 7, 124: 4, 66: 2, 1
 work list: section-gaps.csv
 ```
 
-For the whole of RC1 on the same day, the sections skipped by the most structures were 253, 124, 222 and 243. The
+For the whole of RC1 on the same day, the sections skipped by the most structures included 253, 124 and 243. The
 type names are RC1's; your volume prints its own.
 
 % check: odata Locations(197748)?$select=ID,ParentID,Z,TypeCode
@@ -261,7 +261,7 @@ Run the script again. A filled gap is gone; a gap across a section you added to 
 | A gap you filled is still listed | The change did not save, or the script read the volume first | Run it again; if it stays, see [Find which of your edits did not save](find-which-of-your-edits-did-not-save.md). |
 | The script stops with `KeyError: 'value'` | The OData service answered with an error, for example a wrong volume name in `odata` | Open the `odata` URL with `/StructureTypes?$top=1` in a browser and read the error. |
 | The script stops with a `requests` error on `volume_xml` | The volume address is wrong or not public | Open the volume in Viking and copy the address under **Selected URL:**. |
-| A gap's two sides look far apart in Viking although it is listed as `gap` | Stored volume positions are stale, or an outline's bounding circle reaches past the other side | Judge from the tissue; on RC1 see {ref}`RC1 volume positions <rc1-volume-positions-stale>`. |
+| A gap's two sides look far apart in Viking although it is listed as `gap` | An outline's bounding circle reaches past the other side | Judge from the tissue. |
 
 <!-- media wanted: RC1 cell 410 on sections 65, 66 and 67 side by side (location 197750 to 197748), outlines drawn on
 65 and 67 and the bare profile on 66, so the reader sees what a real gap looks like next to the fold on 253. -->

@@ -161,7 +161,7 @@ So:
 - **Position could narrow the unlinked sites.** Rod bipolar input to AII cells lies in the most vitreal part of the
   inner plexiform layer ([Strettoi et al. 1992](https://doi.org/10.1002/cne.903250203)), so an unlinked site far
   from it is unlikely to be rod bipolar input. This page doesn't use
-  positions: RC1's are stale ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+  positions.
 - **Another pathway:** `--pre` and `--post` take any labels, as in `convergence.py`. The ribbon condition becomes the
   synapse kind the two classes are linked by.
 

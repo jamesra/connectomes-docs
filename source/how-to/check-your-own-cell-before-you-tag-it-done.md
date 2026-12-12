@@ -10,6 +10,7 @@ sources:
   - "connectomes-docs:source/reference/annotation-records.md (X, Y are 0 for lines; VolumeX, VolumeY, Radius)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180) Label, Tags, Notes; Structures(180)/Locations Username, LastModified, VolumeX, VolumeY, Radius; Structures(180)/Children expanded with Locations; 2026-12-07)"
   - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: the page's script for cell 180"
 ---
 
 # Check your own cell before you tag it Done
@@ -122,18 +123,16 @@ it changes nothing. It prints:
        print(f"  {name} {sid}, location {lid} on section {z:g}: {where}")
    ```
 
-For cell 180 in RC1 (a CBb6 ON cone bipolar cell) on 2026-12-07 the last part began:
+For cell 180 in RC1 (a CBb6 ON cone bipolar cell) on 2026-12-12 the last part began:
 
 ```text
 child locations farthest from the cell:
-  Postsynapse 95755, location 1066363 on section 257: 872 px outside
-  Adherens 132909, location 1317952 on section 257: 739 px outside
-  Ribbon Synapse 56879, location 763551 on section 266: 586 px outside
+  Postsynapse 95755, location 1066363 on section 257: 921 px outside
+  Adherens 132909, location 1317952 on section 257: 808 px outside
+  BC Conventional Synapse 95516, location 1064996 on section 263: 591 px outside
 ```
 
 ### Read the output
-
-The distances use volume positions. On RC1 the stored volume positions are stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); check the sections this depends on before trusting distances across sections.
 
 | Line | Looks wrong when | What to do |
 | --- | --- | --- |

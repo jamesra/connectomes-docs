@@ -181,9 +181,8 @@ tracing is right: a snapshot of a wrong link reproduces the wrong link, and the 
 only, so a class traced less completely than another looks less connected. Check completeness with the coverage table
 before you read a difference as biology.
 
-If your own analysis records positions (`VolumeX`, `VolumeY`, `VolumeShape`) into a snapshot, it freezes RC1's stale
-volume positions too ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); note the date and which sections the
-numbers depend on, and rerun after the positions are refreshed. The matrix snapshot holds no positions.
+If your own analysis records positions (`VolumeX`, `VolumeY`, `VolumeShape`) into a snapshot, it freezes the volume positions too; note the date and which sections the
+numbers depend on, because a later volume-position update changes them. The matrix snapshot holds no positions.
 
 ## Limits
 

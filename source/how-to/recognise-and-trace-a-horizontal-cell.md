@@ -7,7 +7,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Delete removes the location and its links; neighbours are not relinked)"
   - "Viking-Net4.8:Servers/AnnotationService/AnnotationService/Service/Types/LocationExtensions.cs (a position refresh keeps Last Editor)"
   - "connectomes-docs:source/how-to/trace-a-photoreceptor-terminal.md, trace-a-dyad-or-triad.md, trace-a-gap-junction-partner-from-start-to-finish.md, tell-an-axon-from-a-dendrite-on-a-section.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures of type Cell labelled HC, e.g. 144 with the note 'Horizontal Cell'; their locations start on the first sections of the volume; StructureType 268 'horizontal cell' is a Point child of Cell with no structures; checked 2026-12-07)"
   - "Papers:21311605.pdf (Anderson et al. 2011, Mol Vis: RC1 sectioned from the inner nuclear layer to the ganglion cell layer)"
   - "PubMed:6181232 (Dacheux and Raviola 1982, J Neurosci 2:1486-1493: rabbit axonless and axon-bearing horizontal cells; both connect to cones; the axon terminal connects to rods; only axonless cells pass dye to neighbours)"
@@ -149,7 +148,6 @@ Horizontal cells are wide, so you often jump with **F12** or **Ctrl+G** to anoth
 
 Dendritic field size and axon length span many sections and use volume positions; check they are current before you
 measure ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
-On RC1 they are stale at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 ## Troubleshooting
 

@@ -9,7 +9,7 @@ sources:
   - "Viking:Servers/AnnotationDatabase/dbo/Stored Procedures/MergeStructures.sql (a merge moves locations and makes no location link)"
   - "connectomes-docs:source/how-to/link-the-pieces-a-merge-left-apart.md (large pieces and the shortest links between them; linked, not repeated)"
   - "connectomes-docs:source/how-to/trace-a-cell-and-its-connections.md (Link locations; Fix mistakes)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: this page's script with cells = [4570, 8720, 13858] and with cells = [] on sections 240 to 255"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); Locations of cells with no LocationLinksA and no LocationLinksB, by Z; Locations grouped by ParentID with $apply; Structures(4570), (8720), (13858) Locations with links; Locations by Z, X and Y with MosaicShape, VolumeX, VolumeY and Radius; script run 2026-12-07 on three cells, on sections 240-255 and on the whole volume)"
 ---
 
@@ -205,21 +205,21 @@ It reads the volume's public {term}`OData` service. It needs no account and no V
 With a few cells it takes seconds. With `cells = []` it takes about a minute for 16 sections of RC1, and
 about ten minutes for the whole volume.
 
-Example on RC1 with `cells = [4570, 8720, 13858]`, checked 2026-12-07:
+Example on RC1 with `cells = [4570, 8720, 13858]`, checked 2026-12-12:
 
 ```text
 islands: 7 in 3 cell(s)
 
 cell 4570: island 1365966 on section(s) 252
   same spot as location 1365967 (another island) of the cell: traced twice
-  nearest other location of the cell: location 55799 on section 251, 1 section(s) from 1365966, 1.9 µm apart
+  nearest other location of the cell: location 55799 on section 251, 1 section(s) from 1365966, 2.0 µm apart
 
 cell 4570: island 1365967 on section(s) 252
   same spot as location 1365966 (another island) of the cell: traced twice
-  nearest other location of the cell: location 55799 on section 251, 1 section(s) from 1365967, 1.9 µm apart
+  nearest other location of the cell: location 55799 on section 251, 1 section(s) from 1365967, 2.0 µm apart
 
 cell 8720: island 286732 on section(s) 238
-  nearest other location of the cell: location 787534 on section 239, 1 section(s) from 286732, 23.6 µm apart
+  nearest other location of the cell: location 787534 on section 239, 1 section(s) from 286732, 22.9 µm apart
 
 cell 8720: island 286736 on section(s) 243
   nearest other location of the cell: location 286737 (another island) on section 244, 1 section(s) from 286736, circles overlap
@@ -228,10 +228,10 @@ cell 8720: island 286737 on section(s) 244
   nearest other location of the cell: location 286736 (another island) on section 243, 1 section(s) from 286737, circles overlap
 
 cell 13858: island 272035 on section(s) 114
-  nearest other location of the cell: location 272034 (an end) on section 115, 1 section(s) from 272035, 1.6 µm apart
+  nearest other location of the cell: location 272034 (an end) on section 115, 1 section(s) from 272035, 1.7 µm apart
 
 cell 13858: island 1565481 1565482 1565483 on section(s) 132 133 134
-  nearest other location of the cell: location 271913 on section 134, 1 section(s) from 1565482, 4.2 µm apart
+  nearest other location of the cell: location 271913 on section 134, 1 section(s) from 1565482, 3.9 µm apart
 
 work list: islands.csv
 ```
@@ -264,15 +264,14 @@ cell 286: island 421584 on section(s) 245
 | `(another island)` | The location named is itself an island. | Two loose locations that belong together, or two doubled ones. Settle them together. |
 | `lies on cell ...` | Another cell's location covers the island on its section. | The island was placed on the wrong profile, or the two cells are traced through one profile ([Find two cells traced through one profile](find-two-cells-traced-through-one-profile.md)). |
 | `nearest ...: 1 section(s) ... circles overlap` | The cell continues right next to the island on the next section. | A missed link. |
-| `... 4.2 µm apart`, or several sections away | The cell's nearest location is off to the side or farther in Z. | Another branch of the cell, or a location on the wrong process. Look before you link. |
+| `... 3.9 µm apart`, or several sections away | The cell's nearest location is off to the side or farther in Z. | Another branch of the cell, or a location on the wrong process. Look before you link. |
 | `(an end)` | The nearest location has one link or none. | Two loose ends facing each other: the usual sign of a missed link. |
 | `none within 3 sections` | No other location of the cell near the island in Z. | A stray location, or a piece of the cell traced from far away. |
 | `Off Edge`, `Terminal` | The island carries an end mark. | Someone stopped here on purpose; read the cell's notes. |
 | `radius 0` | A location with no size: a point. | Usually a stray click. |
 
-The distance in µm uses volume positions. On RC1 those are stale, by a few µm on some sections
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`), so read it as a hint and judge in Viking. `same spot`
-and `lies on` use positions on one section, which are not affected.
+The distance in µm uses volume positions, so read it as a hint and judge in Viking. `same spot`
+and `lies on` use positions on one section.
 
 ## 2. Decide each one from the tissue
 

@@ -6,6 +6,7 @@ sources:
   - "connectomes-docs:media/scripts/compare_cell_class.py (class_cells: exact label match)"
   - "connectomes-docs:source/how-to/compute-gap-junction-coupling-density-per-um-of-cable-matched-on-extent.md (the densities and the AII bands; linked, not repeated)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (every cell labelled GAC Aii: Locations, LocationLinks, child structures and their Locations; all Structures and StructureLinks; 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: aii_coupling_extent_figure.py --out . --figure (figure, table and residual cells redrawn)"
 ---
 
 # Plot AII coupling density against tracing extent, per cell
@@ -45,7 +46,7 @@ defines the densities and shows, in bands of extent, that an AII cell's density 
    With four cells the slope's 95 % interval runs from far below 0 to far above it: a trend needs the class.
 4. Run the whole AII class (about four minutes: it measures every cell's cable and gap junctions):
 
-   % check: skip takes about four minutes for 74 cells; run by hand on 2026-12-07
+   % check: skip takes about four minutes for 74 cells; run by hand on 2026-12-12
    ```console
    python aii_coupling_extent_figure.py --out . --figure
    ```
@@ -74,29 +75,29 @@ density of 6 per 100 µm, and one more makes it 8.
 :alt: A scatter plot of gap junctions per 100 micrometres of cable (vertical) against locations on each AII cell (horizontal, log scale). Each cell appears twice: a blue circle for every gap junction and an orange square for those linked to another AII cell. A solid blue line and a dashed orange line, each with a pale band, rise with extent; the orange line is lower. Numbers in the text version below.
 :width: 100%
 
-Gap junctions per 100 µm of cable for each RC1 AII cell with 100 µm of cable or more (41 cells), against its
+Gap junctions per 100 µm of cable for each RC1 AII cell with 100 µm of cable or more (39 cells), against its
 locations. Blue circles and solid line: every gap junction, self gap junctions left out. Orange squares and dashed
 line: those linked to another AII cell. Lines: least-squares fit against the logarithm of locations; bands: 95 % from
-2000 bootstrap resamples of cells. From `aii_coupling_extent_figure.py --figure` (RC1 OData, 2026-12-07).
+2000 bootstrap resamples of cells. From `aii_coupling_extent_figure.py --figure` (RC1 OData, 2026-12-12).
 ```
 
-Text version: A scatter plot. The horizontal axis is the number of locations on each AII cell, on a log scale from about 100 to 5000; the vertical axis is gap junctions per 100 µm of cable, 0 to 14. Each cell appears twice: a blue circle for every gap junction and an orange square for gap junctions linked to another AII cell. A solid blue line with a pale blue band rises from about 0 at 120 locations to about 11 at 5000. A dashed orange line with a pale orange band rises from 0 at about 300 locations to about 5 at 5000. Many orange squares sit at 0 below 1000 locations; the points scatter widely around both lines.
+Text version: A scatter plot. The horizontal axis is the number of locations on each AII cell, on a log scale from about 200 to 5000; the vertical axis is gap junctions per 100 µm of cable, 0 to 17. Each cell appears twice: a blue circle for every gap junction and an orange square for gap junctions linked to another AII cell. A solid blue line with a pale blue band rises from about 0.5 at 210 locations to about 13 at 4800. A dashed orange line with a pale orange band rises from 0 at about 400 locations to about 6 at 4800. Many orange squares sit at 0 below 1000 locations; the points scatter widely around both lines.
 
-On 2026-12-07 the script printed:
+On 2026-12-12 the script printed:
 
 | Density | Cells | Rise per tenfold more locations (per 100 µm) | 95 % interval | Spearman's rho |
 |---|---|---|---|---|
-| Every gap junction | 41 | 7.4 | 5.6 to 9.7 | 0.76 |
-| Linked to another AII cell | 41 | 4.6 | 3.1 to 6.6 | 0.73 |
+| Every gap junction | 39 | 9.2 | 6.8 to 11.5 | 0.77 |
+| Linked to another AII cell | 39 | 6.0 | 3.8 to 8.6 | 0.74 |
 
 - **Both densities rise with extent, and the interval is far from 0.** A cell with ten times more locations has
-  about 7 more gap junctions per 100 µm. That is larger than the median density of the least-traced third of the
+  about 9 more gap junctions per 100 µm. That is larger than the median density of the least-traced third of the
   cells (3.7 per 100 µm, step 5 of the density page).
 - **The AII-to-AII density is 0 for most cells under about 1000 locations.** Their AII neighbours' halves were not
   traced and linked yet, so a link cannot exist. This density measures linking as much as coupling.
-- **The scatter around the line is wide.** Between about 1300 and 2500 locations, cells range from 3 to 13 gap
+- **The scatter around the line is wide.** Between about 1300 and 2500 locations, cells range from 4 to 14 gap
   junctions per 100 µm. Part of that is the cell, part is where on the cell the annotators worked.
-- **The line is a description, not a law.** Below about 150 locations it falls under 0; there are only a few cells
+- **The line is a description, not a law.** Below about 400 locations the dashed line falls under 0; there are only a few cells
   there, and a density can't be negative. Read the trend where the points are.
 
 ## 3. What the trend means for comparing AII cells
@@ -116,8 +117,8 @@ The density of a well-traced AII cell and a sparsely traced one differ mostly be
    print(cells.sort_values("GapJunctions /100um residual")[columns].head(8))
    ```
 
-   On 2026-12-07 the lowest residuals were cells 7861, 7157, 4835, 7860 and 7564 (about -3.5 to -4 per 100 µm each,
-   with 559 to 2196 locations). A low residual is a reason to open the cell in Viking
+   On 2026-12-12 the lowest residuals were cells 4835, 7564, 7861, 284 and 7157 (about -3 to -4.5 per 100 µm each,
+   with 1330 to 2196 locations). A low residual is a reason to open the cell in Viking
    ([Find a cell](find-a-cell.md)): look for gap junctions that are visible but not annotated before you call the
    cell weakly coupled.
 3. **Or compare within bands of extent.** For a comparison between groups of AII cells (for example, cells near the
@@ -125,7 +126,7 @@ The density of a well-traced AII cell and a sparsely traced one differ mostly be
    [Match cells on tracing extent before comparing rates between classes](match-cells-on-tracing-extent-before-comparing-rates-between-classes.md),
    with cells as samples.
 4. **Or report the best-traced cells alone, and say so.** For example the top third by locations (about 1900 or
-   more on 2026-12-07); name the cut in your methods, because a density from those cells is higher than one from
+   more on 2026-12-12); name the cut in your methods, because a density from those cells is higher than one from
    the whole class.
 5. **Say what the residual leans on.** The trend is fitted on the same cells it judges, and on a straight line in
    the logarithm of locations; with few cells, one cell can move it (the four-cell try in step 1 shows how wide the
@@ -138,10 +139,8 @@ The density of a well-traced AII cell and a sparsely traced one differ mostly be
   not necessarily large. Matching on cable as well
   ([Compute gap-junction coupling density](compute-gap-junction-coupling-density-per-um-of-cable-matched-on-extent.md),
   step 4) checks that the result does not depend on the choice.
-- **Cable comes from volume positions**, which are stale for RC1 at the moment
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`): the densities are approximate; locations are not
-  affected. Re-run after the refresh
-  ([Re-run an analysis after the volume positions are refreshed](re-run-an-analysis-after-the-volume-positions-are-refreshed.md)).
+- **Cable comes from volume positions** and is an upper estimate: each section's shape is placed by hand, so the path
+  zig-zags a little between sections. The densities are approximate; the location counts are not affected.
 - **A gap junction is one annotated contact**, not a size or a conductance, and {term}`self gap junction`s are left
   out ([Use self gap junctions per class as a tracing-quality check](use-self-gap-junctions-per-class-as-a-tracing-quality-check.md)).
 - **The label is RC1's** ([Which labels to trust](../explanation/which-labels-to-trust.md)): cells labelled

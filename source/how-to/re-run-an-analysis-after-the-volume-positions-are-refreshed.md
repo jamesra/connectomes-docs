@@ -9,6 +9,7 @@ sources:
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (LastModified set on every update)"
   - connectomes-docs:source/how-to/check-a-cells-volume-positions-are-current-before-an-analysis.md (refresh windows and the per-section check)
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (RodBC, yAC Ai chains and their synapses' Locations, two snapshots 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: this page's step 1 and step 3 code (two snapshots, find_motif RodBC, yAC Ai, RodBC)"
 ---
 
 (rerun-after-refresh)=
@@ -111,10 +112,6 @@ anyway, check the dates:
    on one or two cells of your analysis. Every section should read `refreshed after the .stos` or
    `saved after the .stos`.
 
-On RC1 the refresh is still to come: on 2026-12-07 the last refresh windows were 2026-11-17 and 2026-11-18, and
-the registration files are dated 2026-12-03 ({ref}`RC1 volume positions <rc1-volume-positions-stale>`). Until a
-newer refresh window appears, the positions are stale, and the comparison in step 3 shows no refresh.
-
 (rerun-after-refresh-after)=
 ## 3. After the refresh: run it again and compare
 
@@ -159,15 +156,15 @@ for column in ("Return_um", "Onward_um"):
           f"{(change > 0.01).sum()} of {len(same)} synapses changed, largest by {change.max():.2f} um")
 ```
 
-On RC1 on 2026-12-07, with both runs minutes apart and no refresh between them, it printed:
+On RC1 on 2026-12-12, with both runs minutes apart and no refresh between them, it printed:
 
 ```text
 after: 872 chains, 255 synapses, 1276 locations
 locations in both: 1276; edited: 0; added: 0; removed: 0
 moved by a refresh: 0; median 0.00 um, largest 0.00 um
 chains: 872 before, 872 after; loops: 174 before, 174 after
-Return_um: median 0.79 -> 0.79 um; 0 of 255 synapses changed, largest by 0.00 um
-Onward_um: median 26.38 -> 26.38 um; 0 of 255 synapses changed, largest by 0.00 um
+Return_um: median 0.78 -> 0.78 um; 0 of 255 synapses changed, largest by 0.00 um
+Onward_um: median 27.34 -> 27.34 um; 0 of 255 synapses changed, largest by 0.00 um
 ```
 
 Then list what tracing changed between the two runs, which the refresh can't explain:

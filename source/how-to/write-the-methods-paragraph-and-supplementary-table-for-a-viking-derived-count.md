@@ -168,8 +168,7 @@ because their terminal was not drawn, not because of their result.
   the parts you changed (another count, other rules).
 - **The provenance file does not hold the rows.** OData has no dated view: to rebuild the number offline, also save a
   snapshot ([Make an analysis reproducible](make-an-analysis-reproducible.md)) and deposit it.
-- **Counts don't use volume positions**, so RC1's stale positions
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect this example. An analysis that uses
+- **Counts don't use volume positions**, so this example doesn't need a date for them. An analysis that uses
   distances must say when the positions were last refreshed.
 - **If you traced cells yourself**, give the Viking version from the window title and cite the Viking paper
   ([Cite the data and tools](../reference/cite-the-data-and-tools.md)).

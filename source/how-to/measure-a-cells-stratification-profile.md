@@ -8,6 +8,7 @@ sources:
   - connectomes-docs:media/scripts/compare_cell_class.py
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (Z, VolumeX, VolumeY)"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/LocationLink.sql"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: stratification.py --label CBb3 --label CBb4 --label CBb5 --label CBb6 --figure"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); INL-IPL and IPL-GCL Boundary markers; every cell labelled CBb3, CBb4, CBb5 and CBb6: Locations, LocationLinks; 2026-12-06)"
 ---
 
@@ -81,7 +82,7 @@ border and 1 the IPL/GCL border; how the borders are fitted, and how far to trus
 
 Mean stratification profiles of RC1's ON cone bipolar classes (line) with the middle half of the cells (band), in
 bins of 0.05 of the IPL. From `stratification.py --label CBb3 --label CBb4 --label CBb5 --label CBb6 --figure`
-(RC1 OData, 2026-12-06).
+(RC1 OData, 2026-12-12).
 ```
 
 Text version: Four panels side by side, one per RC1 ON cone bipolar class: CBb3, CBb4, CBb5 and CBb6. In each, IPL depth runs down the page from 0 (INL border, top) to 1 (GCL border, bottom), and the horizontal axis is the share of the class's IPL cable, 0 to about 0.35. A thick line gives the class mean and a pale band the middle half of the cells. All four have a thin tail near zero in the outer IPL and one peak. CBb3 peaks at about 0.6 to 0.65 and is the broadest; CBb4 peaks at about 0.6 to 0.65 and is narrower; CBb5 peaks at about 0.75 to 0.8; CBb6 peaks deepest, at about 0.8 to 0.85, and ends sharply before 0.95.
@@ -138,7 +139,7 @@ overlap can still be told apart by their partners or their molecular signature
   ([Get a cell's skeleton](get-a-cell-skeleton.md)).
 - **Positions are registered, not corrected.** The script reads `VolumeX`, `VolumeY` and `Z` from OData
   ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)); a correction moves
-  locations in X and Y only, so it changes depths very little. On RC1 the stored volume positions are stale on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); check the sections this depends on before trusting distances across sections.
+  locations in X and Y only, so it changes depths very little.
 - **RC1 only.** The IPL borders are marked only in RC1.
 
 ## Troubleshooting

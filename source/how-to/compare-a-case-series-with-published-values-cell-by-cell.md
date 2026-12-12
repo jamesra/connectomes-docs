@@ -159,8 +159,6 @@ A results sentence:
   ([Use the rod bipolar share of AII inputs as the linking rule](use-the-rod-bipolar-share-of-aii-inputs-as-the-linking-rule-for-convergence.md)).
 - **Mouse values are not the same quantity.** Mouse AII cells and rod bipolar terminals are much smaller, so the
   counts differ for reasons of size alone (Marc et al. 2014 discuss this).
-- **Counts don't use volume positions**, so RC1's stale positions
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect this example.
 
 ## Troubleshooting
 

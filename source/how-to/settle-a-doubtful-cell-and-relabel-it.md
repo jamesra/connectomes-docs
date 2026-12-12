@@ -111,8 +111,7 @@ cells carry the firm label. Cells with the most tracing come first: they hold th
    print(f"cells with {mark!r} in the label: {len(doubtful)}")
    ```
 
-It takes a few seconds on RC1. It reads no volume positions, so RC1's stale positions don't affect it
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
+It takes a few seconds on RC1. It reads no volume positions.
 
 Example on RC1, checked 2026-12-07 (shortened):
 

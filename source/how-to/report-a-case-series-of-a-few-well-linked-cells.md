@@ -158,8 +158,7 @@ the date the annotations were read, and the deposit
   stop removes nothing from the inner plexiform layer
   ([Check that a class is complete](check-that-a-class-is-complete-before-population-statistics.md)); for another
   class, check it.
-- **Counts don't use volume positions**, so RC1's stale positions
-  ({ref}`RC1 volume positions <rc1-volume-positions-stale>`) don't affect this example.
+- **Counts don't use volume positions**, so this example does not depend on them.
 
 ## Troubleshooting
 

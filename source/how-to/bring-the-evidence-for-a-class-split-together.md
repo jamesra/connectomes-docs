@@ -8,8 +8,8 @@ sources:
   - connectomes-docs:source/how-to/compare-two-labels-stratification-profiles.md (stratification; stratification_test.py)
   - connectomes-docs:source/how-to/export-cmp-channel-intensities-per-cell.md (CMP; cmp_intensity.py)
   - connectomes-docs:media/scripts/cmp_intensity.py
-  - connectomes-docs:media/scripts/mosaic_regularity.py (regularity, somata; used for the stale-position check)
-  - connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: class_tiling.py, class_independence.py, field_overlap_test.py (with morphometrics.py --depth-range 0 1.2) and stratification_test.py for CBb3 against CBb3n and CBb5 against CBb6"
+  - "Rehearsal 2026-12-12, RC1 OData and public tiles: cmp_intensity.py with and without --no-end-caps, then the permutation comparison of the step, for CBb3 against CBb3n (56 and 38 cells with a sample) and CBb5 against CBb6 (32 and 19)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (every cell labelled CBb3, CBb3n, CBb5 and CBb6; 2026-12-07)"
   - "RC1 tiles:https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/<section>/<channel>/VikingTEM/Tileset/ (CMP channels of CBb3, CBb3n, CBb5 and CBb6 somata; 2026-12-07)"
 ---
@@ -63,21 +63,22 @@ level. That is what the trusted pair is for.
 (class-split-evidence-example)=
 ## Example: `CBb3` against `CBb3n` in RC1
 
-The numbers come from the test pages, run on 2026-12-07; the CMP row from the step after the table. Each test page
+The numbers come from the test pages, run on 2026-12-12 (partners on 2026-12-07); the CMP row from the step after the table. Each test page
 holds the commands, the cell counts and its figure.
 
 | Evidence | `CBb3` against `CBb3n` | `CBb5` against `CBb6` (trusted) | Reads as |
 |---|---|---|---|
 | Partners: held-out balanced accuracy (chance 0.5) | 0.94, p = 0.0001 (25 and 46 cells); 0.80 from chemical synapses alone | 0.91 | Two types, if partners were not how the labels were chosen |
-| Soma tiling: mean nearest-neighbour regularity index of the two labels | 5.35; random splits median 2.68, p = 0.001 (20 and 37 somata) | 3.59; 7 % of random splits reach it (20 and 12 somata) | Two mosaics. The trusted pair is too sparse for this test |
-| Soma independence: cross nearest-neighbour distance, each direction | 13.7 µm (shifts 12.9, p = 0.61); 17.3 µm (17.1, p = 0.90) | 19.1 µm (shifts 21.1, p = 0.45); 17.2 µm (17.8, p = 0.84) | Independent, as two types are; halves of one mosaic keep apart |
-| Field overlap ratio (chance 1) | 1.03, p = 0.43 (29 and 45 fields); random halves of `CBb3n` 0.08 | 1.01, p = 0.83 (24 and 15 fields) | Two types: the fields ignore each other |
-| Stratification: whole-profile distance | 0.13; relabelling median 0.06, p = 0.02; centroids do not differ (p = 0.45) | 0.31; relabelling median 0.09, p = 0.0001 | A small difference in shape, much smaller than the trusted pair's |
-| CMP: median soma percentile | Glycine 76 and 74 (15 and 22 cells, p = 0.21); GABA 48 and 47 (9 and 14, p = 0.72) | Glycine 75 and 79 (12 and 7, p = 0.21); GABA 51 and 42 (5 and 2) | No difference; nor between the trusted pair, so CMP cannot tell these types apart |
+| Soma tiling: mean nearest-neighbour regularity index of the two labels | 5.40; random splits median 2.68, p = 0.001 (20 and 37 somata) | 3.37; 12 % of random splits reach it (20 and 12 somata) | Two mosaics. The trusted pair is too sparse for this test |
+| Soma independence: cross nearest-neighbour distance, each direction | 13.7 µm (shifts 12.9, p = 0.59); 17.3 µm (17.0, p = 0.84) | 19.1 µm (shifts 21.0, p = 0.46); 17.2 µm (17.7, p = 0.88) | Independent, as two types are; halves of one mosaic keep apart |
+| Field overlap ratio (chance 1) | 1.04, p = 0.43 (27 and 43 fields); random halves of `CBb3n` 0.02 to 0.13 | 1.01, p = 0.86 (24 and 15 fields) | Two types: the fields ignore each other |
+| Stratification: whole-profile distance | 0.14; relabelling median 0.07, p = 0.01; centroids do not differ (p = 0.51) | 0.32; relabelling median 0.09, p = 0.0001 | A small difference in shape, much smaller than the trusted pair's |
+| CMP: median soma percentile | Glutamate 86 and 68 (19 and 34 cells, p < 0.001); glutamine 60 and 30 (19 and 34, p < 0.001); glycine 78 and 75 (20 and 35, p = 0.04); GABA 48 and 48 (20 and 36, p = 0.98) | Glutamate 78 and 64 (20 and 12, p = 0.10); glutamine 33 and 35 (p = 0.54); glycine 78 and 82 (p = 0.23); GABA 54 and 47 (p = 0.03) | Glutamate and glutamine differ between the labels, far more than between the trusted pair; GABA and glycine do not |
 
 How to read it: four kinds of evidence (partners, soma tiling, soma independence, field overlap) agree with two
-types, and the spatial three do not depend on partners or labels of other cells. Stratification differs a little,
-and CMP not at all, which is what the trusted pair shows too. Before this becomes a classification, the people
+types, and the spatial three do not depend on partners or labels of other cells. Stratification differs a little.
+CMP differs in glutamate and glutamine, which the trusted pair shows weakly (glutamate) or not at all (glutamine);
+each of those channels is one image, section 0. Before this becomes a classification, the people
 who own it need the answer to step 5: if `CBb3n` was given to cells for their coupling to AII amacrine cells, the
 partner row is circular, and the spatial rows carry the case.
 
@@ -113,7 +114,7 @@ The CMP page gives each cell's percentiles; this compares two labels per channel
    a, b = "CBb3", "CBb3n"
    cells = pd.read_csv("rc1_cmp_cells.csv")
    rng = np.random.default_rng(1)
-   for channel in ("AGB", "GABA", "Glycine", "Taurine"):
+   for channel in ("AGB", "GABA", "Glutamate", "Glutamine", "Glycine", "Taurine"):
        rows = cells.dropna(subset=[channel])
        is_b = (rows["Label"] == b).to_numpy()
        values = rows[channel].to_numpy(float)
@@ -124,34 +125,25 @@ The CMP page gives each cell's percentiles; this compares two labels per channel
        null = [np.median(values[p]) - np.median(values[~p]) for p in (rng.permutation(is_b) for _ in range(5000))]
        p = (np.sum(np.abs(null) >= abs(observed)) + 1) / (len(null) + 1)
        print(f"{channel}: {a} {np.median(values[~is_b]):.0f} ({(~is_b).sum()} cells), "
-             f"{b} {np.median(values[is_b]):.0f} ({is_b.sum()} cells), p = {p:.3f}")
+             f"{b} {np.median(values[is_b]):.0f} ({is_b.sum()} cells), p = {p:.4f}")
    ```
 
-On 2026-12-07, 38 of the 76 cells had a soma on a CMP section. Bipolar cells carry glutamate, and the inner nuclear
-layer has GABA, glycine, AGB and taurine channels only
-([Export molecular (CMP) channel intensities per cell](export-cmp-channel-intensities-per-cell.md), "What you cannot
-get from the public data"), so CMP can tell bipolar cells from amacrine cells but has little to say between two ON
-cone bipolar types.
+On 2026-12-12, 56 of the 76 cells had a CMP sample, 53 of them on section 0. Glutamate and glutamine exist only on the
+end sections, and the script samples the end section 0 for each cell at its soma location on the neighbouring
+section 1 ([Export molecular (CMP) channel intensities per cell](export-cmp-channel-intensities-per-cell.md), "End
+sections"); with `--no-end-caps` only 38 cells have a sample, all on GABA, glycine, AGB or taurine sections. The
+six channels are six tests, so read p near 0.05 (glycine here) as weak; glutamate and glutamine are below 0.001.
 
 (class-split-evidence-positions)=
-## RC1's volume positions are stale: what it does to the table
+## Which positions each row reads
 
-RC1's `VolumeX` and `VolumeY` are currently stale against the 2026-12-03 registration, typically by under 1 µm but by
-several µm on some sections ({ref}`RC1 volume positions <rc1-volume-positions-stale>`); the jitter checks below use
-1.1 µm, so they bound the typical error, not the worst sections. Each row reads positions differently:
-
-| Evidence | Reads | Effect of about 1 µm |
-|---|---|---|
-| Partners | Links between cells | None |
-| CMP | Mosaic `X` and `Y`, which are current | None |
-| Soma tiling and independence | Soma `VolumeX`, `VolumeY` | Mean nearest-neighbour distances are 28.9 µm (`CBb3`) and 23.2 µm (`CBb3n`), so 1.1 µm is 4 to 5 % of them. The regularity index divides by the spread of those distances (4.8 and 4.6 µm), so it moves more: moving every soma by a random distance up to 1.1 µm, 50 times, gave 5.0 to 6.4 for `CBb3` (5.80 measured) and 4.55 to 5.31 for `CBb3n` (4.90), all still far above the random splits' 95th percentile of 3.51 |
-| Field overlap | Field outlines from `VolumeX`, `VolumeY` | Fields are 29 to 33 µm across; moving every outline corner up to 1.1 µm changed areas by a median 2.7 % and the overlap ratio from 1.03 to 1.02 to 1.03 |
-| Stratification | Depth from the section (`Z`) between the two boundary surfaces, read at the location's `VolumeX`, `VolumeY` | Small: the borders' height changes little over 1 µm en face, and their fit is uncertain by about 0.04 of the IPL anyway ([Compare two labels' stratification profiles](compare-two-labels-stratification-profiles.md), limits) |
-
-Both checks move each soma or corner on its own, which overstates the error: a section's locations move together.
-Tens of µm of spacing and field size make about 1 µm matter little to the conclusions; it matters more to the
-regularity index as a number, so quote it with the date. Refresh the positions or check your cells before you
-publish ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
+| Evidence | Reads |
+|---|---|
+| Partners | Links between cells |
+| CMP | Mosaic `X` and `Y` of the soma |
+| Soma tiling and independence | Soma `VolumeX`, `VolumeY`: distances between somata on different sections |
+| Field overlap | Field outlines from `VolumeX`, `VolumeY` |
+| Stratification | Depth from the section (`Z`) between the two boundary surfaces, read at the location's `VolumeX`, `VolumeY` |
 
 (class-split-evidence-limits)=
 ## Limits
@@ -160,8 +152,8 @@ publish ([Check a cell's volume positions are current before an analysis](check-
   cannot find a better division, or a third type.
 - **Agreement is not independence.** Partners and soma spacing are different kinds of evidence, but both depend on
   the same annotators' labels. Read step 5 before counting rows.
-- **"Not different" is weak evidence of one type**, most of all when the trusted pair is not different either (CMP,
-  soma tiling of `CBb5` and `CBb6` above).
+- **"Not different" is weak evidence of one type**, most of all when the trusted pair is not different either (CMP
+  glutamine, soma tiling of `CBb5` and `CBb6` above).
 - **One volume.** A split supported in RC1 is a fact about RC1's cells and their labels.
 
 (class-split-evidence-troubleshooting)=

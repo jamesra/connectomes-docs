@@ -8,6 +8,7 @@ sources:
   - "Anderson MJ (2001). A new method for non-parametric multivariate analysis of variance. Austral Ecology 26: 32-46."
   - "PubMed:16542252 (Anderson 2006, dispersion test)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); INL-IPL and IPL-GCL Boundary markers; every cell labelled CBb3, CBb3n, CBb5, CBb6 and CBa2: Locations, LocationLinks; 2026-12-07)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: stratification_test.py --a CBb3 --b CBb3n --figure; --a CBb5 --b CBb6; --a CBa2 --b CBb5; and the arbor-only test on this page"
 ---
 
 (compare-strata-profiles)=
@@ -100,28 +101,29 @@ one observation of where that cell stratifies, not 300
 
 `CBb3` and `CBb3n`: mean profiles with the middle half of the cells (top), and the distance between them against
 random relabellings of the same cells (bottom), from `stratification_test.py --a CBb3 --b CBb3n --figure` (RC1
-OData, 2026-12-07).
+OData, 2026-12-12).
 ```
 
-Text version: depth runs from 0 to 1 and the cable share from 0 to 0.3; the means are of 29 CBb3 cells and 47 CBb3n cells. Both lines are near zero above 0.35 and below 0.8 and peak at 0.60 to 0.65; CBb3 has more cable at 0.40 to 0.55 and CBb3n is higher at 0.60 to 0.75. The histogram is of 10,000 relabellings, from about 0.02 to 0.2 with its peak near 0.06; the orange line for CBb3 against CBb3n is at 0.13.
+Text version: depth runs from 0 to 1 and the cable share from 0 to 0.3; the means are of 28 CBb3 cells and 47 CBb3n cells. Both lines are near zero above 0.35 and below 0.8 and peak at 0.60 to 0.65; CBb3 has more cable at 0.40 to 0.55 and CBb3n is higher at 0.60 to 0.75. The histogram is of 10,000 relabellings, from about 0.02 to 0.2 with its peak near 0.06; the orange line for CBb3 against CBb3n is at 0.14.
 
-What RC1 gave (2026-12-07): 29 `CBb3` and 47 `CBb3n` cells with at least 50 µm of IPL cable.
+What RC1 gave (2026-12-12): 28 `CBb3` and 47 `CBb3n` cells with at least 50 µm of IPL cable.
 
 | Test | `CBb3` against `CBb3n` | Relabellings: median | p |
 |---|---|---|---|
-| Whole-profile distance | 0.13 | 0.06 | 0.02 |
-| Median centroid, `CBb3n` minus `CBb3` | +0.017 of the IPL | 0.00 | 0.45 |
-| Spread, `CBb3` minus `CBb3n` | −0.03 | 0.00 | 0.36 |
+| Whole-profile distance | 0.14 | 0.07 | 0.01 |
+| Median centroid, `CBb3n` minus `CBb3` | +0.009 of the IPL | 0.00 | 0.51 |
+| Spread, `CBb3` minus `CBb3n` | −0.04 | 0.00 | 0.13 |
 
-- **A small difference in shape, not in depth.** The mean profiles differ by about an eighth of their cable,
+- **A small difference in shape, not in depth.** The mean profiles differ by about a seventh of their cable,
   twice what relabelling gives. The centroids do not differ: `CBb3` puts more cable at 0.40 to 0.55 (the INL
   side of the band both use), `CBb3n` more at 0.60 to 0.75. The bins 0.45, 0.50, 0.60, 0.65 and 0.70 carry about
-  70 % of the distance.
-- **Not from one label varying more.** The spreads are 0.25 and 0.28 (p = 0.36).
-- **Compare it with a pair you trust.** `--a CBb5 --b CBb6`, two accepted types, gave a distance of 0.31 against a
+  73 % of the distance.
+- **Not from one label varying more.** The spreads are 0.23 and 0.28 (p = 0.13).
+- **Compare it with a pair you trust.** `--a CBb5 --b CBb6`, two accepted types, gave a distance of 0.32 against a
   relabelling median of 0.09 (p = 0.0001), mostly from `CBb6` cable at 0.85 to 0.90 and `CBb5` cable at 0.70 to
-  0.80; their median centroids differ by only 0.02 (p = 0.26). OFF against ON (`--a CBa2 --b CBb5`) gave 0.92,
-  every test at p ≤ 0.004. Against those, `CBb3` and `CBb3n` overlap far more than two accepted ON types do.
+  0.80; their median centroids differ by 0.04 (p = 0.03), so those two types differ a little in depth as well
+  as in shape. OFF against ON (`--a CBa2 --b CBb5`) gave 0.88, every test at p ≤ 0.009. Against those, `CBb3` and
+  `CBb3n` overlap far more than two accepted ON types do.
 
 The relabelling median is not 0: with a few dozen cells, two random halves of one class differ by chance. Read the
 distance against the relabellings, never against 0.
@@ -153,7 +155,7 @@ observed, null = relabel_test(arbor, centroid, is_b, permutations=2000)
 print(len(arbor), "cells; arbor-only distance", round(observed[0], 3), "; p =", round(p_values(observed, null)[0], 4))
 ```
 
-On 2026-12-07 this gave 76 cells, an arbor-only distance of 0.129 and p = 0.02: the difference is in the arbor.
+On 2026-12-12 this gave 75 cells, an arbor-only distance of 0.141 and p = 0.01: the difference is in the arbor.
 
 (strata-test-evidence)=
 ## Use it as split evidence
@@ -162,7 +164,7 @@ On 2026-12-07 this gave 76 cells, an arbor-only distance of 0.129 and p = 0.02: 
    the labelling rule. Read the cells' notes and label history
    ([Which labels to trust](../explanation/which-labels-to-trust.md)).
 2. **Rule out tracing.** A label whose cells were traced less far has more axon and less arbor in its profiles.
-   Compare `IPLCable_um` in the cells file: on 2026-12-07 the median was 344 µm (`CBb3`) and 286 µm (`CBb3n`).
+   Compare `IPLCable_um` in the cells file: on 2026-12-12 the median was 311 µm (`CBb3`) and 244 µm (`CBb3n`).
    Run the arbor-only test above.
 3. **Run a pair you trust**, as above, and report both.
 4. **Combine it** with partners

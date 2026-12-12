@@ -37,8 +37,8 @@ if none is). Each tile's outline in that mosaic is the hull of its grid points; 
 imaged area. A gap inside the union is a hole of missing tiles.
 
 The marks are stored in the same {term}`mosaic space`
-([Annotation records](../reference/annotation-records.md)), so the comparison needs no registration and is not
-affected by stale volume positions. For each mark:
+([Annotation records](../reference/annotation-records.md)), so the comparison needs no registration and does not
+use volume positions. For each mark:
 
 | Column | Means |
 | --- | --- |

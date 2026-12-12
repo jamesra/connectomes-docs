@@ -10,7 +10,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (G Annotate Gap Junction, Shift+Q Toggle Questionable Tag)"
   - "Viking:AnnotationVizLibODataClient/ODataNeuronFactory.cs (an edge from each link's source parent to its target parent, also when both are one cell)"
   - "connectomes-docs:source/how-to/link-a-gap-junction-between-sister-branches-of-one-cell.md, recognise-a-keyhole-and-trace-the-process-through-it.md, check-that-both-halves-of-a-gap-junction-agree.md, find-and-fix-common-tracing-mistakes.md, split-or-merge-a-cell.md, fix-a-synapse-half-on-the-wrong-cell-or-type.md, read-a-cells-history-who-changed-what-and-when.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureLinks filtered on Source/ParentID eq Target/ParentID, with each end's TypeID; Structures(476) Label GAC Aii, Notes record a junction with another AII at sections 266 and 293; its same-cell links: Gap Junction 10473/10445 sections 265-267, Gap Junction 10462/160444 sections 287-293, Conventional 169284 to Postsynapse 16481 sections 267-268, Adherens 133712/8397; Structures(593) CBb5 and (5729) CBb4w for comparison; Locations 1381971, 1432499; checked 2026-12-07)"
   - "Papers:24016532.pdf (Marc et al. 2013, Prog Retin Eye Res 37:141-162, section 3.11.4: keyholes on cone bipolar terminals; AII amacrine cells never form them)"
   - "Papers:32332119.pdf (Sigulinsky et al. 2020, J Neurosci 40:4483-4511: self gap junctions between sister branches; frequent in CBb4 and CBb4w, rare in other ON cone bipolar classes)"
@@ -188,9 +187,6 @@ For comparison, run the script for cell 593 (`CBb5`), the self gap junction exam
 for cell 5729 (`CBb4w`), whose notes mark a keyhole. The labels are RC1's
 ([Which labels to trust](../explanation/which-labels-to-trust.md)). These were the data on 2026-12-07; someone may
 have changed them since.
-
-Compare positions in Viking, not from exported volume positions, unless they are current; on RC1 they are stale at
-the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 ## Troubleshooting
 

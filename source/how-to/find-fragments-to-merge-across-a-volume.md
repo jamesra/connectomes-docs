@@ -4,9 +4,9 @@ sources:
   - "connectomes-docs:source/how-to/merge-a-fragment-into-its-cell.md (the checks for one pair, the steps in Viking and the merge; linked, not repeated)"
   - "connectomes-docs:source/how-to/check-whether-unlabelled-partners-are-fragments.md (a fragment spans fewer than 20 sections)"
   - "connectomes-docs:source/how-to/find-two-cells-traced-through-one-profile.md (overlap on one section from mosaic outlines and circles; linked)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "Viking:Servers/AnnotationDatabase/dbo/Stored Procedures/MergeStructures.sql (what a merge moves and deletes)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (F12 and Ctrl+G clear the last edited location, Backspace keeps it; Del hides the annotation under the mouse for a while, Insert brings it back)"
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: this page's script with sections = range(240, 256)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); Locations grouped by ParentID with count, first and last Z; Structures of type 1 with Label; Structures grouped by ParentID; Locations by Z with MosaicShape, VolumeX, VolumeY and Radius; script run 2026-12-07 on sections 240-255 and on the whole volume)"
 ---
 
@@ -216,27 +216,27 @@ It reads every cell location on the sections it needs, one section at a time. On
 about a minute and a half; the whole volume (`sections = None`) took about 13 minutes on 2026-12-07. Work through
 the volume a range of sections at a time if that is too long.
 
-Example on RC1 with `sections = range(240, 256)`, checked 2026-12-07 (shortened):
+Example on RC1 with `sections = range(240, 256)`, checked 2026-12-12 (shortened):
 
 ```text
-fragments (fewer than 20 sections): 13018; sections read: 16; fragment-cell pairs: 185
+fragments (fewer than 20 sections): 13020; sections read: 16; fragment-cell pairs: 154
 1. fragment 114564 'AC': 17 location(s), sections 245-263, 2 children
    cell 108045 'AC': sections 213-248
-   one profile on 4 section(s); best match 0.91: location 1183243 (section 245) and 1146152 (section 244)
+   one profile on 4 section(s); best match 0.88: location 1183243 (section 245) and 1146152 (section 244)
 2. fragment 62179 '': 1 location(s), sections 250-250, 1 children
    cell 62152 '': sections 247-252
-   one profile on 1 section(s); best match 0.63: location 806800 (section 250) and 806809 (section 251)
+   one profile on 1 section(s); best match 0.76: location 806800 (section 250) and 806614 (section 247)
 3. fragment 174247 '': 2 location(s), sections 251-252, 1 children
    cell 8901 'MC': sections 1-370
-   one profile on 1 section(s); best match 0.84: location 1476996 (section 252) and 1465059 (section 251); CHECK: the match is within the fragment's sections: a crossing process?
+   one profile on 1 section(s); best match 0.79: location 1476996 (section 252) and 1465059 (section 251); CHECK: the match is within the fragment's sections: a crossing process?
 ...
-5. fragment 95530 '': 11 location(s), sections 249-259, 2 children
-   cell 180 'CBb6': sections 1-305
-   one profile on 0 section(s); best match 0.92: location 1065068 (section 250) and 1027727 (section 247)
+6. fragment 187075 'MC': 12 location(s), sections 245-257, 2 children
+   cell 68539 'GC': sections 197-303
+   one profile on 0 section(s); best match 0.87: location 1543744 (section 245) and 903348 (section 244); CHECK: labels differ
 ...
-7. fragment 101439 'AC': 11 location(s), sections 240-250, 4 children
-   cell 9693 'CBb6': sections 1-279
-   one profile on 0 section(s); best match 0.86: location 1104316 (section 249) and 212223 (section 251); CHECK: labels differ
+9. fragment 99970 '': 14 location(s), sections 252-268, 1 children
+   cell 485 'CBb5': sections 1-259
+   one profile on 0 section(s); best match 0.83: location 1093635 (section 254) and 679413 (section 251)
 ...
 all pairs: fragment-pairs.csv
 ```
@@ -258,8 +258,8 @@ The labels are RC1's and show the pattern only; your volume prints its own. `fra
 - **CHECK: the match is within the fragment's sections**: the cell's location lies where the fragment also runs. A
   process crossing the fragment's path, or a fragment that is a branch of the cell, gives this.
 - **CHECK: labels differ**: both carry a label and the labels differ (a doubt mark `?` aside). One of them is wrong,
-  or they are two cells. In the example, rank 7 pairs a fragment labelled `AC` (RC1's broad amacrine label) with a
-  cell labelled `CBb6` (a bipolar label): look closely before you trust the match.
+  or they are two cells. In the example, rank 6 pairs a fragment labelled `MC` with a
+  cell labelled `GC` (a ganglion cell label): look closely before you trust the match.
 - **CHECK: types differ**: only when `cell_types` holds several types. Merge Structures joins only one type.
 - **CHECK: N candidate cells**: the fragment matches more than one cell. At most one of them is right; decide
   between them in the tissue before you merge any.
@@ -310,10 +310,8 @@ near its new end may now match.
 
 ## Limits
 
-- **Volume positions.** The best match compares locations on different sections in volume space. On RC1 those
-  positions are stale, by a few µm for some locations ({ref}`RC1 volume positions <rc1-volume-positions-stale>`), so
-  a true continuation can score low and a neighbour high. **one profile** uses mosaic positions on one section and
-  is not affected.
+- **Volume positions.** The best match compares locations on different sections in volume space, so
+  it depends on the stored volume positions. **one profile** uses mosaic positions on one section.
 - **Discs across sections.** Across sections every location is a disc of its radius, so an outline that is long and
   thin matches more than it covers. **one profile** uses the real outlines.
 - **Lines have no area.** Locations drawn as lines are left out of **one profile**.

@@ -6,7 +6,6 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/TemporarilyHiddenAnnotations.cs and UI/AnnotationOverlay.cs (Del hides the annotation under the mouse for a while, Insert brings it back; nothing is deleted; GoToLocation: F12 and Ctrl+G clear the last edited location; ReturnToLastEditedLocation: Backspace keeps it)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (Delete on the right double-click menu removes the location and its links; neighbours are not relinked)"
   - "connectomes-docs:source/how-to/trace-a-photoreceptor-terminal.md, trace-a-dyad-or-triad.md, trace-a-synapse-that-spans-several-sections.md, mark-ribbon-clusters-and-loops.md, choose-the-type-of-a-synapse-without-a-ribbon.md, trace-a-process-through-a-bundle-of-same-size-neighbours.md, tell-an-axon-from-a-dendrite-on-a-section.md, place-cells-by-depth-in-the-retina.md, recognise-and-trace-an-amacrine-cell.md (linked, not repeated)"
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180) Label CBb6 and Structures(172) Label CBa2, both type Cell; their children of types Ribbon Synapse, Postsynapse, BC Conventional Synapse and Gap Junction; their locations start on section 1; checked 2026-12-07)"
   - "Papers:21311605.pdf (Anderson et al. 2011, Mol Vis: RC1 sectioned from the inner nuclear layer to the ganglion cell layer)"
   - "PubMed:25158357 (Euler, Haverkamp, Schubert and Baden 2014, Nat Rev Neurosci 15:507-519: bipolar cells relay all photoreceptor signals to the inner retina; at least 13 types)"
@@ -171,7 +170,6 @@ The pathway and type are decided from the whole traced terminal, not from one se
 
 Depths use volume positions; check they are current before you measure
 ([Check a cell's volume positions are current before an analysis](check-a-cells-volume-positions-are-current-before-an-analysis.md)).
-On RC1 they are stale at the moment ({ref}`RC1 volume positions <rc1-volume-positions-stale>`).
 
 ## 8. Fix a mistake
 

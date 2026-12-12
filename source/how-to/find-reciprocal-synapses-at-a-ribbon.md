@@ -4,12 +4,11 @@ sources:
   - connectomes-docs:media/scripts/reciprocal_ribbons.py (this page's script)
   - "connectomes-docs:media/scripts/ribbon_partners.py (release_sites: halves linked to the same postsynaptic half merged)"
   - "connectomes-docs:media/scripts/connectivity_matrix.py (matrix_links: linked contacts oriented pre to post; cell-to-itself links left out; Counted)"
-  - "connectomes-docs:media/scripts/preview_refresh.py (CurrentPositions: locations mapped through the current registration)"
   - connectomes-docs:media/scripts/motifs.py (cell-level loops and Return_um, linked)
-  - "connectomes-docs:source/reference/example-volumes.md (rc1-volume-positions-stale)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Scale(); StructureTypes; Structures and StructureLinks of the whole volume; Locations of the ribbon halves of cells labelled CBb3, CBb3n, CBb5 and CBb6 and of their linked conventional inputs; 2026-12-07)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (SliceToVolume1, the current registration; 2026-12-07)"
   - viking-net48:Clients/Viking/WebAnnotation/UI/AnnotationMenu.cs at 1a5191e21
+  - "Rehearsal 2026-12-12, RC1 OData after the volume-position update: reciprocal_ribbons.py for CBb3, CBb3n, CBb5 and CBb6 with --figure, and this page's step 2 check"
 ---
 
 (reciprocal-ribbons)=
@@ -66,10 +65,7 @@ the figure before you keep it for another class or volume.
    {download}`ribbon_partners.py <../../media/scripts/ribbon_partners.py>`,
    {download}`connectivity_matrix.py <../../media/scripts/connectivity_matrix.py>`,
    {download}`partner_classes.py <../../media/scripts/partner_classes.py>`,
-   {download}`compare_cell_class.py <../../media/scripts/compare_cell_class.py>`,
-   {download}`preview_refresh.py <../../media/scripts/preview_refresh.py>` and
-   {download}`volume_frame_check.py <../../media/scripts/volume_frame_check.py>` into the folder (the last two are
-   for step 3).
+   {download}`compare_cell_class.py <../../media/scripts/compare_cell_class.py>` into the folder.
 3. Run it for the four labels (under a minute; it reads every link of the volume once, then the positions of the
    ribbons and inputs):
 
@@ -80,14 +76,14 @@ the figure before you keep it for another class or volume.
 
 It writes `rc1_<label>_reciprocal_partners.csv` (one row per linked site and partner cell, the columns above),
 `rc1_<label>_reciprocal_cells.csv` (one row per bipolar cell) and `rc1_reciprocal_by_class.csv`, and prints one line
-per label and the class table. On 2026-12-07:
+per label and the class table. On 2026-12-12:
 
 | Label | Cells | Linked sites | Partners that return | Within 1 µm | Median `Return_um` | Chance within 1 µm | Median `Chance_um` | Reciprocal sites, pooled | Median of cells (10+ linked sites) |
 |---|---|---|---|---|---|---|---|---|---|
-| `CBb3` | 26 | 722 | 269 | 82 % | 0.38 µm | 3 % | 13.3 µm | 28 % | 22 % (16 cells) |
-| `CBb3n` | 47 | 861 | 197 | 73 % | 0.52 µm | 2 % | 11.7 µm | 15 % | 14 % (21 cells) |
-| `CBb5` | 25 | 1356 | 530 | 76 % | 0.46 µm | 2 % | 17.2 µm | 28 % | 26 % (19 cells) |
-| `CBb6` | 16 | 631 | 117 | 64 % | 0.61 µm | 3 % | 13.4 µm | 12 % | 8 % (11 cells) |
+| `CBb3` | 26 | 722 | 269 | 82 % | 0.39 µm | 2 % | 13.2 µm | 28 % | 22 % (16 cells) |
+| `CBb3n` | 47 | 861 | 197 | 74 % | 0.50 µm | 2 % | 11.6 µm | 16 % | 14 % (21 cells) |
+| `CBb5` | 25 | 1356 | 530 | 75 % | 0.46 µm | 2 % | 17.2 µm | 28 % | 25 % (19 cells) |
+| `CBb6` | 16 | 631 | 117 | 63 % | 0.57 µm | 3 % | 13.4 µm | 12 % | 8 % (11 cells) |
 
 ```{figure} ../_static/figures/reciprocal-ribbons/rc1_reciprocal_distance.png
 :alt: Four panels, one per label (CBb3, CBb3n, CBb5, CBb6), each a cumulative plot on a logarithmic distance axis with a dotted vertical line at 1 micrometre. A solid blue line with circles, the partner's synapse back onto the cell, rises steeply below the dotted line, then levels off at 100 per cent. A dashed orange line with squares, as many inputs drawn at random from the same cell, stays low until far beyond it.
@@ -95,10 +91,10 @@ per label and the class table. On 2026-12-07:
 
 For each RC1 ON cone bipolar label, the share of partners' return synapses within each distance of the ribbon
 (blue), against as many inputs drawn at random from the same cell (orange), from `reciprocal_ribbons.py --figure`
-(RC1 OData, 2026-12-07). Dotted line: the 1 µm rule.
+(RC1 OData, 2026-12-12). Dotted line: the 1 µm rule.
 ```
 
-Text version: the distance axis runs from 0.05 to 100 micrometres. The blue line rises steeply between 0.1 and 1 micrometre and reaches 64 to 82 per cent at the dotted line, then reaches 100 per cent by about 30 micrometres. The orange line stays below 3 per cent until about 5 micrometres and rises between 5 and 30 micrometres. The number of returns written in the panels is 269, 197, 530 and 117.
+Text version: the distance axis runs from 0.05 to 100 micrometres. The blue line rises steeply between 0.1 and 1 micrometre and reaches 63 to 82 per cent at the dotted line, then reaches 100 per cent by about 30 micrometres. The orange line stays below 3 per cent until about 5 micrometres and rises between 5 and 30 micrometres. The number of returns written in the panels is 269, 197, 530 and 117.
 
 How to read it:
 
@@ -146,36 +142,36 @@ for label, c in enough.groupby("Label", sort=False):
     print(f"  {label}: {len(c)} cells, {q[0]} / {q[1]} / {q[2]} %, rho {rho:.2f}")
 ```
 
-On 2026-12-07:
+On 2026-12-12:
 
 ```text
 Distance rule at 0.5, 1 and 2 um: share of returns that count as reciprocal (%)
        0.5 um  1 um  2 um
 Label
 CBb3       65    82    88
-CBb3n      48    73    82
-CBb5       54    75    85
-CBb6       43    64    68
+CBb3n      50    74    82
+CBb5       55    75    85
+CBb6       43    63    68
 
-Returns sharing a section with the ribbon: 475 of 1113; the 1 um verdict from mosaic positions agrees for 443
-Sections between ribbon and return (nearest pair): {0: 137, 1: 275, 2: 205, 3: 145, 4: 105, 5: 246} (5 = 5 or more)
+Returns sharing a section with the ribbon: 475 of 1113; the 1 um verdict from mosaic positions agrees for 447
+Sections between ribbon and return (nearest pair): {0: 131, 1: 295, 2: 204, 3: 146, 4: 99, 5: 238} (5 = 5 or more)
 
 Per cell with 10+ linked sites: Reciprocal % (quartiles), and its rank correlation with InputsLinked %
-  CBb3: 16 cells, 12.8 / 21.8 / 31.2 %, rho 0.79
-  CBb3n: 21 cells, 10.6 / 14.3 / 17.5 %, rho 0.34
-  CBb5: 19 cells, 19.8 / 25.8 / 32.8 %, rho -0.09
+  CBb3: 16 cells, 12.8 / 21.8 / 32.0 %, rho 0.78
+  CBb3n: 21 cells, 10.6 / 14.3 / 18.2 %, rho 0.36
+  CBb5: 19 cells, 19.8 / 25.0 / 33.3 %, rho -0.16
   CBb6: 11 cells, 1.5 / 8.0 / 13.6 %, rho 0.65
 ```
 
-- **The rule is not knife-edge.** Moving it from 1 to 2 µm adds 4 to 10 points; halving it removes a fifth to a third of
+- **The rule is not knife-edge.** Moving it from 1 to 2 µm adds 5 to 10 points; halving it removes a fifth to a third of
   the returns, because a ribbon and its feedback synapse are both drawn as lines a few hundred nanometres long, and
   the distance is between those lines. Say which rule you used; compare classes only at the same rule.
 - **Mosaic positions agree.** Where ribbon and return share a section, the same rule on the mosaic positions (what
-  Viking draws) gives the same verdict for 443 of 475. In all 32 that differ, the nearest pair of shapes lies 1 to 5
+  Viking draws) gives the same verdict for 447 of 475. In all 28 that differ, the nearest pair of shapes lies 1 to 5
   sections apart, within 1 µm, while the pair on the shared section is farther: a difference of geometry, not of
   stored positions.
 - **Linking sets the per-cell share.** A reciprocal site needs the ribbon's link and the return's link. On `CBb3`
-  and `CBb6` the share rises with the cell's linked inputs (rank correlation 0.79 and 0.65), so a class difference
+  and `CBb6` the share rises with the cell's linked inputs (rank correlation 0.78 and 0.65), so a class difference
   in `Reciprocal %` is a difference in linking until shown otherwise. `Returns within 1 um %` in
   `rc1_reciprocal_by_class.csv` (of the partners that return, the share that return at the ribbon) needs both links
   in its numerator and denominator, so it depends much less on linking; compare classes on it, and use the rules in
@@ -183,51 +179,8 @@ Per cell with 10+ linked sites: Reciprocal % (quartiles), and its rank correlati
   `Reciprocal %`. The `50 %+ linked` rows of `rc1_reciprocal_by_class.csv` apply one such rule (half the cell's
   ribbon halves and half its input halves linked); here it keeps 1 to 9 cells per label.
 
-(reciprocal-ribbons-stale)=
-## 3. Check what stale volume positions do to the rule
-
-`Return_um` reads the stored volume positions. RC1's are stale at the moment
-({ref}`RC1 volume positions <rc1-volume-positions-stale>`): mapped through the current registration, half the
-locations move by 0.6 µm or less, one in ten by more than 3 µm, and section 222 is a registration fault. A
-1 µm rule could change with them. It barely does, because a ribbon and its return are a few sections apart (step 2)
-and neighbouring sections' stored positions are off by nearly the same amount. Check it on one label by running the
-script again on the positions the current registration gives (about a minute and a half; it reads each section's
-transform once). In the same `python` session, paste:
-
-% check: run
-```python
-from preview_refresh import CurrentPositions
-import reciprocal_ribbons
-
-current = CurrentPositions()
-now, _, _ = reciprocal_ribbons.run(["CBb6"], fetch=current.get_all)
-stored = pd.read_csv("rc1_CBb6_reciprocal_partners.csv")
-both = stored.merge(now["CBb6"][["Site", "Partner", "Return_um"]], on=["Site", "Partner"], suffixes=("", "_now"))
-both = both[both["Return_um"].notna()]
-change = (both["Return_um"] - both["Return_um_now"]).abs()
-flips = ((both["Return_um"] <= 1) != (both["Return_um_now"] <= 1)).sum()
-print(current.summary())
-print(f"{len(both)} returns: distance changed by a median {change.median():.2f} um, 90th percentile "
-      f"{change.quantile(0.9):.2f} um; {flips} change their 1 um verdict")
-```
-
-On 2026-12-07 for `CBb6`: the stored positions were a median 0.45 µm from the current ones, but each ribbon-to-return
-distance changed by a median 0.05 µm (0.23 µm at the 90th percentile), and 1 of 117 returns changed its verdict.
-Over all four labels, 21 of 1113 did.
-
-What this means for distance rules on RC1 until the positions are refreshed:
-
-- **Short distances over a few sections are safe.** The shift that staleness adds is shared by neighbouring
-  sections; a rule of about a micrometre between shapes a few sections apart is not moved by it.
-- **Long distances, or many sections apart, are not.** A distance across tens of sections (a loop onto another
-  varicosity, a return 20 µm away) mixes sections with different offsets, up to several µm. Don't set a rule there
-  from stored positions; run it on current positions as above, or wait for the refresh
-  ([Preview what a volume-position refresh will change](preview-what-a-volume-position-refresh-will-change-before-it-runs.md)).
-- **Section 222.** Its offset is a registration fault that a refresh will not fix. Check returns whose ribbon or
-  return lies on sections 221 to 223 by eye, or by `ReturnSameSection_um` when they share a section.
-
 (reciprocal-ribbons-use)=
-## 4. Look at the sites in Viking
+## 3. Look at the sites in Viking
 
 Every ID opens in Viking with **Go to Structure ID** (F11), like a cell number ([Find a cell](find-a-cell.md)): `Site`
 and `RibbonIDs` are the ribbon halves, `ReturnID` the return's postsynaptic half on the bipolar cell, `Partner` the
@@ -258,9 +211,8 @@ Write the rule, the date and the cells kept into the methods
 | What you see | Cause | Fix |
 |---|---|---|
 | `<label>: 0 cells, 0 linked sites, ...` | The label is not spelled as in RC1, or none of its ribbons is linked | Copy the label from the label list in [Query annotations with OData](query-annotations-with-odata.md) |
-| `ModuleNotFoundError: No module named 'ribbon_partners'` | A script is not in the folder | Download all seven scripts into one folder (step 1) |
+| `ModuleNotFoundError: No module named 'ribbon_partners'` | A script is not in the folder | Download all five scripts into one folder (step 1) |
 | `FileNotFoundError: ... rc1_CBb3_reciprocal_partners.csv` | Step 2 ran in another folder than step 1 | Start `python` in the folder that holds the CSV files |
-| `ModuleNotFoundError: No module named 'volume_frame_check'` | Step 3 needs both mapping scripts | Download `preview_refresh.py` and `volume_frame_check.py` (step 1) |
 | `requests.exceptions.ReadTimeout` | The OData service or the transform server was slow | Run the command again |
 
 ## Reference
