@@ -133,7 +133,6 @@ Then, day to day.
 - [Save every host's logs before a restart, for an incident](../how-to/save-every-hosts-logs-before-a-restart-for-an-incident.md): one folder, then a stripped copy to share.
 - [Find the log line behind a reported failure](../how-to/find-the-log-line-behind-a-failure.md): from a user's error to the server log line.
 - [What each server log records, and what it never records](../explanation/what-each-server-log-records-and-what-it-never-records.md): lines, time zone, retention and blind spots.
-- [Write a post-incident review](../how-to/write-a-post-incident-review.md): the template, and where to keep it.
 - [Read `stack.ps1` config and up refusals](../how-to/read-stack-ps1-config-and-up-refusals.md): every "not configured" line, stop and warning, with the fix.
 - [Read `stack.ps1 -Target` SSH failures](../how-to/read-stack-ps1-target-ssh-failures.md): SSH, the host's pwsh or launcher, or -Sync.
 - [Find and read a stack's saved before-action console logs](../how-to/find-and-read-a-stacks-saved-before-action-console-logs.md): when they are saved and what to look for.

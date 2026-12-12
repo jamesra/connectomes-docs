@@ -498,7 +498,6 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Recover from a lost or stolen operator machine | [Recover from a lost or stolen operator machine](../how-to/recover-from-a-lost-or-stolen-operator-machine.md) | new |
 | Run an incident from first report to all-clear | [Run an incident from first report to all-clear](../how-to/run-an-incident-from-first-report-to-all-clear.md) | new |
 | Save every host's logs before a restart, for an incident | [Save every host's logs before a restart, for an incident](../how-to/save-every-hosts-logs-before-a-restart-for-an-incident.md) | new |
-| Write a post-incident review | [Write a post-incident review](../how-to/write-a-post-incident-review.md) | new |
 | Test SQL Server memory cap | [Check or change the test SQL Server's memory cap](../how-to/check-or-change-the-test-sql-servers-memory-cap.md) | new |
 | Sections with the wrong pixel size | [Fix sections with the wrong pixel size](../how-to/fix-sections-with-the-wrong-pixel-size.md) | new |
 | Brute force on GPU workers | [Run brute-force registration on GPU workers](../how-to/run-brute-force-registration-on-gpu-workers.md) | new; untested on GPU |

@@ -187,7 +187,7 @@ day:
    [Check the services each day](check-the-services-each-day.md), or a page that was wrong or missing (tell the
    Docs session).
 
-Then write the review ([Write a post-incident review](write-a-post-incident-review.md)). When the follow-ups are
+When the follow-ups are
 done, delete the incident folder and its stripped copy
 ([Save every host's logs](save-incident-logs-keep), step 8).
 
