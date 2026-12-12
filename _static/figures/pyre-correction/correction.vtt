@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.533
+A wrong pair: membranes appear twice, once in magenta (695) and once in green (694).
+
+2
+00:00:02.533 --> 00:00:06.333
+Step 3, rough pose: the section is rotated and shifted into place.
+
+3
+00:00:06.333 --> 00:00:07.800
+Step 4: zoom in where membranes still appear twice.
+
+4
+00:00:07.800 --> 00:00:12.333
+Step 4: select a control point and move it until the membranes meet.
+
+5
+00:00:12.333 --> 00:00:15.333
+Registered: each membrane appears once and continues from one section to the next.

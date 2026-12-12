@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+RC1 sections 122 to 151 at one place: not registered (left), registered (right)
+
+2
+00:00:02.000 --> 00:00:06.667
+Watch one cell near the centre in each half
+
+3
+00:00:06.667 --> 00:00:09.000
+Left: each section is still in its own mosaic coordinates, so the cells jump
+
+4
+00:00:09.000 --> 00:00:13.500
+Right: registered, each cell stays put, so a tracer follows the right process

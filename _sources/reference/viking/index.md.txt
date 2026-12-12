@@ -1,0 +1,34 @@
+---
+page-kind: landing
+---
+
+# Viking reference
+
+Reference pages for the Viking client and servers. They are written in the Viking repository, next to the code,
+and copied here each time the site is built, which is at least every three hours.
+
+## Client
+
+From branch `Net4.8` of [Viking](https://github.com/jamesra/Viking/tree/Net4.8): `Documentation/source/Client/`, `VikingChangelog.md`.
+
+```{toctree}
+:maxdepth: 1
+
+Using the Viking client <client/toctree>
+Keyboard shortcuts <client/shortcuts>
+Change log <client/changelog>
+```
+
+## Servers
+
+From branch `dev` of [Viking](https://github.com/jamesra/Viking/tree/dev): `Documentation/source/server/`, `Documentation/source/deployment/`, `Documentation/source/developerdocs/`, `Documentation/source/export/`, `Documentation/source/decisions/`.
+
+```{toctree}
+:maxdepth: 1
+
+Servers <server/server/toctree>
+Deployment <server/deployment/toctree>
+Developer documentation <server/developerdocs/toctree>
+Export <server/export/toctree>
+Decision records <server/decisions/index>
+```

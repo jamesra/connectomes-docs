@@ -1,0 +1,1274 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Correlate one slow export across Export, OData and the database by time" href="correlate-one-slow-export-across-export-odata-and-the-database.html"><link rel="prev" title="Copy or move a volume safely" href="copy-or-move-a-volume.html">
+        <link rel="canonical" href="https://connectomes.pitt.edu/how-to/correct-a-registration-in-pyre.html">
+        <link rel="prefetch" href="../_static/site-mark.png" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Correct a registration in Pyre - Connectomes</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/site.css?v=b7f02824" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --font-stack: "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-stack--headings: "Segoe UI Variable Display", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-stack--monospace: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style>
+
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Connectomes</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky">
+<a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/site-mark.png" alt="" width="36" height="36">
+  </div>
+  <span class="sidebar-brand-text">Connectomes</span>
+</a>
+<form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+  <button type="submit" class="visually-hidden-submit">Search</button>
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/analyze-a-cell-network.html">Analyse cell 180’s connections in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/build-a-connectivity-matrix.html">Build a class-by-class connectivity matrix for RC1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/cluster-cells-by-stratification-and-test-with-partners.html">Cluster cells by stratification and test the clusters with their partners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/compare-cells-of-one-class.html">Compare the cells of one class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/redraw-a-circle-traced-cell-with-outlines.html">Redraw a circle-traced cell with outlines: cell 173511 in RC1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/settle-one-cells-unmarked-ends.html">Settle one cell’s unmarked ends: cell 260 in RC1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/type-an-unlabelled-cell-from-cmp-stratification-and-partners.html">Type an unlabelled cell from CMP, stratification and partners together</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/your-first-change-to-nornir.html">Your first change to Nornir: from clone to a tested pipeline change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/your-first-change-to-viking.html">Your first change to Viking: from clone to a tested fix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first-viking-session.html">Your first Viking session: cell 180 in RC1</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../start/index.html">Start here</a><input aria-label="Toggle navigation of Start here" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../start/scientist.html">Start here: scientist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start/annotator.html">Start here: annotator</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../start/operator.html">Start here: operator</a><input aria-label="Toggle navigation of Start here: operator" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../start/operator-nornir.html">Start here: build volumes with Nornir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/operator-servers.html">Start here: run the servers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../start/developer.html">Start here: developer</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">How-to guides</a><input aria-label="Toggle navigation of How-to guides" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="add-a-file-to-the-nornir-test-corpus.html">Add a file to the Nornir test corpus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-a-grpc-call.html">Add a gRPC call end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-a-key-or-help-entry-to-a-viking-command.html">Add a key, mouse gesture or help entry to a Viking command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-a-name-to-the-shared-certificate.html">Add a name to the shared certificate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-a-new-host-to-the-deployment.html">Add a new host to the deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-a-structure-type-or-annotation-field.html">Add a structure type or an annotation field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-a-viking-user-setting-or-preference.html">Add a Viking user setting or preference end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-a-volume-to-the-services.html">Add a volume to the services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-an-identity-migration.html">Add an EF Core migration to Identity and test it locally</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-captions-and-a-still-image-to-a-movie-on-this-site.html">Add captions and a still image to a movie on this site</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-newly-captured-sections-to-a-volume.html">Add newly captured sections to a volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-or-change-a-diagram-and-check-it-at-every-width.html">Add or change a diagram and check it at every width</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribute-to-this-site.html">Add or change a page on this site</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-or-change-a-web-applications-redirect-uris-in-identity.html">Add or change a web application’s redirect URIs in Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-or-remove-a-volumes-test-iis-applications.html">Add or remove a volume’s test (Debug) IIS applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-or-remove-an-operators-ssh-key-on-every-host.html">Add or remove an operator’s SSH key on every host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-or-replace-a-scripted-figure-on-this-site.html">Add or replace a scripted figure on this site</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-change-or-remove-a-name-on-the-dev-boxs-reverse-proxy.html">Add, change or remove a name on the dev box’s reverse proxy safely</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adopt-an-old-viking-volume.html">Adopt an old Viking-layout volume into Nornir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="answer-a-link-check-on-a-cell-you-no-longer-trace.html">Answer a link check on a cell you no longer trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="answer-a-reviewers-notes-after-needs-work.html">Answer a reviewer’s notes after Needs Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="answer-review-questions.html">Answer volume review questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apply-a-security-fix-to-a-container-image.html">Apply a security fix to a container image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ask-another-annotator-to-check-a-link-on-their-cell.html">Ask another annotator to check a link on their cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.html">Audit a cell’s self gap junctions: keyhole or annotation error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audit-same-cell-chemical-synapses-autapse-or-merged-cells.html">Audit same-cell chemical synapses: autapse or merged cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="back-up-and-restore-a-section.html">Back up and restore one section</a></li>
+<li class="toctree-l2"><a class="reference internal" href="back-up-and-restore-the-iis-volume-configuration.html">Back up and restore the IIS host’s per-volume configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="back-up-and-roll-back-a-volume.html">Back up and roll back a whole volume’s metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="back-up-the-annotation-transaction-log.html">Back up the annotation transaction log and set a schedule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="back-up-the-server-data.html">Back up the server data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="before-creating-a-docker-network-on-a-shared-host.html">Before creating a Docker network on a shared host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bookmarks-and-measuring.html">Bookmarks and measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bring-a-retired-volume-back-read-only.html">Bring a retired volume back as a read-only public volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bring-the-evidence-for-a-class-split-together.html">Bring the evidence for a class split together</a></li>
+<li class="toctree-l2"><a class="reference internal" href="build-a-robustness-table-for-convergence-onto-aii-cells.html">Build a robustness table for convergence onto AII cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="build-a-trial-slice-to-volume-and-compare-it-in-viking.html">Build a trial slice-to-volume and compare it in Viking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="build-a-volume.html">Build a volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="build-and-test-from-source.html">Build and test the tools from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="build-cmp-channels-and-register-them-into-a-tem-volume.html">Build light-microscopy (CMP) channels and register them into a TEM volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="build-or-rebuild-the-iis-host.html">Build or rebuild the IIS host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bump-a-nornir-packages-version.html">Bump a Nornir package’s version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="change-a-nas-address-or-smb-encryption.html">Change a NAS address or SMB encryption on a build host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="change-an-iis-pool-accounts-password.html">Change an IIS pool account’s password</a></li>
+<li class="toctree-l2"><a class="reference internal" href="change-channels-and-contrast-while-tracing.html">Change channels and contrast while tracing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="change-contrast-or-prune-cutoff.html">Change the contrast or prune cutoff for a few sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-a-cell-after-someone-else-merged-or-split-it.html">Check a cell after someone else merged or split it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-a-cells-links-after-its-sections-mosaic-was-replaced.html">Check a cell’s links after its section’s mosaic was replaced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-a-cells-volume-positions-are-current-before-an-analysis.html">Check a cell’s volume positions are current before an analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-a-figure-for-colour-blind-readers.html">Check a figure for colour-blind readers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-a-finished-volume-before-publishing-it.html">Check a finished volume before publishing it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-a-page-at-phone-and-ipad-width.html">Check a page at phone and iPad width</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-a-page-with-the-keyboard-and-a-screen-reader.html">Check a page with the keyboard and a screen reader</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-a-published-volume-before-telling-annotators-it-changed.html">Check a published volume before telling annotators it changed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-a-registration-with-the-mesh-views.html">Check a registration with the mesh views</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-a-viking-or-pyre-screenshot-for-colour-blind-readers.html">Check a Viking or Pyre screenshot for colour-blind readers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-a-volumes-annotation-schema-version-before-publishing-it.html">Check a volume’s annotation schema version before publishing it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-a-volumes-registration-chain-for-skipped-sections.html">Check a volume’s registration chain for skipped sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-and-compact-the-wsl-virtual-disk.html">Check and compact the WSL virtual disk when the drive under it fills</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-and-push-the-shared-certificate-after-each-renewal.html">Check and push the shared certificate after each renewal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-and-renew-the-hosts-registry-tokens.html">Check and renew the hosts’ registry tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-contrast-the-accessibility-check-cannot-measure.html">Check contrast the accessibility check cannot measure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-for-edge-effects-by-distance-from-the-volume-edge.html">Check for edge effects: partner counts by distance from the volume’s lateral edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-generic-labels-in-a-connectivity-matrix.html">Check generic labels in a connectivity matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-how-a-result-moves-when-doubtful-cells-are-counted.html">Check how a result moves when doubtful cells are counted</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-how-a-rod-pathway-result-moves-with-the-fragment-cut.html">Check how a rod pathway result moves with the fragment cut</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-how-generic-labels-move-a-pathway-share.html">Check how generic labels (AC, GAC, BC) move a pathway share</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.html">Check how truncation at the top and bottom of the volume biases per-cell measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-identitys-token-signing-keys-and-what-idx10503-means.html">Check Identity’s token-signing keys and what IDX10503 means</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-or-change-the-test-sql-servers-memory-cap.html">Check or change the test SQL Server’s memory cap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-rod-bipolar-terminal-completeness-before-a-rod-pathway-analysis.html">Check rod bipolar terminal completeness before a rod pathway analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-that-a-cells-synapses-and-gap-junctions-lie-on-its-cable.html">Check that a cell’s synapses and gap junctions lie on its traced cable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-that-a-class-is-complete-before-population-statistics.html">Check that a class is complete before population statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-that-a-published-stosgroup-zip-matches-the-groups-stos-files.html">Check that a published StosGroup zip matches the group’s .stos files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-that-a-restored-registration-reached-the-server.html">Check that a restored registration reached the server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-that-an-annotated-volumes-positions-are-in-one-frame.html">Check that an annotated volume’s positions are all in one frame</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-annotators-viking-caches-after-a-registration-change.html">Check that annotators’ Viking caches match the server after a registration change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-that-both-halves-of-a-gap-junction-agree.html">Check that both halves of a gap junction agree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-that-every-operator-machines-targets-file-agrees-with-the-hosts.html">Check that every operator machine’s targets file agrees with the hosts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-that-linked-halves-sit-on-sections-near-each-other.html">Check that linked halves sit on sections near each other</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-and-roll-back-the-documentation-site.html">Check that the documentation site serves the latest build, and roll it back</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-the-gap-junction-coupling-matrix-with-doubtful-cells-counted.html">Check the gap-junction coupling matrix with doubtful cells counted</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-the-iis-host.html">Check the IIS host’s health</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-the-services-each-day.html">Check the services each day</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-tile-brightness-gains-after-import.html">Check tile brightness gains after import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-what-stack-ps1-up-would-change-on-a-host.html">Check what <code class="docutils literal notranslate"><span class="pre">stack.ps1</span> <span class="pre">&lt;stack&gt;</span> <span class="pre">up</span></code> would change on a host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-whether-splitting-a-cell-class-is-supported.html">Check whether splitting a cell class is supported</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-whether-unlabelled-partners-are-fragments.html">Check whether unlabelled partners are fragments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-which-model-answered-an-outline.html">Check which model answered an outline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-your-cells-after-a-section-was-rebuilt-or-remapped.html">Check your cells after a section was rebuilt or remapped</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-your-own-cell-before-you-tag-it-done.html">Check your own cell before you tag it Done</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check-restart-and-restore-the-review-site.html">Check, restart and restore the review site</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choose-crushk-and-cropto-for-a-new-microscope.html">Choose -CrushK and -CropTo for a new microscope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.html">Choose -DefaultThreshold from the prune scores of crushed tiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choose-a-registration-layout-for-a-series-with-many-damaged-sections.html">Choose a registration layout for a series with many damaged sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choose-a-segmentation-service.html">Choose a segmentation service and model in Viking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choose-cells-for-a-compartmental-model.html">Choose cells for a compartmental model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choose-off-edge-or-untraceable.html">Choose Off Edge or Untraceable at the end of a process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choose-or-change-the-center-section.html">Choose or change the center section</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choose-the-type-of-a-synapse-without-a-ribbon.html">Choose the type of a synapse without a ribbon</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choose-the-volume-transform.html">Choose the volume transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clean-up-stale-slicetovolume-files-after-a-center-change.html">Clean up stale SliceToVolume files after a center change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clear-vikings-image-cache.html">Clear Viking’s image cache when tiles look stale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-a-case-series-with-published-values-cell-by-cell.html">Compare a case series with published values cell by cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-synapse-depths-with-the-arbor.html">Compare a class’s synapse depths with its arbor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-a-median-count-between-two-classes-with-tracing-extent-as-a-covariate.html">Compare a median count between two classes with tracing extent as a covariate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-a-share-between-two-classes-when-most-cells-have-none.html">Compare a share between two classes when most cells have none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-on-and-off-bipolar-classes-on-the-reciprocal-share.html">Compare ON and OFF bipolar classes on the reciprocal share</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-presynaptic-and-postsynaptic-line-lengths-on-the-same-synapse.html">Compare presynaptic and postsynaptic line lengths on the same synapse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-ribbon-counts-per-terminal-between-two-classes.html">Compare ribbon counts per terminal between two classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-two-builds-of-a-whole-volume.html">Compare two builds of a whole volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-two-builds-of-one-section-side-by-side.html">Compare two builds of one section side by side</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-two-cell-classes-statistically.html">Compare two cell classes statistically</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-two-cell-classes-partner-distributions.html">Compare two cell classes’ partner distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-two-classes-band-medians-with-a-permutation-test-within-extent-bands.html">Compare two classes’ band medians with a permutation test within extent bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-two-labels-stratification-profiles.html">Compare two labels’ stratification profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-two-segmentation-models-on-the-same-cells.html">Compare two segmentation models on the same cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare-where-aii-cells-get-bipolar-input-with-where-they-couple.html">Compare where AII cells get bipolar input with where they couple</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compute-a-synapse-density-per-um-of-cable-matched-on-tracing-extent.html">Compute a synapse density per µm of cable, matched on tracing extent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compute-code-histograms-for-older-crushed-volumes.html">Compute code histograms for older crushed volumes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compute-gap-junction-coupling-density-per-um-of-cable-matched-on-extent.html">Compute gap-junction coupling density per µm of cable, matched on extent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="confirm-a-soma-nucleus-size-and-the-sections-it-spans.html">Confirm a soma: nucleus, size and the sections it spans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="connect-to-a-volume.html">Connect to a volume and log in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convert-a-locations-shape-circle-outline-line-and-what-it-keeps.html">Convert a location’s shape (circle, outline, line) and what it keeps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="copy-or-move-a-volume.html">Copy or move a volume safely</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Correct a registration in Pyre</a></li>
+<li class="toctree-l2"><a class="reference internal" href="correlate-one-slow-export-across-export-odata-and-the-database.html">Correlate one slow export across Export, OData and the database by time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="count-ribbon-synapse-partners-dyads-and-triads-per-class.html">Count ribbon synapse partners (dyads and triads) per class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="count-rod-bipolar-to-aii-convergence-and-divergence-per-aii-cell-matched-on-extent.html">Count rod bipolar to AII convergence and divergence, per AII cell, matched on extent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="couple-two-aii-cells-through-their-annotated-gap-junctions-in-neuron.html">Couple two AII cells through their annotated gap junctions in NEURON</a></li>
+<li class="toctree-l2"><a class="reference internal" href="create-and-register-a-volume-database.html">Create and register a new volume database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debug-and-profile-nornir-python.html">Debug and profile Nornir Python in the programmer shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debug-the-identity-server-locally.html">Debug the Identity server and management site locally</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debug-the-iis-services.html">Debug the IIS services (Export, OData, WCF)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debug-the-viking-client.html">Debug the Viking client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deploy-and-check-the-export-portal.html">Deploy and check the Export Portal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deploy-and-update-stacks.html">Deploy and update stacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deploy-the-iis-services-and-roll-back.html">Deploy the IIS services and roll back</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deposit-a-snapshot-with-the-methods-table-for-a-fully-offline-rebuild.html">Deposit a snapshot with the methods table for a fully offline rebuild</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnose-and-repair-a-volumes-export-application.html">Diagnose and repair a volume’s Export application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="draw-outlines-pen-and-segmentation.html">Draw and correct cell outlines with Pen Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="edit-a-stosmap.html">Edit a StosMap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="empty-the-section-correction-services-transform-cache.html">Empty the section-correction service’s transform cache and force a rebuild</a></li>
+<li class="toctree-l2"><a class="reference internal" href="estimate-how-many-cells-you-need-to-compare-two-classes.html">Estimate how many cells you need to compare two classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="estimate-how-many-cells-you-need-to-detect-a-correlation.html">Estimate how many cells you need to detect a correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.html">Estimate how much of a cell lies outside the volume before measuring it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluate-a-model-and-decide-whether-to-serve-it.html">Evaluate a model and decide whether to serve it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export-annotations.html">Export a cell’s synapses and gap junctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export-a-class-of-skeletons-to-navis-or-neuron.html">Export a class’s skeletons to navis or NEURON</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export-a-training-set.html">Export a training set for segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export-a-training-set-from-another-labs-volume.html">Export a training set from another lab’s volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export-cmp-channel-intensities-per-cell.html">Export molecular (CMP) channel intensities per cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export-the-registered-sections-as-an-image-stack.html">Export the registered sections as an image stack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-a-cell.html">Find a cell by its number</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-and-clean-up-duplicate-synapse-halves.html">Find and clean up duplicate synapse halves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-and-fix-a-gap-in-the-registration-chain.html">Find and fix a gap in the registration chain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-and-fix-a-link-to-a-location-far-away.html">Find and fix a link to a location far away</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-and-fix-common-tracing-mistakes.html">Find and fix common tracing mistakes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-and-read-a-stacks-saved-before-action-console-logs.html">Find and read a stack’s saved before-action console logs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-and-read-identitys-log-files.html">Find and read Identity’s log files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-and-read-out-of-memory-kills-after-an-incident.html">Find and read out-of-memory kills after an incident</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-bad-section-pairs.html">Find bad section pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-cells-merged-from-two-cells.html">Find cells merged from two cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-cells-whose-end-marks-contradict-children-beyond-them.html">Find cells whose end marks contradict children beyond them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-cells-whose-partners-differ-from-their-class.html">Find cells whose partners differ from their class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-cells-whose-tracing-stops-at-a-hole-of-missing-tiles.html">Find cells whose tracing stops at a hole of missing tiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-child-structures-on-the-wrong-cell.html">Find child structures on the wrong cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-child-structures-whose-type-doesnt-fit-their-parent.html">Find child structures whose type doesn’t fit their parent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-circles-larger-than-their-membrane.html">Find circles larger than their membrane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-containers-a-host-runs-outside-its-stacks.html">Find containers a host runs outside its stacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-damaged-sections-from-the-difference-image-means.html">Find damaged sections from the difference-image means</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-fragments-that-carry-both-halves-of-one-synapse.html">Find fragments that carry both halves of one synapse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-fragments-to-merge-across-a-volume.html">Find fragments to merge across a volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-gaps-inside-a-structures-run-of-sections.html">Find gaps inside a structure’s run of sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-lost-work-across-nornir-submodules.html">Find lost work across Nornir’s submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-off-edge-marks-placed-away-from-the-volumes-edge.html">Find Off Edge marks placed away from the volume’s edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-open-ends-next-to-a-missing-or-damaged-section.html">Find open ends next to a missing or damaged section</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-reciprocal-and-serial-motifs.html">Find reciprocal and serial motifs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-reciprocal-synapses-at-a-ribbon.html">Find reciprocal synapses at a ribbon</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-structures-with-no-locations-or-with-locations-on-a-missing-section.html">Find structures with no locations or with locations on a missing section</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-synapse-halves-linked-to-their-own-cell.html">Find synapse halves linked to their own cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-synapse-halves-that-sit-outside-their-cells-sections.html">Find synapse halves that sit outside their cell’s sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-synapse-halves-whose-link-points-the-wrong-way.html">Find synapse halves whose link points the wrong way</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-synapses-that-sit-over-a-hole-of-missing-tiles.html">Find synapses that sit over a hole of missing tiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-the-log-line-behind-a-failure.html">Find the log line behind a reported failure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-the-pages-a-code-change-affects.html">Find the pages a code change affects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-the-partner-classes-of-a-cell-class.html">Find the partner classes of a cell class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-the-sections-a-failed-brute-force-registration-skipped.html">Find the sections a failed brute-force registration skipped, and decide: re-register or make a leaf section</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-the-sections-where-a-cell-is-still-drawn-with-circles.html">Find the sections where a cell is still drawn with circles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-the-slow-stage-of-a-build-from-its-timing-logs.html">Find the slow stage of a build from its timing logs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-two-cells-traced-through-one-profile.html">Find two cells traced through one profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-unlinked-location-islands-inside-a-cell.html">Find unlinked location islands inside a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-where-a-stacks-setting-or-secret-is-set.html">Find where a stack’s setting or secret is set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-where-a-trace-left-its-cell.html">Find where a trace left its cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-where-along-the-ipl-depth-aii-cone-bipolar-gap-junctions-sit.html">Find where along the IPL depth AII–cone bipolar gap junctions sit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-where-synapses-sit-along-a-process-thick-or-thin-stretches.html">Find where synapses sit along a process: thick or thin stretches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-where-two-classes-contact-each-other-in-the-ipl.html">Find where two classes contact each other in the IPL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-which-build-each-service-container-runs.html">Find which build each service container runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-which-of-your-edits-did-not-save.html">Find which of your edits did not save</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-which-stosmap-and-stosgroup-a-published-vikingxml-was-made-from.html">Find which StosMap and StosGroup a published VikingXML was made from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-why-annotations-load-slowly-or-are-missing-in-viking.html">Find why annotations load slowly or are missing in Viking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-why-one-viking-save-failed-on-the-wcf-annotation-server.html">Find why one Viking save failed on the WCF annotation server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-why-the-gpu-reset-and-a-segmentation-server-lost-its-cuda-context.html">Find why the GPU reset and a segmentation server lost its CUDA context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="find-your-cells-unlinked-synapse-halves-across-the-volume.html">Find your cells’ unlinked synapse halves across the volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fix-a-broken-storage4-mount-in-the-training-container.html">Fix a broken /storage4 mount in the training container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="split-or-merge-a-cell.html">Fix a cell traced into its neighbour, or join two pieces of one cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fix-a-linkcheck-failure.html">Fix a linkcheck failure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fix-a-page-pulled-from-the-viking-repository-that-breaks-the-build.html">Fix a page pulled from the Viking repository that breaks the build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fix-tile-placement-with-manual-offsets.html">Fix a section’s tile placement with manual offsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fix-a-synapse-half-on-the-wrong-cell-or-type.html">Fix a synapse half on the wrong cell or of the wrong type</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fix-sections-with-the-wrong-pixel-size.html">Fix sections with the wrong pixel size with -PixelSpacingOverrides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="free-disk-space-inside-a-volume.html">Free disk space inside a volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="free-disk-space-on-a-host.html">Free disk space on a host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="free-disk-space-on-the-dev-box.html">Free disk space on the dev box</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get-a-cell-skeleton.html">Get a cell’s skeleton in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get-and-accept-a-segmentation-proposal.html">Get and accept a segmentation proposal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get-and-renew-a-certificate-for-an-nginx-volume-server.html">Get and renew a certificate for an nginx volume server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get-commits-out-of-a-nornir-dev-container.html">Get commits out of a Nornir dev container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get-started-with-nornir.html">Get started with Nornir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="give-the-proxy-and-identity-their-own-address-on-the-public-vlan.html">Give the proxy and Identity their own address on the public VLAN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand-a-half-traced-cell-to-another-annotator.html">Hand a half-traced cell to another annotator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand-a-host-over-to-another-operator.html">Hand a host over to another operator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="handle-damaged-and-missing-sections.html">Handle damaged and missing sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hide-and-show-structure-types.html">Hide and show structure types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="import-from-dm4-mrc-or-a-plain-image-folder.html">Import from DM4, MRC or a plain image folder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install-and-renew-the-iis-certificate.html">Install and renew the IIS certificate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install-the-shared-certificate-by-hand-when-renewal-fails.html">Install the shared certificate by hand when renewal fails</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install-viking.html">Install Viking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="judge-a-small-structure-zoom-contrast-and-adjacent-sections.html">Judge a small structure: zoom, contrast and adjacent sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="keep-a-windows-dev-boxs-c-drive-from-filling.html">Keep a Windows dev box’s C: drive from filling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="keep-import-caches-off-an-archived-capture.html">Keep import caches off an archived capture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="keep-one-calendar-of-every-expiring-token-licence-and-certificate.html">Keep one calendar of every expiring token, licence and certificate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="label-axon-and-dendrite-in-a-skeleton.html">Label axon and dendrite in an exported skeleton</a></li>
+<li class="toctree-l2"><a class="reference internal" href="label-tag-and-note-a-structure.html">Label, tag and add notes to a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="link-a-gap-junction-between-sister-branches-of-one-cell.html">Link a gap junction between sister branches of one cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="link-the-pieces-a-merge-left-apart.html">Link the pieces a merge left apart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="list-a-volumes-untraced-sections.html">List a volume’s untraced sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="list-the-cells-you-have-claimed-or-left-open.html">List the cells you have claimed or left open</a></li>
+<li class="toctree-l2"><a class="reference internal" href="list-the-generic-labelled-partners-to-check-in-viking-for-cells-near-a-cut.html">List the generic-labelled partners to check in Viking for cells near a cut</a></li>
+<li class="toctree-l2"><a class="reference internal" href="list-structures-by-type.html">List the structures of a type, or a cell’s children</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lock-and-unlock-a-mosaic-or-section.html">Lock and unlock a mosaic or section by hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="make-a-cross-repo-change.html">Make a change that spans repositories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="make-an-analysis-reproducible.html">Make an analysis reproducible</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capture-images-and-frames.html">Make figures from a volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="make-one-section-look-different.html">Make one section look different</a></li>
+<li class="toctree-l2"><a class="reference internal" href="manage-users-and-permissions.html">Manage users and permissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="map-a-gap-junction-coupling-network.html">Map a gap-junction coupling network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mark-contacts-that-carry-no-signal.html">Mark contacts that carry no signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mark-organelles-and-markers.html">Mark organelles and markers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mark-ribbon-clusters-and-loops.html">Mark ribbon material that is not a synapse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mark-the-ends-of-a-cell.html">Mark the ends of a cell and find unfinished branches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="match-an-unlabelled-cell-to-a-class.html">Match an unlabelled cell to a class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="match-cells-on-tracing-extent-before-comparing-rates-between-classes.html">Match cells on tracing extent before comparing rates between classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-a-cells-stratification-profile.html">Measure a cell’s stratification profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-a-class-mosaic-regularity-and-density.html">Measure a class’s mosaic: soma density and regularity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-branch-angles-and-taper-across-a-class.html">Measure branch angles and taper across a class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-convergence-and-divergence-of-a-pathway.html">Measure convergence and divergence of a pathway</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-dendritic-field-coverage-and-tiling.html">Measure dendritic field coverage and tiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-distance-along-the-cable.html">Measure distance along the cable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-divergence-with-the-aii-only-share-of-rod-bipolar-outputs-as-the-linking-rule.html">Measure divergence with the AII-only share of rod bipolar outputs as the linking rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-how-consistently-annotators-draw-soma-circles.html">Measure how consistently annotators draw soma circles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-how-consistently-annotators-size-synapses.html">Measure how consistently annotators size synapses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-linking-completeness-per-class-before-a-partner-analysis.html">Measure linking completeness per class before a partner analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-morphometrics-across-a-class.html">Measure morphometrics across a class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-process-calibre-by-ipl-depth-across-a-class.html">Measure process calibre by IPL depth across a class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-refine-memory-on-one-full-size-section-pair.html">Measure refine memory on one full-size section pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-soma-size-per-class.html">Measure soma size per class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-soma-volume-and-how-much-circles-inflate-it.html">Measure soma volume from outlined cells (Cavalieri) and how much circles inflate it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-synapse-density-along-a-cell.html">Measure synapse density along a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure-synapse-size-and-position.html">Measure synapse size and position across a class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="merge-a-fragment-into-its-cell.html">Merge a fragment into its cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migrate-from-the-old-docker-layout.html">Migrate from the old Docker layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mirror-and-select-a-training-set-on-the-wsl-disk.html">Mirror and select a training set on the WSL disk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mount-the-nas-in-wsl-for-the-training-mirror.html">Mount the NAS in WSL for the training mirror</a></li>
+<li class="toctree-l2"><a class="reference internal" href="move-a-dev-box-service-to-its-stack.html">Move a dev box service from its legacy deploy to its stack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="move-a-dev-box-service-to-viking-certs.html">Move a dev box service from its own certificate renewer to viking-certs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="move-a-grpc-service-stack-to-another-host.html">Move a gRPC service stack to another host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="move-a-segmentation-model-between-networks-without-a-gap.html">Move a segmentation model between networks without a gap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="move-a-volume-to-new-web-hosting.html">Move a volume to new web hosting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="move-identity-to-another-host.html">Move Identity to another host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="move-or-delete-an-annotation-another-annotator-made.html">Move or delete an annotation another annotator made</a></li>
+<li class="toctree-l2"><a class="reference internal" href="move-the-center-section-back.html">Move the center section back</a></li>
+<li class="toctree-l2"><a class="reference internal" href="move-viking-to-a-new-computer.html">Move your Viking bookmarks and settings to a new computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="narrow-the-brute-force-search-with-anglerange-and-noflipcheck.html">Narrow the brute-force search with -AngleRange and -NoFlipCheck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="open-a-cells-skeleton-in-a-neuron-simulator.html">Open a cell’s skeleton in a neuron simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operate-the-dev-boxs-grpc-annotation-services.html">Operate the dev box’s gRPC annotation services for RC1 and RC2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operate-the-section-correction-service.html">Operate the section-correction service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operate-the-segmentation-server.html">Operate the segmentation server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operate-the-training-container-and-the-galleries.html">Operate the training container and the galleries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="patch-a-host.html">Patch the OS, Docker or the NVIDIA driver on a host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pick-a-cell-and-hand-it-on.html">Pick a cell to trace and hand it on</a></li>
+<li class="toctree-l2"><a class="reference internal" href="place-a-cells-synapses-as-inputs-in-a-neuron-model.html">Place a cell’s annotated synapses as inputs in a NEURON model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="place-a-structure-type-that-has-no-key.html">Place a structure type that has no key</a></li>
+<li class="toctree-l2"><a class="reference internal" href="place-boundary-markers-for-a-layer.html">Place boundary markers for a layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="place-cells-by-depth-in-the-retina.html">Place cells by depth in the retina</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plan-a-maintenance-window.html">Plan a maintenance window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plan-a-window-for-recreating-the-dev-boxs-identity.html">Plan a window for recreating the dev box’s Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot-aii-coupling-density-against-tracing-extent-per-cell.html">Plot AII coupling density against tracing extent, per cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot-reciprocal-share-against-linking-for-every-bipolar-cell.html">Plot reciprocal share against linking for every bipolar cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-vikingau-at-a-dev-box-grpc-annotation-service.html">Point VikingAU at a dev box gRPC annotation service safely</a></li>
+<li class="toctree-l2"><a class="reference internal" href="port-a-net48-client-fix-to-dev.html">Port a <code class="docutils literal notranslate"><span class="pre">Net4.8</span></code> client fix to <code class="docutils literal notranslate"><span class="pre">dev</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="practise-recovering-from-an-expired-certificate.html">Practise recovering from an expired certificate in throwaway containers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preview-a-wpf-dialog-or-help-control-without-starting-viking.html">Preview a WPF dialog or help control without starting Viking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preview-the-site-locally-while-you-edit.html">Preview the site locally while you edit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preview-what-a-volume-position-refresh-will-change-before-it-runs.html">Preview what a volume-position refresh will change before it runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile-and-debug-gpu-stages.html">Profile and debug GPU (CuPy) stages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protect-a-slice-to-slice-pair.html">Protect a slice-to-slice pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publish-a-volume-folder-to-the-web-server.html">Publish a volume folder to the web server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publish-and-pin-a-release-image-set.html">Publish and pin a release image set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="put-a-confidence-interval-on-a-per-band-median.html">Put a confidence interval on a per-band median</a></li>
+<li class="toctree-l2"><a class="reference internal" href="put-a-confidence-interval-on-one-connectivity-matrix-square.html">Put a confidence interval on one connectivity-matrix square</a></li>
+<li class="toctree-l2"><a class="reference internal" href="put-annotator-variance-into-class-comparisons.html">Put annotator variance into class comparisons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="query-annotations-with-odata.html">Query annotations with OData</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rank-cells-whose-tracing-stops-short-of-their-synapses.html">Rank cells whose tracing stops short of their synapses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="re-publish-one-stosgroup-after-hand-edits.html">Re-publish one StosGroup after hand edits without re-running TEMAlign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="re-register-a-cmp-section-after-a-tem-re-registration.html">Re-register a CMP section after a TEM re-registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="re-run-a-build-after-a-change.html">Re-run a build after a change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="re-run-an-analysis-after-the-volume-positions-are-refreshed.html">Re-run an analysis after the volume positions are refreshed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="re-run-one-stage-for-one-section.html">Re-run one stage for one section</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-a-cells-history-who-changed-what-and-when.html">Read a cell’s history: who changed what and when</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-a-containers-logs-and-find-why-it-restarted.html">Read a container’s logs and find why it restarted</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-a-failed-site-ci-run.html">Read a failed site CI run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-a-nornir-build-log.html">Read a Nornir build log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-a-stacks-health-line-in-stack-ps1-status.html">Read a stack’s health line in <code class="docutils literal notranslate"><span class="pre">stack.ps1</span></code> status and up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-a-volumes-structure-types-before-you-start.html">Read a volume’s structure types before you start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-and-fix-a-check-examples-failure.html">Read and fix a check_examples.py failure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-and-tune-grid-refine-results.html">Read and tune Grid refine results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-health-check-output-and-fix-an-unhealthy-container.html">Read health-check output and fix an unhealthy container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-stack-ps1-target-ssh-failures.html">Read <code class="docutils literal notranslate"><span class="pre">stack.ps1</span> <span class="pre">-Target</span></code> SSH failures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-stack-ps1-config-and-up-refusals.html">Read <code class="docutils literal notranslate"><span class="pre">stack.ps1</span></code> config and up refusals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-stack-doctor-output-line-by-line.html">Read <code class="docutils literal notranslate"><span class="pre">stack.ps1</span> <span class="pre">doctor</span></code> output line by line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-the-errors-file-which-error-lines-are-expected.html">Read the errors file: which ERROR lines are expected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-the-export-services-log-for-one-failed-export.html">Read the Export service’s log for one failed export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-the-gallery-routers-and-the-galleries-logs.html">Read the gallery-router’s and the galleries’ logs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-the-grpc-annotation-services-log-for-one-user-report.html">Read the gRPC annotation service’s log for one user report</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-the-iis-w3c-log-for-one-odata-or-export-request.html">Read the IIS W3C log for one OData or Export request</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-the-mosaic-report.html">Read the mosaic report and decide what to fix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-the-proxys-logs-for-one-name.html">Read the proxy’s logs for one name</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-the-segmentation-servers-request-log-for-one-user-report.html">Read the segmentation server’s request log for one user report</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-the-stos-warp-metric-heat-maps.html">Read the stos warp-metric heat maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-the-translate-reports-needs-review-split-and-act-on-it.html">Read the Translate report’s needs-review split and act on it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-the-volume-report-for-registration-faults.html">Read the volume report for registration faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read-viking-certs-renew-log.html">Read viking-certs’ renew log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rebuild-one-section-after-replacing-its-tiles.html">Rebuild one section after replacing its tiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rebuild-slicetovolume1-on-an-annotated-volume.html">Rebuild SliceToVolume1 on an annotated volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rebuild-the-web-host-on-new-hardware.html">Rebuild the web host on new hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recognise-a-ganglion-cell-dendrite-among-amacrine-processes.html">Recognise a ganglion cell dendrite among amacrine processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recognise-a-keyhole-and-trace-the-process-through-it.html">Recognise a keyhole and trace the process through it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recognise-a-somas-nucleus-and-organelles.html">Recognise a soma’s nucleus and organelles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recognise-and-trace-a-bipolar-cell-to-its-axon-terminal.html">Recognise and trace a bipolar cell to its axon terminal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recognise-and-trace-a-horizontal-cell.html">Recognise and trace a horizontal cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recognise-and-trace-a-muller-cell-through-the-layers.html">Recognise and trace a Müller cell through the layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recognise-and-trace-an-amacrine-cell.html">Recognise and trace an amacrine cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recognise-damaged-and-missing-sections-while-tracing.html">Recognise damaged and missing sections while tracing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recognise-microglia-and-trace-their-processes.html">Recognise microglia and trace their processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.html">Record a cell’s class when the soma is outside the volume or the class is uncertain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recover-a-host-after-a-reboot.html">Recover a host after a reboot or power cut</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recover-annotation-history-from-change-data-capture.html">Recover annotation history from change data capture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recover-edits-made-while-a-sections-mosaic-was-being-replaced.html">Recover edits made while a section’s mosaic was being replaced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recover-from-a-lost-or-stolen-operator-machine.html">Recover from a lost or stolen operator machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recover-from-an-expired-certificate-on-one-host.html">Recover from an expired certificate on one host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.html">Recover the dev box after a Docker Desktop or WSL restart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recover-the-whole-site.html">Recover the whole site after losing several hosts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recreate-one-container-after-its-bind-mounted-file-or-setting-changed.html">Recreate one container after its bind-mounted script or setting changed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="refresh-volume-positions-headless-with-vikingau.html">Refresh volume positions headless with VikingAU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="register-across-a-damaged-section-with-numadjacentsections-2.html">Register across a damaged section with -NumAdjacentSections 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="register-or-replace-the-grpc-annotation-introspection-client.html">Register or replace the gRPC annotation service’s introspection client in Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rehearse-a-stack-change-on-a-scratch-layout.html">Rehearse a stack change on a scratch layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rehearse-an-operator-machines-first-deploy-against-one-host.html">Rehearse an operator machine’s first deploy against one host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reissue-the-shared-certificate-after-a-key-leak.html">Reissue the shared certificate after a key leak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-a-viking-client-build.html">Release a Viking client build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-nornir-images.html">Release Nornir images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="remove-a-correction-set-no-context-uses.html">Remove a correction set no context uses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="remove-or-re-run-a-transform-or-stosgroup.html">Remove or re-run one transform or StosGroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rename-sections-and-volumes-in-the-vikingxml.html">Rename sections and volumes in the VikingXML</a></li>
+<li class="toctree-l2"><a class="reference internal" href="render-a-cell-in-3d.html">Render a cell in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="renew-the-identity-certificate.html">Renew the Identity certificate, and fix a failed renewal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repair-a-missing-or-damaged-pyramid-tile.html">Repair a missing or damaged pyramid tile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repair-a-volumes-volumedata-xml.html">Repair a volume’s VolumeData.xml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="replace-a-failed-compute-host.html">Replace a failed compute host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="replace-a-section-mosaic.html">Replace a section’s mosaic on an annotated volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reply-to-a-link-check-another-annotator-sent-you.html">Reply to a link check another annotator sent you</a></li>
+<li class="toctree-l2"><a class="reference internal" href="report-a-bad-section.html">Report a bad section or registration from Viking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="report-a-case-series-of-a-few-well-linked-cells.html">Report a case series of a few well-linked cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choose-a-pooled-share-or-a-median-of-cells.html">Report a pooled share or a median of cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="report-a-result-under-every-combination-of-inclusion-rules.html">Report a result under every combination of inclusion rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reshape-a-synapse-line-points-and-width.html">Reshape a synapse line: points and width</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reshape-an-outline-with-the-mouse-points-holes-and-moving-it.html">Reshape an outline with the mouse: points, holes and moving it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="restore-a-volume-annotation-database.html">Restore one volume’s annotation database after a bad edit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="restore-the-documentation-site-on-a-new-web-host.html">Restore the documentation site on a new web host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="restore-the-gallery-review-lists-from-a-backup.html">Restore the gallery review lists from a backup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resume-a-build-that-was-killed.html">Resume a build that was killed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resume-your-own-cell-after-weeks-away.html">Resume your own cell after weeks away</a></li>
+<li class="toctree-l2"><a class="reference internal" href="retire-a-stack-from-a-host.html">Retire a stack from a host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="retire-a-volume.html">Retire a volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="retire-a-volumes-iis-applications-and-pools.html">Retire a volume’s IIS applications and pools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="retire-or-rename-a-segmentation-model-row-safely.html">Retire or rename a segmentation model row safely</a></li>
+<li class="toctree-l2"><a class="reference internal" href="review-a-finished-cell.html">Review a finished cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="review-every-pair-of-a-group-in-pyre.html">Review every pair of a group in Pyre</a></li>
+<li class="toctree-l2"><a class="reference internal" href="review-masks-in-the-segmentation-gallery.html">Review masks in the segmentation gallery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="review-the-cells-you-traced-this-week.html">Review the cells you traced this week</a></li>
+<li class="toctree-l2"><a class="reference internal" href="review-the-links-you-made-to-other-annotators-cells-this-week.html">Review the links you made to other annotators’ cells this week</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.html">Roll back a SliceToVolume1 rebuild after positions were refreshed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roll-back-an-image.html">Roll back an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rotate-a-secret.html">Rotate a secret or client secret</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rotate-docker-console-logs-on-the-dev-box.html">Rotate Docker console logs on the dev box</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rotate-identitys-data-protection-keys.html">Rotate Identity’s data-protection keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rotate-the-cloudflare-token-and-lets-encrypt-account.html">Rotate the Cloudflare token and the Let’s Encrypt account</a></li>
+<li class="toctree-l2"><a class="reference internal" href="route-a-name-through-the-web-hosts-proxy.html">Route a name through the web host’s proxy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.html">Route a segmentation model from a compute host to the web host’s proxy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-an-incident-from-first-report-to-all-clear.html">Run an incident from first report to all-clear</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-and-check-the-gallerys-card-scorer.html">Run and check the gallery’s card scorer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-brute-force-registration-on-gpu-workers.html">Run brute-force registration on GPU workers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-client-code-against-the-local-test-stack.html">Run client code against the local test stack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-the-build-appliance.html">Run the build appliance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-the-cursor-worker.html">Run the Cursor worker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-the-nornir-test-suites.html">Run the Nornir test suites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.html">Run the proxy and segmentation on one host over the backend network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-the-servers-locally.html">Run the servers locally for development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-the-sites-accessibility-check-and-read-its-output.html">Run the site’s accessibility check and read its output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-the-tem-scripts.html">Run the TEM scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-the-wcf-annotation-server-locally.html">Run the WCF annotation server against a local SQL Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-the-web-hosts-proxy-behind-a-tls-terminating-load-balancer.html">Run the web host’s proxy behind a TLS-terminating load balancer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run-training-and-serving-on-one-gpu.html">Run training and serving on one GPU safely</a></li>
+<li class="toctree-l2"><a class="reference internal" href="save-every-hosts-logs-before-a-restart-for-an-incident.html">Save every host’s logs before a restart, for an incident</a></li>
+<li class="toctree-l2"><a class="reference internal" href="score-a-hand-fix-against-the-automatic-pair.html">Score a hand fix against the automatic pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="score-every-pair-with-scorestosgroupquality.html">Score every pair with ScoreStosGroupQuality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="screen-a-class-for-same-cell-chemical-synapses.html">Screen a class for same-cell chemical synapses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serve-a-volume-over-https-for-viking-and-the-segmentation-server.html">Serve a volume over HTTPS with the headers Viking and the segmentation server need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recover-a-locked-or-expired-service-account.html">A service account is locked or expired</a></li>
+<li class="toctree-l2"><a class="reference internal" href="set-up-a-grpc-annotation-service-for-a-new-volume.html">Set up a gRPC annotation service for a new or WCF-only volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="set-up-a-new-operator-machine.html">Set up a new operator machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="set-up-a-pen-tablet.html">Set up a pen tablet for Viking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="accounts-and-tokens.html">Set up accounts and tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="set-up-and-check-the-duende-licence-key.html">Set up and check the Duende licence key</a></li>
+<li class="toctree-l2"><a class="reference internal" href="set-up-the-operator-machines-targets-file.html">Set up the operator machine’s targets file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="set-up-server-hosts.html">Set up the server hosts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settle-a-doubtful-cell-and-relabel-it.html">Settle a doubtful cell and relabel it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settle-a-volumes-questionable-locations.html">Settle a volume’s Questionable locations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settle-a-volumes-unknown-structures.html">Settle a volume’s Unknown structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settle-off-edge-marks-on-locations-linked-above-and-below.html">Settle Off Edge marks on locations linked above and below</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settle-one-way-links-between-same-type-halves.html">Settle one-way links between same-type halves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="share-a-location.html">Share a location in a volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ship-a-nornir-change-across-submodules.html">Ship a Nornir change across submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="size-a-build-hosts-memory-and-concurrency.html">Size a build host’s memory and concurrency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="size-a-new-compute-host.html">Size a new compute host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="size-the-dev-boxs-wsl-vm-memory-and-swap.html">Size the dev box’s WSL VM memory and swap (.wslconfig)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="split-one-cells-tracing-between-two-annotators-by-branch.html">Split one cell’s tracing between two annotators by branch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="start-a-partner-cell-from-an-unlinked-synapse-half.html">Start a partner cell from an unlinked synapse half</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nornir-programmer-shell.html">Start the Nornir programmer shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="summarise-a-share-when-most-cells-have-none.html">Summarise a share when most cells have none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch-a-volumes-default-transform.html">Switch a published volume’s default transform safely</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch-the-web-host-between-lets-encrypt-and-acme-eab.html">Switch the web host between Let’s Encrypt and ACME-EAB without a sign-out gap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="take-over-a-host-from-another-operator.html">Take over a host from another operator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-bipolar-cells-ribbonless-synapse-from-a-ribbon-synapse-whose-ribbon-was-missed.html">Tell a bipolar cell’s ribbonless synapse from a ribbon synapse whose ribbon was missed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-cistern-contact-from-a-conventional-synapse-across-sections.html">Tell a cistern contact from a conventional synapse across sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-coated-vesicle-or-endosome-from-a-synaptic-vesicle-near-the-membrane.html">Tell a coated vesicle or endosome from a synaptic vesicle near the membrane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.html">Tell a conventional synapse from an oblique membrane cut or a fold</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-crossing-or-touching-process-from-a-branch.html">Tell a crossing or touching process from a branch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-dense-core-vesicle-or-multivesicular-body-from-a-vesicle-cluster-at-a-release-site.html">Tell a dense-core vesicle or multivesicular body from a vesicle cluster at a release site</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-displaced-amacrine-cell-from-a-ganglion-cell-in-the-gcl.html">Tell a displaced amacrine cell from a ganglion cell in the GCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-folds-crease-from-a-membrane.html">Tell a fold’s crease from a membrane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-knife-mark-or-chatter-from-a-membrane.html">Tell a knife mark or chatter from a membrane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-ribbon-synapse-from-a-ribbon-cut-obliquely-across-sections.html">Tell a ribbon synapse from a ribbon cut obliquely across sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-slow-odata-query-from-a-slow-script.html">Tell a slow OData query from a slow script</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-stain-precipitate-speck-from-a-dense-core-vesicle-or-glycogen.html">Tell a stain-precipitate speck from a dense-core vesicle or glycogen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-a-synapse-or-gap-junction-cut-flat-from-a-membrane-cut-at-a-slant.html">Tell a synapse or gap junction cut flat from a membrane cut at a slant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-an-amacrine-varicosity-from-a-bipolar-cell-terminal-in-the-ipl.html">Tell an amacrine varicosity from a bipolar cell terminal in the IPL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-an-annular-gap-junction-from-a-gap-junction-at-the-membrane.html">Tell an annular gap junction from a gap junction at the membrane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-an-axon-from-a-dendrite-on-a-section.html">Tell an axon from a dendrite on a section</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-an-oblique-gap-junction-from-an-adherens-junction.html">Tell an oblique gap junction from an adherens junction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-glial-from-neuronal-profiles-by-their-contents.html">Tell glial from neuronal profiles by their contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-users-about-a-change.html">Tell users about a change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tell-users-before-an-identity-certificate-renewal.html">Tell users before an Identity certificate renewal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test-a-restore.html">Test a restore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test-many-class-pairs-at-once.html">Test many class pairs at once</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test-the-gap-junction-coupling-matrix.html">Test the gap-junction coupling matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test-whether-a-class-tiles-the-retina.html">Test whether a class tiles the retina</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test-whether-aii-cells-trade-one-coupling-partner-for-another.html">Test whether AII cells trade one coupling partner for another</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test-whether-two-cell-classes-are-placed-independently.html">Test whether two cell classes are placed independently</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test-whether-two-classes-dendritic-fields-overlap-more-than-chance.html">Test whether two classes’ dendritic fields overlap more than chance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-cell-across-a-fold.html">Trace a cell across a fold</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-cell-across-a-tile-seam.html">Trace a cell across a tile seam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-cell-across-a-torn-section.html">Trace a cell across a torn section</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-cell-and-its-connections.html">Trace a cell and its connections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-cell-wrapped-by-glia.html">Trace a cell wrapped by glia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-dyad-or-triad.html">Trace a dyad or triad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-ganglion-cell-axon-to-the-edge-of-the-volume.html">Trace a ganglion cell axon to the edge of the volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-gap-junction-partner-from-start-to-finish.html">Trace a gap-junction partner from start to finish</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-myelinated-axon-and-its-nodes.html">Trace a myelinated axon and its nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-photoreceptor-terminal.html">Trace a photoreceptor terminal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-process-through-a-bundle-of-same-size-neighbours.html">Trace a process through a bundle of same-size neighbours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-synapse-that-spans-several-sections.html">Trace a synapse that spans several sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-varicosity-and-a-rapidly-narrowing-process.html">Trace a varicosity and a rapidly narrowing process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-a-wide-field-process-across-many-sections-efficiently.html">Trace a wide-field process across many sections efficiently</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-across-a-branch-point-and-a-tangential-process.html">Trace across a branch point and a tangential process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trace-blood-vessels-and-the-cells-beside-them.html">Trace blood vessels and the cells beside them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="train-a-segmentation-model.html">Train a segmentation model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshoot-identity-sign-in-failures-by-log-line.html">Troubleshoot Identity sign-in failures by log line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshoot-server-hosts.html">Troubleshoot the server hosts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="try-registration-settings-side-by-side.html">Try registration settings side by side</a></li>
+<li class="toctree-l2"><a class="reference internal" href="turn-a-compose-profile-on-or-off-safely.html">Turn a compose profile on or off safely</a></li>
+<li class="toctree-l2"><a class="reference internal" href="undo-a-bad-run-env-or-host-env-change-on-one-stack.html">Undo a bad run-env or host.env change on one stack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="undo-an-edit-or-get-back-a-deleted-annotation.html">Undo an edit or get back a deleted annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="update-a-nornir-checkout-to-the-latest-submodule-tips.html">Update a Nornir checkout to the latest pushed submodule tips</a></li>
+<li class="toctree-l2"><a class="reference internal" href="update-a-stack-after-a-floating-tag-pull.html">Update a stack after a floating-tag pull and confirm the container moved</a></li>
+<li class="toctree-l2"><a class="reference internal" href="update-docker-desktop-on-the-dev-box-safely.html">Update Docker Desktop on the dev box safely</a></li>
+<li class="toctree-l2"><a class="reference internal" href="update-the-identity-server-safely.html">Update the Identity server safely</a></li>
+<li class="toctree-l2"><a class="reference internal" href="update-volume-positions.html">Update volume positions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade-duende-identityserver.html">Upgrade Duende IdentityServer and migrate the grants database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-self-gap-junctions-per-class-as-a-tracing-quality-check.html">Use self gap junctions per class as a tracing-quality check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-the-rod-bipolar-share-of-aii-inputs-as-the-linking-rule-for-convergence.html">Use the rod bipolar share of AII inputs as the linking rule for convergence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify-an-mrc-capture-against-its-imported-tiles-before-archiving-it.html">Verify an MRC capture against its imported tiles before archiving it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify-the-raw-capture-against-the-imported-tiles-before-archiving-it.html">Verify the raw capture against the imported tiles before archiving it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="view-molecular-channels.html">View the molecular channels of RC1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="watch-a-training-runs-health.html">Watch a training run’s health</a></li>
+<li class="toctree-l2"><a class="reference internal" href="watch-builds-on-the-dashboard.html">Watch builds on the dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="watch-others-edits-with-the-review-feed.html">Watch others’ edits with the review feed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="watch-the-change-data-capture-job-and-transaction-log.html">Watch the change-data-capture job and transaction log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="what-to-do-when-many-traces-jump-between-two-sections.html">What to do when many traces jump between two sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-unknown-structure-the-questionable-tag-or-a-note.html">When to use Unknown Structure, the Questionable tag or a note, and how reviewers find them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="which-partner-classes-share-a-ribbon-dyad-composition-per-bipolar-class.html">Which partner classes share a ribbon (dyad composition) per bipolar class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="work-alongside-other-annotators.html">Work alongside other annotators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="write-a-decision-record.html">Write a decision record</a></li>
+<li class="toctree-l2"><a class="reference internal" href="write-a-nornir-pipeline-stage.html">Write a Nornir pipeline stage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="write-a-nornir-test.html">Write a Nornir test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="write-a-text-version-for-a-plot.html">Write a text version for a plot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="write-a-viking-client-unit-test.html">Write a Viking client unit test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="write-a-viking-reference-page-that-builds-in-both-places.html">Write a Viking reference page that builds in both places</a></li>
+<li class="toctree-l2"><a class="reference internal" href="write-alt-text-and-a-text-version-for-a-tissue-figure.html">Write alt text and a text version for a tissue figure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="write-the-methods-paragraph-and-supplementary-table-for-a-viking-derived-count.html">Write the methods paragraph and supplementary table for a Viking-derived count</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../explanation/index.html">Explanation</a><input aria-label="Toggle navigation of Explanation" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/alignment-theory.html">Alignment theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/annotation-conventions.html">Annotation conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/boundary-markers.html">Boundary markers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/clock-sync-on-the-hosts-and-what-a-skewed-clock-breaks.html">Clock sync on the hosts and what a skewed clock breaks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/clustering-cells-into-types-and-circularity.html">Clustering cells into types, and why it can be circular</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/corrected-positions-in-exports.html">Corrected positions in exports, 3D and skeletons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/from-a-commit-to-a-running-service.html">From a commit to a running service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/tissue-to-circuit.html">From tissue to circuit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/nornir-volume-structure.html">How a Nornir volume folder is organised</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.html">How a volume’s UserSettings.xml is served and updated</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/how-about-xml-works.html">How About.xml works</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/annotation-data-model.html">How annotations are stored</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/automatic-segmentation.html">How automatic segmentation works</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.html">How models.json becomes compose.generated.yaml and the segmentation servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/how-nornir-viking-and-sam2trainer-fit-together.html">How Nornir, Viking and Sam2Trainer fit together for a developer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/how-one-certificate-reaches-every-host.html">How one certificate reaches every host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/how-one-schema-step-travels-from-a-commit-to-each-volume.html">How one schema step travels from a commit to each volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/how-stack-ps1-builds-a-stacks-compose-command.html">How stack.ps1 builds a stack’s compose command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/how-stosmaps-pick-the-pairs-each-vikingxml-lists.html">How StosMaps pick the pairs each VikingXML lists</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/how-the-dev-boxs-grpc-annotation-projects-differ-from-the-web-hosts-stack.html">How the dev box’s gRPC annotation projects differ from the web host’s <code class="docutils literal notranslate"><span class="pre">viking-annotation</span></code> stack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/how-the-iis-services-are-deployed.html">How the IIS services are deployed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/how-the-segmentation-model-containers-share-one-image-tag-but-run-different-builds.html">How the segmentation model containers share one image tag but run different builds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/how-viking-sign-in-tokens-are-checked.html">How Viking’s sign-in tokens are checked</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/keeping-annotations-safe-while-rebuilding.html">Keeping annotations safe while rebuilding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/memory-on-the-gpu-host.html">Memory on the GPU host: no container limits, what the kernel kills first, training next to serving</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/moving-identity-off-the-dev-box.html">Moving the working Identity off the dev box</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/nornir.html">Nornir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/recognise-organelles.html">Recognise organelles in the tissue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/recognise-structures.html">Recognise structures in the tissue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/section-corrections-for-annotators.html">Section corrections for annotators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/shared-csharp-libraries-across-dev-and-net48.html">Shared C# libraries across <code class="docutils literal notranslate"><span class="pre">dev</span></code> and <code class="docutils literal notranslate"><span class="pre">Net4.8</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/slicetovolume1-and-slicetovolumelinear1.html">SliceToVolume1 and SliceToVolumeLinear1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/statistics-across-cells-and-tracing-bias.html">Statistics across cells and tracing bias</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/swap-and-memory-headroom-on-a-linux-compute-host.html">Swap and memory on a Linux compute host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/transform-files-across-the-repositories.html">Transform files across the repositories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/viking.html">Viking: how annotators trace circuits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/what-a-docker-health-check-tells-you.html">What a Docker health check tells you</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/what-createvikingxml-writes-and-when-it-rewrites.html">What CreateVikingXML writes and when it rewrites the VikingXML and group zips</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/what-each-server-log-records-and-what-it-never-records.html">What each server log records, and what it never records</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/linearizevolume-settings.html">What LinearizeVolume’s settings do</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/what-pruning-removes-from-the-dev-boxs-image-store.html">What pruning removes from the dev box’s image store, and what “No such image” means for rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/nornir-tem-pipeline.html">What the Nornir TEM pipeline does to the images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/what-the-services-see-as-the-client-address.html">What the services see as the client address</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/where-a-segmentation-request-goes.html">Where a segmentation request goes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/which-labels-to-trust.html">Which labels to trust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/which-public-names-the-dev-box-serves.html">Which public names the dev box serves, and through which deploy</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../explanation/architecture/index.html">Architecture</a><input aria-label="Toggle navigation of Architecture" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/architecture/containers.html">Containers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/architecture/context.html">System context</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/annotation-records.html">Annotation records</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/capacity-of-the-services.html">Capacity of the services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cite-the-data-and-tools.html">Cite the data and tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/volume-disk-space-and-run-time.html">Disk space and run time for a volume</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/example-volumes.html">Example volumes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/glossary.html">Glossary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/host-layout.html">Host layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/locations-and-child-structures-columns.html">Locations and Child Structures tab columns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nornir-locks-and-no-delete.html">Lock and no-delete pipelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/morphology-export-fields.html">Morphology export fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/network-export-fields.html">Network export fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nornir-build-messages.html">Nornir build log messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nornir-build-utility-commands.html">nornir-build utility commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/ports-and-remote-access.html">Ports and remote access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/section-correction-service-messages.html">Section-correction service messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/segmentation-server-error-messages.html">Segmentation server error messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/stack-commands.html">stack.ps1 commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/structure-types-and-links.html">Structure types and links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/tem-script-step-names.html">TEMImport, TEMBuild and TEMAlign step names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/viewer-and-annotation-preferences.html">Viewer and Annotation Preferences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/viking-client-test-projects-on-each-branch.html">Viking client test projects on each branch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/viking-error-messages.html">Viking error and warning messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/viking-repository-checks-in-the-client-tests.html">Viking repository checks in the client tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/the-viking-user-changelog.html">The Viking user changelog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/vikingau-commands-and-options.html">VikingAU commands and options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/vikings-architecture-tests.html">Viking’s architecture tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/vikings-local-files.html">Viking’s local files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/what-lives-where.html">What lives where</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/which-transform-each-consumer-uses.html">Which transform each consumer uses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/who-calls-a-volumes-odata.html">Who calls a volume’s OData</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../reference/viking/index.html">Viking reference</a><input aria-label="Toggle navigation of Viking reference" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../reference/viking/client/toctree.html">Using the Viking client</a><input aria-label="Toggle navigation of Using the Viking client" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/client/useage.html">Usage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/client/versionhistory.html">Version Information</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/client/installationerror.html">Known Installation Issues</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/viking/client/shortcuts.html">Keyboard shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/viking/client/changelog.html">Change log</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../reference/viking/server/server/toctree.html">Servers</a><input aria-label="Toggle navigation of Servers" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/architecture.html">Architecture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/SQL/database.html">Database</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/Identity/identity.html">Identity Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/Identity/identity.html#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/Identity/sbfsem-tools.html">sbfsem-tools Integration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/Identity/sbfsem-tools-reply-2026-09-10.html">sbfsem-tools Reply 2026-09-10</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/Identity/sbfsem-tools-reply-2026-09-10-permissions-api.html">sbfsem-tools Permissions API 2026-09-10</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/Identity/sbfsem-tools-reply-2026-09-10-returnurl.html">sbfsem-tools returnUrl 2026-09-10</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/Identity/sbfsem-tools-reply-2026-09-10-sub-claim.html">sbfsem-tools sub claim 2026-09-10</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/Identity/sbfsem-tools-reply-2026-09-10-followups.html">sbfsem-tools Follow-ups 2026-09-10</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/Identity/sbfsem-tools-reply-2026-09-18-smooth-handoff.html">sbfsem-tools Smooth handoff 2026-09-18</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/Identity/sbfsem-tools-reply-2026-09-19-open-in-viking.html">sbfsem-tools Open in Viking 2026-09-19</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/IIS/webservices.html">Webservices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/viking_volume_xml.html">VikingXML</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/server/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../reference/viking/server/deployment/toctree.html">Deployment</a><input aria-label="Toggle navigation of Deployment" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/deployment/index.html">Production bring-up checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/deployment/tls.html">TLS certificates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/deployment/proxy.html">Proxy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/deployment/identity.html">Identity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/deployment/annotation_grpc.html">Annotation (gRPC)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/deployment/corrections.html">Section correction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/deployment/segmentation.html">Segmentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/deployment/iis_legacy_services.html">IIS legacy services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/deployment/sql.html">SQL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/deployment/hardware.html">Hardware</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../reference/viking/server/developerdocs/toctree.html">Developer documentation</a><input aria-label="Toggle navigation of Developer documentation" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/developerdocs/mesh/overview.html">Mesh Generation</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../reference/viking/server/developerdocs/grpc/toctree.html">gRPC protocols</a><input aria-label="Toggle navigation of gRPC protocols" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../reference/viking/server/developerdocs/grpc/geometry.html">Shared geometry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../reference/viking/server/developerdocs/grpc/shared-types.html">Shared annotation messages</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../reference/viking/server/developerdocs/grpc/annotate-metadata.html">AnnotateMetaData</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../reference/viking/server/developerdocs/grpc/annotate-structure-types.html">AnnotateStructureTypes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../reference/viking/server/developerdocs/grpc/annotate-structures.html">AnnotateStructures</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../reference/viking/server/developerdocs/grpc/annotate-locations.html">AnnotateLocations</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../reference/viking/server/developerdocs/grpc/permitted-structure-links.html">PermittedStructureLinks</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../reference/viking/server/developerdocs/grpc/annotate-section-corrections.html">AnnotateSectionCorrections</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../reference/viking/server/developerdocs/grpc/segmentation.html">SegmentationService</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../reference/viking/server/export/toctree.html">Export</a><input aria-label="Toggle navigation of Export" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/export/odata.html">OData Web Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/export/odata.html#excel">Excel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/export/odata.html#python">Python</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/export/files.html">Network Visualization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/export/vikingview.html">Viking View</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../reference/viking/server/decisions/index.html">Decision records</a><input aria-label="Toggle navigation of Decision records" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/decisions/0001-gate-segmentation-diagnostics-log-on-a-debug-flag.html">0001. Gate the segmentation diagnostics log on a debug flag</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/decisions/0002-leave-the-texture-request-worker-cap-at-32.html">0002. Leave the texture request worker cap at 32</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/decisions/0003-delete-stale-root-summary-and-plan-files.html">0003. Delete stale root summary and plan files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/decisions/0004-enforce-permitted-structure-links.html">0004. The gRPC annotation service enforces permitted structure links</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/decisions/0005-network-edge-areas-are-totals-per-cell.html">0005. Network edge areas are totals per cell, not per link direction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/decisions/0006-every-project-reference-resolves.html">0006. Every project reference resolves; dead references are removed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/viking/server/decisions/0007-production-projects-never-reference-test-projects.html">0007. Production projects never reference test projects; shared test helpers live in a library</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/how-to/correct-a-registration-in-pyre.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          
+<section id="correct-a-registration-in-pyre">
+<h1>Correct a registration in Pyre<a class="headerlink" href="#correct-a-registration-in-pyre" title="Link to this heading">¶</a></h1>
+<p>Fix a pair of neighbouring sections that Nornir registered wrongly, by hand in <a class="reference internal" href="../reference/glossary.html#term-Pyre"><span class="xref std std-term">Pyre</span></a>, so that the next
+<a class="reference internal" href="../reference/glossary.html#term-TEMAlign"><span class="xref std std-term">TEMAlign</span></a> run uses your <a class="reference internal" href="../reference/glossary.html#term-registration"><span class="xref std std-term">registration</span></a>.</p>
+<p>Each pair’s registration is a <a class="reference internal" href="../reference/glossary.html#term-slice-to-slice-transform"><span class="xref std std-term">slice-to-slice transform</span></a> (<code class="docutils literal notranslate"><span class="pre">.stos</span></code> file) that maps the mapped section onto its
+neighbour, the control section (<a class="reference internal" href="../reference/glossary.html#term-control-section"><span class="xref std std-term">control section</span></a>). A wrong pair shows as a section rotated or shifted against
+its neighbours, or membranes that do not continue across sections. Why it matters: a tracer follows a neurite from
+section to section, so a wrong pair becomes a wrong connection. Background:
+<a class="reference internal" href="../explanation/alignment-theory.html"><span class="std std-doc">Alignment theory</span></a>.</p>
+<section id="before-you-start">
+<h2>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Pyre installed on Windows: <a class="reference external" href="https://nornir.github.io/packages/pyre_install.html">Installing Pyre on Windows</a>
+(Nornir site).</p></li>
+<li><p>The volume folder reachable from the PC, by drive letter or network path.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TEMAlign</span></code> has run at least through the grid refines
+(<a class="reference internal" href="build-a-volume.html"><span class="std std-doc">Build a volume</span></a>, step 4), and you know the pair, written <code class="docutils literal notranslate"><span class="pre">&lt;mapped&gt;-&lt;control&gt;</span></code> (for example
+<code class="docutils literal notranslate"><span class="pre">565-566</span></code>).</p></li>
+<li><p>A pair a build session asked you about on the review site opens differently: see
+<a class="reference internal" href="#pairs-from-the-review-site"><span class="std std-ref">Pairs from the review site</span></a> below.</p></li>
+</ul>
+</section>
+<section id="open-the-pair-from-its-group-folder">
+<span id="1-open-the-pair-from-its-group-folder"></span><h2>1. Open the pair from its group folder<a class="headerlink" href="#open-the-pair-from-its-group-folder" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>In Pyre, choose <strong>File → Open STOS Folder Browser…</strong>. In the <strong>Stos Directory</strong> window, click <strong>Open Folder…</strong>
+and choose the volume’s <code class="docutils literal notranslate"><span class="pre">Grid32</span></code> folder, for example <code class="docutils literal notranslate"><span class="pre">Y:\Volumes\MyVolume\TEM\Grid32</span></code>.</p></li>
+<li><p>Find the pair’s row (<code class="docutils literal notranslate"><span class="pre">565-566_ctrl-TEM_Leveled_map-TEM_Leveled.stos</span></code>). The Quality column scores how well each
+pair matches (ZNCC); low scores are tinted magenta and are the first to check. Each pair also has a row ending
+<code class="docutils literal notranslate"><span class="pre">_Blob_map-TEM_Blob.stos</span></code>, with no score: the refine’s starting pose from the group’s <code class="docutils literal notranslate"><span class="pre">Automatic</span></code> folder. Open
+the <code class="docutils literal notranslate"><span class="pre">Leveled</span></code> row.</p></li>
+<li><p>Double-click the row. Pyre opens the Source (mapped section), Target (control section) and Composite (both)
+windows.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">Grid32</span></code> holds the first grid refine, on <code class="docutils literal notranslate"><span class="pre">Leveled</span></code> images at <a class="reference internal" href="../reference/glossary.html#term-downsample"><span class="xref std std-term">downsample</span></a> 32, where membranes are visible.
+Rows marked <code class="docutils literal notranslate"><span class="pre">[Manual]</span></code> already have a hand fix.</p>
+</section>
+<section id="look-at-the-pair">
+<span id="2-look-at-the-pair"></span><h2>2. Look at the pair<a class="headerlink" href="#look-at-the-pair" title="Link to this heading">¶</a></h2>
+<p>In the Composite window, zoom with the mouse wheel, pan with a right-drag or W, A, S, D. Press <strong>M</strong> to match the
+Source and Target windows to the Composite view, and <strong>L</strong> to show or hide the mesh lines.</p>
+<p>If an image looks nearly black or washed out, set its contrast: <strong>View → Contrast…</strong> opens the Contrast Adjustment
+window, with a Source and a Target tab. <strong>Auto</strong> clips the darkest and brightest 0.5% of the tissue pixels (the black
+masked border is left out) and sets the gamma; <strong>Reset</strong> goes back to Min 0, Max 255, gamma 1. The contrast changes
+what you see and what <strong>Space</strong> aligns on; it is not written into the <code class="docutils literal notranslate"><span class="pre">.stos</span></code> file.</p>
+<p>Pyre remembers the contrast of each image file. A noise-crushed (<code class="docutils literal notranslate"><span class="pre">Quantized</span></code>) image you have not adjusted opens at
+Auto, any other at Min 0, Max 255, gamma 1. The saved contrast is stamped with the file’s modification time and size,
+and for a crushed image its noise step. When Nornir rebuilds the image at the same path (a re-import, a re-crush),
+the stamp no longer matches, so Pyre drops your old setting and opens the image at Auto (or Min 0, Max 255) again;
+set it again by hand if you need to. The contrasts are kept in the installed Pyre’s settings file,
+<code class="docutils literal notranslate"><span class="pre">%APPDATA%\Nornir\Pyre\settings.json</span></code>.</p>
+<p>The Composite window draws the mapped section (Source) in magenta over the control section (Target) in green. Where
+they are in register the overlay is gray and each membrane appears once. Where they are not, each membrane appears
+twice, once in each colour, side by side.</p>
+<figure class="align-default" id="id2">
+<img alt="Pyre's Composite window showing sections 695 (magenta) and 694 (green) overlaid. The magenta section is rotated and shifted against the green one, so every membrane appears twice, once in each colour; yellow circles mark the grid of control points." src="../_images/01-wrong-pair.jpg" />
+<figcaption>
+<p><span class="caption-text">A wrong pair in Pyre’s Composite window: section 695 (magenta) is rotated and shifted against section 694 (green),
+so membranes appear twice. Check that membranes continue from one section into the next; a tracer following a
+neurite across this pair would jump to a different cell. The yellow circles are the control points. Drawn by Pyre
+from Nornir’s test data (RC2 sections 695 and 694, downsample 8); the error was introduced for this demonstration.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="get-the-pose-roughly-right">
+<span id="3-get-the-pose-roughly-right"></span><h2>3. Get the pose roughly right<a class="headerlink" href="#get-the-pose-roughly-right" title="Link to this heading">¶</a></h2>
+<p>For a section that is rotated, shifted or flipped against its neighbour, start from a rigid transform:</p>
+<ol class="arabic simple">
+<li><p><strong>Transform → Convert Transform Type → Rigid</strong>.</p></li>
+<li><p>Drag in the Composite window to move the mapped section. <strong>Ctrl+scroll</strong> rotates it about the cursor
+(<strong>Ctrl+Shift+scroll</strong> in finer steps). <strong>F</strong> flips it.</p></li>
+<li><p>Press <strong>Shift+Space</strong> to search the angle (±7.5° in 1° steps), translation and scale from there, or <strong>Space</strong> to
+refine translation and scale at the current angle. Both are also in the <strong>Registration</strong> menu.</p></li>
+</ol>
+<p>For a section that is far off, <strong>Registration → Estimate Rotation and Translation → Brute Force (Slow)</strong> asks which
+angles, scales and flips to search, then keeps the best.</p>
+</section>
+<section id="refine-the-detail">
+<span id="4-refine-the-detail"></span><h2>4. Refine the detail<a class="headerlink" href="#refine-the-detail" title="Link to this heading">¶</a></h2>
+<p>For a pair that is close but wrong in places, keep (or convert to) a grid or mesh transform and move control points:</p>
+<ul class="simple">
+<li><p>Drag a point to move it. <strong>Space</strong> auto-aligns the selected points and the point under the cursor; <strong>Shift+Space</strong>
+on a mesh auto-aligns every point.</p></li>
+<li><p>On a grid transform, <strong>Shift+Space</strong> runs one grid-refine pass; <strong>Registration → Refine w/ Grid…</strong> runs several.</p></li>
+<li><p><strong>Esc</strong> cancels running alignments. <strong>Ctrl+Z</strong> undoes; <strong>Ctrl+Y</strong> (or <strong>Ctrl+X</strong>) redoes. <strong>Tab</strong> cycles the view mode in the current window.</p></li>
+</ul>
+<p>Zoom in until you can see single membranes, then move the points nearest to where they appear twice. A selected
+point is drawn with a blue ring, the others with a yellow one. If yellow points are hard to tell from the green
+image, turn on <strong>Registration → Transform Settings… → Point / Mesh → Colour-blind display</strong> (white points, selected
+ones black, white mesh lines).</p>
+<figure class="align-default" id="id3">
+<img alt="Pyre's Composite window zoomed in on one grid cell after the rough pose is right. One control point, drawn as a blue ring among the yellow rings of the other control points, is selected and has been moved into place; around the three corners not yet moved, membranes still appear twice, in magenta and green, offset from each other." src="../_images/02-move-points.jpg" />
+<figcaption>
+<p><span class="caption-text">The same pair after the rough pose, zoomed in. The selected point (blue) is in place; around the other corners of
+its grid cell, membranes still appear twice.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id4">
+<img alt="The same zoomed view after the four control points are back in place. The overlay is mostly gray and each membrane appears once, running continuously from section 695 into 694." src="../_images/03-registered.jpg" />
+<figcaption>
+<p><span class="caption-text">After the points are moved: each membrane appears once and continues from section 695 into 694. This is what to
+check before saving: a membrane that still appears twice can send a traced neurite into the wrong cell.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The whole correction, from the wrong pair to registered:</p>
+<video controls muted playsinline preload="none" width="900" style="width:100%;height:auto" aria-label="Pyre correction movie: control points are moved in Pyre's Composite window until RC2 sections 695 and 694 are registered. Text version below." poster="../_static/figures/pyre-correction/correction-poster.jpg">
+  <source src="../_static/figures/pyre-correction/correction.mp4" type="video/mp4">
+  <track kind="captions" src="../_static/figures/pyre-correction/correction.vtt" srclang="en" label="English" default>
+  Your browser cannot play this movie. It is described below.
+</video><p>Pyre’s Composite window, drawn by Pyre from Nornir’s test data (RC2 sections 695 and 694, <a class="reference internal" href="../reference/glossary.html#term-downsample"><span class="xref std std-term">downsample</span></a> 8). The
+error was introduced for this demonstration, and a script moves the points along straight paths; in Pyre you drag
+them or press <strong>Space</strong>.</p>
+<p>Text version of the movie: the wrong pair from the first figure is rotated and shifted into rough register (step 3).
+The view then zooms in on a grid cell where membranes still appear twice, and its four control points are selected
+and moved one at a time until each membrane appears once and continues from one section into the next.</p>
+<p>Every binding: <strong>Help → Mouse and Keyboard Controls</strong> (F1) in Pyre.</p>
+</section>
+<section id="save-it-as-the-pair-s-hand-fix">
+<span id="5-save-it-as-the-pairs-hand-fix"></span><h2>5. Save it as the pair’s hand fix<a class="headerlink" href="#save-it-as-the-pair-s-hand-fix" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>File → Save STOS File…</strong> (Ctrl+S). Opened from the folder browser, the dialog starts in the group’s <code class="docutils literal notranslate"><span class="pre">Manual</span></code>
+folder (<code class="docutils literal notranslate"><span class="pre">Grid32\Manual</span></code>) with the pair’s file name.</p></li>
+<li><p>Keep that folder and name. Nornir uses a file in <code class="docutils literal notranslate"><span class="pre">Manual</span></code> only when its name is the same as the pair’s file in the
+group folder.</p></li>
+<li><p>Pyre then asks <code class="docutils literal notranslate"><span class="pre">Save</span> <span class="pre">STOS</span> <span class="pre">to</span> <span class="pre">another</span> <span class="pre">volume?</span></code>, even for a pair opened from this volume. Read the paths it lists:
+when <strong>Saving to volume</strong> is this volume’s group folder (<code class="docutils literal notranslate"><span class="pre">...\TEM\Grid32</span></code>) and every image is in this volume’s
+section folders (<code class="docutils literal notranslate"><span class="pre">...\TEM\0565\...</span></code>), click <strong>Save anyway</strong>. When an image is in another volume, click
+<strong>Cancel</strong>.</p></li>
+</ol>
+<p>A file in <code class="docutils literal notranslate"><span class="pre">Grid32\Manual</span></code> replaces that pair’s <code class="docutils literal notranslate"><span class="pre">Grid32</span></code> result; the second refine then refines it at downsample 16.</p>
+</section>
+<section id="re-run-the-refines">
+<span id="6-re-run-the-refines"></span><h2>6. Re-run the refines<a class="headerlink" href="#re-run-the-refines" title="Link to this heading">¶</a></h2>
+<p>In the <a class="reference internal" href="../reference/glossary.html#term-build-appliance"><span class="xref std std-term">build appliance</span></a> shell:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>TEMAlign<span class="w"> </span>/storage4/Volumes/MyVolume<span class="w"> </span>-start-at<span class="w"> </span>RefineSectionAlignment#1<span class="w"> </span>-stop-after<span class="w"> </span>RefineSectionAlignment#2
+</pre></div>
+</div>
+<p>The log says <code class="docutils literal notranslate"><span class="pre">Copy</span> <span class="pre">manual</span> <span class="pre">override</span> <span class="pre">stos</span> <span class="pre">file</span> <span class="pre">to</span> <span class="pre">output:</span> <span class="pre">&lt;file</span> <span class="pre">name&gt;</span></code> for each hand fix. Other pairs are reused
+unchanged. Check the pair again, then fix the next one. When every pair is right, build the volume
+(<a class="reference internal" href="build-a-volume.html"><span class="std std-doc">Build a volume</span></a>, step 6).</p>
+</section>
+<section id="pairs-from-the-review-site">
+<span id="id1"></span><h2>Pairs from the review site<a class="headerlink" href="#pairs-from-the-review-site" title="Link to this heading">¶</a></h2>
+<p>A build session can ask for a hand registration on the review site. Its <strong>Open in Pyre</strong> button starts Pyre, which
+downloads the pair’s <code class="docutils literal notranslate"><span class="pre">.stos</span></code>, images and masks. Fix the pair as in steps 2 to 4, then choose
+<strong>File → Submit to Review…</strong>; the session installs your registration as the pair’s hand fix.
+Use the newest Pyre installer. More: <a class="reference internal" href="answer-review-questions.html"><span class="std std-doc">Answer volume review questions</span></a>.</p>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message or symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The fix is ignored; no <code class="docutils literal notranslate"><span class="pre">Copy</span> <span class="pre">manual</span> <span class="pre">override</span> <span class="pre">stos</span> <span class="pre">file</span> <span class="pre">to</span> <span class="pre">output</span></code> line in the log</p></td>
+<td><p>The file is not in the group’s <code class="docutils literal notranslate"><span class="pre">Manual</span></code> folder, or its name differs from the pair’s file.</p></td>
+<td><p>Save it again as step 5.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Manual</span> <span class="pre">override</span> <span class="pre">&lt;path&gt;</span> <span class="pre">is</span> <span class="pre">ignored:</span> <span class="pre">StosGroup</span> <span class="pre">&lt;group&gt;</span> <span class="pre">uses</span> <span class="pre">Manual/&lt;file</span> <span class="pre">name&gt;</span> <span class="pre">for</span> <span class="pre">section</span> <span class="pre">pair</span> <span class="pre">&lt;pair&gt;</span></code></p></td>
+<td><p>The file in <code class="docutils literal notranslate"><span class="pre">Manual</span></code> is for the right pair but has another name (for example a filter or channel name from before a rename), so Nornir does not use it. The warning appears once per file per run.</p></td>
+<td><p>Rename the file to the name in the message, or save the fix again as step 5.</p></td>
+</tr>
+<tr class="row-even"><td><p>An older hand fix wins over a new one</p></td>
+<td><p>A file in <code class="docutils literal notranslate"><span class="pre">Grid32\Manual</span></code> always wins.</p></td>
+<td><p>Replace that file with the new fix.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Save</span> <span class="pre">STOS</span> <span class="pre">to</span> <span class="pre">another</span> <span class="pre">volume?</span></code></p></td>
+<td><p>Pyre asks on every save into a volume’s group folder; it is a real problem only when an image path it lists is in another volume.</p></td>
+<td><p>Images all in this volume: <strong>Save anyway</strong> (step 5). An image in another volume: <strong>Cancel</strong>, and open the pair from this volume’s group folder.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">STOS</span> <span class="pre">not</span> <span class="pre">found</span></code>: <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">auto</span> <span class="pre">STOS</span> <span class="pre">file</span> <span class="pre">exists</span> <span class="pre">for</span> <span class="pre">&lt;mapped&gt;-&lt;control&gt;_ctrl-TEM_Blob_map-TEM_Blob.stos.</span></code></p></td>
+<td><p>You opened or stepped onto a <code class="docutils literal notranslate"><span class="pre">_Blob_</span></code> row: the refine’s starting pose in <code class="docutils literal notranslate"><span class="pre">Automatic</span></code>, which opens only with <strong>File Source</strong> set to <strong>Input</strong>.</p></td>
+<td><p><strong>OK</strong>, then open the pair’s <code class="docutils literal notranslate"><span class="pre">Leveled</span></code> row.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">STOS</span> <span class="pre">file</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">exist</span> <span class="pre">or</span> <span class="pre">cannot</span> <span class="pre">be</span> <span class="pre">reached:</span></code></p></td>
+<td><p>A <code class="docutils literal notranslate"><span class="pre">pyre://open</span></code> link or a double-clicked file names a path this PC cannot reach.</p></td>
+<td><p>Map the drive or use the network path.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Download</span> <span class="pre">failed</span> <span class="pre">(HTTP</span> <span class="pre">404):</span></code></p></td>
+<td><p>A review link’s file is no longer on the review site.</p></td>
+<td><p>Reload the review page and open it again.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">review</span> <span class="pre">site</span> <span class="pre">refused</span> <span class="pre">the</span> <span class="pre">.stos</span> <span class="pre">(HTTP</span> <span class="pre">...)</span></code></p></td>
+<td><p>The review question was answered or closed.</p></td>
+<td><p>Reload the review page.</p></td>
+</tr>
+<tr class="row-even"><td><p>One image nearly black or washed out; the other looks normal</p></td>
+<td><p>Its contrast does not suit it.</p></td>
+<td><p><strong>View → Contrast…</strong>, that image’s tab, <strong>Auto</strong> (step 2).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Blank or black windows</p></td>
+<td><p>Graphics driver.</p></td>
+<td><p>Update the driver (<a class="reference external" href="https://nornir.github.io/packages/pyre_install.html">Installing Pyre on Windows</a>, troubleshooting).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Pyre’s session logs are in <code class="docutils literal notranslate"><span class="pre">%LOCALAPPDATA%\Nornir\Pyre\logs</span></code>; send that folder, zipped, with a problem report.</p>
+</section>
+<section id="less-common">
+<h2>Less common<a class="headerlink" href="#less-common" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Fix the brute-force result instead.</strong> A file saved in <code class="docutils literal notranslate"><span class="pre">StosBrute64\Manual</span></code> (on the <a class="reference internal" href="../reference/glossary.html#term-blob-filter"><span class="xref std std-term">blob filter</span></a> images
+at downsample 64) replaces the brute-force pose, and both grid refines then improve it. Re-run with
+<code class="docutils literal notranslate"><span class="pre">TEMAlign</span> <span class="pre">&lt;volume&gt;</span> <span class="pre">-start-at</span> <span class="pre">AlignSections</span> <span class="pre">-stop-after</span> <span class="pre">RefineSectionAlignment#2</span></code>.</p></li>
+<li><p><strong>Register two images from scratch:</strong> <strong>File → Open Source Image…</strong> and <strong>File → Open Target Image…</strong>, then the
+steps above, then <strong>File → Save STOS File…</strong>.</p></li>
+<li><p><strong>Open a <code class="docutils literal notranslate"><span class="pre">.stos</span></code> from outside Pyre:</strong> double-click it in Explorer (when the installer registered Pyre for <code class="docutils literal notranslate"><span class="pre">.stos</span></code>),
+run <code class="docutils literal notranslate"><span class="pre">pyre.exe</span> <span class="pre">&lt;path&gt;.stos</span></code>, or follow a link <code class="docutils literal notranslate"><span class="pre">pyre://open?stos=&lt;path&gt;</span></code>, where <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> is the percent-encoded full
+drive or network path (JavaScript <code class="docutils literal notranslate"><span class="pre">encodeURIComponent(path)</span></code>, Python <code class="docutils literal notranslate"><span class="pre">urllib.parse.quote(path,</span> <span class="pre">safe='')</span></code>). Pyre
+refuses any other link and says why.</p></li>
+</ul>
+<p>Tissue images on this page: RC2 (<a class="reference external" href="https://pubmed.ncbi.nlm.nih.gov/24016532/">Marc et al. 2013</a>).</p>
+</section>
+</section>
+
+
+<p class="report-problem">
+  <a href="https://github.com/jamesra/connectomes-docs/issues/new?title=Problem%20on%20page%3A%20Correct%20a%20registration%20in%20Pyre&amp;body=Page%3A%20https%3A//connectomes.pitt.edu/how-to/correct-a-registration-in-pyre.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A">Report a problem with this page</a>
+</p>
+
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="correlate-one-slow-export-across-export-odata-and-the-database.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Correlate one slow export across Export, OData and the database by time</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="copy-or-move-a-volume.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Copy or move a volume safely</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Correct a registration in Pyre</a><ul>
+<li><a class="reference internal" href="#before-you-start">Before you start</a></li>
+<li><a class="reference internal" href="#open-the-pair-from-its-group-folder">1. Open the pair from its group folder</a></li>
+<li><a class="reference internal" href="#look-at-the-pair">2. Look at the pair</a></li>
+<li><a class="reference internal" href="#get-the-pose-roughly-right">3. Get the pose roughly right</a></li>
+<li><a class="reference internal" href="#refine-the-detail">4. Refine the detail</a></li>
+<li><a class="reference internal" href="#save-it-as-the-pair-s-hand-fix">5. Save it as the pair’s hand fix</a></li>
+<li><a class="reference internal" href="#re-run-the-refines">6. Re-run the refines</a></li>
+<li><a class="reference internal" href="#pairs-from-the-review-site">Pairs from the review site</a></li>
+<li><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li><a class="reference internal" href="#less-common">Less common</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/mermaid-natural-size.js?v=9ae74bcb"></script>
+    </body>
+</html>

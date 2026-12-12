@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.933
+Brute force turns section 694 through every angle in 2° steps and scores the best shift at each one.
+
+2
+00:00:11.933 --> 00:00:14.933
+Only one angle, 136°, makes the shapes of both sections overlap: the score peaks there.
+
+3
+00:00:14.933 --> 00:00:18.400
+Nornir refines angle and scale near the peak (136.0°, scale 1.04) and checks the section flipped over.
+
+4
+00:00:18.400 --> 00:00:25.800
+With this pose, cell outlines continue from one section into the next, so a tracer can follow a cell.

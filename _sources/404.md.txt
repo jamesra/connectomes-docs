@@ -1,0 +1,8 @@
+---
+orphan: true
+---
+
+# Page not found
+
+This page has moved or does not exist. Start from the [home page](index.md), or see
+[What lives where](reference/what-lives-where.md) for every topic and the site that holds it.

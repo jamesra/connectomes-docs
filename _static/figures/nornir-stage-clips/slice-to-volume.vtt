@@ -1,0 +1,9 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.733
+As built, each section has its own coordinates: from section to section, the tissue under the ring shifts.
+
+2
+00:00:05.733 --> 00:00:12.267
+Slice-to-volume maps every section onto the centre section (693): the same cells stay under the ring.
