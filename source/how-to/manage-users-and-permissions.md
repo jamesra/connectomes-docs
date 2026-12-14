@@ -6,7 +6,7 @@ sources:
   - Viking:Servers/Identity.DataContext/ApplicationDBContextExtensions.cs
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/AccountController.cs
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/GrantedPermissionsController.cs
-  - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/ApplicationUsersController.cs
+  - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/ApplicationUsersController.cs (19034f032)
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/Help/Index.cshtml
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/Shared/_Layout.cshtml
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/GrantedPermissions/EditContext.cshtml
@@ -70,6 +70,17 @@ group, **Update Permissions**. The volume must also be assigned to the service
 Grant the lab's lead **Access Manager** on the lab's group (the group's **Permissions** button): they can add and
 remove members without being a site administrator. **Administrator** on the lab's organizational unit also lets them
 create volumes and manage every permission under it.
+
+## Make someone an AI Authority Figure
+
+An **AI Authority Figure** is an individual the AI can turn to for expert guidance in their organization. The role
+lets the person sign in to the review site, where the AI agents post questions.
+
+1. **Users & Access > Users >** the user **> Edit**.
+2. Tick **AI Authority Figure** (the box reads "An individual the AI can turn to for expert guidance in their
+   organization. May sign in to the review site."), and save. Untick it to remove the role.
+
+Only a site administrator sees the box. The role gives no rights in any volume.
 
 ## See and remove someone's access
 
