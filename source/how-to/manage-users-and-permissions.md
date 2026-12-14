@@ -6,7 +6,7 @@ sources:
   - Viking:Servers/Identity.DataContext/ApplicationDBContextExtensions.cs
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/AccountController.cs
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/GrantedPermissionsController.cs
-  - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/ApplicationUsersController.cs (6be3c2e5e)
+  - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/ApplicationUsersController.cs (a29e1590a)
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/Help/Index.cshtml
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/Shared/_Layout.cshtml
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/GrantedPermissions/EditContext.cshtml
@@ -30,14 +30,22 @@ resource with a diagram; this page gives the everyday tasks.
 | **User** | Segmentation service | Pick the service at Viking sign-in. |
 | **Access Manager** | Group, segmentation or correction service | Manage who is in the group, or who may use the service. |
 | **Administrator** | Organizational unit | Create, edit and delete everything under the unit and manage its permissions. Gives no annotation rights by itself. |
+| **Domain Expert** | Organizational unit | Respond to the AI's questions about the unit and the units below it on the review site. Administrator does not imply it. |
 | **Administrator** role | Whole site (**Users & Access > Assign Roles**) | Everything, on every page. |
 
 Read, Annotate and Review exist only on annotation servers. A user's rights in a volume are the grants on the
 volume's annotation server plus Access on the context, from the user directly and from every group they are in.
 Grants on one annotation server apply to every volume that stores its annotations in that database.
 
-Two groups are built in: **Everyone** (every registered user is added on sign-up) and **Anonymous** (every caller,
-signed in or not). A grant to Anonymous makes a volume public.
+The **Site Defined** groups on the Groups page are built in:
+
+- **Everyone:** every registered user is added on sign-up.
+- **Anonymous:** every caller, signed in or not. A grant to Anonymous makes a volume public.
+- **Domain Experts:** its members are Domain Experts on every unit. Only site administrators edit its people; it
+  cannot be renamed or deleted.
+- **Administrators:** read-only. It shows the users in the Administrator role; change them on **Assign Roles**.
+
+The group **Units created by volume registration** is in a **Software** section that only site administrators see.
 
 ## Let a new person in
 
@@ -74,12 +82,16 @@ create volumes and manage every permission under it.
 ## Make someone a Domain Expert
 
 A **Domain Expert** is an individual the AI can turn to for expert guidance in their organization. Domain Experts
-have the right to respond to the AI's questions on the review site, which admits only users with this role.
+have the right to respond to the AI's questions on the review site.
 
-1. **Users & Access > Assign Roles** (the User Role Assignments page).
-2. Switch on the **Domain Expert** column for the user. The column's description shows under its header.
+- **On one unit and the units below it:** **Organizations > View All Organizations >** the unit **> Permissions**,
+  switch on **Domain Expert** for the person or group, and save.
+- **On every unit:** add the person to the **Domain Experts** group (**Users & Access > Groups**; site administrators
+  only).
+- **The review site's sign-in role:** **Users & Access > Assign Roles** (the User Role Assignments page), switch on the
+  **Domain Expert** column for the user. The review site admits users with this role.
 
-Only a site administrator sees the page. The role gives no rights in any volume.
+The permission and the role give no rights in any volume.
 
 ## See and remove someone's access
 
