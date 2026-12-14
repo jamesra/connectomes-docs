@@ -6,7 +6,7 @@ sources:
   - Viking:Servers/Identity.DataContext/ApplicationDBContextExtensions.cs
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/AccountController.cs
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/GrantedPermissionsController.cs
-  - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/ApplicationUsersController.cs (19034f032)
+  - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/ApplicationUsersController.cs (6be3c2e5e)
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/Help/Index.cshtml
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/Shared/_Layout.cshtml
   - Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/GrantedPermissions/EditContext.cshtml
@@ -71,16 +71,15 @@ Grant the lab's lead **Access Manager** on the lab's group (the group's **Permis
 remove members without being a site administrator. **Administrator** on the lab's organizational unit also lets them
 create volumes and manage every permission under it.
 
-## Make someone an AI Authority Figure
+## Make someone a Domain Expert
 
-An **AI Authority Figure** is an individual the AI can turn to for expert guidance in their organization. The role
-lets the person sign in to the review site, where the AI agents post questions.
+A **Domain Expert** is an individual the AI can turn to for expert guidance in their organization. Domain Experts
+have the right to respond to the AI's questions on the review site, which admits only users with this role.
 
-1. **Users & Access > Users >** the user **> Edit**.
-2. Tick **AI Authority Figure** (the box reads "An individual the AI can turn to for expert guidance in their
-   organization. May sign in to the review site."), and save. Untick it to remove the role.
+1. **Users & Access > User Role Assignments.**
+2. Switch on the **Domain Expert** column for the user. The column's description shows under its header.
 
-Only a site administrator sees the box. The role gives no rights in any volume.
+Only a site administrator sees the page. The role gives no rights in any volume.
 
 ## See and remove someone's access
 
