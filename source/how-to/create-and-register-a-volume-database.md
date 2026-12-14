@@ -2,7 +2,7 @@
 page-kind: how-to
 sources:
   - Viking:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql
-  - Viking:Servers/SQL/DatabaseCreateUpdate/CreateNewDatabasePermissionsForUtahServers.sql
+  - Viking:Servers/SQL/DatabaseCreateUpdate/CopyDatabaseUsersAndRoles.sql (8a922d426)
   - Viking:Servers/AnnotationDatabase/scripts/Reset-AnnotationTestDatabase.ps1
   - Viking:Documentation/source/deployment/sql.rst
   - Viking:Documentation/source/deployment/iis_legacy_services.rst
@@ -86,32 +86,24 @@ each missing login. Never put a password in the script or commit one. The databa
 in as these logins; the test script (`Reset-AnnotationTestDatabase.ps1`) gives them fresh random passwords it never
 keeps, because nothing logs in with them there.
 
-## 4. Make a copy of the script for this database and run it
+## 4. Run the script
 
-The script is a template: the database name is `John` and the data folder `C:\Databases\`. In PowerShell, in the
-Viking checkout, make a filled-in copy (the same replacement `Reset-AnnotationTestDatabase.ps1` makes for the test
-database):
+The script is run unedited. It takes the name, the data folder and the scale as sqlcmd variables. In PowerShell, in
+the Viking checkout (Windows authentication shown; use `-U` for a SQL login):
 
 % check: skip runs on the SQL host
 ```powershell
 $name = '<name>'; $folder = '<data folder>\'
-(Get-Content -Raw Servers\SQL\DatabaseCreateUpdate\CreateUpdateDatabase.sql).Replace('John', $name).Replace('C:\Databases\', $folder) |
-  Set-Content -Encoding utf8 "$env:TEMP\Create-$name.sql"
-```
-
-Run it with the scale from step 1 (Windows authentication shown; use `-U` for a SQL login):
-
-% check: skip runs on the SQL host
-```powershell
-sqlcmd -S <sql server> -E -I -i "$env:TEMP\Create-$name.sql" -v XY_SCALE_NM=<xy> Z_SCALE_NM=<z> -o "$env:TEMP\Create-$name.log"
+sqlcmd -S <sql server> -E -I -b -i Servers\SQL\DatabaseCreateUpdate\CreateUpdateDatabase.sql -v DATABASE_NAME=$name DATABASE_DIRECTORY=$folder XY_SCALE_NM=<xy> Z_SCALE_NM=<z> -o "$env:TEMP\Create-$name.log"
 ```
 
 If step 3 found a login missing, add `SECURITY_LOGIN_PASSWORD="<password>" MATLAB_LOGIN_PASSWORD="<password>"` to the
-`-v` list (each must meet the server's password policy). `-I` is needed (the script uses quoted identifiers). It
-runs every schema step (`DBVersion`) in order and takes a few minutes. In SQL Server Management Studio instead: open
-the copy, turn on **Query > SQLCMD Mode**, and put one `:setvar <name> <value>` line per variable at the top.
+`-v` list (each must meet the server's password policy). `-I` is needed (the script uses quoted identifiers). The
+script refuses, changing nothing, when a variable it needs is missing. It runs every schema step (`DBVersion`) in
+order and takes a few minutes. In SQL Server Management Studio instead: open the script, turn on **Query > SQLCMD
+Mode**, and put one `:setvar <name> <value>` line per variable at the top.
 
-Delete the copy and the log when step 5 passes.
+Delete the log when step 5 passes.
 
 ## 5. Check the database (read-only)
 
@@ -145,7 +137,21 @@ A lower `db_version` means the script stopped: search the log for the first `Msg
 ## 6. Give the services access
 
 The IIS application pools, the gRPC annotation service and the correction service connect with their own logins.
-Give the new database the same users and roles as an existing volume's database. List them there (read-only):
+`CopyDatabaseUsersAndRoles.sql` gives the new database the same users, roles, role memberships and permissions as an
+existing volume's database on the same SQL Server. Run it after step 4, unedited (the login needs to create users and
+grant permissions in the new database):
+
+% check: skip runs on the SQL host
+```powershell
+sqlcmd -S <sql server> -E -I -b -i Servers\SQL\DatabaseCreateUpdate\CopyDatabaseUsersAndRoles.sql -v SOURCE_DATABASE_NAME=<existing volume, e.g. RC1> DATABASE_NAME=$name
+```
+
+It prints each statement it runs, then what it skipped and why (a user whose login is not on this server, column
+permissions). All changes are one transaction: an error rolls them back. It refuses, changing nothing, when a variable
+is missing, the two names are the same, the new database has no `dbo.DBVersion`, or the new database already has users
+other than the ones step 4 makes.
+
+Check the result with the read-only query on the existing and the new database; the two lists match:
 
 % check: skip needs the SQL Server
 ```sql
@@ -156,10 +162,6 @@ SELECT p.name AS user_name, p.type_desc, r.name AS role_name
  WHERE p.type IN ('S', 'U', 'G') AND p.name NOT IN ('dbo', 'guest', 'sys', 'INFORMATION_SCHEMA')
  ORDER BY p.name;
 ```
-
-Then, in the new database, for each login: `CREATE USER [<login>] FOR LOGIN [<login>];`, `ALTER ROLE <role> ADD
-MEMBER [<login>];` for each role listed, and `GRANT EXECUTE TO [<login>];` for the logins that write annotations
-(as `CreateNewDatabasePermissionsForUtahServers.sql` does).
 
 ## 7. Add it to the backups
 
@@ -201,7 +203,7 @@ disagree with those Viking computes from the database: fix the IIS settings, nev
 | `'XY_SCALE_NM' scripting variable not defined.` then `A new database needs sqlcmd variables XY_SCALE_NM and Z_SCALE_NM (positive numbers in nm; sqlcmd -v or :setvar). Nothing was run.` | `-v` missing or misspelt (or SSMS not in SQLCMD Mode). | Step 4 with both variables. Nothing was created. |
 | `Set the sqlcmd variables SECURITY_LOGIN_PASSWORD and MATLAB_LOGIN_PASSWORD (sqlcmd -v, or :setvar in SQLCMD mode). Nothing was run.` | One of the two logins is missing and its password variable is not set. | Step 4 with both password variables. Nothing was created. |
 | The script finishes without error but `db_version` (step 5) is the old value, or the database was not created | The name already exists, so the script upgraded that database instead of creating a new one. | Pick another name (step 2); upgrading an existing database is the database owner's schema step, not this page. |
-| `Directory lookup for the file "<path>" failed with the operating system error ...` | The data folder is wrong, or the SQL Server service account cannot write there. | Fix `$folder` (with its trailing backslash) or the folder's rights; drop the half-made database, then step 4 again. |
+| `Directory lookup for the file "<path>" failed with the operating system error ...` | The data folder is wrong, or the SQL Server service account cannot write there. | Fix `DATABASE_DIRECTORY` (with its trailing backslash) or the folder's rights; drop the half-made database, then step 4 again. |
 | `This instance of SQL Server is the <edition>. Change data capture is only available in the Enterprise, Developer, Enterprise Evaluation, and Standard editions.` | Express or Web edition. | Use an edition with change data capture. |
 | `Password validation failed. The password does not meet the operating system policy requirements because it is not complex enough.` | The script's `CREATE LOGIN` for `security` or `Matlab` (step 3). | Create those logins first with your own passwords. The rest of the script still runs; check step 5. |
 | No `capture` job in `sp_cdc_help_jobs` | SQL Server Agent was stopped when the script ran. | Start the Agent, then in the database `EXEC sys.sp_cdc_add_job @job_type = N'capture';`. |
