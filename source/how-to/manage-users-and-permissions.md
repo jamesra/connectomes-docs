@@ -76,7 +76,7 @@ create volumes and manage every permission under it.
 A **Domain Expert** is an individual the AI can turn to for expert guidance in their organization. Domain Experts
 have the right to respond to the AI's questions on the review site, which admits only users with this role.
 
-1. **Users & Access > User Role Assignments.**
+1. **Users & Access > Assign Roles** (the User Role Assignments page).
 2. Switch on the **Domain Expert** column for the user. The column's description shows under its header.
 
 Only a site administrator sees the page. The role gives no rights in any volume.
