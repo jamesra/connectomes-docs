@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "D:/Docker/Builds/ReverseProxy/docker-compose.yml on the dev box (not in git: jc21/nginx-proxy-manager, container reverseproxy-app-1, ports 80, 81, 443, 444, data under D:/Docker/mounted-configs/ReverseProxy)"
+  - "D:/Docker/Builds/ReverseProxy/docker-compose.yml on the dev box (not in git: jc21/nginx-proxy-manager, container reverseproxy-app-1, ports 80, 81, 444, and host 443 mapped to 444, data under D:/Docker/mounted-configs/ReverseProxy)"
   - "D:/Docker/mounted-configs/ReverseProxy/data/nginx/stream/stream.conf and its .bak-* copies (not in git: SNI map, upstreams, listen 444)"
   - "D:/Docker/mounted-configs/ReverseProxy/data/nginx/proxy_host/*.conf and custom/README.md, http.conf (not in git: HTTP proxy hosts on port 80, written by the admin UI)"
   - "D:/Docker/Builds/SegmentationServer/rebuild-and-start.ps1 (not in git: rewrites the segmentation-models block of stream.conf, removes lines it owns, backs up, nginx -t, nginx -s reload, restores the backup on failure; -SkipProxy)"
@@ -30,7 +30,7 @@ that first.
 
 | The service | Route | Where you edit |
 |---|---|---|
-| Holds its own TLS certificate for the name (Identity, segmentation, corrections, galleries) | TLS stream on port 444: the proxy reads the name (SNI) and passes the encrypted connection on | `stream.conf`, by hand (path in step 1 below) |
+| Holds its own TLS certificate for the name (Identity, segmentation, corrections, galleries) | TLS stream on port 444 (host port 443 reaches it too): the proxy reads the name (SNI) and passes the encrypted connection on | `stream.conf`, by hand (path in step 1 below) |
 | Plain HTTP | HTTP proxy host on port 80 | The admin UI only, never the files |
 
 Prefer the stream route: the connection stays encrypted to the service and the certificate is the service's own.

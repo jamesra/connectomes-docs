@@ -1,7 +1,7 @@
 ---
 page-kind: explanation
 sources:
-  - "D:/Docker/Builds/ReverseProxy/docker-compose.yml on the dev box (not in git: Nginx Proxy Manager, ports 80, 81, 443, 444; data under D:/Docker/mounted-configs/ReverseProxy)"
+  - "D:/Docker/Builds/ReverseProxy/docker-compose.yml on the dev box (not in git: Nginx Proxy Manager, ports 80, 81, 444, and host 443 mapped to 444; data under D:/Docker/mounted-configs/ReverseProxy)"
   - "D:/Docker/mounted-configs/ReverseProxy/data/nginx/stream/stream.conf (not in git: SNI map, upstreams, listen 444)"
   - "D:/Docker/mounted-configs/ReverseProxy/data/nginx/proxy_host/*.conf and custom/http.conf (not in git: HTTP proxy hosts on port 80; gallery redirect to HTTPS)"
   - "D:/Docker/Builds/SegmentationServer/rebuild-and-start.ps1 and models.json (not in git: writes the segmentation-models block of stream.conf, nginx -t, nginx -s reload; -SkipProxy)"
@@ -48,10 +48,11 @@ flowchart TB
 ```
 
 - **TLS stream (port 444).** Most names resolve to the dev box's public address. Their HTTPS connections
-  reach the proxy's stream listener, which reads the name the client asks for (SNI) and passes the encrypted
+  reach the proxy's stream listener (from the router's 443 for outside clients, and from the dev box's own host
+  port 443, so clients on the local network whose DNS points these names at the dev box work too), which reads the name the client asks for (SNI) and passes the encrypted
   connection on unchanged. Each service presents its own certificate. The map is in
   `D:\Docker\mounted-configs\ReverseProxy\data\nginx\stream\stream.conf`; a name not in the map goes to the proxy's
-  own port 443, which serves none of these names.
+  own HTTPS listener, which serves none of these names.
 - **HTTP proxy hosts (port 80).** A few names are served as plain HTTP proxy hosts, configured in the proxy's admin
   UI. Some of them sit behind Cloudflare, which holds the public certificate and talks to the proxy itself.
 
