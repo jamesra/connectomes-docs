@@ -53,11 +53,14 @@ Viking stores each annotation in its section's mosaic coordinates.
 Each type below lists every answer it offers; there are no others. If none fits, use the type's note answer
 (**Unsure**, **Needs work…** or **Other**) and say what you would need.
 
-### How do these two images overlap? (`image_overlap`)
+### Place or register two images (`image_translation_transform`, `image_rigid_transform`)
+
+The two types share one screen and one set of answers. **Place a tile: translation only** (`image_translation_transform`)
+is for mosaic tiles: you can only move B. **Register two sections** (`image_rigid_transform`) is for slice-to-slice
+registration: you can also rotate and scale B.
 
 **Shows:** image A and image B on one stage. In a mosaic question A is the tile or body already placed and B is a
-tile or rigid fragment to place. In a section-pair question A is the control section and B the mapped section, and
-you can also rotate and scale B.
+tile or rigid fragment to place. In a section-pair question A is the control section and B the mapped section.
 
 **Decide:** drag B until the tissue lines up. With the colour overlay on (default), A is magenta and B green; where
 they match the tissue turns grey, and any offset shows magenta and green fringes. Use the arrow pad or keys for small
@@ -96,7 +99,7 @@ fragment with a red X drawn across it; the line under the view lists the removed
 | **No overlap** | No movable fragment shares tissue with the fixed fragment or with another fragment. They stay where they are, nothing is joined, and the question is not asked again. Fragments you marked with **Remove selected** and bad seams you marked still count. |
 | **Unsure** (note required) | Also saves the pieces as placed. |
 
-**Mark bad seams (M)** works as in `image_overlap`.
+**Mark bad seams (M)** works as in the two placement types.
 
 ### Approve a result (`approve_images`)
 
@@ -146,17 +149,17 @@ hand-made `.stos`. Mark each item done, skipped or saved, then **Save progress**
 
 | Where | Mark | Means |
 |---|---|---|
-| `image_overlap`, colour overlay on | magenta (`#ff00ff`) | image A; on screen this reads as purple |
+| Placement types, colour overlay on | magenta (`#ff00ff`) | image A; on screen this reads as purple |
 | | green (`#00ff00`) | image B |
 | | grey | A and B match |
 | | magenta and green fringes | A and B are offset |
-| `image_overlap`, colour overlay off | blue outline | image A |
+| Placement types, colour overlay off | blue outline | image A |
 | | orange outline | image B |
 | `layout_merge` | green outline / magenta | selected fragment / the others |
 | | X drawn across a fragment | fragment marked for removal |
 | | dashed yellow ring | the tile the question is about |
 | | dashed tile outlines / solid tile outlines | the base layout / the new layouts (when the question names the roles) |
-| `image_overlap`, `layout_merge`, `approve_images` | solid red ring with a black edge | a bad seam you marked |
+| Placement types, `layout_merge`, `approve_images` | solid red ring with a black edge | a bad seam you marked |
 | `approve_images` | border, chip and label colour, and the label's name written on the view | which frame is showing: gold, cyan, white, red, violet, tan, grey, pink, in order; the border is dashed after 8 |
 | | cyan line with a dot at each point you tapped | a cut line you drew |
 | | thick red line between two tile centres | a join that will be cut |
