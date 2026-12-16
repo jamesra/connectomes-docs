@@ -59,7 +59,6 @@ Host ports are the defaults; the variable in brackets changes it.
 | SQL Server | 1433/tcp | Identity, annotation and IIS databases | | Web host and IIS host only |
 | dev box | 8097/tcp | `review-kit` (agent-hub stack, `REVIEW_KIT_HOST_PORT`) | `REVIEW_KIT_BIND_HOST` (LAN) | Public as `review.<domain>` through the dev box proxy (decided by James) |
 | dev box | 8060/tcp | TensorBoard in the SAM2 training container (Sam2Trainer `compose.cursor-dev.yaml`, container port 6006). Only while that container runs | all | Through the dev box proxy ([Which public names the dev box serves](../explanation/which-public-names-the-dev-box-serves.md)) |
-| dev box | 8080/tcp | SAM2 `gallery-router`, redirect to HTTPS (`GALLERY_ROUTER_HTTP_PUBLISH`) | all | Nothing needs it from outside; it only redirects to HTTPS |
 | dev box | 8442/tcp | SAM2 `gallery-router`, HTTPS for `gallery.`, `tem.gallery.` and `sem.gallery.<domain>` (`GALLERY_ROUTER_HTTPS_PUBLISH`) | all | Proxy only |
 | dev box | 8081/tcp | TEM mask gallery, plain HTTP | 127.0.0.1 | This machine only (checks; sign-in needs the HTTPS names) |
 | dev box | 8082/tcp | SEM mask gallery, plain HTTP | 127.0.0.1 | This machine only |

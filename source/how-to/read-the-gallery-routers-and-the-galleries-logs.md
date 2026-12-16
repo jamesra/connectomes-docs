@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "Sam2Trainer:docker/gallery-router/gallery.conf (805ddb2: server names, ssl_reject_handshake for other names, AI-crawler 403, 301 on port 80, 302 for the bare gallery name, upstreams annotation-gallery-tem/-sem:80 by variable with resolver 127.0.0.11; no access_log or log_format of its own)"
+  - "Sam2Trainer:docker/gallery-router/gallery.conf (805ddb2: server names, ssl_reject_handshake for other names, AI-crawler 403, no port-80 server, 302 for the bare gallery name, upstreams annotation-gallery-tem/-sem:80 by variable with resolver 127.0.0.11; no access_log or log_format of its own)"
   - "Sam2Trainer:docker/compose.cursor-dev.yaml (gallery-router: container_name gallery-router, nginx:1.30-alpine, gallery-letsencrypt volume; galleries: GALLERY_IDENTITY_MODE oidc, GALLERY_REQUIRE_LOGIN 1, the client secret settings and their messages)"
   - "nginx:1.30-alpine image: nginx.conf log_format main ($remote_addr, $time_local, $request, $status, bytes, referer, user agent, X-Forwarded-For; no host name); access log to stdout, error log to stderr"
   - "Sam2Trainer:annotation-gallery/server.py (GalleryHandler.log_message: '<address> - \"<request line>\" <status> -' to stderr, no time; _require_session 401 'login required' or 302 /login; _handle_callback 400 'missing code', 401 with the error text; _review_granted 404 'not found' without a grant, 403 'review required' with read only; launch code 401/502 'launch code failed', 502 'identity unavailable'; SESSION_MAX_AGE 8 h; tokens in memory only; require_registry exit message)"

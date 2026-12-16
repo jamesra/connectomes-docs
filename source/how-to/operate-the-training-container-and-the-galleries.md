@@ -39,7 +39,7 @@ the training container.
 | `sam2-trainer-cursor-dev-1` | The trainer (`sam2-em-train`, `sam2-em-eval`) and TensorBoard. One modality at a time. | `8060` (TensorBoard) | No |
 | `sam2-trainer-annotation-gallery-tem-1` | TEM gallery: mask review, converter (`/converter/`), gold sets (`/gold/`) | `127.0.0.1:8081` (plain HTTP, this machine only) | Yes |
 | `sam2-trainer-annotation-gallery-sem-1` | SEM gallery, the same for SEM | `127.0.0.1:8082` | Yes |
-| `gallery-router` | TLS front door for `tem.gallery.<domain>`, `sem.gallery.<domain>` and `gallery.<domain>` | `8080` (redirects to HTTPS), `8442` (HTTPS) | Yes |
+| `gallery-router` | TLS front door for `tem.gallery.<domain>`, `sem.gallery.<domain>` and `gallery.<domain>` | `8442` (HTTPS only) | Yes |
 | `annotation-gallery-certbot-renewer` | Renews the galleries' certificate and restarts `gallery-router` after a renewal | none | Yes |
 
 - The TEM and SEM galleries always run side by side, each on its own training-data mirror. Only the bare
