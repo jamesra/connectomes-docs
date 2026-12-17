@@ -7,8 +7,9 @@ page-kind: reference
 Volumes whose images may appear in examples, figures and movies on this site, and the peer-reviewed publication
 that makes each one public.
 
-Rule (James Anderson, 2026-12-05): "RC1 for now but any volume appearing in a peer-reviewed publication is OK."
-Add a volume only with a citation to a paper that shows its data.
+Rule: a volume may appear when Everyone or Anonymous has Read access to it; RC1 and RPC1 are also public. Any other
+volume stays out. Add a volume to the table only after checking that grant on the Identity management site, and give
+its paper citation if it has one.
 
 | Volume | Tissue | Publication |
 |---|---|---|
