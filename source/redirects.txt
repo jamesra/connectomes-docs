@@ -1,0 +1,2 @@
+# Old page -> new page, without .html. One line per merged or renamed page; the build writes a redirect page at the
+# old address and warns when the new page does not exist or the old one still does.
