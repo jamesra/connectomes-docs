@@ -3,6 +3,40 @@
 The umbrella documentation site for Nornir and Viking (<https://connectomes.pitt.edu/>). Owned by the Docs RC
 session (agent definition `D:\src\git\.claude\agents\docs.md`); other agents add new pages here.
 
+## Docs charter
+
+**Why.** The site at <https://connectomes.pitt.edu/> helps scientists and operators trace neurons and synapses in
+serial-section tissue volumes with Nornir and Viking, and trust the result. Accuracy comes first, then
+understandable, then exportable. A wrong page costs more than a missing one.
+
+**Who reads it.** A new scientist or operator, not a developer. They know the tissue, not our code: plain words, the
+common path first, a glossary entry for jargon, real data from allowed volumes, error messages that say what to do
+next.
+
+**One site.** The umbrella site is the one site. Reference for one repo's code, decision records, component-level
+architecture and agent rules stay in the code repos on GitHub (developer and agent material; keep it there, not
+deleted). `source/reference/what-lives-where.md` says where each topic lives.
+
+**Four kinds, never mixed.** Every page is one of tutorial, how-to, reference or explanation and declares it in
+`page-kind:`. One purpose per page, a one-line summary first.
+
+**Pages never say:**
+
+- A person's name or initials.
+- A private hostname, internal IP, secret, token or test password.
+- A security weakness or firewall detail (report it privately to the owner).
+- Version history: "not yet released", "was removed", "before, X happened".
+- An unaccepted proposal. Document accepted behaviour as if it exists.
+- A hand-kept count, or a command, port or path stated in a second place (link to the one source).
+
+**Who updates what.** The agent that changes a command, port, setting or path updates its reference page in the same
+commit. The docs editor owns structure, explanation, media and freshness audits.
+
+**Roles.** Domain Expert is a group, used only on the review site for now (James, 2026-12-17); it is not a permission on
+volumes.
+
+## Rules
+
 - **Branch `main`.** Commit and push finished work; CI publishes. Never commit to or edit the `site` branch.
 - **Every page declares `page-kind:`** in front matter (MyST) or a `:page-kind:` field (rst): tutorial, how-to,
   reference, explanation, or landing. One kind per page. The build runs with `-W` and fails without it.
