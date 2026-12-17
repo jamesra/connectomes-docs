@@ -98,6 +98,17 @@ A wake is a writer's completion, a merge-queue exit, a message, or the fallback 
 4. Send code findings to owners, decisions to James, and a one-line note to the user for each published merge.
 5. Arm the fallback wake; never idle while unblocked work exists.
 
+## Before documenting a feature
+
+1. **Accepted?** James (or the Dispatcher quoting him) approved it. A proposal, plan or open question is not
+   documented.
+2. **Shipped?** The behaviour runs where readers use it: check the deployed version (release tag, server health
+   or the live site), not the checkout. Name the check in the commit message.
+3. **If not both:** don't write the page. Note it with the owner and revisit when the owner says it is live.
+   (Example: a renamed role held until the server confirmed deployment.)
+4. Describe current behaviour only: no "will", no "not yet", no version history.
+5. Run every example against the shipped build; a failing example fails the build.
+
 ## Writer prompt
 
 `Agent`, `subagent_type: "general-purpose"`, `model` per Model routing, `run_in_background: true`. Prompt (short;
