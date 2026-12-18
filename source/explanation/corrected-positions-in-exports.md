@@ -4,6 +4,8 @@ sources:
   - Viking:gRPC_Protos/SectionCorrection/section_correction_v2.proto (CorrectionMode, CorrectStructuresRequest, CorrectedLocation, AnswerStamp)
   - Viking:Servers/GrpcSectionCorrectionService/CorrectionServiceCore.cs (CorrectStructuresAsync: field, then the fit on damaged sections)
   - Viking:Servers/GrpcSectionCorrectionService/SectionCorrectionsServiceV2.cs (ToFitMode)
+  - Viking:AnnotationVizLib/Graph/Morphology/DamagedSectionJumps.cs (RepairDamagedSectionJumps, FindJumpedLocations; service 1.9.0, Viking 73cf387dc)
+  - "RC1 CorrectStructures on cell 284, service 1.9.0 (2026-12-18): location 72834 moved 121.4 um and not flagged; 174 rows flagged with NEIGHBOR, 182 with NONE"
   - Viking:AnnotationVizLib/Graph/Morphology/CorrectionMode.cs
   - Viking:AnnotationVizLib/Graph/Morphology/NeighborCorrectionField.cs (ApplyResidualField, ApplyNeighborCorrectionToCell: rigid translation per location)
   - Viking:Servers/DataExport/Controllers/MorphologyController.cs (GetGraphAsync, ApplyPublishedResidualFieldAsync, Corrections:ServiceUrl, Corrections:RootDirectory; blank Corrections:StosGroup applies no correction from 5d493dad)
@@ -55,7 +57,7 @@ section and adds up along a process.
 | The SWC script in [Get a cell's skeleton](../how-to/get-a-cell-skeleton.md) | Registered (it reads OData) |
 | Network exports ({term}`TLP`, JSON, GraphML) | No positions to correct: cells and their connections only |
 | Morphology export (`/Export/Morphology/tlp` or `json`, a 3D skeleton) | Registered: the deployed export writes the stored positions even when a correction service is set up. **RC1: registered** (checked on cell 180, 2026-12-06). |
-| `CorrectStructures` with `CORRECTION_MODE_NEIGHBOR` (the default) | Corrected: the map, then a fit on leaf sections (below) |
+| `CorrectStructures` with `CORRECTION_MODE_NEIGHBOR` (the default) | Corrected: the map, then a fit and repairs on leaf sections (below) |
 | `CorrectStructures` with `CORRECTION_MODE_NONE` | Registered, mapped by the correction service itself |
 | What you see in Viking | Viking shifts the picture by the map and leaves the annotations where they are stored; see [Section corrections for annotators](section-corrections-for-annotators.md) |
 
@@ -75,7 +77,21 @@ either side, up to seven of them each way, so a run of leaf sections is bridged.
 map alone, damaged or not. On 48 cells this raised the mean overlap of links that touch a leaf section from
 0.649 to 0.728 (Viking `docs/publication_notes.md`, service 1.7.0).
 
-Only `CorrectStructures` does this step. Viking applies the map alone, so near a leaf section its corrected
+The fit needs locations on other sections to fit through, so it cannot reach a short process, a tip or a side branch
+whose leaf-section location sits far from the rest of its process. Those are repaired next:
+
+- a location with a good neighbour above and below is placed between them;
+- otherwise it takes the shift that other repaired locations near it on the same section received, when at least three
+  of them agree.
+
+A move is kept only when it shortens the location's links. On RC1 these steps fixed 184 of 200 such locations; one was
+121 µm off on section 108.
+
+Each row of the answer also carries `unresolved_jump`: every link of that location is still longer than 5 µm and five
+times its radius, so it sits away from its whole process. Treat its position with care. Most such rows are in the
+annotations themselves, on any section, and are flagged with `NONE` as well.
+
+Only `CorrectStructures` does these steps. Viking applies the map alone, so near a leaf section its corrected
 positions differ from `CorrectStructures`' answer.
 
 ## Which to use
