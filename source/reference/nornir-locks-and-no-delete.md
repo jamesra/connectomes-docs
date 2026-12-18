@@ -82,7 +82,7 @@ The lock is on the filter element. In code it means:
 - The filter folder is never deleted: a contrast or bits-per-pixel mismatch is logged
   (`Locked filter cannot be removed for contrast mismatch.`, `Contrast mismatch ignored due to lock on <path>`)
   and the filter is kept.
-- A re-import keeps its crush step and its tiles made with other gains
+- A re-import keeps its quantization step and its tiles made with other gains
   (`Locked filter keeps its crush parameters (step <n>): <path>`).
 - Tile contrast is not recomputed on a locked filter that already has tiles
   (`Skipping contrast on existing locked filter <path>`).

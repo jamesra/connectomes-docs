@@ -27,17 +27,17 @@ a dim tile is stored with fewer grey levels across a membrane than its neighbour
 Import corrects this before it stores the tiles. Neighbouring tiles show the same tissue where they overlap, so the
 ratio of their brightness there measures the ratio of their gains. One solve over all overlaps of a section gives
 each tile a gain, with the section's median gain at 1. Each tile's counts are divided by its gain, then
-{term}`crushed <crushed>`. So every tile is stored in the same units, and the crush step means the same thing in each.
+{term}`quantized`. So every tile is stored in the same units, and the quantization step means the same thing in each.
 Pixels the camera clipped are not divided: their true count is unknown.
 
 ## Before you start
 
-- A volume imported with {term}`TEMImport` or `nornir-build ImportMRC`, crushed (the default, not `-NoCrush`).
+- A volume imported with {term}`TEMImport` or `nornir-build ImportMRC`, quantized (the default, not `-NoCrush`).
 - A shell in the {term}`build appliance`, the volume folder in `VOL`.
 
 ## 1. Check that the section was gain-corrected
 
-The section's crushed filter records it in `VolumeData.xml`:
+The section's quantized filter records it in `VolumeData.xml`:
 
 ```bash
 S=2
@@ -50,11 +50,11 @@ CrushGainFirst="1"
 GainsChecksum="97df25c010e1fe31b1e94e5faaa1659b"
 ```
 
-- **`CrushGainFirst="1"`**: each tile was divided by its gain before it was crushed. Nothing later corrects these
+- **`CrushGainFirst="1"`**: each tile was divided by its gain before it was quantized. Nothing later corrects these
   tiles again; `TileGains` leaves such a filter alone.
 - **`GainsChecksum`**: a fingerprint of the gains the tiles were made with. A later import compares it with the gains
   it solves (step 4).
-- **Neither attribute:** the filter was crushed without this correction. A channel keeps the kind it was first
+- **Neither attribute:** the filter was quantized without this correction. A channel keeps the kind it was first
   imported with, so all its sections are stored alike; its gains come from the `TileGains` pipeline instead
   ([Nornir reference](https://nornir.github.io/)).
 
@@ -83,10 +83,10 @@ The solved gains are also cached beside the capture (or under `NORNIR_IMPORT_CAC
 
 ## 3. List each tile's gain
 
-Each crushed tile carries its gain in the `nornir_crush` text chunk of its PNG. Save this as
+Each quantized tile carries its gain in the `nornir_crush` text chunk of its PNG. Save this as
 `tile_gains_report.py`; it reads only the PNG headers.
 
-% check: skip needs a crushed Nornir volume in the build appliance
+% check: skip needs a quantized Nornir volume in the build appliance
 ```python
 """List the brightness gain import applied to each tile of a crushed section.
 
@@ -142,8 +142,8 @@ pass is beam drift; one low tile among normal neighbours is a single dim exposur
 
 ## 4. When a later import says "Tile gains changed"
 
-Every crushed import solves the gains again (or reads them from the cache when the capture is unchanged) and compares
-their checksum with `GainsChecksum`. When they differ, it deletes the section's crushed tiles and stores them again, so
+Every quantized import solves the gains again (or reads them from the cache when the capture is unchanged) and compares
+their checksum with `GainsChecksum`. When they differ, it deletes the section's quantized tiles and stores them again, so
 a section never mixes tiles made with two sets of gains:
 
 ```text
@@ -161,13 +161,13 @@ The gains change only when what the solve reads changes:
 - a Nornir release changed how gains are solved.
 
 Copying the capture, or touching its files, solves the gains again but gives the same checksum, and nothing is
-crushed again. An `.mrc` newer than `Stage.mosaic` has `Stage.mosaic` written again; when the tiles sit where they
+quantized again. An `.mrc` newer than `Stage.mosaic` has `Stage.mosaic` written again; when the tiles sit where they
 did, the file keeps its bytes and the mosaics built on it stay valid.
 
 What to do:
 
 1. **You changed the capture or the import settings on purpose:** let it run. The noise is measured again, so the
-   crush step may move by a count or two (237 to 238 here). Then run `TEMBuild "$VOL"`. In the rehearsal it remade the
+   quantization step may move by a count or two (237 to 238 here). Then run `TEMBuild "$VOL"`. In the rehearsal it remade the
    assembled images and kept the `Translated` and `Grid` mosaics: the gains change brightness, not where the tiles
    are. Then `TEMAlign "$VOL"`, and check the section in the {term}`mosaic report`. If tiles were replaced or recaptured,
    the kept mosaics were measured on the old tiles: rebuild them as in
@@ -186,7 +186,7 @@ What to do:
    See [Lock and unlock a mosaic or section by hand](lock-and-unlock-a-mosaic-or-section.md) and
    [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md).
 
-## 5. Check after a re-crush
+## 5. Check after a re-quantization
 
 1. `GainsChecksum` is the new value (step 1), and `tile_gains_report.py` shows the gains you expect.
 2. {term}`TEMBuild` and {term}`TEMAlign` have run, and the section looks even in `MosaicReport.html`: no tile brighter or darker
@@ -197,7 +197,7 @@ What to do:
 | Symptom or message | Cause | Fix |
 |---|---|---|
 | `Tile gains changed (...): the section is crushed again` on a section you did not touch | The capture's files changed, or the import settings differ from the first import. | Step 4, item 2. |
-| `Locked filter keeps tiles made with other gains (...)` | The filter is locked; its tiles stay as they were. | Intended. Unlock it and import again to re-crush. |
+| `Locked filter keeps tiles made with other gains (...)` | The filter is locked; its tiles stay as they were. | Intended. Unlock it and import again to re-quantize. |
 | `<n> tiles too dim to correct` | Those tiles had essentially no beam. | Recapture, or treat them as missing tissue. |
 | A tile still looks darker or brighter in the assembled image | Its gain was not corrected (`not corrected` in the script), or its overlaps were rejected or without tissue. | Check its line in the script and the import log; recapture if it holds tissue you need. |
 | `TileGains: <path> was gain-corrected at import; its gains are diagnostic and are not applied again` | `TileGains` was run on a gain-first filter. | Nothing: the tiles are already corrected. |

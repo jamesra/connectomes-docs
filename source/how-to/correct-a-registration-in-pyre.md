@@ -66,9 +66,9 @@ window, with a Source and a Target tab. **Auto** clips the darkest and brightest
 masked border is left out) and sets the gamma; **Reset** goes back to Min 0, Max 255, gamma 1. The contrast changes
 what you see and what **Space** aligns on; it is not written into the `.stos` file.
 
-Pyre remembers the contrast of each image file. A noise-crushed (`Quantized`) image you have not adjusted opens at
+Pyre remembers the contrast of each image file. A noise-quantized (`Quantized`) image you have not adjusted opens at
 Auto, any other at Min 0, Max 255, gamma 1. The saved contrast is stamped with the file's modification time and size,
-and for a crushed image its noise step. When Nornir rebuilds the image at the same path (a re-import, a re-crush),
+and for a quantized image its noise step. When Nornir rebuilds the image at the same path (a re-import, a re-quantization),
 the stamp no longer matches, so Pyre drops your old setting and opens the image at Auto (or Min 0, Max 255) again;
 set it again by hand if you need to. The contrasts are kept in the installed Pyre's settings file,
 `%APPDATA%\Nornir\Pyre\settings.json`.

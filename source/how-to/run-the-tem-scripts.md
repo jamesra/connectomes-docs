@@ -46,7 +46,7 @@ tweaks: copy the script and edit the copy ({ref}`tem-scripts-adapt`).
 | Script | Arguments | Does |
 |---|---|---|
 | `TEMImport` | volume folder, capture folder | Imports SerialEM `.idoc` tile sets (`ImportIDoc`). |
-| `TEMBuild` | volume folder | Builds the mosaics of crushed sections (runs `TEMBuildQuantized`). |
+| `TEMBuild` | volume folder | Builds the mosaics of quantized sections (runs `TEMBuildQuantized`). |
 | `TEMBuildLegacy` | volume folder | Builds the mosaics of legacy (`Raw8`) sections. |
 | `TEMBuild-import` | volume folder, capture folder | `TEMImport`, then `TEMBuild`. |
 | `TEMAlign` | volume folder | Registers the sections and builds the volume. |
@@ -70,7 +70,7 @@ then starts.
 
 Outside the appliance, the same scripts are `nornir-buildmanager/scripts/<name>.sh` in a Nornir checkout. On Windows the
 `.cmd` versions run the same stages and flags, one `nornir-build` call per stage (no `-start-at` or `-stop-after`):
-`TEMBuild.cmd` (calls `TEMBuildQuantized.cmd`, so it builds crushed sections and skips `Raw8` ones, as `TEMBuild.sh`
+`TEMBuild.cmd` (calls `TEMBuildQuantized.cmd`, so it builds quantized sections and skips `Raw8` ones, as `TEMBuild.sh`
 does), `TEMBuildLegacy.cmd` for `Raw8` sections, and `TEMAlign.cmd`.
 
 ## 2. Run part of a script
@@ -104,7 +104,7 @@ recomputed. After a hand-fixed section pair, re-run from the step that reads it:
 
 ## Legacy sections
 
-Sections imported with `-NoCrush`, and volumes imported before crushing, keep contrast-stretched tiles in `Raw8`.
+Sections imported with `-NoCrush`, and volumes imported before quantizing, keep contrast-stretched tiles in `Raw8`.
 `TEMBuild` skips them; build them with:
 
 ```bash
@@ -137,12 +137,12 @@ TEMImport /storage4/Volumes/MyVolume /storage4/Captures/MyVolume -NoCrush -Camer
 | Option | Default | Use |
 |---|---|---|
 | `-Sections 1,3,5-7` | all | Import only these sections. |
-| `-CrushK` | 2.5 | Crush step in noise sigmas; larger gives smaller files and coarser steps. |
+| `-CrushK` | 2.5 | Quantization step in noise sigmas; larger gives smaller files and coarser steps. |
 | `-NoCrush` | off | Store contrast-stretched 8-bit tiles in `Raw8` instead (then use `TEMBuildLegacy`). |
 | `-CameraBpp 14` | none | The camera's real bit depth; only with `-NoCrush`. |
 
-Changing `-CrushK` or turning crushing off rebuilds the affected filter and everything built from it. Every
-`ImportIDoc` and `ImportMRC` option, and the crush format, are in the
+Changing `-CrushK` or turning quantizing off rebuilds the affected filter and everything built from it. Every
+`ImportIDoc` and `ImportMRC` option, and the quantization format, are in the
 [TEM build scripts reference](https://nornir.github.io/guides/tem_scripts.html) (Nornir site).
 
 A source folder you cannot write to imports fine: nothing is cached and the log says `Could not cache ... [Errno 30]`.
@@ -174,7 +174,7 @@ a copy, never the scripts in the appliance: those come from the image and are re
    cp /root/scripts/TEMBuildLegacy /root/scripts/_nornir_tem_common.sh /storage4/Scripts/MyScope/
    ```
 
-   Copy the script that holds the stages: `TEMBuildQuantized` (crushed sections) or `TEMBuildLegacy` (`Raw8`), and
+   Copy the script that holds the stages: `TEMBuildQuantized` (quantized sections) or `TEMBuildLegacy` (`Raw8`), and
    `TEMAlign`. `TEMBuild` only calls `TEMBuildQuantized`. In a Nornir checkout the same files are
    `nornir-buildmanager/scripts/*.sh`.
 2. Edit the stage lines of the copy (the lines after `exec`). What usually changes:
@@ -183,7 +183,7 @@ a copy, never the scripts in the appliance: those come from the image and are re
    |---|---|---|
    | `-Channels TEM` | Build scripts: every stage. `TEMAlign.sh` 59-60. | Your import names another channel: DM4 imports into channel `SEM`, plain images into the channel in their file name ([Import from DM4, MRC or a plain image folder](import-from-dm4-mrc-or-a-plain-image-folder.md)). The later `TEMAlign` stages select `'(?!Registered)'` and need no change. |
    | Filter names | `Quantized`; Legacy: `Raw8`, then `Leveled` | Your import writes another filter, e.g. `Raw16` from DM4: change `-InputFilter` and `-Filters`. |
-   | Prune threshold | `400` crushed, `10.0` `Raw8` | Your tiles score on another scale: change `Prune -DefaultThreshold` ([Choose DefaultThreshold from the prune scores of crushed tiles](choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.md)). |
+   | Prune threshold | `400` quantized, `10.0` `Raw8` | Your tiles score on another scale: change `Prune -DefaultThreshold` ([Choose DefaultThreshold from the prune scores of quantized tiles](choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.md)). |
    | Pixel size | `TEMAlign.sh` 47-48 | Some sections have the wrong pixel size: [Fix sections with the wrong pixel size](fix-sections-with-the-wrong-pixel-size.md). Set `NORNIR_PIXEL_SPACING_OVERRIDES`, or write `-PixelSpacingOverrides <file>` on the `AlignSections` line of your copy. This corrects only the registration; the volume's scale is the root section's recorded size, fixed at import. |
 
    Import settings belong to the import, not the build: `-CrushK` and `-NoCrush` (`ImportIDoc`, `ImportMRC`), and
@@ -219,7 +219,7 @@ in your copy against the import.
 | `-start-at RefineSectionAlignment: RefineSectionAlignment occurs 2 times in the chain; use one of RefineSectionAlignment#1 (step 5), RefineSectionAlignment#2 (step 8)` | The name occurs twice. | Use one of the listed choices. |
 | `-start-at <name>: no pipeline named "<name>" in the chain (1=CreateBlobFilter, ...)` | Not a step of this script. | Pick a name or number from the list. |
 | `-stop-after <a> (step n) comes before -start-at <b> (step m)` | The range is backwards. | Swap them. |
-| `-CameraBpp 14 is not allowed with crush imports; it is only valid with -NoCrush. Crushed codes come from the measured noise and the raw counts, so a camera bit depth is unnecessary when crushing.` | `-CameraBpp` without `-NoCrush`; crushing never uses it. | Leave `-CameraBpp` out, or add `-NoCrush`. |
+| `-CameraBpp 14 is not allowed with crush imports; it is only valid with -NoCrush. Crushed codes come from the measured noise and the raw counts, so a camera bit depth is unnecessary when crushing.` | `-CameraBpp` without `-NoCrush`; quantizing never uses it. | Leave `-CameraBpp` out, or add `-NoCrush`. |
 | `Read-only file system` | The volume's share was offline when the appliance started. | [Run the build appliance](run-the-build-appliance.md), troubleshooting. |
 | `write lock <path> still held by another writer after <n> s` (`WriteLockTimeout`), or `BlockingIOError` on a CIFS share | Two pipelines ran on one volume at once. | Run one script per volume at a time ([Nornir build messages](../reference/nornir-build-messages.md)). |
 | `Image: nornir:prod (GPU=False)` and a slow build on a GPU host | The appliance started without the GPU. | [Run the build appliance](run-the-build-appliance.md), troubleshooting. |

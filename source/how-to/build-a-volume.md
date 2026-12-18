@@ -76,7 +76,7 @@ TEMBuild "$VOL"
 The scripts are templates for SerialEM TEM captures; for another microscope or camera,
 [adapt a copy](run-the-tem-scripts.md#tem-scripts-adapt).
 
-For every crushed section this runs, in order:
+For every quantized section this runs, in order:
 
 1. `Prune`: removes tiles without enough texture to align (blank, bare resin, folds) from the mosaic. The tile files
    stay.
@@ -86,12 +86,12 @@ For every crushed section this runs, in order:
 4. `AdjustAssembledContrast`: maps those images to 8 bits over the display range the import recorded, as the
    `Leveled` filter that registration reads.
 5. `AssembleTiles`: cuts each section's `Grid` mosaic into full-resolution 512 x 512
-   tiles of the crushed codes, so Viking can load any region quickly.
+   tiles of the quantized codes, so Viking can load any region quickly.
 6. `MosaicReport`: a report page of the mosaics.
 7. `BuildTilePyramids`: makes tile level 32 from the finer levels, so `Mosaic.VikingXML` lists it from the first run.
 8. `CreateVikingXML`: `Mosaic.VikingXML`, which shows each section's mosaic in Viking.
 
-Sections imported with `-NoCrush` (and volumes imported before crushing) are skipped: build them with
+Sections imported with `-NoCrush` (and volumes imported before quantizing) are skipped: build them with
 `TEMBuildLegacy "$VOL"` ({ref}`tem-legacy-sections`).
 
 ## 3. Check the mosaics

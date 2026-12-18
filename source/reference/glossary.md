@@ -184,8 +184,7 @@ mapped section
 
   Also called: fixed and moving image (general image registration, ITK, elastix); target and source.
 
-crushed
-Quantized
+quantized
 CrushK
   How Nornir's import stores tiles deeper than 8 bits: each pixel becomes an 8-bit code, in steps of a few times the
   detector noise, kept in the `Quantized` {term}`filter`. Tracing loses nothing visible. See [What the Nornir TEM

@@ -71,8 +71,8 @@ was adapted (for example WCF store calls rewritten for the gRPC stores).
   other branch keeps the old behaviour.
 - **Fixes that need other code first.** A fix ports alone only when the code it changes exists on both branches.
   The flagging of sections registered through a failed `.stos` ported straight to `dev` (864e0d75f, "port of Net4.8
-  766491e04, D-FaultedStosLoad"). The per-level crush rule for crushed sections (`CrushLevelRule`, Net4.8 fda771fb5)
-  cannot: `dev` has none of the crushed-section code it builds on (`Clients/VolumeModel/CrushInfo.cs`, the per-tile
+  766491e04, D-FaultedStosLoad"). The per-level quantization rule for quantized sections (`CrushLevelRule`, Net4.8 fda771fb5)
+  cannot: `dev` has none of the quantized-section code it builds on (`Clients/VolumeModel/CrushInfo.cs`, the per-tile
   shader affine), so it waits for that code to be ported with it.
 
 To see what is waiting, list recent commits to the libraries on `Net4.8`, then look for their ports on `dev` (from a

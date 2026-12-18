@@ -50,7 +50,7 @@ Pick the first step your change affects; you run it and every step after it.
 |---|---|
 | The prune cutoff | `Prune` |
 | A manual offset, or removed the `Grid` or `Translated_Prune` mosaic | `Mosaic` |
-| The display range of a crushed section (`ComputeCodeHistograms ... -Force`) | `AdjustAssembledContrast` |
+| The display range of a quantized section (`ComputeCodeHistograms ... -Force`) | `AdjustAssembledContrast` |
 
 ## 2. Run those steps for the section
 

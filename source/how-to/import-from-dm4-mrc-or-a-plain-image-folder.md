@@ -94,13 +94,13 @@ What it does to the images:
 
   Everything built on the old stage mosaic is rebuilt by the next {term}`TEMBuild`. Taking the section off the list again
   gives back its original `Stage.mosaic`, byte for byte. A locked `Stage` is kept, with the warning
-  `Could not delete resource with locked flag set: <path>`, but its tiles are still crushed again with the gains of
+  `Could not delete resource with locked flag set: <path>`, but its tiles are still quantized again with the gains of
   the new places unless their filter is locked too; to keep a section as it is, lock both
   ([Lock and unlock a mosaic or section by hand](lock-and-unlock-a-mosaic-or-section.md)).
-- **Grey values** of 16-bit stacks are stored as crushed codes in the `Quantized` filter, as for `TEMImport`
+- **Grey values** of 16-bit stacks are stored as quantized codes in the `Quantized` filter, as for `TEMImport`
   ([How Nornir builds a volume](../explanation/nornir-tem-pipeline.md)): steps of the camera's own noise, so
-  nothing a tracer can see is lost. 8-bit stacks are not crushed: their contrast is stretched to the section's
-  display range and stored as 8-bit tiles in `Raw8`. Floating-point stacks crush to few grey levels: import them with
+  nothing a tracer can see is lost. 8-bit stacks are not quantized: their contrast is stretched to the section's
+  display range and stored as 8-bit tiles in `Raw8`. Floating-point stacks quantization to few grey levels: import them with
   `-NoCrush`.
 - **The cache files** (`Histogram-<n>.gains.json`, `Histogram-<n>.noise.json`) are written beside each `.mrc`
   unless you set `NORNIR_IMPORT_CACHE_PATH`
@@ -108,7 +108,7 @@ What it does to the images:
 
 The import takes one of two paths. They share no settings except `-CropTo`, `-Min` and `-Max`:
 
-- **Crushed (the default):** noise-step codes in `Quantized`, built with `TEMBuild`. The camera's bit depth plays no
+- **Quantized (the default):** noise-step codes in `Quantized`, built with `TEMBuild`. The camera's bit depth plays no
   part: the codes come from the measured noise and the raw counts.
 - **`-NoCrush`:** each tile is divided by its brightness gain, then the section's display range (from its histogram,
   or its `ContrastOverrides.txt` line: min, max, gamma) is stretched over 0 to 255, the stretch `TEMImport -NoCrush`
@@ -118,7 +118,7 @@ The import takes one of two paths. They share no settings except `-CropTo`, `-Mi
 |---|---|---|---|
 | `-CropTo 4080` | Both | 0 (no crop) | Cuts every frame to this many pixels square, the same border off each side, for cameras that write an artefact border. Frames already that size are left alone, so one setting suits a volume that mixes frame sizes. Tile places move with the crop. Importing again with another value exports the section's tiles and `Stage.mosaic` again (below). |
 | `-Min`, `-Max` | Both | 0.0001, 0.9999 | The share of darkest and brightest pixels left out of the display range. |
-| `-CrushK` | Crushed | 2.5 | Crush step in noise sigmas, as for `TEMImport`. |
+| `-CrushK` | Quantized | 2.5 | Quantization step in noise sigmas, as for `TEMImport`. |
 | `-NoCrush` | `-NoCrush` | off | Chooses the `-NoCrush` path. A floating-point stack's histogram spans the pixel values of a sample of its tiles, unless `-CameraBpp` or a `ContrastOverrides.txt` line is given. |
 | `-CameraBpp 14` | `-NoCrush` only | none | The camera's real bit depth, which bounds the stretch. Given without `-NoCrush`, the import stops (troubleshooting). |
 
@@ -215,7 +215,7 @@ Each image is copied unchanged into an {term}`image set` in the `Imported` filte
 
 | Imported as | Build with |
 |---|---|
-| MRC, crushed (`Quantized`) | `TEMBuild "$VOL"` ([Run the TEM scripts](run-the-tem-scripts.md)) |
+| MRC, quantized (`Quantized`) | `TEMBuild "$VOL"` ([Run the TEM scripts](run-the-tem-scripts.md)) |
 | MRC with `-NoCrush`, or an 8-bit stack (`Raw8`) | `TEMBuildLegacy "$VOL"` |
 | DM4 (`Raw16`, channel `SEM`) | The chain below. `TEMBuild` and `TEMBuildLegacy` build only channel `TEM`. |
 | Plain images | No mosaic; go to step 5. |

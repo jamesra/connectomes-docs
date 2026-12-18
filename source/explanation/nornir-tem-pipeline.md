@@ -69,7 +69,7 @@ Nornir's test data: four
 {term}`tiles <tile>` per section from RC2 sections 690-697, built by Nornir's `TestIDocBuild` test. The test uses a
 legacy 8-bit import and coarser settings than a production build (slice-to-slice transforms at
 {term}`downsample` 16 instead of 64, 32 and 16), so the stages are the same but a real volume has hundreds of tiles
-per section. The contrast and Prune figures come from a build of sections 695 and 696 with the default crushed
+per section. The contrast and Prune figures come from a build of sections 695 and 696 with the default quantized
 import (`nornir_prune_pyramid_figures.py` makes the Prune figure), and the contrast figure's raw tile from the same
 test data.
 
@@ -79,7 +79,7 @@ test data.
 in an `.idoc` file. `ImportIDoc` (the {term}`TEMImport` script) copies the tiles into the volume and starts a
 {term}`mosaic` that places every tile at its recorded stage position. Tiles deeper than 8 bits are stored as
 "crushed" 8-bit codes, in steps of the detector's own noise (the {term}`Quantized` filter), so that little real signal is lost; legacy imports
-stretch the contrast to 8 bits instead. Before a tile is crushed, the import divides it by its brightness gain: one
+stretch the contrast to 8 bits instead. Before a tile is quantized, the import divides it by its brightness gain: one
 number per tile, solved from how much brighter or darker it is than its neighbours where they overlap at their stage
 positions. This evens out beam drift between tiles, so the same structure has the same gray across a seam.
 
@@ -133,14 +133,14 @@ Text version (10 s, captioned, no sound): the four tiles of RC2 section 693 at t
 recorded, numbered 1 to 4; where they overlap, the tissue does not match yet. A dashed box on each tile marks the
 centre that is not scored, and a bar per tile grows to its prune score beside the dashed cutoff at 400. Every tile
 scores between about 540 and 565, so none is removed. Nornir test data, built with the published Nornir image
-(crushed import).
+(quantized import).
 
 `Prune` scores each tile for texture and removes tiles below a cutoff from the mosaic: blank tiles, tiles of bare
 resin, and tiles of folds. The removed tiles are not deleted; only the mosaic stops using them.
 
 The score is measured on the downsample-4 copy of the tile, in its border only: the strip that overlaps its
 neighbours, a tenth of the tile on each side plus rounding. That strip is cut into small squares (1/32 of the tile
-wide), and the score is the sum of the standard deviations of the pixels in each square. For a crushed import it is
+wide), and the score is the sum of the standard deviations of the pixels in each square. For a quantized import it is
 counted in noise steps (one stored code at full resolution), so a cutoff means the same in every section. Bare resin
 or a blurred fold varies only by camera noise inside each square and scores low; membranes and organelles score high.
 The TEM build script uses a cutoff of 400 (`-DefaultThreshold`); `SetPruneCutoff` changes it for single sections.
@@ -212,7 +212,7 @@ image. The close-up comes from the full-resolution tiles that `AssembleTiles` cu
 `Assemble` writes the section only at downsample 16 and 32. Nornir test data, built with the published Nornir image.
 
 `Assemble` renders the tiles through the mosaic's {term}`transform` into one image per section, at several
-{term}`downsample` levels (16 and 32 in the TEM scripts for crushed sections, 8, 16 and 32 for legacy ones). For crushed imports, the contrast is set on these
+{term}`downsample` levels (16 and 32 in the TEM scripts for quantized sections, 8, 16 and 32 for legacy ones). For quantized imports, the contrast is set on these
 assembled images (`AdjustAssembledContrast`), giving the `Leveled` images that the later stages read. Viking does not
 need these images to show a section: it draws the tiles through the same transform.
 

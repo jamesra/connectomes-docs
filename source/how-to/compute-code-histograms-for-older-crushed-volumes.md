@@ -13,16 +13,16 @@ sources:
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Forms/CrushContrastWindow.xaml.cs"
 ---
 
-# Compute code histograms for older crushed volumes
+# Compute code histograms for older quantized volumes
 
-Add the code histogram and display range to the sections of a crushed volume that was imported before Nornir
+Add the code histogram and display range to the sections of a quantized volume that was imported before Nornir
 recorded them, so the sections build, register and show in Viking with the right contrast.
 
-A crushed section stores each tile as 8-bit codes in steps of the detector's noise (the `Quantized` {term}`filter`;
+A quantized section stores each tile as 8-bit codes in steps of the detector's noise (the `Quantized` {term}`filter`;
 see [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md), Contrast). Since
 5 November 2026 the import also records, on that filter, how many pixels have each code (`<CodeHistogram>`) and the
 codes that cut off the darkest and brightest 0.01% of pixels (`CrushDisplayMin`, `CrushDisplayMax`). Volumes imported
-earlier (RC1's crushed copy, for one) lack both, and three things go wrong without them:
+earlier (RC1's quantized copy, for one) lack both, and three things go wrong without them:
 
 - `AdjustAssembledContrast` cannot make the `Leveled` images that registration reads.
 - Viking has no display range or histogram: its contrast window opens on the full code range, where a section that
@@ -52,7 +52,7 @@ have. It changes no {term}`mosaic` and no tile placement, so annotations do not 
 grep -L '<CodeHistogram' "$VOL"/*/[0-9]*/*/Quantized/VolumeData.xml
 ```
 
-Each line is a crushed section's `Quantized` filter with no histogram. No output: every crushed section has one, and
+Each line is a quantized section's `Quantized` filter with no histogram. No output: every quantized section has one, and
 you are done. Sections built with `TEMBuildLegacy` have no `Quantized` filter and need none.
 `nornir-build PrintContrast "$VOL" -Sections <n> -Filters Quantized` also says
 `no display range (run ComputeCodeHistograms)` for such a section.

@@ -54,7 +54,7 @@ entry and rebuilds it on the next run.
 | `Cannot read <folder>/VolumeData.xml (...)` in a log; a `VolumeData.xml` with text after its last closing tag | 1. `RepairXML` |
 | A section (or filter, or StosGroup) folder on disk that Nornir does not list; `Cannot read <folder>/VolumeData.xml (...)` with a missing-file error | 2. `RecoverLinks` (put the file back first) |
 | Entries for files that are gone; `.stos` files naming images by an old path | 3. `Cleanup` |
-| A filter to be renamed, e.g. a crushed `Raw8` to `Quantized` | 4. `RenameFilter` |
+| A filter to be renamed, e.g. a quantized `Raw8` to `Quantized` | 4. `RenameFilter` |
 
 Run them in this order: a later tool on a still-broken volume makes the damage above.
 

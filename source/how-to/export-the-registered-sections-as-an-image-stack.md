@@ -49,8 +49,8 @@ have the same size and line up pixel for pixel.
 nornir-build AdjustAssembledContrast "$VOL" -Channels Registered -InputFilter Quantized -OutputFilter Leveled -Downsample $DS
 ```
 
-A crushed section's assembled image holds stored codes; this maps them through the section's display range into the
-`Leveled` filter, as `TEMAlign` does at 32. On a volume imported without crushing (its `Leveled` filter has tiles),
+A quantized section's assembled image holds stored codes; this maps them through the section's display range into the
+`Leveled` filter, as `TEMAlign` does at 32. On a volume imported without quantizing (its `Leveled` filter has tiles),
 step 1 already wrote the `Leveled` images: skip this step.
 
 ## 3. Copy them out
@@ -90,6 +90,6 @@ change, run steps 1 to 3 again: the stack shows the registration it was made wit
 |---|---|---|
 | `NornirUserException: ExportImages: section <n>, channel Registered_TEM, filter Leveled has no downsample <DS> image and it cannot be made from a finer one (assembled downsamples: 32). Assemble that level first or export an assembled one. <path>`, exit 1 | Steps 1 and 2 have not run at that downsample. After step 1 alone, the list has no `<DS>` either: step 2 makes the `Leveled` image. | Run steps 1 and 2 with the same `DS`. |
 | `WARNING ... CopyImage - Unable to find or generate image to be copied: <path>`, and the command ends without an error | A filter that was never assembled at any level (such as `Raw8`); those are skipped. | Nothing, unless you need that filter: then assemble it first. |
-| `Assemble: section <n> channel TEM: filter(s) Leveled have no tiles to assemble; this channel's tiles are in Quantized. ...` | `-Filters` names only `Leveled` on a crushed section. | Use `-Filters '^(Leveled|Quantized)$'` as in step 1. |
+| `Assemble: section <n> channel TEM: filter(s) Leveled have no tiles to assemble; this channel's tiles are in Quantized. ...` | `-Filters` names only `Leveled` on a quantized section. | Use `-Filters '^(Leveled|Quantized)$'` as in step 1. |
 | The export folder is empty or missing, and no warning | `-Output` was relative, so it went to the folder above the volume. | Look there, or give a full path. |
 | Images in `$VOL/Registered` are larger than before | The export went to `$VOL/Registered`. | Delete the PNG files in `$VOL/Registered`, then `TEMAlign "$VOL" -start-at ExportImages` copies the downsample-32 images back. |

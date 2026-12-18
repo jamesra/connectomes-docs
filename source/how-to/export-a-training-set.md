@@ -117,7 +117,7 @@ folder into `SAM2TrainingData/TEM/v5.1/<volume>/` (step 3).
 | `ExportTrainingData requires exactly one of -OData or -Geometries` | No annotation source (also on `-Update` runs), or both. | Add `-OData <root>`. |
 | `ExportTrainingData -Update cannot be combined with -Force` | Both flags given. | Drop one. |
 | `ExportTrainingData -Repair cannot be combined with -Force, -Update, -RefreshOData, or -Cleanup` | `-Repair` with another mode. | Run `-Repair` on its own. |
-| `No Tileset on filter TEM/Leveled in section 12; filters with a Tileset: Quantized. Pass -Filters Quantized.` (from `CheckTrainingSet` before any export) | `-Filters` names a filter without Viking tiles where another filter of the channel has them (the default `Leveled` on a crushed volume). | Pass the filter it names. |
+| `No Tileset on filter TEM/Leveled in section 12; filters with a Tileset: Quantized. Pass -Filters Quantized.` (from `CheckTrainingSet` before any export) | `-Filters` names a filter without Viking tiles where another filter of the channel has them (the default `Leveled` on a quantized volume). | Pass the filter it names. |
 | `No Tileset on filter <path>` in the log, and few or no crops | Unbuilt sections, where no filter has tiles; the export skips each such section. | Build the sections. `-FailMissingTileset` turns this into an error. |
 | `ExportTrainingData cannot tell what the volume is called: ... Pass -VolumeName.` | Neither the VikingXML nor the OData root names the volume. | Add `-VolumeName <name>`. |
 | `OData $filter exceeds the server MaxNodeCount of ...; shorten -ODataFilter.` | A long custom `-ODataFilter`. | Shorten it, or use `-StructureTypeId`. |

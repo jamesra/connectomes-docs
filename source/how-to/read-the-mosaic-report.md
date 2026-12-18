@@ -61,7 +61,7 @@ The labels under it:
 
 | Label | Meaning |
 |---|---|
-| `Optimized` / `Unoptimized` | Whether this filter has Viking tiles (a {term}`tileset`). A crushed section's tiles are in its `Quantized` filter. Its `Leveled` filter shows `Optimized (Quantized)` or `Unoptimized (Quantized)`, the state of those tiles. `Unoptimized (Quantized)` means the section's Viking tiles were not made. |
+| `Optimized` / `Unoptimized` | Whether this filter has Viking tiles (a {term}`tileset`). A quantized section's tiles are in its `Quantized` filter. Its `Leveled` filter shows `Optimized (Quantized)` or `Unoptimized (Quantized)`, the state of those tiles. `Unoptimized (Quantized)` means the section's Viking tiles were not made. |
 | `Locked` / `Unlocked` | Whether the filter is {term}`locked`: a later build keeps it as it is. |
 | `15 - 35`, `Gamma 1` | The display range, in stored codes, that maps to black and white in the `Leveled` image ([Change the contrast or prune cutoff](change-contrast-or-prune-cutoff.md)). |
 
@@ -150,6 +150,6 @@ first: a rebuilt mosaic moves the tissue under its annotations. For many section
 | The report's cells are black and the text cannot be read | An old report on the volume has `bgcolor="None"` on its table cells, which browsers draw nearly black. | Run `TEMBuild` again; it rewrites the report. Meanwhile select the text, or use the browser's reader view. |
 | No thumbnails; the log says `Missing image file: <path>` | An assembled image is missing. | Run `TEMBuild "$VOL"` again. |
 | No defocus or drift plots for a section | The section has no `.idoc` or SerialEM log in the volume. | Expected for sections imported without them. |
-| A crushed section shows no contrast histogram | Crushed sections have a code histogram instead, which the report does not draw. | See it in Viking's contrast window. |
+| A quantized section shows no contrast histogram | Quantized sections have a code histogram instead, which the report does not draw. | See it in Viking's contrast window. |
 
 Tissue images on this page: RC2 ([Marc et al. 2013](https://pubmed.ncbi.nlm.nih.gov/24016532/)).

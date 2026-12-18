@@ -60,7 +60,7 @@ Run every command in the `dev` checkout (`D:\src\git\Viking` on the [dev box](..
    For 766491e04 every hunk applies, with line offsets (`Hunk #1 succeeded at 1039 (offset 35 lines)`). If you get
    `No such file or directory`, the code the fix builds on is not on `dev`: stop, and see
    [Fixes that need other code first](../explanation/shared-csharp-libraries-across-dev-and-net48.md).
-   The crushed-section fix fda771fb5 is the example: `Clients/VolumeModel/CrushInfo.cs` does not exist on `dev`.
+   The quantized-section fix fda771fb5 is the example: `Clients/VolumeModel/CrushInfo.cs` does not exist on `dev`.
 
 4. Apply it:
 

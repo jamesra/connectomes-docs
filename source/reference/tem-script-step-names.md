@@ -59,7 +59,7 @@ In the tables, `<sec>` is a section folder such as `TEM/0695`, and image levels 
 
 `TEMImport` has one step, so `-start-at` and `-stop-after` change nothing.
 
-## TEMBuild (crushed sections)
+## TEMBuild (quantized sections)
 
 `TEMBuild` runs `TEMBuildQuantized`. It skips sections that have no `Quantized` filter.
 

@@ -42,13 +42,13 @@ the section.
   annotations. Read [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md)
   first, and lock the mosaics of every annotated section you are not changing
   ([Lock and no-delete pipelines](../reference/nornir-locks-and-no-delete.md)).
-- Know which kind of import the section has: `Quantized` (the default, crushed) or `Raw8` (`-NoCrush` or older
+- Know which kind of import the section has: `Quantized` (the default, quantized) or `Raw8` (`-NoCrush` or older
   volumes, built with `TEMBuildLegacy`; see {ref}`tem-legacy-sections`). The contrast steps differ.
 
 ## Change the prune cutoff
 
 1. Look at the scores. Each section's filter folder holds a chart of its tile scores,
-   `Quantized/PruneScores_*.svg` (`Raw8/` for legacy sections), with the cutoff marked. A crushed section's score is
+   `Quantized/PruneScores_*.svg` (`Raw8/` for legacy sections), with the cutoff marked. A quantized section's score is
    counted in noise steps, so one cutoff means the same in every section.
 
    ```{figure} ../_static/figures/nornir-pipeline/prune.png
@@ -101,13 +101,13 @@ The first `Prune` run records the script's `-DefaultThreshold` (400 in `TEMBuild
 that the recorded value wins, so changing `-DefaultThreshold` does nothing for sections already built; use
 `SetPruneCutoff`.
 
-## Change the contrast of a crushed section
+## Change the contrast of a quantized section
 
-On a crushed section the display range is part of the `Quantized` filter: the codes that cut off the darkest and
+On a quantized section the display range is part of the `Quantized` filter: the codes that cut off the darkest and
 brightest fraction of pixels (`CrushDisplayMin`, `CrushDisplayMax`). `SetContrast` does not change it: it stops
 with an error that names the command below.
 
-1. Print the range in use. On a crushed section it shows on `Leveled`, in stored codes:
+1. Print the range in use. On a quantized section it shows on `Leveled`, in stored codes:
 
    ```bash
    nornir-build PrintContrast "$VOL" -Sections 695 -Channels TEM -Filters Leveled
@@ -115,7 +115,7 @@ with an error that names the command below.
 
    The columns are section, channel, filter, low, high and gamma, for example `695 TEM Leveled 12 33 1`.
 
-   `-Filters Quantized` prints the crushed filter's own values instead: its display range in
+   `-Filters Quantized` prints the quantized filter's own values instead: its display range in
    codes and its noise step in source counts (`<low> <high> display range in codes; noise step <n> counts (k=<k> x
    sigma=<sigma>)`), or `no display range (run ComputeCodeHistograms)`.
 
@@ -187,7 +187,7 @@ nornir-build SetContrast "$VOL" -Sections 690 -Channels TEM -Filters Raw8 -Min 5
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `SetContrast does not apply to the crushed filter <path>: crushed filters have no Histogram to hold contrast values. Set its display range with: nornir-build ComputeCodeHistograms <volume> -Sections <sections> -Filters Quantized -Min <low fraction> -Max <high fraction> -Force ...` | A crushed filter's range is `CrushDisplayMin/Max`, not a histogram hint. | Run the command it names (crushed sections, above). `-Min`/`-Max` are cumulative fractions, not intensities. |
+| `SetContrast does not apply to the crushed filter <path>: crushed filters have no Histogram to hold contrast values. Set its display range with: nornir-build ComputeCodeHistograms <volume> -Sections <sections> -Filters Quantized -Min <low fraction> -Max <high fraction> -Force ...` | A quantized filter's range is `CrushDisplayMin/Max`, not a histogram hint. | Run the command it names (quantized sections, above). `-Min`/`-Max` are cumulative fractions, not intensities. |
 | A new `-DefaultThreshold` has no effect | The recorded cutoff wins. | `SetPruneCutoff`. |
 | `ComputeCodeHistograms` changed nothing | The filter already had a histogram. | Add `-Force`. |
 | `Skipping contrast on existing locked filter <path>` | `Leveled` is locked. | Expected after a legacy contrast change; unlock with `SetFilterLock -Locked 0` to return to the defaults. |

@@ -24,7 +24,7 @@ Your annotations need no copying: they are on the volume's server. What lives on
 |---|---|---|
 | Bookmarks, per volume | `Bookmarks\` | Your saved spots are gone |
 | Per-section channels and reference sections, per volume | `section-references.json` | Sections go back to the volume's channels |
-| Contrast of crushed channels | `CrushContrast.xml` | Contrast goes back to Auto |
+| Contrast of quantized channels | `CrushContrast.xml` | Contrast goes back to Auto |
 | Preferences, volume addresses, segmentation service, favourite structures | `user.config` | Every [preference](../reference/viewer-and-annotation-preferences.md) goes back to its default |
 
 Where each file is:

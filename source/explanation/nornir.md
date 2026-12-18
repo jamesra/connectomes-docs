@@ -20,7 +20,7 @@ Nornir is a set of Python packages that place overlapping microscope {term}`tile
 per {term}`section`, then register the sections to each other into one {term}`volume` that Viking can show. How
 this fits between the microscope and the traced circuit is [From tissue to circuit](tissue-to-circuit.md).
 
-Nornir changes the imported tiles' pixels only once, at import: it stores each tile in 8 bits and, for crushed imports, first
+Nornir changes the imported tiles' pixels only once, at import: it stores each tile in 8 bits and, for quantized imports, first
 evens out its brightness ([What the Nornir TEM pipeline does to the images](nornir-tem-pipeline.md)). After that the imported tiles are never moved or
 resampled. Contrast and blob images are new filters, and the coarser pyramid levels are rebuilt from level 1. Every placement is a {term}`transform` stored beside the images, so a bad placement can be fixed and
 rebuilt without re-imaging, and Viking can draw the imported tiles through the final transforms.
@@ -40,8 +40,8 @@ rebuilt without re-imaging, and Viking can draw the imported tiles through the f
 Everything is written into the volume folder and listed in {term}`VolumeData.xml` files at each level (volume,
 {term}`block`, section, {term}`channel`, {term}`filter`):
 
-- **Tiles** in filters: `Quantized` ({term}`crushed` imports) or `Raw8` (legacy imports). `Leveled` (contrast set)
-  holds the assembled images of a crushed section, and the tiles too for a legacy one. Its display range is set once
+- **Tiles** in filters: `Quantized` ({term}`quantized` imports) or `Raw8` (legacy imports). `Leveled` (contrast set)
+  holds the assembled images of a quantized section, and the tiles too for a legacy one. Its display range is set once
   per section, from the section's histogram of stored codes, so a structure has the same gray in every tile, and registration reads these images.
 - **Mosaic transforms** (`.mosaic`), one per stage of placement: `Stage` (where the microscope put each tile),
   `Prune` (featureless tiles removed), then the translated and grid-refined layouts.

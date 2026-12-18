@@ -57,7 +57,7 @@ TEMImport "$VOL" "$CAPTURE" -Sections 695 2>&1 | tee import-695.txt
 grep -E 'SerialEM to Mosaic|Tile gains changed|Crushing section|not on disk' import-695.txt
 ```
 
-The log lists both folders and imports the one with the higher letter. For a {term}`crushed` section it then finds
+The log lists both folders and imports the one with the higher letter. For a {term}`quantized` section it then finds
 the new pixels through the tile gains and stores every tile again:
 
 ```text
@@ -79,7 +79,7 @@ run the steps for this section only ([Re-run one stage for one section](re-run-o
 
 ## 4. Measure the tile placement again
 
-Do this after a recapture or a replaced tile file. A re-crush for changed gains only (the tile files are the same)
+Do this after a recapture or a replaced tile file. A re-quantization for changed gains only (the tile files are the same)
 needs neither this step nor the check of the offsets file.
 
 First open `$VOL/TEM/0695/TEM/Translated_Prune_ManualOffsets.csv`. Offsets in it were set by hand for the old
@@ -163,7 +163,7 @@ new images of the tissue. So:
 ## Undo
 
 1. Move the new folder (`695B`) out of the capture folder.
-2. Run steps 2 to 6 again. The import takes `695` again (`Tile gains changed`, crushed again from the first
+2. Run steps 2 to 6 again. The import takes `695` again (`Tile gains changed`, quantized again from the first
    capture's tiles), and step 4 measures the placement on those tiles.
 
 Or restore the section's mosaics and images from the backup ([Back up and restore one section](back-up-and-restore-a-section.md));

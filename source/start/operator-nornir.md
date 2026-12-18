@@ -67,8 +67,8 @@ Checking registrations in {term}`Pyre` or developing Nornir instead:
 - [Import from DM4, MRC or a plain image folder](../how-to/import-from-dm4-mrc-or-a-plain-image-folder.md):
   ImportMRC, ImportDM4 and ImportImages ({term}`MRC` stacks, DM4 files or plain images), what each does to the images, and the checks after import.
 - [Choose -CrushK and -CropTo for a new microscope](../how-to/choose-crushk-and-cropto-for-a-new-microscope.md):
-  measure the noise ({term}`crushed` tiles are reduced to 8 bits) and the frame border on one stack before the first import.
-- [Choose -DefaultThreshold from the prune scores of crushed tiles](../how-to/choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.md):
+  measure the noise ({term}`quantized` tiles are reduced to 8 bits) and the frame border on one stack before the first import.
+- [Choose -DefaultThreshold from the prune scores of quantized tiles](../how-to/choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.md):
   measure one section's {term}`prune` scores and set the cutoff before the first build.
 - [Verify an MRC capture against its imported tiles before archiving it](../how-to/verify-an-mrc-capture-against-its-imported-tiles-before-archiving-it.md):
   frames, pixel size and crop from each stack's header, then an md5-checked archive copy.
@@ -95,7 +95,7 @@ Checking registrations in {term}`Pyre` or developing Nornir instead:
   the brightness range or the tile pruning for the sections that need it.
 - [Check tile brightness gains after import](../how-to/check-tile-brightness-gains-after-import.md):
   CrushGainFirst, the gain log line, per-tile gains, and what "Tile gains changed" means.
-- [Compute code histograms for older crushed volumes](../how-to/compute-code-histograms-for-older-crushed-volumes.md):
+- [Compute code histograms for older quantized volumes](../how-to/compute-code-histograms-for-older-crushed-volumes.md):
   add the histogram and display range to volumes imported before Nornir kept them.
 - [Repair a missing or damaged pyramid tile](../how-to/repair-a-missing-or-damaged-pyramid-tile.md): find a short or
   unreadable {term}`tile pyramid` level and rebuild it.

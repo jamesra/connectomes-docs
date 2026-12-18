@@ -208,7 +208,7 @@ The override above does not change the scale. Fix the root's size at import:
    TEMAlign "$VOL" -start-at CreateVikingXML#2
    ```
 
-   The section's `Scale` in `VolumeData.xml` is the new size. On the test volume the import crushed nothing again and
+   The section's `Scale` in `VolumeData.xml` is the new size. On the test volume the import quantized nothing again and
    kept `Stage.mosaic` byte for byte, so nothing else needed rebuilding, and step 1's `<Scale>` line showed the new
    value.
 4. Tell the volume's annotators that measurements changed: every length, area and distance taken in Viking before the

@@ -54,7 +54,7 @@ done
 du -sh "$B"
 ```
 
-The backup is a few megabytes; `du -sh` prints its size. `Quantized` holds a crushed section's prune cutoff and
+The backup is a few megabytes; `du -sh` prints its size. `Quantized` holds a quantized section's prune cutoff and
 display range, so it is in the list.
 
 % check: skip-inline backup_section.sh is in the Nornir umbrella repo's .cursor/skills, which the checker does not search

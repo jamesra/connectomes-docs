@@ -131,7 +131,7 @@ first fix, and [update the volume positions](update-volume-positions.md) once, a
 | Symptom | Cause | Fix |
 |---|---|---|
 | No `VolumeReport.html` | `TEMAlign` stopped before `MosaicReport`. | Run `TEMAlign "$VOL"` again; see [Run the TEM scripts](run-the-tem-scripts.md). |
-| No registered column | `TEMAlign` stopped before `Assemble`, or an older Nornir built crushed sections. | [Find bad section pairs](find-bad-section-pairs.md), Troubleshooting. |
+| No registered column | `TEMAlign` stopped before `Assemble`, or an older Nornir built quantized sections. | [Find bad section pairs](find-bad-section-pairs.md), Troubleshooting. |
 | The report's cells are black | An old report on the volume. | [Read the mosaic report](read-the-mosaic-report.md), Troubleshooting. |
 | The last page's **Next** link opens a missing file, and **Next** names the current page's sections | An old report on the volume. | Use the numbered page links, or run `TEMAlign "$VOL"` again to rewrite the report. |
 | A section was made a leaf section, but the chain still runs through it | `TEMAlign` has not run since. | Run `TEMAlign "$VOL"`; `ListStosMap` then shows its neighbours registered past it. |

@@ -9,7 +9,7 @@ sources:
   - "Rehearsal 2026-12-07, image ghcr.io/jamesra/nornir:prod-1.7.38 (sha256:e443ae1301f5), CPU, MQTT off, on copies under a scratch folder: nornir-testdata PlatformRaw/IDOC/RC2_4Square sections 695 and 696 (four tiles each), and a section 697 made from 695 with three tiles replaced: tile 10397 by its mean plus Gaussian noise of the section's sigma (80 counts), 10398 blurred (Gaussian, sigma 25 px) plus the same noise, 10015 with its right half replaced the same way as 10397. TEMImport; Prune -Sections 697 -DefaultThreshold 0; Prune -DefaultThreshold 300; SetPruneCutoff -Value 300 -Sections 697; ListPruneCutoff after each; TEMBuild. Separately, TEMBuild's own Prune at 400 on the same section 697"
 ---
 
-# Choose -DefaultThreshold from the prune scores of crushed tiles
+# Choose -DefaultThreshold from the prune scores of quantized tiles
 
 Measure the prune scores of one section's tiles, look at the tiles near the line between tissue and blank, and choose
 the prune cutoff every section of a new volume starts with.
@@ -21,14 +21,14 @@ show them twice. A cutoff that is too high drops tiles that hold tissue, and lea
 synapse can no longer be followed. What the score measures is in
 [What the Nornir TEM pipeline does to the images](../explanation/nornir-tem-pipeline.md) (Prune).
 
-`TEMBuild` prunes {term}`crushed` sections with a cutoff of 400. This page is for choosing another value before the
+`TEMBuild` prunes {term}`quantized` sections with a cutoff of 400. This page is for choosing another value before the
 first build. For sections already built, change the recorded cutoff instead:
 [Change the contrast or prune cutoff](change-contrast-or-prune-cutoff.md).
 
-## What a crushed tile's score counts
+## What a quantized tile's score counts
 
 A tile's score is the sum, over small squares in the band where it overlaps its neighbours, of the standard deviation
-of the pixels in each square. For a crushed tile the pixels are counted in noise steps: one code of the
+of the pixels in each square. For a quantized tile the pixels are counted in noise steps: one code of the
 `Quantized` tile at full resolution is one step of `CrushK` times the section's camera noise (`CrushStep`, in the
 section's `VolumeData.xml`). Scores of a coarser level are converted to these units, so `-Downsample` does not change
 the scale. The Prune map records the units as `ScoreUnits="Level1NoiseSteps"`.
