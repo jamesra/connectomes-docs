@@ -136,8 +136,8 @@ The loop runs for days, so each job gets the cheapest model likely to pass the g
 | Audit (7) | `opus` |
 | A report that only formats ledger data | `haiku` |
 
-- Move a job up to `opus` when it spans more than one repo's code, touches the C4 architecture pages, or an earlier
-  `sonnet` attempt at it went back to a writer (main-session.md "Review a writer's report").
+- Move a job up to `opus` when it spans more than one repo's code, touches the C4 architecture pages, or the review
+  of a `sonnet` attempt sends it back to a writer (main-session.md "Review a writer's report").
 - Record the model in the job's `commits` ledger entry (`model`). At each weekly audit, count the `sonnet` jobs that
   went back for rework by job type; a type that went back twice moves to `opus` in this table, and an `opus` type
   that merged clean ten times in a row is tried on `sonnet`. Say the change in the audit report.

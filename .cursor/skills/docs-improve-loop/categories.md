@@ -49,7 +49,7 @@ Ask the owner first when the old file changed today (SKILL.md Scope).
 
 Ordered. Each item takes one or more rounds; it is done when its pages are live.
 
-**First, from what users actually ask** (Slack, review site, issues; survey of 2026-12-05). These outrank the
+**First, from what users actually ask** (Slack, review site, issues). These outrank the
 numbered items below:
 
 - A. **Connect to a volume and troubleshoot login** (how-to): the most frequent support topic; exact error table;
@@ -62,7 +62,7 @@ numbered items below:
 - F. **What's new in Viking** (reference): the user changelog published, linked from Help > Change Log.
 - G. **Structure types and allowed links** (reference): which types may link to which (users hit refusals).
 
-**Next, from the coverage audit** (2026-12-05):
+**Next, from the coverage audit:**
 
 - H. **Annotation data model** (explanation): structures, locations, links and what each means in the tissue.
 - I. **View the CMP channels** (how-to): show the light-microscopy molecular channels over the EM in Viking.
@@ -113,9 +113,9 @@ numbered items below:
     readers and Neuroglancer; document what works, report what does not to the owner.
 15. **Error message catalogue** (reference, by area): the error strings users can see (grep the code), each with
     cause and fix in a troubleshooting table; unclear messages become usability proposals.
-16. **Root files browsers and crawlers ask for** (from the first 404 summary, 2026-12-05): `favicon.ico` (scripted
+16. **Root files browsers and crawlers ask for** (from the 404 summary): `favicon.ico` (scripted
     from a site icon; `html_favicon`), `sitemap.xml` (sphinx-sitemap, once robots.txt allows indexing), and
-    `/.well-known/security.txt` (done 2026-12-05, James #138: GitHub private vulnerability report on Viking;
+    `/.well-known/security.txt` (James #138: GitHub private vulnerability report on Viking;
     renew its `Expires:` before 2027-12-05 in a weekly audit).
     **Indexing** (James, 2026-12-05: "Not until you consider the site complete. Wait a few days"): robots.txt keeps
     `Disallow: /` until the backlog is done and the site has been stable a few days; then switch to `Allow: /` with
