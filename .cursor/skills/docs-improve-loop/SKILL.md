@@ -40,7 +40,7 @@ finish and their merges run. Use America/Los_Angeles in messages to the user.
 
 The other files use these names: `$SITE` (the docs checkout), `$LOOP_ROOT`, `$PY` (the docs venv's Python), `$MEDIA`
 (media working copies), `$EDGE` (headless screenshots) and the build space. Their values are in the environment map
-for the host the loop runs on: connectomes-deploy `docs/environments/workstation.md`.
+for the host the loop runs on: the connectomes-environments repo, `workstation.md`.
 
 ## Scope
 
