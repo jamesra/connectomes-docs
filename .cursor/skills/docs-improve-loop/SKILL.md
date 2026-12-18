@@ -139,7 +139,7 @@ The loop runs for days, so each job gets the cheapest model likely to pass the g
 
 ## Steering
 
-`$LOOP_ROOT/STEERING.md` is the user's; read every wake, never edited. `focus: <job, page, repo or backlog item>`,
+`STEERING.md` in this skill folder (in git) is the user's; read every wake, never edited. `focus: <job, page, repo or backlog item>`,
 `avoid: <...>`, `answer: <decision id> <choice>`, `pause` (start no new writers), `stop`. Anything else is guidance.
 
 ## Questions
