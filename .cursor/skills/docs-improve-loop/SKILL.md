@@ -38,16 +38,9 @@ finish and their merges run. Use America/Los_Angeles in messages to the user.
 
 ## Environment
 
-Windows host. Names used in the other files:
-
-| Name | Value |
-|------|-------|
-| `$SITE` | `D:\src\git\connectomes-docs` (branch `main`) |
-| `$LOOP_ROOT` | `D:\src\git\Docs Automatic Improvement Reports` (outside every repo; venv and `STEERING.md`) |
-| `$PY` | `$LOOP_ROOT\.venv\Scripts\python.exe` (venv from `$SITE\requirements.txt`) |
-| `$MEDIA` | `D:\Docker\Data\connectomes-docs\media\` (working copies; the GitHub Release is authoritative) |
-| `$EDGE` | `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe` (headless screenshots) |
-| Build space | `D:\nornir-test-output\<topic>\` (build copies, venvs, caches, frames; deleted when done) |
+The other files use these names: `$SITE` (the docs checkout), `$LOOP_ROOT`, `$PY` (the docs venv's Python), `$MEDIA`
+(media working copies), `$EDGE` (headless screenshots) and the build space. Their values are in the environment map
+for the host the loop runs on: connectomes-deploy `docs/environments/workstation.md`.
 
 ## Scope
 
