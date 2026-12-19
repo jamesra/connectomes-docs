@@ -27,7 +27,7 @@ Files:
 - `core/`: GENERATED copies of the shared improvement-loop core (canonical in
   `D:\src\git\agent-config\improve-loop-core`; never edit here; re-sync with its
   `sync_improve_loop_core.py --target docs`). This loop uses `core/docs-standard.md`, `core/architecture.md`,
-  `core/decision-records.md` and the shared gates in `core/gates-core.md`. It keeps no ledger: `core/ledger.py` and
+  `core/decision-records.md`, `core/over-engineering.md` (for docs: pages, steps, options and variables a reader does not need) and the shared gates in `core/gates-core.md`. It keeps no ledger: `core/ledger.py` and
   [ledger_schema.json](ledger_schema.json) are unused here.
 
 ## Arguments
