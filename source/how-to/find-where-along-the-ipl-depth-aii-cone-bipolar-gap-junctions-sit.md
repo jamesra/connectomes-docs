@@ -26,8 +26,10 @@ page runs it for several partner classes of the AII cell at once and compares th
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas matplotlib
+   python -m pip install requests numpy pandas matplotlib grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`aii_gap_junction_depths.py <../../media/scripts/aii_gap_junction_depths.py>`,
    {download}`class_contacts.py <../../media/scripts/class_contacts.py>`,

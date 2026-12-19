@@ -52,8 +52,10 @@ The partner column follows the RC1 papers: rod bipolar cells to AII cells, and A
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas pillow
+   python -m pip install requests numpy pandas pillow grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](../how-to/set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`cmp_intensity.py <../../media/scripts/cmp_intensity.py>`,
    {download}`stratification.py <../../media/scripts/stratification.py>`,

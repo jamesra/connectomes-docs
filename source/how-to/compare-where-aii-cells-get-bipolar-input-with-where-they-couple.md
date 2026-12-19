@@ -31,8 +31,10 @@ AII inputs pooled over the class, linked or not.
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas matplotlib
+   python -m pip install requests numpy pandas matplotlib grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`aii_input_coupling_depths.py <../../media/scripts/aii_input_coupling_depths.py>`,
    {download}`aii_gap_junction_depths.py <../../media/scripts/aii_gap_junction_depths.py>`,

@@ -50,8 +50,10 @@ far fewer synapses per µm than its neighbours was probably annotated less thoro
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas navis
+   python -m pip install requests numpy pandas navis grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`model_candidates.py <../../media/scripts/model_candidates.py>`,
    {download}`label_neurites.py <../../media/scripts/label_neurites.py>`,

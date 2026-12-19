@@ -34,8 +34,10 @@ square box makes a flat cell look tall and changes every angle you read from it.
 
    % check: run
    ```console
-   python -m pip install matplotlib
+   python -m pip install matplotlib grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`render_cell_3d.py <../../media/scripts/render_cell_3d.py>` into a folder and open a terminal
    there.

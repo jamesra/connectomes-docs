@@ -14,7 +14,8 @@ sources:
 
 Write one cell's traced skeleton as an [SWC file](https://swc-specification.readthedocs.io/) in nanometres, for
 {term}`NEURON`, [navis](https://navis-org.github.io/navis/), Vaa3D or your own analysis. The script reads the volume's public
-OData service; it needs no account and no Viking.
+OData service for the cell's locations and links and the section-correction service for their corrected positions; it needs
+no Viking.
 
 A Viking cell is a set of {term}`location`s, one shape per {term}`section`, joined by {term}`location link`s. That
 graph is the skeleton. The script writes one SWC row per location, in {term}`volume space`, with the links as parent
@@ -27,8 +28,10 @@ how the units work is in [How annotations are stored](../explanation/annotation-
 
    % check: run
    ```console
-   python -m pip install requests
+   python -m pip install requests grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`cell_skeleton.py <../../media/scripts/cell_skeleton.py>` into a folder and open a terminal
    there.
@@ -51,7 +54,7 @@ Python.
 |---|---|
 | `n` | Row number, 1 to N, parents before children, depth first (each unbranched run of rows is consecutive). |
 | `T` | `1` on the root, `0` (undefined) on every other row. Viking does not record which processes are axon or dendrite; set the types yourself if your tool needs them. |
-| `x`, `y` | `VolumeX`, `VolumeY` × the volume's pixel size from `Scale()` (2.176 nm on RC1). |
+| `x`, `y` | The corrected position of the location in volume space, in nanometres (the service's answer). |
 | `z` | Section number `Z` × the section thickness from `Scale()` (70 nm on RC1). |
 | `R` | Radius in nm, measured on the volume-space shape (below). |
 | `P` | Parent row, `-1` for the root. |

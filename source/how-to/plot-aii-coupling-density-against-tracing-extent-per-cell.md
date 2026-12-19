@@ -25,8 +25,10 @@ defines the densities and shows, in bands of extent, that an AII cell's density 
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas matplotlib
+   python -m pip install requests numpy pandas matplotlib grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`aii_coupling_extent_figure.py <../../media/scripts/aii_coupling_extent_figure.py>`,
    {download}`gap_junction_density.py <../../media/scripts/gap_junction_density.py>`,

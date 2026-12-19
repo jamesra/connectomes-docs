@@ -29,8 +29,10 @@ to decide which cells are worth modelling, [Choose cells for a compartmental mod
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas neurom
+   python -m pip install requests numpy pandas neurom grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`cell_skeleton.py <../../media/scripts/cell_skeleton.py>` into the folder.
 3. Export cell 514, an AII amacrine cell of RC1:

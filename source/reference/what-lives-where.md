@@ -265,6 +265,7 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Change-data-capture job and transaction log | [Watch the CDC job and transaction log](../how-to/watch-the-change-data-capture-job-and-transaction-log.md) | new; untested |
 | Dev box certificates to viking-certs | [Move a dev box service to viking-certs](../how-to/move-a-dev-box-service-to-viking-certs.md) | new; untested |
 | Registered vs corrected positions in exports | [Corrected positions in exports](../explanation/corrected-positions-in-exports.md) | new |
+| Set up the correction service for the measurement scripts | [Set up the correction service for the measurement scripts](../how-to/set-up-the-correction-service-for-the-measurement-scripts.md) | new |
 | Viking image cache | [Clear Viking's image cache](../how-to/clear-vikings-image-cache.md) | new |
 | Per-section mosaic, channels, references and contrast | [Make one section look different](../how-to/make-one-section-look-different.md) | new |
 | Synapse density along a cell | [Measure synapse density along a cell](../how-to/measure-synapse-density-along-a-cell.md) | new; script `media/scripts/synapse_density.py` |

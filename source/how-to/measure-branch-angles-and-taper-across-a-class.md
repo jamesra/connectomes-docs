@@ -70,8 +70,10 @@ drawn as an outline keeps its angle: the outline's centre is the fork's position
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas
+   python -m pip install requests numpy pandas grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`synapse_density.py <../../media/scripts/synapse_density.py>`,
    {download}`cable_distance.py <../../media/scripts/cable_distance.py>`,

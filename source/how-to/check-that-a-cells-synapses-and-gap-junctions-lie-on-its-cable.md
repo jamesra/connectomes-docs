@@ -61,8 +61,10 @@ it. A location's surface is its circle, or the circle of the same area for an ou
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas matplotlib
+   python -m pip install requests numpy pandas matplotlib grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`contacts_on_cell.py <../../media/scripts/contacts_on_cell.py>`,
    {download}`synapse_density.py <../../media/scripts/synapse_density.py>`,

@@ -39,6 +39,7 @@ import numpy as np
 import pandas as pd
 
 from cell_skeleton import build_tree, end_mark, volume_radius_px
+from corrected_positions import apply_to_locations
 from compare_cell_class import CONTACTS, ODATA, chunks, class_cells, get_all, label_stem
 
 #: Contacts further than this outside the process surface (µm) are reported as off the skeleton, not counted.
@@ -87,6 +88,7 @@ def load_skeleton(cell: int, scale: tuple[float, float], trim_um: float) -> Cell
         {"$select": "ID,Z,TypeCode,VolumeX,VolumeY,Radius,Width,Terminal,OffEdge,Tags,VolumeShape"})}
     links = [(link["A"], link["B"]) for link in get_all(f"Structures({cell})/LocationLinks")]
     radius_px = {loc_id: volume_radius_px(loc) for loc_id, loc in locations.items()}
+    apply_to_locations(locations, [cell], xy_nm)  # cable length uses corrected positions; radii come from the stored rim
     tree = build_tree(locations, links, radius_px)
 
     um = {i: np.array([locations[i]["VolumeX"] * xy_nm, locations[i]["VolumeY"] * xy_nm, locations[i]["Z"] * z_nm])

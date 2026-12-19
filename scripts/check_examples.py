@@ -935,6 +935,14 @@ def run_page(page: str, run: list[Block], text: str, rep: Report):
         offered += re.findall(r"```\{literalinclude\}\s+(\S+)", text)
         for f in set(offered):
             shutil.copy2(here / f, work / Path(f).name)
+        if any("corrected_positions" in (work / Path(f).name).read_text(encoding="utf-8", errors="ignore")
+               for f in set(offered) if f.endswith(".py")):
+            # The measurement scripts read the correction service; its three files are offered by the setup page.
+            if not os.environ.get("VIKING_CORRECTIONS_URL"):
+                rep.note(page, "runs skipped: VIKING_CORRECTIONS_URL is not set")
+                return
+            for name in ("corrected_positions.py", "correction_service_pb2.py", "correction_geometry_pb2.py"):
+                shutil.copy2(SOURCE.parent / "media" / "scripts" / name, work / name)
         env = dict(os.environ, MPLBACKEND="Agg", PYTHONIOENCODING="utf-8", PIP_DISABLE_PIP_VERSION_CHECK="1")
         env.pop("GITHUB_TOKEN", None)  # page examples never need it
         session: list[str] = []

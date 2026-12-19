@@ -60,8 +60,10 @@ outlines, they give the volume each kind of circle would have measured.
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas matplotlib
+   python -m pip install requests numpy pandas matplotlib grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`soma_volume.py <../../media/scripts/soma_volume.py>`,
    {download}`soma_size.py <../../media/scripts/soma_size.py>`,

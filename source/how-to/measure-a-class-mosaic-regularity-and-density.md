@@ -49,8 +49,10 @@ cells of their size placed at random would be (Keeley and Reese 2018).
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas matplotlib
+   python -m pip install requests numpy pandas matplotlib grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`mosaic_regularity.py <../../media/scripts/mosaic_regularity.py>`,
    {download}`edge_effects.py <../../media/scripts/edge_effects.py>`,

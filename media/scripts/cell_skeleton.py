@@ -34,6 +34,8 @@ from typing import Any
 
 import requests
 
+from corrected_positions import apply_to_locations
+
 SERVICE = "https://websvc.codepharm.net"
 TIMEOUT_SECONDS = 120
 
@@ -283,7 +285,8 @@ def cell_skeleton(cell: int, out_dir: Path, volume: str = "RC1") -> Path:
         raise ValueError(f"structure {cell} has no locations")
     links = [(link["A"], link["B"]) for link in get_all(f"{odata}/Structures({cell})/LocationLinks")]
 
-    radius_px = {loc_id: volume_radius_px(loc) for loc_id, loc in locations.items()}
+    radius_px = {loc_id: volume_radius_px(loc) for loc_id, loc in locations.items()}  # from the stored rim, before the move
+    stamp = apply_to_locations(locations, [cell], xy_nm)  # measurements use corrected positions
     tree = build_tree(locations, links, radius_px)
     sized_from_neighbours = fill_point_radii(tree, radius_px)
 
@@ -301,7 +304,8 @@ def cell_skeleton(cell: int, out_dir: Path, volume: str = "RC1") -> Path:
     stem = out_dir / f"{volume.lower()}_cell{cell}"
     header = [
         f"Cell {cell} ({structure['Label'] or 'no label'}) of volume {volume}, from {odata}/ on {date.today()}",
-        f"Positions are VolumeX, VolumeY (volume space) x {xy_nm} nm and section number Z x {z_nm} nm (Scale()).",
+        f"Positions are the section-correction service's corrected positions (volume space, nm) and section number Z x {z_nm} nm (Scale()).",
+        f"Correction answer: service {stamp.get('service_version')}, map built {stamp.get('field_built_utc')}.",
         f"scale_nm: xy={xy_nm} z={z_nm}",
         "Units: nanometres. Divide x, y, z and R by 1000 for micrometres (NEURON expects micrometres).",
         "One row per Viking location; parents are linked by location links; R is the volume-space radius.",

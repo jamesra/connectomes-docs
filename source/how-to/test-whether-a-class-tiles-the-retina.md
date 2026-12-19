@@ -59,8 +59,10 @@ region's shape (Cook 1996), which is why each is compared with random patterns d
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas matplotlib
+   python -m pip install requests numpy pandas matplotlib grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`class_tiling.py <../../media/scripts/class_tiling.py>`,
    {download}`mosaic_regularity.py <../../media/scripts/mosaic_regularity.py>`,

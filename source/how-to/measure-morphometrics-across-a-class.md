@@ -28,8 +28,10 @@ steps below check the three places where that matters: the root, short spurs, an
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas matplotlib
+   python -m pip install requests numpy pandas matplotlib grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`morphometrics.py <../../media/scripts/morphometrics.py>`,
    {download}`cable_distance.py <../../media/scripts/cable_distance.py>`,

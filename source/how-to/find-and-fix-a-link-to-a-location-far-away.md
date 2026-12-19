@@ -62,8 +62,10 @@ It reads the volume's public {term}`OData` service. It needs no account and no V
 
    % check: run
    ```console
-   python -m pip install requests
+   python -m pip install requests grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`cell_skeleton.py <../../media/scripts/cell_skeleton.py>` into the folder. The script uses its
    OData reader and the volume's scale.

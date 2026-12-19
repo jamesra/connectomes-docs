@@ -54,7 +54,7 @@ section and adds up along a process.
 |---|---|
 | OData `Locations` (`VolumeX`, `VolumeY`), [Query annotations with OData](../how-to/query-annotations-with-odata.md) | Registered |
 | The CSV script in [Export annotations](../how-to/export-annotations.md) | Registered (it reads OData) |
-| The SWC script in [Get a cell's skeleton](../how-to/get-a-cell-skeleton.md) | Registered (it reads OData) |
+| The SWC script in [Get a cell's skeleton](../how-to/get-a-cell-skeleton.md) | Corrected (`NEIGHBOR`, from the service) |
 | Network exports ({term}`TLP`, JSON, GraphML) | No positions to correct: cells and their connections only |
 | Morphology export (`/Export/Morphology/tlp` or `json`, a 3D skeleton) | Registered: the deployed export writes the stored positions even when a correction service is set up. **RC1: registered** (checked on cell 180, 2026-12-06). |
 | `CorrectStructures` with `CORRECTION_MODE_NEIGHBOR` (the default) | Corrected: the map, then a fit and repairs on leaf sections (below) |

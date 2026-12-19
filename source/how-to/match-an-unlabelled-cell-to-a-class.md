@@ -39,8 +39,10 @@ below, is labelled `CBb`, carries the tag `CBb3/4`, and its notes say it was onc
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas
+   python -m pip install requests numpy pandas grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`match_cell.py <../../media/scripts/match_cell.py>`,
    {download}`stratification.py <../../media/scripts/stratification.py>`,

@@ -60,8 +60,10 @@ for all the evidence on one split, [Bring the evidence for a class split togethe
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas matplotlib
+   python -m pip install requests numpy pandas matplotlib grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`field_overlap_test.py <../../media/scripts/field_overlap_test.py>`,
    {download}`field_coverage.py <../../media/scripts/field_coverage.py>`,

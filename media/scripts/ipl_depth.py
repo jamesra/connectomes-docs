@@ -27,6 +27,7 @@ import numpy as np
 import pandas as pd
 
 from compare_cell_class import chunks, get_all
+from corrected_positions import corrected_xy_px
 
 #: The two boundary structure types, by their RC1 names.
 BOUNDARIES = {"INL": "INL-IPL Boundary", "GCL": "IPL-GCL Boundary"}
@@ -203,6 +204,7 @@ def cell_depths(ipl: IPL, cell_ids: list[int], child_type: str | None = None) ->
         rows += get_all("Locations", {"$filter": f"ParentID in ({chunk})", "$select": columns})
     rows = pd.DataFrame(rows, columns=columns.split(","))
     rows.insert(0, "Cell", rows["ParentID"].map(owners))
+    rows, _stamp = corrected_xy_px(rows, list(owners), ipl.scale[0])  # measurements use corrected positions
     return ipl.depth(rows)
 # [/cells]
 

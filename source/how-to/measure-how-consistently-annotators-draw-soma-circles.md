@@ -51,8 +51,10 @@ drew it. A shape resized by a reviewer counts as the reviewer's.
 
    % check: run
    ```console
-   python -m pip install requests numpy pandas matplotlib
+   python -m pip install requests numpy pandas matplotlib grpcio protobuf
    ```
+
+   The scripts read corrected positions from the correction service: do its [one-time setup](set-up-the-correction-service-for-the-measurement-scripts.md) (three more files and one environment variable) before you run them.
 
 2. Download {download}`soma_circle_agreement.py <../../media/scripts/soma_circle_agreement.py>`,
    {download}`soma_size.py <../../media/scripts/soma_size.py>`,
