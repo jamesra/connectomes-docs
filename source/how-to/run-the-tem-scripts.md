@@ -24,7 +24,7 @@ sources:
   - "James, q001071 (2026-12-07): the TEM scripts are templates, a guide; each capture platform needs its own tweaks"
   - "nornir:nornir-buildmanager a9e824c (release 1.7.42) scripts/TEMImport.sh, TEMBuild-import.sh (<volume> <capture>, James q001254), _nornir_tem_common.sh is_capture_dir, export_nornir_tem_env (NORNIR_MQTT_ENABLE default 1)"
   - "nornir:nornir-buildmanager d00cdc4 (release 1.7.43) scripts/_nornir_tem_common.sh volume_then_capture (swaps and prints the 'order is deprecated' note only when the first folder holds .idoc/.mrc files, the second does not, and the first has no VolumeData.xml; a VolumeData.xml in the capture does not swap a correct call)"
-  - "nornir:nornir-shared/nornir_shared/mqtt_config.py (MQTT_ENABLE: 0, false, no turn it off), prettyoutput.py (_initialize_mqtt: a failed connect is logged at INFO and the run goes on)"
+  - "nornir:nornir-shared/nornir_shared/mqtt_config.py (MQTT_ENABLE: 0, false, no turn it off), mqtt_transport.py (_initialize_mqtt: a failed connect is logged at INFO and the run goes on)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.43, 2026-12-08, CPU, MQTT off, on fresh copies of nornir-testdata PlatformRaw/IDOC/RC2_4Square: sections 695 and 696 with the capture's VolumeData.xml at its top, TEMImport <volume> <capture> exit 0, no note; section 695 without it, TEMImport <capture> <volume> printed the note and imported (exit 0); <capture> <volume> with the VolumeData.xml: 'error: import folder does not exist: <volume>' (exit 1)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.42, 2026-12-08: NORNIR_MQTT_HOST=nohost.invalid: ListStosMap exit 0, nothing on the console"
 ---
