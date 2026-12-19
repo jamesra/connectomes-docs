@@ -1,0 +1,217 @@
+/* sphinxcontrib-mermaid fixes every diagram at height 500px, which shrinks a tall diagram's text until it can't be
+   read. Let the height follow the width instead. _static/mermaid-natural-size.js caps each diagram at its natural
+   width, so a short diagram is not blown up. Draw diagrams top-to-bottom so they fit a phone. */
+body pre.mermaid > svg {  /* body: outranks the rule the extension injects at run time */
+    height: auto !important;
+    width: 100% !important;
+    max-width: min(100%, var(--mm-w, 100%)) !important;  /* never larger than natural size (--mm-w: mermaid-natural-size.js) */
+}
+
+/* Phone: a diagram is never drawn below 0.82 of its natural size (labels stay about 13 px). A wider one scrolls sideways
+   inside its box, with the same edge shadows as the tables below. */
+@media (max-width: 479px) {
+    article pre.mermaid {
+        overflow-x: auto;
+        --cnx-shadow: color-mix(in srgb, var(--color-foreground-primary) 55%, transparent);
+        background:
+            linear-gradient(to right, var(--color-background-primary) 30%, transparent) left / 2.5em 100% no-repeat local,
+            linear-gradient(to left, var(--color-background-primary) 30%, transparent) right / 2.5em 100% no-repeat local,
+            radial-gradient(farthest-side at 0 50%, var(--cnx-shadow), transparent) left / 1.25em 100% no-repeat scroll,
+            radial-gradient(farthest-side at 100% 50%, var(--cnx-shadow), transparent) right / 1.25em 100% no-repeat scroll;
+        background-color: var(--color-background-primary);
+    }
+    body pre.mermaid > svg {
+        width: min(var(--mm-w, 100%), max(100%, calc(var(--mm-w, 100%) * 0.82))) !important;
+        max-width: none !important;
+    }
+}
+
+/* Tables: long inline code (paths, messages, variable names) may break anywhere, so a table fits the text column
+   instead of hiding its last column behind a horizontal scroll bar. */
+article table.docutils code.literal { overflow-wrap: anywhere; }
+/* Phone: a field name in a table's first column stays whole (ParentID, not Parent/ID); the table scrolls instead. */
+@media (max-width: 40em) { article table.docutils td:first-child code.literal { overflow-wrap: break-word; } }
+/* iPad and desktop: a first-column name (nornir-build, viking-annotation) stays on one line. */
+@media (min-width: 48em) { article table.docutils td:first-child code.literal { overflow-wrap: normal; white-space: nowrap; } }
+
+/* Quoted logs and program output (```text blocks) wrap, so a long log line is read without scrolling sideways.
+   Command blocks (console, bash, powershell) keep one line per command and scroll. */
+article[role=main] .highlight-text pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Phone: a table wider than the screen shows a shadow on the side that scrolls. The covers move with the table
+   (local), the shadows stay on the box edges (scroll). */
+@media (max-width: 40em) {
+    article .table-wrapper {
+        --cnx-shadow: color-mix(in srgb, var(--color-foreground-primary) 55%, transparent);
+        background:
+            linear-gradient(to right, var(--color-background-primary) 30%, transparent) left / 2.5em 100% no-repeat local,
+            linear-gradient(to left, var(--color-background-primary) 30%, transparent) right / 2.5em 100% no-repeat local,
+            radial-gradient(farthest-side at 0 50%, var(--cnx-shadow), transparent) left / 1.25em 100% no-repeat scroll,
+            radial-gradient(farthest-side at 100% 50%, var(--cnx-shadow), transparent) right / 1.25em 100% no-repeat scroll;
+        background-color: var(--color-background-primary);
+    }
+}
+
+/* Version stamp under the title and the report-a-problem link (templates/page.html, _ext/checked.py). */
+.checked-stamp { color: var(--color-foreground-secondary); font-size: 0.875rem; margin-top: -0.5rem; }
+.report-problem { margin-top: 2rem; font-size: 0.875rem; }
+
+/* Submit button for the sidebar search form (templates/sidebar/search.html): hidden but focusable and operable. */
+.visually-hidden-submit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; }
+.visually-hidden-submit:focus { position: static; width: auto; height: auto; clip: auto; }
+
+/* Mermaid edge labels: mermaid's own label colours are 4.43:1 in dark mode (WCAG AA needs 4.5:1). Use the theme's text on
+   the page background in light and dark. */
+.mermaid .edgeLabel, .mermaid .edgeLabel p, .mermaid .edgeLabel span { color: var(--color-foreground-primary) !important; }
+.mermaid .edgeLabel, .mermaid .edgeLabel p, .mermaid .edgeLabel span, .mermaid .edgeLabel .labelBkg { background-color: var(--color-background-primary) !important; }
+.mermaid .edgeLabel rect { fill: var(--color-background-primary) !important; opacity: 1 !important; }  /* mermaid's grey label box */
+
+/* Download button (index.md, how-to/install-viking.md). Theme colours keep it readable in light and dark mode. */
+a.download-button { display: inline-block; padding: 0.6rem 1.2rem; border-radius: 0.4rem; font-weight: 600;
+    background: var(--color-brand-primary); color: var(--color-background-primary) !important; text-decoration: none; }
+a.download-button:hover, a.download-button:focus { filter: brightness(1.15); text-decoration: underline; }
+
+/* Landing page (index.md). The hero's banner, lead and buttons sit in the same grid as the page's real <h1>, so the
+   title is drawn over the banner without a second heading. :has() scopes the grid to the section holding the banner.
+   Phones (narrow content): banner on top, title and buttons below it on the page background. */
+section:has(> .landing-hero-image) { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem;
+    grid-template-rows: minmax(6rem, 1fr) auto auto; }
+section:has(> .landing-hero-image)::before { content: ""; grid-row: 1 / 4; grid-column: 1; z-index: 1; border-radius: 0.5rem;
+    background: linear-gradient(90deg, rgba(8, 10, 14, 0.9) 0%, rgba(8, 10, 14, 0.82) 50%, rgba(8, 10, 14, 0.6) 80%, rgba(8, 10, 14, 0.35) 100%); }
+.landing-hero-image { grid-row: 1 / 4; grid-column: 1; width: 100%; height: 100%; min-height: 26rem; object-fit: cover;
+    object-position: center 35%; border-radius: 0.5rem; display: block; }
+section:has(> .landing-hero-image) > h1 { grid-row: 1; grid-column: 1; z-index: 2; align-self: end; margin: 0;
+    padding: 2.5rem 2rem 0; max-width: 34rem; color: #fff; font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1.15;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+section:has(> .landing-hero-image) > h1 .headerlink { color: #fff; }
+.landing-lead { grid-row: 2; grid-column: 1; z-index: 2; margin: 0.9rem 0 0; padding: 0 2rem; max-width: 34rem;
+    color: #fff; font-size: 1.15rem; line-height: 1.5; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+.landing-actions { grid-row: 3; grid-column: 1; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.75rem;
+    margin: 1.5rem 0 0; padding: 0 2rem 2.25rem; }
+/* Contrast checkers (pa11y) can't see the photo and gradient behind the hero text and score it as white on white.
+   Give the text its real backdrop colour (the gradient's, 0.82-0.9 opaque over the photo) as a background clipped to
+   the glyphs: invisible, since the white text paints over it, but it is the colour the checker should measure.
+   Desktop only: on phones the text sits below the photo in theme colours. */
+@media (min-width: 40.0001em) {
+    section:has(> .landing-hero-image) > h1, .landing-lead { background-color: rgb(8, 10, 14);
+        -webkit-background-clip: text; background-clip: text; }
+}
+.landing-actions a { margin: 0; }
+a.landing-secondary-button { display: inline-block; padding: calc(0.6rem - 2px) calc(1.2rem - 2px); border-radius: 0.4rem;
+    font-weight: 600; text-decoration: none; border: 2px solid rgba(255, 255, 255, 0.9); color: #fff !important;
+    background: rgba(0, 0, 0, 0.35); }
+a.landing-secondary-button:hover, a.landing-secondary-button:focus { background: rgba(255, 255, 255, 0.15); text-decoration: underline; }
+@media (max-width: 40em) {
+    section:has(> .landing-hero-image) { grid-template-rows: auto; }
+    section:has(> .landing-hero-image)::before { display: none; }
+    .landing-hero-image { grid-row: 1; height: auto; min-height: 0; aspect-ratio: 1367 / 812; }
+    section:has(> .landing-hero-image) > h1 { grid-row: 2; padding: 1.25rem 0 0; color: var(--color-foreground-primary); text-shadow: none; }
+    section:has(> .landing-hero-image) > h1 .headerlink { color: var(--color-foreground-secondary); }
+    .landing-lead { grid-row: 3; padding: 0; color: var(--color-foreground-primary); font-size: 1.05rem; text-shadow: none; }
+    .landing-actions { grid-row: 4; padding: 0; }
+    a.landing-secondary-button { color: var(--color-foreground-primary) !important; background: transparent;
+        border-color: var(--color-foreground-primary); }
+}
+
+/* Cards: the three tools and the four roles. The title link covers the whole card, so the card is one target. */
+.landing-cards, .landing-roles { display: grid; gap: 1rem; margin: 1rem 0 1.5rem; }
+.landing-cards { grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+.landing-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 30em) { .landing-cards, .landing-roles { grid-template-columns: minmax(0, 1fr); } }
+.landing-card, .landing-role { position: relative; display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid var(--color-background-border); border-radius: 0.5rem; background: var(--color-background-secondary);
+    transition: border-color 0.15s, box-shadow 0.15s; }
+.landing-card:hover, .landing-role:hover, .landing-card:focus-within, .landing-role:focus-within {
+    border-color: var(--color-brand-primary); box-shadow: 0 0.25rem 0.9rem rgba(0, 0, 0, 0.15); }
+.landing-card > img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin: 0;
+    background: #000; border-bottom: 1px solid var(--color-background-border); }
+.landing-card > p, .landing-role > p { margin: 0 1rem; }
+.landing-card > p:first-of-type, .landing-role > p:first-of-type { margin-top: 0.9rem; font-size: 1.1rem; font-weight: 600; }
+.landing-card > p:last-of-type, .landing-role > p:last-of-type { margin: 0.3rem 1rem 1rem;
+    color: var(--color-foreground-secondary); line-height: 1.45; }
+.landing-card > p:first-of-type a, .landing-role > p:first-of-type a { text-decoration: none; color: var(--color-brand-content); }
+.landing-card > p:first-of-type a::after, .landing-role > p:first-of-type a::after { content: ""; position: absolute; inset: 0; }
+.landing-card > p:first-of-type a:focus-visible, .landing-role > p:first-of-type a:focus-visible { outline: none; }
+.landing-card:has(a:focus-visible), .landing-role:has(a:focus-visible) { outline: 2px solid var(--color-brand-primary); outline-offset: 2px; }
+.landing-more { color: var(--color-foreground-secondary); }
+.landing-more a { white-space: nowrap; }
+
+/* Featured clip and the closing image strip. */
+video.landing-video { display: block; width: 100%; height: auto; border-radius: 0.5rem; background: #000; color: #fff; }
+img.landing-footer-strip { display: block; width: 100%; height: auto; margin-top: 2.5rem; border-radius: 0.5rem; }
+
+/* Structure gallery (explanation/recognise-structures.md): the tissue and annotated images of one example side by
+   side in the text column, stacked on a phone. Each image keeps its own alt text. */
+.structure-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem; margin: 1rem 0 0.5rem; }
+.structure-pair p { margin: 0; }
+.structure-pair img { display: block; width: 100%; height: auto; }
+
+/* ----------------------------------------------------------------------------------------------------------------
+   Desktop layout (James, 2026-12-06: most readers use a desktop). Furo fixes the content column at 46em and centres
+   the page, so a wide window stays mostly empty and code blocks scroll. Here the column grows with the window (up to
+   60em). The navigation sidebar is 14.5em (furo gives it 15em): wide enough that most nested entries wrap to at most two
+   lines (q001256).
+   Prose keeps a readable measure (--prose, about 90 characters) on the column's left edge; figures, movies, tables
+   and code start on the same edge and may use the whole column. Furo's breakpoints (em of 16 px): page contents
+   collapse at 82em, the content centres at 67em, the navigation collapses at 63em; the root font is 110% from 97em. */
+:root { --prose: 43em; --cnx-sidebar: 14.5em; --cnx-toc: 15em; --cnx-toc-shown: 15em; --cnx-content: 46em; }
+@media (min-width: 67.0001em) and (max-width: 82em) {
+    :root { --cnx-toc-shown: 0em; --cnx-content: clamp(46em, 100vw - var(--cnx-sidebar) - 9em, 56em); }
+}
+@media (min-width: 82.0001em) {
+    :root { --cnx-content: clamp(46em, 100vw - var(--cnx-sidebar) - var(--cnx-toc) - 8em, 56em); }
+}
+@media (min-width: 110em) { :root { --cnx-toc: 16em; --cnx-toc-shown: 16em; --cnx-content: clamp(46em, 100vw - var(--cnx-sidebar) - var(--cnx-toc) - 12em, 60em); } }
+@media (min-width: 67.0001em) {
+    /* Pages without the "On this page" column (hide-toc) give its width to the content. */
+    .page:has(.toc-drawer.no-toc) { --cnx-toc-shown: 0em;
+        --cnx-content: clamp(46em, 100vw - var(--cnx-sidebar) - 9em, 64em); }
+    .content { width: var(--cnx-content); }
+    .sidebar-container { width: var(--cnx-sidebar); }
+    .sidebar-drawer { min-width: var(--cnx-sidebar);
+        width: calc((100% - var(--cnx-content) - 6em - var(--cnx-sidebar) - var(--cnx-toc-shown)) / 2 + var(--cnx-sidebar)); }
+}
+@media (min-width: 82.0001em) { .toc-drawer { width: var(--cnx-toc); } }
+
+/* Prose column: every block of a section except the wide kinds below keeps the reading measure. */
+article[role=main]:not(:has(.landing-hero-image)) section > :not(section, figure, video, img, iframe, table, pre,
+        .table-wrapper, [class*="highlight-"], .literal-block-wrapper, .structure-pair, .cnx) { max-width: var(--prose); }
+/* Furo centres admonitions and topics (margin: auto); with the measure above they would sit right of the prose edge. */
+article[role=main] :is(.admonition, .topic) { margin-inline: 0; }
+/* Diagrams are drawn for the text column: centred in the prose measure. */
+article[role=main] section > pre.mermaid { max-width: var(--prose); }
+body pre.mermaid > svg { display: block; margin-inline: auto; }
+/* Landing page: its cards and movie span the column; its paragraphs and lists keep the measure, left-aligned. */
+article[role=main]:has(.landing-hero-image) section > :is(p, ul, ol):not(.landing-lead, .landing-actions) { max-width: var(--prose); }
+/* Code blocks: as wide as their longest line, at least the prose width, at most the column. */
+article[role=main] section > :is(div[class*="highlight-"], .literal-block-wrapper) { width: fit-content;
+    min-width: min(100%, var(--prose)); max-width: 100%; }
+/* Code in a list item: the list keeps the measure, but its code may run on to the column's right edge (the room
+   right of the list is the column, 100cqw, less the measure and furo's 1.2rem list indent). */
+@media (min-width: 67.0001em) {
+    .content { container-type: inline-size; }
+    article[role=main] section > :is(ol, ul) li > :is(div[class*="highlight-"], .literal-block-wrapper) {
+        width: fit-content; min-width: 100%; max-width: calc(100% + max(0px, 100cqw - var(--prose) - 1.2rem)); }
+}
+/* Figures and tables start on the prose edge; captions keep the prose measure. Page movies are 800-1280 px
+   masters: up to 52em wide so they stay sharp. */
+article figure.align-default { text-align: left; margin-left: 0; }
+article table.align-default { margin-left: 0; }
+article figcaption { max-width: var(--prose); text-align: left; }
+article[role=main] video:not(.landing-video) { max-width: min(100%, 52em); }
+/* A tall (portrait) movie never grows past the screen: it is letterboxed to fit. */
+article[role=main] video:not(.landing-video) { max-height: 85vh; }
+
+/* Table headers align with their column's text. */
+article table.docutils th { text-align: left; }
+
+/* Sidebar brand: the site mark (decorative, media/scripts/site_icons.py) beside the name (templates/sidebar/brand.html),
+   both sized to fit the narrow sidebar. */
+.sidebar-brand { flex-direction: row; align-items: center; gap: 0.5rem; }
+.sidebar-brand .sidebar-logo-container { margin: 0; flex: none; }
+.sidebar-brand .sidebar-logo { width: 1.75rem; height: 1.75rem; border-radius: 0.3rem; }
+.sidebar-brand-text { font-size: 1.25rem; }
+
+/* Notes and warnings at 15 px: furo draws admonitions at 13 px, which puts code inside them at 10.6 px.
+   html body: outranks furo's own body rule. */
+html body { --admonition-font-size: 0.9375rem; --admonition-title-font-size: 0.9375rem; }

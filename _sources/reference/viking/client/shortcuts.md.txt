@@ -1,0 +1,156 @@
+---
+page-kind: reference
+---
+
+# Keyboard shortcuts
+
+Every key the Viking client binds by default, so you can see what a key does and which keys are free for a new
+hotkey. This page is generated from the client code when the site is built. **=** is the main keyboard's =/+ key,
+unshifted (a typed **+** is Shift+=, which steps ten). The number pad's **+** and **-** do the same as **=** and **Minus**.
+
+- **Always**: works whatever command is running.
+- **Hotkey**: an annotation hotkey from the default `UserSettings.xml`; works while no command runs. A volume
+  can supply its own settings file, so its hotkeys may differ.
+- **In ...**: works only while that command or dialog is active.
+
+Press F1 in Viking for the help window, which lists the keys of the command that is running.
+
+## Bound keys
+
+| Keys | What it does | When |
+|---|---|---|
+| {kbd}`A` | Annotate Adherens | Hotkey |
+| {kbd}`Shift+A` | Toggle Triad Associated Tag | Hotkey |
+| {kbd}`Ctrl+A` | Annotate Peri GJ Adherens | Hotkey |
+| {kbd}`B` | Annotate Bipolar Cell Conventional Synapse | Hotkey |
+| {kbd}`Shift+B` | Toggle Bipolar Tag | Hotkey |
+| {kbd}`Ctrl+B` | Annotate Bipolar Cell Conventional Post-Synaptic Density | Hotkey |
+| {kbd}`C` | Annotate Cell with Circle | Hotkey |
+| {kbd}`Shift+C` | Annotate Cell with Closed Curve | Hotkey |
+| {kbd}`Ctrl+C` | Copy the position under the mouse | Always |
+| {kbd}`Ctrl+Shift+C` | Copy the view as an image | Always |
+| {kbd}`D` | Annotate Neuroglial Adherens | Hotkey |
+| {kbd}`Ctrl+D` | Dense Core Vesicle | Hotkey |
+| {kbd}`E` | Annotate Endocytosis | Hotkey |
+| {kbd}`Shift+E` | Toggle Glutamate Tag | Hotkey |
+| {kbd}`F` | Annotate Glial Adjacency | Hotkey |
+| {kbd}`G` | Annotate Gap Junction | Hotkey |
+| {kbd}`Shift+G` | Toggle Glycine Tag | Hotkey |
+| {kbd}`Ctrl+G` | Open goto position dialog | Always |
+| {kbd}`H` | Annotate Cistern Pre | Hotkey |
+| {kbd}`I` | Annotate Cilium | Hotkey |
+| {kbd}`Ctrl+I` | Annotate IPL-INL Boundary | Hotkey |
+| {kbd}`Ctrl+Shift+I` | Annotate IPL-GCL Boundary | Hotkey |
+| {kbd}`J` | Annotate Caveola | Hotkey |
+| {kbd}`K` | Annotate Plaque-like Pre | Hotkey |
+| {kbd}`L` | Annotate Plaque-like Post | Hotkey |
+| {kbd}`M` | Annotate Mitochondria | Hotkey |
+| {kbd}`Shift+M` | Toggle Marginal Triad Associated Tag | Hotkey |
+| {kbd}`Ctrl+M` | Toggle Stressed Tag | Hotkey |
+| {kbd}`Ctrl+Shift+M` | Toggle Marker Tag | Hotkey |
+| {kbd}`N` | Annotate Nucleolus | Hotkey |
+| {kbd}`Shift+N` | Toggle Non-Triad Associated Tag | Hotkey |
+| {kbd}`O` | Annotate Bubbles and Swirls | Hotkey |
+| {kbd}`Shift+P` | Toggle Peptide Tag | Hotkey |
+| {kbd}`Q` | Annotate Plaque | Hotkey |
+| {kbd}`Shift+Q` | Toggle Questionable Tag | Hotkey |
+| {kbd}`R` | Annotate Ribbon Synapse | Hotkey |
+| {kbd}`Shift+R` | Toggle Ribbon Tag | Hotkey |
+| {kbd}`Ctrl+R` | Annotate Ribbon Post-Synaptic Density | Hotkey |
+| {kbd}`Ctrl+Shift+R` | Toggle Cell Morphology Region Boundary Tag | Hotkey |
+| {kbd}`S` | Annotate Conventional Synapse | Hotkey |
+| {kbd}`Shift+S` | Toggle Conventional Tag | Hotkey |
+| {kbd}`Ctrl+S` | Annotate Conventional Post-Synaptic Density | Hotkey |
+| {kbd}`T` | Annotate Touch | Hotkey |
+| {kbd}`Shift+T` | Toggle TH Tag | Hotkey |
+| {kbd}`U` | Annotate Unknown Structure | Hotkey |
+| {kbd}`Shift+U` | Toggle Untraceable Tag | Hotkey |
+| {kbd}`V` | Annotate Multivesicular Body | Hotkey |
+| {kbd}`Shift+V` | Toggle VaricosityCap Tag | Hotkey |
+| {kbd}`W` | Annotate Cistern Post | Hotkey |
+| {kbd}`X` | Annotate Axon | Hotkey |
+| {kbd}`Shift+X` | Toggle Terminal Tag | Hotkey |
+| {kbd}`Ctrl+X` | Toggle No Axon | Hotkey |
+| {kbd}`Shift+Y` | Toggle GABA Tag | Hotkey |
+| {kbd}`Z` | Capture a screenshot | Always |
+| {kbd}`Ctrl+Z` | Undo the last annotation edit | Always |
+| {kbd}`Ctrl+Z` (any modifier) | Undo the last stroke | In Segmentation paint command |
+| {kbd}`Ctrl+Shift+0` | Reset quantized section brightness | Always |
+| {kbd}`1` | Convert Annotation To Circle | Hotkey |
+| {kbd}`2` | Convert Annotation To Open Curve | Hotkey |
+| {kbd}`3` | Convert Annotation To Curved Polygon | Hotkey |
+| {kbd}`Shift+8` | Pen Mode | Always |
+| {kbd}`=` | Step up a section | Always |
+| {kbd}`Shift+=` | Step up ten sections | Always |
+| {kbd}`Ctrl+Shift+=` | Brighten quantized sections one step (x1.19, up to 16x) | Always |
+| {kbd}`Minus` | Step down a section | Always |
+| {kbd}`Shift+Minus` | Step down ten sections | Always |
+| {kbd}`Ctrl+Shift+Minus` | Darken quantized sections one step (/1.19, down to 1/4) | Always |
+| {kbd}`Num*` (any modifier) | Pen Mode | Always |
+| {kbd}`F1` | Open or close the help window | Always |
+| {kbd}`F2` | Toggle Soma Tag | Hotkey |
+| {kbd}`F3` (any modifier) | Place a location on this section linked to the last placed one (when that one is on another section) | Always |
+| {kbd}`F4` | Toggle In Progress Tag | Hotkey |
+| {kbd}`Shift+F4` | Toggle Check Tag | Hotkey |
+| {kbd}`F5` (any modifier) | Reload section annotations | Always |
+| {kbd}`F5` (any modifier) | Send the masks again (or the blue arrow) after a server error or timeout | In Segmentation paint command |
+| {kbd}`F6` (any modifier) | Open favorite structure types | Always |
+| {kbd}`F7` (any modifier) | Open structure type management | Always |
+| {kbd}`F8` | Toggle Done Tag | Hotkey |
+| {kbd}`Shift+F8` | Send the circles in view to auto-polygonize again | Always |
+| {kbd}`F9` | Toggle Needs Work Tag | Hotkey |
+| {kbd}`F11` (any modifier) | Open Go to Structure ID | Always |
+| {kbd}`F12` (any modifier) | Open Go to Location ID | Always |
+| {kbd}`Arrows` | Move view | Always |
+| {kbd}`Backspace` (any modifier) | Return to the last placed location | Always |
+| {kbd}`Del` | Hide the auto-segmentation ring, annotation or link under the mouse for a while (time is in Annotation Preferences) to reach one beneath it; it fades back in | Always |
+| {kbd}`Del` (any modifier) | Delete the selected tags | In Structure general page |
+| {kbd}`Ctrl+Del` (any modifier) | Clear all paint (or the purple crossed square) | In Segmentation paint command |
+| {kbd}`Enter` (any modifier) | Place a location on this section linked to the last placed one (when that one is on another section) | Always |
+| {kbd}`Enter` (any modifier) | Accept the mask (or a green check) | In Segmentation mask edit command |
+| {kbd}`Enter` (any modifier) | Accept | In Segmentation paint command |
+| {kbd}`Esc` | Cancel command | Always |
+| {kbd}`Esc` | Cancel the auto-segmentation button waiting for its second click | Always, sometimes |
+| {kbd}`Esc` | Place the dragged polygon without waiting | In Segmentation command, sometimes |
+| {kbd}`Esc` | Cancel (or a red X) | In Segmentation mask edit command |
+| {kbd}`Esc` | Cancel (or the red X) | In Segmentation paint command, sometimes |
+| {kbd}`Home` | Round magnification to nearest power of 2 | Always |
+| {kbd}`Ins` | Bring back the hidden ring, annotation or link under the mouse now | Always |
+| {kbd}`PgDn` | Zoom out | Always |
+| {kbd}`PgUp` | Zoom in | Always |
+| {kbd}`Space` | Hide annotations while held | Always |
+| {kbd}`Ctrl+Space` | Show only annotations while held | Always |
+| {kbd}`Tab` (any modifier) | Place a new structure with segmentation | Always |
+
+## Where Enter and F3 continue from
+
+Enter, F3 and a left click on empty tissue start a new location linked to the last location you placed, but
+only while no command runs (and, for the click, Pen Mode is off) and that location is on another section. Only placing a location (a new
+structure or a linked location) sets it; moving, reshaping, retyping and undoing never do. A jump clears it:
+F11, F12, Ctrl+G and **Open Last Modified Location**. Backspace jumps back to it and keeps it, so Enter
+still continues from it; with none placed in this session, Backspace goes to the last location you modified
+on the server (and then Enter continues from nothing).
+
+## Free keys
+
+Letters, digits and F1 to F12 that nothing binds while no command runs, so a new hotkey can use them.
+Keys used only inside a command are counted as free. Alt combinations and F10 are left out: Windows uses
+them to open the menus.
+
+- **No modifier**: P, Y, 0, 4, 5, 6, 7, 8, 9
+- **Shift**: Shift+D, Shift+F, Shift+H, Shift+I, Shift+J, Shift+K, Shift+L, Shift+O, Shift+W, Shift+Z, Shift+0, Shift+1, Shift+2, Shift+3, Shift+4, Shift+5, Shift+6, Shift+7, Shift+9, Shift+F1, Shift+F2, Shift+F9
+- **Ctrl**: Ctrl+E, Ctrl+F, Ctrl+H, Ctrl+J, Ctrl+K, Ctrl+L, Ctrl+N, Ctrl+O, Ctrl+P, Ctrl+Q, Ctrl+T, Ctrl+U, Ctrl+V, Ctrl+W, Ctrl+Y, Ctrl+0, Ctrl+1, Ctrl+2, Ctrl+3, Ctrl+4, Ctrl+5, Ctrl+6, Ctrl+7, Ctrl+8, Ctrl+9, Ctrl+F1, Ctrl+F2, Ctrl+F4, Ctrl+F8, Ctrl+F9
+- **Ctrl+Shift**: Ctrl+Shift+A, Ctrl+Shift+B, Ctrl+Shift+D, Ctrl+Shift+E, Ctrl+Shift+F, Ctrl+Shift+G, Ctrl+Shift+H, Ctrl+Shift+J, Ctrl+Shift+K, Ctrl+Shift+L, Ctrl+Shift+N, Ctrl+Shift+O, Ctrl+Shift+P, Ctrl+Shift+Q, Ctrl+Shift+S, Ctrl+Shift+T, Ctrl+Shift+U, Ctrl+Shift+V, Ctrl+Shift+W, Ctrl+Shift+X, Ctrl+Shift+Y, Ctrl+Shift+Z, Ctrl+Shift+1, Ctrl+Shift+2, Ctrl+Shift+3, Ctrl+Shift+4, Ctrl+Shift+5, Ctrl+Shift+6, Ctrl+Shift+7, Ctrl+Shift+8, Ctrl+Shift+9, Ctrl+Shift+F1, Ctrl+Shift+F2, Ctrl+Shift+F4, Ctrl+Shift+F8, Ctrl+Shift+F9
+
+## Sources
+
+Generated from branch `Net4.8`:
+
+- [Clients/Viking/NGVV/UI/Command/Command.cs](https://github.com/jamesra/Viking/blob/Net4.8/Clients/Viking/NGVV/UI/Command/Command.cs)
+- [Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs](https://github.com/jamesra/Viking/blob/Net4.8/Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs)
+- [Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs](https://github.com/jamesra/Viking/blob/Net4.8/Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs)
+- [Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationCommand.cs](https://github.com/jamesra/Viking/blob/Net4.8/Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationCommand.cs)
+- [Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationMaskEditCommand.cs](https://github.com/jamesra/Viking/blob/Net4.8/Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationMaskEditCommand.cs)
+- [Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationPaintCommand.cs](https://github.com/jamesra/Viking/blob/Net4.8/Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationPaintCommand.cs)
+- [Clients/Viking/WebAnnotation/UI/StructureGeneralPage.cs](https://github.com/jamesra/Viking/blob/Net4.8/Clients/Viking/WebAnnotation/UI/StructureGeneralPage.cs)
+- [Clients/Viking/WebAnnotation/UserSettings.xml](https://github.com/jamesra/Viking/blob/Net4.8/Clients/Viking/WebAnnotation/UserSettings.xml)
