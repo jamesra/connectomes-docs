@@ -100,8 +100,7 @@ positions differ from `CorrectStructures`' answer.
 |---|---|---|
 | Counts, partners, connectivity, which cells touch | Either; registered is simplest | Corrections move no link and change no count |
 | Size of a synapse or a profile on one section | Either | A translation does not change an area |
-| Depth of a cell or a synapse (stratification) | Either | Corrections are small and do not change z |
-| Length, path or branch angles of a process across sections | Corrected (`NEIGHBOR`) | The section-to-section jog adds length and bends that are not in the tissue |
+| Measurements: length, cable length, path or branch angles of a process, depth in a layer (stratification) | Corrected (`NEIGHBOR`) | The section-to-section jog adds length and bends that are not in the tissue, and a leaf-section location the map cannot place can sit far from its process |
 | A 3D rendering or a surface mesh | Corrected (`NEIGHBOR`) | The jog shows as steps along every process |
 | Judging the registration itself | Registered (`NONE`, or OData) | The correction hides part of the error you want to see |
 | Matching numbers to Viking, a screenshot, or an earlier OData result | Registered | Those use the stored positions |
