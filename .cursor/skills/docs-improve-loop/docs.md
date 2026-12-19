@@ -1,6 +1,6 @@
 # Docs deltas for the umbrella site
 
-Read with [core/docs-standard.md](core/docs-standard.md); where they differ, this file wins for `$SITE`.
+Read with [core/docs-standard.md](core/docs-standard.md) and [core/over-engineering.md](core/over-engineering.md); where they differ, this file wins for `$SITE`.
 
 ## Readers
 

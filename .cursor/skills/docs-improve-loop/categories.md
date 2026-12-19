@@ -1,7 +1,7 @@
 # Writer jobs
 
 What the main session gives writers, in priority order: Broken first, then freshness audits, moves, the backlog
-(first item not done or held), media and usability, with every reader group kept busy. A `focus:` or `avoid:` line in
+(first item not done or held), media and usability, then over-engineering (core/over-engineering.md), with every reader group kept busy. A `focus:` or `avoid:` line in
 `STEERING.md` overrides the order.
 
 ## 1. Broken (always first)
