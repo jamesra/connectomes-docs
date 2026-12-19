@@ -103,11 +103,14 @@ registration ({term}`StosGroup`) and services. Use one of these:
   administrator of the unit, and grants them Access on the context (an existing account at once; a new one by an
   emailed invite, or a link shown on the page when email fails).
 - **An existing organization:** **Resources > Annotation Contexts > Create Volume**. Name it as the VikingXML `Volume`, pick
-  the owning organizational unit, and enter the VikingXML URL.
+  the owning organizational unit, and enter the VikingXML URL. **Annotation Server** is optional: leave it on
+  **Use VikingXML**, or pick an existing server to bind the context to it.
 
-Either way Identity reads the VikingXML at once (the Volume Catalog Sync): it links the context to the annotation
-server named by `VolumeToEndpoint`, and creates that server if no context used it before. The page shows the result.
-**Administration > Volume Catalog Sync** lists every context still without an annotation server and why.
+Identity reads the VikingXML at once (the Volume Catalog Sync). Unless you picked a server, it links the context to
+the annotation server named by `VolumeToEndpoint`, and creates that server if no context used it before. A server
+you pick stays bound; later syncs don't replace it. The page shows the result. To change the server later, click
+**Change** next to **Annotation Servers** on the context's page. **Administration > Volume Catalog Sync** lists
+every context still without an annotation server and why.
 
 ## 5. Grant access
 
