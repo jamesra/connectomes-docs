@@ -26,7 +26,7 @@ Untested end to end. The read-only checks (marked **read-only**) change nothing.
 code in `sources:` and from the pages linked; report what happens to the Docs session so the page can be fixed.
 ```
 
-Below, `<volume>` is the annotation context's name and `<database>` the annotation database's name, as recorded at
+Below, `<volume>` is the annotated volume's name and `<database>` the annotation database's name, as recorded at
 retirement.
 
 ## Who does what
@@ -36,7 +36,7 @@ retirement.
 | **Volume owner** | Decides the volume becomes public; confirms the result (step 7). |
 | **Database owner** (runs the SQL Server) | Steps 1 and 2. Only this person changes the SQL Server. |
 | **James** | Deploys missing `DBVersion` steps, if step 1.3 finds any. |
-| **Operator** | Steps 3 to 7; administrator of the volume's organizational unit in Identity. |
+| **Operator** | Steps 3 to 7; administrator of the volume's organization in Identity. |
 
 ## Before you start
 
@@ -107,17 +107,17 @@ the volume has one, so a later VikingXML export keeps it.
 
 In the Identity management site:
 
-1. Create the annotation context again ([Add a volume to the services, step 4](add-a-volume-to-the-services.md),
+1. Create the annotated volume again ([Add a volume to the services, step 4](add-a-volume-to-the-services.md),
    **Create Volume**), with the same name and VikingXML URL. The annotation server `<database>` still exists from
    before retirement, with no grants; the catalog sync links the context to it.
-2. **Resources > Annotation Contexts >** `<volume>` **> Manage Permissions**:
+2. **Resources > Annotated Volumes >** `<volume>` **> Permissions**:
    - under **Access to this volume**, switch on **Access** for **Anonymous**;
    - under **Annotation database**, switch on **Read** for **Anonymous**, and nothing else;
    - click **Update Permissions**.
 
    **Anonymous** is every caller, signed in or not; a grant to it makes the volume public
    ([Manage users and permissions](manage-users-and-permissions.md)).
-3. **Resources > Annotation Servers >** `<database>` **> Manage Permissions:** check that no user or group holds
+3. **Resources > Annotation Servers >** `<database>` **> Permissions:** check that no user or group holds
    **Annotate** or **Review**. Grants there apply to every context on this database.
 
 ## 6. Section corrections (optional)

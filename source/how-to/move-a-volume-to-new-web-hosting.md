@@ -20,15 +20,15 @@ Serve a built volume's images from a new web address, and switch Viking and the 
 anyone's tracing.
 
 Viking and the services find a volume's images through two addresses: the URL of its {term}`VikingXML` file, which
-Identity keeps for each annotation context, and the `path` attribute inside that file, which every tile address is
+Identity keeps for each annotated volume, and the `path` attribute inside that file, which every tile address is
 built from. A move changes both. The annotations do not move: they are stored in each section's {term}`mosaic`
 pixels, so a byte-for-byte copy of the images keeps every outline on its tissue. A rebuilt volume is a different
-image set and belongs in a new annotation context ([Add a volume to the services](add-a-volume-to-the-services.md)).
+image set and belongs in a new annotated volume ([Add a volume to the services](add-a-volume-to-the-services.md)).
 
 ## Before you start
 
 - The new web server serves static files over `https`. Any server that returns files by path will do.
-- You are administrator of the organizational unit that owns the volume's annotation context, in the Identity
+- You are administrator of the organization that owns the volume's annotated volume, in the Identity
   management site.
 - The old address keeps serving until the last step: Viking's **Recent Volumes** list keeps the old VikingXML URL.
 
@@ -84,14 +84,14 @@ through a few sections: images load, and annotations sit on their tissue.
 
 ## 4. Switch Identity to the new address
 
-1. In the Identity management site, open **Resources > Annotation Contexts**, the volume's context, and click
+1. In the Identity management site, open **Resources > Annotated Volumes**, the volume's context, and click
    **Image Set and Mirrors**.
 2. Under **Add a mirror**, paste the new VikingXML URL and click **Add**. The message says `Added mirror. Check: OK`.
 3. Make the new mirror the preferred one: give it a lower **Priority** than the old one (lower is preferred) and
    click its save button. The new row gets the **preferred** badge.
 4. Click **Re-read VikingXML and check all mirrors**.
 
-Every annotation context that uses this image set now gives the new URL: Viking's **Available Volumes** list, the
+Every annotated volume that uses this image set now gives the new URL: Viking's **Available Volumes** list, the
 segmentation server (within 10 minutes) and the section correction service all take the volume's address from
 Identity.
 

@@ -56,7 +56,7 @@ recreating the other models; compose removes the old container as an orphan.
 | `proxy-models.map` | Written without the name. With `SEGMENTATION_PROXY_MAP_DIR` set it is already in the proxy's `models.d` folder. | You: copy it to the proxy's host if the proxy runs elsewhere, then reload the proxy ([step 4](#retire-model-steps)). |
 | `cert-names.names` | Written without the name. With `SEGMENTATION_CERT_NAMES_DIR` set, `TLS_MODE` not `manual` and the name not under a wildcard, `model -Remove` **stops before writing anything** and asks for `-Force`; with `-Force`, `stack.ps1` restarts `viking-certs` at once, which re-issues the certificate. | You: plan for it ([Before you start](#retire-model-before)). |
 | The name in DNS | Still there. The proxy now sends it to its default upstream (the IIS host), which presents a certificate for another name. | Your DNS owner, on request. |
-| The Segmentation Service in Identity | Still listed, with its assigned annotation contexts and grants. | You, in the management site. |
+| The Segmentation Service in Identity | Still listed, with its assigned annotated volumes and grants. | You, in the management site. |
 | Annotators' saved address | Viking keeps the last-used service address. At the next sign-in the picker flags an address Identity no longer lists as `not listed by Identity (retired?)` and does not preselect it, and links and launch codes open the picker. Until the annotator picks another service, a running Viking keeps using it. | Each annotator, once you tell them. |
 | The weights `<file>.pt` and `<stem>.model.json` | Still in `Data/viking-segmentation/models`. | Keep them while anyone may need to reproduce outlines made with that model. |
 | The cache folders `segmentation-<prefix>-inductor` and `-embeddings` | Still on disk. `segmentation-init` stops creating them, nothing uses them. | You, [step 6](#retire-model-steps). |
@@ -98,7 +98,7 @@ removed name until you next replace it.` A following `model v9 ...` was given a 
 ## Before you start
 
 1. **Who uses the model.** In the Identity management site, open **Resources > Segmentation Services**, then the
-   model's service: note its **Assigned resources** (the annotation contexts) and who has **User** on it
+   model's service: note its **Assigned annotated volumes** (the annotated volumes) and who has **User** on it
    ([Manage users and permissions](manage-users-and-permissions.md)). These are the people to tell.
 2. **Whether the certificate changes.** Read the renewer's start line on the host that runs `viking-certs`:
 

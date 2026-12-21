@@ -30,7 +30,7 @@ happens to the Docs session so the page can be fixed.
 ```
 
 This is [Add a volume to the services](add-a-volume-to-the-services.md) in reverse. Below, `<volume>` is the
-annotation context's name and `<database>` the annotation database's name (the `VolumeToEndpoint Name` in the
+annotated volume's name and `<database>` the annotation database's name (the `VolumeToEndpoint Name` in the
 VikingXML); they are often the same.
 
 ## Who does what
@@ -38,16 +38,16 @@ VikingXML); they are often the same.
 | Role | Does |
 |---|---|
 | **Volume owner** | Decides to retire; tells annotators; confirms the archive is good (step 2). |
-| **Operator** | Steps 1, 3 to 6. Needs administrator rights on the volume's organizational unit in Identity. |
+| **Operator** | Steps 1, 3 to 6. Needs administrator rights on the volume's organization in Identity. |
 | **Database owner** (runs SQL Server) | Steps 2 and 7. Only this person changes the SQL Server. |
 
 ## 1. List what refers to the volume (read-only)
 
 Note what you find; step 8 checks each item is gone.
 
-1. **Identity:** **Resources > Annotation Contexts >** `<volume>`. Note the annotation server (database), its
-   **Correction Service** and **Segmentation Services**, and who holds Access (**Manage Permissions**, read only, change nothing). Then
-   **Resources > Annotation Servers >** `<database>`: if it lists other annotation contexts, they share this
+1. **Identity:** **Resources > Annotated Volumes >** `<volume>`. Note the annotation server (database), its
+   **Correction Service** and **Segmentation Services**, and who holds Access (**Permissions**, read only, change nothing). Then
+   **Resources > Annotation Servers >** `<database>`: if it lists other annotated volumes, they share this
    database, and the database is **not** retired; stop after step 3 and step 5 for this context only.
 2. **Section corrections:** the status lists the volume's StosGroups
    ([Operate the section-correction service, step 2](operate-the-section-correction-service.md)). On the web host:
@@ -85,7 +85,7 @@ Note what you find; step 8 checks each item is gone.
 **Database owner.** A last full backup, written outside the backup folder: the `Viking backup: cleanup` job deletes
 every `.bak` there after 15 days ([Back up the annotation transaction log, step 2](back-up-the-annotation-transaction-log.md)).
 
-1. Stop edits first, so the archive is the final state: on the annotation server's **Manage Permissions**, remove
+1. Stop edits first, so the archive is the final state: on the annotation server's **Permissions**, remove
    **Annotate** and **Review** (keep **Read**), and wait for the annotators to close the volume.
 2. Back up and verify:
 
@@ -107,16 +107,16 @@ Go on only when the volume owner has confirmed the archive.
 
 ## 3. Take it out of the services in Identity
 
-In the Identity management site, as administrator of the volume's organizational unit:
+In the Identity management site, as administrator of the volume's organization:
 
 1. **Resources > Correction Services >** the service **> Edit**: remove the context (or the group or unit that
-   brought it in) from **Assigned resources**. Do the same under **Resources > Segmentation Services**. Removing a
+   brought it in) from **Assigned annotated volumes**. Do the same under **Resources > Segmentation Services**. Removing a
    group or unit unassigns every context in it; remove only the context if it shares one.
-2. **Resources > Annotation Contexts >** `<volume>` **> Delete Volume**. If the context is the default of its
+2. **Resources > Annotated Volumes >** `<volume>` **> Delete**. If the context is the default of its
    annotation database, the page asks for that database's new default: pick **No Default** when the database is
    being retired. Deleting removes every Access grant on the context and its open invitations, and cannot be
    undone. The image set is removed when no other context shows it.
-3. **Resources > Annotation Servers >** `<database>` **> Manage Permissions**: remove every grant (Read, Annotate,
+3. **Resources > Annotation Servers >** `<database>` **> Permissions**: remove every grant (Read, Annotate,
    Review). The management site has no delete for an annotation server, so its entry stays, with no context and
    no grants.
 
@@ -179,7 +179,7 @@ are confirmed and after a waiting period they choose.
 
 Repeat step 1. Expected:
 
-- Identity: no annotation context `<volume>`; the annotation server `<database>` has no grants.
+- Identity: no annotated volume `<volume>`; the annotation server `<database>` has no grants.
 - Correction status: no rows for the volume. Segmentation: the volume is not in its list.
 - IIS: `Get-WebApplication` lists nothing for `/<volume>`; `https://websvc.<domain>/<volume>/OData/` no longer answers with the OData service document.
 - SQL Server: the step 1.4 query returns no rows; `SELECT state_desc FROM sys.databases WHERE name = N'<database>';`
@@ -204,4 +204,4 @@ step 3.
 | The **Delete Volume** page asks to choose a default for an annotation database | The context is that database's default. | Pick another context of the database, or **No Default** when retiring the database. |
 | `Skipping <database>: no annotation SQL mapping and no OData endpoint.` in the correction log | The context is still assigned, but its IIS services are gone. | Step 3.1. |
 | The capture job `cdc.<database>_capture` fails every few seconds | The database is offline and its capture job was not dropped. | Bring it online, step 7.2, then offline again. |
-| Viking still lists the volume for someone | A context of another name points at the same VikingXML, or Viking's list is cached until sign-in. | Sign out and in; check **Annotation Contexts** for a second context. |
+| Viking still lists the volume for someone | A context of another name points at the same VikingXML, or Viking's list is cached until sign-in. | Sign out and in; check **Annotated Volumes** for a second context. |

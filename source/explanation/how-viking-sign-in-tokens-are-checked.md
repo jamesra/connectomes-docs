@@ -97,7 +97,7 @@ On the WCF annotation service, a missing, expired or revoked token is treated li
 
 The segmentation and section-correction services appear in the client table, not here as checkers of these
 tokens: they sign in as their own clients and call the Permissions API with the reference token they get, to learn
-which annotation contexts they serve.
+which annotated volumes they serve.
 
 After the token is accepted, the gRPC annotation service still requires the `Viking.Annotation` scope and this
 server's volume rights (`<volume>.Read` to read, `<volume>.Annotate` to write). A valid token without them gives

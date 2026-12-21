@@ -295,7 +295,7 @@ Copy the key ring as late as possible, so it holds every key the old copy made.
    | 1 | Viking and the IIS annotation service | Load and save one annotation (item 3 above) | Recycle its application pool ([Check Identity's token-signing keys and what IDX10503 means](check-identitys-token-signing-keys-and-what-idx10503-means.md)) |
    | 2 | `viking-annotation` | A read-only VikingAU call; no `authentication failed` in its log | `stack.ps1 viking-annotation restart -Target <its host>` |
    | 3 | `viking-corrections` | No `Identity volume list unavailable` in its log | `stack.ps1 viking-corrections restart -Target <its host>` |
-   | 4 | `viking-segmentation` | `is local to <n> annotation context(s)` within 10 minutes | `stack.ps1 viking-segmentation restart -Target <its host>` |
+   | 4 | `viking-segmentation` | `is local to <n> annotated volume(s)` within 10 minutes | `stack.ps1 viking-segmentation restart -Target <its host>` |
    | 5 | The galleries and the review site | One sign-in each | Restart that service ([Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md)) |
 
    The log commands for each are in [Plan a window for recreating the dev box's Identity](plan-a-window-for-recreating-the-dev-boxs-identity.md),

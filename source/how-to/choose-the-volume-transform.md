@@ -33,7 +33,7 @@ so they move with the tissue whatever you choose.
 | **None** | No registration. | Each section in its own mosaic space. Neighbouring sections are shifted and turned against each other, so a cell jumps when you step with **+** and **-**. |
 
 Other volumes may list other names, such as `Grid32`, one per StosGroup their operator published. Ask the operator
-which one the annotation context was set up for.
+which one the annotated volume was set up for.
 
 ## Switch the transform
 
@@ -55,7 +55,7 @@ usually the first transform listed; the volume can name another ([Which transfor
 | Deciding whether a fault is in a section's mosaic or in its registration | **None**: if the seam, gap or doubled membrane is still there, it is in the mosaic; if it goes away, it comes from registration. Then [report it](report-a-bad-section.md) and name the transform. |
 | Measuring a distance on one section | Any transform other than **None**: the measuring tool then shows the distance on the section's own mosaic as well as in the volume ([Bookmarks and measuring](bookmarks-and-measuring.md), "Mosaic or Volume length"). |
 
-Section corrections follow the transform: a correction set exists only for the transform the annotation context was
+Section corrections follow the transform: a correction set exists only for the transform the annotated volume was
 set up with, and with **None** nothing is corrected
 ([Section corrections for annotators](../explanation/section-corrections-for-annotators.md)).
 

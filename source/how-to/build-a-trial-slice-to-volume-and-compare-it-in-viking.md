@@ -129,7 +129,7 @@ Viking where the moves are largest.
 5. Under each transform, step through the sections with **=** and **-**. Under the better one, membranes continue
    from section to section and a process stays put; under the worse one it jumps sideways or doubles.
 
-Without an annotation context, Viking shows only the images, so nobody's annotations are at stake. When done:
+Without an annotated volume, Viking shows only the images, so nobody's annotations are at stake. When done:
 
 ```powershell
 docker stop nornir-compare-web

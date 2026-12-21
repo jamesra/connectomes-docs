@@ -126,8 +126,8 @@ You need the exported weights `<name>.pt` and their `<name>.model.json`
 4. Check it as in [Check the servers](#check-the-servers), with `-Service segmentation-v7`. The `Serving ...` line
    must name the model and encoding you expect.
 5. Make it selectable in Viking: in the Identity management site, **Resources > Segmentation Services > Create**,
-   Endpoint `https://v7.segmentation.<domain>/`. Then on the service **Edit**, add the annotation contexts under
-   **Assigned resources**, and in **Manage Permissions** grant **User** to the groups who should see it
+   Endpoint `https://v7.segmentation.<domain>/`. Then on the service **Edit**, add the annotated volumes under
+   **Assigned annotated volumes**, and in **Permissions** grant **User** to the groups who should see it
    ([Manage users and permissions](manage-users-and-permissions.md)).
 6. Open a volume in Viking, pick the new service in **Annotation > Select Segmentation Service…**, and segment a
    few cells you know.

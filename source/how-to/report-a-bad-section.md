@@ -99,6 +99,6 @@ annotations with the tissue; you don't move them yourself.
 | What you see | Cause | What to do |
 |---|---|---|
 | The pasted position uses a decimal comma | Your Viking is out of date: Ctrl+C always writes a decimal point | Send it as it is and say so, and update Viking |
-| **Corrections: None** | The annotation context has no correction service | Nothing; report what you see |
+| **Corrections: None** | The annotated volume has no correction service | Nothing; report what you see |
 | The problem goes away when you turn **Corrections** off | The correction service shifts that section | Report both views; the correction may be the cause |
 | **Volume → Transform** lists only **None** | The volume is a plain image stack with no registration | Report damaged sections and tile errors only |

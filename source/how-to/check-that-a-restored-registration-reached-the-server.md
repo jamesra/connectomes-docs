@@ -39,7 +39,7 @@ Nothing on this page changes a server, a container or a cache. The fixes it poin
 | Program | Reads | Keeps its own copy when |
 |---|---|---|
 | Viking and VikingAU | The `<StosGroup zip="...">` zip named in the {term}`VikingXML`, fetched again at every open, from `<Volume path>/<zip>` | The cached member in `%LOCALAPPDATA%\Viking\Cache\<volume>\StosZip\<StosGroup>\` has the same contents as the zip's member ([Viking's local files](../reference/vikings-local-files.md)). A Viking older than 1.2.157 also keeps it when it is the same age as, or newer than, the zip's member |
-| Section-correction service | The same zip, through the VikingXML address set as the {term}`annotation context`'s endpoint in Identity | Same rule as the Viking code it was built from, in its cache folder (`/cache/<volume>/StosZip/<StosGroup>/` in the container) |
+| Section-correction service | The same zip, through the VikingXML address set as the {term}`annotated volume`'s endpoint in Identity | Same rule as the Viking code it was built from, in its cache folder (`/cache/<volume>/StosZip/<StosGroup>/` in the container) |
 | Nornir (`CreateVikingXML`) | Writes the zip from the group's `.stos` files | Keeps the existing zip only when every member has the same size as the group's `.stos` file and either the modified time the zip recorded for it or, when that time differs (as after a restore), the same contents (CRC32) |
 
 So the zip is what counts. A restore that brings back the `.stos` files but not the zip (`<block>/<StosGroup>.zip`,

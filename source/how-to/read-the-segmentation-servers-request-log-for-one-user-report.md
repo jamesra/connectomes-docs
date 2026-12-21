@@ -7,7 +7,7 @@ sources:
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/tile_work.py (prefix 'volume=<v> z=<section> x=<column> y=<row>' on lines logged while working on one cell)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/prompt_log.py (fg0, fgbox, bg in grid pixels)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/cell_grid.py (tiles 1024 px, tile row = y // 1024, column = x // 1024; cells 1024 windows at a 512 stride; mosaic pixels = Viking world / downsample, Y up)"
-  - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/tile_source.py, identity_client.py (VikingXML read failures, the periodic 'is local to <n> annotation context(s)' line)"
+  - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/tile_source.py, identity_client.py (VikingXML read failures, the periodic 'is local to <n> annotated volume(s)' line)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/result_store.py (_path runs _migrate outside its lock)"
   - "gRPC_Protos:Segmentation/SAM2/segmentation.proto (CACHE_MODE_USE 0, REFRESH 1, BYPASS 2)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationDiag.cs, SegmentationCommand.cs, SegmentationViewportSession.cs, SegmentationViewportSession.Tiles.cs, SegmentationViewportSession.Location.cs (%TEMP%\\viking-seg-diag.log in local time; interactive requests use req=0; clicks sent as world / downsample)"
@@ -71,7 +71,7 @@ stack.ps1 viking-segmentation logs -Service segmentation-v7 -Target compute -Sin
 ```
 
 Every line has the form `<date> <time>,<ms> <LEVEL> <logger>: <message>`, in UTC. One line repeats about every ten
-minutes and is not a request: `Segmentation service <name> is local to <n> annotation context(s): ...`.
+minutes and is not a request: `Segmentation service <name> is local to <n> annotated volume(s): ...`.
 
 ## 3. Find the request
 

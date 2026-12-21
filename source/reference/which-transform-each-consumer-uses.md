@@ -24,7 +24,7 @@ sources:
 # Which transform each consumer uses
 
 Which {term}`StosGroup` each program reads to place a section in {term}`volume space`, so you know what follows when
-you rebuild a group, reorder the VikingXML or change an annotation context.
+you rebuild a group, reorder the VikingXML or change an annotated volume.
 
 `TEMAlign` publishes two whole-volume registrations, `SliceToVolume1` and `SliceToVolumeLinear1`
 ([SliceToVolume1 and SliceToVolumeLinear1](../explanation/slicetovolume1-and-slicetovolumelinear1.md)). Few
@@ -38,7 +38,7 @@ consumers name one: most take "the default", and the rule for the default differ
 | Viking, the gRPC Viking client, Jotunn and the correction builder | The default transform. On a volume built by Nornir: `SliceToVolume1`. | `DefaultStosGroup` on `<Volume>` in the VikingXML if that group loads; otherwise the first group in the file that loads. A group's place in the file is its first `<StosGroup>` or bare `<stos>` element (a bare `<stos>` belongs to its `GroupName`, else `<type> <pixelSpacing>`), so RPC3, which lists bare `<stos>` elements, defaults to `SliceToVolumeLinear1`, its first group. In Viking an annotator can switch under **Volume → Transform**; the choice lasts until Viking closes ([Choose the volume transform](../how-to/choose-the-volume-transform.md)). |
 | Viking's correction shift | The {term}`correction set` of the transform ticked under **Volume → Transform**. | No set for that group, or **None**: no shift ([Section corrections for annotators](../explanation/section-corrections-for-annotators.md)). |
 
-The **Registration** field of an {term}`annotation context` in Identity does not choose Viking's transform. Viking
+The **Registration** field of an {term}`annotated volume` in Identity does not choose Viking's transform. Viking
 uses it only to match the context to the volume; the correction service reads it (below).
 
 ## Stored positions and corrections

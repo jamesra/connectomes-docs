@@ -11,7 +11,7 @@ sources:
   - "Viking:Servers/proxy/templates/stream.conf.template (6e3f42e38: ssl_preread SNI map, models.d/*.map, default VIKING_UPSTREAM_DEFAULT, resolver valid=30s)"
   - "Viking:Servers/proxy/docker-compose.yml (VIKING_UPSTREAM_DEFAULT and VIKING_UPSTREAM_WEBSVC default to the IIS host; VIKING_UPSTREAM_SEGMENTATION to the compute host's 40443)"
   - "Sam2Trainer:SegmentationServer/rebuild-and-start.ps1 (5d44ec8: map line per row network: segmentation-<prefix>:443, <upstream host>:<port>, <ip>:443; a removed row's port never reused)"
-  - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/identity_client.py (assigned annotation contexts from Identity)"
+  - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/identity_client.py (assigned annotated volumes from Identity)"
   - "Rehearsal 2026-12-07 on the dev box, throwaway only: a self-signed CA; two stand-in TLS gRPC servers answering GetServerStatus (one with a *.segmentation.example.org certificate, one with a websvc.example.org/*.example.org certificate as the default upstream); an nginx:stable-alpine container on a throwaway network with a stream block shaped like the proxy's template and a map with a working line, a line to a closed port and a backend container name that does not exist; a .NET client on Grpc.Core 2.38.0 (the library the released Viking uses) calling GetServerStatus for each name, plus a name with no DNS record; curl through the proxy. The containers, network and stand-ins were removed afterwards. No live host was touched."
 ---
 
@@ -60,7 +60,7 @@ flowchart TB
    `<compute host>:<port>` for a published row, or the row's own address for a `macvlan` row. It looks names up
    when a connection arrives and keeps the answer for 30 seconds.
 6. **The model server finishes TLS** with its own certificate, which must cover the name, and answers the gRPC call.
-   For a location-based request it also asks Identity which annotation contexts it serves and reads the volume's
+   For a location-based request it also asks Identity which annotated volumes it serves and reads the volume's
    VikingXML, OData and tiles itself.
 
 The bare `segmentation.<domain>` follows the same path, with a fixed map entry to the default model on the compute

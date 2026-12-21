@@ -29,7 +29,7 @@ resource with a diagram; this page gives the everyday tasks.
 | **Review** | Annotation server | Review and correct annotations; implies Read. |
 | **User** | Segmentation service | Pick the service at Viking sign-in. |
 | **Access Manager** | Group, segmentation or correction service | Manage who is in the group, or who may use the service. |
-| **Administrator** | Organizational unit | Create, edit and delete everything under the unit and manage its permissions. Gives no annotation rights by itself. |
+| **Administrator** | Organization | Create, edit and delete everything under the unit and manage its permissions. Gives no annotation rights by itself. |
 | **Administrator** role | Whole site (**Users & Access > Assign Roles**) | Everything, on every page. |
 
 Read, Annotate and Review exist only on annotation servers. A user's rights in a volume are the grants on the
@@ -59,7 +59,7 @@ The group **Units created by volume registration** is in a **Software** section 
 
 ## Grant a group rights on a volume
 
-1. **Resources > Annotation Contexts >** the volume **> Manage Permissions**.
+1. **Resources > Annotated Volumes >** the volume **> Permissions**.
 2. Under **Access to this volume**, switch on **Access** for the group.
 3. Under **Annotation database**, switch on **Read**, **Annotate** or **Review** for the group.
 4. Click **Update Permissions**. Both tables are saved together.
@@ -68,14 +68,14 @@ To change many databases at once: **Resources > Annotation Servers**, tick the s
 
 ## Let someone use a segmentation service
 
-**Resources > Segmentation Services >** the service **> Manage Permissions**, switch on **User** for the person or
+**Resources > Segmentation Services >** the service **> Permissions**, switch on **User** for the person or
 group, **Update Permissions**. The volume must also be assigned to the service
 ([Add a volume to the services](add-a-volume-to-the-services.md), step 6).
 
 ## Let a lab manage its own people
 
 Grant the lab's lead **Access Manager** on the lab's group (the group's **Permissions** button): they can add and
-remove members without being a site administrator. **Administrator** on the lab's organizational unit also lets them
+remove members without being a site administrator. **Administrator** on the lab's organization also lets them
 create volumes and manage every permission under it.
 
 ## Make someone a Domain Expert
@@ -99,7 +99,7 @@ place it is used: it gives no rights in any volume.
 | Symptom | Cause | Fix |
 |---|---|---|
 | **My Access** says `You don't currently have access to any volumes` | No Access grant, directly or through a group. | Grant Access on the context to one of their groups. |
-| The volume is listed, but Viking shows no annotations or cannot save | Access without Read or Annotate on the annotation server. | Grant Read or Annotate under **Annotation database** on the context's **Manage Permissions**. |
+| The volume is listed, but Viking shows no annotations or cannot save | Access without Read or Annotate on the annotation server. | Grant Read or Annotate under **Annotation database** on the context's **Permissions**. |
 | `This volume has no annotation database, so it has no annotations. Access is its only permission.` | The context is not linked to an annotation server (image-only, or its VikingXML has no `VolumeToEndpoint`). | [Add a volume to the services](add-a-volume-to-the-services.md), steps 1 and 4. |
-| `You cannot edit the permissions of this volume's annotation database.` | You administer the context's organizational unit, but not the annotation server's. | Ask a site administrator or the server's owner. |
+| `You cannot edit the permissions of this volume's annotation database.` | You administer the context's organization, but not the annotation server's. | Ask a site administrator or the server's owner. |
 | No confirmation email arrives | SMTP is not set in `Run/viking-identity/secrets/secrets.json` (`Email` section). | Set it ([Identity](../reference/viking/server/deployment/identity.rst)); meanwhile an administrator can edit the user and tick email confirmed. |

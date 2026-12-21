@@ -64,7 +64,7 @@ detail up in [Errors the service returns](#errors-the-service-returns).
 
 ## Identity
 
-The service asks Identity which annotation contexts are assigned to it, at every rebuild and for `ListVolumes`.
+The service asks Identity which annotated volumes are assigned to it, at every rebuild and for `ListVolumes`.
 
 | Message | Meaning | Fix |
 |---|---|---|

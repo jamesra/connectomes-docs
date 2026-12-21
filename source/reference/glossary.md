@@ -448,9 +448,9 @@ annotation
   reconstruction. Not the same as a CATMAID annotation (a text label on a neuron) or a webKnossos annotation (a whole
   tracing document).
 
-annotation context
+annotated volume
   What a user opens in Viking: one volume bound to its {term}`annotation server`, plus its registration
-  ({term}`StosGroup`) and services. Identity holds the list of contexts and who may open each one. See
+  ({term}`StosGroup`) and services. Identity holds the list of annotated volumes and who may open each one. See
   [Add a volume to the services](../how-to/add-a-volume-to-the-services.md).
 
   Also called: volume (in Viking's volume list); dataset (webKnossos); project (CATMAID).
@@ -458,7 +458,7 @@ annotation context
 annotation server
   The service that stores one annotation database ({term}`structure`s, {term}`location`s and links) and answers
   Viking's reads and saves. Read, Annotate and Review rights are granted on it and apply to every
-  {term}`annotation context` that uses its database. See
+  {term}`annotated volume` that uses its database. See
   [Manage users and permissions](../how-to/manage-users-and-permissions.md).
 
 arrow circle
@@ -595,9 +595,9 @@ Off Edge
   An end mark on a location: the process leaves the volume there. Stored as `OffEdge`. A mark exists only where an
   annotator set it; see [Estimate how much of a cell lies outside the volume](../how-to/estimate-how-much-of-a-cell-lies-outside-the-volume-before-measuring-it.md).
 
-organizational unit
-  A lab or group in Identity that owns {term}`annotation context`s. An Administrator of the unit manages its
-  contexts and their permissions; the role gives no annotation rights by itself. See
+organization
+  A lab or group in Identity that owns {term}`annotated volume`s. An Administrator of the organization manages its
+  annotated volumes and their permissions; the role gives no annotation rights by itself. See
   [Manage users and permissions](../how-to/manage-users-and-permissions.md).
 
   Also called: organization, lab.

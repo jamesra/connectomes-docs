@@ -7,7 +7,7 @@ sources:
   - "Viking-Net4.8:Clients/WCFTokenInjector/BearerTokenUtils.cs (FindMatch: context Name first, Registration only when no Name matches)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/VolumePositionUpdateLauncher.cs (refresh through DefaultVolumeTransform)"
   - "Viking:Servers/Identity.Models/AnnotationContext.cs (RegistrationName, shown as Registration)"
-  - "Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/AnnotationContexts/Details.cshtml (Registration: 'VikingXML default' when empty; Edit only for administrators of the parent organizational unit)"
+  - "Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/AnnotationContexts/Details.cshtml (Registration: 'VikingXML default' when empty; Edit only for administrators of the parent organization)"
   - "Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Views/AnnotationContexts/Edit.cshtml (Registration field, Save Changes)"
   - "Viking:Servers/IdentityServer/Viking.Identity.Server.WebManagement/Controllers/AnnotationContextsController.cs (Edit: blank Registration stored as null, else trimmed)"
   - "Viking:Servers/GrpcSectionCorrectionService/CorrectionRebuildRunner.cs (GroupByCorrectionKey: one set per database and Registration; blank falls back to Rebuild:StosGroups)"
@@ -51,7 +51,7 @@ not been run end to end as written here.
   On RC1 it prints `DefaultStosGroup: None`, then `SliceToVolume1 344` and `SliceToVolumeLinear1 344`. The first
   group listed is the current default.
 - You can edit the published VikingXML (the file the context's VikingXML URL serves), you administer the
-  organizational unit that owns the volume's annotation contexts in Identity, you can run the correction menu on the
+  organization that owns the volume's annotated volumes in Identity, you can run the correction menu on the
   web host, you have Review rights on the volume, and you can edit files and recycle pools on the IIS host.
 - Pick a time when nobody is tracing, and [tell the annotators](tell-users-about-a-change.md): every location saved between steps 3 and 6 is written
   in the new frame while older ones stay in the old one.
@@ -63,14 +63,14 @@ not been run end to end as written here.
 
 Below, `NEW` is the group you switch to and `OLD` the current default.
 
-## 1. Read the Registration of each annotation context
+## 1. Read the Registration of each annotated volume
 
-The **Registration** of an {term}`annotation context` names the StosGroup the section-correction service builds a
+The **Registration** of an {term}`annotated volume` names the StosGroup the section-correction service builds a
 set for. It does not choose Viking's transform.
 
 1. In the Identity management site, open **Resources > Annotation Servers >** the volume's annotation database. It
-   lists every annotation context that stores its annotations there. Every one of them needs the same Registration.
-2. Open each context (**Resources > Annotation Contexts >** the context). Its details show **Registration**:
+   lists every annotated volume that stores its annotations there. Every one of them needs the same Registration.
+2. Open each context (**Resources > Annotated Volumes >** the context). Its details show **Registration**:
    - a group name: the service builds that group's set;
    - `VikingXML default`: the field is empty. The service then uses its `Rebuild__StosGroups` setting, and if that is
      empty too, the volume's default as the service's own build of Viking reads it. The running service (1.8.0) was
@@ -122,7 +122,7 @@ group first. After such a run, repeat item 4 to check.
 
 For each context found in step 1:
 
-1. On the context's page, click **Edit** (shown only to administrators of its parent organizational unit).
+1. On the context's page, click **Edit** (shown only to administrators of its parent organization).
 2. In **Registration**, enter the new group exactly as in the VikingXML, for example `SliceToVolumeLinear1`.
 3. Click **Save Changes**. The details page now shows that name under **Registration**.
 

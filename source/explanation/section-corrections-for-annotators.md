@@ -38,7 +38,7 @@ is no offset, and nothing moves.
 
 ## What Viking does with the map
 
-When the open {term}`annotation context` has a correction service, Viking downloads the map for the section on screen
+When the open {term}`annotated volume` has a correction service, Viking downloads the map for the section on screen
 (and the sections next to it, so stepping is instant) and shifts the view:
 
 - **One shift for the whole view.** Viking samples the map at the centre and four corners of the window and moves the
@@ -65,7 +65,7 @@ Click the item to switch corrections on or off; the choice is saved with your an
 |---|---|
 | **Corrections: On** (green) | The view is shifted by the correction map. With **Show the correction offset (nm) in the status bar** on, the shift follows, e.g. **Corrections: On - 2.4x, 16.8y nm**. `0.0x, 0.0y` means no offset here: zoomed out past the fade, no traced cells nearby, or no set for this transform. |
 | **Corrections: Off** (red) | The service is there, but you turned corrections off. You see the registration alone. |
-| **Corrections: None** (grey) | The annotation context has no correction service. Clicking does nothing. |
+| **Corrections: None** (grey) | The annotated volume has no correction service. Clicking does nothing. |
 | **Corrections: Error** (red) | The service could not be reached or failed. The view is not shifted by anything new. Click for the full message, service URL and database (with a **Copy** button); Viking retries every 30 seconds while corrections are on and the item returns to **On** once a request succeeds. |
 
 ## When to turn corrections off

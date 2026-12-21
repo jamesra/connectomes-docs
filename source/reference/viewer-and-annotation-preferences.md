@@ -153,7 +153,7 @@ Auto-segmentation:
 
 ### Section Corrections
 
-Used only when the open annotation context has a correction service ({term}`correction set`). The service shifts each
+Used only when the open annotated volume has a correction service ({term}`correction set`). The service shifts each
 section's image to line up with its neighbours. The shift is not accurate when zoomed out, so it fades in as you zoom
 in. Annotations move with the image and are always saved at their true position. The **Corrections:** item in the
 status bar shows the state; click it to turn corrections on or off.

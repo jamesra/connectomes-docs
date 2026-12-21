@@ -162,7 +162,7 @@ What the check covers and what it doesn't:
 - It protects against a prompt built for the wrong encoding while weights are swapped. It does **not** catch a name
   routed to the wrong row: Viking learns the id from the same server it then asks.
 - It runs on tile requests only. When the server reads the volume itself (its Segmentation Service in Identity has the
-  annotation context assigned), Viking sends location requests, which carry no model id.
+  annotated volume assigned), Viking sends location requests, which carry no model id.
 - A server without a manifest (`model_id` `unknown`) accepts every request.
 
 Whether a request must name the model is set only by the manifest field `client_contract.requires_model_id`; no environment variable overrides it.

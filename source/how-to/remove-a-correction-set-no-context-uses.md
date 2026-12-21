@@ -17,7 +17,7 @@ sources:
 
 # Remove a correction set no context uses
 
-Delete a volume's {term}`correction set` for a {term}`StosGroup` that no {term}`annotation context` asks for any
+Delete a volume's {term}`correction set` for a {term}`StosGroup` that no {term}`annotated volume` asks for any
 more, so programs that pick "the volume's set" cannot pick the stale one.
 
 The section-correction service builds one set per volume and StosGroup and never deletes one. A set stays after
@@ -33,7 +33,7 @@ Steps marked **(changes servers; untested)** follow the code (Viking `dev`) but 
 
 - Shell access to the web host's Docker, or `stack.ps1` with the `web` target
   ([Stack commands](../reference/stack-commands.md)).
-- Read access to the volume's annotation contexts in the Identity management site.
+- Read access to the volume's annotated volumes in the Identity management site.
 - In the commands below, `RC1` is the volume's annotation database name (the folder the service writes), and
   `grid16` the set to remove.
 

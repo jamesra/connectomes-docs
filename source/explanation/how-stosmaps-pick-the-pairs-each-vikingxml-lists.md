@@ -91,7 +91,7 @@ Viking builds a registration tree from the pairs of a group, as Nornir does, and
 Either way the result places each section in volume space. They differ in where the composition happens and in what
 it was built from: `SliceToVolume1` is composed once by Nornir from `Grid16`, while Viking composes `Grid32`
 itself, from the coarser refine. A cell traced in one frame is not in register in the other. Use `Grid32` to check
-pairs; trace in the group the {term}`annotation context` uses
+pairs; trace in the group the {term}`annotated volume` uses
 ([Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md)).
 
 Viking keeps one transform per mapped section in each group. A map that names two controls for one section publishes

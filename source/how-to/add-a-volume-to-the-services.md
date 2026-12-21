@@ -25,16 +25,16 @@ Make a newly built {term}`volume` open in Viking with annotations, OData, export
 segmentation.
 
 A volume reaches annotators through five places: its {term}`VikingXML` file, an annotation database, the IIS
-applications that serve that database, an annotation context in Identity, and the services assigned to that context.
+applications that serve that database, an annotated volume in Identity, and the services assigned to that context.
 Do them in this order; each step needs the one before.
 
 ## Before you start
 
 - The volume is built and its tiles and `.VikingXML` are on the web server that serves volume images
   ([Build a volume](build-a-volume.md); Nornir's `CreateVikingXML` pipeline writes the file).
-- You are a site administrator, or administrator of the organizational unit that will own the volume, in the Identity
+- You are a site administrator, or administrator of the organization that will own the volume, in the Identity
   management site (`https://<identity host>/manage/`).
-- Pick the volume's name now. It is the `Name` of the VikingXML `Volume` element, and the annotation context in
+- Pick the volume's name now. It is the `Name` of the VikingXML `Volume` element, and the annotated volume in
   Identity must use the same name: Viking signs in to a volume by that name.
 
 ## 1. Point the VikingXML at the annotation database
@@ -92,18 +92,18 @@ volume's `web.config`. What the script does to each volume:
 
 Check: `https://websvc.<domain>/<volume>/OData/` answers with the OData service document.
 
-## 4. Create the annotation context in Identity
+## 4. Create the annotated volume in Identity
 
-The annotation context is what a user opens in Viking: one volume bound to its annotation server, plus its
+The annotated volume is what a user opens in Viking: one volume bound to its annotation server, plus its
 registration ({term}`StosGroup`) and services. Use one of these:
 
 - **A new lab or collaborator:** **Administration > Collaborator Volume Wizard**. Paste the VikingXML URL and click
   **Preview** (it fills in the names from the file), set the organization, enter the collaborator's email, and click
-  **Create Org, Volume & Invite**. It creates the organizational unit and the context, makes the collaborator
+  **Create Org, Volume & Invite**. It creates the organization and the context, makes the collaborator
   administrator of the unit, and grants them Access on the context (an existing account at once; a new one by an
   emailed invite, or a link shown on the page when email fails).
-- **An existing organization:** **Resources > Annotation Contexts > Create Volume**. Name it as the VikingXML `Volume`, pick
-  the owning organizational unit, and enter the VikingXML URL. **Annotation Server** is optional: leave it on
+- **An existing organization:** **Resources > Annotated Volumes > Create Annotated Volume**. Name it as the VikingXML `Volume`, pick
+  the owning organization, and enter the VikingXML URL. **Annotation Server** is optional: leave it on
   **Use VikingXML**, or pick an existing server to bind the context to it.
 
 Identity reads the VikingXML at once (the Volume Catalog Sync). Unless you picked a server, it links the context to
@@ -114,7 +114,7 @@ every context still without an annotation server and why.
 
 ## 5. Grant access
 
-On the context's page click **Manage Permissions**. One page sets both:
+On the context's page click **Permissions**. One page sets both:
 
 - **Access** on the context: who sees the volume in Viking and may open it.
 - **Read**, **Annotate**, **Review** on its annotation database (the annotation server): what they can do inside.
@@ -129,14 +129,14 @@ a member.
 ## 6. Assign the correction and segmentation services
 
 - **Section corrections:** **Resources > Correction Services >** the service **> Edit**, add the context (or its
-  group or organizational unit) under **Assigned resources**. A context has one correction service. For direct SQL
+  group or organization) under **Assigned annotated volumes**. A context has one correction service. For direct SQL
   instead of OData, add `AnnotationConnections__<database>` to `Run/viking-corrections/viking-corrections.run.env`
   and `stack.ps1 viking-corrections restart`. The first maps are built at the next check
   ([Section correction](../reference/viking/server/deployment/corrections.rst)); to build them now, run
   `correction-menu` in the container and pick **Refresh volume**.
 - **Segmentation:** **Resources > Segmentation Services >** the service **> Edit**, add the context under
-  **Assigned resources**. The service reads the volume's tiles itself. Users also need the **User** permission on the
-  service (its **Manage Permissions**).
+  **Assigned annotated volumes**. The service reads the volume's tiles itself. Users also need the **User** permission on the
+  service (its **Permissions**).
 
 ## 7. Check it in Viking
 

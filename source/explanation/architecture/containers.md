@@ -128,7 +128,7 @@ galleries call segmentation, segmentation and corrections read annotations and v
 read and write SQL Server.
 
 Every client signs in at Identity and sends its token with each call. The {term}`gRPC` annotation and corrections
-servers check tokens; corrections and segmentation also ask Identity which volumes (annotation contexts) they
+servers check tokens; corrections and segmentation also ask Identity which volumes (annotated volumes) they
 serve. Identity keeps its own databases in SQL Server. Those arrows, and the gRPC client's calls to segmentation and corrections (table below), are left out above for
 clarity.
 Clients read section corrections only from the corrections server; gRPC annotation does not serve them. DataExport, on the IIS host, reads annotations through OData, not SQL Server, and asks the corrections server for correction fields. Calls to the services pass through
