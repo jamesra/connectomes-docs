@@ -1,2 +1,5 @@
 # Old page -> new page, without .html. One line per merged or renamed page; the build writes a redirect page at the
 # old address and warns when the new page does not exist or the old one still does.
+viking/server/deployment/tls -> reference/viking/server/deployment/tls
+viking/server/server/architecture -> reference/viking/server/server/architecture
+how-to/reference/what-lives-where -> reference/what-lives-where
