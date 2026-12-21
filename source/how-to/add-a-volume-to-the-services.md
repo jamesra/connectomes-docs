@@ -120,7 +120,7 @@ On the context's page click **Permissions**. One page sets both:
 - **Read**, **Annotate**, **Review** on its annotation database (the annotation server): what they can do inside.
   These apply to every context that stores its annotations in that database.
 
-Toggle the users or groups and click **Update Permissions**. Grant to groups, not to people one by one
+Toggle the users or groups and click **Save**. Grant to groups, not to people one by one
 ([Manage users and permissions](manage-users-and-permissions.md)).
 
 For a public, read-only volume, grant Access and Read to the `Anonymous` group: every caller, signed in or not, is

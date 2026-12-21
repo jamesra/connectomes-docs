@@ -111,9 +111,9 @@ In the Identity management site:
    **Create Volume**), with the same name and VikingXML URL. The annotation server `<database>` still exists from
    before retirement, with no grants; the catalog sync links the context to it.
 2. **Resources > Annotated Volumes >** `<volume>` **> Permissions**:
-   - under **Access to this volume**, switch on **Access** for **Anonymous**;
-   - under **Annotation database**, switch on **Read** for **Anonymous**, and nothing else;
-   - click **Update Permissions**.
+   - under **Access to this annotated volume**, switch on **Access** for **Anonymous**;
+   - under **Annotation server: <name>**, switch on **Read** for **Anonymous**, and nothing else;
+   - click **Save**.
 
    **Anonymous** is every caller, signed in or not; a grant to it makes the volume public
    ([Manage users and permissions](manage-users-and-permissions.md)).
