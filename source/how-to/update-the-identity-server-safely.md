@@ -210,7 +210,7 @@ starts. Users cannot sign in until it is up.
    Expect `200`, and in the log `SQL Server is ready at <host>:<port>`, then `[MGMT]` requests and no exceptions.
    There must be no `Deleting IdentityServer signing key`: that means the data-protection keys did not match the
    grants database, and every user must sign in again.
-2. Sign in at `https://identity.codepharm.net:4001/` and open **My Access**; then open a volume in Viking
+2. Sign in at `https://identity.codepharm.net:4001/` and open **Users & Access > My Access**; then open a volume in Viking
    ([Check the services each day, step 4](check-the-services-each-day.md)).
 3. In SQL, run the step 1 query again. The new migrations from step 1 are now listed.
 

@@ -119,7 +119,7 @@ before the window.
 6. Check:
    - Step 1 lists one or two new keys with today's date, `Wrapped` `True`.
    - Step 2 shows `Creating key` and, if older signing keys existed, `Deleting IdentityServer signing key`.
-   - Sign in at `https://identity.codepharm.net:4001/` and open **My Access**; open a volume in Viking
+   - Sign in at `https://identity.codepharm.net:4001/` and open **Users & Access > My Access**; open a volume in Viking
      ([Check the services each day, step 4](check-the-services-each-day.md)).
 
 On a `viking-identity` stack host the same steps apply with the stack's folder, `stack.ps1 viking-identity down`

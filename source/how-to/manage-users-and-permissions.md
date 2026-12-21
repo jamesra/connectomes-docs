@@ -59,16 +59,16 @@ The group **Units created by volume registration** is in a **Software** section 
 
 ## Grant a group rights on a volume
 
-1. **Resources > Annotated Volumes >** the volume **> Permissions**.
+1. **Annotated Volumes >** the volume **> Permissions**.
 2. Under **Access to this annotated volume**, switch on **Access** for the group.
 3. Under **Annotation server: <name>**, switch on **Read**, **Annotate** or **Review** for the group.
 4. Click **Save**. Both sections are saved together and you return to the annotated volume's page.
 
-To change many databases at once: **Resources > Annotation Servers**, tick the servers, **Bulk Edit Permissions**.
+To change many databases at once: **Volumes & Annotation servers**, tick the servers, **Bulk Edit Permissions**.
 
 ## Let someone use a segmentation service
 
-**Resources > Segmentation Services >** the service **> Permissions**, switch on **User** for the person or
+**Services > Segmentation Services >** the service **> Permissions**, switch on **User** for the person or
 group, **Save**. The volume must also be assigned to the service
 ([Add a volume to the services](add-a-volume-to-the-services.md), step 6).
 

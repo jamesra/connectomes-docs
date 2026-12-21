@@ -68,9 +68,9 @@ Below, `NEW` is the group you switch to and `OLD` the current default.
 The **Registration** of an {term}`annotated volume` names the StosGroup the section-correction service builds a
 set for. It does not choose Viking's transform.
 
-1. In the Identity management site, open **Resources > Annotation Servers >** the volume's annotation database. It
+1. In the Identity management site, open **Volumes & Annotation servers >** the volume's annotation database. It
    lists every annotated volume that stores its annotations there. Every one of them needs the same Registration.
-2. Open each context (**Resources > Annotated Volumes >** the context). Its details show **Registration**:
+2. Open each context (**Annotated Volumes >** the context). Its details show **Registration**:
    - a group name: the service builds that group's set;
    - `VikingXML default`: the field is empty. The service then uses its `Rebuild__StosGroups` setting, and if that is
      empty too, the volume's default as the service's own build of Viking reads it. The running service (1.8.0) was

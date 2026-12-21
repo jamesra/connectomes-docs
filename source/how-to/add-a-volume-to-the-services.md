@@ -102,14 +102,14 @@ registration ({term}`StosGroup`) and services. Use one of these:
   **Create Org, Volume & Invite**. It creates the organization and the context, makes the collaborator
   administrator of the unit, and grants them Access on the context (an existing account at once; a new one by an
   emailed invite, or a link shown on the page when email fails).
-- **An existing organization:** **Resources > Annotated Volumes > Create Annotated Volume**. Name it as the VikingXML `Volume`, pick
+- **An existing organization:** **Annotated Volumes > Create Annotated Volume**. Name it as the VikingXML `Volume`, pick
   the owning organization, and enter the VikingXML URL. **Annotation Server** is optional: leave it on
   **Use VikingXML**, or pick an existing server to bind the context to it.
 
 Identity reads the VikingXML at once (the Volume Catalog Sync). Unless you picked a server, it links the context to
 the annotation server named by `VolumeToEndpoint`, and creates that server if no context used it before. A server
 you pick stays bound; later syncs don't replace it. The page shows the result. To change the server later, click
-**Change** next to **Annotation Servers** on the context's page. **Administration > Volume Catalog Sync** lists
+**Change** next to **Annotation Servers** on the context's page. **Volumes & Annotation servers > Volume Catalog Sync** lists
 every context still without an annotation server and why.
 
 ## 5. Grant access
@@ -128,19 +128,19 @@ a member.
 
 ## 6. Assign the correction and segmentation services
 
-- **Section corrections:** **Resources > Correction Services >** the service **> Edit**, add the context (or its
+- **Section corrections:** **Services > Correction Services >** the service **> Edit**, add the context (or its
   group or organization) under **Assigned annotated volumes**. A context has one correction service. For direct SQL
   instead of OData, add `AnnotationConnections__<database>` to `Run/viking-corrections/viking-corrections.run.env`
   and `stack.ps1 viking-corrections restart`. The first maps are built at the next check
   ([Section correction](../reference/viking/server/deployment/corrections.rst)); to build them now, run
   `correction-menu` in the container and pick **Refresh volume**.
-- **Segmentation:** **Resources > Segmentation Services >** the service **> Edit**, add the context under
+- **Segmentation:** **Services > Segmentation Services >** the service **> Edit**, add the context under
   **Assigned annotated volumes**. The service reads the volume's tiles itself. Users also need the **User** permission on the
   service (its **Permissions**).
 
 ## 7. Check it in Viking
 
-1. Sign in to the management site as a user who should see the volume and open **My Access**: the volume is listed
+1. Sign in to the management site as a user who should see the volume and open **Users & Access > My Access**: the volume is listed
    with its annotation database and permissions.
 2. Open the volume in Viking ([Connect to a volume](connect-to-a-volume.md)). Annotations load, and a structure can
    be created when the user holds Annotate.

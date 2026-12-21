@@ -84,7 +84,7 @@ through a few sections: images load, and annotations sit on their tissue.
 
 ## 4. Switch Identity to the new address
 
-1. In the Identity management site, open **Resources > Annotated Volumes**, the volume's context, and click
+1. In the Identity management site, open **Annotated Volumes**, the volume's context, and click
    **Image Set and Mirrors**.
 2. Under **Add a mirror**, paste the new VikingXML URL and click **Add**. The message says `Added mirror. Check: OK`.
 3. Make the new mirror the preferred one: give it a lower **Priority** than the old one (lower is preferred) and

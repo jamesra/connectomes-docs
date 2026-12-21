@@ -60,7 +60,7 @@ The set is unused only when every row below says so.
 
 | Who | Where to look | Unused when |
 |---|---|---|
-| Correction service | Identity management site: **Resources > Annotation Servers >** the database lists its contexts; each context's **Registration** ([Switch the default transform](switch-a-volumes-default-transform.md), step 1) | No context names the group. A context showing `VikingXML default` uses the service's `Rebuild__StosGroups` setting, or if that is empty the volume's default group: neither may be the group. |
+| Correction service | Identity management site: **Volumes & Annotation servers >** the database lists its contexts; each context's **Registration** ([Switch the default transform](switch-a-volumes-default-transform.md), step 1) | No context names the group. A context showing `VikingXML default` uses the service's `Rebuild__StosGroups` setting, or if that is empty the volume's default group: neither may be the group. |
 | Viking annotators | The volume's VikingXML: the `<StosGroup Name=...>` entries | The group is not in the file, so nobody can pick it under **Volume → Transform**. If it is listed, an annotator who picks it loses the correction shift once the set is gone. |
 | Morphology export | `<site root>\<volume>\Export\appsettings.json`, `Corrections` block, on the IIS host | `StosGroup` names another group. (Empty: the export applies no correction at all; set it to the volume's default group.) |
 | Sam2Trainer | The trainer's `data.corrections_root` reads the same folder | Nothing to check: with one set left, it starts using that set. |

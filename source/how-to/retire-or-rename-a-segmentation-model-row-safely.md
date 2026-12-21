@@ -97,7 +97,7 @@ removed name until you next replace it.` A following `model v9 ...` was given a 
 
 ## Before you start
 
-1. **Who uses the model.** In the Identity management site, open **Resources > Segmentation Services**, then the
+1. **Who uses the model.** In the Identity management site, open **Services > Segmentation Services**, then the
    model's service: note its **Assigned annotated volumes** (the annotated volumes) and who has **User** on it
    ([Manage users and permissions](manage-users-and-permissions.md)). These are the people to tell.
 2. **Whether the certificate changes.** Read the renewer's start line on the host that runs `viking-certs`:
@@ -168,7 +168,7 @@ removed name until you next replace it.` A following `model v9 ...` was given a 
    No other name stops, and open connections stay
    ([Reload or restart](route-a-name-through-the-web-hosts-proxy.md#proxy-reload-or-restart)). Copy `cert-names.names` to the web host only in the window
    from [Before you start](#retire-model-before), step 2; a name left on the certificate does no harm.
-5. In the Identity management site, delete the model's Segmentation Service (**Resources > Segmentation Services**,
+5. In the Identity management site, delete the model's Segmentation Service (**Services > Segmentation Services**,
    the service, **Delete**). Viking stops offering it at the next sign-in.
 6. Delete the row's two cache folders. The container is gone, so nothing holds them:
 

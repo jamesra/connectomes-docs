@@ -45,9 +45,9 @@ VikingXML); they are often the same.
 
 Note what you find; step 8 checks each item is gone.
 
-1. **Identity:** **Resources > Annotated Volumes >** `<volume>`. Note the annotation server (database), its
+1. **Identity:** **Annotated Volumes >** `<volume>`. Note the annotation server (database), its
    **Correction Service** and **Segmentation Services**, and who holds Access (**Permissions**, read only, change nothing). Then
-   **Resources > Annotation Servers >** `<database>`: if it lists other annotated volumes, they share this
+   **Volumes & Annotation servers >** `<database>`: if it lists other annotated volumes, they share this
    database, and the database is **not** retired; stop after step 3 and step 5 for this context only.
 2. **Section corrections:** the status lists the volume's StosGroups
    ([Operate the section-correction service, step 2](operate-the-section-correction-service.md)). On the web host:
@@ -109,14 +109,14 @@ Go on only when the volume owner has confirmed the archive.
 
 In the Identity management site, as administrator of the volume's organization:
 
-1. **Resources > Correction Services >** the service **> Edit**: remove the context (or the group or unit that
-   brought it in) from **Assigned annotated volumes**. Do the same under **Resources > Segmentation Services**. Removing a
+1. **Services > Correction Services >** the service **> Edit**: remove the context (or the group or unit that
+   brought it in) from **Assigned annotated volumes**. Do the same under **Services > Segmentation Services**. Removing a
    group or unit unassigns every context in it; remove only the context if it shares one.
-2. **Resources > Annotated Volumes >** `<volume>` **> Delete**. If the context is the default of its
+2. **Annotated Volumes >** `<volume>` **> Delete**. If the context is the default of its
    annotation database, the page asks for that database's new default: pick **No Default** when the database is
    being retired. Deleting removes every Access grant on the context and its open invitations, and cannot be
    undone. The image set is removed when no other context shows it.
-3. **Resources > Annotation Servers >** `<database>` **> Permissions**: remove every grant (Read, Annotate,
+3. **Volumes & Annotation servers >** `<database>` **> Permissions**: remove every grant (Read, Annotate,
    Review). The management site has no delete for an annotation server, so its entry stays, with no context and
    no grants.
 

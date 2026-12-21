@@ -31,7 +31,7 @@ The pages that make the change say *when* to tell people and what is specific to
 
 Notes on the channels:
 
-- **Who used a volume.** In Identity, **Resources > Annotated Volumes >** `<volume>` **> Permissions**
+- **Who used a volume.** In Identity, **Annotated Volumes >** `<volume>` **> Permissions**
   lists who holds Access (read only; change nothing). **Users & Access > Users >** a user shows their email.
 - **Other labs and tools** that read a volume's OData or exports do not watch the lab's Slack.
   [Who calls a volume's OData](../reference/who-calls-a-volumes-odata.md) finds them; write to their owner.
