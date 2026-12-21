@@ -237,7 +237,7 @@ These scripts read the annotation database and change nothing; each page says wh
 - [Review a finished cell](../how-to/review-a-finished-cell.md)
 - [Answer a reviewer's notes after Needs Work](../how-to/answer-a-reviewers-notes-after-needs-work.md)
 - [Watch others' edits with the review feed](../how-to/watch-others-edits-with-the-review-feed.md): needs Review rights
-- [Review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md)
+- [Review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md): approve or reject the outlines the segmentation model learns from; the quickest way to help train it
 - [Answer volume review questions](../how-to/answer-review-questions.md): tile placement and registration questions on the review site
 
 ### Settle doubtful marks across a volume

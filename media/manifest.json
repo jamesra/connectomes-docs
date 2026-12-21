@@ -7759,6 +7759,46 @@
       "output_sha256": "198b19442f86f0b46a17e56d3abf744c3a28a3427e66fa8dada3b589a77babcc",
       "data": "Mermaid 11.12.1 single-file build, mermaid.min.js from the npm package mermaid@11.12.1 (dist/), downloaded unchanged 2026-12-08",
       "release_tag": "media-2026-12-10e"
+    },
+    "gallery-review/gallery-grid-callouts.png": {
+      "script": "media/scripts/gallery_review_callouts.py",
+      "inputs": [
+        {
+          "path": "<repo>/media/scripts/gallery_review_callouts.py",
+          "sha256": "38abe772f119c6a80861dadb9b41ec47890ee41026c935cdd216f8bc71076eb5"
+        },
+        {
+          "path": "<docs-media>/inputs/gallery/gallery-grid-raw.jpg",
+          "sha256": "d0430203c97effd4c59af30064348f98a490c7b16cdbff5397c37f07b8fe8769"
+        },
+        {
+          "path": "<docs-media>/inputs/gallery/gallery-viewer-raw.jpg",
+          "sha256": "684420788129b2f405766465bfec4fb23152d752ff02e76c6fb16171a7a6e3fa"
+        }
+      ],
+      "output_sha256": "a62f7125a5b7d23e5ca53cdee6c87cd5923609280fbcc47520429493ef1423eb",
+      "data": "Screenshots of the TEM segmentation gallery on RC1 (1092 px wide, Chrome), filter panel with View Approved and Unknown ticked, and the card viewer on the first card; 2026-12-21. The signed-in user name is blanked by the script. (python gallery_review_callouts.py --grid <grid.jpg> --viewer <viewer.jpg> --out <folder>)",
+      "release_tag": "media-2026-12-21a"
+    },
+    "gallery-review/gallery-viewer-callouts.png": {
+      "script": "media/scripts/gallery_review_callouts.py",
+      "inputs": [
+        {
+          "path": "<repo>/media/scripts/gallery_review_callouts.py",
+          "sha256": "38abe772f119c6a80861dadb9b41ec47890ee41026c935cdd216f8bc71076eb5"
+        },
+        {
+          "path": "<docs-media>/inputs/gallery/gallery-grid-raw.jpg",
+          "sha256": "d0430203c97effd4c59af30064348f98a490c7b16cdbff5397c37f07b8fe8769"
+        },
+        {
+          "path": "<docs-media>/inputs/gallery/gallery-viewer-raw.jpg",
+          "sha256": "684420788129b2f405766465bfec4fb23152d752ff02e76c6fb16171a7a6e3fa"
+        }
+      ],
+      "output_sha256": "bce17f0e29df615ca638c3f5ac219b7e943968f15e7ad8651fec0fc7a4cc721a",
+      "data": "Screenshots of the TEM segmentation gallery on RC1 (1092 px wide, Chrome), filter panel with View Approved and Unknown ticked, and the card viewer on the first card; 2026-12-21. The signed-in user name is blanked by the script. (python gallery_review_callouts.py --grid <grid.jpg> --viewer <viewer.jpg> --out <folder>)",
+      "release_tag": "media-2026-12-21a"
     }
   }
 }

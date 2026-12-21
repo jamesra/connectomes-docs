@@ -11,6 +11,8 @@ sources:
   - "Sam2Trainer:sam2_segmentation_trainer/config/em_finetune.yaml (data.approved_path, data.approved_weight)"
   - "Sam2Trainer:docs/validation_sets.md (Gold set)"
   - "Sam2Trainer:SegmentationServer/README.md (manual_trace)"
+  - "connectomes-docs:media/scripts/gallery_review_callouts.py (the two annotated screenshots)"
+  - "Checked 2026-12-21 in the TEM gallery on RC1: filter panel, card captions and viewer buttons as shown"
 ---
 
 # Review masks in the segmentation gallery
@@ -34,30 +36,71 @@ There are TEM and SEM galleries, one per imaging type.
 
 ## Review the training masks
 
-1. Choose the **Training set** and the **Volume** at the top. `current` is the set the trainer reads.
-2. Under **View**, leave **Unknown** ticked to see the cards nobody has reviewed yet.
-3. Narrow the cards with the filters (structure type, label, section, radius, location ids), and pick a card size.
-4. Click a card to open it large. In the viewer:
+The numbers in the steps match the badges on the two screenshots below. Controls marked **!** act on many cards at
+once; leave them alone while you learn.
 
-   | Key | Does |
-   | --- | --- |
-   | **Up arrow** | Approve this card |
-   | **Down arrow** | Reject this card |
-   | **Left / Right arrow** | Previous / next card |
-   | **Space** | Hide or show the mask, to see the membrane under it |
-   | **N** | Hide or show the neighbours' masks |
-   | **R** | Retrace the outline with a pen (in a training set only shown, not saved; kept in the converter and gold sets) |
-   | **B** | Brush and eraser (gold sets) |
-   | **Ctrl+Z** | Undo the last approve or reject |
-   | **Esc** | Close the viewer |
+```{figure} ../_static/figures/gallery-review/gallery-grid-callouts.png
+:alt: The gallery page. Across the top, the filter panel. Badge 1 marks the Training set and Volume menus; badge 2 the View check boxes Approved, Rejected and Unknown; badge 3 the Split menu; three badges 4 mark the Structure, Location and Z filters; two badges 5 mark the Size buttons Huge, Large, Medium and Small and the Colour-blind check box. Three badges with an exclamation mark mark the Accept all and Reject all buttons, the Update all and Update visible buttons, and the Export, Repair pack and Import buttons. Below the panel, a grid of electron micrograph cards with a blue mask over the target cell and red masks over neighbours. On the first card, badge 6 marks the green tick in its top-left corner, badge 7 the red bin in its top-right corner, badge 8 the location link at the start of its caption, and badge 9 the circular-arrow button at the end of the caption.
+:width: 100%
 
-   On the grid, the card's own **Approve** and **Reject** buttons do the same, and holding **Space** hides every mask.
-5. If the red neighbour masks and the yellow overlap look alike to you, tick **Colour-blind** (in the same controls as
-   **Hue** and **Visibility**). Neighbours turn orange and the overlap with the target is striped orange and yellow,
-   so it reads by texture; the browser remembers the choice.
-6. Approve a mask whose outline follows the cell's membrane and covers the whole cell profile in that crop. Reject one
-   that covers the wrong cell, merges two cells, misses a large part of the cell, or is drawn over damaged tissue.
-7. To see the cell in context, click its `#<location id>` link on the card. Viking opens at that location.
+The gallery's filter panel and card grid (RC1 in the TEM gallery; the SEM gallery has the same controls).
+```
+
+1. Choose the **Training set** and the **Volume**. `current` is the set the trainer reads. A volume listed as
+   `· review` lets you approve and reject; `· read` lets you only look.
+2. Under **View**, leave only **Unknown** ticked to see the cards nobody has reviewed yet.
+3. **Split** shows all cards, or only the validation or training cards. Judge validation cards just as strictly: the
+   model scores itself on them.
+4. Narrow the cards with the filters: **Structure** (cell ids or a label), **Location** (location ids) or **Z** (one
+   section), and the others (type, tags, radius).
+5. Pick a card **Size**. Tick **Colour-blind** if the red and yellow masks look alike to you.
+6. The tick in a card's top-left corner approves it; 7. the bin in its top-right corner rejects it.
+8. The `#<location id>` link at the start of the caption opens that location in Viking.
+9. The circular-arrow button at the end of the caption is **Refresh mask**: it redraws the mask from the annotation
+   database after you fix the outline in Viking.
+
+Click a card to open it large:
+
+```{figure} ../_static/figures/gallery-review/gallery-viewer-callouts.png
+:alt: The card viewer over the dimmed gallery. A large micrograph crop in the middle with a blue mask and red neighbour masks. Badge 1 marks a large green tick button at the top left; badge 2 a red bin button at the top right, and badge 3 a circular-arrow button beside it; two badges 4 mark the left and right arrows at the sides of the image; badge 5 marks a block of key buttons at the bottom right: up arrow Approve, left arrow Previous, down arrow Reject, right arrow Next, Space Flip mask, N Negatives, Esc Close.
+:width: 100%
+
+The card viewer: 1 Approve, 2 Reject, 3 Refresh mask, 4 previous and next card, 5 the keyboard keys.
+```
+
+In the viewer the keys do the same as the buttons:
+
+| Key | Does |
+| --- | --- |
+| **Up arrow** | Approve this card |
+| **Down arrow** | Reject this card |
+| **Left / Right arrow** | Previous / next card |
+| **Space** | Hide or show the mask, to see the membrane under it |
+| **N** | Hide or show the neighbours' masks |
+| **R** | Retrace the outline with a pen (in a training set only shown, not saved; kept in the converter and gold sets) |
+| **B** | Brush and eraser (gold sets) |
+| **Ctrl+Z** | Undo the last approve or reject |
+| **Esc** | Close the viewer |
+
+On the grid, holding **Space** hides every mask.
+
+**Colour-blind** turns the neighbours orange and stripes their overlap with the target orange and yellow, so it reads
+by texture; the browser remembers the choice.
+
+### What to approve
+
+Approve a mask whose outline follows the cell's membrane and covers the whole cell profile in that crop. Reject one
+that covers the wrong cell, merges two cells, misses a large part of the cell, or is drawn over damaged tissue. When
+unsure, move on: a wrong approval teaches the model more harm than a skipped card.
+
+### Fix a mask that is nearly right
+
+The gallery does not save edits to a training mask. Fix the annotation instead, which also corrects the volume:
+
+1. Click the card's `#<location id>` link (8). Viking opens at that location.
+2. Correct the outline in Viking ([Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md)) and save.
+3. Back in the gallery, press **Refresh mask** (9) on the card. It redraws the mask from the database.
+4. Approve the card.
 
 ## What each action changes
 
@@ -73,9 +116,9 @@ trainer leaves them out without anyone rejecting them; their cards still show. R
 ([Label, tag and add notes](label-tag-and-note-a-structure.md)) and the location trains again after the next
 `-Update` export ([Export a training set](export-a-training-set.md)).
 
-A trace that is wrong in the database stays wrong in the next export. Fix it in Viking
-([Draw and correct cell outlines](draw-outlines-pen-and-segmentation.md)), then press **Refresh mask** on its card, or
-**Update all** to pick up every location changed since the last update.
+A trace that is wrong in the database stays wrong in the next export. Fix it as in
+[Fix a mask that is nearly right](#fix-a-mask-that-is-nearly-right); **Update all** picks up every location changed
+since the last update.
 
 ## Read the SAM2 badge
 
