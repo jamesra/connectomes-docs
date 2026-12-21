@@ -89,8 +89,8 @@ place it is used: it gives no rights in any volume.
 
 ## See and remove someone's access
 
-1. **Users & Access > Users >** the user **>** its **Permissions** tab lists every grant, direct and through groups.
-2. Revoke a direct grant there, or remove the user from the group that gives it.
+1. **Users & Access > Users >** the user **> Permissions held** lists every permission with its resource, and whether it is **Direct** or **Through** a group.
+2. Click **Revoke** on a **Direct** row, or remove the user from the group that gives a **Through** row. A group's own page has the same **Permissions held** tab.
 3. To lock someone out completely, delete the account (**Users & Access > Users >** the user **> Delete**) or set a
    new password with **Set Password**.
 
