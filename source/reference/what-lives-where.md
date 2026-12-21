@@ -399,6 +399,7 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Check tile brightness gains after import | [Check tile brightness gains after import](../how-to/check-tile-brightness-gains-after-import.md) | new |
 | Choose -CrushK and -CropTo for a new microscope | [Choose -CrushK and -CropTo for a new microscope](../how-to/choose-crushk-and-cropto-for-a-new-microscope.md) | new |
 | Choose -DefaultThreshold from the prune scores of crushed tiles | [Choose -DefaultThreshold from the prune scores of crushed tiles](../how-to/choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.md) | new |
+| How annotations relate to a volume's files, and what a change does to them | [Annotated volumes](annotated-volumes.md) | new |
 | Quantized tile model, gain and shading correction, how Viking decodes | [Quantized tiles](quantized-tiles.md) | new |
 | Import from DM4, MRC or a plain image folder | [Import from DM4, MRC or a plain image folder](../how-to/import-from-dm4-mrc-or-a-plain-image-folder.md) | new |
 | Verify an MRC capture against its imported tiles before archiving it | [Verify an MRC capture against its imported tiles before archiving it](../how-to/verify-an-mrc-capture-against-its-imported-tiles-before-archiving-it.md) | new |
