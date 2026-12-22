@@ -165,7 +165,7 @@ score it (step 3).
 | `-MeshSize` | 8 | Grid points along each side of a tile. Too few cannot follow the tile's distortion. |
 | `-RefineIterations` | 10 | Most passes. |
 | `-Threshold` | 0.25 | Stop when a pass's mean move is at or below this, in full-resolution pixels. |
-| `-RegistrationDownsample` | 4 | The tile level refine reads. |
+| `-Downsample` (also `-RegistrationDownsample`) | 4 | The tile level refine reads. |
 
 What each did on one four-tile test section (RC2 section 695; the score is the lowest of its four side-by-side seams,
 step 3; Translate's layout scored 0.07):

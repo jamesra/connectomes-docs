@@ -93,7 +93,7 @@ Only two places catch them:
 
 | Where | What happens |
 |---|---|
-| Tile assembly (`AssembleTiles` pipeline) | The strip is retried after waits of 5, 30 and 120 s, each time after returning this process's cached GPU memory and dropping prefetched tiles. If it still fails, the section's remaining tiles are assembled on NumPy. The CuPy pool is capped from the device's free memory when the section starts (`CuPy pool for tile assembly capped at <n> GiB`). |
+| Tile assembly (`AssembleTiles` pipeline) | A strip is at most 134 megapixels and at most what the CuPy pool limit holds at 24 bytes per pixel, so lanes sharing a card seldom run out. The strip is retried after waits of 5, 30 and 120 s, each time after returning this process's cached GPU memory and dropping prefetched tiles. If it still fails, the section's remaining tiles are assembled on NumPy. The CuPy pool is capped from the device's free memory when the section starts (`CuPy pool for tile assembly capped at <n> GiB`). |
 | StosBrute pairs (`AlignSections`, `StosBruteAll`) | The pair is retried after the same waits. A pair that needs more than the worker's pool cap is not retried (waiting cannot help). GPU workers then hand an out-of-memory pair back to the executor, which queues it again up to 6 times and then runs it on NumPy; only a pair over the pool cap is held and run alone ([Run brute-force registration on GPU workers](run-brute-force-registration-on-gpu-workers.md)). A worker whose CUDA context fails stops taking pairs and is replaced. |
 
 Anywhere else an out-of-memory error stops the stage with the CuPy traceback. To see why:

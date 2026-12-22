@@ -137,6 +137,9 @@ When the log-polar estimate is unsure, Nornir falls back to scoring angles one a
 through each angle within up to ±45° of the log-polar estimate (a narrower window the surer the estimate), finds the
 best shift, and scores that pose by masked cross-correlation. `AlignSections -Method BruteForce` skips the log-polar
 estimate and scores the full circle in 2° steps.
+A confident log-polar answer can still be wrong. When the finished pose scores a masked cross-correlation below 0.15,
+Nornir also runs the full brute-force angle sweep (upright and flipped) and keeps the pose with the more significant peak;
+the log says `log-polar pose ... scored masked NCC r=... brute-force sweep chose ...`.
 
 ```{raw} html
 <video controls muted playsinline preload="none" width="800" style="width:100%;height:auto" aria-label="Brute force movie: section 694 turns through every angle over section 693 while a plot records each angle's match score, which peaks sharply at 136 degrees. Text version below." poster="../_static/figures/nornir-algorithms/brute-force-still.png">

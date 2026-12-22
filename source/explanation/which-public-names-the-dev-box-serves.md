@@ -3,7 +3,7 @@ page-kind: explanation
 sources:
   - "D:/Docker/Builds/ReverseProxy/docker-compose.yml on the dev box (not in git: Nginx Proxy Manager, ports 80, 81, 444, and host 443 mapped to 444; data under D:/Docker/mounted-configs/ReverseProxy)"
   - "D:/Docker/mounted-configs/ReverseProxy/data/nginx/stream/stream.conf (not in git: SNI map, upstreams, listen 444)"
-  - "D:/Docker/mounted-configs/ReverseProxy/data/nginx/proxy_host/*.conf and custom/http.conf (not in git: HTTP proxy hosts on port 80; gallery redirect to HTTPS)"
+  - "D:/Docker/mounted-configs/ReverseProxy/data/nginx/proxy_host/*.conf and custom/http.conf (not in git: HTTP proxy hosts on port 80; the gallery names closed on port 80)"
   - "D:/Docker/Builds/SegmentationServer/rebuild-and-start.ps1 and models.json (not in git: writes the segmentation-models block of stream.conf, nginx -t, nginx -s reload; -SkipProxy)"
   - "D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml, D:/Docker/Builds/SectionCorrectionService/docker-compose.legacy.yml (not in git)"
   - "Sam2Trainer:docker/compose.cursor-dev.yaml and docker/gallery-router/gallery.conf"
@@ -65,7 +65,7 @@ flowchart TB
 | `<prefix>.segmentation.<domain>`, one per model | Stream; the lines between `# BEGIN segmentation-models` and `# END segmentation-models` | `viking-segmentation-<prefix>-1`, the `port` of its `models.json` row | `D:\Docker\Builds\SegmentationServer\rebuild-and-start.ps1` ([Operate the segmentation server](../how-to/operate-the-segmentation-server.md)) | `segmentation-certbot-renewer` (one certificate for the segmentation names) |
 | `segmentation.<domain>`, `segmentationdemo.<domain>` | Stream | Nothing listens on their ports today: `models.json` has no `default` row | | |
 | `corrections.<domain>` | Stream | `viking-section-correction-service-1` (41443) | `D:\Docker\Builds\SectionCorrectionService\docker-compose.legacy.yml` ([Operate the section-correction service](../how-to/operate-the-section-correction-service.md)) | `section-correction-certbot-renewer` |
-| `gallery.`, `tem.gallery.`, `sem.gallery.<domain>` | Stream; plain HTTP on 80 is redirected to HTTPS | `gallery-router` (8442), then the TEM and SEM galleries | Sam2Trainer `docker\compose.cursor-dev.yaml` ([Operate the training container and the galleries](../how-to/operate-the-training-container-and-the-galleries.md)) | `annotation-gallery-certbot-renewer` |
+| `gallery.`, `tem.gallery.`, `sem.gallery.<domain>` | Stream; HTTPS only (port 80 answers nothing for these names) | `gallery-router` (8442), then the TEM and SEM galleries | Sam2Trainer `docker\compose.cursor-dev.yaml` ([Operate the training container and the galleries](../how-to/operate-the-training-container-and-the-galleries.md)) | `annotation-gallery-certbot-renewer` |
 | `builds.<domain>` | HTTP proxy host, plain HTTP | `nornir-dashboard-nornir-dashboard-1` (8087, its `NORNIR_DASHBOARD_HOST_PORT`; see [Build dashboard port](../reference/ports-and-remote-access.md#dashboard-port)) | Nornir `nornir-docker\compose.dashboard.yaml` ([Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md)) | None |
 | `review.<domain>` | Cloudflare, then an HTTP proxy host | `review-kit-review-kit-1` (8097) | `agent-hub\review-kit\compose.yaml` | Cloudflare's |
 | `tensor.<domain>` | Cloudflare, then an HTTP proxy host | TensorBoard in `sam2-trainer-cursor-dev-1` (8060); `502` while the trainer is stopped | Sam2Trainer `docker\compose.cursor-dev.yaml` ([Watch a training run's health](../how-to/watch-a-training-runs-health.md)) | Cloudflare's |

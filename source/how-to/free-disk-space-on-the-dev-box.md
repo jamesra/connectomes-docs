@@ -4,7 +4,7 @@ sources:
   - "docker system df, docker buildx du, docker image ls, docker volume ls -f dangling=true, docker ps -a (read-only, on the dev box, 2026-12-06)"
   - "Docker Desktop: docker_data.vhdx under %LOCALAPPDATA%\\Docker\\wsl\\disk (file size and drive free space measured 2026-12-06)"
   - "nornir:nornir-docker/docker-build.ps1 and docker-pull.ps1 (each Nornir release tags nornir:cupy-<VERSION>, nornir:prod-<VERSION> and the ghcr.io/jamesra/nornir copies)"
-  - "Sam2Trainer:docker/compose.cursor-dev.yaml (the training container is stopped between runs and has no restart policy)"
+  - "Sam2Trainer:docker/compose.cursor-dev.yaml (the training container is stopped between runs on purpose; restart: unless-stopped since a63fd99 keeps one that is running coming back after a reboot)"
   - "D:/Docker/Builds/*/docker-compose*.yml on the dev box (not in git: certificate volumes such as identity-letsencrypt, segmentation-letsencrypt, section-correction-letsencrypt)"
 ---
 
@@ -77,7 +77,7 @@ removed.
 | Old versioned Nornir tags (`nornir:cupy-<old>`, `nornir:prod-<old>` and their `ghcr.io` copies) | Yes, by name, keeping the version in use and the one before it | Each can be pulled again from `ghcr.io`. Commands: [Free disk space on a host](free-disk-space-on-a-host.md), step 4. |
 | Untagged (dangling) images | After the new image has run well for a day or two | The previous image of a rebuilt service is the quick way back ([Roll back an image](roll-back-an-image.md)). |
 | Build cache older than a week | Yes | The next build of a changed image is slower. [Free disk space on a host](free-disk-space-on-a-host.md), step 5. |
-| Stopped containers | **No, not in bulk** | `sam2-trainer-cursor-dev-1` is stopped between runs on purpose, and the Nornir dev containers keep work in their own layer. |
+| Stopped containers | **No, not in bulk** | `sam2-trainer-cursor-dev-1` is stopped between runs on purpose (stopped by hand, it stays stopped), and the Nornir dev containers keep work in their own layer. |
 | Local volumes, even "unused" ones | **No** | `docker volume ls -f dangling=true` lists certificate volumes (`*-letsencrypt`, `*-certbot-lib`) and database data of stopped stacks. Removing them loses certificates or data. |
 | Anything in Ubuntu's disk | Only with the mirror's owner | [Mirror and select a training set on the WSL disk](mirror-and-select-a-training-set-on-the-wsl-disk.md). |
 

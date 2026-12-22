@@ -36,7 +36,7 @@ the training container.
 
 | Container | What it does | Host port | Restarts by itself |
 |---|---|---|---|
-| `sam2-trainer-cursor-dev-1` | The trainer (`sam2-em-train`, `sam2-em-eval`) and TensorBoard. One modality at a time. | `8060` (TensorBoard) | No |
+| `sam2-trainer-cursor-dev-1` | The trainer (`sam2-em-train`, `sam2-em-eval`) and TensorBoard. One modality at a time. | `8060` (TensorBoard) | Yes (the container and TensorBoard; a run inside it does not restart) |
 | `sam2-trainer-annotation-gallery-tem-1` | TEM gallery: mask review, converter (`/converter/`), gold sets (`/gold/`) | `127.0.0.1:8081` (plain HTTP, this machine only) | Yes |
 | `sam2-trainer-annotation-gallery-sem-1` | SEM gallery, the same for SEM | `127.0.0.1:8082` | Yes |
 | `gallery-router` | TLS front door for `tem.gallery.<domain>`, `sem.gallery.<domain>` and `gallery.<domain>` | `8442` (HTTPS only) | Yes |
@@ -60,8 +60,10 @@ the training container.
 | Identity server | Sign-in to both galleries (`identity unavailable`). | Training, and reviewers already signed in until their session ends. |
 | The NAS mount in the training container | Checkpoint and TensorBoard writes (`/storage4`); the run fails at its next save. | The galleries (they read the WSL mirror). |
 
-After a reboot or a Docker Desktop restart the galleries, router and renewer come back by themselves; the training
-container does not. A gallery whose WSL data folder is not ready at that moment exits and is started again by Docker
+After a reboot or a Docker Desktop restart the galleries, router and renewer come back by themselves, and so does the training
+container (with TensorBoard and, when `SAM2_CARD_SCORER_CHECKPOINT` is set, the card scorer); a training run that was going in it does not
+resume. Docker restarts the container with the settings it was created with, so create it with the net-mounts override for `/storage4`
+to mount at boot too; when the NAS is not reachable yet the mount step exits 1 and Docker retries. A gallery whose WSL data folder is not ready at that moment exits and is started again by Docker
 (see **Troubleshooting**).
 
 ## Check them

@@ -8,7 +8,7 @@ sources:
   - Sam2Trainer:sam2_segmentation_trainer/mqtt_progress.py (stopped status, transcript)
   - Sam2Trainer:docker/compose.cursor-dev.yaml (no stop_grace_period; gpus all)
   - Sam2Trainer:docker/cursor-dev-entry.sh (PID 1 is a shell, not the trainer)
-  - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/segmentation_service.py (gpu_memory_under_pressure: reserve max(1 GiB, 10% of the card))"
+  - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/segmentation_service.py (gpu_memory_under_pressure: the card's free memory plus this process's reserved-but-unused blocks, against a flat 1 GiB reserve, 85e2964)"
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/cuda_errors.py (out of memory is not a lost context)
   - Sam2Trainer:SegmentationServer/README.md (GPU cache trimmed under pressure)
   - nornir:nornir-buildmanager/nornir_buildmanager/operations/stos_brute_pairs.py (auto_gpu_worker_count)
@@ -34,7 +34,7 @@ this page was written. A training run belongs to whoever started it: tell them b
 
 | Workload | What happens when the card is short |
 |---|---|
-| Segmentation server, one container per model | It drops cached tile embeddings whenever free GPU memory falls below 1 GiB or 10% of the card, whichever is larger, and computes them again on the next request. Requests slow down. A request that still runs out of memory fails. |
+| Segmentation server, one container per model | It drops cached tile embeddings whenever the card's free memory plus the memory its own process holds but is not using falls below 1 GiB, and computes them again on the next request. Requests slow down. A request that still runs out of memory fails. |
 | Training run (`sam2-em-train` in `sam2-trainer-cursor-dev-1`) | Steps slow from about 0.3 s to 20 s or more; it can stop with CUDA out of memory. |
 | Nornir registration (`StosBrute` on CuPy) | It picks its worker count once, from the free memory when it starts. Memory taken later makes pairs fail. |
 | Evaluation (`sam2-em-eval`) | Needs the GPU for itself; run it with training paused. |

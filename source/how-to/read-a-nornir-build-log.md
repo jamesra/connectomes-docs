@@ -180,6 +180,7 @@ To go further, re-run the step under a debugger: [Debug and profile Nornir Pytho
 | No `logs` folder in the volume | The run had no volume path (`nornir-build help`, a typo before the path). | Check the command line. |
 | The main log has only `WARNING` lines and the command line | The run was without `-debug`. | Normal. Add `-debug` for the full log. |
 | `Multiprocess file logging disabled because NORNIR_LOG_ROOT is not set` | Started outside the appliance and the programmer shell (for example `docker run` of `nornir:prod`). | Lines from pool workers are on the console only; keep the `tee` file, or pass `-e NORNIR_LOG_ROOT=<folder>`. |
+| `nornir_shared: the logging listener did not stop within 30 s (a worker process may have died holding the log queue's write lock); abandoning the log queue.` on the console | A pool worker was killed while it wrote a log line. Nornir gives up on the log queue after 30 s so the run can end, and the last lines from pool workers may be missing from the log. | The run finished normally otherwise; check the stage outputs rather than the log's last lines. A worker still waiting for its log lines at exit gives up after 5 s. |
 | Several sessions for one TEM script run | Each `nornir-build` process is a session; `TEMBuild-import` runs two. | Read them in time order. |
 
 ## Less common

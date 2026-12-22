@@ -1,6 +1,7 @@
 ---
 page-kind: reference
 sources:
+  - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/viking_volume.py (tileset_for: default tileset, else first by name with full-resolution tiles, 82f23c6)
   - viking-net48:Clients/Viking/WebAnnotation/SegmentationServiceHealth.cs at 1a5191e21
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/server.py (context.abort calls, RequestLimits, tile_answer_timeout_seconds)
   - Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/location_source.py (LocationError)
@@ -92,7 +93,7 @@ These come from `SegmentLocation` (the gallery and location-based requests), whi
 | `Unavailable`: `The annotation service of <volume> did not answer: <error>` | The volume's OData did not answer within 60 s. | [Check the IIS host's health](../how-to/check-the-iis-host.md). |
 | `NotFound`: `<volume> has no location <ids>.` | The location was deleted or the id is wrong. | Nothing on the server. |
 | `FailedPrecondition`: `Section <z> of <volume> has no tileset.` or `... has no tileset '<name>'; it has [...]` | The section has no tiles in the VikingXML, or the client named a tileset the section lacks. | Check the section in the VikingXML ([Repair a volume's VolumeData XML](../how-to/repair-a-volumes-volumedata-xml.md)). |
-| `FailedPrecondition`: `Section <z> of <volume> is not readable here and the client does not provide images.` | The server cannot read full-resolution tiles for that section. | Check the tile path from the compute host. |
+| `FailedPrecondition`: `Section <z> of <volume> is not readable here and the client does not provide images.` | The server cannot read full-resolution tiles for that section. For a location request it reads the volume's default tileset; a volume with none uses the section's first tileset (by name) that has full-resolution tiles, so a coarse overlay tileset (for example one on a CMP section) is not chosen. | Check the tile path from the compute host. |
 | `NotFound`: `<method>: annotated volume <id> has no volume this server reads.` | As the first row, for stored traces. | As the first row. |
 | `FailedPrecondition`: `<method>: this server has no result cache (SEGMENTATION_RESULTS_DIR is unset).` | Results store not configured. | The stack's compose file always sets `SEGMENTATION_RESULTS_DIR`, so this comes only from a server started outside `stack.ps1`; set the variable there. |
 | `Unimplemented`: `This server has no prompt provider for SegmentLocation.` | The model serves tile requests only. | Point the gallery at a server with a prompt provider. |

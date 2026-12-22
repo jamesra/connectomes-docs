@@ -128,8 +128,8 @@ If that is enough, stop here.
    Optimize-VHD -Path "$env:LOCALAPPDATA\Docker\wsl\disk\docker_data.vhdx" -Mode Full
    ```
 
-7. Start Docker Desktop again: `docker desktop start`. The containers with a restart policy come back by themselves;
-   the training container does not
+7. Start Docker Desktop again: `docker desktop start`. The containers with a restart policy come back by themselves,
+   the training container too (a run in it does not resume)
    ([Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md)).
    Check the services as after a reboot ([Recover a host after a reboot or power cut](recover-a-host-after-a-reboot.md)),
    then resume the run.

@@ -39,12 +39,15 @@ Nornir starts one worker per core unless told otherwise. These settings change t
 | `MAX_PYTHON_THREADS` | The worker count of the pools Nornir starts through its pool library: the tile warps of `Assemble` and `AssembleTiles`, the pools of refine, the `AssembleTiles` tile encoders and copiers, and the import's decode check. Some threads are sized from the core count and ignore it: `Assemble`'s transform threads on the GPU image (at most 8), refine's file-scan threads and the GPU tile loaders. | The number of cores |
 | `PYTHON_CPU_COUNT` | Python's own core count (Python 3.13 and later; the image has 3.14). Every default that counts cores reads it, including the threads `MAX_PYTHON_THREADS` does not reach. | The number of cores |
 | `NORNIR_TILE_ENCODE_WORKERS` | Threads that encode `AssembleTiles` output tiles to PNG. Measured below: hardly changes memory. | The number of cores, capped by `MAX_PYTHON_THREADS` |
+| `NORNIR_TILE_COPY_WORKERS` | Threads that copy the encoded `AssembleTiles` tiles to their folder. Not limited by `MAX_PYTHON_THREADS`. Lower it for a share that answers quickly. | 16 when the folder is on a network share, 3 on a local disk |
 | `AlignSections -GpuWorkers` | Section pairs registered at once on a GPU. On the CPU image pairs run one at a time whatever you set. | Automatic |
 
 Two more are sized by Nornir from the memory that is free when the stage starts, not from the cores:
 
 - `AssembleTiles` builds a section in strips of at most 512 megapixels, smaller when less memory is free (free memory
   divided by 24 bytes per pixel). The log says which: `Maximum per-core temporary image area: 536870912 px (512 Mpx).`
+  On the GPU image a strip is also capped at 134 megapixels and at what the CuPy pool limit holds (24 bytes per pixel), so several
+  `AssembleTiles` lanes fit on one card; the tiles are identical whatever the strip size.
 - A tile pyramid level is held in memory while it is built when it fits in a quarter of the free memory
   (`NORNIR_PYRAMID_MEMORY_FRACTION`, default 0.25).
 
@@ -176,7 +179,7 @@ The fixed part does not: it grows with the section, and the test sections were s
 full-size sections, or estimate it:
 
 - **`AssembleTiles`:** peak = 2.4 GiB + 0.9 GiB x (workers - 1) + the strip. The test sections fit in one strip of
-  67 megapixels; a real section is built in strips of up to 512 megapixels. At 2 bytes for the image and 2 for its
+  67 megapixels; a real section is built in strips of up to 512 megapixels (134 on the GPU image). At 2 bytes for the image and 2 for its
   distance map per pixel, one strip is about 2 GiB (computed from the code, not measured).
 - **`Assemble`:** peak = 0.4 GiB + 0.25 GiB x (workers - 1), plus the assembled section at level 16 (4 bytes per
   pixel). An RC2 section of 813 tiles is roughly 105,000 pixels across, 6,600 at level 16: about 170 MiB.

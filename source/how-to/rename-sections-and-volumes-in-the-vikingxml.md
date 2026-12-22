@@ -96,7 +96,7 @@ On the tutorial volume, both a hand-run export and `TEMAlign "$VOL" -start-at Sl
 Set the name to empty (`Name=""`) and export again (step 4): an empty name is replaced with Nornir's default. On
 the tutorial volume, `696 GABA` set to `""` came back as `0696`.
 
-To reset every name, export to a new file name (`-OutputFile`), which starts with no names to keep, then replace the
+To reset every name, export to a new file name (`-Output`), which starts with no names to keep, then replace the
 old file with it. A new file also has no `path` (the volume's web address) unless an `About.xml` gives one, so pass
 `-Host <volume URL>` as in [Move a volume to new web hosting](move-a-volume-to-new-web-hosting.md), step 2. Deleting
 the old file has the same effect: an export without `-Host` keeps the `path` of the file it
@@ -106,7 +106,7 @@ replaces, and there is then none to keep.
 
 | Option | What it does |
 |---|---|
-| `-OutputFile <name>` | Required. The file to write in the volume folder; `.VikingXML` is added if missing. Names are kept from the file of this name only. |
+| `-Output <name>` (also `-OutputFile`) | Required. The file to write in the volume folder; `.VikingXML` is added if missing. Names are kept from the file of this name only. |
 | `-StosGroup <group>` | A transform group Viking can show the volume in, such as `SliceToVolume1`. Repeat it for each group. Without it, only the unregistered mosaics are written. |
 | `-StosMap <map>` | The {term}`StosMap` that says which pairs the groups use. Without it, only the unregistered mosaics are written. |
 | `-Host <url>` | The volume's web address, written as `path`. Without it, an `About.xml` host or the old file's `path` is kept ([Move a volume to new web hosting](move-a-volume-to-new-web-hosting.md)). |

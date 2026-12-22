@@ -88,9 +88,13 @@ docker exec sam2-trainer-cursor-dev-1 pgrep -af card_scores
 
 No output: no scorer runs.
 
+When the modality's env file sets `SAM2_CARD_SCORER_CHECKPOINT` (for example `best:sam2_em_v5`), the container starts a CPU scorer
+with that checkpoint each time it starts, and its log is `/outputs/_card_scorer/score.log` (appended). So after a reboot or a container
+restart a scorer is normally already running: check before you start another. Leave the variable empty to start none.
+
 ## 2. Start the scorer
 
-Start it in the background, with its output in a log file you can read later:
+Only when step 1 found none (or you want a different checkpoint or volume list, after stopping the running one in step 6). Start it in the background, with its output in a log file you can read later:
 
 ```powershell
 docker exec -d sam2-trainer-cursor-dev-1 bash -c "exec python -m sam2_segmentation_trainer.card_scores --checkpoint best:sam2_em_v5 --volumes RC1 --serve >> /outputs/card-scorer.log 2>&1"

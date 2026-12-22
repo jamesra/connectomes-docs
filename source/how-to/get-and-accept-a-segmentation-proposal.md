@@ -41,6 +41,13 @@ choose **Annotation > Select Segmentation Service…**.
 Only circles of cells get proposals; circles of child structures (synapses, organelles) stay circles. Circles smaller
 than **Auto Polygonize Min Size** (40 nm by default) are skipped. **Shift+F8** sends the circles in view again.
 
+To get proposals for one cell only, for example when many cells are in view, choose **Annotation > Auto Polygonize One
+Cell...**, type the cell number and click **OK**. Auto polygonize turns on for that cell's circles, on every section you
+visit, and the status chip shows the cell (for example **AutoPoly C 8892**). Leave the number empty, or turn **Auto
+Polygonize Circles** off, to go back to every cell. The cell must be a cell, not a child structure.
+
+<!-- media wanted: re-record the proposals clip (autopoly-proposals): proposals now carry four buttons, the paint mask triangle among them -->
+
 Proposals for the circles in view (8 s, captioned, no sound):
 
 ```{raw} html
@@ -97,7 +104,9 @@ For an automatic proposal:
 2. To reject, do the same on the red square with the **X**. The proposal stays hidden until the circle changes.
 3. To hide it for a while (to reach what is under it), click the grey eye once, or press **Del** over it. **Insert**
    brings it back.
-4. Instead of the buttons: right double-click the circle and choose **Accept segmentation** (the first item), or
+4. To correct the proposal with the paintbrush, click the blue triangle with a paintbrush in the proposal. One click
+   opens the mask painter, as **Paint mask** in the right double-click menu does; **Esc** puts the proposal back.
+5. Instead of the buttons: right double-click the circle and choose **Accept segmentation** (the first item), or
    double-click the proposal's outline. Right double-click the outline for **Accept polygonalization**,
    **Paint mask** and **Reject proposal**.
 

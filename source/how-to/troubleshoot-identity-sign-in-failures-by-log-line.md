@@ -37,7 +37,7 @@ the tables link to, and follow their own rules.
 | Viking: `Login failed: Authentication configuration error. Please contact support.` | Issuer: `invalid_client` | Issuer, [client id and secret](#client-id-and-secret) |
 | Viking: `Login failed: Invalid login request. Please try again.` | Issuer: `invalid_request` | Issuer, `[ERR]` lines at that minute |
 | Viking: `Login failed: The identity server is temporarily unavailable. Please try again later.`, or sign-in fails for everyone | Issuer: `server_error`, or Identity is down | Issuer, [Identity itself failing](#identity-itself-failing) |
-| Viking: `Error: The identity server did not respond in time. Please check your network and try again.` | Nothing answered | [Check the services each day](check-the-services-each-day.md), "The working Identity" |
+| Viking: `Error: The identity server ({host}) did not respond in time. Check your network and VPN connection, then try again.` (a refused or failed connection reads `Could not connect to the identity server ({host}) ({reason}).`) | Nothing answered | [Check the services each day](check-the-services-each-day.md), "The working Identity" |
 | A web page (management site, gallery, review site): `Invalid login attempt.`, a login page that keeps coming back, or a page that says an error occurred | The management site or the issuer | Management file and issuer, [browser sign-in](#browser-sign-in-cookies-and-redirects) |
 | Signed in, but a tool or service refuses: VikingAU `Unauthenticated`, a gRPC client fails, the volume list is empty | The service that received the token | That service's log, [tokens refused by a service](#tokens-refused-by-a-service) |
 

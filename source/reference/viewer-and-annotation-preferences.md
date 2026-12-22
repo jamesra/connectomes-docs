@@ -114,14 +114,14 @@ Annotations. "With parent" means a structure that belongs to another, such as a 
 | **Circle Opacity (Parentless)** | 0.5 | 0 to 1 | Opacity of circles of top-level structures. |
 | **Circle Opacity (With Parent)** | 1 | 0 to 1 | Opacity of circles of child structures. |
 | **Adjacent Section Radius** | 0.5 | 0.1 to 2 | Size of the annotations shown from the sections above and below, relative to their true size. |
-| **Smallest Rendered Size** | 1 | 0.5 to the page width | On-screen diameter, in screen pixels, below which an annotation is not drawn. The circle under the slider shows the size. |
+| **Smallest Rendered Size** | 8 | 0.5 to the page width | On-screen diameter, in screen pixels, below which an annotation is not drawn. The circle under the slider shows the size. |
 | **Curve Display Points** | 3 | 2 to 20 | Points drawn between control points of a curve. More is smoother and slower to draw and edit. |
 
 Control points:
 
 | Setting | Default | Range | What it changes |
 |---|---|---|---|
-| **Polygon Point Radius** | 10 | 1 to the page width | Radius, in screen pixels, of the control points on polygons. |
+| **Polygon Point Radius** | 8 | 1 to the page width | Radius, in screen pixels, of the control points on polygons. |
 | **Polygon Point Opacity** | 0.75 | 0 to 1 | Opacity of those control points. |
 | **Hide polygon points in pen mode** | On | On, off | Hides the control points while Pen Mode is on ([Draw outlines](../how-to/draw-outlines-pen-and-segmentation.md)). |
 | **Show hide (closed eye) buttons on annotations** | On | On, off | The small eye icon on each annotation; click it to hide that annotation for a while, as **Del** does. |
@@ -206,7 +206,7 @@ Auto-Segmentation Buttons (the accept and hide buttons inside each proposal,
 | **Button size at 1x (px)** | 56 | 16 to 128 | Button size at downsample 1. |
 | **Smallest clickable button (px)** | 12 | 6 to 32 | Below this size the buttons are not drawn. |
 | **Button opacity** | 0.75 | 0.3 to 1 | Opacity of the buttons. |
-| **Delay before ? (ms)** | 300 | 100 to 2000 | Wait after the first click before the **?** appears. |
+| **Delay before ? (ms)** | 300 | 0 to 2000 | Wait after the first click before the **?** appears. At 0 the **?** shows as soon as you release the first click, so a quick double-click accepts. |
 | **Cancel unconfirmed click after (s)** | 2 | 1 to 15 | Time to click the **?** before the click is cancelled. |
 
 ## Related

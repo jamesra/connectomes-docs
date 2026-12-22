@@ -70,6 +70,12 @@ Each key adds the tag, or removes it if the structure or location already has a 
 keys (cell classes, transmitters, triad association, **F2** for `Soma`) are in
 [Keyboard shortcuts](../reference/viking/client/shortcuts.md); a volume can ship its own set. Viking saves at once.
 
+To change a key for yourself, choose **Annotation → Edit Hotkeys...**. It lists the volume's annotation hotkeys. Press a
+new key combination to rebind one, turn one off, or add your own. To change what a hotkey does (for example to leave
+out a tag), choose **Copy as my action**, edit the copy's tags or structure type, and the hotkey uses the copy. The list
+warns about keys Viking already uses and keys that would never fire. Changes work as soon as you save and are kept
+for each volume on your computer; **Restore volume default** undoes them. Other annotators' keys do not change.
+
 **In the properties window** (structure tags only):
 
 1. On the **General** tab, click the empty row of the **Tags:** table and type the **Name**, then the **Value** if

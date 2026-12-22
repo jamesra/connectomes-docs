@@ -7,7 +7,7 @@ sources:
   - "D:/Docker/Builds/ReverseProxy/docker-compose.yml on the dev box (not in git: Nginx Proxy Manager, unless-stopped)"
   - "D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml (not in git: start_period 960 s)"
   - "D:/Docker/Builds/SegmentationServer/docker-compose.legacy.yml (not in git: start_period 600 s)"
-  - "Sam2Trainer:docker/compose.cursor-dev.yaml (the training container has no restart policy)"
+  - "Sam2Trainer:docker/compose.cursor-dev.yaml (the training container: restart unless-stopped since a63fd99; a run inside it does not resume)"
   - "Sam2Trainer:docker/run-cursor-dev.ps1"
 ---
 
@@ -142,6 +142,6 @@ in Docker's virtual disk. Report the problem to the people who run the dev box b
 |---|---|---|
 | `error during connect: ... open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.` | The engine has not started yet, or Docker Desktop did not start after a Windows restart. | Wait two minutes; then sign in as the account that runs it, or start it from the Start menu. |
 | `could not select device driver "" with capabilities: [[gpu]]` when a segmentation model starts | GPU support in the new engine or the Windows NVIDIA driver is not working. | [Operate the segmentation server](operate-the-segmentation-server.md), **Check the GPU**; if it worked before, go back to the previous version. |
-| A container `Exited` that was `Up` in `before-update-containers.txt` | It has no restart policy (training, Nornir dev), or it failed to start. | The first: its owner starts it. The second: `docker logs --tail 100 <name>` and the recovery page's step for that service. |
+| A container `Exited` that was `Up` in `before-update-containers.txt` | It has no restart policy (Nornir dev), was stopped by hand, or it failed to start. | The first two: its owner starts it. A training run that was going in the training container does not resume either: its owner resumes it. The second: `docker logs --tail 100 <name>` and the recovery page's step for that service. |
 | `Compare-Object` lists a changed image | Someone rebuilt or pulled during the window, or a compose project was recreated. | Find who; [Roll back an image](roll-back-an-image.md) if the new image is wrong. |
 | Gallery or correction service `Restarting`, log mentions `/data-local` or `/corrections` | Ubuntu in WSL started after Docker. | It recovers on the next retry; see the recovery page, step 1. |

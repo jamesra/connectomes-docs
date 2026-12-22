@@ -121,4 +121,5 @@ circle ([Trace a synapse that spans several sections](trace-a-synapse-that-spans
 | The type's button is missing after a pen stroke | The type is not in your favourites. | **F6**, **Add**. |
 | A red line with `Cannot be the parent: ...` | The pointer is over a structure that cannot be this type's parent. | Click the cell the structure lies in. |
 | Pressing **1**, **2** or **3** does nothing | The mouse is not on an annotation of the current section, or another command is running. | **Esc**, put the mouse on the annotation, press the key again. |
+| A box **Obsolete structure type**: `The structure type {name} is obsolete, so new structures cannot use it.` | The type has been retired. It is left out of the **Structure Types** tab and the favourites list; structures that already have it keep it. A hotkey still pointing at it shows this box. | Choose another type, or point the hotkey at another type in **Annotation → Edit Hotkeys...**. |
 | The new structure does not show | Its type is hidden: the eye in the Structure Types tab is struck through. | Click the eye to show it. |

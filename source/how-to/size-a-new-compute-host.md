@@ -93,7 +93,7 @@ can be lowered per model ([Operate the segmentation server](operate-the-segmenta
 | Nornir scratch | 512 GB to 1 TB when a stage caches locally | [Disk space and run time for a volume](../reference/volume-disk-space-and-run-time.md) |
 | Segmentation tile cache, per model | Up to 8 GiB | From code (`SEGMENTATION_TILE_CACHE_MAX_BYTES`) |
 | Compiled-encoder cache, per model | 160 to 270 MiB | Measured |
-| Segmentation results, per volume, shared by the host's models | Up to 16 GiB (`SEGMENTATION_RESULTS_MAX_BYTES`); RC1 grew 1.26 GiB in 26 days | Cap from code; growth measured |
+| Segmentation results, per volume, shared by the host's models | Up to 16 GiB (`SEGMENTATION_RESULTS_MAX_BYTES`), plus up to 8 GiB of rows kept for jobs (`SEGMENTATION_RESULTS_KEPT_MAX_BYTES`); RC1 grew 1.26 GiB in 26 days | Cap from code; growth measured |
 | Model weights, per model | About 0.9 GB (SAM2.1 Hiera Large in fp32) | From the parameter count, **not measured** on disk |
 | Training checkpoints | **Not measured** | Kept on the training-data share, not on the compute host's system disk |
 

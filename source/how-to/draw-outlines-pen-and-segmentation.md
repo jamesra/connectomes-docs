@@ -85,6 +85,8 @@ up and the new outline is previewed, filled. The recording saves nothing.
 3. Release and click **Replace boundary**. Only the stretch you drew changes; the rest of the outline keeps its
    points.
 4. To cut a hole, hold **Ctrl** and draw a loop inside the outline, or draw the loop and click **Cut hole**.
+   A loop drawn around an existing hole, such as the one Viking leaves around another cell's circle, is offered as
+   **Cut hole** too: the loop becomes the hole. A hole drawn over existing holes merges with them.
 5. To undo the last edit, press **Ctrl+Z**.
 
 A stroke that crosses the outline more than twice cuts out the region it encloses, or adds it when the stroke ends

@@ -154,7 +154,7 @@ row's prefix.
 |---|---|---|
 | `segmentation-<name>-inductor` | The compiled image encoder (torch inductor). | Yes, with that server stopped. The next start compiles again, which takes minutes; outlines are served meanwhile. |
 | `segmentation-<name>-embeddings` | `tiles/`: uploaded tile images, capped by `SEGMENTATION_TILE_CACHE_MAX_BYTES` (8 GiB). Encoded-tile files only when `SEGMENTATION_EMBEDDING_CACHE_MAX_BYTES` is set; otherwise the server removes old ones at start. | Yes, with that server stopped. Clients upload the tiles again. |
-| `segmentation-results` | One SQLite file per volume, shared by every server: finished outlines, **manual traces from the gallery** and jobs. Capped per volume by `SEGMENTATION_RESULTS_MAX_BYTES` (16 GiB) and optionally by `SEGMENTATION_RESULTS_MAX_AGE_DAYS`. | **No.** Manual traces exist nowhere else. Lower the caps in the run env and restart instead; the server evicts the least recently used outlines, never traces or rows linked to a job. |
+| `segmentation-results` | One SQLite file per volume, shared by every server: finished outlines, **manual traces from the gallery** and jobs. Capped per volume by `SEGMENTATION_RESULTS_MAX_BYTES` (16 GiB) and optionally by `SEGMENTATION_RESULTS_MAX_AGE_DAYS`. Rows linked to a job (kept cells) do not count toward that cap; they have their own per-volume cap, `SEGMENTATION_RESULTS_KEPT_MAX_BYTES` (8 GiB, `0` for none). Past it a request fails with `RESOURCE_EXHAUSTED` (`Kept-cell storage for <volume> is full ...`) until a job is deleted. | **No.** Manual traces exist nowhere else. Lower the caps in the run env and restart instead; the server evicts the least recently used outlines, never traces or rows linked to a job. |
 
 To clear one server's inductor or tile cache, on the compute host. `<svc>` is `segmentation-server` for the default
 model, else `segmentation-<prefix>`; `<name>` in the folder is `default` or `<prefix>`. `down -Service` stops and
@@ -217,7 +217,7 @@ server of the stack. The error messages name the key to raise
 | `SEGMENTATION_ODATA_TEMPLATE` | derived from the volume's VikingXML | OData root per volume; `{volume}` is replaced |
 
 The disk caps (`SEGMENTATION_TILE_CACHE_MAX_BYTES`, `SEGMENTATION_EMBEDDING_CACHE_MAX_BYTES`,
-`SEGMENTATION_RESULTS_MAX_BYTES`, `SEGMENTATION_RESULTS_MAX_AGE_DAYS`) are under **Caches** above.
+`SEGMENTATION_RESULTS_MAX_BYTES`, `SEGMENTATION_RESULTS_KEPT_MAX_BYTES`, `SEGMENTATION_RESULTS_MAX_AGE_DAYS`) are under **Caches** above.
 
 ## Troubleshooting
 

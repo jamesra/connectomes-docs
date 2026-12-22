@@ -1,8 +1,8 @@
 ---
 page-kind: how-to
 sources:
-  - "Sam2Trainer:docker/compose.cursor-dev.yaml (galleries, gallery-router and annotation-gallery-certbot-renewer restart: unless-stopped; cursor-dev has no restart key; gallery data binds from SAM2_LOCAL_DATA_HOST_TEM/SEM)"
-  - "Sam2Trainer:docker/run-cursor-dev.ps1 (help text: the training container has no restart policy, so it stays down after a reboot until the script runs again; a resume is deliberate)"
+  - "Sam2Trainer:docker/compose.cursor-dev.yaml (galleries, gallery-router and annotation-gallery-certbot-renewer restart: unless-stopped; cursor-dev restart: unless-stopped since a63fd99; gallery data binds from SAM2_LOCAL_DATA_HOST_TEM/SEM)"
+  - "Sam2Trainer:docker/run-cursor-dev.ps1 (compose up -d of the lasting trainer; its help text still says no restart policy, a63fd99 gave the service one)"
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/healthcheck.py"
   - "nornir:nornir-docker/compose.dashboard.yaml (mosquitto and nornir-dashboard restart: unless-stopped)"
   - "nornir:nornir-docker/compose.cursor-dev.yaml (Nornir dev containers: no restart key)"
@@ -49,7 +49,7 @@ container whose restart policy is `unless-stopped`, unless someone had stopped i
 | `viking-section-correction-service-1`, `section-correction-certbot-renewer` | `unless-stopped` | Starts by itself; needs the Ubuntu distribution (its data is under `\\wsl.localhost\Ubuntu\srv\viking\section-correction`). |
 | `sam2-trainer-annotation-gallery-tem-1`, `-sem-1`, `gallery-router`, `annotation-gallery-certbot-renewer` | `unless-stopped` | Start by themselves. A gallery whose WSL mirror is not reachable yet exits and is started again. |
 | `nornir-dashboard-nornir-dashboard-1`, `nornir-dashboard-mosquitto-1` | `unless-stopped` | Start by themselves. |
-| `sam2-trainer-cursor-dev-1` (the SAM2 trainer) | none | **Stays stopped.** No restart policy, by design: resuming a run is a decision for the run's owner. |
+| `sam2-trainer-cursor-dev-1` (the SAM2 trainer) | `unless-stopped` | Starts by itself, with TensorBoard. A training run that was going in it is **not** resumed: that is a decision for the run's owner. |
 | Nornir dev containers (`nornir-docker-cursor-dev-1` and similar) | none | Stay stopped until the editor or their script starts them. |
 
 Docker Desktop itself starts only when the account that runs it **signs in** to Windows ("Start Docker Desktop when
@@ -170,9 +170,9 @@ checks what each public name actually serves.
    docker ps -a --filter name=sam2-trainer-cursor-dev --format '{{.Names}}\t{{.Status}}'
    ```
 
-   `Exited (...) <n> minutes ago`, matching the restart, means a run may have been killed.
+   `Up <n> minutes` matching the restart (or `Exited (...) <n> minutes ago`) means a run may have been killed.
 
-2. Tell the run's owner. They restart the container and resume from the last save
+2. Tell the run's owner. They resume from the last save
    ([Run training and serving on one GPU safely](run-training-and-serving-on-one-gpu.md)). Before the resume,
    [Fix a broken /storage4 mount in the training container](fix-a-broken-storage4-mount-in-the-training-container.md),
    step 1, checks that the new container has its NAS share.
