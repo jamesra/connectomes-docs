@@ -52,7 +52,7 @@ On the web host itself, drop `-Target web` (`stack` is the alias for `stack.ps1`
 It prints the service version, then the menu:
 
 ```text
-Section correction service 1.8.0
+Section correction service 1.9.0
 
   1) Status
   2) Refresh volume

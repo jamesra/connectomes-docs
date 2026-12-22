@@ -6,6 +6,7 @@ sources:
   - Viking:Servers/Identity.DataContext/appsettings.json
   - Viking:Servers/Identity.DataContext/Identity.DataContext.csproj
   - Viking:Servers/Identity.DataContext/Migrations/**
+  - Viking:Servers/Identity.DataContext/Test-Migration.ps1
   - Viking:Servers/Identity.Models/Permissions.cs
   - Viking:Servers/IdentityServer/IdentityServerStandalone/Program.cs
   - Viking:Servers/IdentityServer/IdentityServerStandalone/.config/dotnet-tools.json
@@ -164,6 +165,22 @@ dotnet ef migrations has-pending-model-changes
 
 Expect `No changes have been made to the model since the last migration.` Anything else means a model change has no
 migration yet: go back to step 4.
+
+### Steps 1, 6 and 7 in one command
+
+For a migration that only changes the schema, `Test-Migration.ps1` runs the same checks on an empty database of its
+own. It starts a throwaway SQL Server container, applies every migration, reverts the newest one, applies it again, runs
+the check above, and removes the container, also when a step fails. It needs Docker and the `dotnet-ef` tool.
+
+% check: skip needs Docker and the dotnet-ef tool
+
+```powershell
+pwsh Viking/Servers/Identity.DataContext/Test-Migration.ps1
+```
+
+It ends with `PASSED: <newest migration> applies, reverts and applies again; the model has no changes without a
+migration.` and exits 1, naming the failed step, otherwise. It starts with no rows, so a migration that moves or deletes
+data still needs steps 2 and 6 by hand.
 
 ## 8. Run the Identity tests and the sign-in server
 

@@ -68,8 +68,9 @@ script:
    `NORNIR_DOCKER_USER_ROOT`; `stack.ps1` calls the same folder `-Root`); the `D:\Docker` paths on this page then start from that root.
 2. Starts `identity-devtest`.
 3. Starts `viking-annotation-sql` and waits until it is healthy.
-4. Drops `AnnotationTest`, builds it with the deploy script `CreateUpdateDatabase.sql`, checks it reached the last
-   `DBVersion`, and inserts the seed rows (StructureType 1, Structure 1, Location 1).
+4. Drops `AnnotationTest` and the container's own `VikingShared` catalog, creates an empty `VikingShared` with
+   `AnnotationTest` as its only member, builds `AnnotationTest` with the deploy script `CreateUpdateDatabase.sql`,
+   checks it reached the last `DBVersion`, and inserts the seed rows (StructureType 1, Structure 1, Location 1).
 5. Starts the {term}`gRPC` server from image `viking-annotation:test-stack`, never `:latest`, which real volumes run.
 6. Copies both self-signed certificates to `%TEMP%\annotation-test-stack-stack.pem` and
    `%TEMP%\viking-identity-test-stack.pem`.

@@ -73,6 +73,7 @@ noted.
 | `Clients/WebAnnotationModelTest` | `net48` | — (`dev` keeps no WCF code) | The WCF annotation model against a live server (see below). |
 | `Clients/WebAnnotationModel.gRPC.Tests` | — | `net8.0`, NUnit | The gRPC annotation stores. |
 | `Clients/MonogameTestbedTests` | — | `net9.0-windows` | MonogameTestbed (in `Clients/Viewer.sln` only). |
+| `Clients/Hamr/HamrTests` | — | `net10.0-windows` | Hamr, the meshing app (in `Clients/Viewer.sln` and `Everything.sln`). |
 | `GeometryTests` | `net48;net9.0` | `net48;net9.0` | `Geometry`, shared by the client and the servers. Takes a minute or two per framework. |
 
 The shared libraries the client ships also have test projects at the root: `AnnotationVizLibTests`, `GraphLibTest`,
