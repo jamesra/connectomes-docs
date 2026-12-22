@@ -39,6 +39,12 @@ SCRIPT_REL = "media/scripts/nornir_mosaic_report_figures.py"
 DATA = "Nornir test data RC2 sections 695 and 696 (the Nornir tutorial volume, built with nornir:prod 1.7.35)"
 #: Browser window for the render, wide enough that no report column wraps.
 WINDOW = (2300, 1400)
+#: Virtual time Edge lets the report's scripts run before the screenshot, in ms. Chosen by eye: the report's plots
+#: have drawn by then (checked on the tutorial volume's report).
+RENDER_VIRTUAL_TIME_MS = 5000
+#: Wait for Edge's screenshot file: 50 polls of 0.2 s = 10 s. Edge writes it within a second on this machine.
+SCREENSHOT_POLLS = 50
+SCREENSHOT_POLL_SECONDS = 0.2
 #: Crops of the raw screenshot, (left, top, right, bottom) in pixels, for the first section row (section 696).
 #: Measured on the render of the tutorial volume's report at ``WINDOW``.
 CROPS: dict[str, tuple[int, int, int, int]] = {
@@ -64,17 +70,17 @@ def patched_report(volume: Path, work: Path) -> Path:
     return out
 
 
-def render(edge: Path, page: Path, png: Path) -> None:
-    """Screenshot ``page`` with headless Edge at ``WINDOW``."""
+def render(edge: Path, page: Path, png: Path, window: tuple[int, int] = WINDOW) -> None:
+    """Screenshot ``page`` with headless Edge at ``window`` (shared with ``nornir_volume_report_figures``)."""
     # A profile of its own, or Edge hands the job to a running Edge and returns before the file exists.
     profile = png.parent / "edge-profile"
-    subprocess.run([str(edge), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=5000",
-                    f"--user-data-dir={profile}",
-                    f"--window-size={WINDOW[0]},{WINDOW[1]}", f"--screenshot={png}", page.as_uri()], check=True)
-    for _ in range(50):
+    subprocess.run([str(edge), "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                    f"--virtual-time-budget={RENDER_VIRTUAL_TIME_MS}", f"--user-data-dir={profile}",
+                    f"--window-size={window[0]},{window[1]}", f"--screenshot={png}", page.as_uri()], check=True)
+    for _ in range(SCREENSHOT_POLLS):
         if png.exists():
             return
-        time.sleep(0.2)
+        time.sleep(SCREENSHOT_POLL_SECONDS)
     raise SystemExit(f"Edge wrote no screenshot: {png}")
 
 

@@ -37,11 +37,11 @@ import pandas as pd
 from scipy.stats import binom
 
 from convergence_by_extent import BANDS, per_cell
+from stats_common import SEED
 
 #: Bootstrap draws; more draws make the interval's ends more repeatable, not narrower.
 BOOT = 10_000
 LEVEL = 0.95
-SEED = 1
 #: Below this many cells no order-statistic interval reaches 95 % (2 x 0.5**n > 0.05 for n < 6).
 MIN_ORDER_CELLS = 6
 #: Bootstrap medians that take this few distinct values give an interval whose ends jump from one count to the

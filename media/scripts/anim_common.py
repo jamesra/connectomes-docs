@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import shutil
 import subprocess
 from dataclasses import dataclass, field
@@ -68,11 +69,16 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+#: Percentiles of the values mapped to 0 and 1 by ``stretch``, so a few bright or dark pixels do not set the contrast.
+#: Provisional: a drawing choice.
+STRETCH_LOW_PCT, STRETCH_HIGH_PCT = 0.5, 99.5
+
+
 def stretch(arr: NDArray, mask: NDArray[np.bool_] | None = None) -> NDArray[np.float32]:
     """Map the 0.5-99.5 percentile range of ``arr`` (inside ``mask``) to 0-1, clipped."""
     arr = np.asarray(arr, dtype=np.float32)
     values = arr[mask] if mask is not None and mask.any() else arr
-    lo, hi = np.percentile(values, [0.5, 99.5])
+    lo, hi = np.percentile(values, [STRETCH_LOW_PCT, STRETCH_HIGH_PCT])
     if hi <= lo:
         hi = lo + 1.0
     return np.clip((arr - lo) / (hi - lo), 0.0, 1.0).astype(np.float32)
@@ -180,6 +186,11 @@ def timestamp(seconds: float) -> str:
     """WebVTT time ``hh:mm:ss.mmm``."""
     ms = round(seconds * 1000)
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d}.{ms % 1000:03d}"
+
+
+def ease(fraction: float) -> float:
+    """Cosine ease-in-out: 0 at ``fraction`` 0 and 1 at 1, slow at both ends, for camera moves and morphs."""
+    return 0.5 - 0.5 * math.cos(math.pi * fraction)
 
 
 def copy_to_static(paths: dict[str, Path], static_dir: Path) -> None:

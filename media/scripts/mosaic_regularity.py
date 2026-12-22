@@ -54,6 +54,9 @@ BIN_UM = 5.0
 MAX_UM = 60.0
 #: Random patterns drawn for the baseline.
 RUNS = 1000
+#: Rejection-sampling attempts allowed per random point in ``random_inside`` before it gives up. PROVISIONAL: no
+#: measurement behind 1000; a run that hits it would settle the value (it would stop with an error).
+ATTEMPTS_PER_POINT = 1000
 #: Points per µm of ring circumference used to measure how much of a ring lies inside the region.
 RING_SAMPLES_PER_UM = 2.0
 
@@ -112,7 +115,7 @@ def random_inside(n: int, edge: np.ndarray, rng: np.random.Generator, min_distan
     """``n`` uniform random points inside the convex region, none closer than ``min_distance`` to another."""
     low, high = edge.min(axis=0), edge.max(axis=0)
     points = np.empty((0, 2))
-    for _ in range(1000 * n):
+    for _ in range(ATTEMPTS_PER_POINT * n):
         candidate = rng.uniform(low, high, size=(1, 2))
         if distance_inside(candidate, edge)[0] < 0:
             continue

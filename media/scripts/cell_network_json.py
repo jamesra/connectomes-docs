@@ -42,7 +42,7 @@ import pandas as pd  # noqa: E402
 import requests  # noqa: E402
 
 from analyze_cell_network import OTHER, synapse_links  # noqa: E402
-from export_rc1_example import ODATA_URL, get_by_ids  # noqa: E402
+from export_rc1_example import CHUNK_SIZE, ODATA_URL, TIMEOUT_SECONDS, get_by_ids  # noqa: E402
 from intro_analysis_animation import partner_group  # noqa: E402
 
 #: Contact types in the order the explorer lists them: key, link type, direction, line style, words for one link.
@@ -88,9 +88,9 @@ def partner_locations(child_ids: list[int]) -> dict[int, dict[str, float]]:
     with requests.Session() as session:
         session.headers["Accept"] = "application/json"
         rows = []
-        for start in range(0, len(child_ids), 100):
-            chunk = ",".join(str(i) for i in sorted(child_ids)[start:start + 100])
-            response = session.get(f"{ODATA_URL}/Locations", timeout=120, params={
+        for start in range(0, len(child_ids), CHUNK_SIZE):
+            chunk = ",".join(str(i) for i in sorted(child_ids)[start:start + CHUNK_SIZE])
+            response = session.get(f"{ODATA_URL}/Locations", timeout=TIMEOUT_SECONDS, params={
                 "$filter": f"ParentID in ({chunk})", "$select": "ID,ParentID,VolumeX,VolumeY,Z"})
             response.raise_for_status()
             body = response.json()

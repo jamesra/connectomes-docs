@@ -55,9 +55,10 @@ from scipy.ndimage import map_coordinates
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from organelle_gallery import ODATA, VIKINGXML, auto_window, fetch, location
+from organelle_gallery import HTTP_TIMEOUT_SECONDS, ODATA, VIKINGXML, auto_window, fetch, location
 from structure_gallery import (
     LABEL_PX,
+    NM_PER_PIXEL,
     ROOT,
     SIZE,
     boxed_text,
@@ -93,7 +94,7 @@ PANEL = 400
 
 def odata(query: str) -> list[dict]:
     """Rows of an OData Locations query (read only)."""
-    with urllib.request.urlopen(f"{ODATA}/Locations?{query}", timeout=120) as response:
+    with urllib.request.urlopen(f"{ODATA}/Locations?{query}", timeout=HTTP_TIMEOUT_SECONDS) as response:
         return json.loads(response.read().decode("utf-8-sig"))["value"]
 
 
@@ -200,7 +201,7 @@ def ticks(draw: ImageDraw.ImageDraw, size: int, gap: int, length: int, width: in
 
 def small_bar(draw: ImageDraw.ImageDraw, size: int, ds: float, nm: int) -> None:
     """A scale bar for a panel smaller than SIZE, bottom left."""
-    length = round(nm / (2.176 * ds))
+    length = round(nm / (NM_PER_PIXEL * ds))
     f = font(LABEL_PX - 12)
     x0, y1 = 16, size - 16
     label = f"{nm} nm"
@@ -221,7 +222,7 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
     centre = location(CENTRE_LOCATION)
     if centre["ParentID"] != STRUCTURE_ID:
         raise SystemExit(f"location {CENTRE_LOCATION} is no longer on structure {STRUCTURE_ID}: {centre}")
-    with urllib.request.urlopen(f"{ODATA}/Locations({CENTRE_LOCATION})?$select=VolumeX,VolumeY", timeout=120) as rsp:
+    with urllib.request.urlopen(f"{ODATA}/Locations({CENTRE_LOCATION})?$select=VolumeX,VolumeY", timeout=HTTP_TIMEOUT_SECONDS) as rsp:
         vol = json.loads(rsp.read().decode("utf-8-sig"))
     cx, cy = float(vol["VolumeX"]), float(vol["VolumeY"])
     marked = sorted(int(q["Z"]) for q in odata("$filter=" + urllib.parse.quote(f"ParentID eq {STRUCTURE_ID}") + "&$select=Z"))

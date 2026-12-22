@@ -40,10 +40,10 @@ import pandas as pd
 from compare_cell_class import label_stem
 from field_coverage import GRID_UM, MIN_CABLE_UM, inside, intersection, load, shrink
 from morphometrics import convex_hull, polygon_area
+from stats_common import CI_HIGH_PCT, CI_LOW_PCT, PERM_TOLERANCE, SEED
 
 #: Random shifts of the second class; the smallest possible p-value is 2 / (RUNS + 1).
 RUNS = 1000
-SEED = 1
 #: Length of the random shifts (µm), as in class_independence.py.
 SHIFT_MIN_UM = 20.0
 SHIFT_MAX_UM = 80.0
@@ -105,8 +105,8 @@ def shift_test(r: dict, runs: int = RUNS, seed: int = SEED) -> tuple[tuple[float
 def two_sided(observed: float, null: np.ndarray) -> float:
     """Twice the smaller share of shifts at or beyond the observed value on either side, at most 1."""
     values = null[~np.isnan(null)]
-    low = (np.sum(values <= observed + 1e-12) + 1) / (len(values) + 1)
-    high = (np.sum(values >= observed - 1e-12) + 1) / (len(values) + 1)
+    low = (np.sum(values <= observed + PERM_TOLERANCE) + 1) / (len(values) + 1)
+    high = (np.sum(values >= observed - PERM_TOLERANCE) + 1) / (len(values) + 1)
     return float(min(1.0, 2 * min(low, high)))
 # [/rasters]
 
@@ -202,7 +202,7 @@ def main() -> None:
     print(f"window (both inner regions): {window_um2:.0f} um2; mean fields over a point there: "
           f"{args.a} {mean_a:.2f}, {args.b} {mean_b:.2f}")
     print(f"overlap ratio: {ratio:.2f}; random shifts ({len(values)} used): median {np.median(values):.2f}, "
-          f"95 % {np.percentile(values, 2.5):.2f} to {np.percentile(values, 97.5):.2f}; "
+          f"95 % {np.percentile(values, CI_LOW_PCT):.2f} to {np.percentile(values, CI_HIGH_PCT):.2f}; "
           f"p = {two_sided(ratio, null):.4f}")
     with pd.option_context("display.width", 200, "display.max_columns", 20):
         print(f"\n{len(pairs)} touching {args.a}-{args.b} pairs; median share of the smaller field "

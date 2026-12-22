@@ -246,7 +246,7 @@ def main() -> None:
     def morph(a: int, b: int, seconds: float, measured_ids, locked_ids) -> None:
         n = max(1, round(seconds * movie.fps))
         for k in range(1, n + 1):
-            t = 0.5 - 0.5 * math.cos(math.pi * k / n)
+            t = ac.ease(k / n)
             im.set_data(overlay(warped((1 - t) * coords[a] + t * coords[b])))
             set_points((1 - t) * landed[a] + t * landed[b], measured_ids, locked_ids)
             movie.frame()
@@ -316,7 +316,7 @@ def main() -> None:
     zoom = (cx - half, cx + half, cy + half, cy - half)
     n = round(1.2 * movie.fps)
     for k in range(1, n + 1):
-        t = 0.5 - 0.5 * math.cos(math.pi * k / n)
+        t = ac.ease(k / n)
         x0, x1, y0, y1 = ((1 - t) * f + t * z for f, z in zip(full, zoom))
         ax.set_xlim(x0, x1)
         ax.set_ylim(y0, y1)

@@ -17,6 +17,7 @@ from pathlib import Path
 LABEL = "linkcheck"
 TITLE = "Broken links on the documentation site"
 REPORTED = ("broken", "timeout")
+INFO_MAX_CHARS = 200  # characters of one linkcheck message in the issue table (readability, chosen by eye)
 
 
 def gh(*args: str) -> str:
@@ -46,7 +47,7 @@ def main() -> int:
              "How to fix each kind: source/how-to/fix-a-linkcheck-failure.md.", "",
              "| Page | Line | Status | Link | Detail |", "|---|---|---|---|---|"]
     for r in bad:
-        info = str(r.get("info", "")).replace("|", "\\|").replace("\n", " ")[:200]
+        info = str(r.get("info", "")).replace("|", "\\|").replace("\n", " ")[:INFO_MAX_CHARS]
         lines.append(f"| `{r['filename']}` | {r['lineno']} | {r['status']} | {r['uri']} | {info} |")
     body = "\n".join(lines)
     if number:

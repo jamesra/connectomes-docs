@@ -36,7 +36,7 @@ from pathlib import Path
 import pandas as pd
 
 from convergence import MIN_LINKED, MIN_SECTIONS, pathway
-from inclusion_grid import FRAGMENT_CUTS, LINKING_CUTS, MIN_CELLS, RIBBON_CUTS, one_at_a_time, summary
+from inclusion_grid import DARK_TEXT_ABOVE_SHADE, FRAGMENT_CUTS, LINKING_CUTS, MIN_CELLS, RIBBON_CUTS, one_at_a_time, summary
 from terminal_completeness import MIN_RIBBONS
 
 
@@ -96,7 +96,7 @@ def draw(table: pd.DataFrame, names: tuple[str, str], path: Path) -> None:
             for j, r in enumerate(ribbons):
                 row = part.loc[(f, r)]
                 shade = (row["Median"] - low) / (high - low) if high > low else 0.5
-                colour = "black" if shade > 0.55 else "white"
+                colour = "black" if shade > DARK_TEXT_ABOVE_SHADE else "white"
                 weight = "bold" if row["Default"] else "normal"
                 ax.text(j, i - 0.15, f"{row['Median']:g}", ha="center", va="center", color=colour, fontsize=16,
                         fontweight=weight)

@@ -243,7 +243,7 @@ def main() -> None:
     zoom = (cx - ZOOM_SIZE / 2, cx + ZOOM_SIZE / 2, cy + ZOOM_SIZE / 2, cy - ZOOM_SIZE / 2)
     n = round(1.5 * movie.fps)
     for k in range(1, n + 1):
-        t = 0.5 - 0.5 * math.cos(math.pi * k / n)
+        t = ac.ease(k / n)
         x0, x1, y0, y1 = ((1 - t) * f + t * z for f, z in zip(full, zoom))
         ax_img.set_xlim(x0, x1)
         ax_img.set_ylim(y0, y1)

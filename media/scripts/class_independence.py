@@ -42,10 +42,10 @@ from compare_cell_class import label_stem
 from edge_effects import distance_inside, nm_per_px, volume_edge
 from morphometrics import polygon_area
 from mosaic_regularity import BIN_UM, MAX_UM, MIN_SOMA_UM, RING_SAMPLES_PER_UM, somata
+from stats_common import CI_HIGH_PCT, CI_LOW_PCT, PERM_TOLERANCE, SEED
 
 #: Random shifts of the second pattern; the smallest possible p-value is 2 / (RUNS + 1).
 RUNS = 1000
-SEED = 1
 #: Length of the random shifts (µm). Shorter shifts keep part of the relation they should break; longer ones leave
 #: too little of RC1's region (about 250 µm across) in common.
 SHIFT_MIN_UM = 20.0
@@ -130,8 +130,8 @@ def shift_test(a: np.ndarray, b: np.ndarray, region: np.ndarray, runs: int = RUN
 def two_sided(observed: np.ndarray, null: np.ndarray) -> np.ndarray:
     """Twice the smaller share of shifts at or beyond the observed value on either side, at most 1."""
     n = np.sum(~np.isnan(null), axis=0)
-    low = (np.nansum(null <= observed + 1e-12, axis=0) + 1) / (n + 1)
-    high = (np.nansum(null >= observed - 1e-12, axis=0) + 1) / (n + 1)
+    low = (np.nansum(null <= observed + PERM_TOLERANCE, axis=0) + 1) / (n + 1)
+    high = (np.nansum(null >= observed - PERM_TOLERANCE, axis=0) + 1) / (n + 1)
     return np.minimum(1.0, 2 * np.minimum(low, high))
 # [/cross]
 
@@ -181,7 +181,7 @@ def draw(points: tuple[np.ndarray, np.ndarray], region: np.ndarray, profile: pd.
     ax = axes[2]
     for row, name in enumerate([f"{a} to nearest {b}", f"{b} to nearest {a}"]):
         values = null[:, row][~np.isnan(null[:, row])]
-        low, mid, high = np.percentile(values, [2.5, 50, 97.5])
+        low, mid, high = np.percentile(values, [CI_LOW_PCT, 50, CI_HIGH_PCT])
         y = 1 - row
         ax.plot([low, high], [y, y], color="0.6", lw=8, solid_capstyle="butt")
         ax.plot([mid], [y], marker="|", color="0.25", ms=16)
@@ -220,8 +220,8 @@ def main() -> None:
     p = two_sided(observed, null)
     radii = np.arange(0, MAX_UM + BIN_UM / 2, BIN_UM)
     profile = pd.DataFrame({"From_um": radii[:-1], "To_um": radii[1:], "Ratio": observed[2:].round(3),
-                            "Shift2.5": np.nanpercentile(null[:, 2:], 2.5, axis=0).round(3),
-                            "Shift97.5": np.nanpercentile(null[:, 2:], 97.5, axis=0).round(3),
+                            "Shift2.5": np.nanpercentile(null[:, 2:], CI_LOW_PCT, axis=0).round(3),
+                            "Shift97.5": np.nanpercentile(null[:, 2:], CI_HIGH_PCT, axis=0).round(3),
                             "p": p[2:].round(4)})
 
     print(f"{args.a}: {len(a)} somata ({left_a} cells with no soma left out); "
@@ -230,7 +230,7 @@ def main() -> None:
     for k, name in enumerate(names):
         column = null[:, k][~np.isnan(null[:, k])]
         print(f"{name}: {observed[k]:.2f}; random shifts: median {np.median(column):.2f}, "
-              f"95 % {np.percentile(column, 2.5):.2f} to {np.percentile(column, 97.5):.2f}; p = {p[k]:.4f}")
+              f"95 % {np.percentile(column, CI_LOW_PCT):.2f} to {np.percentile(column, CI_HIGH_PCT):.2f}; p = {p[k]:.4f}")
     outside = profile[(profile["Ratio"] < profile["Shift2.5"]) | (profile["Ratio"] > profile["Shift97.5"])]
     print(f"rings outside the shifts' 95 % band: "
           f"{', '.join(f'{r.From_um:g}-{r.To_um:g} um' for r in outside.itertuples()) or 'none'} "

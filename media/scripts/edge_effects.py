@@ -49,6 +49,8 @@ MIN_SECTIONS = 100
 TOUCH_UM = 5.0
 #: Linked share (%) at or above which a cell is drawn as well linked in the figure.
 WELL_LINKED = 70
+#: Floor of the log-scaled count axes, so cells with 0 partners still show. Provisional: a drawing choice.
+LOG_AXIS_FLOOR = 0.8
 #: Partner labels that name no class (see "Which labels to trust").
 NO_CLASS = ("(no label)", "NULL")
 
@@ -155,7 +157,7 @@ def draw(table: pd.DataFrame, title: str, path: Path, min_sections: int = MIN_SE
     well = whole["Linked %"] >= WELL_LINKED
     fig, axes = plt.subplots(2, 1, figsize=(7.5, 7.5), sharex=True)
     for ax, column in zip(axes, ["Partners", "Contacts"]):
-        y = whole[column].clip(lower=0.8)
+        y = whole[column].clip(lower=LOG_AXIS_FLOOR)
         ax.scatter(whole.loc[~well, "Soma_um"], y[~well], s=30, facecolors="none", edgecolors="#6b6b6b",
                    marker="o", label=f"under {WELL_LINKED} % of contacts linked")
         ax.scatter(whole.loc[well, "Soma_um"], y[well], s=34, color="#c45a00", marker="s",

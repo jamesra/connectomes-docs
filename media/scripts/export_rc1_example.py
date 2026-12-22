@@ -33,6 +33,8 @@ ODATA_URL = "https://websvc.codepharm.net/RC1/OData"
 # 2048 characters, so long ID lists are sent in chunks.
 CHUNK_SIZE = 100
 
+#: Seconds to wait for one OData or Export answer. Provisional: no measured distribution of answer times yet. The
+#: other OData scripts import it.
 TIMEOUT_SECONDS = 120
 
 

@@ -45,10 +45,10 @@ import pandas as pd
 
 from compare_cell_class import get_all, tracing_extent
 from convergence import MIN_SECTIONS, pathway
+from stats_common import PERM_TOLERANCE, SEED
 
 BANDS = 3
 PERMUTATIONS = 10_000
-SEED = 1
 #: A band with fewer cells than this of either class is flagged: its median difference rests on one or two cells.
 MIN_PER_CLASS = 3
 SIDES = {"post": ("Convergence", "Locations"), "pre": ("Divergence", "Outputs")}
@@ -113,7 +113,7 @@ def banded_test(cells: pd.DataFrame, measure: str, extent: str, a_name: str, ban
         shuffled = is_a.copy()
         for m in members:
             shuffled[m] = rng.permutation(shuffled[m])  # labels move only between cells of the same band
-        hits += abs(weighted_difference(values, shuffled, band, weighting)) >= abs(observed) - 1e-12
+        hits += abs(weighted_difference(values, shuffled, band, weighting)) >= abs(observed) - PERM_TOLERANCE
     return float(observed), float((hits + 1) / (n + 1))
 # [/test]
 

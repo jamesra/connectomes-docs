@@ -37,6 +37,10 @@ from connectivity_matrix import matrix_links
 #: Synapses closer than this (µm) count as local in the summary. Chosen from RC1's RodBC -> yAC Ai -> RodBC
 #: distances: the return synapses form a peak below it and the onward synapses start above it (see the how-to page).
 NEAR_UM = 2.0
+#: Histogram of distances between synapses, log-spaced (figure constants, chosen by eye): from 0.05 um to the larger of 200 um and the longest distance, in 40 bins.
+HIST_MIN_UM = 0.05
+HIST_MAX_FLOOR_UM = 200.0
+HIST_BINS = 40
 
 
 def matches(classes: pd.Series, pattern: str) -> pd.Series:
@@ -131,7 +135,7 @@ def draw(synapses: pd.DataFrame, motif: tuple[str, str, str], near: float, path:
     values = [synapses["Return_um"].dropna(), synapses["Onward_um"].dropna()]
     names = [f"to the nearest {b} synapse back onto the same {a} cell",
              f"to the nearest {b} synapse onto another {c} cell"]
-    bins = np.logspace(np.log10(0.05), np.log10(max(200.0, max(v.max() for v in values if len(v)))), 40)
+    bins = np.logspace(np.log10(HIST_MIN_UM), np.log10(max(HIST_MAX_FLOOR_UM, max(v.max() for v in values if len(v)))), HIST_BINS)
     fig, axes = plt.subplots(2, 1, figsize=(8, 7.5), sharex=True)
     for ax, v, name in zip(axes, values, names):
         ax.hist(v, bins=bins, color="#0072B2", edgecolor="white", linewidth=0.5)

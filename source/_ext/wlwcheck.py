@@ -10,6 +10,7 @@ from sphinx.util import logging
 logger = logging.getLogger(__name__)
 
 WLW_DOC = "reference/what-lives-where"
+FRONT_MATTER_CHARS = 600  # characters of a page searched for its page-kind line (same window idea as pagekind.FRONT_MATTER_LINES)
 SECTIONS: tuple[str, ...] = ("tutorials", "how-to", "explanation", "reference")
 # Pages that never get a row: held pages, and the held tutorial that is kept off the site.
 EXCLUDED: frozenset[str] = frozenset({
@@ -46,7 +47,7 @@ def pages_needing_rows(source: Path) -> set[str]:
                 continue
             if rel in EXCLUDED or rel in NOT_TOPICS:
                 continue
-            head = path.read_text(encoding="utf-8", errors="replace")[:600]
+            head = path.read_text(encoding="utf-8", errors="replace")[:FRONT_MATTER_CHARS]
             if re.search(r"^page-kind:\s*landing\s*$", head, re.M):
                 continue
             pages.add(rel)

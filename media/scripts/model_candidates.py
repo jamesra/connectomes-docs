@@ -57,6 +57,9 @@ MAX_BARE = 10.0  # % of cable further than REACH_UM from every synapse on the ce
 MIN_CABLE_SHARE = 0.5
 #: Cable further than this (µm, straight line) from every counted synapse is "bare".
 REACH_UM = 5.0
+#: Skeleton segments measured against all synapses per step; bounds the distance matrix to chunk x synapses floats.
+#: Throughput only, never changes a result.
+DISTANCE_CHUNK = 2000
 #: Order of the checks in the ``Fails`` column.
 CHECKS = {"NoSoma": lambda r: not r["Soma"], "Short": lambda r: r["Short"],
           "LeftOut": lambda r: r["LeftOut %"] > MAX_LEFT_OUT, "Unsized": lambda r: r["Unsized %"] > MAX_UNSIZED,
@@ -79,10 +82,10 @@ def measure(cell: int, ipl: IPL) -> dict:
     where = np.column_stack([counted["VolumeX"] * sx, counted["VolumeY"] * sy, counted["Z"] * sz]) / 1000
     middle = (skeleton.a + skeleton.b) / 2
     reach = np.full(len(middle), np.inf)
-    for start in range(0, len(middle), 2000):  # keeps the distance matrix small
-        part = middle[start:start + 2000]
+    for start in range(0, len(middle), DISTANCE_CHUNK):  # keeps the distance matrix small
+        part = middle[start:start + DISTANCE_CHUNK]
         if len(where):
-            reach[start:start + 2000] = np.linalg.norm(part[:, None, :] - where[None], axis=2).min(axis=1)
+            reach[start:start + DISTANCE_CHUNK] = np.linalg.norm(part[:, None, :] - where[None], axis=2).min(axis=1)
     cable = float(skeleton.length.sum())
     synapses = counted[counted["Contact"].isin(OUTPUTS + INPUTS)]
     return {"Cell": cell, "Soma": not 0 <= root_depth <= 1, "RootDepth": round(root_depth, 2),

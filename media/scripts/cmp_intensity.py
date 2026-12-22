@@ -68,6 +68,9 @@ TILE = 256
 MIN_RADIUS_UM = 2.0
 #: Default share of the radius sampled: the core of the soma, away from its membrane and the blur of the optical image.
 CORE = 0.6
+#: Most tile rows and columns read per section when its pixels are gathered; the loop stops at the first missing
+#: tile. Provisional: a cap above any section's tile grid at this level.
+MAX_TILES_PER_AXIS = 64
 #: One connection reused for every tile: about three times faster than a new connection per tile.
 SESSION = requests.Session()
 
@@ -207,9 +210,9 @@ def reference(folder: str, level: int = REFERENCE_LEVEL) -> np.ndarray:
     columns holding nothing but those two values are left out, and so is every remaining 0.
     """
     rows = []
-    for row in range(64):
+    for row in range(MAX_TILES_PER_AXIS):
         tiles = []
-        for column in range(64):
+        for column in range(MAX_TILES_PER_AXIS):
             image = tile(folder, level, column, row)
             if image is None:
                 break

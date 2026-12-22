@@ -37,7 +37,7 @@ from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from organelle_gallery import ODATA, VIKINGXML, fetch
+from organelle_gallery import HTTP_TIMEOUT_SECONDS, ODATA, VIKINGXML, fetch
 from small_structure_figures import fit_section, level_for, odata, render, small_bar, ticks
 from structure_gallery import LABEL_PX, ROOT, boxed_text, save_jpeg, sha256
 from anim_common import neutral_path  # noqa: E402
@@ -60,7 +60,7 @@ EXAMPLES = [
 
 def get(path: str) -> dict:
     """One OData entity (read only)."""
-    with urllib.request.urlopen(f"{ODATA}/{path}", timeout=120) as rsp:
+    with urllib.request.urlopen(f"{ODATA}/{path}", timeout=HTTP_TIMEOUT_SECONDS) as rsp:
         return json.loads(rsp.read().decode("utf-8-sig"))
 
 

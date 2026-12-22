@@ -39,10 +39,10 @@ from class_pair_tests import ALPHA, benjamini_hochberg
 from compare_cell_class import label_stem
 from connectivity_matrix import matrix_links
 from partner_outliers import MIN_LINKS, partner_profiles
+from stats_common import PERM_TOLERANCE, SEED
 
 #: Random relabellings; the smallest possible p-value is 1 / (PERMUTATIONS + 1).
 PERMUTATIONS = 10_000
-SEED = 1
 
 
 # [profiles]
@@ -106,7 +106,7 @@ def split_test(shares: pd.DataFrame, is_b: np.ndarray, permutations: int = PERMU
     for i in range(permutations):
         fake = rng.permutation(is_b)
         null[i] = balanced_accuracy(values, fake)
-        as_far += np.abs(values[fake].mean(axis=0) - values[~fake].mean(axis=0)) >= np.abs(difference) - 1e-12
+        as_far += np.abs(values[fake].mean(axis=0) - values[~fake].mean(axis=0)) >= np.abs(difference) - PERM_TOLERANCE
     partners = pd.DataFrame({"A_pct": 100 * values[~is_b].mean(axis=0), "B_pct": 100 * values[is_b].mean(axis=0),
                              "Difference_pct": 100 * difference,
                              "p": (as_far + 1) / (permutations + 1)}, index=shares.columns)
@@ -174,7 +174,7 @@ def main() -> None:
         raise SystemExit(f"{n_a} {a} and {n_b} {b} cells have {args.min_links} linked contacts onto labelled cells; "
                          f"each label needs at least 3 (check the spelling, or lower --min-links)")
     observed, null, partners = split_test(shares, is_b)
-    p = float((np.sum(null >= observed - 1e-12) + 1) / (len(null) + 1))
+    p = float((np.sum(null >= observed - PERM_TOLERANCE) + 1) / (len(null) + 1))
     circular, _ = split_profiles(links, a, b, args.min_links, merge=False)
     print(f"{n_a} {a} and {n_b} {b} cells with at least {args.min_links} linked contacts onto labelled cells")
     print(f"Held-out balanced accuracy: {observed:.2f} (0.5 is chance); "

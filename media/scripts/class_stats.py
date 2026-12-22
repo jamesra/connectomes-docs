@@ -28,11 +28,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from stats_common import CI_HIGH_PCT, CI_LOW_PCT, PERM_TOLERANCE, SEED
+
 #: Random relabellings for the permutation test, and resamples for the bootstrap intervals.
 PERMUTATIONS = 10_000
 BOOTSTRAPS = 5_000
-#: Fixed seed, so the same tables give the same p-values and intervals.
-SEED = 1
 
 
 # [effect]
@@ -50,7 +50,7 @@ def permutation_p(a: np.ndarray, b: np.ndarray, rng: np.random.Generator, n: int
     hits = 0
     for _ in range(n):
         shuffled = rng.permutation(pooled)
-        hits += abs(np.median(shuffled[:len(a)]) - np.median(shuffled[len(a):])) >= observed - 1e-12
+        hits += abs(np.median(shuffled[:len(a)]) - np.median(shuffled[len(a):])) >= observed - PERM_TOLERANCE
     return (hits + 1) / (n + 1)
 
 
@@ -58,7 +58,7 @@ def bootstrap_interval(a: np.ndarray, b: np.ndarray, statistic, rng: np.random.G
                        n: int = BOOTSTRAPS) -> tuple[float, float]:
     """95 % percentile interval of ``statistic(a, b)``, resampling the cells of each class with replacement."""
     values = [statistic(rng.choice(a, len(a)), rng.choice(b, len(b))) for _ in range(n)]
-    low, high = np.percentile(values, [2.5, 97.5])
+    low, high = np.percentile(values, [CI_LOW_PCT, CI_HIGH_PCT])
     return float(low), float(high)
 # [/effect]
 
@@ -94,7 +94,7 @@ def stratified_test(cells: pd.DataFrame, measure: str, extent: str, a_name: str,
         labels = is_a.copy()
         for g in groups:
             labels[g] = rng.permutation(labels[g])
-        hits += abs(difference(labels)) >= abs(observed) - 1e-12
+        hits += abs(difference(labels)) >= abs(observed) - PERM_TOLERANCE
     return float(observed), float((hits + 1) / (n + 1))
 # [/stratified]
 

@@ -38,6 +38,7 @@ import pandas as pd
 
 from compare_cell_class import class_cells, tracing_extent
 from partner_classes import partner_links
+from stats_common import CI_HIGH_PCT, CI_LOW_PCT, PERM_TOLERANCE
 
 LABEL = "GAC Aii"
 GAP = "Gap Junction"
@@ -85,13 +86,13 @@ def tradeoff(table: pd.DataFrame, first: str, second: str, seed: int = 1) -> dic
     ra, rb = residuals(x, a), residuals(x, b)
     rho = spearman(ra, rb)
     shuffled = np.array([spearman(ra, rng.permutation(rb)) for _ in range(N_PERM)])
-    p = (1 + np.sum(np.abs(shuffled) >= abs(rho) - 1e-12)) / (N_PERM + 1)
+    p = (1 + np.sum(np.abs(shuffled) >= abs(rho) - PERM_TOLERANCE)) / (N_PERM + 1)
     boot = []
     for _ in range(N_BOOT):
         pick = rng.integers(0, len(x), len(x))
         if np.ptp(x[pick]) > 0 and np.ptp(a[pick]) > 0 and np.ptp(b[pick]) > 0:
             boot.append(spearman(residuals(x[pick], a[pick]), residuals(x[pick], b[pick])))
-    low, high = np.percentile(boot, [2.5, 97.5])
+    low, high = np.percentile(boot, [CI_LOW_PCT, CI_HIGH_PCT])
     third = pd.qcut(table["Locations"].rank(method="first"), 3, labels=["low", "middle", "high"])
     bands = {f"rho {name} third": round(spearman(a[(third == name).to_numpy()], b[(third == name).to_numpy()]), 2)
              for name in ("low", "middle", "high")}

@@ -43,6 +43,9 @@ from synapse_length_agreement import contact_lines
 GAP_JUNCTION = "Gap Junction"
 #: Resamples of junctions for the 95 % intervals.
 BOOTSTRAP = 1000
+#: Histogram of log(length ratio) between two drawings: ratios beyond e**1.5 (about 4.5) or its inverse are piled at
+#: the ends; bins fixed at 0.05. Provisional: a drawing choice.
+LOG_RATIO_LIMIT, RATIO_HIST_BINS = 1.5, 61
 CHECKS = ("no partner", "two partners", "partner not a gap junction", "one-way link", "stored twice", "same cell",
           "sections differ")
 
@@ -199,17 +202,17 @@ def draw(found: pd.DataFrame, halves: int, junction_count: int, pairs: pd.DataFr
     ax.set_title(f"{halves} gap junction halves, {junction_count} linked pairs", fontsize=11)
 
     ax = axes[1]
-    bins = np.linspace(-1.5, 1.5, 61)
+    bins = np.linspace(-LOG_RATIO_LIMIT, LOG_RATIO_LIMIT, RATIO_HIST_BINS)
     for same, colour, style, name in ((True, "#2f6f4f", "-", "same annotator"),
                                       (False, "#c45a00", "--", "two annotators")):
         mine = pairs[pairs["Same"] == same]
         ratio = mine.loc[~mine["Copy"], "LogRatio"]
-        ax.hist(ratio.clip(-1.5, 1.5), bins=bins, histtype="step", lw=1.8, ls=style, color=colour,
+        ax.hist(ratio.clip(-LOG_RATIO_LIMIT, LOG_RATIO_LIMIT), bins=bins, histtype="step", lw=1.8, ls=style, color=colour,
                 label=f"{name}: {len(ratio)} drawn twice, {mine['Copy'].mean():.0%} of {len(mine)} are copies")
     ax.axvline(0, color="0.6", lw=1)
     ticks = np.log([0.25, 0.5, 1, 2, 4])
     ax.set_xticks(ticks, ["1/4", "1/2", "1", "2", "4"])
-    ax.set_xlim(-1.5, 1.5)
+    ax.set_xlim(-LOG_RATIO_LIMIT, LOG_RATIO_LIMIT)
     ax.set_yscale("log")
     ax.set_ylabel("section pairs (log scale)")
     ax.set_xlabel("length of one half over the other on a section\n"

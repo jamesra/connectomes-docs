@@ -46,6 +46,7 @@ from scipy import stats
 from annotator_mixed_model import class_models, contact_sizes
 from compare_cell_class import label_stem
 from synapse_length_agreement import contact_lines
+from stats_common import ALPHA, SEED, TARGET_POWER as TARGET
 
 #: True differences between the classes, in per cent of length.
 DIFFERENCES = (10, 15, 20, 30)
@@ -53,9 +54,6 @@ DIFFERENCES = (10, 15, 20, 30)
 CELLS = (3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50)
 #: Simulated studies per scenario, difference and number of cells.
 STUDIES = 2000
-#: Significance level of each test, and the power a study should reach.
-ALPHA, TARGET = 0.05, 0.8
-SEED = 1
 SCENARIOS = ("annotators as in RC1", "annotator part removed", "one annotator per class")
 
 

@@ -30,6 +30,7 @@ import numpy as np
 import pandas as pd
 
 from connectivity_matrix import NO_LABEL, OTHER, class_order, matrix_links
+from stats_common import ALPHA, PERM_TOLERANCE, SEED
 
 #: A presynaptic cell needs this many linked outputs onto labelled cells to give a share.
 MIN_LINKS = 5
@@ -37,11 +38,8 @@ MIN_LINKS = 5
 MIN_ROW_CELLS = 5
 #: Label shuffles per test; the smallest possible p-value is 1 / (PERMUTATIONS + 1).
 PERMUTATIONS = 20_000
-#: The false discovery rate to control, and the per-test threshold it is compared with.
-ALPHA = 0.05
 #: Reruns of the whole test on shuffled labels, to show what chance alone gives.
 SHUFFLED_RUNS = 20
-SEED = 1
 
 
 # [shares]
@@ -85,7 +83,7 @@ def permutation_test(shares: pd.DataFrame, cell_class: pd.Series, rows: list[str
     rng = np.random.default_rng(seed)
     as_far = np.zeros_like(observed)
     for _ in range(permutations):
-        as_far += np.abs(difference(member[:, rng.permutation(len(values))])) >= np.abs(observed) - 1e-12
+        as_far += np.abs(difference(member[:, rng.permutation(len(values))])) >= np.abs(observed) - PERM_TOLERANCE
     return observed, (as_far + 1) / (permutations + 1)
 # [/test]
 

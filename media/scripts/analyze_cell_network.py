@@ -35,10 +35,9 @@ import networkx as nx  # noqa: E402
 import pandas as pd  # noqa: E402
 import requests  # noqa: E402
 
-from export_rc1_example import export_cell  # noqa: E402
+from export_rc1_example import TIMEOUT_SECONDS, export_cell  # noqa: E402
 
 NETWORK_URL = "https://websvc.codepharm.net/RC1/Export/Network/gml"
-TIMEOUT_SECONDS = 120
 
 # Link types as the annotators record them, grouped for this analysis. A link is named by its presynaptic half
 # (the side that releases transmitter). Every other type (Adherens, Unknown, Touch, ...) is a contact, not a synapse.

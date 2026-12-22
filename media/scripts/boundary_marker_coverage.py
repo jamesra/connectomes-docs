@@ -46,6 +46,9 @@ RELEASE_TAG = "media-2026-12-08h"
 FAR_UM = 20.0
 #: Grid step (µm) for the shading.
 STEP_UM = 1.0
+#: The grid edges are the markers' extent rounded outward to a multiple of this, plus one more step of it (um).
+#: Provisional: a drawing choice.
+GRID_ROUND_UM = 10
 
 
 def sha256(path: Path) -> str:
@@ -60,8 +63,8 @@ def build(out: Path, static: bool, snippet: Path | None) -> None:
     sx, sy, _ = ipl.scale
     every = np.vstack([np.column_stack([s.markers["VolumeX"] * sx, s.markers["VolumeY"] * sy]) / 1000
                        for s in surfaces])
-    lo = np.floor(every.min(axis=0) / 10) * 10 - 10
-    hi = np.ceil(every.max(axis=0) / 10) * 10 + 10
+    lo = np.floor(every.min(axis=0) / GRID_ROUND_UM) * GRID_ROUND_UM - GRID_ROUND_UM
+    hi = np.ceil(every.max(axis=0) / GRID_ROUND_UM) * GRID_ROUND_UM + GRID_ROUND_UM
     gx, gy = np.meshgrid(np.arange(lo[0], hi[0] + STEP_UM, STEP_UM), np.arange(lo[1], hi[1] + STEP_UM, STEP_UM))
     grid = np.column_stack([gx.ravel(), gy.ravel()])
     zmin = min(int(s.markers["Z"].min()) for s in surfaces)

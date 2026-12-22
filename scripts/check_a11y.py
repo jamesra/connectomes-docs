@@ -33,11 +33,15 @@ def serve(root: Path):
     return server
 
 
+PA11Y_PAGE_TIMEOUT_MS = 60000  # milliseconds per page: limit protecting the run from a hung browser (provisional)
+ERROR_TAIL_CHARS = 2000  # characters of pa11y output echoed on failure
+
+
 def run_pa11y(urls: list[str], workdir: Path, name: str) -> dict:
     launch = {"args": ["--no-sandbox", "--disable-setuid-sandbox"]}
     if os.environ.get("PA11Y_CHROME"):
         launch["executablePath"] = os.environ["PA11Y_CHROME"]
-    config = {"defaults": {"standard": "WCAG2AA", "timeout": 60000, "chromeLaunchConfig": launch}, "urls": urls}
+    config = {"defaults": {"standard": "WCAG2AA", "timeout": PA11Y_PAGE_TIMEOUT_MS, "chromeLaunchConfig": launch}, "urls": urls}
     cfg = workdir / f"{name}.json"
     cfg.write_text(json.dumps(config), encoding="utf-8")
     proc = subprocess.run(
@@ -47,7 +51,7 @@ def run_pa11y(urls: list[str], workdir: Path, name: str) -> dict:
     try:
         return json.loads(proc.stdout)
     except json.JSONDecodeError:
-        sys.stderr.write(proc.stdout[-2000:] + proc.stderr[-2000:])
+        sys.stderr.write(proc.stdout[-ERROR_TAIL_CHARS:] + proc.stderr[-ERROR_TAIL_CHARS:])
         raise SystemExit("pa11y-ci produced no JSON result")
 
 

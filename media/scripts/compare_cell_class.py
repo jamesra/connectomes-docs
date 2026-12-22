@@ -23,10 +23,8 @@ import numpy as np
 import pandas as pd
 import requests
 
-ODATA = "https://websvc.codepharm.net/RC1/OData"
-TIMEOUT_SECONDS = 120
-#: IDs per request; IIS refuses query strings longer than about 2048 characters.
-CHUNK = 100
+from export_rc1_example import CHUNK_SIZE as CHUNK, ODATA_URL as ODATA, TIMEOUT_SECONDS
+
 #: Characters of IDs in one NetworkLinks(IDs=[...]) address; IIS refuses a path segment longer than 260.
 NETWORK_CHARS = 200
 #: The contact types compared, by their RC1 structure type names.

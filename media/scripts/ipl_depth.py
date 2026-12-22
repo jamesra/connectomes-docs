@@ -34,6 +34,15 @@ BOUNDARIES = {"INL": "INL-IPL Boundary", "GCL": "IPL-GCL Boundary"}
 #: Markers further than this many robust standard deviations from the surface fitted without them are left out and
 #: reported. On RC1 this leaves out only markers far off the others (outside the volume, or on the wrong layer).
 OUTLIER_SD = 5.0
+#: Points per block when the surface is evaluated, so the point-by-marker distance matrix stays small in memory
+#: (5000 x a few hundred markers). Provisional: not tuned.
+POINTS_PER_BLOCK = 5000
+#: Most refits of the surface while the set of markers used keeps changing. Provisional: the loop normally ends when
+#: the set stops changing, well before this.
+MAX_REFITS = 20
+#: Standard deviation of a normal distribution = 1.4826 x its median absolute deviation (1 / the 75th percentile of a
+#: standard normal; Rousseeuw and Croux 1993).
+MAD_TO_SD = 1.4826
 #: Width (µm) of the Gaussian that bends the trend toward nearby markers. On RC1, leave-one-out errors for 5, 10, 20
 #: and 40 µm were smallest at 10 µm for the INL markers and close to it for the GCL markers.
 SMOOTH_UM = 10.0
@@ -78,9 +87,9 @@ class BoundarySurface:
     def height(self, xy: np.ndarray) -> np.ndarray:
         """The surface's z (µm) at each (x, y) in µm."""
         out = np.empty(len(xy))
-        for start in range(0, len(xy), 5000):  # keeps the distance matrix small
-            part = xy[start:start + 5000]
-            out[start:start + 5000] = _trend_terms(part) @ self.coefficients + self._bend(part)
+        for start in range(0, len(xy), POINTS_PER_BLOCK):  # keeps the distance matrix small
+            part = xy[start:start + POINTS_PER_BLOCK]
+            out[start:start + POINTS_PER_BLOCK] = _trend_terms(part) @ self.coefficients + self._bend(part)
         return out
 
     def leave_one_out_um(self) -> float:
@@ -91,10 +100,10 @@ class BoundarySurface:
     def nearest_marker_um(self, xy: np.ndarray) -> np.ndarray:
         """Distance (µm) in x and y from each point to the nearest marker used."""
         out = np.empty(len(xy))
-        for start in range(0, len(xy), 5000):
-            part = xy[start:start + 5000]
+        for start in range(0, len(xy), POINTS_PER_BLOCK):
+            part = xy[start:start + POINTS_PER_BLOCK]
             d2 = ((part[:, None, :] - self.xyz[None, :, :2]) ** 2).sum(axis=2)
-            out[start:start + 5000] = np.sqrt(d2.min(axis=1))
+            out[start:start + POINTS_PER_BLOCK] = np.sqrt(d2.min(axis=1))
         return out
 
 
@@ -106,7 +115,7 @@ def fit_boundary(name: str, scale: tuple[float, float, float]) -> BoundarySurfac
                                               "$select": "ID,ParentID,Z,VolumeX,VolumeY"}))
     xyz = to_um(rows, scale)
     used = np.ones(len(rows), dtype=bool)
-    for _ in range(20):  # refit until the set of markers used stops changing
+    for _ in range(MAX_REFITS):  # refit until the set of markers used stops changing
         coefficients, *_ = np.linalg.lstsq(_trend_terms(xyz[used, :2]), xyz[used, 2], rcond=None)
         surface = BoundarySurface(name, rows, xyz[used], coefficients,
                                   xyz[used, 2] - _trend_terms(xyz[used, :2]) @ coefficients)
@@ -116,7 +125,7 @@ def fit_boundary(name: str, scale: tuple[float, float, float]) -> BoundarySurfac
         residual[used] = xyz[used, 2] - (_trend_terms(xyz[used, :2]) @ coefficients
                                          + surface._bend(xyz[used, :2], skip_self=True))
         residual[~used] = xyz[~used, 2] - surface.height(xyz[~used, :2])
-        spread = 1.4826 * np.median(np.abs(residual[used]))  # a standard deviation that ignores outliers
+        spread = MAD_TO_SD * np.median(np.abs(residual[used]))  # a standard deviation that ignores outliers
         now_used = np.abs(residual) <= OUTLIER_SD * spread
         if (now_used == used).all():
             break

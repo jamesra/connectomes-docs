@@ -88,17 +88,21 @@ DAMAGES = [
 ]
 #: The dirt view is centred on Gap Junction 92521's location on section 261 (its notes call the section "blown").
 DIRT_STRUCTURE = 92521
+#: Robust affine fit of one section's map: at most this many refits, a point is dropped when its residual exceeds
+#: ROBUST_FACTOR x the median residual (never below MIN_RESIDUAL_PX), and a fit keeps at least MIN_FIT_POINTS points
+#: (an affine map has 3 exact points; one more leaves a residual). Provisional: not tuned on these sections.
+MAX_REFITS, ROBUST_FACTOR, MIN_RESIDUAL_PX, MIN_FIT_POINTS = 4, 3.0, 20.0, 4
 
 
 def robust_lstsq(src: np.ndarray, dst: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Affine least squares src -> dst that drops points far off the fit and fits again; returns a, residuals, kept."""
     keep = np.ones(len(src), bool)
-    for _ in range(4):
+    for _ in range(MAX_REFITS):
         a, *_ = np.linalg.lstsq(src[keep], dst[keep], rcond=None)
         res = np.linalg.norm(src @ a - dst, axis=1)
-        limit = max(3.0 * float(np.median(res[keep])), 20.0)
+        limit = max(ROBUST_FACTOR * float(np.median(res[keep])), MIN_RESIDUAL_PX)
         new = res <= limit
-        if new.sum() < 4 or (new == keep).all():
+        if new.sum() < MIN_FIT_POINTS or (new == keep).all():
             break
         keep = new
     return a, res, keep
@@ -110,7 +114,7 @@ def circles(z: int, xcol: str, ycol: str, x: float, y: float, r: float = FIT_RAD
     flt = (f"TypeCode eq 1 and Z eq {z} and {xcol} gt {x - r:.0f} and {xcol} lt {x + r:.0f} "
            f"and {ycol} gt {y - r:.0f} and {ycol} lt {y + r:.0f}")
     rows = odata("$filter=" + urllib.parse.quote(flt) + "&$select=ID,X,Y,VolumeX,VolumeY&$top=500")
-    if len(rows) < 4:
+    if len(rows) < MIN_FIT_POINTS:
         raise SystemExit(f"section {z}: only {len(rows)} circles near ({x:.0f}, {y:.0f}); cannot fit its map")
     return rows
 

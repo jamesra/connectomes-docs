@@ -38,7 +38,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from anim_common import neutral_path  # noqa: E402
+from anim_common import neutral_path, timestamp  # noqa: E402
 
 SCRIPT_REL = "media/scripts/intro_movie.py"
 FPS = 24
@@ -186,12 +186,6 @@ def find_ffmpeg() -> str:
     import imageio_ffmpeg  # type: ignore[import-not-found]
 
     return str(imageio_ffmpeg.get_ffmpeg_exe())
-
-
-def timestamp(seconds: float) -> str:
-    """WebVTT time ``hh:mm:ss.mmm``."""
-    ms = round(seconds * 1000)
-    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d}.{ms % 1000:03d}"
 
 
 def sha256(path: Path) -> str:

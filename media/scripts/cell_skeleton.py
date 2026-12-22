@@ -35,9 +35,9 @@ from typing import Any
 import requests
 
 from corrected_positions import apply_to_locations
+from export_rc1_example import TIMEOUT_SECONDS
 
 SERVICE = "https://websvc.codepharm.net"
-TIMEOUT_SECONDS = 120
 
 #: Location TypeCode values (Viking AnnotationInterfaces/LocationType.cs).
 POINT, CIRCLE, POLYLINE, POLYGON, OPENCURVE, CURVEPOLYGON, CLOSEDCURVE = 0, 1, 3, 4, 5, 6, 7

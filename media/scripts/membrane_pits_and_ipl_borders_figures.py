@@ -42,9 +42,9 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import small_structure_figures as ssf  # noqa: E402
-from organelle_gallery import ODATA, VIKINGXML, fetch  # noqa: E402
+from organelle_gallery import HTTP_PAGED_TIMEOUT_SECONDS, HTTP_TIMEOUT_SECONDS, ODATA, VIKINGXML, fetch  # noqa: E402
 from small_structure_figures import fit_section, level_for, odata, render, small_bar, ticks  # noqa: E402
-from structure_gallery import LABEL_PX, ROOT, boxed_text, font, save_jpeg, sha256  # noqa: E402
+from structure_gallery import LABEL_PX, NM_PER_PIXEL, ROOT, boxed_text, font, save_jpeg, sha256  # noqa: E402
 from anim_common import neutral_path  # noqa: E402
 
 SCRIPT_REL = "media/scripts/membrane_pits_and_ipl_borders_figures.py"
@@ -77,7 +77,7 @@ BORDERS = [
 
 def get(path: str) -> dict:
     """One OData entity (read only)."""
-    with urllib.request.urlopen(f"{ODATA}/{path}", timeout=120) as rsp:
+    with urllib.request.urlopen(f"{ODATA}/{path}", timeout=HTTP_TIMEOUT_SECONDS) as rsp:
         return json.loads(rsp.read().decode("utf-8-sig"))
 
 
@@ -86,7 +86,7 @@ def get_all(path: str) -> list[dict]:
     rows: list[dict] = []
     url: str | None = f"{ODATA}/{path}"
     while url:
-        with urllib.request.urlopen(url, timeout=300) as rsp:
+        with urllib.request.urlopen(url, timeout=HTTP_PAGED_TIMEOUT_SECONDS) as rsp:
             page = json.loads(rsp.read().decode("utf-8-sig"))
         rows += page["value"]
         url = page.get("@odata.nextLink")
@@ -107,7 +107,7 @@ def _fetch_or_black(url: str, cache: Path) -> bytes:
 
 def um_bar(draw: ImageDraw.ImageDraw, size: int, ds: float, um: int) -> None:
     """A scale bar labelled in micrometres, bottom left (``small_bar`` labels nanometres)."""
-    length = round(um * 1000 / (2.176 * ds))
+    length = round(um * 1000 / (NM_PER_PIXEL * ds))
     f = font(LABEL_PX - 12)
     x0, y1 = 16, size - 16
     label = f"{um} µm"

@@ -24,7 +24,10 @@ MANIFEST: Path = ROOT / "media" / "manifest.json"
 DEST: Path = ROOT / "source" / "_static" / "figures"
 #: A drive letter path or a host name (.edu, .net, .com) in a manifest text: the manifest is public and records
 #: neutral names such as ``<repo>/...`` and ``<lab storage server>/...`` instead.
-PRIVATE_TEXT = re.compile(r"[A-Za-z]:[\\/]|\b[\w-]+(?:\.[\w-]+)*\.(?:edu|net|com)\b")
+DOWNLOAD_ATTEMPTS = 3  # tries per asset: GitHub's download host answers a 5xx now and then (provisional)
+DOWNLOAD_TIMEOUT_S = 60  # seconds per request: limit protecting the build from a hung host (provisional)
+RETRY_BACKOFF_S = 5  # seconds added per failed attempt (provisional)
+PRIVATE_TEXT =re.compile(r"[A-Za-z]:[\\/]|\b[\w-]+(?:\.[\w-]+)*\.(?:edu|net|com)\b")
 
 
 def sha256(path: Path) -> str:
@@ -64,9 +67,9 @@ def fetch(repo: str) -> int:
         url = f"https://github.com/{repo}/releases/download/{tag}/{asset}"
         target.parent.mkdir(parents=True, exist_ok=True)
         error: Exception | None = None
-        for attempt in range(3):  # GitHub's download host answers a 5xx now and then
+        for attempt in range(DOWNLOAD_ATTEMPTS):
             try:
-                with urllib.request.urlopen(url, timeout=60) as response:
+                with urllib.request.urlopen(url, timeout=DOWNLOAD_TIMEOUT_S) as response:
                     target.write_bytes(response.read())
                 error = None
                 break
@@ -76,7 +79,7 @@ def fetch(repo: str) -> int:
                     break
             except (urllib.error.URLError, TimeoutError) as e:
                 error = e
-            time.sleep(5 * (attempt + 1))
+            time.sleep(RETRY_BACKOFF_S * (attempt + 1))
         if error is not None:
             print(f"fetch_media: {name} from {url} failed: {error}", file=sys.stderr)
             failures += 1

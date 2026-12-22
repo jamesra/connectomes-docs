@@ -38,12 +38,15 @@ from compare_cell_class import label_stem
 from edge_effects import distance_inside, nm_per_px, volume_edge
 from morphometrics import polygon_area
 from mosaic_regularity import MIN_SOMA_UM, random_inside, regularity, somata
+from stats_common import PERM_TOLERANCE, SEED
 
 #: Random patterns per baseline and random splits for the two-label test.
 RUNS = 1000
-SEED = 1
 #: Fewer whole domains than this inside the region give no Voronoi index.
 MIN_DOMAINS = 5
+#: The "large square" that bounds every Voronoi domain is this many times the region's longest side, so no domain
+#: is cut by it. Provisional: any value well above 2 gives the same domains.
+SPAN_FACTOR = 10
 
 
 # [voronoi]
@@ -66,7 +69,7 @@ def voronoi_domains(points: np.ndarray, edge: np.ndarray) -> tuple[np.ndarray, n
     A domain is cut from a large square by the perpendicular bisector with every other point, nearest first. A
     domain that is unbounded, or that reaches beyond the region's edge, is marked as not inside.
     """
-    span = 10 * float(np.ptp(edge, axis=0).max())
+    span = SPAN_FACTOR * float(np.ptp(edge, axis=0).max())
     centre = edge.mean(axis=0)
     square = centre + span * np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]], dtype=float)
     areas, inside, polygons = [], [], []
@@ -226,7 +229,7 @@ def main() -> None:
         a, b = (t[["X_um", "Y_um"]].to_numpy(float) for t in tables)
         union = regularity(np.vstack([a, b]), edge)[0]
         observed, null = split_test(a, b, edge, args.runs)
-        p = (np.sum(null >= observed - 1e-12) + 1) / (len(null) + 1)
+        p = (np.sum(null >= observed - PERM_TOLERANCE) + 1) / (len(null) + 1)
         print(f"both labels as one class: nearest-neighbour index {union:.2f}")
         print(f"mean of the two labels' indices {observed:.2f}; random splits of the same somata: median "
               f"{np.median(null):.2f}, 95th percentile {np.percentile(null, 95):.2f}; p = {p:.4f} "

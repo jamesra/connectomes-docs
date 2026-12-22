@@ -15,6 +15,10 @@ import os
 import pandas as pd
 
 
+#: Seconds to wait for one CorrectStructures answer. Provisional: no measured answer times.
+CORRECT_TIMEOUT_SECONDS = 300
+
+
 def open_stub():
     """The service's ``CorrectStructures`` call; the one place that opens the channel (and would add credentials)."""
     import grpc
@@ -35,7 +39,7 @@ def corrected_locations(structure_ids: list[int], volume: str = "RC1", stos_grou
     request = pb.CorrectStructuresRequest(
         set=pb.CorrectionSetId(volume_name=volume, stos_group=stos_group), structure_ids=structure_ids,
         include_children=include_children, correction=getattr(pb, f"CORRECTION_MODE_{mode}"))
-    answer = open_stub()(request, timeout=300)
+    answer = open_stub()(request, timeout=CORRECT_TIMEOUT_SECONDS)
     rows = [(c.location_id, c.structure_id, c.z, c.position.x, c.position.y, c.unresolved_jump)
             for c in answer.locations]
     stamp = answer.stamp if answer.HasField("stamp") else None

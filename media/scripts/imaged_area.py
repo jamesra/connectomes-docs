@@ -28,6 +28,9 @@ from shapely.ops import transform as map_shape
 from shapely.ops import unary_union
 
 TILE_TRANSFORMS = ("GridTransform_double_2_2", "MeshTransform_double_2_2")
+#: Seconds to wait for the volume's VikingXML, and for one mosaic file. Provisional: no measured download times;
+#: mosaics are the larger transfer.
+XML_TIMEOUT_SECONDS, MOSAIC_TIMEOUT_SECONDS = 120, 300
 PAIRS = re.compile(r"(-?[\d.eE+-]+)\s+(-?[\d.eE+-]+)")
 
 
@@ -37,7 +40,7 @@ def _attr(e: ET.Element, name: str) -> str | None:  # older VikingXML files spel
 
 def mosaic_urls(volume_xml: str) -> dict[int, str]:
     """Section number -> the mosaic Viking shows it with, read from the volume's VikingXML."""
-    root = ET.fromstring(requests.get(volume_xml, timeout=120).content)
+    root = ET.fromstring(requests.get(volume_xml, timeout=XML_TIMEOUT_SECONDS).content)
     base = (_attr(root, "Path") or volume_xml.rsplit("/", 1)[0]).rstrip("/")
     urls: dict[int, str] = {}
     for s in root.iter():
@@ -55,7 +58,7 @@ def imaged_area(url: str, cache: Path = Path("mosaics")):
     file = cache / url.split("/", 3)[3].replace("/", "_")
     if not file.exists():
         cache.mkdir(exist_ok=True)
-        r = requests.get(url, timeout=300)
+        r = requests.get(url, timeout=MOSAIC_TIMEOUT_SECONDS)
         r.raise_for_status()
         file.write_bytes(r.content)
     tiles = []

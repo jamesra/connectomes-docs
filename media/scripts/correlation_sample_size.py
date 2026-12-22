@@ -44,6 +44,7 @@ from scipy import stats
 
 from aii_partner_tradeoff import MIN_LOCATIONS, partner_counts, residuals
 from compare_cell_class import class_cells
+from stats_common import ALPHA, SEED, TARGET_POWER as TARGET
 
 #: True rank correlations of the two residuals to simulate (negative: a trade-off). 0 gives false positives.
 CORRELATIONS = (0.0, -0.2, -0.3, -0.4, -0.5)
@@ -51,9 +52,6 @@ CORRELATIONS = (0.0, -0.2, -0.3, -0.4, -0.5)
 CELLS = (10, 15, 20, 25, 30, 35, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200)
 #: Simulated studies per correlation and number of cells.
 STUDIES = 2000
-#: Significance level of each test, and the power a study should reach.
-ALPHA, TARGET = 0.05, 0.8
-SEED = 1
 
 
 # [templates]

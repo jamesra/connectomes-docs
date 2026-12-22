@@ -31,6 +31,9 @@ import numpy as np
 import requests
 from PIL import Image, ImageDraw, ImageFilter
 
+#: Seconds to wait for the demo server: an upload, one segment call (the model runs), and the cleanup delete.
+#: Provisional: no measured answer times.
+UPLOAD_TIMEOUT_SECONDS, SEGMENT_TIMEOUT_SECONDS, DELETE_TIMEOUT_SECONDS = 300, 600, 60
 FPS = 24
 #: Downsample of the input frame and of the base frame (clip specs intro-seg-input and intro-volume).
 INPUT_DS, BASE_DS = 1, 5
@@ -50,14 +53,14 @@ def segment(server: str, png: Path, click: tuple[int, int]) -> tuple[np.ndarray,
     buf = io.BytesIO()
     image.save(buf, format="PNG")
     r = requests.post(f"{server}/api/images", data=buf.getvalue(), headers={**headers, "Content-Type": "image/png"},
-                      timeout=300)
+                      timeout=UPLOAD_TIMEOUT_SECONDS)
     r.raise_for_status()
     image_id = r.headers["X-Image-Id"]
     body = {"points": [{"x": click[0], "y": click[1], "label": 1}]}
-    r = requests.post(f"{server}/api/images/{image_id}/segment", json=body, headers=headers, timeout=600)
+    r = requests.post(f"{server}/api/images/{image_id}/segment", json=body, headers=headers, timeout=SEGMENT_TIMEOUT_SECONDS)
     r.raise_for_status()
     segments = r.json()["segments"]
-    requests.delete(f"{server}/api/images/{image_id}", headers=headers, timeout=60)
+    requests.delete(f"{server}/api/images/{image_id}", headers=headers, timeout=DELETE_TIMEOUT_SECONDS)
     if not segments:
         raise SystemExit("the server proposed no segment for this click")
     full = np.zeros((image.height, image.width), dtype=bool)

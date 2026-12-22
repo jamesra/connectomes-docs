@@ -32,6 +32,7 @@ import pandas as pd
 
 from compare_cell_class import class_cells
 from gap_junction_density import run
+from stats_common import CI_HIGH_PCT, CI_LOW_PCT
 
 LABEL = "GAC Aii"
 #: Cells with less cable than this (µm) are left out of the fit and the figure.
@@ -68,8 +69,8 @@ def trend(x: np.ndarray, y: np.ndarray, grid: np.ndarray, rng: np.random.Generat
         b, a = np.polyfit(lx[pick], y[pick], 1)
         slopes.append(b)
         lines.append(a + b * np.log10(grid))
-    low, high = np.percentile(lines, [2.5, 97.5], axis=0)
-    return slope, tuple(np.percentile(slopes, [2.5, 97.5])), intercept + slope * np.log10(grid), low, high
+    low, high = np.percentile(lines, [CI_LOW_PCT, CI_HIGH_PCT], axis=0)
+    return slope, tuple(np.percentile(slopes, [CI_LOW_PCT, CI_HIGH_PCT])), intercept + slope * np.log10(grid), low, high
 
 
 def fit_all(cells: pd.DataFrame, seed: int = 1) -> tuple[pd.DataFrame, dict]:

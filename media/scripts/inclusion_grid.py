@@ -45,6 +45,9 @@ RIBBON_CUTS = (0, 10, 20, 30)
 LINKING_CUTS = (0, 50, 70, 90)
 #: A combination keeping fewer cells than this is flagged: its median rests on a handful of cells.
 MIN_CELLS = 10
+#: Position on the colour scale (0 = lowest median, 1 = highest) above which a cell's fill is light enough for black
+#: text instead of white. Provisional: set by eye on the figures, not measured against a contrast ratio.
+DARK_TEXT_ABOVE_SHADE = 0.55
 RULES = {"Fragment cut": ("Sections", MIN_SECTIONS), "Ribbon cut": ("Outputs", MIN_RIBBONS),
          "Linking cut": ("Linked %", MIN_LINKED)}
 
@@ -110,7 +113,7 @@ def draw(table: pd.DataFrame, names: tuple[str, str], path: Path) -> None:
             for j, r in enumerate(ribbons):
                 row = part.loc[(f, r)]
                 shade = (row["Median"] - low) / (high - low) if high > low else 0.5
-                colour = "black" if shade > 0.55 else "white"
+                colour = "black" if shade > DARK_TEXT_ABOVE_SHADE else "white"
                 weight = "bold" if row["Default"] else "normal"
                 ax.text(j, i - 0.15, f"{row['Median']:g}", ha="center", va="center", color=colour, fontsize=16,
                         fontweight=weight)

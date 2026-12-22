@@ -9,7 +9,8 @@ from sphinx.util import logging
 logger = logging.getLogger(__name__)
 
 PAGE_KINDS: frozenset[str] = frozenset({"tutorial", "how-to", "reference", "explanation", "landing"})
-LONG_ALT_CHARS: int = 600
+LONG_ALT_CHARS: int = 600  # characters; info-level hint only, chosen by eye
+FRONT_MATTER_LINES: int = 20  # page-kind must sit in the first lines of a page
 
 
 def is_exempt(app: Sphinx, docname: str) -> bool:
@@ -22,7 +23,7 @@ def check_page_kind(app: Sphinx, docname: str, source: list[str]) -> None:
     if is_exempt(app, docname):
         return
     kind: str | None = None
-    for line in source[0].splitlines()[:20]:
+    for line in source[0].splitlines()[:FRONT_MATTER_LINES]:
         stripped = line.strip()
         for prefix in ("page-kind:", ":page-kind:"):
             if stripped.startswith(prefix):

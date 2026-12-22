@@ -28,13 +28,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import subprocess
 import tempfile
-import time
 from pathlib import Path
 
 from PIL import Image
 from anim_common import neutral_path  # noqa: E402
+from nornir_mosaic_report_figures import render  # noqa: E402
 
 DEFAULT_VOLUME = r"D:\Docker\Data\connectomes-docs\nornir-tutorial-1734\volume"
 DEFAULT_OUT = r"D:\Docker\Data\connectomes-docs\media\volume-report"
@@ -58,20 +57,6 @@ def patched_report(volume: Path, work: Path) -> Path:
     out = work / "VolumeReport.patched.html"
     out.write_text(html, encoding="utf-8")
     return out
-
-
-def render(edge: Path, page: Path, png: Path) -> None:
-    """Screenshot ``page`` with headless Edge at ``WINDOW``."""
-    # A profile of its own, or Edge hands the job to a running Edge and returns before the file exists.
-    profile = png.parent / "edge-profile"
-    subprocess.run([str(edge), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=5000",
-                    f"--user-data-dir={profile}",
-                    f"--window-size={WINDOW[0]},{WINDOW[1]}", f"--screenshot={png}", page.as_uri()], check=True)
-    for _ in range(50):
-        if png.exists():
-            return
-        time.sleep(0.2)
-    raise SystemExit(f"Edge wrote no screenshot: {png}")
 
 
 def rows_box(shot: Image.Image) -> tuple[int, int, int, int]:
@@ -117,7 +102,7 @@ def main() -> None:
     entries: dict[str, dict[str, object]] = {}
 
     raw = work / "VolumeReport.raw.png"
-    render(args.edge, patched_report(args.volume, work), raw)
+    render(args.edge, patched_report(args.volume, work), raw, WINDOW)
     name = "volume-report/volume-report-rows.png"
     out = args.out_dir / Path(name).name
     with Image.open(raw) as shot:

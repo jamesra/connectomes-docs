@@ -40,6 +40,9 @@ from connectivity_matrix import NO_LABEL, OTHER, matrix_links
 BOOT = 10_000
 #: The interval's coverage.
 LEVEL = 0.95
+#: Standard-normal 97.5th percentile, the z of a two-sided 95 % Wilson interval (``scipy.stats.norm.ppf(0.975)`` =
+#: 1.959964); it matches ``LEVEL``.
+WILSON_Z = 1.959964
 #: Fewer cells than this and the bootstrap interval is too narrow to trust; the script warns.
 FEW_CELLS = 10
 SEED = 1
@@ -81,7 +84,7 @@ def bootstrap(counts: pd.DataFrame, boot: int = BOOT, seed: int = SEED) -> pd.Da
 
 
 # [wilson]
-def wilson(successes: np.ndarray, n: float, z: float = 1.959964) -> tuple[np.ndarray, np.ndarray]:
+def wilson(successes: np.ndarray, n: float, z: float = WILSON_Z) -> tuple[np.ndarray, np.ndarray]:
     """Wilson's 95 % interval for a proportion, treating each of the ``n`` synapses as an independent sample."""
     p = successes / n
     centre = (p + z * z / (2 * n)) / (1 + z * z / n)

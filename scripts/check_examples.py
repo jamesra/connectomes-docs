@@ -69,7 +69,12 @@ HELD = {
 }
 
 RC1 = "https://websvc.codepharm.net/RC1"
-TIMEOUT = 60
+TIMEOUT = 60  # seconds per HTTP request or git/curl command: limit protecting the check from a hung server (provisional)
+SUBPROCESS_TIMEOUT_S = 900  # seconds for one example-block command (clone, build): limit protecting the run (provisional)
+PAGE_READ_LIMIT = 64 * 2**10  # bytes read of a page: enough for a motif match; the 64 KiB in the module docstring
+PROBE_READ_LIMIT = 4 * 2**10  # bytes read when only the status matters
+RECORD_READ_LIMIT = 8 * 2**20  # bytes: one OData record or raw source file; larger is not an example
+TREE_READ_LIMIT = 32 * 2**20  # bytes: GitHub recursive tree listing of a whole repository
 UA = {"User-Agent": "connectomes-docs-example-check"}
 
 #: (owner/repo, branch) of the code the pages describe.
@@ -240,7 +245,7 @@ def rc1_unavailable(status) -> bool:
     return not isinstance(status, int) or status >= 500
 
 
-def http(url: str, method: str = "GET", limit: int = 65536) -> tuple[int, bytes]:
+def http(url: str, method: str = "GET", limit: int = PAGE_READ_LIMIT) -> tuple[int, bytes]:
     headers = dict(UA)
     if "api.github.com" in url and os.environ.get("GITHUB_TOKEN"):
         headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
@@ -255,14 +260,14 @@ def http(url: str, method: str = "GET", limit: int = 65536) -> tuple[int, bytes]
 @cache
 def raw(repo: str, path: str) -> str | None:
     name, branch = REPOS[repo]
-    status, body = http(f"https://raw.githubusercontent.com/{name}/{branch}/{path}", limit=8 * 2**20)
+    status, body = http(f"https://raw.githubusercontent.com/{name}/{branch}/{path}", limit=RECORD_READ_LIMIT)
     return body.decode("utf-8", "replace") if status == 200 else None
 
 
 @cache
 def tree(repo: str) -> list[str]:
     name, branch = REPOS[repo]
-    status, body = http(f"https://api.github.com/repos/{name}/git/trees/{branch}?recursive=1", limit=32 * 2**20)
+    status, body = http(f"https://api.github.com/repos/{name}/git/trees/{branch}?recursive=1", limit=TREE_READ_LIMIT)
     if status != 200:
         raise RuntimeError(f"GitHub tree of {name}@{branch}: HTTP {status} (set GITHUB_TOKEN if rate-limited)")
     return [t["path"] for t in json.loads(body)["tree"] if t["type"] == "blob"]
@@ -782,7 +787,7 @@ def clean_url(u: str) -> str:
     return u
 
 
-def safe_http(url: str, method: str = "GET", limit: int = 65536):
+def safe_http(url: str, method: str = "GET", limit: int = PAGE_READ_LIMIT):
     """The HTTP status, or the error message when no answer came."""
     try:
         return http(url, method, limit)[0]
@@ -793,7 +798,7 @@ def safe_http(url: str, method: str = "GET", limit: int = 65536):
 def check_rc1(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report):
     print("(b) RC1 OData and Export, read-only")
     try:
-        s, _ = http(f"{RC1}/OData/", limit=4096)
+        s, _ = http(f"{RC1}/OData/", limit=PROBE_READ_LIMIT)
     except OSError as e:
         s = str(e)
     if s != 200:
@@ -823,7 +828,7 @@ def check_rc1(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report
         elif re.search(r"\.(exe|zip|msi|nupkg)$", path):
             s = safe_http(u, "HEAD")
         else:
-            s = safe_http(u, limit=4096)
+            s = safe_http(u, limit=PROBE_READ_LIMIT)
         if s == 200:
             rep.ok(page, u, "rc1")
         elif rc1_unavailable(s):
@@ -857,7 +862,7 @@ def compare_record(where: str, b: Block, path: str, rep: Report):
     text = "\n".join(b.body)
     page_rec = json.loads(text)
     try:
-        s, body = http(urllib.parse.quote(f"{RC1}/OData/{path}", safe=":/?&=$(),%"), limit=8 * 2**20)  # whole record
+        s, body = http(urllib.parse.quote(f"{RC1}/OData/{path}", safe=":/?&=$(),%"), limit=RECORD_READ_LIMIT)  # whole record
     except OSError as e:
         s, body = str(e), b""
     if s != 200:
@@ -981,7 +986,7 @@ RC1_OUTAGE = re.compile(r"(websvc\.codepharm\.net[^\n]*(timed out|Timeout|Connec
 
 def proc(where: str, cmd: list[str], cwd: Path, env: dict, label: str, rep: Report):
     try:
-        r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=900,
+        r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=SUBPROCESS_TIMEOUT_S,
                            encoding="utf-8", errors="replace")
     except subprocess.TimeoutExpired:
         rep.fail(where, f"timed out: {label}")

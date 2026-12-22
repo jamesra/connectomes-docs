@@ -54,6 +54,11 @@ GROUP = "organelle-gallery"
 STATIC = ROOT / "source" / "_static" / "figures" / GROUP
 VIKINGXML = "https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML"
 ODATA = "https://websvc.codepharm.net/RC1/OData"
+#: Limit on one public-server request (a tile, one OData entity or one OData page), in seconds. It protects the run
+#: from a hung connection; the figure scripts that read the public servers import it from here.
+HTTP_TIMEOUT_SECONDS = 120
+#: Limit on a paged OData collection read, in seconds (more rows per page than one entity).
+HTTP_PAGED_TIMEOUT_SECONDS = 300
 DATA = "RC1 public tiles (full-resolution Tileset) and RC1 OData, read 2026-12-06"
 RELEASE_TAG = "media-2026-12-07r"
 #: Colour of the drawn circle: reads on any grey.
@@ -86,7 +91,7 @@ def fetch(url: str, cache: Path) -> bytes:
     if cache.exists():
         return cache.read_bytes()
     try:
-        with urllib.request.urlopen(url, timeout=120) as response:
+        with urllib.request.urlopen(url, timeout=HTTP_TIMEOUT_SECONDS) as response:
             data = response.read()
     except urllib.error.HTTPError as err:
         raise SystemExit(f"{url}: HTTP {err.code}; the public tile server has no such tile") from err
@@ -185,7 +190,7 @@ def crop(ts: Tileset, cx: float, cy: float, ds: float, cache: Path) -> tuple[Ima
 def location(location_id: int) -> dict:
     """X, Y, Z, Radius, TypeCode and ParentID of one location (read only)."""
     url = f"{ODATA}/Locations({location_id})?$select=ID,ParentID,X,Y,Z,Radius,TypeCode"
-    with urllib.request.urlopen(url, timeout=120) as response:
+    with urllib.request.urlopen(url, timeout=HTTP_TIMEOUT_SECONDS) as response:
         return json.loads(response.read().decode("utf-8-sig"))
 
 

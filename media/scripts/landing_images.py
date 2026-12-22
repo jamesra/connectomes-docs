@@ -115,10 +115,17 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+#: JPEG quality ladder for the landing images (Pillow scale 1-100): try 85 first, stop at 60, in steps of 5. PROVISIONAL: chosen
+#: by eye; the size cap (``--max-kb``) is what binds. Comparing the 60 and 85 renders would settle it.
+JPEG_QUALITY_START = 85
+JPEG_QUALITY_FLOOR = 60
+JPEG_QUALITY_STEP = 5
+
+
 def encode(image: Image.Image, max_kb: int) -> bytes:
-    """Progressive JPEG at the highest quality from 85 down to 60 that fits in ``max_kb``."""
+    """Progressive JPEG at the highest quality from ``JPEG_QUALITY_START`` down to ``JPEG_QUALITY_FLOOR`` that fits in ``max_kb``."""
     data = b""
-    for quality in range(85, 59, -5):
+    for quality in range(JPEG_QUALITY_START, JPEG_QUALITY_FLOOR - 1, -JPEG_QUALITY_STEP):
         buffer = io.BytesIO()
         image.save(buffer, "JPEG", quality=quality, optimize=True, progressive=True)
         data = buffer.getvalue()

@@ -28,7 +28,8 @@ GITHUB_BLOB = "https://github.com/jamesra/Viking/blob"
 
 #: HelpInput members that are keys, in the order the help sorts them (Common/UI/HelpEntry.cs).
 LETTERS = [chr(c) for c in range(ord("A"), ord("Z") + 1)]
-DIGITS = [f"D{d}" for d in range(10)]
+ALWAYS_ACTIVE_WINDOW_CHARS = 80  # characters after a key table searched for AlwaysActive (provisional: check against the largest table tail)
+DIGITS =[f"D{d}" for d in range(10)]
 FKEYS = [f"F{n}" for n in range(1, 13)]
 KEY_ORDER = LETTERS + DIGITS + ["Plus", "Minus", "NumStar"] + FKEYS + [
     "Arrows", "Backspace", "Delete", "End", "Enter", "Escape", "Home", "Insert", "PageDown", "PageUp", "Space", "Tab",
@@ -245,7 +246,7 @@ def parse_entry(entry: str, rest: list[str], call: str, text: str, masked: str, 
     table_open = enclosing_open(masked, pos)
     always = False
     if table_open >= 0:
-        after = masked[match_close(masked, table_open) + 1:][:80]
+        after = masked[match_close(masked, table_open) + 1:][:ALWAYS_ACTIVE_WINDOW_CHARS]
         always = "AlwaysActive" in after
     classes = [c for c in re.finditer(r"\b(?:class|record)\s+(\w+)", masked[:pos])]
     owner = classes[-1].group(1) if classes else Path(rel).stem

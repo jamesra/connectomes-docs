@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 LABEL = "examples"
+CELL_MAX_CHARS = 300  # characters of one failure message in the issue table (readability, chosen by eye)
 TITLE = "Examples on the documentation site that fail"
 MARK = re.compile(r"^  (ok|FAIL|WARN|held|--) ")
 
@@ -61,7 +62,7 @@ def main() -> int:
              "RC1 did not answer). How to fix each: source/how-to/read-and-fix-a-check-examples-failure.md.", "",
              "| Where | Last error line |", "|---|---|"]
     for where, detail in bad:
-        cell = lambda s: s.replace("|", "\\|")[:300]
+        cell = lambda s: s.replace("|", "\\|")[:CELL_MAX_CHARS]
         lines.append(f"| `{cell(where)}` | {cell(detail)} |")
     body = "\n".join(lines)
     if number:
