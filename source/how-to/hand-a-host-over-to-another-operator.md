@@ -102,7 +102,7 @@ Each of these stops working when your account goes. Replace it first, check it, 
 | `GITHUB_TOKEN` on each host | A token on their GitHub account, one per host; `docker login ghcr.io` again on that host | [Rotate a secret](rotate-a-secret.md), "Other secrets" |
 | `TLS_EMAIL` (expiry notices), when it is your own mailbox | A group mailbox | [Set up accounts and tokens](accounts-and-tokens.md), step 3; the existing account: [Rotate the Cloudflare token and the Let's Encrypt account](rotate-the-cloudflare-token-and-lets-encrypt-account.md), "On `stack.ps1` hosts" |
 | The ACME account key (`TLS_EAB_KID` and its HMAC key, `acme-eab` mode) | A key IT issues to them | [Switch the web host between Let's Encrypt and ACME-EAB](switch-the-web-host-between-lets-encrypt-and-acme-eab.md) |
-| The Cloudflare token of the dev box's renewers | A token on their Cloudflare account | [Rotate the Cloudflare token and the Let's Encrypt account](rotate-the-cloudflare-token-and-lets-encrypt-account.md), part A |
+| The Cloudflare token of the dev box's certificate renewers (`viking-certs` and the section-correction, segmentation and gallery renewers) | A token on their Cloudflare account | [Rotate the Cloudflare token and the Let's Encrypt account](rotate-the-cloudflare-token-and-lets-encrypt-account.md), part A |
 | The Duende licence, when the licence account is yours | Their account on the licence | [Set up and check the Duende licence key](set-up-and-check-the-duende-licence-key.md) |
 | A NAS share login that is your own | A service login from the NAS owner | [Set up accounts and tokens](accounts-and-tokens.md), step 1 item 7 |
 

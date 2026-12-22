@@ -6,7 +6,8 @@ sources:
   - "Sam2Trainer:SegmentationServer/segmentation_server/segmentation_server/healthcheck.py"
   - "nornir:nornir-docker/compose.dashboard.yaml (mosquitto and nornir-dashboard restart: unless-stopped)"
   - "nornir:nornir-docker/compose.cursor-dev.yaml (Nornir dev containers: no restart key)"
-  - "D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml on the dev box (not in git: identity-all-services and identity-certbot-renewer unless-stopped; health check start_period 960 s)"
+  - "D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml on the dev box (not in git: identity-all-services unless-stopped; health check start_period 960 s)"
+  - "Dev box, read-only: docker inspect of viking-certs-viking-certs-1 (restart policy unless-stopped); D:/Docker/Run/viking-certs/compose.workstation.yaml"
   - "D:/Docker/Builds/SegmentationServer/docker-compose.legacy.yml and docker-compose.models.yml (not in git: every model service and segmentation-certbot-renewer unless-stopped; TLS wait 120 s; health check python3 -m segmentation_server.healthcheck, start_period 600 s)"
   - "D:/Docker/Builds/SectionCorrectionService/docker-compose.legacy.yml (not in git: unless-stopped; corrections and cache bound from \\\\wsl.localhost\\Ubuntu\\srv\\viking\\section-correction; no health check)"
   - "D:/Docker/Builds/ReverseProxy/docker-compose.yml (not in git: unless-stopped)"
@@ -42,7 +43,8 @@ container whose restart policy is `unless-stopped`, unless someone had stopped i
 | Container | Restart policy | After the restart |
 |---|---|---|
 | `reverseproxy-app-1` (the reverse proxy for the dev box's public names) | `unless-stopped` | Starts by itself. |
-| `identityserver-identity-all-services-1`, `identity-certbot-renewer` | `unless-stopped` | Starts by itself, then waits for SQL Server; healthy within 16 minutes (`start_period` 960 s). |
+| `identityserver-identity-all-services-1` | `unless-stopped` | Starts by itself, then waits for SQL Server; healthy within 16 minutes (`start_period` 960 s). |
+| `viking-certs-viking-certs-1` (the certificate renewer for Identity's names) | `unless-stopped` | Starts by itself and runs a renewal check at start ([Renew the Identity certificate](renew-the-identity-certificate.md)). |
 | `viking-segmentation-<model>-1`, `segmentation-certbot-renewer` | `unless-stopped` | Starts by itself; waits up to 120 s for its certificate and up to 10 minutes to load the model. |
 | `viking-annotation-rc1-grpc-annotation-service-1`, `viking-annotation-rc2-grpc-annotation-service-1` (gRPC annotation for RC1 on port 5011 and RC2 on 5013) | `unless-stopped` | Start by themselves. They have no health check, so `Up` does not show that they reach SQL Server. |
 | `viking-annotation-sql`, `annotation-test-stack-grpc-annotation-service-1` (the {term}`test stack`'s SQL Server and annotation server, port 5019; the annotation server keeps its old name, `viking-annotation-grpc-annotation-service-1`, until `Start-AnnotationTestStack.ps1` next runs) | `unless-stopped` | Start by themselves; the SQL Server is healthy within seconds (`start_period` 20 s). |
@@ -148,11 +150,13 @@ them** and **Troubleshooting**.
 
 ## 6. Certificates
 
-The four renewers on the dev box restart with everything else. Check that each still holds a valid certificate:
+The renewers on the dev box restart with everything else. Check that each still holds a valid certificate. Identity's
+is held by `viking-certs`:
 
 % check: skip runs on the dev box
 ```powershell
-foreach ($r in 'identity', 'segmentation', 'section-correction', 'annotation-gallery') {
+docker exec viking-certs-viking-certs-1 certbot certificates 2>&1 | Select-String 'Certificate Name|Expiry'
+foreach ($r in 'segmentation', 'section-correction', 'annotation-gallery') {
   docker exec "$r-certbot-renewer" certbot certificates 2>&1 | Select-String 'Certificate Name|Expiry'
 }
 ```

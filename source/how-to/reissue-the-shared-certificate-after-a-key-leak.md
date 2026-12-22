@@ -45,7 +45,7 @@ step 3).
 |---|---|
 | The shared certificate of the `stack.ps1` hosts, `TLS_MODE` `letsencrypt`, `acme-eab` or `dns-cloudflare` | This page |
 | The same, `TLS_MODE=manual` (you got it as files from an issuer) | Ask the issuer to revoke it and to issue a new one for a new key, then install it with `stack.ps1 certs manual` ([Install the shared certificate by hand](install-the-shared-certificate-by-hand-when-renewal-fails.md)) and go on at [Push it](#reissue-push) |
-| The working Identity on the dev box (`identity.codepharm.net`, its own renewer) | [Renew the Identity certificate](renew-the-identity-certificate.md), step 4 |
+| The working Identity on the dev box (`identity.codepharm.net`, renewed by the dev box's own `viking-certs`) | [Renew the Identity certificate](renew-the-identity-certificate.md), step 4 |
 
 (reissue-before)=
 
