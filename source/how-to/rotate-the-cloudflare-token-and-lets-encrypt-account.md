@@ -2,10 +2,9 @@
 page-kind: how-to
 sources:
   - Viking:Servers/certbot/renew-loop.sh
-  - Viking:Servers/certbot/reload-identity.sh
   - Viking:Servers/certbot/docker-compose.yml
   - Viking:Servers/cloudflare.ini.template
-  - Viking:Servers/identity-all.auto-renew.sample
+  - "Dev box, read-only: docker ps; the mounts of viking-certs-viking-certs-1; D:/Docker/Run/viking-certs/compose.workstation.yaml"
 ---
 
 # Rotate the Cloudflare token and the Let's Encrypt account
@@ -27,7 +26,7 @@ Four containers on the dev box each renew one certificate, with certbot and a DN
 
 | Container | Compose file | Env files |
 |---|---|---|
-| `identity-certbot-renewer` | `D:\Docker\Builds\IdentityServer\docker-compose.legacy.yml` | `.env.All`, `.env.All.Production`, `.env.All.Docker` there |
+| `viking-certs-viking-certs-1` (Identity and corrections names) | `D:\src\git\Viking\Servers\certbot\docker-compose.yml` and `D:\Docker\Run\viking-certs\compose.workstation.yaml` | `D:\Docker\Run\viking-certs\viking-certs.run.env` |
 | `segmentation-certbot-renewer` | `D:\Docker\Builds\SegmentationServer\docker-compose.legacy.yml` | `.env` there |
 | `section-correction-certbot-renewer` | `D:\src\git\Viking\docker-compose.yml` | `D:\Docker\Builds\SectionCorrectionService\.env.Docker` |
 | `annotation-gallery-certbot-renewer` | `D:\src\git\Sam2Trainer\docker\compose.cursor-dev.yaml` | Sam2Trainer `docker\.env` and its extra env files |
@@ -37,8 +36,8 @@ List them, and the name each certificate is for:
 % check: skip runs on the dev box
 
 ```powershell
-$renewers = docker ps -a --filter name=certbot-renewer --format '{{.Names}}'
-foreach ($c in $renewers) { "$c " + (docker exec $c sh -c 'echo $LETSENCRYPT_PRIMARY_DOMAIN $LETSENCRYPT_ADDITIONAL_DOMAINS; ls /etc/letsencrypt/renewal') }
+$renewers = docker ps -a --filter name=certbot-renewer --filter name=viking-certs-viking-certs --format '{{.Names}}'
+foreach ($c in $renewers) { "$c " + (docker exec $c sh -c 'echo $LETSENCRYPT_PRIMARY_DOMAIN $LETSENCRYPT_ADDITIONAL_DOMAINS $TLS_HOSTNAMES; ls /etc/letsencrypt/renewal') }
 ```
 
 Each line ends with the renewer's certificate name (`<name>.conf`); `<name>` below is that name.
@@ -50,7 +49,7 @@ What they share and what they don't:
 - **Four Let's Encrypt accounts.** Each renewer keeps its own account key in its own `*-letsencrypt` Docker volume
   (`/etc/letsencrypt/accounts`). Each renewal file names the account it renews with (`account = <id>` in
   `/etc/letsencrypt/renewal/<name>.conf`).
-- **The contact address** is `LETSENCRYPT_EMAIL` in each renewer's env files. Certbot uses it only when it registers
+- **The contact address** is `LETSENCRYPT_EMAIL` in each legacy renewer's env files and `TLS_EMAIL` in `viking-certs.run.env`. Certbot uses it only when it registers
   an account; changing it later changes nothing at Let's Encrypt (part B does).
 
 Never print `cloudflare.ini`, an env file or anything under `/etc/letsencrypt/accounts`.
@@ -111,10 +110,10 @@ Do this when the token leaked, is about to expire, or a renewer's log shows a Cl
    foreach ($c in $renewers) { "== $c"; docker exec $c certbot update_account --email $mail --no-eff-email -n }
    ```
 
-   Each prints `Your e-mail address was updated to <new address>.` `identity-certbot-renewer` also has a staging account; leave it.
+   Each prints `Your e-mail address was updated to <new address>.`
 3. Recreate each renewer with its compose file and env files, so the new value is in its environment for any future
-   registration. For Identity's renewer:
-   [Renew the Identity certificate, Recreate the renewer](renew-the-identity-certificate.md).
+   registration. For `viking-certs`:
+   [Renew the Identity certificate, Recreate the renewer](renew-the-identity-certificate.md#recreate-the-renewer).
 
 ## C. Replace a Let's Encrypt account key
 

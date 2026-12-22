@@ -1,13 +1,12 @@
 ---
 page-kind: how-to
 sources:
-  - "Viking:Servers/certbot/reload-identity.sh at commit 9c905e73 (the dev box renewer's renew hook: copies the newest lineage and restarts the Identity container at once)"
   - "Viking:Servers/certbot/renew-loop.sh (viking-certs: certbot certonly --keep-until-expiring every TLS_RENEW_INTERVAL_HOURS, 12 by default, no --reuse-key; restarts every container labelled viking.tls-reload=true when the certificate changes)"
-  - "Viking:Servers/IdentityServer/docker-compose-all.yml (the Identity service carries viking.tls-reload: \"true\")"
+  - "Viking:Servers/IdentityServer/docker-compose-all.yml (the Identity service carries viking.tls-reload: \"true\"); D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml on the dev box (the same label; /certs mounted read-only from D:/Docker/Certs)"
   - "Viking:Servers/IdentityServer/Identity.Configuration/SharedIdentityDataProtection.cs (key ring wrapped with the TLS certificate)"
   - "Viking:Servers/IdentityServer/IdentityServerStandalone/Program.cs (the TLS certificate is the token-signing credential)"
   - "certbot defaults: renew when fewer than 30 days are left; a new private key at each renewal unless reuse_key is set"
-  - "Read-only checks on the dev box, 2026-12-07: the renewer's renewal config (key_type rsa, renew_hook reload-identity.sh, no reuse_key, no renew_before_expiry); its log (checks at about 01:18 and 13:17 UTC, each about a minute later than the one before); the certificate Identity serves (notBefore 2026-11-22 08:57 UTC, notAfter 2027-02-20 08:57 UTC); the issuer log of 2026-11-22 (restart and key-ring errors at 09:56 UTC; 'Unprotect ticket failed' over the next days)"
+  - "Read-only checks on the dev box, 2026-12-21: viking-certs-viking-certs-1 (mode dns-cloudflare, lineage codepharm.net, expiry 2027-03-18 20:04 UTC, renewal config without reuse_key, checks every 12 hours at times that drift by a few minutes); its log lines; the Identity container's /certs mount and viking.tls-reload label"
 ---
 
 # Tell users before an Identity certificate renewal
@@ -19,15 +18,14 @@ Each renewal signs everyone out. Certbot makes a new private key at every renewa
 unwrap its [key ring](rotate-identitys-data-protection-keys.md) and to sign tokens
 ([Check Identity's token-signing keys](check-identitys-token-signing-keys-and-what-idx10503-means.md)). When Identity
 restarts with the new certificate, browser sign-ins, e-mailed links and the tokens Viking holds stop working. Accounts,
-groups and volume grants are not touched. This happened on 2026-11-22: the certificate renewed, Identity restarted at
-09:56 UTC, and people were signed out. It will happen at every renewal until the code change in
+groups and volume grants are not touched. It will happen at every renewal until the code change in
 [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md), Options, option 4.
 
 ## When a renewal happens
 
 | Identity | Renewed by | When | Identity restarts |
 |---|---|---|---|
-| The working Identity on the [dev box](../reference/host-layout.md#dev-box) | `identity-certbot-renewer` ([Renew the Identity certificate](renew-the-identity-certificate.md)) | At the first check after fewer than 30 days are left. It checks at its start and every 12 hours after. | At once: the renew hook restarts it. Sign-in is down for about a minute. |
+| The working Identity on the [dev box](../reference/host-layout.md#dev-box) | `viking-certs-viking-certs-1` ([Renew the Identity certificate](renew-the-identity-certificate.md)) | At the first check after fewer than 30 days are left. It checks at its start and every 12 hours after. | At once: `viking-certs` restarts every container labelled `viking.tls-reload`, Identity among them. Sign-in is down for about a minute. |
 | A `viking-identity` stack | `viking-certs` | The same rule, every `TLS_RENEW_INTERVAL_HOURS` (12 by default). | At once: `viking-certs` restarts every container labelled `viking.tls-reload`, Identity among them. |
 
 Let's Encrypt certificates last 90 days, so a renewal comes about every 60 days.
@@ -40,20 +38,20 @@ is the earliest time the renewal can happen (the expiry date less 30 days).
 
 ## 2. Find the hour
 
-On the dev box, the times of the renewer's last checks:
+On the dev box, the times of the renewer's last checks (one `certbot certonly` line each):
 
 % check: skip runs on the dev box
 ```powershell
-docker logs -t --tail 40 identity-certbot-renewer | Select-String 'Processing /etc/letsencrypt/renewal'
+docker logs -t --tail 200 viking-certs-viking-certs-1 | Select-String 'certbot certonly'
 ```
 
 The renewal happens at the first check after `RenewsFrom`: take the last check's time and add 12 hours until you
-pass `RenewsFrom`. Each check comes about a minute later than the one before, and a restart of the renewer (a reboot,
+pass `RenewsFrom`. Each check comes a few minutes later than the one before, and a restart of the renewer (a reboot,
 a Docker Desktop restart) starts a new 12-hour cycle, so look again the day before.
 
 To make it happen at an hour you choose: after `RenewsFrom` and before the next scheduled check, restart the renewer
 ([Renew the Identity certificate](renew-the-identity-certificate.md), step 3). It renews at its start, and Identity
-restarts a minute later.
+restarts as soon as the certificate is published.
 
 ## 3. Post the notice
 

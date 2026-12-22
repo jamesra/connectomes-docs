@@ -105,12 +105,12 @@ The working Identity is not a `stack.ps1` stack
 ```powershell
 docker ps --filter name=identity --format '{{.Names}} {{.Status}}'
 Invoke-WebRequest https://identity.codepharm.net:5001/.well-known/openid-configuration -UseBasicParsing | Select-Object StatusCode
-docker exec identity-certbot-renewer certbot certificates
+docker exec viking-certs-viking-certs-1 certbot certificates
 ```
 
-Normal: `identityserver-identity-all-services-1` is `Up ... (healthy)` and `identity-certbot-renewer` is `Up`; the
-discovery document answers `200`; the certificate line reads `VALID: <n> days` with 30 days or more. The renewer
-renews it by itself; under 30 days, read the renewer's log (step 3).
+Normal: `identityserver-identity-all-services-1` is `Up ... (healthy)`; the discovery document answers `200`; the
+certificate line reads `VALID: <n> days` with 30 days or more. The `viking-certs` container on the dev box renews it by
+itself; under 30 days, read its log (step 3).
 
 ## 3. Read the logs for errors
 
@@ -128,7 +128,7 @@ Where each service writes:
 | `viking-proxy` | nginx access and error lines | none |
 | `viking-certs` | `[viking-certs] ...` lines: each renewal cycle | `<root>/Logs/viking-certs/letsencrypt.log` (certbot's own log) |
 | Working Identity (dev box) | `docker logs --tail 500 identityserver-identity-all-services-1` | `D:\src\git\Viking\Servers\IdentityServer\logs\identity-server\`: the management site's `IdentityManagerLogs<date>.json` and `IdentityServerManagement<date>.json`, plain text despite the name. Until Identity is redeployed from Viking `492fe434`, the token issuer's file stays inside the container and is lost when it is recreated; from then on it is in `identity-standalone\`. |
-| Its certificate renewer | `docker logs --tail 50 identity-certbot-renewer` | inside the container: `/var/log/letsencrypt/letsencrypt.log` |
+| Its certificate renewer (`viking-certs` on the dev box) | `docker logs --tail 50 viking-certs-viking-certs-1` | `D:\Docker\Logs\viking-certs\letsencrypt.log` |
 | `viking-identity` (placeholder) | `wait-for-sql.sh`, then the three processes | `<root>/Logs/viking-identity/identity-server/`: the same two management-site files per day |
 | `viking-annotation` | ASP.NET Core log | none |
 | `viking-corrections` | ASP.NET Core log, including each rebuild | none |
@@ -197,7 +197,7 @@ Normal: every line 30 days or more. The check is **untested** on the segmentatio
 | Name under 30 days | Where it renews | First check |
 |---|---|---|
 | `websvc.<domain>` | Web host's `viking-certs`, pushed to IIS by hand | Step 1's `cert` line: if the file is newer, push it ([Install and renew the IIS certificate](install-and-renew-the-iis-certificate.md)). |
-| `identity...` | `identity-certbot-renewer` on the dev box | Its `certbot certificates` line ("The working Identity", step 2). |
+| `identity...` | `viking-certs` on the dev box | Its `certbot certificates` line ("The working Identity", step 2). |
 | `segmentation...` | Web host's `viking-certs`, pushed to the compute host | `stack.ps1 doctor -Target compute`: if the file is newer, the container did not reload it ([Operate the segmentation server](operate-the-segmentation-server.md)). |
 | `gallery...` | `annotation-gallery-certbot-renewer` on the dev box | Below. |
 

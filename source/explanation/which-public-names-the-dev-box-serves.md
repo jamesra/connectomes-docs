@@ -60,7 +60,7 @@ flowchart TB
 
 | Name | Way in | Container (host port) | Deployed by | Certificate |
 |---|---|---|---|---|
-| `identity.codepharm.net` | Directly on 5001 (sign-in), 4001 (management) and 6001 (WebApi); 443 through the stream to 5001 | `identityserver-identity-all-services-1` | `D:\Docker\Builds\IdentityServer\docker-compose.legacy.yml` ([Update the Identity server safely](../how-to/update-the-identity-server-safely.md)) | `identity-certbot-renewer` |
+| `identity.codepharm.net` | Directly on 5001 (sign-in), 4001 (management) and 6001 (WebApi); 443 through the stream to 5001 | `identityserver-identity-all-services-1` | `D:\Docker\Builds\IdentityServer\docker-compose.legacy.yml` ([Update the Identity server safely](../how-to/update-the-identity-server-safely.md)) | `viking-certs-viking-certs-1` (certificate `codepharm.net`, shared with `corrections.<domain>`) |
 | `websvc.<domain>` | Stream | Not on the dev box: the IIS host's 443 (WCF annotation, OData, export, tiles) | [Deploy the IIS services](../how-to/deploy-the-iis-services-and-roll-back.md) | On the IIS host ([Install and renew the IIS certificate](../how-to/install-and-renew-the-iis-certificate.md)) |
 | `<prefix>.segmentation.<domain>`, one per model | Stream; the lines between `# BEGIN segmentation-models` and `# END segmentation-models` | `viking-segmentation-<prefix>-1`, the `port` of its `models.json` row | `D:\Docker\Builds\SegmentationServer\rebuild-and-start.ps1` ([Operate the segmentation server](../how-to/operate-the-segmentation-server.md)) | `segmentation-certbot-renewer` (one certificate for the segmentation names) |
 | `segmentation.<domain>`, `segmentationdemo.<domain>` | Stream | Nothing listens on their ports today: `models.json` has no `default` row | | |

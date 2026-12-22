@@ -72,7 +72,7 @@ use; segmentation and corrections read annotations and tiles through the IIS ser
    | Backup | Made by |
    |---|---|
    | Annotation and Identity database `.bak` and `.trn` files, copied off the SQL host | [Back up the annotation transaction log](back-up-the-annotation-transaction-log.md), [Back up the server data](back-up-the-server-data.md) |
-   | `identity-<stamp>.zip` and `identity-letsencrypt-<stamp>.tgz` | [Update the Identity server safely, step 2](update-the-identity-server-safely.md) |
+   | `identity-<stamp>.zip` (Identity's files and the certificate folder) | [Update the Identity server safely, step 2](update-the-identity-server-safely.md) |
    | `viking-web-<date>.tgz`, `viking-compute-<date>.tgz` | [Back up the server data, host folders](back-up-the-server-data.md) |
 
 3. Ask Pitt IT for replacement machines and, if their addresses change, the DNS and firewall changes
@@ -120,21 +120,15 @@ runs the Identity annotators sign in to ([Update the Identity server safely, Whi
 2. Put Identity's files back from `identity-<stamp>.zip`, to the paths in the table in
    [Update the Identity server safely, step 2](update-the-identity-server-safely.md): the data-protection keys, the
    three env files, `secrets.json` and `Duende_License.key`.
-3. Put the TLS certificate back before Identity first starts. The data-protection keys are wrapped with the
+3. Put the TLS certificate back before Identity first starts: copy the archive's `codepharm.net` folder to
+   `D:\Docker\Certs\codepharm.net`. The data-protection keys are wrapped with the
    certificate Identity ran with when they were made; with any other certificate they cannot be read, and Identity
    then deletes its signing keys and makes new ones, so everyone signs in again (accounts and grants are kept).
-   **Untested:**
-
-   % check: skip runs on the dev box
-   ```powershell
-   docker volume create identityserver_identity-letsencrypt
-   docker run --rm --entrypoint tar -v identityserver_identity-letsencrypt:/le -v "<backup folder>:/in:ro" identity-certbot-renewer:latest -xzf /in/identity-letsencrypt-<stamp>.tgz -C /le
-   ```
-
-   The renewer's image is built locally from an old commit; if it is gone too, recreate it first
+   Identity loads `/certs/codepharm.net/fullchain.pem` and `privkey.pem` from that folder.
+   Start the certificate renewer (`viking-certs-viking-certs-1`) only after Identity is up and its log is clean (step
+   4): a renewer with no certificate history issues a new certificate for the names and restarts Identity with it
    ([Renew the Identity certificate, Recreate the renewer](renew-the-identity-certificate.md#recreate-the-renewer)).
-   A certificate that expired while the site was down still unlocks the keys; the renewer replaces it at its next
-   check.
+   A certificate that expired while the site was down still unlocks the keys. **Untested.**
 4. Build and start Identity ([Update the Identity server safely, step 4](update-the-identity-server-safely.md)) and
    check it (step 5 there). The log must not show `Deleting IdentityServer signing key`.
 5. Services the dev box still serves from legacy deploys (gRPC annotation, section correction, galleries; see

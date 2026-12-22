@@ -2,11 +2,10 @@
 page-kind: how-to
 sources:
   - Viking:Servers/certbot/renew-loop.sh
-  - Viking:Servers/certbot/reload-identity.sh
-  - Viking:Servers/certbot/Dockerfile
-  - Viking:Servers/identity-all.auto-renew.sample
+  - Viking:Servers/certbot/docker-compose.yml
   - Viking:Servers/cloudflare.ini.template
   - Viking:.cursor/skills/deploy-identity-server/SKILL.md
+  - "Dev box, read-only: docker ps; the mounts of identityserver-identity-all-services-1 and viking-certs-viking-certs-1; D:/Docker/Builds/IdentityServer/docker-compose.legacy.yml; the viking-certs log and its certbot certificates output; D:/Docker/Run/viking-certs/ (viking-certs.run.env without its secrets, compose.workstation.yaml)"
 ---
 
 # Renew the Identity certificate, and fix a failed renewal
@@ -17,32 +16,32 @@ needed, and get the automatic renewal working again when it fails.
 If the certificate expires, Viking, the segmentation galleries and every service refuse to talk to Identity, so
 nobody can sign in or open a volume. It renews by itself; this page is for when it doesn't.
 
-This page is about the Identity on the [dev box](../reference/host-layout.md#dev-box). The certificate of the `stack.ps1` hosts is renewed by
-`viking-certs` instead ([Troubleshoot the server hosts](troubleshoot-server-hosts.md), "Certificates and DNS").
+This page is about the Identity on the [dev box](../reference/host-layout.md#dev-box). The certificate of the
+`stack.ps1` hosts is renewed by `viking-certs` too ([Troubleshoot the server hosts](troubleshoot-server-hosts.md),
+"Certificates and DNS"); the dev box runs its own copy of that container.
 
 ## How it renews
 
-The container `identity-certbot-renewer` runs next to Identity in the same compose project
-(`D:\Docker\Builds\IdentityServer\docker-compose.legacy.yml`, project `identityserver`). It:
+The container `viking-certs-viking-certs-1` (compose project `viking-certs`) renews one certificate for
+`identity.codepharm.net` and `corrections.codepharm.net`. Certbot names it `codepharm.net`; below it is `<name>`. The
+container:
 
-1. at start, and then every `CERTBOT_RENEW_INTERVAL_HOURS` (12 by default), runs `certbot renew`. Certbot renews
-   only when fewer than 30 days are left;
-2. proves to Let's Encrypt that it controls the name with a DNS-01 challenge: it writes a TXT record in the
-   Cloudflare zone, using the Cloudflare API token in a `cloudflare.ini` file on the dev box. No port has to be
-   open for this;
-3. after a renewal, runs `reload-identity.sh`: it copies the newest certificate to
-   `/etc/letsencrypt/live/identity.codepharm.net/` (the path Identity loads) and restarts the Identity container,
-   because Identity reads the certificate only at start. Sign-in is down for about a minute while Identity restarts.
+1. at start, and then every 12 hours (`TLS_RENEW_INTERVAL_HOURS`), runs certbot. Certbot renews only when fewer than
+   30 days are left;
+2. proves to Let's Encrypt that it controls the names with a DNS-01 challenge: it writes a TXT record in the
+   Cloudflare zone, using the Cloudflare API token in `D:\Docker\Builds\cloudflare.ini` (mounted read-only at
+   `/run/secrets/cloudflare.ini`). No port has to be open for this;
+3. publishes the certificate to `D:\Docker\Certs\<name>\` (`fullchain.pem`, `privkey.pem`, `cert.pfx` and others).
+   Identity mounts that folder read-only at `/certs` and loads `/certs/<name>/fullchain.pem` and
+   `/certs/<name>/privkey.pem`;
+4. restarts every running container labelled `viking.tls-reload=true`, because Identity reads the certificate only at
+   start. Identity carries that label, so sign-in is down while it restarts (the first minute or so; the container
+   reports `healthy` once it is fully up).
 
-Certbot keeps the certificate under its own name (`identity.codepharm.net-0001` today); `certbot certificates` shows
-it. Below it is `<name>`.
-
-```{warning}
-Never rebuild `identity-certbot-renewer` from the current Viking checkout. Its image was built from Viking commit
-`9c905e73` (`Servers/certbot`). That folder holds the `viking-certs` renewer, which does not read this host's
-`LETSENCRYPT_*` and `CERTBOT_*` settings (Viking `d1fa5bc5`). If the image is lost, see
-[Recreate the renewer](#recreate-the-renewer).
-```
+Its compose files are `D:\src\git\Viking\Servers\certbot\docker-compose.yml` and
+`D:\Docker\Run\viking-certs\compose.workstation.yaml`, with the settings in
+`D:\Docker\Run\viking-certs\viking-certs.run.env`. That env file holds a contact address; leave it unprinted in
+chats and tickets. The old per-service renewer for Identity no longer exists.
 
 Every command below runs on the dev box, in PowerShell 7. The Cloudflare token is a secret:
 never print the `cloudflare.ini` file, paste it into chat or put it in a log.
@@ -52,7 +51,7 @@ never print the `cloudflare.ini` file, paste it into chat or put it in a log.
 % check: skip runs on the dev box
 
 ```powershell
-docker exec identity-certbot-renewer certbot certificates
+docker exec viking-certs-viking-certs-1 certbot certificates
 ```
 
 The `Expiry Date` line ends in `(VALID: <n> days)`. Thirty days or more is normal; from 30 days down, each 12-hour
@@ -78,108 +77,71 @@ Troubleshooting).
 % check: skip runs on the dev box
 
 ```powershell
-docker logs --tail 100 identity-certbot-renewer
+docker logs --timestamps --tail 100 viking-certs-viking-certs-1
 ```
 
-Normal, after each check: `Certificate not yet due for renewal` and `No renewals were attempted.` After a renewal:
-`[certbot] Promoted ... to /etc/letsencrypt/live/identity.codepharm.net.` and
-`[certbot] Certificate changed; restarting ... to pick up new files...`. A failure ends in
-`[certbot] Periodic renewal check failed; retrying in 10 minutes.` or
-`[certbot] Startup renewal check failed; retrying loop in 10 minutes.`; the lines above it give the cause (the
-Troubleshooting table). Certbot's full log is inside the container at `/var/log/letsencrypt/letsencrypt.log`.
+Normal, after each check: `[viking-certs] certbot certonly (dns-cloudflare) for identity.codepharm.net,corrections.codepharm.net as lineage <name>.`,
+`Certificate not yet due for renewal; no action taken.` and `[viking-certs] Certificate unchanged.` After a renewal:
+`[viking-certs] Published <name> to /certs/<name>` and `[viking-certs] Restarting identityserver-identity-all-services-1 to load the new certificate.`
+A failure ends in `[viking-certs] Cycle failed; retrying in 10 minutes.`; the lines above it give the cause (the
+Troubleshooting table, and [Read viking-certs' renew log](read-viking-certs-renew-log.md)). Certbot's full log is
+`D:\Docker\Logs\viking-certs\letsencrypt.log`.
 
 ## 3. Run a check now
 
-Restart the renewer. At start it copies the Cloudflare file again, repeats the start checks and runs `certbot renew`:
+Restart the container. At start it repeats its start checks and runs certbot:
 
 % check: skip runs on the dev box
 
 ```powershell
-docker restart identity-certbot-renewer
-docker logs --follow identity-certbot-renewer
+docker restart viking-certs-viking-certs-1
+docker logs --follow viking-certs-viking-certs-1
 ```
 
-Stop following with Ctrl+C once `[certbot] Starting renewal loop every 12 hours.` and the certbot result have
+Stop following with Ctrl+C once the certbot result and `[viking-certs] Certificate unchanged.` (or `Published`) have
 printed. This renews only if the certificate is due.
-
-To test the Cloudflare path without renewing, ask Let's Encrypt's staging server (nothing is replaced, no restart):
-
-% check: skip runs on the dev box
-
-```powershell
-docker exec identity-certbot-renewer certbot renew --dry-run --cert-name <name>
-```
-
-Expect `Congratulations, all simulated renewals succeeded`.
 
 ## 4. Renew before it is due
 
 Only when the current certificate must go now (its key leaked, or it was revoked). Let's Encrypt allows a handful of
-certificates for the same name per week, so don't repeat this in a loop.
+certificates for the same name per week, so don't repeat this in a loop. Everyone is signed out when Identity
+restarts ([Tell users before an Identity certificate renewal](tell-users-before-an-identity-certificate-renewal.md)).
+
+**Untested on the dev box**; it follows `renew-loop.sh` (the reissue run of `stack.ps1 certs reissue`, which the dev
+box does not have):
 
 % check: skip runs on the dev box
 
 ```powershell
-docker exec identity-certbot-renewer certbot renew --cert-name <name> --force-renewal
+docker exec -e TLS_REISSUE=1 viking-certs-viking-certs-1 bash /opt/identity-certbot/renew-loop.sh --once
 ```
 
-Certbot saved `reload-identity.sh` as this certificate's renew hook, so the copy and the Identity restart follow by
-themselves. Check as in step 1. The new certificate has a new key, but the old certificate is not revoked. For the
-shared certificate of the `stack.ps1` hosts, `stack.ps1 certs reissue` does both
-([Reissue the shared certificate after a key leak](reissue-the-shared-certificate-after-a-key-leak.md)).
+It copies the published files to `D:\Docker\Certs\<name>\previous-<UTC stamp>\`, issues a certificate with a new
+key, publishes it, restarts the labelled containers and revokes the old certificate. Check as in step 1.
 
 ## 5. Replace the Cloudflare token
 
 When the log says the token is wrong or lacks rights (Troubleshooting), whoever runs the Cloudflare account makes a new
 API token with the **Edit zone DNS** permission (`Zone:DNS:Edit`) on the zone that holds `identity.codepharm.net`.
 
-1. Find the file the renewer reads; the token goes there, not into the container:
-
-   % check: skip runs on the dev box
-
-   ```powershell
-   docker inspect identity-certbot-renewer --format '{{range .Mounts}}{{if eq .Destination "/run/secrets/cloudflare.ini"}}{{.Source}}{{end}}{{end}}'
-   ```
-
-   It prints a Docker Desktop path such as `/run/desktop/mnt/host/d/Docker/Builds/cloudflare.ini`, which is
-   `D:\Docker\Builds\cloudflare.ini` on Windows.
-2. Open that file in an editor and replace the value on its one line,
+1. Open `D:\Docker\Builds\cloudflare.ini` in an editor and replace the value on its one line,
    `dns_cloudflare_api_token=<token>` (the format of `Servers/cloudflare.ini.template` in Viking). Save it.
-3. Restart the renewer (step 3). It reads the file only at start, so without the restart it keeps the old token.
-4. Run the dry run of step 3, then delete the old token in Cloudflare.
+2. Restart the container (step 3) to check at once; it copies the file at each check.
+3. When step 2's log shows no Cloudflare error, delete the old token in Cloudflare.
 
 (recreate-the-renewer)=
 
 ## Recreate the renewer
 
-If the container is gone (`docker ps -a` doesn't list it) but its image is there, start it again with the same
-compose file and env files as Identity's deploy
-([Update the Identity server safely, step 4](update-the-identity-server-safely.md)), naming only the renewer:
+If the container is gone (`docker ps -a` doesn't list it), start it again from its compose files. Its certificates
+live in the Docker volume `viking-certs_letsencrypt` and in `D:\Docker\Certs`, which outlive the container:
 
 % check: skip runs on the dev box
 
 ```powershell
-$d = 'D:\Docker\Builds\IdentityServer'
-$a = '-f', "$d\docker-compose.legacy.yml", '--env-file', "$d\.env.All", '--env-file', "$d\.env.All.Production", '--env-file', "$d\.env.All.Docker"
-docker-compose @a up -d --no-build identity-certbot-renewer
+$r = 'D:\Docker\Run\viking-certs'
+docker compose -p viking-certs -f D:\src\git\Viking\Servers\certbot\docker-compose.yml -f "$r\compose.workstation.yaml" --env-file "$r\viking-certs.run.env" up -d
 ```
-
-Its certificates live in the Docker volume `identityserver_identity-letsencrypt`, which outlives the container.
-
-If the image `identity-certbot-renewer:latest` is gone too (`docker image ls identity-certbot-renewer`), build it
-from the old source, outside the checkout:
-
-% check: skip runs on the dev box
-
-```powershell
-$src = "$env:TEMP\identity-certbot-src"
-New-Item -ItemType Directory -Force $src | Out-Null
-git -C D:\src\git\Viking archive 9c905e73 Servers/certbot -o "$src\certbot.zip"
-Expand-Archive "$src\certbot.zip" $src
-docker build -t identity-certbot-renewer:latest "$src\Servers\certbot"
-```
-
-Then run the `up -d` above.
 
 ## Troubleshooting
 
@@ -189,9 +151,8 @@ Then run the `up -d` above.
 | `Error determining zone_id: 6003 ...` `(Did you copy your entire API token/key? ...)` | The token in the file is cut short. | Step 5, then check the line has no spaces or quotes. |
 | `Error communicating with the Cloudflare API: ... (Does your API token have "Zone:DNS:Edit" permissions?)` | The token can read the zone but not write DNS records. | Step 5 with the **Edit zone DNS** permission. |
 | `Unable to determine zone_id for identity.codepharm.net using zone names: ...` | The token is not scoped to that zone. | Step 5, scoped to the zone that holds the name. |
-| `[certbot] Cloudflare credentials file not found at /run/secrets/cloudflare.ini.` | The host file of step 5.1 is missing. | Put the file back (step 5.2), then `docker restart identity-certbot-renewer`. |
-| `[certbot] LETSENCRYPT_EMAIL and LETSENCRYPT_PRIMARY_DOMAIN are required.` | The env files lost those lines. | Restore `D:\Docker\Builds\IdentityServer\.env.All` from the Identity backup ([Back up the server data](back-up-the-server-data.md)). |
-| `[certbot] No running container matched identity-all-services ...` | The renewal worked, but the hook found no Identity container to restart. | `docker restart identityserver-identity-all-services-1`, then step 1. |
+| `[viking-certs] Cloudflare credentials file not found at /run/secrets/cloudflare.ini.` | The host file `D:\Docker\Builds\cloudflare.ini` is missing. | Put the file back (step 5.1), then restart the container. |
+| `[viking-certs] Could not restart identityserver-identity-all-services-1.` | The restart failed after the certificate was published. | `docker restart identityserver-identity-all-services-1`, then step 1. |
+| `[viking-certs] No running container carries viking.tls-reload=true; nothing to restart.` | Identity was not running when the files changed. | Start Identity; it reads the new files at start. |
 | `too many certificates` in a certbot error | Let's Encrypt's weekly limit for this name. | Wait for the date in the message; don't force renewals until then. |
-| `[certbot] Canonical certificate is still expired; forcing renewal of lineage <name>.` | The certificate expired before a renewal worked. | Nothing, if the next lines succeed; otherwise fix the cause above. |
-| Sign-in fails with a certificate error, the renewer log is clean | Identity is still serving the old certificate. | Step 1; then `docker restart identityserver-identity-all-services-1`. |
+| Sign-in fails with a certificate error, the log is clean | Identity is still serving the old certificate. | Step 1; then `docker restart identityserver-identity-all-services-1`. |

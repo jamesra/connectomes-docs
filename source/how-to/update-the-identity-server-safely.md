@@ -41,7 +41,7 @@ env files in `D:\Docker\Builds\IdentityServer`:
 | `D:\src\git\Viking\Servers\IdentityServer\logs\` | Log files of the three apps |
 
 The container is `identityserver-identity-all-services-1`, the image `identity-all-services:latest`. Leave the
-`identity-certbot-renewer` container in the same project alone.
+`viking-certs-viking-certs-1` container (the certificate renewer, a separate compose project) alone.
 
 The `viking-identity` stack on the web host (`identity.connectomes.pitt.edu`) is a placeholder for network tests;
 see the last section of this page.
@@ -107,13 +107,13 @@ Take all of these from the same moment, right before the update:
 
 1. Copy-only backups of the Identity and grants databases
    ([Back up the server data, databases](back-up-the-server-data.md)).
-2. The files the container mounts from the dev box. They hold secrets: write both archives to encrypted
+2. The files the container mounts from the dev box. They hold secrets: write the archive to encrypted
    storage, not a shared folder, and never print the files to check them.
 
    | What | Where | Why it matters |
    |---|---|---|
    | Data-protection keys | `D:\src\git\Viking\Servers\IdentityServer\DataProtectionKeys` | They unlock the signing keys in the grants database. A grants backup without them signs everyone out. |
-   | TLS certificate | Docker volume `identityserver_identity-letsencrypt` (mounted at `/etc/letsencrypt`) | Identity wraps (encrypts) each data-protection key with the certificate it ran with when the key was made, so a key can be read only with that certificate's private key. Restored keys without their certificate are as good as lost. Take the whole volume: its `archive` folder keeps the earlier certificates and keys. |
+   | TLS certificate | The folder `D:\Docker\Certs\codepharm.net` (mounted in Identity at `/certs`, published by `viking-certs`) | Identity wraps (encrypts) each data-protection key with the certificate it ran with when the key was made, so a key can be read only with that certificate's private key. Restored keys without their certificate are as good as lost. Take the whole folder; certbot keeps the earlier certificates and keys in the `archive` folder of the Docker volume `viking-certs_letsencrypt`. |
    | `secrets.json` | `D:\Docker\mounted-configs\IdentityServer\secrets.json` | Read last by the management site, so it overrides the other settings: its client secret, the mail account that sends invitations and password resets, and the certificate paths. |
    | `Duende_License.key` | `D:\Docker\mounted-configs\IdentityServer\Duende_License.key` | The IdentityServer licence. Without it sign-in runs in trial mode ([Set up and check the Duende licence key](set-up-and-check-the-duende-licence-key.md)). |
    | Env files | `D:\Docker\Builds\IdentityServer\.env.All`, `.env.All.Production`, `.env.All.Docker` | SQL login, ports and client secrets. |
@@ -128,16 +128,12 @@ Take all of these from the same moment, right before the update:
      D:\Docker\Builds\IdentityServer\.env.All.Production, `
      D:\Docker\Builds\IdentityServer\.env.All.Docker, `
      D:\Docker\mounted-configs\IdentityServer\secrets.json, `
-     D:\Docker\mounted-configs\IdentityServer\Duende_License.key
-   docker run --rm --entrypoint tar -v identityserver_identity-letsencrypt:/le:ro `
-     -v "${out}:/out" identity-certbot-renewer:latest `
-     -czf "/out/identity-letsencrypt-$stamp.tgz" -C /le .
+     D:\Docker\mounted-configs\IdentityServer\Duende_License.key, `
+     D:\Docker\Certs\codepharm.net
    ```
 
-   The second command reads the certificate volume read-only in a throwaway container from the renewer's image; the
-   running containers are not touched. Untested as written: reading the volume with that image's `tar` was checked
-   (2026-12-06), writing the archive was not. Check that both files exist and are not empty:
-   `Get-Item "$out\identity-$stamp.zip", "$out\identity-letsencrypt-$stamp.tgz" | Select-Object Name, Length`.
+   The archive reads files only; the running containers are not touched. Check that it exists and is not empty:
+   `Get-Item "$out\identity-$stamp.zip" | Select-Object Name, Length`.
 3. Keep the running image under a second name, so step 6 can go back to it:
 
    ```powershell
@@ -241,9 +237,9 @@ instead and deploy again (step 4).
 3. Put back the data-protection keys from the same archive: replace
    `D:\src\git\Viking\Servers\IdentityServer\DataProtectionKeys` with the archive's `DataProtectionKeys` folder.
    Identity unwraps the keys only with the certificate it is running with now; it does not try the older ones in the
-   volume's `archive` folder. If the certificate changed since the keys were written, users are signed out
+   `archive` folder of the `viking-certs_letsencrypt` volume. If the certificate changed since the keys were written, users are signed out
    ([Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md)).
-   Restore it from the step 2 `.tgz` only if the volume was lost
+   Restore `D:\Docker\Certs\codepharm.net` from the step 2 `.zip` only if the folder was lost
    ([Recover the whole site, the dev box](recover-the-whole-site.md#the-dev-box)).
 4. Revert the commit in Viking, push, and deploy (step 4), or go back to the old image as in the first case.
 5. Check as in step 5. Accounts or grants made between the backup and the rollback are lost; ask their owners to
