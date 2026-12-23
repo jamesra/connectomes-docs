@@ -14,8 +14,8 @@ Draw one traced cell in 3D at true scale: a picture for a figure from the Morpho
 you can turn in a browser from the cell's SWC skeleton. The examples use RC1 cell 180, a CBb6 ON cone bipolar cell.
 
 Both routes draw the cell's {term}`location`s joined by its {term}`location link`s: the skeleton an annotator
-traced, one point per section, not a surface. No public service makes a surface mesh today
-([Get a cell's skeleton](get-a-cell-skeleton.md), "Meshes").
+traced, one point per section, not a surface. For a surface mesh, use
+[Hamr](make-a-3d-mesh-of-a-cell-with-hamr.md).
 
 ## Before you start: which positions
 

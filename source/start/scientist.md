@@ -75,6 +75,7 @@ In this order; the rest of the page is a catalogue to come back to.
 - [Update volume positions](../how-to/update-volume-positions.md): refresh stored positions after registration work
   (needs Review rights).
 - [Render a cell in 3D](../how-to/render-a-cell-in-3d.md): a true-scale figure or an interactive view.
+- [Make a 3D mesh of a cell with Hamr](../how-to/make-a-3d-mesh-of-a-cell-with-hamr.md): a surface to open in Blender.
 - [Export molecular (CMP) channel intensities per cell](../how-to/export-cmp-channel-intensities-per-cell.md): GABA,
   glycine, AGB and taurine (small molecules) inside each {term}`soma`, as type evidence.
 

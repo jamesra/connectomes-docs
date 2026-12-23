@@ -47,6 +47,11 @@ entry, updates from its own channel, and leaves Viking unchanged. Its installer 
 that the publisher is unknown. Use it when a Viking developer asks you to try a fix:
 [download Viking Test](https://websvc.codepharm.net/Software/VikingTest/Viking-win-Setup.exe).
 
+## Hamr, for 3D meshes
+
+Hamr is a separate program that builds a 3D surface mesh of a traced cell. It is installed on its own: see
+[Make a 3D mesh of a cell with Hamr](make-a-3d-mesh-of-a-cell-with-hamr.md).
+
 (viking-versions)=
 ## Viking versions
 

@@ -136,7 +136,8 @@ print(len(um), "rows; root at", um[0][2:5], "um, radius", um[0][5], "um")
 
 No public service exports a cell's surface mesh today; the Morphology export
 ([Export annotations](export-annotations.md), Other formats) is a skeleton in Tulip format. To get a surface, build
-one from the SWC in your tool (for example navis or NEURON draw tubes of radius `R` along it).
+one from the annotated outlines with [Hamr](make-a-3d-mesh-of-a-cell-with-hamr.md), a desktop program, or draw tubes of
+radius `R` along the SWC in your tool (for example navis or NEURON).
 
 ## Troubleshooting
 

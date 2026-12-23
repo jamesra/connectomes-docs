@@ -301,6 +301,7 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Network export fields (JSON, GraphML, TLP, DOT) | [Network export fields](network-export-fields.md) | new |
 | Move Viking to a new computer | [Move Viking to a new computer](../how-to/move-viking-to-a-new-computer.md) | new |
 | Render a cell in 3D | [Render a cell in 3D](../how-to/render-a-cell-in-3d.md) | new; script `media/scripts/render_cell_3d.py` |
+| Make a 3D mesh of a cell with Hamr (install, first mesh, save, open in Blender) | [Make a 3D mesh of a cell with Hamr](../how-to/make-a-3d-mesh-of-a-cell-with-hamr.md) | Viking `Documentation/source/Client/hamr.rst` (command-line options stay there as reference) |
 | Common tracing mistakes, link-direction check | [Find and fix common tracing mistakes](../how-to/find-and-fix-common-tracing-mistakes.md) | new |
 | Audit a cell's self gap junctions | [Audit a cell's self gap junctions: keyhole or annotation error](../how-to/audit-a-cells-self-gap-junctions-keyhole-or-annotation-error.md) | new |
 | Audit same-cell chemical synapses | [Audit same-cell chemical synapses: autapse or merged cells](../how-to/audit-same-cell-chemical-synapses-autapse-or-merged-cells.md) | new |
