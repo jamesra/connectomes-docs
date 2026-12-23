@@ -8,6 +8,9 @@ sys.path.insert(0, str(Path(__file__).parent / "_ext"))
 project = "Connectomes: Nornir and Viking"
 author = "James Anderson and contributors"
 html_show_copyright = False
+# Publish rendered pages only: no _sources/*.md.txt copies (front matter and comments are authors' notes).
+html_copy_source = False
+html_show_sourcelink = False
 
 extensions = [
     "myst_parser",
@@ -19,6 +22,7 @@ extensions = [
     "wlwcheck",
     "titlesort",
     "redirects",
+    "nocomments",
     # Viking's pulled reference pages (scripts/pull_reference.py) use the HTTP domain (.. http:get::).
     "sphinxcontrib.httpdomain",
     "sphinx_sitemap",
