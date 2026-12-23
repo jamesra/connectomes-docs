@@ -44,8 +44,8 @@ nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv
 docker ps --format "{{.Names}}" | Select-String "segmentation|sam2|nornir"
 ```
 
-If a training run or a segmentation server is using the GPU, don't run GPU tests or profiles; see
-[Run training and serving on one GPU](run-training-and-serving-on-one-gpu.md) for how to pause a run. Containers do
+If a training run or a segmentation server is using the GPU, don't run GPU tests or profiles; to
+pause a run, ask the person who runs your server. Containers do
 not show up by name in `nvidia-smi`'s process list on Windows, so check `docker ps` too.
 
 The [Nornir programmer shell](nornir-programmer-shell.md) starts with the GPU (`gpus: all`).

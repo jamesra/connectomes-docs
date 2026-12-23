@@ -19,8 +19,8 @@ Put one volume's annotations back to how they were just before a bad edit (a mas
 on the wrong volume), and lose as little of everyone else's later tracing as possible.
 
 The annotation database holds every cell, synapse and gap junction traced in the volume; a bad edit can remove months
-of work in a second. Restoring it is done by the person who runs the SQL Server, from backups this page does not make
-([Back up the server data](back-up-the-server-data.md)). This page is the order of work and who does each part.
+of work in a second. Restoring it is done by the person who runs the SQL Server, from backups this page does not make.
+This page is the order of work and who does each part.
 
 ```{important}
 Nobody has run this procedure on a live volume yet. The queries were checked on the local test database
@@ -50,7 +50,7 @@ The reporter sends the operator, in one message:
 
 Every edit after the bad one makes the restore harder. The operator:
 
-1. Asks the volume's annotators ([Tell users about a change](tell-users-about-a-change.md)) to stop editing and close Viking until told.
+1. Asks the volume's annotators to stop editing and close Viking until told.
 2. If people keep working, takes away **Annotate** and **Review** on the volume's annotation server
    ([Manage users and permissions](manage-users-and-permissions.md)), writing down who had them. The server reads
    rights from the sign-in token, so this takes effect when each person's token is next renewed, not at once.
@@ -83,8 +83,7 @@ are the work a whole-database restore would lose (step 5).
 
 ## 4. Back up the database as it is now
 
-Before restoring anything, the database owner takes a copy-only backup of the damaged database
-([Back up the server data](back-up-the-server-data.md), "Back up the databases"). It keeps everyone's later work, so it
+Before restoring anything, the database owner takes a copy-only backup of the damaged database. It keeps everyone's later work, so it
 can still be copied back whichever way step 5 goes.
 
 ## 5. Restore a copy next to it
@@ -105,9 +104,8 @@ RESTORE LOG [<db>_restore] FROM DISK = N'<log backup>.trn'
 Apply each log backup in order, the last with `STOPAT`. Without log backups, restore the last full backup before the
 restore point (`WITH MOVE ..., RECOVERY, KEEP_CDC`); everything after that backup is lost from the copy.
 `KEEP_CDC` keeps the edit history (change data capture); without it a database restored under a new name or on
-another server may lose it. After the swap the database owner checks the capture job exists
-([Back up the annotation transaction log](back-up-the-annotation-transaction-log.md) has the commands).
-`RESTORE FILELISTONLY` gives the logical file names ([Test a restore](test-a-restore.md), step 2).
+another server may lose it. After the swap the database owner checks the capture job exists.
+`RESTORE FILELISTONLY` gives the logical file names.
 
 Check the copy has what was lost:
 
@@ -157,7 +155,7 @@ The operator:
 3. Rebuilds the volume's correction maps
    ([Operate the section-correction service, step 3](operate-the-section-correction-service.md)); the service
    might not see that rows went back in time.
-4. [Tells the annotators](tell-users-about-a-change.md) which edits were lost: everything after the restore point (swap), or nothing (copy back).
+4. Tells the annotators which edits were lost: everything after the restore point (swap), or nothing (copy back).
 5. When everyone agrees it is right, the database owner drops `<db>_restore` and keeps the step 4 backup for a while.
 
 ## Troubleshooting

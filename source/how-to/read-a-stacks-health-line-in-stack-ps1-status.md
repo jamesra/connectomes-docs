@@ -13,8 +13,8 @@ What each `health ...` line that `stack.ps1` prints means, and what to do about 
 
 `stack.ps1 <stack> status`, and `up`, `restart` and `rebuild` about 3 seconds after compose finishes, send one HTTP
 request to the stack's health URL (`HealthUrl` in its registry) and print one line. It runs on the host that runs the
-stack, so with `-Target` the request goes out from that host, with that host's DNS. Which stacks have a health URL,
-and the normal answer for each: [Check the services each day](check-the-services-each-day.md), step 2.
+stack, so with `-Target` the request goes out from that host, with that host's DNS. For which stacks have a health
+URL, and the normal answer for each, ask the person who runs your server.
 
 This is not Docker's `(healthy)`/`(unhealthy)` container check:
 [Read health-check output and fix an unhealthy container](read-health-check-output-and-fix-an-unhealthy-container.md).
@@ -45,13 +45,10 @@ below shows both, and the `Line` column already tells the cases apart.
 | Line | Marker (colour) | What it means | What to do |
 |---|---|---|---|
 | `[OK  ] health <url> -> 200` (any code below 500) | `[OK  ]` (green) | The service answered. `404` and `401` are green too: something answered, though not necessarily the right service. | Nothing. If users still report a failure, check the name from outside the host ([Troubleshoot the server hosts](troubleshoot-server-hosts.md)). |
-| `[OK  ] health https://<name>/ via <address> -> 200` | `[OK  ]` (green) | The URL has a host name; `<address>` is what that name resolved to on the host. | Check that `<address>` is where the service should run. During a move it can still be the old host ([Move a gRPC service stack to another host](move-a-grpc-service-stack-to-another-host.md)). |
-| `[OK  ] health <url> (in <container>) -> 200` | `[OK  ]` (green) | The run env sets `STACK_HEALTH_EXEC_SERVICE`, so the request ran with `curl` inside that service's container (stacks on a macvlan overlay, whose ports the host cannot reach). | Nothing ([Give the proxy and Identity their own address on the public VLAN](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md)). |
 | `[WARN] health check skipped: <VARIABLE>, ... unset (set in <run env path>)` | `[WARN]` (yellow) | A `{VARIABLE}` in the health URL has no value in `host.env`, the host secrets, the run env or the stack's `secrets.env`. The stack counts as passing; nothing was checked. | Set each named variable in the run env it names (compare with the stack's `example.<stack>.run.env`), then `status` again. |
 | `[FAIL] health <url> -> 500` (any code of 500 or more) | `[FAIL]` (red) | The service answered with a server error. | Read the stack's log for the same minute: `stack.ps1 <stack> logs -Since 10m`. |
 | `[FAIL] health <url> -> No connection could be made because the target machine actively refused it. (<host>:<port>)` | `[FAIL]` (red) | Nothing listens on that address and port: the container is down, restarting, or publishes another port. | Read the `compose ps` table above the line. A container that is `Restarting` or `Exited`: [Read a container's logs and find why it restarted](read-a-containers-logs-and-find-why-it-restarted.md). A port that differs: compare the run env's port variable with the `PORTS` column. |
 | `[FAIL] health <url> -> The request was canceled due to the configured HttpClient.Timeout of 8 seconds elapsing.` | `[FAIL]` (red) | Something accepted the connection but sent no answer within 8 seconds: a service still starting, or one that hangs. | Right after `up`, wait a few minutes and run `status` again (Identity can take up to 15 minutes). Still red: the stack's log. |
-| `[FAIL] health <url> -> No such host is known. (<name>:<port>)` | `[FAIL]` (red) | The host could not resolve the name in the URL. | Check the `VIKING_HOSTNAME_*` value and the host's DNS: `stack.ps1 doctor` prints a DNS line for every `VIKING_HOSTNAME_*` ([Read stack.ps1 doctor output line by line](read-stack-doctor-output-line-by-line.md)). |
 | `[OK  ] health <url> -> 301 (<location>)` (or `302`, ...) | `[OK  ]` (green) | The URL answered with a redirect to `<location>`. `stack.ps1` does not follow it; a code below 500 passes. | Nothing. To make the check reach the service itself, the registry's health URL should name `<location>`: tell the registry's owner. |
 | `[FAIL] health: no running container for service <service>` | `[FAIL]` (red) | `STACK_HEALTH_EXEC_SERVICE` names a service with no running container. | Start the stack, or fix the service name in the run env. |
 | `[FAIL] health <url> (in <container>) -> 000` | `[FAIL]` (red) | `curl` inside the container got no HTTP answer at all (refused, timed out after 8 seconds, or name not resolved). | Check the stack's log. |

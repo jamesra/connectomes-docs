@@ -110,13 +110,13 @@ You need the exported weights `<name>.pt` and their `<name>.model.json`
    in `TLS_HOSTNAMES`, it instead **stops before writing anything**:
    `Changing the certificate names (v7.segmentation.<domain>) restarts viking-certs, which re-issues the certificate with a new key now: ... Run again with -Force to go ahead, or list *.segmentation.<domain> in TLS_HOSTNAMES so model names need no new certificate.`
    The re-issue may sign users out. List the wildcard, or go ahead with `-Force` in a
-   [maintenance window](plan-a-maintenance-window.md)
+   maintenance window
    ([When the certificate names change](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md#models-json-certificate)).
 3. A new name needs a DNS record of its own (there is no wildcard record) and a certificate that covers it
    (`*.segmentation.<domain>` in `TLS_HOSTNAMES` covers every prefix).
    When the proxy runs on another host, copy the proxy map it reports there as described in
    [Segmentation deployment](../reference/viking/server/deployment/segmentation.rst), then load it without stopping
-   the other names ([Reload or restart](route-a-name-through-the-web-hosts-proxy.md#proxy-reload-or-restart)):
+   the other names (a reload, not a restart):
 
    ```powershell
    stack.ps1 viking-proxy exec -Target web -- nginx -t
@@ -226,7 +226,6 @@ The disk caps (`SEGMENTATION_TILE_CACHE_MAX_BYTES`, `SEGMENTATION_EMBEDDING_CACH
 | `Using device: cpu` | The container sees no GPU. | `stack.ps1 doctor -Target compute`: driver and `nvidia-container-toolkit`. Then `restart`. |
 | `Waiting up to 120s for TLS certificate files (cert=/tls/fullchain.pem, key=/tls/privkey.pem)`, then `Cannot start: TLS certificate files not found after 120s ...` | No certificate on the compute host. | `stack.ps1 certs push -From web`. The container retries by itself. |
 | `PermissionError: [Errno 13] Permission denied: '/tls/privkey.pem'` | The key is group-restricted and the server (uid 1001) is not in that group. | Set `TLS_KEY_GID` in `host.env` to the key's group, then `restart`. |
-| `CUDA context lost (...); exiting so Docker can restart the process` | A GPU reset or host sleep. Docker restarts the server. | Nothing, if it happens rarely. Repeated: [Find why the GPU reset](find-why-the-gpu-reset-and-a-segmentation-server-lost-its-cuda-context.md). |
 | `Background image-encoder compile failed; staying on eager` | Compile failed or did not match the eager encoder. Outlines are still correct, only slower. | Clear that server's inductor cache (**Caches** above). Report it if it repeats. |
 | `<file>.pt has no <stem>.model.json or ...; treating it as a tiled model with the legacy flat mask prompt` | The manifest is missing. A model trained on another encoding gives worse outlines without an error. | Copy the `.model.json` next to the weights and reload the row. |
 | The server refuses to start, naming an encoding | The manifest names a prompt encoding this image does not implement. | Update the image ([Deploy and update stacks](deploy-and-update-stacks.md)), or serve another model. |

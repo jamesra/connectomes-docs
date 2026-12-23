@@ -143,6 +143,5 @@ the volume needs.
 |---|---|---|
 | A measured run prints `exit 0` in a second or two and a peak near 150 MiB | The step skipped its work: the copy already had the output, or `-start-at` named another step. | Make a fresh copy from `base`; check the step name ([TEMImport, TEMBuild and TEMAlign step names](../reference/tem-script-step-names.md)). |
 | `Refining <input>.stos to <output>.stos Failed!`, then `Wrote <kind> refine recovery for Pyre at <path>` | Refine failed on the pair; the log line after it says why. | Read the error; for `Cannot allocate memory` the pair needs more memory than the container had. |
-| The container ends with exit 137, or `dmesg` shows `Out of memory: Killed process` | The kernel killed refine. | [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md); measure on a host with more memory. |
 | `Bus error`, or `No space left on device` under `/dev/shm` | Too little shared memory for the pools. | Start the container with a larger `--shm-size`. |
 | The three `Grid16` files differ | A run failed or was cut short, or the copies came from different `base` folders. | Check the logs (step 3); make every copy from the same `base`. |

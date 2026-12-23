@@ -74,7 +74,7 @@ refines of the reversed pairs and the slice-to-volume stage for every section.
 - **On a volume with annotations:** the volume owner's agreement. Read
   [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md), back up
   ([Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md)), lock the mosaics of annotated
-  sections, and [tell the annotators](tell-users-about-a-change.md). Everything after step 4 is the same as
+  sections, and tell the annotators. Everything after step 4 is the same as
   [Rebuild SliceToVolume1 on an annotated volume](rebuild-slicetovolume1-on-an-annotated-volume.md), for every
   section.
 

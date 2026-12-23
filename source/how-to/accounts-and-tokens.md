@@ -24,11 +24,11 @@ sources:
 Get every account, licence and secret the Nornir and Viking server stacks need, and put each one in the file that
 reads it.
 
-Do this once per installation, before the first `stack <stack> up`. Ports are on
-[Ports and remote access](../reference/ports-and-remote-access.md).
+Do this once per installation, before the first `stack <stack> up`. For the ports, ask the person who runs your
+server.
 
 ```{note}
-The working Identity is not set up this way ([Which Identity](update-the-identity-server-safely.md#which-identity));
+The working Identity is not set up this way (ask the person who runs your server which Identity you use);
 the `viking-identity` rows on this page set up the web host's placeholder stack. A client secret that another stack
 shares with Identity must hold the same value on the [dev box](../reference/host-layout.md#dev-box).
 ```
@@ -53,7 +53,7 @@ Ask for these first; each needs someone else.
 
 1. **DNS** (Pitt IT): `*.connectomes.pitt.edu`, or one record per `VIKING_HOSTNAME_*` name, pointing at the web
    host's public address.
-2. **Firewall** (Pitt IT): ask the deploy maintainers for the {ref}`firewall request <firewall-request>` for this host.
+2. **Firewall** (Pitt IT): ask the deploy maintainers for the firewall request for this host.
 3. **Certificate.** Let's Encrypt needs nothing but a contact address (step 4). Only if Let's Encrypt or port 80 is
    not allowed, ask Pitt IT (InCommon) for either {term}`ACME` {term}`EAB` credentials (directory URL, key id, HMAC key) or a
    certificate file with its key and chain.
@@ -142,8 +142,7 @@ On the web host:
    | `VIKING_SBFSEM_TOOLS_CLIENT_SECRET` | the SBFSEM-tools operators |
 
 4. Annotation service: `VIKING_ANNOTATION_CLIENT_SECRET` in `Run/_host/secrets/secrets.env` holds the value of
-   Identity's `IDENTITY_SERVER_API_SECRET` (generated in step 4.1). Copy it by hand, never with `secrets new`:
-   [Register or replace the gRPC annotation introspection client](register-or-replace-the-grpc-annotation-introspection-client.md).
+   Identity's `IDENTITY_SERVER_API_SECRET` (generated in step 4.1). Copy it by hand, never with `secrets new`.
    Until then `doctor` prints `[FAIL] [viking-annotation] VIKING_ANNOTATION_CLIENT_SECRET is empty or a placeholder (Run/viking-annotation/viking-annotation.run.env, its secrets/secrets.env, or host.env)`; a value that
    differs prints `[FAIL] [viking-annotation] VIKING_ANNOTATION_CLIENT_SECRET must equal viking-identity's IDENTITY_SERVER_API_SECRET (copy it; don't generate a new one)`.
    On a new web host, the order of the secrets, the two Identity names and the Identity resources is in

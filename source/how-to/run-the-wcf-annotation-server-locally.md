@@ -31,8 +31,7 @@ change end to end, still deploy it to the Debug folder as on
 
 ## Why the committed web.config doesn't run as is
 
-The live servers keep their own `web.config`; deploys copy only the binaries
-([How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md)). The `web.config` in the
+The live servers keep their own `web.config`; deploys copy only the binaries. The `web.config` in the
 repository is not that file, and on a development machine it fails in two places:
 
 - The service certificate is looked up by the subject `codepharm.net` in the local machine store, which a

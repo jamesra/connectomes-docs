@@ -141,8 +141,7 @@ links made by each user are the best guide to who traced which part, because a l
 
 The service cannot answer this for parts someone changed later: the earlier names are overwritten. If you need the
 earlier values (a location's shape before an edit, who deleted a structure), ask the volume's database owner. They
-can read the database's change history, where it is switched on
-([Recover annotation history from change data capture](recover-annotation-history-from-change-data-capture.md)).
+can read the database's change history, where it is switched on.
 
 ## Troubleshooting
 

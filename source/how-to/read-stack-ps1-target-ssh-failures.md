@@ -40,8 +40,7 @@ host that failed. With `-Target all` the hosts run in alphabetical order of thei
 (`-Target <host>,<host>`) in the order given.
 
 When a host's part has `[INFO]`, `[OK  ]` or other `stack.ps1` lines, SSH and `pwsh` worked: the error is the
-host's own, from [Read stack.ps1 config and up refusals](read-stack-ps1-config-and-up-refusals.md) or
-[Read stack.ps1 doctor output line by line](read-stack-doctor-output-line-by-line.md).
+host's own: see [Read stack.ps1 config and up refusals](read-stack-ps1-config-and-up-refusals.md).
 
 To test only the login, copy the grey `ssh` line and replace everything after the login with `true` (the grey line
 already has the entry's `SshOptions` and the `-o ConnectTimeout=15` that `stack.ps1` adds):
@@ -113,7 +112,7 @@ works.
 
 | Message | Cause | Fix |
 |---|---|---|
-| `<login>: Permission denied (publickey).` | None of the keys your `ssh` offered is in the login's key file on that host, or your SSH agent doesn't hold your key. | Check the agent: `ssh-add -l` (how to load it: SSH access in [Ports and remote access](../reference/ports-and-remote-access.md)). Otherwise an operator who can log in adds your key: [Add or remove an operator's SSH key on every host](add-or-remove-an-operators-ssh-key-on-every-host.md). |
+| `<login>: Permission denied (publickey).` | None of the keys your `ssh` offered is in the login's key file on that host, or your SSH agent doesn't hold your key. | Check the agent: `ssh-add -l`. Otherwise ask the person who runs your server to add your key. |
 
 ## 4. Starting `stack.ps1` on the host
 
@@ -153,7 +152,6 @@ didn't run there. After the fix, run the command again for the skipped hosts (`-
 | `git` message | Exit | Cause | Fix |
 |---|---|---|---|
 | The `ssh` messages of sections 2 and 3 | 255 | The login failed. | Sections 2 and 3. |
-| `fatal: cannot change to '<path>': No such file or directory` | 128 | The `Repos` path doesn't exist on the host. | Correct the path: [Check that every operator machine's targets file agrees with the hosts](check-that-every-operator-machines-targets-file-agrees-with-the-hosts.md), step 4. |
 | `fatal: not a git repository (or any of the parent directories): .git` | 128 | The path is a folder, not a checkout. | The same. |
 | `fatal: Not possible to fast-forward, aborting.` | 128 | The host's checkout has commits that aren't upstream. | See below. |
 | `error: Your local changes to the following files would be overwritten by merge:`, the files, then `Aborting` | 1 | Someone edited files in the host's checkout. | See below. |

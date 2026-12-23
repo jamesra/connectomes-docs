@@ -69,8 +69,7 @@ messages.
 ## 2. Find why it was killed
 
 - **Memory.** A run that was not stopped by a person, with no traceback in its log, was probably ended by the
-  out-of-memory killer. Check the kernel log for the time it stopped:
-  [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md).
+  out-of-memory killer. Check the kernel log for the time it stopped.
   Run it again unchanged and it is killed again at the same stage; first lower the number of workers for that stage
   ([Size a build host's memory and concurrency](size-a-build-hosts-memory-and-concurrency.md)).
 - **A restart or a closed terminal.** Nothing to fix; start the shell again (inside `tmux`).

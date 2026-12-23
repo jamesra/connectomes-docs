@@ -168,8 +168,7 @@ beside it, under `/storage4/Sam2Trainer/runs/` in the container.
 4. Serve it **as its own model row, beside the current one**:
    [Operate the segmentation server](operate-the-segmentation-server.md), **Add a model**. The `Serving ...` log
    line must name the model and the prompt encoding you expect.
-5. Give annotators access and tell them which model to try
-   ([Tell users about a change](tell-users-about-a-change.md)). They choose it in Viking's **Annotation > Select
+5. Give annotators access and tell them which model to try. They choose it in Viking's **Annotation > Select
    Segmentation Service…**.
 6. Make it the default, or retire the old row, only after annotators have used it on real sections
    ([Operate the segmentation server](operate-the-segmentation-server.md), **Swap or retire a model**). Until then

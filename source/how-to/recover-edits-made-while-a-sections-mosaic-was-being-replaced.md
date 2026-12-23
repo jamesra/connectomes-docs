@@ -41,7 +41,7 @@ when it opens the volume, so a Viking left open across the install keeps drawing
 | After the move, in a Viking opened after the install | Nothing to do | Right |
 | After the move, in a Viking open since before the install | Nothing: it came after the move | Offset: saved against the old tiles |
 
-The operators announce a window for the section ([Tell users about a change](tell-users-about-a-change.md)). Edits in
+The operators announce a window for the section. Edits in
 the window or from a Viking that stayed open through it are the ones to check.
 
 ## 1. See the section as the server holds it

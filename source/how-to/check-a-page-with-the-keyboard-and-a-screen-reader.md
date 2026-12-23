@@ -126,7 +126,6 @@ link.
 |---|---|---|---|---|---|
 | [How Nornir builds a volume](../explanation/nornir-tem-pipeline.md) | 51 | Works | 1, with `accTitle` and `accDescr` | 2, each with an `aria-label`; one caption track not marked `default` (its captions are burned into the picture) | none |
 | [Architecture: containers](../explanation/architecture/containers.md) | 53 | Works | 3, each with `accTitle` and `accDescr`; without them, edge labels are read before box names | none | 2, headings announced |
-| [Ports and remote access](../reference/ports-and-remote-access.md) | 43 | Works | none | none | 6, headings announced |
 
 On all three pages, the search box in the left menu has no focus outline in either colour scheme: only its text cursor
 shows that it has focus. At 420 px, the widest table on two of the pages scrolls sideways, and its scroll area can't

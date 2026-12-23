@@ -33,8 +33,7 @@ messages Viking shows before it reaches a server are in [Viking error messages](
 | `%TEMP%\viking-seg-diag.log` on the annotator's computer | `<method> req=<id> <code>: <detail>` for each failure in the table below, `<method> req=<id> NO_MATCHING_MASK ...` for an empty prompt, and `<method> error: RpcException: ...` for any other status ([Viking's local files](vikings-local-files.md)). |
 | Server log (`stack.ps1 viking-segmentation logs -Target compute`) | Lines starting `SegmentTiles req=<id>`, `Request refused: ...`, `NO_MATCHING_MASK: ...`, `SegmentLocation context=<id> refused: ...`. The `req=<id>` matches the client log. |
 
-To find the server line behind a user's report, follow
-[Find the log line behind a reported failure](../how-to/find-the-log-line-behind-a-failure.md); save the log
+To find the server line behind a user's report, ask the person who runs your server; save the log
 before any restart.
 
 ## Viking's wrapping, by status
@@ -90,7 +89,6 @@ These come from `SegmentLocation` (the gallery and location-based requests), whi
 | `NotFound`: `Annotation context <id> is not assigned to this server.` | The volume's annotated volume is not assigned to this Segmentation Service in Identity. The server refreshes the list every 10 minutes, or within a minute when a request names a new context. | Identity management site: the service's **Edit**, **Assigned annotated volumes** ([Operate the segmentation server](../how-to/operate-the-segmentation-server.md), **Add a model**, step 5). |
 | `FailedPrecondition`: `The VikingXML of <volume> cannot be read.` | The server cannot fetch the volume's VikingXML. | Open the VikingXML URL from the compute host; check the IIS host and the proxy. |
 | `FailedPrecondition`: `No OData root for <volume>: set SEGMENTATION_ODATA_TEMPLATE.` | The volume's VikingXML names no annotation service to derive the OData address from, and the server has no `SEGMENTATION_ODATA_TEMPLATE`. | Fix the VikingXML's `VolumeToEndpoint`. Or set `SEGMENTATION_ODATA_TEMPLATE` in the run env ([Settings in the run env](../how-to/operate-the-segmentation-server.md#settings-in-the-run-env)). |
-| `Unavailable`: `The annotation service of <volume> did not answer: <error>` | The volume's OData did not answer within 60 s. | [Check the IIS host's health](../how-to/check-the-iis-host.md). |
 | `NotFound`: `<volume> has no location <ids>.` | The location was deleted or the id is wrong. | Nothing on the server. |
 | `FailedPrecondition`: `Section <z> of <volume> has no tileset.` or `... has no tileset '<name>'; it has [...]` | The section has no tiles in the VikingXML, or the client named a tileset the section lacks. | Check the section in the VikingXML ([Repair a volume's VolumeData XML](../how-to/repair-a-volumes-volumedata-xml.md)). |
 | `FailedPrecondition`: `Section <z> of <volume> is not readable here and the client does not provide images.` | The server cannot read full-resolution tiles for that section. For a location request it reads the volume's default tileset; a volume with none uses the section's first tileset (by name) that has full-resolution tiles, so a coarse overlay tileset (for example one on a CMP section) is not chosen. | Check the tile path from the compute host. |

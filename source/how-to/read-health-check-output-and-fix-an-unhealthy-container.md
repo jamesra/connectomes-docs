@@ -26,11 +26,11 @@ Docker does not restart anything for a failed health check, so an unhealthy cont
 acts. What the check is, what Docker does with it, and how it differs from `stack.ps1`'s health line:
 [What a Docker health check tells you](../explanation/what-a-docker-health-check-tells-you.md).
 A container that restarts or exits is a different task:
-[Read a container's logs and find why it restarted](read-a-containers-logs-and-find-why-it-restarted.md). What each
-stack's check asks, and the daily scan: [Check the services each day](check-the-services-each-day.md), step 2.
+[Read a container's logs and find why it restarted](read-a-containers-logs-and-find-why-it-restarted.md). For what each
+stack's check asks, ask the person who runs your server.
 
 On the [dev box](../reference/host-layout.md#dev-box), run the `docker` commands in PowerShell 7. On the web host or
-compute host, run them in a bash shell there ([Ports and remote access](../reference/ports-and-remote-access.md)).
+compute host, run them in a bash shell there.
 `<c>` is a container name from `docker ps`.
 
 This page is about Docker's check, not the `[OK  ]`/`[FAIL]` line `stack.ps1 <stack> status` prints; the two can disagree.
@@ -129,13 +129,9 @@ step 3.
 |---|---|---|
 | Segmentation: `(health: starting)` for minutes, log waits for `/tls/fullchain.pem` | No certificate yet. The server waits 120 s, exits and is restarted. | Issue the certificate ([Operate the segmentation server](operate-the-segmentation-server.md), **Troubleshooting**). The next start picks it up; nothing to restart. |
 | Segmentation: `not healthy: UNAVAILABLE` with a peer-name or certificate-name error | `SEGMENTATION_HEALTHCHECK_HOST` is empty or not a name on the certificate, so the probe checks `localhost`. The server itself is fine. | Set `VIKING_HOSTNAME_SEGMENTATION` (or `SEGMENTATION_HEALTHCHECK_HOST`) in the run env, then recreate with `stack.ps1 viking-segmentation restart`. |
-| Segmentation: `not healthy: DEADLINE_EXCEEDED`, `End` about 15 s after `Start` | The server is busy (a long request, recompiling, the GPU shared with training). | Check the GPU ([Run training and serving on one GPU safely](run-training-and-serving-on-one-gpu.md)). It recovers by itself when the load drops. |
-| Identity: `curl: (7) Failed to connect to localhost port 5001`, `6001` or `4001` | That process stopped inside the container, or is still waiting for SQL Server. | Read the log for `[MGMT]` and the other prefixes; then [Update the Identity server safely](update-the-identity-server-safely.md) for the restart order. |
 | Identity: `curl: (22) The requested URL returned error: 500` | The process runs but fails, usually its database. | The Identity log line before it; SQL Server reachable from the container. |
 | `viking-docs`: `curl: (35)` or `(7)` on `8450` | No certificate in `/certs`, or nginx failed to start TLS. | Read the `viking-certs` log for the domain's certificate ([Troubleshoot the server hosts](troubleshoot-server-hosts.md)), then the docs container's log. |
-| `ExitCode` `-1`, output `Health check exceeded timeout (<n>s)` | The probe itself hung: the container is starved for CPU or memory. | `docker stats --no-stream`; on the GPU host, [Memory on the GPU host](../explanation/memory-on-the-gpu-host.md). |
 | Unhealthy, but the stack's `HealthUrl` shows `[OK  ]` and users work | The probe's own setup is wrong, not the service. | Report it to the stack's owner with the step 2 output. No restart. |
-| Unhealthy and users report failures | The service is down while its process runs. | Save the log ([Find the log line behind a reported failure](find-the-log-line-behind-a-failure.md), step 3), then `stack.ps1 <stack> restart -Target <host>`. |
 
 After a fix, the next passing probe sets `(healthy)` within one `interval` (5 to 30 s). Check with step 1.
 

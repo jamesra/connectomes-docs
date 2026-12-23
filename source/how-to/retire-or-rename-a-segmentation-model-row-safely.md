@@ -35,8 +35,6 @@ A model row decides which weights draw the outlines an annotator accepts in Pen 
 not lose annotations, but it can sign every user out when the certificate is issued again without the old name, and
 it breaks anything that still names the old port or address. The steps below avoid both. What a row is and how it becomes a container and a proxy line:
 [How models.json becomes compose.generated.yaml and the segmentation servers](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md).
-Where a request for the old name goes once it is gone:
-[Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md).
 
 The commands run on the host that runs `viking-segmentation`, layout root `/srv/docker`. From the dev box, add
 `-Target compute` ([Operate the segmentation server](operate-the-segmentation-server.md)).
@@ -109,17 +107,14 @@ removed name until you next replace it.` A following `model v9 ...` was given a 
    Find the last line with `mode=... cert=... names=...`. If `names=` lists `*.segmentation.<domain>`, the model
    names under it are left out of the request, so removing one changes nothing on the certificate. If it lists the
    model's own name and `TLS_MODE` is not `manual`, removing the name issues a new certificate with a new key, which
-   signs everyone out ([Add a name to the shared certificate](add-a-name-to-the-shared-certificate.md), Remove a
-   name). `model -Remove` then stops and asks for `-Force` (step 2 below). Run the steps in a
-   [maintenance window](plan-a-maintenance-window.md) and
-   [tell users first](tell-users-before-an-identity-certificate-renewal.md).
+   signs everyone out. `model -Remove` then stops and asks for `-Force` (step 2 below). Run the steps in a
+   maintenance window and tell users first.
 3. **What names the port.** For a `published` row, look for the row's port (from `models.json`) in anything that
    reaches a model by host port instead of by name, for example the gallery converter's
    `GALLERY_SEGMENTATION_TARGET` (`host:port`; the dev box's `docker/compose.cursor-dev.yaml` in {term}`Sam2Trainer` defaults
    it to `host.docker.internal:40448`). Point it at another model first: once the row is gone that setting fails to
    connect. The port is never given to a later row, so it cannot reach different weights.
-4. **Tell annotators** which service to pick instead, under **Annotation > Select Segmentation Service…**
-   ([Tell users about a change](tell-users-about-a-change.md)).
+4. **Tell annotators** which service to pick instead, under **Annotation > Select Segmentation Service…**.
 
 (retire-model-steps)=
 
@@ -156,17 +151,14 @@ removed name until you next replace it.` A following `model v9 ...` was given a 
 
    Both counts must be `0`.
 4. Load the new map in the proxy. On this host (`SEGMENTATION_PROXY_MAP_DIR` set), `nginx -t` and reload; with the
-   proxy on the web host, copy the map there first as in
-   [Route a segmentation model from a compute host to the web host's proxy](route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md),
-   On the web host, steps 1, 2, 4 and 5:
+   proxy on the web host, copy the map there first (ask the person who runs your server):
 
    ```bash
    stack.ps1 viking-proxy exec -- nginx -t
    stack.ps1 viking-proxy exec -- nginx -s reload
    ```
 
-   No other name stops, and open connections stay
-   ([Reload or restart](route-a-name-through-the-web-hosts-proxy.md#proxy-reload-or-restart)). Copy `cert-names.names` to the web host only in the window
+   No other name stops, and open connections stay. Copy `cert-names.names` to the web host only in the window
    from [Before you start](#retire-model-before), step 2; a name left on the certificate does no harm.
 5. In the Identity management site, delete the model's Segmentation Service (**Services > Segmentation Services**,
    the service, **Delete**). Viking stops offering it at the next sign-in.
@@ -179,8 +171,7 @@ removed name until you next replace it.` A following `model v9 ...` was given a 
 
    Leave `segmentation-results` and every other row's folders alone ([Operate the segmentation server](operate-the-segmentation-server.md), **Caches**).
 7. Ask your DNS owner to delete `v7.segmentation.<domain>`, and your network team to release a `macvlan` row's
-   reservation. Close the row's port in the host firewall if you opened it
-   ([Ports and remote access](../reference/ports-and-remote-access.md)).
+   reservation. Close the row's port in the host firewall if you opened it.
 8. When the table is right, delete the backup from step 1.
 
 (rename-model)=
@@ -193,9 +184,7 @@ row, move people to it, then retire the old one. Done in this order, nobody is w
 If you only want different weights under the same name, don't rename: run `model <prefix> <new file>`
 ([Operate the segmentation server](operate-the-segmentation-server.md), **Swap or retire a model**).
 
-1. Make sure the new name has a DNS record and is on the certificate
-   ([Route a segmentation model from a compute host to the web host's proxy](route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md),
-   Before you start). Adding a name that no wildcard covers issues a new certificate, with the same sign-out as in
+1. Make sure the new name has a DNS record and is on the certificate. Adding a name that no wildcard covers issues a new certificate, with the same sign-out as in
    [Before you start](#retire-model-before), step 2: the next step then stops and asks for `-Force`, as in step 2 of
    [Retire a row](#retire-model-steps).
 2. Add the new row with the same weights:
@@ -207,9 +196,7 @@ If you only want different weights under the same name, don't rename: run `model
    The new container has empty cache folders, so it compiles its image encoder again (minutes); it serves outlines
    meanwhile. Outlines already in `segmentation-results` are keyed by the model version, not the prefix, so the
    new row reuses them.
-3. Load the map (step 4 of [Retire a row](#retire-model-steps)) and check the new name
-   ([Route a segmentation model from a compute host to the web host's proxy](route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md),
-   Check the route).
+3. Load the map (step 4 of [Retire a row](#retire-model-steps)) and check that the new name answers.
 4. In Identity, **Edit** the existing Segmentation Service and change only its **Endpoint** to
    `https://v7b.segmentation.<domain>/`. Its assigned contexts and grants stay, so nobody loses access.
 5. If the old row had `identitySegmentationService` and you also renamed the Identity service, put the new name in
@@ -232,8 +219,7 @@ If you only want different weights under the same name, don't rename: run `model
 
    It prints `0`.
 3. Every other model still answers: in Viking, pick each remaining service and segment a cell you know.
-4. `stack.ps1 certs status` on the web host: if the certificate changed, push it to the other hosts
-   ([Check and push the shared certificate after each renewal](check-and-push-the-shared-certificate-after-each-renewal.md)).
+4. `stack.ps1 certs status` on the web host: if the certificate changed, push it to the other hosts.
 
 (retire-model-troubleshooting)=
 
@@ -242,9 +228,7 @@ If you only want different weights under the same name, don't rename: run `model
 | What you see | Cause | Fix |
 |---|---|---|
 | `'v7' is not in /srv/docker/Run/viking-segmentation/models.json.` | The row was already removed, or the prefix is misspelled (prefixes are lower case). | `cat models.json`. |
-| An annotator gets `Segment failed: the segmentation service v7.segmentation.<domain> didn't answer; ask the operator to check the proxy route for v7.segmentation.<domain>` after the retirement | Their Viking still uses the retired address (saved last-used address). | They pick another service under **Annotation > Select Segmentation Service…** ([Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md#request-path-failures)); the picker shows the old address as `not listed by Identity (retired?)`. |
 | The gallery or another tool stops getting outlines after the retirement | It names the retired row's host port, which nothing listens on now. | Point it at another model's name or port ([Before you start](#retire-model-before), step 3). |
 | `model -Remove` stops with `Changing the certificate names (<name>) restarts viking-certs, ... Run again with -Force to go ahead, ...` | The name is on the certificate by itself (no wildcard in `TLS_HOSTNAMES`) and `TLS_MODE` is not `manual`. Nothing was written. | In a window: step 2 with `-Force`. Or list `*.segmentation.<domain>` in `TLS_HOSTNAMES` first. |
-| Everyone was signed out right after `model -Remove ... -Force` | The expected effect: `stack.ps1` restarted `viking-certs`, which issued a certificate with a new key. | Push the certificate to the other hosts and [tell users](tell-users-about-a-change.md). |
 | `model -Remove` stops with `Row '<prefix>' is published, but neither SEGMENTATION_UPSTREAM_HOST nor VIKING_COMPUTE_HOST ...` | The script checks every remaining row, not only the one you remove. | Fix that row first ([How models.json becomes ...](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md#models-json-checks)). |
 | The removed model's container is still running | `model -Remove` failed before `up` (read its output). | `stack.ps1 viking-segmentation up`: `--remove-orphans` removes it. |

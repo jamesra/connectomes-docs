@@ -203,8 +203,7 @@ on from step 5:
 2. If the same code exists in Viking `dev`, copy the fix there as its own commit
    ([Port a Net4.8 client fix to dev](../how-to/port-a-net48-client-fix-to-dev.md)). Help entries are `Net4.8` only.
 3. Pushing does not reach annotators. A Viking Test build and then a signed release do
-   ([Release a Viking client build](../how-to/release-a-viking-client-build.md),
-   [From a commit to a running service](../explanation/from-a-commit-to-a-running-service.md)).
+   ([From a commit to a running service](../explanation/from-a-commit-to-a-running-service.md)).
 
 Next: [How Nornir, Viking and Sam2Trainer fit together](../explanation/how-nornir-viking-and-sam2trainer-fit-together.md),
 to see which other repositories a bigger change can reach, and

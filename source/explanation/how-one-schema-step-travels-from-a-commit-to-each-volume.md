@@ -61,8 +61,7 @@ real database, and the docs never suggest it.
 
 Until he has, a volume's database stays at its old step, and different volumes can be at different steps. What an
 operator does is read-only: compare a database's highest `DBVersionID` with the highest step in Viking `dev` and
-hand the numbers to James. The comparison, the queries and what each result means:
-[Check a volume's annotation schema version before publishing it](../how-to/check-a-volumes-annotation-schema-version-before-publishing-it.md).
+hand the numbers to James.
 
 Some steps change data, not only structure. Step 105 fixed the units of a structure's volume and recomputed the
 stored values, so an export of the same cell gives a different `Volume` before and after that step reached its
@@ -76,9 +75,7 @@ was built against a data model, and finds a missing object only when a request n
 
 | Server | Who uses it | Built from | Model | Rebuild when the step | Deployed by |
 |---|---|---|---|---|---|
-| gRPC annotation service | VikingAU (dev box, one container per volume); the web host's stack | Viking `dev` | EF Core (`ConnectomeDataModelCore`), updated in the step's own commit, plus procedure calls in `AnnotationContextProcedures.cs` | adds or changes a table, column or procedure signature the service maps or calls | [Operate the dev box's gRPC annotation services](../how-to/operate-the-dev-boxs-grpc-annotation-services.md) (James approves RC1 and RC2); [Deploy and update stacks](../how-to/deploy-and-update-stacks.md) |
-| OData (with Export, which reads through it) | Scientists' queries and exports, the Export Portal | Viking `dev` | EF6 database-first (`ConnectomeDataModel.edmx`), plus hand-written raw SQL for newer objects (for example `ResidualFieldCandidateLocations`) | adds a column or object OData should serve; nothing reaches OData until someone updates this model | [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md) |
-| WCF annotation server | The released Viking: every annotator's saves | Viking `Net4.8` | Its own copy of the EF6 model (the same `.edmx` file as `dev` on 2026-12-06) | adds a column or object the client must read or save | [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md), from `Net4.8` |
+| gRPC annotation service | VikingAU (dev box, one container per volume); the web host's stack | Viking `dev` | EF Core (`ConnectomeDataModelCore`), updated in the step's own commit, plus procedure calls in `AnnotationContextProcedures.cs` | adds or changes a table, column or procedure signature the service maps or calls | The person who runs the server (James approves RC1 and RC2); [Deploy and update stacks](../how-to/deploy-and-update-stacks.md) |
 
 A step that only changes a procedure's body (same name and parameters), an index or a grant needs no rebuild: the
 servers call the procedure by name, and the change is live on a volume as soon as James has applied it there.
@@ -87,13 +84,11 @@ servers call the procedure by name, and the change is live on a volume as soon a
 
 The two kinds of deploy differ in how many volumes one deploy reaches:
 
-- **IIS services:** one copy of the binaries serves every volume
-  ([How the IIS services are deployed](how-the-iis-services-are-deployed.md)). A new OData or WCF build that needs
+- **IIS services:** one copy of the binaries serves every volume. A new OData or WCF build that needs
   step N breaks every volume whose database lacks it. So every volume served from the IIS host needs the step
   before that build goes there.
 - **The dev box's gRPC containers:** one per volume, so RC1 and RC2 can move separately. But they share the
-  `viking-annotation:latest` tag, and a container takes whatever the tag holds when it is next recreated
-  ([Find which build each service container runs](../how-to/find-which-build-each-service-container-runs.md)).
+  `viking-annotation:latest` tag, and a container takes whatever the tag holds when it is next recreated.
 
 Developers make the code work against a database both before and after the step, so a server deploy and a
 database step never have to happen at the same moment. When that is not possible, the database comes first.
@@ -102,7 +97,6 @@ database step never have to happen at the same moment. When that is not possible
 
 | Out of step | What users see |
 |---|---|
-| A server needs step N; the volume's database lacks it | Saves, queries or exports fail on that volume only: SQL Server's `Invalid column name`, `Could not find stored procedure` or `Invalid object name` in the server's log (table in [Check a volume's annotation schema version](../how-to/check-a-volumes-annotation-schema-version-before-publishing-it.md), "Troubleshooting") |
 | The database has step N; no server was rebuilt | Nothing breaks. The new column or object is simply not served yet. |
 | A step that recomputes values reached some volumes only | Exports of different volumes, or of one volume at different dates, disagree for the same measure. |
 

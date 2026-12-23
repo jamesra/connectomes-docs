@@ -51,6 +51,16 @@ CREDENTIAL_LINE = re.compile(r"password\s*(?:is|=|:|of)?\s*[\"'`][^\"'`\s]+[\"'`
 #: An RFC 1918 address (10/8, 172.16/12, 192.168/16): internal, so it is replaced on the public site.
 PRIVATE_IP = re.compile(r"\b(?:10(?:\.\d{1,3}){3}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}|192\.168(?:\.\d{1,3}){2})\b")
 
+#: Pages about running the lab's own installation. They are kept in a private repository, not published here.
+NOT_PUBLISHED = frozenset(f"{DOCS_ROOT}/{p}" for p in (
+    "decisions/0004-enforce-permitted-structure-links.md",
+    "decisions/0009-the-annotation-service-checks-its-own-database-for-deploys.md",
+    "decisions/0011-unreadable-structure-tags-read-as-none.md",
+    "decisions/0012-enforce-permitted-links-before-the-client-flip-fix.md",
+    "deployment/hardware.rst",
+    "server/Identity/sbfsem-tools.rst",
+))
+
 #: rst ``.. image::``/``.. figure::`` (also ``.. figure ::``, substitutions and grid-table cells) and MyST
 #: ``{image}``/``{figure}`` targets.
 IMAGE_DIRECTIVE = re.compile(
@@ -269,6 +279,8 @@ class PullRun:
 
     def add_page(self, repo_path: str) -> None:
         """Read one page, dropping a byte-order mark (this site reads plain UTF-8)."""
+        if repo_path in NOT_PUBLISHED:
+            return
         raw = (self.checkout.root / repo_path).read_bytes()
         dest = dest_for(self.pull, repo_path)
         assert dest is not None
@@ -300,6 +312,9 @@ class PullRun:
 
         repo_doc = resolve(page.repo_path, target)
         found = find_page(self.checkout, repo_doc)
+        if found in NOT_PUBLISHED:
+            self.fixups.add(self.where(page), f"{role}`{m.group('body')}` is not published; left as plain text")
+            return title or posixpath.basename(docname(found))
         dest = dest_for(self.pull, found) if found else None
         if dest is not None:
             relative = posixpath.relpath(docname(dest), posixpath.dirname(page.dest) or ".")
@@ -384,6 +399,7 @@ class PullRun:
     def drop_stubs_from_toctrees(self) -> None:
         """Remove "moved" stubs from toctrees and mark them orphan, so they resolve but are not listed."""
         stubs = {doc for doc, page in self.pages.items() if page.stub}
+        private = {docname(dest_for(self.pull, p)) for p in NOT_PUBLISHED if dest_for(self.pull, p)}
         for page in self.pages.values():
             if page.stub:
                 self.fixups.add(self.where(page), "moved stub: marked orphan, left out of the toctrees")
@@ -393,9 +409,9 @@ class PullRun:
             base = posixpath.dirname(page.doc)
             for index, target, glob in self.toctree_targets(page):
                 path = posixpath.normpath(posixpath.join(base, docname(target)))
-                if path in stubs and not glob:
+                if (path in stubs or path in private) and not glob:
                     drop.append(index)
-                    self.fixups.add(self.where(page), f"toctree entry {target!r} is a moved stub; removed")
+                    self.fixups.add(self.where(page), f"toctree entry {target!r} is a moved stub or not published; removed")
             for index in reversed(drop):
                 del lines[index]
             page.text = "\n".join(lines)

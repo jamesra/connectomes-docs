@@ -23,9 +23,7 @@ Two kinds of rehearsal follow:
   to see what `up`, `down`, profiles and overlays do.
 
 Pages that use this: [Undo a bad run-env or host.env change on one stack](undo-a-bad-run-env-or-host-env-change-on-one-stack.md),
-[Turn a compose profile on or off safely](turn-a-compose-profile-on-or-off-safely.md),
-[Give the proxy and Identity their own address on the public VLAN](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md),
-[Read stack.ps1 doctor output line by line](read-stack-doctor-output-line-by-line.md). Why the files combine the way
+[Turn a compose profile on or off safely](turn-a-compose-profile-on-or-off-safely.md). Why the files combine the way
 they do: [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
 
 (rehearse-rules)=
@@ -77,8 +75,7 @@ The commands are for a Linux host, layout root `/srv/docker`. On the dev box use
 
    Read only the lines for the stacks you copied. `[FAIL] <root>/Work missing (run Initialize-DockerHost.ps1)` (also
    `Data`, `Certs`, `Logs`), `[FAIL] no certificate at <root>/Certs/...` and the lines for stacks you didn't copy are
-   expected on a scratch layout
-   ([Read stack.ps1 doctor output line by line](read-stack-doctor-output-line-by-line.md)).
+   expected on a scratch layout.
 5. Fix and run `config` again until it is clean. Then make the same change in the live file and run
    `stack.ps1 <stack> config` without `-Root`.
 6. Delete the scratch layout:

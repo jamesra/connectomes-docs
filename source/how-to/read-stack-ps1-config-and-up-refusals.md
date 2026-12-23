@@ -44,8 +44,7 @@ Other read-only views:
   configured and as the running container has it. No values.
 - `stack.ps1 <stack> config -Render -Target <host>`: the merged compose configuration as JSON, secret-looking values
   replaced by `<set>` or `<empty>`. It skips the check, so it shows the compose files even while `up` refuses.
-- `stack.ps1 doctor -Target <host>`: the same check for every stack of the host ([Read stack.ps1 doctor output line
-  by line](read-stack-doctor-output-line-by-line.md)).
+- `stack.ps1 doctor -Target <host>`: the same check for every stack of the host.
 
 ## 2. "Not configured": the `[<stack>]` lines
 

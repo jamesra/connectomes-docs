@@ -44,7 +44,7 @@ the label existed). Keep both with the change notes; they are what you roll back
 ```{warning}
 Identity migrates its databases when its container starts. An older Identity image may not run on a database a
 newer one has migrated. Back up the Identity databases before the update
-([Back up the server data](back-up-the-server-data.md)) and restore them together with the old image.
+and restore them together with the old image.
 ```
 
 ## 2. Roll back a published image (GHCR)

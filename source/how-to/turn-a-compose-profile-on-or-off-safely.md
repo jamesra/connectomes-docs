@@ -40,8 +40,8 @@ layout root (`/srv/docker` on the web and compute hosts, `D:\Docker` on the dev 
 ## Turn a profile on
 
 1. Read what the profile starts: the services with `profiles: ["<profile>"]` in the stack's compose file, and their
-   ports and memory. For `local-sql`: port 1433 on the host
-   ([Ports and remote access](../reference/ports-and-remote-access.md)), up to 5 GB of memory
+   ports and memory. For `local-sql`: port 1433 on the host,
+   up to 5 GB of memory
    ([Check or change the test SQL Server's memory cap](check-or-change-the-test-sql-servers-memory-cap.md)), and
    `MSSQL_SA_PASSWORD` set ([Accounts and tokens](accounts-and-tokens.md), "Less common").
 2. Add one line to the run env. This keeps the profile on for every later `up`, `restart`, `logs` and `down`:
@@ -82,8 +82,7 @@ For `local-sql` the profile only adds a SQL Server. The annotation service still
 
 ## Turn a profile off
 
-`down -Profile` stops the whole stack, not only the profile's containers. Pick a time when nobody uses the service
-([Plan a maintenance window](plan-a-maintenance-window.md)).
+`down -Profile` stops the whole stack, not only the profile's containers. Pick a time when nobody uses the service.
 
 1. See which containers run, profile ones included:
 

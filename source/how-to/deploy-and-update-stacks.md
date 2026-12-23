@@ -74,9 +74,8 @@ For the segmentation stack, set `VIKING_SEGMENTATION_IMAGE` in its run env to a 
 stack.ps1 viking-segmentation up -Target compute -Sync -Images ghcr
 ```
 
-`-Images ghcr` pulls before `up`; `up` alone never pulls, so pull first (`stack.ps1 <stack> pull`). Use `up`, not `rebuild`: `rebuild` builds again after the pull. To prove each
-container now runs the pulled image, and to update a stack whose tag moves on its own (`nginx:stable`):
-[Update a stack after a floating-tag pull](update-a-stack-after-a-floating-tag-pull.md). To go back:
+`-Images ghcr` pulls before `up`; `up` alone never pulls, so pull first (`stack.ps1 <stack> pull`). Use `up`, not `rebuild`: `rebuild` builds again after the pull. Then check that each
+container runs the pulled image. To go back:
 [Roll back an image](roll-back-an-image.md).
 
 ## Everyday commands
@@ -93,7 +92,6 @@ container now runs the pulled image, and to update a stack whose tag moves on it
 | Open the dashboard and debugger ports | `stack.ps1 tunnel -Target compute` |
 | Build shell on the compute host | `stack.ps1 nornir-build shell -Target compute` ([Run the build appliance](run-the-build-appliance.md)) |
 | Renew or replace the certificate | `stack.ps1 certs letsencrypt -Target web` (or `acme-eab`, `manual`), then `stack.ps1 certs push -From web` |
-| Replace the certificate after a key leak | `stack.ps1 certs reissue -Target web`, then `stack.ps1 certs push -From web` ([Reissue the shared certificate after a key leak](reissue-the-shared-certificate-after-a-key-leak.md)) |
 | Remove old build workspaces | `stack.ps1 prune -Target compute`, then again with `-Force` |
 
 Without `-Target` the same commands act on the machine you are on.

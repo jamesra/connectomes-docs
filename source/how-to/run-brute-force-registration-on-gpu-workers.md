@@ -117,6 +117,5 @@ both lists should be empty.
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | `TEMAlign "$VOL" -GpuWorkers 3` stops at once with `Buildscript: error: argument command: invalid choice: '3'` (exit 2) | `TEMAlign` passes options after the volume to `nornir-build` as global options, and `-GpuWorkers` is not one. | Step 2. |
-| Many `queued again` lines, then `registering it on NumPy`; the step takes hours | Another job took GPU memory after the workers were counted. | Pause the other job ([Run training and serving on one GPU](run-training-and-serving-on-one-gpu.md)), or stop and run again with a lower `-GpuWorkers`. Pairs already saved are kept. |
 | `StosBrute GPU worker <pid> could not activate CuPy: ...`, then pairs fail with `is not on CuPy (activation or runtime probe failed)` | The worker processes cannot reach the GPU. | Run with `-GpuWorkers 1` and see [Profile and debug GPU stages](profile-and-debug-gpu-stages.md). |
 | The GPU is busy but the step is no faster with more workers | Too few free CPU cores: most of each pair is CPU work. | Use no more workers than free cores (`nproc`, minus what other jobs use). |

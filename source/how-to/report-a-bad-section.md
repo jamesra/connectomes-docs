@@ -90,8 +90,7 @@ cell's notes which sections you skipped.
 The operator decides what to do ([Handle damaged and missing sections](handle-damaged-and-missing-sections.md)):
 make the section a {term}`leaf section`, rebuild its mosaic, or correct the registration
 ([Correct a registration in Pyre](correct-a-registration-in-pyre.md)). When the automatic repair can't decide, a
-question goes to the review site, and annotators may be asked to answer it
-([Answer volume review questions](answer-review-questions.md)). A rebuilt mosaic or registration carries the
+question goes to the review site, and annotators may be asked to answer it. A rebuilt mosaic or registration carries the
 annotations with the tissue; you don't move them yourself.
 
 ## Troubleshooting

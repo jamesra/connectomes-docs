@@ -42,7 +42,6 @@ their work ([Keeping annotations safe while rebuilding](../explanation/keeping-a
 | 6 | Every section is in the volume | The check below prints `0 problem(s)`. | This page, below |
 | 7 | {term}`Leaf sections <leaf section>` are the ones you meant | `ListDamagedSections` names only the sections you chose as leaf sections. | [Handle damaged and missing sections](handle-damaged-and-missing-sections.md), step 2 |
 | 8 | The VikingXML names the right address | `path=` is the address you will publish at. | [Publish a volume folder to the web server](publish-a-volume-folder-to-the-web-server.md), Before you start |
-| 9 | The annotation database is ready | Its schema step matches what the servers expect. Only for a volume that gets annotations. | [Check a volume's annotation schema version before publishing it](check-a-volumes-annotation-schema-version-before-publishing-it.md) |
 | 10 | Every file Viking needs is served | The check script prints `0 problem(s)`. | [Publish a volume folder to the web server](publish-a-volume-folder-to-the-web-server.md), steps 1 to 3 |
 | 11 | Viking opens it | See below. | [Connect to a volume](connect-to-a-volume.md), custom endpoint |
 | 12 | A copy of the metadata is kept | A backup taken after the last check. | [Back up and roll back a whole volume](back-up-and-roll-back-a-volume.md) |

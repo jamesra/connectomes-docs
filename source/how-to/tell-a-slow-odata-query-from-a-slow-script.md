@@ -24,10 +24,8 @@ The two need opposite fixes. A slow query is fixed on the server side or by aski
 script is fixed in the script (fewer, larger requests), and nothing on the server will help it. Both look the same to
 the scientist: the cells, synapses and gap junctions of a circuit take ten minutes to arrive.
 
-Other pages: what a query can say, [Query annotations with OData](query-annotations-with-odata.md); one request's IIS
-line, [Read the IIS W3C log for one OData or Export request](read-the-iis-w3c-log-for-one-odata-or-export-request.md);
-which program sent it, [Who calls a volume's OData](../reference/who-calls-a-volumes-odata.md); a slow **Export**,
-[Correlate one slow export](correlate-one-slow-export-across-export-odata-and-the-database.md).
+For what a query can say, see [Query annotations with OData](query-annotations-with-odata.md). For the server's
+logs, or a slow **Export**, ask the person who runs your server.
 
 ```{important}
 Steps 1 to 4 read the public RC1 OData and change nothing; send only a few small requests. Steps 5 and 6 need the
@@ -40,9 +38,8 @@ a computer on the university network on 2026-12-07; from elsewhere every request
 ## 1. Get one URL the script sends
 
 Ask the scientist for one request their script makes, as a URL (most libraries can print it: in Python `requests`,
-`reply.url`). If they can't, find their requests in the IIS log by their program's `cs(User-Agent)` and the time
-([Read the IIS W3C log for one request](read-iis-log-one-request-find)), and take the `cs-uri-stem` and
-`cs-uri-query` of one line.
+`reply.url`). If they can't, find their requests in the IIS log by their program's `cs(User-Agent)` and the time,
+and take the `cs-uri-stem` and `cs-uri-query` of one line.
 
 (slow-odata-or-script-curl)=
 
@@ -74,8 +71,7 @@ A `first_byte` − `tls` of many seconds, the same on the second try, is a **slo
 second is a fast query: the script's time is elsewhere (step 3).
 
 A query that runs longer than 90 seconds in the database is stopped and answers `500` with no details: OData gives
-each database command 90 seconds. Its IIS line shows `500` and a `time-taken` just over 90000
-([the IIS page's step 5](read-the-iis-w3c-log-for-one-odata-or-export-request.md)).
+each database command 90 seconds. Its IIS line shows `500` and a `time-taken` just over 90000.
 
 (slow-odata-or-script-count)=
 
@@ -127,8 +123,7 @@ On 2026-12-07 it printed `3 requests, 0.37 s waiting on OData, slowest 0.14 s, s
 | Many requests, each short, the wait close to the script's time | A slow **script**: one request per cell, per synapse or per section | Step 4's table: one request with `$filter`, `ID in (...)` or `$expand` in place of the loop. |
 | The wait much shorter than the script's time | The script's own work (building a graph, plotting, writing files) | Nothing on the server; profile the script. |
 
-Without changing the script, the IIS log counts its requests: [Who calls a volume's OData](../reference/who-calls-a-volumes-odata.md)
-sums them by program; step 5 below reads them for one run.
+Without changing the script, the IIS log counts its requests; step 5 below reads them for one run.
 
 (slow-odata-or-script-shape)=
 
@@ -170,10 +165,8 @@ Troubleshooting); that is a script fault, not a slow one.
 
 ## 5. Read the script's run in the IIS log (untested)
 
-On the IIS host, or on a copy of the log
-([Save every host's logs before a restart](save-incident-logs-iis)), list the script's requests in its run with
-steps 1 to 3 of [Read the IIS W3C log for one request](read-the-iis-w3c-log-for-one-odata-or-export-request.md), with
-`$path = '/<volume>/OData'` and `$minutes` covering the run. Then sum them by entity set:
+On the IIS host, or on a copy of the log, put the script's requests from its run into `$hits` (ask the person who
+runs your server). Then sum them by entity set:
 
 % check: skip runs on the IIS host
 ```powershell
@@ -192,16 +185,13 @@ slow query. `time-taken` includes sending the answer, so on a slow network it is
 
 ## 6. What Query Store shows, before and after (untested)
 
-The volume's annotation database keeps per-query counts and durations in 10-minute intervals. The query, who may run
-it, and how to read its columns are in
-[Correlate one slow export, step 6](correlate-slow-export-db); send it to the database owner with the UTC window of
-the script's run. Run it once for the slow run, and once for a run after the change from step 4:
+The volume's annotation database keeps per-query counts and durations in 10-minute intervals. Ask the database
+owner to read them, and give the UTC window of the script's run. Run it once for the slow run, and once for a run after the change from step 4:
 
 | | Slow query | Slow script |
 |---|---|---|
 | Before | Few `runs` of one `(ad hoc)` query on the table, with a large `max_ms` | Very many `runs` of one query, each with a small `max_ms`; `total_ms` large only because of `runs` |
 | After step 4 | The same query gone, or its `max_ms` much lower (fewer columns, a narrower filter) | Far fewer `runs`, each a little longer; `total_ms` much lower |
-| Neither changes | | Other callers in the same interval: [Who calls a volume's OData](../reference/who-calls-a-volumes-odata.md) |
 
 A run shorter than 10 minutes shares its interval with every other caller, so compare intervals with and without the
 script running.
@@ -222,5 +212,4 @@ script running.
 
 - [Query annotations with OData](query-annotations-with-odata.md): ready-made queries.
 - [Export annotations](export-annotations.md): a whole cell or network in one request.
-- [What each server log records](../explanation/what-each-server-log-records-and-what-it-never-records.md): no
   log ties one script's requests to one database query; only time does.

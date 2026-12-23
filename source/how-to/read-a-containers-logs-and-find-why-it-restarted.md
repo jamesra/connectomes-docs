@@ -18,12 +18,10 @@ Find out, without touching the container, whether a service container restarted,
 and the log lines just before each restart.
 
 Use it when `docker ps` shows `Restarting`, `Up 2 minutes` on a service that should have run for days, or
-`Exited (<code>)`. It reads only. Going from a user's error message to a log line is a different task: [Find the
-log line behind a reported failure](find-the-log-line-behind-a-failure.md). Whether the container runs the build you
-expect: [Find which build each service container runs](find-which-build-each-service-container-runs.md).
+`Exited (<code>)`. It reads only. Going from a user's error message to a log line is a different task.
 
 On the [dev box](../reference/host-layout.md#dev-box), run the `docker` commands in PowerShell 7. On the web host
-or compute host, run them in a bash shell there ([Ports and remote access](../reference/ports-and-remote-access.md)).
+or compute host, run them in a bash shell there.
 `<c>` is a container name from `docker ps -a` or `stack.ps1 <stack> ps -Target <host>`.
 
 ```{important}
@@ -64,7 +62,7 @@ docker inspect <c> --format 'restarts={{.RestartCount}} policy={{.HostConfig.Res
 start, restart policy included. A throwaway container killed for memory read `exit=0 oom=false restarts=2` a few
 seconds later (Docker 29.9.3, 2026-12-07). So read them while the container is still `Exited` or `Restarting`.
 For a container that is `Up` again, the exit code and the cause are only in the log (step 3) and, for a memory
-kill, the kernel log: [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md).
+kill, the kernel log.
 
 For a container with a health check, the last five probes and their output:
 
@@ -137,7 +135,6 @@ a minute, about 60 an hour: 625 restarts is roughly ten hours of a missing file.
 | 137 | false | Killed with SIGKILL: `docker kill`, or a `docker stop` that waited 10 seconds without the process ending. Also a memory kill the flag missed: check the kernel log (below). | `docker events` (step 5) if it was minutes ago; who ran a stop. |
 | 139 | false | Segmentation fault in native code (a driver, a library). | The log's last lines; report it to the service's owner. |
 | 143 | false | Stopped with SIGTERM (a normal `docker stop`, a recreate). Expected after a deploy. | Nothing, unless nobody deployed. |
-| 255 | false | The engine lost the process. On the dev box, containers with no restart policy that were running when Docker Desktop or WSL stopped show it. | [Recover the dev box after a Docker Desktop or WSL restart](recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md). |
 
 A memory kill on a Linux host, in the kernel log:
 
@@ -166,8 +163,8 @@ host-wide kill (no container limit, as on the service hosts) gives `oom` was not
 | You found | Do |
 |---|---|
 | A loop on a missing file, certificate or mount | Fix the cause; the next retry picks it up within a minute. No restart needed. |
-| A loop on a code fault (exception, 139) | Save the log ([Find the log line behind a reported failure](find-the-log-line-behind-a-failure.md), step 3), then report it with the container's build ([Find which build each service container runs](find-which-build-each-service-container-runs.md)). |
-| Memory kills | [Capacity of the services](../reference/capacity-of-the-services.md); on the GPU host, [Run training and serving on one GPU safely](run-training-and-serving-on-one-gpu.md). |
+| A loop on a code fault (exception, 139) | Save the log, then report it with the container's build to the person who runs your server. |
+| Memory kills | [Capacity of the services](../reference/capacity-of-the-services.md). |
 | One restart after a host sleep, GPU reset, renewal or reboot | Expected. `viking-certs` logs `Restarting <container> to load the new certificate.`, which restarts the same container and build. |
 | `(unhealthy)` with no restarts | The health check output (step 2) says why; restart the service through its own page once the cause is fixed. |
 
@@ -176,6 +173,5 @@ host-wide kill (no container limit, as on the service hosts) gives `oom` was not
 | What you see | Cause | Fix |
 |---|---|---|
 | `RestartCount` is 0 but `Up` is minutes old | The engine restarted (reboot, Docker Desktop restart), someone ran `docker restart`, or the container was recreated. | Compare `docker inspect <c> --format '{{.Created}}'` with `StartedAt`: equal means recreated. |
-| `docker logs` starts at the latest start | The container was recreated: the old log went with the old container. | `Logs/<stack>/<stack>-before-<action>-<time>.log` if `stack.ps1` recreated it ([Find the log line behind a reported failure](find-the-log-line-behind-a-failure.md)). |
 | `docker events` prints nothing for the time | The event list only holds the last 256 events. | Use `State` (step 2) and the log (step 3). |
 | `Error response from daemon: No such container: <c>` | The name changed: compose names are `<project>-<service>-<n>`. | `docker ps -a --format '{{.Names}}'`. |

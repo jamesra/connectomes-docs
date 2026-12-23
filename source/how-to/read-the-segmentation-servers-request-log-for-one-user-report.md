@@ -32,8 +32,7 @@ server's side.
 
 ## 1. Get the facts from the annotator
 
-- **The time**, with their time zone. The server logs in UTC; [Find the log line behind a reported
-  failure](find-the-log-line-behind-a-failure.md) converts it.
+- **The time**, with their time zone. The server logs in UTC, so convert it.
 - **The volume and section**, and the **location id** if the outline was for an existing annotation.
 - **Which model**: the picker under **Annotation > Select Segmentation Service…**.
 - **Their diagnostic log**, `%TEMP%\viking-seg-diag.log`, the lines around the time. Its times are the annotator's
@@ -95,7 +94,7 @@ That finds the request's last line (step 4). Its start is the `SegmentTiles req=
 same `req=`, usually a few seconds earlier: the duration is on the last line.
 
 No match in the window, and the time is right: the request never reached this container. Check the other models,
-then the proxy ([Read the proxy's logs for one name](read-the-proxys-logs-for-one-name.md)).
+then the proxy.
 
 (read-segmentation-request-log-lines)=
 
@@ -160,26 +159,22 @@ cells](compare-two-segmentation-models-on-the-same-cells.md).
 | `Request refused: <what>=<n> is over the limit of <m>` (WARNING) | Over a limit | Too large a prompt, or too many requests at once. | [Segmentation server error messages](../reference/segmentation-server-error-messages.md), Over a limit. |
 | `SegmentLocation context=<id> refused: <reason>` | Refused | The server can't do this volume or location. | The same page, Server cannot answer for this volume. |
 | `ERROR ... Tile segmentation failed` and a `Traceback` | Server fault | An error in the server; Viking shows status `Internal`. | Save the log window and send the traceback to the server's owner. |
-| `CRITICAL ... CUDA context lost (...); exiting so Docker can restart the process` | Server fault | The GPU was reset; the container restarts. | [Find why the GPU reset](find-why-the-gpu-reset-and-a-segmentation-server-lost-its-cuda-context.md). |
 | No line for the location at all, and Viking reports a failure | Refused before logging | A section the server can't read (`Section <z> of <volume> is not readable here ...`) is refused without a server line. Look for `VikingXML <url> could not be read (...)` just before. | [Segmentation server error messages](../reference/segmentation-server-error-messages.md). |
 
 A long `in <s>s` on an `ok` line with many `UploadTile` lines in it means the time went into Viking rendering
 and sending tiles. A long time with few uploads and many `Computing image embeddings` lines means the GPU was busy,
-often with other requests or a training run ([Run training and serving on one GPU
-safely](run-training-and-serving-on-one-gpu.md)).
+often with other requests or a training run.
 
 ## Troubleshooting
 
 | What you see | Cause | Fix |
 |---|---|---|
 | `ERROR ... Result cache trace lookup failed` with `sqlite3.OperationalError: duplicate column name: compressed`, right after a start | Several requests opened a volume's result store at once and each tried to update its layout. The request goes on and segments anew. | Nothing for the annotator. Fixed in {term}`Sam2Trainer` 60e9f7b; gone once the next segmentation image is installed. |
-| `VikingXML <url> could not be read (<urlopen error [Errno 111] Connection refused>); clients send its cells for the next 120 s` | The server could not read the volume's VikingXML; Viking sends the tiles instead. The wait doubles with each failed read in a row (120 s, 240 s, ... up to an hour), so a dead address is tried a few times an hour. | Check the IIS host and the proxy route for that URL ([Check the IIS host's health](check-the-iis-host.md)). |
 | `Tile source failed row=<r> col=<c>: <error>` or `Tileset read for row=<r> col=<c> of <volume> failed (<error>)` | The server could not read a tile; it asks Viking for it. | Repeated: the tile path on the compute host ([Operate the segmentation server](operate-the-segmentation-server.md)). |
 | Your `fg0` grep finds nothing, but `req=0` lines exist at that time | The click was in another space or downsample. | Match `space=` and `ds=` from Viking's `SegmentAsync` line; widen the digits in the pattern. |
 | The window is empty | The container was recreated after the report. | `<root>/Logs/viking-segmentation/` holds the log saved before each restart ([Stack commands](../reference/stack-commands.md)). |
 
 ## Related
 
-- [Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md): every hop a request
   crosses, and what fails at each.
 - [Operate the segmentation server](operate-the-segmentation-server.md): start-up and certificate lines.

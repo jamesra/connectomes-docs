@@ -17,7 +17,7 @@ A recreated container starts with an empty console log. So before `restart`, `re
 compose stack, `stack.ps1` saves the whole stack's console log to a file on the host. After an incident that file may be the
 only record of what the services did before the restart.
 
-Commands run on the host the stack runs on (a bash shell there; [Ports and remote access](../reference/ports-and-remote-access.md)),
+Commands run on the host the stack runs on (a bash shell there),
 with the layout root `/srv/docker`. On the dev box the root is `D:\Docker`.
 
 ## 1. Know when a file was saved
@@ -99,13 +99,10 @@ The file name's time is local; the lines are in UTC.
   wait for SQL Server or Identity, or nothing.
 - **More than one start in one service.** The file covers the container from its creation. Several start-up blocks
   mean Docker restarted the process in place before the save (a crash or an out-of-memory kill). The time just
-  before each start is when it stopped ([Read a container's logs and find why it restarted](read-a-containers-logs-and-find-why-it-restarted.md),
-  [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md)).
+  before each start is when it stopped ([Read a container's logs and find why it restarted](read-a-containers-logs-and-find-why-it-restarted.md)).
 - **The first line.** Lines before it are gone: Docker keeps only a limited log per container (on the Linux hosts 5
   files of 50 MB each). A busy service may have lost the hours you need.
-- **The user's failure.** Match a reported time to a line with
-  [Find the log line behind a reported failure](find-the-log-line-behind-a-failure.md); what each service writes is
-  in [What each server log records](../explanation/what-each-server-log-records-and-what-it-never-records.md).
+- **The user's failure.** Match a reported time to a line.
 
 The log of the container running now continues from the restart:
 `stack.ps1 <stack> logs -Target <host> -Since <UTC time> -Tail 100000`.
@@ -114,7 +111,6 @@ The log of the container running now continues from the restart:
 
 | What you see | Cause | Fix |
 |---|---|---|
-| No `before-` file for the restart you are looking into | It was an `up`, a `model -Remove`, a script stack, or the stack had no containers then. | Nothing was saved; the old container's log is gone. Use the services' own log files where they exist ([Save every host's logs before a restart, for an incident](save-every-hosts-logs-before-a-restart-for-an-incident.md)). |
 | The file you need is gone | 20 later saves of the same stack pushed it out. | Copy files out before restarting a stack repeatedly during an incident. |
 | The file starts long after the container was created | Docker had already rotated the older lines away. | Nothing more is kept on the host. |
 | The file is empty | The stack's containers had written nothing since they were created. | Look at the next older file. |

@@ -21,13 +21,11 @@ reaches each model server by its container name and no model publishes a host po
 The proxy then routes `<prefix>.segmentation.<domain>` straight to `segmentation-<prefix>:443` on that network. What
 `models.json` turns into, and how each row's `network` chooses its route:
 [How models.json becomes compose.generated.yaml and the segmentation servers](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md).
-When the proxy runs on another host, use
-[Route a segmentation model from a compute host to the web host's proxy](route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md)
-instead.
+When the proxy runs on another host, this page does not apply: ask the person who runs your server.
 
 Only the model rows of `models.json` use the backend network. The default server (`segmentation.<domain>`) keeps its
-published port 40443 (`SEGMENTATION_HTTPS_PORT`, see [Ports and remote access](../reference/ports-and-remote-access.md)), which the proxy reaches as `host.docker.internal:40443` when `VIKING_COMPUTE_HOST` is not
-set ([Ports and remote access](../reference/ports-and-remote-access.md)).
+published port 40443 (`SEGMENTATION_HTTPS_PORT`), which the proxy reaches as `host.docker.internal:40443` when `VIKING_COMPUTE_HOST` is not
+set.
 
 The commands run on the host itself, layout root `/srv/docker`.
 
@@ -38,11 +36,9 @@ The commands run on the host itself, layout root `/srv/docker`.
 1. **Both stacks on this host.** `NORNIR_DOCKER_HOST_STACKS` in `Run/_host/host.env` names `viking-proxy` and
    `viking-segmentation`.
 2. **DNS and certificate.** Each model name resolves to this host's public address and is covered by the
-   certificate (`*.segmentation.<domain>` or the name itself); see
-   [Route a segmentation model from a compute host to the web host's proxy](route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md),
-   Before you start.
+   certificate (`*.segmentation.<domain>` or the name itself).
 3. **A quiet time.** The proxy is recreated (every name it routes stops for a few seconds) and every model
-   container restarts once ([Plan a maintenance window](plan-a-maintenance-window.md)).
+   container restarts once.
 4. **What runs now**, to compare afterwards:
 
    ```bash
@@ -136,8 +132,7 @@ stack.ps1 viking-proxy exec -- nginx -s reload
 ```
 
 `nginx -t` must end with `test is successful` before you reload. The proxy already joined the network in step 6, so
-a reload is enough and no name stops
-([Reload or restart](route-a-name-through-the-web-hosts-proxy.md#proxy-reload-or-restart)).
+a reload is enough and no name stops.
 
 (backend-check)=
 
@@ -179,8 +174,7 @@ reaches the model rows by container name. A `[WARN] [viking-proxy] upstream segm
 means the proxy itself can't reach that model: check that both stacks are on `VIKING_BACKEND_NETWORK` (step 4).
 With no proxy running it prints `upstream segmentation-<prefix>:443 is a container name; start viking-proxy to probe it`.
 
-The model rows use no host ports from 40445 up; close them in the host firewall if you opened them
-([Ports and remote access](../reference/ports-and-remote-access.md)).
+The model rows use no host ports from 40445 up; close them in the host firewall if you opened them.
 
 (backend-roll-back)=
 

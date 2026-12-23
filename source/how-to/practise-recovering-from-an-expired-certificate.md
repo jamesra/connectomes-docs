@@ -9,7 +9,7 @@ sources:
 
 # Practise recovering from an expired certificate in throwaway containers
 
-Rehearse [Recover from an expired certificate on one host](recover-from-an-expired-certificate-on-one-host.md) on a
+Rehearse recovering one host from an expired certificate on a
 machine with Docker, `openssl`, `python3` and a Viking checkout, not on a live host.
 
 This builds the renewer, starts one Pebble test authority that issues 4-minute certificates, plays the web host and
@@ -82,9 +82,7 @@ without a challenge, so this practises the order, not your DNS or port 80.
    ```
 
    `push` copies the files as `certs push` does, but deletes each old file first: the compute host's renewer
-   rewrites `cert.pfx` as root, and a plain copy can't overwrite it
-   ([Check and push the shared certificate](check-and-push-the-shared-certificate-after-each-renewal.md),
-   Troubleshooting).
+   rewrites `cert.pfx` as root, and a plain copy can't overwrite it.
 
 3. Issue, push and start both hosts. The compute host's renewer runs in manual mode, as on a real compute host:
 

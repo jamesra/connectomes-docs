@@ -72,7 +72,6 @@ agent working in the repositories.
 - [From a commit to a running service](../explanation/from-a-commit-to-a-running-service.md): what carries each kind of change to users, and what CI does.
 - [Bump a Nornir package's version](../how-to/bump-a-nornir-packages-version.md): pyproject, package-versions.yaml, the verify script.
 - [Release Nornir images](../how-to/release-nornir-images.md): VERSION, clean-clone build, publish, dev-cursor-base refresh.
-- [Release a Viking client build](../how-to/release-a-viking-client-build.md): Viking Test first, then the signed release.
 - [The Viking user changelog](../reference/the-viking-user-changelog.md): what goes in VikingChangelog.md and what ChangelogTests checks.
 
 ## Document your change on this site
@@ -123,8 +122,6 @@ agent working in the repositories.
 - [How annotations are stored](../explanation/annotation-data-model.md): what the records in an annotation database mean.
 - [Annotation records](../reference/annotation-records.md): the database shape your code reads.
 - [How a volume's UserSettings.xml is served and updated](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md): where hotkeys come from and what a server edit does.
-- [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md): where the IIS services run and how they get there.
-- [Ports and remote access](../reference/ports-and-remote-access.md): which service listens where.
 - [Set up accounts and tokens](../how-to/accounts-and-tokens.md): the service accounts, secrets and tokens.
 
 ### Look-up pages

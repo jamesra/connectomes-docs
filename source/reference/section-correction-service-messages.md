@@ -46,7 +46,6 @@ every other message.
 | `correction-menu` in the container | `last error` under **Status**; `Cannot reach the correction service: ...`; `Service call failed: <code>: <detail>` ([Operate the section-correction service](../how-to/operate-the-section-correction-service.md)). |
 | Viking's status bar | **Corrections: Error** in red. Tooltip: `The correction service is not working: <reason>` and `Viking tries again with the next request.` Clicking opens **Correction service error** with the reason, the service URL and the database, and a **Copy** button. |
 | Viking's session log, `%LOCALAPPDATA%\Viking\Logs\<date>.log` ([Viking's local files](vikings-local-files.md)) | Lines starting `CorrectionShim:` |
-| The Export application's `stdout` log on the IIS host ([Diagnose and repair a volume's Export application](../how-to/diagnose-and-repair-a-volumes-export-application.md)) | `Correction service ...` and `Residual field ...` lines, written when a Morphology export first needs the correction |
 
 A `<reason>` that came back from the service reads `Status(StatusCode="<code>", Detail="<detail>")`. Look the
 detail up in [Errors the service returns](#errors-the-service-returns).
@@ -68,9 +67,7 @@ The service asks Identity which annotated volumes are assigned to it, at every r
 
 | Message | Meaning | Fix |
 |---|---|---|
-| `warn:` `Identity assignments unavailable (attempt <a>/8); retrying in <delay>.` | Identity did not answer, or answered with a 5xx or a timeout. The service tries 8 times, waiting 2 s and doubling up to 60 s. Seen after a restart of Identity or the proxy (`The SSL connection could not be established`). | Nothing if a later attempt works. Repeated: [Update the Identity server safely](../how-to/update-the-identity-server-safely.md), **Troubleshooting**. |
 | `fail:` `Startup section-correction rebuild failed; waiting for the next cron.` or `Scheduled section-correction rebuild failed.` | The pass could not start, usually because Identity failed 8 times. The exception below says why. Served sets stay as they were. | Fix Identity, then rebuild from the menu rather than wait for the cron. |
-| An exception with `Response status code does not indicate success: 401 (Unauthorized)` or `400 (Bad Request)` | Identity refused the service's client secret. Not retried. | Check `VIKING_CORRECTIONS_CLIENT_SECRET` against the `correction` client in Identity ([Rotate a secret](../how-to/rotate-a-secret.md)). |
 | `Identity returned no access_token.` | Identity answered the token request without a token. | As above. |
 | `The correction service is not connected to Identity. Set the environment variables ...` | Identity settings missing. The service still serves the sets it has. | [Operate the section-correction service](../how-to/operate-the-section-correction-service.md), step 4. |
 

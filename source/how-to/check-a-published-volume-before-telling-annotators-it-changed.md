@@ -44,7 +44,7 @@ writes the VikingXML and the zips again, so it restarts at check 1.
 
 ## Tell the annotators
 
-When every check passes, send one notice in the shape of [Tell users about a change](tell-users-about-a-change.md):
+When every check passes, send one notice with:
 
 - **Which sections changed:** the sections check 3 found moved, as ranges (for example 120 to 140). Annotators check
   their cells there first.

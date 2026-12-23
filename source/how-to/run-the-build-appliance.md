@@ -145,8 +145,7 @@ From the dev box (`D:\Docker\stack.ps1` by default; on the compute host, `stack`
    ({ref}`tem-scripts-adapt`).
 
 Watch progress at `http://127.0.0.1:8087` after `stack.ps1 tunnel -Target compute`
-([Watch builds on the dashboard](watch-builds-on-the-dashboard.md); ports:
-[Build dashboard port](../reference/ports-and-remote-access.md#dashboard-port)). Session logs persist in `Logs/nornir-build` on the host; each volume's own log is in its `logs/` folder
+([Watch builds on the dashboard](watch-builds-on-the-dashboard.md)). Session logs persist in `Logs/nornir-build` on the host; each volume's own log is in its `logs/` folder
 ([Read a Nornir build log](read-a-nornir-build-log.md)).
 Scripts and records that must outlive the container go in `/projects/<topic>`; `/workspace` is scratch.
 

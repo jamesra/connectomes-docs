@@ -53,7 +53,6 @@ They have not been run from start to finish as written here.
 - You can edit the published VikingXML (the file the context's VikingXML URL serves), you administer the
   organization that owns the volume's annotated volumes in Identity, you can run the correction menu on the
   web host, you have Review rights on the volume, and you can edit files and recycle pools on the IIS host.
-- Pick a time when nobody is tracing, and [tell the annotators](tell-users-about-a-change.md): every location saved between steps 3 and 6 is written
   in the new frame while older ones stay in the old one.
 - No VikingAU remap ([Replace a section's mosaic](replace-a-section-mosaic.md)) and no **Update Volume Positions**
   runs on the volume until you are done; both write through the default transform.
@@ -186,8 +185,7 @@ set by name (on RC1 `grid16`). Name NEW. On the IIS host:
 How exports apply it: [Corrected positions in exports](../explanation/corrected-positions-in-exports.md).
 `Deploy-VikingIis.ps1 -Action Export` rewrites `appsettings.json`. It keeps the `Corrections` section and prints
 `Corrections kept from the previous deployment (StosGroup '...')`; if it does not print that line, set it again after
-the run
-([Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), "What `-Action Export` deletes").
+the run.
 
 ## 8. Check the result
 

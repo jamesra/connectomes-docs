@@ -46,8 +46,8 @@ domain is `VIKING_DOMAIN` in step 4: these pages show `connectomes.pitt.edu`; us
 ## 1. Request what takes time
 
 Send the DNS, firewall, certificate and account requests first:
-[Accounts and tokens, step 1](accounts-and-tokens.md). The firewall rules are in
-[Ports and remote access](../reference/ports-and-remote-access.md).
+[Accounts and tokens, step 1](accounts-and-tokens.md). For the firewall rules, ask the person who runs your
+server.
 
 ## 2. Prepare each Ubuntu server
 
@@ -143,9 +143,8 @@ that only deploys and runs no stack is set up with
 
 2. Edit `D:\Docker\Run\_host\targets.psd1`: `Ssh`, `Root` and `Repos` for each target. The compute target's
    `Repos` includes the Sam2Trainer checkout (`SAM2TRAINER_REPO_ROOT_HOST`), so `-Sync` updates it too; check its path.
-3. Set up key login to every server and turn off password login:
-   SSH access in [Ports and remote access](../reference/ports-and-remote-access.md). The IIS host needs Windows OpenSSH with `pwsh`
-   as its default shell (same section).
+3. Set up key login to every server and turn off password login.
+   The IIS host needs Windows OpenSSH with `pwsh` as its default shell.
 
 ## 4. Fill in the settings
 
@@ -158,8 +157,7 @@ On each host, `Initialize-DockerHost.ps1` copied a template into every file belo
   addresses the proxy uses.
 - `Run/<stack>/<stack>.run.env` for every stack the host runs. Each key is described in the template; Viking
   service keys are in the [Viking deployment pages](../reference/viking/server/deployment/toctree.rst).
-- Web host: `DOCS_REPO` and `DOCS_SYNC_UID` in `Run/viking-docs/viking-docs.run.env`
-  ([Restore the documentation site on a new web host](restore-the-documentation-site-on-a-new-web-host.md), step 3).
+- Web host: `DOCS_REPO` and `DOCS_SYNC_UID` in `Run/viking-docs/viking-docs.run.env`.
 - Compute host: the NAS shares ({ref}`appliance-nas-shares`).
 - Accounts and generated secrets: [Accounts and tokens, steps 2 to 4](accounts-and-tokens.md).
 - Web host: the Identity names and client secrets, below.
@@ -242,9 +240,7 @@ Fix every `[FAIL]` line. Certificate lines fail until step 6, and DNS lines warn
 
 4. Create the annotation and correction resources in Identity:
    [Identity names and client secrets](#setup-identity-names), item 4.
-5. Check the documentation site and send the bare domain to it:
-   [Restore the documentation site on a new web host](restore-the-documentation-site-on-a-new-web-host.md), steps 5
-   to 9.
+5. Check the documentation site and send the bare domain to it (ask the person who runs your server).
 
 ## 7. Start the compute host
 
@@ -264,9 +260,8 @@ sync fails is skipped with a warning (exit 1) and the others go on.
 
 ## 8. Deploy the IIS host
 
-Follow [Build or rebuild the IIS host](build-or-rebuild-the-iis-host.md) in its order: Windows features and
-runtimes, the certificate, the shared binaries
-([Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), steps 1 to 4), each volume's
+Ask the person who runs your server to set up the IIS host, in this order: Windows features and
+runtimes, the certificate, the shared binaries, each volume's
 pools and applications, then each volume's Export, test sets and the Export Portal. `stack.ps1 viking-iis deploy
 -Target iis` alone is not enough: it runs only `Deploy-VikingIis.ps1 -Action Annotation` (the WCF annotation
 server's binaries to `Release`) and creates no pools or applications, nor copies OData or Export.

@@ -4,8 +4,8 @@ page-kind: landing
 
 # Start here: build volumes with Nornir
 
-Start here if you turn microscope {term}`tiles <tile>` into an aligned {term}`volume` with Nornir. Running the servers that publish a volume
-is on [Start here: run the servers](operator-servers.md). An unfamiliar word ({term}`mosaic`, {term}`StosMap`,
+Start here if you turn microscope {term}`tiles <tile>` into an aligned {term}`volume` with Nornir. To run the servers that publish a
+volume, ask the person who runs your server. An unfamiliar word ({term}`mosaic`, {term}`StosMap`,
 {term}`center section`, {term}`VikingXML`) is in the [Glossary](../reference/glossary.md).
 
 ## Read these first
@@ -235,7 +235,6 @@ Checking registrations in {term}`Pyre` or developing Nornir instead:
 - [Copy or move a volume safely](../how-to/copy-or-move-a-volume.md): keep file times so nothing rebuilds.
 - [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md): a new image address, and
   Identity's mirrors.
-- [Change a NAS address or SMB encryption on a build host](../how-to/change-a-nas-address-or-smb-encryption.md): when
   the network share ({term}`NAS`) a build host reads from moves or changes its encryption.
 - [Publish a volume folder to the web server](../how-to/publish-a-volume-folder-to-the-web-server.md): copy with times
   kept, then check what is served.

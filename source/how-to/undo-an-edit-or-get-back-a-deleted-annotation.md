@@ -89,8 +89,7 @@ rights as deleting the structure
    - a position near it ([Share a location](share-a-location.md)).
 
    The database owner may be able to read the structure back from the database's change history or from a backup
-   ([Recover annotation history from change data capture](recover-annotation-history-from-change-data-capture.md),
-   [Restore one volume's annotation database after a bad edit](restore-a-volume-annotation-database.md)). Neither is
+   ([Restore one volume's annotation database after a bad edit](restore-a-volume-annotation-database.md)). Neither is
    quick, and later edits near it make it harder, so report it the same day.
 
 Before you delete anything large, check the number in the delete question. If you didn't make the structure, read

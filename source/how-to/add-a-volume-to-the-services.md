@@ -87,8 +87,8 @@ Then the same line without `-WhatIf`. The script reads no run env file itself: `
 `VIKING_HOSTNAME_WEBSVC`, `VIKING_IIS_VOLUMES`) is exported into the shell, as `stack.ps1` does. Without them it
 stops with `DeployRoot is not set. ...`, `UrlBase is not set. ...` or `No volumes. Pass -Volume RC1,RC2 or set
 VIKING_IIS_VOLUMES.` Give `-DeployRoot` as a local path on that host: it becomes the `DataExport.dll` path in the
-volume's `web.config`. What the script does to each volume:
-[Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), "What `-Action Export` deletes".
+volume's `web.config`. `-Action Export` also deletes files in each volume's Export folder, so ask the person who
+runs your server before you run it on a volume that is already published.
 
 Check: `https://websvc.<domain>/<volume>/OData/` answers with the OData service document.
 

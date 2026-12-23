@@ -31,11 +31,11 @@ range, so give every network its own subnet anyway.
 
 This is for **bridge** networks: a compose project's `default` network, a named network in a compose file, and
 networks made with `docker network create`. A macvlan network is different: it takes the {term}`VLAN`'s real subnet from the
-network team ([Give the proxy and Identity their own address on the public VLAN](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md)).
+network team.
 
 ```{important}
 Every step before step 3 only reads. Removing or recreating an existing network stops the containers on it: plan a
-window ([Plan a maintenance window](plan-a-maintenance-window.md)).
+maintenance window.
 ```
 
 (docker-network-subnet-checklist)=
@@ -129,7 +129,7 @@ ip route get 192.0.2.10
 ```
 
 The answer must leave through the LAN interface (`dev eth0` or similar), never through a `br-<id>` or `docker0`
-bridge. Then run `stack.ps1 doctor` on the host ([Read stack.ps1 doctor output](read-stack-doctor-output-line-by-line.md)).
+bridge. Then run `stack.ps1 doctor` on the host.
 
 ## Troubleshooting
 
@@ -142,5 +142,4 @@ bridge. Then run `stack.ps1 doctor` on the host ([Read stack.ps1 doctor output](
 
 ## Related
 
-- [Ports and remote access](../reference/ports-and-remote-access.md): which addresses and ports each host uses.
 - [Troubleshoot the server hosts](troubleshoot-server-hosts.md).

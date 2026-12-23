@@ -114,5 +114,4 @@ network); `(unhealthy)` with an `[OK  ]` line points at something only the probe
 is wrong. Each line's meaning: [Read a stack's health line in `stack.ps1` status and up](../how-to/read-a-stacks-health-line-in-stack-ps1-status.md).
 
 `stack.ps1 doctor` reads neither. It checks that a host is set up to run its stacks (configuration, compose
-files, GPU, certificate, DNS, the proxy's upstreams) and does not look at running containers' health
-([Read `stack.ps1 doctor` output line by line](../how-to/read-stack-doctor-output-line-by-line.md)).
+files, GPU, certificate, DNS, the proxy's upstreams) and does not look at running containers' health.

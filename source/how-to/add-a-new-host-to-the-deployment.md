@@ -19,9 +19,8 @@ Bring one more Ubuntu server into a deployment that already runs: its layout, se
 target entry, the certificate, its first stack, and the checks.
 
 Use it for a second compute host, or a host that takes a stack off the web host. For the first hosts of a new
-deployment, follow [Set up the server hosts](set-up-server-hosts.md); to move a running stack once the host is ready,
-continue with [Move a gRPC service stack to another host](move-a-grpc-service-stack-to-another-host.md). A Windows
-IIS host has its own order: [Build or rebuild the IIS host](build-or-rebuild-the-iis-host.md).
+deployment, follow [Set up the server hosts](set-up-server-hosts.md). To move a running stack once the host is ready,
+and for a Windows IIS host, ask the person who runs your server.
 
 Placeholders: `<new>` is the target key you choose (short, lower case, for example `compute2`); `<new host>` its LAN
 name; `<stack>` a stack it will run. Commands run on the dev box in PowerShell 7 unless a step says otherwise. Every
@@ -32,10 +31,10 @@ option: [stack.ps1 commands](../reference/stack-commands.md).
 1. **Choose the stacks.** List the stacks the host will run, for example `viking-segmentation`. A public name points
    at one host at a time, through the web host's proxy.
 2. **Size it.** For a GPU host: [Size a new compute host](size-a-new-compute-host.md).
-3. **Send the requests that take days** ([Ports and remote access](../reference/ports-and-remote-access.md)):
+3. **Send the requests that take days**:
    - SSH to the new host from the dev box;
    - the firewall request for this host: ask the deploy maintainers for it (it covers the stacks you chose and what
-     the host must reach; see [Ports and remote access](../reference/ports-and-remote-access.md)).
+     the host must reach).
 
    The public names stay on the web host, so no public DNS change is needed. A segmentation host on its own address
    on the LAN needs more from IT: [New segmentation host on its own MAC and IP](https://github.com/jamesra/connectomes-deploy/blob/main/docs/segmentation-host.md).
@@ -86,7 +85,7 @@ grep -E '^(VIKING_DOMAIN|TLS_CERT_NAME|VIKING_HOSTNAME_[A-Z_]+|VIKING_IDENTITY_U
 
 Leave out the web host's own keys: `VIKING_COMPUTE_HOST`, `VIKING_IIS_HOST`, `TLS_EMAIL`. Keep `TLS_MODE=manual`: with `-Role compute` the
 script wrote it into the new `host.env`, because the host's own `viking-certs` only restarts its services after each
-certificate push ([How one certificate reaches every host](../explanation/how-one-certificate-reaches-every-host.md)).
+certificate push.
 
 ## 4. Add the secrets
 
@@ -111,8 +110,7 @@ Every command here writes values without printing them. Don't paste a value into
    Run it after step 5, which makes `<new>` a target. Never run `secrets new` for these keys on the new host: a new
    value is one Identity doesn't know, and every token is refused.
 3. **The stack's own settings and secrets.** For a stack that runs on another host today, copy its `Run/<stack>`
-   folder from there ([Move a gRPC service stack to another host](move-a-grpc-service-stack-to-another-host.md),
-   step 3). For a stack new to the deployment, fill in `Run/<stack>/<stack>.run.env` from its template, then
+   folder from there. For a stack new to the deployment, fill in `Run/<stack>/<stack>.run.env` from its template, then
    generate its own empty secrets on the new host: `stack secrets new <stack>`.
 
 Which file wins when a key is in several: [Find where a stack's setting or secret is set](find-where-a-stacks-setting-or-secret-is-set.md).
@@ -148,8 +146,7 @@ Which file wins when a key is in several: [Find where a stack's setting or secre
    | `CertPush` | `$true` when any of its stacks serves HTTPS itself (`viking-annotation`, `viking-corrections`, `viking-identity`, `viking-segmentation`); the proxy only passes connections through. `certs push` without `-Target` then includes it after every renewal. |
    | `CertKeyGid` | `1001` on a host running `viking-segmentation`, whose server reads the private key as that group. |
 
-2. Set up key login and turn off password login: SSH access in
-   [Ports and remote access](../reference/ports-and-remote-access.md).
+2. Set up key login and turn off password login.
 3. Check the entry:
 
    ```powershell
@@ -168,8 +165,7 @@ stack.ps1 certs status -Target <new>
 ```
 
 The push prints `[<new>] ...` lines; the status line `cert <name> issued by '...', expires <date> (<n> days)` must
-show `[OK  ]`. From now on [Check and push the shared certificate after each renewal](check-and-push-the-shared-certificate-after-each-renewal.md)
-covers this host too.
+show `[OK  ]`. From now on, check and push the shared certificate to this host too after each renewal.
 
 ## 7. Check the host
 
@@ -177,7 +173,7 @@ covers this host too.
 stack.ps1 doctor -Target <new>
 ```
 
-Fix every `[FAIL]` line ([Read stack.ps1 doctor output line by line](read-stack-doctor-output-line-by-line.md)).
+Fix every `[FAIL]` line.
 Each stack must show `[<stack>] configuration complete` and, for compose stacks, `[<stack>] compose config valid`.
 `DNS <name> does not resolve yet` is a warning only.
 
@@ -203,21 +199,14 @@ Each stack must show `[<stack>] configuration complete` and, for compose stacks,
    stack.ps1 <stack> status -Target <new>
    ```
 
-Users reach it only once the web host's proxy sends a name to it:
-[Route a segmentation model from a compute host to the web host's proxy](route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md),
-or for another service [Route a name through the web host's proxy](route-a-name-through-the-web-hosts-proxy.md).
-Taking over a stack another host runs: continue with
-[Move a gRPC service stack to another host](move-a-grpc-service-stack-to-another-host.md) at its check through the
-proxy.
+Users reach it only once the web host's proxy sends a name to it. To route that name, or to take over a stack
+another host runs, ask the person who runs your server.
 
 ## 9. Add it to the routine
 
-- **Daily check:** `stack.ps1 doctor -Target all` and `stack.ps1 all status -Target all` now include it
-  ([Check the services each day](check-the-services-each-day.md)).
-- **Backups:** add an archive of its `Run/` (and any `Data/` its stacks keep)
-  ([Back up the server data](back-up-the-server-data.md)).
-- **Patches and reboots:** [Patch the OS, Docker or NVIDIA driver](patch-a-host.md) and
-  [Recover a host after a reboot or power cut](recover-a-host-after-a-reboot.md) apply to it.
+- **Daily check:** `stack.ps1 doctor -Target all` and `stack.ps1 all status -Target all` now include it.
+- **Backups:** add an archive of its `Run/` (and any `Data/` its stacks keep).
+- **Patches and reboots:** [Patch the OS, Docker or NVIDIA driver](patch-a-host.md) applies to it.
 
 ## Troubleshooting
 
@@ -225,7 +214,6 @@ proxy.
 |---|---|---|
 | `Unknown target '<new>'. Known: ...` | No entry with that key in the dev box's `targets.psd1`, or a typo. | Step 5. |
 | `No targets defined. Copy host/example.targets.psd1 to <path>.` | This machine has no `targets.psd1`. | Run the command on the dev box, or create the file there. |
-| An SSH password prompt, or `Permission denied (publickey)` | Key login isn't set up for the deploy account. | SSH access in [Ports and remote access](../reference/ports-and-remote-access.md). |
 | `<KEY> (<path>) branch '<branch>' is not pushed (HEAD != upstream). Push before -Sync.` | Your own checkout of a `Repos` key has unpushed commits. | Push, or run without `-Sync`. |
 | `WARNING: [<new>] -Sync failed, host skipped: [<new>] git sync of <path> failed (exit <n>)` | That path isn't a checkout on the host, or it has local commits that block a fast-forward. | Fix the path in `Repos`, or clean up the checkout on the host. |
 | `NORNIR_DOCKER_HOST_STACKS is empty in <path>; list the stacks this host runs (comma separated).` | `Initialize-DockerHost.ps1` ran before `host.env` had the key. | Run step 2 again with `-Stacks`. |

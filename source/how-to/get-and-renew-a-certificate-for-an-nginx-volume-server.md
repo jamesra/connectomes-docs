@@ -96,8 +96,7 @@ commands, `<root>` is the host's `NORNIR_DOCKER_USER_ROOT` ([Host layout](../ref
      nginx:stable-alpine
    ```
 
-5. Load the new `models.d` line in the proxy with a test and a reload (no other name stops;
-   [Reload or restart](route-a-name-through-the-web-hosts-proxy.md#proxy-reload-or-restart)), then restart the
+5. Load the new `models.d` line in the proxy with a test and a reload (no other name stops), then restart the
    renewer (it checks at start, and adds the new name):
 
    ```powershell

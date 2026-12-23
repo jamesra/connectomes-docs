@@ -51,7 +51,7 @@ Test use the same cache folder (`%LOCALAPPDATA%\Viking\Cache\<volume>`), so the 
 
 ## 2. Tell the annotators
 
-Use the notice shape in [Tell users about a change](tell-users-about-a-change.md), where your annotators read notices, naming the
+Send a notice where your annotators read notices, naming the
 volume. Send it before the change if you can (stop tracing), and again when the server serves the new registration.
 For example:
 

@@ -77,8 +77,7 @@ host in turn; each section starts with `==== <host> (<login>) ====`, then:
 | `[OK  ] Viking checkout on dev (<path>)` | `Repos` (step 4): the Viking checkout. |
 
 A section that ends in `WARNING: [<host>] exit <n>` with no `[INFO]` lines never reached `stack.ps1`: see
-Troubleshooting. The other `[WARN]` and `[FAIL]` lines are about the host, not the targets file:
-[Read stack.ps1 doctor output line by line](read-stack-doctor-output-line-by-line.md).
+Troubleshooting. The other `[WARN]` and `[FAIL]` lines are about the host, not the targets file.
 
 ## 3. Fill in `Stacks` and `CertPush`
 
@@ -126,7 +125,7 @@ ssh <login> git -C <path> log -1 --oneline
 ## 5. Add tunnels (optional)
 
 `Tunnels` lists the `localhost:<port>` forwards `stack.ps1 tunnel -Target <host>` opens, in `ssh -L` form
-(`<local port>:<address seen from the host>:<port>`). Which ports exist: [Ports and remote access](../reference/ports-and-remote-access.md).
+(`<local port>:<address seen from the host>:<port>`). For which ports exist, ask the person who runs your server.
 
 ## 6. Check the whole file
 

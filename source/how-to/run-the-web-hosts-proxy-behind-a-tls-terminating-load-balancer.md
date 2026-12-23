@@ -28,8 +28,7 @@ a balancer, or a new host behind one, terminates TLS.
 By default `viking-proxy` answers every plain-HTTP request on port 80 with a redirect to `https://`. A balancer that
 has already decrypted the request and forwards it to port 80 then receives the redirect, sends the browser back to
 `https://`, and the browser loops (`ERR_TOO_MANY_REDIRECTS`). `PROXY_HTTP_REDIRECT=off` stops that. Port 443 does not
-change: it still routes still-encrypted connections by name
-([Route a name through the web host's proxy](route-a-name-through-the-web-hosts-proxy.md)).
+change: it still routes still-encrypted connections by name.
 
 ## What port 80 answers
 
@@ -105,7 +104,6 @@ Give the balancer's team these, one per port it checks. All answer within the pr
 |---|---|---|---|
 | 80 (HTTP) | `GET /healthz` with the host's address, or no name, as `Host` | `200`, body `ok` | Use `Host: <domain>` or a gallery name: `404` with `off`, `301` with the redirect on. |
 | 80 (HTTP), checking the page users get | `GET /` with `Host: <domain>` | `200` with `off` | Expect this with the redirect on: `301`. |
-| 443 (TLS) | A TLS handshake, or `GET /`, without a name (SNI) | Whatever `VIKING_UPSTREAM_DEFAULT` answers | Leave the default on a closed port: every name behind the balancer goes down with it ([Route a name through the web host's proxy](route-a-name-through-the-web-hosts-proxy.md), section C). |
 
 The container's own health check (`docker ps` shows `(healthy)`) uses the same `/healthz` and does not depend on
 `PROXY_HTTP_REDIRECT` ([Read health-check output and fix an unhealthy container](read-health-check-output-and-fix-an-unhealthy-container.md)).
@@ -116,8 +114,7 @@ domain only), viking-proxy (443 SNI map, 80 landing/healthz/acme), services. -->
 ## Other things that change behind a balancer
 
 - **The address services see.** The proxy does not add the client's address on 443 (`proxy_protocol off`); services
-  see the proxy's address, and only the proxy's own error log shows the balancer's
-  ([What the services see as the client address](../explanation/what-the-services-see-as-the-client-address.md)). Ask the balancer's team for their logs when you need the client address.
+  see the proxy's address, and only the proxy's own error log shows the balancer's. Ask the balancer's team for their logs when you need the client address.
 - **Certificates.** A balancer that decrypts presents its own certificate for the names it decrypts. The proxy's
   certificate (renewed by `viking-certs`) is then seen only by the balancer. With HTTP-01 renewal, the balancer must
   forward `/.well-known/acme-challenge/` on port 80 to the proxy.

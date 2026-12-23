@@ -68,7 +68,7 @@ Nornir's file and to **Manual** for yours.
 | The fix scores higher | Keep it. Re-run the refines (step 4). |
 | About the same (within about 0.02) | Look at both in Pyre's Composite window. Keep the fix only if membranes continue across the pair where they did not before. |
 | The fix scores lower | Open it again in Pyre and check where membranes appear twice. Or take the fix out (below) and keep Nornir's pair. |
-| Both near 0 | The pose is wrong in both, or a section is damaged. See [Handle damaged and missing sections](handle-damaged-and-missing-sections.md), or ask for a hand registration through the review site ([Answer volume review questions](answer-review-questions.md)). |
+| Both near 0 | The pose is wrong in both, or a section is damaged. See [Handle damaged and missing sections](handle-damaged-and-missing-sections.md), or ask for a hand registration through the review site. |
 
 The scores only compare files of the same pair at the same downsample. Their size depends on the tissue and the
 contrast; never compare them across pairs or volumes.

@@ -18,8 +18,7 @@ any fix that changes the server.
 ```
 
 Every edit an annotator makes is written to the volume's transaction log first. Change data capture (set up by
-`DBVersion` 18 and 27, see [Recover annotation history](recover-annotation-history-from-change-data-capture.md),
-"What is captured") reads that log with a SQL Server Agent job and copies each change into `cdc.*` tables. Two
+`DBVersion` 18 and 27) reads that log with a SQL Server Agent job and copies each change into `cdc.*` tables. Two
 things follow:
 
 - **While the capture job is stopped or behind, the log cannot be reused**, even in the `SIMPLE` recovery model that
@@ -28,7 +27,7 @@ things follow:
 - **The captured history is never deleted.** The schema script drops the capture cleanup job (`DBVersion` 20 and
   27) so the history of every tracing is kept. The `cdc.*` tables grow with every edit, for ever.
 
-This page is an addition to [Check the services each day](check-the-services-each-day.md). Once a week is enough
+Do this check in addition to the daily service checks. Once a week is enough
 unless step 1 shows a problem.
 
 ## 1. Is any log waiting on capture?
@@ -49,7 +48,6 @@ One row per volume with capture on. Read `log_reuse_wait_desc`:
 |---|---|---|
 | `NOTHING`, `CHECKPOINT` | Normal. | None. |
 | `ACTIVE_TRANSACTION` | A long transaction is open (a big merge, a schema update). | Normal for minutes; if it lasts hours, find the session (`sys.dm_tran_active_transactions`). |
-| `LOG_BACKUP` | The database is in `FULL` recovery and waits for a log backup. | Normal between log backups. If it persists, no log backups run: set them up with [Back up the annotation transaction log](back-up-the-annotation-transaction-log.md). `CreateUpdateDatabase.sql` creates volumes in `SIMPLE`. |
 | `REPLICATION` | The capture job is stopped or behind. | Steps 2 and 3. |
 
 ## 2. How full is each log?
@@ -136,5 +134,4 @@ Only the database owner changes the server.
 | `The transaction log for database '<db>' is full due to 'LOG_BACKUP'.` | `FULL` recovery with no log backups. | The database owner takes a log backup (`BACKUP LOG [<db>] TO DISK = N'<file>.trn'`), then decides between regular log backups and the `SIMPLE` model `CreateUpdateDatabase.sql` sets. |
 | `cdc` tables near the free disk space | History kept for ever by design. | Ask the lab lead before anything is removed. |
 
-To read the captured history itself, see
-[Recover annotation history from change data capture](recover-annotation-history-from-change-data-capture.md).
+To read the captured history itself, ask the database owner.

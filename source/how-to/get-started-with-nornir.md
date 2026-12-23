@@ -22,7 +22,7 @@ For lab members who look at section pairs and fix them by hand. No Python or Git
 2. Install Pyre with the Windows installer:
    [Installing Pyre on Windows](https://nornir.github.io/packages/pyre_install.html) (Nornir site).
 3. Fix a pair: [Correct a registration in Pyre](correct-a-registration-in-pyre.md). Pairs that a build session asks
-   you about arrive on the review site: [Answer volume review questions](answer-review-questions.md).
+   you about arrive on the review site.
 
 ## Build a volume
 

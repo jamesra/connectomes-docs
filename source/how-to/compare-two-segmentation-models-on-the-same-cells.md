@@ -59,10 +59,9 @@ The steps below use model `v7.3` (served now) and `v8.2` (the candidate), on RC1
 catalog and keeps every earlier score, so the two models' scores sit side by side. It changes no mask, no review list
 and no annotation.
 
-1. Start the training container if it is stopped
-   ([Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md)). Scoring
-   uses the GPU; at the default `--batch-size 1` it fits beside a training run but slows it, so tell the run's owner
-   ([Run training and serving on one GPU safely](run-training-and-serving-on-one-gpu.md)). `--device cpu` leaves the
+1. Start the training container if it is stopped (ask the person who runs your server). Scoring
+   uses the GPU; at the default `--batch-size 1` it fits beside a training run but slows it, so tell the run's owner.
+   `--device cpu` leaves the
    GPU alone and is much slower.
 
 2. Score the cards with the served model, then with the candidate:

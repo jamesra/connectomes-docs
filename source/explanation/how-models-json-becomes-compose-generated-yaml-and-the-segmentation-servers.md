@@ -65,7 +65,7 @@ flowchart TB
 | `SegmentationServer/docker-compose.yml` (Sam2Trainer) | the repository | The default server, `segmentation-server`, and the template every row copies, `segmentation-model`. | No: a change goes through Sam2Trainer. |
 
 The default server is not a row. It serves the bare `segmentation.<domain>` with the weights in `SAM2_CHECKPOINT`
-(the run env), publishes host port 40443 (`SEGMENTATION_HTTPS_PORT`, see [Ports and remote access](../reference/ports-and-remote-access.md)), and the proxy reaches it through `VIKING_UPSTREAM_SEGMENTATION`. Nothing
+(the run env), publishes host port 40443 (`SEGMENTATION_HTTPS_PORT`), and the proxy reaches it through `VIKING_UPSTREAM_SEGMENTATION`. Nothing
 in `models.json` changes it.
 
 (models-json-row)=
@@ -107,8 +107,7 @@ on a host with a backend network, from the rehearsal:
 Line by line:
 
 - **`extends: segmentation-model`.** The image, GPU, certificate folder, models folder and shared results store come
-  from the one template, so every row runs the same image tag
-  ([How the segmentation model containers share one image tag but run different builds](how-the-segmentation-model-containers-share-one-image-tag-but-run-different-builds.md)).
+  from the one template, so every row runs the same image tag.
 - **`profiles: !reset []`.** The template is in the `template` {term}`compose profile`, which is never turned on, so
   it never starts by itself. The reset takes that profile off the row, so the row starts with the stack.
 - **`SAM2_CHECKPOINT`.** The row's weights, a path below the models folder (mounted read-only at `/models`).
@@ -130,15 +129,13 @@ The row's `network` decides two things at once: what the generated service gets,
 | `network` | Generated service gets | Proxy map line | Used when |
 |---|---|---|---|
 | `backend` | `networks: [backend]`, the external Docker network `VIKING_BACKEND_NETWORK`; no ports | `<host name> segmentation-<prefix>:443;` | The default when `VIKING_BACKEND_NETWORK` is set: the proxy runs on this host ([Run the proxy and segmentation on one host over the backend network](../how-to/run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.md)). |
-| `published` | `ports: "<port>:443"` and `"127.0.0.1:<port + 100>:80"` (the demo page) | `<host name> <SEGMENTATION_UPSTREAM_HOST>:<port>;` | The default without `VIKING_BACKEND_NETWORK`: the proxy runs on another host ([Route a segmentation model from a compute host to the web host's proxy](../how-to/route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md)). |
 | `macvlan` | `network_mode: service:segmentation-net-<prefix>`, plus that helper container on the LAN with the row's `mac` and `ip` | `<host name> <ip>:443;` | The row has its own address on the LAN ({term}`macvlan`). |
 
 Two things follow:
 
 - **A row without `network` follows `host.env`.** Adding or removing `VIKING_BACKEND_NETWORK` changes every such row
   from `backend` to `published` or back at the next `model`, and with it every line of the map. The containers and
-  the map change together only when you run `model` for every row and then reload the proxy
-  ([Reload or restart](../how-to/route-a-name-through-the-web-hosts-proxy.md#proxy-reload-or-restart)).
+  the map change together only when you run `model` for every row and then reload the proxy.
 - **`port` is kept for every row, and never reused.** `model` gives a new row a port one above the highest any row
   has had, from 40445, even when it is a `backend` row; it is used only when the row is `published`. The highest is
   kept as `lastPort` in `models.json`, so a removed row's port is never handed to other weights: anything that still
@@ -186,8 +183,7 @@ With `SEGMENTATION_CERT_NAMES_DIR` set, the script compares the names it is abou
 stack.ps1 viking-segmentation model v8 v8/v8.0.pt -Force
 ```
 
-Listing `*.segmentation.<domain>` in `TLS_HOSTNAMES` avoids the question for every later model
-([Add a name to the shared certificate](../how-to/add-a-name-to-the-shared-certificate.md)).
+Listing `*.segmentation.<domain>` in `TLS_HOSTNAMES` avoids the question for every later model.
 
 (models-json-checks)=
 

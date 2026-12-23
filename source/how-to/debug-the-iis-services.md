@@ -91,8 +91,7 @@ servers and need no network.
 
 ## OData and the WCF annotation server
 
-Neither runs on your machine outside IIS
-([why](../explanation/how-the-iis-services-are-deployed.md#why-odata-and-the-wcf-annotation-server-dont-run-on-a-developers-machine)).
+Neither runs on your machine outside IIS.
 Debug them this way instead:
 
 1. **Reproduce against the live service.** OData is read-only and public for RC1: run the failing query against
@@ -111,7 +110,7 @@ Debug them this way instead:
    The WCF server's `ServiceTest` project connects to the lab database, so it doesn't run on your machine either.
    Keep WCF server changes small, and test them with the Viking client after the test deploy below.
 3. **Deploy Debug and Release together.** The Debug build goes to the Debug folder, which serves a volume's test
-   set where it has one (`/RC1Test`; see [Add or remove a volume's test IIS applications](add-or-remove-a-volumes-test-iis-applications.md)), deployed with the `deploy-iis-services` skill in the Viking repository
+   set where it has one (`/RC1Test`), deployed with the `deploy-iis-services` skill in the Viking repository
    (`.cursor/skills/deploy-iis-services/SKILL.md`). Commit your change first: only committed code is deployed. Then
    check the endpoint that skill names for the service.
 4. **Model changes** (a new column or property) go through

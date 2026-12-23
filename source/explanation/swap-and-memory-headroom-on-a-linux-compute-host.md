@@ -15,10 +15,8 @@ What `bootstrap-ubuntu.sh` sets for memory on a new Linux compute host today (no
 when the segmentation servers and a Nornir build together run out of RAM.
 
 The compute host runs the segmentation servers that answer Viking and `nornir-build`, which registers and assembles
-volumes. No container there has a memory limit, so they share the host's RAM with no fences. Which process the
-kernel kills first, and what each kill costs: [Memory on the GPU host](memory-on-the-gpu-host.md). The dev box,
-which is a WSL VM with its own settings, has its own page:
-[Size the dev box's WSL VM memory and swap](../how-to/size-the-dev-boxs-wsl-vm-memory-and-swap.md).
+volumes. No container there has a memory limit, so they share the host's RAM with no fences. The dev box is a
+WSL VM with its own settings.
 
 ## What bootstrap-ubuntu.sh sets today
 

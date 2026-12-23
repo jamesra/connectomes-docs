@@ -8,7 +8,6 @@ Operators do one or both of two jobs. Pick yours:
 
 - [Build volumes with Nornir](operator-nornir.md): start here if you turn microscope tiles into an aligned volume, or
   repair sections and registrations.
-- [Run the servers](operator-servers.md): start here if you set up the hosts, deploy and update the services that
   publish volumes to Viking, back up the data or recover from failures.
 
 Both jobs use:
@@ -21,5 +20,4 @@ Both jobs use:
 :hidden:
 
 operator-nornir
-operator-servers
 ```

@@ -119,7 +119,7 @@ Restoring the files without moving the annotations back leaves every annotation 
 The backup puts the section's mosaic, and so the place every tile sits in the section, back where the annotators
 traced their cells. It cannot show whether the old or the new mosaic is the more faithful one: that is judged from the
 images ([Replace a section's mosaic](replace-a-section-mosaic.md)). It also holds no annotations; an annotation database
-is backed up separately ([Back up the server data](back-up-the-server-data.md)). Tile images are not copied, so
+is backed up separately (ask the person who runs your server). Tile images are not copied, so
 if a change damaged tiles, this backup cannot bring them back.
 
 ## Troubleshooting

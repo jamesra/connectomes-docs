@@ -132,7 +132,7 @@ To throw a migration away before you push it: `dotnet ef database update <previo
    between the schema steps. EF only generates schema changes.
 3. Put a `/// <summary>` on the class that says what the migration changes and what it deletes, and that `Down`
    restores the schema, not deleted rows (see `20261116221121_RemoveConnectomes.cs`). Operators read that comment
-   before they deploy ([Update the Identity server safely, step 1](update-the-identity-server-safely.md)).
+   before they deploy.
 4. Read the SQL it will run:
 
    % check: skip needs a Windows shell with the .NET SDK
@@ -203,8 +203,8 @@ data still needs steps 2 and 6 by hand.
    ```
 
 2. Commit the three migration files with the model change, on `dev`.
-3. Deploying it is [Update the Identity server safely](update-the-identity-server-safely.md): the operator backs up
-   both databases before the container starts and migrates.
+3. The person who runs your server deploys it, backing up both databases before the container starts and
+   migrates.
 
 ## Troubleshooting
 

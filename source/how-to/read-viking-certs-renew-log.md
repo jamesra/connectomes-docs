@@ -17,11 +17,9 @@ Read what `viking-certs` printed at each check: whether the certificate was rene
 and which services it restarted.
 
 Every Viking client, Identity sign-in and segmentation request uses this one certificate. A renewal that fails
-does nothing anyone notices until the certificate expires, and then nobody can connect
-([Recover from an expired certificate on one host](recover-from-an-expired-certificate-on-one-host.md)). A renewal that
+does nothing anyone notices until the certificate expires, and then nobody can connect. A renewal that
 works restarts the TLS services, and the Identity restart signs everyone out. The log tells you which of these
-happened and when. How the certificate travels to the other hosts: [How one certificate reaches every
-host](../explanation/how-one-certificate-reaches-every-host.md).
+happened and when.
 
 ## Where the log is
 
@@ -57,8 +55,7 @@ with one line:
 [viking-certs] certbot certonly (letsencrypt) for identity.<domain>,segmentation.<domain>,... as lineage <domain>.
 ```
 
-It names the mode and every name the certificate must cover, including the names from `names.d`
-([Add a name to the shared certificate](add-a-name-to-the-shared-certificate.md)). The line
+It names the mode and every name the certificate must cover, including the names from `names.d`. The line
 `[viking-certs] mode=... cert=... names=... out=... staging=...` appears once, when the container starts.
 
 ## 2. Tell the outcome of each check
@@ -122,8 +119,7 @@ services, the documentation site and the segmentation servers. Most of them read
 service with no restart line may still send the old certificate.
 
 - **Identity's restart signs everyone out.** A sign-in failure reported within a minute or two of the `Restarting`
-  line was the restart. Warn people before a renewal is due: [Tell users before an Identity certificate
-  renewal](tell-users-before-an-identity-certificate-renewal.md).
+  line was the restart. Warn people before a renewal is due.
 - `[viking-certs] No running container carries viking.tls-reload=true; nothing to restart.`: no TLS service was
   running when the files changed. They read the new files when they start.
 - `[viking-certs] No Docker socket at /var/run/docker.sock; restart the TLS services yourself.`: the socket is not
@@ -132,7 +128,7 @@ service with no restart line may still send the old certificate.
   container's logs and find why it restarted](read-a-containers-logs-and-find-why-it-restarted.md)).
 
 A renewal on the web host reaches the compute and IIS hosts only through `certs push`: after a `Published` line,
-[Check and push the shared certificate after each renewal](check-and-push-the-shared-certificate-after-each-renewal.md).
+check the certificate and push it.
 
 ## 4. Find why a check failed
 
@@ -149,11 +145,8 @@ Copy the error lines into a ticket, not the whole file: it also names the {term}
 | Lines | Cause | Fix |
 |---|---|---|
 | `An unexpected error occurred:` `ValueError: Requesting <authority>/dir: Connection refused` | The renewer can't reach the certificate authority: an outbound firewall, DNS inside the container, or a wrong `TLS_ACME_SERVER`. In certbot's log: `Failed to establish a new connection: [Errno 111] Connection refused`. | From the web host, `curl -sI <authority directory URL>`; ask IT about outbound HTTPS. The renewer retries every 10 minutes by itself. |
-| `Certbot failed to authenticate some domains (authenticator: webroot).` then `Domain: <name>`, `Type: <type>`, `Detail: <text>` | The authority could not fetch the HTTP-01 challenge file for that name on port 80. `Detail` says why, for example `lookup <name> ... no such host` (no DNS record) or a connection error (port 80 does not reach the proxy). | Check the name's public DNS and that port 80 on the web host reaches `viking-proxy` ([Ports and remote access](../reference/ports-and-remote-access.md)). A new name that fails holds up the whole certificate: remove it from `names.d` until it resolves. |
 | `[viking-certs] No certbot lineage at /etc/letsencrypt/live/<lineage>.` after `certbot failed` | The first issuance has never worked, so there is nothing to publish. | Fix the cause above; the next check issues. |
-| `[viking-certs] letsencrypt mode, but TLS_ACME_SERVER is set: using <url>, not Let's Encrypt.` | A `TLS_ACME_SERVER` left in `host.env`, often from `acme-eab`. Certificates come from that authority. | Remove it unless you meant it: [Switch the web host between Let's Encrypt and ACME-EAB](switch-the-web-host-between-lets-encrypt-and-acme-eab.md). |
 | `[viking-certs] acme-eab needs TLS_ACME_SERVER, TLS_EAB_KID and TLS_EAB_HMAC_KEY (or TLS_EAB_HMAC_KEY_FILE).` | `acme-eab` mode without its account. | The same page. |
-| `[viking-certs] Cloudflare credentials file not found at <path>.` | `dns-cloudflare` mode without its token file. | [Rotate the Cloudflare token and the Let's Encrypt account](rotate-the-cloudflare-token-and-lets-encrypt-account.md). |
 | `[viking-certs] TLS_HOSTNAMES is empty and no VIKING_HOSTNAME_* is set; nothing to request.` | No names to put on the certificate. | Set `VIKING_DOMAIN` (or the names) in `host.env`, then `stack.ps1 viking-certs up`. |
 | `[viking-certs] Unsupported TLS_MODE '<mode>'. Use letsencrypt, acme-eab, dns-cloudflare or manual.` | A typo in `TLS_MODE`. | Correct it in `host.env`. |
 | `[viking-certs] manual mode: waiting for /certs/<lineage>/fullchain.pem and privkey.pem (stack.ps1 certs manual).` | Manual mode with no files yet (compute host before its first push). | `certs push` from the web host. |
@@ -177,12 +170,10 @@ Lines that are not errors:
 
 ## Practise it
 
-[Recover from an expired certificate on one host](recover-from-an-expired-certificate-on-one-host.md), **Practise it
-in throwaway containers**, runs the renewer against a test authority. Its `renew` prints every outcome in step 2,
+[Practise recovering from an expired certificate](practise-recovering-from-an-expired-certificate.md) runs the
+renewer against a test authority. Its `renew` prints every outcome in step 2,
 and `renew "$(ip practice-web)"` prints the refused-authority failure.
 
 ## Related
 
-- [Check the services each day](check-the-services-each-day.md): the daily look at this log.
-- [Find the log line behind a reported failure](find-the-log-line-behind-a-failure.md): from a user's report to a
   log line.

@@ -17,9 +17,8 @@ sources:
 Install Ubuntu, Docker or NVIDIA driver updates on a server host without killing a running build, then check that
 the GPU works and every container runs the same image as before.
 
-Commands run on the dev box in PowerShell 7 unless a step says "on the host". The host comes back as in
-[Recover a host after a reboot or power cut](recover-a-host-after-a-reboot.md); this page adds what to do before and
-after.
+Commands run on the dev box in PowerShell 7 unless a step says "on the host". The host comes back as after any
+reboot; this page adds what to do before and after.
 
 What each update stops:
 
@@ -94,7 +93,7 @@ A new kernel or a new driver always needs one.
 sudo reboot
 ```
 
-Then follow [Recover a host after a reboot or power cut](recover-a-host-after-a-reboot.md), steps 1 to 5.
+Then check that the host's services came back before you go on.
 
 Without a reboot (a Docker-only upgrade), start the appliance again:
 `stack.ps1 nornir-dashboard up -Target compute`, then `stack.ps1 nornir-build up -Target compute`.
@@ -162,5 +161,4 @@ Tell the owners from step 2 that the appliance is back. They start their builds 
 ([Run the TEM scripts](run-the-tem-scripts.md)).
 
 Patching the images themselves (a security fix in nginx or a base image) is a different task: pull and recreate the
-stack and check the version inside the container: [apply a security fix to a container
-image](apply-a-security-fix-to-a-container-image.md).
+stack and check the version inside the container.

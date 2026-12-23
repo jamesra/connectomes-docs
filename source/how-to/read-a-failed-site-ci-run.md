@@ -15,8 +15,7 @@ Find which step of the `site` workflow failed, read its error in the log, and fi
 
 Every push to `main` of connectomes-docs starts the `site` workflow (`.github/workflows/site.yml`), and so does a
 schedule every three hours. A run that fails publishes nothing: the site keeps serving the last good build, so a
-failure is easy to miss. To check whether the live site is behind, see [Check that the documentation site serves the
-latest build](check-and-roll-back-the-documentation-site.md).
+failure is easy to miss.
 
 You need the [GitHub CLI](https://cli.github.com/) (`gh`), signed in with any account that can read the repository.
 
@@ -169,7 +168,7 @@ gh workflow run site -R jamesra/connectomes-docs --ref main
 gh run list -R jamesra/connectomes-docs --workflow site --limit 3
 ```
 
-The newest run reads `completed success`. Then [check that the live site serves it](check-and-roll-back-the-documentation-site.md).
+The newest run reads `completed success`. Then check that the live site serves it.
 
 ## Related
 

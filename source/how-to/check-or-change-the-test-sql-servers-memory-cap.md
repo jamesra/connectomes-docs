@@ -16,8 +16,7 @@ older container, or raise it when tests run short of memory.
 The cap keeps a throwaway test database from growing into the memory the segmentation servers, training and Nornir
 need on the same machine. Without one, SQL Server on Linux allows itself 80 % of the memory it sees, which in a
 container with no limit is the whole host, or on the [dev box](../reference/host-layout.md#dev-box) the whole WSL VM,
-and it keeps what it caches. When the host runs out, the kernel kills the largest process
-([Memory on the GPU host](../explanation/memory-on-the-gpu-host.md)). With the cap, SQL Server stays inside it and
+and it keeps what it caches. When the host runs out, the kernel kills the largest process. With the cap, SQL Server stays inside it and
 fails a query with a memory error instead.
 
 The cap is two settings on the `annotation-sql` service in Viking's `Servers/GrpcAnnotationService/docker-compose.yml`:
@@ -124,5 +123,4 @@ What each setting did in throwaway containers on 2026-12-07 (a 2048 MB cap, a 3 
 |---|---|---|
 | Still `Detected 77244 MB of RAM` after the start script | The checkout is out of date, or the setting went into the `.env` file. | `git -C Viking log -1 --oneline -- Servers/GrpcAnnotationService/docker-compose.yml`; run the start script again. |
 | `Detected 4096 MB` but `docker stats` shows the VM's total | `mem_limit` is missing from your compose file. | Restore it from Viking. |
-| Container `Restarting`, `docker inspect` shows `oom=true` or exit 137 | `MSSQL_MEMORY_LIMIT_MB` at or above `mem_limit`. | Keep `mem_limit` 10 to 20 % higher. [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md) |
 | A cap set earlier with `mssql-conf` (`/var/opt/mssql/mssql.conf`, `[memory] memorylimitmb`) seems ignored | `MSSQL_MEMORY_LIMIT_MB` wins over `mssql.conf`. The file lives in the data volume and survives a recreate. | Use the compose setting only. |

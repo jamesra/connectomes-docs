@@ -28,7 +28,7 @@ restarts. A `docker restart` and a recreate both load the new one.
 `restart -Service <service>` recreates that one container (`--no-deps`): the other services of the stack keep
 running. Use it rather than a plain `docker restart`: it also saves the console log first and applies any change to
 the compose file or settings. It still cuts the recreated service's open connections, so for Identity and the annotation service pick a
-quiet time ([Plan a maintenance window](plan-a-maintenance-window.md)).
+quiet time.
 
 Commands run on your {term}`operator machine` in PowerShell 7 unless a step says "on the host" (a bash shell there).
 `<host>` is a target in `Run/_host/targets.psd1`. Options: [Stack commands](../reference/stack-commands.md).
@@ -40,11 +40,10 @@ new copy.
 
 | Stack | Service | File (on the host) | Read | After a change |
 |---|---|---|---|---|
-| `viking-identity` | `identity-all-services` | The `appsettings*.json` files of the three Identity apps (from the Viking checkout); `secrets.json` and `Duende_License.key` in `Run/viking-identity/secrets/` | At start | `restart -Service identity-all-services`, in a window: [Update the Identity server safely](update-the-identity-server-safely.md) |
 | `viking-annotation` | `grpc-annotation-service` | `appsettings.json`, `appsettings.Development.json` (Viking checkout) | At start | `restart -Service grpc-annotation-service` |
 | `viking-corrections` | `section-correction-service` | `appsettings.json`, `appsettings.Development.json` (Viking checkout) | At start | `restart -Service section-correction-service` |
 | `viking-proxy` | `viking-proxy` | `nginx.conf`, `templates/`, `entrypoint.d/15-tls-key-group.sh` (Viking checkout) | At start (templates are filled in from the settings then) | `restart`, at a quiet time: every name stops for a few seconds |
-| `viking-proxy` | `viking-proxy` | `Data/viking-proxy/models.d/*.map` | When nginx starts or reloads | No recreate: `nginx -t`, then a reload ({ref}`Reload or restart <proxy-reload-or-restart>`) |
+| `viking-proxy` | `viking-proxy` | `Data/viking-proxy/models.d/*.map` | When nginx starts or reloads | No recreate: `nginx -t`, then a reload |
 | `viking-docs` | `viking-docs` | `templates/` (Viking checkout) | At start | `restart -Service viking-docs` |
 | `viking-docs` | `viking-docs-sync` | `sync/sync.sh` (Viking checkout) | At start | `restart -Service viking-docs-sync` |
 | `viking-certs` | `viking-certs` | Its scripts are in the image, not mounted | At start | `rebuild` (the stack has one service) |
@@ -52,8 +51,7 @@ new copy.
 | `viking-segmentation` | one per model row | Weights in the models folder | At start | `model <prefix>` ([Operate the segmentation server](operate-the-segmentation-server.md)) |
 | `nornir-dashboard` | `mosquitto` | `mosquitto.conf` (nornir-docker checkout) | At start | `down`, then `up` (step 4) |
 
-TLS certificates are left out on purpose: the certificate renewer restarts the containers that need a new one
-([How one certificate reaches every host](../explanation/how-one-certificate-reaches-every-host.md)).
+TLS certificates are left out on purpose: the certificate renewer restarts the containers that need a new one.
 
 A file that is not in the table: list what the container mounts (on the host):
 

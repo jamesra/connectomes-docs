@@ -16,8 +16,8 @@ Put a stack's settings back after an edit broke it: find what changed, put the o
 
 Use it after an edit to `Run/<stack>/<stack>.run.env`, `Run/<stack>/secrets/secrets.env`, `Run/_host/host.env` or
 `Run/_host/secrets/secrets.env` left a stack failing, refusing to start, or acting differently. For a bad image, see
-[Roll back an image](roll-back-an-image.md); for a bad overlay on the {term}`VLAN`, that page's
-[Roll back](give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md#vlan-roll-back). How the files are
+[Roll back an image](roll-back-an-image.md); for a bad overlay on the {term}`VLAN`, ask the person who runs your
+server. How the files are
 combined: [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
 
 These files hold passwords and client secrets. Every command below hides the values; don't `cat` the files or
@@ -50,7 +50,7 @@ box. `<stack>` is the stack key, for example `viking-annotation`.
    diff /srv/docker/Run/<stack>/<stack>.run.env.<date> /srv/docker/Run/<stack>/<stack>.run.env | sed -E 's/^([<>] *#?[A-Za-z0-9_]+)=.*/\1=<hidden>/'
    ```
 
-   With the nightly archive of `Run/` ([Back up the server data](back-up-the-server-data.md)):
+   With a nightly archive of `Run/`:
 
    ```bash
    diff <(tar -xzOf ~/viking-web-<date>.tgz Run/<stack>/<stack>.run.env) /srv/docker/Run/<stack>/<stack>.run.env | sed -E 's/^([<>] *#?[A-Za-z0-9_]+)=.*/\1=<hidden>/'
@@ -109,8 +109,7 @@ stack.ps1 <stack> up -Target <target>
 ```
 
 For a `host.env` change, do the same for each stack you found in step 1. A recreated container drops its open
-connections: Viking users of that service see a short error and retry
-([Plan a maintenance window](plan-a-maintenance-window.md)).
+connections: Viking users of that service see a short error and retry.
 
 (undo-env-check)=
 
@@ -123,8 +122,7 @@ connections: Viking users of that service see a short error and retry
    stack.ps1 <stack> status -Target <target>
    ```
 
-3. The host's settings: `stack.ps1 doctor -Target <target>`; no `[FAIL]` for the stack
-   ([Read stack.ps1 doctor output line by line](read-stack-doctor-output-line-by-line.md)).
+3. The host's settings: `stack.ps1 doctor -Target <target>`; no `[FAIL]` for the stack.
 4. On `viking-identity`, `viking-annotation` and `viking-corrections` the whole run env is the container's
    environment. Check one non-secret key you put back:
 

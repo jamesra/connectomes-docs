@@ -16,8 +16,8 @@ recreates and whether it needs `rebuild` instead. Everything on this page only r
 
 `up` recreates a container only when its settings or its image changed since the container was created; otherwise it
 leaves it running. A recreated container drops its open connections: for Identity that is a short gap in sign-in, for
-the annotation service an aborted save. Knowing the list first tells you whether you need a window
-([Plan a maintenance window](plan-a-maintenance-window.md)).
+the annotation service an aborted save. Knowing the list first tells you whether you need a maintenance
+window.
 
 `stack.ps1` has no dry run (it refuses `-WhatIf`), so the steps below look at each cause on its own. `<host>` is a target in your
 `Run/_host/targets.psd1`, `<ssh>` its `Ssh` value, and `<checkout>` a path from its `Repos`. `stack.ps1` commands run
@@ -95,9 +95,8 @@ through a new image: see section 3.
 
 ## 3. Check the images
 
-1. On the host, compare each container with the image its tag names now:
-   [Find which build each service container runs](find-which-build-each-service-container-runs.md), step 1.
-   `older build` means `up` recreates that container on the newer image.
+1. On the host, compare each container with the image its tag names now. A container on an older build is
+   recreated on the newer image by `up`.
 2. Decide whether the code from section 1 needs a build. `up` builds an image only when it is missing. The Identity,
    annotation, corrections and certificate images are built on each host from its checkout, so a code change in
    their source reaches the containers only with `rebuild`. The segmentation server and Nornir images can come from
@@ -128,8 +127,7 @@ A service listed there that a profile change, or a compose file edit in the new 
 | A service will be removed (section 4) and you want to keep it | Fix the profile or the row first | Then run the check again. |
 
 `restart`, `rebuild` and `down` save the stack's console logs to `Logs/<stack>/` first; `up` does not. If a container
-that `up` will recreate holds a log you need, save it first
-([Find the log line behind a reported failure](find-the-log-line-behind-a-failure.md), step 3).
+that `up` will recreate holds a log you need, save it first.
 
 Afterwards: `stack.ps1 <stack> status -Target <host>`.
 

@@ -22,7 +22,7 @@ sources:
 Take one `stack.ps1` stack off a host for good: stop it, take it out of the host's lists, decide what happens to its
 public name, and remove its images and files after a keep period, with a backup of what can't be rebuilt.
 
-Use this after [moving a stack to another host](move-a-grpc-service-stack-to-another-host.md), or when a service is
+Use this after moving a stack to another host, or when a service is
 no longer offered at all. Containers someone started outside the stacks are on
 [Find containers a host runs outside its stacks](find-containers-a-host-runs-outside-its-stacks.md); a segmentation
 model row is on [Retire or rename a segmentation model row safely](retire-or-rename-a-segmentation-model-row-safely.md).
@@ -48,15 +48,13 @@ Until then, delete nothing in steps 5 to 7.
 |---|---|---|
 | `viking-annotation` | Nothing. With the `local-sql` profile, a named Docker volume holds a throwaway test database. | Nothing to keep. |
 | `viking-corrections` | `corrections/` (published maps; `VIKING_CORRECTIONS_DIR` moves it) and `cache/` | Nothing: the service rebuilds both from the annotations. |
-| `viking-identity` | `DataProtectionKeys/`: unlocks Identity's signing keys | Keep a copy with the grants database's backup ([Back up the server data](back-up-the-server-data.md)). Losing it signs everyone out. |
 | `viking-docs` | The synced copy of the documentation site | Nothing: it syncs again from git. |
 | `viking-proxy` | `models.d/` route files | Keep any `*.map` you wrote by hand with the `Run/` archive. |
 | `viking-certs` | `names.d/`, the {term}`ACME` webroot; certbot's account and lineage sit in named Docker volumes | Don't retire it on a host other stacks get their certificate from. |
 
 ## 1. Stop it (users of this host's copy notice)
 
-Check first that nothing still sends traffic here: after a move, the proxy points elsewhere
-([Move a gRPC service stack to another host](move-a-grpc-service-stack-to-another-host.md), step 10).
+Check first that nothing still sends traffic here: after a move, the proxy points elsewhere.
 
 ```powershell
 stack.ps1 <stack> down -Target <host>
@@ -92,7 +90,7 @@ If the service is gone everywhere, do these in order, after step 1 stopped it:
      script writes it.
    - A standard name (annotation, corrections, ...) leaves the certificate only when `TLS_HOSTNAMES` in the web
      host's `host.env` lists the names to keep without it. The next renewal check then issues a new certificate,
-     which signs everyone out ([Tell users before an Identity certificate renewal](tell-users-before-an-identity-certificate-renewal.md)).
+     which signs everyone out, so tell users first.
      See also [TLS](../reference/viking/server/deployment/tls.rst), "Names on the certificate".
 2. **DNS.** In `letsencrypt` mode, every name on the certificate must still point at the proxy at each renewal, or
    the renewal fails for all names. Ask IT to delete the record only after step 1 took the name off and a renewal
@@ -123,8 +121,8 @@ On the host:
 sudo tar -czf ~/retired-<stack>-$(date +%F).tgz -C /srv/docker Run/<stack>
 ```
 
-Move the archive off the host to encrypted storage, where the other host backups are kept
-([Back up the server data](back-up-the-server-data.md)); it holds SQL logins and secrets. Then delete the folder by
+Move the archive off the host to encrypted storage, where the other host backups are kept;
+it holds SQL logins and secrets. Then delete the folder by
 its exact path:
 
 ```bash

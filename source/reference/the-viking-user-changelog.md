@@ -81,7 +81,7 @@ link into the repository shows as plain text. Anything else shows as written.
 The newest heading must be the version being built: the first three parts of `ApplicationVersion` in
 `Clients/Viking/Viking/Viking.csproj`. When that version changes, rename the newest heading.
 `DeployVelopack.ps1` raises the version after a production deploy, so the step after it renames the heading to the
-new version with "not yet released" ([Release a Viking client build](../how-to/release-a-viking-client-build.md)).
+new version with "not yet released".
 
 (viking-changelog-folding)=
 ## Test-only bugs and folding (`Net4.8`)
@@ -105,8 +105,6 @@ you cannot tell where the bug came from, leave the marker off.
 3. Keep the developer comments.
 4. Delete the folded test sections, and record in the top comment which test builds were folded into which release.
    The old sections stay in git history.
-
-When to fold, in the order of the release steps: [Release a Viking client build](../how-to/release-a-viking-client-build.md).
 
 ## `ChangelogTests`
 
@@ -147,6 +145,5 @@ none is found, the file tests are inconclusive rather than failed.
 
 ## Related pages
 
-- [Release a Viking client build](../how-to/release-a-viking-client-build.md): when the headings are renamed and
   sections folded.
 - [Change log](viking/client/changelog.md): the `Net4.8` file as users see it.

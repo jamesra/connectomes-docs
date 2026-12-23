@@ -124,7 +124,7 @@ placed through it, seen from the {term}`center section`. Check the new pairs
    ([Update volume positions](update-volume-positions.md)).
 3. Annotators have the old tiles cached: they clear them
    ([Check that annotators' Viking caches match the server](check-annotators-viking-caches-after-a-registration-change.md)),
-   and [hear about the change](tell-users-about-a-change.md).
+   and hear about the change.
 
 ## What Nornir rebuilds and what it keeps
 

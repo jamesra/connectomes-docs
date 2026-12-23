@@ -109,7 +109,7 @@ fixed, so each kind of file has a place:
 | `Run/<stack>/compose.generated.yaml` | `stack.ps1 <stack> model` (the stack's `ModelScript`) | Always that path. |
 
 An overlay is a host-specific variation kept out of the base stack: `compose.macvlan.yaml` gives a container its own
-address on a VLAN ([Give the proxy and Identity their own address on the public VLAN](../how-to/give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md)),
+address on a VLAN,
 `compose.backend.yaml` puts the proxy on the network shared with the segmentation servers. Each overlay names the
 keys it needs; a missing key fails `config`, for example
 `required variable VIKING_BACKEND_NETWORK is missing a value`. An overlay path that doesn't exist stops the stack
@@ -146,8 +146,7 @@ Compose compares each service's merged settings with the running container. On `
 - a container whose settings changed (an interpolated value, a key in its `env_file:`, a key from an overlay) is
   recreated, and the others say `Running`;
 - a container whose tag now names a different image is recreated on it; `up` itself never pulls, so run `pull` (or
-  `-Images ghcr`) first and prove it moved
-  ([Update a stack after a floating-tag pull](../how-to/update-a-stack-after-a-floating-tag-pull.md));
+  `-Images ghcr`) first and prove it moved;
 - a service that is no longer in any file is removed (`--remove-orphans`). With `-Service <name>`, `up` acts on that
   one service only (`--no-deps`, no `--remove-orphans`).
 

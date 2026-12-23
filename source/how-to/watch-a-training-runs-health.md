@@ -22,9 +22,7 @@ run's owner.
 
 A run's scores decide whether the next model's outlines follow cell membranes in Viking; a run that stalls or
 crashes unnoticed costs days of GPU time. This page is for the operator who looks in on a run. Starting and pausing
-runs: [Train a segmentation model](train-a-segmentation-model.md) and
-[Run training and serving on one GPU safely](run-training-and-serving-on-one-gpu.md). The containers:
-[Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md).
+runs: [Train a segmentation model](train-a-segmentation-model.md).
 
 ```{note}
 The commands are read-only. They follow the trainer's code and the Sam2Trainer skills. The log searches in step 2
@@ -128,8 +126,6 @@ Tell the person who started the run (it is theirs to pause or restart), with the
 | Sign | Likely cause | First check |
 |---|---|---|
 | `pgrep` prints nothing, and the log ends without `stop requested`, `early stopping` or `Training complete` | The run crashed. | The lines after `Traceback`. |
-| `CUDA out of memory` in the traceback | The GPU is shared and was full. | [Run training and serving on one GPU safely](run-training-and-serving-on-one-gpu.md). |
-| The container is `Exited` | A reboot or Docker restart; the container does not start by itself. | [Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md), then resume. |
 | No new `step` line for more than 15 minutes, and no validation running | Stalled: the NAS mount, a hung data loader or the GPU. | `nvidia-smi`; the log tail. A full validation pass legitimately writes no `step` lines for about 2 hours. |
 | `samples/s` far below its usual value, many `WARN slow batch ...` lines | Another workload holds the GPU. | `nvidia-smi`. |
 | `loss=nan` in the step lines | The training diverged. | Nothing to do on the host; the owner decides. |

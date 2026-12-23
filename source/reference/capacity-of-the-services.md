@@ -23,8 +23,7 @@ How much GPU memory, host memory, disk and log space each service takes and how 
 sized before it fills. Each figure says whether it was measured (where, and from which machine) or taken from the
 code and **not measured**.
 
-To find what is full now, see [Free disk space on a host](../how-to/free-disk-space-on-a-host.md) and
-[Check the services each day](../how-to/check-the-services-each-day.md), step 6. Nornir build space is on
+To find what is full now, see [Free disk space on a host](../how-to/free-disk-space-on-a-host.md). Nornir build space is on
 [Disk space and run time for a volume](volume-disk-space-and-run-time.md).
 
 ## Segmentation server, per model
@@ -93,8 +92,6 @@ Run it a month apart to get the growth per volume.
 | Container console logs, Linux hosts | Per container | 5 files of 50 MB (250 MB) once `bootstrap-ubuntu.sh`'s Docker limits are active and the container was recreated since | From `bootstrap-ubuntu.sh`; not measured |
 | Container console logs, Docker Desktop | Per container | Docker's own default for its driver | Not measured |
 | Identity management site (`IdentityServerManagement<date>.json`) | About 4 MB a day | One file a day, the last 31 kept (Serilog's default) | Measured: an Identity log folder; about 120 MB for the 31 files |
-| IIS request logs (`u_ex<yymmdd>.log`) | Not measured | One file a day, never deleted by IIS | [Check the IIS host's health](../how-to/check-the-iis-host.md), steps 5 and 6, measure and prune them |
 | Export `stdout` logs (on in DataExport's `web.config`) | Not measured | None | The same step |
 
-A recreated container starts with an empty console log; save it first
-([Find the log line behind a reported failure](../how-to/find-the-log-line-behind-a-failure.md), step 3).
+A recreated container starts with an empty console log; save it first.

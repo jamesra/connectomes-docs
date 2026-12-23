@@ -54,14 +54,12 @@ flowchart TB
 
 ## Before you start
 
-- The training container `sam2-trainer-cursor-dev-1` runs on the dev box
-  ([Operate the training container and the galleries](operate-the-training-container-and-the-galleries.md)). It holds
+- The training container `sam2-trainer-cursor-dev-1` runs on the dev box. It holds
   the checkpoints (`/storage4/Sam2Trainer/runs/<run>/serve/`) and shares `/data-local` with the galleries.
 - The run you score with has exported its best epoch (`serve_epoch<N>.pt` with its `.model.json`;
   [Train a segmentation model](train-a-segmentation-model.md)).
 - A training run belongs to whoever started it. The scorer on the CPU does not slow its GPU work much, but tell the
-  owner before you start or stop anything in that container
-  ([Run training and serving on one GPU safely](run-training-and-serving-on-one-gpu.md)).
+  owner before you start or stop anything in that container.
 
 ## 1. Check whether a scorer runs
 
@@ -169,7 +167,6 @@ heartbeat, the gallery refuses new re-scores. Stopping the training container st
 | Gallery status line: `Could not queue a re-score: no card scorer is running for this volume` | No heartbeat in the last 2 minutes for this volume: no scorer runs, it serves other volumes or the other modality, or it stopped. | Steps 1 and 2. Check `--volumes` and which modality the training container runs. |
 | A refreshed location keeps its old card score and no "re-scoring" mark appears | The same cause: a refresh queues a re-score only when a scorer is alive, and says nothing otherwise. `GALLERY_RESCORE_ON_REFRESH=0` on the gallery also turns this off. | Start the scorer, then click the badge. |
 | Log: `FileNotFoundError: best:<run>: /storage4/Sam2Trainer/runs/<run>/serve/serve_epoch<N>.pt is missing (not exported yet?)` | The run's best epoch is not exported yet. At start the scorer stops; while it runs, each request fails with this text (the gallery shows `Re-score of #<id> failed: ...`) until the export is there. | Wait for the export, or start the scorer with `latest:<run>` or a file path. Then click the badge again. |
-| Log: `FileNotFoundError: [Errno 2] No such file or directory: '/storage4/Sam2Trainer/runs/<run>/best_model.json'` | No run of that name, or the run has not finished an epoch, or `/storage4` is not mounted. | Check the run name; for the mount, [Fix a broken /storage4 mount in the training container](fix-a-broken-storage4-mount-in-the-training-container.md). |
 | Log: `FileNotFoundError: no serve_epoch*.pt in /storage4/Sam2Trainer/runs/<run>/serve` | `latest:<run>` and nothing exported yet. | As above. |
 | Log: `no checkpoint <path>` | The file path given to `--checkpoint` does not exist in the container. | Use the path as the container sees it. |
 | `card_scores.py: error: argument --all: not allowed with argument --serve` | `--serve` takes no list of cards: it scores what the gallery queues. | Leave out `--all` and `--locations`. |

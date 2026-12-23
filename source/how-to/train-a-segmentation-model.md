@@ -90,8 +90,7 @@ sam2-em-train -refresh training.run_name=sam2_em_v7 data.root=/data-local/v4 dat
 
 - The trainer writes no log file of its own: the redirect makes `train.log` (on the host,
   `<trainer outputs folder>\<run>\train.log`). Started with `&`, the run outlives the
-  shell; from outside the container use `docker exec -d sam2-trainer-cursor-dev-1 bash -c '...'` as in
-  [Resume a run](run-training-and-serving-on-one-gpu.md#resume-a-run).
+  shell; from outside the container use `docker exec -d sam2-trainer-cursor-dev-1 bash -c '...'`.
 - It trains the volumes in `data.volumes` (RC1, RC2, RPC1 and RPC2). A volume folder not in that list is ignored; to
   add one, pass the whole list, for example `'data.volumes=[RC1,RC2,RPC1,RPC2,<volume>]'`. At startup the log names
   every exported volume it leaves out:
@@ -107,7 +106,7 @@ sam2-em-train -refresh training.run_name=sam2_em_v7 data.root=/data-local/v4 dat
 2. In `/outputs/<run>/train.log`, `saved best_model.pt` marks a new best epoch, and `early stopping at epoch N` or
    `Training complete` means it has finished.
 
-To pause, send SIGINT to the trainer ([Pause a run](run-training-and-serving-on-one-gpu.md#pause-a-run)): it
+To pause, send SIGINT to the trainer: it
 finishes the step, writes `last.pt` and exits. To resume, run the same
 command without `-refresh`, with the same `data.*` settings. A resume refuses a changed prompt layout; start a new run
 for that.

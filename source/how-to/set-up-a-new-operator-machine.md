@@ -116,9 +116,9 @@ Replace the template's entries in `<root>/Run/_host/targets.psd1`:
 ## 5. Give your key to every host
 
 1. Make your own key, with a passphrase, and load it into the SSH agent so `stack.ps1` doesn't prompt for each
-   command: SSH access in [Ports and remote access](../reference/ports-and-remote-access.md).
+   command.
 2. Send the public key (`.pub`) to an operator who can already log in. They add it to the deploy account of each
-   Linux host and to `administrators_authorized_keys` on the IIS host (same section). Never copy a private key
+   Linux host and to `administrators_authorized_keys` on the IIS host. Never copy a private key
    between machines or people.
 
 ## 6. Check
@@ -132,8 +132,7 @@ stack.ps1 all status -Target all
 - `doctor` checks this machine: `operator host (NORNIR_DOCKER_HOST_STACKS=none): checking ssh, git, pwsh and
   targets only`, then one line each for `ssh`, `scp`, `git`, PowerShell and `targets: <your target keys>`. It ends
   with `All checks passed.`
-- `doctor -Target all` runs on each host with no password prompt. Its `[WARN]` lines are about the hosts:
-  [Read stack.ps1 doctor output line by line](read-stack-doctor-output-line-by-line.md).
+- `doctor -Target all` runs on each host with no password prompt. Its `[WARN]` lines are about the hosts.
 - `all status` shows each host's containers.
 
 From here, deploy as in [Deploy and update stacks](deploy-and-update-stacks.md).
@@ -166,8 +165,8 @@ From here, deploy as in [Deploy and update stacks](deploy-and-update-stacks.md).
   `set` only if this machine publishes images.
 - **Publishing images** from this machine needs Docker and a token with `write:packages`:
   [Release Nornir images](release-nornir-images.md) and
-  [Publish and pin a release image set](publish-and-pin-a-release-image-set.md). The hosts' own pull tokens are on
-  [Check and renew the hosts' registry tokens](check-and-renew-the-hosts-registry-tokens.md).
+  [Publish and pin a release image set](publish-and-pin-a-release-image-set.md). The hosts have their own pull
+  tokens.
 
 ## Troubleshooting
 

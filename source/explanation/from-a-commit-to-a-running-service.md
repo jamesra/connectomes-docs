@@ -38,7 +38,7 @@ report which step is still to do.
 | You changed | Where it runs | What carries it there | Step-by-step |
 |---|---|---|---|
 | Viking client (Viking `Net4.8`, `Clients/`) | Every annotator's workstation | `PublishVelopack.ps1` builds, signs and packs; `DeployVelopack.ps1` copies the pack to the update feed. Installed clients pick it up from the feed. The signed channel needs the maintainer's code-signing key; the unsigned Viking Test channel (`-TestChannel`) does not. | Skill `deploy-viking-test` in Viking `Net4.8` (`.cursor/skills/deploy-viking-test/SKILL.md`); users: [Install Viking](../how-to/install-viking.md) |
-| OData or Export (Viking `dev`), WCF annotation server (Viking `Net4.8`) | IIS host, one copy for every volume | A build copied into the IIS host's `Services` folder; a deploy updates every volume at once. | [How the IIS services are deployed](how-the-iis-services-are-deployed.md), [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md) |
+| OData or Export (Viking `dev`), WCF annotation server (Viking `Net4.8`) | IIS host, one copy for every volume | A build copied into the IIS host's `Services` folder; a deploy updates every volume at once. | Ask the person who runs your server. |
 | Identity, gRPC annotation, corrections, proxy, certificates (Viking `dev`, `Servers/`) | Web host, in Docker | `stack.ps1 <stack> rebuild -Target web -Sync`: fast-forwards the host's checkout to what you pushed, builds the image there and recreates the container. | [Deploy and update stacks](../how-to/deploy-and-update-stacks.md) |
 | Segmentation server ({term}`Sam2Trainer` `SegmentationServer/`) | Compute host, in Docker | `stack.ps1 viking-segmentation rebuild -Target compute -Sync`. New weights are not code: `stack.ps1 viking-segmentation model <prefix> <file.pt>`. | [Deploy and update stacks](../how-to/deploy-and-update-stacks.md), [Operate the segmentation server](../how-to/operate-the-segmentation-server.md) |
 | Nornir packages (`nornir-*` submodules) | Compute host, inside the `nornir:cupy` or `nornir:prod` image | The packages are baked into the image. `stack.ps1 nornir-build rebuild` only recreates the container from the image already on the host, so build (or pull) a new image first. | [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md), [Run the build appliance](../how-to/run-the-build-appliance.md) |
@@ -86,7 +86,7 @@ docker inspect --format '{{ index .Config.Labels "org.opencontainers.image.revis
 
 An empty answer means the image was built some other way, and its commit is unknown. Compare a
 commit with what you pushed with `git log --oneline <commit>..origin/<branch>`. For the IIS services, the person who
-deployed records the commit (step 6 of [Deploy the IIS services and roll back](../how-to/deploy-the-iis-services-and-roll-back.md)).
+deployed records the commit.
 For the Viking client, the pack takes its version from `ApplicationVersion` in
 `Clients/Viking/Viking/Viking.csproj`, and `DeployVelopack.ps1` raises the patch number there after a verified
 production copy; so after a release the project file is one patch ahead of the feed.

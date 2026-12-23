@@ -256,8 +256,7 @@ lock
 
 macvlan
   A Docker network that gives a container its own MAC and IP address on the LAN or VLAN, so it is reached directly;
-  the host itself cannot reach that address. See [Give the proxy and Identity their own
-  address](../how-to/give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md).
+  the host itself cannot reach that address.
 
 Manual folder
   The `Manual` subfolder of a {term}`StosGroup` (for example `Grid32/Manual`). A `.stos` file there is that pair's
@@ -971,7 +970,6 @@ training set
 ACME
   The protocol a certificate authority uses to issue and renew certificates without a person. `viking-certs` on the
   web host uses it to renew the shared certificate, from Let's Encrypt or, with {term}`EAB`, from another authority.
-  See [How one certificate reaches every host](../explanation/how-one-certificate-reaches-every-host.md).
 
 application pool
   An IIS worker-process group that one or more web applications run in. Each volume has its own pools (its .NET 4
@@ -980,8 +978,7 @@ application pool
 
 application pool identity
   The Windows account an {term}`application pool` runs as; where the database is on another machine it is a domain
-  account, which SQL Server signs in. See [Change an IIS pool account's
-  password](../how-to/change-an-iis-pool-accounts-password.md).
+  account, which SQL Server signs in.
 
 build host
   A machine that runs `nornir-build` and holds the working folders of a build, with the volume itself often on the
@@ -991,8 +988,7 @@ build host
 CDC
 change data capture
   A SQL Server feature that copies every change to the tracked tables into capture tables, read from the
-  transaction log by a SQL Server Agent job. Each volume's annotation database keeps its edit history this way. See
-  [Recover annotation history from change data capture](../how-to/recover-annotation-history-from-change-data-capture.md).
+  transaction log by a SQL Server Agent job. Each volume's annotation database keeps its edit history this way.
 
 compose overlay
   An extra Docker Compose file merged after a stack's own files to vary the stack on one host, such as
@@ -1013,8 +1009,7 @@ compose project
   [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
 
 compute host
-  The Linux GPU server that runs `nornir-build`, the build dashboard and the segmentation servers. See
-  [Ports and remote access](ports-and-remote-access.md).
+  The Linux GPU server that runs `nornir-build`, the build dashboard and the segmentation servers.
 
 correction set
 section-correction map
@@ -1026,18 +1021,16 @@ section-correction map
 
 DBVersion step
   One numbered schema upgrade of an annotation database, written in Viking's `CreateUpdateDatabase.sql`. The
-  database owner applies each step; operators do not. The highest `DBVersionID` is the schema version: see
-  [Check a volume's annotation schema version](../how-to/check-a-volumes-annotation-schema-version-before-publishing-it.md).
+  database owner applies each step; operators do not. The highest `DBVersionID` is the schema version.
 
 default upstream
   Where the web host's proxy (`viking-proxy`) sends a connection whose host name is in none of its map lines:
   `VIKING_UPSTREAM_DEFAULT`, the IIS host unless set. A retired or mistyped model name lands there and fails with a
-  certificate error. See [Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md).
+  certificate error.
 
 dev box
   The Windows machine operators deploy from: it holds `Run/_host/targets.psd1` and runs `stack.ps1` against the other
-  hosts. See [Host layout](host-layout.md#dev-box) and
-  [Recover the dev box after a Docker Desktop or WSL restart](../how-to/recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md).
+  hosts. See [Host layout](host-layout.md#dev-box).
 
 DevTest Identity
   A small Identity server for tests (`Servers/IdentityServer/DevTest`, container `identity-devtest`) with one test
@@ -1054,13 +1047,11 @@ digest
 EAB
 external account binding
   An {term}`ACME` login tied to an account you already hold with a certificate authority that does not serve
-  everyone, such as InCommon through a university IT department; `TLS_MODE=acme-eab` on the web host. See
-  [Switch the web host between Let's Encrypt and ACME-EAB](../how-to/switch-the-web-host-between-lets-encrypt-and-acme-eab.md).
+  everyone, such as InCommon through a university IT department; `TLS_MODE=acme-eab` on the web host.
 
 Export Portal
   The static page at `/Export/` on the IIS host where you choose a volume, cells and an export type; it builds the URL
-  and calls that volume's own Export service (`/<volume>/Export`). It holds no data or settings. See
-  [Deploy and check the Export Portal](../how-to/deploy-and-check-the-export-portal.md).
+  and calls that volume's own Export service (`/<volume>/Export`). It holds no data or settings.
 
 GHCR
   GitHub Container Registry (`ghcr.io`), where published container images such as the Nornir images and
@@ -1069,13 +1060,11 @@ GHCR
 
 grants database
   The database where Identity keeps its stored grants, such as refresh tokens, and its signing keys, protected with
-  the {term}`key ring`. It is useless without that key ring, so back up both from the same time. See [Moving the
-  working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md).
+  the {term}`key ring`. It is useless without that key ring, so back up both from the same time.
 
 gRPC
   The remote-procedure protocol the current Viking annotation servers and clients use. The older
-  {term}`WCF` annotation server is the Net4.8 equivalent. See
-  [Operate the dev box's gRPC annotation services](../how-to/operate-the-dev-boxs-grpc-annotation-services.md).
+  {term}`WCF` annotation server is the Net4.8 equivalent.
 
 health check
   A command Docker runs inside a container on a timer; its result shows as `(healthy)` or `(unhealthy)` and changes
@@ -1092,35 +1081,29 @@ host secrets file
 
 Identity server
   The login server for Viking and the services. It checks your account, issues the sign-in token the annotation
-  and other servers accept, and holds the list of who may open each volume. See
-  [Update the Identity server safely](../how-to/update-the-identity-server-safely.md).
+  and other servers accept, and holds the list of who may open each volume.
 
 IIS
   Internet Information Services, the web server built into Windows. It runs the OData, Export and WCF annotation
-  services for every volume. See {term}`IIS services` and
-  [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md).
+  services for every volume. See {term}`IIS services`.
 
 IIS host
   The Windows machine that runs the {term}`IIS services` for every volume; it is the `iis` {term}`target` and the
-  default upstream of the web host's proxy. See
-  [Build or rebuild the IIS host](../how-to/build-or-rebuild-the-iis-host.md).
+  default upstream of the web host's proxy.
 
 IIS services
   The services that still run on Windows IIS rather than Docker: OData, Export and the WCF annotation server. All
-  volumes run one shared copy of each. See
-  [How the IIS services are deployed](../explanation/how-the-iis-services-are-deployed.md).
+  volumes run one shared copy of each.
 
   Also called: legacy services, `viking-iis`.
 
 introspection
   How a service checks a reference access token: it sends the token to Identity's introspection endpoint, signing
-  the request with its own id and secret, and Identity says whether it is valid. See [Register or replace the
-  introspection client](../how-to/register-or-replace-the-grpc-annotation-introspection-client.md).
+  the request with its own id and secret, and Identity says whether it is valid.
 
 issuer
   The Identity sign-in server that issues the tokens. Every token names its issuer's address, and each service
-  accepts only tokens from the issuer it is set to (`VIKING_IDENTITY_URL` for the gRPC annotation services). See
-  [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md).
+  accepts only tokens from the issuer it is set to (`VIKING_IDENTITY_URL` for the gRPC annotation services).
 
   Also called: authority, token issuer (OpenID Connect).
 
@@ -1132,8 +1115,7 @@ keep period
 key ring
   The folder of ASP.NET Core data-protection keys that Identity's sign-in server and management site share. It
   protects sign-in cookies, email links and Identity's stored signing keys and grants, and is itself encrypted with
-  Identity's TLS certificate. See
-  [Moving the working Identity off the dev box](../explanation/moving-identity-off-the-dev-box.md).
+  Identity's TLS certificate.
 
 launch profile
   A named way to start a .NET project from Visual Studio or `dotnet run`, kept in the project's
@@ -1153,8 +1135,7 @@ SHA tag
 
 migration
   One Entity Framework schema change to a database, applied in order; Identity applies the ones its databases lack
-  each time it starts, and some delete rows. See [Update the Identity server
-  safely](../how-to/update-the-identity-server-safely.md).
+  each time it starts, and some delete rows.
 
   Also called: schema migration.
 
@@ -1165,7 +1146,7 @@ mirror
 
 NAS
   Network-attached storage: a file server that holds volumes and training sets and is mounted over SMB on
-  build hosts and in WSL. See [Mount the NAS in WSL for the training mirror](../how-to/mount-the-nas-in-wsl-for-the-training-mirror.md).
+  build hosts and in WSL.
 
 Net4.8
 dev
@@ -1180,8 +1161,7 @@ operator machine
 
 recovery model
   The SQL Server setting that decides how long the transaction log is kept: in `SIMPLE` it is reused at once, in
-  `FULL` it is kept until a log backup, which allows point-in-time restore. See [Back up the annotation transaction
-  log](../how-to/back-up-the-annotation-transaction-log.md).
+  `FULL` it is kept until a log backup, which allows point-in-time restore.
 
 restart policy
   Docker's per-container rule for starting a container again after it stops or the host reboots: `no`,
@@ -1191,8 +1171,7 @@ restart policy
 
 reverse proxy
   A server that takes every incoming connection and passes it to the service behind it chosen by the name asked for.
-  Viking's is `viking-proxy`, the one public entry on port 443. See
-  [Route a name through the web host's proxy](../how-to/route-a-name-through-the-web-hosts-proxy.md).
+  Viking's is `viking-proxy`, the one public entry on port 443.
 
 run env
   A stack's own settings file, `Run/<stack>/<stack>.run.env` under the {term}`layout root`. It is read after the
@@ -1214,12 +1193,10 @@ scratch layout
 service account
   The domain account the IIS {term}`application pool`s run as (their {term}`application pool identity`) where a
   volume's database is on another machine. If it is locked or expired, every pool on it stops at its next restart.
-  See [A service account is locked or expired](../how-to/recover-a-locked-or-expired-service-account.md).
 
 shared client secret
   A `VIKING_<CLIENT>_CLIENT_SECRET` value that Identity and one client service must both hold, with the same value,
-  often on different hosts; it lives in each host's {term}`host secrets file`. See [Rotate a secret or client
-  secret](../how-to/rotate-a-secret.md).
+  often on different hosts; it lives in each host's {term}`host secrets file`.
 
 SNI
 server name indication
@@ -1252,21 +1229,18 @@ test stack
   tests refuse to run against anything else. See [Run the servers locally](../how-to/run-the-servers-locally.md).
 
 test application
-  A second IIS application set up to run the Debug build of a volume's services, for reproducing a fault. See
-  [Add or remove a volume's test (Debug) IIS applications](../how-to/add-or-remove-a-volumes-test-iis-applications.md).
+  A second IIS application set up to run the Debug build of a volume's services, for reproducing a fault.
 
 TLS passthrough
   The web host's proxy (`viking-proxy`) forwards an HTTPS connection to the server named in it without decrypting it,
-  so each server holds its own certificate and sees the proxy's address as the caller's. See
-  [Who calls a volume's OData](who-calls-a-volumes-odata.md).
+  so each server holds its own certificate and sees the proxy's address as the caller's.
 
   Also called: SNI passthrough, SSL passthrough.
 
 upstream
   A server the web host's proxy forwards connections to, chosen by the host name in each connection; set by the
   `VIKING_UPSTREAM_*` keys and the segmentation models' map lines. A name in no map line goes to the
-  {term}`default upstream`. See
-  [Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md).
+  {term}`default upstream`.
 
   Also called: backend, upstream server (nginx).
 
@@ -1277,8 +1251,7 @@ VikingAU
 
 VLAN
   A virtual LAN: a separate network segment on shared switches. The proxy and Identity can take their own address on a
-  public VLAN with {term}`macvlan`. See
-  [Give the proxy and Identity their own address on the public VLAN](../how-to/give-the-proxy-and-identity-their-own-address-on-the-public-vlan.md).
+  public VLAN with {term}`macvlan`.
 
 WCF
   Windows Communication Foundation, the .NET Framework protocol used by the installed Viking client and the WCF
@@ -1287,15 +1260,15 @@ WCF
 
 WebApi
   Identity's Permissions API, served on its own port beside the sign-in (issuer) and management site, and reached
-  through the proxy at `/webapi/`. See [How Viking sign-in tokens are checked](../explanation/how-viking-sign-in-tokens-are-checked.md).
+  through the proxy at `/webapi/`.
 
 web host
   The Linux server that runs `viking-proxy`, the one public entry on port 443, and the Viking services behind it,
-  such as Identity. See [Ports and remote access](ports-and-remote-access.md).
+  such as Identity.
 
 WSL
   Windows Subsystem for Linux: the Linux environment inside Windows that the dev box uses for Docker Desktop and
-  the training-set mirror scripts. See [Check and compact the WSL virtual disk](../how-to/check-and-compact-the-wsl-virtual-disk.md).
+  the training-set mirror scripts.
 ```
 
 ## The retina

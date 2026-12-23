@@ -138,9 +138,8 @@ The example moves row `v7` from `published` to `backend`; other moves differ onl
    v7.segmentation.<domain>                                     segmentation-v7b:443;
    ```
 
-   If the proxy runs on another host (the `macvlan` target), copy the map there as in
-   [Route a segmentation model from a compute host to the web host's proxy](route-a-segmentation-model-from-a-compute-host-to-the-web-hosts-proxy.md),
-   On the web host, steps 1 and 2.
+   If the proxy runs on another host (the `macvlan` target), copy the map there first
+   (ask the person who runs your server).
 
 7. Switch the name: test the configuration, then reload, on the host that runs `viking-proxy`:
 
@@ -194,7 +193,7 @@ Before step 9 the old container still runs, so the switch can be undone without 
 
 Every added or removed name then issues a new certificate with a new key, which can sign users out, and `model` stops
 before writing (`Changing the certificate names (...) restarts viking-certs, ... Run again with -Force to go ahead, ...`).
-The move above would do that three times. Instead, in a [maintenance window](plan-a-maintenance-window.md), change the
+The move above would do that three times. Instead, in a maintenance window, change the
 row in place, which keeps its name:
 
 1. Back up and edit `models.json`: change only `"network"` of row `v7` (and `port`, or `mac` and `ip`).

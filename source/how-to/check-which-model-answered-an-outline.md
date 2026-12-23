@@ -26,8 +26,7 @@ the outline for one annotation.
 The outline an annotator accepts in Pen Mode becomes an annotation, and the annotation does not record the model
 that drew it. Two servers can answer the same request and both give plausible outlines, so a routing mistake or a
 silent weights swap shows up only as outlines of a different quality. When you compare models, review a batch of
-annotations, or chase a complaint that "the outlines got worse", first establish which model answered. How a request
-reaches a model: [Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md).
+annotations, or chase a complaint that "the outlines got worse", first establish which model answered.
 
 Every command runs on the host that runs `viking-segmentation`; add `-Target compute` when you run them from another computer. Commands are
 read-only.
@@ -76,9 +75,8 @@ v7.segmentation.example.org via localhost:443 | model v7 v7.3 | v7b | encoding e
 
 Run it once through the proxy and once against `localhost` in the container you expect. The same model with a
 similar `up` means the proxy routes the name there. A different model or `up` means the name goes elsewhere: read the
-map line ([Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md#request-path-failures)).
-`server` is the server's package version, which can differ between rows
-([How the segmentation model containers share one image tag but run different builds](../explanation/how-the-segmentation-model-containers-share-one-image-tag-but-run-different-builds.md)).
+map line.
+`server` is the server's package version, which can differ between rows.
 
 (which-model-loaded)=
 
@@ -174,7 +172,6 @@ Whether a request must name the model is set only by the manifest field `client_
 | What you see | Cause | Fix |
 |---|---|---|
 | The status call ends in `CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate` | The certificate is not from a public authority (a self-signed test certificate). | Use the server's health check instead ([Operate the segmentation server](operate-the-segmentation-server.md), Check the servers). |
-| The status call ends in `Handshake read failed (Socket closed)` or `Connection reset by peer` through the proxy | The name has no line in the proxy's map; the proxy sent it to its default upstream. | Read the map line ([Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md#request-path-failures)). |
 | `model unknown` in the status or `manifest from none` in the log | No `<stem>.model.json` beside the weights. | Copy the manifest next to the weights and run `stack.ps1 viking-segmentation model v7`. |
 | Through the proxy and on `localhost` the model is the same but `up` differs | Two rows serve the same weights and the proxy routes the name to the other one. | Read the map line for the name; see [Move a segmentation model between networks without a gap](move-a-segmentation-model-between-networks-without-a-gap.md) if a move is half done. |
 | The result-store query prints `unable to open database file` | Wrong volume file name. | `stack.ps1 viking-segmentation exec -Service segmentation-v7 -- ls /var/cache/segmentation-results`. |

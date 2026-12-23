@@ -23,8 +23,7 @@ changes its tables.
 Identity is built on Duende IdentityServer. Duende's packages also define the tables of the grants database (the
 `PersistedGrantDbContext`: tokens, signing keys, sessions). When a Duende release changes those tables, Identity
 needs a new migration, and the container applies it to the live grants database at start. A wrong or missing
-migration stops sign-in for everyone. This page is for the developer making the change; the operator deploys it with
-[Update the Identity server safely](update-the-identity-server-safely.md).
+migration stops sign-in for everyone. This page is for the developer making the change; the operator deploys it.
 
 Read first: [Debug the Identity server locally](debug-the-identity-server-locally.md) (this page uses its `.env`
 file) and [Add an EF Core migration to Identity](add-an-identity-migration.md) (the same steps for the other
@@ -145,9 +144,8 @@ Then, as in [Add an EF Core migration to Identity](add-an-identity-migration.md)
 ## 7. Commit and hand over
 
 Commit the package changes, the code fixes and the migration files on `dev`, in one commit that names the old and new
-Duende versions and whether the grants database migrates. The operator deploys it with
-[Update the Identity server safely](update-the-identity-server-safely.md): its step 1 lists your migration, step 2
-backs up the grants database and the data-protection keys before the container starts.
+Duende versions and whether the grants database migrates. The operator deploys it, backing up the grants database
+and the data-protection keys before the container starts.
 
 After the deploy, the grants database's `__EFMigrationsHistory` lists the new migration, and the log has no
 `Deleting IdentityServer signing key`.
@@ -162,4 +160,3 @@ After the deploy, the grants database's `__EFMigrationsHistory` lists the new mi
 | `error CS0535: '<class>' does not implement interface member '<interface>.<method>(..., CancellationToken)'` | A Duende major changed the interface. | Add the parameter and pass it on (step 3). |
 | `You do not have a valid license key for the Duende software.` in the log | The sign-in server did not load the license. It reads `DUENDE_KEY_PATH` if that file exists, else `/app/Duende_License.key`, and logs which. | Read the start-up log: `Duende license key read from <path>`, or `No Duende license key found (...)` naming the paths it tried. Put the key at one of them. |
 | `Invalid column name '<column>'` at start | The grants database is behind the code: a migration was not applied or not committed. | `dotnet ef migrations list -c PersistedGrantDbContext`; commit the missing files. |
-| `Deleting IdentityServer signing key <kid> because its data-protection key is not in the key ring.` | The data-protection keys do not match the grants database (not caused by the upgrade itself). | [Update the Identity server safely](update-the-identity-server-safely.md), Troubleshooting. |

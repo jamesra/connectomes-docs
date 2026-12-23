@@ -80,7 +80,6 @@ no compose project: nornir-build  Up 3 hours  nornir:cupy
 | `Listed yes`, `exited(...)` | A stack whose containers stopped. | `stack.ps1 <stack> logs`, then [Read a container's logs and find why it restarted](read-a-containers-logs-and-find-why-it-restarted.md). |
 | `listed but no containers: <stack>` | Listed, but never started or taken `down`. | `stack.ps1 <stack> up`, unless it was taken down on purpose (ask in the operators' channel). |
 | `Listed NO`, project named like a stack (`viking-*`, `nornir-dashboard`) | The stack runs here, but `host.env` doesn't list it, so `all`, `status` and the daily check skip it. | If the host should run it: add it to `NORNIR_DOCKER_HOST_STACKS`. If it moved to another host: step 4. |
-| `Listed NO`, `From` under an old deploy folder | A legacy deploy. | [Move a dev box service to its stack](move-a-dev-box-service-to-its-stack.md). |
 | `Listed NO`, anything else | A test, a developer's copy, or another tool's project. | Find its owner (below the table). |
 | `no compose project: nornir-build` | The build appliance: a plain container by design. | Nothing. |
 | `no compose project: <other>` | Started with `docker run`. | Find its owner. |
@@ -121,4 +120,3 @@ Segmentation model rows have their own clean-up:
 | `stack.ps1 <stack> up` fails with `Bind for 0.0.0.0:<port> failed: port is already allocated` | Another container publishes that port. | `docker ps --filter publish=<port> --format '{{.Names}} {{.Ports}}'` names it; then step 3. |
 | `NORNIR_DOCKER_HOST_STACKS is empty in <file>; list the stacks this host runs (comma separated).` | `host.env` lists no stacks. | Add the stacks this host runs ([Host layout](../reference/host-layout.md)). |
 | `docker compose ls` shows nothing, `docker ps` shows containers | Every container was started with `docker run`. | Read the `no compose project:` lines. |
-| A public name answers with an old build | A legacy or test container answers on the stack's port, or the proxy points at it. | Step 3, then [Find which build each service container runs](find-which-build-each-service-container-runs.md). |

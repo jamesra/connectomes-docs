@@ -16,14 +16,14 @@ sources:
 Find what fills a server host's disk and remove what can be made again, without losing annotations, accounts or a
 way back from the last update.
 
-[Check the services each day](check-the-services-each-day.md) says when to act (about 85 % full). A full disk stops
+Act when a disk is about 85 % full. A full disk stops
 a build mid-section and can stop Identity and the annotation services writing their logs. Commands run on the host
 (Ubuntu, layout root `/srv/docker`) unless they start with `stack.ps1`.
 
 ```{warning}
 Never delete these to make room: `Run/` (settings and secrets), `Data/viking-identity/DataProtectionKeys` (without
-them everyone is signed out), `Projects/`, the segmentation `models` folder, or anything on the NAS. They are what
-[Back up the server data](back-up-the-server-data.md) keeps.
+them everyone is signed out), `Projects/`, the segmentation `models` folder, or anything on the NAS. They are the
+data a backup must keep.
 ```
 
 ## 1. Measure

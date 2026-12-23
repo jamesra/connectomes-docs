@@ -16,7 +16,7 @@ commands that only read.
 
 Before you start: the machine is set up ([Set up a new operator machine](set-up-a-new-operator-machine.md)), its
 {term}`targets file` is filled in ([Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md)),
-and your key is on the host ([Add or remove an operator's SSH key on every host](add-or-remove-an-operators-ssh-key-on-every-host.md)).
+and your key is on the host (ask the person who runs your server).
 
 Placeholders: `<host>` is the target key (choose a host whose stack can take a short restart, not the IIS host), and
 `<stack>` the stack you will deploy. Every command runs on the operator machine in PowerShell 7. Don't add `-Sync` to
@@ -47,7 +47,7 @@ Read the first two lines before the rest:
    included, before it runs.
 
 Then the host's own checks: `[INFO] layout root:` equals `Root`, and the `[<stack>]` line says
-`configuration complete`. Any `[FAIL]`: [Read stack.ps1 doctor output line by line](read-stack-doctor-output-line-by-line.md).
+`configuration complete`. For a `[FAIL]` you can't resolve, ask the person who runs your server.
 
 ## 3. Check the stack's secrets and settings by name
 
@@ -75,7 +75,6 @@ Read in `redacted.txt`, for each service:
 | `image` | The image and tag you expect; a release pin, not a tag you don't know. |
 | `environment` | No `<empty>` or `<placeholder>` for a key the service needs. |
 | `volumes` | Sources under the host's `Root` (`<path>` after redaction; check the unredacted paths on screen). |
-| `ports` | Only the ports in [Ports and remote access](../reference/ports-and-remote-access.md). |
 | Services | The ones you expect; a service from an inactive profile is not in the file. |
 
 Then compare it with what runs now:
@@ -102,7 +101,7 @@ Read the whole command before you press Enter:
 | `-Images` | `build` (the default) builds missing images on the host. `ghcr` pulls first. `load` sends images from this machine and needs Docker here. |
 | `-WhatIf`, `-Confirm` | Not `stack.ps1` options: it stops with "stack.ps1 has no -WhatIf: nothing was run." Leave them out. |
 
-Then, at a time the stack's users can lose a few seconds ([Plan a maintenance window](plan-a-maintenance-window.md)
+Then, at a time the stack's users can lose a few seconds (plan a maintenance window
 for anything longer):
 
 ```powershell
@@ -121,7 +120,6 @@ alone and `Recreated` or `Started` for the ones it changed.
 | `Unknown target '<host>'. Known: ...` | The key is not in this machine's `targets.psd1`. | [Set up the operator machine's targets file](set-up-the-operator-machines-targets-file.md). |
 | `ssh: Could not resolve hostname <name>: ...`, then `WARNING: [<host>] exit 255 (ssh failed: check the name, port, host key and your key; try: ssh <login> true)` | `Ssh` names a host this machine can't resolve. | The same page, troubleshooting. |
 | `WARNING: [<host>] exit 127 (pwsh not found on the target: install PowerShell 7 there)` | The host has no `pwsh` for a non-interactive login. | Install PowerShell 7 on the host. |
-| `Permission denied (publickey).` | Your key is not on the host, or not in your SSH agent. | [Add or remove an operator's SSH key on every host](add-or-remove-an-operators-ssh-key-on-every-host.md). |
 | `Stack <stack> is not configured. Fix the items above (stack.ps1 doctor lists everything).` | A required key or secret file is missing on the host. | The red lines above it name each one. |
 | `-Root and -Target together: -Root is a layout on this machine, but -Target runs on the target with its own Root (targets.psd1). Drop one.` | `-Root` names a layout on this machine. | Drop `-Root`. |
 | `<KEY> (<path>) branch '<branch>' is not pushed (HEAD != upstream). Push before -Sync.` | A local checkout named in this machine's `host.env` has unpushed commits. | Push them. |

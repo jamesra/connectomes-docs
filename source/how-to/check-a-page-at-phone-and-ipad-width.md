@@ -111,7 +111,6 @@ drawer opened as in step 5 and its position measured, at every width:
 | Page | Has | 420 px | 768 to 1920 px |
 |---|---|---|---|
 | [Measure soma size per class](measure-soma-size-per-class.md) | A dot plot, wide tables | No errors; one table scrolls in its box; both menus open | No errors; no table scrolls |
-| [Ports and remote access](../reference/ports-and-remote-access.md) | A five-column port table | No errors; the port table scrolls in its box (its right columns end at the screen edge in the screenshot); both menus open | No errors; no table scrolls |
 | [Containers](../explanation/architecture/containers.md) | Mermaid diagrams, a host table | No errors; one table scrolls in its box; both menus open | No errors; diagrams drawn top to bottom fill the column with readable labels at 768 |
 
 At 768 px the site menu is behind ☰ as on a phone; from 1024 px the sidebar is always shown.
