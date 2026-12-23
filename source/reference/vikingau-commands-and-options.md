@@ -49,8 +49,8 @@ dotnet build Clients/VikingAU -f net9.0 -c Release
 The program is `Clients\VikingAU\bin\Release\net9.0\VikingAU.exe`. The project also builds for `net48`; the options
 are the same.
 
-The `Net4.8` branch has an older VikingAU. Use it only for a volume whose annotation server is WCF (such as RC1); that
-use has not been tested yet:
+The `Net4.8` branch has an older VikingAU. Use it only for a volume with the older WCF annotation server (such as
+RC1). Using it this way has not been tested yet:
 
 | | `dev` | `Net4.8` |
 |---|---|---|

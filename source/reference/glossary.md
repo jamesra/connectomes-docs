@@ -1039,8 +1039,6 @@ dev box
   hosts. See [Host layout](host-layout.md#dev-box) and
   [Recover the dev box after a Docker Desktop or WSL restart](../how-to/recover-the-dev-box-after-a-docker-desktop-or-wsl-restart.md).
 
-  Also called: the workstation, the GPU workstation.
-
 DevTest Identity
   A small Identity server for tests (`Servers/IdentityServer/DevTest`, container `identity-devtest`) with one test
   user and the test clients, all in memory. The {term}`test stack`'s annotation server accepts only its tokens. See
@@ -1166,7 +1164,7 @@ mirror
   [Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md).
 
 NAS
-  Network-attached storage: the lab's file server, which holds volumes and training sets and is mounted over SMB on
+  Network-attached storage: a file server that holds volumes and training sets and is mounted over SMB on
   build hosts and in WSL. See [Mount the NAS in WSL for the training mirror](../how-to/mount-the-nas-in-wsl-for-the-training-mirror.md).
 
 Net4.8
@@ -1254,8 +1252,7 @@ test stack
   tests refuse to run against anything else. See [Run the servers locally](../how-to/run-the-servers-locally.md).
 
 test application
-  An IIS application beside a volume's own, named with `Test` appended (`/RC1Test`), whose OData, Annotation and
-  Export run the Debug build against the same volume, so a fault can be reproduced with a stack trace. See
+  A second IIS application set up to run the Debug build of a volume's services, for reproducing a fault. See
   [Add or remove a volume's test (Debug) IIS applications](../how-to/add-or-remove-a-volumes-test-iis-applications.md).
 
 TLS passthrough

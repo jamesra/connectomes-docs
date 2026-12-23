@@ -10,7 +10,7 @@ sources:
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (StructureTypes 85, 229, 253, 260, 263: Notes, ParentID; parents of their structures; links between Touch halves; 2026-12-06)"
   - "connectomes-docs:media/scripts/cell_skeleton.py (circle radius from VolumeShape's rim; outline radius sqrt(area / pi), as Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql)"
   - "connectomes-docs:source/how-to/find-circles-larger-than-their-membrane.md and measure-process-calibre-by-ipl-depth-across-a-class.md (what a circle's radius feeds; circle against outline at a slant)"
-  - "James Anderson, review answers 2026-12-07 (placing and linking child structures is the general concept; each project's structure definitions are examples only)"
+  - "Review answers 2026-12-07 (placing and linking child structures is the general concept; each project's structure definitions are examples only)"
 ---
 
 # Annotation conventions
@@ -27,7 +27,7 @@ compared.
 
 Each project that annotates a volume writes down its own conventions. This page quotes one such written guide as an
 example, because it states the general concepts plainly: a 2014 Viking usage guide, based on material from a 2012
-annotation workshop ({download}`Viking usage guide, 2014 (PDF) <../reference/viking/client/VikingUsage_MarshakLab2014.pdf>`).
+annotation workshop.
 It calls a circle annotation a "disc" and a section a "slice".
 
 That guide describes Viking as it was then. The concepts still hold; the keys, menus and shapes it names have

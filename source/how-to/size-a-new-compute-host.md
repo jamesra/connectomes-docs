@@ -72,7 +72,7 @@ A 24 GB card (RTX 4500 Ada; about 22.5 GB usable) with three segmentation models
 | 3 models + training at batch 2 x 8 | 7.5 + 15.6 = 23.1 GB | No. With one model it measured under 1 GB free |
 | 3 models + training + Nornir | over 22.5 GB | No. Pause training while Nornir registers |
 
-On a 48 GB card (L40 class, **not measured** on this site) the same three models, training at batch 2 x 8 and four
+On a 48 GB card (L40 class, **not measured**) the same three models, training at batch 2 x 8 and four
 Nornir workers fit: 7.5 + 15.6 + 1 + 18 = 42.1 GB.
 
 ## 4. Host memory and cores

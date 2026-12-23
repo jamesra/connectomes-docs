@@ -74,8 +74,8 @@ does, and names the filter to pass. The last step writes `training_set.json`; a 
 
 ## 3. Copy it into the set
 
-Copy the contents of `$VOL/AnnotationCrops` into the set's folder on the training-data share,
-`SAM2TrainingData/TEM/v5/<volume>/` (`SEM` for SEM volumes; TEM and SEM sets are numbered separately). Copy only that
+Copy the contents of `$VOL/AnnotationCrops` into the set's folder in your training-data folder,
+`<training data>/TEM/v5/<volume>/` (`SEM` for SEM volumes; TEM and SEM sets are numbered separately). Copy only that
 folder: the re-run cache beside it, `$VOL/_work_cache/AnnotationCrops`, stays with the volume and must not be deleted
 before the next update.
 
@@ -91,7 +91,7 @@ nornir-build ExportTrainingData "$VOL" -OData https://websvc.codepharm.net/RC1/O
 `-Update` compares each section's location ids and newest `LastModified` with the last run. Outlines that were
 deleted lose their masks; new ones get a mask in an existing crop or a new crop; edited ones are re-masked in place.
 Other crops are not touched. Pass the same creation rules as the set; `-OData` is needed on every run. Then copy the
-folder into `SAM2TrainingData/TEM/v5.1/<volume>/` (step 3).
+folder into `<training data>/TEM/v5.1/<volume>/` (step 3).
 
 ## Which re-run to use
 

@@ -210,21 +210,6 @@ StosGroup SliceToVolumeLinear1: 344 .stos listed, zip TEM/SliceToVolumeLinear1.z
 0 problem(s)
 ```
 
-The same day RC1's `Grid32.VikingXML`, which annotators do not trace in, did not match:
-
-```text
-StosGroup Grid32: 340 .stos listed, zip TEM/Grid32.zip
-  group folder https://storage2.connectomes.pitt.edu/RC1_Crush/TEM/Grid32: 346 transforms in the group
-  340 in the zip but not a transform of the group: 10-9_ctrl-TEM_Raw8_map-TEM_Raw8.stos, 100-99_ctrl-TEM_Raw8_map-TEM_Raw8.stos, ... and 335 more
-  0 of 340 members match the group folder byte for byte
-    10-9_ctrl-TEM_Raw8_map-TEM_Raw8.stos: not in the group folder
-    ...
-340 problem(s)
-```
-
-RC1's `Grid32` is a legacy export: the group was rebuilt with other file names after the zip was written, so the
-zip holds the older pairs. Viking places RC1's sections only through `SliceToVolume.VikingXML`.
-
 A copy of the test volume with three faults made by hand printed, in part:
 
 ```text

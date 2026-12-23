@@ -35,8 +35,8 @@ also keeps the assembled images.
   [dashboard](watch-builds-on-the-dashboard.md)).
 
 ```bash
-VOL=/storage4/Volumes/MyVolume
-BACKUPS=/storage4/_nornir_backups
+VOL=/mnt/volumes/MyVolume
+BACKUPS="/mnt/volumes/<backup folder>"
 ```
 
 ## Back up

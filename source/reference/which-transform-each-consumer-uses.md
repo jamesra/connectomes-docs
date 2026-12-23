@@ -17,7 +17,6 @@ sources:
   - "Viking:gRPC_Protos/SectionCorrection/section_correction_v2.proto (CorrectionSetId: volume and StosGroup in every request)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (MosaicToVolume, line 2520: -InputGroup default SliceToVolume, -InputDownsample default 1; ExportTrainingData)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (lines 65-75: CreateVikingXML order, MosaicToVolume without -InputGroup, Assemble Registered_, MosaicReport -Output VolumeReport, ExportImages Registered)"
-  - "Sam2Trainer:sam2_segmentation_trainer/data/projection.py (find_correction_set line 468; projector_for_volume lines 709 and 726: the correction set's group, chained groups refused)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.34 (sha256:49d1418d27a5) tutorial volume, 2026-12-06: InputTransformChecksum of 696's ChannelToVolume_Untranslated equals the Checksum of SliceToVolume1's 696 transform, not SliceToVolumeLinear1's"
 ---
 
@@ -35,7 +34,7 @@ consumers name one: most take "the default", and the rule for the default differ
 
 | Consumer | Transform | How it is chosen |
 |---|---|---|
-| Viking, the gRPC Viking client, Jotunn and the correction builder | The default transform. On a volume built by Nornir: `SliceToVolume1`. | `DefaultStosGroup` on `<Volume>` in the VikingXML if that group loads; otherwise the first group in the file that loads. A group's place in the file is its first `<StosGroup>` or bare `<stos>` element (a bare `<stos>` belongs to its `GroupName`, else `<type> <pixelSpacing>`), so RPC3, which lists bare `<stos>` elements, defaults to `SliceToVolumeLinear1`, its first group. In Viking an annotator can switch under **Volume → Transform**; the choice lasts until Viking closes ([Choose the volume transform](../how-to/choose-the-volume-transform.md)). |
+| Viking, the gRPC Viking client, Jotunn and the correction builder | The default transform. On a volume built by Nornir: `SliceToVolume1`. | `DefaultStosGroup` on `<Volume>` in the VikingXML if that group loads; otherwise the first group in the file that loads. A group's place in the file is its first `<StosGroup>` or bare `<stos>` element (a bare `<stos>` belongs to its `GroupName`, else `<type> <pixelSpacing>`), so a volume that lists bare `<stos>` elements defaults to its first group. In Viking an annotator can switch under **Volume → Transform**; the choice lasts until Viking closes ([Choose the volume transform](../how-to/choose-the-volume-transform.md)). |
 | Viking's correction shift | The {term}`correction set` of the transform ticked under **Volume → Transform**. | No set for that group, or **None**: no shift ([Section corrections for annotators](../explanation/section-corrections-for-annotators.md)). |
 
 The **Registration** field of an {term}`annotated volume` in Identity does not choose Viking's transform. Viking
@@ -65,7 +64,6 @@ uses it only to match the context to the volume; the correction service reads it
 | OData `Locations` (`VolumeX`, `VolumeY`) and the CSV and SWC scripts that read it | The stored volume positions. | See above. |
 | Morphology export (`/Export/Morphology/tlp` or `json`) | Positions: the stored ones. Correction: one correction set. | `Corrections:StosGroup` in the export's settings. Empty (the default): no correction, with a warning in the log ([Corrected positions in exports](../explanation/corrected-positions-in-exports.md)). |
 | Network exports (TLP, JSON, GraphML) | None | No positions. |
-| Sam2Trainer neighbour outlines (`adjacent_poly_seed` training prompts) | The StosGroup of the volume's correction set, or the one configured. | Used only when the volume has exactly one set or a group is configured, and only if every section maps straight to one reference section; a chained group is refused and outlines keep the centroid placement. |
 
 ## What follows from the table
 

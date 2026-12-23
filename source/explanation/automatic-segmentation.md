@@ -53,8 +53,8 @@ a polygon that is saved only when the annotator accepts it.
    "this disc is inside the cell" plus a click at its centre. Paint is sent as a bitmap of what is the cell and what is
    not. A polygon you resegment is sent as an outline to correct: the model may move every pixel of it.
 2. **Who builds the prompt.** For automatic proposals on circles, when the server reads the volume's images itself,
-   Viking sends only the location number and the server builds the prompt from the saved annotation
-   (`SegmentLocation`). Every client then gets the same prompt, and the same cached answer, for the same location.
+   Viking sends only the location number and the server builds the prompt from the saved annotation.
+   Every client then gets the same prompt, and the same cached answer, for the same location.
    Otherwise Viking builds the prompt and uploads the tiles the server asks for.
 3. **The tiles.** The server works on 1024 x 1024 tiles of the section's {term}`mosaic`, at {term}`downsample` 1 (full
    resolution). See {ref}`why-mosaic-space-at-full-resolution`.
@@ -122,13 +122,13 @@ annotator.
 Models are named `v<VERSION>.<EPOCH>`, for example `v5.7`: run 5 after training pass 7 (counted from 0). The training
 data has its own numbers (set `v3`, set `v4`), so "model v5" and "set v3" are different things. Viking's **Select
 Segmentation Service** dialog shows the model each service runs. The numbers below are for `v5.7`, the best pass
-of run 5; the [dev box](../reference/host-layout.md#dev-box)'s service runs `v5.10`, the last pass of the same run.
+of run 5.
 
 (what-accuracy-to-expect)=
 
 ## What accuracy to expect
 
-The goal (Sam2Trainer training plan, 2026-10-13): capture at least 97.5% of each cell's interior **without merging into
+The goal of training is to capture at least 97.5% of each cell's interior **without merging into
 a neighbour**. Edge placement within a few tens of nanometres matters less than merges and splits.
 
 The measures, all ignoring a 10-pixel band around the traced edge (the trace's own uncertainty):
@@ -151,8 +151,7 @@ inscribed in the traced outline:
 | v5.4 | 2026-10-25 | v5 split, 26,494 cells | 0.979 | 70.7% | 0.02% | 0.032 | 6.1% | 0.895 |
 | v5.7 (best epoch of run v5) | run ended 2026-10-31 | v5 split, per-epoch subset | 0.973 | | 0.0% | 0.026 | 4.2% | 0.894 |
 
-The rows are on different validation splits, so compare their size, not their last digit. Sources: Sam2Trainer
-`docs/training_plan_assessment.md`, `docs/circle_seed_trust_eval.md` and `docs/status.md`.
+The rows are on different validation splits, so compare their size, not their last digit.
 
 What the numbers mean for tracing:
 
@@ -202,7 +201,6 @@ So the model proposes and the annotator decides:
 | Review training masks and proposals | [Review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md) |
 | Train and evaluate a model | [Train a segmentation model](../how-to/train-a-segmentation-model.md) |
 | Deploy a model to a server | [Segmentation deployment](../reference/viking/server/deployment/segmentation.rst) |
-| Server protocol and options | [SegmentationServer README](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/SegmentationServer/README.md) |
 
 ## Citation
 

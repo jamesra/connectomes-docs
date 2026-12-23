@@ -51,7 +51,7 @@ The {term}`build appliance` has the CMP scripts on the `PATH`, without `.sh`, ne
 | `CMPBuild`, `CMPAlign` | Build and register a series of light sections on their own, without TEM. | {ref}`A light-only series <cmp-light-only-series>` |
 
 Like the TEM scripts, these are templates: `CMPBuild` builds every channel except `DAPI`, `TEM` and `SEM`
-(`CMPBuild.sh` 86-91) with the brightfield shading correction. Copy and edit a script when your probes or microscope
+with the brightfield shading correction. Copy and edit a script when your probes or microscope
 need other channels or settings ({ref}`tem-scripts-adapt`).
 
 Importing CMP sections into a TEM volume (`CMPIntoTEMBuild.cmd`) exists only as a Windows script; step 1 gives its
@@ -72,8 +72,8 @@ stages as one `nornir-build` chain. On Windows, each script above also has a `.c
 - A shell in the build appliance ([Run the build appliance](run-the-build-appliance.md), step 3), with:
 
   ```bash
-  VOL=/storage4/Volumes/MyVolume
-  CAP=/storage4/Captures/MyVolume_CMP
+  VOL=/mnt/volumes/MyVolume
+  CAP=/mnt/volumes/Captures/MyVolume_CMP
   CH='(?!(?i:DAPI|TEM|SEM)$)'
   ```
 
@@ -131,7 +131,7 @@ The CMP scripts have no automatic step for this registration: it is made by hand
 3. Bring the source into place (Pyre page, steps 3 and 4). Use landmarks both images show: blood vessels, nuclei,
    somata, the edges of the layers.
 4. **File → Save STOS File…** outside the volume folder, for example `697-696.stos` in
-   `/storage4/Volumes/MyVolume_CMPStos`.
+   `/mnt/volumes/MyVolume_CMPStos`.
 
 The TEM neighbour is the TEM section next to the CMP section in the cutting order, and must be one that `TEMAlign`
 registered.
@@ -143,7 +143,7 @@ group; then, for CMP section 697 on TEM section 696:
 
 ```bash
 CMPIntoTEMAlign "$VOL" -stop-after CreateStosGroup
-nornir-build AddStos "$VOL" -File /storage4/Volumes/MyVolume_CMPStos/697-696.stos -StosGroup CMP -ControlSection 696 -ControlChannel TEM -ControlFilter Leveled -ControlDownsample 16 -MappedSection 697 -MappedChannel G -MappedFilter InvertedLeveledShadingCorrected -MappedDownsample 1 -Type Grid
+nornir-build AddStos "$VOL" -File /mnt/volumes/MyVolume_CMPStos/697-696.stos -StosGroup CMP -ControlSection 696 -ControlChannel TEM -ControlFilter Leveled -ControlDownsample 16 -MappedSection 697 -MappedChannel G -MappedFilter InvertedLeveledShadingCorrected -MappedDownsample 1 -Type Grid
 nornir-build AddToStosMap "$VOL" -Name FinalStosMap -ControlSection 696 -MappedSection 697
 ```
 

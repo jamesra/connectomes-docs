@@ -21,8 +21,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/importers/idoc.py, mrc.py (channel TEM), dm4.py (channel SEM)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (CrushK on ImportIDoc and ImportMRC; CropTo on ImportMRC only)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py _RaiseIfAnyRequiredSelectNeverMatched"
-  - "James, q001071 (2026-12-07): the TEM scripts are templates, a guide; each capture platform needs its own tweaks"
-  - "nornir:nornir-buildmanager a9e824c (release 1.7.42) scripts/TEMImport.sh, TEMBuild-import.sh (<volume> <capture>, James q001254), _nornir_tem_common.sh is_capture_dir, export_nornir_tem_env (NORNIR_MQTT_ENABLE default 1)"
+  - "nornir:nornir-buildmanager a9e824c (release 1.7.42) scripts/TEMImport.sh, TEMBuild-import.sh (<volume> <capture>), _nornir_tem_common.sh is_capture_dir, export_nornir_tem_env (NORNIR_MQTT_ENABLE default 1)"
   - "nornir:nornir-buildmanager d00cdc4 (release 1.7.43) scripts/_nornir_tem_common.sh volume_then_capture (swaps and prints the 'order is deprecated' note only when the first folder holds .idoc/.mrc files, the second does not, and the first has no VolumeData.xml; a VolumeData.xml in the capture does not swap a correct call)"
   - "nornir:nornir-shared/nornir_shared/mqtt_config.py (MQTT_ENABLE: 0, false, no turn it off), mqtt_transport.py (_initialize_mqtt: a failed connect is logged at INFO and the run goes on)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.43, 2026-12-08, CPU, MQTT off, on fresh copies of nornir-testdata PlatformRaw/IDOC/RC2_4Square: sections 695 and 696 with the capture's VolumeData.xml at its top, TEMImport <volume> <capture> exit 0, no note; section 695 without it, TEMImport <capture> <volume> printed the note and imported (exit 0); <capture> <volume> with the VolumeData.xml: 'error: import folder does not exist: <volume>' (exit 1)"
@@ -61,7 +60,7 @@ options: [Build light-microscopy (CMP) channels and register them into a TEM vol
 In the {term}`build appliance` shell ([Run the build appliance](run-the-build-appliance.md), step 3), inside `tmux`:
 
 ```bash
-TEMAlign /storage4/Volumes/MyVolume
+TEMAlign /srv/volumes/MyVolume
 ```
 
 The scripts are on the `PATH` without `.sh`. Left out, a folder is asked for at a prompt. The script prints the
@@ -79,9 +78,9 @@ Arguments after the folders are passed to `nornir-build` as global options. `-st
 the steps of the chain to run:
 
 ```bash
-TEMAlign /storage4/Volumes/MyVolume -stop-after RefineSectionAlignment#2
-TEMAlign /storage4/Volumes/MyVolume -start-at SliceToVolume
-TEMBuild /storage4/Volumes/MyVolume -start-at Mosaic
+TEMAlign /srv/volumes/MyVolume -stop-after RefineSectionAlignment#2
+TEMAlign /srv/volumes/MyVolume -start-at SliceToVolume
+TEMBuild /srv/volumes/MyVolume -start-at Mosaic
 ```
 
 A step is named by:
@@ -108,7 +107,7 @@ Sections imported with `-NoCrush`, and volumes imported before quantizing, keep 
 `TEMBuild` skips them; build them with:
 
 ```bash
-TEMBuildLegacy /storage4/Volumes/MyVolume
+TEMBuildLegacy /srv/volumes/MyVolume
 ```
 
 A volume with both kinds needs both scripts. Never run both on a section that holds both filters (imported twice):
@@ -128,7 +127,7 @@ itself takes only the underscore spelling.
 An import with options:
 
 ```bash
-TEMImport /storage4/Volumes/MyVolume /storage4/Captures/MyVolume -NoCrush -CameraBpp 14 -Sections 1-10
+TEMImport /srv/volumes/MyVolume /srv/captures/MyVolume -NoCrush -CameraBpp 14 -Sections 1-10
 ```
 
 `TEMBuild-import` takes no import options (its extra arguments go to `TEMBuild`); run `TEMImport` first, then
@@ -167,11 +166,11 @@ section in channel `TEM`. Another microscope, camera or file format needs its ow
 a copy, never the scripts in the appliance: those come from the image and are replaced when it is updated.
 
 1. Copy the script and its helper file to a folder on the volume share. Each script reads
-   `_nornir_tem_common.sh` from its own folder (`TEMBuildQuantized.sh` line 48), so copy both:
+   `_nornir_tem_common.sh` from its own folder, so copy both:
 
    ```bash
-   mkdir -p /storage4/Scripts/MyScope
-   cp /root/scripts/TEMBuildLegacy /root/scripts/_nornir_tem_common.sh /storage4/Scripts/MyScope/
+   mkdir -p /srv/scripts/MyScope
+   cp /root/scripts/TEMBuildLegacy /root/scripts/_nornir_tem_common.sh /srv/scripts/MyScope/
    ```
 
    Copy the script that holds the stages: `TEMBuildQuantized` (quantized sections) or `TEMBuildLegacy` (`Raw8`), and
@@ -181,10 +180,10 @@ a copy, never the scripts in the appliance: those come from the image and are re
 
    | Setting | In the scripts | Change it when |
    |---|---|---|
-   | `-Channels TEM` | Build scripts: every stage. `TEMAlign.sh` 59-60. | Your import names another channel: DM4 imports into channel `SEM`, plain images into the channel in their file name ([Import from DM4, MRC or a plain image folder](import-from-dm4-mrc-or-a-plain-image-folder.md)). The later `TEMAlign` stages select `'(?!Registered)'` and need no change. |
+   | `-Channels TEM` | Build scripts: every stage. Also in `TEMAlign.sh`. | Your import names another channel: DM4 imports into channel `SEM`, plain images into the channel in their file name ([Import from DM4, MRC or a plain image folder](import-from-dm4-mrc-or-a-plain-image-folder.md)). The later `TEMAlign` stages select `'(?!Registered)'` and need no change. |
    | Filter names | `Quantized`; Legacy: `Raw8`, then `Leveled` | Your import writes another filter, e.g. `Raw16` from DM4: change `-InputFilter` and `-Filters`. |
    | Prune threshold | `400` quantized, `10.0` `Raw8` | Your tiles score on another scale: change `Prune -DefaultThreshold` ([Choose DefaultThreshold from the prune scores of quantized tiles](choose-defaultthreshold-from-the-prune-scores-of-crushed-tiles.md)). |
-   | Pixel size | `TEMAlign.sh` 47-48 | Some sections have the wrong pixel size: [Fix sections with the wrong pixel size](fix-sections-with-the-wrong-pixel-size.md). Set `NORNIR_PIXEL_SPACING_OVERRIDES`, or write `-PixelSpacingOverrides <file>` on the `AlignSections` line of your copy. This corrects only the registration; the volume's scale is the root section's recorded size, fixed at import. |
+   | Pixel size | `TEMAlign.sh` | Some sections have the wrong pixel size: [Fix sections with the wrong pixel size](fix-sections-with-the-wrong-pixel-size.md). Set `NORNIR_PIXEL_SPACING_OVERRIDES`, or write `-PixelSpacingOverrides <file>` on the `AlignSections` line of your copy. This corrects only the registration; the volume's scale is the root section's recorded size, fixed at import. |
 
    Import settings belong to the import, not the build: `-CrushK` and `-NoCrush` (`ImportIDoc`, `ImportMRC`), and
    `-CropTo` (`ImportMRC` only) go on the import command
@@ -196,7 +195,7 @@ a copy, never the scripts in the appliance: those come from the image and are re
    original:
 
    ```bash
-   bash /storage4/Scripts/MyScope/TEMBuildLegacy /storage4/Volumes/MyVolume
+   bash /srv/scripts/MyScope/TEMBuildLegacy /srv/volumes/MyVolume
    ```
 
 4. Check the first sections on the [build dashboard](watch-builds-on-the-dashboard.md) and in the {term}`mosaic report`

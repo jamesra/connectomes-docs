@@ -1,7 +1,7 @@
 ---
 page-kind: reference
 sources:
-  - "Viking:Servers/DataExport/Controllers/MorphologyController.cs (routes tlp/json, GET and POST, stick, GetGraphAsync include_children (true from 6b8a28d3), ApplyPublishedResidualFieldAsync, output file name)"
+  - "Viking:Servers/DataExport/Controllers/MorphologyController.cs (routes tlp/json, GET and POST, stick, GetGraphAsync include_children (true), ApplyPublishedResidualFieldAsync, output file name)"
   - "Viking:AnnotationVizLib/Graph/Morphology/MorphologyTLPView.cs (CreateTLPNode: every node property; NodeLayout, NodeSize, NodeVikingLocation; subgraph label)"
   - "Viking:AnnotationVizLib/Graph/Morphology/MorphologyJSONView.cs (StructureID, Nodes ID/Shape, Edges A/B, Children)"
   - "Viking:AnnotationVizLib/AttributeMapping/TLPAttributes.cs (DefaultForMorphologyAttribute)"
@@ -10,7 +10,7 @@ sources:
   - "Viking:AnnotationVizLibODataClient/ODataLocationExtensions.cs (Untraceable, Vericosity Cap tag names)"
   - "Viking:AnnotationVizLib/Graph/Morphology/MorphologyAlgorithms.cs (TranslateNodeAndAttachedSubgraphs)"
   - "Viking-Net4.8:Clients/WebAnnotationModel/Objects/LocationObj.cs (Viking writes the tag Varicosity Cap)"
-  - "RC1 Export:https://websvc.codepharm.net/RC1/Export/Morphology/tlp?ids=180 (2026-12-06: every property listed here; viewLayout equals OData VolumeX, VolumeY times 2.176 nm; JSON returns empty objects)"
+  - "RC1 Export:https://websvc.codepharm.net/RC1/Export/Morphology/tlp?ids=180 (2026-12-06: every property listed here; viewLayout equals OData VolumeX, VolumeY times 2.176 nm)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/Scale() (2.176 nm per pixel in X and Y, 70 nm per section)"
   - "tulip-python 6.1.0 on PyPI (tlp.loadGraph read the RC1 file, 2026-12-06)"
 ---
@@ -93,7 +93,7 @@ looked up in OData as `Locations(<node number>)`.
 
 ## JSON file
 
-On RC1 the JSON export returns one empty object per structure (`{"Morphology":[{}]}`); use TLP there. The layout,
+The layout,
 with an example, is in the export reference
 ([Morphology](viking/server/export/files.rst)):
 
@@ -178,14 +178,10 @@ far below the 2.176 nm pixel. Read the text yourself (first example) if you need
 3. To go from Viking to a node: in Viking, right double-click the annotation and choose
    **Copy Location ID: \<ID\>**, then search Tulip's `LocationID` column for that number.
 
-<!-- media wanted: Tulip screenshot of RC1 cell 180 (morph-180.tlp) in the 3D node-link view, with the LocationID
-column open, at 1280 px. -->
-
 ## Troubleshooting
 
 | What you see | Cause | What to do |
 |---|---|---|
-| `{"Morphology":[{}]}` | The JSON export on RC1 returns empty objects | Use `Morphology/tlp` |
 | No synapses or gap junctions in the file | The export on RC1 leaves child structures out | Get them from OData ([Query annotations with OData](../how-to/query-annotations-with-odata.md)) |
 | A web page titled "Instructions for file export" instead of a file | The report or format in the URL is misspelled | Use `Morphology/tlp` or `Morphology/json` ([Export annotations](../how-to/export-annotations.md)) |
 | `Type` values compare unequal to `"Cell"` | The name is padded with spaces | `.strip()` it |

@@ -65,7 +65,7 @@ Ask the database owner to create the annotation database. It is built from Vikin
 Operators do not run that script or its schema steps against production SQL Server; the database owner applies
 every schema change.
 
-For a throwaway copy on a dev box, use the `local-sql` profile instead
+For a throwaway copy on a test computer, use the `local-sql` profile instead
 ([SQL](../reference/viking/server/deployment/sql.rst)).
 
 ## 3. Add the IIS applications
@@ -74,19 +74,19 @@ On the IIS host, follow **Per volume** in [IIS legacy services](../reference/vik
 a folder and application pool for the volume, the connection strings, and the **Annotation**, **OData** and
 **Export** applications. Every volume shares one copy of the binaries, so nothing is built for a new volume.
 
-The Export application is created by the deploy script. Run it on the IIS host in an elevated PowerShell 7, in a
-Viking checkout on `dev`, dry run first:
+The Export application is created by the deploy script. Run it on the IIS host in an elevated PowerShell 7, from the
+Viking source folder, dry run first:
 
 % check: skip runs on the IIS host
 ```powershell
-.\deploy\Deploy-VikingIis.ps1 -Action Export -Volume <volume> -DeployRoot C:\Services -UrlBase https://websvc.<domain>/ -WhatIf
+.\deploy\Deploy-VikingIis.ps1 -Action Export -Volume <volume> -DeployRoot <services folder> -UrlBase https://websvc.<domain>/ -WhatIf
 ```
 
 Then the same line without `-WhatIf`. The script reads no run env file itself: `-DeployRoot`, `-UrlBase` and
 `-Volume` are needed unless the `viking-iis` run env (`VIKING_IIS_DEPLOY_ROOT`, `VIKING_IIS_URL_BASE` or
 `VIKING_HOSTNAME_WEBSVC`, `VIKING_IIS_VOLUMES`) is exported into the shell, as `stack.ps1` does. Without them it
 stops with `DeployRoot is not set. ...`, `UrlBase is not set. ...` or `No volumes. Pass -Volume RC1,RC2 or set
-VIKING_IIS_VOLUMES.` Give `-DeployRoot` as the local path `C:\Services`: it becomes the `DataExport.dll` path in the
+VIKING_IIS_VOLUMES.` Give `-DeployRoot` as a local path on that host: it becomes the `DataExport.dll` path in the
 volume's `web.config`. What the script does to each volume:
 [Deploy the IIS services and roll back](deploy-the-iis-services-and-roll-back.md), "What `-Action Export` deletes".
 
@@ -149,7 +149,7 @@ a member.
 
 | Message (Volume Catalog Sync or context page) | Cause | Fix |
 |---|---|---|
-| `Could not fetch VikingXML: ...` | Identity cannot reach the URL. A private address must be listed in `VikingXmlCatalog:AllowedInternalHosts` (run env key `VikingXmlCatalog__AllowedInternalHosts__0`). | Open the URL from the web host; fix the URL, the firewall, or the allowed hosts. |
+| `Could not fetch VikingXML: ...` | Identity cannot reach the URL. A private address must be on Identity's allowed list ([Identity](../reference/viking/server/deployment/identity.rst)). | Open the URL from the web host; fix the URL or the network access. |
 | `Could not parse VikingXML: ...` | The address answered with something other than XML (often an IIS 404 page). | Point the context at the `.VikingXML` file itself. |
 | `VolumeToEndpoint Endpoint '<text>' is not an absolute http or https URL.` | A relative or mistyped `Endpoint`. | Fix the attribute (step 1) and click **Re-read VikingXML** on the context page. |
 | The volume is listed under **Volumes without an annotation server** | No `VolumeToEndpoint`, so the volume is image-only. | Add the element (step 1) and click **Re-read VikingXML**; leave it for a volume that has no annotations. |

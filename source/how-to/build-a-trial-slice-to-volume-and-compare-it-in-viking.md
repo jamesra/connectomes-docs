@@ -116,10 +116,11 @@ Viking where the moves are largest.
 1. Serve the volume folder read-only (the container keeps running in the background):
 
    ```powershell
-   docker run --rm -d --name nornir-compare-web -p 8000:8000 -v "D:\Volumes\MyVolume:/data/volume:ro" -w /data/volume ghcr.io/jamesra/nornir:prod python3 -m http.server 8000
+   docker run --rm -d --name nornir-compare-web -p 127.0.0.1:8000:8000 -v "D:\Volumes\MyVolume:/data/volume:ro" -w /data/volume ghcr.io/jamesra/nornir:prod python3 -m http.server 8000
    ```
 
-   Use your volume's folder for `D:\Volumes\MyVolume`.
+   Use your volume's folder for `D:\Volumes\MyVolume`. The address answers only on this computer. To view from
+   another computer, run this step and Viking on that computer against a copy of the volume.
 
 2. Start Viking, click **Anonymous**, and on **Select Volume** type `http://localhost:8000/Compare.VikingXML` in
    **Volume URL:** under **Advanced: Enter Volume URL Manually**. On **Select Segmentation Service**, click **None**.

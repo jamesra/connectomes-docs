@@ -4,8 +4,7 @@ page-kind: reference
 
 # Quantized tiles
 
-Quantized tiles store each pixel as an 8-bit code plus per-section (and optionally per-level) parameters that map the code back to a measured value. Nornir writes them at import (ImportMRC, `-NoCrush` disables it) and in AssembleTiles and BuildTilePyramids; Viking reads them to show the volume. This page is the one reference for the model. Volume notes (for example RC1) link here and do not repeat it.
-
+Quantized tiles store each pixel as an 8-bit code plus per-section (and optionally per-level) parameters that map the code back to a measured value. Nornir writes them at import (ImportMRC, `-NoCrush` disables it) and in AssembleTiles and BuildTilePyramids; Viking reads them to show the volume. This page is the one reference for the model.
 ## The model
 - A tile pixel is a code in 0-255. The measured value is `value = code × step + offset`.
 - Encoding from a value: `code = clip(round((value − offset) / step), 0, 255)`.
@@ -47,8 +46,7 @@ Assemble and AssembleTiles apply the gain always and the shading only when `flag
 - CreateVikingXML writes the marker into the VikingXML (SliceToVolume.VikingXML for RC1 carries it once per Tileset and TilePyramid).
 
 ## Sections without quantization
-A section built before quantization has plain 8-bit pixel values: no `CrushStep`, `CrushOffset`, histogram, `CrushLevelRule` or chunk. Viking shows it as it is. A volume may hold both kinds of section. RC1 section 149 is one: its tile and XML files stay as they are, and any script that edits every Tileset XML skips it.
-
+A section built before quantization has plain 8-bit pixel values: no `CrushStep`, `CrushOffset`, histogram, `CrushLevelRule` or chunk. Viking shows it as it is. A volume may hold both kinds of section.
 ## Names
 - The filter is named `Quantized` (legacy sections keep `Raw8`).
 - Tile files follow the XML's `FilePrefix`, `FilePostfix` and `CoordFormat`. Sections built under the earlier filter name keep tiles named `Raw8_X###_Y###.png`; the XML prefix matches the files on disk.

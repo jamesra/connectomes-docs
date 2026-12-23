@@ -208,5 +208,5 @@ Excel: **Data > Get Data > From Other Sources > From OData Feed**, then paste an
 | Fewer rows than `@odata.count` | The reply is paged | Follow `@odata.nextLink` (the Python function above) |
 | `Label ne null` still returns cells with no class | Some unclassified cells have an empty label, or the text `NULL`, instead of none | Use `Label ne null and Label ne '' and Label ne 'NULL'` |
 | Type names end in many spaces | The database stores them as fixed-width text | Strip them |
-| `Structures/DistinctLabels()` returns `415` and `The request contains an entity body but no Content-Type header` | A server bug in that function | Use the `$apply=...groupby((Label),...)` query under Find cells above |
+| `Structures/DistinctLabels()` returns `415` and `The request contains an entity body but no Content-Type header` | That function can't be called this way | Use the `$apply=...groupby((Label),...)` query under Find cells above |
 | `Locations?$filter=contains(Tags,'Untraceable')` returns `500` with `Argument data type xml is invalid for argument 1 of like function` | Location tags are stored as XML, and the server cannot filter on them | Not supported. Fetch the locations of one structure and check `Tags` in your own code |

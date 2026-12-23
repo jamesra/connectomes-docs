@@ -131,9 +131,8 @@ that dropped tiles used less memory than a whole one.
 ## 3. Read the results
 
 Measured on a 32-core Docker Desktop VM, CPU image: the `Assemble` and `AssembleTiles` rows at 1, 4 and 32 workers
-for 8 sections on `prod-1.7.38`; the 2-section, encoder, `PYTHON_CPU_COUNT`, `AlignSections` and refine rows on
-`prod-1.7.37` (the rows measured on both agreed within 3% in memory). Each section had four 4080 x 4080 tiles (an
-8192 x 8192 pixel section, 16 x 16 Viking tiles at full resolution). Refine on a real full-size pair, on 1.7.38, is
+for 8 sections. Each section had four 4080 x 4080 tiles (an
+8192 x 8192 pixel section, 16 x 16 Viking tiles at full resolution). Refine on a real full-size pair is
 on [Measure refine memory on one full-size section pair](measure-refine-memory-on-one-full-size-section-pair.md).
 In these runs the `AssembleTiles` encoders were not capped by `MAX_PYTHON_THREADS` (32 unless a row sets
 `NORNIR_TILE_ENCODE_WORKERS`); with the cap, a build at 4 workers runs 4 encoders, as the encoder row does:
@@ -168,9 +167,9 @@ What the numbers say:
   tiles.
 - **On the CPU image, brute-force registration (`AlignSections`) stays near 155 MiB** at any setting: it registers
   one pair at a time at level 64.
-- **The encoder count hardly matters** (on 1.7.37: 5,319 MiB with 4 encoders against 5,111 MiB with 32).
+- **The encoder count hardly matters** (5,319 MiB with 4 encoders against 5,111 MiB with 32).
 - **More workers stop paying early.** `AssembleTiles` took 133 s with one worker, 66 s with four and 82 s with 32
-  (on 1.7.37: 156, 86 and 67 s; times on a shared machine vary).
+  (another run took 156, 86 and 67 s; times on a shared machine vary).
 
 ## 4. Work out the setting for your volumes
 
@@ -229,8 +228,6 @@ threads that ignore the variable (the table above); the peak from step 2 does.
 | What you see | Cause | Fix |
 |---|---|---|
 | `Assemble failed: <n> tile(s) could not be read or warped`, then `<tile path>: Unable to read tile <path>: [Errno 12] Cannot allocate memory` | The host or Docker's VM ran out of memory while reading the tile. Seen on Docker Desktop with the volume on a bind-mounted Windows folder. | Lower `MAX_PYTHON_THREADS`. On Docker Desktop, keep the volume in a Docker named volume or inside the WSL file system. Run the script again. |
-| The same lines with another reason, such as `image file is truncated`, `[Errno 13] Permission denied` or `[Errno 21] Is a directory` | Not memory: the tile file is damaged or unreadable, or a folder is in its place. | [Repair a missing or damaged pyramid tile](repair-a-missing-or-damaged-pyramid-tile.md). |
-| `Tile does not exist <path>` in a `TEMBuild` log, the file is there, and `[Errno 12] Cannot allocate memory` just above it; the run exited 0 (a volume built by Nornir 1.7.37 or earlier) | As above, but the tile was left out of the image. | As above, then rebuild the section's outputs made without the tile: [Read the errors file](read-the-errors-file-which-error-lines-are-expected.md). |
-| The build container restarts, or `dmesg` shows `Out of memory: Killed process` | The kernel killed a worker. | [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md); lower the worker count. |
+| The same lines with another reason, such as `image file is truncated`, `[Errno 13] Permission denied` or `[Errno 21] Is a directory` | Not memory: the tile file is damaged or unreadable, or a folder is in its place. | [Repair a missing or damaged pyramid tile](repair-a-missing-or-damaged-pyramid-tile.md). || The build container restarts, or `dmesg` shows `Out of memory: Killed process` | The kernel killed a worker. | [Find and read out-of-memory kills after an incident](find-and-read-out-of-memory-kills-after-an-incident.md); lower the worker count. |
 | `Bus error`, or `No space left on device` under `/dev/shm` | The container has too little shared memory for the pools. | Start it with `--shm-size` large enough (the appliance uses 64 GB). |
 | The measured peak is far lower than step 4 predicts | The log dropped tiles, or the stage skipped its work because the copy already had the outputs. | Check the log (step 2) and measure on a fresh copy. |

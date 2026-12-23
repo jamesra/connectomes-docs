@@ -1,7 +1,6 @@
 ---
 page-kind: how-to
 sources:
-  - "James Anderson, 2026-12-07 (annotation pages explain general concepts; a project's cells and types appear only as examples)"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (DrawSection: each visible camera tile is drawn through the section's mosaic transform; ColorizeTiles; ShowTileMesh draws each tile's mesh and file name at the finest level on screen)"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs (Section menu: Colorize Tiles, Show Tile Mesh, Section Specific Transforms, Channel)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (OnContinueLastTrace: Enter links to the location placed last, on any section)"
@@ -109,8 +108,6 @@ Tag the location you doubt **Questionable** (**Shift+Q**) and write a note
 The note says which sections have the seam and what you compared. Don't tag a link Questionable only because it jumps
 sideways on the seam section: that jump is the seam. If you can't pick up the process on any section past it, tag its
 last location **Untraceable** (**Shift+U**) instead ([Choose Off Edge or Untraceable](choose-off-edge-or-untraceable.md)).
-
-<!-- media wanted: one RC1 section with a visible tile seam crossing neurites: the plain view, the same view with Colorize Tiles, and the same place on the section above, side by side; an outline drawn across the seam following the membrane on each side. Find a seam from a Grid mosaic report or from the review site's image_overlap questions; crop out tile-name labels. -->
 
 ## Troubleshooting
 

@@ -22,7 +22,7 @@ where annotators traced it. Locks are described in [Lock and no-delete pipelines
 
 - **Work on a copy, never the volume Viking serves.** The source is emptied as it is adopted. Copy the old volume
   to a new folder and rename the copy so its name ends in `_Original` (e.g. `RC1_Original`). The pipeline refuses a
-  source still named `RC1` and any folder named `Rabbit`.
+  source still named `RC1`.
 - Let the copy finish. The pipeline compares the section folders with `num_sections` in `volume.vikingxml` and
   refuses an incomplete copy.
 - An empty destination folder on the same share (moves within one share are fast; across shares they copy).
@@ -44,8 +44,8 @@ What the source must hold:
 ## 1. Dry run
 
 ```bash
-SRC=/storage4/Volumes/RC1_Original
-DEST=/storage4/Volumes/RC1
+SRC=/mnt/volumes/RC1_Original
+DEST=/mnt/volumes/RC1
 nornir-build AdoptVikingVolume "$DEST" "$SRC" -Sections 1,2,47 -DryRun
 ```
 
@@ -115,7 +115,7 @@ volume.
 
 | Message | Cause | Fix |
 |---|---|---|
-| `Refusing to read or write the live Rabbit volume` | Source or destination is named `Rabbit`. | Never adopt the served volume; copy it first. |
+| `Refusing to read or write the live <name> volume` | Source or destination has the name of a served volume. | Never adopt the served volume; copy it first. |
 | `Source is still named RC1; rename the clone to RC1_Original first` | The copy kept the original name. | Rename the copy. |
 | `Destination and source are the same path` | Both arguments name one folder. | Give an empty destination folder. |
 | `Missing volume.vikingxml in <path>` | Not a Viking-layout volume, or the wrong folder. | Point at the folder that holds `volume.vikingxml`. |

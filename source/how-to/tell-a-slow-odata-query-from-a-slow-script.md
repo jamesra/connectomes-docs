@@ -8,8 +8,8 @@ sources:
   - "Viking:Servers/ConnectomeDataModel/Model/ConnectomeEntities.cs (ConfigureAsReadOnly: CommandTimeout 90 s)"
   - "Viking:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql (DBVersion 82: Query Store, 10-minute intervals)"
   - "curl 8.23.0 --write-out variables: time_namelookup, time_connect, time_appconnect, time_starttransfer, time_total, size_download, http_code"
-  - "RC1 OData from the dev box (on the university network), 2026-12-07: every timing in steps 2 to 4 (Scale(), Structures(180), Locations of cell 180 with and without $select, its $count, Structures(180) with $expand=Children, five Structures(<id>) against one ID in (...), and one page of Structures?$filter=TypeID eq 1 with its @odata.nextLink); the Python block in step 3 run twice; the troubleshooting rows for a space, double quotes and $select with $apply. About 25 small read-only requests in all."
-  - "Not run: the IIS log and Query Store steps (no session on the IIS host and no SQL login for this page)."
+  - "RC1 OData from a computer on the university network, 2026-12-07: every timing in steps 2 to 4 (Scale(), Structures(180), Locations of cell 180 with and without $select, its $count, Structures(180) with $expand=Children, five Structures(<id>) against one ID in (...), and one page of Structures?$filter=TypeID eq 1 with its @odata.nextLink); the Python block in step 3 run twice; the troubleshooting rows for a space, double quotes and $select with $apply. About 25 small read-only requests in all."
+  - "Not run: the IIS log and Query Store steps."
 ---
 
 (slow-odata-or-script)=
@@ -30,10 +30,9 @@ which program sent it, [Who calls a volume's OData](../reference/who-calls-a-vol
 [Correlate one slow export](correlate-one-slow-export-across-export-odata-and-the-database.md).
 
 ```{important}
-Steps 1 to 4 read the public RC1 OData and change nothing; send only a few small requests. Step 5 and the Query
-Store step need the IIS host's log and a Query Store read permission; they were **not** run for this page. The
-timings below were measured from the dev box on the university network on 2026-12-07; from elsewhere every request
-adds its network time.
+Steps 1 to 4 read the public RC1 OData and change nothing; send only a few small requests. Steps 5 and 6 need the
+IIS host's log and permission to read Query Store; they have **not** been run. The timings below were measured from
+a computer on the university network on 2026-12-07; from elsewhere every request adds its network time.
 ```
 
 (slow-odata-or-script-url)=

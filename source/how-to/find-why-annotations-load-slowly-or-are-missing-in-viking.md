@@ -55,7 +55,7 @@ every 15 seconds, so it may not repeat while the problem lasts.
 | `{reason}` | Cause | What to do |
 | --- | --- | --- |
 | `The server did not answer in time.` | The server or the network is slow, or the section has very many annotations in view. | Zoom in to a smaller area, wait, and step off the section and back. If it repeats, report it (step 6). |
-| `The annotation server could not be reached.` | No network path to the server: your network, a VPN the lab requires, or the server is down. | Check that other web sites load, and the volume's OData address (step 5). |
+| `The annotation server could not be reached.` | No network path to the server: your network, a VPN your volume needs, or the server is down. | Check that other web sites load, and the volume's OData address (step 5). |
 | `The server denied access: {detail}. Sign in again; if it still fails, ask for access to this volume.` | Your sign-in expired, or your account lacks access to this volume. | Restart Viking and sign in again. Still denied: ask for access, and quote the detail. |
 | `Server error: {detail}` or `HTTP 500 Internal Server Error.` (or another number) | The server failed while answering. Nothing on your computer causes this. | Report it with the whole line (step 6). |
 
@@ -102,7 +102,7 @@ For another volume, change `RC1`.
 
 1. Close Viking and open the volume again. Annotations are kept in memory only, so a restart asks the server for
    everything afresh.
-2. Still missing: report it in the lab's Slack, as [Connect to a volume](connect-to-a-volume.md) says under
+2. Still missing: tell your volume's administrator, as [Connect to a volume](connect-to-a-volume.md) says under
    "Reporting a problem". Add:
    - the status-bar line from step 3, copied as text;
    - a position where annotations are missing (**Ctrl+C** over the spot; [Share a location](share-a-location.md));

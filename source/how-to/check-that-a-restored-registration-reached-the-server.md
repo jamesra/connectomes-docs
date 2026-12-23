@@ -11,7 +11,7 @@ sources:
   - "Viking:Servers/GrpcSectionCorrectionService/CorrectionRebuildRunner.cs (the service reads the context's VikingXML endpoint and stores it as volume_url; output {Corrections:RootDirectory}/{database}/{StosGroup})"
   - "Viking:Servers/SectionCorrection/CorrectionManifestDto.cs and SectionFingerprint.cs (manifest.json field names)"
   - "Viking:Servers/GrpcSectionCorrectionService/Dockerfile (aspnet base image, no TZ: the container runs in UTC)"
-  - "RC1 VikingXML https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML and its group zips, read with the script below from James's workstation on 2026-12-06"
+  - "RC1 VikingXML https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML and its group zips, read with the script below from a workstation on 2026-12-06"
 ---
 
 # Check that a restored registration reached the server
@@ -50,10 +50,9 @@ That run sees that the files differ from the zip's members and writes the zip ag
 
 - The VikingXML address the annotators open, for example
   `https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML`.
-- Python 3 on the computer you check from. These checks ran from James's workstation over the public HTTPS
-  address, so they show what any computer outside the server's network is served.
-- Optional: read access to the backup folder you restored from, to compare every file. From a workstation that is
-  the share the build host writes to; you can also run the script on the build host, with the backup path there.
+- Python 3 on the computer you check from. Run over the public HTTPS
+  address, the script shows what any computer outside the server's network is served.
+- Optional: read access to the backup folder you restored from, to compare every file. You can also run the script on the build host, with the backup path there.
 
 ## 1. Read what the server serves
 
@@ -198,7 +197,7 @@ the time of the `.stos` file it used. These commands only read.
 1. Read the status and note the **Built (UTC)** time of the volume's group
    ([Operate the section-correction service](operate-the-section-correction-service.md), step 2). A Built time
    before the restore means the maps still describe the rebuilt registration.
-2. Copy the manifest to this computer. Replace `RC1` with the annotation database's name and {term}`SliceToVolume1` with
+2. Copy the group's `manifest.json` from the correction service's output folder to this computer. Replace `RC1` with the annotation database's name and {term}`SliceToVolume1` with
    the group:
 
    ```powershell

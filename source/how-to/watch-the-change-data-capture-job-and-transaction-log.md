@@ -12,9 +12,9 @@ A weekly read-only check, run by the database owner, that each volume's change-d
 transaction log is not growing without bound, and the captured history still fits on the disk.
 
 ```{important}
-Untested. No agent can reach the annotation SQL Server (a sign-in from the [dev box](../reference/host-layout.md#dev-box) was refused), so these
-queries were written from `CreateUpdateDatabase.sql` (Viking `dev`) and standard SQL Server views, not run on a live
-volume. Every query only reads. The database owner runs them; fixes that change the server are theirs too.
+Untested: these queries have not been run on a live volume. They were written from `CreateUpdateDatabase.sql`
+(Viking `dev`) and standard SQL Server views. Every query only reads. The database owner runs them, and also makes
+any fix that changes the server.
 ```
 
 Every edit an annotator makes is written to the volume's transaction log first. Change data capture (set up by

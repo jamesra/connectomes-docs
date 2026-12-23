@@ -47,7 +47,7 @@ flowchart TB
   the tiles cannot be moved this way.
 - **The annotations have not been moved already.** Moving them twice moves them twice. If a section's locations all
   changed at once after an earlier mosaic change, find out what that was before you start.
-- **VikingAU** (Viking's command-line tool), built from the Viking repository's `dev` branch (the Net4.8 VikingAU has
+- **VikingAU** (Viking's command-line tool), built from the Viking repository (the Net4.8 VikingAU has
   no remap commands):
   `dotnet build Clients/VikingAU -f net9.0 -c Release`.
 - **An account with Review rights** on the volume, and the volume's VikingXML URL. VikingAU talks only to a gRPC
@@ -112,7 +112,7 @@ Show the report to whoever approves the change. Go on only with their yes for th
 
 1. Back up the section's channel folder: its `VolumeData.xml`, the mosaics, and the `Leveled`, `Mask` and
    assembled images.
-2. Install with `install_rescue.py` from the Nornir repository (`.cursor/skills/rescue-damaged-section/scripts`).
+2. Install with the script `install_rescue.py` from the Nornir repository; run it from the folder that holds it.
    It replaces the `Translated` and `Grid` mosaics, fixes the checksums and locks both. Dry run first:
 
    ```bash

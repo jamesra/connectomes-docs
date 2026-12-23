@@ -61,7 +61,7 @@ The log lists both folders and imports the one with the higher letter. For a {te
 the new pixels through the tile gains and stores every tile again:
 
 ```text
-Stage: SerialEM to Mosaic /storage4/Captures/MyVolume/695B/1.idoc
+Stage: SerialEM to Mosaic /srv/captures/MyVolume/695B/1.idoc
 --- Tile gains changed (bf348750e4e7ccd1175748692be9d2f7 -> 81342a164e1896d1ec70aac838eaf38d): the section is crushed again
 Crushing section 695: sigma 74.9 counts, step 187, offset 0, 8-bit codes
 ```

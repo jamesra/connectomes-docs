@@ -5,7 +5,6 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/UpdateVolumePositionsForm.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/VolumePositionUpdateLauncher.cs
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/VolumePositionUpdateJob.cs (TryRepairLocationType, TrySetRepairedShape)"
-  - "James, review question q000959 (2026-12-06): analysts update volume positions from inside Viking"
 ---
 
 # Update volume positions

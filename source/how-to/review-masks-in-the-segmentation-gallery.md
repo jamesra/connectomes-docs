@@ -139,7 +139,7 @@ The converter turns every annotation of one structure (circles, polygons, curves
    rest. Press **R** to retrace a proposal that is nearly right.
 4. **Download approved** gives the approved outlines as a JSON-lines file.
 
-What it changes: nothing in the annotation database (there is no database writer yet). A retraced outline is stored on
+What it changes: nothing in the annotation database. A retraced outline is stored on
 the segmentation server as that location's manual trace, so Viking proposes your trace instead of the model's until the
 location is edited. The card's Viking link asks Viking to show the proposal when it opens.
 

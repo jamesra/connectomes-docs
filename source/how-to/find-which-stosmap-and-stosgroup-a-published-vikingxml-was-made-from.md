@@ -194,9 +194,8 @@ StosGroup SliceToVolumeLinear1: 344 pairs, pixel spacing 1
 | Two maps on one line (`'FinalStosMap' and 'PotentialRegistrationChain'`) | Both maps hold the same pairs, as on a volume with no damaged section registered with `-NumAdjacentSections 1`. Either writes the same file; {term}`TEMAlign` uses {term}`FinalStosMap`. |
 
 So RC1's `SliceToVolume.VikingXML` was written with `-StosMap SliceToVolume`; {term}`SliceToVolume1` was scaled from
-`SliceToVolume16`, which was composed from `GridM16` along the pairs of the StosMap named `StosMap`. RC1 has no
-`FinalStosMap`: its `SliceToVolume` step reads `StosMap`, a choice made for that volume when its mosaics were
-repaired, not a `TEMAlign` default. On a volume built with `TEMAlign` the walk reads
+`SliceToVolume16`, which was composed from `GridM16` along the pairs of the StosMap named `StosMap`. On a volume
+built with `TEMAlign` the walk reads
 `SliceToVolume1 <- SliceToVolume16 <- Grid16`, and the pairs used are `FinalStosMap`'s.
 
 The command that writes the same file again takes the groups in the order listed and the map recorded in the file,
@@ -208,7 +207,7 @@ nornir-build CreateVikingXML "$VOL" -OutputFile SliceToVolume -StosGroup SliceTo
 
 ## 3. Act on what you found
 
-RC1's `Grid32.VikingXML` on the same day:
+A file that no longer matches its volume, here a `Grid32.VikingXML`, prints:
 
 ```text
 https://storage2.connectomes.pitt.edu/RC1_Crush/Grid32.VikingXML
@@ -220,11 +219,8 @@ StosGroup Grid32: 340 pairs, pixel spacing 32
   Grid32 records no input group: it is where the walk ends
 ```
 
-That day, RC1's `Grid32.VikingXML` did not match the volume: it lacked five pairs the map `StosMap` holds, listed
-one the map no longer holds, and named `.stos` files the `Grid32` group no longer has (the published names end in
-`Raw8`, the group's in `Quantized`). RC1's `Grid32` is a legacy export from an earlier import; its current pair
-registrations are the masked `GridM16` group, and Viking places RC1's sections only through
-`SliceToVolume.VikingXML`, which matched.
+This file lacks five pairs the map `StosMap` holds, lists one the map no longer holds, and names `.stos` files the
+`Grid32` group no longer has (the published names end in `Raw8`, the group's in `Quantized`).
 
 | You see | It means | Do this |
 |---|---|---|

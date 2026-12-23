@@ -51,7 +51,7 @@ The group **Units created by volume registration** is in a **Software** section 
 1. The person registers at `https://<identity host>/manage/Account/Register` and confirms the emailed link; sign-in
    is refused until the email is confirmed. People
    invited by the Collaborator Volume Wizard register from their invite link instead; their email counts as
-   confirmed. The first account ever registered on a new installation becomes site administrator.
+   confirmed.
 2. Add them to the group for their lab or project: **Users & Access > Groups >** the group **> Edit**, tick them under
    **Members:**, and save. Create the group first if there is none (**Users & Access > Groups > Create New**).
 3. If the group already holds the grants they need, they are done. They check under **My Access** after signing in
@@ -102,4 +102,4 @@ place it is used: it gives no rights in any volume.
 | The volume is listed, but Viking shows no annotations or cannot save | Access without Read or Annotate on the annotation server. | Grant Read or Annotate under **Annotation server** on the annotated volume's **Permissions**. |
 | `This volume has no annotation database, so it has no annotations. Access is its only permission.` | The context is not linked to an annotation server (image-only, or its VikingXML has no `VolumeToEndpoint`). | [Add a volume to the services](add-a-volume-to-the-services.md), steps 1 and 4. |
 | `You cannot edit the permissions of this volume's annotation database.` | You administer the context's organization, but not the annotation server's. | Ask a site administrator or the server's owner. |
-| No confirmation email arrives | SMTP is not set in `Run/viking-identity/secrets/secrets.json` (`Email` section). | Set it ([Identity](../reference/viking/server/deployment/identity.rst)); meanwhile an administrator can edit the user and tick email confirmed. |
+| No confirmation email arrives | Identity's outgoing email (SMTP) is not set up. | Set it ([Identity](../reference/viking/server/deployment/identity.rst)); meanwhile an administrator can edit the user and tick email confirmed. |

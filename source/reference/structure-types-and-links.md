@@ -68,9 +68,7 @@ With the pen, scribbling back and forth between two structures proposes a struct
 ## Which types may link
 
 No rule on structure types is enforced on the volumes in use. Viking, the annotation server and the database accept
-a structure link between any two types; only the structural rules in [Refusals](#refusals) apply. The gRPC
-annotation server (in development; no released Viking uses it) does enforce the link rules below: it refuses a link
-whose pair of types has no rule, and saves nothing.
+a structure link between any two types; only the structural rules in [Refusals](#refusals) apply.
 
 Each volume's database can store link rules (table `PermittedStructureLink`: source type, target type, either
 direction). You see and edit them in the Structure Type Manager ({kbd}`F7`), tab **Link Rules**. On the volumes

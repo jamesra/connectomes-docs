@@ -56,13 +56,12 @@ section and adds up along a process.
 | The CSV script in [Export annotations](../how-to/export-annotations.md) | Registered (it reads OData) |
 | The SWC script in [Get a cell's skeleton](../how-to/get-a-cell-skeleton.md) | Corrected (`NEIGHBOR`, from the service) |
 | Network exports ({term}`TLP`, JSON, GraphML) | No positions to correct: cells and their connections only |
-| Morphology export (`/Export/Morphology/tlp` or `json`, a 3D skeleton) | Registered: the deployed export writes the stored positions even when a correction service is set up. **RC1: registered** (checked on cell 180, 2026-12-06). |
+| Morphology export (`/Export/Morphology/tlp` or `json`, a 3D skeleton) | Registered: the export writes the stored positions. **RC1: registered** (checked on cell 180, 2026-12-06). |
 | `CorrectStructures` with `CORRECTION_MODE_NEIGHBOR` (the default) | Corrected: the map, then a fit and repairs on leaf sections (below) |
 | `CorrectStructures` with `CORRECTION_MODE_NONE` | Registered, mapped by the correction service itself |
 | What you see in Viking | Viking shifts the picture by the map and leaves the annotations where they are stored; see [Section corrections for annotators](section-corrections-for-annotators.md) |
 
-`CorrectStructures` is a call to the section-correction service for programs (gRPC; the MATLAB toolbox SBFSEM-tools
-uses it). You send a set (volume and StosGroup), structure IDs, whether to include child structures, and the mode;
+`CorrectStructures` is a call to the section-correction service for programs. You send a set (volume and StosGroup), structure IDs, whether to include child structures, and the mode;
 you get one row per location with its ID, structure ID, section, corrected position and the offset from the
 registered position, all in volume nanometres. The calls, fields and error codes are in
 [AnnotateSectionCorrections](../reference/viking/server/developerdocs/grpc/annotate-section-corrections.rst). Ask the

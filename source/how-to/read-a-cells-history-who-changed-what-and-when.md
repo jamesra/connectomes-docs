@@ -13,7 +13,7 @@ sources:
   - Viking:Servers/AnnotationDatabase/dbo/Tables/LocationLink.sql (Username, Created; no LastModified)
   - Viking:Servers/AnnotationDatabase/dbo/Tables/StructureLink.sql (Username, Created, LastModified)
   - "connectomes-docs:source/how-to/recover-annotation-history-from-change-data-capture.md (full history, database owner only; linked)"
-  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180) Created, LastModified, Username; Structures(180)/Locations grouped by Username; 729 of 1518 locations with LastModified on or after 2026-11-17 under many last editors; LocationLinks with blank Username; 2026-12-07)"
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structures(180) Created, LastModified, Username; 729 of 1518 locations with LastModified on or after 2026-11-17 under many last editors; LocationLinks with blank Username; 2026-12-07)"
 ---
 
 # Read a cell's history: who changed what and when
@@ -58,8 +58,7 @@ So:
   the cell's record. Tagging or relabelling the cell changes the cell's record and makes you its last editor, even if
   you traced nothing.
 - **Deletes leave nothing to read here.** A deleted location or structure is gone from these records.
-- **Old records can have an empty `Username`**, or a computer's network address instead of a user name; early
-  records were saved that way.
+- **Old records can have an empty `Username`**; early records were saved that way.
 
 ## In Viking
 
@@ -82,9 +81,6 @@ These pages need no account and change nothing. Change `180` to your cell and `R
   [`Structures(180)?$select=ID,Label,Created,LastModified,Username`](https://websvc.codepharm.net/RC1/OData/Structures(180)?$select=ID,Label,Created,LastModified,Username)
 - **Its newest location changes.**
   [`Structures(180)/Locations?$select=ID,Z,Created,LastModified,Username&$orderby=LastModified desc&$top=20`](https://websvc.codepharm.net/RC1/OData/Structures(180)/Locations?$select=ID,Z,Created,LastModified,Username&$orderby=LastModified%20desc&$top=20)
-- **How many of its locations each user changed last.**
-  [`Structures(180)/Locations?$apply=groupby((Username),aggregate($count as N))`](https://websvc.codepharm.net/RC1/OData/Structures(180)/Locations?$apply=groupby((Username),aggregate($count%20as%20N)))
-
 ### A summary of one cell
 
 This script prints, for one cell: its record, the locations made per year (from `Created`, which no later edit
@@ -155,5 +151,5 @@ can read the database's change history, where it is switched on
 | Most of a cell's locations changed on one day, under many names | A volume position refresh after a registration change. | Not tracing. Look at changes before that day, or at the location links. |
 | You tagged a cell and now show as its **Last Editor** | Any save of the cell's record sets the last editor. | Nothing to fix; the locations keep their own last editors. |
 | A name in the lists ends in spaces, or two names differ only by spaces | User names are stored padded with spaces. | The script strips them; in a browser, ignore them. |
-| `Last Editor` is empty, or a network address | An early record, saved without a user name. | Use `Created` and the location links instead. |
+| `Last Editor` is empty | An early record, saved without a user name. | Use `Created` and the location links instead. |
 | The script stops with `KeyError: 'value'` | The OData service answered with an error (a wrong volume name or cell number). | Open the `odata` URL with `/Structures(<cell>)` in a browser and read the error. |

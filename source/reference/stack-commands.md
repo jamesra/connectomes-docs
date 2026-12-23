@@ -59,9 +59,6 @@ stacks of every loaded registry; the `ThisHost` column marks those in `NORNIR_DO
 | `viking-docs` | compose | web | Documentation site on the bare domain (nginx on 8450, passed through by `viking-proxy`) | Viking |
 | `viking-iis` | iis | iis | Legacy IIS sites behind `websvc.<domain>` | Viking |
 | `viking-segmentation` | compose | compute | SAM2 segmentation servers (GPU): the default model plus one per row of `Run/viking-segmentation/models.json` | {term}`Sam2Trainer` |
-| `nornir-dev` | script | dev box | Nornir programmer shell. [Start the Nornir programmer shell](../how-to/nornir-programmer-shell.md) | Nornir |
-| `nornir-cursor-worker` | script | dev box | Cursor self-hosted agent worker. [Run the Cursor worker](../how-to/run-the-cursor-worker.md) | Nornir |
-| `review-kit` | compose | dev box | Internal review service (LAN only) | agent-hub |
 
 Registries: connectomes-deploy `stacks.psd1`, plus those named by `STACK_EXTRA_REGISTRIES` in `host.env`. The
 default reads `<VIKING_REPO_ROOT_HOST>/deploy/stacks.psd1`, `<NORNIR_REPO_ROOT_HOST>/nornir-docker/dev-stacks.psd1`

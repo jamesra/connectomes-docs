@@ -36,12 +36,11 @@ A run that crashes logs its Python traceback (step 5). Still, save the terminal 
 it also holds the progress lines. In the {term}`build appliance` shell:
 
 ```bash
-TEMBuild /storage4/Volumes/MyVolume 2>&1 | tee /var/log/nornir/MyVolume-TEMBuild-$(date +%Y%m%d-%H%M%S).log
+TEMBuild /srv/volumes/MyVolume 2>&1 | tee /var/log/nornir/MyVolume-TEMBuild-$(date +%Y%m%d-%H%M%S).log
 ```
 
 `/var/log/nornir` is `Logs/nornir-build` under the {term}`layout root` of the {term}`compute host`, so the file
-outlives the container. (Developers who run Nornir in the [programmer shell](nornir-programmer-shell.md) write it
-under `/tmp/nornir-test-output` instead.)
+outlives the container.
 
 ## 2. Find the files
 

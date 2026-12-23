@@ -7,7 +7,7 @@ sources:
   - "nornir:nornir-buildmanager/scripts/TEMBuildQuantized.sh and TEMAlign.sh at release 1.7.35 (CreateVikingXML -OutputFile Mosaic, Grid32, SliceToVolume)"
   - "Viking-Net4.8:Clients/VolumeModel/Volume.cs (LoadHTTPAsync: the VikingXML at every open; QueueStosGroupAsync and FetchStosZip: each group zip at every open; UpdateCachedStosEntry from 24ed20409, 2026-12-06: a cached member is replaced when its bytes differ and stamped with the current time; before it, only by a newer one)"
   - "Viking-Net4.8:VikingChangelog.md (1.2.158: restored registrations reach every viewer; stos-derived caches rebuilt once)"
-  - "RC1 https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML and TEM/SliceToVolume1.zip, read 2026-12-06 (member times 8 hours behind the served Last-Modified when read in Pacific time)"
+  - "RC1 SliceToVolume.VikingXML and TEM/SliceToVolume1.zip, read 2026-12-06 (member times 8 hours behind the served Last-Modified when read in Pacific time)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at release 1.7.36 (umbrella b2575db, buildmanager 33c84a1): _require_stos_map_and_groups (f9b134b), WarnDroppedStosGroups (b302721), KeepExistingDefaultStosGroup warning (ccf86b0), _drop_missing_stos (7ed43b5), .VikingXML.tmp and os.replace (1d4e00a), _stos_group_zip_is_fresh names, sizes and CRC32 (6ecb35c, 29ec7fe), About.xml mismatch warning (a8be930), UpdateVolumePath About.xml path (1373514)"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.36, CreateVikingXML on a copy of the Nornir tutorial volume, 2026-12-07: unknown -StosMap and -StosGroup exit 1 with the messages quoted; leaving out SliceToVolumeLinear1 logged the dropped-group warning; a .stos replaced by other bytes one day older rewrote the zip; a missing .stos logged the error and its group was left out"
   - "image:ghcr.io/jamesra/nornir:prod-1.7.39, CreateVikingXML -StosGroup SliceToVolume1 on a copy of a small test volume, 2026-12-07: first run wrote the zip with mtime_ns= member comments; second run 'VikingXML zip up to date'; a .stos touched (same bytes) kept the zip and updated its recorded time; a .stos given other bytes and a 2020 time rewrote the zip"
@@ -122,7 +122,7 @@ Rewriting a zip of several hundred `.stos` files on every run would be slow, so 
 zip unless it sees a reason to write it again. Each member of the zip records the modified time of the `.stos` it was
 made from. The zip is kept only when it holds exactly the group's files, each the same size as the file on disk. For
 each file whose modified time is not the recorded one, in either direction, `CreateVikingXML` reads the file and
-compares its CRC32 checksum with the member's: any difference rewrites the zip. When all checksums match, the zip is
+compares its contents with the member's: any difference rewrites the zip. When all of them match, the zip is
 kept and only its recorded times are updated:
 
 | Since the zip was written | Zip rewritten? |
@@ -149,8 +149,7 @@ no file left is left out of the VikingXML altogether, and the dropped-group warn
 Viking downloads the VikingXML and every group zip each time it opens the volume. It replaces a cached `.stos`
 whenever the zip's copy has different contents, older or newer, and stamps the replaced file with the current time so
 that the transforms Viking derives from it are rebuilt too
-([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)). A Viking older than
-1.2.157, or a VikingAU built before 2026-12-06, replaces a cached `.stos` only with a newer one.
+([Viking's local files](../reference/vikings-local-files.md#the-cache-one-folder-per-volume)).
 
 ```{mermaid}
 flowchart TB
@@ -164,14 +163,13 @@ flowchart TB
 A registration that moves forward in time, the usual case (a re-run `TEMAlign`, a pair fixed in Pyre), passes both
 steps: annotators get it the next time they open the volume. A registration that moves back in time, a restore,
 passes the first step at the next `CreateVikingXML`. Once the zip holds the restored files, Viking loads them at the
-next open. A Viking older than 1.2.157 keeps its newer cached copies until the cache is cleared, and nothing reports
-it: cells only sit in a frame that the stored volume positions and the correction set do not match. The fixes:
+next open. The fixes:
 
 - **On the server:** restore the group zip together with its `.stos` files
   ([Back up and roll back a whole volume](../how-to/back-up-and-roll-back-a-volume.md)), or run the same
   `CreateVikingXML` again. Then check what the server serves:
   [Check that a restored registration reached the server](../how-to/check-that-a-restored-registration-reached-the-server.md).
-- **On each annotator's computer** whose Viking is older than 1.2.157 (**Help → Version Info**): clear the transform
+- **On an annotator's computer** that still shows the old registration: update Viking, or clear the transform
   cache:
   [Check that annotators' Viking caches match the server](../how-to/check-annotators-viking-caches-after-a-registration-change.md).
 

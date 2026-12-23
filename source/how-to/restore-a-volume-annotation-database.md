@@ -34,7 +34,7 @@ Nobody has run this procedure on a live volume yet. The queries were checked on 
 | **Reporter** (the annotator or lab lead who saw it) | Step 1: says what went wrong, where and when. Checks the result in Viking (step 8). |
 | **Operator** | Steps 2 and 8: stops edits, coordinates, opens the volume again, rebuilds the correction maps, tells annotators what was lost. |
 | **Database owner** (runs the SQL Server) | Steps 3 to 7: finds the moment, backs up, restores, swaps or copies back. Only this person changes the SQL Server. |
-| **James** | Step 6 only when needed: deploys missing `DBVersion` steps. Nobody else runs `CreateUpdateDatabase.sql` on a volume's database. |
+| **Schema maintainer** | Step 6 only when needed: deploys missing `DBVersion` steps. Nobody else runs `CreateUpdateDatabase.sql` on a volume's database. |
 
 ## 1. Report it
 
@@ -131,7 +131,7 @@ SELECT MAX(DBVersionID) FROM [<db>].dbo.DBVersion;
 SELECT MAX(DBVersionID) FROM [<db>_restore].dbo.DBVersion;
 ```
 
-If the copy is lower, a `DBVersion` step was deployed after the backup. Ask James to deploy the missing steps to the
+If the copy is lower, a `DBVersion` step was deployed after the backup. Ask the schema maintainer to deploy the missing steps to the
 copy before step 7; Viking and the services expect the live version.
 
 ## 7. Put it back
@@ -144,7 +144,7 @@ The operator and the reporter decide with the database owner, from step 3:
 - **Copy back only what was lost** when others did real work after the restore point. The database owner copies the
   lost rows from `<db>_restore` into the live database, keeping their numbers (`SET IDENTITY_INSERT`), in the order
   `Structure`, `Location`, `StructureLink`, `LocationLink`, and only rows whose numbers are not in the live database.
-  This is hand-written SQL with no tested script yet: try it on a second restored copy first, and have James look at
+  This is hand-written SQL with no tested script yet: try it on a second restored copy first, and have the schema maintainer look at
   it before running it on the live database.
 
 ## 8. Open the volume again

@@ -1,7 +1,6 @@
 ---
 page-kind: how-to
 sources:
-  - "James Anderson, 2026-12-07 (annotation pages explain general concepts; a project's cells and types appear only as examples)"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (OffEdge: the structure leaves the volume at this location)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/Location_ViewModelBase.cs (_AddTerminalOffEdgeMenus, ContextMenu_OnOffEdge: Off Edge on the right double-click menu, toggled, undone with Ctrl+Z)"
   - "Viking-Net4.8:Clients/WebAnnotationModel/Objects/LocationObj.cs (IsVerifiedTerminal: Terminal, OffEdge, Varicosity Cap or Untraceable, whatever the number of links)"

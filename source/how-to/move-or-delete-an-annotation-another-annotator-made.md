@@ -122,9 +122,7 @@ Deleting a structure's last location deletes the structure too; a structure that
 cell with synapses, for example) is kept, with its children and no locations. Viking runs the same check as in
 step 5 first: if you are not the structure's **Last Editor** and have no Review rights, it refuses with
 `This is the last location of {type} #{number}; deleting it would delete the structure. {type} #{number} was last edited by {user}. Deleting a structure that is not yours needs Review access to this volume; ask a reviewer of this volume to delete it.`
-Leave a note and ask instead (step 2). The annotation server
-checks only Annotate (write) rights on this delete, so another program can still do it: don't use
-it to get around step 5.
+Leave a note and ask instead (step 2), and don't delete the location another way to get around step 5.
 
 ## 5. Delete a whole structure
 

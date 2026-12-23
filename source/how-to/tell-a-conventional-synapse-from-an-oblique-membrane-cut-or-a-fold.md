@@ -5,7 +5,6 @@ sources:
   - "connectomes-docs:media/scripts/synapse_or_artifact_figures.py (the three strips: volume-oriented views fitted from OData circles, Viking's Auto contrast)"
   - "connectomes-docs:media/scripts/small_structure_figures.py (fit_section, render)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (S Conventional, B BC Conventional Synapse, U Annotate Unknown Structure, Shift+Q, Shift+U)"
-  - "RC1 fallback settings:http://rogue1.codepharm.net/RABBIT/WebAnnotationUserSettings.xml (S, B, U, Shift+Q and Shift+U as in the repository file; fetched 2026-12-06)"
   - "Viking-Net4.8:Clients/Viking/NGVV/Util/SectionStepper.cs (Plus and Minus skip section numbers the volume lacks)"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (no section 206; 2026-12-06)"
   - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (Structure 96012 Locations on 228-239; Structures 59789 and 59790 with Notes; circles near each view; 2026-12-06)"

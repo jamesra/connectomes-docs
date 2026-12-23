@@ -23,7 +23,8 @@ explains why a difference used to draw groups is not evidence that the groups ar
 on real data: one kind of evidence ({term}`stratification`) defines the groups, another (partners) tests them, on cells
 that took no part in defining them, and the stability of each cell's group is measured.
 
-You need Python 3.10 or later and an internet connection. No account and no Viking.
+You need Python 3.10 or later and an internet connection. No account and no Viking. You also
+need the address of the volume's section-correction service; ask the volume's administrator for it (step 1).
 
 ## Choose the cells
 

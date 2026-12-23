@@ -147,8 +147,3 @@ one from the SWC in your tool (for example navis or NEURON draw tubes of radius 
 | A short file for a synapse ID | The script writes any structure's skeleton; a synapse has a few line locations | Use the cell's ID (the synapse's `ParentID`) |
 | Part of the cell missing from the SWC | The cell is in several unlinked pieces | The header lists each piece with a location ID; open it in Viking and ask an annotator to link it |
 | NEURON shows a cell 1000 times too big | The file is in nm | Divide `x`, `y`, `z`, `R` by 1000 |
-
-## Replaces
-
-This replaces the Python 2 `CreateSWC.py` example of the `py-connectome-analysis` package, linked from the old Viking
-documentation page `export/odata.rst`.

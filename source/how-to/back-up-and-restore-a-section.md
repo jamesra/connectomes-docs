@@ -26,7 +26,7 @@ A copy of a few megabytes per section is enough.
 ## Before you start
 
 - A shell in the build appliance with the volume folder in `VOL`, as in [Build a volume](build-a-volume.md).
-- A backup folder **outside** the volume folder, on the same share, for example `/storage4/_nornir_backups`. A copy
+- A backup folder **outside** the volume folder, on the same share, for example `/mnt/volumes/<backup folder>`. A copy
   inside the volume folder is read as part of the volume
   ([Re-run a build after a change](re-run-a-build-after-a-change.md), "Do not delete derived data").
 - No pipeline running on the volume, during the backup and the restore.
@@ -43,7 +43,7 @@ those are the tiles, which a change does not touch. `cp -p` keeps the modificati
 ```bash
 N=0695
 SRC="$VOL/TEM/$N/TEM"
-B="/storage4/_nornir_backups/$(basename "$VOL")/$(date -u +%F)-section$N/TEM/$N/TEM"
+B="/mnt/volumes/<backup folder>/$(basename "$VOL")/$(date -u +%F)-section$N/TEM/$N/TEM"
 mkdir -p "$B"
 find "$SRC" -maxdepth 1 -type f -exec cp -p {} "$B/" \;
 for f in Quantized Raw8 Leveled Mask Blob; do

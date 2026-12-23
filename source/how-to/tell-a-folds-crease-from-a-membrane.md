@@ -2,7 +2,6 @@
 page-kind: how-to
 sources:
   - "viking-net48:Clients/Viking/NGVV/UI/Forms/GoToLocationForm.Designer.cs at 1a5191e21"
-  - "James Anderson, 2026-12-07 (annotation pages explain general concepts; a project's cells and types appear only as examples)"
   - "connectomes-docs:media/scripts/crease_or_membrane_figures.py (the figure: RC1 sections 253 and 254, views fitted from OData circles, Viking's Auto contrast)"
   - "connectomes-docs:media/scripts/damaged_section_figures.py (the fold on RC1 section 253: its centre and the thin crease beside it)"
   - "Viking-Net4.8:Clients/Viking/NGVV/Util/Util.cs (CoordinatesToCopyPaste: the Ctrl+C position text)"

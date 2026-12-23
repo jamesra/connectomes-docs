@@ -45,13 +45,13 @@ The part on the **Keep ID** side keeps the number; the other side becomes a new 
 
 | Part | After the split |
 | --- | --- |
-| The new structure | A copy of the cell's record: label, tags, notes, confidence, and even its `Created` and `LastModified` times. Status tags such as `Done` and `In Progress` are copied too, until the volume's database has DBVersion 107, which drops those two from the new part. No note records the split. |
+| The new structure | A copy of the cell's record: label, tags, notes, confidence, and even its `Created` and `LastModified` times. Status tags such as `Done` and `In Progress` are copied too on volumes whose database has not been updated; on updated volumes the new part does not get those two. No note records the split. |
 | Locations | Those beyond the cut move to the new number. **Last Editor** is unchanged; `LastModified` becomes the time of the split. |
 | The cut | The location link at the cut is deleted, so each part ends there with an unmarked end (an orange number). |
 | Child structures | Placed by distance, see below. Each keeps its own structure links. |
 | Structure links of the cell itself | Stay with the kept number. |
 
-How a split places each child structure today: Viking's database takes the child's average section (the mean of
+How a split places each child structure: Viking takes the child's average section (the mean of
 the sections its locations are on, rounded down to a whole section) and measures, on that one section only, the
 distance from the child to the nearest location of each part. The child goes to the nearer part. If neither part
 has a location on that section, the child stays with the kept number, however far away it is. So a synapse half

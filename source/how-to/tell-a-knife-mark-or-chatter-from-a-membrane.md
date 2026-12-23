@@ -2,7 +2,6 @@
 page-kind: how-to
 sources:
   - "viking-net48:Clients/Viking/NGVV/UI/Forms/GoToLocationForm.Designer.cs at 1a5191e21"
-  - "James Anderson, 2026-12-07 (annotation pages explain general concepts; a project's cells and types appear only as examples)"
   - "connectomes-docs:media/scripts/knife_mark_figures.py (the figure: RC1 sections 103 to 105 at volume X 96300 Y 52800, views fitted from OData circles, Viking's Auto contrast)"
   - "RC1 public tiles, read 2026-12-07 (whole-section overviews of sections 96 to 125 at downsample 64, mapped to volume space: straight pale marks on sections 103, 104, 107, 110 and 111; no chatter found)"
   - "Viking-Net4.8:Clients/Viking/NGVV/Util/Util.cs (CoordinatesToCopyPaste: the Ctrl+C position text)"

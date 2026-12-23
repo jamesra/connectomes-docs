@@ -13,7 +13,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationRpcErrors.cs (the model-mismatch sentence)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Segmentation/SegmentationDiag.cs (%TEMP%\\viking-seg-diag.log)"
   - "Viking-Net4.8:Clients/Viking.UI.WPF/Models/SegmentationServiceInfo.cs, Clients/Viking.UI.WPF/Controls/SegmentationServiceSelectionControl.xaml (the picker's Model column and tooltip). The same files on Viking dev at f193933af match."
-  - "Rehearsal 2026-12-07 on the dev box, throwaway only: two stand-in TLS gRPC servers answering GetServerStatus with a ModelInfo, run from the local viking-segmentation-server image without a GPU, behind an nginx:stable-alpine SNI proxy on a throwaway network, with a throwaway CA; the status command on this page run through the proxy and against localhost; a name with no map line. The result-store query run read-only against a store created by result_store.py inside the image. Containers and network removed afterwards; no live host touched."
+  - "Rehearsal 2026-12-07 on a workstation, throwaway only: two stand-in TLS gRPC servers answering GetServerStatus with a ModelInfo, run from the local viking-segmentation-server image without a GPU, behind an nginx:stable-alpine SNI proxy on a throwaway network, with a throwaway CA; the status command on this page run through the proxy and against localhost; a name with no map line. The result-store query run read-only against a store created by result_store.py inside the image. Containers and network removed afterwards; no live host touched."
 ---
 
 (check-which-model)=
@@ -29,7 +29,7 @@ silent weights swap shows up only as outlines of a different quality. When you c
 annotations, or chase a complaint that "the outlines got worse", first establish which model answered. How a request
 reaches a model: [Where a segmentation request goes](../explanation/where-a-segmentation-request-goes.md).
 
-Every command runs on the host that runs `viking-segmentation`; add `-Target compute` from the dev box. Commands are
+Every command runs on the host that runs `viking-segmentation`; add `-Target compute` when you run them from another computer. Commands are
 read-only.
 
 (which-model-identity)=

@@ -1,7 +1,6 @@
 ---
 page-kind: how-to
 sources:
-  - "James Anderson, 2026-12-07 (annotation pages explain general concepts; a project's cells and types appear only as examples)"
   - "nornir:.cursor/skills/rescue-damaged-section/SKILL.md (a torn-off piece is moved as one block of tiles; a tear with no shared tissue is placed by hand or from the adjacent sections; placement-only moves on the Translated layout)"
   - "Viking:.cursor/skills/mosaic-annotation-remap/SKILL.md (annotations follow their tiles; a repaired tear gives one shift cluster per piece; shapes over the overlap of two pieces are listed for the annotators)"
   - "Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs (Section menu: Colorize Tiles)"

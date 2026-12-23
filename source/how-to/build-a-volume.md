@@ -42,11 +42,11 @@ part of a script, legacy sections, import settings) are in [Run the TEM scripts]
 Set the two folders once in the shell; the commands below use them:
 
 ```bash
-CAPTURE=/storage4/Captures/MyVolume   # the SerialEM .idoc folder
-VOL=/storage4/Volumes/MyVolume        # the volume folder Nornir writes
+CAPTURE=/mnt/volumes/Captures/MyVolume   # the SerialEM .idoc folder
+VOL=/mnt/volumes/MyVolume                # the volume folder Nornir writes
 ```
 
-Both are paths inside the appliance: `/storage4` is a share mounted there
+Both are paths inside the appliance: `/mnt/volumes` stands for a share mounted there
 ([Run the build appliance](run-the-build-appliance.md), step 2); use your own mount, or a folder under
 `/projects/<topic>`.
 

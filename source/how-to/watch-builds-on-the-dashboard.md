@@ -74,11 +74,6 @@ the dashboard was down are not replayed.
 
 ## Less common
 
-- **Open it beyond loopback:** first set a token (`stack.ps1 secrets new nornir-dashboard`), then widen
-  `NORNIR_DASHBOARD_BIND_HOST`, and filter the port as in
-  [Ports and remote access](../reference/ports-and-remote-access.md). Clients send the token as
-  `Authorization: Bearer <token>`, an `X-Dashboard-Token` header, or `?token=`. The broker has no login: keep
-  `NORNIR_MQTT_BIND_HOST` on `127.0.0.1`.
 - **Retention, stale time, delete permission:** keys of `Run/nornir-dashboard/nornir-dashboard.run.env`
   ([Nornir configuration reference](https://nornir.github.io/deployment/configuration_reference.html)).
 - **On a dev box:** `stack.ps1 nornir-dashboard up` without `-Target`; the page is at `http://127.0.0.1/`.

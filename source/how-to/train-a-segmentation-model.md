@@ -62,7 +62,7 @@ where it is.
 ## 3. Start the trainer container
 
 ```powershell
-& D:\src\git\Sam2Trainer\docker\run-cursor-dev.ps1 -Modality TEM
+& <Sam2Trainer checkout>\docker\run-cursor-dev.ps1 -Modality TEM
 ```
 
 Use `-Modality SEM` for SEM data. The TEM and SEM trainers share ports, so only one runs at a time. Open a shell in the
@@ -89,7 +89,7 @@ sam2-em-train -refresh training.run_name=sam2_em_v7 data.root=/data-local/v4 dat
 ```
 
 - The trainer writes no log file of its own: the redirect makes `train.log` (on the host,
-  `D:\Docker\mounted-configs\sam2-trainer\<run>\train.log`; `-sem` for SEM). Started with `&`, the run outlives the
+  `<trainer outputs folder>\<run>\train.log`). Started with `&`, the run outlives the
   shell; from outside the container use `docker exec -d sam2-trainer-cursor-dev-1 bash -c '...'` as in
   [Resume a run](run-training-and-serving-on-one-gpu.md#resume-a-run).
 - It trains the volumes in `data.volumes` (RC1, RC2, RPC1 and RPC2). A volume folder not in that list is ignored; to
@@ -118,16 +118,15 @@ Score the best epoch and the model it should replace on the same split. An evalu
 training first.
 
 ```bash
-sam2-em-eval --goal --checkpoint /storage4/Sam2Trainer/runs/sam2_em_v7/best_model.pt --split /storage4/Sam2Trainer/runs/sam2_em_v7/split.json --out /outputs/goal_v7
-sam2-em-eval --goal --zero-shot --split /storage4/Sam2Trainer/runs/sam2_em_v7/split.json --out /outputs/goal_zero_shot
+sam2-em-eval --goal --checkpoint $SAM2_CHECKPOINT_ROOT/runs/sam2_em_v7/best_model.pt --split $SAM2_CHECKPOINT_ROOT/runs/sam2_em_v7/split.json --out /outputs/goal_v7
+sam2-em-eval --goal --zero-shot --split $SAM2_CHECKPOINT_ROOT/runs/sam2_em_v7/split.json --out /outputs/goal_zero_shot
 ```
 
-Read the `circle_annotator` family first: it is the family that selects checkpoints (Sam2Trainer
-`card_scores.py`). A better model has higher core recall and
+Read the `circle_annotator` family first: it is the family that selects checkpoints. A better model has higher core recall and
 share at target, and no higher merge rate, spill or fragmentation. Merges outweigh edge accuracy. The measures are
 defined in {ref}`what-accuracy-to-expect`.
 
-Record the result, with its date, in Sam2Trainer `docs/status.md`.
+Record the result, with its date.
 
 ## 7. Export it for the server
 
@@ -139,7 +138,7 @@ the server refuses to start with an encoding it does not implement.
 2. To export an epoch by hand, name the file for the model:
 
    ```bash
-   sam2-em-export-serve --checkpoint /storage4/Sam2Trainer/runs/sam2_em_v7/best_model.pt --out /path/to/v7.3.pt
+   sam2-em-export-serve --checkpoint $SAM2_CHECKPOINT_ROOT/runs/sam2_em_v7/best_model.pt --out /path/to/v7.3.pt
    ```
 
 3. Copy the `.pt` and its `.model.json` together.

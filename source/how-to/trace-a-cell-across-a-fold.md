@@ -1,7 +1,6 @@
 ---
 page-kind: how-to
 sources:
-  - "James Anderson, 2026-12-07 (annotation pages explain general concepts; a project's cells and types appear only as examples)"
   - "nornir:.cursor/skills/rescue-damaged-section/SKILL.md (folded sections; large dark folds; a constant-width fold can match a wrong tile pair)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (OnContinueLastTrace: Enter links to the location placed last, on any section; OnToggleLocationTag)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationLinkView.cs (IsValidLocationLinkTarget: a location link joins two sections of the same structure)"

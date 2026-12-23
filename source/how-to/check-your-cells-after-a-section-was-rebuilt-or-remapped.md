@@ -73,7 +73,7 @@ the wrong tissue.
    section below: its location sat on tissue the new mosaic dropped. Redraw it if the tissue is there now.
 
 To list every cell with a location on the section that changed since a time, run this read-only script against the
-volume's public {term}`OData` service. It needs no account and changes nothing.
+volume's {term}`OData` service. It changes nothing.
 
 1. Install the one package it needs:
 
@@ -95,18 +95,18 @@ volume's public {term}`OData` service. It needs no account and changes nothing.
    since = "2026-11-01T00:00:00Z"
 
    url = (f"{odata}/Locations?$filter=Z eq {section} and LastModified ge {since}"
-          "&$select=ID,LastModified,Username&$expand=Parent($select=ID,ParentID)")
+          "&$select=ID,LastModified&$expand=Parent($select=ID,ParentID)")
    rows = []
    while url:
        page = requests.get(url, timeout=300).json()
        rows += page["value"]
        url = page.get("@odata.nextLink")
 
-   # A move shows as many locations changed within minutes under one name
-   bursts = Counter((l["LastModified"][:13], l["Username"]) for l in rows)
+   # A move shows as many locations changed within minutes
+   bursts = Counter(l["LastModified"][:13] for l in rows)
    print(f"section {section}: {len(rows)} locations changed since {since}")
-   for (hour, who), n in sorted(bursts.items()):
-       print(f"  {hour}:00 UTC  {n:>6}  {who}")
+   for hour, n in sorted(bursts.items()):
+       print(f"  {hour}:00 UTC  {n:>6}")
 
    # A synapse or other child structure counts toward the cell it belongs to
    cells = {}

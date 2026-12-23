@@ -116,8 +116,8 @@ The [export portal](https://websvc.codepharm.net/Export/) builds Network, Morpho
 IDs or labels. In the URLs, separate several IDs with semicolons (`ids=180;476`) and quote the URL in a shell. `hops`
 adds cells up to that many links away; the file grows fast (RC1 cell 180: about 0.2 MB at one hop).
 
-Do not request `Motif` exports or exports without `ids` on RC1: they cover the whole volume, run for many minutes, and
-other export requests to the volume can stop answering while they run.
+Do not request `Motif` exports or exports without `ids` on RC1: they cover the whole volume and run for many
+minutes. Give `ids` in every export.
 
 In Viking, **Export > Motifs > To Tulip Format** saves the motif file. It runs the whole-volume Motif export, so the warning above applies.
 
@@ -134,19 +134,18 @@ In GraphML the node IDs are 0, 1, 2, ...; the structure ID is the last line of e
   and `TotalTargetArea` those on the `TargetStructureID` cell, also for a non-directional edge (gap junction, adherens)
   whose links were drawn both ways. The edge's linked structures still list each link as it was drawn, so sum their
   children by parent cell to reproduce the totals.
-- **Volume:** on databases that have not run DBVersion 105, `Volume` is too small by one factor of the xy scale
-  (2.176 on RC1) and is not in nm³. See
-  [Structure sizes in Annotation records](../reference/annotation-records.md#structure-cache). After
-  DBVersion 105 it is in nm³ and the note goes away.
+- **Volume:** on some volumes, `Volume` is too small by one factor of the xy scale
+  (2.176 on RC1) and is not in nm³. Check the unit before you use it
+  ([Structure sizes in Annotation records](../reference/annotation-records.md#structure-cache)).
 
 ## Troubleshooting
 
 | What you see | Cause | Fix |
 |---|---|---|
 | An export URL returns HTTP 404 with a web page titled "Instructions for file export" | The report or format in the path is misspelled, for example `Network/csv` or `motifs/tlp` | Use `Network`, `Morphology` or `Motif` and one of `tlp`, `json`, `dot`, `gml`. Only the `/Export/` root answers 200 with the page |
-| Every `/RC1/Export/...` request times out with no reply, while `/RC1/OData/` still answers | A whole-volume export (for example `Motif/dot`) is running and holds the volume's export service | Use the OData path (the Python script) meanwhile; try the export again later |
-| `{"Morphology":[{}]}` | The volume's Export application is out of date | Use `Morphology/tlp`, and ask the operator to deploy Export |
-| Edge areas `0.0`, `MinZ`/`MaxZ` `±1.7976931348623157E+308`, or no `Area` on nodes | The volume's Export application is out of date: placeholders, not data | Take areas and section ranges from `StructureSpatialCaches`, as the script does, and ask the operator to deploy Export |
+| An export request times out, while `/RC1/OData/` still answers | The export service is busy | Use the OData path (the Python script) meanwhile; try the export again later |
+| `{"Morphology":[{}]}` | The volume's export service does not provide Morphology JSON | Use `Morphology/tlp`, and tell the volume's administrator |
+| Edge areas `0.0`, `MinZ`/`MaxZ` `±1.7976931348623157E+308`, or no `Area` on nodes | Placeholders, not data | Take areas and section ranges from `StructureSpatialCaches`, as the script does, and tell the volume's administrator |
 | An ID list exports the whole volume | The IDs were a range (`1-10`) or labels; the service reads numeric IDs only, and no IDs means everything | List numeric IDs, or use the export portal |
 | `400 Bad Request - Invalid URL` or `404` on a long `$filter` | IIS limits a URL path segment to 260 characters and a query string to about 2048 | Send IDs in chunks of about 100, as the script does |
 | Only 2048 rows from `Structures` or `StructureSpatialCaches` | The service pages results | Follow `@odata.nextLink` until it is absent (`get_all` in the script) |

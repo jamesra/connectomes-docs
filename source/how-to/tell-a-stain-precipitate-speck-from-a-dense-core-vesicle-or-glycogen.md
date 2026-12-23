@@ -1,7 +1,6 @@
 ---
 page-kind: how-to
 sources:
-  - "James Anderson, 2026-12-07 (annotation pages explain general concepts; a project's cells and types appear only as examples)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (Ctrl+D Dense Core Vesicle, TypeID 264; Shift+Q Toggle Questionable Tag, a location tag)"
   - "Viking-Net4.8:Clients/Viking/NGVV/Util/SectionStepper.cs (Plus and Minus step to the next section the volume has)"
   - "connectomes-docs:source/how-to/judge-a-small-structure-zoom-contrast-and-adjacent-sections.md, tell-a-dense-core-vesicle-or-multivesicular-body-from-a-vesicle-cluster-at-a-release-site.md, tell-glial-from-neuronal-profiles-by-their-contents.md, recognise-damaged-and-missing-sections-while-tracing.md, mark-organelles-and-markers.md, use-unknown-structure-the-questionable-tag-or-a-note.md (linked, not repeated)"

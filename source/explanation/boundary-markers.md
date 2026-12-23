@@ -1,7 +1,6 @@
 ---
 page-kind: explanation
 sources:
-  - "James Anderson, review answer 2026-12-07 (boundary markers define layer transitions; the points are triangulated into a 3D mesh and depth comes from the distance between the two meshes; a special kind of annotation, for now known only by its StructureTypeID)"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/StructureType.sql (no column marks a type as a boundary marker)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (Ctrl+I Annotate IPL-INL Boundary, TypeID 224, Circle; Ctrl+Shift+I Annotate IPL-GCL Boundary, TypeID 235, Circle)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/PlaceStructureCommand.cs (a type without a parent type is saved at once)"
@@ -52,8 +51,7 @@ many markers are circles of one structure.
 The annotation database has no field that says "this type is a boundary marker". For now, analyses know the boundary
 types by their {term}`structure type` IDs, which each volume sets in its own type list. A script written for one
 volume names that volume's IDs; check the type list before you run it on another volume
-([Annotation conventions](annotation-conventions.md#structure-types-belong-to-the-volume)). Marking the kind in the
-database's structure type table is planned.
+([Annotation conventions](annotation-conventions.md#structure-types-belong-to-the-volume)).
 
 ## Example: RC1's IPL borders
 
@@ -85,12 +83,5 @@ it is not a boundary marker in the sense of this page.
 - [Measure a cell's stratification profile](../how-to/measure-a-cells-stratification-profile.md): a cell's depth
   profile, and how much of it lies far from any marker.
 - [Hide and show structure types](../how-to/hide-and-show-structure-types.md): when the markers don't show.
-
-## How the image was made
-
-[`media/scripts/membrane_pits_and_ipl_borders_figures.py`](https://github.com/jamesra/connectomes-docs/blob/main/media/scripts/membrane_pits_and_ipl_borders_figures.py)
-draws each whole section from RC1's public tiles in the registered volume's orientation, with Viking's **Auto**
-contrast, and draws every marker of that section from its volume position. One map is fitted for the whole section,
-so the picture may sit a few pixels off the rings.
 
 Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

@@ -5,7 +5,7 @@ sources:
   - "Viking-Net4.8 d5129f8b1 and Viking dev c6c55d255 (1.2.157: UserSettingsUri returns the fallback, an unreadable download is traced)"
   - Viking-Net4.8:Clients/Viking/NGVV/UI/State.cs (VolumeCachePath)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (hotkey lookup in Global.UserSettings, first match in file order; OverlayKeyTable claims F6, F7 and Ctrl+Z before it)
-  - "http://rogue1.codepharm.net/RABBIT/WebAnnotationUserSettings.xml (RC1's fallback file, fetched 2026-12-06, Last-Modified 2026-09-24)"
+  - "RC1's fallback UserSettings file, fetched 2026-12-06 (Last-Modified 2026-09-24)"
   - "Viking-Net4.8 f7807d5d7 (1.2.157): Clients/Viking/WebAnnotation/Extensions.cs (TryGetLocationType), Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (HotkeyPlaceableTypes, Shortcut warning, SetValueToUsername)"
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml
   - Viking-Net4.8:Clients/Viking/WebAnnotation/WebAnnotationUserSettings.xsd
@@ -52,7 +52,7 @@ The {term}`VikingXML` `Volume` element may hold one element:
   volume opens with images but no annotations.
 - Without the element, Viking logs
   `The Volume element has no <DefaultWebAnnotationUserSettings>; using the default user settings.` and uses a
-  fixed fallback, `http://rogue1.codepharm.net/RABBIT/WebAnnotationUserSettings.xml` (`UserSettingsUri`).
+  fallback address built into the client (`UserSettingsUri`).
   On 2026-12-06 RC1's `SliceToVolume.VikingXML` had no such element, and the fallback file differed from the
   repository copy, so the shortcuts page and RC1 clients disagree ({ref}`RC1's keys <rc1-keys>`).
 - `CreateVikingXML` does not write the element: keep it in the volume's `About.xml` ([How About.xml works](how-about-xml-works.md)).
@@ -132,9 +132,6 @@ the file binds the same key. Without a working key, add a structure tag in the p
 | Toggle `Study Specific Marker` tag | **Shift+M**: never fires (toggles `mNTA`, listed first) | **Ctrl+Shift+M** |
 | Multivesicular body (225), **V** | Starts a line | Starts a circle |
 | Cilium (183), **I** | Starts a line | Starts a circle |
-
-<!-- RC1 fallback-file differences: remove this section and the "(on RC1: ...)" notes on the how-to pages
-     (grep "rc1-keys") once the fallback and repository files are unified (Dispatcher #192). -->
 
 ## Jotunn on `dev`
 

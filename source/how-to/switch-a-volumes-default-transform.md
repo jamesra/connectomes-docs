@@ -19,7 +19,7 @@ sources:
   - "Viking:Scripts/Deploy-ExportApplication.ps1 (keeps the previous Corrections section on a redeploy and warns when there is none, from 5d493dad)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py (CreateVikingXML writes StosGroups in -StosGroup order; KeepExistingDefaultStosGroup: keeps a hand-added DefaultStosGroup, 9ea9384, and lists it first, 160ff83; both in release 1.7.35)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (CreateVikingXML -StosGroup SliceToVolume1 -StosGroup SliceToVolumeLinear1)"
-  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume, 2026-12-06: TEMAlign's CreateVikingXML command kept a hand-added DefaultStosGroup and listed that group first"
+  - "image:nornir:prod-1.7.35 (sha256:d1072b325358), a copy of the Nornir tutorial volume, 2026-12-06: TEMAlign's CreateVikingXML command kept a hand-added DefaultStosGroup and listed that group first"
   - "RC1 VikingXML:https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML (two StosGroups of 344 .stos each, no DefaultStosGroup; 2026-12-06)"
 ---
 
@@ -36,8 +36,8 @@ sections come out wrong. Which program reads which transform:
 [Which transform each consumer uses](../reference/which-transform-each-consumer-uses.md). Why you might switch:
 [SliceToVolume1 and SliceToVolumeLinear1](../explanation/slicetovolume1-and-slicetovolumelinear1.md).
 
-Steps marked **(changes servers; untested)** follow the code (Viking `dev`, Viking-Net4.8, Nornir `dev`) but have
-not been run end to end as written here.
+Steps marked **(changes servers; untested)** are written from the code (Viking `dev`, Viking-Net4.8, Nornir `dev`).
+They have not been run from start to finish as written here.
 
 ## Before you start
 
@@ -73,9 +73,8 @@ set for. It does not choose Viking's transform.
 2. Open each context (**Annotated Volumes >** the context). Its details show **Registration**:
    - a group name: the service builds that group's set;
    - `VikingXML default`: the field is empty. The service then uses its `Rebuild__StosGroups` setting, and if that is
-     empty too, the volume's default as the service's own build of Viking reads it. The running service (1.8.0) was
-     built before Viking `dev` honoured `DefaultStosGroup`, so it takes whichever group's first `.stos` loads first,
-     almost always the first listed. Pin it (step 4).
+     empty too, the volume's default. Service version 1.8.0 ignores `DefaultStosGroup` here: it takes whichever
+     group's first `.stos` loads first, almost always the first group listed. So set the name yourself (step 4).
    - `None`: no slice-to-slice warp; one set named `None`. Leave such a context alone unless its images are meant to be
      registered.
 

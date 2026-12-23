@@ -50,8 +50,8 @@ made from a real tile, with the section's own camera noise added):
 | Tissue, the eight tiles of sections 695 and 696 | 612 to 648 |
 
 At the default cutoff of 400 the half-tissue tile was dropped with the blank ones: the mosaic lost the tissue in its
-left half. Where no neighbouring tile covers that tissue, the section has a hole there. On seven sections of RC3, the
-build script's notes give blank, resin and fold tiles 130 to 510 and full tissue at least 686; 400 keeps the
+left half. Where no neighbouring tile covers that tissue, the section has a hole there. On seven sections of RC3,
+blank, resin and fold tiles scored 130 to 510 and full tissue at least 686; 400 keeps the
 low-contrast tissue of one section whose median tile scored 579, at the cost of keeping some fold tiles.
 
 ## Before you start

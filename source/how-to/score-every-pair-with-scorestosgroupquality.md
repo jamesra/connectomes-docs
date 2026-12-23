@@ -113,8 +113,7 @@ One entry per `.stos`, keyed by its path relative to the group folder:
 A `refine` field (`pass`, `lock_frac`, `median_lock_zncc`) appears only when the refine wrote diagnostic files for
 that pair. They are read from `<group>/refine_diagnostics/<pair>/refine_passNN_diagnostics.npz`, the pair's own
 folder; a refine writes them only when run with `NORNIR_REFINE_PASS_DIAGNOSTICS=1` (or plots on), which `TEMAlign`
-does not set. In a `stos_quality.json` scored by Nornir 1.7.34 or earlier a pair's `refine` fields may be another
-pair's: ignore them.
+does not set.
 
 ## Score again after a change
 

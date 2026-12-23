@@ -22,16 +22,16 @@ turned out worse, after the stored volume positions had already been refreshed t
 Annotations are stored in {term}`mosaic space`, so neither the rebuild nor the rollback moves them on their tissue.
 What has to follow the registration back is everything derived through it: the stored volume positions that OData,
 exports and analysis scripts read, the {term}`correction set`, and every local copy of the `.stos` files. Restoring
-the files alone is not enough for a Viking older than 1.2.157 or a VikingAU built before 2026-12-06: they keep a
-cached transform as long as it is **not older** than the file on the server, and the restored files are older.
-Step 3 clears those caches.
+the files is not enough for a Viking older than 1.2.157 or a VikingAU built before 2026-12-06. These keep their
+saved copy of a transform unless the server's file is newer, and the restored files are older.
+Step 3 clears those saved copies.
 
 This is the reverse of [Rebuild SliceToVolume1 on an annotated volume](rebuild-slicetovolume1-on-an-annotated-volume.md)
 and needs the registration backup taken in its step 1.
 
 ```{warning}
-Steps 3 and 4 change caches on servers and write to the annotation database. They follow the code but were not run
-while this page was written.
+Steps 3 and 4 change caches on servers and write to the annotation database. They are written from the code and have
+not been run.
 ```
 
 ## 1. Before you start
@@ -95,7 +95,7 @@ The positions were refreshed to the rebuilt frame, so refresh them back, for all
 - In Viking: [Update volume positions](update-volume-positions.md), with **Sections** blank, or
 - Headless: [Refresh volume positions headless with VikingAU](refresh-volume-positions-headless-with-vikingau.md),
   without `-s`. For a WCF volume such as RC1 that needs a current `Net4.8` VikingAU
-  (not tested yet). An exit code of 2 means some updates failed: read the log.
+  (this has not been tested). An exit code of 2 means some updates failed: read the log.
 
 Do it on a computer whose cache step 3 cleared. A refresh from a stale cache writes the rebuilt frame again, and
 the check below shows it.

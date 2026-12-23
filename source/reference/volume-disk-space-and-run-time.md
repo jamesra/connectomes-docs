@@ -1,10 +1,10 @@
 ---
 page-kind: reference
 sources:
-  - "Tutorial build D:/Docker/Data/connectomes-docs/nornir-tutorial-1732 (TEMBuild + TEMAlign, nornir:prod, 2 sections x 4 tiles of 4080x4080 16-bit; du and StageTimings.json, 2026-12-06)"
-  - "Test build D:/nornir-test-output/TestIDocBuild (older Raw8/Leveled path, 7 sections x 4 tiles; du and StageTimings.json, 2026-06-21)"
+  - "Tutorial build nornir-tutorial-1732 (TEMBuild + TEMAlign, nornir:prod, 2 sections x 4 tiles of 4080x4080 16-bit; du and StageTimings.json, 2026-12-06)"
+  - "Test build TestIDocBuild (older Raw8/Leveled path, 7 sections x 4 tiles; du and StageTimings.json, 2026-06-21)"
   - "RC2 volume folder: StageTimings.json (413 runs, 2026-07-24 to 2026-11-21) and Stage.mosaic tile counts of 1303 sections; measured 2026-12-06"
-  - "RC2-mirror volume folder: StageTimings.json (AssembleTiles of 6 sections, 2026-11-21 to 2026-12-05); du of section 700 (813 tiles), Raw8 and Leveled pyramids, 2026-12-06"
+  - "Copy of the RC2 volume: StageTimings.json (AssembleTiles of 6 sections, 2026-11-21 to 2026-12-05); du of section 700 (813 tiles), Raw8 and Leveled pyramids, 2026-12-06"
   - "RC1 volume folder: Stage.mosaic tile counts of 341 sections (2026-12-06)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/pipelinemanager.py (_WriteStageTimings; unreadable log kept, 95e3e1b)"
   - "nornir:nornir-buildmanager/nornir_buildmanager/build.py (Timing.txt)"
@@ -59,7 +59,7 @@ four 4080 x 4080 tiles, today's `TEMBuild`), per tile:
   pixel values is in [Build a volume](../how-to/build-a-volume.md), step 1.
 
 **Older layout.** Volumes built before the noise-step import (RC1, RC2) keep 8-bit `Raw8` and contrast-stretched
-`Leveled` tile pyramids. RC2 section 700 (813 tiles, on the RC2 mirror): `Raw8/TilePyramid` 9.2 MB per tile and `Leveled/TilePyramid`
+`Leveled` tile pyramids. RC2 section 700 (813 tiles): `Raw8/TilePyramid` 9.2 MB per tile and `Leveled/TilePyramid`
 15.2 MB per tile, before its Viking tiles. A build that also exports full-resolution assembled images adds about one
 tile's worth per tile for each export (11.3 MB per tile in Nornir's test build).
 
@@ -81,7 +81,7 @@ costs, so read these as an upper bound per tile for import and mosaic, not as a 
 
 ### RC2, per tile, pair and section
 
-RC2 was built on the lab's build host with the volume on the NAS. First full runs:
+RC2 was built with the volume on network storage. First full runs:
 
 | Stage | Unit | Measured |
 |---|---|---|

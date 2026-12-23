@@ -40,7 +40,7 @@ segmentation service only supplies proposed outlines; it changes nothing you hav
 4. Click **Login**. To browse without an account, click **Anonymous** instead; you can view volumes that allow
    anonymous access but cannot annotate.
 
-You need an account to annotate. Ask in the lab's Slack for one, or for a password reset.
+You need an account to annotate. Ask the volume's owner for one, or for a password reset.
 
 ## Open a volume from the list
 
@@ -113,15 +113,15 @@ page you are on, and a dialog box.
 
 | Message | Cause | What to do |
 |---|---|---|
-| `Error: The identity server ({host}) did not respond in time. Check your network and VPN connection, then try again.` or `Error: Could not connect to the identity server ({host}) ({reason}). Check your network and VPN connection, then try again.` (on the login page) | The message names the server that failed: the Identity server (the login server) or, as `the volume host ({host})`, the server that holds the volume. "Did not respond in time" means it really timed out; "Could not connect" gives the reason Windows reported (refused, name not found). | Check that other web sites load and that your VPN is connected (refresh it if the lab requires one). If they do, the named server is down: report it (below), with the host name from the message. |
-| `Login failed: Incorrect username or password, or the account may be locked or disabled.` | Wrong username or password, or the account is not active. | Retype the password (check Caps Lock). Still failing: ask in the lab's Slack for a reset. |
+| `Error: The identity server ({host}) did not respond in time. Check your network and VPN connection, then try again.` or `Error: Could not connect to the identity server ({host}) ({reason}). Check your network and VPN connection, then try again.` (on the login page) | The message names the server that failed: the Identity server (the login server) or, as `the volume host ({host})`, the server that holds the volume. "Did not respond in time" means it really timed out; "Could not connect" gives the reason Windows reported (refused, name not found). | Check that other web sites load and that your VPN is connected (refresh it if your volume needs one). If they do, the named server is down: report it (below), with the host name from the message. |
+| `Login failed: Incorrect username or password, or the account may be locked or disabled.` | Wrong username or password, or the account is not active. | Retype the password (check Caps Lock). Still failing: ask the volume's owner for a reset. |
 | `Invalid Identity Server URL` | The **Identity Server URL** box is empty or not a full address. | Restore the address the lab gave you, including `https://`. |
 | `Cannot load volumes from server. Use manual entry or recent volumes.`, `Volume list unavailable. Please use manual entry or recent volumes.` or `No volumes available from server. Use manual entry or recent volumes.` | Viking could not get the volume list, or your account has no volumes yet. | Double-click a volume under **Recent Volumes**, or enter its address (custom endpoint, above). If you expected volumes, ask for access. |
 | `Volume endpoint request timed out` | The server that holds the volume did not answer within 10 seconds. When every volume on one server does this, that server is down. | Try a volume on another server to confirm. Report the server as down (below); retry later. |
 | `No volume at this address (404). Check the address in the volume list.` | The address is wrong, or the volume moved. | Check the address for typos. Select the volume from **Available Volumes** instead of an old recent entry. |
 | `The volume server refused access ({401 or 403}). Sign in again; if it still fails, ask for access to this volume.` | The volume server did not accept your sign-in, or your account lacks access to this volume. | Sign in again; still refused: ask for access to the volume. |
 | `The volume server answered {number} {status}. Check the address, or try again later.` | Any other status from the volume server. | Check the address; retry later. |
-| `Unable to connect to volume endpoint: ...` | The server name does not resolve or refuses the connection. | Check the address and your network (VPN, if the lab requires one). |
+| `Unable to connect to volume endpoint: ...` | The server name does not resolve or refuses the connection. | Check the address and your network (VPN, if your volume needs one). |
 | **Authentication Error** dialog: `Failed to authenticate to volume:` followed by `Name cannot begin with the '1' character, hexadecimal value 0x31. Line 2, position 351.` (the character and position vary) | The address answered, but not with a `.VikingXML` file: usually a web page, a folder listing or an error page. Viking tried to read it as XML. | Point **Volume URL:** at the `.VikingXML` file itself. Open the address in a web browser: it must show XML with a `<Volume` element near the top. |
 | **Authentication Error** dialog: `Failed to authenticate to volume:` followed by `Volume element not found in XML` or `Volume name not found in XML` | The file is XML but not a valid `.VikingXML` volume description. | Use the correct file; ask the volume's owner. |
 | **Authentication Error** dialog: `Failed to authenticate to volume:` with any other text | The Identity server refused permission for this volume, or could not be reached. | If the text mentions time or network, the Identity server is down. Otherwise your account may lack access to this volume: ask for it, and quote the text. |
@@ -147,7 +147,7 @@ Include these in your report:
 
 Where to report:
 
-- Problems with Viking, a volume or a server: ask in the lab's Slack.
+- Problems with Viking, a volume or a server: tell the volume's owner.
 - Mistakes on this page: [open a docs issue](https://github.com/jamesra/connectomes-docs/issues/new).
 
 Tissue images on this page: RC1 ([Anderson et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3036568/)).

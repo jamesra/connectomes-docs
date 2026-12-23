@@ -9,7 +9,7 @@ sources:
   - "Viking-Net4.8:Clients/VolumeModel/TilesToSectionMapping.cs and Clients/Common/ConditionalGet.cs (mosaic transforms revalidated with If-Modified-Since at every open)"
   - "Viking-Net4.8 FetchStosZip with one folder per group since 031548862 (2026-09-16), in the signed 1.2.152 release"
   - "nornir:nornir-buildmanager/nornir_buildmanager/operations/vikingxml.py at release 1.7.35 (zip rewritten only when a member .stos is newer)"
-  - "The script below, run on James's workstation against RC1 (https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML), 2026-12-06; a cached member's write time equalled its zip entry's time read in local time"
+  - "The script below, run on a workstation against RC1 (https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML), 2026-12-06; a cached member's write time equalled its zip entry's time read in local time"
 ---
 
 # Check that annotators' Viking caches match the server after a registration change
@@ -51,7 +51,7 @@ Test use the same cache folder (`%LOCALAPPDATA%\Viking\Cache\<volume>`), so the 
 
 ## 2. Tell the annotators
 
-Use the notice shape in [Tell users about a change](tell-users-about-a-change.md), in the lab's Slack, naming the
+Use the notice shape in [Tell users about a change](tell-users-about-a-change.md), where your annotators read notices, naming the
 volume. Send it before the change if you can (stop tracing), and again when the server serves the new registration.
 For example:
 
@@ -161,7 +161,7 @@ for address in VIKINGXMLS:
 ```
 
 It downloads each VikingXML and each group zip (about 5 MB per group on RC1) and compares every `.stos` in the zip,
-byte for byte, with the copy in this computer's cache. On James's workstation on 2026-12-06 it printed:
+byte for byte, with the copy in this computer's cache. On one workstation on 2026-12-06 it printed:
 
 ```text
 https://storage2.connectomes.pitt.edu/RC1_Crush/SliceToVolume.VikingXML

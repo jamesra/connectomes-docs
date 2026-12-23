@@ -2,7 +2,6 @@
 page-kind: how-to
 sources:
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (Annotate Unknown Structure: TypeID 244, OpenCurve, key U; Toggle Questionable Tag: location tag, Value @Username, Shift+Q)"
-  - "RC1 fallback settings:http://rogue1.codepharm.net/RABBIT/WebAnnotationUserSettings.xml (U and Shift+Q bound as in the repository file; fetched 2026-12-06, Last-Modified 2026-09-24)"
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationOverlay.cs (OnToggleLocationTag)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/StructureLink.cs (same-type links are two-way)
   - Viking-Net4.8:Clients/Viking/WebAnnotation/StructureLocations/StructureListODataQuery.cs (Num Links)

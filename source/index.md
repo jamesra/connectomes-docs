@@ -117,11 +117,7 @@ partner cells are grouped by class (rod bipolar, AII amacrine, ON and OFF cone b
 - Anderson JR et al. (2011) Exploring the retinal connectome. *Molecular Vision* 17: 355&#8209;379.
   [PMID 21311605](https://pubmed.ncbi.nlm.nih.gov/21311605/)
 - [Marc lab](http://marclab.org/): the retina lab that made RC1.
-- [Jones lab](https://bwjoneslab.com/): Bryan William Jones has carried the Marc lab's work forward since Robert Marc
-  retired.
-
-Topics move onto this site one at a time. Until a topic moves, its page stays on the Nornir or Viking site, and
-[What lives where](reference/what-lives-where.md) says which.
+- [Jones lab](https://bwjoneslab.com/): carries the Marc lab's work forward.
 
 ```{raw} html
 <img class="landing-footer-strip" src="_static/figures/landing/footer.jpg" width="1367" height="400" alt="3D reconstructions of traced retinal neurons on black: a green neuron studded with coloured synapse markers and a dense network of cyan processes.">

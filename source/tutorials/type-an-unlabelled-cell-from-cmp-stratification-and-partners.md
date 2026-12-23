@@ -29,7 +29,8 @@ candidate classes on {term}`stratification`, field and partners, and leaves the 
 signature, combine the three into one score per class, and measure how often that score picks the right class
 before you trust it on a cell whose type nobody knows.
 
-You need Python 3.10 or later and an internet connection. No account and no Viking.
+You need Python 3.10 or later and an internet connection. No account and no Viking. You also
+need the address of the volume's section-correction service; ask the volume's administrator for it (step 1).
 
 ## Choose the candidate classes
 

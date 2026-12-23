@@ -7,7 +7,6 @@ sources:
   - "nornir:nornir-pyre/pyre/commands/navigationcommandbase.py"
   - "nornir:nornir-pyre/pyre/stos_manual_paths.py"
   - "nornir:nornir-pyre/pyre/open_request.py"
-  - "nornir:nornir-pyre/pyre/review_session.py"
   - "nornir:nornir-pyre/pyre/image_contrast.py (per-image contrast, file stamp, Auto)"
   - "nornir:nornir-pyre/pyre/settings/app.py (SavedImageContrast, ImageFileStamp)"
   - "nornir:nornir-pyre/pyre/ui/windows/contrast_adjustment_window.py"
@@ -39,8 +38,6 @@ section to section, so a wrong pair becomes a wrong connection. Background:
 - `TEMAlign` has run at least through the grid refines
   ([Build a volume](build-a-volume.md), step 4), and you know the pair, written `<mapped>-<control>` (for example
   `565-566`).
-- A pair a build session asked you about on the review site opens differently: see
-  {ref}`pairs-from-the-review-site` below.
 
 ## 1. Open the pair from its group folder
 
@@ -172,15 +169,6 @@ The log says `Copy manual override stos file to output: <file name>` for each ha
 unchanged. Check the pair again, then fix the next one. When every pair is right, build the volume
 ([Build a volume](build-a-volume.md), step 6).
 
-(pairs-from-the-review-site)=
-
-## Pairs from the review site
-
-A build session can ask for a hand registration on the review site. Its **Open in Pyre** button starts Pyre, which
-downloads the pair's `.stos`, images and masks. Fix the pair as in steps 2 to 4, then choose
-**File → Submit to Review…**; the session installs your registration as the pair's hand fix.
-Use the newest Pyre installer. More: [Answer volume review questions](answer-review-questions.md).
-
 ## Troubleshooting
 
 | Message or symptom | Cause | Fix |
@@ -191,8 +179,6 @@ Use the newest Pyre installer. More: [Answer volume review questions](answer-rev
 | `Save STOS to another volume?` | Pyre asks on every save into a volume's group folder; it is a real problem only when an image path it lists is in another volume. | Images all in this volume: **Save anyway** (step 5). An image in another volume: **Cancel**, and open the pair from this volume's group folder. |
 | `STOS not found`: `No auto STOS file exists for <mapped>-<control>_ctrl-TEM_Blob_map-TEM_Blob.stos.` | You opened or stepped onto a `_Blob_` row: the refine's starting pose in `Automatic`, which opens only with **File Source** set to **Input**. | **OK**, then open the pair's `Leveled` row. |
 | `The STOS file does not exist or cannot be reached:` | A `pyre://open` link or a double-clicked file names a path this PC cannot reach. | Map the drive or use the network path. |
-| `Download failed (HTTP 404):` | A review link's file is no longer on the review site. | Reload the review page and open it again. |
-| `The review site refused the .stos (HTTP ...)` | The review question was answered or closed. | Reload the review page. |
 | One image nearly black or washed out; the other looks normal | Its contrast does not suit it. | **View → Contrast…**, that image's tab, **Auto** (step 2). |
 | Blank or black windows | Graphics driver. | Update the driver ([Installing Pyre on Windows](https://nornir.github.io/packages/pyre_install.html), troubleshooting). |
 

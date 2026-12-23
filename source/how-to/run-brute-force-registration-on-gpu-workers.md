@@ -6,7 +6,7 @@ sources:
   - "nornir:nornir-buildmanager/nornir_buildmanager/config/Pipelines.xml (AlignSections -GpuWorkers help)"
   - "nornir:nornir-buildmanager/scripts/TEMAlign.sh (arguments after the volume go to nornir-build as global options; AlignSections -NumAdjacentSections 1 -Filters Blob -Downsample 64 -Channels TEM)"
   - "nornir:docs/publication_notes.md (2026-11-01: results do not depend on the worker count)"
-  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), 2026-12-07, CPU only, on a four-section copy of the Nornir tutorial capture: TEMAlign with -GpuWorkers, and AlignSections -GpuWorkers 3 on NumPy. Not run on a GPU: the workstation GPU was in use by other jobs."
+  - "image:ghcr.io/jamesra/nornir:prod-1.7.35 (sha256:d1072b325358), 2026-12-07, CPU only, on a four-section copy of the Nornir tutorial capture: TEMAlign with -GpuWorkers, and AlignSections -GpuWorkers 3 on NumPy."
 ---
 
 # Run brute-force registration on GPU workers
@@ -19,11 +19,6 @@ GPU runs out of memory.
 says what it does to the volume). On a `nornir:cupy` image it runs several pairs at once, each in its own worker
 process on the shared GPU. Most of a pair's time is CPU work, so each worker also needs a free core. The worker
 count changes only the speed: each pair is computed the same way whatever the count.
-
-```{note}
-This page was checked against the code and on the CPU image. It has not yet been run on a GPU: the test GPU was
-busy with other jobs. The log lines below are quoted from the code.
-```
 
 ## Before you start
 

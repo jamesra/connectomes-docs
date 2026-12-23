@@ -89,15 +89,15 @@ The container mounts the shares itself; the host does not. On the build host:
    ```
 
    `fstype` is `cifs` or `nfs4`; `target` is the path inside the container; `credentials=` names a file in the next
-   step. Do not add `uid` or `gid`; the container adds them. The lab's full option set is in
+   step. Do not add `uid` or `gid`; the container adds them. A fuller option set is in
    `nornir-docker/dev/example.nas-mounts.tsv`.
 2. Put the share login in `<root>/Run/nornir-net-mounts/secrets/net-creds/<id>.cred` (the name `credentials=` gives),
    plain text with LF line endings:
 
    ```text
-   username=svc-nornir
-   password=...
-   domain=PITT
+   username=<user>
+   password=<password>
+   domain=<domain>
    ```
 
    `Initialize-DockerHost.ps1` copied a template as `storage.cred`; rename it to match. On Linux, `chmod 600` it.

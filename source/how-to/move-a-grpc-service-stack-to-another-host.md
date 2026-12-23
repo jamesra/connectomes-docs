@@ -56,12 +56,12 @@ The run env holds the SQL login. Copy files; never print them, paste them into c
 1. **The new host is set up** ([Set up the server hosts](set-up-server-hosts.md)): the layout root, Docker, a Viking
    checkout on `dev` named by `VIKING_REPO_ROOT_HOST` in its `host.env`, and an entry in the dev box's
    `targets.psd1`. `stack.ps1 doctor -Target <new>` shows no `[FAIL]`.
-2. **The network allows it.** Ask whoever runs the firewalls for:
-   - the stack's port (5011 or 41443) on the new host, open to the web host only
-     ([Ports and remote access](../reference/ports-and-remote-access.md));
-   - the SQL Server's port 1433 from the new host. The SQL Server accepts only listed hosts, and both services read
-     the annotation databases (corrections falls back to OData without SQL, more slowly);
-   - HTTPS from the new host to Identity and, for corrections, to the volume servers its VikingXML endpoints name.
+2. **The network allows it.** Ask whoever runs the network to allow these connections
+   ([Ports and remote access](../reference/ports-and-remote-access.md)):
+   - from the web host to the stack on the new host;
+   - from the new host to the SQL Server, because both services read the annotation databases (corrections falls back
+     to OData without SQL, more slowly);
+   - from the new host to Identity and, for corrections, to the volume servers its VikingXML endpoints name.
 3. **The port is free on the new host.** On the dev box, `Deploy-AnnotationGrpc.ps1` projects take ports from 5011
    up. Check:
 
@@ -86,16 +86,14 @@ The run env holds the SQL login. Copy files; never print them, paste them into c
    ```
 
 3. Where the shared secret lives on the old host (prints file names, not values). It belongs in the host secrets
-   file, `Run/_host/secrets/secrets.env`, not the stack's own `secrets/secrets.env` or run env:
+   file (`<host secrets file>` below), not in the stack's own files:
 
    ```bash
    ssh <old-ssh> "grep -l '^VIKING_ANNOTATION_CLIENT_SECRET=' \
-     /srv/docker/Run/_host/secrets/secrets.env \
-     /srv/docker/Run/viking-annotation/secrets/secrets.env \
-     /srv/docker/Run/viking-annotation/viking-annotation.run.env"
+     <host secrets file> <stack secrets and run env files>"
    ```
 
-   For corrections, the key is `VIKING_CORRECTIONS_CLIENT_SECRET` and the folder `viking-corrections`.
+   For corrections, the key is `VIKING_CORRECTIONS_CLIENT_SECRET`.
 
 4. The proxy's current upstream key for the name, on the web host:
 
@@ -132,7 +130,7 @@ The run env holds the SQL login. Copy files; never print them, paste them into c
    ```
 
    Add the target's `SshOptions` (for example `-P 2222` for scp) when it has any.
-2. Copy the shared secret into the new host's `Run/_host/secrets/secrets.env`, without printing it:
+2. Copy the shared secret into the new host's host secrets file, without printing it:
 
    ```powershell
    stack.ps1 secrets copy VIKING_ANNOTATION_CLIENT_SECRET -From <old> -To <new>
@@ -236,7 +234,7 @@ keeps no state of its own, and a second correction service only repeats rebuilds
 
 ## 8. Check the new copy through the proxy, before switching (read-only)
 
-Ask the running proxy to open the public name at the new host's port. This proves the route, the port, the firewall
+Ask the running proxy to open the public name at the new host's port. This proves the route, the port
 and the certificate together, without changing the proxy. On the web host:
 
 ```bash
@@ -326,13 +324,13 @@ annotations changed.
 |---|---|---|
 | `[<stack>] ConnectionStrings__AnnotationConnection is empty or a placeholder (...)`, then `Stack <stack> is not configured.` | The run env on the new host is still the template. | Step 3.1. |
 | `[<stack>] VIKING_ANNOTATION_CLIENT_SECRET is empty or a placeholder (...)` | The shared secret is in the old host's `host` secrets file and was not copied. | Step 3.2. |
-| `<KEY> is not set on <old> (set it by hand in <old>'s Run/_host/secrets/secrets.env; viking-identity does not generate it).` | `secrets copy` reads only the host secrets file, and the old host keeps the key in the stack's own files (step 1.3). | Move the line to `Run/_host/secrets/secrets.env` on the old host in an editor, then run step 3.2 again. Never generate a new value: Identity holds the old one. |
+| `<KEY> is not set on <old> (set it by hand in <old>'s <host secrets file>; viking-identity does not generate it).` | `secrets copy` reads only the host secrets file, and the old host keeps the key in the stack's own files (step 1.3). | Move the line to the host secrets file on the old host in an editor, then run step 3.2 again. Never generate a new value: Identity holds the old one. |
 | `[<stack>] VIKING_REPO_ROOT_HOST is not set in host.env (this stack runs from that checkout)` | The new host has no Viking checkout in `host.env`. | Clone Viking on `dev` and set the key ([Set up the server hosts](set-up-server-hosts.md)). |
 | `up` fails with `Bind for 0.0.0.0:5011 failed: port is already allocated` | Another container on the new host publishes the port. | Step 3.3, and use the new port in steps 8 and 9. |
 | Step 8 prints `000 SSL certificate problem: self-signed certificate` | `viking-annotation` found no certificate in `Certs/<name>/` and made its own. | Step 6, then `stack.ps1 <stack> restart -Target <new>`. |
-| Step 8 prints `000 Failed to connect to <new host> port <port> ...` | The port is closed between the web host and the new host, the service is not up, or (corrections) it has no certificate and did not open the port. | Check the firewall request, `stack.ps1 <stack> status -Target <new>`, and step 6. |
+| Step 8 prints `000 Failed to connect to <new host> port <port> ...` | The port is closed between the web host and the new host, the service is not up, or (corrections) it has no certificate and did not open the port. | Check the network request, `stack.ps1 <stack> status -Target <new>`, and step 6. |
 | Step 8 prints `000 SSL: no alternative certificate subject name matches target hostname '<name>'` | The new host has a certificate that does not name the host (another `TLS_CERT_NAME` folder). | Step 4 (`TLS_CERT_NAME`), then step 6. |
 | `stack.ps1 doctor`: `[viking-proxy] upstream <host>:<port> did not answer within 3 s (route or ACL from this host, or the service is down)`, or `... did not answer (<reason>): route or ACL from this host, or the service is down` (the port refused, or the name does not resolve) | The proxy cannot reach the new host. | As the row above. Until fixed, roll back the proxy. |
-| The log on the new host shows SQL login or network errors at start | The new host cannot reach the SQL Server, or the login is wrong. | Ask for port 1433 from the new host (Before you start, item 2). The login moved unchanged in step 3.1. |
+| The log on the new host shows SQL login or network errors at start | The new host cannot reach the SQL Server, or the login is wrong. | Ask for access to the SQL Server from the new host (Before you start, item 2). The login moved unchanged in step 3.1. |
 | Requests reach the new host but every call is refused as `Unauthenticated` | The Identity pair does not match, or `VIKING_IDENTITY_URL` differs from the old host's. | Steps 3.2 and 4. For the annotation pair: [Register or replace the gRPC annotation introspection client](register-or-replace-the-grpc-annotation-introspection-client.md). |
 | A renewal later breaks the name with an expired certificate | The new host is not in the certificate push. | Step 6.1. |

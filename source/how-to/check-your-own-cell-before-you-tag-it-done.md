@@ -49,7 +49,7 @@ cannot run the Python scripts, ask a colleague to run them for your cell number 
 
 ## 3. Check what only the tracer knows
 
-This script reads your cell from the volume's public {term}`OData` service. It needs no account and no Viking, and
+This script reads your cell from the volume's {term}`OData` service. It needs no Viking, and
 it changes nothing. It prints:
 
 - **label, tags and notes**: the class label the cell will be grouped by, the tags still on it, and whether it has

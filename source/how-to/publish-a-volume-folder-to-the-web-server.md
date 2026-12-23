@@ -44,7 +44,7 @@ If the web server serves the build folder itself, there is nothing to copy: skip
 - `VOL` is the volume folder, `WEB` the folder the web server serves for this volume:
 
   ```bash
-  VOL=/storage4/Volumes/MyVolume
+  VOL=/srv/volumes/MyVolume
   WEB=/srv/www/MyVolume
   ```
 

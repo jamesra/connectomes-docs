@@ -33,14 +33,11 @@ the root is in git. Set-up steps: [Set up the server hosts](../how-to/set-up-ser
   Run/
     _host/
       host.env                      settings for every stack on this host
-      secrets/secrets.env           secrets for every stack on this host (GITHUB_TOKEN, VIKING_*_CLIENT_SECRET)
       targets.psd1                  remote targets (only on the machine you deploy from)
     <stack>/
       <stack>.run.env               settings for one stack
-      secrets/                      that stack's secret files and secrets.env
     nornir-net-mounts/              NAS shares for nornir-build
       net-mounts/nas-mounts.tsv
-      secrets/net-creds/*.cred
       .run.nornir-net-mounts.env
   Builds/<stack>/                   build-time env for docker-build.ps1; forwarding launchers
   Data/<stack>/                     data a service keeps across rebuilds
@@ -56,31 +53,23 @@ the root is in git. Set-up steps: [Set up the server hosts](../how-to/set-up-ser
 |---|---|
 | `stack.ps1` | A generated launcher that finds the connectomes-deploy checkout (`DEPLOY_REPO_ROOT_HOST`) at run time, so it keeps working after `git pull`. Never copy the real `stack.ps1` here: it loads helper files next to it. |
 | `Run/_host/` | Settings for the whole host ({term}`host.env`): which stacks it runs, the domain, the TLS mode (how the host gets its certificate: Let's Encrypt, a CA's ACME service, or a certificate you install), the checkout paths. |
-| `Run/<stack>/` | One folder per stack key (also the compose project name). `<stack>.run.env` holds settings; `secrets/` holds anything secret. |
+| `Run/<stack>/` | One folder per stack key (also the compose project name). `<stack>.run.env` holds settings. |
 | `Builds/<stack>/` | Build-time overrides for `docker-build.ps1` (`build.env`, `.build.<id>.env`; read from the folder you run it in). `Builds/nornir-build/` also holds forwarding launchers for `start-nornir-build.ps1` and `start-dashboard.ps1`. |
 | `Data/<stack>/` | Data a service must keep across `rebuild`: segmentation models (`Data/viking-segmentation/models`), Identity data-protection keys. Back it up. |
-| `Certs/<cert-name>/` | Written only by `viking-certs` or `stack.ps1 certs manual`: `cert.pem`, `chain.pem`, `fullchain.pem`, `privkey.pem`, `cert.pfx` (for IIS), `.renewed-at`. Every TLS container mounts `Certs/` read-only. |
+| `Certs/<cert-name>/` | Written only by `viking-certs` or `stack.ps1 certs manual`. Every TLS container mounts `Certs/` read-only. |
 | `Work/` | Scratch `/workspace` folders of `nornir-build` containers. `stack.ps1 prune` removes old ones. Build one {term}`volume` from one host at a time: {term}`VolumeData.xml` saves are not locked across machines. |
 | `Logs/<stack>/` | Host-side logs. `nornir-build` mounts `Logs/nornir-build` at `/var/log/nornir` (`NORNIR_LOG_ROOT`). |
 | `Projects/` | Mounted at `/projects` in every `nornir-build` container; `prune` never touches it. `NORNIR_DOCKER_PROJECTS_ROOT` moves it. Volume backups go to the NAS, not here. |
 
 Checkouts are outside the root. On Ubuntu `bootstrap-ubuntu.sh` creates `/srv/connectomes-deploy` and `/srv/src`
-(you clone into them); on Windows any path works (for example `D:\src\git\connectomes-deploy`).
+(you clone into them); on Windows any path works.
 
 ## Permissions
 
 On Ubuntu `bootstrap-ubuntu.sh` makes the deploy user own `/srv/docker`, `/srv/connectomes-deploy` and `/srv/src`.
 
-| Path | Mode | Set by |
-|---|---|---|
-| `Run/_host/secrets/`, `Run/<stack>/secrets/`, `Run/nornir-net-mounts/secrets/net-creds/` | `700` | `Initialize-DockerHost.ps1` |
-| `Run/_host/secrets/secrets.env`, copied secret templates, `*.cred` | `600` | `Initialize-DockerHost.ps1` |
-| `Run/<stack>/secrets/secrets.env` (when created) | `600` | `stack.ps1 secrets new` |
-| `Certs/<name>/` and its `*.pem`, `cert.pfx` | `755` / `644` | `stack.ps1 certs manual` |
-| `stack.ps1` and the other launchers | `755` | `Initialize-DockerHost.ps1` |
-
-Files you copy in by hand keep their mode: `chmod 600` them. On a shared Windows machine, restrict `D:\Docker\Run` to
-your account with `icacls`.
+`Initialize-DockerHost.ps1` restricts the files that need it. Files you copy in by hand keep their mode, so restrict
+them to the deploy user. On a shared Windows machine, restrict the layout root's `Run` folder to your account.
 
 ## Settings merge order
 

@@ -167,8 +167,8 @@ did, the file keeps its bytes and the mosaics built on it stay valid.
 What to do:
 
 1. **You changed the capture or the import settings on purpose:** let it run. The noise is measured again, so the
-   quantization step may move by a count or two (237 to 238 here). Then run `TEMBuild "$VOL"`. In the rehearsal it remade the
-   assembled images and kept the `Translated` and `Grid` mosaics: the gains change brightness, not where the tiles
+   quantization step may move by a count or two. Then run `TEMBuild "$VOL"`. It remakes the
+   assembled images and keeps the `Translated` and `Grid` mosaics: the gains change brightness, not where the tiles
    are. Then `TEMAlign "$VOL"`, and check the section in the {term}`mosaic report`. If tiles were replaced or recaptured,
    the kept mosaics were measured on the old tiles: rebuild them as in
    [Rebuild one section after replacing its tiles](rebuild-one-section-after-replacing-its-tiles.md), step 4.
