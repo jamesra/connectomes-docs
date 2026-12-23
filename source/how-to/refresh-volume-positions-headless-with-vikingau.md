@@ -36,7 +36,7 @@ Try them on one section first and run the frame check before the whole volume.
 ## Before you start
 
 - **A Windows machine** with the [.NET SDK](https://dotnet.microsoft.com/download) and a checkout of the Viking
-  repository on its `dev` branch ([Build and test from source](build-and-test-from-source.md)).
+  repository on its `dev` branch ([Build and test from source](https://github.com/jamesra/Viking/blob/dev/guides/how-to/build-and-test-from-source.md)).
 - **An account with Review rights** on the volume.
 - **The volume's VikingXML address**, the one Viking opens.
 - **Python 3.10 or later** for the frame check.

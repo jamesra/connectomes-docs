@@ -47,7 +47,7 @@ One annotator (the cell's owner) writes the plan; the other reads it before star
 
    Name each branch by a location number on it, just past the branch point (right double-click a location: the menu
    shows **Copy Location ID: {ID}**). Positions alone are ambiguous where branches lie close together.
-2. The owner sets `In Progress` (**F4**; on RC1 no key works, see {ref}`RC1's keys <rc1-keys>`). A cell carries
+2. The owner sets `In Progress` (**F4**; on RC1 no key works, see [RC1's keys](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md#rc1-keys)). A cell carries
    only **one** `In Progress` tag: a second press by the other annotator removes the owner's tag instead of adding
    another. The second annotator's claim is the notes block.
 3. The second annotator reads the server's copy of the notes (close and reopen the volume, or the script in

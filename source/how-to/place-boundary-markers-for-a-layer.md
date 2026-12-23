@@ -24,7 +24,7 @@ The analyses join all markers of one border into a surface and read depth betwee
 marked, over the same ground, and every marker counts: a gap makes the surface a guess, and one marker on the wrong
 spot bends it.
 
-You need an account with annotation rights on the volume ([Accounts and tokens](accounts-and-tokens.md)). The
+You need an account with annotation rights on the volume ([Accounts and tokens](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/accounts-and-tokens.md)). The
 examples below are {term}`RC1`'s inner plexiform layer (IPL) and its two border types; your volume may have other layers and
 other types.
 
@@ -117,7 +117,7 @@ it ([Boundary markers](../explanation/boundary-markers.md), "Known only by the s
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| **Ctrl+Shift+I** does nothing on RC1 | RC1 still serves an older settings file, where that key was Ctrl+Z, which is Undo ({ref}`RC1's keys <rc1-keys>`). | Use the **Structure Types** tab, then **1** to make the line a circle. |
+| **Ctrl+Shift+I** does nothing on RC1 | RC1 still serves an older settings file, where that key was Ctrl+Z, which is Undo ([RC1's keys](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md#rc1-keys)). | Use the **Structure Types** tab, then **1** to make the line a circle. |
 | A line labelled "Select Parent Structure" follows the mouse | The type you picked has a parent type, so it is not a boundary type. | **Esc**, then check the type in **F7**. |
 | The new marker is a line, not a circle | The **Structure Types** tab always starts a line. | Put the mouse on it and press **1**. |
 | The markers don't show | The type is hidden. | Click its eye in the **Structure Types** tab ([Hide and show structure types](hide-and-show-structure-types.md)). |

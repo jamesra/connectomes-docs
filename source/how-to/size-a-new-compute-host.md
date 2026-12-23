@@ -23,7 +23,7 @@ Add up the GPU memory, host memory, cores and disk a new GPU compute host needs 
 builds and model training you plan to run on it, before you buy or claim the machine.
 
 A compute host runs `nornir-build`, `nornir-dashboard` and `viking-segmentation`
-([Set up the server hosts](set-up-server-hosts.md)). All of them share one GPU. When the GPU runs out of memory,
+([Set up the server hosts](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/set-up-server-hosts.md)). All of them share one GPU. When the GPU runs out of memory,
 nothing degrades gracefully: a Nornir registration pair fails, a training run stops, or a segmentation request
 fails for the annotator. Size for the largest mix you will run **at the same time**.
 
@@ -84,7 +84,7 @@ Nornir workers fit: 7.5 + 15.6 + 1 + 18 = 42.1 GB.
 | Training | **Not measured** | 4 data-loader workers by default (`num_workers`) | Config |
 
 Plan host memory as `models x 10 GiB` (the caps) `+ cores x 2 to 3 GB` for Nornir, plus room for training. The caps
-can be lowered per model ([Operate the segmentation server](operate-the-segmentation-server.md), **Caches**).
+can be lowered per model ([Operate the segmentation server](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md), **Caches**).
 
 ## 5. Local disk
 
@@ -114,7 +114,7 @@ Replace the estimates with the host's own numbers.
 3. Nornir's chosen worker count: the build log line `StosBruteAll: automatic -GpuWorkers = <n> (<cores> cores, GPU
    memory fits <m>)`.
 4. Disk: `du -sh` on the segmentation cache folders listed in
-   [Operate the segmentation server](operate-the-segmentation-server.md), **Caches**.
+   [Operate the segmentation server](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md), **Caches**.
 
 Record what you measured, with the date and the GPU, in
 [Capacity of the services](../reference/capacity-of-the-services.md), so the next host is sized from data.
@@ -126,4 +126,4 @@ Record what you measured, with the date and the GPU, in
 | Nornir pairs fail with CuPy out-of-memory errors while models are loaded | Workers were counted before the models or a training run took memory. | Re-run with a fixed `-GpuWorkers N` that fits, or pause training. |
 | Training slows to a crawl, or stops with CUDA out of memory | The card is full; at batch 2 x 8 a Viking window was enough to spill into system memory. | Use batch 1 x 16 or checkpointing (`sam2-em-train -benchmark` compares them), or stop other GPU work. |
 | `OSError: [Errno 12] Cannot allocate memory` while models start | Several models loaded their weights at once and host memory ran out. | Docker retries; add host memory, or start the models one at a time. |
-| The segmentation container exits at start on an older card | The GPU is older than Ada, or the driver is older than 595. | Use an Ada or newer GPU and a 595+ driver ([Patch the OS, Docker or NVIDIA driver](patch-a-host.md)). |
+| The segmentation container exits at start on an older card | The GPU is older than Ada, or the driver is older than 595. | Use an Ada or newer GPU and a 595+ driver ([Patch the OS, Docker or NVIDIA driver](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/patch-a-host.md)). |

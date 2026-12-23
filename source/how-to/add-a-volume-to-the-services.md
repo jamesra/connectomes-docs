@@ -66,11 +66,11 @@ Operators do not run that script or its schema steps against production SQL Serv
 every schema change.
 
 For a throwaway copy on a test computer, use the `local-sql` profile instead
-([SQL](../reference/viking/server/deployment/sql.rst)).
+([SQL](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/sql.rst)).
 
 ## 3. Add the IIS applications
 
-On the IIS host, follow **Per volume** in [IIS legacy services](../reference/viking/server/deployment/iis_legacy_services.rst):
+On the IIS host, follow **Per volume** in [IIS legacy services](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/iis_legacy_services.rst):
 a folder and application pool for the volume, the connection strings, and the **Annotation**, **OData** and
 **Export** applications. Every volume shares one copy of the binaries, so nothing is built for a new volume.
 
@@ -132,7 +132,7 @@ a member.
   group or organization) under **Assigned annotated volumes**. A context has one correction service. For direct SQL
   instead of OData, add `AnnotationConnections__<database>` to `Run/viking-corrections/viking-corrections.run.env`
   and `stack.ps1 viking-corrections restart`. The first maps are built at the next check
-  ([Section correction](../reference/viking/server/deployment/corrections.rst)); to build them now, run
+  ([Section correction](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/corrections.rst)); to build them now, run
   `correction-menu` in the container and pick **Refresh volume**.
 - **Segmentation:** **Services > Segmentation Services >** the service **> Edit**, add the context under
   **Assigned annotated volumes**. The service reads the volume's tiles itself. Users also need the **User** permission on the
@@ -149,7 +149,7 @@ a member.
 
 | Message (Volume Catalog Sync or context page) | Cause | Fix |
 |---|---|---|
-| `Could not fetch VikingXML: ...` | Identity cannot reach the URL. A private address must be on Identity's allowed list ([Identity](../reference/viking/server/deployment/identity.rst)). | Open the URL from the web host; fix the URL or the network access. |
+| `Could not fetch VikingXML: ...` | Identity cannot reach the URL. A private address must be on Identity's allowed list ([Identity](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/identity.rst)). | Open the URL from the web host; fix the URL or the network access. |
 | `Could not parse VikingXML: ...` | The address answered with something other than XML (often an IIS 404 page). | Point the context at the `.VikingXML` file itself. |
 | `VolumeToEndpoint Endpoint '<text>' is not an absolute http or https URL.` | A relative or mistyped `Endpoint`. | Fix the attribute (step 1) and click **Re-read VikingXML** on the context page. |
 | The volume is listed under **Volumes without an annotation server** | No `VolumeToEndpoint`, so the volume is image-only. | Add the element (step 1) and click **Re-read VikingXML**; leave it for a volume that has no annotations. |

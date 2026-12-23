@@ -40,7 +40,7 @@ writes to the annotation database for every section of the volume.
 ## Which build
 
 Build VikingAU from the Viking repository's `dev` branch
-([Build and test from source](../how-to/build-and-test-from-source.md)):
+([Build and test from source](https://github.com/jamesra/Viking/blob/dev/guides/how-to/build-and-test-from-source.md)):
 
 ```powershell
 dotnet build Clients/VikingAU -f net9.0 -c Release
@@ -69,7 +69,7 @@ RC1). Using it this way has not been tested yet:
 | `-v`, `--VolumeURL` | Yes | | The volume's VikingXML address, the one Viking opens. Also a local path. |
 | `-u`, `--username` | No | `Anonymous` | Account to sign in with. Every verb needs Review rights on the volume, so give your own account. |
 | `-p`, `--password` | No | `VIKING_PASSWORD`, else a hidden prompt ({ref}`vikingau-password`) | The account's password. Prefer `VIKING_PASSWORD` or the prompt: `-p` lands in the shell history and the process list. |
-| `--identity-server-url` | No | `https://identity.codepharm.net:5001/` | The Identity server that issues the sign-in token. Give it for a test stack ([Run client code against the local test stack](../how-to/run-client-code-against-the-local-test-stack.md)). It must be an absolute `https://` address. |
+| `--identity-server-url` | No | `https://identity.codepharm.net:5001/` | The Identity server that issues the sign-in token. Give it for a test stack ([Run client code against the local test stack](https://github.com/jamesra/Viking/blob/dev/guides/how-to/run-client-code-against-the-local-test-stack.md)). It must be an absolute `https://` address. |
 
 The Identity permissions address is read from the VikingXML's `VolumeToEndpoint` element (`IdentityApi`, else
 `Authentication`), else derived from `--identity-server-url`. The annotation server is the `VolumeToEndpoint`

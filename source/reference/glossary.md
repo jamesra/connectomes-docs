@@ -293,7 +293,7 @@ no-delete
 pipeline
   One `nornir-build` command, defined as a `<Pipeline>` element in Nornir's `Pipelines.xml`, such as `Prune`,
   `Assemble` or `SetMosaicLock`. Its arguments are the command's options; its body walks the volume tree and runs
-  {term}`stage`s. See [Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md).
+  {term}`stage`s. See [Write a Nornir pipeline stage](https://github.com/jamesra/nornir/blob/dev/guides/how-to/write-a-nornir-pipeline-stage.md).
 
   Also called: workflow, task.
 
@@ -348,7 +348,7 @@ SliceToVolumeLinear1
 stage
   One step of a {term}`pipeline`: a `<PythonCall>` element that runs one function from
   `nornir_buildmanager.operations` on each node the pipeline selects. See
-  [Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md). Not the same as the `Stage` mosaic, the
+  [Write a Nornir pipeline stage](https://github.com/jamesra/nornir/blob/dev/guides/how-to/write-a-nornir-pipeline-stage.md). Not the same as the `Stage` mosaic, the
   tile positions imported from the microscope.
 
   Also called: step, task.
@@ -844,7 +844,7 @@ end mark
 text version
   A written description that follows a figure or movie on this site and says everything the picture shows, for readers
   who cannot see it. See
-  [Write alt text and a text version for a tissue figure](../how-to/write-alt-text-and-a-text-version-for-a-tissue-figure.md).
+  [Write alt text and a text version for a tissue figure](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/write-alt-text-and-a-text-version-for-a-tissue-figure.md).
 
 unmarked end
 Unmarked process terminals
@@ -932,7 +932,7 @@ merge rate
 model row
   One entry of a segmentation host's `models.json`: a prefix (the host name `<prefix>.segmentation.<domain>` and the
   container `segmentation-<prefix>`) and the weights file it serves. See
-  [Retire or rename a segmentation model row safely](../how-to/retire-or-rename-a-segmentation-model-row-safely.md).
+  [Retire or rename a segmentation model row safely](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/retire-or-rename-a-segmentation-model-row-safely.md).
 
 model version
   The name of a trained model, `v<VERSION>.<EPOCH>`, for example `v5.7`: training run 5 after its pass 7 (counted
@@ -993,20 +993,20 @@ change data capture
 compose overlay
   An extra Docker Compose file merged after a stack's own files to vary the stack on one host, such as
   `compose.macvlan.yaml`. See [How stack.ps1 builds a stack's compose
-  command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
+  command](https://github.com/jamesra/connectomes-deploy/blob/main/guides/explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
 
   Also called: override file, `-f` file (Docker Compose).
 
 compose profile
   A named group of optional services in a compose file, started only when the profile is turned on, such as
   `local-sql` in `viking-annotation`. Not the same as a cell {term}`profile`. See [Turn a compose profile on or off
-  safely](../how-to/turn-a-compose-profile-on-or-off-safely.md).
+  safely](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/turn-a-compose-profile-on-or-off-safely.md).
 
 compose project
   Docker Compose's name (`-p`) for the containers and networks one compose command starts and later stops together.
   `stack.ps1` uses the {term}`stack` key as the name, unless the stack registry sets another; `docker compose ls`
   lists them. See
-  [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
+  [How stack.ps1 builds a stack's compose command](https://github.com/jamesra/connectomes-deploy/blob/main/guides/explanation/how-stack-ps1-builds-a-stacks-compose-command.md).
 
 compute host
   The Linux GPU server that runs `nornir-build`, the build dashboard and the segmentation servers.
@@ -1015,7 +1015,7 @@ correction set
 section-correction map
   For one volume and {term}`StosGroup`, how far points still sit from the consensus of neighbouring sections after
   registration, as a sparse grid of offsets in nanometres. Viking uses it to straighten cells across sections. See
-  [Operate the section-correction service](../how-to/operate-the-section-correction-service.md).
+  [Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md).
 
   Also called: residual field, correction map.
 
@@ -1035,12 +1035,12 @@ dev box
 DevTest Identity
   A small Identity server for tests (`Servers/IdentityServer/DevTest`, container `identity-devtest`) with one test
   user and the test clients, all in memory. The {term}`test stack`'s annotation server accepts only its tokens. See
-  [Run the servers locally](../how-to/run-the-servers-locally.md); to debug the real Identity, see
-  [Debug the Identity server locally](../how-to/debug-the-identity-server-locally.md).
+  [Run the servers locally](https://github.com/jamesra/Viking/blob/dev/guides/how-to/run-the-servers-locally.md); to debug the real Identity, see
+  [Debug the Identity server locally](https://github.com/jamesra/Viking/blob/dev/guides/how-to/debug-the-identity-server-locally.md).
 
 digest
   The `sha256:...` hash that names one container image exactly. A tag can move to a new image; a digest cannot. See
-  [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md).
+  [Publish and pin a release image set](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/publish-and-pin-a-release-image-set.md).
 
   Also called: image ID (for the local image), content hash.
 
@@ -1069,7 +1069,7 @@ gRPC
 health check
   A command Docker runs inside a container on a timer; its result shows as `(healthy)` or `(unhealthy)` and changes
   nothing by itself. It says only that the probe passed from inside the container. See
-  [What a Docker health check tells you](../explanation/what-a-docker-health-check-tells-you.md).
+  [What a Docker health check tells you](https://github.com/jamesra/connectomes-deploy/blob/main/guides/explanation/what-a-docker-health-check-tells-you.md).
 
 host.env
   `Run/_host/host.env` under the {term}`layout root`: the machine's settings for every {term}`stack` on that host
@@ -1110,7 +1110,7 @@ issuer
 keep period
   How long a retired {term}`stack`'s image and files stay on the host as the quick way back: 14 days after it
   stopped, or until its replacement has run that long without a roll-back. See
-  [Retire a stack from a host](../how-to/retire-a-stack-from-a-host.md).
+  [Retire a stack from a host](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/retire-a-stack-from-a-host.md).
 
 key ring
   The folder of ASP.NET Core data-protection keys that Identity's sign-in server and management site share. It
@@ -1120,7 +1120,7 @@ key ring
 launch profile
   A named way to start a .NET project from Visual Studio or `dotnet run`, kept in the project's
   `Properties/launchSettings.json`: its address, environment (such as `Development`) and arguments. See
-  [Debug the IIS services](../how-to/debug-the-iis-services.md).
+  [Debug the IIS services](https://github.com/jamesra/Viking/blob/dev/guides/how-to/debug-the-iis-services.md).
 
 layout root
   The one folder on each server host that holds every stack's settings, secrets, data, certificates and logs
@@ -1131,7 +1131,7 @@ image tag
 SHA tag
   The name after the `:` in a container image reference, such as `:latest`. A floating tag moves on every push; a
   versioned tag stays put (Viking images use the first 8 characters of the build commit). See [Publish and pin a
-  release image set](../how-to/publish-and-pin-a-release-image-set.md).
+  release image set](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/publish-and-pin-a-release-image-set.md).
 
 migration
   One Entity Framework schema change to a database, applied in order; Identity applies the ones its databases lack
@@ -1152,12 +1152,12 @@ Net4.8
 dev
   The two branches of the Viking repository. `Net4.8` holds the installed Viking client (WCF), VikingAU and the WCF
   annotation server, in .NET Framework 4.8; `dev` holds the gRPC servers, Docker files and gRPC clients. See [Build
-  and test from source](../how-to/build-and-test-from-source.md).
+  and test from source](https://github.com/jamesra/Viking/blob/dev/guides/how-to/build-and-test-from-source.md).
 
 operator machine
   A Windows or Linux machine that deploys the stacks to the hosts over SSH with `stack.ps1 -Target`, but runs no
   service and holds no host secrets. See [Set up a new operator
-  machine](../how-to/set-up-a-new-operator-machine.md).
+  machine](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/set-up-a-new-operator-machine.md).
 
 recovery model
   The SQL Server setting that decides how long the transaction log is kept: in `SIMPLE` it is reused at once, in
@@ -1167,7 +1167,7 @@ restart policy
   Docker's per-container rule for starting a container again after it stops or the host reboots: `no`,
   `on-failure`, `unless-stopped` or `always`. A container with `unless-stopped` or `always` comes back after every
   reboot, even one no {term}`stack` manages. See
-  [Find containers a host runs outside its stacks](../how-to/find-containers-a-host-runs-outside-its-stacks.md).
+  [Find containers a host runs outside its stacks](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/find-containers-a-host-runs-outside-its-stacks.md).
 
 reverse proxy
   A server that takes every incoming connection and passes it to the service behind it chosen by the name asked for.
@@ -1181,12 +1181,12 @@ run env
 Sam2Trainer
   The source repository for automatic segmentation: it trains the {term}`SAM2` models and holds the segmentation
   server. See
-  [How Nornir, Viking and Sam2Trainer fit together](../explanation/how-nornir-viking-and-sam2trainer-fit-together.md).
+  [How Nornir, Viking and Sam2Trainer fit together](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-nornir-viking-and-sam2trainer-fit-together.md).
 
 scratch layout
   A private throwaway folder with a copy of a host's `Run/` settings, given to `stack.ps1` with `-Root`, so a
   settings change can be checked with `config` and `doctor` before the live stack reads it. See
-  [Rehearse a stack change on a scratch layout](../how-to/rehearse-a-stack-change-on-a-scratch-layout.md).
+  [Rehearse a stack change on a scratch layout](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/rehearse-a-stack-change-on-a-scratch-layout.md).
 
   Also called: staging copy, dry-run configuration.
 
@@ -1211,7 +1211,7 @@ stack
 submodule pointer
   The commit of a submodule's repository that the parent repository records. After you commit inside a submodule,
   commit the new pointer in the parent too. `git submodule status` shows `+` where they differ. See
-  [Build and test from source](../how-to/build-and-test-from-source.md).
+  [Build and test from source](https://github.com/jamesra/Viking/blob/dev/guides/how-to/build-and-test-from-source.md).
 
 target
   A host that `stack.ps1` acts on from the {term}`operator machine`, chosen with `-Target <name>`: the key of its
@@ -1221,12 +1221,12 @@ target
 targets file
   `Run/_host/targets.psd1` on an {term}`operator machine`: one entry per host with its SSH login and folders, which
   `stack.ps1 -Target <host>` reads to reach that host. See
-  [Set up the operator machine's targets file](../how-to/set-up-the-operator-machines-targets-file.md).
+  [Set up the operator machine's targets file](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/set-up-the-operator-machines-targets-file.md).
 
 test stack
   The throwaway annotation server, SQL Server (database `AnnotationTest`) and {term}`DevTest Identity` that
   `Start-AnnotationTestStack.ps1` starts in Docker on your machine, rebuilt from the same data each run. Integration
-  tests refuse to run against anything else. See [Run the servers locally](../how-to/run-the-servers-locally.md).
+  tests refuse to run against anything else. See [Run the servers locally](https://github.com/jamesra/Viking/blob/dev/guides/how-to/run-the-servers-locally.md).
 
 test application
   A second IIS application set up to run the Debug build of a volume's services, for reproducing a fault.
@@ -1256,7 +1256,7 @@ VLAN
 WCF
   Windows Communication Foundation, the .NET Framework protocol used by the installed Viking client and the WCF
   annotation server, both in the Net4.8 branch. See {term}`Net4.8` and
-  [Run the WCF annotation server locally](../how-to/run-the-wcf-annotation-server-locally.md).
+  [Run the WCF annotation server locally](https://github.com/jamesra/Viking/blob/Net4.8/guides/how-to/run-the-wcf-annotation-server-locally.md).
 
 WebApi
   Identity's Permissions API, served on its own port beside the sign-in (issuer) and management site, and reached

@@ -56,7 +56,7 @@ everything afresh).
 
 ## 3. Claim the cell while you work on it
 
-Press **F4** over the cell for `In Progress: <your user name>` (on RC1: no key, {ref}`RC1's keys <rc1-keys>`; add the
+Press **F4** over the cell for `In Progress: <your user name>` (on RC1: no key, [RC1's keys](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md#rc1-keys); add the
 tag in the **Properties** window as in [Label, tag and add notes](label-tag-and-note-a-structure.md)). The reviewer
 then knows not to start a second pass while you fix the first.
 

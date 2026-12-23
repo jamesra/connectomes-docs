@@ -28,7 +28,7 @@ Most of the types an annotator uses daily have a key (**C** cell, **R** ribbon, 
 StartVaricosity, EndVaricosity, Golgi Plaque, Lysosome, Basal Body and Coated Pits. A key letter in a type's
 **Code** is only a label, not a key (in RC1 the Loop type's code is `L`, but **L** places a Plaque-like Post).
 
-You need an account with annotation rights on the volume ([Accounts and tokens](accounts-and-tokens.md)). Which type
+You need an account with annotation rights on the volume ([Accounts and tokens](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/accounts-and-tokens.md)). Which type
 to use, and where: [Mark organelles and markers](mark-organelles-and-markers.md),
 [Recognise structures in the tissue](../explanation/recognise-structures.md) and
 [Structure types and links](../reference/structure-types-and-links.md).

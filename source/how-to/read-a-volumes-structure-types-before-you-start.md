@@ -51,7 +51,7 @@ You can do this before your account has annotation rights: reading changes nothi
    under the type tree says which.
 6. Press **F1** in the viewer. The help list shows the keys this volume's settings file binds, which type each one
    places, and keys that cannot work because another action has them
-   ([How a volume's settings file is served](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md)).
+   ([How a volume's settings file is served](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md)).
    A type with no key is placed from the **Structure Types** tab
    ([Place a structure type that has no key](place-a-structure-type-that-has-no-key.md)).
 

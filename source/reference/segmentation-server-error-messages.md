@@ -21,7 +21,7 @@ sources:
 # Segmentation server error messages
 
 Every error the segmentation server returns to a request, what Viking shows for it, and what the operator does. Start-up
-errors (certificate, GPU, model manifest) are in [Operate the segmentation server](../how-to/operate-the-segmentation-server.md), **Troubleshooting**;
+errors (certificate, GPU, model manifest) are in [Operate the segmentation server](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md), **Troubleshooting**;
 messages Viking shows before it reaches a server are in [Viking error messages](viking-error-messages.md), **Segmentation**.
 
 ## Where the message appears
@@ -61,14 +61,14 @@ before any restart.
 
 | Detail | Cause | Fix |
 |---|---|---|
-| `No upload or TilesAnswer within <s>s of TilesNeeded.` | The server asked Viking for tiles and got none within `SEGMENTATION_TILE_ANSWER_TIMEOUT_SECONDS` (default 60). Usually a slow or broken tile download on the annotator's side. | Check that the annotator's tiles load. Many users at once: check the tile server. To allow more time, set `SEGMENTATION_TILE_ANSWER_TIMEOUT_SECONDS` in the run env ([Settings in the run env](../how-to/operate-the-segmentation-server.md#settings-in-the-run-env)). |
+| `No upload or TilesAnswer within <s>s of TilesNeeded.` | The server asked Viking for tiles and got none within `SEGMENTATION_TILE_ANSWER_TIMEOUT_SECONDS` (default 60). Usually a slow or broken tile download on the annotator's side. | Check that the annotator's tiles load. Many users at once: check the tile server. To allow more time, set `SEGMENTATION_TILE_ANSWER_TIMEOUT_SECONDS` in the run env ([Settings in the run env](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md#settings-in-the-run-env)). |
 | `Only <k> of <n> announced mask tiles arrived within <s>s.` | An edited mask was sent too slowly. | The same. |
-| `no tile request, tile or result for 5 minutes` or `no progress or result for 5 minutes` | Viking's own idle limit: the server went quiet. | Check the server's health and GPU ([Operate the segmentation server](../how-to/operate-the-segmentation-server.md), **Check the servers**). |
+| `no tile request, tile or result for 5 minutes` or `no progress or result for 5 minutes` | Viking's own idle limit: the server went quiet. | Check the server's health and GPU ([Operate the segmentation server](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md), **Check the servers**). |
 
 ## Over a limit (`ResourceExhausted`)
 
 The message names the environment variable the server reads the limit from. Each can be raised in the run env of the segmentation stack
-([Settings in the run env](../how-to/operate-the-segmentation-server.md#settings-in-the-run-env)); the defaults below apply while a key is empty. A refusal is also logged as `Request refused: <what>=<n> is over the limit of <limit>`.
+([Settings in the run env](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md#settings-in-the-run-env)); the defaults below apply while a key is empty. A refusal is also logged as `Request refused: <what>=<n> is over the limit of <limit>`.
 
 | Detail | Default | What to do |
 |---|---|---|
@@ -86,9 +86,9 @@ These come from `SegmentLocation` (the gallery and location-based requests), whi
 
 | Status: detail | Cause | Fix |
 |---|---|---|
-| `NotFound`: `Annotation context <id> is not assigned to this server.` | The volume's annotated volume is not assigned to this Segmentation Service in Identity. The server refreshes the list every 10 minutes, or within a minute when a request names a new context. | Identity management site: the service's **Edit**, **Assigned annotated volumes** ([Operate the segmentation server](../how-to/operate-the-segmentation-server.md), **Add a model**, step 5). |
+| `NotFound`: `Annotation context <id> is not assigned to this server.` | The volume's annotated volume is not assigned to this Segmentation Service in Identity. The server refreshes the list every 10 minutes, or within a minute when a request names a new context. | Identity management site: the service's **Edit**, **Assigned annotated volumes** ([Operate the segmentation server](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md), **Add a model**, step 5). |
 | `FailedPrecondition`: `The VikingXML of <volume> cannot be read.` | The server cannot fetch the volume's VikingXML. | Open the VikingXML URL from the compute host; check the IIS host and the proxy. |
-| `FailedPrecondition`: `No OData root for <volume>: set SEGMENTATION_ODATA_TEMPLATE.` | The volume's VikingXML names no annotation service to derive the OData address from, and the server has no `SEGMENTATION_ODATA_TEMPLATE`. | Fix the VikingXML's `VolumeToEndpoint`. Or set `SEGMENTATION_ODATA_TEMPLATE` in the run env ([Settings in the run env](../how-to/operate-the-segmentation-server.md#settings-in-the-run-env)). |
+| `FailedPrecondition`: `No OData root for <volume>: set SEGMENTATION_ODATA_TEMPLATE.` | The volume's VikingXML names no annotation service to derive the OData address from, and the server has no `SEGMENTATION_ODATA_TEMPLATE`. | Fix the VikingXML's `VolumeToEndpoint`. Or set `SEGMENTATION_ODATA_TEMPLATE` in the run env ([Settings in the run env](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md#settings-in-the-run-env)). |
 | `NotFound`: `<volume> has no location <ids>.` | The location was deleted or the id is wrong. | Nothing on the server. |
 | `FailedPrecondition`: `Section <z> of <volume> has no tileset.` or `... has no tileset '<name>'; it has [...]` | The section has no tiles in the VikingXML, or the client named a tileset the section lacks. | Check the section in the VikingXML ([Repair a volume's VolumeData XML](../how-to/repair-a-volumes-volumedata-xml.md)). |
 | `FailedPrecondition`: `Section <z> of <volume> is not readable here and the client does not provide images.` | The server cannot read full-resolution tiles for that section. For a location request it reads the volume's default tileset; a volume with none uses the section's first tileset (by name) that has full-resolution tiles, so a coarse overlay tileset (for example one on a CMP section) is not chosen. | Check the tile path from the compute host. |
@@ -109,11 +109,11 @@ Viking recognizes these by the `MODEL_MISMATCH` prefix of the detail.
 
 | Status: detail | Server log | Fix |
 |---|---|---|
-| `Unavailable`: `CUDA context lost after a GPU reset or host sleep; segmentation server is restarting.` | `CUDA context lost (...); exiting so Docker can restart the process` | Docker restarts it. Repeated: [Operate the segmentation server](../how-to/operate-the-segmentation-server.md), **Troubleshooting**. |
-| `Unavailable` with a connection error in the detail (Viking: `didn't answer`) | — | The server or proxy is down: `stack.ps1 viking-segmentation status -Target compute`, then [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md), **Proxied names**. |
+| `Unavailable`: `CUDA context lost after a GPU reset or host sleep; segmentation server is restarting.` | `CUDA context lost (...); exiting so Docker can restart the process` | Docker restarts it. Repeated: [Operate the segmentation server](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md), **Troubleshooting**. |
+| `Unavailable` with a connection error in the detail (Viking: `didn't answer`) | — | The server or proxy is down: `stack.ps1 viking-segmentation status -Target compute`, then [Troubleshoot the server hosts](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/troubleshoot-server-hosts.md), **Proxied names**. |
 | `Internal`: `Error processing segmentation request.` | `Tile segmentation failed` with a traceback | Save the log and report the traceback to the Sam2Trainer owner. |
 | `Internal`: `Error uploading tile.` | `Error uploading tile` with a traceback | The same. |
-| `Internal`: `Could not store the manual traces.`, `Could not forget the locations.`, `Could not create the job.` | A traceback from the results store | Check disk space under `Data/viking-segmentation/cache/segmentation-results` ([Free disk space on a host](../how-to/free-disk-space-on-a-host.md)). |
+| `Internal`: `Could not store the manual traces.`, `Could not forget the locations.`, `Could not create the job.` | A traceback from the results store | Check disk space under `Data/viking-segmentation/cache/segmentation-results` ([Free disk space on a host](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/free-disk-space-on-a-host.md)). |
 | Viking: `Segment failed: The segmentation stream ended without a result.` | Often `SegmentTiles req=<id> abandoned: ...` | The stream closed early, for example on a restart. Retry. |
 
 ## Requests a current Viking never sends

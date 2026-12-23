@@ -44,7 +44,7 @@ example `In Progress: <user name>`, and saves at once.
 
 | Key | Tag | Use it for |
 | --- | --- | --- |
-| **F4** (on RC1: no key, {ref}`RC1's keys <rc1-keys>`) | `In Progress: <your user name>` | You are tracing this cell now. |
+| **F4** (on RC1: no key, [RC1's keys](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md#rc1-keys)) | `In Progress: <your user name>` | You are tracing this cell now. |
 | **Shift+F4** (on RC1: no key) | `Check: <your user name>` | You want someone to check it. |
 | **F8** | `Done: <your user name>` | You have finished it. |
 | **F9** | `Needs Work: <your user name>` | It has errors or unfinished parts. |

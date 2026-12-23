@@ -85,7 +85,7 @@ are newer than the restored ones; clear its caches as below.
 2. **The section-correction service.** Its host operator empties the service's `.stos` cache folder
    (`VIKING_CORRECTIONS_CACHE_DIR`, by default `<STACK_DATA_DIR>/cache`), then rebuilds the volume with the menu
    and answers `y` to `Rebuild <volume> even if its corrections are current?`
-   ([Operate the section-correction service](operate-the-section-correction-service.md), step 3). Without the empty
+   ([Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md), step 3). Without the empty
    cache the service rebuilds from the rebuilt transforms, or finds nothing changed.
 
 ## 4. Refresh the stored volume positions again

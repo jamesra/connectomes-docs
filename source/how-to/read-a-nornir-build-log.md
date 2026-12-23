@@ -52,7 +52,7 @@ next).
 |---|---|
 | `<volume>/logs/log-<session>.txt` | Everything the main process logs. Without `-debug`: warnings and errors only. With `-debug`: everything, down to debug lines. The TEM scripts always pass `-debug`. |
 | `<volume>/logs/log-<session>-Errors.txt` | Errors only. Empty for a clean run. It also holds a crash's traceback. |
-| `$NORNIR_LOG_ROOT/<YYYY-MM-DD>/nornir-session-<session>.log` | The main process's lines and those logged inside pool worker processes. `NORNIR_LOG_ROOT` is `/var/log/nornir` in the appliance and `/workspace/.nornir-logs` in the [programmer shell](nornir-programmer-shell.md) (developers' shell). |
+| `$NORNIR_LOG_ROOT/<YYYY-MM-DD>/nornir-session-<session>.log` | The main process's lines and those logged inside pool worker processes. `NORNIR_LOG_ROOT` is `/var/log/nornir` in the appliance and `/workspace/.nornir-logs` in the [programmer shell](https://github.com/jamesra/nornir/blob/dev/guides/how-to/nornir-programmer-shell.md) (developers' shell). |
 | `$NORNIR_LOG_ROOT/<YYYY-MM-DD>/nornir-session-<session>-errors.log` | Warnings and errors only. |
 | Your `tee` file (step 1) | Everything above, the progress lines, and the traceback of a crash. |
 | `<volume>/Timing.txt` | One line per pipeline run: date, time, name and run time, also for a run that crashed. |
@@ -170,7 +170,7 @@ the pipeline step (here a `Select` checking the transform before Assemble used i
 Without `-debug`, a stage that raises is logged instead, between two lines of dashes:
 `<module>.<function> Exception`, then the traceback. Search for `Exception$` in the main log.
 
-To go further, re-run the step under a debugger: [Debug and profile Nornir Python](debug-and-profile-nornir-python.md).
+To go further, re-run the step under a debugger: [Debug and profile Nornir Python](https://github.com/jamesra/nornir/blob/dev/guides/how-to/debug-and-profile-nornir-python.md).
 
 ## Troubleshooting
 

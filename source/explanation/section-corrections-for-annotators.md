@@ -98,4 +98,4 @@ alignment with corrections off.
 The service checks daily and rebuilds a volume's maps on its own after annotations or registrations change, once
 editing has paused for a while, and once a week in full. A cell you traced this morning usually has no effect on the map until the next
 rebuild. Operators can check build times and rebuild by hand:
-[Operate the section-correction service](../how-to/operate-the-section-correction-service.md).
+[Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md).

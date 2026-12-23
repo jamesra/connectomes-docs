@@ -33,8 +33,8 @@ This page replaces its `ssl_certificate` lines and its self-signed rehearsal cer
 |---|---|---|
 | A `stack.ps1` web host that already runs `viking-proxy` and `viking-certs` | `viking-proxy` | [Case A](#case-a-a-host-with-viking-proxy-and-viking-certs) |
 | A server of its own (a lab machine with only nginx and Docker) | The volume nginx itself | [Case B](#case-b-a-server-of-its-own) |
-| A host that receives its certificate from the web host (`TLS_MODE=manual`, the compute host) | `viking-proxy` on the web host | Case A on the web host; then copy the certificate across with `stack.ps1 certs push` ([TLS](../reference/viking/server/deployment/tls.rst), Renewal) |
-| A certificate your IT department issues by hand | Either | Your case, with `TLS_MODE=manual`: put the files in with `stack.ps1 certs manual` ([TLS](../reference/viking/server/deployment/tls.rst), Modes) |
+| A host that receives its certificate from the web host (`TLS_MODE=manual`, the compute host) | `viking-proxy` on the web host | Case A on the web host; then copy the certificate across with `stack.ps1 certs push` ([TLS](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/tls.rst), Renewal) |
+| A certificate your IT department issues by hand | Either | Your case, with `TLS_MODE=manual`: put the files in with `stack.ps1 certs manual` ([TLS](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/tls.rst), Modes) |
 
 Both cases need a DNS name for the volume server that resolves, from the internet, to the host that answers port
 80. The certificate authority fetches a challenge file over plain HTTP on port 80 before it issues.
@@ -198,7 +198,7 @@ checkout on the server to build the renewer's image (it is not published).
    ```
 
    For an authority that needs an account binding (InCommon through IT), use `TLS_MODE=acme-eab` with
-   `TLS_ACME_SERVER`, `TLS_EAB_KID` and `TLS_EAB_HMAC_KEY` ([TLS](../reference/viking/server/deployment/tls.rst),
+   `TLS_ACME_SERVER`, `TLS_EAB_KID` and `TLS_EAB_HMAC_KEY` ([TLS](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/tls.rst),
    Modes).
 
 ## C. Check the certificate the server sends

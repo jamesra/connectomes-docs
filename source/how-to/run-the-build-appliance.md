@@ -38,7 +38,7 @@ commands below. Every verb is in [stack.ps1 commands](../reference/stack-command
 
 ## 1. Set up the host
 
-On the compute host this is done by [Set up the server hosts](set-up-server-hosts.md), steps 2 and 4. Then:
+On the compute host this is done by [Set up the server hosts](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/set-up-server-hosts.md), steps 2 and 4. Then:
 
 1. Load the CIFS driver at every boot:
 
@@ -185,7 +185,7 @@ Folders a running container mounts are never removed.
 | `Image: nornir:prod (GPU=False)` on a GPU host | The GPU probe failed. | Run `pwsh /srv/src/nornir/nornir-docker/Test-NornirGpu.ps1`; on Ubuntu run `bootstrap-ubuntu.sh --gpu` again and check `stack.ps1 doctor`. |
 | Builds missing from the dashboard | The dashboard was not running when `nornir-build` started, or `NORNIR_MQTT_HOST` is set. | Start the dashboard, leave `NORNIR_MQTT_HOST` unset, then `stack.ps1 nornir-build rebuild`. |
 
-More: [Troubleshoot the server hosts](troubleshoot-server-hosts.md).
+More: [Troubleshoot the server hosts](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/troubleshoot-server-hosts.md).
 
 ## Less common
 

@@ -19,7 +19,7 @@ sources:
 Every stack, action, tool and option of `stack.ps1`, the one command that starts, stops and inspects every Nornir and
 Viking server stack, on this machine or on a remote host.
 
-For the everyday tasks in order, see [Deploy and update stacks](../how-to/deploy-and-update-stacks.md).
+For the everyday tasks in order, see [Deploy and update stacks](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/deploy-and-update-stacks.md).
 `Get-Help <root>/stack.ps1 -Full` prints the script's own help.
 
 ```none
@@ -92,7 +92,7 @@ Before `restart`, `rebuild`, `down` and a `model` change that recreates servers,
 saved to `Logs/<stack>/<stack>-before-<action>-<time>.log` (the newest 20 are kept). It is always the whole stack's
 log, also with `-Service`. `up`, `model -Remove` and the script stacks (`nornir-build`, `nornir-dashboard`) save
 none. Finding and reading them:
-[Find and read a stack's saved before-action console logs](../how-to/find-and-read-a-stacks-saved-before-action-console-logs.md).
+[Find and read a stack's saved before-action console logs](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/find-and-read-a-stacks-saved-before-action-console-logs.md).
 
 `logs` always prints a timestamp (UTC) on each line. `-Since` and `-Until` take an absolute time
 (`2026-12-07T14:15:00Z`) or a length back from now (`30m`, `2h`); with both, add a large `-Tail` to save a whole
@@ -106,7 +106,7 @@ stack.ps1 viking-identity logs -Target web -Since 2026-12-07T14:15:00Z -Until 20
 `PASSWD`, `PWD`, `APIKEY`, `API_KEY` or `PRIVATE`, or end in `_KEY`: they show as `<set>`, `<empty>` or
 `<placeholder>`. A `password=` or `pwd=` inside any other variable (a connection string) shows as `<hidden>`.
 Everything else is printed as it is (host names, paths, ports), so keep its output out of tickets and chat, or redact
-it first ([Redact stack output before you share it](../how-to/find-where-a-stacks-setting-or-secret-is-set.md#redact-stack-output-before-you-share-it)).
+it first ([Redact stack output before you share it](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/find-where-a-stacks-setting-or-secret-is-set.md#redact-stack-output-before-you-share-it)).
 `env` prints no values at all.
 
 - `exec` and `shell` use `-Service`, else the registry's `DefaultService`, else the stack's only service; a stack with
@@ -115,7 +115,7 @@ it first ([Redact stack output before you share it](../how-to/find-where-a-stack
   the rest of the stack is untouched. Use it after a bind-mounted file (a sidecar's script, an `appsettings.json`)
   changed on disk: the running container still sees the old file, and a restart or a recreate both load the new
   one; `restart -Service` also saves the console log first and applies any compose change
-  ([Recreate one container after its bind-mounted file or setting changed](../how-to/recreate-one-container-after-its-bind-mounted-file-or-setting-changed.md)).
+  ([Recreate one container after its bind-mounted file or setting changed](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/recreate-one-container-after-its-bind-mounted-file-or-setting-changed.md)).
 - `up`, `restart`, `rebuild` and `config` (not `config -Render` or `env`) first check the stack's required keys and secret files, and stop with the
   list of what is missing.
 - `model` writes `Run/<stack>/compose.generated.yaml`, merged after the compose files on every later action.
@@ -127,7 +127,7 @@ it first ([Redact stack output before you share it](../how-to/find-where-a-stack
 | `list` | Registered stacks, engines, and which ones this host runs. |
 | `targets` | The targets in `Run/_host/targets.psd1`. |
 | `doctor` | Checks the layout folders, `host.env`, Docker and compose v2, each host stack's settings and `compose config`, launchers, the Viking checkout's branch, GPU runtime (GPU stacks), the certificate and its names, DNS for each name the certificate must cover (`TLS_HOSTNAMES` when set, else every `VIKING_HOSTNAME_*`, plus the names in viking-certs' `names.d`; wildcards skipped), the proxy's upstreams, and on Linux that `DOCKER-USER` filters every port a segmentation container publishes on all addresses, and sshd. Exit code 1 when any line is `[FAIL]`. On an operator machine (`NORNIR_DOCKER_HOST_STACKS=none`) it checks only `ssh`, `scp`, `git`, PowerShell 7 and the {term}`targets file`. |
-| `secrets new <stack> [KEY ...]` | Gives a random value to the stack's required `*_SECRET`, `*_TOKEN` and `*_PASSWORD` keys that are empty, to keys still holding `REPLACE_WITH_GENERATED...`, and to any key named. Shared client secrets (`VIKING_<CLIENT>_CLIENT_SECRET`) go to `Run/_host/secrets/secrets.env`, the rest to the stack's `secrets/secrets.env` or where the placeholder is. Keeps keys that have a value; never generates SQL passwords or connection strings. Details: [Accounts and tokens](../how-to/accounts-and-tokens.md). |
+| `secrets new <stack> [KEY ...]` | Gives a random value to the stack's required `*_SECRET`, `*_TOKEN` and `*_PASSWORD` keys that are empty, to keys still holding `REPLACE_WITH_GENERATED...`, and to any key named. Shared client secrets (`VIKING_<CLIENT>_CLIENT_SECRET`) go to `Run/_host/secrets/secrets.env`, the rest to the stack's `secrets/secrets.env` or where the placeholder is. Keeps keys that have a value; never generates SQL passwords or connection strings. Details: [Accounts and tokens](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/accounts-and-tokens.md). |
 | `secrets copy <KEY> -From <target> -To <target>` | Copies one shared client secret (`VIKING_<CLIENT>_CLIENT_SECRET`) from one host's `Run/_host/secrets/secrets.env` to another's over SSH, without printing it; `local` is this machine. Refuses any other key. |
 | `secrets list [<stack>]` | Key names and their state (`set`, `empty`, `placeholder`), never values: the keys in `Run/_host/secrets/secrets.env`, in the stack's `secrets/secrets.env`, and the secret-looking keys of its run env (the same names `config -Render` masks, above). A secret the stack's registry entry requires or generates that no file sets is listed as `missing`, `(required, in no file)`. Without a stack: the host file and every stack in `NORNIR_DOCKER_HOST_STACKS`. |
 | `certs status` | Installed certificate: key match, issuer, days left, intermediates, names covered, last renewal. |

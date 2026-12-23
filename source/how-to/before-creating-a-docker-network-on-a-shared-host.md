@@ -25,7 +25,7 @@ that server: annotations stop saving and loading, and builds stop reading their 
 "wrong subnet"; it looks like the server went down.
 
 On an Ubuntu host set up with `bootstrap-ubuntu.sh`, Docker's default address pools are narrowed so a network
-without a subnet never takes a `192.168.x.x` range ([Set up the server hosts](set-up-server-hosts.md), step 2).
+without a subnet never takes a `192.168.x.x` range ([Set up the server hosts](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/set-up-server-hosts.md), step 2).
 That does not cover a host whose `daemon.json` already set pools, or a LAN server in the remaining
 range, so give every network its own subnet anyway.
 
@@ -109,7 +109,7 @@ docker network create --subnet 10.<a>.<b>.0/24 <network name>
 ```
 
 **The backend network that `stack.ps1` creates** (`VIKING_BACKEND_NETWORK`,
-[Run the proxy and segmentation on one host over the backend network](run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.md)):
+[Run the proxy and segmentation on one host over the backend network](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.md)):
 `stack.ps1` creates it with `docker network create <name>` and no subnet, but only when it is missing. Create it by
 hand with `--subnet` first, before the first `up` that uses it; `stack.ps1` then leaves it alone.
 
@@ -142,4 +142,4 @@ bridge. Then run `stack.ps1 doctor` on the host.
 
 ## Related
 
-- [Troubleshoot the server hosts](troubleshoot-server-hosts.md).
+- [Troubleshoot the server hosts](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/troubleshoot-server-hosts.md).

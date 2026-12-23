@@ -58,7 +58,7 @@ volume names that volume's IDs; check the type list before you run it on another
 RC1 has two boundary types: **INL-IPL Boundary** (224, note "Boundary between the Inner Nuclear Layer and the Inner
 Plexiform Layer") and **IPL-GCL Boundary** (235, note "Marks transition from Inner Plexiform Layer to Ganglion Cell
 Layer"). Both are circles with no parent type. In Viking's default keys they are **Ctrl+I** and **Ctrl+Shift+I**;
-on RC1 the second key doesn't work ({ref}`RC1's keys <rc1-keys>`), so annotators pick the type in the **Structure
+on RC1 the second key doesn't work ([RC1's keys](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md#rc1-keys)), so annotators pick the type in the **Structure
 Types** tab ([Place a structure type that has no key](../how-to/place-a-structure-type-that-has-no-key.md)).
 
 ```{image} ../_static/figures/pits-and-borders/ipl-border-markers.jpg

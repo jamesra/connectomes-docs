@@ -95,7 +95,7 @@ Checking registrations in {term}`Pyre` or developing Nornir instead:
   the brightness range or the tile pruning for the sections that need it.
 - [Check tile brightness gains after import](../how-to/check-tile-brightness-gains-after-import.md):
   CrushGainFirst, the gain log line, per-tile gains, and what "Tile gains changed" means.
-- [Compute code histograms for older quantized volumes](../how-to/compute-code-histograms-for-older-crushed-volumes.md):
+- [Compute code histograms for older quantized volumes](https://github.com/jamesra/nornir/blob/dev/guides/how-to/compute-code-histograms-for-older-crushed-volumes.md):
   add the histogram and display range to volumes imported before Nornir kept them.
 - [Repair a missing or damaged pyramid tile](../how-to/repair-a-missing-or-damaged-pyramid-tile.md): find a short or
   unreadable {term}`tile pyramid` level and rebuild it.
@@ -196,11 +196,11 @@ Checking registrations in {term}`Pyre` or developing Nornir instead:
   the same refresh from the command line with {term}`VikingAU`, with the frame check as the test.
 - [Roll back a SliceToVolume1 rebuild after positions were refreshed](../how-to/roll-back-a-slicetovolume1-rebuild-after-positions-were-refreshed.md):
   restore, clear cached transforms, refresh, check.
-- [Empty the section-correction service's transform cache and force a rebuild](../how-to/empty-the-section-correction-services-transform-cache.md):
+- [Empty the section-correction service's transform cache and force a rebuild](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/empty-the-section-correction-services-transform-cache.md):
   after older {term}`.stos` files were restored.
 - [Check that a restored registration reached the server](../how-to/check-that-a-restored-registration-reached-the-server.md):
   what Viking, VikingAU and the correction service will load.
-- [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md): drop a stale {term}`correction set`
+- [Remove a correction set no context uses](https://github.com/jamesra/Viking/blob/dev/guides/how-to/remove-a-correction-set-no-context-uses.md): drop a stale {term}`correction set`
   such as RC1's grid16.
 - [Check that annotators' Viking caches match the server after a registration change](../how-to/check-annotators-viking-caches-after-a-registration-change.md):
   what each annotator does.

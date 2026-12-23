@@ -26,7 +26,7 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Topic | Site | Path |
 |---|---|---|
 | Viking overview | Viking | `index.rst` (its install section is superseded by [Install Viking](../how-to/install-viking.md)) |
-| Viking server architecture | umbrella (pulled from Viking dev) | `Documentation/source/server/architecture.rst`, [Architecture](viking/server/server/architecture.rst) |
+| Viking server architecture | umbrella (pulled from Viking dev) | `Documentation/source/server/architecture.rst`, [Architecture](https://github.com/jamesra/Viking/blob/dev/Documentation/source/server/architecture.rst) |
 | Viking client architecture | umbrella | [Viking: how annotators trace circuits](../explanation/viking.md) (Viking-Net4.8 has no client architecture page) |
 
 ## Tutorials and how-to
@@ -72,12 +72,12 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Nornir publication notes (citations, formulas, method decisions) | Nornir | `publication_notes.md` |
 | Viking credits (programmers and contributors) | Viking | `about.rst` (dev and Net4.8) |
 | Viking methods (paper drafts, factsheets) | Viking | `methods/` (dev only) |
-| Viking developer docs (gRPC, mesh) | umbrella (pulled from Viking dev) | `Documentation/source/developerdocs/`, [Developer Documentation](viking/server/developerdocs/toctree.rst) |
-| Viking client version history (1.1.x) | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/versionhistory.rst`, [Version Information](viking/client/versionhistory.rst) |
+| Viking developer docs (gRPC, mesh) | umbrella (pulled from Viking dev) | `Documentation/source/developerdocs/`, [Developer Documentation](https://github.com/jamesra/Viking/blob/dev/Documentation/source/developerdocs/toctree.rst) |
+| Viking client version history (1.1.x) | umbrella (pulled from Viking-Net4.8) | `Documentation/source/Client/versionhistory.rst`, [Version Information](https://github.com/jamesra/Viking/blob/Net4.8/Documentation/source/Client/versionhistory.rst) |
 | Viking client change log | umbrella (pulled from Viking-Net4.8) | `VikingChangelog.md`, [Viking changelog](viking/client/changelog.md) |
 | Viking keyboard shortcuts | umbrella (generated from Viking-Net4.8 code) | `Clients/**` `KeyBinding` tables and `Clients/Viking/WebAnnotation/UserSettings.xml`, [Keyboard shortcuts](viking/client/shortcuts.md) |
 | VikingVolume XML | umbrella (pulled from Viking dev) | `Documentation/source/server/viking_volume_xml.rst`, [The VikingXML format](viking/server/server/viking_volume_xml.rst) |
-| Viking decision records (dev) | umbrella (pulled from Viking dev) | `Documentation/source/decisions/`, [Decision records](viking/server/decisions/index.md) |
+| Viking decision records (dev) | umbrella (pulled from Viking dev) | `Documentation/source/decisions/`, [Decision records](https://github.com/jamesra/Viking/blob/dev/Documentation/source/decisions/index.md) |
 | Decision records | each repo | `decisions/` (see rules above) |
 
 ## Moved to this site
@@ -86,7 +86,7 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 |---|---|---|
 | Volumes allowed in examples | [Example volumes](example-volumes.md) | new |
 | From tissue to circuit (end-to-end overview) | [From tissue to circuit](../explanation/tissue-to-circuit.md) | new |
-| Accounts and tokens | [Accounts and tokens](../how-to/accounts-and-tokens.md) | Nornir and Viking `deployment/accounts_and_tokens.rst` |
+| Accounts and tokens | [Accounts and tokens](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/accounts-and-tokens.md) | Nornir and Viking `deployment/accounts_and_tokens.rst` |
 | Glossary | [Glossary](glossary.md) | new |
 | What the Nornir TEM pipeline does to the images | [Nornir TEM pipeline](../explanation/nornir-tem-pipeline.md) | new |
 | C4 context and containers | [Architecture](../explanation/architecture/index.md) | new |
@@ -113,9 +113,9 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Links to a location far away (long-distance mislinks) | [Find and fix a link to a location far away](../how-to/find-and-fix-a-link-to-a-location-far-away.md) | new |
 | Unlinked synapse and gap junction halves of your cells | [Find your cells' unlinked synapse halves across the volume](../how-to/find-your-cells-unlinked-synapse-halves-across-the-volume.md) | new |
 | Trace a cell, link synapses and gap junctions, fix mistakes | [Trace a cell and its connections](../how-to/trace-a-cell-and-its-connections.md) | new |
-| Build and test from source | [Build and test the tools from source](../how-to/build-and-test-from-source.md) | new |
-| Cross-repository changes | [Make a change that spans repositories](../how-to/make-a-cross-repo-change.md) | new |
-| Contributing to this site | [Add or change a page on this site](../how-to/contribute-to-this-site.md) | new (connectomes-docs README keeps the build summary) |
+| Build and test from source | [Build and test the tools from source](https://github.com/jamesra/Viking/blob/dev/guides/how-to/build-and-test-from-source.md) | new |
+| Cross-repository changes | [Make a change that spans repositories](https://github.com/jamesra/Viking/blob/dev/guides/how-to/make-a-cross-repo-change.md) | new |
+| Contributing to this site | [Add or change a page on this site](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/contribute-to-this-site.md) | new (connectomes-docs README keeps the build summary) |
 | Mark the ends of a cell (Terminal, Off Edge, Untraceable) | [Mark the ends of a cell](../how-to/mark-the-ends-of-a-cell.md) | new |
 | Settle one cell's unmarked ends | [Settle one cell's unmarked ends: cell 260 in RC1](../tutorials/settle-one-cells-unmarked-ends.md) | new |
 | Labels, tags and notes on structures | [Label, tag and add notes](../how-to/label-tag-and-note-a-structure.md) | new |
@@ -133,36 +133,36 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Check your cells after a section was rebuilt or remapped | [Check your cells after a section was rebuilt or remapped](../how-to/check-your-cells-after-a-section-was-rebuilt-or-remapped.md) | new |
 | Recover edits made while a section's mosaic was being replaced | [Recover edits made while a section's mosaic was being replaced](../how-to/recover-edits-made-while-a-sections-mosaic-was-being-replaced.md) | new |
 | Nornir build log messages | [Nornir build messages](../reference/nornir-build-messages.md) | new |
-| Segmentation models: add, swap, caches, GPU | [Operate the segmentation server](../how-to/operate-the-segmentation-server.md) | new; reference stays in the Viking deployment pages |
+| Segmentation models: add, swap, caches, GPU | [Operate the segmentation server](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md) | new; reference stays in the Viking deployment pages |
 | Working alongside other annotators: status tags, Last Editor, Review-only actions | [Work alongside other annotators](../how-to/work-alongside-other-annotators.md) | new |
 | Choosing a segmentation service and model | [Choose a segmentation service](../how-to/choose-a-segmentation-service.md) | new |
-| How models.json becomes compose.generated.yaml and the segmentation servers | [How models.json becomes compose.generated.yaml and the segmentation servers](../explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md) | new |
+| How models.json becomes compose.generated.yaml and the segmentation servers | [How models.json becomes compose.generated.yaml and the segmentation servers](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/explanation/how-models-json-becomes-compose-generated-yaml-and-the-segmentation-servers.md) | new |
 | Check which model answered an outline | [Check which model answered an outline](../how-to/check-which-model-answered-an-outline.md) | new |
-| Compare two segmentation models on the same cells | [Compare two segmentation models on the same cells](../how-to/compare-two-segmentation-models-on-the-same-cells.md) | new |
-| Retire or rename a segmentation model row safely | [Retire or rename a segmentation model row safely](../how-to/retire-or-rename-a-segmentation-model-row-safely.md) | new |
-| Run and check the gallery's card scorer | [Run and check the gallery's card scorer](../how-to/run-and-check-the-gallerys-card-scorer.md) | new |
+| Compare two segmentation models on the same cells | [Compare two segmentation models on the same cells](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/compare-two-segmentation-models-on-the-same-cells.md) | new |
+| Retire or rename a segmentation model row safely | [Retire or rename a segmentation model row safely](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/retire-or-rename-a-segmentation-model-row-safely.md) | new |
+| Run and check the gallery's card scorer | [Run and check the gallery's card scorer](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/run-and-check-the-gallerys-card-scorer.md) | new |
 | Annotation conventions (placement, linking) | [Annotation conventions](../explanation/annotation-conventions.md) | new; general concepts, with a 2014 Viking usage guide and RC1 as examples, plus code defaults |
-| Writing a Nornir pipeline stage | [Write a Nornir pipeline stage](../how-to/write-a-nornir-pipeline-stage.md) | new; the nornir skill `nornir-pipelines-xml` stays for agents |
-| Adding a structure type or annotation field | [Add a structure type or an annotation field](../how-to/add-a-structure-type-or-annotation-field.md) | new |
-| Running the servers locally for development | [Run the servers locally](../how-to/run-the-servers-locally.md) | new; detail stays in Viking `deployment/annotation_grpc.rst` |
+| Writing a Nornir pipeline stage | [Write a Nornir pipeline stage](https://github.com/jamesra/nornir/blob/dev/guides/how-to/write-a-nornir-pipeline-stage.md) | new; the nornir skill `nornir-pipelines-xml` stays for agents |
+| Adding a structure type or annotation field | [Add a structure type or an annotation field](https://github.com/jamesra/Viking/blob/dev/guides/how-to/add-a-structure-type-or-annotation-field.md) | new |
+| Running the servers locally for development | [Run the servers locally](https://github.com/jamesra/Viking/blob/dev/guides/how-to/run-the-servers-locally.md) | new; detail stays in Viking `deployment/annotation_grpc.rst` |
 | Disk space and run time for a volume | [Disk space and run time](volume-disk-space-and-run-time.md) | new |
 | Keeping annotations safe while rebuilding (locks, no-delete) | [Keeping annotations safe while rebuilding](../explanation/keeping-annotations-safe-while-rebuilding.md) | new |
 | Exporting a segmentation training set | [Export a training set](../how-to/export-a-training-set.md) | moved here; the nornir skill `segmentation-training-export` stays for agents |
-| Image rollback | [Roll back an image](../how-to/roll-back-an-image.md) | new |
-| Section-correction service operation | [Operate the section-correction service](../how-to/operate-the-section-correction-service.md) | new |
+| Image rollback | [Roll back an image](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/roll-back-an-image.md) | new |
+| Section-correction service operation | [Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md) | new |
 | Cell skeleton (SWC) export | [Get a cell's skeleton](../how-to/get-a-cell-skeleton.md) | new; replaces py-connectome-analysis `CreateSWC.py` |
 | Comparing the cells of one class | [Compare cells of one class](../tutorials/compare-cells-of-one-class.md) | new |
-| Release image pins | [Publish and pin a release image set](../how-to/publish-and-pin-a-release-image-set.md) | new |
-| Disk space on a host | [Free disk space on a host](../how-to/free-disk-space-on-a-host.md) | new |
+| Release image pins | [Publish and pin a release image set](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/publish-and-pin-a-release-image-set.md) | new |
+| Disk space on a host | [Free disk space on a host](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/free-disk-space-on-a-host.md) | new |
 | Re-running a build after a change | [Re-run a build after a change](../how-to/re-run-a-build-after-a-change.md) | new |
 | Re-run one stage for one section | [Re-run one stage for one section](../how-to/re-run-one-stage-for-one-section.md) | new |
 | Read the errors file | [Read the errors file: which ERROR lines are expected](../how-to/read-the-errors-file-which-error-lines-are-expected.md) | new |
 | Resume a build that was killed | [Resume a build that was killed](../how-to/resume-a-build-that-was-killed.md) | new |
 | Nornir locks and `-no-delete` | [Locks and no-delete](nornir-locks-and-no-delete.md) | new |
 | Training set from another lab's volume (remote VikingXML) | [Export from another lab's volume](../how-to/export-a-training-set-from-another-labs-volume.md) | new |
-| Client code against the local test stack | [Run client code against the local test stack](../how-to/run-client-code-against-the-local-test-stack.md) | new |
-| Adding a gRPC call end to end | [Add a gRPC call](../how-to/add-a-grpc-call.md) | new; Viking `developerdocs/grpc` stays the reference |
-| Debugging the IIS services (OData, Export, WCF) | [Debug the IIS services](../how-to/debug-the-iis-services.md) | new |
+| Client code against the local test stack | [Run client code against the local test stack](https://github.com/jamesra/Viking/blob/dev/guides/how-to/run-client-code-against-the-local-test-stack.md) | new |
+| Adding a gRPC call end to end | [Add a gRPC call](https://github.com/jamesra/Viking/blob/dev/guides/how-to/add-a-grpc-call.md) | new; Viking `developerdocs/grpc` stays the reference |
+| Debugging the IIS services (OData, Export, WCF) | [Debug the IIS services](https://github.com/jamesra/Viking/blob/dev/guides/how-to/debug-the-iis-services.md) | new |
 | Cell depth in the retina (IPL stratification) | [Place cells by depth in the retina](../how-to/place-cells-by-depth-in-the-retina.md) | new |
 | Partner classes of a cell class | [Find the partner classes of a cell class](../how-to/find-the-partner-classes-of-a-cell-class.md) | new |
 | How far to trust labels | [Which labels to trust](../explanation/which-labels-to-trust.md) | new |
@@ -175,23 +175,23 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Review the links you made to other annotators' cells this week | [Review the links you made to other annotators' cells this week](../how-to/review-the-links-you-made-to-other-annotators-cells-this-week.md) | new |
 | Bookmarks, Set Scale, Measure Line | [Bookmarks and measuring](../how-to/bookmarks-and-measuring.md) | new |
 | Updating volume positions after registration work | [Update volume positions](../how-to/update-volume-positions.md) | new |
-| Patching the OS, Docker or NVIDIA driver | [Patch a host](../how-to/patch-a-host.md) | new |
+| Patching the OS, Docker or NVIDIA driver | [Patch a host](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/patch-a-host.md) | new |
 | Per-section contrast and prune cutoff | [Change contrast or prune cutoff](../how-to/change-contrast-or-prune-cutoff.md) | new |
 | Backing up and restoring one section | [Back up and restore a section](../how-to/back-up-and-restore-a-section.md) | new |
 | Adopting an old Viking-layout volume | [Adopt an old Viking volume](../how-to/adopt-an-old-viking-volume.md) | new |
-| Debugging the Identity server and management site locally | [Debug the Identity server locally](../how-to/debug-the-identity-server-locally.md) | new |
+| Debugging the Identity server and management site locally | [Debug the Identity server locally](https://github.com/jamesra/Viking/blob/dev/guides/how-to/debug-the-identity-server-locally.md) | new |
 | Locations and Child Structures tab columns | [Tab columns](locations-and-child-structures-columns.md) | new |
 | Damaged and missing sections, annotator's view | [Recognise damaged and missing sections while tracing](../how-to/recognise-damaged-and-missing-sections-while-tracing.md) | new |
 | Find open ends next to a missing or damaged section | [Find open ends next to a missing or damaged section](../how-to/find-open-ends-next-to-a-missing-or-damaged-section.md) | new |
 | Pen tablet set-up | [Set up a pen tablet](../how-to/set-up-a-pen-tablet.md) | new |
-| EF Core migrations for Identity | [Add an Identity migration](../how-to/add-an-identity-migration.md) | new; supersedes the migration sections of Viking `Servers/Identity.DataContext/README.md` |
-| Running the WCF annotation server locally | [Run the WCF annotation server locally](../how-to/run-the-wcf-annotation-server-locally.md) | new |
-| Read viking-certs' renew log | [Read viking-certs' renew log](../how-to/read-viking-certs-renew-log.md) | new |
-| Practise recovering from an expired certificate (Pebble, throwaway containers) | [Practise recovering from an expired certificate in throwaway containers](../how-to/practise-recovering-from-an-expired-certificate.md) | new (split from Recover from an expired certificate) |
+| EF Core migrations for Identity | [Add an Identity migration](https://github.com/jamesra/Viking/blob/dev/guides/how-to/add-an-identity-migration.md) | new; supersedes the migration sections of Viking `Servers/Identity.DataContext/README.md` |
+| Running the WCF annotation server locally | [Run the WCF annotation server locally](https://github.com/jamesra/Viking/blob/Net4.8/guides/how-to/run-the-wcf-annotation-server-locally.md) | new |
+| Read viking-certs' renew log | [Read viking-certs' renew log](https://github.com/jamesra/Viking/blob/dev/guides/how-to/read-viking-certs-renew-log.md) | new |
+| Practise recovering from an expired certificate (Pebble, throwaway containers) | [Practise recovering from an expired certificate in throwaway containers](https://github.com/jamesra/Viking/blob/dev/guides/how-to/practise-recovering-from-an-expired-certificate.md) | new (split from Recover from an expired certificate) |
 | Restoring one volume's annotation database | [Restore a volume's annotation database](../how-to/restore-a-volume-annotation-database.md) | new; untested on a real backup |
 | Whole-volume metadata backup and rollback | [Back up and roll back a volume](../how-to/back-up-and-roll-back-a-volume.md) | new |
 | Reading the mosaic report | [Read the mosaic report](../how-to/read-the-mosaic-report.md) | new |
-| Code histograms for older crushed volumes | [Compute code histograms](../how-to/compute-code-histograms-for-older-crushed-volumes.md) | new |
+| Code histograms for older crushed volumes | [Compute code histograms](https://github.com/jamesra/nornir/blob/dev/guides/how-to/compute-code-histograms-for-older-crushed-volumes.md) | new |
 | Synapse size and position across a class | [Measure synapse size and position](../how-to/measure-synapse-size-and-position.md) | new |
 | Compare presynaptic and postsynaptic line lengths on the same synapse | [Compare presynaptic and postsynaptic line lengths on the same synapse](../how-to/compare-presynaptic-and-postsynaptic-line-lengths-on-the-same-synapse.md) | new |
 | Compute a synapse density per µm of cable, matched on tracing extent | [Compute a synapse density per µm of cable, matched on tracing extent](../how-to/compute-a-synapse-density-per-um-of-cable-matched-on-tracing-extent.md) | new |
@@ -202,7 +202,7 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Channels and contrast while tracing | [Change channels and contrast while tracing](../how-to/change-channels-and-contrast-while-tracing.md) | new |
 | Viking mesh views (Section menu) | [Check a registration with the mesh views](../how-to/check-a-registration-with-the-mesh-views.md) | new |
 | Review Changes feed | [Watch others' edits with the review feed](../how-to/watch-others-edits-with-the-review-feed.md) | new |
-| Duende IdentityServer upgrades | [Upgrade Duende IdentityServer](../how-to/upgrade-duende-identityserver.md) | new |
+| Duende IdentityServer upgrades | [Upgrade Duende IdentityServer](https://github.com/jamesra/Viking/blob/dev/guides/how-to/upgrade-duende-identityserver.md) | new |
 | Translate report and manual offsets | [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md) | Nornir `guides/tem_scripts.rst` (link left) |
 | Copy or move a volume | [Copy or move a volume](../how-to/copy-or-move-a-volume.md) | new |
 | Find bad section pairs | [Find bad section pairs](../how-to/find-bad-section-pairs.md) | new |
@@ -389,8 +389,8 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Start a partner cell from an unlinked half | [Start a partner cell from an unlinked synapse half](../how-to/start-a-partner-cell-from-an-unlinked-synapse-half.md) | new |
 | Which transform each consumer uses | [Which transform each consumer uses](which-transform-each-consumer-uses.md) | new |
 | LinearizeVolume settings, measured | [What LinearizeVolume's settings do](../explanation/linearizevolume-settings.md) | new; drift benefit untested (2-section volume) |
-| How a commit reaches a running service | [From a commit to a running service](../explanation/from-a-commit-to-a-running-service.md) | new |
-| Transform file contract (Nornir, Viking, Sam2Trainer) | [Transform files across the repositories](../explanation/transform-files-across-the-repositories.md) | new; format detail stays in nornir-imageregistration and Viking docs |
+| How a commit reaches a running service | [From a commit to a running service](https://github.com/jamesra/Viking/blob/dev/guides/explanation/from-a-commit-to-a-running-service.md) | new |
+| Transform file contract (Nornir, Viking, Sam2Trainer) | [Transform files across the repositories](https://github.com/jamesra/nornir/blob/dev/guides/explanation/transform-files-across-the-repositories.md) | new; format detail stays in nornir-imageregistration and Viking docs |
 | Synapse depths beside the arbor | [Compare a class's synapse depths with its arbor](../how-to/compare-synapse-depths-with-the-arbor.md) | new; media 07m |
 | Axon and dendrite labels in SWC | [Label axon and dendrite in an exported skeleton](../how-to/label-axon-and-dendrite-in-a-skeleton.md) | new |
 | Clustering cells into types | [Clustering cells into types, and why it can be circular](../explanation/clustering-cells-into-types-and-circularity.md) | new |
@@ -406,57 +406,57 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Find which of your edits did not save | [Find which of your edits did not save](../how-to/find-which-of-your-edits-did-not-save.md) | new |
 | Fix or delete another annotator's annotation | [Move or delete an annotation another annotator made](../how-to/move-or-delete-an-annotation-another-annotator-made.md) | new |
 | Undo an edit, recover a deleted annotation | [Undo an edit or get back a deleted annotation](../how-to/undo-an-edit-or-get-back-a-deleted-annotation.md) | new |
-| Find lost work across Nornir submodules | [Find lost work across Nornir's submodules](../how-to/find-lost-work-across-nornir-submodules.md) | new; from nornir-commit-push Audit mode |
-| Add or replace a scripted figure | [Add or replace a scripted figure on this site](../how-to/add-or-replace-a-scripted-figure-on-this-site.md) | new |
-| Add captions and a still image to a movie on this site | [Add captions and a still image to a movie on this site](../how-to/add-captions-and-a-still-image-to-a-movie-on-this-site.md) | new |
-| Add or change a diagram and check it at every width | [Add or change a diagram and check it at every width](../how-to/add-or-change-a-diagram-and-check-it-at-every-width.md) | new |
-| Find the pages a code change affects | [Find the pages a code change affects](../how-to/find-the-pages-a-code-change-affects.md) | new |
-| Fix a linkcheck failure | [Fix a linkcheck failure](../how-to/fix-a-linkcheck-failure.md) | new |
-| Fix a page pulled from the Viking repository that breaks the build | [Fix a page pulled from the Viking repository that breaks the build](../how-to/fix-a-page-pulled-from-the-viking-repository-that-breaks-the-build.md) | new |
-| Preview the site locally while you edit | [Preview the site locally while you edit](../how-to/preview-the-site-locally-while-you-edit.md) | new |
-| Read a failed site CI run | [Read a failed site CI run](../how-to/read-a-failed-site-ci-run.md) | new |
-| Read and fix a check_examples.py failure | [Read and fix a check_examples.py failure](../how-to/read-and-fix-a-check-examples-failure.md) | new |
-| Write a Viking reference page that builds in both places | [Write a Viking reference page that builds in both places](../how-to/write-a-viking-reference-page-that-builds-in-both-places.md) | new |
+| Find lost work across Nornir submodules | [Find lost work across Nornir's submodules](https://github.com/jamesra/nornir/blob/dev/guides/how-to/find-lost-work-across-nornir-submodules.md) | new; from nornir-commit-push Audit mode |
+| Add or replace a scripted figure | [Add or replace a scripted figure on this site](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/add-or-replace-a-scripted-figure-on-this-site.md) | new |
+| Add captions and a still image to a movie on this site | [Add captions and a still image to a movie on this site](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/add-captions-and-a-still-image-to-a-movie-on-this-site.md) | new |
+| Add or change a diagram and check it at every width | [Add or change a diagram and check it at every width](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/add-or-change-a-diagram-and-check-it-at-every-width.md) | new |
+| Find the pages a code change affects | [Find the pages a code change affects](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/find-the-pages-a-code-change-affects.md) | new |
+| Fix a linkcheck failure | [Fix a linkcheck failure](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/fix-a-linkcheck-failure.md) | new |
+| Fix a page pulled from the Viking repository that breaks the build | [Fix a page pulled from the Viking repository that breaks the build](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/fix-a-page-pulled-from-the-viking-repository-that-breaks-the-build.md) | new |
+| Preview the site locally while you edit | [Preview the site locally while you edit](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/preview-the-site-locally-while-you-edit.md) | new |
+| Read a failed site CI run | [Read a failed site CI run](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/read-a-failed-site-ci-run.md) | new |
+| Read and fix a check_examples.py failure | [Read and fix a check_examples.py failure](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/read-and-fix-a-check-examples-failure.md) | new |
+| Write a Viking reference page that builds in both places | [Write a Viking reference page that builds in both places](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/write-a-viking-reference-page-that-builds-in-both-places.md) | new |
 | Narrow the brute-force search | [Narrow the brute-force search with -AngleRange and -NoFlipCheck](../how-to/narrow-the-brute-force-search-with-anglerange-and-noflipcheck.md) | new |
 | Add newly captured sections to a volume | [Add newly captured sections to a volume](../how-to/add-newly-captured-sections-to-a-volume.md) | new |
 | Rebuild one section after replacing its tiles | [Rebuild one section after replacing its tiles](../how-to/rebuild-one-section-after-replacing-its-tiles.md) | new |
-| Get commits out of a Nornir dev container | [Get commits out of a Nornir dev container](../how-to/get-commits-out-of-a-nornir-dev-container.md) | new |
-| Colour-blind check for figures | [Check a figure for colour-blind readers](../how-to/check-a-figure-for-colour-blind-readers.md) | new |
-| Check a page at phone and iPad width | [Check a page at phone and iPad width](../how-to/check-a-page-at-phone-and-ipad-width.md) | new |
-| Check a page with the keyboard and a screen reader | [Check a page with the keyboard and a screen reader](../how-to/check-a-page-with-the-keyboard-and-a-screen-reader.md) | new |
-| Check a Viking or Pyre screenshot for colour-blind readers | [Check a Viking or Pyre screenshot for colour-blind readers](../how-to/check-a-viking-or-pyre-screenshot-for-colour-blind-readers.md) | new |
-| Check contrast the accessibility check cannot measure | [Check contrast the accessibility check cannot measure](../how-to/check-contrast-the-accessibility-check-cannot-measure.md) | new |
-| Run the site's accessibility check and read its output | [Run the site's accessibility check and read its output](../how-to/run-the-sites-accessibility-check-and-read-its-output.md) | new |
-| Write a text version for a plot | [Write a text version for a plot](../how-to/write-a-text-version-for-a-plot.md) | new |
-| Write alt text and a text version for a tissue figure | [Write alt text and a text version for a tissue figure](../how-to/write-alt-text-and-a-text-version-for-a-tissue-figure.md) | new |
+| Get commits out of a Nornir dev container | [Get commits out of a Nornir dev container](https://github.com/jamesra/nornir/blob/dev/guides/how-to/get-commits-out-of-a-nornir-dev-container.md) | new |
+| Colour-blind check for figures | [Check a figure for colour-blind readers](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/check-a-figure-for-colour-blind-readers.md) | new |
+| Check a page at phone and iPad width | [Check a page at phone and iPad width](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/check-a-page-at-phone-and-ipad-width.md) | new |
+| Check a page with the keyboard and a screen reader | [Check a page with the keyboard and a screen reader](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/check-a-page-with-the-keyboard-and-a-screen-reader.md) | new |
+| Check a Viking or Pyre screenshot for colour-blind readers | [Check a Viking or Pyre screenshot for colour-blind readers](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/check-a-viking-or-pyre-screenshot-for-colour-blind-readers.md) | new |
+| Check contrast the accessibility check cannot measure | [Check contrast the accessibility check cannot measure](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/check-contrast-the-accessibility-check-cannot-measure.md) | new |
+| Run the site's accessibility check and read its output | [Run the site's accessibility check and read its output](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/run-the-sites-accessibility-check-and-read-its-output.md) | new |
+| Write a text version for a plot | [Write a text version for a plot](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/write-a-text-version-for-a-plot.md) | new |
+| Write alt text and a text version for a tissue figure | [Write alt text and a text version for a tissue figure](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/write-alt-text-and-a-text-version-for-a-tissue-figure.md) | new |
 | Soma volume (Cavalieri) | [Measure soma volume and how much circles inflate it](../how-to/measure-soma-volume-and-how-much-circles-inflate-it.md) | new |
 | Annotator agreement on soma circles | [Measure how consistently annotators draw soma circles](../how-to/measure-how-consistently-annotators-draw-soma-circles.md) | new |
 | Sections a failed brute-force registration skipped | [Find the sections a failed brute-force registration skipped](../how-to/find-the-sections-a-failed-brute-force-registration-skipped.md) | new |
 | Certificate for an nginx volume server | [Get and renew a certificate for an nginx volume server](../how-to/get-and-renew-a-certificate-for-an-nginx-volume-server.md) | new |
-| Read health-check output | [Read health-check output and fix an unhealthy container](../how-to/read-health-check-output-and-fix-an-unhealthy-container.md) | new |
-| Swap and memory on a compute host | [Swap and memory on a Linux compute host](../explanation/swap-and-memory-headroom-on-a-linux-compute-host.md) | new |
-| Find and read a stack's saved before-action console logs | [Find and read a stack's saved before-action console logs](../how-to/find-and-read-a-stacks-saved-before-action-console-logs.md) | new |
-| Test SQL Server memory cap | [Check or change the test SQL Server's memory cap](../how-to/check-or-change-the-test-sql-servers-memory-cap.md) | new |
+| Read health-check output | [Read health-check output and fix an unhealthy container](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/read-health-check-output-and-fix-an-unhealthy-container.md) | new |
+| Swap and memory on a compute host | [Swap and memory on a Linux compute host](https://github.com/jamesra/connectomes-deploy/blob/main/guides/explanation/swap-and-memory-headroom-on-a-linux-compute-host.md) | new |
+| Find and read a stack's saved before-action console logs | [Find and read a stack's saved before-action console logs](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/find-and-read-a-stacks-saved-before-action-console-logs.md) | new |
+| Test SQL Server memory cap | [Check or change the test SQL Server's memory cap](https://github.com/jamesra/Viking/blob/dev/guides/how-to/check-or-change-the-test-sql-servers-memory-cap.md) | new |
 | Sections with the wrong pixel size | [Fix sections with the wrong pixel size](../how-to/fix-sections-with-the-wrong-pixel-size.md) | new |
 | Brute force on GPU workers | [Run brute-force registration on GPU workers](../how-to/run-brute-force-registration-on-gpu-workers.md) | new; untested on GPU |
 | Placing boundary markers (layer borders) | [Place boundary markers for a layer](../how-to/place-boundary-markers-for-a-layer.md) | new |
 | Reading a volume's structure types, notes and keys | [Read a volume's structure types before you start](../how-to/read-a-volumes-structure-types-before-you-start.md) | new |
-| Why a container restarted | [Read a container's logs and find why it restarted](../how-to/read-a-containers-logs-and-find-why-it-restarted.md) | new |
-| Bump a Nornir package's version | [Bump a Nornir package's version](../how-to/bump-a-nornir-packages-version.md) | new |
-| Update a Nornir checkout to the latest submodule tips | [Update a Nornir checkout to the latest submodule tips](../how-to/update-a-nornir-checkout-to-the-latest-submodule-tips.md) | new |
+| Why a container restarted | [Read a container's logs and find why it restarted](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/read-a-containers-logs-and-find-why-it-restarted.md) | new |
+| Bump a Nornir package's version | [Bump a Nornir package's version](https://github.com/jamesra/nornir/blob/dev/guides/how-to/bump-a-nornir-packages-version.md) | new |
+| Update a Nornir checkout to the latest submodule tips | [Update a Nornir checkout to the latest submodule tips](https://github.com/jamesra/nornir/blob/dev/guides/how-to/update-a-nornir-checkout-to-the-latest-submodule-tips.md) | new |
 | Check that a class is complete | [Check that a class is complete before population statistics](../how-to/check-that-a-class-is-complete-before-population-statistics.md) | new |
 | Soma size per class | [Measure soma size per class](../how-to/measure-soma-size-per-class.md) | new |
-| Ship a Nornir change across submodules | [Ship a Nornir change across submodules](../how-to/ship-a-nornir-change-across-submodules.md) | new |
-| Add a file to the Nornir test corpus | [Add a file to the Nornir test corpus](../how-to/add-a-file-to-the-nornir-test-corpus.md) | new |
+| Ship a Nornir change across submodules | [Ship a Nornir change across submodules](https://github.com/jamesra/nornir/blob/dev/guides/how-to/ship-a-nornir-change-across-submodules.md) | new |
+| Add a file to the Nornir test corpus | [Add a file to the Nornir test corpus](https://github.com/jamesra/nornir/blob/dev/guides/how-to/add-a-file-to-the-nornir-test-corpus.md) | new |
 | Boundary markers (layer borders, depth) | [Boundary markers](../explanation/boundary-markers.md) | new |
-| Write a Nornir test | [Write a Nornir test](../how-to/write-a-nornir-test.md) | new |
-| Release Nornir images | [Release Nornir images](../how-to/release-nornir-images.md) | new |
+| Write a Nornir test | [Write a Nornir test](https://github.com/jamesra/nornir/blob/dev/guides/how-to/write-a-nornir-test.md) | new |
+| Release Nornir images | [Release Nornir images](https://github.com/jamesra/nornir/blob/dev/guides/how-to/release-nornir-images.md) | new |
 | What changes for annotators in each Viking release | [Viking change log](viking/client/changelog.md) | umbrella (pulled from Viking-Net4.8) |
-| How a schema step reaches each volume | [How one schema step travels from a commit to each volume](../explanation/how-one-schema-step-travels-from-a-commit-to-each-volume.md) | new |
-| Run the Nornir test suites | [Run the Nornir test suites](../how-to/run-the-nornir-test-suites.md) | new |
-| Profile and debug GPU stages | [Profile and debug GPU (CuPy) stages](../how-to/profile-and-debug-gpu-stages.md) | new |
-| Debug and profile Nornir Python in the programmer shell | [Debug and profile Nornir Python in the programmer shell](../how-to/debug-and-profile-nornir-python.md) | new |
-| Debug the Viking client | [Debug the Viking client](../how-to/debug-the-viking-client.md) | new |
+| How a schema step reaches each volume | [How one schema step travels from a commit to each volume](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-one-schema-step-travels-from-a-commit-to-each-volume.md) | new |
+| Run the Nornir test suites | [Run the Nornir test suites](https://github.com/jamesra/nornir/blob/dev/guides/how-to/run-the-nornir-test-suites.md) | new |
+| Profile and debug GPU stages | [Profile and debug GPU (CuPy) stages](https://github.com/jamesra/nornir/blob/dev/guides/how-to/profile-and-debug-gpu-stages.md) | new |
+| Debug and profile Nornir Python in the programmer shell | [Debug and profile Nornir Python in the programmer shell](https://github.com/jamesra/nornir/blob/dev/guides/how-to/debug-and-profile-nornir-python.md) | new |
+| Debug the Viking client | [Debug the Viking client](https://github.com/jamesra/Viking/blob/Net4.8/guides/how-to/debug-the-viking-client.md) | new |
 | Mosaic regularity and density of a class | [Measure a class's mosaic](../how-to/measure-a-class-mosaic-regularity-and-density.md) | new |
 | Truncation at the top and bottom of the volume | [Check truncation at the top and bottom of the volume](../how-to/check-how-truncation-at-the-top-and-bottom-of-the-volume-biases-per-cell-measures.md) | new |
 | A gap in the registration chain | [Find and fix a gap in the registration chain](../how-to/find-and-fix-a-gap-in-the-registration-chain.md) | new |
@@ -474,9 +474,9 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Recording a cell class when the soma is outside the volume | [Record a cell's class when the soma is outside the volume or the class is uncertain](../how-to/record-a-cells-class-when-the-soma-is-outside-the-volume-or-the-class-is-uncertain.md) | new |
 | Edge effects on per-cell counts | [Check for edge effects](../how-to/check-for-edge-effects-by-distance-from-the-volume-edge.md) | new |
 | Before creating a Docker network on a shared host | [Before creating a Docker network on a shared host](../how-to/before-creating-a-docker-network-on-a-shared-host.md) | new |
-| Move a segmentation model between networks without a gap | [Move a segmentation model between networks without a gap](../how-to/move-a-segmentation-model-between-networks-without-a-gap.md) | new |
-| Run the proxy and segmentation on one host over the backend network | [Run the proxy and segmentation on one host over the backend network](../how-to/run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.md) | new |
-| Run the web host's proxy behind a TLS-terminating load balancer | [Run the web host's proxy behind a TLS-terminating load balancer](../how-to/run-the-web-hosts-proxy-behind-a-tls-terminating-load-balancer.md) | new |
+| Move a segmentation model between networks without a gap | [Move a segmentation model between networks without a gap](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/move-a-segmentation-model-between-networks-without-a-gap.md) | new |
+| Run the proxy and segmentation on one host over the backend network | [Run the proxy and segmentation on one host over the backend network](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/run-the-proxy-and-segmentation-on-one-host-over-the-backend-network.md) | new |
+| Run the web host's proxy behind a TLS-terminating load balancer | [Run the web host's proxy behind a TLS-terminating load balancer](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/run-the-web-hosts-proxy-behind-a-tls-terminating-load-balancer.md) | new |
 | How About.xml works | [How About.xml works](../explanation/how-about-xml-works.md) | new |
 | Re-publish one StosGroup | [Re-publish one StosGroup after hand edits](../how-to/re-publish-one-stosgroup-after-hand-edits.md) | new |
 | What CreateVikingXML writes | [What CreateVikingXML writes and when it rewrites](../explanation/what-createvikingxml-writes-and-when-it-rewrites.md) | new |
@@ -496,10 +496,10 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Plot AII coupling density against tracing extent, per cell | [Plot AII coupling density against tracing extent, per cell](../how-to/plot-aii-coupling-density-against-tracing-extent-per-cell.md) | new |
 | Test whether AII cells trade one coupling partner for another | [Test whether AII cells trade one coupling partner for another](../how-to/test-whether-aii-cells-trade-one-coupling-partner-for-another.md) | new |
 | Rod bipolar share of AII inputs as the convergence linking rule | [Use the rod bipolar share of AII inputs as the linking rule for convergence](../how-to/use-the-rod-bipolar-share-of-aii-inputs-as-the-linking-rule-for-convergence.md) | new |
-| Evaluate a model before serving | [Evaluate a model and decide whether to serve it](../how-to/evaluate-a-model-and-decide-whether-to-serve-it.md) | new |
-| Your first change to Viking | [Your first change to Viking](../tutorials/your-first-change-to-viking.md) | new |
-| Your first change to Nornir | [Your first change to Nornir: from clone to a tested pipeline change](../tutorials/your-first-change-to-nornir.md) | new |
-| How Nornir, Viking and Sam2Trainer fit together | [How Nornir, Viking and Sam2Trainer fit together](../explanation/how-nornir-viking-and-sam2trainer-fit-together.md) | new |
+| Evaluate a model before serving | [Evaluate a model and decide whether to serve it](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/evaluate-a-model-and-decide-whether-to-serve-it.md) | new |
+| Your first change to Viking | [Your first change to Viking](https://github.com/jamesra/Viking/blob/dev/guides/tutorials/your-first-change-to-viking.md) | new |
+| Your first change to Nornir | [Your first change to Nornir: from clone to a tested pipeline change](https://github.com/jamesra/nornir/blob/dev/guides/tutorials/your-first-change-to-nornir.md) | new |
+| How Nornir, Viking and Sam2Trainer fit together | [How Nornir, Viking and Sam2Trainer fit together](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-nornir-viking-and-sam2trainer-fit-together.md) | new |
 | Recognise organelles | [Recognise organelles in the tissue](../explanation/recognise-organelles.md) | new |
 | Recognise a soma's nucleus and organelles | [Recognise a soma's nucleus and organelles](../how-to/recognise-a-somas-nucleus-and-organelles.md) | new |
 | Tell a cistern contact from a conventional synapse across sections | [Tell a cistern contact from a conventional synapse across sections](../how-to/tell-a-cistern-contact-from-a-conventional-synapse-across-sections.md) | new |
@@ -510,29 +510,29 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Tell a stain-precipitate speck from a dense-core vesicle or glycogen | [Tell a stain-precipitate speck from a dense-core vesicle or glycogen](../how-to/tell-a-stain-precipitate-speck-from-a-dense-core-vesicle-or-glycogen.md) | new |
 | Tell an annular gap junction from a gap junction at the membrane | [Tell an annular gap junction from a gap junction at the membrane](../how-to/tell-an-annular-gap-junction-from-a-gap-junction-at-the-membrane.md) | new |
 | Hide and show structure types | [Hide and show structure types](../how-to/hide-and-show-structure-types.md) | new |
-| Watch a training run's health | [Watch a training run's health](../how-to/watch-a-training-runs-health.md) | new |
+| Watch a training run's health | [Watch a training run's health](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/watch-a-training-runs-health.md) | new |
 | Check a restored registration reached the server | [Check that a restored registration reached the server](../how-to/check-that-a-restored-registration-reached-the-server.md) | new |
-| How a volume's UserSettings.xml is served | [How a volume's UserSettings.xml is served and updated](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md) | new |
-| Preview a WPF dialog offscreen | [Preview a WPF dialog or help control without starting Viking](../how-to/preview-a-wpf-dialog-or-help-control-without-starting-viking.md) | new |
+| How a volume's UserSettings.xml is served | [How a volume's UserSettings.xml is served and updated](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md) | new |
+| Preview a WPF dialog offscreen | [Preview a WPF dialog or help control without starting Viking](https://github.com/jamesra/Viking/blob/dev/guides/how-to/preview-a-wpf-dialog-or-help-control-without-starting-viking.md) | new |
 | Section-correction service messages | [Section-correction service messages](../reference/section-correction-service-messages.md) | new |
 | Place a structure type that has no key | [Place a structure type that has no key](../how-to/place-a-structure-type-that-has-no-key.md) | new |
 | Organelles and markers | [Mark organelles and markers](../how-to/mark-organelles-and-markers.md) | new; several conventions wait on the lab lead |
 | VikingAU commands and options | [VikingAU commands and options](../reference/vikingau-commands-and-options.md) | new |
-| Add a Viking user setting | [Add a Viking user setting or preference end to end](../how-to/add-a-viking-user-setting-or-preference.md) | new |
-| Write a Viking client unit test | [Write a Viking client unit test](../how-to/write-a-viking-client-unit-test.md) | new |
+| Add a Viking user setting | [Add a Viking user setting or preference end to end](https://github.com/jamesra/Viking/blob/Net4.8/guides/how-to/add-a-viking-user-setting-or-preference.md) | new |
+| Write a Viking client unit test | [Write a Viking client unit test](https://github.com/jamesra/Viking/blob/dev/guides/how-to/write-a-viking-client-unit-test.md) | new |
 | Size a new compute host | [Size a new compute host](../how-to/size-a-new-compute-host.md) | new; some figures not measured |
-| Add a new host to the deployment | [Add a new host to the deployment](../how-to/add-a-new-host-to-the-deployment.md) | new |
-| Find containers a host runs outside its stacks | [Find containers a host runs outside its stacks](../how-to/find-containers-a-host-runs-outside-its-stacks.md) | new |
-| Recreate one container after its bind-mounted script or setting changed | [Recreate one container after its bind-mounted script or setting changed](../how-to/recreate-one-container-after-its-bind-mounted-file-or-setting-changed.md) | new |
+| Add a new host to the deployment | [Add a new host to the deployment](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/add-a-new-host-to-the-deployment.md) | new |
+| Find containers a host runs outside its stacks | [Find containers a host runs outside its stacks](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/find-containers-a-host-runs-outside-its-stacks.md) | new |
+| Recreate one container after its bind-mounted script or setting changed | [Recreate one container after its bind-mounted script or setting changed](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/recreate-one-container-after-its-bind-mounted-file-or-setting-changed.md) | new |
 | Segmentation server error messages | [Segmentation server error messages](../reference/segmentation-server-error-messages.md) | new |
 | Ribbon material that is not a synapse | [Mark ribbon material that is not a synapse](../how-to/mark-ribbon-clusters-and-loops.md) | new |
-| Empty the correction service's cache | [Empty the section-correction service's transform cache](../how-to/empty-the-section-correction-services-transform-cache.md) | new; untested |
+| Empty the correction service's cache | [Empty the section-correction service's transform cache](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/empty-the-section-correction-services-transform-cache.md) | new; untested |
 | Capacity of the services | [Capacity of the services](../reference/capacity-of-the-services.md) | new; database size on disk not measured |
 | Where two classes contact in the IPL | [Find where two classes contact each other in the IPL](../how-to/find-where-two-classes-contact-each-other-in-the-ipl.md) | new; script media/scripts/class_contacts.py |
 | Choose cells for a compartmental model | [Choose cells for a compartmental model](../how-to/choose-cells-for-a-compartmental-model.md) | new; script media/scripts/model_candidates.py |
 | Cluster cells and test with partners | [Cluster cells by stratification and test the clusters with their partners](../tutorials/cluster-cells-by-stratification-and-test-with-partners.md) | new tutorial |
-| Add a key or help entry to a Viking command | [Add a key, mouse gesture or help entry to a Viking command](../how-to/add-a-key-or-help-entry-to-a-viking-command.md) | new |
-| Viking client test projects | [Viking client test projects on each branch](../reference/viking-client-test-projects-on-each-branch.md) | new |
+| Add a key or help entry to a Viking command | [Add a key, mouse gesture or help entry to a Viking command](https://github.com/jamesra/Viking/blob/Net4.8/guides/how-to/add-a-key-or-help-entry-to-a-viking-command.md) | new |
+| Viking client test projects | [Viking client test projects on each branch](https://github.com/jamesra/Viking/blob/dev/guides/reference/viking-client-test-projects-on-each-branch.md) | new |
 | Refresh positions headless | [Refresh volume positions headless with VikingAU](../how-to/refresh-volume-positions-headless-with-vikingau.md) | new; writing steps untested; RC1 (WCF) not supported yet |
 | Re-run an analysis after the volume positions are refreshed | [Re-run an analysis after the volume positions are refreshed](../how-to/re-run-an-analysis-after-the-volume-positions-are-refreshed.md) | new |
 | Preview what a volume-position refresh will change before it runs | [Preview what a volume-position refresh will change before it runs](../how-to/preview-what-a-volume-position-refresh-will-change-before-it-runs.md) | new |
@@ -541,51 +541,51 @@ Sites: **umbrella** = this site; **Nornir** = [the Nornir site](https://nornir.g
 | Synapses without a ribbon | [Choose the type of a synapse without a ribbon](../how-to/choose-the-type-of-a-synapse-without-a-ribbon.md) | new |
 | Find the slow stage of a build from its timing logs | [Find the slow stage of a build from its timing logs](../how-to/find-the-slow-stage-of-a-build-from-its-timing-logs.md) | new |
 | Read a Nornir build log | [Read a Nornir build log](../how-to/read-a-nornir-build-log.md) | new |
-| Read the segmentation server's request log for one user report | [Read the segmentation server's request log for one user report](../how-to/read-the-segmentation-servers-request-log-for-one-user-report.md) | new |
+| Read the segmentation server's request log for one user report | [Read the segmentation server's request log for one user report](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/read-the-segmentation-servers-request-log-for-one-user-report.md) | new |
 | Tell a slow OData query from a slow script | [Tell a slow OData query from a slow script](../how-to/tell-a-slow-odata-query-from-a-slow-script.md) | new |
-| Port a Net4.8 client fix to dev | [Port a Net4.8 client fix to dev](../how-to/port-a-net48-client-fix-to-dev.md) | new |
-| Viking repository checks in the client tests | [Viking repository checks in the client tests](../reference/viking-repository-checks-in-the-client-tests.md) | new |
+| Port a Net4.8 client fix to dev | [Port a Net4.8 client fix to dev](https://github.com/jamesra/Viking/blob/dev/guides/how-to/port-a-net48-client-fix-to-dev.md) | new |
+| Viking repository checks in the client tests | [Viking repository checks in the client tests](https://github.com/jamesra/Viking/blob/dev/guides/reference/viking-repository-checks-in-the-client-tests.md) | new |
 | Trace a dyad or triad | [Trace a dyad or triad](../how-to/trace-a-dyad-or-triad.md) | new |
 | Fix a synapse half on the wrong cell or type | [Fix a synapse half on the wrong cell or of the wrong type](../how-to/fix-a-synapse-half-on-the-wrong-cell-or-type.md) | new |
 | Mark contacts that carry no signal | [Mark contacts that carry no signal](../how-to/mark-contacts-that-carry-no-signal.md) | new |
-| Viking's architecture tests | [Viking's architecture tests](../reference/vikings-architecture-tests.md) | new |
-| The Viking user changelog | [The Viking user changelog](../reference/the-viking-user-changelog.md) | new |
+| Viking's architecture tests | [Viking's architecture tests](https://github.com/jamesra/Viking/blob/dev/guides/reference/vikings-architecture-tests.md) | new |
+| The Viking user changelog | [The Viking user changelog](https://github.com/jamesra/Viking/blob/Net4.8/guides/reference/the-viking-user-changelog.md) | new |
 | Check positions are in one frame | [Check that an annotated volume's positions are all in one frame](../how-to/check-that-an-annotated-volumes-positions-are-in-one-frame.md) | new; script media/scripts/volume_frame_check.py |
 | Check a cell's volume positions are current before an analysis | [Check a cell's volume positions are current before an analysis](../how-to/check-a-cells-volume-positions-are-current-before-an-analysis.md) | new |
 | Rebuild SliceToVolume1 on an annotated volume | [Rebuild SliceToVolume1 on an annotated volume](../how-to/rebuild-slicetovolume1-on-an-annotated-volume.md) | new |
-| Remove a correction set | [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md) | new; removal steps untested |
+| Remove a correction set | [Remove a correction set no context uses](https://github.com/jamesra/Viking/blob/dev/guides/how-to/remove-a-correction-set-no-context-uses.md) | new; removal steps untested |
 | Switch a volume's default transform | [Switch a published volume's default transform safely](../how-to/switch-a-volumes-default-transform.md) | new; server steps untested |
-| Write a decision record | [Write a decision record](../how-to/write-a-decision-record.md) | new; records stay in each repo |
-| Shared C# libraries across dev and Net4.8 | [Shared C# libraries across dev and Net4.8](../explanation/shared-csharp-libraries-across-dev-and-net48.md) | new |
+| Write a decision record | [Write a decision record](https://github.com/jamesra/Viking/blob/dev/guides/how-to/write-a-decision-record.md) | new; records stay in each repo |
+| Shared C# libraries across dev and Net4.8 | [Shared C# libraries across dev and Net4.8](https://github.com/jamesra/Viking/blob/dev/guides/explanation/shared-csharp-libraries-across-dev-and-net48.md) | new |
 | Entry pages by role | [Start here](../start/index.md) | new |
 | Alignment theory | [Alignment theory](../explanation/alignment-theory.md) | Nornir `overview_alignment_theory.rst` (Translate report and manual offsets: [Fix tile placement with manual offsets](../how-to/fix-tile-placement-with-manual-offsets.md)) |
 | Export annotations (CSV, OData, network and morphology formats) | [Export annotations](../how-to/export-annotations.md) | new (Viking `export/` reference stays pulled) |
 | Structure types and allowed links | [Structure types and links](structure-types-and-links.md) | new |
 | What each structure type looks like in the tissue (RC1 gallery) | [Recognise structures in the tissue](../explanation/recognise-structures.md) | new |
 | Viking error messages | [Viking error messages](viking-error-messages.md) | new |
-| Set up the server hosts | [Set up the server hosts](../how-to/set-up-server-hosts.md) | Nornir `deployment/index.rst` ("Zero to running") |
+| Set up the server hosts | [Set up the server hosts](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/set-up-server-hosts.md) | Nornir `deployment/index.rst` ("Zero to running") |
 | Host layout | [Host layout](host-layout.md) | Nornir `deployment/host_layout.rst` |
 | `stack.ps1` commands | [stack.ps1 commands](stack-commands.md) | Nornir `deployment/stacks_and_commands.rst` |
-| stack.ps1 health line | [Read a stack's health line in stack.ps1 status and up](../how-to/read-a-stacks-health-line-in-stack-ps1-status.md) | new |
-| Docker health checks | [What a Docker health check tells you](../explanation/what-a-docker-health-check-tells-you.md) | new |
-| stack.ps1 -Target SSH failures | [Read stack.ps1 -Target SSH failures](../how-to/read-stack-ps1-target-ssh-failures.md) | new |
-| How stack.ps1 builds a stack's compose command | [How stack.ps1 builds a stack's compose command](../explanation/how-stack-ps1-builds-a-stacks-compose-command.md) | new |
-| Check what `stack.ps1 <stack> up` would change on a host | [Check what `stack.ps1 <stack> up` would change on a host](../how-to/check-what-stack-ps1-up-would-change-on-a-host.md) | new |
-| Find where a stack's setting or secret is set | [Find where a stack's setting or secret is set](../how-to/find-where-a-stacks-setting-or-secret-is-set.md) | new |
-| Read `stack.ps1` config and up refusals | [Read `stack.ps1` config and up refusals](../how-to/read-stack-ps1-config-and-up-refusals.md) | new |
-| Rehearse a stack change on a scratch layout | [Rehearse a stack change on a scratch layout](../how-to/rehearse-a-stack-change-on-a-scratch-layout.md) | new |
-| Rehearse an operator machine's first deploy against one host | [Rehearse an operator machine's first deploy against one host](../how-to/rehearse-an-operator-machines-first-deploy-against-one-host.md) | new |
-| Retire a stack from a host | [Retire a stack from a host](../how-to/retire-a-stack-from-a-host.md) | new |
-| Set up a new operator machine | [Set up a new operator machine](../how-to/set-up-a-new-operator-machine.md) | new |
-| Set up the operator machine's targets file | [Set up the operator machine's targets file](../how-to/set-up-the-operator-machines-targets-file.md) | new |
-| Turn a compose profile on or off safely | [Turn a compose profile on or off safely](../how-to/turn-a-compose-profile-on-or-off-safely.md) | new |
-| Undo a bad run-env or host.env change on one stack | [Undo a bad run-env or host.env change on one stack](../how-to/undo-a-bad-run-env-or-host-env-change-on-one-stack.md) | new |
-| Deploy and update stacks | [Deploy and update stacks](../how-to/deploy-and-update-stacks.md) | Nornir `deployment/stacks_and_commands.rst` |
+| stack.ps1 health line | [Read a stack's health line in stack.ps1 status and up](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/read-a-stacks-health-line-in-stack-ps1-status.md) | new |
+| Docker health checks | [What a Docker health check tells you](https://github.com/jamesra/connectomes-deploy/blob/main/guides/explanation/what-a-docker-health-check-tells-you.md) | new |
+| stack.ps1 -Target SSH failures | [Read stack.ps1 -Target SSH failures](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/read-stack-ps1-target-ssh-failures.md) | new |
+| How stack.ps1 builds a stack's compose command | [How stack.ps1 builds a stack's compose command](https://github.com/jamesra/connectomes-deploy/blob/main/guides/explanation/how-stack-ps1-builds-a-stacks-compose-command.md) | new |
+| Check what `stack.ps1 <stack> up` would change on a host | [Check what `stack.ps1 <stack> up` would change on a host](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/check-what-stack-ps1-up-would-change-on-a-host.md) | new |
+| Find where a stack's setting or secret is set | [Find where a stack's setting or secret is set](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/find-where-a-stacks-setting-or-secret-is-set.md) | new |
+| Read `stack.ps1` config and up refusals | [Read `stack.ps1` config and up refusals](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/read-stack-ps1-config-and-up-refusals.md) | new |
+| Rehearse a stack change on a scratch layout | [Rehearse a stack change on a scratch layout](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/rehearse-a-stack-change-on-a-scratch-layout.md) | new |
+| Rehearse an operator machine's first deploy against one host | [Rehearse an operator machine's first deploy against one host](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/rehearse-an-operator-machines-first-deploy-against-one-host.md) | new |
+| Retire a stack from a host | [Retire a stack from a host](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/retire-a-stack-from-a-host.md) | new |
+| Set up a new operator machine | [Set up a new operator machine](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/set-up-a-new-operator-machine.md) | new |
+| Set up the operator machine's targets file | [Set up the operator machine's targets file](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/set-up-the-operator-machines-targets-file.md) | new |
+| Turn a compose profile on or off safely | [Turn a compose profile on or off safely](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/turn-a-compose-profile-on-or-off-safely.md) | new |
+| Undo a bad run-env or host.env change on one stack | [Undo a bad run-env or host.env change on one stack](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/undo-a-bad-run-env-or-host-env-change-on-one-stack.md) | new |
+| Deploy and update stacks | [Deploy and update stacks](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/deploy-and-update-stacks.md) | Nornir `deployment/stacks_and_commands.rst` |
 | Build appliance (`nornir-build`) | [Run the build appliance](../how-to/run-the-build-appliance.md) | Nornir `deployment/nornir_build_appliance.rst` |
-| Programmer shell (`nornir-dev`) | [Start the Nornir programmer shell](../how-to/nornir-programmer-shell.md) | Nornir `deployment/nornir_dev_and_worker.rst` |
-| Cursor worker (`nornir-cursor-worker`) | [Run the Cursor worker](../how-to/run-the-cursor-worker.md) | Nornir `deployment/nornir_dev_and_worker.rst` |
+| Programmer shell (`nornir-dev`) | [Start the Nornir programmer shell](https://github.com/jamesra/nornir/blob/dev/guides/how-to/nornir-programmer-shell.md) | Nornir `deployment/nornir_dev_and_worker.rst` |
+| Cursor worker (`nornir-cursor-worker`) | [Run the Cursor worker](https://github.com/jamesra/nornir/blob/dev/guides/how-to/run-the-cursor-worker.md) | Nornir `deployment/nornir_dev_and_worker.rst` |
 | Build dashboard (`nornir-dashboard`) | [Watch builds on the dashboard](../how-to/watch-builds-on-the-dashboard.md) | Nornir `deployment/dashboard.rst` |
-| Server host troubleshooting | [Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md) | Nornir `deployment/troubleshooting.rst` |
+| Server host troubleshooting | [Troubleshoot the server hosts](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/troubleshoot-server-hosts.md) | Nornir `deployment/troubleshooting.rst` |
 | Nornir overview | [Nornir](../explanation/nornir.md) | Nornir `overview.rst` |
 | Viking overview (what it is for, ideas, client/server split) | [Viking: how annotators trace circuits](../explanation/viking.md) | new (Viking `index.rst` keeps its welcome text) |
 | Nornir concepts (volume folder structure, glossary) | [How a Nornir volume folder is organised](../explanation/nornir-volume-structure.md), [Glossary](glossary.md) | Nornir `concepts.rst` |

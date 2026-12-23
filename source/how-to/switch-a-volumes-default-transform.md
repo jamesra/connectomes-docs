@@ -130,7 +130,7 @@ rebuilt.
 ## 5. Build the correction set for NEW (changes servers; untested)
 
 The service builds a group that has no set at its next check (within `Rebuild__CheckInterval`, default 24 h). To build
-it now, follow [Operate the section-correction service](operate-the-section-correction-service.md), step 3:
+it now, follow [Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md), step 3:
 
 ```powershell
 stack.ps1 viking-corrections exec -Service section-correction-service -Target web -- correction-menu
@@ -212,7 +212,7 @@ To switch back, run the same steps with the groups swapped.
 | Viking opens with OLD after step 3 | The file served is not the one you edited, or a pipeline run rewrote it | Check the file at the context's VikingXML URL; repeat step 3 |
 | Some annotators open NEW and others OLD | `DefaultStosGroup` names NEW but OLD is listed first; Viking 1.2.156 and older open the first | Repeat step 3.2 so NEW is listed first |
 | `The volume's default transform (...) is not loaded, so volume positions cannot be updated. Reopen the volume once it loads.` | NEW had not finished loading | Reopen the volume and wait; if it recurs, a `.stos` of NEW is missing on the server |
-| The status in step 5 has no row for NEW | The rebuild has not run, or failed | Read the log ([Operate the section-correction service](operate-the-section-correction-service.md), step 4) |
+| The status in step 5 has no row for NEW | The rebuild has not run, or failed | Read the log ([Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md), step 4) |
 | **Corrections: On** but the offset stays `0.0x, 0.0y nm` under NEW | No set for NEW yet, or the context's Registration still names OLD | Steps 4 and 5 |
 | `Correction service cannot be used (<url>). Falling back to Corrections:RootDirectory.` in the export log, with `No published correction set for volume '<volume>' StosGroup 'SliceToVolumeLinear1' on the correction service.` | The set for NEW is not built yet, or `VolumeName` does not match | Step 5, then recycle the pool again |
 | `Morphology positions are exported uncorrected: Corrections:StosGroup is not set.` in the export log | The setting is empty, for example after an `-Action Export` run from an out-of-date checkout | Step 7 |

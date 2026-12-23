@@ -23,12 +23,12 @@ How much GPU memory, host memory, disk and log space each service takes and how 
 sized before it fills. Each figure says whether it was measured (where, and from which machine) or taken from the
 code and **not measured**.
 
-To find what is full now, see [Free disk space on a host](../how-to/free-disk-space-on-a-host.md). Nornir build space is on
+To find what is full now, see [Free disk space on a host](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/free-disk-space-on-a-host.md). Nornir build space is on
 [Disk space and run time for a volume](volume-disk-space-and-run-time.md).
 
 ## Segmentation server, per model
 
-Every model is its own container ([Operate the segmentation server](../how-to/operate-the-segmentation-server.md)),
+Every model is its own container ([Operate the segmentation server](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md)),
 and every one sees the whole GPU (`gpus: all`). All models today use the SAM2.1 Hiera Large configuration
 (`sam2.1_hiera_l.yaml`).
 

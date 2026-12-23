@@ -56,7 +56,7 @@ A structure stores only its last editor, and tagging a cell makes you its **Last
 ## Claim it
 
 1. Put the mouse on any location of the cell and press **F4** (on RC1: no key works; add the tag under
-   **Properties**, see {ref}`RC1's keys <rc1-keys>`). The tag `In Progress: <your user name>` appears under
+   **Properties**, see [RC1's keys](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md#rc1-keys)). The tag `In Progress: <your user name>` appears under
    the cell's number and is saved at once.
 2. If the tag that appears is not yours (someone else's was there and **F4** removed it), press **F4** again only
    after that person agrees. **F4** removes any `In Progress` tag, whoever set it.

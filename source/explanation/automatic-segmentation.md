@@ -200,7 +200,7 @@ So the model proposes and the annotator decides:
 | Use segmentation in Viking | [Get and accept a segmentation proposal](../how-to/get-and-accept-a-segmentation-proposal.md) |
 | Review training masks and proposals | [Review masks in the segmentation gallery](../how-to/review-masks-in-the-segmentation-gallery.md) |
 | Train and evaluate a model | [Train a segmentation model](../how-to/train-a-segmentation-model.md) |
-| Deploy a model to a server | [Segmentation deployment](../reference/viking/server/deployment/segmentation.rst) |
+| Deploy a model to a server | [Segmentation deployment](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/segmentation.rst) |
 
 ## Citation
 

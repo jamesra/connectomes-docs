@@ -111,7 +111,7 @@ Each step is written to the session log (see Logs, below) in lines containing `U
 | `<section>_<mosaic>.cache` | Each section's mosaic transform, as downloaded | Yes; Viking checks it against the server and downloads again |
 | `<name> <transform>_stos.cache` | Each section's transform into the volume | Yes; rebuilt on the next open |
 | `Stos\`, `StosZip\<StosGroup>\` | Downloaded registration (`.stos`) files and Viking's compiled copies | Yes; downloaded again (opening the volume is slower once) |
-| `WebAnnotation\UserSettings.xml` | The volume's list of annotation actions (which structure type each create command makes), downloaded from the volume | Yes. It is downloaded again when you open the volume, whether the volume names its file or uses the fallback file (RC1 today) ([How a volume's UserSettings.xml is served](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md)) |
+| `WebAnnotation\UserSettings.xml` | The volume's list of annotation actions (which structure type each create command makes), downloaded from the volume | Yes. It is downloaded again when you open the volume, whether the volume names its file or uses the fallback file (RC1 today) ([How a volume's UserSettings.xml is served](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md)) |
 | `Bookmarks\`, `section-references.json` | Your bookmarks and section settings at their old place, until Viking moves them ([Your own files](#your-own-files)) | **No** |
 
 To free space, clear the image cache of volumes you no longer open, or delete their whole `Cache\<volume>\` folder.

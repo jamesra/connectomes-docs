@@ -45,7 +45,7 @@ uses it only to match the context to the volume; the correction service reads it
 | Consumer | Transform | How it is chosen |
 |---|---|---|
 | Stored volume positions (`VolumeShape`, `VolumeX`, `VolumeY`) | The default transform of the Viking that last saved the location or refreshed it. Never the transform on screen. | Written at every save; rewritten by **Annotation > Update Volume Positions…** ([Update volume positions](../how-to/update-volume-positions.md)) and by VikingAU's remap commands. If the default transform has not loaded, the save is refused. |
-| Section-correction service: which sets it builds | One set per annotation database and StosGroup: the **Registration** of each context assigned to the service. | **Registration** empty: the service setting `Rebuild__StosGroups`; that empty too: the volume's default, by the rule above. A volume with no transforms, or `None`: one set named `None` ([Operate the section-correction service](../how-to/operate-the-section-correction-service.md)). |
+| Section-correction service: which sets it builds | One set per annotation database and StosGroup: the **Registration** of each context assigned to the service. | **Registration** empty: the service setting `Rebuild__StosGroups`; that empty too: the volume's default, by the rule above. A volume with no transforms, or `None`: one set named `None` ([Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md)). |
 | `CorrectStructures` and the other correction calls | The StosGroup named in the request. | Every request carries the set (volume and StosGroup). |
 
 ## Nornir outputs

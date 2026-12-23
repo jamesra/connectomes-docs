@@ -26,7 +26,7 @@ Identity never read `About.xml`; they see only the merged result.
 | Part of the VikingXML | Where it survives a rebuild |
 |---|---|
 | `VolumeToEndpoint` (annotation, OData and Export services) | `About.xml` in the volume folder ([Add a volume to the services](../how-to/add-a-volume-to-the-services.md), step 1) |
-| `DefaultWebAnnotationUserSettings` (the volume's hotkeys) | `About.xml` in the volume folder ([How a volume's UserSettings.xml is served](how-a-volumes-usersettings-xml-is-served-and-updated.md)) |
+| `DefaultWebAnnotationUserSettings` (the volume's hotkeys) | `About.xml` in the volume folder ([How a volume's UserSettings.xml is served](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md)) |
 | Any other element or attribute Nornir does not write | `About.xml` in the volume folder |
 | The web address (`path`) | `-Host`, or a `host` attribute in `About.xml`, in the volume folder or one above it ([Move a volume to new web hosting](../how-to/move-a-volume-to-new-web-hosting.md)) |
 | Volume and section names | The `.VikingXML` itself: `CreateVikingXML` keeps them ([Rename sections and volumes](../how-to/rename-sections-and-volumes-in-the-vikingxml.md)) |

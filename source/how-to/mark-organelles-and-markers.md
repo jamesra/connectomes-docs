@@ -67,7 +67,7 @@ of these types have none. The table is RC1's type list, as an example: your volu
 
 | Type (ID) | Key, shape it starts | Parent | In RC1 |
 | --- | --- | --- | --- |
-| multivesicular body (225) | **V**, circle (on RC1: line, {ref}`RC1's keys <rc1-keys>`) | Cell | Common; circles under the cell. |
+| multivesicular body (225) | **V**, circle (on RC1: line, [RC1's keys](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md#rc1-keys)) | Cell | Common; circles under the cell. |
 | Dense Core Vesicle (264) | **Ctrl+D**, circle | Cell | Common. Note: added in 2020 as "a new child type across our volumes". |
 | Cilium (183) | **I**, circle (on RC1: line) | Cell | Common; circles on several sections. |
 | Basal Body (270) | none | Cell | A few. |

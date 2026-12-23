@@ -34,7 +34,7 @@ The service builds a {term}`correction set` per volume and {term}`StosGroup` fro
 Viking shifts each section's view by it so cells line up across sections. A failed or stale set does not stop
 anyone working: Viking shows the section without the newest shift, and exports come out uncorrected. The messages
 below are how you find out. The rebuild failures and their fixes are in
-[Operate the section-correction service](../how-to/operate-the-section-correction-service.md), step 4; this page has
+[Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md), step 4; this page has
 every other message.
 
 ## Where the message appears
@@ -43,7 +43,7 @@ every other message.
 |---|---|
 | Service log: `stack.ps1 viking-corrections logs -Target web` | `<UTC time> info: <component>[0]`, then the message indented on the next line. `warn:` and `fail:` lines carry the exception and stack trace on the lines after. |
 | The same log, lines with no time | The map builder's own notes while it loads annotations (`<StosGroup>: no stos for section(s) ...`). They belong to the `Rebuilding corrections for ...` block above them. |
-| `correction-menu` in the container | `last error` under **Status**; `Cannot reach the correction service: ...`; `Service call failed: <code>: <detail>` ([Operate the section-correction service](../how-to/operate-the-section-correction-service.md)). |
+| `correction-menu` in the container | `last error` under **Status**; `Cannot reach the correction service: ...`; `Service call failed: <code>: <detail>` ([Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md)). |
 | Viking's status bar | **Corrections: Error** in red. Tooltip: `The correction service is not working: <reason>` and `Viking tries again with the next request.` Clicking opens **Correction service error** with the reason, the service URL and the database, and a **Copy** button. |
 | Viking's session log, `%LOCALAPPDATA%\Viking\Logs\<date>.log` ([Viking's local files](vikings-local-files.md)) | Lines starting `CorrectionShim:` |
 
@@ -55,11 +55,11 @@ detail up in [Errors the service returns](#errors-the-service-returns).
 | Message | Meaning | Fix |
 |---|---|---|
 | `GrpcSectionCorrectionService starting, service_version=<version>` | The process started. The version is the one the menu prints. | Nothing. |
-| `HTTPS uses CN=<name> (expires <date>) with <n> intermediate certificate(s).` | The certificate loaded; the service listens on 443. | Nothing, unless the expiry date is close: check `viking-certs` ([Troubleshoot the server hosts](../how-to/troubleshoot-server-hosts.md)). |
+| `HTTPS uses CN=<name> (expires <date>) with <n> intermediate certificate(s).` | The certificate loaded; the service listens on 443. | Nothing, unless the expiry date is close: check `viking-certs` ([Troubleshoot the server hosts](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/troubleshoot-server-hosts.md)). |
 | `SSL certificate files not found; not serving until certbot enrolls (loopback port 80 only).` | No certificate yet. Only the menu inside the container can reach the service; Viking shows **Corrections: Error** with a connection error. | Check that `viking-certs` has issued the certificate for the service's name, then `stack.ps1 viking-corrections restart -Target web`. |
 | `Serving <n> cached correction sets. Update checks run in the background.` | The published sets on disk were loaded and are being served. Rebuilds start after this. | Nothing. `0` on a host that had sets: check that the stack's data folder is mounted at `/corrections` (`stack.ps1 viking-corrections exec -Service section-correction-service -Target web -- ls /corrections`). |
 | `Next section-correction update check at <time>` / `... full rebuild at <time>` | When the next scheduled pass runs (UTC). | Nothing. |
-| `Rebuild cron <cron> has no next occurrence and no CheckInterval is set.` | `Rebuild__Cron` never fires and `Rebuild__CheckInterval` is `0`: nothing is ever rebuilt on its own. | Fix the two settings in the run env ([Section correction](viking/server/deployment/corrections.rst)), then restart. |
+| `Rebuild cron <cron> has no next occurrence and no CheckInterval is set.` | `Rebuild__Cron` never fires and `Rebuild__CheckInterval` is `0`: nothing is ever rebuilt on its own. | Fix the two settings in the run env ([Section correction](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/corrections.rst)), then restart. |
 
 ## Identity
 
@@ -69,7 +69,7 @@ The service asks Identity which annotated volumes are assigned to it, at every r
 |---|---|---|
 | `fail:` `Startup section-correction rebuild failed; waiting for the next cron.` or `Scheduled section-correction rebuild failed.` | The pass could not start, usually because Identity failed 8 times. The exception below says why. Served sets stay as they were. | Fix Identity, then rebuild from the menu rather than wait for the cron. |
 | `Identity returned no access_token.` | Identity answered the token request without a token. | As above. |
-| `The correction service is not connected to Identity. Set the environment variables ...` | Identity settings missing. The service still serves the sets it has. | [Operate the section-correction service](../how-to/operate-the-section-correction-service.md), step 4. |
+| `The correction service is not connected to Identity. Set the environment variables ...` | Identity settings missing. The service still serves the sets it has. | [Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md), step 4. |
 
 ## Rebuild progress
 
@@ -85,7 +85,7 @@ A pass logs one block per volume and StosGroup. These lines are normal; the ones
 | `<volume>: mosaic-only; publishing section corrections through the identity transform.` | The volume has no slice-to-volume transform; the set is built in section coordinates. | No |
 | `<StosGroup>: <n> sections with annotations, newest edit <time>` | What the set would be built from. | No |
 | `<StosGroup>: <n> sections changed but the newest edit (<time>) is within the 60 minute quiet period; waiting.` | Someone traced within the last `Rebuild__QuietMinutes`; the next check builds it. | No. To build now, use the menu. |
-| `<StosGroup>: unchanged since the last publish (<time>); previews present. Use --force to rebuild.` (or `skipping.` or `wrote <n> missing previews.`) | Nothing changed; the set is kept. | Only if the `.stos` files were replaced by older ones: [Empty the transform cache](../how-to/empty-the-section-correction-services-transform-cache.md). |
+| `<StosGroup>: unchanged since the last publish (<time>); previews present. Use --force to rebuild.` (or `skipping.` or `wrote <n> missing previews.`) | Nothing changed; the set is kept. | Only if the `.stos` files were replaced by older ones: [Empty the transform cache](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/empty-the-section-correction-services-transform-cache.md). |
 | `<StosGroup>: rebuilding (<reason>)` | Building. The reasons: `forced`, `nothing published yet`, `<n> sections changed (<z list>)`, `builder version <a> -> <b>`, `damaged sections changed`, `min locations <a> -> <b>`, `lattice parameters changed`, `existing set predates the joint registration fit`, `published set has no section fingerprints` or `... no provenance`, `could not read existing manifest (<error>)`. | Only `could not read existing manifest`: the set folder was damaged; the rebuild replaces it. |
 | `<StosGroup>: mapping mosaic → volume and solving the joint registration field` | Loading the annotations and fitting. | No |
 | `<StosGroup>: <n> locations skipped (stos could not map them).` | Annotations that fall outside their section's transform. They are left out of the fit. | If it is a large share of the volume's locations, check the transform ([Check a registration with the mesh views](../how-to/check-a-registration-with-the-mesh-views.md)). |
@@ -109,7 +109,7 @@ first as `<method> volume <volume> from <caller>`.
 
 | Status: detail | Service log | Cause | Fix |
 |---|---|---|---|
-| `NotFound`: `no correction set '<volume>' '<StosGroup>'` | — | No published set for that volume and group. Viking reads it as "no correction". | A new volume: rebuild it. A group no context uses: [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md). |
+| `NotFound`: `no correction set '<volume>' '<StosGroup>'` | — | No published set for that volume and group. Viking reads it as "no correction". | A new volume: rebuild it. A group no context uses: [Remove a correction set no context uses](https://github.com/jamesra/Viking/blob/dev/guides/how-to/remove-a-correction-set-no-context-uses.md). |
 | `NotFound`: `no correction for section <z> in '<volume>' '<StosGroup>'` | — | The set has no map for that section (no traced cells there). | Nothing. |
 | `Unavailable`: `Identity volume list unavailable: <error>` or `Identity volume list temporarily unavailable for '<volume>': <error>` | `Identity volume list failed.` | Identity did not answer. | [Identity](#identity). |
 | `Unavailable`: `volume mapping temporarily unavailable for '<volume>': <error>` | `Volume load failed for '<volume>'.` with, for example, `Connection refused (<host>:443)` | The service could not read the volume's VikingXML or `.stos` files. | Open the VikingXML URL from the web host; check the tile and file server behind it. |
@@ -146,9 +146,9 @@ jogs in exported skeletons, which changes measured lengths and branch angles.
 | `Downloading residual field from <url> volume=<volume> stos=<StosGroup>` then `Loaded service residual field <volume>/<StosGroup> (<n> sections, pitch=<p>nm) from <url>` | Normal. | Nothing. |
 | `Correction service cannot be used (<url>). Falling back to Corrections:RootDirectory.` | The exception after it says why: a `Status(...)` from the table above, or one of the next two rows. | Fix the cause, then recycle the Export pool so it loads again. |
 | `No correction volume on <url> matches <hint>. Pass --correction-volume with the annotation database name from ListVolumes.` | The export could not tell which of the service's volumes it is. | Set `Corrections:VolumeName` to the annotation database name. |
-| `No published correction set for volume '<volume>' StosGroup '<StosGroup>' on the correction service.` | The export's `Corrections:StosGroup` names a group with no set. | [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md), **Troubleshooting**. |
+| `No published correction set for volume '<volume>' StosGroup '<StosGroup>' on the correction service.` | The export's `Corrections:StosGroup` names a group with no set. | [Remove a correction set no context uses](https://github.com/jamesra/Viking/blob/dev/guides/how-to/remove-a-correction-set-no-context-uses.md), **Troubleshooting**. |
 | `Correction service cannot be used: no section lattices for '<volume>' '<StosGroup>' at <url>. ...` | The set exists but holds no section maps. | Rebuild the volume with `y` (force). |
 | `Correction service cannot be used: invalid Corrections:ServiceUrl '<url>'.` | The setting is not an absolute URL. | Fix it and recycle the pool. |
 | `Correction service omitted (Corrections:ServiceUrl empty). ...` and `Residual field: no published directory ...; leaving morphology uncorrected.` | Neither source is configured: exports are uncorrected. | Set `Corrections:ServiceUrl` if this volume should be corrected. |
 | `No published correction set '<StosGroup>' under <dir>.` | The fallback folder has no set for that group. | As the row above. |
-| `Morphology positions are exported uncorrected: Corrections:StosGroup is not set. ...` | No group configured. | [Remove a correction set no context uses](../how-to/remove-a-correction-set-no-context-uses.md), **Troubleshooting**. |
+| `Morphology positions are exported uncorrected: Corrections:StosGroup is not set. ...` | No group configured. | [Remove a correction set no context uses](https://github.com/jamesra/Viking/blob/dev/guides/how-to/remove-a-correction-set-no-context-uses.md), **Troubleshooting**. |

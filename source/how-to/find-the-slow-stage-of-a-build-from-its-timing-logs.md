@@ -128,7 +128,7 @@ more than the sum of the pipeline's stages: the rest is time outside the stages 
 `VolumeData.xml` files, choosing what to run, saving).
 
 To see where the time goes inside one stage (which function, which line), profile it:
-[Debug and profile Nornir Python](debug-and-profile-nornir-python.md).
+[Debug and profile Nornir Python](https://github.com/jamesra/nornir/blob/dev/guides/how-to/debug-and-profile-nornir-python.md).
 
 ## Troubleshooting
 

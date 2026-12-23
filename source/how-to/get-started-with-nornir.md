@@ -31,7 +31,7 @@ Operators who turn captures into a volume: follow [Start here: build volumes wit
 ## Develop Nornir
 
 1. Open a Linux shell with your checkout, the test data and a GPU:
-   [Start the Nornir programmer shell](nornir-programmer-shell.md).
+   [Start the Nornir programmer shell](https://github.com/jamesra/nornir/blob/dev/guides/how-to/nornir-programmer-shell.md).
 2. Read the contributor guide: [Development](https://nornir.github.io/development/index.html) (Nornir site).
 3. Production hardware, pools and GPU use: [Performance](https://nornir.github.io/performance/index.html)
    (Nornir site).

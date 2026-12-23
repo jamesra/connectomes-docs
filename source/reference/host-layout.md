@@ -23,7 +23,7 @@ Every machine that runs a {term}`stack` (dev box, compute host, web host, IIS ho
 the {term}`layout root` (`NORNIR_DOCKER_USER_ROOT`): `D:\Docker` on Windows, `/srv/docker` on Ubuntu. `Initialize-DockerHost.ps1` creates it
 and copies the templates in; it never replaces a settings or secrets file or a value already set (it fills empty
 keys in `host.env` and writes its own launchers again), so re-run it after adding a stack to a host. Nothing under
-the root is in git. Set-up steps: [Set up the server hosts](../how-to/set-up-server-hosts.md).
+the root is in git. Set-up steps: [Set up the server hosts](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/set-up-server-hosts.md).
 
 ## The tree
 

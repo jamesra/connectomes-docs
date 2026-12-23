@@ -64,7 +64,7 @@ section and adds up along a process.
 `CorrectStructures` is a call to the section-correction service for programs. You send a set (volume and StosGroup), structure IDs, whether to include child structures, and the mode;
 you get one row per location with its ID, structure ID, section, corrected position and the offset from the
 registered position, all in volume nanometres. The calls, fields and error codes are in
-[AnnotateSectionCorrections](../reference/viking/server/developerdocs/grpc/annotate-section-corrections.rst). Ask the
+[AnnotateSectionCorrections](https://github.com/jamesra/Viking/blob/dev/Documentation/source/developerdocs/grpc/annotate-section-corrections.rst). Ask the
 volume's administrator for the service address.
 
 ## Leaf sections
@@ -112,7 +112,7 @@ it moved.
 
 Registered positions change only when the volume is re-registered. Corrected positions also change when the map is
 rebuilt, which the service does after annotations change (once editing pauses) and weekly in full
-([Operate the section-correction service](../how-to/operate-the-section-correction-service.md)). A cell traced
+([Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md)). A cell traced
 elsewhere in the volume today can move your cell's corrected positions slightly tomorrow.
 
 To make a corrected result reproducible, record the `AnswerStamp` that comes with every `CorrectStructures` answer:

@@ -153,7 +153,7 @@ The operator:
 2. Asks the reporter to open the volume in Viking and check the structures from step 1, with their locations and
    links.
 3. Rebuilds the volume's correction maps
-   ([Operate the section-correction service, step 3](operate-the-section-correction-service.md)); the service
+   ([Operate the section-correction service, step 3](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md)); the service
    might not see that rows went back in time.
 4. Tells the annotators which edits were lost: everything after the restore point (swap), or nothing (copy back).
 5. When everyone agrees it is right, the database owner drops `<db>_restore` and keeps the step 4 backup for a while.

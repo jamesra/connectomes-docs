@@ -195,7 +195,7 @@ rebuild after the restore can still use the rebuilt files. Its published manifes
 the time of the `.stos` file it used. These commands only read.
 
 1. Read the status and note the **Built (UTC)** time of the volume's group
-   ([Operate the section-correction service](operate-the-section-correction-service.md), step 2). A Built time
+   ([Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md), step 2). A Built time
    before the restore means the maps still describe the rebuilt registration.
 2. Copy the group's `manifest.json` from the correction service's output folder to this computer. Replace `RC1` with the annotation database's name and {term}`SliceToVolume1` with
    the group:
@@ -223,7 +223,7 @@ the time of the `.stos` file it used. These commands only read.
 | `volume_url` is not the address you checked in step 1 | The service reads another copy, or another address of the same folder. | Run step 1 against `volume_url`, from a computer that can reach it. |
 | `.stos` times match the zip's member times from step 1 (the container reads them in UTC: compare with the served files' `Last-Modified`) | The maps were built from the restored files. | None. |
 | Service built after 2026-12-06: the restored sections' `.stos` times are after the restore | The service replaced its cached files when it fetched the restored zip; the time is when it replaced them, not the zip's. | None. |
-| `.stos` times are the rebuild's date | The maps were built from the service's stale cache. | [Empty the section-correction service's transform cache](empty-the-section-correction-services-transform-cache.md). |
+| `.stos` times are the rebuild's date | The maps were built from the service's stale cache. | [Empty the section-correction service's transform cache](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/empty-the-section-correction-services-transform-cache.md). |
 | Sections show `none` or `missing` instead of a time | The group places no transform for those sections (damaged or missing), or the group did not load. | `missing` for every section: check the group name. |
 
 ## Next

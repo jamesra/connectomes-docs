@@ -58,7 +58,7 @@ this page draws the cells that comparison uses, and is not a test.
    more linked sites.
 
 4. Open the PNG. Before you use it in a talk or paper, check it for colour-blind readers
-   ([Check a figure for colour-blind readers](check-a-figure-for-colour-blind-readers.md)); the groups differ in
+   ([Check a figure for colour-blind readers](https://github.com/jamesra/connectomes-docs/blob/main/maintenance/how-to/check-a-figure-for-colour-blind-readers.md)); the groups differ in
    both colour and marker shape.
 
 (reciprocal-linking-scatter-read)=

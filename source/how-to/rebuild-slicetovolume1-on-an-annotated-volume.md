@@ -52,7 +52,7 @@ VikingXML.
 
 The correction service notices the changed `.stos` files at its next check (default every 24 h, once the volume has
 had no edits for an hour) and rebuilds the set. To have it now, rebuild the volume from the menu:
-[Operate the section-correction service](operate-the-section-correction-service.md), step 3. The set is built from
+[Operate the section-correction service](https://github.com/jamesra/Viking/blob/dev/guides/how-to/operate-the-section-correction-service.md), step 3. The set is built from
 the mosaic positions mapped through the new group, not from the stored positions, so it does not wait for step 4.
 
 ## 4. Refresh the stored volume positions

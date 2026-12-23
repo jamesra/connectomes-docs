@@ -72,7 +72,7 @@ grep -E 'StosBruteAll: ' align-gpu.txt
 | `StosBruteAll: automatic -GpuWorkers = <n> (<cores> cores, GPU memory fits <m>)` | `-GpuWorkers 0` chose `<n>`, the smaller of the cores and what fits. |
 | `StosBruteAll: <pairs> pair(s) to register (<n> GPU worker processes, <x> GB GPU pool cap each)` | The workers started; each may use up to the pool cap, an equal share of the free memory. |
 | `StosBruteAll: <pairs> pair(s) to register (in process)` | One pair at a time: `-GpuWorkers 1`, only one pair to register, or NumPy. |
-| `StosBruteAll: -GpuWorkers 3 needs the CuPy backend; the active backend is NumPy, so pairs register one at a time in this process` | No GPU in use. The log says so earlier: `CuPy is installed but no CUDA device answered (...); using the NumPy backend.` Check `nvidia-smi` in the shell and [Profile and debug GPU stages](profile-and-debug-gpu-stages.md), section 1. |
+| `StosBruteAll: -GpuWorkers 3 needs the CuPy backend; the active backend is NumPy, so pairs register one at a time in this process` | No GPU in use. The log says so earlier: `CuPy is installed but no CUDA device answered (...); using the NumPy backend.` Check `nvidia-smi` in the shell and [Profile and debug GPU stages](https://github.com/jamesra/nornir/blob/dev/guides/how-to/profile-and-debug-gpu-stages.md), section 1. |
 | `StosBruteAll: <n> GPU workers exceed the <m> the GPU's free memory fits (~4.5 GB each); workers may fail with out-of-memory errors` | Your `N` is too high for the free memory. Stop and lower it, or expect the retries below. |
 
 Each finished pair logs the process that ran it and, on a GPU worker, its memory:
@@ -117,5 +117,5 @@ both lists should be empty.
 | Message or symptom | Cause | Fix |
 |---|---|---|
 | `TEMAlign "$VOL" -GpuWorkers 3` stops at once with `Buildscript: error: argument command: invalid choice: '3'` (exit 2) | `TEMAlign` passes options after the volume to `nornir-build` as global options, and `-GpuWorkers` is not one. | Step 2. |
-| `StosBrute GPU worker <pid> could not activate CuPy: ...`, then pairs fail with `is not on CuPy (activation or runtime probe failed)` | The worker processes cannot reach the GPU. | Run with `-GpuWorkers 1` and see [Profile and debug GPU stages](profile-and-debug-gpu-stages.md). |
+| `StosBrute GPU worker <pid> could not activate CuPy: ...`, then pairs fail with `is not on CuPy (activation or runtime probe failed)` | The worker processes cannot reach the GPU. | Run with `-GpuWorkers 1` and see [Profile and debug GPU stages](https://github.com/jamesra/nornir/blob/dev/guides/how-to/profile-and-debug-gpu-stages.md). |
 | The GPU is busy but the step is no faster with more workers | Too few free CPU cores: most of each pair is CPU work. | Use no more workers than free cores (`nproc`, minus what other jobs use). |

@@ -152,7 +152,7 @@ stack.ps1 viking-segmentation model v7 v7/v7.3.pt
 
 Each model runs in its own container under its own host name. Annotators choose it in Viking's **Annotation >
 Select Segmentation Service…**, which lists each service's model. Details:
-[Segmentation deployment](../reference/viking/server/deployment/segmentation.rst).
+[Segmentation deployment](https://github.com/jamesra/Viking/blob/dev/Documentation/source/deployment/segmentation.rst).
 
 ## Troubleshooting
 

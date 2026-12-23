@@ -265,7 +265,7 @@ These scripts read the annotation database and change nothing; each page says wh
 ### Viking
 
 - [Keyboard shortcuts](../reference/viking/client/shortcuts.md)
-- [How a volume's UserSettings.xml is served and updated](../explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md): why a volume's keys can differ from the defaults
+- [How a volume's UserSettings.xml is served and updated](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md): why a volume's keys can differ from the defaults
 - [Locations and Child Structures tab columns](../reference/locations-and-child-structures-columns.md)
 - [Viewer and Annotation Preferences](../reference/viewer-and-annotation-preferences.md)
 - [Viking error and warning messages](../reference/viking-error-messages.md)

@@ -91,7 +91,7 @@ stack.ps1 viking-segmentation logs -Service segmentation-v7 -Tail 2000
 Look for `Serving model v7 (v7.3); encoding edge-confidence-v7; training data v3 [<fingerprint>]; manifest from <file>`.
 `model unknown (...)` and `manifest from none` mean the weights have no manifest, which also turns off the model check
 below. Weights load only at start, so a file replaced in place keeps the old model until `model <prefix>` recreates
-the container ([Operate the segmentation server](operate-the-segmentation-server.md), Swap or retire a model).
+the container ([Operate the segmentation server](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md), Swap or retire a model).
 
 (which-model-viking)=
 
@@ -123,7 +123,7 @@ was drawn:
 2. **The servers' logs.** Each model container logs the locations it segments, for example
    `SegmentLocation locations=<id> section=<n> tileset=<name> readable=True provides_images=False cache=...`. The
    container whose log has the id at that time answered. Logs are kept only as long as Docker keeps them
-   ([Read a container's logs and find why it restarted](read-a-containers-logs-and-find-why-it-restarted.md)).
+   ([Read a container's logs and find why it restarted](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/read-a-containers-logs-and-find-why-it-restarted.md)).
 3. **The result store.** Every finished outline is kept per volume, keyed by location and model version. In any
    model container (they share the store), with the volume's name and the location id:
 
@@ -135,7 +135,7 @@ was drawn:
    LastModified it was drawn for, and when it was made (both in .NET ticks, UTC). `manual_trace` `1` is a trace
    someone drew in the gallery, not a model. Rows are evicted under the store's caps, so an old outline may be gone.
    Open the file read-only as above; never delete or edit it
-   ([Operate the segmentation server](operate-the-segmentation-server.md), Caches).
+   ([Operate the segmentation server](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md), Caches).
 
 A store row says a model proposed an outline for the location, not that the annotator accepted it. Together with
 the diagnostic log or the server log at the time of the edit, it is good evidence; on its own it is a hint.
@@ -171,8 +171,8 @@ Whether a request must name the model is set only by the manifest field `client_
 
 | What you see | Cause | Fix |
 |---|---|---|
-| The status call ends in `CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate` | The certificate is not from a public authority (a self-signed test certificate). | Use the server's health check instead ([Operate the segmentation server](operate-the-segmentation-server.md), Check the servers). |
+| The status call ends in `CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate` | The certificate is not from a public authority (a self-signed test certificate). | Use the server's health check instead ([Operate the segmentation server](https://github.com/jamesra/Sam2SegmentationTrainer/blob/master/guides/how-to/operate-the-segmentation-server.md), Check the servers). |
 | `model unknown` in the status or `manifest from none` in the log | No `<stem>.model.json` beside the weights. | Copy the manifest next to the weights and run `stack.ps1 viking-segmentation model v7`. |
-| Through the proxy and on `localhost` the model is the same but `up` differs | Two rows serve the same weights and the proxy routes the name to the other one. | Read the map line for the name; see [Move a segmentation model between networks without a gap](move-a-segmentation-model-between-networks-without-a-gap.md) if a move is half done. |
+| Through the proxy and on `localhost` the model is the same but `up` differs | Two rows serve the same weights and the proxy routes the name to the other one. | Read the map line for the name; see [Move a segmentation model between networks without a gap](https://github.com/jamesra/connectomes-deploy/blob/main/guides/how-to/move-a-segmentation-model-between-networks-without-a-gap.md) if a move is half done. |
 | The result-store query prints `unable to open database file` | Wrong volume file name. | `stack.ps1 viking-segmentation exec -Service segmentation-v7 -- ls /var/cache/segmentation-results`. |
 | Viking shows `the segmentation server is serving a different model than this request was built for; try again` once | The row's weights changed while Viking was connected. | Try again; Viking has already asked the server for its new model. |

@@ -123,7 +123,7 @@ For each cell marked `*` with `In Progress`:
 1. Go to it and read the notes: still yours to finish?
 2. If not, hand it on: notes, open ends, and the right tag
    ([Pick a cell to trace and hand it on](pick-a-cell-and-hand-it-on.md), "Hand it on"). On RC1 the status keys
-   don't work; set tags under **Properties** ({ref}`RC1's keys <rc1-keys>`).
+   don't work; set tags under **Properties** ([RC1's keys](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md#rc1-keys)).
 
 When you pick the cell up again, the first new location starts with a drag from the arrow circle of an open end:
 going to a cell by **F11** or **F12**, or by **Backspace** before you have edited anything this session, clears the
