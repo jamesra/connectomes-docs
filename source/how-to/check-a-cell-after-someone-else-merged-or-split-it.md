@@ -1,7 +1,7 @@
 ---
 page-kind: how-to
 sources:
-  - "Viking:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql (MergeStructures, DBVersion 66 and 87: locations, children and structure links move, a link between the two is deleted, notes appended between BEGIN/END MERGE FROM, merged structure deleted; SplitStructure, DBVersion 67: new structure copies TypeID, Notes, Verified, Tags, Confidence, ParentID, Created, Label, Username, LastModified; children placed by AVG(Z) of their locations, a bigint so truncated, and STDistance on that one section; DBVersion 107: split drops Done and In Progress from the new structure; DBVersion 108: nearest location in 3D, tie to the kept structure)"
+  - "Viking:Servers/SQL/DatabaseCreateUpdate/CreateUpdateDatabase.sql (MergeStructures, DBVersion 66 and 94: locations, children and structure links move, a link between the two is deleted, notes appended between BEGIN/END MERGE FROM, merged structure deleted; SplitStructure, DBVersion 67: new structure copies TypeID, Notes, Verified, Tags, Confidence, ParentID, Created, Label, Username, LastModified; children placed by AVG(Z) of their locations, a bigint so truncated, and STDistance on that one section; DBVersion 110: split drops Done and In Progress from the new structure, nearest location in 3D, tie to the kept structure)"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Location.sql (Location_update trigger sets LastModified on every update; Z is bigint)"
   - "Viking:Servers/AnnotationDatabase/dbo/Tables/Structure.sql (Structure_LastModified trigger)"
   - "Viking-Net4.8:Clients/WebAnnotationModel/Store/StructureStore.cs (Merge, SplitAtLocationLink: the client that made the change refreshes its own copy)"
