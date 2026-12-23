@@ -28,7 +28,7 @@ account.
 - An internet connection. Hamr reads the annotations from the volume's server.
 - The {term}`structure` number of your cell. Viking shows it on the cell's labels
   ([Find a cell](find-a-cell.md)). Hamr has no search by name or class.
-- To open the result: a program that reads COLLADA (`.dae`) files. The steps below use Blender 4.5.
+- To open the result: a program that reads COLLADA (`.dae`) files. The steps below use Blender 4.5; Blender 5 cannot.
 
 ## Install and start
 
@@ -90,7 +90,7 @@ to `RC1_cell180.dae`, before you save another cell.
 
 ## Open it in Blender
 
-Use Blender 4.5. Blender 5.0 and later have no built-in COLLADA import.
+Blender 5 cannot open the `.dae` file. Use an older version, such as Blender 4.5.
 
 1. In Blender, delete the starting cube.
 2. Choose **File → Import → Collada** and select your file.
@@ -102,8 +102,8 @@ What is in the file:
 - One object for each structure, named with its number and type. Child structures sit under their cell.
 - One material for each structure type.
 - Z is depth through the sections.
-- Coordinates are in micrometres. The file's unit label does not say micrometres, so check a length you know in
-  Blender before you measure or set a scale bar.
+- The coordinates are micrometres. Ignore the unit the file declares (it says `nm`), and check the scale in Blender
+  before you measure or set a scale bar.
 
 ## If something goes wrong
 
