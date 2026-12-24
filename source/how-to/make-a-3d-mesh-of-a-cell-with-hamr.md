@@ -1,15 +1,15 @@
 ---
 page-kind: how-to
 sources:
-  - "Viking@515bb499c:Clients/Hamr/Hamr/MainWindow.cs (panel labels, menus, messages, status bar, save dialog)"
-  - "Viking@515bb499c:Clients/Hamr/Hamr/HamrText.cs (first-step text, structure box help, status bar texts, About)"
-  - "Viking@515bb499c:Clients/Hamr/Hamr.Core/StructureSearch.cs, StructureLookup.cs, MeshingOptions.cs (structure IDs and labels, messages)"
-  - "Viking@515bb499c:Clients/Hamr/Hamr/StructurePicker.cs (list of matching structures)"
-  - "Viking@515bb499c:Clients/Hamr/Hamr.Core/MeshFileType.cs, MeshFileNames.cs, MeshExporter.cs (file types, suggested name, object names, materials)"
-  - "Viking@515bb499c:Clients/Hamr/Hamr/BajajMultiTest.cs (loading text, right-click menu), HamrUpdates.cs (update bar)"
-  - "Viking@515bb499c:Clients/Hamr/Hamr.Core/VolumeReadFailure.cs, FailedSliceReport.cs (messages when a volume cannot be read, failed-slice list)"
-  - "Viking@515bb499c:ColladaIO/GltfSerializer.cs (scale object, axes)"
-  - "Viking@515bb499c:Clients/Hamr/Hamr/MeshCameraControls.cs, HamrLoginWindow.cs (camera, sign-in)"
+  - "Viking@f3e6e49f6:Clients/Hamr/Hamr/MainWindow.cs (panel labels, menus, messages, status bar, save dialog)"
+  - "Viking@f3e6e49f6:Clients/Hamr/Hamr/HamrText.cs (first-step text, structure box help, status bar texts, About)"
+  - "Viking@f3e6e49f6:Clients/Hamr/Hamr.Core/StructureSearch.cs, StructureLookup.cs, MeshingOptions.cs (structure IDs and labels, messages)"
+  - "Viking@f3e6e49f6:Clients/Hamr/Hamr/StructurePicker.cs (list of matching structures)"
+  - "Viking@f3e6e49f6:Clients/Hamr/Hamr.Core/MeshFileType.cs, MeshFileNames.cs, MeshExporter.cs (file types, suggested name, object names, materials)"
+  - "Viking@f3e6e49f6:Clients/Hamr/Hamr/BajajMultiTest.cs (loading text, right-click menu), HamrUpdates.cs (update bar)"
+  - "Viking@f3e6e49f6:Clients/Hamr/Hamr.Core/VolumeReadFailure.cs, FailedSliceReport.cs (messages when a volume cannot be read, failed-slice list)"
+  - "Viking@f3e6e49f6:ColladaIO/GltfSerializer.cs (scale object, axes)"
+  - "Viking@f3e6e49f6:Clients/Hamr/Hamr/MeshCameraControls.cs, HamrLoginWindow.cs (camera, sign-in)"
   - "https://websvc.codepharm.net/Software/HamrTest/releases.win.json (Test build on the feed, checked 2026-12-24)"
 ---
 
@@ -18,14 +18,15 @@ sources:
 Install Hamr, turn one traced cell into a 3D surface, save it, and open it in Blender.
 
 Hamr (its window says **Hamr — Viking Mesh**) builds a mesh from the outlines and circles annotators drew for a
-cell, including its child structures such as synapses. The example is cell 180 of RC1, a public volume. You need no
+cell, including its child structures such as synapses. The example is cell 4568 of RC1, a cone bipolar cell in a public
+volume. You need no
 account: choose **Anonymous** when Hamr asks you to sign in.
 
-```{figure} ../_static/figures/hamr/hamr_rc1_180.png
-:alt: Two views of the mesh of RC1 cell 180. Seen along the section stack, a grey cell body sends thin branches with many swellings out to about 54 micrometres across. Seen from the side, one stalk rises through about 21 micrometres of depth and spreads into a flat layer of branches. Small coloured patches on the branches are synapses, gap junctions and other child structures.
+```{figure} ../_static/figures/hamr/hamr_rc1_4568.png
+:alt: Two views of the mesh of RC1 cell 4568. Seen along the section stack, a grey cell body about 7 micrometres across sits beside thin branches with many swellings, spread over about 21 micrometres. Some pieces of branch look separate in this view. Seen from the side, a stalk rises from the cell body and branches through about 15 micrometres of depth. Small coloured patches on the branches are synapses and other child structures.
 :width: 100%
 
-RC1 cell 180 and its child structures, drawn from the file Hamr writes. Coloured patches are synapses and other
+RC1 cell 4568 and its child structures, drawn from the file Hamr writes. Coloured patches are synapses and other
 child structures.
 ```
 
@@ -64,13 +65,13 @@ and restart**, or **Later**.
 The settings are in the panel on the left. Until you press **Mesh**, the 3D view says what to do first.
 
 1. In **Volume**, leave `RC1`. The arrow lists the volumes your account can see.
-2. In **Structure IDs or labels**, type `180`.
+2. In **Structure IDs or labels**, type `4568`.
 3. Leave the other boxes as they are. To mesh the cell without its synapses and other child structures, tick **Exclude
    child structures**.
 4. Press **Mesh**.
 
 ```{figure} ../_static/figures/hamr/hamr_panel.png
-:alt: The Hamr panel after signing in as Anonymous: Volume set to RC1, 180 typed in Structure IDs or labels, Exclude child structures unticked, Advanced closed, the Mesh button, and under View the Invert Z axis box and Reset Camera button.
+:alt: The Hamr panel after signing in as Anonymous: Volume set to RC1, 4568 typed in Structure IDs or labels, Exclude child structures unticked, Advanced closed, the Mesh button, and under View the Invert Z axis box and Reset Camera button.
 :width: 300px
 ```
 
@@ -109,7 +110,8 @@ The bar at the bottom shows what is happening:
 While a cell loads or meshes, the **Mesh** button reads **Stop**. Finished structures stay after a stop. If none has
 finished, the window goes back to how it was before the run.
 
-For cell 180, some slices cannot be meshed. **Details** says how many and why. The bottom bar ends with the name of a
+For cell 4568, some slices cannot be meshed. **Details** says how many and why, and names any sections that the
+registration correction does not reach. The bottom bar ends with the name of a
 file that lists them, in the `Morphology` folder of your Documents folder. Click the name to open the folder.
 
 ## Look at it
@@ -140,7 +142,7 @@ The status bar shows the location IDs and sections under the cursor. Right-click
    stopped it, Hamr says how many are finished and asks whether to save those.
 2. Choose **File → Save Mesh...** (Ctrl+S).
 3. Keep the first file type, **glTF, enlarged so it is easy to see: 1 m = 1 µm**, and the suggested name, such as
-   `RC1_180.glb`. The dialog opens in the `Morphology` folder of your Documents folder.
+   `RC1_4568.glb`. The dialog opens in the `Morphology` folder of your Documents folder.
 4. Choose **Save**. Hamr then offers to open the folder.
 
 The other types in the list:
@@ -149,6 +151,10 @@ The other types in the list:
 |---|---|
 | **glTF, true size** | Programs that need real units. A cell is a few hundredths of a millimetre across, too small for Blender's normal view to show. |
 | **COLLADA, enlarged** and **COLLADA, true size** | Programs that do not open glTF. Blender 5 cannot open COLLADA. |
+
+To get one file for each structure instead, choose **File → Save Each Structure...** (or press Print Screen) and
+answer **Yes**. Hamr writes one COLLADA (`.dae`) file for each finished structure and replaces files with the same
+names.
 
 ## Open it in Blender
 
@@ -159,14 +165,14 @@ The other types in the list:
 
 What is in the file:
 
-- One object above the cell that states the scale in its name, for example `RC1 180 (enlarged: 1 m = 1 um)`. In the
+- One object above the cell that states the scale in its name, for example `RC1 4568 (enlarged: 1 m = 1 um)`. In the
   true-size file it reads `true size: 1 um = 0.000001 m`. Changing that object's scale switches the file between the two sizes.
 - One object for each structure, named with its number and type. Child structures sit under their cell.
 - One material for each structure type.
 - Z is depth through the sections.
 
-In the enlarged file, a length of 1 m in Blender is 1 µm of tissue. Check it: cell 180 of RC1 is about 54 µm wide, so it
-should measure about 54 m.
+In the enlarged file, a length of 1 m in Blender is 1 µm of tissue. Check it: cell 4568 of RC1 is about 21 µm wide, so it
+should measure about 21 m.
 
 ## If something goes wrong
 
@@ -182,6 +188,7 @@ should measure about 54 m.
 | **The server has no annotations at the address of** *volume*, or **The address of** *volume* **answered with something other than annotations** | Choose the volume from the list. |
 | **The server of** *volume* **reported an error** | Try again in a few minutes. If it goes on, tell the people who run the volume. |
 | **Meshing failed:** followed by another message | Check the volume name, then press **Mesh** again. |
+| **Hamr could not start its 3D view** | Windows reports no suitable display or graphics adapter. Over Remote Desktop, start Hamr again while you are connected. Otherwise update the graphics driver. |
 | **Meshing is still running.** | Press **Stop** first, then mesh something else. |
 | **Contour vertex spacing** or **Contour tolerance** ... **is not a number** | Under **Advanced**, write decimals with a point: `12.5`, not `12,5`. |
 | **The list could not be saved**, **Windows may be protecting** a folder, or a save into Documents fails | Windows **Controlled folder access** can block Hamr. Save to a folder outside Documents, Pictures and Desktop, or allow Hamr in **Windows Security** under **Ransomware protection**. |

@@ -1,5 +1,5 @@
 <#
-Screenshots of Hamr for the how-to page: the sign-in window, the left panel after meshing RC1 180, and the list shown
+Screenshots of Hamr for the how-to page: the sign-in window, the left panel after meshing the RC1 example cell, and the list shown
 when a label fits several cells.
 
     powershell.exe -STA -File hamr_window_shots.ps1 -Out <folder>
@@ -8,12 +8,13 @@ Needs the installed Hamr Test build and the .NET SDK.  Run with Windows PowerShe
 Hamr runs on a desktop of its own, so it never takes the keyboard.  WPF draws nothing there with hardware rendering,
 so a .NET startup hook, set for this copy only, switches it to software rendering.  The 3D view (Direct3D) stays blank;
 hamr_mesh_figure.py draws the mesh instead.  Signing in anonymously rewrites Hamr's remembered sign-in, so the script
-saves those settings first and puts them back.  It does the same for the failed-slice list that meshing RC1 180
+saves those settings first and puts them back.  It does the same for the failed-slice list that meshing the cell
 writes in Documents\Morphology.
 #>
 param(
     [Parameter(Mandatory)][string]$Out,
-    [string]$Exe = "$env:LOCALAPPDATA\HamrTest\current\Hamr.exe"
+    [string]$Exe = "$env:LOCALAPPDATA\HamrTest\current\Hamr.exe",
+    [int]$Cell = 4568    # the example cell Hamr's first-step text names
 )
 $ErrorActionPreference = 'Stop'
 if (-not (Test-Path $Exe)) { throw "Install Hamr first: $Exe was not found." }
@@ -121,7 +122,7 @@ function Save-Window($title, $name) {
 $settings = Join-Path $env:LOCALAPPDATA 'Hamr'
 $saved = @(Get-ChildItem $settings -Recurse -Filter user.config -ErrorAction SilentlyContinue |
     ForEach-Object { [pscustomobject]@{ Path = $_.FullName; Bytes = [IO.File]::ReadAllBytes($_.FullName) } })
-$report = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Morphology\RC1_180_failed_slices.txt'
+$report = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "Morphology\RC1_${Cell}_failed_slices.txt"
 $oldReport = if (Test-Path $report) { [IO.File]::ReadAllBytes($report) }
 $main = 'Viking Mesh'; $signIn = 'sign in'; $choose = 'choose structures'
 $process = $null
@@ -136,7 +137,7 @@ try {
     Save-Window $signIn 'hamr_sign_in.png'
     [HiddenDesktop]::Press($signIn, 'Anonymous')
     [HiddenDesktop]::WaitForText($main, '5 volume', 60)
-    [HiddenDesktop]::FillEdit($main, 1, '180')
+    [HiddenDesktop]::FillEdit($main, 1, "$Cell")
     [HiddenDesktop]::Press($main, 'Mesh')
     [HiddenDesktop]::WaitForText($main, 'Meshed ', 600)
     # The panel down to Reset Camera only: the status bar names a folder under the user's profile.  Sizes in units of

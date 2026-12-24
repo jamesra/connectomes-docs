@@ -1,10 +1,10 @@
 """Render the mesh Hamr exports for a cell, as the picture on the Hamr how-to page.
 
 Input:  the combined COLLADA file of a command-line export (enlarged: 1 unit = 1 um of tissue)
-            Hamr.exe -s 180 -e RC1 -o <folder> -q      ->  <folder>/BajajMultitest.dae
+            Hamr.exe -s 4568 -e RC1 -o <folder> -q      ->  <folder>/BajajMultitest.dae
 Output: a PNG with the cell seen along Z (the section stack) and from the side, coloured by structure type.
 
-    python hamr_mesh_figure.py <folder>/BajajMultitest.dae hamr_rc1_180.png
+    python hamr_mesh_figure.py <folder>/BajajMultitest.dae hamr_rc1_4568.png
 """
 import sys
 import xml.etree.ElementTree as ET

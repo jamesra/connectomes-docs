@@ -7805,10 +7805,10 @@
       "inputs": [
         {
           "path": "<repo>/media/scripts/hamr_window_shots.ps1",
-          "sha256": "6da179e1d827eb310cede8ec764dae514fbfa8857f369abd707b0dccd509f3cf"
+          "sha256": "c755ee83fd13b4bbc76c15f793e4399778c5b3af386c5cbdb035ea9023933e8f"
         },
         {
-          "path": "Hamr 0.4.0 (Viking 515bb499c), RC1 as Anonymous"
+          "path": "Hamr 0.5.0 (Viking f3e6e49f6), RC1 as Anonymous"
         }
       ],
       "output_sha256": "e6f3055b10ce34feaf3d958f88e57815772921a4c4cb5a2c282dbe6e34096bf3",
@@ -7819,43 +7819,43 @@
       "inputs": [
         {
           "path": "<repo>/media/scripts/hamr_window_shots.ps1",
-          "sha256": "6da179e1d827eb310cede8ec764dae514fbfa8857f369abd707b0dccd509f3cf"
+          "sha256": "c755ee83fd13b4bbc76c15f793e4399778c5b3af386c5cbdb035ea9023933e8f"
         },
         {
-          "path": "Hamr 0.4.0 (Viking 515bb499c), RC1 as Anonymous"
+          "path": "Hamr 0.5.0 (Viking f3e6e49f6), RC1 as Anonymous"
         }
       ],
-      "output_sha256": "d051afa39c4e2b34507ec14231656e8bb7c28a6f4ececaa90eb632dcbe3dd214",
-      "release_tag": "media-2026-12-24a"
+      "output_sha256": "540a615b0409a1a69d84f66b970f50cf19aa2ee5b5dec316ae73297f6ead32fd",
+      "release_tag": "media-2026-12-24b"
     },
     "hamr/hamr_choose.png": {
       "script": "media/scripts/hamr_window_shots.ps1",
       "inputs": [
         {
           "path": "<repo>/media/scripts/hamr_window_shots.ps1",
-          "sha256": "6da179e1d827eb310cede8ec764dae514fbfa8857f369abd707b0dccd509f3cf"
+          "sha256": "c755ee83fd13b4bbc76c15f793e4399778c5b3af386c5cbdb035ea9023933e8f"
         },
         {
-          "path": "Hamr 0.4.0 (Viking 515bb499c), RC1 as Anonymous"
+          "path": "Hamr 0.5.0 (Viking f3e6e49f6), RC1 as Anonymous"
         }
       ],
       "output_sha256": "70befc40d8c6fb0d580096bfc4d45bb894b3bff1d11498feccb3c9e9a985845a",
       "release_tag": "media-2026-12-23b"
     },
-    "hamr/hamr_rc1_180.png": {
+    "hamr/hamr_rc1_4568.png": {
       "script": "media/scripts/hamr_mesh_figure.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/hamr_mesh_figure.py",
-          "sha256": "4cd5fb5a798933505768f4edeb29467419740e86a89f2927d34530b77e446e36"
+          "sha256": "63f9ee1c997d70c7f39919b123bee2fb10de262b534c7da938f0896431f2b911"
         },
         {
-          "path": "BajajMultitest.dae from Hamr 0.4.0 (Viking 515bb499c): Hamr.exe -s 180 -e RC1",
-          "sha256": "67438275aed8b0716139ae65886f9661b1549177bf33d3bfeccbbcd8c5c5074d"
+          "path": "BajajMultitest.dae from Hamr 0.5.0 (Viking f3e6e49f6): Hamr.exe -s 4568 -e RC1",
+          "sha256": "b81b45d376594204750f756376cf40a6cc17d7704caa01a6530fe0900d61a1bd"
         }
       ],
-      "output_sha256": "0e4f5591c541da3f0253bba328bf711b8c39eac263984b95f2c589fb071ac2d7",
-      "release_tag": "media-2026-12-24a"
+      "output_sha256": "6f2491cf7212374e4c1672cc3fdf9db92be22472fd90f316d451da4242335513",
+      "release_tag": "media-2026-12-24b"
     }
   }
 }
