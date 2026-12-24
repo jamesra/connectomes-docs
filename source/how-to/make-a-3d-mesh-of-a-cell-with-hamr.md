@@ -9,7 +9,8 @@ sources:
   - "Viking@f3e6e49f6:Clients/Hamr/Hamr/BajajMultiTest.cs (loading text, right-click menu), HamrUpdates.cs (update bar)"
   - "Viking@f3e6e49f6:Clients/Hamr/Hamr.Core/VolumeReadFailure.cs, FailedSliceReport.cs (messages when a volume cannot be read, failed-slice list)"
   - "Viking@f3e6e49f6:ColladaIO/GltfSerializer.cs (scale object, axes)"
-  - "Viking@f3e6e49f6:Clients/Hamr/Hamr/MeshCameraControls.cs, HamrLoginWindow.cs (camera, sign-in)"
+  - "Viking@342848727:Clients/Hamr/Hamr/MeshCameraControls.cs, HamrChangelog.cs (camera, change log)"
+  - "Viking@f3e6e49f6:Clients/Hamr/Hamr/HamrLoginWindow.cs (sign-in)"
   - "https://websvc.codepharm.net/Software/HamrTest/releases.win.json (Test build on the feed, checked 2026-12-24)"
 ---
 
@@ -118,8 +119,10 @@ file that lists them, in the `Morphology` folder of your Documents folder. Click
 
 | To | Do this in the 3D view |
 |---|---|
-| Move the picture sideways | Drag with the left mouse button |
-| Turn it around a point | Drag with the right mouse button, starting on that point |
+| Turn it | Drag with the left mouse button. It turns around the middle of the view, in any direction |
+| Turn it one way only | Hold Ctrl (up and down), Alt (left and right) or Shift (roll) while you drag |
+| Move the picture sideways | Drag with the middle or right mouse button |
+| Select a slice | Click it with the left mouse button |
 | Zoom in on a point | Put the cursor on it and turn the mouse wheel forward |
 | Fly with the keyboard | Click the view, then use W A S D, E and C; the arrow keys turn; Shift is faster |
 | Fill the view with the cell again | Press **Reset Camera** in the panel |
@@ -134,7 +137,8 @@ is wrong with them.
 The status bar shows the location IDs and sections under the cursor. Right-click the surface to copy one:
 **Copy Location ID:** *number*, or **Open in Viking: Location** *number*.
 
-**Help → Hotkeys** (F1) lists the keyboard shortcuts.
+**Help → Hotkeys** (F1) lists the mouse and keyboard controls. **Help → Change Log** lists what each version changed; it
+also opens once when a new version first starts.
 
 ## Save it
 
