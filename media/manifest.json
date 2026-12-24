@@ -7805,10 +7805,10 @@
       "inputs": [
         {
           "path": "<repo>/media/scripts/hamr_window_shots.ps1",
-          "sha256": "ebd764208e4694c8de449c682324d3dcde2f572ebfd5e7ddbbaa4c2317d81e95"
+          "sha256": "6da179e1d827eb310cede8ec764dae514fbfa8857f369abd707b0dccd509f3cf"
         },
         {
-          "path": "Hamr Test 0.3.0, RC1 as Anonymous"
+          "path": "Hamr 0.4.0 (Viking 515bb499c), RC1 as Anonymous"
         }
       ],
       "output_sha256": "e6f3055b10ce34feaf3d958f88e57815772921a4c4cb5a2c282dbe6e34096bf3",
@@ -7819,24 +7819,24 @@
       "inputs": [
         {
           "path": "<repo>/media/scripts/hamr_window_shots.ps1",
-          "sha256": "ebd764208e4694c8de449c682324d3dcde2f572ebfd5e7ddbbaa4c2317d81e95"
+          "sha256": "6da179e1d827eb310cede8ec764dae514fbfa8857f369abd707b0dccd509f3cf"
         },
         {
-          "path": "Hamr Test 0.3.0, RC1 as Anonymous"
+          "path": "Hamr 0.4.0 (Viking 515bb499c), RC1 as Anonymous"
         }
       ],
-      "output_sha256": "5bfd96d8ecf5d25d811f782c3d9290fa796ca1b93d626017f3be9b3cb55d2cca",
-      "release_tag": "media-2026-12-23b"
+      "output_sha256": "d051afa39c4e2b34507ec14231656e8bb7c28a6f4ececaa90eb632dcbe3dd214",
+      "release_tag": "media-2026-12-24a"
     },
     "hamr/hamr_choose.png": {
       "script": "media/scripts/hamr_window_shots.ps1",
       "inputs": [
         {
           "path": "<repo>/media/scripts/hamr_window_shots.ps1",
-          "sha256": "ebd764208e4694c8de449c682324d3dcde2f572ebfd5e7ddbbaa4c2317d81e95"
+          "sha256": "6da179e1d827eb310cede8ec764dae514fbfa8857f369abd707b0dccd509f3cf"
         },
         {
-          "path": "Hamr Test 0.3.0, RC1 as Anonymous"
+          "path": "Hamr 0.4.0 (Viking 515bb499c), RC1 as Anonymous"
         }
       ],
       "output_sha256": "70befc40d8c6fb0d580096bfc4d45bb894b3bff1d11498feccb3c9e9a985845a",
@@ -7850,12 +7850,12 @@
           "sha256": "4cd5fb5a798933505768f4edeb29467419740e86a89f2927d34530b77e446e36"
         },
         {
-          "path": "BajajMultitest.dae from Hamr Test 0.3.0: Hamr.exe -s 180 -e RC1",
-          "sha256": "8047a71f2ef5e856fe559f20299e065088f4c61219770432f395c75b84fa0491"
+          "path": "BajajMultitest.dae from Hamr 0.4.0 (Viking 515bb499c): Hamr.exe -s 180 -e RC1",
+          "sha256": "67438275aed8b0716139ae65886f9661b1549177bf33d3bfeccbbcd8c5c5074d"
         }
       ],
-      "output_sha256": "52f17989d38cda8105d2fc9962d6de64e63c7f20718f11115d570fbe1c826422",
-      "release_tag": "media-2026-12-23b"
+      "output_sha256": "0e4f5591c541da3f0253bba328bf711b8c39eac263984b95f2c589fb071ac2d7",
+      "release_tag": "media-2026-12-24a"
     }
   }
 }

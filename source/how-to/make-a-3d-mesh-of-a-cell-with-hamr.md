@@ -1,15 +1,16 @@
 ---
 page-kind: how-to
 sources:
-  - "Viking@64ff778ba:Clients/Hamr/Hamr/MainWindow.cs (panel labels, menus, messages, status bar, save dialog)"
-  - "Viking@64ff778ba:Clients/Hamr/Hamr/HamrText.cs (first-step text, structure box help, status bar texts, About)"
-  - "Viking@64ff778ba:Clients/Hamr/Hamr.Core/StructureSearch.cs, StructureLookup.cs, MeshingOptions.cs (structure IDs and labels, messages)"
-  - "Viking@64ff778ba:Clients/Hamr/Hamr/StructurePicker.cs (list of matching structures)"
-  - "Viking@64ff778ba:Clients/Hamr/Hamr.Core/MeshFileType.cs, MeshFileNames.cs, MeshExporter.cs (file types, suggested name, object names, materials)"
-  - "Viking@64ff778ba:Clients/Hamr/Hamr/BajajMultiTest.cs (loading text, right-click menu), HamrUpdates.cs (update bar)"
-  - "Viking@64ff778ba:ColladaIO/GltfSerializer.cs (scale object, axes)"
-  - "Viking@64ff778ba:Clients/Hamr/Hamr/MeshCameraControls.cs, HamrLoginWindow.cs (camera, sign-in)"
-  - "https://websvc.codepharm.net/Software/HamrTest/releases.win.json (Test build on the feed, checked 2026-12-23)"
+  - "Viking@515bb499c:Clients/Hamr/Hamr/MainWindow.cs (panel labels, menus, messages, status bar, save dialog)"
+  - "Viking@515bb499c:Clients/Hamr/Hamr/HamrText.cs (first-step text, structure box help, status bar texts, About)"
+  - "Viking@515bb499c:Clients/Hamr/Hamr.Core/StructureSearch.cs, StructureLookup.cs, MeshingOptions.cs (structure IDs and labels, messages)"
+  - "Viking@515bb499c:Clients/Hamr/Hamr/StructurePicker.cs (list of matching structures)"
+  - "Viking@515bb499c:Clients/Hamr/Hamr.Core/MeshFileType.cs, MeshFileNames.cs, MeshExporter.cs (file types, suggested name, object names, materials)"
+  - "Viking@515bb499c:Clients/Hamr/Hamr/BajajMultiTest.cs (loading text, right-click menu), HamrUpdates.cs (update bar)"
+  - "Viking@515bb499c:Clients/Hamr/Hamr.Core/VolumeReadFailure.cs, FailedSliceReport.cs (messages when a volume cannot be read, failed-slice list)"
+  - "Viking@515bb499c:ColladaIO/GltfSerializer.cs (scale object, axes)"
+  - "Viking@515bb499c:Clients/Hamr/Hamr/MeshCameraControls.cs, HamrLoginWindow.cs (camera, sign-in)"
+  - "https://websvc.codepharm.net/Software/HamrTest/releases.win.json (Test build on the feed, checked 2026-12-24)"
 ---
 
 # Make a 3D mesh of a cell with Hamr
@@ -42,7 +43,7 @@ child structures.
 
 ## Install and start
 
-1. Download [Hamr-win-Setup.exe](https://websvc.codepharm.net/Software/HamrTest/Hamr-win-Setup.exe) (about 185 MB).
+1. Download [Hamr-win-Setup.exe](https://websvc.codepharm.net/Software/HamrTest/Hamr-win-Setup.exe) (about 190 MB).
 2. Run it. This is a Test build and its installer is not signed, so Windows may show **Windows protected your PC**.
    Click **More info**, then **Run anyway**.
 3. Start **Hamr Test** from the Start menu, if it has not started by itself.
@@ -69,7 +70,7 @@ The settings are in the panel on the left. Until you press **Mesh**, the 3D view
 4. Press **Mesh**.
 
 ```{figure} ../_static/figures/hamr/hamr_panel.png
-:alt: The Hamr panel after signing in as Anonymous: Volume set to RC1, 180 typed in Structure IDs or labels, Exclude child structures unticked, Advanced closed, the Mesh button, and under View the Reverse section order box and Reset Camera button.
+:alt: The Hamr panel after signing in as Anonymous: Volume set to RC1, 180 typed in Structure IDs or labels, Exclude child structures unticked, Advanced closed, the Mesh button, and under View the Invert Z axis box and Reset Camera button.
 :width: 300px
 ```
 
@@ -99,15 +100,17 @@ The bar at the bottom shows what is happening:
 |---|---|
 | **Loading structures:** *N*% | Hamr is downloading the annotations. The 3D view shows the same text. Wait. |
 | **Correcting registration...** | Hamr is lining up the sections. |
-| **Meshing:** *N* **of** *M* **structures** | The surface appears piece by piece. The count includes child structures. |
-| **Meshed** *M* **structures** | Done. |
+| **Meshing:** *N* **of** *M* **structures** | The surface appears piece by piece. |
+| **Meshed** *M* **structures** | Done. The text also says when the count includes child structures. |
+| **Stopped:** *N* **of** *M* **structures are finished** | You pressed **Stop**. |
 | **No failed slices** | Every part of the surface was built. |
-| *N* **slice(s) could not be meshed, so the surface may have gaps there** | *N* places between neighbouring sections could not be built. Check the cell by eye before you measure it. |
+| *N* **slice(s) could not be meshed, so the surface may have gaps there** | A slice is the gap between two neighbouring sections. *N* of them could not be built. Check the cell by eye before you measure it. |
 
-For cell 180, Hamr reports that some slices could not be meshed. The bottom bar names a file that lists them, in
-Hamr's program folder. An update replaces that folder, so copy the list first if you want to keep it.
+While a cell loads or meshes, the **Mesh** button reads **Stop**. Finished structures stay after a stop. If none has
+finished, the window goes back to how it was before the run.
 
-There is no stop button. To stop a run, close Hamr.
+For cell 180, some slices cannot be meshed. **Details** says how many and why. The bottom bar ends with the name of a
+file that lists them, in the `Morphology` folder of your Documents folder. Click the name to open the folder.
 
 ## Look at it
 
@@ -117,8 +120,8 @@ There is no stop button. To stop a run, close Hamr.
 | Turn it around a point | Drag with the right mouse button, starting on that point |
 | Zoom in on a point | Put the cursor on it and turn the mouse wheel forward |
 | Fly with the keyboard | Click the view, then use W A S D, E and C; the arrow keys turn; Shift is faster |
-| Get the whole cell back in view | Press **Reset Camera** in the panel |
-| Turn the view upside down | Tick **Reverse section order (view only)** in the panel (changes the view only, not the saved file) |
+| Fill the view with the cell again | Press **Reset Camera** in the panel |
+| Turn the view upside down | Tick **Invert Z axis** in the panel (changes the view only, not the saved file) |
 
 To change how fast the mouse and keys move the camera, choose **File → Settings...**.
 
@@ -133,8 +136,8 @@ The status bar shows the location IDs and sections under the cursor. Right-click
 
 ## Save it
 
-1. Wait for **Meshed** *M* **structures**. If some structures are still being meshed, Hamr says how many are finished
-   and asks whether to save those.
+1. Wait for **Meshed** *M* **structures**. If some structures are not finished, because the run is still going or you
+   stopped it, Hamr says how many are finished and asks whether to save those.
 2. Choose **File → Save Mesh...** (Ctrl+S).
 3. Keep the first file type, **glTF, enlarged so it is easy to see: 1 m = 1 µm**, and the suggested name, such as
    `RC1_180.glb`. The dialog opens in the `Morphology` folder of your Documents folder.
@@ -174,8 +177,14 @@ should measure about 54 m.
 | **Structure** *N* **was not found in** *volume***, or has no annotations. Check the number and the volume.** | Check the number and the volume in the panel. When other structures were found, Hamr leaves this one out and meshes the rest. |
 | **'***text***' is too large to be a structure ID. Enter whole numbers such as 180, or a range such as 180-185.** | Correct the number. |
 | *name* **is not a volume in the list or an OData URL.** | Choose the volume from the list. If it is missing, press **Sign in...** and use an account that has access to it. |
-| **Meshing failed:** followed by another message | Check your internet connection and the volume name, then press **Mesh** again. |
-| **Meshing is still running.** | Wait for the run to finish, or close Hamr. |
+| **Hamr could not reach the server of** *volume* | Check your internet connection, and your VPN if the volume needs one, then press **Mesh** again. |
+| **The server of** *volume* **does not let Hamr read its annotations** | Ask the people who run the volume for access. |
+| **The server has no annotations at the address of** *volume*, or **The address of** *volume* **answered with something other than annotations** | Choose the volume from the list. |
+| **The server of** *volume* **reported an error** | Try again in a few minutes. If it goes on, tell the people who run the volume. |
+| **Meshing failed:** followed by another message | Check the volume name, then press **Mesh** again. |
+| **Meshing is still running.** | Press **Stop** first, then mesh something else. |
+| **Contour vertex spacing** or **Contour tolerance** ... **is not a number** | Under **Advanced**, write decimals with a point: `12.5`, not `12,5`. |
+| **The list could not be saved**, **Windows may be protecting** a folder, or a save into Documents fails | Windows **Controlled folder access** can block Hamr. Save to a folder outside Documents, Pictures and Desktop, or allow Hamr in **Windows Security** under **Ransomware protection**. |
 | **There is no mesh to save yet. Enter structure IDs and press Mesh.** | Press **Mesh** and wait before you save. |
 
 ## Next

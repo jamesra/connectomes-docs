@@ -8,7 +8,8 @@ Needs the installed Hamr Test build and the .NET SDK.  Run with Windows PowerShe
 Hamr runs on a desktop of its own, so it never takes the keyboard.  WPF draws nothing there with hardware rendering,
 so a .NET startup hook, set for this copy only, switches it to software rendering.  The 3D view (Direct3D) stays blank;
 hamr_mesh_figure.py draws the mesh instead.  Signing in anonymously rewrites Hamr's remembered sign-in, so the script
-saves those settings first and puts them back.
+saves those settings first and puts them back.  It does the same for the failed-slice list that meshing RC1 180
+writes in Documents\Morphology.
 #>
 param(
     [Parameter(Mandatory)][string]$Out,
@@ -120,6 +121,8 @@ function Save-Window($title, $name) {
 $settings = Join-Path $env:LOCALAPPDATA 'Hamr'
 $saved = @(Get-ChildItem $settings -Recurse -Filter user.config -ErrorAction SilentlyContinue |
     ForEach-Object { [pscustomobject]@{ Path = $_.FullName; Bytes = [IO.File]::ReadAllBytes($_.FullName) } })
+$report = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Morphology\RC1_180_failed_slices.txt'
+$oldReport = if (Test-Path $report) { [IO.File]::ReadAllBytes($report) }
 $main = 'Viking Mesh'; $signIn = 'sign in'; $choose = 'choose structures'
 $process = $null
 try {
@@ -149,5 +152,6 @@ finally {
     if ($process -and -not $process.HasExited) { $process.Kill() }
     $env:DOTNET_STARTUP_HOOKS = $null
     foreach ($file in $saved) { [IO.File]::WriteAllBytes($file.Path, $file.Bytes) }
+    if ($oldReport) { [IO.File]::WriteAllBytes($report, $oldReport) } elseif (Test-Path $report) { Remove-Item $report }
 }
 Get-ChildItem $Out -Filter *.png | Select-Object Name, Length
