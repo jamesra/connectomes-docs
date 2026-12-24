@@ -1,10 +1,10 @@
 ---
 page-kind: how-to
 sources:
-  - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs (Section menu: Channel, Section Specific Transforms, Show Mesh, Colorize Tiles, Show Tile Mesh)
+  - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.Designer.cs (Section menu: Channel, Section Specific Transforms, Show Mesh > Show Source Mesh and Show Target Mesh, Colorize Tiles, Show Tile Mesh)
   - Viking-Net4.8:Clients/Viking/NGVV/UI/Controls/SectionViewerControl.cs (Section setter, menuSection_DropDownOpening, AddTransformsToSectionChannelPyramidMenuItem, OnSectionPyramidTransformClick, DrawSection, CaptureChannelKeyFor, menuVolume_DropDownOpening)
-  - Viking-Net4.8:Clients/Viking/NGVV/UI/State.cs (UseSectionSpecificTransform, ShowStosMesh, ShowTileMesh)
-  - Viking-Net4.8:Clients/Viking/NGVV/ViewModels/TriangulationViewModel.cs (MappedColor, ControlColor, CreateLabels)
+  - Viking-Net4.8:Clients/Viking/NGVV/UI/State.cs (UseSectionSpecificTransform, ShowStosSourceMesh, ShowStosTargetMesh, ShowTileMesh)
+  - Viking-Net4.8:Clients/Viking/NGVV/ViewModels/TriangulationViewModel.cs (MappedColor, ControlColor, LineOpacity, EdgeLines, Labels)
   - Viking-Net4.8:Clients/Viking/NGVV/ViewModels/TileView.cs (DrawMesh, TileLabel)
   - Viking-Net4.8:Geometry/Transforms/TriangulationTransform.cs (mapped space to control space)
   - Viking-Net4.8:Clients/VolumeModel/Section.cs (DefaultPyramidTransform from UseForVolume)
@@ -26,7 +26,7 @@ only what your screen shows.
 Why it matters: a neurite that seems to end, split or jump may be a transform error, not biology. Linking across
 one can join two different cells, and every synapse after that point is counted for the wrong cell.
 
-All four items are on the **Section** menu. Each is a switch: choose it again to turn it off. None is saved when
+All of these items are on the **Section** menu. Each is a switch: choose it again to turn it off. None is saved when
 Viking closes.
 
 ## See the tiles of one section
@@ -76,12 +76,14 @@ section on **Translated_Stage** while its neighbours stay on **Grid**.
 
 1. Check that **Volume → Transform** has a transform ticked (on RC1, **SliceToVolume1**). With **None** there is
    nothing to draw.
-2. Choose **Section → Show Mesh**. Two meshes are drawn over the section, with the same point number at each corner
-   of both:
-   - **C** labels (`C12`), on the green mesh just above each corner: where each point sits in the volume (the
-     transform's control points);
-   - **M** labels (`M12`), on the yellow mesh just below each corner: where the same point sits on the section's
-     own, unregistered mosaic.
+2. Under **Section → Show Mesh**, choose one or both meshes. The same point has the same number on both:
+   - **Show Source Mesh**: the yellow mesh, where each point sits on the section's own, unregistered mosaic. Its
+     labels start with **M** (`M12`) and sit just below each point.
+   - **Show Target Mesh**: the green mesh, where the same point sits in the volume (the transform's control points).
+     Its labels start with **C** (`C12`) and sit just above each point.
+
+   The lines are see-through and the points are solid, so you can see the tissue under the mesh. A transform made on
+   a regular grid is drawn as squares; any other mesh is drawn as triangles.
 3. Zoom out until the whole section and its mesh fit on screen.
 
 The distance from an **M** label to the **C** label with the same number (`M12` to `C12`) is how far
@@ -93,14 +95,14 @@ What it tells you:
 |---|---|
 | Green and yellow meshes have the same shape, offset or turned as a whole | The section was mostly shifted and rotated. Normal. |
 | One region's points move much more, or in another direction, than their neighbours | The section is stretched there. Check a neurite crossing that region on the sections above and below before you link across. |
-| Green triangles that cross or fold over each other | A fold in the transform: the image there can be doubled or squeezed. Report it as a registration error ([Report a bad section](report-a-bad-section.md)). |
+| Green squares or triangles that cross or fold over each other | A fold in the transform: the image there can be doubled or squeezed. Report it as a registration error ([Report a bad section](report-a-bad-section.md)). |
 | The image extends past the edge of the mesh | That part is placed by a smooth fit, not by measured points ([Alignment theory](../explanation/alignment-theory.md), "Composing the volume"), and is less certain. |
 
 Mesh lines are drawn over the image and annotations. Turn **Show Mesh** and **Show Tile Mesh** off before
 **Capture Screen**, **Copy the view as an image** (**Ctrl+Shift+C**) or **Export Frames**: captures include them
 ([Make figures from a volume](capture-images-and-frames.md)).
 
-<!-- media wanted: two RC1 screenshots at the same spot, one with Show Tile Mesh + Colorize Tiles over a tile corner, one zoomed out with Show Mesh on SliceToVolume1; crop out the yellow tile-name labels if they show a storage URL. -->
+<!-- media wanted: two RC1 screenshots at the same spot, one with Show Tile Mesh + Colorize Tiles over a tile corner, one zoomed out with both Show Mesh meshes on SliceToVolume1; crop out the yellow tile-name labels if they show a storage URL. -->
 
 ## Troubleshooting
 
