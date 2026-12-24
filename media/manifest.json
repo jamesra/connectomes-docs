@@ -7799,6 +7799,63 @@
       "output_sha256": "bce17f0e29df615ca638c3f5ac219b7e943968f15e7ad8651fec0fc7a4cc721a",
       "data": "Screenshots of the TEM segmentation gallery on RC1 (1092 px wide, Chrome), filter panel with View Approved and Unknown ticked, and the card viewer on the first card; 2026-12-21. The signed-in user name is blanked by the script. (python gallery_review_callouts.py --grid <grid.jpg> --viewer <viewer.jpg> --out <folder>)",
       "release_tag": "media-2026-12-21a"
+    },
+    "hamr/hamr_sign_in.png": {
+      "script": "media/scripts/hamr_window_shots.ps1",
+      "inputs": [
+        {
+          "path": "<repo>/media/scripts/hamr_window_shots.ps1",
+          "sha256": "ebd764208e4694c8de449c682324d3dcde2f572ebfd5e7ddbbaa4c2317d81e95"
+        },
+        {
+          "path": "Hamr Test 0.3.0, RC1 as Anonymous"
+        }
+      ],
+      "output_sha256": "e6f3055b10ce34feaf3d958f88e57815772921a4c4cb5a2c282dbe6e34096bf3",
+      "release_tag": "media-2026-12-23b"
+    },
+    "hamr/hamr_panel.png": {
+      "script": "media/scripts/hamr_window_shots.ps1",
+      "inputs": [
+        {
+          "path": "<repo>/media/scripts/hamr_window_shots.ps1",
+          "sha256": "ebd764208e4694c8de449c682324d3dcde2f572ebfd5e7ddbbaa4c2317d81e95"
+        },
+        {
+          "path": "Hamr Test 0.3.0, RC1 as Anonymous"
+        }
+      ],
+      "output_sha256": "5bfd96d8ecf5d25d811f782c3d9290fa796ca1b93d626017f3be9b3cb55d2cca",
+      "release_tag": "media-2026-12-23b"
+    },
+    "hamr/hamr_choose.png": {
+      "script": "media/scripts/hamr_window_shots.ps1",
+      "inputs": [
+        {
+          "path": "<repo>/media/scripts/hamr_window_shots.ps1",
+          "sha256": "ebd764208e4694c8de449c682324d3dcde2f572ebfd5e7ddbbaa4c2317d81e95"
+        },
+        {
+          "path": "Hamr Test 0.3.0, RC1 as Anonymous"
+        }
+      ],
+      "output_sha256": "70befc40d8c6fb0d580096bfc4d45bb894b3bff1d11498feccb3c9e9a985845a",
+      "release_tag": "media-2026-12-23b"
+    },
+    "hamr/hamr_rc1_180.png": {
+      "script": "media/scripts/hamr_mesh_figure.py",
+      "inputs": [
+        {
+          "path": "<repo>/media/scripts/hamr_mesh_figure.py",
+          "sha256": "4cd5fb5a798933505768f4edeb29467419740e86a89f2927d34530b77e446e36"
+        },
+        {
+          "path": "BajajMultitest.dae from Hamr Test 0.3.0: Hamr.exe -s 180 -e RC1",
+          "sha256": "8047a71f2ef5e856fe559f20299e065088f4c61219770432f395c75b84fa0491"
+        }
+      ],
+      "output_sha256": "52f17989d38cda8105d2fc9962d6de64e63c7f20718f11115d570fbe1c826422",
+      "release_tag": "media-2026-12-23b"
     }
   }
 }

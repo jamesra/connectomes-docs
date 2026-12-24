@@ -20,6 +20,14 @@ Hamr (its window says **Hamr — Viking Mesh**) builds a mesh from the outlines 
 cell, including its child structures such as synapses. The example is cell 180 of RC1, a public volume. You need no
 account: choose **Anonymous** when Hamr asks you to sign in.
 
+```{figure} ../_static/figures/hamr/hamr_rc1_180.png
+:alt: Two views of the mesh of RC1 cell 180. Seen along the section stack, a grey cell body sends thin branches with many swellings out to about 54 micrometres across. Seen from the side, one stalk rises through about 21 micrometres of depth and spreads into a flat layer of branches. Small coloured patches on the branches are synapses, gap junctions and other child structures.
+:width: 100%
+
+RC1 cell 180 and its child structures, drawn from the file Hamr writes. Coloured patches are synapses and other
+child structures.
+```
+
 ```{raw} html
 <p><a class="download-button" href="https://websvc.codepharm.net/Software/HamrTest/Hamr-win-Setup.exe">Download Hamr (Test build)</a></p>
 ```
@@ -42,6 +50,11 @@ account: choose **Anonymous** when Hamr asks you to sign in.
 Hamr opens with a sign-in window. Choose **Anonymous** for public volumes, or enter your Viking user name and password
 and choose **Login** to see every volume you have access to. **Sign in...** in the panel opens it again.
 
+```{figure} ../_static/figures/hamr/hamr_sign_in.png
+:alt: The Viking Login window of Hamr, with empty Username and Password boxes, the Identity Server URL, a Remember my credentials box, and the buttons Login and Anonymous.
+:width: 360px
+```
+
 When a newer version exists, a bar at the top of the window says **Hamr** *version* **is available.** Choose **Update
 and restart**, or **Later**.
 
@@ -55,6 +68,11 @@ The settings are in the panel on the left. Until you press **Mesh**, the 3D view
    child structures**.
 4. Press **Mesh**.
 
+```{figure} ../_static/figures/hamr/hamr_panel.png
+:alt: The Hamr panel after signing in as Anonymous: Volume set to RC1, 180 typed in Structure IDs or labels, Exclude child structures unticked, Advanced closed, the Mesh button, and under View the Reverse section order box and Reset Camera button.
+:width: 300px
+```
+
 The box takes several entries, separated by commas:
 
 | Type | Hamr meshes |
@@ -66,7 +84,12 @@ The box takes several entries, separated by commas:
 | `/^CBb[34]$/` | Cells whose label fits this regular expression |
 
 Capital and small letters do not matter. When a label fits several cells, Hamr lists them and you choose which to
-mesh.
+mesh. Hold Ctrl or Shift to choose more than one, or press **Select all**.
+
+```{figure} ../_static/figures/hamr/hamr_choose.png
+:alt: The Choose structures window: a line saying how many structures match CBb3, a table with the columns ID, Label and Type, and the buttons Select all, Mesh and Cancel.
+:width: 360px
+```
 
 If you change one of these settings later, the panel says **Press Mesh to apply the changed settings.**
 
@@ -80,6 +103,9 @@ The bar at the bottom shows what is happening:
 | **Meshed** *M* **structures** | Done. |
 | **No failed slices** | Every part of the surface was built. |
 | *N* **slice(s) could not be meshed, so the surface may have gaps there** | *N* places between neighbouring sections could not be built. Check the cell by eye before you measure it. |
+
+For cell 180, Hamr reports that some slices could not be meshed. The bottom bar names a file that lists them, in
+Hamr's program folder. An update replaces that folder, so copy the list first if you want to keep it.
 
 There is no stop button. To stop a run, close Hamr.
 
