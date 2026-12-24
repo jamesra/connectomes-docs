@@ -10,7 +10,9 @@ own image) and its volume X and Y (a cache of the same point after registration)
 the circles within ``FIT_RADIUS`` volume pixels of the view centre and fits an affine map from volume to mosaic
 coordinates by least squares (the fit's median and largest residual are printed and stored in the manifest's
 ``data``; on 2026-12-06 they were a few pixels). Each output pixel is mapped through that fit and sampled (bilinear)
-from the section's crushed tiles on the public tile server, at the pyramid level nearest the view's zoom. Contrast is
+from the section's crushed tiles on the public tile server, at the pyramid level nearest the view's zoom. A coarse level
+stores codes of its own step and offset (the tile's ``nornir_crush`` chunk), so each tile is first converted to the
+section's level-1 codes (``read_tile``), in which the contrast is defined. Contrast is
 Viking's default for the section (``organelle_gallery.auto_window``: the Auto window and Auto gamma from the section's
 ``CodeHistogram``); the brighter view narrows the window as **Ctrl+Shift+Plus** does, two presses (Viking-Net4.8
 ``SectionViewerControl.CrushDisplayWindowFor``: white = black + (white - black) / CrushContrast, each press multiplies
@@ -27,7 +29,7 @@ Outputs (JPEG, at most 300 KB each, ``structure_gallery.save_jpeg``):
 Tile names come from each section's Tileset (FilePrefix differs between RC1 sections); a missing tile stops the script.
 Annotations are only read.
 
-Usage (Nornir venv ``venv\\pyre314``: Pillow, numpy, scipy, matplotlib)::
+Usage (Nornir venv ``venv\\pyre314``: nornir_imageregistration, Pillow, numpy, scipy, matplotlib)::
 
     python media/scripts/small_structure_figures.py --work <dir> --out <dir> [--static] [--manifest-snippet <json>]
 
@@ -38,6 +40,7 @@ Usage (Nornir venv ``venv\\pyre314``: Pillow, numpy, scipy, matplotlib)::
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import hashlib
 import io
 import json
@@ -50,6 +53,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
+from nornir_imageregistration.noise_crush import PNG_TEXT_KEY, CrushParams, convert_codes
 from PIL import Image, ImageDraw
 from scipy.ndimage import map_coordinates
 
@@ -139,6 +143,8 @@ class Level:
     tile: int
     downsample: int
     histogram: list[int]
+    #: The section's level-1 (step, offset), which the histogram and contrast window are in; None if not crushed.
+    quanta: tuple[float, float] | None
 
 
 def level_for(volume: ET.Element, host: str, z: int, ds: float) -> Level:
@@ -155,10 +161,29 @@ def level_for(volume: ET.Element, host: str, z: int, ds: float) -> Level:
             if int(lv.get("Downsample", "1")) <= max(ds, 1.0):
                 chosen = lv
         hist = [int(v) for v in ts.findtext("CodeHistogram", "").split()]
+        step = ts.get("CrushStep")
+        quanta = None if step is None else (float(step), float(ts.get("CrushOffset", "0")))
         return Level(f"{host}/{section.get('Path')}/{ts.get('path')}/{chosen.get('path')}",
                      ts.get("FilePrefix", ""), ts.get("FilePostfix", ".png"), ts.get("CoordFormat", "03d"),
-                     int(ts.get("TileXDim", "512")), int(chosen.get("Downsample", "1")), hist)
+                     int(ts.get("TileXDim", "512")), int(chosen.get("Downsample", "1")), hist, quanta)
     raise SystemExit(f"section {z} has no Tileset in {VIKINGXML}")
+
+
+def read_tile(data: bytes, quanta: tuple[float, float] | None, url: str) -> np.ndarray:
+    """A tile as float32 codes of the section's level-1 ``quanta``, so every level shows the same counts alike."""
+    with Image.open(io.BytesIO(data)) as im:
+        chunk = im.info.get(PNG_TEXT_KEY)
+        codes = np.asarray(im.convert("L"), np.float32)
+        unsupported = [key for key in im.info if key == "nornir_shade"]
+    if chunk is None and quanta is None:
+        return codes
+    if chunk is None or quanta is None:
+        raise SystemExit(f"{url}: the tile's {PNG_TEXT_KEY} chunk and the section's CrushStep must both be present")
+    if unsupported or "gain" in json.loads(chunk):
+        raise SystemExit(f"{url}: the tile carries a gain or shade correction, which this script does not apply")
+    held = CrushParams.from_json(chunk)
+    section = dataclasses.replace(held, step=quanta[0], offset=quanta[1])
+    return np.asarray(convert_codes(codes, held, section), np.float32)
 
 
 def render(lv: Level, fit: Fit, cx: float, cy: float, ds: float, size: int, contrast: float,
@@ -178,7 +203,7 @@ def render(lv: Level, fit: Fit, cx: float, cy: float, ds: float, size: int, cont
             if url not in urls:
                 urls.append(url)
             local = cache / lv.url.split("//", 1)[1] / name
-            tile = np.asarray(Image.open(io.BytesIO(fetch(url, local))).convert("L"), np.float32)
+            tile = read_tile(fetch(url, local), lv.quanta, url)
             ox, oy = tx * lv.tile, ty * lv.tile
             a0, a1 = max(iy0, oy), min(iy1, oy + tile.shape[0])
             b0, b1 = max(ix0, ox), min(ix1, ox + tile.shape[1])

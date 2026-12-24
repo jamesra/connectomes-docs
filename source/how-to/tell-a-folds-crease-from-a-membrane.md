@@ -7,7 +7,7 @@ sources:
   - "Viking-Net4.8:Clients/Viking/NGVV/Util/Util.cs (CoordinatesToCopyPaste: the Ctrl+C position text)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/UserSettings.xml (Toggle Questionable Tag, Shift+Q)"
   - "connectomes-docs:source/how-to/trace-a-cell-across-a-fold.md, tell-a-conventional-synapse-from-an-oblique-membrane-cut-or-a-fold.md, recognise-damaged-and-missing-sections-while-tracing.md, judge-a-small-structure-zoom-contrast-and-adjacent-sections.md, draw-outlines-pen-and-segmentation.md, use-unknown-structure-the-questionable-tag-or-a-note.md (linked, not repeated)"
-  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (circles near the crease on sections 253 and 254; Locations(1375592) on section 253, 2026-12-07)"
+  - "RC1 OData:https://websvc.codepharm.net/RC1/OData/ (circles near the crease on sections 253 and 254; Locations(1375592) on section 253, 2026-12-23)"
 ---
 
 # Tell a fold's crease from a membrane
@@ -95,7 +95,7 @@ To see it in Viking, press **F12** and enter `1375592`: a location on a process 
 **Ctrl+G**, paste this position and click **Go**:
 
 ```text
-X: 49605.8	Y: 38549.8	Z: 253	DS: 2.00
+X: 49461.6	Y: 38459.0	Z: 253	DS: 2.00
 ```
 
 % check: odata Locations(1375592)?$select=ID,ParentID

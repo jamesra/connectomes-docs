@@ -44,9 +44,8 @@ from anim_common import neutral_path  # noqa: E402
 SCRIPT_REL = "media/scripts/crease_or_membrane_figures.py"
 GROUP = "crease-or-membrane"
 STATIC = ROOT / "source" / "_static" / "figures" / GROUP
-DATA = "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-07"
-#: Placeholder: the main session assigns the release at merge.
-RELEASE_TAG = "media-2026-12-09s"
+DATA = "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-23"
+RELEASE_TAG = "media-2026-12-23a"
 PANEL = 400
 GAP = 8
 FOLD_SECTION = 253

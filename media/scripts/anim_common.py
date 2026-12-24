@@ -70,7 +70,8 @@ def sha256(path: Path) -> str:
 
 
 #: Percentiles of the values mapped to 0 and 1 by ``stretch``, so a few bright or dark pixels do not set the contrast.
-#: Provisional: a drawing choice.
+#: The two levels come from each image; the fractions are a drawing choice, chosen by eye. On the 35 Leveled and Blob
+#: images of TestIDocBuild sections 690-699 (2026-12-23), 1-99 gives a range 2.5 % narrower than 0.5-99.5 (median).
 STRETCH_LOW_PCT, STRETCH_HIGH_PCT = 0.5, 99.5
 
 
@@ -79,8 +80,9 @@ def stretch(arr: NDArray, mask: NDArray[np.bool_] | None = None) -> NDArray[np.f
     arr = np.asarray(arr, dtype=np.float32)
     values = arr[mask] if mask is not None and mask.any() else arr
     lo, hi = np.percentile(values, [STRETCH_LOW_PCT, STRETCH_HIGH_PCT])
-    if hi <= lo:
-        hi = lo + 1.0
+    if not hi > lo:
+        raise ValueError(f"cannot stretch contrast: percentiles {STRETCH_LOW_PCT} and {STRETCH_HIGH_PCT} are both {lo}")
+    print(f"contrast stretch {lo:g} to {hi:g}")
     return np.clip((arr - lo) / (hi - lo), 0.0, 1.0).astype(np.float32)
 
 

@@ -4318,220 +4318,220 @@
       "inputs": [
         {
           "path": "<repo>/media/scripts/damaged_section_figures.py",
-          "sha256": "061286a46aaad7d4c947ef494caf19f56c3ede0fbb40d4dcb6ff4fe046194ae9"
+          "sha256": "a090546483b9fc06d26e01579d504d0490d6f1e094febf9f3824a2d341626327"
         },
         {
           "path": "<repo>/media/scripts/small_structure_figures.py",
-          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+          "sha256": "87da796836e068172e5ca994c844759944bf1b6bde76063715f358bd1d4b8877"
         },
         {
           "path": "<repo>/media/scripts/organelle_gallery.py",
-          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
+          "sha256": "211702bc803c8006865619a72d7dd15ed56a767bad700f61eb7a0bf41cdef373"
         },
         {
           "path": "<repo>/media/scripts/structure_gallery.py",
-          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+          "sha256": "74ff67112ee682bcbee472ae84bb7f4ee028205526d16265ee6377b8e059e934"
         },
         {
           "path": "<lab storage server>/RC1_Crush/SliceToVolume.VikingXML",
-          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+          "sha256": "8d3fe2dcc2e41c48e22c12326f7568c44d634bdc027488ee612809ff1e75f53f"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0252/TEM/Quantized/Tileset/008/Raw8_X018_Y009.png",
-          "sha256": "96e21e3b3b87910fe19037010f70db3da89b734c5ea30d897a90d672b03cae8f"
+          "sha256": "bc7cbc9b5e9261040272a202abb828425db98177abcc9e4324e8207294858c31"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0252/TEM/Quantized/Tileset/008/Raw8_X019_Y009.png",
-          "sha256": "5efeb90573607d89625f62f9b5d6ccf2a08f3b1d303cdcc001ec22cdb60a9522"
+          "sha256": "7be7b344b5a7c3ce75ad5f5ff0fd67085ffe532363e83d851781fa6ab33eb15d"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0252/TEM/Quantized/Tileset/008/Raw8_X018_Y010.png",
-          "sha256": "b29973f8089538a6c3b27e5103e5ae297eff9a574b532c2bfbecdf547676ffb8"
+          "sha256": "be8283e5a59966bd830fdc111c37d93ebf6e8542f0ffcf689610952c1a99759f"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0252/TEM/Quantized/Tileset/008/Raw8_X019_Y010.png",
-          "sha256": "696763ab16c1aaaae3931f1aa1734edd1e518cc6700741c3d0fed2e105237ab0"
+          "sha256": "ef178d43ce6bc59041396fc975cfe1374480b0096a97442b60be4fc5be784a8a"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/008/Raw8_X018_Y009.png",
-          "sha256": "df03fa6d192dfb07a2244150474aab9fcc8f589452239d04a8876b69b2acba89"
+          "sha256": "ab653a96a48d5eda1555b3caaa7f6013851cfc3556bf8e1ddace511693b303d5"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/008/Raw8_X019_Y009.png",
-          "sha256": "29eb3bd2e66fd96c73b94ce66ad81a4ea4f96bef469e59961269a3ff499f6a92"
+          "sha256": "4ece061a214856869feb5709d250225c59e6bec8d59ceab34518990b45ac9626"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/008/Raw8_X018_Y010.png",
-          "sha256": "dc9fc49e2c6aef77a7ad8e995da357227be978c39b5cf711af2ba350f9ed9be5"
+          "sha256": "aa3ee95fb6d9cbc11b4dde5a13416ace95c8766aeea0fa7db020e62e0202e1ef"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/008/Raw8_X019_Y010.png",
-          "sha256": "6aae39543f9cae0612048cec4a66a6a2ac52bb06a0548d784e29268c74f014e6"
+          "sha256": "2baaa3c854cc7957b0694a0eee025150c80b5df36980fa244e4b5dfd0643114d"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/008/Raw8_X020_Y015.png",
-          "sha256": "331127cb6b60456dfaedac9838f8b82ffeb572de80b8a448b47ee33b3e93bc94"
+          "sha256": "b4d09906bb99fe75fa23d6d6107b04f36739b1c2b4f918cb57f45db9a5a64d76"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/008/Raw8_X021_Y015.png",
-          "sha256": "0bde57cdf93470d01da371ecd6a739cfb10ec6b98f07b2b696009d4b2c6d7430"
+          "sha256": "a412539e47cc44dd3c805ff2b30a981a544d35c7d7f054de72953749d99808b6"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/008/Raw8_X020_Y016.png",
-          "sha256": "d311e764dde2d3606d3cb24a6f6887bde7f63cd80f14e54e467160aa1bef098b"
+          "sha256": "25650072c65076ee5fa0ec7d2ef6643dae665adffeeba06c7b81ec2ff8c75359"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/008/Raw8_X021_Y016.png",
-          "sha256": "efbc59e8ff31cda656ab9cf267675879951ba22903d0cfea61ee33e3ac0b0aff"
+          "sha256": "bdb0f121b77285ef5e57b2abd058ed5a53de91b86de155d09392f963da90821b"
         }
       ],
-      "output_sha256": "b60a88b66c0ddabecefbba589b0fd2f2fa15867d2ac4e7c2ee7377c30e9e3849",
-      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Fold on section 253, centre at section 253 mosaic X 76500 Y 40000 (volume X 48325.8 Y 37929.8, inverse fit from 30 circles, residual median 9.1 px); sections 252, 253, 254, view downsample 8.0;section 252 map from 67 circles, residual median 7.0 px max 20.9 px; section 253 map from 31 circles, residual median 9.5 px max 24.3 px; section 254 map from 61 circles, residual median 6.7 px max 17.1 px",
-      "release_tag": "media-2026-12-07w"
+      "output_sha256": "d14d0ee569d4a12febde183b444fa93d3cff59dbe052b9381665ebdfdf62e980",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-23; Fold on section 253, centre at section 253 mosaic X 76500 Y 40000 (volume X 48181.6 Y 37839.0, inverse fit from 9 circles, residual median 0.4 px); sections 252, 253, 254, view downsample 8.0;section 252 map from 61 circles, residual median 2.8 px max 7.0 px; section 253 map from 18 circles, residual median 2.3 px max 9.1 px; section 254 map from 58 circles, residual median 3.9 px max 9.2 px",
+      "release_tag": "media-2026-12-23a"
     },
     "damaged-sections/tear.jpg": {
       "script": "media/scripts/damaged_section_figures.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/damaged_section_figures.py",
-          "sha256": "061286a46aaad7d4c947ef494caf19f56c3ede0fbb40d4dcb6ff4fe046194ae9"
+          "sha256": "a090546483b9fc06d26e01579d504d0490d6f1e094febf9f3824a2d341626327"
         },
         {
           "path": "<repo>/media/scripts/small_structure_figures.py",
-          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+          "sha256": "87da796836e068172e5ca994c844759944bf1b6bde76063715f358bd1d4b8877"
         },
         {
           "path": "<repo>/media/scripts/organelle_gallery.py",
-          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
+          "sha256": "211702bc803c8006865619a72d7dd15ed56a767bad700f61eb7a0bf41cdef373"
         },
         {
           "path": "<repo>/media/scripts/structure_gallery.py",
-          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+          "sha256": "74ff67112ee682bcbee472ae84bb7f4ee028205526d16265ee6377b8e059e934"
         },
         {
           "path": "<lab storage server>/RC1_Crush/SliceToVolume.VikingXML",
-          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+          "sha256": "8d3fe2dcc2e41c48e22c12326f7568c44d634bdc027488ee612809ff1e75f53f"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0256/TEM/Quantized/Tileset/008/Raw8_X005_Y013.png",
-          "sha256": "da4570c58d33c71d25884bac394febd831b2a5276242b75bd9f072453ad1454b"
+          "sha256": "e3d4ab809adc689a7deb3a0ee6bb39740871bda85525e20e9e88a020d8acf409"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0256/TEM/Quantized/Tileset/008/Raw8_X006_Y013.png",
-          "sha256": "c71328e35b9f63e80e92dd4012aad653082685386965bfb74f60fd208573b8e8"
+          "sha256": "8f8474a30e34ff853931bf6be1a6a084a43bcb3110ecef7dafe5b14ed1e4b080"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0256/TEM/Quantized/Tileset/008/Raw8_X005_Y014.png",
-          "sha256": "b957e05c0411b99bd6fdd3b16b86f51a28c6cf2ef71d4c82f39c35110e173ad8"
+          "sha256": "0a1facd0c8f844abf0942a8d4ee4c64a407bee47253c99bdda3437125149ad9e"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0256/TEM/Quantized/Tileset/008/Raw8_X006_Y014.png",
-          "sha256": "a41007689ac6bc357ee387f7fab8f6a9a53e37980ea34a8743fd0edfdbc14824"
+          "sha256": "886183413ce31f7f089bfc91a715a1f12da23e2d7524ed6bcca33b496fc913b1"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0257/TEM/Quantized/Tileset/008/Raw8_X006_Y012.png",
-          "sha256": "ed14f9cae56a1875a03949c2d1fbdcde35c77f1eefdd79802e0beac414b5978f"
+          "sha256": "d8afd7ccbf811edcbe56e630c9930f1d49faea0fd7fc18bdabb7b8e9fd5656be"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0257/TEM/Quantized/Tileset/008/Raw8_X007_Y012.png",
-          "sha256": "3d6aa713b6b8ab26dbf60ab3a87db30630f43aa996cd0a589d76d420e562d373"
+          "sha256": "ba6adf77320c280cd1181449260a7d58c20f97695013f204b86aa196569d756b"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0257/TEM/Quantized/Tileset/008/Raw8_X006_Y013.png",
-          "sha256": "a0baf88cc1484566559f7329e13538837119d210ff3d32ab66757652621cc165"
+          "sha256": "f52ee10decaf0579128e5ae3bbdd9ce984cbbbab9f804ddb98cf92e327d3744c"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0257/TEM/Quantized/Tileset/008/Raw8_X007_Y013.png",
-          "sha256": "d2a5cfba86f5aad158a1ed371084d9dcec2a1d9b148d98bb516f7dad4cd38883"
+          "sha256": "cee2b0028ef2d7289c1ca74a01fc99e9f3c60c15a9644ad4e6225e34dfeb5919"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0258/TEM/Quantized/Tileset/008/Raw8_X017_Y021.png",
-          "sha256": "76707e3a3721e03bf40dcf45421f938e275724c0d8505fd5efc80c021c260f56"
+          "sha256": "a9278d66ec43763b89b43a502415abb950ec045ca7e00b985eb7009ced0c3672"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0258/TEM/Quantized/Tileset/008/Raw8_X018_Y021.png",
-          "sha256": "19f03c7250e895fdff3eb22613cfd335aaf75a0dbd917dcedd20230ccd63748e"
+          "sha256": "c3bf457d98b8fbf355ac003fc905d1aa74423dbb14f06743cdf59a028c42b5dc"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0258/TEM/Quantized/Tileset/008/Raw8_X017_Y022.png",
-          "sha256": "527cf467aeddcdc41c068f64d778a435e969398772d050c3af7429e296177d89"
+          "sha256": "804e9ff4f4cb459ca178408400ab5f3d9fa80901622b45f547e8e0c51207f14f"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0258/TEM/Quantized/Tileset/008/Raw8_X018_Y022.png",
-          "sha256": "d355c46ce5878c3774bbdb92a362dfa3108f5f3eea6c6b51f93e5ca039e6ecb3"
+          "sha256": "83b1dfb04323b0ed58e2bfd560f4c4e8baf0af4d3fdabb3d6efb2abe5718794d"
         }
       ],
-      "output_sha256": "0f469d6b5a483cec641f925c6c8c8063da192bf95c4f62a357087beb700160e0",
-      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Tear on section 257, centre at section 257 mosaic X 30000 Y 52500 (volume X 47279.1 Y 27607.3, inverse fit from 7 circles, residual median 3.3 px); sections 256, 257, 258, view downsample 8.0;section 256 map from 26 circles, residual median 6.3 px max 14.2 px; section 257 map from 11 circles, residual median 13.8 px max 40.5 px; section 258 map from 19 circles, residual median 2.9 px max 15.9 px",
-      "release_tag": "media-2026-12-07w"
+      "output_sha256": "b2946084c6a3382bd1561655554878b30fd9c7fed1a8cce8ea5b05531ae437c8",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-23; Tear on section 257, centre at section 257 mosaic X 30000 Y 52500 (volume X 47161.6 Y 27734.4, inverse fit from 6 circles, residual median 17.8 px); sections 256, 257, 258, view downsample 8.0;section 256 map from 33 circles, residual median 7.8 px max 16.3 px; section 257 map from 12 circles, residual median 19.8 px max 38.2 px; section 258 map from 34 circles, residual median 28.9 px max 70.3 px",
+      "release_tag": "media-2026-12-23a"
     },
     "damaged-sections/dirt.jpg": {
       "script": "media/scripts/damaged_section_figures.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/damaged_section_figures.py",
-          "sha256": "061286a46aaad7d4c947ef494caf19f56c3ede0fbb40d4dcb6ff4fe046194ae9"
+          "sha256": "a090546483b9fc06d26e01579d504d0490d6f1e094febf9f3824a2d341626327"
         },
         {
           "path": "<repo>/media/scripts/small_structure_figures.py",
-          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+          "sha256": "87da796836e068172e5ca994c844759944bf1b6bde76063715f358bd1d4b8877"
         },
         {
           "path": "<repo>/media/scripts/organelle_gallery.py",
-          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
+          "sha256": "211702bc803c8006865619a72d7dd15ed56a767bad700f61eb7a0bf41cdef373"
         },
         {
           "path": "<repo>/media/scripts/structure_gallery.py",
-          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+          "sha256": "74ff67112ee682bcbee472ae84bb7f4ee028205526d16265ee6377b8e059e934"
         },
         {
           "path": "<lab storage server>/RC1_Crush/SliceToVolume.VikingXML",
-          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+          "sha256": "8d3fe2dcc2e41c48e22c12326f7568c44d634bdc027488ee612809ff1e75f53f"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0259/TEM/Quantized/Tileset/008/Raw8_X008_Y011.png",
-          "sha256": "32cba91f72d949caefbfd8e895c83fb099fecb27f12e51062415ecf21125ba31"
+          "sha256": "4ff49ecda7121fc04591201a4a04abf85fdfa6e6ad81e3029137dd6c8993802b"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0259/TEM/Quantized/Tileset/008/Raw8_X009_Y011.png",
-          "sha256": "a34686b6c3ca791d6b4183af248e94187ae393bcca330b141f963d63c07b16c5"
+          "sha256": "183e5fb0da6a1a384481be18b22638e4649bc9cd2635c7593c3ee2c7936de441"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0259/TEM/Quantized/Tileset/008/Raw8_X008_Y012.png",
-          "sha256": "fd3a3091fbcbed552b906eccf060b57d1bc1abead613502c6f8c7ae2f7a54507"
+          "sha256": "ca2e758f699ee63f97f233cdd02f3f8f5676456f22404e9d2f7928daf5e2cb7e"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0259/TEM/Quantized/Tileset/008/Raw8_X009_Y012.png",
-          "sha256": "b0eabb16e58f5b21db5d6549555750baa26179ef3bb5278da265af4f00fe5b7e"
+          "sha256": "b3e220407d96db81a39de5f368e90b81964b24244bb6a46aabc3afef0d16be8f"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0261/TEM/Quantized/Tileset/008/Raw8_X019_Y016.png",
-          "sha256": "ccbed5632bf27aa322d179215398dade93bd07d52499a59e025de574d7cec480"
+          "sha256": "2a4ca8f1d2f0f16cf7ceb32cc8194c0d27b71d202c60660c6809e24bdef414c4"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0261/TEM/Quantized/Tileset/008/Raw8_X020_Y016.png",
-          "sha256": "20792b53672db263bedd7d71ec81b81bad7c2ab65ee7c7fa533a63f1020ebb2e"
+          "sha256": "b5c02b8eba5529e5f400498ae021bc25cc37ab7f699b71767243b7f7d05fe4b0"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0261/TEM/Quantized/Tileset/008/Raw8_X019_Y017.png",
-          "sha256": "c5e720480b4bdbef7936ef9d27a0be1e606ff0e3c80b00556ddbe25f2b275804"
+          "sha256": "ad5f2b3049477dfcbbfbb7319dfffb12e41473f06184f66204729defeb33bb4f"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0261/TEM/Quantized/Tileset/008/Raw8_X020_Y017.png",
-          "sha256": "3669aef68aaa489a1628ac46520454a2395e5430721f386282991b0a9eeb9407"
+          "sha256": "89c887bf63b3dcca00f2bf40f4b9f368176c390270597338e14d9370a12de4ad"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0262/TEM/Quantized/Tileset/008/Raw8_X008_Y013.png",
-          "sha256": "d10bb9e6933f6d1a37a2dc78e0d5d7b6b8c7674779821d209c766504ed40e07e"
+          "sha256": "6cb20a5d168e34368bf5514a3fd1dfce50d3eb8fcacfcad6ec7b40b7179a6730"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0262/TEM/Quantized/Tileset/008/Raw8_X008_Y014.png",
-          "sha256": "78f6b6771c779f5278f3f6f0f948df9f978989b391731a58960e8f89f6bbcde5"
+          "sha256": "2a7ac1026ce2522655fa8587503a8cc03f411a340462de686ade22dd3beabfd4"
         }
       ],
-      "output_sha256": "6dfe5b4f87e2a4663a73f1003421e8ea8a27f72bd8aa13a78053b059903c487b",
-      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; Dirt on section 261, centred on Gap Junction 92521's location 1041497 (volume X 88971.3 Y 57640.7); sections 259, 261, 262, view downsample 8.0;section 259 map from 48 circles, residual median 5.9 px max 15.9 px; section 261 map from 45 circles, residual median 6.3 px max 16.3 px; section 262 map from 44 circles, residual median 5.6 px max 17.7 px",
-      "release_tag": "media-2026-12-07w"
+      "output_sha256": "f351976850d528ca5ac1e3ff970ea23115e588abcf27bb2c8ea6118c9d2b3998",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-23; Dirt on section 261, centred on Gap Junction 92521's location 1041497 (volume X 88670.3 Y 57649.7); sections 259, 261, 262, view downsample 8.0;section 259 map from 49 circles, residual median 9.1 px max 20.4 px; section 261 map from 43 circles, residual median 7.4 px max 17.3 px; section 262 map from 44 circles, residual median 8.2 px max 16.9 px",
+      "release_tag": "media-2026-12-23a"
     },
     "gap-junction-or-adherens/oblique-gap-junction.jpg": {
       "script": "media/scripts/gap_junction_or_adherens_figures.py",
@@ -4778,76 +4778,76 @@
       "inputs": [
         {
           "path": "<repo>/media/scripts/damaged_section_figures.py",
-          "sha256": "061286a46aaad7d4c947ef494caf19f56c3ede0fbb40d4dcb6ff4fe046194ae9"
+          "sha256": "a090546483b9fc06d26e01579d504d0490d6f1e094febf9f3824a2d341626327"
         },
         {
           "path": "<repo>/media/scripts/small_structure_figures.py",
-          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+          "sha256": "87da796836e068172e5ca994c844759944bf1b6bde76063715f358bd1d4b8877"
         },
         {
           "path": "<repo>/media/scripts/organelle_gallery.py",
-          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
+          "sha256": "211702bc803c8006865619a72d7dd15ed56a767bad700f61eb7a0bf41cdef373"
         },
         {
           "path": "<repo>/media/scripts/structure_gallery.py",
-          "sha256": "c2e28c5934ca062d39589eccb9e9f0e7046bbe6fd284aa6b5e66b15354c03964"
+          "sha256": "74ff67112ee682bcbee472ae84bb7f4ee028205526d16265ee6377b8e059e934"
         },
         {
           "path": "<lab storage server>/RC1_Crush/SliceToVolume.VikingXML",
-          "sha256": "946599216e8e86245296c171ab5c3ed2a14cfafe2dd62c4f9f6b110f9b392cd9"
+          "sha256": "8d3fe2dcc2e41c48e22c12326f7568c44d634bdc027488ee612809ff1e75f53f"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0085/TEM/Quantized/Tileset/016/Raw8_X003_Y003.png",
-          "sha256": "4c0241cb3ae38e469684a539a0ca2bacd1a6436716d701bb5b04f9d459fef272"
+          "sha256": "361f31ea0727dd54ecc877c5a32f8d1b5a7f1ee4cb63317038fa4f5f8b58e3eb"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0085/TEM/Quantized/Tileset/016/Raw8_X004_Y003.png",
-          "sha256": "9e6aa2e5bf4515867ee2d25bf9e2c9b0301f6e6ce5fe95bfc3691b1888209967"
+          "sha256": "0c19fb8a2bedc5992f582bdc838564356836317e3870b72b90039cb8c575da5c"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0085/TEM/Quantized/Tileset/016/Raw8_X003_Y004.png",
-          "sha256": "d50fd0b6e38090d0a76ee6b6c3f5efb7a3a04280ad1f816ff51c4a80bc72ea4a"
+          "sha256": "98e77c2f47d4065201249d7f6db1ea071fd04eeb9b7e94c0cb46424a370aa99e"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0085/TEM/Quantized/Tileset/016/Raw8_X004_Y004.png",
-          "sha256": "4696bd4d418ee6b4ae8db830e93fdfc71a9023b18b7fc67a1913273e50697400"
+          "sha256": "91fb96e39ffb1e4fe989c4a4ffd3e92ebdb7add661a3dbcabf9605cab5800142"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0086/TEM/Quantized/Tileset/016/Raw8_X003_Y003.png",
-          "sha256": "85f5894f91d18937331dd75b347c462cd3c114a261d6c783b7bd6b9491bdaaf4"
+          "sha256": "72f5db9ebeb580c51f1c5434e3752086c88ad29871d45dc893ae2826c942680a"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0086/TEM/Quantized/Tileset/016/Raw8_X004_Y003.png",
-          "sha256": "37b68d6e4f045b4d274cd6b976e4f46c3f5c9bb1dadaeb7e7c47fa914aa6a249"
+          "sha256": "0eacb3dcb2e0eae29d14a2d8a64b28a62b3ee22941f6caf05eebae070952271d"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0086/TEM/Quantized/Tileset/016/Raw8_X003_Y004.png",
-          "sha256": "119bef66dcad2ddf16b2db01b7c6e42d78d5684879f52e59f00205fdf8813de5"
+          "sha256": "658f9557a5441317a307c8b00614da9bc41649e14e0b5a79e10fcffde8206bb2"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0086/TEM/Quantized/Tileset/016/Raw8_X004_Y004.png",
-          "sha256": "6ddf4c94fe78e247fe2f930838acfb752c8eb023de0e9ad28fdf945dea480f2d"
+          "sha256": "feaee6cb99c622bb21e7506d9dbdde19632ff002ef725f69bf945689ae56ff91"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0088/TEM/Quantized/Tileset/016/Raw8_X005_Y002.png",
-          "sha256": "e9871902648647cec7668c78bab47fde7fc41e40d64f5856c52320950fb1c164"
+          "sha256": "ac4609fd2806dd731f5f64ffdd7c6de59d55c0e8576b0b3d739c982cd4a9e2d7"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0088/TEM/Quantized/Tileset/016/Raw8_X006_Y002.png",
-          "sha256": "6401edc6206ed8b60bf5df14a4bb7edb294be42fcf9fd5028d8e5c6d0b7f423c"
+          "sha256": "5b5583725e42dc2267a585f64bbbbb13327f56777786484c52f93b2906397b7c"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0088/TEM/Quantized/Tileset/016/Raw8_X005_Y003.png",
-          "sha256": "b9b8741a5b75975a9e02a421bfb0bd9ac7b6d3535fbf750091b1d54d48801a01"
+          "sha256": "9d87b84d963b86c41edf6e9cf948936f1a36d2ac41c46cc5b80944117da92c96"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0088/TEM/Quantized/Tileset/016/Raw8_X006_Y003.png",
-          "sha256": "2bfe413545e46097f306d9ebd31e59b76b2f20877c8fe69fde281a13661783e6"
+          "sha256": "566d384b1f239b76e59b0a26ec2fb5335f072e87e3159186619c14780b173528"
         }
       ],
-      "output_sha256": "e10a75b5dc1992d60a5d1ab1d2ba63d17b51077a9e6f9f8769e8dc107487fa59",
-      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06; No image on section 86, centre at section 86 mosaic X 30400 Y 31488 (volume X 99162.2 Y 65245.1, inverse fit from 12 circles, residual median 23.0 px); sections 85, 86, 88, view downsample 16.0;section 85 map from 12 circles, residual median 22.6 px max 38.4 px; section 86 map from 12 circles, residual median 14.5 px max 30.7 px; section 88 map from 13 circles, residual median 25.6 px max 55.4 px",
-      "release_tag": "media-2026-12-07z"
+      "output_sha256": "09ba1be051ec00f9cf664a16a0bd1c3c34c45a84a343f04b3ecdb1119baac5bf",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-23; No image on section 86, centre at section 86 mosaic X 30400 Y 31488 (volume X 99039.9 Y 65238.5, inverse fit from 8 circles, residual median 6.5 px); sections 85, 86, 88, view downsample 16.0;section 85 map from 12 circles, residual median 16.8 px max 30.4 px; section 86 map from 7 circles, residual median 8.2 px max 11.8 px; section 88 map from 13 circles, residual median 22.0 px max 43.5 px",
+      "release_tag": "media-2026-12-23a"
     },
     "mosaic-regularity/rc1_GAC_Aii_mosaic.png": {
       "script": "media/scripts/mosaic_regularity.py",
@@ -5350,7 +5350,7 @@
       "inputs": [
         {
           "path": "<repo>/media/scripts/gap_junction_halves.py",
-          "sha256": "fae387258d774d05ecb73ed11f47cd085d6b86eda2533924646197ff0a65696f"
+          "sha256": "7d1f432f9a6e43043c445f7ad893095ba9cd637894cc1b2831a4f6e1d7c33b03"
         },
         {
           "path": "<repo>/media/scripts/pre_post_lengths.py",
@@ -5377,9 +5377,9 @@
           "sha256": "e718ff5da8716963371a39a761b820250d82c7202acaefbd75ea71b49a93b321"
         }
       ],
-      "output_sha256": "99b0d3a17771f111eeb9d74f4af80b05434dd724fe5a95e322ecc7fdbb6ba039",
+      "output_sha256": "d0233acf54bf96b6b2b7328e01f69667317c1c7d4e44c89a90574593234680dc",
       "data": "RC1 public OData, Scale(), StructureTypes, every Gap Junction Structure with its cell, every cell's Label, every StructureLink (SourceID, TargetID, Bidirectional) and the TypeID of each non-gap-junction end, every Location with TypeCode 3 or 5 with Radius and Username (annotators anonymised, no names kept), the lowest Location ID of each listed half; 2026-12-07 (python gap_junction_halves.py --figure)",
-      "release_tag": "media-2026-12-08m"
+      "release_tag": "media-2026-12-23a"
     },
     "class-pair-tests/rc1_class_pair_tests.png": {
       "script": "media/scripts/class_pair_tests.py",
@@ -6286,200 +6286,200 @@
       "inputs": [
         {
           "path": "<repo>/media/scripts/crease_or_membrane_figures.py",
-          "sha256": "7f3e38330326cb2f32dfd16b4bfeddc15c0c1aff61ef1644010904415d3a0455"
+          "sha256": "0e6a51d69ba3ca4ca5df0c428a64f16fdc326187ba1ca9552c9a9839f4517fa8"
         },
         {
           "path": "<repo>/media/scripts/damaged_section_figures.py",
-          "sha256": "061286a46aaad7d4c947ef494caf19f56c3ede0fbb40d4dcb6ff4fe046194ae9"
+          "sha256": "a090546483b9fc06d26e01579d504d0490d6f1e094febf9f3824a2d341626327"
         },
         {
           "path": "<repo>/media/scripts/small_structure_figures.py",
-          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+          "sha256": "87da796836e068172e5ca994c844759944bf1b6bde76063715f358bd1d4b8877"
         },
         {
           "path": "<repo>/media/scripts/organelle_gallery.py",
-          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
+          "sha256": "211702bc803c8006865619a72d7dd15ed56a767bad700f61eb7a0bf41cdef373"
         },
         {
           "path": "<repo>/media/scripts/structure_gallery.py",
-          "sha256": "47a17bdec9e4bc4de50a289a1223ba70ec8be5458eb762cdf3461387821982e1"
+          "sha256": "74ff67112ee682bcbee472ae84bb7f4ee028205526d16265ee6377b8e059e934"
         },
         {
           "path": "<lab storage server>/RC1_Crush/SliceToVolume.VikingXML",
-          "sha256": "ab2179fe74d677694342c81649a6f70774fa69efc52b8b6653c88e43c12d901e"
+          "sha256": "8d3fe2dcc2e41c48e22c12326f7568c44d634bdc027488ee612809ff1e75f53f"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/008/Raw8_X018_Y009.png",
-          "sha256": "df03fa6d192dfb07a2244150474aab9fcc8f589452239d04a8876b69b2acba89"
+          "sha256": "ab653a96a48d5eda1555b3caaa7f6013851cfc3556bf8e1ddace511693b303d5"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/008/Raw8_X019_Y009.png",
-          "sha256": "29eb3bd2e66fd96c73b94ce66ad81a4ea4f96bef469e59961269a3ff499f6a92"
+          "sha256": "4ece061a214856869feb5709d250225c59e6bec8d59ceab34518990b45ac9626"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/008/Raw8_X018_Y010.png",
-          "sha256": "dc9fc49e2c6aef77a7ad8e995da357227be978c39b5cf711af2ba350f9ed9be5"
+          "sha256": "aa3ee95fb6d9cbc11b4dde5a13416ace95c8766aeea0fa7db020e62e0202e1ef"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/008/Raw8_X019_Y010.png",
-          "sha256": "6aae39543f9cae0612048cec4a66a6a2ac52bb06a0548d784e29268c74f014e6"
+          "sha256": "2baaa3c854cc7957b0694a0eee025150c80b5df36980fa244e4b5dfd0643114d"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/002/Raw8_X073_Y039.png",
-          "sha256": "a294dbaff537616983436b2bfbdf6a8ae234dc01bd3a02d80f1868a3b7edd8de"
+          "sha256": "283ced19c7b05a61a57f971dd062cd9f1ac4795afd4cb5f6e2ea0607a632e97d"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/002/Raw8_X074_Y039.png",
-          "sha256": "9623912177753878d29a38a5c229e7b721f1d92176b5c1080e1a285a1f5abdb5"
+          "sha256": "a9d8fa8ae278a65f54dec89c341f621d54d5dd24815750755b46ad8886530903"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/002/Raw8_X073_Y040.png",
-          "sha256": "7b0afd452ff813230f9321d685609e518d6fe08c13a22404ab90e7de8ada204e"
+          "sha256": "df22ff8e81e7dce19e9c96f492961dd325433d72ce3d064317be10a3e138f31c"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0253/TEM/Quantized/Tileset/002/Raw8_X074_Y040.png",
-          "sha256": "bb794ff70a7debb2c96ae3fbacf5b7eac520e9ad9e13ff22f0c171d9bc023f37"
+          "sha256": "85157aa9d2400a5b3bfdfc7194c89a6d56f75b19f3d2e09f67fff68c0ffc73ce"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/002/Raw8_X080_Y062.png",
-          "sha256": "7a7fa3902d042155c292a5863902e36a8664f4a1273a3b3c91421054f544da5e"
+          "sha256": "6f21b6d3df3965d1f84787ab1433f0bb0e41a9fcace6dcff57db2fe582bd83d9"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/002/Raw8_X081_Y062.png",
-          "sha256": "e25ff779c83968efe7aea6ca363838495dd489180491883aff781e27c923f138"
+          "sha256": "f804b2f4b0b8df2197c4f9ca5393427688777d5f9e9abac691e02942f86c56a7"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/002/Raw8_X082_Y062.png",
-          "sha256": "7e59a78afa6c0f83060b8ac13cdc78771b1f48ae15d061f0d550b9ae1e6bc55e"
+          "sha256": "c9324120d3117da39a68da70756a9ad66282feb72d4ee90a1cc4764abee396d7"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/002/Raw8_X080_Y063.png",
-          "sha256": "29c7cffd51a86c3e48622608d047f2517044c29147b760f97ecbe1fd6ab78ad1"
+          "sha256": "fb65eee6b095ed4b3b55c55c0395f519b4da1ef014033f1cb855d6f6a408748b"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/002/Raw8_X081_Y063.png",
-          "sha256": "30c62ba36b4861169813d4a5151835ee54e29ab470d48705652f2abf826e2edd"
+          "sha256": "63bca36fff0c68d0123899926abcbe03e132ee2dfe1a8c059c7bfec28b206e64"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0254/TEM/Quantized/Tileset/002/Raw8_X082_Y063.png",
-          "sha256": "acb8cf26cacfe53b4de2ceff40f51e4fce5fb710704cb6cdb077efa336b0f585"
+          "sha256": "08c9687ef1d45209c730717bcdefb3e309b4dcbe61cd7c29873ecba8594fd65d"
         }
       ],
-      "output_sha256": "bb7bf876ac9b486f3d88a68b2c14407f12652a86d4f4a3d8375330629420be60",
-      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-07; fold centre at section 253 mosaic X 76500 Y 40000 (volume X 48325.8 Y 37929.8, inverse fit from 30 circles, residual median 9.1 px); panel 1: section 253, volume X 49925.8 Y 38529.8, downsample 8.0, map from 37 circles, residual median 11.6 px max 32.1 px; panel 2: section 253, volume X 49605.8 Y 38549.8, downsample 2.0, map from 35 circles, residual median 11.3 px max 33.4 px; panel 3: section 254, volume X 49605.8 Y 38549.8, downsample 2.0, map from 58 circles, residual median 7.8 px max 20.8 px",
-      "release_tag": "media-2026-12-09s"
+      "output_sha256": "7becd1e54ad459e46177da9d356311624f18beba573ebd324359088ce9a43671",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-23; fold centre at section 253 mosaic X 76500 Y 40000 (volume X 48181.6 Y 37839.0, inverse fit from 9 circles, residual median 0.4 px); panel 1: section 253, volume X 49781.6 Y 38439.0, downsample 8.0, map from 30 circles, residual median 13.6 px max 28.8 px; panel 2: section 253, volume X 49461.6 Y 38459.0, downsample 2.0, map from 29 circles, residual median 13.8 px max 29.3 px; panel 3: section 254, volume X 49461.6 Y 38459.0, downsample 2.0, map from 54 circles, residual median 4.5 px max 11.5 px",
+      "release_tag": "media-2026-12-23a"
     },
     "knife-mark/knife-mark.jpg": {
       "script": "media/scripts/knife_mark_figures.py",
       "inputs": [
         {
           "path": "<repo>/media/scripts/knife_mark_figures.py",
-          "sha256": "4ba4b4e1f39e2ed9c2410fea55b8599283e52662f39fba47d5f4f16af8dbce55"
+          "sha256": "6e76d0b7cab71bb39bcdf742e7b014cb2ef027d5c66cd93fe1192e02d9f26818"
         },
         {
           "path": "<repo>/media/scripts/damaged_section_figures.py",
-          "sha256": "061286a46aaad7d4c947ef494caf19f56c3ede0fbb40d4dcb6ff4fe046194ae9"
+          "sha256": "a090546483b9fc06d26e01579d504d0490d6f1e094febf9f3824a2d341626327"
         },
         {
           "path": "<repo>/media/scripts/small_structure_figures.py",
-          "sha256": "b64fe8b42747790acf415230b75dc6685091ed0de1ea2b777ef3805ac5170350"
+          "sha256": "87da796836e068172e5ca994c844759944bf1b6bde76063715f358bd1d4b8877"
         },
         {
           "path": "<repo>/media/scripts/organelle_gallery.py",
-          "sha256": "ccb92521d978f029fb5aa2020ea0318ed4e3e85693d376fb282294899cbb20cb"
+          "sha256": "211702bc803c8006865619a72d7dd15ed56a767bad700f61eb7a0bf41cdef373"
         },
         {
           "path": "<repo>/media/scripts/structure_gallery.py",
-          "sha256": "47a17bdec9e4bc4de50a289a1223ba70ec8be5458eb762cdf3461387821982e1"
+          "sha256": "74ff67112ee682bcbee472ae84bb7f4ee028205526d16265ee6377b8e059e934"
         },
         {
           "path": "<lab storage server>/RC1_Crush/SliceToVolume.VikingXML",
-          "sha256": "ab2179fe74d677694342c81649a6f70774fa69efc52b8b6653c88e43c12d901e"
+          "sha256": "8d3fe2dcc2e41c48e22c12326f7568c44d634bdc027488ee612809ff1e75f53f"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0103/TEM/Quantized/Tileset/032/Raw8_X000_Y002.png",
-          "sha256": "e27db4a002263dfd2e8081ee2ff5ccb8dcf8bf80d3b1c57316fcbc2be71519e1"
+          "sha256": "29314c73175223ef06936eb30e867762fb54ed49d6e5dfb3b7df0e2d2c34192b"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0103/TEM/Quantized/Tileset/032/Raw8_X001_Y002.png",
-          "sha256": "6e95cf553b07ed1e6bb975ddf542e9f4883300a9b7e1d36a277c34b7cd2cfb47"
+          "sha256": "b4fd9aed60fffed41816d1a6eacf5743267208e6ba2e6bb5b202319c1cacdcd8"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0103/TEM/Quantized/Tileset/032/Raw8_X000_Y003.png",
-          "sha256": "74aba9bffccf5ef75d07c06809082162fcccd8c1dc4600750ad918cb0fb73577"
+          "sha256": "84c7ffc1b9549aca815d33a1e909bb2e03b3c38c991e839c397dbc013fe097d9"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0103/TEM/Quantized/Tileset/032/Raw8_X001_Y003.png",
-          "sha256": "436a7e5132b532cd391a6cb3f9a77aafd6d1dfdde15c751521058eeddeb826ca"
+          "sha256": "2a2abcf7eb66e7cdc578e47519da00ce0dc36949c610e4b3461a7ee0281ba809"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0104/TEM/Quantized/Tileset/032/Raw8_X000_Y002.png",
-          "sha256": "a72918fc6327f32aa017a4deab7eb7980888a20d191707d8551605f56687460b"
+          "sha256": "5a02c9a4f7d2b2eebf758e497d8d9f60df540b9612c8400982d75f17c7180c48"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0104/TEM/Quantized/Tileset/032/Raw8_X001_Y002.png",
-          "sha256": "d2fbea36c111105dc1d81a53496e78b47a0e08564a46522530d5e1ed45d81972"
+          "sha256": "457256efdc537640fe93ae1bb5fdb05dfea589421860766ce0d9c923bf97245e"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0104/TEM/Quantized/Tileset/032/Raw8_X002_Y002.png",
-          "sha256": "c2c5a7f726dd4bf507defcb3d5a4778bbd6bbbb9b91ff6a97ddf0ea22796c7ec"
+          "sha256": "1c22cfe370cae6730dbd6066af83204f006fb20bcf91ef1747858b81f47b15ca"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0104/TEM/Quantized/Tileset/032/Raw8_X000_Y003.png",
-          "sha256": "7406dbc1caf99b0d610b5e965072cdd2aca061070ec18844ecc1bb62d2dd398b"
+          "sha256": "b0f0195131ef1c71aebbc84575192a861ed0ddb1a39c15eeeb15a6a0072048dc"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0104/TEM/Quantized/Tileset/032/Raw8_X001_Y003.png",
-          "sha256": "055abdc5db7344d0d6cd38ae68f2f2a4c85abe58d665880677ceeeb6a6671a65"
+          "sha256": "08eb7352a83bbede938c15ae5a2a7269683bcf1dfffa3e81abe7a61d5e18eee7"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0104/TEM/Quantized/Tileset/032/Raw8_X002_Y003.png",
-          "sha256": "252efe232029191789b89e714045eb5312f63673fadf100e17f4ec6d2fe15beb"
+          "sha256": "0653c9a6b213b85343a3fdfe597b78fd21f747c93259d1cdab65c8d9e9b0c905"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0105/TEM/Quantized/Tileset/032/Raw8_X001_Y001.png",
-          "sha256": "0b7634b6c1d563309e0d21325ba52c217a51d80cbb55e44c11f38184fc0fe11a"
+          "sha256": "3f55afb547aad9526260982ed379829ac17895da60c04232bf4aa3abb3b55faf"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0105/TEM/Quantized/Tileset/032/Raw8_X002_Y001.png",
-          "sha256": "ae5cffce8d83cf8169c70c06cb8171a31698938c02261d5f63a9b392e35640e8"
+          "sha256": "60ac6a1bdbf3827e06bf3718d2c861295334e80c8d844bb3332b8d549d2716d6"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0105/TEM/Quantized/Tileset/032/Raw8_X001_Y002.png",
-          "sha256": "ccc1f60667ad4cf17f129e818df4806b7f8cdef684b698b27038a89e67b45c79"
+          "sha256": "cdb36c7552adce9de3c12002af2ccee789cd4601761a27645c4f2d3df3b811c8"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0105/TEM/Quantized/Tileset/032/Raw8_X002_Y002.png",
-          "sha256": "8daf42dfee01da78ea124eb026757f27456289a2ace595b4b2eb072ffc054230"
+          "sha256": "e75cf1529188de6dc13960dc763cc10aa25ffbeea759279f026a5013b1caac7d"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0104/TEM/Quantized/Tileset/004/Raw8_X011_Y022.png",
-          "sha256": "d29de52da2291681344086dbd84d567f5951e5c5697b41c0083639e3b56a4a61"
+          "sha256": "b0a6eed5883b0b8a0ea881313763f70b7135998d50cc4d40044ee642fe356533"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0104/TEM/Quantized/Tileset/004/Raw8_X012_Y022.png",
-          "sha256": "9d03925d63787b0e009a7f4c084e078f3a3c50e10a179e9694def4e18d1d7d46"
+          "sha256": "47aaf17a35668900de0eff322194de59efee5f2fd85778f428e300680c7a94fa"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0104/TEM/Quantized/Tileset/004/Raw8_X011_Y023.png",
-          "sha256": "edd5443363e24f5d1fce394e1bf9f86c873dcde7c3c0f7aabe9eed3fff6e1081"
+          "sha256": "59492f51dfd15a950c58f3f2ef12cd29b9624e6da1aab9829241b2cc51d5a803"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0104/TEM/Quantized/Tileset/004/Raw8_X012_Y023.png",
-          "sha256": "6b111bf6d8b8c7cc796b5f8c4e549de6d9e5bd514cfecde618dc65d29388de10"
+          "sha256": "dd7cb1db9bd453056277fb442e7e1d73176682cf9b065e0e867d3cd2f9b37090"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0104/TEM/Quantized/Tileset/004/Raw8_X011_Y024.png",
-          "sha256": "d77cbc4588c84ef623841bf6375b0bbc8d3ca355dc53e84e4b21aef1f043af63"
+          "sha256": "258ac5b37c7a597998b45696a2f43e66e29c2ee3797b63f0a384d206b18914d4"
         },
         {
           "path": "<lab storage server>/RC1_Crush/TEM/0104/TEM/Quantized/Tileset/004/Raw8_X012_Y024.png",
-          "sha256": "7ec61dc48fc4f93f3a07de4c2a1afb48aec318b3d9b772c973fe65ef6b967ab1"
+          "sha256": "95f4963215851b510a9606b6cdd66d0232fcf660254972cffc7584150e1b512d"
         }
       ],
-      "output_sha256": "b42e99d4ec4f54d815b4a203758c196ed245576bbe8d315ae8933323faebaf02",
-      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-07; panel 1: section 103, volume X 96300.0 Y 52800.0, downsample 32.0, map from 46 circles, residual median 48.5 px max 144.2 px; panel 2: section 104, volume X 96300.0 Y 52800.0, downsample 32.0, map from 44 circles, residual median 39.0 px max 108.1 px; panel 3: section 105, volume X 96300.0 Y 52800.0, downsample 32.0, map from 46 circles, residual median 49.0 px max 141.8 px; panel 4: section 104, volume X 96300.0 Y 52800.0, downsample 6.0, map from 11 circles, residual median 15.6 px max 29.7 px",
-      "release_tag": "media-2026-12-09t"
+      "output_sha256": "f9176cc848b4cf810ee1fac6fad62dd64af8048038a6a73835d889b1d02bd43e",
+      "data": "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-23; panel 1: section 103, volume X 96300.0 Y 52800.0, downsample 32.0, map from 50 circles, residual median 60.1 px max 129.2 px; panel 2: section 104, volume X 96300.0 Y 52800.0, downsample 32.0, map from 49 circles, residual median 56.8 px max 81.6 px; panel 3: section 105, volume X 96300.0 Y 52800.0, downsample 32.0, map from 51 circles, residual median 72.0 px max 176.9 px; panel 4: section 104, volume X 96300.0 Y 52800.0, downsample 6.0, map from 8 circles, residual median 14.2 px max 20.8 px",
+      "release_tag": "media-2026-12-23a"
     },
     "viking-clips/convert-circle-pen-loop.webm": {
       "script": "media/scripts/viking_clips/runner.py",

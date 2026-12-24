@@ -18,7 +18,8 @@ Each damage was found on a downsample-128 overview of its section; its centre (`
 section's own mosaic and is mapped to volume coordinates by an inverse fit from the circles near it. Each panel is cut
 as in ``small_structure_figures.py`` (volume-to-mosaic map fitted by least squares from the circles near the view,
 tiles from the public tile server, Viking's Auto contrast), except that the fit here drops circles whose residual is
-far above the rest and fits again. Fit residuals are printed and stored in the manifest's ``data``. The tear's
+too large for the spread of the others (Chauvenet's criterion, ``outlier_limit``) and fits again. Fit residuals are
+printed and stored in the manifest's ``data``. The tear's
 centre lies near the left end of the tear: nearer the middle of section 257, section 258's circles fitted no single
 affine map (median residual over 100 px on 2026-12-06), so the panels would not have shown the same place.
 
@@ -57,8 +58,8 @@ from anim_common import neutral_path  # noqa: E402
 SCRIPT_REL = "media/scripts/damaged_section_figures.py"
 GROUP = "damaged-sections"
 STATIC = ROOT / "source" / "_static" / "figures" / GROUP
-DATA = "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-06"
-RELEASE_TAG = "media-2026-12-07w"
+DATA = "RC1 public tiles (crushed Tileset) and RC1 OData, read 2026-12-23"
+RELEASE_TAG = "media-2026-12-23a"
 PANEL = 400
 GAP = 8
 DS = 8.0
@@ -73,7 +74,6 @@ class Damage:
     section: int
     sections: list[int]
     mosaic: tuple[float, float]
-    release_tag: str = RELEASE_TAG
     #: View downsample, and the radius whose circles fit the maps (wider where few cells are traced).
     ds: float = DS
     fit_radius: float = FIT_RADIUS
@@ -83,15 +83,28 @@ DAMAGES = [
     Damage("fold", "fold", 253, [252, 253, 254], (76500.0, 40000.0)),
     Damage("tear", "tear", 257, [256, 257, 258], (30000.0, 52500.0)),
     Damage("dirt", "dirt", 261, [259, 261, 262], (0.0, 0.0)),
-    Damage("black", "no image", 86, [85, 86, 88], (30400.0, 31488.0),
-           "media-2026-12-07z", ds=16.0, fit_radius=5000.0),
+    Damage("black", "no image", 86, [85, 86, 88], (30400.0, 31488.0), ds=16.0, fit_radius=5000.0),
 ]
 #: The dirt view is centred on Gap Junction 92521's location on section 261 (its notes call the section "blown").
 DIRT_STRUCTURE = 92521
-#: Robust affine fit of one section's map: at most this many refits, a point is dropped when its residual exceeds
-#: ROBUST_FACTOR x the median residual (never below MIN_RESIDUAL_PX), and a fit keeps at least MIN_FIT_POINTS points
-#: (an affine map has 3 exact points; one more leaves a residual). Provisional: not tuned on these sections.
-MAX_REFITS, ROBUST_FACTOR, MIN_RESIDUAL_PX, MIN_FIT_POINTS = 4, 3.0, 20.0, 4
+#: Robust affine fit of one section's map: at most this many refits (a limit on the loop), and a fit keeps at least
+#: MIN_FIT_POINTS points (an affine map has 3 exact points; one more leaves a residual).
+MAX_REFITS, MIN_FIT_POINTS = 4, 4
+#: Chauvenet's criterion (W. Chauvenet, A Manual of Spherical and Practical Astronomy, 1863): a point is an outlier
+#: when fewer than this many of the n points are expected to lie as far out as it does. Compared by leave-one-out
+#: error on the 23 RC1 circle fits of the damaged, crease and knife-mark views (2026-12-23): the mean over fits of the
+#: median error was 23.0 px, against 27.2 px for a fixed 3 x median with a 20 px floor; one fit improved from 110 to
+#: 13 px and the other 22 averaged the same.
+CHAUVENET_EXPECTED = 0.5
+
+
+def outlier_limit(kept_residuals: np.ndarray, n: int) -> float:
+    """Largest residual an inlier may have among n points, from the median residual of the kept points.
+
+    With equal Gaussian errors in x and y, the residual length is Rayleigh distributed, so the share of points beyond
+    r is 2 ** -(r / median) ** 2. Chauvenet's criterion sets n times that share to ``CHAUVENET_EXPECTED``.
+    """
+    return float(np.median(kept_residuals)) * float(np.sqrt(np.log2(n / CHAUVENET_EXPECTED)))
 
 
 def robust_lstsq(src: np.ndarray, dst: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -100,11 +113,15 @@ def robust_lstsq(src: np.ndarray, dst: np.ndarray) -> tuple[np.ndarray, np.ndarr
     for _ in range(MAX_REFITS):
         a, *_ = np.linalg.lstsq(src[keep], dst[keep], rcond=None)
         res = np.linalg.norm(src @ a - dst, axis=1)
-        limit = max(ROBUST_FACTOR * float(np.median(res[keep])), MIN_RESIDUAL_PX)
+        limit = outlier_limit(res[keep], len(src))
         new = res <= limit
-        if new.sum() < MIN_FIT_POINTS or (new == keep).all():
+        if new.sum() < MIN_FIT_POINTS:
+            print(f"    only {new.sum()} of {len(src)} points within {limit:.1f} px; keeping the previous fit")
+            break
+        if (new == keep).all():
             break
         keep = new
+    print(f"    outlier limit {limit:.1f} px: {keep.sum()} of {len(src)} points kept")
     return a, res, keep
 
 
@@ -192,7 +209,7 @@ def build(work: Path, out: Path, static: bool, snippet: Path | None) -> None:
             "output_sha256": sha256(path),
             "data": (f"{DATA}; {dmg.label.capitalize()} on section {dmg.section}, {where}; sections "
                      f"{', '.join(map(str, dmg.sections))}, view downsample {dmg.ds};{'; '.join(notes)}"),
-            "release_tag": dmg.release_tag,
+            "release_tag": RELEASE_TAG,
         }
         print(f"{path} {path.stat().st_size} bytes")
         if static:

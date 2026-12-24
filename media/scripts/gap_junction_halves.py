@@ -43,9 +43,9 @@ from synapse_length_agreement import contact_lines
 GAP_JUNCTION = "Gap Junction"
 #: Resamples of junctions for the 95 % intervals.
 BOOTSTRAP = 1000
-#: Histogram of log(length ratio) between two drawings: ratios beyond e**1.5 (about 4.5) or its inverse are piled at
-#: the ends; bins fixed at 0.05. Provisional: a drawing choice.
-LOG_RATIO_LIMIT, RATIO_HIST_BINS = 1.5, 61
+#: Bin width of the histogram of log(length ratio) between two drawings, chosen by eye. The axis reaches the largest
+#: ratio in the data, so no ratio is piled at an end.
+LOG_RATIO_BIN = 0.05
 CHECKS = ("no partner", "two partners", "partner not a gap junction", "one-way link", "stored twice", "same cell",
           "sections differ")
 
@@ -202,21 +202,27 @@ def draw(found: pd.DataFrame, halves: int, junction_count: int, pairs: pd.DataFr
     ax.set_title(f"{halves} gap junction halves, {junction_count} linked pairs", fontsize=11)
 
     ax = axes[1]
-    bins = np.linspace(-LOG_RATIO_LIMIT, LOG_RATIO_LIMIT, RATIO_HIST_BINS)
+    largest = pairs.loc[~pairs["Copy"], "LogRatio"].abs().max()
+    if not np.isfinite(largest):
+        raise SystemExit("no pair of lines was drawn twice: there is no length ratio to plot")
+    steps = int(np.ceil(largest / LOG_RATIO_BIN))
+    bins = np.arange(-steps, steps + 1) * LOG_RATIO_BIN
+    limit = float(bins[-1])
+    print(f"ratio axis: largest ratio {np.exp(largest):.2f} times, axis to {np.exp(limit):.2f} times either way")
     for same, colour, style, name in ((True, "#2f6f4f", "-", "same annotator"),
                                       (False, "#c45a00", "--", "two annotators")):
         mine = pairs[pairs["Same"] == same]
         ratio = mine.loc[~mine["Copy"], "LogRatio"]
-        ax.hist(ratio.clip(-LOG_RATIO_LIMIT, LOG_RATIO_LIMIT), bins=bins, histtype="step", lw=1.8, ls=style, color=colour,
+        ax.hist(ratio, bins=bins, histtype="step", lw=1.8, ls=style, color=colour,
                 label=f"{name}: {len(ratio)} drawn twice, {mine['Copy'].mean():.0%} of {len(mine)} are copies")
     ax.axvline(0, color="0.6", lw=1)
-    ticks = np.log([0.25, 0.5, 1, 2, 4])
-    ax.set_xticks(ticks, ["1/4", "1/2", "1", "2", "4"])
-    ax.set_xlim(-LOG_RATIO_LIMIT, LOG_RATIO_LIMIT)
+    marks = [(0.25, "1/4"), (0.5, "1/2"), (2 / 3, "2/3"), (1, "1"), (1.5, "1.5"), (2, "2"), (4, "4")]
+    shown = [(np.log(ratio), name) for ratio, name in marks if abs(np.log(ratio)) <= limit]
+    ax.set_xticks([x for x, _ in shown], [name for _, name in shown])
+    ax.set_xlim(-limit, limit)
     ax.set_yscale("log")
     ax.set_ylabel("section pairs (log scale)")
-    ax.set_xlabel("length of one half over the other on a section\n"
-                  "(log scale; ratios beyond 1/4.5 or 4.5 piled at the ends)")
+    ax.set_xlabel("length of one half over the other on a section (log scale)")
     ax.legend(fontsize=8, frameon=False, loc="upper left")
     fig.tight_layout()
     fig.savefig(path, dpi=130)
