@@ -1,0 +1,61 @@
+/* Partner explorer (cell-network.js). Theme colours (Furo variables) keep text readable in light and dark mode; the
+   line colours only help, since style, arrows and words carry each contact type. The container is a size container,
+   so the layout follows the text column, not the window: narrow columns stack the groups and drop the lines. */
+.cnx { container: cnx / inline-size; margin: 1.5rem 0; }
+.cnx-still { max-width: 100%; height: auto; }
+.cnx-filters { border: 1px solid var(--color-background-border); border-radius: 0.4rem; padding: 0.4rem 0.8rem 0.6rem;
+    margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.cnx-filters legend { font-weight: 600; padding: 0 0.3rem; }
+.cnx-filter { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 1.75rem; cursor: pointer; }
+.cnx-filter input { width: 1.1rem; height: 1.1rem; margin: 0; }
+.cnx-sample { flex: none; vertical-align: middle; }
+
+.cnx-diagram { position: relative; display: grid; gap: 2.2rem 2rem; align-items: start;
+    grid-template-columns: minmax(0, 1fr) 7.5rem minmax(0, 1fr);
+    grid-template-areas: "tl . tr" "ml c mr" "bl . br"; }
+.cnx-lines { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; overflow: visible; }
+.cnx-cell { grid-area: c; align-self: center; justify-self: center; z-index: 1; width: 6.5rem; height: 6.5rem;
+    border-radius: 50%; border: 3px solid var(--color-foreground-primary); background: var(--color-background-secondary);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }
+.cnx-cell strong { font-size: 1.2rem; }
+/* Verdana draws capital I with bars, so "AII" does not read as "All" (as in the intro movie). */
+.cnx-cell strong, .cnx-group-name { font-family: Verdana, "DejaVu Sans", var(--font-stack); }
+.cnx-group { position: relative; z-index: 1; background: var(--color-background-primary);
+    border: 1px solid var(--color-background-border); border-radius: 0.4rem; padding: 0.5rem 0.7rem 0.7rem; }
+.cnx-top-left { grid-area: tl; } .cnx-top-right { grid-area: tr; }
+.cnx-middle-left { grid-area: ml; } .cnx-middle-right { grid-area: mr; }
+.cnx-bottom-left { grid-area: bl; } .cnx-bottom-right { grid-area: br; }
+.cnx-group-name { font-weight: 700; margin: 0 0 0.2rem; }
+.cnx-summary, .cnx-contacts { list-style: none; margin: 0 0 0.5rem; padding: 0; font-size: 0.9rem; }
+.cnx-summary li, .cnx-contacts li { display: flex; align-items: center; gap: 0.4rem; margin: 0.1rem 0; }
+.cnx-summary li:first-child { color: var(--color-foreground-secondary); }
+.cnx-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.cnx-chip { display: inline-flex; align-items: baseline; gap: 0.3rem; min-height: 2rem; padding: 0.15rem 0.5rem;
+    border: 2px solid; border-radius: 0.3rem; background: var(--color-background-secondary);
+    color: var(--color-foreground-primary); font: inherit; font-size: 0.875rem; cursor: pointer; }
+.cnx-chip[hidden], .cnx-more[hidden] { display: none; }
+.cnx-style-dashed { border-style: dashed; } .cnx-style-dotted { border-style: dotted; }
+.cnx-style-dashdot { border-style: double; border-width: 3px; }
+.cnx-chip-n { color: var(--color-foreground-secondary); font-size: 0.8rem; }
+.cnx-chip[aria-pressed="true"] { background: var(--color-brand-primary); color: var(--color-background-primary); }
+.cnx-chip[aria-pressed="true"] .cnx-chip-n { color: var(--color-background-primary); }
+.cnx-chip:focus-visible, .cnx-more:focus-visible, .cnx-copy:focus-visible, .cnx-filter input:focus-visible {
+    outline: 3px solid var(--color-brand-primary); outline-offset: 2px; }
+.cnx-more, .cnx-copy { margin-top: 0.5rem; min-height: 2rem; padding: 0.2rem 0.7rem; font: inherit; font-size: 0.875rem;
+    border: 1px solid var(--color-foreground-secondary); border-radius: 0.3rem; cursor: pointer;
+    background: var(--color-background-primary); color: var(--color-foreground-primary); }
+.cnx-copy { margin: 0 0 0 0.6rem; }
+.cnx-group .cnx-details { margin-top: 0.8rem; }
+.cnx-details { margin-top: 1.5rem; padding: 0.6rem 0.9rem; border-left: 4px solid var(--color-brand-primary);
+    background: var(--color-background-secondary); min-height: 4rem; }
+.cnx-details p { margin: 0.3rem 0; }
+.cnx-details a { word-break: break-all; }
+.cnx-pos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.cnx-note { font-size: 0.875rem; color: var(--color-foreground-secondary); }
+
+/* Narrow text column (phones): the cell first, then the groups in reading order, no lines. */
+@container cnx (max-width: 34rem) {
+    .cnx-diagram { grid-template-columns: minmax(0, 1fr); gap: 1rem;
+        grid-template-areas: "c" "tl" "tr" "ml" "mr" "bl" "br"; }
+    .cnx-lines { display: none; }
+}

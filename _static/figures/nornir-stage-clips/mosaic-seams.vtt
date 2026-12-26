@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.733
+Placed by the stage, two tiles disagree where they overlap: membranes show twice, and the flip jumps.
+
+2
+00:00:03.733 --> 00:00:07.467
+Translate slides whole tiles until their overlaps agree: the overlap turns gray, the flip barely moves.
+
+3
+00:00:07.467 --> 00:00:12.400
+Grid refine moves each part of a tile, so membranes meet at the seam instead of being cut or doubled.

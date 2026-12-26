@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.733
+Sections 694 and 693 as built: unrelated tissue overlaps, and the flip between them jumps.
+
+2
+00:00:03.733 --> 00:00:07.467
+Brute force turns and shifts 694 to fit 693: cell outlines overlap, with small differences left.
+
+3
+00:00:07.467 --> 00:00:12.400
+Grid refine nudges each part of 694, so a neurite stays on the same cell from section to section.

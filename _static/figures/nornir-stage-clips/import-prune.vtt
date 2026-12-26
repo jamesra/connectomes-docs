@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Import places each tile where the microscope stage recorded it. The overlaps do not match yet.
+
+2
+00:00:03.000 --> 00:00:06.467
+Prune scores the texture in each tile's border, outside the dashed box: the strip it shares with its neighbours.
+
+3
+00:00:06.467 --> 00:00:09.933
+A tile below the cutoff (resin, a fold) leaves the mosaic, so it can't pull its neighbours out of place. Here every tile stays.
