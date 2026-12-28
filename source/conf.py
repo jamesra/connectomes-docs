@@ -92,3 +92,6 @@ linkcheck_ignore = [
     r"https?://marclab\.org/.*",
     r"https://tulip\.labri\.fr/.*",
 ]
+# GitHub draws Markdown pages from embedded data, so linkcheck sees no heading anchors there;
+# scripts/check_examples.py checks them against the file's headings.
+linkcheck_anchors_ignore_for_url = [r"https://github\.com/.*/blob/.*"]

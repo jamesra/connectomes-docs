@@ -6,7 +6,8 @@ Every page under ``source/`` except ``reference/viking/`` (pulled from the Vikin
     with a MyST comment line ``% check: run`` right above it, is run as a reader would: per page, in a fresh
     virtual environment and an empty folder that holds the files the page offers ({download} and literalinclude
     targets). ``python -m pip install ...`` lines install into that environment, ``python <script> ...`` lines run,
-    and the Python blocks run in order as one session (the reader's ``>>>`` prompt) after the console lines. A
+    and the Python blocks run in order as one session (the reader's ``>>>`` prompt) after the console lines
+    above them; script lines below a Python block run after the session. A
     non-zero exit fails the check. Printed output is not compared (the counts grow as annotators trace).
     Every such block must carry ``% check: run`` or ``% check: skip <reason>``; an unmarked one fails the check.
 (b) **RC1, read-only.** Every literal ``https://websvc.codepharm.net/RC1/OData/...`` or ``.../RC1/Export/...`` URL on
@@ -48,6 +49,7 @@ import os
 import re
 import shlex
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -283,6 +285,36 @@ def need(repo: str, path: str) -> str:
 
 
 # --------------------------------------------------------------------------------------------------------- (c) exists
+GITHUB_ANCHOR = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/blob/([\w.-]+)/([^\s)#>`]+\.md)#([\w-]+)")
+
+
+def github_anchors(markdown: str) -> set[str]:
+    """The heading anchors GitHub gives a Markdown file."""
+    found: set[str] = set()
+    for heading in re.findall(r"(?m)^#{1,6}\s+(.*?)\s*#*\s*$", strip_fences(markdown)):
+        text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading)
+        slug = re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-")
+        n, unique = 0, slug
+        while unique in found:
+            n += 1
+            unique = f"{slug}-{n}"
+        found.add(unique)
+    return found
+
+
+def check_anchors(page: str, text: str, rep: Report):
+    """Sphinx linkcheck cannot read GitHub's anchors (conf.py), so they are checked against the file's headings."""
+    repos = {name_branch: key for key, name_branch in REPOS.items()}
+    for name, branch, path, anchor in set(GITHUB_ANCHOR.findall(text)):
+        key = repos.get((name, branch))
+        target = raw(key, path) if key else None
+        if key is None:
+            rep.fail(page, f"anchor: {name}@{branch} is not in REPOS, so #{anchor} cannot be checked")
+        elif target is None or anchor not in github_anchors(target):
+            rep.fail(page, f"anchor: {path} in {name}@{branch} has no heading #{anchor}")
+        else:
+            rep.ok(page, f"{path}#{anchor}", "exists")
+
 
 def ps_params(text: str) -> tuple[dict[str, list[str] | None], bool]:
     """Script-level param() names (lower case; aliases too) -> ValidateSet values or None; SupportsShouldProcess."""
@@ -755,6 +787,7 @@ def check_exists(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Rep
     print("(c) commands against the code on GitHub")
     for page, bl in blocks.items():
         PAGE_REPOS[:] = page_repos(texts[page])
+        check_anchors(page, texts[page], rep)
         for b in bl:
             if b.kind != "fence" or b.lang not in SHELL_LANGS or b.mark.startswith("skip"):
                 continue
@@ -954,6 +987,7 @@ def run_page(page: str, run: list[Block], text: str, rep: Report):
         env = dict(os.environ, MPLBACKEND="Agg", PYTHONIOENCODING="utf-8", PIP_DISABLE_PIP_VERSION_CHECK="1")
         env.pop("GITHUB_TOKEN", None)  # page examples never need it
         session: list[str] = []
+        after: list[tuple[str, str, list[str]]] = []  # scripts below a Python block: they read what it wrote
         for b in run:
             where = f"{page}:{b.line}"
             if b.kind == "literalinclude" or b.lang == "python":
@@ -968,13 +1002,21 @@ def run_page(page: str, run: list[Block], text: str, rep: Report):
                     continue
                 if toks[1:3] == ["-m", "pip"]:
                     toks = toks[:3] + ["-q"] + toks[3:]
+                elif session:
+                    after.append((where, line, toks))
+                    continue
                 if not proc(where, [str(py)] + toks[1:], work, env, line, rep):
                     rep.warn(page, "later runs skipped: they need what RC1 did not send")
                     return
         if session:
             script = work / "_page_session.py"
             script.write_text("\n\n".join(session), encoding="utf-8")
-            proc(f"{page}", [str(py), script.name], work, env, f"{len(session)} Python blocks as one session", rep)
+            if not proc(page, [str(py), "-X", "faulthandler", script.name], work, env,
+                        f"{len(session)} Python blocks as one session", rep):
+                return
+        for where, line, toks in after:
+            if not proc(where, [str(py)] + toks[1:], work, env, line, rep):
+                return
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -998,6 +1040,10 @@ def proc(where: str, cmd: list[str], cwd: Path, env: dict, label: str, rep: Repo
         tail = "\n".join((r.stderr or r.stdout).strip().splitlines()[-15:])
         if RC1_OUTAGE.search(tail):
             rep.warn(where, f"exit {r.returncode}: {label}: RC1 did not answer (not checked)\n{tail}")
+            return False
+        if r.returncode == -signal.SIGILL:
+            # A compiled package using an instruction this runner's processor lacks: runners differ.
+            rep.warn(where, f"illegal instruction on this processor (not checked): {label}\n{tail}")
             return False
         rep.fail(where, f"exit {r.returncode}: {label}\n{tail}")
     else:

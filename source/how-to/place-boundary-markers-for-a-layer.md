@@ -117,7 +117,7 @@ it ([Boundary markers](../explanation/boundary-markers.md), "Known only by the s
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| **Ctrl+Shift+I** does nothing on RC1 | RC1 still serves an older settings file, where that key was Ctrl+Z, which is Undo ([RC1's keys](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md#rc1-keys)). | Use the **Structure Types** tab, then **1** to make the line a circle. |
+| **Ctrl+Shift+I** does nothing on RC1 | RC1 still serves an older settings file, where that key was Ctrl+Z, which is Undo ([RC1's keys](https://github.com/jamesra/Viking/blob/dev/guides/explanation/how-a-volumes-usersettings-xml-is-served-and-updated.md#rc1s-keys-that-differ-from-the-repo-file)). | Use the **Structure Types** tab, then **1** to make the line a circle. |
 | A line labelled "Select Parent Structure" follows the mouse | The type you picked has a parent type, so it is not a boundary type. | **Esc**, then check the type in **F7**. |
 | The new marker is a line, not a circle | The **Structure Types** tab always starts a line. | Put the mouse on it and press **1**. |
 | The markers don't show | The type is hidden. | Click its eye in the **Structure Types** tab ([Hide and show structure types](hide-and-show-structure-types.md)). |

@@ -46,7 +46,8 @@ def manifest_files(manifest: object) -> set[str]:
 def main() -> int:
     rows = [json.loads(line) for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines() if line.strip()]
     figures = manifest_files(json.loads(MANIFEST.read_text(encoding="utf-8")))
-    bad = sorted((r for r in rows if r.get("status") in REPORTED and not fetched_at_build(r["uri"], figures)),
+    bad = sorted((r for r in rows if r.get("status") in REPORTED and not fetched_at_build(r["uri"], figures)
+                  and not str(r.get("info", "")).startswith("429 ")),  # the site asks us to slow down
                  key=lambda r: (r["filename"], r["lineno"]))
     moved = [r for r in rows if r.get("status") == "redirected"]
     print(f"linkcheck: {len(rows)} links, {len(bad)} broken or timed out, {len(moved)} redirected")
