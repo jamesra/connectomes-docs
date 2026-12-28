@@ -5,11 +5,11 @@ sources:
   - "Viking@f3e6e49f6:Clients/Hamr/Hamr/HamrText.cs (first-step text, structure box help, status bar texts, About)"
   - "Viking@f3e6e49f6:Clients/Hamr/Hamr.Core/StructureSearch.cs, StructureLookup.cs, MeshingOptions.cs (structure IDs and labels, messages)"
   - "Viking@f3e6e49f6:Clients/Hamr/Hamr/StructurePicker.cs (list of matching structures)"
-  - "Viking@f3e6e49f6:Clients/Hamr/Hamr.Core/MeshFileType.cs, MeshFileNames.cs, MeshExporter.cs (file types, suggested name, object names, materials)"
+  - "Viking@733523cca:Clients/Hamr/Hamr.Core/MeshFileType.cs, MeshFileNames.cs, MeshExporter.cs (file types, suggested name, object names, materials)"
   - "Viking@f3e6e49f6:Clients/Hamr/Hamr/BajajMultiTest.cs (loading text, right-click menu), HamrUpdates.cs (update bar)"
-  - "Viking@f3e6e49f6:Clients/Hamr/Hamr.Core/VolumeReadFailure.cs, FailedSliceReport.cs (messages when a volume cannot be read, failed-slice list)"
+  - "Viking@733523cca:Clients/Hamr/Hamr.Core/VolumeReadFailure.cs, FailedSliceReport.cs (messages when a volume cannot be read, failed-slice list)"
   - "Viking@f3e6e49f6:ColladaIO/GltfSerializer.cs (scale object, axes)"
-  - "Viking@342848727:Clients/Hamr/Hamr/MeshCameraControls.cs, HamrChangelog.cs (camera, change log)"
+  - "Viking@733523cca:Clients/Hamr/Hamr/MeshCameraControls.cs, HamrChangelog.cs (camera, change log)"
   - "Viking@f3e6e49f6:Clients/Hamr/Hamr/HamrLoginWindow.cs (sign-in)"
   - "https://websvc.codepharm.net/Software/HamrTest/releases.win.json (Test build on the feed, checked 2026-12-24)"
 ---
@@ -113,13 +113,14 @@ finished, the window goes back to how it was before the run.
 
 For cell 4568, some slices cannot be meshed. **Details** says how many and why, and names any sections that the
 registration correction does not reach. The bottom bar ends with the name of a
-file that lists them, in the `Morphology` folder of your Documents folder. Click the name to open the folder.
+file that lists them, in your Downloads folder. Click the name to open the folder.
 
 ## Look at it
 
 | To | Do this in the 3D view |
 |---|---|
 | Turn it | Drag with the left mouse button. It turns around the middle of the view, in any direction |
+| Turn it around one point | Put the cursor on that point of the surface and press P. Every turn then goes around it until you press P again or Esc |
 | Turn it one way only | Hold Ctrl (up and down), Alt (left and right) or Shift (roll) while you drag |
 | Move the picture sideways | Drag with the middle or right mouse button |
 | Select a slice | Click it with the left mouse button |
@@ -146,7 +147,7 @@ also opens once when a new version first starts.
    stopped it, Hamr says how many are finished and asks whether to save those.
 2. Choose **File → Save Mesh...** (Ctrl+S).
 3. Keep the first file type, **glTF, enlarged so it is easy to see: 1 m = 1 µm**, and the suggested name, such as
-   `RC1_4568.glb`. The dialog opens in the `Morphology` folder of your Documents folder.
+   `RC1_4568.glb`. The dialog opens in your Downloads folder.
 4. Choose **Save**. Hamr then offers to open the folder.
 
 The other types in the list:
