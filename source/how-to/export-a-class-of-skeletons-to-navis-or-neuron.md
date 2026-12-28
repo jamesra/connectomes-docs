@@ -147,7 +147,7 @@ print(neurons.summary()[["id", "n_nodes", "cable_length", "soma"]])
 ```
 
 navis reads the cell ID from the file name as text: get one cell with `neurons.idx["180"]`. From here the
-[navis tutorials](https://navis-org.github.io/navis/generated/gallery/) cover plotting, Strahler order, NBLAST and
+[navis documentation](https://navis-org.github.io/navis/) cover plotting, Strahler order, NBLAST and
 the rest.
 
 ## Load one in NEURON

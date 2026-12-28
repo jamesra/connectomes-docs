@@ -17,6 +17,9 @@ from pathlib import Path
 LABEL = "linkcheck"
 TITLE = "Broken links on the documentation site"
 REPORTED = ("broken", "timeout")
+# Figures are release assets: linkcheck runs without them, the site build fetches each one in this manifest.
+MANIFEST = Path(__file__).resolve().parent.parent / "media" / "manifest.json"
+FIGURES = "_static/figures/"
 INFO_MAX_CHARS = 200  # characters of one linkcheck message in the issue table (readability, chosen by eye)
 
 
@@ -24,9 +27,27 @@ def gh(*args: str) -> str:
     return subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout
 
 
+def fetched_at_build(uri: str, figures: set[str]) -> bool:
+    return FIGURES in uri and "://" not in uri and uri.split(FIGURES, 1)[1] in figures
+
+
+def manifest_files(manifest: object) -> set[str]:
+    """Every file path the media manifest names, at any depth."""
+    found: set[str] = set()
+    if isinstance(manifest, dict):
+        for key, value in manifest.items():
+            if isinstance(value, dict) and "output_sha256" in value:
+                found.add(key)
+            else:
+                found |= manifest_files(value)
+    return found
+
+
 def main() -> int:
     rows = [json.loads(line) for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines() if line.strip()]
-    bad = sorted((r for r in rows if r.get("status") in REPORTED), key=lambda r: (r["filename"], r["lineno"]))
+    figures = manifest_files(json.loads(MANIFEST.read_text(encoding="utf-8")))
+    bad = sorted((r for r in rows if r.get("status") in REPORTED and not fetched_at_build(r["uri"], figures)),
+                 key=lambda r: (r["filename"], r["lineno"]))
     moved = [r for r in rows if r.get("status") == "redirected"]
     print(f"linkcheck: {len(rows)} links, {len(bad)} broken or timed out, {len(moved)} redirected")
     for r in moved:

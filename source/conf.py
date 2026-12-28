@@ -22,6 +22,7 @@ extensions = [
     "wlwcheck",
     "titlesort",
     "redirects",
+    "scriptdeps",
     "nocomments",
     # Viking's pulled reference pages (scripts/pull_reference.py) use the HTTP domain (.. http:get::).
     "sphinxcontrib.httpdomain",
@@ -86,7 +87,8 @@ linkcheck_ignore = [
     r"https://doi\.org/10\.1083/.*",
     r"https://doi\.org/10\.1126/.*",
     r"https://doi\.org/10\.1152/.*",
-    r"http://127\.0\.0\.1:8000/.*",  # local preview example
+    r"https://doi\.org/10\.1080/.*",  # 403 to automated requests, as above (2026-12-28)
+    r"http://127\.0\.0\.1:.*",  # addresses on the reader's own computer
     r"https?://marclab\.org/.*",
     r"https://tulip\.labri\.fr/.*",
 ]
