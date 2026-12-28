@@ -42,7 +42,8 @@ mutation, benchmarks) do not apply to page-only changes.
 
 - Writers never commit or stage. `$SITE` changes go in through a merge script (main-session.md Merge): stage by
   path, build the staged tree (`git checkout-index`, `pull_reference.py`, `fetch_media.py`, Sphinx `-W`,
-  `check_examples.py --offline`), commit and push only when both are clean. Never stash. Message says what changed and
+  `check_examples.py --offline`), commit and push only when both are clean. The main session's own edit needs no merge
+  script: `bash scripts/commit_checked.sh <message file> <path>...`. Never stash. Message says what changed and
   what was checked, trailer `Docs-Loop: <job>`, then the attribution lines. In a code repo (moves): one commit by
   path, pushed first; for nornir, the submodule commit then the umbrella bump.
 - `$SITE`: wait for the CI run (`gh run watch`), then for the live page to serve the new build (compare
@@ -60,5 +61,8 @@ mutation, benchmarks) do not apply to page-only changes.
   `$MEDIA\<dir>\`. Never keep a file only locally.
 - Movies: H.264 MP4, captions burned in or a `.vtt`, under 30 s each, no audio unless narrated; each has a still
   image fallback on the page.
+- Window screenshots of a desktop program come from a clean build of the released commit, on a hidden desktop, so they
+  never take the keyboard. The script puts back the user's settings and every file the run writes
+  (`media/scripts/hamr_window_shots.ps1` is the pattern).
 - Viking screen recordings drive the Viking UI on this workstation: the first one needs a decision (when the user
   is away from the desktop), later ones follow the answer.

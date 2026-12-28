@@ -49,5 +49,5 @@ this session's scratchpad (`$SP`).
 
 ## Forbidden in main
 
-Committing outside a merge script; staging files by hand except to unstage after `NOT-COMMITTED`; stashing; idling
+Committing outside a merge script or `commit_checked.sh`; staging files by hand except to unstage after `NOT-COMMITTED`; stashing; idling
 with free writer slots while unblocked work exists; `AskUserQuestion` or plan mode.
