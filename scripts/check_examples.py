@@ -7,7 +7,7 @@ Every page under ``source/`` except ``reference/viking/`` (pulled from the Vikin
     virtual environment and an empty folder that holds the files the page offers ({download} and literalinclude
     targets). ``python -m pip install ...`` lines install into that environment, ``python <script> ...`` lines run,
     and the Python blocks run in order as one session (the reader's ``>>>`` prompt) after the console lines
-    above them; script lines below a Python block run after the session. A
+    above them; a script line below a Python block runs at that point of the session. A
     non-zero exit fails the check. Printed output is not compared (the counts grow as annotators trace).
     Every such block must carry ``% check: run`` or ``% check: skip <reason>``; an unmarked one fails the check.
 (b) **RC1, read-only.** Every literal ``https://websvc.codepharm.net/RC1/OData/...`` or ``.../RC1/Export/...`` URL on
@@ -964,6 +964,14 @@ def check_run(blocks: dict[str, list[Block]], texts: dict[str, str], rep: Report
         run_page(page, run, texts[page], rep)
 
 
+#: A script line inside a page's Python session; a failure ends the session with the script's own exit code.
+SCRIPT_STEP = """import subprocess, sys
+sys.stdout.flush()
+_code = subprocess.run([sys.executable, *{args!r}]).returncode
+if _code:
+    sys.exit(_code)"""
+
+
 def run_page(page: str, run: list[Block], text: str, rep: Report):
     work = Path(tempfile.mkdtemp(prefix="docs-example-"))
     try:
@@ -987,7 +995,6 @@ def run_page(page: str, run: list[Block], text: str, rep: Report):
         env = dict(os.environ, MPLBACKEND="Agg", PYTHONIOENCODING="utf-8", PIP_DISABLE_PIP_VERSION_CHECK="1")
         env.pop("GITHUB_TOKEN", None)  # page examples never need it
         session: list[str] = []
-        after: list[tuple[str, str, list[str]]] = []  # scripts below a Python block: they read what it wrote
         for b in run:
             where = f"{page}:{b.line}"
             if b.kind == "literalinclude" or b.lang == "python":
@@ -1003,7 +1010,8 @@ def run_page(page: str, run: list[Block], text: str, rep: Report):
                 if toks[1:3] == ["-m", "pip"]:
                     toks = toks[:3] + ["-q"] + toks[3:]
                 elif session:
-                    after.append((where, line, toks))
+                    # Below a Python block: it runs at this point of the session, as the reader does it.
+                    session.append(SCRIPT_STEP.format(args=toks[1:]))
                     continue
                 if not proc(where, [str(py)] + toks[1:], work, env, line, rep):
                     rep.warn(page, "later runs skipped: they need what RC1 did not send")
@@ -1011,12 +1019,8 @@ def run_page(page: str, run: list[Block], text: str, rep: Report):
         if session:
             script = work / "_page_session.py"
             script.write_text("\n\n".join(session), encoding="utf-8")
-            if not proc(page, [str(py), "-X", "faulthandler", script.name], work, env,
-                        f"{len(session)} Python blocks as one session", rep):
-                return
-        for where, line, toks in after:
-            if not proc(where, [str(py)] + toks[1:], work, env, line, rep):
-                return
+            proc(page, [str(py), "-X", "faulthandler", script.name], work, env,
+                 f"{len(session)} steps as one session", rep)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
