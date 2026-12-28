@@ -23,6 +23,23 @@ When the PNG chunk is present, it sets that tile's counts per code.
 - A filter without a level-1 `<CodeHistogram>` keeps the level-1 codes at every level (same step, offset 0).
 
 ## Brightness gain and shading correction
+How a section was corrected depends on the nornir version that imported it. The filter node says which one applies.
+
+### Corrected before quantizing (nornir 1.7.75 and later)
+The filter has `CrushShadeFirst="1"` and `CrushGainFirst="1"`. The stored codes are already corrected: readers decode them with `step` and `offset` and apply nothing else.
+
+At import, nornir solves the section from its tiles' overlaps, in this order:
+1. **Shading:** the pattern inside every tile, from the camera and an off-centre beam. Each tile is divided by it.
+2. **Beam:** the brightness of each tile, which changes as the beam warms up or an exposure differs. Tiles are scaled up to the level of the best-exposed tiles.
+3. **Touch-up:** the small differences left between neighbouring tiles.
+
+Overlaps where the two tiles show different content (film that tore or moved during the capture) count for little or are left out. Blank resin follows the nearest tissue, so faint tile blocks can remain in large blank areas.
+
+Each tile's `nornir_crush` chunk records what was applied, for information only: `import_gain` and `import_shading`.
+
+A filter keeps the method it was imported with. To use this one on an older section, remove its Quantized filter and import the section again from the raw data.
+
+### Corrected at assembly (sections imported before 1.7.75)
 Two corrections travel in the same quantized files. Nornir measures both from the tiles' overlaps and applies them when it assembles; the stored codes stay as imported.
 
 **Gain (one number per tile).** The beam's brightness drifts during a capture, so each tile has a gain. It is stored as the `gain` key of the tile's own `nornir_crush` chunk (1 when the key is absent).
