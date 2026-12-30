@@ -98,6 +98,8 @@ A 16-bit camera records many more intensity levels than its noise lets anyone te
 detector noise of each section and stores every pixel as a code: its count divided by one step of 2.5 times the noise
 (the `-CrushK` default), in the `Quantized` filter. It counts how many pixels of the section's tiles have each code (one histogram per section, kept on its filter as `CrushDisplayMin` and `CrushDisplayMax`) and picks a display
 range from that histogram: the codes that cut off the darkest and brightest 0.01% of pixels (the `-Min` and `-Max` defaults).
+Only measured pixels count: code 0, the top code and the camera's clip code hold clipped pixels (empty edges, holes,
+saturation), so a bright hole does not set the range and darken the tissue.
 After Assemble, `AdjustAssembledContrast` maps that range to 8 bits, black to white, which gives the `Leveled` images
 that {term}`registration` reads.
 
