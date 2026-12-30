@@ -104,8 +104,10 @@ that the recorded value wins, so changing `-DefaultThreshold` does nothing for s
 ## Change the contrast of a quantized section
 
 On a quantized section the display range is part of the `Quantized` filter: the codes that cut off the darkest and
-brightest fraction of measured pixels (`CrushDisplayMin`, `CrushDisplayMax`; code 0, the top code and the camera's
-clip code are left out, so holes and saturation do not set it). `SetContrast` does not change it: it stops
+brightest fraction of pixels (`CrushDisplayMin`, `CrushDisplayMax`). Code 0, the top code and the camera's clip code
+are left out. The brightest end also leaves out the areas the import marks as having no tissue (unlit film, tears,
+bare resin and holes in the film), so a hole does not set it. A section imported before the tissue masks existed uses
+all its pixels for both ends until it is re-imported. `SetContrast` does not change it: it stops
 with an error that names the command below.
 
 1. Print the range in use. On a quantized section it shows on `Leveled`, in stored codes:
