@@ -6,7 +6,7 @@ sources:
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationModeToolbar.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AnnotationStatusChips.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/CellOverlap/*.cs
-  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AutoPolygonize/OutlineOverlapClip.cs (drawn and edited outlines clipped against unrelated structures' outlines and circles; whole-outline move asks; fully covered outline refused; a clip saved without asking shows 'Outline cut back where it overlapped <names>.')"
+  - "Viking-Net4.8:Clients/Viking/WebAnnotation/UI/AutoPolygonize/OutlineOverlapClip.cs (drawn and edited outlines clipped against unrelated structures' outlines and circles; whole-outline move asks; fully covered outline refused; a clip saved without asking shows 'Outline cut back where it overlapped <names>.'; another cell's circle whose centre is outside the outline shrinks to clear it, saved and undone with the edit)"
   - "Viking-Net4.8:Clients/Viking/WebAnnotation/ViewModel/LocationShapeUpdate.cs, Location_ViewModelBase.cs, UI/AnnotationOverlay.cs SaveReshape (Convert to Polygon, Segment to Polygon, Resegment and the shape keys are clipped and undoable; e50157dd5)"
   - Viking-Net4.8:Clients/Viking/WebAnnotation/UI/Commands/Pen/*.cs
   - Viking-Net4.8:Clients/Viking/WebAnnotation/View/LocationPolygonView.cs
@@ -147,6 +147,11 @@ splits the outline, the largest part is kept. Moving a whole outline onto a neig
 the overlap?`); an outline that would lie entirely inside another structure is not saved
 (`The outline lies entirely inside {structure}, so it was not saved.`). The clip follows the neighbour's saved
 outline, not the membrane: if the neighbour's outline is wrong, fix it first.
+
+Another cell's circle gives way instead of cutting your outline: it shrinks, keeping its centre, until it just clears
+the outline, and the status line names the cell whose circle shrank. Ctrl+Z restores the outline and the circle
+together. A circle whose centre lies inside your outline, one that would become smaller than the minimum circle size,
+and a circle of a locked cell still cut the outline.
 
 Where two cells' outlines overlap, Viking shades the area as a checkerboard of both cells' colours; right
 double-click it and choose **Give overlap to** to cut it out of the other cell. Outlines of the same cell may
