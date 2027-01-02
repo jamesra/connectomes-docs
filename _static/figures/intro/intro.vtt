@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.500
+1 of 4, Volume: Nornir assembles microscope tiles into sections and aligns them into one volume
+
+2
+00:00:01.500 --> 00:00:03.500
+One RC1 section, assembled by Nornir from microscope tiles
+
+3
+00:00:03.500 --> 00:00:11.500
+Zoom in on one neuron: AII amacrine cell 410
+
+4
+00:00:11.500 --> 00:00:13.000
+2 of 4, Annotation: In Viking, annotators trace each cell and its connections
+
+5
+00:00:13.000 --> 00:00:17.500
+Annotators trace its outline on every section
+
+6
+00:00:17.500 --> 00:00:23.000
+Deeper, its dendrites meet partners: gap junctions and synapses, linked cell to cell
+
+7
+00:00:23.000 --> 00:00:24.500
+3 of 4, Segmentation: SAM2 proposes outlines for the annotator to check
+
+8
+00:00:24.500 --> 00:00:30.500
+Paint on the cell: SAM2 proposes an outline, and the annotator accepts or corrects it
+
+9
+00:00:30.500 --> 00:00:32.000
+4 of 4, Analysis: Export the network and count a cell's partners in Python
+
+10
+00:00:32.000 --> 00:00:41.250
+Cell 410's partners by class: arrows are synapses (in or out), dotted lines gap junctions
